@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-11-30T13:08:04.768102+00:00",
+  "attemptedAt": "2026-11-30T14:06:48.125182+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -828,6 +828,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-a35bd90bbc42daa904543b9e78e512faec00a4236c04743a15942e7a18b51af7",
+      "company": "quantum-systems",
+      "date": "2026-11-27T14:21:00+00:00",
+      "category": "General",
+      "title": "Quantum Systems’ Apex Recordhunter drone breaks world speed record",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYWI5TTNaY0Y5THJxVEI3MEI2UHNnUXgyMlhIYjBwb1lpd1VYN3I4WmlyeDhiRkVpMkZFNHo0bmExTWRZUTVQMVVydWhNSWhjRi1ZcF9JblBEZ0V5YmhnTUk4SGdMNW02VXN5clhLNk9WR1AyRHlRVkthZkU5bFZ2aTlDODB4cWJydWFMM2hLZDdCR1ctN3NrMG9rVQ?oc=5",
+      "publisher": "ADS Advance",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-34f75544d478cd3ac03c216a47fe9579c1c7f7821f8461f052c0c85e489f8bd7",
       "company": "quantum-systems",
       "date": "2026-11-27T03:53:20+00:00",
@@ -890,17 +901,6 @@
       "title": "Quantum Systems Takes Drone Speed Record From Hobbyists at 727 km/h",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQXhIakQ3YTVsOEY3U0piQUdwTUpPbzBHZnpvbjFsM0JZZVdKaFVMLTZNc3pJQ1VDeHlHMXplazM0aHl4d1JRLW5nd0I0NURhX1JZZlhBSmVaUGVndmdDXzFvQ083UnFvNHU2dHZaS0ROcXJpb1JYa0E2bjM0OGdKV05KSlp2WE50aV9Ib1hEaV9FcTdXT2c?oc=5",
       "publisher": "DroneXL",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-433a071ee12e340e14d47256bd5ab69af8b3582051e9f4cae6aa2ceb7f87b94a",
-      "company": "quantum-systems",
-      "date": "2026-11-26T11:44:39+00:00",
-      "category": "General",
-      "title": "Quantum Systems breaks world speed record with its Counter-UAS technology demonstrator, reaching 727 km/h",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQ0ZuR2JCMWFnQTZfUjBpRmZCeWZyNGlJVlEyUkZQM0FNYnlQMmdzSmdhMUx1cUhuUFJQOVhWenB5LXFGajEzVE1ua0REN3ZSNEExcGRfZFN2M2lld2tqWWprX2I2SHBqQk1ZMzNOREotOWhxRHZYU05tX2VKeDB0NE5UaUU5dnFRZDFaeXJIazcxMFprWS05bTliZkNIZnhUVGJFSTQ2MThGTkdDc09lb1BtRzB0U2swS2otNVQ4Tll6XzVnTU5qQ0VvdDRiaHJnMHpFRw?oc=5",
-      "publisher": "sUAS News",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1173,8 +1173,8 @@
       "retainedReferences": 0
     },
     "wandercraft": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "status": "no_usable_results_or_unconfirmed",
+      "freshNamedReferences": 0,
       "retainedReferences": 1
     },
     "1x": {
@@ -1194,7 +1194,7 @@
     },
     "mistral": {
       "status": "named_references_observed",
-      "freshNamedReferences": 6,
+      "freshNamedReferences": 1,
       "retainedReferences": 12
     },
     "helsing": {
@@ -1203,52 +1203,44 @@
       "retainedReferences": 2
     },
     "monumental": {
-      "status": "provider_http_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "iceye": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 14,
+      "retainedReferences": 15
     },
     "quantum-systems": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 8,
+      "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 6,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 6
     },
     "rocsys": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 15
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
