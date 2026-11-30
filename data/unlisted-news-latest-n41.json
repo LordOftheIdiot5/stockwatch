@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-11-30T16:46:18.722352+00:00",
+  "attemptedAt": "2026-11-30T17:06:28.298946+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -586,6 +586,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-e63ab5d500eb063b9c0a833d29e02960b855804d1dd7025d8935793ed54ee9d0",
+      "company": "iceye",
+      "date": "2026-11-30T15:51:36+00:00",
+      "category": "General",
+      "title": "ICEYE bids over $2.2 billion for Vega C rocket maker Avio",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORFFxT2E5Q0swUU5MZ3hMQjBTMG1DMnJSUUdJc0thaEFSVXFLcDlPbWJ1N19MaldUV2RMNHpTZnNqNlMxcmpjOUNFam9qSjVSWGZxWEU5eUJjaUl3c3haUWRqNnFKUVowYk1wclI0M2Z3R09tVjZRWndkcEZjZW92bmxWaE9UcXVXbEZJQTg2X0lJRVNPS25wYw?oc=5",
+      "publisher": "mediasat.info",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-2374980e9a2f525d085f844ac6c3f080f6bca017a4a4b3b0f9e5e22936b15a1f",
       "company": "iceye",
       "date": "2026-11-30T13:54:04+00:00",
@@ -725,17 +736,6 @@
       "title": "Umbra, ICEYE tout higher-resolution radar imaging with new satellites",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcjBzSWVLei1Pa19KZy1Qb2ZoUVhiVnNsTXZXQzFUaDBxWV84aFFJS1VlbUQ0SnpwcjBha2lUWkZ6QWhLZlZHQnJaSVJJMTc2QkFkSjRYUzh4bnJOVnZnOVFqVkNYTU5CRHdOY0xTWWJMdEtuLXNWLWlRX0IwanBxY1l1T3l1bDdGMEE2c1Nfem5XZ01MZHZKdVdnOGVnZlluSnlJeWtKcTQ?oc=5",
       "publisher": "Breaking Defense",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-cd68e4ffc0cbf3d31ef3a947e0839219211c44dab2dd27527f14e1d0f67b4280",
-      "company": "iceye",
-      "date": "2026-11-23T14:09:11+00:00",
-      "category": "General",
-      "title": "Italy’s private equity weekly roundup. News from Avio, ICEYE, Retelit, Irca, and more",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZEM4QXN2S2lmZURVWFRyM3czb2NOZFBXMEtEVDZ4N203WXR1OVN1WnJiTk9DMWU2ckhOY2o0RG9BcDFjdTVBS3JiR2w5QlhWSTlraTdiaXNRZjFtOVB6ZDBQM1FfUVZPQjhtNlRiaWE0NmdwQzJlOWxneHBwaXpTOElSY1JNU3IwUjNiSTRGMk5zVWk3M3NnMkN1NjdyWlBzdU5nQ3RlMGhzLTdyVlE?oc=5",
-      "publisher": "BeBeez International",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1164,7 +1164,7 @@
     },
     "exotec": {
       "status": "named_references_observed",
-      "freshNamedReferences": 7,
+      "freshNamedReferences": 2,
       "retainedReferences": 9
     },
     "saga": {
@@ -1173,8 +1173,8 @@
       "retainedReferences": 0
     },
     "wandercraft": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 1
     },
     "1x": {
@@ -1194,7 +1194,7 @@
     },
     "mistral": {
       "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "freshNamedReferences": 2,
       "retainedReferences": 12
     },
     "helsing": {
@@ -1203,52 +1203,44 @@
       "retainedReferences": 2
     },
     "monumental": {
-      "status": "provider_http_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "iceye": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 15,
+      "retainedReferences": 15
     },
     "quantum-systems": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 9,
+      "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 6,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 6
     },
     "rocsys": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
+      "retainedReferences": 15
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
