@@ -1,0 +1,29 @@
+name: Nordic Nasdaq identity bridge
+on:
+  pull_request:
+    paths:
+      - 'scripts/nasdaq_nordic_identity_bridge.py'
+      - 'tests/test_nasdaq_nordic_identity_bridge.py'
+      - '.github/workflows/nasdaq-nordic-identity-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install defusedxml==0.7.1
+      - name: Focused Nordic identity bridge tests
+        run: |
+          python -m unittest discover -s tests -p test_nasdaq_nordic_identity_bridge.py -v
+          python -m unittest discover -s tests -p test_listing_identity_batch.py -v
+      - name: One-shot official reference reconciliation and Nasdaq coverage probe
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          STOCKWATCH_OPENFIGI_KEY: ${{ secrets.STOCKWATCH_OPENFIGI_KEY }}
+        run: python scripts/nasdaq_nordic_identity_bridge.py
