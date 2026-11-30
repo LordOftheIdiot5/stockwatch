@@ -28,6 +28,13 @@ class SourceEntitlementsV102Tests(unittest.TestCase):
             self.assertFalse(any(rows[sid]["permissions"].values()))
             self.assertFalse(any(rows[sid]["identity"].values()))
         self.assertNotEqual(rows["nasdaq_nordic_delayed_regulatory"]["product"], rows["nasdaq_nordic_eod"]["product"])
+        pilot = rows["nasdaq_nordic_delayed_regulatory"]["scopedPilot"]
+        self.assertEqual(pilot["use"], "free_human_readable_website_display_only")
+        self.assertEqual(pilot["minimumPublicationDelayMinutes"], 15)
+        self.assertEqual(pilot["requiredLabel"], "Data Delayed 15 minutes")
+        self.assertTrue(pilot["activationPending"])
+        for key in ("paidAccess", "rawFileRedistribution", "historicalArchive", "derivedValueAddedServices", "commercialExport"):
+            self.assertIs(pilot[key], False)
 
     def test_production_capabilities_deny_without_scoped_evidence(self):
         for source in self.data["sources"]:
