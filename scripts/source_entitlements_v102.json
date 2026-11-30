@@ -274,9 +274,9 @@
       ],
       "observationKind": "primary_venue_trade_not_official_close",
       "sourceUrl": "https://tradereports.nasdaq.com/",
-      "policyUrl": "https://www.nasdaq.com/products/data/european-pricing-policies",
-      "policyFinding": "Official portal describes free delayed regulatory files. Free non-commercial access is not an entitlement to automated production, public commercial display, long-term archives or paid derived services. Separate product from Nordic Equity End of Day; exact delivery, trade correction rules, free-site display scope and retention require review.",
-      "reviewStatus": "delayed_product_identified_scope_pending",
+      "policyUrl": "https://www.nasdaq.com/docs/data/Nasdaq_European_Data_Policies_September_2026",
+      "policyFinding": "Nasdaq European Data Policies September 2026 section 5 (pp. 18, 21, 23): eligible delayed data published on a website without direct access charges incurs no redistribution fee. Official regulatory CSV portal is freely accessible; display must prominently state Data Delayed 15 minutes. Prior approval applies to fee-based distribution and value-added services; no historical retention or paid API approval inferred. Narrow free display pilot is the intended route, with actual schema, ISIN/MIC/currency, correction handling and delay validation still pending. Broad production permissions remain off until a scope-enforcing adapter is implemented.",
+      "reviewStatus": "free_delayed_website_display_policy_confirmed_integration_pending",
       "reviewedAt": "2026-11-30",
       "identity": {
         "isinMapped": false,
@@ -290,7 +290,20 @@
         "publicDisplay": false,
         "commercialExport": false
       },
-      "authorization": null
+      "authorization": null,
+      "scopedPilot": {
+        "status": "approved_for_implementation_by_owner",
+        "use": "free_human_readable_website_display_only",
+        "minimumPublicationDelayMinutes": 15,
+        "requiredLabel": "Data Delayed 15 minutes",
+        "sourceFileRetentionHours": 48,
+        "paidAccess": false,
+        "rawFileRedistribution": false,
+        "historicalArchive": false,
+        "derivedValueAddedServices": false,
+        "commercialExport": false,
+        "activationPending": true
+      }
     },
     {
       "id": "ngm_delayed_regulatory",
