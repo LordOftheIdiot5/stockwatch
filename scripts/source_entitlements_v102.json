@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-21",
+  "reviewedAt": "2026-11-30",
   "scope": "Candidate European equity EOD and delayed-trade sources; permission is denied unless explicitly approved after provider-specific review.",
   "sourceNotes": "Public policy findings are not subscriptions, contracts or grant of rights. No raw quotes, contracts, keys or individual observations in this file.",
   "sources": [
@@ -263,6 +263,64 @@
       "policyUrl": "https://m.dnb.no/en/markets/terms-and-agreements/general-business-terms-online",
       "policyFinding": "DNB customer quote availability, including free retail Oslo real-time visibility and public delayed reference, is not a commercial public-site feed licence. Online business terms restrict website information to personal non-commercial use. Ask separately about B2B EOD product access, permissions and cost.",
       "reviewStatus": "client_information_not_commercially_republishable"
+    },
+    {
+      "id": "nasdaq_nordic_delayed_regulatory",
+      "provider": "Nasdaq Nordic",
+      "product": "15-minute delayed Nordic and Baltic regulatory trade-report CSVs",
+      "venues": [
+        "Nasdaq Nordic exchanges",
+        "Nasdaq Baltic exchanges"
+      ],
+      "observationKind": "primary_venue_trade_not_official_close",
+      "sourceUrl": "https://tradereports.nasdaq.com/",
+      "policyUrl": "https://www.nasdaq.com/products/data/european-pricing-policies",
+      "policyFinding": "Official portal describes free delayed regulatory files. Free non-commercial access is not an entitlement to automated production, public commercial display, long-term archives or paid derived services. Separate product from Nordic Equity End of Day; exact delivery, trade correction rules, free-site display scope and retention require review.",
+      "reviewStatus": "delayed_product_identified_scope_pending",
+      "reviewedAt": "2026-11-30",
+      "identity": {
+        "isinMapped": false,
+        "micMapped": false,
+        "currencyVerified": false,
+        "sessionCloseVerified": false
+      },
+      "permissions": {
+        "productionCollection": false,
+        "privateRetention": false,
+        "publicDisplay": false,
+        "commercialExport": false
+      },
+      "authorization": null
+    },
+    {
+      "id": "ngm_delayed_regulatory",
+      "provider": "Nordic Growth Market",
+      "product": "15-minute delayed pre/post-trade regulatory CSV",
+      "venues": [
+        "NGM Sweden",
+        "NGM Finland",
+        "NGM Norway",
+        "NGM Denmark"
+      ],
+      "observationKind": "primary_venue_trade_not_official_close",
+      "sourceUrl": "https://www.ngm.se/en/the-exchange/market-data/delayed",
+      "policyUrl": "https://www.ngm.se/en/the-exchange/market-data",
+      "policyFinding": "Official delayed CSV portal provides 72 hours of data; date follows Europe/Stockholm while timestamps are UTC. Non-commercial use free; commercial use may incur fees. Redistribution depends on applicable policy/licence. Official exchange lists Bluelake Mineral; exact feed instrument/MIC/currency and correction handling not verified. Do not equate delayed trades with official close.",
+      "reviewStatus": "official_venue_candidate_commercial_scope_pending",
+      "reviewedAt": "2026-11-30",
+      "identity": {
+        "isinMapped": false,
+        "micMapped": false,
+        "currencyVerified": false,
+        "sessionCloseVerified": false
+      },
+      "permissions": {
+        "productionCollection": false,
+        "privateRetention": false,
+        "publicDisplay": false,
+        "commercialExport": false
+      },
+      "authorization": null
     }
   ]
 }
