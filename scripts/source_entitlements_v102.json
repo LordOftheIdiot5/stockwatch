@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-21",
+  "reviewedAt": "2026-11-30",
   "scope": "Candidate European equity EOD and delayed-trade sources; permission is denied unless explicitly approved after provider-specific review.",
   "sourceNotes": "Public policy findings are not subscriptions, contracts or grant of rights. No raw quotes, contracts, keys or individual observations in this file.",
   "sources": [
@@ -263,6 +263,77 @@
       "policyUrl": "https://m.dnb.no/en/markets/terms-and-agreements/general-business-terms-online",
       "policyFinding": "DNB customer quote availability, including free retail Oslo real-time visibility and public delayed reference, is not a commercial public-site feed licence. Online business terms restrict website information to personal non-commercial use. Ask separately about B2B EOD product access, permissions and cost.",
       "reviewStatus": "client_information_not_commercially_republishable"
+    },
+    {
+      "id": "nasdaq_nordic_delayed_regulatory",
+      "provider": "Nasdaq Nordic",
+      "product": "15-minute delayed Nordic and Baltic regulatory trade-report CSVs",
+      "venues": [
+        "Nasdaq Nordic exchanges",
+        "Nasdaq Baltic exchanges"
+      ],
+      "observationKind": "primary_venue_trade_not_official_close",
+      "sourceUrl": "https://tradereports.nasdaq.com/",
+      "policyUrl": "https://www.nasdaq.com/docs/data/Nasdaq_European_Data_Policies_September_2026",
+      "policyFinding": "Nasdaq European Data Policies September 2026 section 5 (pp. 18, 21, 23): eligible delayed data published on a website without direct access charges incurs no redistribution fee. Official regulatory CSV portal is freely accessible; display must prominently state Data Delayed 15 minutes. Prior approval applies to fee-based distribution and value-added services; no historical retention or paid API approval inferred. Narrow free display pilot is the intended route, with actual schema, ISIN/MIC/currency, correction handling and delay validation still pending. Broad production permissions remain off until a scope-enforcing adapter is implemented.",
+      "reviewStatus": "free_delayed_website_display_policy_confirmed_integration_pending",
+      "reviewedAt": "2026-11-30",
+      "identity": {
+        "isinMapped": false,
+        "micMapped": false,
+        "currencyVerified": false,
+        "sessionCloseVerified": false
+      },
+      "permissions": {
+        "productionCollection": false,
+        "privateRetention": false,
+        "publicDisplay": false,
+        "commercialExport": false
+      },
+      "authorization": null,
+      "scopedPilot": {
+        "status": "approved_for_implementation_by_owner",
+        "use": "free_human_readable_website_display_only",
+        "minimumPublicationDelayMinutes": 15,
+        "requiredLabel": "Data Delayed 15 minutes",
+        "sourceFileRetentionHours": 48,
+        "paidAccess": false,
+        "rawFileRedistribution": false,
+        "historicalArchive": false,
+        "derivedValueAddedServices": false,
+        "commercialExport": false,
+        "activationPending": true
+      }
+    },
+    {
+      "id": "ngm_delayed_regulatory",
+      "provider": "Nordic Growth Market",
+      "product": "15-minute delayed pre/post-trade regulatory CSV",
+      "venues": [
+        "NGM Sweden",
+        "NGM Finland",
+        "NGM Norway",
+        "NGM Denmark"
+      ],
+      "observationKind": "primary_venue_trade_not_official_close",
+      "sourceUrl": "https://www.ngm.se/en/the-exchange/market-data/delayed",
+      "policyUrl": "https://www.ngm.se/en/the-exchange/market-data",
+      "policyFinding": "Official delayed CSV portal provides 72 hours of data; date follows Europe/Stockholm while timestamps are UTC. Non-commercial use free; commercial use may incur fees. Redistribution depends on applicable policy/licence. Official exchange lists Bluelake Mineral; exact feed instrument/MIC/currency and correction handling not verified. Do not equate delayed trades with official close.",
+      "reviewStatus": "official_venue_candidate_commercial_scope_pending",
+      "reviewedAt": "2026-11-30",
+      "identity": {
+        "isinMapped": false,
+        "micMapped": false,
+        "currencyVerified": false,
+        "sessionCloseVerified": false
+      },
+      "permissions": {
+        "productionCollection": false,
+        "privateRetention": false,
+        "publicDisplay": false,
+        "commercialExport": false
+      },
+      "authorization": null
     }
   ]
 }

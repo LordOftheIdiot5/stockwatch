@@ -14,12 +14,27 @@ class SourceEntitlementsV102Tests(unittest.TestCase):
 
     def test_real_inventory_is_review_only(self):
         self.assertEqual(self.data["schemaVersion"], 1)
-        self.assertEqual(len(self.data["sources"]), 9)
+        self.assertEqual(len(self.data["sources"]), 11)
         self.assertTrue({"yahoo_finance_chart_reference", "nordnet_external_public_feed_candidate", "dnb_markets_client_quotes_candidate"} <= {s["id"] for s in self.data["sources"]})
         for source in self.data["sources"]:
             self.assertFalse(any(source["permissions"].values()), source["id"])
             self.assertIsNone(source["authorization"])
             self.assertTrue(source["policyUrl"].startswith("https://"))
+
+    def test_delayed_regulatory_products_stay_separate_and_denied(self):
+        rows = {s["id"]: s for s in self.data["sources"]}
+        for sid in ("nasdaq_nordic_delayed_regulatory", "ngm_delayed_regulatory"):
+            self.assertEqual(rows[sid]["observationKind"], "primary_venue_trade_not_official_close")
+            self.assertFalse(any(rows[sid]["permissions"].values()))
+            self.assertFalse(any(rows[sid]["identity"].values()))
+        self.assertNotEqual(rows["nasdaq_nordic_delayed_regulatory"]["product"], rows["nasdaq_nordic_eod"]["product"])
+        pilot = rows["nasdaq_nordic_delayed_regulatory"]["scopedPilot"]
+        self.assertEqual(pilot["use"], "free_human_readable_website_display_only")
+        self.assertEqual(pilot["minimumPublicationDelayMinutes"], 15)
+        self.assertEqual(pilot["requiredLabel"], "Data Delayed 15 minutes")
+        self.assertTrue(pilot["activationPending"])
+        for key in ("paidAccess", "rawFileRedistribution", "historicalArchive", "derivedValueAddedServices", "commercialExport"):
+            self.assertIs(pilot[key], False)
 
     def test_production_capabilities_deny_without_scoped_evidence(self):
         for source in self.data["sources"]:
