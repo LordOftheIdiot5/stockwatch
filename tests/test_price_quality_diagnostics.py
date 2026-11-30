@@ -18,3 +18,8 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual(s["retainedTargetDateObservedAfterCutoff"],1)
         self.assertEqual(s["outcomes"],{"no_usable_chart":1})
         self.assertEqual(row["priceStatus"],"retained")
+
+    def test_explicit_currency_mismatch_without_prior(self):
+        e={"ticker":"TEST","currency":"SEK"}
+        d={"ticker":"TEST","currency":"USD"}
+        self.assertEqual(outcome(e,d,{"date":"2026-11-30"},None,{"priceStatus":"unavailable"}),"currency_mismatch")

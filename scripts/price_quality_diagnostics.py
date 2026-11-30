@@ -6,6 +6,7 @@ def outcome(entry,data,measured,prior,chosen,error=False):
     if error:return "provider_or_parser_exception"
     if not data:return "no_usable_chart"
     if data.get("ticker")!=entry["ticker"]:return "provider_symbol_mismatch"
+    if entry.get("currency") and data.get("currency")!=entry["currency"]:return "currency_mismatch"
     if not measured:return "insufficient_history"
     if chosen.get("priceStatus")=="reported":return "reported"
     if prior and measured.get("date","")<prior.get("date",""):return "provider_older_session"

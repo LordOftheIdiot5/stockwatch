@@ -80,3 +80,17 @@ class LastKnown(unittest.TestCase):
         self.assertEqual(context_rows([], [result],"shareClasses","later","new","2026-11-17")[0]["aSavedDailyMove"],result["aSavedDailyMove"])
         mismatch=context_rows([{**earlier,"currency":"SEK"}],[base],"shareClasses","new","old","2026-11-17")[0]
         self.assertNotIn("aSavedDailyMove",mismatch)
+
+    def test_reviewed_currency_guard_cold_start_and_retained(self):
+        entry={**self.entry,"currency":"NOK"}
+        wrong={**self.old,"date":"2026-11-17","currency":"USD","close":99}
+        cold=company_row(entry,wrong,None,"2026-11-17","new","old")
+        self.assertEqual(cold["priceStatus"],"unavailable")
+        self.assertNotIn("close",cold)
+        retained=self.row(fresh=wrong,entry=entry)
+        self.assertEqual(retained["priceStatus"],"retained")
+        self.assertEqual(retained["currency"],"NOK")
+        self.assertEqual(retained["close"],12)
+        good=company_row(entry,{**wrong,"currency":"NOK","close":13},None,"2026-11-17","new","old")
+        self.assertEqual(good["priceStatus"],"reported")
+        self.assertEqual(good["close"],13)

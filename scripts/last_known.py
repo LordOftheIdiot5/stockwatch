@@ -18,6 +18,9 @@ def valid_move(r):
     return numeric(r.get('changePct')) and numeric(r.get('volume')) and r['volume']>0
 def _company_row(entry,fresh,old,today,stamp,prior_stamp):
     if not valid(old,today) or old.get("ticker")!=entry["ticker"] or old.get("name")!=entry.get("name",entry["ticker"]) or any(entry.get(k) and entry[k]!=old.get(k) for k in ("isin","mic","currency")):old=None
+    # An explicitly reviewed quote currency remains mandatory even on a cold start.
+    if entry.get("currency") and isinstance(fresh,dict) and fresh.get("currency")!=entry["currency"]:
+        fresh=None
     # A partial response for the same session must not erase an intact saved
     # observation. Preserve the entire prior row, not a hybrid price/return.
     partial_same_day=bool(old and valid(fresh,today) and fresh["date"]==old["date"] and valid_move(old) and not valid_move(fresh))
