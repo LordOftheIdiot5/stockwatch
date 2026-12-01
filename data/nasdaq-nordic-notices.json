@@ -1,27 +1,38 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-01T15:10:13Z",
+  "generated": "2026-12-01T16:07:01Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-01T15:10:13Z",
-      "lastSuccess": "2026-12-01T15:10:13Z",
+      "lastAttempt": "2026-12-01T16:07:01Z",
+      "lastSuccess": "2026-12-01T16:07:01Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-01T15:10:13Z",
-      "lastSuccess": "2026-12-01T15:10:13Z",
+      "lastAttempt": "2026-12-01T16:07:01Z",
+      "lastSuccess": "2026-12-01T16:07:01Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:ff069ee778523c1ee07e670273e14eed735ad4063b44c3e1ce2564bd62420f16",
+      "title": "The observation status for Episurf Medical AB is removed",
+      "published": "2026-12-01T15:44:43Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b6e0e0dbb058d90def16bd6a86269a819&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:293feda294415df83884281b6cd1168dc73964a0654620c4f25032355d52b5f0",
       "title": "Trading Statistics November 2026",
