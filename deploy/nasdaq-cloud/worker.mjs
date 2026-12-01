@@ -18,7 +18,7 @@ export async function collect(env,now=Date.now()){
   // This is an operational receipt, not a quote snapshot.
   if(prior?.paused)await env.NASDAQ_CURRENT.put(STATUS,JSON.stringify({status:"corrected_version_trial",paused:true,...receipt()}));
   const target=await expandedTargets(env.REFERENCES,mapping.records,inventory.records,references.targets,expansion.records,now);
-  response=await env.BROWSER.script(script,{library:"playwright",timeout:30000,keepAlive:10000});
+  response=await env.BROWSER.script(script,{library:"playwright",timeout:85000,keepAlive:10000});
   session=response.headers.get("cf-browser-session-id");
   const used=response.headers.get("X-Browser-Ms-Used");
   if(used!==null&&/^\d+$/.test(used))browserMs=Number(used);

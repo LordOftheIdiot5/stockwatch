@@ -1,10 +1,10 @@
-export const REVISION="browser-422-v2";
+export const REVISION="navigation-timeout-v3";
 export function permit(prior){
- // Exactly one corrected-version attempt after the known, unclassified
- // original script HTTP 422. All other pauses, including access denials,
- // remain in force. A preflight receipt prevents a repeated trial on failure.
+ // One corrected-version attempt for the diagnosed v2 navigation timeout.
+ // No retry on access denials, quota errors, or a v3 failure. Preserve the
+ // preflight receipt so an interrupted attempt cannot repeat automatically.
  if(!prior?.paused)return true;
- return prior.status==="browser_http_422"&&!prior.revision;
+ return prior.revision==="browser-422-v2"&&prior.status==="navigation_timeout"&&prior.stage==="navigation"&&prior.completed===0&&prior.portalHttp===undefined;
 }
 export function browserFailure(body,httpStatus){
  const r=body?.result;

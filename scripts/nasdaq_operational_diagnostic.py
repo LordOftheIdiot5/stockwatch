@@ -27,7 +27,7 @@ def sanitize(doc):
     for k in ("elapsedMs","browserMs","browserErrorCode","portalHttp","completed","targetCount","currentListings"):
         v=doc.get(k)
         if type(v) is int and 0<=v<=100000000:result[k]=v
-    if doc.get("revision")=="browser-422-v2":result["revision"]=doc["revision"]
+    if doc.get("revision") in ("browser-422-v2","navigation-timeout-v3"):result["revision"]=doc["revision"]
     return result
 
 def main():
