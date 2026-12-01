@@ -30,7 +30,7 @@ export function csv(text){
  if(rows.some(r=>r.length!==HEADER.length))throw Error("CSV width");
  return rows;
 }
-export function snapshot(files,records,now){
+export function snapshot(files,records,now,{allowEmpty=false}={}){
  if(!Array.isArray(files)||files.length!==5||files.reduce((n,f)=>n+(typeof f?.text==="string"?f.text.length:MAX+1),0)>MAX)throw Error("batch bound");
  const target=new Map(records.map(r=>[r.isin+"|"+r.mic,r]));if(target.size!==records.length)throw Error("duplicate identity");
  const checked=BigInt(now)*1000n,delay=BigInt(DELAY)*1000n,age=BigInt(AGE)*1000n;
@@ -61,7 +61,40 @@ export function snapshot(files,records,now){
   }
  }
  const out=[];
- for(const [k,v] of chosen){if(blocked.has(k)||v.conflict)continue;out.push({...target.get(k),price:v.price,tradeTime:v.trade_s,publicationTime:v.pub_s});}
- if(!out.length)throw Error("zero eligible observations");
- return {value:{schemaVersion:1,checkedAt:new Date(now).toISOString(),fileCount:files.length,firstFile:files[0].name,lastFile:files.at(-1).name,rows:out},counts:{files:files.length,rows,matched:matched.size,published:out.length,invalid}};
+ for(const [k,v] of chosen){if(v.conflict)blocked.add(k);if(blocked.has(k))continue;out.push({...target.get(k),price:v.price,tradeTime:v.trade_s,publicationTime:v.pub_s});}
+ if(!out.length&&!allowEmpty)throw Error("zero eligible observations");
+ return {value:{schemaVersion:1,checkedAt:new Date(now).toISOString(),fileCount:files.length,firstFile:files[0].name,lastFile:files.at(-1).name,rows:out},withheld:[...blocked].map(k=>target.get(k)?.listingId).filter(Boolean),counts:{files:files.length,rows,matched:matched.size,published:out.length,invalid}};
+}
+
+// One latest observed trade per listing, never a price-history archive.
+// A validated new batch can invalidate a previously retained listing. Gaps
+// between sampled batches mean this is not a complete correction ledger.
+export function mergeCurrent(previous,batch,records,now){
+ const targets=new Map(records.map(r=>[r.listingId,r]));
+ const blocked=new Set(batch.withheld);
+ const latest=new Map();
+ const checked=Date.parse(previous?.checkedAt);
+ if(previous?.schemaVersion===1&&Number.isFinite(checked)&&checked<=now&&now-checked<=AGE&&
+    Array.isArray(previous.rows)&&previous.rows.length<=335&&
+    new Set(previous.rows.map(r=>r?.listingId)).size===previous.rows.length){
+  for(const row of previous.rows){
+   const t=targets.get(row?.listingId);
+   if(!t||blocked.has(row.listingId)||Object.keys(t).some(k=>row[k]!==t[k]))continue;
+   try{
+    const trade=stamp(row.tradeTime),pub=stamp(row.publicationTime);
+    amount(row.price);
+    if(trade<=pub&&pub<=BigInt(checked-DELAY)*1000n&&BigInt(now)*1000n-trade<=BigInt(AGE)*1000n)
+      latest.set(row.listingId,{...t,price:row.price,tradeTime:row.tradeTime,publicationTime:row.publicationTime});
+   }catch{}
+  }
+ }
+ for(const r of batch.value.rows){
+  const old=latest.get(r.listingId);
+  if(!old||stamp(r.tradeTime)>stamp(old.tradeTime)){latest.set(r.listingId,r);continue;}
+  if(stamp(r.tradeTime)===stamp(old.tradeTime)){
+   if(amount(r.price)!==amount(old.price)){latest.delete(r.listingId);continue;}
+   if(stamp(r.publicationTime)>stamp(old.publicationTime))latest.set(r.listingId,r);
+  }
+ }
+ return {...batch.value,rows:[...latest.values()].sort((a,b)=>a.listingId.localeCompare(b.listingId))};
 }
