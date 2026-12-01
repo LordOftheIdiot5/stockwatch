@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T13:56:38Z",
+  "generated": "2026-12-01T14:07:36Z",
   "items": [
     {
       "id": "1913.HK:e3cfdda8c35d050ee0620bcf3145e2b5cf40ae2ab131c76cc7aad25efb7ff97b",
@@ -124,6 +124,31 @@
       "match": "name_mentioned",
       "relevance": "mentioned",
       "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "CAF.MC:9f54b582b760b6080db1515e418754b4933f002a51e9de43eacd956c49c6c942",
+      "ticker": "CAF.MC",
+      "name": "CAF",
+      "sector": "Industry & defence",
+      "type": "news",
+      "headline": "Caf awards 2026: Morocco na Senegal ga-ezute onwe ha ọzọ n'agba dị iche iche",
+      "english": null,
+      "publisher": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Nbk1FdkxGUVVMdmRGOHpWR2N2RWdOdnU5X1N2aWpQNkhzaHI0V25TbW9nN05VMngzQmRET3VyS3MzTDMtcnpxRFNscjU2VjhGUXhRUkJXaThodlHSAWBBVV95cUxQeTBHQTZ4YnZ6QVRqU3JnNUViMmdwWU5uRVhaSXdBa1c3U2o5bWJUeWp0LUpqaEJZZGpYREZRYm41ZTUwY25fZHR1SE10dHV2MXpMaFI1SUsyYXZYM0RtcTI?oc=5",
+      "published": "2026-12-01T13:20:21Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "mentioned",
+      "identityReviewReason": "CAF plus railway/business context only; not issuer-confirmed",
       "identityTier": "named_reference",
       "category": "General",
       "driverVersion": 1,
@@ -2552,46 +2577,21 @@
       ],
       "sourceDomain": "www.sec.gov",
       "priority": "high"
-    },
-    {
-      "id": "INVE-B.ST:74c95c98218917fbe20cefd1f0f81add642146838f6c3bc8eafb7b473a32628a",
-      "ticker": "INVE-B.ST",
-      "name": "Investor AB",
-      "sector": "Banks & insurance",
-      "type": "news",
-      "headline": "Triumph Announces Dividend for 7.125% Series C Fixed-Rate Non-Cumulative Perpetual Preferred Stock",
-      "english": null,
-      "publisher": "Yahoo Finance UK",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcnkwSndybXFWb19NcGIwVUFERjFzbmNXVmw4VGFIOU83V0R4S29NUHlPb0ZPT25SY0VaYnRzVkFIalppVU80VGpyQ0l2cVBYWVlxUTFVdjE5a3pqbHN4VGVJd1NZQjlrUFJOY0IteTMzdEljNDNMaEZFZmFiVWhFSDZtUy15OGt3?oc=5",
-      "published": "2026-11-30T21:07:00Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "review",
-      "identityReviewReason": "no issuer-specific headline reference",
-      "identityTier": "review_candidate",
-      "category": "Dividends",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 3383,
+  "totalStored": 3386,
   "limit": 100,
   "quality": {
-    "total": 3383,
-    "relevant": 2166,
+    "total": 3386,
+    "relevant": 2168,
     "review": 1085,
-    "duplicates": 179,
+    "duplicates": 180,
     "issuerLinked": 448,
-    "namedReferences": 1850,
+    "namedReferences": 1853,
     "withheldFromIssuerEvents": 1085,
     "identityTiers": {
       "issuer_verified": 448,
-      "named_reference": 1850,
+      "named_reference": 1853,
       "review_candidate": 1085
     },
     "driverClassification": {
@@ -2614,7 +2614,7 @@
       "Contracts": 305,
       "Capital & ownership": 6,
       "Management": 134,
-      "General": 2316
+      "General": 2319
     }
   }
 }
