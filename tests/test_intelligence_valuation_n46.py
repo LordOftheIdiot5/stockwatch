@@ -15,7 +15,7 @@ class ValuationTests(unittest.TestCase):
     def test_shipping_disclosed_gains(self):
         r=evaluate_issuer(self.records[0],self.as_of)
         self.assertEqual(r["guidanceExDisclosedVesselGainsUsdM"],[121,171])
-        self.assertAlmostEqual(r["vesselGainsShareOfGuidanceMidpointPct"],35.111111)
+        self.assertAlmostEqual(r["vesselGainsShareOfGuidanceMidpointPct"],79/225*100)
         self.assertEqual(r["valuationStatus"],"price_input_required")
 
     def test_energy_cashflow_proxy(self):
