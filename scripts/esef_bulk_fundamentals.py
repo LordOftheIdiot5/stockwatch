@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
+from email.utils import parsedate_to_datetime
 from gleif_isin_lei import valid_lei
 from nasdaq_reference_rollout import RECEIPT, RECEIPT_SHA, get
 from private_r2_archive import BUCKET, configuration, immutable_put
@@ -192,7 +193,10 @@ def combine(versions,filings,listings):
             "sourceFilings":[{k:f[k] for k in ("sourceUrl","jsonUrl","published","availableDate")} for f in filings],
             "scope":"undimensioned_issuer_annual_facts_consolidation_unconfirmed",
             "valuationStatus":"review_and_price_required","publication":"private_review_only"}
-def collect(issuers,as_of,max_issuers=60,fetcher=fetch):
+def collect(issuers,as_of,max_issuers=60,fetcher=fetch,prior=None,pace_seconds=4):
+    prior=prior or {}
+    if prior.get("retryNotBefore") and iso_day(prior["retryNotBefore"])>as_of:
+        return {**prior,"asOf":as_of.isoformat(),"runStatus":"rate_limit_cooldown"}
     groups=defaultdict(list);counts=Counter()
     for year in (as_of.year-1,as_of.year):
         try:doc=fetcher(BASE+"indexes/filings-"+str(year)+".json",LIMIT)
@@ -200,31 +204,54 @@ def collect(issuers,as_of,max_issuers=60,fetcher=fetch):
             if e.code==404:continue
             raise
         for lei,rows in index_filings(doc,issuers,as_of).items():groups[lei].extend(rows)
-    profiles=[]
-    for lei,filings in sorted(groups.items())[:max_issuers]:
+    profiles={r["issuerLei"]:{**r,"listingIds":issuers[r["issuerLei"]]} for r in prior.get("profiles",[]) if r.get("issuerLei") in issuers}
+    outcomes={k:v for k,v in prior.get("outcomes",{}).items() if k in issuers}
+    attempted=0;retry=None;accepted_new=0
+    for lei,filings in sorted(groups.items()):
         newest=max(f["periodEnd"] for f in filings)
         candidates={f["jsonUrl"]:f for f in filings if f["periodEnd"]==newest}
         selected=sorted(candidates.values(),key=lambda f:f["filingId"])
+        signature=hashlib.sha256(json.dumps(selected,sort_keys=True).encode()).hexdigest()
+        if lei in profiles and profiles[lei]["periodEnd"]==newest and {f["jsonUrl"] for f in profiles[lei]["sourceFilings"]}==set(candidates):
+            counts["already_acquired"]+=1;continue
+        if outcomes.get(lei)=={"signature":signature,"status":"review_required"}:
+            counts["already_review_required"]+=1;continue
+        if attempted>=max_issuers:break
+        attempted+=1
         if len(selected)>4:
-            counts["too_many_versions"]+=1;continue
+            counts["too_many_versions"]+=1
+            outcomes[lei]={"signature":signature,"status":"review_required"};continue
         try:
             versions=[]
             for f in selected:
+                if fetcher is fetch:time.sleep(pace_seconds)
                 versions.append(extract(fetcher(f["jsonUrl"],REPORT_LIMIT),f))
-                if fetcher is fetch:time.sleep(.4)
-            profiles.append(combine(versions,selected,issuers[lei]))
+            profiles[lei]=combine(versions,selected,issuers[lei]);accepted_new+=1
+            outcomes.pop(lei,None)
         except HTTPError as e:
             counts["http_"+str(e.code)]+=1
-            if e.code in (401,403,429):break
+            if e.code in (401,403,429):
+                retry=as_of+timedelta(days=1)
+                h=e.headers.get("Retry-After") if e.headers else None
+                if h:
+                    try:
+                        if h.isdigit():end=datetime.now(timezone.utc)+timedelta(seconds=int(h))
+                        else:end=parsedate_to_datetime(h)
+                        retry=max(retry,end.date()+timedelta(days=1))
+                    except (ValueError,TypeError,OverflowError):pass
+                break
         except (ValueError,KeyError,TypeError,AttributeError,InvalidOperation,OverflowError):
             counts["report_review_required"]+=1
+            outcomes[lei]={"signature":signature,"status":"review_required"}
         except (TimeoutError,OSError):
             counts["source_unavailable"]+=1
+    ordered=sorted(profiles.values(),key=lambda r:r["issuerLei"])
     return {"schemaVersion":1,"asOf":as_of.isoformat(),"source":BASE,"publication":"private_review_only",
             "issuerUniverse":len(issuers),"listingUniverse":sum(map(len,issuers.values())),
-            "indexMatchedIssuers":len(groups),"attemptLimit":max_issuers,
-            "acceptedIssuers":len(profiles),"acceptedListings":sum(len(r["listingIds"]) for r in profiles),
-            "skips":dict(counts),"profiles":profiles}
+            "indexMatchedIssuers":len(groups),"attemptLimit":max_issuers,"attemptedIssuers":attempted,
+            "acceptedIssuers":len(ordered),"acceptedListings":sum(len(r["listingIds"]) for r in ordered),
+            "newOrUpdatedIssuers":accepted_new,"retryNotBefore":retry.isoformat() if retry else None,
+            "runStatus":"rate_limited" if retry else "evaluated","skips":dict(counts),"profiles":ordered,"outcomes":outcomes}
 def archive(client,report):
     raw=json.dumps(report,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
     digest=hashlib.sha256(raw).hexdigest()
