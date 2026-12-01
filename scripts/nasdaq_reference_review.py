@@ -19,7 +19,7 @@ def inventory(root):
     ref.update({"registry:"+r["mic"]+":"+r["figi"]:r["ticker"] for r in read(root,"data/research-expansion.json")["records"]})
     return rows,ref
 
-def review(candidates,rows,symbols,fixed):
+def review(candidates,rows,symbols,fixed,require_missing=True):
     existing={r["listingId"]:r for r in fixed}
     known={r["id"]:r for r in rows}
     pairs=defaultdict(set)
@@ -30,7 +30,7 @@ def review(candidates,rows,symbols,fixed):
         if not valid_isin(isin) or not valid_figi(r.get("figi")) or mic not in CCY or r.get("status")!="exact_candidate_join" or r.get("reviewRequired") is not True or r.get("pricePublicationAllowed") is not False:
             raise ValueError("unexpected source candidate")
         current=known.get(ident)
-        if not current or current.get("mic")!=mic or current.get("figi")!=r["figi"] or current.get("priceStatus")!="missing":
+        if not current or current.get("mic")!=mic or current.get("figi")!=r["figi"] or (require_missing and current.get("priceStatus")!="missing"):
             counts["inventory_mismatch"]+=1;continue
         if current.get("isin") and current["isin"]!=isin:raise ValueError("ISIN conflict")
         if r.get("currency")!=CCY[mic]:
