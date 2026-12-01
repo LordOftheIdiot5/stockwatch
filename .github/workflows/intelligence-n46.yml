@@ -42,3 +42,7 @@ jobs:
         run: |
           python scripts/intelligence_price_join_n46.py --as-of 2026-12-01 --listing-file data/listing-coverage-v1.json --issuer-file docs/research/n46-issuer-evidence-2026q3.json > "$RUNNER_TEMP/n46-coverage.json"
           python -c 'import json,sys; d=json.load(open(sys.argv[1])); print({k:v for k,v in d.items() if k!="notice"}); assert d["universe"]>=500; assert d["pilotIssuerRecords"]==2; assert d["eligiblePriceMatches"]==0; assert all(r["status"]=="price_input_required" for r in d["results"])' "$RUNNER_TEMP/n46-coverage.json"
+      - name: Replay existing fundamentals and private indicative scenario
+        run: |
+          python scripts/intelligence_fundamentals_n46.py --as-of 2026-12-01 --fundamentals data/fundamentals.json --signals data/signals.json --issuers docs/research/n46-issuer-evidence-2026q3.json > "$RUNNER_TEMP/n46-fundamentals.json"
+          python -c 'import json,sys; d=json.load(open(sys.argv[1])); print({"profileCount":len(d["profiles"]),"uniqueResearchListings":d["uniqueResearchListings"],"invalidProfiles":d["invalidProfiles"],"scenarioStatuses":[{"symbol":r["symbol"],"status":r["status"]} for r in d["issuerScenarios"]],"rankedCompanies":d["rankedCompanies"]}); assert len(d["profiles"])>=3; assert d["uniqueResearchListings"]>=4; assert d["rankedCompanies"]==0; assert d["publication"]=="private_review_only"' "$RUNNER_TEMP/n46-fundamentals.json"
