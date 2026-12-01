@@ -7,6 +7,7 @@ import json
 import math
 from datetime import date, timedelta
 from pathlib import Path
+from intelligence_energy_n46 import scan_energy
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -139,7 +140,7 @@ def nav_scenario(*, price, nav, price_date, nav_date, currency, nav_currency, as
 ADAPTERS = {"shipping-open.json": weekly_freight, "spread-observations.json": share_spreads}
 
 
-def scan(data_dir, as_of):
+def scan(data_dir, as_of, energy_path=None):
     findings, status = [], {}
     for name, adapter in ADAPTERS.items():
         try:
@@ -149,6 +150,16 @@ def scan(data_dir, as_of):
             status[name] = {"status": "evaluated", "findings": len(result)}
         except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
             status[name] = {"status": "unavailable_or_invalid", "reason": type(exc).__name__}
+    if energy_path is not None:
+        try:
+            energy = json.loads(energy_path.read_text(encoding="utf-8"))
+            extra, coverage = scan_energy(energy, as_of)
+            findings.extend(extra)
+            status.update({"energy:"+k:v for k,v in coverage.items()})
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
+            status["energy"] = {"status":"unavailable_or_invalid","reason":type(exc).__name__}
+    else:
+        status["energy"] = {"status":"not_supplied"}
     return {"schemaVersion": 1, "asOf": as_of.isoformat(), "publication": "private_review_only",
             "coverage": status, "findings": sorted(findings, key=lambda f: f["id"])}
 
@@ -156,9 +167,10 @@ def scan(data_dir, as_of):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
+    parser.add_argument("--energy-file", type=Path, help="Local authorized Energy snapshot; no remote acquisition")
     parser.add_argument("--as-of", required=True, type=day)
     args = parser.parse_args()
-    print(json.dumps(scan(args.data_dir, args.as_of), indent=2, allow_nan=False))
+    print(json.dumps(scan(args.data_dir, args.as_of, args.energy_file), indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
