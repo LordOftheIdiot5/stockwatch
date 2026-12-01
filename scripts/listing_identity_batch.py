@@ -66,8 +66,9 @@ def match(keys,rows,targets,key,mapper=reconcile):
         retained.append({**r,"lei":lei,"cfi":cfi,"currency":currency})
     if len({r["listingId"] for r in retained})!=len(retained):raise ValueError("duplicate candidate")
     return retained,counts
-def run(group,root=ROOT,api_key=None,retain_private=False,inspect_candidates=None):
-    target=eligible(json.loads((root/"data/price-source-queue-v1.json").read_text()),group)
+def run(group,root=ROOT,api_key=None,retain_private=False,inspect_candidates=None,targets_override=None):
+    target=eligible(json.loads((root/"data/price-source-queue-v1.json").read_text()),group) if targets_override is None else targets_override
+    if not isinstance(target,dict) or len(target)>4000 or any(not valid_figi(v[0]) or v[1] not in VENUES[group] for v in target.values()):raise ValueError("invalid target scope")
     if not target:raise ValueError("no eligible queue listings")
     key=api_key or os.getenv("STOCKWATCH_OPENFIGI_KEY","").strip()
     if not key:raise ValueError("OpenFIGI credential unavailable")

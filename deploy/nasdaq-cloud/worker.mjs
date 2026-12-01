@@ -1,5 +1,9 @@
 import mapping from "../../scripts/nasdaq_official_csv_targets.json";
-import {marketOpen,snapshot} from "./csv.mjs";
+import inventory from "../../data/listing-coverage-v1.json";
+import references from "../../data/research-targets.json";
+import expansion from "../../data/research-expansion.json";
+import {expandedTargets} from "../nasdaq-common/reference.mjs";
+import {marketOpen,snapshot,mergeCurrent} from "./csv.mjs";
 import {script} from "./browser.mjs";
 import {REVISION,permit,browserFailure} from "./browser-policy.mjs";
 const STATUS="cloud-collector-status";
@@ -13,6 +17,7 @@ export async function collect(env,now=Date.now()){
   // Claim the single corrected-version trial before contacting the portal.
   // This is an operational receipt, not a quote snapshot.
   if(prior?.paused)await env.NASDAQ_CURRENT.put(STATUS,JSON.stringify({status:"corrected_version_trial",paused:true,...receipt()}));
+  const target=await expandedTargets(env.REFERENCES,mapping.records,inventory.records,references.targets,expansion.records,now);
   response=await env.BROWSER.script(script,{library:"playwright",timeout:30000,keepAlive:10000});
   session=response.headers.get("cf-browser-session-id");
   const used=response.headers.get("X-Browser-Ms-Used");
@@ -23,10 +28,13 @@ export async function collect(env,now=Date.now()){
    detail=browserFailure(body,response.status);throw Error("browser result");
   }
   detail={status:"csv_validation_failed"};
-  const {value,counts}=snapshot(body.result.files,mapping.records,Date.now());
+  const checked=Date.now();
+  const batch=snapshot(body.result.files,target.records,checked,{allowEmpty:true});
+  const previous=await env.NASDAQ_CURRENT.get("current",{type:"json"});
+  const value=mergeCurrent(previous,batch,target.records,checked);
   detail={status:"snapshot_write_failed"};
   await env.NASDAQ_CURRENT.put("current",JSON.stringify(value),{expirationTtl:172800});
-  const result={status:"ok",...receipt(),...counts};
+  const result={status:"ok",...receipt(),...batch.counts,currentListings:value.rows.length,referenceStatus:target.status,targetCount:target.records.length};
   await env.NASDAQ_CURRENT.put(STATUS,JSON.stringify(result));console.log("NASDAQ_CLOUD",JSON.stringify(result));return result;
  }catch{
   const result={...detail,paused:true,...receipt()};
