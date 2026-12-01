@@ -1,0 +1,34 @@
+name: ESEF annual fundamentals pilot
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/esef_bulk_fundamentals.py'
+      - 'tests/test_esef_bulk_fundamentals.py'
+      - '.github/workflows/esef-bulk-fundamentals.yml'
+permissions:
+  contents: read
+concurrency:
+  group: esef-fundamentals-pilot-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  research:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install defusedxml==0.7.1 'boto3>=1.40,<2'
+      - run: python -m unittest discover -s tests -p test_esef_bulk_fundamentals.py -v
+      - name: Acquire normalized annual financial profiles (private archive, aggregate logs)
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/esef_bulk_fundamentals.py --max-issuers 60
