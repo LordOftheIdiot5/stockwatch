@@ -1,6 +1,10 @@
 """N46i exact listing and dated price join; offline, no quote acquisition."""
 from datetime import date, datetime, timezone
 import math
+import argparse
+import json
+from pathlib import Path
+from intelligence_valuation_n46 import evaluate_issuer
 from intelligence_n46 import nav_scenario
 
 def valid_number(x):
@@ -57,7 +61,16 @@ def coverage_report(listings, issuers, observations, as_of):
         if r["listingId"] not in ids:
             results.append({"symbol":r["symbol"],"status":"outside_universe"})
             continue
-        results.append({"symbol":r["symbol"],"listingId":r["listingId"],**join_price(r,observations,as_of)})
+        listing=next(x for x in rows if x["id"]==r["listingId"])
+        if any(listing.get(k) and listing[k]!=r[k] for k in ("isin","mic")):
+            results.append({"symbol":r["symbol"],"status":"listing_identity_conflict"})
+            continue
+        try:
+            evaluate_issuer(r,as_of)
+            result=join_price(r,observations,as_of)
+        except (ValueError,TypeError,KeyError,AttributeError,OverflowError):
+            result={"status":"invalid_issuer_or_valuation"}
+        results.append({"symbol":r["symbol"],"listingId":r["listingId"],**result})
     return {"asOf":as_of.isoformat(),"universe":len(rows),
         "datedPriceRows":sum(bool(r.get("priceDate")) for r in rows),
         "fundamentalsFlagged":sum(r.get("fundamentalsAvailable") is True for r in rows),
@@ -66,3 +79,19 @@ def coverage_report(listings, issuers, observations, as_of):
         "navComparisons":sum("navComparison" in r for r in results),
         "results":results,"publication":"private_review_only",
         "notice":"Coverage flags are not validated valuation inputs. No ranking across different valuation models."}
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--listing-file",type=Path,required=True)
+    parser.add_argument("--issuer-file",type=Path,required=True)
+    parser.add_argument("--price-file",type=Path,help="Authorized local reviewed observations only")
+    parser.add_argument("--as-of",type=date.fromisoformat,required=True)
+    a=parser.parse_args()
+    def read(p):
+        return json.loads(p.read_text(encoding="utf-8"))
+    report=coverage_report(read(a.listing_file),read(a.issuer_file),read(a.price_file) if a.price_file else [],a.as_of)
+    print(json.dumps(report,indent=2,allow_nan=False))
+
+if __name__=="__main__":
+    main()
