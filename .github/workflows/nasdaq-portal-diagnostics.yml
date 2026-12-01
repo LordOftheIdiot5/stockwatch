@@ -1,0 +1,23 @@
+name: Nasdaq lightweight portal diagnostics
+on:
+  pull_request:
+    paths:
+      - 'scripts/nasdaq_portal_diagnostics.py'
+      - 'tests/test_nasdaq_portal_diagnostics.py'
+      - '.github/workflows/nasdaq-portal-diagnostics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install defusedxml==0.7.1
+      - run: python -m unittest discover -s tests -p test_nasdaq_portal_diagnostics.py -v
+      - name: Official portal connectivity and advertised link counts
+        run: python scripts/nasdaq_portal_diagnostics.py
