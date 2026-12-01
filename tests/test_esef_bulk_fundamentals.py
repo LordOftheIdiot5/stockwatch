@@ -1,6 +1,7 @@
 import sys
 import unittest
 from datetime import date
+from urllib.error import HTTPError
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 import esef_bulk_fundamentals as m
@@ -64,4 +65,41 @@ class ESEFTests(unittest.TestCase):
         r=m.collect({LEI:["a","b"]},date(2026,12,1),fetcher=fetcher)
         self.assertEqual((r["acceptedIssuers"],r["acceptedListings"]),(1,2))
         self.assertEqual(r["publication"],"private_review_only")
+
+    def test_resume_and_cooldown(self):
+        prior={"profiles":[],"acceptedIssuers":0,"retryNotBefore":"2026-12-02"}
+        def fail(*args):raise AssertionError("no fetch during cooldown")
+        r=m.collect({},date(2026,12,1),fetcher=fail,prior=prior)
+        self.assertEqual(r["runStatus"],"rate_limit_cooldown")
+        self.assertEqual(r["attemptedIssuers"],0)
+        r=m.collect({},date(2026,12,3),fetcher=fail,prior={"runStatus":"access_denied"})
+        self.assertEqual(r["runStatus"],"access_denied")
+    def test_prior_profile_is_not_downloaded_again(self):
+        a={"fxo_id":LEI+"-2025-12-31-ESEF-FI-0","period_end":END,"published":"2026-03-02",
+           "json_url":"/example.json","error_count":0}
+        doc={"included":[{"type":"entity","id":"1","attributes":{"identifier":LEI}}],
+             "data":[{"type":"filing","attributes":a,"relationships":{"entity":{"data":{"id":"1"}}}}]}
+        def first(url,limit):return doc if "/indexes/" in url else report()
+        prior=m.collect({LEI:["a"]},date(2026,12,1),fetcher=first)
+        def second(url,limit):
+            if "/indexes/" not in url:raise AssertionError("duplicate report retrieval")
+            return doc
+        r=m.collect({LEI:["a","b"]},date(2026,12,2),fetcher=second,prior=prior)
+        self.assertEqual(r["acceptedIssuers"],1)
+        self.assertEqual(r["acceptedListings"],2)
+        self.assertEqual(r["newOrUpdatedIssuers"],0)
+        self.assertEqual(r["skips"]["already_acquired"],1)
+    def test_429_stops_and_records_hold(self):
+        a={"fxo_id":LEI+"-2025-12-31-ESEF-FI-0","period_end":END,"published":"2026-03-02",
+           "json_url":"/example.json","error_count":0}
+        doc={"included":[{"type":"entity","id":"1","attributes":{"identifier":LEI}}],
+             "data":[{"type":"filing","attributes":a,"relationships":{"entity":{"data":{"id":"1"}}}}]}
+        def limited(url,limit):
+            if "/indexes/" in url:return doc
+            raise HTTPError(url,429,"rate limited",{},None)
+        r=m.collect({LEI:["a"]},date(2026,12,1),fetcher=limited)
+        self.assertEqual(r["retryNotBefore"],"2026-12-02")
+        self.assertEqual(r["runStatus"],"rate_limited")
+        self.assertEqual(r["attemptedIssuers"],1)
+
 if __name__=="__main__":unittest.main()
