@@ -2,8 +2,9 @@ name: N46 intelligence pilot
 on:
   pull_request:
     paths:
-      - 'scripts/intelligence_n46.py'
-      - 'tests/test_intelligence_n46.py'
+      - 'scripts/intelligence*n46.py'
+      - 'tests/test_intelligence*n46.py'
+      - 'docs/research/n46-issuer-evidence-2026q3.json'
       - '.github/workflows/intelligence-n46.yml'
   workflow_dispatch:
 permissions:
@@ -13,12 +14,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Focused unit tests
-        run: python -m unittest discover -s tests -p test_intelligence_n46.py -v
-      - name: Replay available snapshot without publishing
+        run: python -m unittest discover -s tests -p 'test_intelligence*n46.py' -v
+      - name: Current Stockwatch replay (no publishing)
         run: |
-          python scripts/intelligence_n46.py --as-of "$(date -u +%F)" > "$RUNNER_TEMP/n46-review.json"
-          python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["coverage"]); assert all(v["status"]=="evaluated" for v in d["coverage"].values()); assert d["publication"]=="private_review_only"' "$RUNNER_TEMP/n46-review.json"
+          python scripts/intelligence_n46.py --as-of "$(date -u +%F)" > "$RUNNER_TEMP/n46-stockwatch.json"
+          python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["coverage"]); assert all(d["coverage"][k]["status"]=="evaluated" for k in ("shipping-open.json","spread-observations.json")); assert d["publication"]=="private_review_only"' "$RUNNER_TEMP/n46-stockwatch.json"
+      - name: Checkout pinned public Energy evidence
+        uses: actions/checkout@v4
+        with:
+          repository: LordOftheIdiot5/energy
+          ref: 2a083dee1e5cdaa652adb118ace7307e4e62d43f
+          path: _energy_snapshot
+          persist-credentials: false
+          sparse-checkout: data/energy.json
+          sparse-checkout-cone-mode: false
+      - name: Replay dated Energy and issuer evidence (no publishing)
+        run: |
+          python scripts/intelligence_n46.py --as-of 2026-12-01 --energy-file _energy_snapshot/data/energy.json --issuer-file docs/research/n46-issuer-evidence-2026q3.json > "$RUNNER_TEMP/n46-cross.json"
+          python -c 'import json,sys; d=json.load(open(sys.argv[1])); c=d["coverage"]; print(c); assert all(c[k]["status"]=="evaluated" for k in ("energy:reservoirs","energy:dayAhead","energy:gasStorage","energy:weather","issuer:DNORD","issuer:EQNR")); assert len(d["issuerResearch"])==2; assert all(x["valuationStatus"]=="price_input_required" for x in d["issuerResearch"]); assert d["publication"]=="private_review_only"' "$RUNNER_TEMP/n46-cross.json"
