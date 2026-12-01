@@ -289,3 +289,7 @@ Owner confirmed all specialist queues must be actively progressed from the maste
 
 ### N46i — Investment research case studies and valuation intelligence (2026-12-01)
 - Master plan revision 16 committed in 2f32e66d83f931676508282746b0ee7dcc0ebc7b. Equinor and D/S NORDEN added as research-only pilots, with source-linked baseline hypotheses, sector-specific normalized valuation, downside sensitivity, value-trap checks and prospective benchmarked outcomes. No trades, public quote rights expansion, new spending or deployment. Existing acceptance and data-coverage priorities preserved.
+
+
+### N46 implementation checkpoint — 2026-12-01
+- Draft [Stockwatch PR #286](https://github.com/LordOftheIdiot5/stockwatch/pull/286), head ec8eb1d5ac16e915aa265aee3215412b69294b68: initial read-only N46a/b/d/i module scripts/intelligence_n46.py; weekly USDA route-cost comparisons, strict sample records, matched A/B parity/record signals, private dated NAV scenario with currency and freshness validation, explicit source failure status. Seven focused unit tests and dedicated read-only CI replay added; workflow result not yet available. No production deployment, scheduled collector, public price feed, or portfolio rankings. Next check CI, resolve failures and independently review source output, then add Energy reservoir/power/gas adapters, source-verified issuer metrics, and cross-platform findings feed. Preserve all active release gates and Nasdaq work.
