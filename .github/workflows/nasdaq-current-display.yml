@@ -10,7 +10,14 @@ permissions:
   contents: read
 jobs:
   focused:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
@@ -23,5 +30,5 @@ jobs:
       - run: python tests/test_verify_pages_release.py
       - name: Fetch and render real current delayed observations in isolated artifact
         run: |
-          python scripts/build_public_pages_v122.py --out "$RUNNER_TEMP/stockwatch-public"
-          python scripts/nasdaq_delayed_public.py --out "$RUNNER_TEMP/stockwatch-public" --require-prices
+          python scripts/build_public_pages_v122.py --out "${{ runner.temp }}/stockwatch-public"
+          python scripts/nasdaq_delayed_public.py --out "${{ runner.temp }}/stockwatch-public" --require-prices
