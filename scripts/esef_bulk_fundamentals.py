@@ -66,32 +66,63 @@ def report_url(v):
     if p.scheme!="https" or p.netloc!="filings.xbrl.org" or p.query or p.fragment or not p.path.endswith(".json"):
         return None
     return u
-def reference_issuers(client):
-    receipt=json.loads(get(client,RECEIPT,RECEIPT_SHA))
+REFERENCE_RECEIPTS=(
+    ("nordic",RECEIPT_SHA),
+    ("euronext","7bc75bf9146cef3d8b00bb28c354903a79724a027f4df58506df1db7523f3c3a"),
+)
+REFERENCE_MICS={"nordic":{"XSTO","XHEL","XCSE"},"euronext":{"XOSL","XPAR","XAMS","XBRU","XDUB","XLIS","XMIL"}}
+def read_reference(client,group,receipt_sha):
+    if group not in REFERENCE_MICS or not re.fullmatch(r"[a-f0-9]{64}",receipt_sha):
+        raise ValueError("receipt selection")
+    receipt=json.loads(get(client,"listing-identity/v1/receipts/"+receipt_sha+".json",receipt_sha))
     digest=receipt["objectSha256"]
     key=receipt["objectKey"]
-    if (receipt.get("readbackVerified") is not True or receipt.get("publicPublication") is not False
+    source_date=iso_day(receipt["sourceDate"])
+    if (receipt.get("schemaVersion")!=1 or receipt.get("readbackVerified") is not True
+        or receipt.get("publicPublication") is not False or receipt.get("currentStateEstablished") is not False
         or not re.fullmatch(r"[a-f0-9]{64}",digest)
-        or key!="listing-identity/v1/nordic/"+receipt["sourceDate"]+"/"+digest+".json"):
+        or key!="listing-identity/v1/"+group+"/"+source_date.isoformat()+"/"+digest+".json"):
         raise ValueError("reference scope")
     doc=json.loads(get(client,key,digest))
-    if (doc.get("group")!="nordic" or doc.get("candidateMatches")!=len(doc["records"])
-        or doc.get("sourceDate")!=receipt["sourceDate"] or doc.get("publicPublication") is not False):
+    if (doc.get("schemaVersion")!=1 or doc.get("group")!=group or doc.get("candidateMatches")!=len(doc["records"])
+        or doc.get("candidateMatches")!=receipt.get("candidateMatches") or doc.get("sourceDate")!=receipt["sourceDate"]
+        or doc.get("publicPublication") is not False or doc.get("currentStateEstablished") is not False):
         raise ValueError("reference mismatch")
-    inventory={r["id"]:r for r in json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]}
+    return doc
+def reconcile_references(inventory,documents):
+    by_id={r["id"]:r for r in inventory}
+    if len(by_id)!=len(inventory):raise ValueError("duplicate inventory")
+    candidates=defaultdict(set)
+    for doc in documents:
+        group=doc["group"]
+        seen=set()
+        for r in doc["records"]:
+            i=r["listingId"]
+            if i in seen:raise ValueError("duplicate listing in receipt")
+            seen.add(i)
+            prior=by_id.get(i)
+            if (not prior or prior.get("figi")!=r["figi"] or prior.get("mic")!=r["mic"]
+                or r["mic"] not in REFERENCE_MICS[group]
+                or (prior.get("isin") and prior["isin"]!=r["isin"])
+                or r.get("status")!="exact_candidate_join" or r.get("reviewRequired") is not True
+                or r.get("pricePublicationAllowed") is not False or not valid_lei(r["lei"])):
+                continue
+            candidates[i].add((r["lei"],r["isin"],r["mic"]))
+    # Cross-receipt conflicts are quarantined rather than choosing an issuer.
     issuers=defaultdict(set)
-    seen=set()
-    for r in doc["records"]:
-        i=r["listingId"]
-        if i in seen:raise ValueError("duplicate listing")
-        seen.add(i)
-        prior=inventory.get(i)
-        if (not prior or prior.get("figi")!=r["figi"] or prior.get("mic")!=r["mic"]
-            or (prior.get("isin") and prior["isin"]!=r["isin"])
-            or r.get("status")!="exact_candidate_join" or not valid_lei(r["lei"])):
-            continue
-        issuers[r["lei"]].add(i)
+    pair_ids=defaultdict(set)
+    for i,identities in candidates.items():
+        for lei,isin,mic in identities:pair_ids[(isin,mic)].add(i)
+    for i,identities in candidates.items():
+        if len(identities)!=1:continue
+        lei,isin,mic=next(iter(identities))
+        if len(pair_ids[(isin,mic)])!=1:continue
+        issuers[lei].add(i)
     return {k:sorted(v) for k,v in issuers.items()}
+def reference_issuers(client):
+    inventory=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
+    docs=[read_reference(client,group,digest) for group,digest in REFERENCE_RECEIPTS]
+    return reconcile_references(inventory,docs)
 def index_filings(doc,issuers,as_of):
     entities={}
     for e in doc.get("included",[]):
@@ -306,11 +337,16 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--max-issuers",type=int,default=25,choices=range(1,61))
     p.add_argument("--replay-only",action="store_true",help="Verify prior state without external acquisition or writes")
+    p.add_argument("--reference-only",action="store_true",help="Verify expanded issuer scope without source requests or writes")
     a=p.parse_args()
     account=configuration(os.environ,smoke_only=True)
     client=boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",region_name="auto",
         aws_access_key_id=os.environ["STOCKWATCH_R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["STOCKWATCH_R2_SECRET_ACCESS_KEY"],
         config=Config(signature_version="s3v4",connect_timeout=15,read_timeout=45,retries={"max_attempts":2}))
+    if a.reference_only:
+        issuers=reference_issuers(client)
+        print("ESEF_REFERENCE_SCOPE "+json.dumps({"groups":[r[0] for r in REFERENCE_RECEIPTS],"issuers":len(issuers),"listings":sum(map(len,issuers.values())),"readbackVerified":True,"publication":"private_review_only"}),flush=True)
+        return
     prior=load_prior(client)
     if a.replay_only:
         print("ESEF_REPLAY "+json.dumps({k:v for k,v in prior.items() if k not in ("profiles","outcomes")}|{"readbackVerified":True}),flush=True)

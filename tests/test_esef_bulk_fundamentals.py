@@ -102,4 +102,20 @@ class ESEFTests(unittest.TestCase):
         self.assertEqual(r["runStatus"],"rate_limited")
         self.assertEqual(r["attemptedIssuers"],1)
 
+
+    def test_multi_receipt_reference_dedup(self):
+        inv=[{"id":"a","mic":"XSTO","figi":"f1","isin":None},{"id":"b","mic":"XOSL","figi":"f2","isin":None}]
+        a={"listingId":"a","mic":"XSTO","figi":"f1","isin":"SE0000000001","lei":LEI,
+           "status":"exact_candidate_join","reviewRequired":True,"pricePublicationAllowed":False}
+        b={**a,"listingId":"b","mic":"XOSL","figi":"f2","isin":"NO0010096985"}
+        self.assertEqual(m.reconcile_references(inv,[{"group":"nordic","records":[a]},
+                  {"group":"euronext","records":[b]}]),{LEI:["a","b"]})
+        self.assertEqual(m.reconcile_references(inv,[{"group":"nordic","records":[a]},
+                  {"group":"nordic","records":[a|{"isin":"SE0000000002"}]}]),{})
+    def test_reference_venue_and_review_scope(self):
+        inv=[{"id":"a","mic":"XSTO","figi":"f1","isin":None}]
+        a={"listingId":"a","mic":"XSTO","figi":"f1","isin":"SE0000000001","lei":LEI,
+           "status":"exact_candidate_join","reviewRequired":True,"pricePublicationAllowed":False}
+        self.assertEqual(m.reconcile_references(inv,[{"group":"euronext","records":[a]}]),{})
+        self.assertEqual(m.reconcile_references(inv,[{"group":"nordic","records":[a|{"pricePublicationAllowed":True}]}]),{})
 if __name__=="__main__":unittest.main()
