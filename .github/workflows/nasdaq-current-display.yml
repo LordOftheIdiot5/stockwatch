@@ -6,9 +6,15 @@ on:
       - 'nasdaq-delayed.html'
       - 'tests/test_nasdaq_delayed_public.py'
       - '.github/workflows/nasdaq-current-display.yml'
+      - 'deploy/nasdaq-display/**'
 permissions:
   contents: read
 jobs:
+  worker-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test deploy/nasdaq-display/nasdaq-display.test.mjs
   focused:
     strategy:
       fail-fast: false
