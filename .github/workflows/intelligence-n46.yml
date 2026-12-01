@@ -1,0 +1,24 @@
+name: N46 intelligence pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/intelligence_n46.py'
+      - 'tests/test_intelligence_n46.py'
+      - '.github/workflows/intelligence-n46.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Focused unit tests
+        run: python -m unittest discover -s tests -p test_intelligence_n46.py -v
+      - name: Replay available snapshot without publishing
+        run: |
+          python scripts/intelligence_n46.py --as-of "$(date -u +%F)" > "$RUNNER_TEMP/n46-review.json"
+          python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["coverage"]); assert all(v["status"]=="evaluated" for v in d["coverage"].values()); assert d["publication"]=="private_review_only"' "$RUNNER_TEMP/n46-review.json"
