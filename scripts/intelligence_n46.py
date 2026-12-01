@@ -8,6 +8,7 @@ import math
 from datetime import date, timedelta
 from pathlib import Path
 from intelligence_energy_n46 import scan_energy
+from intelligence_valuation_n46 import evaluate_issuer
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -140,7 +141,7 @@ def nav_scenario(*, price, nav, price_date, nav_date, currency, nav_currency, as
 ADAPTERS = {"shipping-open.json": weekly_freight, "spread-observations.json": share_spreads}
 
 
-def scan(data_dir, as_of, energy_path=None):
+def scan(data_dir, as_of, energy_path=None, issuer_path=None):
     findings, status = [], {}
     for name, adapter in ADAPTERS.items():
         try:
@@ -160,17 +161,34 @@ def scan(data_dir, as_of, energy_path=None):
             status["energy"] = {"status":"unavailable_or_invalid","reason":type(exc).__name__}
     else:
         status["energy"] = {"status":"not_supplied"}
+    issuers = []
+    if issuer_path is not None:
+        try:
+            records = json.loads(issuer_path.read_text(encoding="utf-8"))
+            if not isinstance(records,list) or len({r["symbol"] for r in records}) != len(records):
+                raise ValueError("invalid or duplicate issuer records")
+            for record in records:
+                try:
+                    issuers.append(evaluate_issuer(record,as_of))
+                    status["issuer:"+record["symbol"]]={"status":"evaluated","valuationStatus":"price_input_required"}
+                except (ValueError,KeyError,TypeError,AttributeError,OverflowError) as exc:
+                    status["issuer:"+record["symbol"]]={"status":"unavailable_or_invalid","reason":type(exc).__name__}
+        except (OSError,ValueError,KeyError,TypeError,AttributeError,OverflowError) as exc:
+            status["issuerEvidence"]={"status":"unavailable_or_invalid","reason":type(exc).__name__}
+    else:
+        status["issuerEvidence"]={"status":"not_supplied"}
     return {"schemaVersion": 1, "asOf": as_of.isoformat(), "publication": "private_review_only",
-            "coverage": status, "findings": sorted(findings, key=lambda f: f["id"])}
+            "coverage": status, "findings": sorted(findings, key=lambda f: f["id"]), "issuerResearch":issuers}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--energy-file", type=Path, help="Local authorized Energy snapshot; no remote acquisition")
+    parser.add_argument("--issuer-file", type=Path, help="Local issuer evidence registry")
     parser.add_argument("--as-of", required=True, type=day)
     args = parser.parse_args()
-    print(json.dumps(scan(args.data_dir, args.as_of, args.energy_file), indent=2, allow_nan=False))
+    print(json.dumps(scan(args.data_dir, args.as_of, args.energy_file, args.issuer_file), indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
