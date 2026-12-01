@@ -78,3 +78,12 @@ export async function expandedTargets(bucket,fixed,inventory,targets,expansion,n
  }
  return {records:fixed,status:"fixed_only_reference_unavailable"};
 }
+
+export function coverageCounts(inventory,observations){
+ const ids=new Map(inventory.map(r=>[r.id,r]));
+ if(ids.size!==inventory.length)throw Error("duplicate baseline listing");
+ const baseline=new Set(inventory.filter(r=>typeof r.priceDate==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(r.priceDate)).map(r=>r.id));
+ const current=new Set(observations.filter(r=>ids.has(r.listingId)).map(r=>r.listingId));
+ const additional=[...current].filter(id=>!baseline.has(id)).length;
+ return {universe:ids.size,baselineDated:baseline.size,currentNasdaq:current.size,additional,combined:baseline.size+additional};
+}
