@@ -203,16 +203,17 @@ async function boundedJSON(res){
  const all=new Uint8Array(total);let off=0;for(const p of parts){all.set(p,off);off+=p.byteLength}
  return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(all));
 }
-export async function collect(targets,fetcher=fetch,now=()=>Date.now()){
+export async function collect(targets,fetcher=(url,options)=>fetch(url,options),now=()=>Date.now()){
  const result=[];let stopped=false;
  // Sequential requests stop immediately on explicit access denial or throttling.
  for(const t of targets){
   if(stopped){result.push({...t,status:"source requests stopped"});continue}
   try{
-   const res=await fetcher(tradeURL(t),{headers:{"Accept":"application/json","User-Agent":"StockwatchResearch/1.0 (+https://stocks.nordl.dev/)"},redirect:"error",signal:AbortSignal.timeout(12000)});
+   const res=await fetcher(tradeURL(t),{headers:{"Accept":"application/json","User-Agent":"StockwatchResearch/1.0 (+https://stocks.nordl.dev/)"},redirect:"manual",signal:AbortSignal.timeout(12000)});
+   if(res.status>=300&&res.status<400){result.push({...t,status:"unexpected redirect (HTTP "+res.status+")"});stopped=true;continue}
    if(!res.ok){stopped=[401,403,429].includes(res.status);result.push({...t,status:"HTTP "+res.status});continue}
    const r=select(await boundedJSON(res),t,now());result.push(r?{...r,status:"ok"}:{...t,status:"no eligible trade"});
-  }catch{result.push({...t,status:"source unavailable"});stopped=true}
+  }catch(e){const name=e?.name;const status=name==="TimeoutError"||name==="AbortError"?"source timeout":name==="SyntaxError"?"invalid source JSON":name==="TypeError"?"source request or response type error":e?.message==="response limit"?"source response too large":"source unavailable";result.push({...t,status});stopped=true}
  }
  return result;
 }
