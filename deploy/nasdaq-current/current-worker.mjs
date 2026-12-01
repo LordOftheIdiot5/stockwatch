@@ -3,7 +3,7 @@ import mapping from "../../scripts/nasdaq_official_csv_targets.json";
 import inventory from "../../data/listing-coverage-v1.json";
 import references from "../../data/research-targets.json";
 import expansion from "../../data/research-expansion.json";
-import {expandedTargets} from "../nasdaq-common/reference.mjs";
+import {expandedTargets,coverageCounts} from "../nasdaq-common/reference.mjs";
 const PORTAL="https://tradereports.nasdaq.com/shares/trade-reports/post-trade";
 const markets={XHEL:"Helsinki",XCSE:"Copenhagen",XSTO:"Stockholm"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -27,9 +27,10 @@ export function validate(snapshot,now,records=mapping.records){
  }
  return rows;
 }
-export function html(rows,market,checked){
+export function html(rows,market,checked,coverage=null){
  const displayed=market?rows.filter(r=>r.mic===market):rows;
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stockwatch Nordic delayed prices</title><style>body{background:#101722;color:#e5edf5;font:15px system-ui;margin:16px}a{color:#8ed8eb}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:9px;text-align:left;border-bottom:1px solid #2c4054}p{color:#b4c6d9}section{overflow:auto}nav{display:flex;gap:12px;flex-wrap:wrap}</style></head><body><nav><a href="https://stocks.nordl.dev/">Stockwatch</a><a href="/">All Nordic</a><a href="/XSTO">Stockholm</a><a href="/XCSE">Copenhagen</a><a href="/XHEL">Helsinki</a></nav><h1>Nasdaq Nordic delayed prices'+(market?" — "+esc(markets[market]):"")+'</h1><p><strong>Data Delayed 15 minutes</strong> · '+displayed.length+' eligible observations · snapshot checked '+esc(checked||"not available")+'</p><p>Latest observed eligible order-book trade per listing from sampled minute batches, not official close, full correction ledger or complete market feed. Timestamps UTC; prices may be older than 15 minutes (maximum 48 hours).</p><section><table><thead><tr><th>Symbol</th><th>Venue</th><th>Price</th><th>Trade time</th></tr></thead><tbody>'+displayed.map(r=>'<tr><th>'+esc(r.symbol)+'</th><td>'+esc(r.mic)+'</td><td>'+esc(r.price)+' '+esc(r.currency)+'</td><td><time>'+esc(r.tradeTime)+'</time></td></tr>').join("")+'</tbody></table></section><p>Source: <a href="'+PORTAL+'">Nasdaq Nordic regulatory CSV reports</a>. Current human-readable display only; no raw data or history.</p></body></html>';
+ const summary=coverage?'<p><strong>Combined dated listing coverage: '+esc(coverage.combined)+' / '+esc(coverage.universe)+'</strong> · '+esc(coverage.additional)+' additional listings with eligible Nasdaq observations versus the Stockwatch inventory baseline ('+esc(inventory.generated||"undated")+'). Baseline: '+esc(coverage.baselineDated)+' dated prices; no duplicate listing IDs counted. Not a current-session close count.</p>':'';
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stockwatch Nordic delayed prices</title><style>body{background:#101722;color:#e5edf5;font:15px system-ui;margin:16px}a{color:#8ed8eb}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:9px;text-align:left;border-bottom:1px solid #2c4054}p{color:#b4c6d9}section{overflow:auto}nav{display:flex;gap:12px;flex-wrap:wrap}</style></head><body><nav><a href="https://stocks.nordl.dev/">Stockwatch</a><a href="/">All Nordic</a><a href="/XSTO">Stockholm</a><a href="/XCSE">Copenhagen</a><a href="/XHEL">Helsinki</a></nav><h1>Nasdaq Nordic delayed prices'+(market?" — "+esc(markets[market]):"")+'</h1><p><strong>Data Delayed 15 minutes</strong> · '+displayed.length+' eligible observations · snapshot checked '+esc(checked||"not available")+'</p><p>Latest observed eligible order-book trade per listing from sampled minute batches, not official close, full correction ledger or complete market feed. Timestamps UTC; prices may be older than 15 minutes (maximum 48 hours).</p>'+summary+'<section><table><thead><tr><th>Symbol</th><th>Venue</th><th>Price</th><th>Trade time</th></tr></thead><tbody>'+displayed.map(r=>'<tr><th>'+esc(r.symbol)+'</th><td>'+esc(r.mic)+'</td><td>'+esc(r.price)+' '+esc(r.currency)+'</td><td><time>'+esc(r.tradeTime)+'</time></td></tr>').join("")+'</tbody></table></section><p>Source: <a href="'+PORTAL+'">Nasdaq Nordic regulatory CSV reports</a>. Current human-readable display only; no raw data or history.</p></body></html>';
 }
 export default {async fetch(req,env){
  const u=new URL(req.url),market=u.pathname==="/"?"":u.pathname.slice(1);
@@ -38,5 +39,5 @@ export default {async fetch(req,env){
  const now=Date.now();
  const target=await expandedTargets(env.REFERENCES,mapping.records,inventory.records,references.targets,expansion.records,now);
  const rows=validate(s,now,target.records),n=market?rows.filter(r=>r.mic===market).length:rows.length;
- return new Response(html(rows,market,s?.checkedAt),{status:n?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
+ return new Response(html(rows,market,s?.checkedAt,coverageCounts(inventory.records,rows)),{status:n?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
 }};
