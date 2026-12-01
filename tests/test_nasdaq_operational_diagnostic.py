@@ -1,0 +1,15 @@
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from nasdaq_operational_diagnostic import sanitize
+class DiagnosticTests(unittest.TestCase):
+    def test_allowed_categories(self):
+        self.assertEqual(sanitize({"status":"browser_http_422","paused":True,"errorKind":"timeout","revision":"browser-422-v2","elapsedMs":12000}),
+            {"status":"browser_http_422","paused":True,"errorKind":"timeout","revision":"browser-422-v2","elapsedMs":12000})
+    def test_no_raw_payload(self):
+        self.assertEqual(sanitize({"status":"secret text","stage":"private URL","message":"secret","rows":[1,2],"token":"secret","elapsedMs":-1}),{"status":"unclassified"})
+    def test_accepted_stage(self):
+        self.assertEqual(sanitize({"status":"download_stream_unsupported","stage":"download_stream","completed":2}),
+                         {"status":"download_stream_unsupported","stage":"download_stream","completed":2})
+if __name__=="__main__":unittest.main()
