@@ -12,3 +12,7 @@ binding = "NASDAQ_CURRENT"
 id = "6950c351f37445bdb26ad854422a4573"
 [observability]
 enabled = true
+
+[[r2_buckets]]
+binding = "REFERENCES"
+bucket_name = "stockwatch-private-market-history"
