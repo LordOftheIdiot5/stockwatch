@@ -35,7 +35,9 @@ jobs:
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
-        run: python scripts/esef_bulk_fundamentals.py --replay-only
+        run: |
+          python scripts/esef_bulk_fundamentals.py --replay-only
+          python scripts/esef_bulk_fundamentals.py --reference-only
       - name: Resume bounded acquisition (main only, private archive)
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
