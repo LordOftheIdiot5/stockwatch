@@ -38,6 +38,7 @@ function render(data){
  link.href='data/daily-price-recovery-v105.json';link.className='sw-textlink';
  link.textContent='Inspect price and identity recovery queue';
  controls.append(link);
+ const nasdaq=document.createElement("a");nasdaq.href="nasdaq-delayed.html";nasdaq.className="sw-textlink";nasdaq.textContent="Additional Nasdaq delayed prices";controls.append(nasdaq);
  const wrap=text('div','','sw105-table-wrap');
  const table=document.createElement('table');
  table.className='sw105-table';

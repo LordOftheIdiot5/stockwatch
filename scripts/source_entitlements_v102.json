@@ -275,8 +275,8 @@
       "observationKind": "primary_venue_trade_not_official_close",
       "sourceUrl": "https://tradereports.nasdaq.com/",
       "policyUrl": "https://www.nasdaq.com/docs/data/Nasdaq_European_Data_Policies_September_2026",
-      "policyFinding": "Nasdaq European Data Policies September 2026 section 5 (pp. 18, 21, 23): eligible delayed data published on a website without direct access charges incurs no redistribution fee. Official regulatory CSV portal is freely accessible; display must prominently state Data Delayed 15 minutes. Prior approval applies to fee-based distribution and value-added services; no historical retention or paid API approval inferred. Narrow free display pilot is the intended route, with actual schema, ISIN/MIC/currency, correction handling and delay validation still pending. Broad production permissions remain off until a scope-enforcing adapter is implemented.",
-      "reviewStatus": "free_delayed_website_display_policy_confirmed_integration_pending",
+      "policyFinding": "Nasdaq European Data Policies September 2026 section 5 (pp. 18, 21, 23): eligible delayed data published on a website without direct access charges incurs no redistribution fee. Official regulatory CSV portal is freely accessible; display must prominently state Data Delayed 15 minutes. Prior approval applies to fee-based distribution and value-added services; no historical retention or paid API approval inferred. Narrow free display pilot is the intended route, with actual schema, ISIN/MIC/currency, correction handling and delay validation still pending. Broad production permissions remain off until a scope-enforcing adapter is implemented. Current HTML-only display uses individual instrument delayed trade table, validates actual publication time and exact source identity. No broad registry grants for archives or redistribution.",
+      "reviewStatus": "free_delayed_website_display_scope_active",
       "reviewedAt": "2026-11-30",
       "identity": {
         "isinMapped": false,
@@ -292,7 +292,7 @@
       },
       "authorization": null,
       "scopedPilot": {
-        "status": "approved_for_implementation_by_owner",
+        "status": "active_free_human_readable_website_display",
         "use": "free_human_readable_website_display_only",
         "minimumPublicationDelayMinutes": 15,
         "requiredLabel": "Data Delayed 15 minutes",
@@ -302,7 +302,7 @@
         "historicalArchive": false,
         "derivedValueAddedServices": false,
         "commercialExport": false,
-        "activationPending": true
+        "activationPending": false
       }
     },
     {

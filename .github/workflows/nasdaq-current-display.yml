@@ -1,0 +1,27 @@
+name: Nasdaq current display focused tests
+on:
+  pull_request:
+    paths:
+      - 'scripts/nasdaq_delayed_public.py'
+      - 'nasdaq-delayed.html'
+      - 'tests/test_nasdaq_delayed_public.py'
+      - '.github/workflows/nasdaq-current-display.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_nasdaq_delayed_public.py -v
+      - run: python -m unittest discover -s tests -p test_source_entitlements_v102.py -v
+      - run: python tests/test_public_pages_v122.py
+      - run: python tests/test_verify_pages_release.py
+      - name: Fetch and render real current delayed observations in isolated artifact
+        run: |
+          python scripts/build_public_pages_v122.py --out "$RUNNER_TEMP/stockwatch-public"
+          python scripts/nasdaq_delayed_public.py --out "$RUNNER_TEMP/stockwatch-public"

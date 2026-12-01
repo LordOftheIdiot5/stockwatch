@@ -32,7 +32,8 @@ class SourceEntitlementsV102Tests(unittest.TestCase):
         self.assertEqual(pilot["use"], "free_human_readable_website_display_only")
         self.assertEqual(pilot["minimumPublicationDelayMinutes"], 15)
         self.assertEqual(pilot["requiredLabel"], "Data Delayed 15 minutes")
-        self.assertTrue(pilot["activationPending"])
+        self.assertIs(pilot["activationPending"], False)
+        self.assertEqual(pilot["status"], "active_free_human_readable_website_display")
         for key in ("paidAccess", "rawFileRedistribution", "historicalArchive", "derivedValueAddedServices", "commercialExport"):
             self.assertIs(pilot[key], False)
 
