@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-01T14:07:26.515606+00:00",
+  "attemptedAt": "2026-12-01T15:03:28.884999+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -1206,8 +1206,8 @@
       "retainedReferences": 0
     },
     "wandercraft": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 1
     },
     "1x": {
@@ -1216,8 +1216,8 @@
       "retainedReferences": 0
     },
     "robco": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "status": "no_usable_results_or_unconfirmed",
+      "freshNamedReferences": 0,
       "retainedReferences": 1
     },
     "lovable": {
@@ -1227,53 +1227,62 @@
     },
     "mistral": {
       "status": "named_references_observed",
-      "freshNamedReferences": 2,
+      "freshNamedReferences": 4,
       "retainedReferences": 14
     },
     "helsing": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 2
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 503
     },
     "monumental": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 503
     },
     "iceye": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 15,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 503
     },
     "quantum-systems": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 10,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 503
     },
     "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 6
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 6,
+      "httpStatus": 503
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 503
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 503
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 503
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 8,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 503
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
