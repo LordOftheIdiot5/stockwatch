@@ -285,3 +285,7 @@ Owner confirmed all specialist queues must be actively progressed from the maste
 
 ### N46 — Cross-platform Data Intelligence Scanner approved (2026-12-01)
 - Owner approved adding the data intelligence workstream after the preliminary Git-backed dataset audit. Master plan Revision 15 committed in 97d8ee025cc1bcb452da55bb5c504b08420bed1e. N46a–h extend existing N42/N10/N11 and Logistics L11: inventory, comparable anomaly detection, Energy/Stockwatch/Logistics/Leivro pilots, cross-domain evidence, daily findings feed and validation. Start small read-only independently unblocked increments in parallel with existing gates; no new spend, no scanner deployment or exhaustive private archive review claimed. Pilot evidence and limitations are recorded in N46. Preserve all active acceptance and Nasdaq CSV connection work.
+
+
+### N46i — Investment research case studies and valuation intelligence (2026-12-01)
+- Master plan revision 16 committed in 2f32e66d83f931676508282746b0ee7dcc0ebc7b. Equinor and D/S NORDEN added as research-only pilots, with source-linked baseline hypotheses, sector-specific normalized valuation, downside sensitivity, value-trap checks and prospective benchmarked outcomes. No trades, public quote rights expansion, new spending or deployment. Existing acceptance and data-coverage priorities preserved.
