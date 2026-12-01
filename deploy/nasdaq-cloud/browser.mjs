@@ -6,11 +6,11 @@ export async function runBrowser({page}){
  try{
   // Wait for the document response, then for the advertised report list;
   // do not require all page resources to finish before looking for the controls.
-  const res=await page.goto(portal,{waitUntil:"commit",timeout:15000});
+  const res=await page.goto(portal,{waitUntil:"commit",timeout:35000});
   if(!res||res.status()!==200||page.url()!==portal)return {status:"portal_unavailable",stage,completed,httpStatus:res?.status()||0};
   stage="report_list";
   const loc=page.getByText(name);
-  await loc.first().waitFor({state:"visible",timeout:10000});
+  await loc.first().waitFor({state:"visible",timeout:12000});
   const names=[...new Set((await loc.allTextContents()).map(s=>s.trim()).filter(s=>name.test(s)))].sort();
   if(names.length<6)return {status:"insufficient_reports",stage,completed};
   const files=[];let total=0;
