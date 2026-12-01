@@ -1,0 +1,56 @@
+"""Read only the existing private collector operational status; never price rows."""
+import json
+import os
+import re
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+
+KV="6950c351f37445bdb26ad854422a4573"
+CATEGORIES={"ok","browser_error","browser_result_invalid","browser_response_limit",
+    "csv_validation_failed","snapshot_write_failed","corrected_version_trial",
+    "portal_unavailable","insufficient_reports","unexpected_navigation","ambiguous_report",
+    "unexpected_download","download_stream_unsupported","download_stream_unavailable","download_limit"}
+STAGES={"navigation","report_list","report_control","download_event","download_stream"}
+
+def sanitize(doc):
+    if not isinstance(doc,dict):raise ValueError("invalid status")
+    result={}
+    status=doc.get("status")
+    if isinstance(status,str) and (status in CATEGORIES or re.fullmatch(r"browser_http_[1-5]\d\d",status)
+        or any(status==s+"_"+k for s in STAGES for k in ("timeout","type_error","unsupported","exception"))):
+        result["status"]=status
+    else:result["status"]="unclassified"
+    if type(doc.get("paused")) is bool:result["paused"]=doc["paused"]
+    if doc.get("stage") in STAGES:result["stage"]=doc["stage"]
+    if doc.get("errorKind") in ("timeout","unsupported","compile","exception","non_json"):
+        result["errorKind"]=doc["errorKind"]
+    for k in ("elapsedMs","browserMs","browserErrorCode","portalHttp","completed","targetCount","currentListings"):
+        v=doc.get(k)
+        if type(v) is int and 0<=v<=100000000:result[k]=v
+    if doc.get("revision")=="browser-422-v2":result["revision"]=doc["revision"]
+    return result
+
+def main():
+    account=os.environ.get("CLOUDFLARE_ACCOUNT_ID","")
+    token=os.environ.get("CLOUDFLARE_API_TOKEN","")
+    if not re.fullmatch(r"[a-fA-F0-9]{32}",account) or not token:
+        print("NASDAQ_DIAGNOSTIC credentials_unavailable")
+        return 1
+    url="https://api.cloudflare.com/client/v4/accounts/"+account+"/storage/kv/namespaces/"+KV+"/values/cloud-collector-status"
+    try:
+        # Never forward the bearer token through redirects.
+        from urllib.request import build_opener, HTTPRedirectHandler
+        class NoRedirect(HTTPRedirectHandler):
+            def redirect_request(self,*args,**kwargs):return None
+        with build_opener(NoRedirect()).open(Request(url,headers={"Authorization":"Bearer "+token}),timeout=20) as r:
+            raw=r.read(16385)
+            if len(raw)>16384:raise ValueError("status bound")
+        print("NASDAQ_DIAGNOSTIC "+json.dumps(sanitize(json.loads(raw)),sort_keys=True))
+        return 0
+    except HTTPError as e:
+        print("NASDAQ_DIAGNOSTIC "+json.dumps({"httpStatus":e.code,"result":"read_unavailable"}))
+        return 1
+    except Exception as e:
+        print("NASDAQ_DIAGNOSTIC "+json.dumps({"result":"read_failed","errorType":type(e).__name__}))
+        return 1
+if __name__=="__main__":raise SystemExit(main())
