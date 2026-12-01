@@ -1,0 +1,93 @@
+name: Deploy Nasdaq Workers
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'deploy/nasdaq-*/**'
+      - 'scripts/nasdaq_official_csv_targets.json'
+      - '.github/workflows/nasdaq-worker-deploy.yml'
+      - 'scripts/check_nasdaq_deploy.py'
+      - 'tests/test_nasdaq_deploy.py'
+  push:
+    branches: [main]
+    paths:
+      - 'deploy/nasdaq-*/**'
+      - 'scripts/nasdaq_official_csv_targets.json'
+      - '.github/workflows/nasdaq-worker-deploy.yml'
+      - 'scripts/check_nasdaq_deploy.py'
+      - 'tests/test_nasdaq_deploy.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nasdaq-worker-deploy-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      sha: ${{ steps.revision.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'refs/heads/main' }}
+          persist-credentials: false
+      - id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate deployment configuration
+        run: |
+          python tests/test_nasdaq_deploy.py
+          python scripts/check_nasdaq_deploy.py
+      - name: Validate parser, identity mapping and browser policy
+        run: node --test deploy/nasdaq-common/*.test.mjs deploy/nasdaq-cloud/*.test.mjs
+      - name: Build both Workers without credentials
+        run: |
+          npx --yes wrangler@4.164.0 deploy --dry-run --config deploy/nasdaq-cloud/wrangler.toml --outdir "$RUNNER_TEMP/collector"
+          npx --yes wrangler@4.164.0 deploy --dry-run --config deploy/nasdaq-current/wrangler.toml --outdir "$RUNNER_TEMP/display"
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require existing deployment credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Set CLOUDFLARE_API_TOKEN and the Cloudflare account ID in GitHub repository secrets. No Worker was changed."
+            exit 1
+          fi
+          echo "Deployment credentials present; authorization will be checked by Wrangler."
+      - name: Deploy reviewed collector and display to existing Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4.164.0 deploy --config deploy/nasdaq-cloud/wrangler.toml
+          npx --yes wrangler@4.164.0 deploy --config deploy/nasdaq-current/wrangler.toml
+      - name: Verify public display contract without logging prices
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if python scripts/check_nasdaq_deploy.py --live-display; then
+              echo "Display release contract verified. Collector acquisition requires separate runtime evidence."
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
