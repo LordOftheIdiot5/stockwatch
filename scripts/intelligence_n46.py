@@ -9,6 +9,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from intelligence_energy_n46 import scan_energy
 from intelligence_valuation_n46 import evaluate_issuer
+from intelligence_context_n46 import research_context
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -178,7 +179,8 @@ def scan(data_dir, as_of, energy_path=None, issuer_path=None):
     else:
         status["issuerEvidence"]={"status":"not_supplied"}
     return {"schemaVersion": 1, "asOf": as_of.isoformat(), "publication": "private_review_only",
-            "coverage": status, "findings": sorted(findings, key=lambda f: f["id"]), "issuerResearch":issuers}
+            "coverage": status, "findings": sorted(findings, key=lambda f: f["id"]), "issuerResearch":issuers,
+            "researchConnections":research_context(issuers,findings)}
 
 
 def main():
