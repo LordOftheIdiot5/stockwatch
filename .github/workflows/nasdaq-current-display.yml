@@ -24,4 +24,4 @@ jobs:
       - name: Fetch and render real current delayed observations in isolated artifact
         run: |
           python scripts/build_public_pages_v122.py --out "$RUNNER_TEMP/stockwatch-public"
-          python scripts/nasdaq_delayed_public.py --out "$RUNNER_TEMP/stockwatch-public"
+          python scripts/nasdaq_delayed_public.py --out "$RUNNER_TEMP/stockwatch-public" --require-prices

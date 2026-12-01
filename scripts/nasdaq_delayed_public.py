@@ -1,7 +1,7 @@
 """Publish current Nasdaq delayed on-book observations as HTML only in Pages artifact.
 No price history, repository price commits, raw archive or paid redistribution.
 """
-import argparse,html,json,re,time
+import argparse,gzip,html,io,json,re,time
 from collections import defaultdict,Counter
 from datetime import datetime,timezone,timedelta
 from decimal import Decimal
@@ -20,8 +20,34 @@ AGE=timedelta(hours=48)
 MAX_BYTES=24*1024*1024
 MAX_ROWS=75000
 MAX_TARGETS=25
-FIXED={"ref:XHEL:NOKIA":("TX50063","FI0009000681","NOKIA","XHEL","EUR"),
-       "ref:XSTO:ABB":("TX291","CH0012221716","ABB","XSTO","SEK")}
+# Reference identifiers from official Nasdaq main-market screener, 2026-12-01.
+# No price values retained here; each trade still has to confirm exact identity.
+FIXED={
+    "ref:XSTO:ABB": ("TX291","CH0012221716","ABB","XSTO","SEK"),
+    "ref:XSTO:ALFA": ("TX364","SE0000695876","ALFA","XSTO","SEK"),
+    "ref:XSTO:EPI A": ("TX2734144","SE0015658109","EPI A","XSTO","SEK"),
+    "ref:XSTO:EPI B": ("TX2734146","SE0015658117","EPI B","XSTO","SEK"),
+    "ref:XSTO:HEXA B": ("TX119","SE0015961909","HEXA B","XSTO","SEK"),
+    "ref:XSTO:HM B": ("TX202","SE0000106270","HM B","XSTO","SEK"),
+    "ref:XSTO:SWED A": ("TX70","SE0000242455","SWED A","XSTO","SEK"),
+    "ref:XSTO:SEB A": ("TX86","SE0000148884","SEB A","XSTO","SEK"),
+    "ref:XSTO:SEB C": ("TX87","SE0000120784","SEB C","XSTO","SEK"),
+    "ref:XSTO:SHB A": ("TX95","SE0007100599","SHB A","XSTO","SEK"),
+    "ref:XSTO:SHB B": ("TX96","SE0007100607","SHB B","XSTO","SEK"),
+    "ref:XSTO:EQT": ("TX3166736","SE0012853455","EQT","XSTO","SEK"),
+    "ref:XCSE:DANSKE": ("TX2179","DK0010274414","DANSKE","XCSE","DKK"),
+    "ref:XCSE:CARL B": ("TX2184","DK0010181759","CARL B","XCSE","DKK"),
+    "ref:XCSE:COLO B": ("TX2198","DK0060448595","COLO B","XCSE","DKK"),
+    "ref:XCSE:NSIS B": ("TX2376","DK0060336014","NSIS B","XCSE","DKK"),
+    "ref:XHEL:NOKIA": ("TX50063","FI0009000681","NOKIA","XHEL","EUR"),
+    "ref:XHEL:NESTE": ("TX82046","FI0009013296","NESTE","XHEL","EUR"),
+    "ref:XHEL:FORTUM": ("TX50028","FI0009007132","FORTUM","XHEL","EUR"),
+    "ref:XHEL:WRT1V": ("TX50138","FI0009003727","WRT1V","XHEL","EUR"),
+    "ref:XHEL:UPM": ("TX50131","FI4000603337","UPM","XHEL","EUR"),
+    "ref:XHEL:STERV": ("TX50107","FI0009005961","STERV","XHEL","EUR"),
+    "ref:XHEL:SAMPO": ("TX50094","FI4000552500","SAMPO","XHEL","EUR"),
+    "ref:XHEL:NDA FI": ("TX50060","FI4000297767","NDA FI","XHEL","EUR"),
+}
 FLAG="12-------PH---"
 PAGE="nasdaq-delayed.html"
 
@@ -45,11 +71,17 @@ def check_policy(root):
 
 def fetch_json(url):
     if urlparse(url).scheme!="https" or urlparse(url).netloc!=HOST:raise ValueError("Unexpected source")
-    req=Request(url,headers={"User-Agent":"StockwatchResearch/1.0 (+https://stocks.nordl.dev/)","Accept":"application/json"})
-    with urlopen(req,timeout=12) as res:
+    req=Request(url,headers={"User-Agent":"StockwatchResearch/1.0 (+https://stocks.nordl.dev/)","Accept":"application/json","Accept-Encoding":"gzip"})
+    with urlopen(req,timeout=22) as res:
         if res.geturl()!=url:raise ValueError("Unexpected redirect")
         raw=res.read(MAX_BYTES+1)
+        encoding=res.headers.get("Content-Encoding","").lower()
     if len(raw)>MAX_BYTES:raise ValueError("Source response exceeds limit")
+    if encoding=="gzip":
+        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+            raw=stream.read(MAX_BYTES+1)
+        if len(raw)>MAX_BYTES:raise ValueError("Decompressed response exceeds limit")
+    elif encoding not in ("","identity"):raise ValueError("Unexpected response encoding")
     obj=json.loads(raw)
     if obj.get("status",{}).get("rCode")!=200:raise ValueError("Source response not successful")
     return obj
@@ -98,7 +130,7 @@ def targets(root,screener):
     # Never attach the same source identity to more than one target.
     freq=Counter((r["isin"],r["mic"]) for r in out)
     return sorted((r for r in out if freq[(r["isin"],r["mic"])]==1),
-                  key=lambda r:(r["id"] not in FIXED,r["id"]))[:MAX_TARGETS]
+                  key=lambda r:(r["id"] not in ("ref:XHEL:NOKIA","ref:XSTO:ABB"),r["id"]))[:MAX_TARGETS]
 
 def trade_url(target):
     return BASE+"instruments/"+target["orderbook"]+"/trades?type=INTRADAY&assetClass=SHARES&lang=en"
@@ -140,14 +172,9 @@ def select(obj,target,now):
 def collect(root=ROOT,fetch=fetch_json,clock=lambda:datetime.now(timezone.utc),pause=time.sleep):
     check_policy(root)
     counts=Counter()
-    try:
-        screener=fetch(SCREENER)
-        work=targets(root,screener)
-    except HTTPError as exc:
-        if exc.code in (401,403,429):return [],{"source_denied_or_throttled":1}
-        counts["screener_unavailable"]+=1;work=targets(root,None)
-    except (ValueError,KeyError,TypeError,OSError,TimeoutError,URLError):
-        counts["screener_unavailable"]+=1;work=targets(root,None)
+    # Fetch known exact instrument trades directly. The screener is not a
+    # prerequisite for publishing mapped targets and provides no trade time.
+    work=targets(root,None)
     result=[];failures=0;started=time.monotonic()
     counts["targets"]=len(work)
     for t in work:
@@ -160,8 +187,10 @@ def collect(root=ROOT,fetch=fetch_json,clock=lambda:datetime.now(timezone.utc),p
         except HTTPError as exc:
             counts["source_http_error"]+=1;failures+=1
             if exc.code in (401,403,429):break
-        except (ValueError,KeyError,TypeError,OSError,TimeoutError,URLError):
+        except (ValueError,KeyError,TypeError,OSError,TimeoutError,URLError) as exc:
             counts["source_unavailable"]+=1;failures+=1
+            reason=type(exc.reason).__name__ if isinstance(exc,URLError) else type(exc).__name__
+            counts["error_"+reason]+=1
         pause(0.5)
     counts["published"]=len(result)
     return result,dict(counts)
@@ -179,11 +208,12 @@ def render(template,rows,now):
     return template
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--out",type=Path,required=True);p.add_argument("--require-prices",action="store_true");a=p.parse_args()
     out=a.out.resolve()
     if ROOT==out or ROOT in out.parents or not (out/PAGE).is_file() or not (out/".nojekyll").is_file():raise ValueError("Isolated Pages artifact required")
     rows,counts=collect()
     template=(ROOT/PAGE).read_text(encoding="utf-8")
     (out/PAGE).write_text(render(template,rows,datetime.now(timezone.utc)),encoding="utf-8")
     print("NASDAQ_PUBLIC_DISPLAY "+json.dumps(counts,sort_keys=True),flush=True)
+    if a.require_prices and not rows:raise SystemExit("No actual Nasdaq observations retrieved")
 if __name__=="__main__":main()

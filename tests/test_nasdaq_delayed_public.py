@@ -27,7 +27,10 @@ class Tests(unittest.TestCase):
     def test_fixed_source_metadata_and_policy(self):
         n.check_policy(n.ROOT)
         rows=n.targets(n.ROOT,None)
-        self.assertEqual({r["id"] for r in rows},{"ref:XHEL:NOKIA","ref:XSTO:ABB"})
+        self.assertEqual(len(rows),24)
+        self.assertIn("ref:XHEL:NOKIA",{r["id"] for r in rows})
+        self.assertIn("ref:XSTO:ABB",{r["id"] for r in rows})
+        self.assertEqual(len({(r["isin"],r["mic"]) for r in rows}),24)
         self.assertTrue(all(n.valid_isin(r["isin"]) for r in rows))
     def test_html_safe_and_empty(self):
         template=(n.ROOT/n.PAGE).read_text()
