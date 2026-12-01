@@ -38,3 +38,7 @@ jobs:
         run: |
           python scripts/intelligence_n46.py --as-of 2026-12-01 --energy-file _energy_snapshot/data/energy.json --issuer-file docs/research/n46-issuer-evidence-2026q3.json > "$RUNNER_TEMP/n46-cross.json"
           python -c 'import json,sys; d=json.load(open(sys.argv[1])); c=d["coverage"]; print(c); assert all(c[k]["status"]=="evaluated" for k in ("energy:reservoirs","energy:dayAhead","energy:gasStorage","energy:weather","issuer:DNORD","issuer:EQNR")); assert len(d["issuerResearch"])==2; assert all(x["valuationStatus"]=="price_input_required" for x in d["issuerResearch"]); assert d["publication"]=="private_review_only"' "$RUNNER_TEMP/n46-cross.json"
+      - name: Real listing coverage and missing-price valuation replay
+        run: |
+          python scripts/intelligence_price_join_n46.py --as-of 2026-12-01 --listing-file data/listing-coverage-v1.json --issuer-file docs/research/n46-issuer-evidence-2026q3.json > "$RUNNER_TEMP/n46-coverage.json"
+          python -c 'import json,sys; d=json.load(open(sys.argv[1])); print({k:v for k,v in d.items() if k!="notice"}); assert d["universe"]>=500; assert d["pilotIssuerRecords"]==2; assert d["eligiblePriceMatches"]==0; assert all(r["status"]=="price_input_required" for r in d["results"])' "$RUNNER_TEMP/n46-coverage.json"
