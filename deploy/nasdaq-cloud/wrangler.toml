@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 workers_dev = false
 preview_urls = false
 [triggers]
-crons = ["*/30 7-17 * * 1-5"]
+crons = []
 [browser]
 binding = "BROWSER"
 [[kv_namespaces]]

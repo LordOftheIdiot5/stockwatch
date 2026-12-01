@@ -26,4 +26,10 @@ export async function collect(env,now=Date.now()){
   await env.NASDAQ_CURRENT.put(STATUS,JSON.stringify(result));console.log("NASDAQ_CLOUD",JSON.stringify(result));return result;
  }finally{if(session)try{await env.BROWSER.closeSession(session);}catch{}}
 }
-export default {async scheduled(event,env,ctx){ctx.waitUntil(collect(env,event.scheduledTime));},async fetch(){return new Response("Not found",{status:404});}};
+// Service binding only. No workers.dev, preview URL or custom route.
+export default {async fetch(req,env){
+ const url=new URL(req.url);
+ if(req.method!=="POST"||url.hostname!=="nasdaq.internal"||url.pathname!=="/refresh"||url.search)return new Response("Not found",{status:404});
+ const result=await collect(env);
+ return Response.json(result);
+}};
