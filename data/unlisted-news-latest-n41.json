@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-01T10:59:55.842265+00:00",
+  "attemptedAt": "2026-12-01T11:06:56.971551+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -773,6 +773,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-2b8c17a5a7105d3ccf5c9b17ef8ae2cabf1926ccfe30dce0e3834cb991b7d1da",
+      "company": "quantum-systems",
+      "date": "2026-12-01T09:12:59+00:00",
+      "category": "General",
+      "title": "Germany pays for Quantum Systems drone interceptors for Moldova",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOOTV3a3JVREx0Q0VyLUtHQm1qaWU3SDFLbDRtd2ZyT2hxeU00aTVSSUhFQmc2WFJUVjhFSE12Mm5DV29YQ2F4UURXWUVOMTFiZWpxMU9vYnpMTER2dlpNMTJRVWpOS2tOazRKRWVuY2FKckV4UnRQOElocXpVYUlUZGJjd29SMGdtNXhQVkkySUhxLW_SAZgBQVVfeXFMT3piX01qM2M1MEdXSDBqWVdNdk91MHA2UUtoMFhwemZLY0pQbXUzUXptTWVTdUIxblQ4azFJcWpoMUVuZzl5WGFOZ0pSYkpOTnRMb1o2aFp4UE84VjZsSWdDX1VzRFExM1lmSzFPbUhVZExYajVVSVY0WHlzbktYOEZ0U2JMLXo4aFpGVzR4SmNwWWVVdjFadEw?oc=5",
+      "publisher": "The Defence Blog",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-1d4a0f20f678c4bbb24aa87365866ea8e18a81e9a127cd5fec2b93a368d0c6fb",
       "company": "quantum-systems",
       "date": "2026-12-01T07:49:15+00:00",
@@ -922,17 +933,6 @@
       "category": "General",
       "title": "Researchers Link Geometry To Observable Shifts In Quantum Systems",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQbHlkQ21DVGVoNjB5VmtiQU9FdkF3VlNBOG0yYUVjUF9rb0l0VGdCYjlReFVEM3RFMC1Yb1N3MkpqbkRaemxKQnYwYTJlQWNqREFxNG43eWFnSlVkcW16bkVEc2J1X2xQcXpGRUo5X0NocDFBclJ2bHNGd1czd3RCRzBwY3VMeGhwRXJMOC1n?oc=5",
-      "publisher": "Quantum Zeitgeist",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-27cfa1d0b64db3296faed65997bd28a69bc56ead26016a830391a8da7cbfee8a",
-      "company": "quantum-systems",
-      "date": "2026-11-26T20:19:31+00:00",
-      "category": "General",
-      "title": "LatentRL-QAS Builds On Smaller Circuits To Design Larger Quantum Systems",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQb1g1ZVk5dEZWXzhwNlQyN2dpY0lNV0xhbl9lU09INlgxM2l3SV9ybFFrNFZjSm8tQnlEclVOS0s3QmlTaVRaSFlvMnJiZmxaRlE1bjN6cU0yYk96NE9MTWREYXNCZU1IQWhwNGllOVBpS01mR0dfc3VyVEsyb2o0RHpB?oc=5",
       "publisher": "Quantum Zeitgeist",
       "tier": "named reference",
       "dateType": "reported publication time"
@@ -1177,7 +1177,7 @@
     },
     "agile": {
       "status": "named_references_observed",
-      "freshNamedReferences": 12,
+      "freshNamedReferences": 11,
       "retainedReferences": 15
     },
     "sitegeist": {
@@ -1227,7 +1227,7 @@
     },
     "mistral": {
       "status": "named_references_observed",
-      "freshNamedReferences": 4,
+      "freshNamedReferences": 3,
       "retainedReferences": 14
     },
     "helsing": {
@@ -1242,17 +1242,17 @@
     },
     "iceye": {
       "status": "named_references_observed",
-      "freshNamedReferences": 14,
+      "freshNamedReferences": 15,
       "retainedReferences": 15
     },
     "quantum-systems": {
       "status": "named_references_observed",
-      "freshNamedReferences": 7,
+      "freshNamedReferences": 8,
       "retainedReferences": 15
     },
     "alice-bob": {
       "status": "named_references_observed",
-      "freshNamedReferences": 3,
+      "freshNamedReferences": 1,
       "retainedReferences": 6
     },
     "rocsys": {
@@ -1261,22 +1261,19 @@
       "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_http_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 15
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
