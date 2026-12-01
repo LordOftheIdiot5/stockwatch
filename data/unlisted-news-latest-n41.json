@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-01T21:26:20.208731+00:00",
+  "attemptedAt": "2026-12-01T21:29:56.289600+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -432,6 +432,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-75df6609379909b4bc1b3deeaf10dfd06cb3e5e35decd179b96168977d5267d2",
+      "company": "mistral",
+      "date": "2026-12-01T16:09:13+00:00",
+      "category": "General",
+      "title": "Mistral AI Releases Mistral Multimodal Embed, a 1.2B Open Embedder",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOT01FeWFtdlBFbWdtUE85dFhPdi1IZTMtREc3dFV4MW5pUmtBUDh4YUdmbUxpMGNLU1VLbDE4RjJ0eWdEdW9wcDJWT2J1SDA1aU8tTmU0NW11LVB1cFlSQlZDQmtkZTlIbkJkeDIyeUZoM0tjSjFxeU5STXhfZnV6VmRsNXRrcFlZOG81SldTMW9Lb2xxLW9PUWtOMNIBmwFBVV95cUxOT01FeWFtdlBFbWdtUE85dFhPdi1IZTMtREc3dFV4MW5pUmtBUDh4YUdmbUxpMGNLU1VLbDE4RjJ0eWdEdW9wcDJWT2J1SDA1aU8tTmU0NW11LVB1cFlSQlZDQmtkZTlIbkJkeDIyeUZoM0tjSjFxeU5STXhfZnV6VmRsNXRrcFlZOG81SldTMW9Lb2xxLW9PUWtOMA?oc=5",
+      "publisher": "MarkTechPost",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-d59f7c743fe81c07a210c2ed71a9658d53ca956efa21d9cb23e45fd2b811e4b3",
       "company": "mistral",
       "date": "2026-12-01T14:43:40+00:00",
@@ -582,17 +593,6 @@
       "title": "Deutsche Telekom invests €100 million in Mistral AI",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE90V3FmLURqS2w4eVNTVFZKell1VlN4R0k1NDJRYnRoMUV0N0RUWkg5SzBuNl85MmdfRjFCTlNrQlpjSFAxLUhUN1VoZ05xdV9lTm0zbjA2R0VfWWFmdHFRRGJyZ2NKVTNiMGNoSXpNQVBCdw?oc=5",
       "publisher": "Mobile Europe",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-980699fe14c398d010e76629e6d18d5b2bd52ab577b3d058c60ad7b55824a3f9",
-      "company": "mistral",
-      "date": "2026-11-19T09:21:00+00:00",
-      "category": "General",
-      "title": "Deutsche Telekom’s Tech Fund Invests $110 Million in Mistral AI",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSW9wWnlNbENyd0dVQ1dBUUxZTEsycU1KcG1Eb0w4UDhkR21DUWEyTTdCbnJUdXNWcmExTExtLWdBbWZPb1hyb29kNzhlYXVHaEx0ZGlseGcwbGliTGF4V29fSXJTTUdVemRTZmJNY0xVazZOT2hpdEZoR1duRmJwcGtPbUw4Q19lZWlpSlg0M0NfOTZCcHVCbURCN3FreGNF?oc=5",
-      "publisher": "WSJ",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1208,7 +1208,7 @@
     },
     "exotec": {
       "status": "named_references_observed",
-      "freshNamedReferences": 3,
+      "freshNamedReferences": 8,
       "retainedReferences": 10
     },
     "saga": {
@@ -1227,8 +1227,8 @@
       "retainedReferences": 0
     },
     "robco": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "status": "no_usable_results_or_unconfirmed",
+      "freshNamedReferences": 0,
       "retainedReferences": 1
     },
     "lovable": {
@@ -1238,7 +1238,7 @@
     },
     "mistral": {
       "status": "named_references_observed",
-      "freshNamedReferences": 2,
+      "freshNamedReferences": 7,
       "retainedReferences": 15
     },
     "helsing": {
@@ -1247,44 +1247,52 @@
       "retainedReferences": 2
     },
     "monumental": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "iceye": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 15,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "quantum-systems": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 9,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 6
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 6,
+      "httpStatus": 429
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
