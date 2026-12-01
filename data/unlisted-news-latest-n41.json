@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-01T12:07:42.276522+00:00",
+  "attemptedAt": "2026-12-01T13:06:28.332100+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -773,6 +773,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-77705ba7791981b97dd13de000adb2e22dbf76f13a72c904c802b69d6b8c772a",
+      "company": "quantum-systems",
+      "date": "2026-12-01T11:42:52+00:00",
+      "category": "General",
+      "title": "Quantum Systems supplies Counter-UAS Solutions to Moldova",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWTJkSGtjVWpUYXU2clV3ejlRV0VzbjNBc016MzByS0k3T2w3ZVdCczdSVTh3aTVQV3NUNExpRHdlNk1GX1V6c2YzLWRaOG11ZWxNMXNoenctV1VWSkhkSUlSQklZaVVMcWExOHVWc3FpSnR6RmJVYTcwY01FNUxFenh0N2hsQUs1QXpPeHBUUnZxQ2VpWUE?oc=5",
+      "publisher": "sUAS News",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-2b8c17a5a7105d3ccf5c9b17ef8ae2cabf1926ccfe30dce0e3834cb991b7d1da",
       "company": "quantum-systems",
       "date": "2026-12-01T09:12:59+00:00",
@@ -922,17 +933,6 @@
       "category": "General",
       "title": "Torino Team Bounds Values In 100-Qubit Quantum Systems",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUHR1ZnIta0FZVmw2VlhPTEdCWXhIVmxRcU0zc2pFV2ViVGVQaFotVGFCLUtBWFVpek9yWGd2ODduN1hoVGJwbDVUblBSbmZaY2NJYThZbXBLZmpsbHV2ckpiSmJpRkVfRWNud2V1SHdUZzVDaDAwUURxa1lCb1FaQ1Z3VGloMUpGRlMw?oc=5",
-      "publisher": "Quantum Zeitgeist",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-744a4044f5efe12f9fd05445efb95008af4e0a45bc07c3a8ad17c72fb70c9785",
-      "company": "quantum-systems",
-      "date": "2026-11-26T22:35:17+00:00",
-      "category": "General",
-      "title": "Researchers Link Geometry To Observable Shifts In Quantum Systems",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQbHlkQ21DVGVoNjB5VmtiQU9FdkF3VlNBOG0yYUVjUF9rb0l0VGdCYjlReFVEM3RFMC1Yb1N3MkpqbkRaemxKQnYwYTJlQWNqREFxNG43eWFnSlVkcW16bkVEc2J1X2xQcXpGRUo5X0NocDFBclJ2bHNGd1czd3RCRzBwY3VMeGhwRXJMOC1n?oc=5",
       "publisher": "Quantum Zeitgeist",
       "tier": "named reference",
       "dateType": "reported publication time"
@@ -1171,13 +1171,13 @@
   ],
   "coverage": {
     "neura": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "status": "no_usable_results_or_unconfirmed",
+      "freshNamedReferences": 0,
       "retainedReferences": 6
     },
     "agile": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 11,
+      "status": "no_usable_results_or_unconfirmed",
+      "freshNamedReferences": 0,
       "retainedReferences": 15
     },
     "sitegeist": {
@@ -1201,94 +1201,79 @@
       "retainedReferences": 10
     },
     "saga": {
-      "status": "provider_http_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "wandercraft": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 1,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 1
     },
     "1x": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "robco": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 1,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 1
     },
     "lovable": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 4,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 4
     },
     "mistral": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 14,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 14
     },
     "helsing": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 2
     },
     "monumental": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "iceye": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 14,
+      "retainedReferences": 15
     },
     "quantum-systems": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 9,
+      "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 6,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 6
     },
     "rocsys": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 8,
+      "retainedReferences": 15
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
