@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {project,expandedTargets} from "./reference.mjs";
+import {project,expandedTargets,coverageCounts} from "./reference.mjs";
 const t={listingId:"ref:XHEL:NOKIA",symbol:"NOKIA",isin:"FI0009000681",mic:"XHEL",currency:"EUR"};
 const row={listingId:"registry:XHEL:BBG00TEST001",isin:"FI0009007132",mic:"XHEL",figi:"BBG00TEST001",currency:"EUR",status:"exact_candidate_join",reviewRequired:true,pricePublicationAllowed:false};
 const inv=[{id:row.listingId,figi:row.figi,mic:row.mic,priceStatus:"missing"}];
@@ -24,4 +24,14 @@ test("reject candidate identity or ambiguous mapping",()=>{
 test("reference failure preserves fixed targets",async()=>{
  const x=await expandedTargets({get:async()=>null},[t],inv,[],exp,Date.now());
  assert.equal(x.status,"fixed_only_reference_unavailable");assert.deepEqual(x.records,[t]);
+});
+
+test("count only observed new listing IDs, never target mappings or duplicates",()=>{
+ const inventory=[{id:"A",priceDate:"2026-12-01"},{id:"B",priceDate:null},{id:"C",priceDate:null}];
+ const rows=[{listingId:"A"},{listingId:"B"},{listingId:"B"},{listingId:"unknown"}];
+ assert.deepEqual(coverageCounts(inventory,rows),{universe:3,baselineDated:1,currentNasdaq:2,additional:1,combined:2});
+});
+test("pricing a registry listing does not remove its reference mapping",()=>{
+ const rows=project(doc,[t],[{...inv[0],priceStatus:"scanner"}],[],exp);
+ assert.equal(rows.length,2);
 });
