@@ -1,10 +1,12 @@
 name: European price gap review
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     branches: [main]
     paths:
       - 'scripts/european_gap_review.py'
+      - 'scripts/listing_identity_batch.py'
+      - 'tests/test_european_gap_review.py'
       - '.github/workflows/european-gap-review.yml'
 permissions:
   contents: read
@@ -20,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        group: [euronext, other]
+        group: [other]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -39,4 +41,4 @@ jobs:
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
-        run: python scripts/european_gap_review.py --group "$GROUP"
+        run: python scripts/european_gap_review.py --group "$GROUP" --venue XETR
