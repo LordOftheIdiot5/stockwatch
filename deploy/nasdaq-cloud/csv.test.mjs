@@ -23,7 +23,8 @@ test("accumulate current observations across sampled batches without history",()
  assert.equal(merged.rows.length,2);
  assert.equal(merged.rows.find(r=>r.listingId===t.listingId).tradeTime,previous.rows[0].tradeTime);
  assert.equal(merged.checkedAt,batch.value.checkedAt);
- assert.equal(mergeCurrent(previous,batch,[t,t2],n+49*3600000).rows.length,1);
+ const stale={...previous,checkedAt:"2026-11-28T12:45:00Z"};
+ assert.equal(mergeCurrent(stale,batch,[t,t2],n).rows.length,1);
 });
 test("correction and invalidation remove affected retained listing",()=>{
  const previous=snapshot(files(),[t],now).value;
