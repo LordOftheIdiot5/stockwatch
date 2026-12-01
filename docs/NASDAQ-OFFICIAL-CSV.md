@@ -22,3 +22,6 @@ Owner observability screenshot confirms actual private POST at 13:32:23 UTC, Bro
 
 ## Current-price visibility and operational freshness
 Public display shows an aggregate collector state, snapshot age, last attempt timestamp and collection target count, not private error details or raw files. A successful cloud refresh requires a matching timestamped success receipt and actual eligible observations, not just a deployed script. Stocks page shows the current-only panel expanded by default; existing scanner and history remain separate. Four focused display-health tests. Deployment requires existing display Worker update; no extra cron, access token, public endpoint or quote archive.
+
+### Browser acceptance correction
+The automatically expanded cross-origin iframe caused the N41 browser acceptance script to encounter denied localStorage access in an externally blocked frame. Replace the eager iframe with a normal accessible link to the current-price workspace. No security permissions relaxed, no acceptance test disabled. The live table and its combined coverage and collector freshness remain on the existing display Worker; the main stocks page no longer loads a third-party document automatically.
