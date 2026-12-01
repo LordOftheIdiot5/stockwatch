@@ -195,8 +195,10 @@ def combine(versions,filings,listings):
             "valuationStatus":"review_and_price_required","publication":"private_review_only"}
 def collect(issuers,as_of,max_issuers=60,fetcher=fetch,prior=None,pace_seconds=4):
     prior=prior or {}
+    if prior.get("runStatus")=="access_denied":
+        return {**prior,"asOf":as_of.isoformat(),"attemptedIssuers":0}
     if prior.get("retryNotBefore") and iso_day(prior["retryNotBefore"])>as_of:
-        return {**prior,"asOf":as_of.isoformat(),"runStatus":"rate_limit_cooldown"}
+        return {**prior,"asOf":as_of.isoformat(),"runStatus":"rate_limit_cooldown","attemptedIssuers":0}
     groups=defaultdict(list);counts=Counter()
     for year in (as_of.year-1,as_of.year):
         try:doc=fetcher(BASE+"indexes/filings-"+str(year)+".json",LIMIT)
@@ -206,7 +208,7 @@ def collect(issuers,as_of,max_issuers=60,fetcher=fetch,prior=None,pace_seconds=4
         for lei,rows in index_filings(doc,issuers,as_of).items():groups[lei].extend(rows)
     profiles={r["issuerLei"]:{**r,"listingIds":issuers[r["issuerLei"]]} for r in prior.get("profiles",[]) if r.get("issuerLei") in issuers}
     outcomes={k:v for k,v in prior.get("outcomes",{}).items() if k in issuers}
-    attempted=0;retry=None;accepted_new=0
+    attempted=0;retry=None;denied=False;accepted_new=0
     for lei,filings in sorted(groups.items()):
         newest=max(f["periodEnd"] for f in filings)
         candidates={f["jsonUrl"]:f for f in filings if f["periodEnd"]==newest}
@@ -230,7 +232,9 @@ def collect(issuers,as_of,max_issuers=60,fetcher=fetch,prior=None,pace_seconds=4
             outcomes.pop(lei,None)
         except HTTPError as e:
             counts["http_"+str(e.code)]+=1
-            if e.code in (401,403,429):
+            if e.code in (401,403):
+                denied=True;break
+            if e.code==429:
                 retry=as_of+timedelta(days=1)
                 h=e.headers.get("Retry-After") if e.headers else None
                 if h:
@@ -251,7 +255,7 @@ def collect(issuers,as_of,max_issuers=60,fetcher=fetch,prior=None,pace_seconds=4
             "indexMatchedIssuers":len(groups),"attemptLimit":max_issuers,"attemptedIssuers":attempted,
             "acceptedIssuers":len(ordered),"acceptedListings":sum(len(r["listingIds"]) for r in ordered),
             "newOrUpdatedIssuers":accepted_new,"retryNotBefore":retry.isoformat() if retry else None,
-            "runStatus":"rate_limited" if retry else "evaluated","skips":dict(counts),"profiles":ordered,"outcomes":outcomes}
+            "runStatus":"access_denied" if denied else ("rate_limited" if retry else "evaluated"),"skips":dict(counts),"profiles":ordered,"outcomes":outcomes}
 def archive(client,report):
     raw=json.dumps(report,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
     digest=hashlib.sha256(raw).hexdigest()
@@ -259,21 +263,66 @@ def archive(client,report):
     immutable_put(client,raw,key,{"dataset":"esef-annual-fundamentals","publicpublication":"false"},"application/json")
     if get(client,key,digest)!=raw:raise ValueError("profile readback")
     return key
+POINTER="issuer-fundamentals/v1/esef/current.json"
+SEED="issuer-fundamentals/v1/esef/2026-12-01/6155f9c99ec0cb8c48aa5b489ebb72900a2312dc2ab8011af818207b58636e08.json"
+STATE_KEY=re.compile(r"issuer-fundamentals/v1/esef/(\d{4}-\d{2}-\d{2})/([a-f0-9]{64})\.json")
+def load_prior(client):
+    try:
+        obj=client.get_object(Bucket=BUCKET,Key=POINTER)
+    except Exception as e:
+        if getattr(e,"response",{}).get("ResponseMetadata",{}).get("HTTPStatusCode")!=404:raise
+        key=SEED
+    else:
+        body=obj["Body"]
+        try:
+            if not 0<obj["ContentLength"]<=4096:raise ValueError("state pointer bound")
+            p=json.loads(body.read(4097))
+        finally:body.close()
+        if p.get("schemaVersion")!=1 or p.get("publication")!="private_review_only":raise ValueError("pointer scope")
+        key=p["objectKey"]
+    match=STATE_KEY.fullmatch(key)
+    if not match:raise ValueError("state key")
+    state=json.loads(get(client,key,match[2]))
+    if (state.get("schemaVersion")!=1 or state.get("publication")!="private_review_only"
+        or state.get("asOf")!=match[1] or len(state["profiles"])!=state["acceptedIssuers"]
+        or len({r["issuerLei"] for r in state["profiles"]})!=len(state["profiles"])):
+        raise ValueError("invalid prior report")
+    # First actual acquisition stopped on HTTP 429 before durable cooldown
+    # was implemented. Do not fetch again on the same UTC day.
+    if key==SEED and state.get("skips",{}).get("http_429"):
+        state["retryNotBefore"]=(iso_day(state["asOf"])+timedelta(days=1)).isoformat()
+    return state
+
+def save_pointer(client,key):
+    if not STATE_KEY.fullmatch(key):raise ValueError("state key")
+    raw=json.dumps({"schemaVersion":1,"objectKey":key,"publication":"private_review_only"},sort_keys=True,separators=(",",":")).encode()
+    client.put_object(Bucket=BUCKET,Key=POINTER,Body=raw,ContentType="application/json")
+    if get(client,POINTER,hashlib.sha256(raw).hexdigest())!=raw:raise ValueError("pointer readback")
+
 def main():
     import os
     import boto3
     from botocore.config import Config
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--max-issuers",type=int,default=60,choices=range(1,251))
+    p.add_argument("--max-issuers",type=int,default=25,choices=range(1,61))
+    p.add_argument("--replay-only",action="store_true",help="Verify prior state without external acquisition or writes")
     a=p.parse_args()
     account=configuration(os.environ,smoke_only=True)
     client=boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",region_name="auto",
         aws_access_key_id=os.environ["STOCKWATCH_R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["STOCKWATCH_R2_SECRET_ACCESS_KEY"],
         config=Config(signature_version="s3v4",connect_timeout=15,read_timeout=45,retries={"max_attempts":2}))
-    result=collect(reference_issuers(client),datetime.now(timezone.utc).date(),a.max_issuers)
+    prior=load_prior(client)
+    if a.replay_only:
+        print("ESEF_REPLAY "+json.dumps({k:v for k,v in prior.items() if k not in ("profiles","outcomes")}|{"readbackVerified":True}),flush=True)
+        return
+    result=collect(reference_issuers(client),datetime.now(timezone.utc).date(),a.max_issuers,prior=prior)
+    if result["runStatus"] in ("rate_limit_cooldown","access_denied") and not result.get("attemptedIssuers"):
+        print("ESEF_HOLD "+json.dumps({"runStatus":result["runStatus"],"retryNotBefore":result.get("retryNotBefore")}),flush=True)
+        return
     if not result["acceptedIssuers"]:raise ValueError("no usable annual fundamentals")
     key=archive(client,result)
-    print("ESEF_BULK "+json.dumps({k:v for k,v in result.items() if k!="profiles"}|{"privateObject":key,"readbackVerified":True}),flush=True)
+    save_pointer(client,key)
+    print("ESEF_BULK "+json.dumps({k:v for k,v in result.items() if k not in ("profiles","outcomes")}|{"privateObject":key,"readbackVerified":True}),flush=True)
 if __name__=="__main__":
     try:main()
     except Exception as e:
