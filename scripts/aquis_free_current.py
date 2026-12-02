@@ -25,7 +25,7 @@ def project(rows,known,now):
         if not trade<=pub<=now-timedelta(minutes=15) or now-trade>timedelta(hours=48):continue
         p=str(Decimal(r["price"]))
         if not re.fullmatch(r"\d{1,12}(?:\.\d{1,5})?",p) or Decimal(p)<=0:raise ValueError("price")
-        out.append({"listingId":ident,"mic":mic,"executionMic":"AQEU","currency":r["currency"],"price":p,"date":r["date"],"tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),"kind":"observed_last_continuous_trade","officialClose":False})
+        out.append({"listingId":ident,"isin":r["isin"],"mic":mic,"executionMic":"AQEU","currency":r["currency"],"price":p,"date":r["date"],"tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),"kind":"observed_last_continuous_trade","officialClose":False})
     if not out:raise ValueError("no unexpired candidates")
     return {"schemaVersion":1,"source":"Aquis EU public post-trade transparency","sourceTerms":TERMS,"scope":SCOPE,"checkedAt":now.isoformat(),"rows":sorted(out,key=lambda r:r["listingId"])}
 def publish(snapshot,env):
