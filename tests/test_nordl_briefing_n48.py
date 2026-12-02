@@ -1,0 +1,44 @@
+import sys,unittest
+from datetime import date
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+import nordl_briefing_n48 as b
+
+class BriefingTests(unittest.TestCase):
+    def setUp(self):
+        self.as_of=date(2026,12,2)
+        self.stock={"generated":"2026-12-02T12:00:00Z","summary":{"listings":2,"priced":1,"missingPrice":1,"sector":2,"sectorEditorialCandidates":1,"fundamentals":0},
+                    "records":[{"id":"a","priceDate":"2026-12-01"},{"id":"b","priceDate":None}]}
+        self.freight={"source":{"status":"ok"},"series":[{"key":"test","route":"Example route","frequency":"weekly","unit":"index, 2017 = 100","period":"2026-11-25","value":110,"sourceUrl":b.FREIGHT,
+                "history":[{"date":"2026-11-18","value":100},{"date":"2026-11-25","value":110}]}]}
+        self.energy={"reservoirs":{"year":2026,"week":48,"zones":{"NO2":{"fill":0.48,"normal":0.8,"capacityTwh":34.04,"years":31}}}}
+        self.leivro={"schema_version":1,"collections":[{"id":"a","status":"validated_published_snapshot","record_count":5},{"id":"b","status":"unavailable","record_count":7}],
+                     "equipment_source_categories_completed":1,"equipment_source_records":3,"identity_summary":{"verified_cross_source_skus":0},"commercial_readiness":{"approved_price_policy_products":0}}
+    def report(self):
+        return b.build(self.stock,self.freight,self.energy,self.leivro,self.as_of)
+    def test_completed_week_and_source_period(self):
+        r=self.report();w=r["weekly"]
+        self.assertEqual((w["start"],w["end"]),("2026-11-23","2026-11-29"))
+        self.assertEqual(w["freight"][0]["changePct"],10)
+        self.assertEqual(w["reservoirs"][0]["changePp"],-32)
+        self.assertEqual(r["daily"]["leivro"]["sourceEntries"],8)
+        self.assertEqual(r["daily"]["stockwatch"]["datedPrices"],1)
+        self.assertEqual(r["publication"],"review_candidate_only")
+    def test_missing_weekly_baseline_not_zero(self):
+        self.freight["series"][0]["history"].pop(0)
+        self.assertIsNone(self.report()["weekly"]["freight"][0]["changePct"])
+    def test_bad_inventory_not_published_as_zero(self):
+        self.stock["summary"]["priced"]=0
+        r=self.report()
+        self.assertIsNone(r["daily"]["stockwatch"])
+        self.assertIn("stockwatch",r["unavailable"])
+    def test_previous_week_reservoir_not_in_current_week(self):
+        self.energy["reservoirs"]["week"]=47
+        self.assertEqual(self.report()["weekly"]["reservoirs"],[])
+    def test_html_escapes_route(self):
+        self.freight["series"][0]["route"]="<script>alert(1)</script>"
+        page=b.render(self.report())
+        self.assertNotIn("<script>",page)
+        self.assertIn("&lt;script&gt;",page)
+        self.assertIn("noindex",page)
+if __name__=="__main__":unittest.main()
