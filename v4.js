@@ -116,7 +116,7 @@ function referenceCatalogRows(data){
  for(const x of data?.records||[]){
   if(!x||typeof x.figi!=='string'||!/^[A-Z0-9]{12}$/.test(x.figi)||!x.mic||!x.name||!x.ticker)continue;
   const id=x.mic+':'+x.figi;if(seen.has(id))continue;seen.add(id);
-  out.push({ticker:'registry:'+id,name:x.name,symbol:x.ticker,exchange:x.venue||x.mic,mic:x.mic,figi:x.figi,sector:'Reference / unclassified',referenceOnly:true,registryOnly:true,unavailable:true});
+  out.push({ticker:'registry:'+id,name:x.name,symbol:x.ticker,exchange:x.venue||x.mic,mic:x.mic,figi:x.figi,sector:x.sectorStatus==='editorial_candidate'&&typeof x.sector==='string'&&x.sector.trim()?x.sector:'Reference / unclassified',sectorStatus:x.sectorStatus==='editorial_candidate'?'editorial_candidate':null,referenceOnly:true,registryOnly:true,unavailable:true});
  }
  return out;
 }

@@ -1,0 +1,18 @@
+name = "stockwatch-nasdaq-cloud-collector"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+[triggers]
+crons = []
+[browser]
+binding = "BROWSER"
+[[kv_namespaces]]
+binding = "NASDAQ_CURRENT"
+id = "6950c351f37445bdb26ad854422a4573"
+[observability]
+enabled = true
+
+[[r2_buckets]]
+binding = "REFERENCES"
+bucket_name = "stockwatch-private-market-history"

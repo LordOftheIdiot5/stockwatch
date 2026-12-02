@@ -1,0 +1,11 @@
+name = "stockwatch-nasdaq-display"
+main = "current-worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+[[kv_namespaces]]
+binding = "NASDAQ_CURRENT"
+id = "6950c351f37445bdb26ad854422a4573"
+[[r2_buckets]]
+binding = "REFERENCES"
+bucket_name = "stockwatch-private-market-history"

@@ -97,16 +97,25 @@ def stage(raw,expected):
     stats["matchedPairs"]=len(matched);stats["derivedSessions"]=len(candidates)
     return candidates,{"counts":dict(stats),"quarantined":dict(reasons)}
 
-def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",retain=None):
+def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",retain=None,latest_only=False):
     groups,total,added=joined(queue,candidates)
     out=[];private_candidates=[]
     for market,expected in sorted(groups.items()):
         raw=fetch(eur_url(market,window))
         staged,stats=stage(raw,expected)
+        if latest_only:
+            # Keep one actual last trade per listing, with its original session.
+            latest={}
+            today=datetime.now(timezone.utc).astimezone(ZoneInfo(ZONES[next(iter(expected))[1]])).date().isoformat()
+            for q in staged:
+                if q["date"]>=today:continue
+                if q["listingId"] not in latest or q["date"]>latest[q["listingId"]]["date"]:
+                    latest[q["listingId"]]=q
+            staged=list(latest.values())
         private_candidates.extend(staged)
         out.append({"market":market,"sourceSha256":hashlib.sha256(raw).hexdigest(),
             "eligibleListings":sum(map(len,expected.values())),
-            "ephemeralDatedObservations":len(staged),**stats})
+            "ephemeralDatedObservations":len(staged),"observedDates":dict(Counter(q["date"] for q in staged)),**stats})
     summary={"pendingListings":total,"newIdentityCandidates":added,
         "eligibleListings":sum(x["eligibleListings"] for x in out),
         "ephemeralDatedObservations":len(private_candidates),
