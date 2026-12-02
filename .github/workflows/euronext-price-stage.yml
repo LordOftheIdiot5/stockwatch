@@ -1,11 +1,19 @@
 name: Euronext source-dated price staging
 on:
   schedule:
-    - cron: '0 21 * * 1-5'
+    - cron: '35 6 * * 2-6'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/euronext-internal-daily-policy.json'
+      - 'scripts/euronext_daily_receipt.py'
+      - '.github/workflows/euronext-price-stage.yml'
   pull_request:
     paths:
       - 'scripts/euronext_price_stage.py'
       - 'scripts/euronext_daily_receipt.py'
+      - 'scripts/euronext-internal-daily-policy.json'
+      - 'scripts/private_r2_archive.py'
       - 'tests/test_euronext_daily_receipt.py'
       - 'scripts/euronext_last_trade_r2.py'
       - 'scripts/euronext_archive_preflight.py'
@@ -21,9 +29,12 @@ on:
         default: false
 permissions:
   contents: read
+concurrency:
+  group: euronext-daily-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   stage:
-    if: github.event_name != 'schedule' || (vars.STOCKWATCH_R2_RETENTION_APPROVED == 'true' && vars.STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED == 'true')
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || vars.STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -39,27 +50,30 @@ jobs:
           python -m unittest discover -s tests -p 'test_euronext_archive_preflight.py' -v
           python -m unittest discover -s tests -p 'test_euronext_daily_receipt.py' -v
       - name: Verify private archive approval before downloading exchange files
+        if: github.event_name == 'workflow_dispatch' && inputs.retain_private
         env:
-          RETAIN: ${{ (github.event_name == 'schedule' && vars.STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED == 'true') || (github.event_name == 'workflow_dispatch' && inputs.retain_private) }}
+          RETAIN: 'true'
           STOCKWATCH_R2_RETENTION_APPROVED: ${{ vars.STOCKWATCH_R2_RETENTION_APPROVED }}
           STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED: ${{ vars.STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED }}
         run: python scripts/euronext_archive_preflight.py
       - name: Install scoped private R2 client
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: python -m pip install 'boto3>=1.40,<2'
       - name: Stage exact daily exchange trade observations
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
-          STOCKWATCH_OPENFIGI_KEY: ${{ secrets.STOCKWATCH_OPENFIGI_KEY }}
           STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
           STOCKWATCH_R2_RETENTION_APPROVED: ${{ vars.STOCKWATCH_R2_RETENTION_APPROVED }}
           STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED: ${{ vars.STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED }}
-          RETAIN: ${{ (github.event_name == 'schedule' && vars.STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED == 'true') || (github.event_name == 'workflow_dispatch' && inputs.retain_private) }}
+          RETAIN: ${{ github.event_name == 'workflow_dispatch' && inputs.retain_private }}
+          STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED: ${{ vars.STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED }}
         run: |
-          if [ "$RETAIN" = "true" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python scripts/euronext_daily_receipt.py --retain-internal-daily
+          elif [ "$RETAIN" = "true" ]; then
             python scripts/euronext_daily_receipt.py --retain-private
           else
             python scripts/euronext_daily_receipt.py
