@@ -15,6 +15,10 @@ WINDOWS=("CURRENT_TRADING_DAY","PREVIOUS_TRADING_DAY")
 def configuration(env, *, smoke_only=False):
     if not smoke_only and env.get("STOCKWATCH_R2_RETENTION_APPROVED")!="true":
         raise ValueError("Internal retention and private storage must be reviewed before activation")
+    return storage_configuration(env)
+
+def storage_configuration(env):
+    """Validate storage destination and credentials, not data-use authorization."""
     account=env.get("STOCKWATCH_R2_ACCOUNT_ID","")
     if not re.fullmatch(r"[a-fA-F0-9]{32}",account):raise ValueError("Invalid R2 account ID")
     if env.get("STOCKWATCH_R2_BUCKET")!=BUCKET:raise ValueError("Dedicated private bucket required")
