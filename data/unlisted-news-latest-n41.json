@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-02T17:37:41.891034+00:00",
+  "attemptedAt": "2026-12-02T21:36:18.695468+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -362,6 +362,17 @@
       "title": "Clémence Munier, Exotec",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpQ0daWTU4OEpfd2lQblpjUC1LMDRXN3QyeldGNTJJN1FYbFRnTUdqdU94TDIzM3ctLUpkZVRDZzhYdlZMTTIteTB6VW5IbzNBOHlDQjdfSzBUUXVDcHlBaG9VYXpWaFJJ?oc=5",
       "publisher": "EurobuildCEE",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-b08e8b6aaa265b71e73a7cd80ae95e692c908c944b3d41a718a8136c7812d0a3",
+      "company": "saga",
+      "date": "2026-12-02T21:06:46+00:00",
+      "category": "General",
+      "title": "Thorvald by Saga Robotics Closes Award-Winning 2026 Season as Global Leader in Autonomous UV-C Crop Protection",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcXRkTkRJRmoyNHhqSmxPQnhLeVoxUGM1elNwZDZrWUJEVzdYd2Z4NmhndWx6bGRPOXB1VFlUV2NOSUdfMmN1a09QbGRwenRWdFE5Z0xHSGtheU9aNnhPS3M3LURaRjYtTXlYbTVtTXU0cU1Tb1JvVGhPU0pnZEdqenlId1BjdVdpNDhucUNXemFIQkNWZmdHTkpoTGlmNlhyTFNNNA?oc=5",
+      "publisher": "Wine Industry Advisor",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1205,7 +1216,7 @@
   "coverage": {
     "neura": {
       "status": "named_references_observed",
-      "freshNamedReferences": 3,
+      "freshNamedReferences": 1,
       "retainedReferences": 6
     },
     "agile": {
@@ -1230,17 +1241,17 @@
     },
     "exotec": {
       "status": "named_references_observed",
-      "freshNamedReferences": 7,
+      "freshNamedReferences": 8,
       "retainedReferences": 10
     },
     "saga": {
       "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 1
+      "freshNamedReferences": 2,
+      "retainedReferences": 2
     },
     "wandercraft": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "status": "no_usable_results_or_unconfirmed",
+      "freshNamedReferences": 0,
       "retainedReferences": 1
     },
     "1x": {
@@ -1249,64 +1260,75 @@
       "retainedReferences": 0
     },
     "robco": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 1
     },
     "lovable": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 3,
-      "retainedReferences": 4
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 4,
+      "httpStatus": 429
     },
     "mistral": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "helsing": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 2
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 429
     },
     "monumental": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "iceye": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 15,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "quantum-systems": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 8,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "retainedReferences": 7
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 7,
+      "httpStatus": 429
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 3,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
