@@ -1,5 +1,6 @@
 import sys
 import unittest
+from unittest.mock import patch
 from datetime import date
 from urllib.error import HTTPError
 from pathlib import Path
@@ -118,4 +119,15 @@ class ESEFTests(unittest.TestCase):
            "status":"exact_candidate_join","reviewRequired":True,"pricePublicationAllowed":False}
         self.assertEqual(m.reconcile_references(inv,[{"group":"euronext","records":[a]}]),{})
         self.assertEqual(m.reconcile_references(inv,[{"group":"nordic","records":[a|{"pricePublicationAllowed":True}]}]),{})
+
+    def test_persistent_daily_claim(self):
+        day=date(2026,12,2)
+        with patch.object(m,"immutable_put",side_effect=["created","already_present"]) as put:
+            self.assertTrue(m.claim_day(None,day))
+            self.assertFalse(m.claim_day(None,day))
+            a,b=put.call_args_list
+            self.assertEqual(a.args,b.args)
+            self.assertTrue(a.args[2].endswith("/2026-12-02.json"))
+            self.assertEqual(a.args[3]["publicpublication"],"false")
+
 if __name__=="__main__":unittest.main()
