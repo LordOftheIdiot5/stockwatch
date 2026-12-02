@@ -12,7 +12,15 @@ class ReferencePriceTests(unittest.TestCase):
             grant={"provider":"Fixture only","sourceUrl":"https://example.invalid/feed","licenseReference":"https://example.invalid/license","publicRawRedistribution":False,"publicDisplay":True,"historicalStorage":True,"derivedAnalytics":True,"identityReviewed":True,"priceType":"end_of_day","listings":{id:{"mic":"XOSL","providerSymbol":"TEST","currency":"NOK","adjusted":False}}}
             mf=root/"grant.json";csv=root/"feed.csv"
             p.write(mf,grant)
-            csv.write_text("listing_id,date,close,volume\n"+id+",2025-01-02,100,200\n"+id+",2025-01-03,102,300\n")
+            csv.write_text("listing_id,date,close,volume\n"+id+",2025-01-02,100,\n")
+            first=p.import_batch(root,csv,mf)["records"][0]
+            self.assertEqual(first["observations"],1)
+            self.assertEqual(first["close"],100)
+            self.assertEqual(first["lastDate"],"2025-01-02")
+            self.assertIsNone(first["previousDate"])
+            self.assertIsNone(first["changePct"])
+            self.assertIsNone(p.read(root/first["historyPath"])["bars"][0]["volume"])
+            csv.write_text("listing_id,date,close,volume\n"+id+",2025-01-03,102,300\n")
             d=p.import_batch(root,csv,mf);r=d["records"][0]
             self.assertTrue(r["publicDisplayPermitted"])
             self.assertFalse(r["rawRedistributionPermitted"])
