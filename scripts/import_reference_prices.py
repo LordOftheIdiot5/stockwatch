@@ -66,9 +66,8 @@ def import_batch(root,csv_path,manifest_path):
                 if bar["date"] in bars and bar!=bars[bar["date"]]:raise ValueError("Conflicting historical observation")
                 bars.setdefault(bar["date"],bar)
         series=[bars[d] for d in sorted(bars)]
-        if len(series)<2:raise ValueError("Need two dated closes for initial import")
-        last,prev=series[-1],series[-2]
-        records[id]={**fixed,"lastDate":last["date"],"previousDate":prev["date"],"close":last["close"],"changePct":round(100*(last["close"]/prev["close"]-1),6),"observations":len(series),"firstDate":series[0]["date"],"historyPath":rel,"importedAt":now}
+        last=series[-1];prev=series[-2] if len(series)>1 else None
+        records[id]={**fixed,"lastDate":last["date"],"previousDate":prev["date"] if prev else None,"close":last["close"],"changePct":round(100*(last["close"]/prev["close"]-1),6) if prev else None,"observations":len(series),"firstDate":series[0]["date"],"historyPath":rel,"importedAt":now}
         prepared.append((dest,{**fixed,"updated":now,"bars":series}))
     # All input conflicts are checked before any write.
     for p,d in prepared:write(p,d)
