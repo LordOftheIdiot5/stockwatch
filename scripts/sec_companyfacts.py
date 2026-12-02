@@ -5,7 +5,7 @@ from datetime import datetime, timezone, date, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
-from sec_filings import CIK, EXCHANGES, ACCESSION, iso
+from sec_filings import CIK, EXCHANGES, ACCESSION, iso, load_seeds
 ROOT=Path(__file__).resolve().parents[1]
 DOCS="https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
 TAGS={"RevenueFromContractWithCustomerExcludingAssessedTax":"USD","Revenues":"USD","SalesRevenueNet":"USD","NetIncomeLoss":"USD","OperatingIncomeLoss":"USD","Assets":"USD","Liabilities":"USD","StockholdersEquity":"USD","CashAndCashEquivalentsAtCarryingValue":"USD","NetCashProvidedByUsedInOperatingActivities":"USD","PaymentsToAcquirePropertyPlantAndEquipment":"USD","EarningsPerShareDiluted":"USD/shares","CommonStockSharesOutstanding":"shares","LongTermDebtCurrent":"USD","LongTermDebtNoncurrent":"USD"}
@@ -49,14 +49,14 @@ def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
         tmp=p.with_suffix(".tmp");tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8");tmp.replace(p)
     idx=out/"index.json";prior=read(idx,{})
     if str(prior.get("lastAttempt",""))[:10]==now.date().isoformat():return prior
-    seeds=read(root/"data/us-equity-seed.json",{})["records"]
+    seeds=load_seeds(root)
     ids={}
     for seed in seeds:
         if CIK.fullmatch(str(seed.get("cik",""))) and seed.get("mic") in EXCHANGES and seed.get("identityStatus")=="sec_ticker_exchange_association":
             ids.setdefault(seed["cik"],[]).append(seed["id"])
     agent=(agent if agent is not None else os.environ.get("STOCKWATCH_SEC_USER_AGENT","")).strip()
     allowed="@" in agent;stopped=False;status={}
-    for cik,listings in list(ids.items())[:50]:
+    for cik,listings in list(ids.items())[:56]:
         dest=out/(cik+".json");old=read(dest,{});records=old.get("records",{})
         last=old.get("lastSuccess")
         state="awaiting_contact" if not allowed else "deferred" if stopped else "error"
