@@ -64,7 +64,7 @@ def build(coverage, signals, health, entitlements):
     by_venue = defaultdict(Counter)
     queue = []
     valid_groups = {"monitored", "target", "registry"}
-    valid_source_statuses = {"scanner", "pair_observation", "missing"}
+    valid_source_statuses = {"scanner", "pair_observation", "licensed_eod", "missing"}
     for listing in records:
         ident = listing["id"]
         group = listing.get("group")
@@ -91,6 +91,8 @@ def build(coverage, signals, health, entitlements):
                 slot["datedPrice"] += 1
             if status == "pair_observation":
                 slot["pairOnly"] += 1
+            if status == "licensed_eod":
+                slot["licensedEod"] += 1
             if d == target:
                 slot["targetDatedPrice"] += 1
             if d is not None and d < target:
@@ -128,7 +130,7 @@ def build(coverage, signals, health, entitlements):
                 "lastSavedKind": status, "quality": quality,
                 "reviewedIdentity": exact, "licensedHistory": history,
                 "needsSourcePrice": status == "missing",
-                "needsDailyVerification": not (group == "monitored" and quality == "comparable"),
+                "needsDailyVerification": not ((group == "monitored" and quality == "comparable") or (status == "licensed_eod" and d == target)),
                 "reasons": reasons
             })
     if counts["datedPrice"] != summary.get("priced") or counts["missingPrice"] != summary.get("missingPrice"):
@@ -168,6 +170,7 @@ def build(coverage, signals, health, entitlements):
             "monitoredUnconfirmed": counts["monitoredUnconfirmed"],
             "monitoredUnavailable": counts["monitoredUnavailable"],
             "pairOnly": counts["pairOnly"],
+            "licensedEod": counts["licensedEod"],
             "exactIdentity": counts["exactIdentity"],
             "identityNeedsReview": counts["identityNeedsReview"],
             "licensedHistory": counts["licensedHistory"],
@@ -178,7 +181,7 @@ def build(coverage, signals, health, entitlements):
         "byVenue": [
             {"venue": venue, **{key: values.get(key, 0) for key in (
                 "listings", "monitored", "target", "registry", "datedPrice",
-                "targetDatedPrice", "olderDatedPrice", "missingPrice", "pairOnly",
+                "targetDatedPrice", "olderDatedPrice", "missingPrice", "pairOnly", "licensedEod",
                 "monitoredComparable", "monitoredOlder", "monitoredNo_volume",
                 "monitoredUnconfirmed", "monitoredUnavailable",
                 "exactIdentity", "identityNeedsReview", "licensedHistory", "historyMissing"
