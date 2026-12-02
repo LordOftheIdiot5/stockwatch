@@ -61,4 +61,28 @@ class BriefingTests(unittest.TestCase):
         self.assertIn('id="grid"',page)
         self.assertIn("https://www.kap.org.tr/tr/Bildirim/1575359",page)
         self.assertIn("neither realized revenue nor profit",page)
+    def test_live_coverage_separate_from_inventory(self):
+        html="<p><strong>Combined dated coverage: 2 / 2</strong> · 1 unique additional listings from current Nasdaq/Euronext snapshots beyond 1 existing dated listings. Not a completed-session freshness count.</p>"
+        r=b.build(self.stock,self.freight,self.energy,self.leivro,self.as_of,live_html=html,observed_at="2026-12-02T13:00:00+00:00",public_aggregate=True)
+        self.assertEqual(r["publication"],"public_aggregate_noindex")
+        self.assertEqual(r["daily"]["stockwatch"]["datedPrices"],1)
+        self.assertEqual(r["daily"]["currentPriceCoverage"]["combined"],2)
+        self.assertIn("Combined current-only price coverage",b.render(r))
+        self.assertIn("noindex",b.render(r))
+        self.assertNotIn("REVIEW CANDIDATE",b.render(r))
+    def test_live_coverage_wrong_baseline_is_unavailable(self):
+        html="<p><strong>Combined dated coverage: 2 / 3</strong> · 1 unique additional listings from current Nasdaq/Euronext snapshots beyond 1 existing dated listings. Not a completed-session freshness count.</p>"
+        r=b.build(self.stock,self.freight,self.energy,self.leivro,self.as_of,live_html=html,observed_at="2026-12-02T13:00:00+00:00")
+        self.assertIsNone(r["daily"]["currentPriceCoverage"])
+        self.assertIn("currentPriceCoverage",r["unavailable"])
+    def test_us_grid_aggregate_no_raw_hours(self):
+        core=["CISO","ERCO","ISNE","MISO","NYIS","PJM","SWPP"]
+        d={"schemaVersion":1,"source":"U.S. Energy Information Administration, Form EIA-930","dataStatus":"preliminary_reported_values","methodologyUrl":b.EIA_METHOD,"rightsUrl":b.EIA_RIGHTS,"units":{"hourly":"MW","dailyEnergy":"MWh"},"date":"2026-11-30","retrievedAt":"2026-12-02T12:00:00+00:00","authorityCount":7,"coreCount":7,
+            "authorities":[{"code":c,"name":c,"date":"2026-11-30","hours":24,"coreMarket":True,"peakDemandMW":1000,"demandMWh":20000,"generationMWh":21000,"hourly":[1]} for c in core]}
+        r=b.build(self.stock,self.freight,self.energy,self.leivro,self.as_of,us_grid=d)
+        self.assertEqual(len(r["daily"]["usGrid"]["core"]),7)
+        self.assertNotIn("hourly",r["daily"]["usGrid"]["core"][0])
+        self.assertIn("No national total",b.render(r))
+        d["date"]="2026-11-01"
+        self.assertIsNone(b.build(self.stock,self.freight,self.energy,self.leivro,self.as_of,us_grid=d)["daily"]["usGrid"])
 if __name__=="__main__":unittest.main()
