@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T14:06:54Z",
+  "generated": "2026-12-02T14:13:49Z",
   "items": [
     {
       "id": "DSV.CO:0932f660cfc9b79ee9987d389117693a88cdd27cb7e41d0b24c0172fc53ff40f",
@@ -45,6 +45,31 @@
       "relevance": "review",
       "identityReviewReason": "no issuer-specific headline reference",
       "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "EL.PA:317821d0bd3c396a5964aad8db9482fe77ed6ed2c7874ea0521cf21b60e5145f",
+      "ticker": "EL.PA",
+      "name": "EssilorLuxottica",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "L'action EssilorLuxottica cède 45 % sur un an et rebondit après un rachat italien",
+      "english": "EssilorLuxottica's share price falls 45% over one year and rebounds after an Italian buyout",
+      "publisher": "Idéal Investisseur",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQS1lZMS1SeEdOQUlhZVNXMU5LZGNYTTNGQmxpRjFSTUZlOGhoMmQtS1IxeWxzTm1iY1lYT1Rvd0FuTlB3U01aYUZCemJfTkJONUJSaFFHUUI0Y0pRNjRFUFVKUjc3cUp4eXJJVVRwUldRS1Zxeng5UEJWYi1Tb3ZzZ1RWSVBFVzN5STFRbVNrYlNIQjRUVUtZYlJFSXhVTkJSWTdUTnJYVmhhWnM0TzJQQ3I4RFJZQXdUb2U4RG80bUpxVmlYQXQydUVsbTRaZw?oc=5",
+      "published": "2026-12-02T14:00:00Z",
+      "lang": "fr",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -2547,47 +2572,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "YAR.OL:80d86b246b5f1d3c147a37ba907b23f9c3e4652e48790a8323a0a94c54c6d331",
-      "ticker": "YAR.OL",
-      "name": "Yara",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "JP Morgan upgrades Yara to overweight (underweight), target price NOK 470 (390)",
-      "english": null,
-      "publisher": "www.marketscreener.com",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNN3BIWFBobF9qNktvYXlDaWEzS2xnS1ZsOE5kM3BtUktFQlBjekNHVG5nTVBoT3hJS1p1bGY0c0ozZXgwUGo1M19XNGtQLUNseXBWajBJRjRTYUxyTkZjMDlHbzNwQUhqb3pYN1hmdkhEOS1NZWNCU2ZyWEFpbVNLeDBRUUxINDNsSEdmaUpTMnVpcElFNG05Q2ZtbzJSVDB2YlhYTmxNcG1FdEJWTkpIOXY5dUlTM0VGU2tGYnJPTlh5SWZTOFE?oc=5",
-      "published": "2026-12-02T05:13:19Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 3583,
+  "totalStored": 3585,
   "limit": 100,
   "quality": {
-    "total": 3583,
-    "relevant": 2283,
-    "review": 1157,
+    "total": 3585,
+    "relevant": 2284,
+    "review": 1158,
     "duplicates": 192,
     "issuerLinked": 450,
-    "namedReferences": 1976,
-    "withheldFromIssuerEvents": 1157,
+    "namedReferences": 1977,
+    "withheldFromIssuerEvents": 1158,
     "identityTiers": {
       "issuer_verified": 450,
-      "named_reference": 1976,
-      "review_candidate": 1157
+      "named_reference": 1977,
+      "review_candidate": 1158
     },
     "driverClassification": {
       "version": 1,
@@ -2609,7 +2609,7 @@
       "Contracts": 321,
       "Capital & ownership": 6,
       "Management": 138,
-      "General": 2465
+      "General": 2467
     }
   }
 }
