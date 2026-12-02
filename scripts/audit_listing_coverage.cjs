@@ -44,18 +44,19 @@ function build(inventory,inputs){
    identityStatus:isin&&mic?'isin_and_mic':figi&&mic?'figi_and_mic':mic?'mic_only':'legacy_ticker',
    priceStatus:hasPrice?status:'missing',priceDate:hasPrice?r.date:null,
    licensedHistory,sector:realSector(primary.sector)?primary.sector:null,
+   sectorStatus:realSector(primary.sector)?(primary.sectorStatus==='editorial_candidate'?'editorial_candidate':'existing_editorial'):null,
    descriptionAvailable:nonempty(primary.description),
    newsRecords:items.get(r.id)?.size||0,newsAssociation:'exact_archive_ticker_only',
    fundamentalsAvailable:hasFundamentals,operatingMetricsAvailable:hasOperating,
    next:!hasPrice?'authorized_price_source':!isin||!mic?'identity_evidence':!hasFundamentals?'issuer_financials':!licensedHistory?'authorized_history':'enrich_profile'};
  });
  const summarize=rows=>({listings:rows.length,priced:rows.filter(r=>r.priceStatus!=='missing').length,missingPrice:rows.filter(r=>r.priceStatus==='missing').length,
-  isinAndMic:rows.filter(r=>r.identityStatus==='isin_and_mic').length,figiAndMic:rows.filter(r=>r.figi&&r.mic).length,sector:rows.filter(r=>r.sector).length,
+  isinAndMic:rows.filter(r=>r.identityStatus==='isin_and_mic').length,figiAndMic:rows.filter(r=>r.figi&&r.mic).length,sector:rows.filter(r=>r.sector).length,sectorEditorialCandidates:rows.filter(r=>r.sectorStatus==='editorial_candidate').length,
   descriptions:rows.filter(r=>r.descriptionAvailable).length,news:rows.filter(r=>r.newsRecords>0).length,fundamentals:rows.filter(r=>r.fundamentalsAvailable).length,operating:rows.filter(r=>r.operatingMetricsAvailable).length,licensedHistory:rows.filter(r=>r.licensedHistory).length});
  if(records.length!==inventory.total)throw Error('Inventory denominator mismatch');
  const byVenue=Object.fromEntries([...new Set(records.map(r=>r.venue))].sort().map(v=>[v,summarize(records.filter(r=>r.venue===v))]));
  const byGroup=Object.fromEntries(['monitored','target','registry'].map(g=>[g,summarize(records.filter(r=>r.group===g))]));
- return {schemaVersion:1,generated:signals.generated,notice:'Coverage of exact UI listing IDs, not unique issuers or verified security deduplication. Candidate FIGIs are not verified. Prices are dated observations, not proof of display or storage entitlements. News counts use exact non-SEC archive ticker IDs only; missing matches do not mean no news. Fundamentals and descriptions count only explicit fields in the inspected files. No provider requests or fabricated data.',summary:summarize(records),byVenue,byGroup,records};
+ return {schemaVersion:1,generated:signals.generated,notice:'Coverage of exact UI listing IDs, not unique issuers or verified security deduplication. Candidate FIGIs are not verified. Prices are dated observations, not proof of display or storage entitlements. News counts use exact non-SEC archive ticker IDs only; missing matches do not mean no news. Fundamentals and descriptions count only explicit fields in the inspected files. Sector totals include editorial navigation groupings, not official or source-verified classifications; new registry candidates are counted separately. No provider requests or fabricated data.',summary:summarize(records),byVenue,byGroup,records};
 }
 function run(){
  const read=f=>JSON.parse(fs.readFileSync(path.join(ROOT,f),'utf8'));
