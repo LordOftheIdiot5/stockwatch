@@ -43,10 +43,12 @@ class BriefingTests(unittest.TestCase):
         self.assertIn("noindex",page)
     def test_grid_evidence_dates_and_identity(self):
         theme=self.report()["themes"][0]
-        self.assertEqual(len(theme["evidence"]),7)
+        self.assertEqual(len(theme["evidence"]),8)
         self.assertEqual(theme["completedWeekEvidence"],[])
         self.assertEqual(theme["evidence"][0]["id"],"us-doe-distribution")
         self.assertTrue(all(r["identityStatus"]=="candidate_not_joined" for r in theme["evidence"]))
+        astor=next(r for r in theme["evidence"] if r["id"]=="astor-us-contract")
+        self.assertEqual((astor["eventDate"],astor["date"]),("2026-03-24","2026-03-25"))
         hitachi=next(r for r in theme["evidence"] if r["id"]=="hitachi-ms")
         self.assertIsNone(hitachi["entities"][0]["listingHint"])
         self.assertEqual(hitachi["entities"][1]["listingHint"],"TSE:6501")
