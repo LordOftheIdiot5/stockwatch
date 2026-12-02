@@ -588,7 +588,7 @@ function licensedReferenceRows(index,universe){
  const ids=new Map(universe.filter(r=>r.referenceOnly).map(r=>[r.ticker,r]));
  const valid=new Map();
  for(const p of index?.records||[]){
-  if(!ids.has(p.listingId)||(p.publicDisplayPermitted!==true&&(p.publicDisplayPermitted!==undefined||p.redistributionPermitted!==true))||p.priceType!=='end_of_day'||!Number.isFinite(p.close)||p.close<=0||!Number.isFinite(p.changePct)||!/^\d{4}-\d{2}-\d{2}$/.test(p.lastDate||'')||!/^data\/licensed-reference-history\/[a-f0-9]{32}\.json$/.test(p.historyPath||'')||!p.source||!p.licenseReference||!p.currency)continue;
+  if(!ids.has(p.listingId)||(p.publicDisplayPermitted!==true&&(p.publicDisplayPermitted!==undefined||p.redistributionPermitted!==true))||p.priceType!=='end_of_day'||!Number.isFinite(p.close)||p.close<=0||(!Number.isFinite(p.changePct)&&!(p.observations===1&&p.changePct===null&&p.previousDate===null))||!/^\d{4}-\d{2}-\d{2}$/.test(p.lastDate||'')||!/^data\/licensed-reference-history\/[a-f0-9]{32}\.json$/.test(p.historyPath||'')||!p.source||!p.licenseReference||!p.currency)continue;
   valid.set(p.listingId,p);
  }
  return valid;
@@ -620,7 +620,7 @@ async function licensedPricePage(){
  const d=await get(q.historyPath).catch(()=>null);
  if(!d||d.listingId!==q.listingId||(d.publicDisplayPermitted!==true&&(d.publicDisplayPermitted!==undefined||d.redistributionPermitted!==true))||d.priceType!=='end_of_day'||d.currency!==q.currency||d.source!==q.source||d.licenseReference!==q.licenseReference||!Array.isArray(d.bars)){target.innerHTML='<div class="sw-note">Licensed history unavailable or inconsistent.</div>';return}
  const bars=d.bars.filter(x=>Number.isFinite(x.close)&&x.close>0).map(x=>({date:x.date,value:x.close}));
- target.innerHTML='<div class="sw-history-source"><strong>'+E(q.source)+'</strong><span>'+E(q.currency)+' · '+(d.adjusted?'Adjusted':'Unadjusted')+' closes · '+E(q.lastDate)+'</span><a class="sw-textlink" href="'+E(link(d.sourceUrl))+'">Source ↗</a> <a class="sw-textlink" href="'+E(link(d.licenseReference))+'">Licence ↗</a></div>'+lineGraph(bars,{label:row.name+' · licensed EOD close',unit:q.currency})+'<p class="sw-meta">Change is between consecutive recorded closes; missing sessions are not filled. These observations are separate from the legacy scanner signals.</p>';
+ target.innerHTML='<div class="sw-history-source"><strong>'+E(q.source)+'</strong><span>'+E(q.currency)+' · '+(d.adjusted?'Adjusted':'Unadjusted')+' closes · '+E(q.lastDate)+'</span><a class="sw-textlink" href="'+E(link(d.sourceUrl))+'">Source ↗</a> <a class="sw-textlink" href="'+E(link(d.licenseReference))+'">Licence ↗</a></div>'+(bars.length===1?'<p class="sw-meta">First dated observation: '+E(N(bars[0].value,4))+' '+E(q.currency)+' · '+E(bars[0].date)+'. No return or trend is available yet.</p>':lineGraph(bars,{label:row.name+' · licensed EOD close',unit:q.currency}))+'<p class="sw-meta">Change is between consecutive recorded closes; missing sessions are not filled. These observations are separate from the legacy scanner signals.</p>';
 }
 function directoryRows(){
  const base=researchUniverse(companies(),state.researchTargets,state.researchCoverage);

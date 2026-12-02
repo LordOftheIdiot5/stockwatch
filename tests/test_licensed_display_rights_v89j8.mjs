@@ -34,3 +34,10 @@ test('missing display permission is denied',()=>{
  assert.equal(rows({records:[q]},universe).has(listingId),false);
  assert.equal(native.authorized(q,q),false);
 });
+
+test('one authorized close is displayed without an invented return',()=>{
+ const first={...sample,observations:1,previousDate:null,changePct:null};
+ assert.equal(rows({records:[first]},universe).get(listingId).close,102);
+ assert.equal(rows({records:[{...first,observations:2}]},universe).has(listingId),false);
+ assert.equal(rows({records:[{...first,publicDisplayPermitted:false}]},universe).has(listingId),false);
+});

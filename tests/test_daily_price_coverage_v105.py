@@ -80,6 +80,20 @@ class TestDailyPriceCoverageV105(unittest.TestCase):
         self.assertIn("No automated vendor queries", queue["notice"])
         self.assertIn("do not alter the existing heatmap", score["notice"])
 
+    def test_first_licensed_price_counts_without_history_or_scanner_return(self):
+        changed=copy.deepcopy(self.coverage)
+        row=next(r for r in changed["records"] if r["group"]!="monitored" and r["priceStatus"]=="missing")
+        row["priceStatus"]="licensed_eod"
+        row["priceDate"]=self.health["priceFreshness"]["comparisonDate"]
+        changed["summary"]["priced"]+=1
+        changed["summary"]["missingPrice"]-=1
+        score,queue=self.make(coverage=changed)
+        self.assertEqual(score["summary"]["datedPrice"],self.coverage["summary"]["priced"]+1)
+        self.assertEqual(score["summary"]["licensedEod"],1)
+        entry=next(r for r in queue["candidates"] if r["id"]==row["id"])
+        self.assertFalse(entry["needsSourcePrice"])
+        self.assertFalse(entry["needsDailyVerification"])
+
     def test_rejects_mismatched_snapshot_and_missing_security(self):
         bad = copy.deepcopy(self.coverage)
         bad["records"] = bad["records"][1:]
