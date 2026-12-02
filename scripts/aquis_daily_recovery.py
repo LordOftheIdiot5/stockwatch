@@ -1,9 +1,9 @@
 """Direct prior-day Aquis EU Nordic trade acquisition; review-only until rights and schema acceptance.
 No browser, no provider key, no raw/price logging, no publication or storage.
 """
-import csv, io, json, re
+import argparse, csv, io, json, os, re
 from collections import Counter, defaultdict
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta, date
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
@@ -139,6 +139,62 @@ NATIVE_KEYS={"msgtype","securityid","isin","currency","mic","tradetype","quantit
 # Recognize only quoted, explicitly named scalar fields. This is diagnostic,
 # not a complete message decoder or a price acceptance path.
 NATIVE_TOKEN=re.compile(r'"([A-Za-z][A-Za-z0-9_ ]*)"\s*:\s*("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null)(?=\s*[,}\]])')
+
+def projected_private_records(client,now):
+    """Reuse the pinned verified Nordic reference receipt; no writes or exports."""
+    from nasdaq_reference_rollout import get,RECEIPT,RECEIPT_SHA
+    from nasdaq_reference_review import review,inventory
+    meta=json.loads(get(client,RECEIPT,RECEIPT_SHA))
+    digest=meta["objectSha256"]; source_date=date.fromisoformat(meta["sourceDate"])
+    key=meta["objectKey"]
+    observed=datetime.fromisoformat(meta["mappingObservedAt"])
+    if (meta.get("schemaVersion")!=1 or meta.get("readbackVerified") is not True
+        or meta.get("publicPublication") is not False or meta.get("currentStateEstablished") is not False
+        or not re.fullmatch(r"[a-f0-9]{64}",digest)
+        or key!="listing-identity/v1/nordic/"+str(source_date)+"/"+digest+".json"
+        or not 0<=(now.date()-source_date).days<=14 or observed.tzinfo is None or observed>now):
+        raise ValueError("private receipt scope")
+    doc=json.loads(get(client,key,digest))
+    if (doc.get("schemaVersion")!=1 or doc.get("group")!="nordic" or doc.get("source")!="ESMA FIRDS"
+        or doc.get("sourceDate")!=str(source_date) or doc.get("currentStateEstablished") is not False
+        or doc.get("publicPublication") is not False or doc.get("candidateMatches")!=meta.get("candidateMatches")
+        or len(doc["records"])!=doc.get("candidateMatches") or len(doc["records"])>335):
+        raise ValueError("private reference scope")
+    inv,symbols=inventory(ROOT)
+    fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
+    report=review(doc["records"],inv,symbols,fixed,require_missing=False)
+    known={r["id"]:r for r in inv}
+    admitted=[r for r in doc["records"] if r["listingId"] in known
+        and known[r["listingId"]].get("mic")==r["mic"] and known[r["listingId"]].get("figi")==r["figi"]
+        and r["currency"]==CCY.get(r["mic"]) and r["listingId"] in symbols
+        and isinstance(symbols[r["listingId"]],str) and 0<len(symbols[r["listingId"]].strip())<=40]
+    if len(admitted)!=report["candidateRows"] or len(admitted)<225:raise ValueError("reference projection coverage")
+    return admitted
+def private_records(now):
+    import boto3
+    from botocore.config import Config
+    from private_r2_archive import configuration
+    account=configuration(os.environ,smoke_only=True)
+    client=boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",
+        region_name="auto",aws_access_key_id=os.environ["STOCKWATCH_R2_ACCESS_KEY_ID"],
+        aws_secret_access_key=os.environ["STOCKWATCH_R2_SECRET_ACCESS_KEY"],
+        config=Config(signature_version="s3v4",connect_timeout=15,read_timeout=30,retries={"max_attempts":2}))
+    return projected_private_records(client,now)
+# Native binary timestamp is UTC epoch nanoseconds. Text dump may render a
+# compact ISO date/time; recognize exact date/time shapes, not arbitrary numbers.
+NATIVE_TIME=re.compile(r'"(timestamp_|pubTimestamp_)"\s*:\s*"?(\d{8}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z?|\d{8}T\d{6}(?:\.\d{1,9})?Z?|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z?|\d{19})"?(?=\s*[,}\]])',re.I)
+def native_timestamp(value):
+    if re.fullmatch(r"\d{19}",value):
+        seconds,ns=divmod(int(value),10**9)
+        return datetime.fromtimestamp(seconds,timezone.utc)+timedelta(microseconds=ns//1000)
+    match=re.fullmatch(r"(\d{8})T(\d{2}):?(\d{2}):?(\d{2})(?:\.(\d{1,9}))?Z?",value)
+    if match:
+        d,h,m,s,frac=match.groups()
+        return datetime.strptime(d+h+m+s,"%Y%m%d%H%M%S").replace(tzinfo=timezone.utc,microsecond=int((frac or "").ljust(6,"0")[:6]))
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z?",value):
+        return datetime.fromisoformat(value.removesuffix("Z")+"+00:00")
+    raise ValueError("unknown native timestamp")
+
 def native_fields(line):
     out={}
     for m in NATIVE_TOKEN.finditer(line):
@@ -149,13 +205,17 @@ def native_fields(line):
         value=str(value).strip()
         if name in out and out[name]!=value:raise ValueError("ambiguous native field")
         out[name]=value
+    for m in NATIVE_TIME.finditer(line):
+        name=norm(m.group(1)); value=m.group(2)
+        if name in out and out[name]!=value:raise ValueError("ambiguous timestamp")
+        out[name]=value
     if "msgtype" not in out:raise ValueError("native message header not recognized")
     return out
 def native_review(raw,mapping,known):
     # v4.2 message 8 = definition, 5 = trade, 6 = bust.
     # This diagnostic deliberately does not interpret price scaling or flags.
     types=Counter(); shapes=defaultdict(set); definitions={}; conflicts=set(); trades=Counter()
-    unmatched=0; lexical=Counter(); sample_shape=None
+    unmatched=0; lexical=Counter(); time_days=Counter(); conditions=Counter(); sample_shape=None
     for n,line in enumerate(io.BytesIO(raw),1):
         if n>MAX_ROWS:raise ValueError("row limit")
         decoded=line.decode("utf-8-sig")
@@ -182,7 +242,13 @@ def native_review(raw,mapping,known):
             value=pairs.get("price") or ""
             lexical["price_decimal" if re.fullmatch(r"\d+\.\d+",value) else "price_integer" if value.isdigit() else "price_unknown"]+=1
             value=pairs.get("timestamp") or ""
-            lexical["timestamp_iso" if re.match(r"\d{4}-\d\d-\d\dT",value) else "timestamp_integer" if value.isdigit() else "timestamp_unknown"]+=1
+            conditions[pairs.get("tradetype") if pairs.get("tradetype") in {"1","2","3","4","5","6","12"} else "unknown"]+=1
+            try:
+                observed=native_timestamp(value);time_days[str(observed.date())]+=1
+                lexical["timestamp_decoded"]+=1
+                published=native_timestamp(pairs.get("pubtimestamp") or "")
+                lexical["publication_time_ordered" if published>=observed else "publication_before_trade"]+=1
+            except (ValueError,OverflowError,OSError):lexical["timestamp_or_publication_incomplete"]+=1
     matches=set()
     for sid,(isin,currency,mic) in definitions.items():
         target=mapping.get((isin,currency))
@@ -190,13 +256,15 @@ def native_review(raw,mapping,known):
             matches.add(target["listingId"])
     return {"messageCounts":dict(types),"fieldNamesByType":{k:sorted(v) for k,v in shapes.items()},
         "definitions":len(definitions),"definitionConflicts":len(conflicts),"tradeSecurityIds":len(trades),
-        "unparsedMessages":unmatched,"unparsedShape":sample_shape,"valueShapes":dict(lexical),
+        "unparsedMessages":unmatched,"unparsedShape":sample_shape,"valueShapes":dict(lexical),"tradeDates":dict(time_days),"tradeTypes":dict(conditions),
         "exactIdentityTradeMatches":len(matches),"missingBaselineTradeMatches":sum(not known[i].get("priceDate") for i in matches),
         "validatedPrices":0,"publicPublication":False}
 def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--expanded",action="store_true");args=p.parse_args()
+    now=datetime.now(timezone.utc)
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
-    mapping,known=targets(inv,fixed)
+    mapping,known=targets(inv,fixed,private_records(now) if args.expanded else None)
     raw=acquire()
     print("AQUIS_SOURCE_RECEIVED "+json.dumps({"bytes":len(raw),"targetMappings":len(mapping)}),flush=True)
     if norm(raw[:100].decode("utf-8-sig",errors="replace")).startswith("msgtype") or raw.lstrip().startswith(b"{{"):
