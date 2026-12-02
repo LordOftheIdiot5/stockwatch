@@ -1,6 +1,6 @@
 """Daily Euronext last-trade research using the existing verified reference receipt.
 No repeated OpenFIGI/ESMA discovery; no public quote export.
-Private retention remains opt-in under the existing reviewed source scope.
+Private daily derived retention uses an explicit narrow reviewed policy; broader archive controls are unchanged.
 """
 import argparse,json,os
 from datetime import datetime,timezone
@@ -9,7 +9,7 @@ from euronext_price_stage import inspect
 from expanded_euronext_coverage import joined
 from esef_bulk_fundamentals import read_reference,iso_day
 from exchange_identity import valid_isin
-from private_r2_archive import configuration
+from private_r2_archive import BUCKET,configuration,storage_configuration
 from euronext_price_coverage import ROOT
 RECEIPT_SHA="7bc75bf9146cef3d8b00bb28c354903a79724a027f4df58506df1db7523f3c3a"
 
@@ -38,16 +38,44 @@ def candidates_for_queue(queue,doc,today):
     joined(queue,out)
     return out
 
+def internal_daily_policy(policy,env):
+    required={"schemaVersion":1,"provider":"Euronext",
+        "sourceUrl":"https://marketdata.euronext.com/data-reporting-service/trades-file",
+        "termsReviewed":"2026-12-02","termsClauses":[1,5,6,7,8],
+        "purpose":"internal_business_research","sourceWindow":"PREVIOUS_TRADING_DAY",
+        "privateBucket":BUCKET,"maximumObservationsPerListingPerRun":1,
+        "privateDerivedRetention":True,"rawFileRetention":False,"publicPriceDisplay":False,
+        "paidAnalyticsDistribution":False,"commercialExport":False}
+    if not isinstance(policy,dict) or any(type(policy.get(k)) is not type(v) or policy[k]!=v for k,v in required.items()):
+        raise ValueError("internal daily policy scope")
+    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in ("schedule","push","workflow_dispatch"):
+        raise ValueError("internal daily retention requires trusted main run")
+    if env.get("STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED")=="true":
+        raise ValueError("internal daily retention disabled")
+    return storage_configuration(env)
+
+def retain_internal(client,quotes,markets):
+    from euronext_last_trade_r2 import archive
+    if len({q["listingId"] for q in quotes})!=len(quotes):
+        raise ValueError("more than one daily observation per listing")
+    return archive(client,quotes,markets)
+
 def main():
     import boto3
     from botocore.config import Config
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--retain-private",action="store_true")
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--retain-private",action="store_true")
+    mode.add_argument("--retain-internal-daily",action="store_true")
     args=p.parse_args()
     if args.retain_private:
         from euronext_archive_preflight import check
         check("true",os.environ.get("STOCKWATCH_R2_RETENTION_APPROVED",""),os.environ.get("STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED",""),os.environ.get("GITHUB_REF",""))
-    account=configuration(os.environ,smoke_only=not args.retain_private)
+    if args.retain_internal_daily:
+        policy=json.loads((ROOT/"scripts/euronext-internal-daily-policy.json").read_text())
+        account=internal_daily_policy(policy,os.environ)
+    else:
+        account=configuration(os.environ,smoke_only=not args.retain_private)
     client=boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",region_name="auto",
         aws_access_key_id=os.environ["STOCKWATCH_R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["STOCKWATCH_R2_SECRET_ACCESS_KEY"],
         config=Config(signature_version="s3v4",connect_timeout=15,read_timeout=45,retries={"max_attempts":2}))
@@ -59,6 +87,8 @@ def main():
     if args.retain_private:
         from euronext_last_trade_r2 import archive_live
         retain=archive_live
+    elif args.retain_internal_daily:
+        retain=lambda quotes,markets:retain_internal(client,quotes,markets)
     result=inspect(queue,ids,retain=retain,latest_only=True)
     if not result["ephemeralDatedObservations"]:raise ValueError("no daily observations")
 if __name__=="__main__":

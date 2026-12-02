@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "provider": "Euronext",
+  "sourceUrl": "https://marketdata.euronext.com/data-reporting-service/trades-file",
+  "termsReviewed": "2026-12-02",
+  "termsClauses": [
+    1,
+    5,
+    6,
+    7,
+    8
+  ],
+  "purpose": "internal_business_research",
+  "sourceWindow": "PREVIOUS_TRADING_DAY",
+  "privateBucket": "stockwatch-private-market-history",
+  "maximumObservationsPerListingPerRun": 1,
+  "privateDerivedRetention": true,
+  "rawFileRetention": false,
+  "publicPriceDisplay": false,
+  "paidAnalyticsDistribution": false,
+  "commercialExport": false,
+  "notes": "Current owner-stated service has no fee and does not sell price datasets. Clause 1 permits use free of charge except distribution. Narrow private daily research use only; no determination of rights for future paid intelligence or indirect commercial benefit. Existing general raw archive controls remain unchanged."
+}

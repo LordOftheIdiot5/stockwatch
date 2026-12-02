@@ -1,8 +1,8 @@
-import sys,unittest
+import sys,unittest,json
 from datetime import date
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from euronext_daily_receipt import candidates_for_queue
+from euronext_daily_receipt import candidates_for_queue,internal_daily_policy,retain_internal
 class DailyReceipt(unittest.TestCase):
     def setUp(self):
         self.row={"id":"ref:XOSL:EQNR","mic":"XOSL","figi":"BBG000B1QYY3","isin":None,"identityStatus":"figi_and_mic"}
@@ -19,4 +19,17 @@ class DailyReceipt(unittest.TestCase):
         with self.assertRaises(ValueError):candidates_for_queue(self.queue,self.doc,date(2026,12,2))
         self.row["figi"]=self.c["figi"]
         with self.assertRaises(ValueError):candidates_for_queue(self.queue,self.doc,date(2026,12,20))
+    def test_scoped_internal_policy_and_storage(self):
+        policy=json.loads((Path(__file__).resolve().parents[1]/"scripts/euronext-internal-daily-policy.json").read_text())
+        env={"GITHUB_REF":"refs/heads/main","GITHUB_EVENT_NAME":"schedule","STOCKWATCH_R2_BUCKET":"stockwatch-private-market-history","STOCKWATCH_R2_ACCOUNT_ID":"a"*32,"STOCKWATCH_R2_ACCESS_KEY_ID":"fixture","STOCKWATCH_R2_SECRET_ACCESS_KEY":"fixture"}
+        self.assertEqual(internal_daily_policy(policy,env),"a"*32)
+        for k in ("rawFileRetention","publicPriceDisplay","paidAnalyticsDistribution","commercialExport"):
+            with self.assertRaises(ValueError):internal_daily_policy({**policy,k:True},env)
+        for changes in ({"GITHUB_REF":"refs/heads/feature"},{"GITHUB_EVENT_NAME":"pull_request"},{"STOCKWATCH_R2_BUCKET":"public"},{"STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED":"true"}):
+            with self.assertRaises(ValueError):internal_daily_policy(policy,{**env,**changes})
+        from private_r2_archive import configuration
+        with self.assertRaises(ValueError):configuration(env)
+    def test_daily_storage_does_not_accept_duplicate_listings(self):
+        with self.assertRaises(ValueError):
+            retain_internal(None,[{"listingId":"x"},{"listingId":"x"}],[])
 if __name__=="__main__":unittest.main()
