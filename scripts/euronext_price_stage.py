@@ -88,7 +88,7 @@ def stage(raw,expected):
         # Float is never used to choose or compare the original trade price.
         candidates.append({"listingId":expected[key[:2]][0],"mic":key[1],"date":key[2],
             "currency":next(iter(currencies)),"lastTradePrice":latest[0][2],
-            "lastTradeAt":last_time.isoformat(),"observedEligibleTrades":len(eligible),
+            "lastTradeAt":last_time.isoformat(),"lastPublicationAt":max(s[1] for s in latest).isoformat(),"observedEligibleTrades":len(eligible),
             "classification":"observed_central_order_book_last_trade_not_official_close",
             "officialClose":False,"publicPublicationAllowed":False,"historicalRetentionApproved":False})
     # Include unknown-only sessions: otherwise an invalid last trade could
@@ -97,7 +97,7 @@ def stage(raw,expected):
     stats["matchedPairs"]=len(matched);stats["derivedSessions"]=len(candidates)
     return candidates,{"counts":dict(stats),"quarantined":dict(reasons)}
 
-def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",retain=None,latest_only=False):
+def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",retain=None,latest_only=False,display=None):
     groups,total,added=joined(queue,candidates)
     out=[];private_candidates=[]
     for market,expected in sorted(groups.items()):
@@ -126,6 +126,8 @@ def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",reta
         if receipt.get("publicPublication") is not False or receipt.get("readbackVerified") is not True or receipt.get("retainedObservations")!=len(private_candidates):
             raise ValueError("Invalid private archive receipt")
         summary.update(internalArchiveWritten=True,retainedPrivateDatedObservations=receipt["retainedObservations"],readbackVerified=True)
+    if display is not None:
+        summary.update(display(private_candidates,out))
     print("EURONEXT_PRICE_STAGE "+json.dumps(summary,sort_keys=True),flush=True)
     return summary
 
