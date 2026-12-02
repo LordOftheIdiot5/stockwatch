@@ -1,0 +1,144 @@
+"""Direct prior-day Aquis EU Nordic trade acquisition; review-only until rights and schema acceptance.
+No browser, no provider key, no raw/price logging, no publication or storage.
+"""
+import csv, io, json, re
+from collections import Counter, defaultdict
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
+from exchange_identity import valid_isin
+from nasdaq_official_csv import amount
+
+ROOT=Path(__file__).resolve().parents[1]
+URL="https://aquis-public-files.s3.eu-west-2.amazonaws.com/market_data/previous/EU_OTH_posttrd_previous.txt"
+MAX_BYTES=128*1024*1024
+MAX_ROWS=2000000
+CCY={"XSTO":"SEK","XCSE":"DKK","XHEL":"EUR","XOSL":"NOK"}
+EXEC={"AQEU","AQEA","AQED"}
+ALIASES={
+    "trade":("tradingdateandtime","tradingdatetime","tradetime","tradedatetime"),
+    "isin":("instrumentidentificationcode","isin","mifidinstrumentsid","mifidinstrumentid"),
+    "price":("price","tradeprice","mifidprice"),
+    "currency":("pricecurrency","currency","mifidcurrency"),
+    "quantity":("quantity","size","tradequantity","mifidquantity"),
+    "venue":("venueofexecution","executionvenue","venue","mic"),
+    "publication":("publicationdateandtime","publicationdatetime","publicationtime"),
+    "id":("transactionidentificationcode","transactionid","tradeid","tradeuniqueidentifier"),
+    "flags":("flags","tradeflags","mmtflags"),
+    "notation":("pricenotation",),
+    "missing":("missingprice",),
+    "system":("tradingsystem",),
+}
+REQUIRED=("trade","isin","price","currency","quantity","venue","publication","id","flags")
+def norm(s):return re.sub(r"[^a-z0-9]","",s.lower())
+def stamp(s):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z",s):raise ValueError("UTC timestamp")
+    return datetime.fromisoformat(s.replace("Z","+00:00"))
+def schema(line):
+    candidates=[]
+    for delim in (",",";","|","\t"):
+        header=next(csv.reader([line],delimiter=delim,strict=True))
+        keys=[norm(x) for x in header]
+        if len(set(keys))!=len(keys):continue
+        mapping={}
+        for name,aliases in ALIASES.items():
+            cols=[i for i,k in enumerate(keys) if k in aliases]
+            if len(cols)==1:mapping[name]=cols[0]
+            elif len(cols)>1:break
+        else:
+            if all(x in mapping for x in REQUIRED):candidates.append((delim,len(header),mapping))
+    if len(candidates)!=1:raise ValueError("unrecognized Aquis trade header")
+    return candidates[0]
+def targets(inventory,fixed,private=None):
+    known={r["id"]:r for r in inventory}
+    if len(known)!=len(inventory):raise ValueError("duplicate inventory")
+    by_id={}
+    for r in inventory:
+        mic=r.get("mic")
+        if mic in CCY and valid_isin(r.get("isin") or ""):
+            by_id[r["id"]]={"listingId":r["id"],"mic":mic,"isin":r["isin"],"currency":CCY[mic]}
+    for r in [*fixed,*(private or [])]:
+        ident=r["listingId"];row=known.get(ident);mic=r["mic"]
+        if not row or row.get("mic")!=mic or mic not in CCY or r.get("currency")!=CCY[mic] or not valid_isin(r["isin"]):continue
+        if row.get("isin") and row["isin"]!=r["isin"]:raise ValueError("inventory ISIN conflict")
+        if ident in by_id and any(by_id[ident][k]!=r[k] for k in ("mic","isin","currency")):raise ValueError("mapping conflict")
+        by_id[ident]={k:r[k] for k in ("listingId","mic","isin","currency")}
+    pairs=defaultdict(list)
+    for r in by_id.values():pairs[(r["isin"],r["currency"])].append(r)
+    return {k:v[0] for k,v in pairs.items() if len(v)==1},known
+def acquire():
+    req=Request(URL,headers={"User-Agent":"Nordl daily regulatory-data source validation (+https://nordl.dev/)","Accept-Encoding":"identity"})
+    with urlopen(req,timeout=40) as response:
+        if response.status!=200 or response.geturl()!=URL:raise ValueError("unexpected source response")
+        raw=response.read(MAX_BYTES+1)
+    if not 0<len(raw)<=MAX_BYTES:raise ValueError("source size")
+    return raw
+def select(raw,mapping,known,now):
+    if now.tzinfo is None or now.utcoffset()!=timedelta(0) or not 0<len(raw)<=MAX_BYTES:raise ValueError("input scope")
+    text=io.StringIO(raw.decode("utf-8-sig"),newline="")
+    first=text.readline()
+    delim,width,idx=schema(first)
+    def get(row,k):return row[idx[k]].strip() if k in idx else ""
+    grouped=defaultdict(list); blocked=set(); seen={}; counts=Counter(); dates=Counter(); venue_counts=Counter()
+    for n,row in enumerate(csv.reader(text,delimiter=delim,strict=True),1):
+        if n>MAX_ROWS:raise ValueError("row limit")
+        if not row:continue
+        if len(row)!=width:raise ValueError("row width")
+        counts["rows"]+=1
+        isin,ccy,venue=get(row,"isin"),get(row,"currency"),get(row,"venue")
+        if venue not in EXEC:continue
+        venue_counts[venue]+=1
+        key=(isin,ccy);target=mapping.get(key)
+        try:
+            trade,pub=stamp(get(row,"trade")),stamp(get(row,"publication"))
+            if not trade<=pub<=now-timedelta(minutes=15) or not 1<=(now.date()-trade.date()).days<=7:
+                raise ValueError("not previous session")
+        except ValueError:
+            counts["bad_date"]+=1
+            if target:blocked.add(key)
+            continue
+        dates[str(trade.date())]+=1
+        if not target:continue
+        counts["matchedRows"]+=1
+        flags=get(row,"flags")
+        # No guessing of unknown flag schemes or correction semantics.
+        if flags not in ("","---","ALGO") or get(row,"missing") or get(row,"notation") not in ("","MONE") or get(row,"system") not in ("","CLOB"):
+            blocked.add(key);counts["withheldConditionRows"]+=1;continue
+        try:
+            price=amount(get(row,"price"));qty=amount(get(row,"quantity"));tid=get(row,"id")
+            if not re.fullmatch(r"[A-Za-z0-9_.:-]{1,120}",tid):raise ValueError("trade ID")
+        except (ValueError,ArithmeticError):
+            blocked.add(key);counts["invalidMatchedRows"]+=1;continue
+        k=(venue,tid);sig=(key,trade,pub,price,qty)
+        if k in seen:
+            if seen[k]!=sig:blocked.update((key,seen[k][0]))
+            continue
+        seen[k]=sig
+        grouped[key].append((trade,pub,venue,price))
+    if not dates or len(dates)!=1:raise ValueError("prior batch has no single verified trade date")
+    out=[]
+    for key,rows in grouped.items():
+        if key in blocked:continue
+        last=max(r[0] for r in rows);same=[r for r in rows if r[0]==last]
+        if len({(r[2],r[3]) for r in same})!=1:blocked.add(key);continue
+        trade,pub,venue,price=max(same,key=lambda r:r[1])
+        out.append({**mapping[key],"executionMic":venue,"price":str(price),"date":str(trade.date()),
+            "tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),"kind":"alternate_venue_last_trade",
+            "source":"Aquis EU delayed regulatory post-trade","publicApproved":False})
+    additional=sum(not known[r["listingId"]].get("priceDate") for r in out)
+    return out,dict(counts)|{"tradeDate":next(iter(dates)),"targetMappings":len(mapping),"executionVenues":dict(venue_counts),
+          "candidateListings":len(out),"missingBaselineCandidates":additional,"withheldListings":len(blocked),
+          "publicPublication":False}
+def main():
+    inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
+    fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
+    mapping,known=targets(inv,fixed)
+    _,summary=select(acquire(),mapping,known,datetime.now(timezone.utc))
+    print("AQUIS_DAILY_REVIEW "+json.dumps(summary,sort_keys=True),flush=True)
+    if not summary["candidateListings"]:raise SystemExit(1)
+if __name__=="__main__":
+    try:main()
+    except Exception as exc:
+        print("AQUIS_DAILY_FAILED "+type(exc).__name__+": "+(str(exc) if type(exc) is ValueError and str(exc) in {"unexpected source response","source size","unrecognized Aquis trade header","row width","prior batch has no single verified trade date","row limit","input scope"} else "bounded acquisition or validation failure"),flush=True)
+        raise SystemExit(1) from None
