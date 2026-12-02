@@ -1,0 +1,80 @@
+name: Nordl daily and weekly briefing
+on:
+  pull_request:
+    paths:
+      - 'scripts/nordl_briefing_n48.py'
+      - 'tests/test_nordl_briefing_n48.py'
+      - 'scripts/intelligence*n46.py'
+      - '.github/workflows/nordl-briefing.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/nordl_briefing_n48.py'
+      - '.github/workflows/nordl-briefing.yml'
+  schedule:
+    - cron: '45 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nordl-briefing-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_nordl_briefing_n48.py -v
+      - uses: actions/checkout@v4
+        with:
+          repository: LordOftheIdiot5/energy
+          ref: main
+          path: _energy_briefing
+          persist-credentials: false
+          sparse-checkout: data/energy.json
+          sparse-checkout-cone-mode: false
+      - name: Fetch public Leivro aggregate coverage only
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          url='https://leivro.com/data-products/coverage.json'
+          out=Path(os.environ['RUNNER_TEMP'])/'leivro-coverage.json'
+          try:
+              with urlopen(Request(url,headers={'User-Agent':'Nordl source coverage briefing (+https://nordl.dev/)'}),timeout=20) as r:
+                  if r.geturl()!=url:raise ValueError('unexpected redirect')
+                  raw=r.read(131073)
+              if len(raw)>131072:raise ValueError('size limit')
+              doc=json.loads(raw)
+          except (OSError,ValueError):
+              doc={}
+          out.write_text(json.dumps(doc),encoding='utf-8')
+          PY
+      - name: Build source-linked preview
+        run: |
+          python scripts/nordl_briefing_n48.py --as-of "$(date -u +%F)" --energy-file _energy_briefing/data/energy.json --leivro-file "$RUNNER_TEMP/leivro-coverage.json" --out "$RUNNER_TEMP/briefing"
+      - name: Verify review-only contract
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'briefing'
+          d=json.loads((p/'briefing.json').read_text())
+          assert d['publication']=='review_candidate_only'
+          assert 'noindex' in (p/'briefing.html').read_text()
+          assert d['daily']['stockwatch'] is not None
+          assert d['weekly']['start']<=d['weekly']['end']<d['asOf']
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nordl-briefing-review
+          path: ${{ runner.temp }}/briefing/
+          retention-days: 7
+          if-no-files-found: error
