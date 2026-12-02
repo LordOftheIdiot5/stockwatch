@@ -41,4 +41,22 @@ class BriefingTests(unittest.TestCase):
         self.assertNotIn("<script>",page)
         self.assertIn("&lt;script&gt;",page)
         self.assertIn("noindex",page)
+    def test_grid_evidence_dates_and_identity(self):
+        theme=self.report()["themes"][0]
+        self.assertEqual(len(theme["evidence"]),7)
+        self.assertEqual(theme["completedWeekEvidence"],[])
+        self.assertEqual(theme["evidence"][0]["id"],"us-doe-distribution")
+        self.assertTrue(all(r["identityStatus"]=="candidate_not_joined" for r in theme["evidence"]))
+        hitachi=next(r for r in theme["evidence"] if r["id"]=="hitachi-ms")
+        self.assertIsNone(hitachi["entities"][0]["listingHint"])
+        self.assertEqual(hitachi["entities"][1]["listingHint"],"TSE:6501")
+    def test_grid_not_retroactively_available(self):
+        as_of=date(2026,12,1)
+        start,end=b.complete_week(as_of)
+        self.assertEqual(b.grid_theme(as_of,start,end)["evidence"],[])
+    def test_grid_render_has_sources_and_caveats(self):
+        page=b.render(self.report())
+        self.assertIn('id="grid"',page)
+        self.assertIn("https://www.kap.org.tr/tr/Bildirim/1575359",page)
+        self.assertIn("neither realized revenue nor profit",page)
 if __name__=="__main__":unittest.main()
