@@ -19,7 +19,7 @@ PATHS=("index.html","stocks.html","company.html","calendar.html","price-history.
        "commodities.html","spreads.html","intelligence.html","compare.html",
        "news.html","nasdaq-notices-v100.js","nasdaq-notices-v100.css",
        "unlisted.html","unlisted-n41.css","unlisted-n41.js","shell-v47.js",
-       "data/unlisted-news-reviewed-n41.json")
+       "data/unlisted-news-reviewed-n41.json","nasdaq-delayed.html")
 EXCLUDED_PATHS=("docs/NORDL-N04-ARCHIVE-CONTRACT.md","scripts/nordl-private-storage-v122.mjs","tests/test_nordl_runtime_v122.mjs","database/0001_core.sql","data/seen.json","data/gleif-isin-lei/index.json")
 TITLE=re.compile(rb"<title>(.*?)</title>",re.I|re.S)
 
@@ -47,7 +47,7 @@ def exclusion_status(base,path,attempt,*,opener=None):
             return error.code
         finally:error.close()
 
-def check(base=BASE,attempts=12,interval=10,fetch=None,probe=None):
+def check(base=BASE,attempts=12,interval=10,fetch=None,probe=None,artifact_root=None):
     if base!=BASE:raise ValueError("Production origin must be exact")
     if fetch is None:
         def fetch(path,attempt):
@@ -57,7 +57,7 @@ def check(base=BASE,attempts=12,interval=10,fetch=None,probe=None):
                 if r.geturl().split("?")[0]!=base+path:raise ValueError("Unexpected public release redirect")
                 return r.read(2*1024*1024)
     if probe is None:probe=lambda path,n:exclusion_status(base,path,n)
-    expected={p:(ROOT/p).read_bytes() for p in PATHS}
+    expected={p:((Path(artifact_root) if artifact_root else ROOT)/p).read_bytes() for p in PATHS}
     for n in range(1,attempts+1):
         statuses={}
         for path,blob in expected.items():
@@ -80,6 +80,6 @@ def check(base=BASE,attempts=12,interval=10,fetch=None,probe=None):
     raise RuntimeError("Public GitHub Pages files do not match this deployment; investigate Pages workflow/caching before claiming live")
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--attempts",type=int,default=12);p.add_argument("--interval",type=int,default=10);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--attempts",type=int,default=12);p.add_argument("--interval",type=int,default=10);p.add_argument("--artifact-root",type=Path);a=p.parse_args()
     if a.attempts<1 or a.attempts>25 or a.interval<0 or a.interval>30:raise SystemExit("Invalid retry bound")
-    check(attempts=a.attempts,interval=a.interval)
+    check(attempts=a.attempts,interval=a.interval,artifact_root=a.artifact_root)

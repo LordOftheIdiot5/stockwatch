@@ -29,6 +29,7 @@ jobs:
           python tests/test_public_pages_v122.py
           python tests/test_verify_pages_release.py
           python scripts/build_public_pages_v122.py --out "$RUNNER_TEMP/stockwatch-public"
+          python scripts/nasdaq_delayed_public.py --out "$RUNNER_TEMP/stockwatch-public"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/stockwatch-public
@@ -53,4 +54,4 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
       - name: Verify actual published files match this release
-        run: python scripts/verify_pages_release.py --attempts 12 --interval 10
+        run: python scripts/verify_pages_release.py --attempts 12 --interval 10 --artifact-root "$RUNNER_TEMP/stockwatch-public"
