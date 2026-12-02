@@ -32,4 +32,15 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):a.schema("foo,bar,baz")
     def test_conflicting_trade_id(self):
         self.assertEqual(self.parse(BASE,BASE.replace("4.50","4.51"))[0],[])
+    def test_native_export(self):
+        definition='{{"msgType_":8,"length_":80,"seqNo_":1},"security_":{"securityId_":7,"isin_":"FI0009000681","currency_":"EUR","mic_":"XHEL"}}'
+        trade='{{"msgType_":5,"length_":54,"seqNo_":2},"securityId_":7,"price_":4.5,"timestamp_":"2026-12-01T15:00:00Z","mic_":"AQEU"}'
+        r=a.native_review((definition+"\n"+trade+"\n").encode(),self.mapping,self.known)
+        self.assertEqual(r["definitions"],1)
+        self.assertEqual(r["tradeSecurityIds"],1)
+        self.assertEqual(r["exactIdentityTradeMatches"],1)
+        self.assertEqual(r["validatedPrices"],0)
+        self.assertEqual(r["unparsedMessages"],0)
+    def test_duplicate_native_key(self):
+        with self.assertRaises(ValueError):a.native_fields('{{"msgType_":5,"msgType_":8}}')
 if __name__=="__main__":unittest.main()
