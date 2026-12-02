@@ -1,18 +1,13 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-01T21:48:45Z",
-  "windowStart": "2026-11-17",
-  "windowEnd": "2026-11-30",
+  "generated": "2026-12-02T01:59:21Z",
+  "windowStart": "2026-11-18",
+  "windowEnd": "2026-12-01",
   "notice": "Counts are from this retained rolling archive, not comprehensive monitoring. Zero means no matching retained records, not no news. No attention, sentiment, hype, upside or price-impact score.",
   "listings": {
     "1913.HK": {
       "listingId": "1913.HK",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -77,9 +72,22 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 4
         }
       ],
       "potential": [
+        {
+          "id": "1913.HK:11dc24bb98fb18f28f07d0f1654563eb24488ebbc5b0e83161804e9d6797739e",
+          "published": "2026-12-01T23:05:00Z",
+          "headline": "Prada Renames Itself '1913 Group' as Versace Acquisition Sharpens Holding-Company Identity",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1LWVN3aFNWS191MzJqQnF0UTFVaTVMbHNsTHVhMjRhOENTNDU3MmhNWXh6V1hMYkJrOF9abU9tZXl0OXRXNUZQcWdqdzNabUkwQ08ySU5ha2FBYUFTcGg3UWlXZjlfSVIyc0N1ajh0MVlZNE5rb3c?oc=5",
+          "evidence": "named_reference",
+          "topic": "Transactions"
+        },
         {
           "id": "1913.HK:ac9afe0510ecd4e1d369f35921ca10f2b61c7d1c4f5a8337a4c3788b66648f93",
           "published": "2026-12-01T15:57:12Z",
@@ -89,13 +97,13 @@
           "topic": "Transactions"
         }
       ],
-      "observedRecords": 9,
-      "latestRecord": "2026-12-01T15:57:12Z",
+      "observedRecords": 10,
+      "latestRecord": "2026-12-01T23:05:00Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 0,
+        "potential": 2,
         "risk": 0
       },
       "prior7": {
@@ -104,17 +112,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 5
       }
     },
     "1AST.DE": {
       "listingId": "1AST.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 8
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -179,6 +182,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -218,7 +226,7 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 8
+        "media": 0
       },
       "recent7": {
         "issuer": 0,
@@ -228,11 +236,6 @@
     "4DS.DE": {
       "listingId": "4DS.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -297,6 +300,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -321,11 +329,6 @@
     "AAC.ST": {
       "listingId": "AAC.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -390,6 +393,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -414,11 +422,6 @@
     "AFG.OL": {
       "listingId": "AFG.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -483,6 +486,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -517,26 +525,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 3,
+        "potential": 2,
         "risk": 0
       },
       "prior7": {
-        "issuer": 0,
-        "media": 1
+        "issuer": 1,
+        "media": 2
       },
       "recent7": {
-        "issuer": 1,
-        "media": 3
+        "issuer": 0,
+        "media": 2
       }
     },
     "AFISH.OL": {
       "listingId": "AFISH.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -601,6 +604,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -626,11 +634,6 @@
       "listingId": "AIR.PA",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -692,6 +695,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -708,7 +716,7 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 2
+        "media": 1
       },
       "recent7": {
         "issuer": 0,
@@ -718,11 +726,6 @@
     "AKRBP.OL": {
       "listingId": "AKRBP.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -785,6 +788,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -814,17 +822,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 0
       }
     },
     "ALO.PA": {
       "listingId": "ALO.PA",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 4
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -889,6 +892,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 5
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -968,21 +976,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 29
+        "media": 25
       },
       "recent7": {
         "issuer": 0,
-        "media": 11
+        "media": 12
       }
     },
     "ALPER.PA": {
       "listingId": "ALPER.PA",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -1047,6 +1050,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -1071,11 +1079,6 @@
     "ALRIB.PA": {
       "listingId": "ALRIB.PA",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -1140,6 +1143,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -1197,11 +1205,6 @@
     "AM.PA": {
       "listingId": "AM.PA",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 2
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -1266,6 +1269,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -1280,21 +1288,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 2
+        "media": 3
       },
       "recent7": {
         "issuer": 0,
-        "media": 6
+        "media": 3
       }
     },
     "ANDF.OL": {
       "listingId": "ANDF.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 4
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -1359,6 +1362,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 1,
+          "media": 2
         }
       ],
       "potential": [
@@ -1371,8 +1379,8 @@
           "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 14,
-      "latestRecord": "2026-12-01T07:35:51Z",
+      "observedRecords": 15,
+      "latestRecord": "2026-12-01T09:34:46Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -1382,21 +1390,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 9
+        "media": 5
       },
       "recent7": {
-        "issuer": 0,
-        "media": 1
+        "issuer": 1,
+        "media": 3
       }
     },
     "ASML.AS": {
       "listingId": "ASML.AS",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -1461,6 +1464,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 5
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 4
         }
       ],
       "potential": [
@@ -1516,7 +1524,7 @@
       "observedRecords": 41,
       "latestRecord": "2026-12-01T17:30:00Z",
       "topicCounts": {
-        "numbers": 2,
+        "numbers": 3,
         "prices": 0,
         "operations": 0,
         "potential": 1,
@@ -1528,17 +1536,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 23
+        "media": 26
       }
     },
     "AUSS.OL": {
       "listingId": "AUSS.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -1601,6 +1604,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -1628,11 +1636,6 @@
       "listingId": "AUTO.OL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -1694,6 +1697,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -1721,11 +1729,6 @@
       "listingId": "AVARDA.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -1787,6 +1790,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -1814,11 +1822,6 @@
       "listingId": "AZA.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -1882,6 +1885,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -1907,11 +1915,6 @@
       "listingId": "BALD-B.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -1975,6 +1978,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 2
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -2000,11 +2008,6 @@
       "listingId": "BEAMMW-B.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -2066,6 +2069,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -2093,11 +2101,6 @@
       "listingId": "BLUE.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -2161,6 +2164,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -2185,11 +2193,6 @@
     "BMAX.ST": {
       "listingId": "BMAX.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -2252,6 +2255,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -2280,26 +2288,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 2,
+        "potential": 0,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 0
+        "media": 2
       },
       "recent7": {
         "issuer": 0,
-        "media": 2
+        "media": 0
       }
     },
     "BOHUS.OL": {
       "listingId": "BOHUS.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -2364,6 +2367,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -2388,11 +2396,6 @@
     "BOL.ST": {
       "listingId": "BOL.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -2457,6 +2460,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 6
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -2488,7 +2496,7 @@
       "observedRecords": 12,
       "latestRecord": "2026-11-30T13:07:00Z",
       "topicCounts": {
-        "numbers": 3,
+        "numbers": 2,
         "prices": 0,
         "operations": 0,
         "potential": 2,
@@ -2496,21 +2504,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 2
+        "media": 5
       },
       "recent7": {
         "issuer": 0,
-        "media": 9
+        "media": 6
       }
     },
     "BONEX.ST": {
       "listingId": "BONEX.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -2575,6 +2578,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -2599,11 +2607,6 @@
     "BONHR.OL": {
       "listingId": "BONHR.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -2668,6 +2671,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -2692,11 +2700,6 @@
     "CADLR.OL": {
       "listingId": "CADLR.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -2761,6 +2764,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -2816,21 +2824,16 @@
       },
       "prior7": {
         "issuer": 1,
-        "media": 14
+        "media": 15
       },
       "recent7": {
         "issuer": 0,
-        "media": 6
+        "media": 5
       }
     },
     "CAF.MC": {
       "listingId": "CAF.MC",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -2893,6 +2896,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 1
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 1
         }
@@ -2926,21 +2934,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 2
+        "media": 1
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 2
       }
     },
     "CAMX.ST": {
       "listingId": "CAMX.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -3003,6 +3006,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -3030,11 +3038,6 @@
       "listingId": "CHEF.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -3098,6 +3101,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -3122,11 +3130,6 @@
     "CLOUD.OL": {
       "listingId": "CLOUD.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -3191,6 +3194,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -3215,11 +3223,6 @@
     "CMBTO.OL": {
       "listingId": "CMBTO.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 4
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -3284,6 +3287,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -3307,29 +3315,24 @@
       "observedRecords": 30,
       "latestRecord": "2026-11-26T08:13:26Z",
       "topicCounts": {
-        "numbers": 12,
-        "prices": 1,
+        "numbers": 3,
+        "prices": 0,
         "operations": 0,
-        "potential": 1,
+        "potential": 0,
         "risk": 0
       },
       "prior7": {
-        "issuer": 0,
-        "media": 6
+        "issuer": 2,
+        "media": 17
       },
       "recent7": {
-        "issuer": 2,
-        "media": 20
+        "issuer": 0,
+        "media": 5
       }
     },
     "DNORD.CO": {
       "listingId": "DNORD.CO",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -3392,6 +3395,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -3419,11 +3427,6 @@
       "listingId": "DOFG.OL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 2
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 1
@@ -3485,6 +3488,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -3553,26 +3561,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 2,
+        "potential": 1,
         "risk": 0
       },
       "prior7": {
-        "issuer": 1,
-        "media": 4
+        "issuer": 2,
+        "media": 3
       },
       "recent7": {
-        "issuer": 1,
-        "media": 2
+        "issuer": 0,
+        "media": 1
       }
     },
     "DSV.CO": {
       "listingId": "DSV.CO",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -3635,6 +3638,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -3662,11 +3670,6 @@
       "listingId": "EIOF.OL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -3730,6 +3733,11 @@
           "date": "2026-11-30",
           "issuer": 1,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -3750,8 +3758,8 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 2,
-      "latestRecord": "2026-11-30T12:19:10Z",
+      "observedRecords": 3,
+      "latestRecord": "2026-12-01T22:57:31Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -3765,17 +3773,12 @@
       },
       "recent7": {
         "issuer": 2,
-        "media": 0
+        "media": 1
       }
     },
     "EKTA-B.ST": {
       "listingId": "EKTA-B.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -3840,6 +3843,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -3875,17 +3883,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 17
+        "media": 18
       }
     },
     "EL.PA": {
       "listingId": "EL.PA",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 5
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -3950,6 +3953,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 2
         }
       ],
       "potential": [
@@ -3976,26 +3984,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 1,
+        "potential": 2,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 10
+        "media": 5
       },
       "recent7": {
         "issuer": 0,
-        "media": 4
+        "media": 6
       }
     },
     "ELI.BR": {
       "listingId": "ELI.BR",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -4058,6 +4061,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -4078,26 +4086,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 1,
+        "potential": 0,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 0
+        "media": 1
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 0
       }
     },
     "ELLOS.ST": {
       "listingId": "ELLOS.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -4160,6 +4163,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -4187,11 +4195,6 @@
       "listingId": "EMBRAC-B.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -4253,6 +4256,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -4280,11 +4288,6 @@
       "listingId": "EUZ.DE",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -4346,6 +4349,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -4371,10 +4379,10 @@
       "observedRecords": 11,
       "latestRecord": "2026-11-24T19:13:31Z",
       "topicCounts": {
-        "numbers": 1,
+        "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 1,
+        "potential": 0,
         "risk": 0
       },
       "prior7": {
@@ -4383,17 +4391,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 0
       }
     },
     "FABG.ST": {
       "listingId": "FABG.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -4458,6 +4461,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -4481,21 +4489,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 2
+        "media": 3
       },
       "recent7": {
         "issuer": 0,
-        "media": 2
+        "media": 1
       }
     },
     "FCT.MI": {
       "listingId": "FCT.MI",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 7
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -4560,6 +4563,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 5
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -4727,29 +4735,24 @@
       "observedRecords": 105,
       "latestRecord": "2026-11-30T23:26:00Z",
       "topicCounts": {
-        "numbers": 1,
+        "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 13,
+        "potential": 12,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 37
+        "media": 35
       },
       "recent7": {
         "issuer": 0,
-        "media": 42
+        "media": 37
       }
     },
     "FRO.OL": {
       "listingId": "FRO.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -4814,6 +4817,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -4838,11 +4846,6 @@
     "FYB.DE": {
       "listingId": "FYB.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -4907,6 +4910,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 5
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -4925,7 +4933,7 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 0,
+        "potential": 1,
         "risk": 0
       },
       "prior7": {
@@ -4934,17 +4942,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 5
+        "media": 6
       }
     },
     "GFC.PA": {
       "listingId": "GFC.PA",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -5009,6 +5012,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -5033,11 +5041,6 @@
     "GJF.OL": {
       "listingId": "GJF.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -5102,6 +5105,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [],
@@ -5120,17 +5128,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 0
+        "media": 1
       }
     },
     "GMAB.CO": {
       "listingId": "GMAB.CO",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -5195,6 +5198,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -5210,7 +5218,7 @@
       "observedRecords": 10,
       "latestRecord": "2026-11-26T10:34:17Z",
       "topicCounts": {
-        "numbers": 1,
+        "numbers": 0,
         "prices": 0,
         "operations": 0,
         "potential": 0,
@@ -5218,21 +5226,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 4
+        "media": 6
       },
       "recent7": {
         "issuer": 0,
-        "media": 5
+        "media": 3
       }
     },
     "GOMX.ST": {
       "listingId": "GOMX.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -5295,6 +5298,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -5427,11 +5435,6 @@
       "listingId": "GUBRA.CO",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -5495,13 +5498,18 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [],
       "observedRecords": 5,
       "latestRecord": "2026-12-01T16:18:45Z",
       "topicCounts": {
-        "numbers": 0,
+        "numbers": 1,
         "prices": 0,
         "operations": 0,
         "potential": 0,
@@ -5513,17 +5521,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 0
+        "media": 1
       }
     },
     "GVR.IR": {
       "listingId": "GVR.IR",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -5586,6 +5589,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -5612,11 +5620,6 @@
     "HAUTO.OL": {
       "listingId": "HAUTO.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -5681,6 +5684,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -5705,11 +5713,6 @@
     "HEBA-B.ST": {
       "listingId": "HEBA-B.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -5772,6 +5775,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -5799,11 +5807,6 @@
       "listingId": "HNSA.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -5865,6 +5868,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -5892,11 +5900,6 @@
       "listingId": "HOFI.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -5958,6 +5961,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -5985,11 +5993,6 @@
       "listingId": "IBAB.BR",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -6051,6 +6054,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -6086,11 +6094,6 @@
     "IFX.DE": {
       "listingId": "IFX.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 5
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -6155,6 +6158,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 3
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 3
         }
       ],
       "potential": [
@@ -6194,7 +6202,7 @@
       "observedRecords": 61,
       "latestRecord": "2026-12-01T11:30:04Z",
       "topicCounts": {
-        "numbers": 0,
+        "numbers": 1,
         "prices": 0,
         "operations": 0,
         "potential": 2,
@@ -6206,17 +6214,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 23
+        "media": 21
       }
     },
     "INSTA.OL": {
       "listingId": "INSTA.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -6279,6 +6282,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -6306,11 +6314,6 @@
       "listingId": "INVE-B.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -6372,6 +6375,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -6399,11 +6407,6 @@
       "listingId": "ISLAX.OL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -6465,6 +6468,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -6492,11 +6500,6 @@
       "listingId": "IVU.DE",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -6560,6 +6563,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -6585,11 +6593,6 @@
       "listingId": "IWS.OL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -6651,6 +6654,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -6678,11 +6686,6 @@
       "listingId": "KCC.OL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -6746,6 +6749,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -6770,11 +6778,6 @@
     "KCR.HE": {
       "listingId": "KCR.HE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -6837,6 +6840,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -6921,11 +6929,6 @@
       "listingId": "KLDVK.OL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -6989,6 +6992,11 @@
           "date": "2026-11-30",
           "issuer": 1,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [],
@@ -7007,17 +7015,12 @@
       },
       "recent7": {
         "issuer": 1,
-        "media": 1
+        "media": 2
       }
     },
     "LOGI-B.ST": {
       "listingId": "LOGI-B.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -7080,6 +7083,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -7124,11 +7132,6 @@
       "listingId": "MORROW.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -7190,6 +7193,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -7226,11 +7234,6 @@
       "listingId": "MRL.MC",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -7294,6 +7297,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -7327,11 +7335,6 @@
     "MTRS.ST": {
       "listingId": "MTRS.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -7396,6 +7399,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -7429,11 +7437,6 @@
     "MYCR.ST": {
       "listingId": "MYCR.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -7498,6 +7501,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -7668,7 +7676,7 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 6,
+        "potential": 7,
         "risk": 0
       },
       "prior7": {
@@ -7677,17 +7685,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 6
+        "media": 7
       }
     },
     "NANEXA.ST": {
       "listingId": "NANEXA.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -7752,6 +7755,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -7776,11 +7784,6 @@
     "NDX1.DE": {
       "listingId": "NDX1.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 3
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -7845,6 +7848,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 5
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 2
         }
       ],
       "potential": [
@@ -8007,26 +8015,21 @@
         "numbers": 1,
         "prices": 0,
         "operations": 0,
-        "potential": 12,
+        "potential": 6,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 17
+        "media": 25
       },
       "recent7": {
         "issuer": 0,
-        "media": 31
+        "media": 22
       }
     },
     "NELLY.ST": {
       "listingId": "NELLY.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -8091,6 +8094,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -8115,11 +8123,6 @@
     "NEX.PA": {
       "listingId": "NEX.PA",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -8184,6 +8187,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [],
@@ -8198,21 +8206,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 6
+        "media": 8
       },
       "recent7": {
         "issuer": 0,
-        "media": 3
+        "media": 2
       }
     },
     "NHY.OL": {
       "listingId": "NHY.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -8277,13 +8280,18 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [],
       "observedRecords": 10,
       "latestRecord": "2026-12-01T14:51:01Z",
       "topicCounts": {
-        "numbers": 1,
+        "numbers": 0,
         "prices": 3,
         "operations": 0,
         "potential": 0,
@@ -8291,21 +8299,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 0
+        "media": 3
       },
       "recent7": {
         "issuer": 1,
-        "media": 8
+        "media": 6
       }
     },
     "NIBE-B.ST": {
       "listingId": "NIBE-B.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -8370,6 +8373,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -8394,11 +8402,6 @@
     "NKT.CO": {
       "listingId": "NKT.CO",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -8463,6 +8466,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -8496,11 +8504,6 @@
     "NOBA.ST": {
       "listingId": "NOBA.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -8565,6 +8568,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -8599,26 +8607,21 @@
         "numbers": 2,
         "prices": 0,
         "operations": 0,
-        "potential": 3,
+        "potential": 0,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 0
+        "media": 3
       },
       "recent7": {
         "issuer": 0,
-        "media": 6
+        "media": 4
       }
     },
     "NOHAL.OL": {
       "listingId": "NOHAL.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -8683,6 +8686,11 @@
           "date": "2026-11-30",
           "issuer": 1,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -8708,11 +8716,6 @@
       "listingId": "NOVO-B.CO",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 1
@@ -8776,6 +8779,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 2
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 3
         }
       ],
       "potential": [
@@ -8799,7 +8807,7 @@
       "observedRecords": 40,
       "latestRecord": "2026-12-01T18:55:00Z",
       "topicCounts": {
-        "numbers": 0,
+        "numbers": 1,
         "prices": 0,
         "operations": 0,
         "potential": 1,
@@ -8807,21 +8815,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 9
+        "media": 8
       },
       "recent7": {
         "issuer": 0,
-        "media": 15
+        "media": 18
       }
     },
     "NRC.OL": {
       "listingId": "NRC.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -8885,6 +8888,11 @@
         {
           "date": "2026-11-30",
           "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 1,
           "media": 0
         }
       ],
@@ -8892,7 +8900,7 @@
       "observedRecords": 2,
       "latestRecord": "2026-12-01T12:03:06Z",
       "topicCounts": {
-        "numbers": 1,
+        "numbers": 0,
         "prices": 0,
         "operations": 0,
         "potential": 0,
@@ -8900,21 +8908,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 0
+        "media": 1
       },
       "recent7": {
-        "issuer": 0,
-        "media": 1
+        "issuer": 1,
+        "media": 0
       }
     },
     "OBCK.DE": {
       "listingId": "OBCK.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 3
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -8979,6 +8982,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 2
         }
       ],
       "potential": [
@@ -9026,21 +9034,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 7
+        "media": 5
       },
       "recent7": {
         "issuer": 0,
-        "media": 4
+        "media": 5
       }
     },
     "ODF.OL": {
       "listingId": "ODF.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -9105,6 +9108,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 6
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -9163,11 +9171,6 @@
       "listingId": "ORSTED.CO",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 2
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 6
@@ -9231,6 +9234,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -9270,21 +9278,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 12
+        "media": 10
       },
       "recent7": {
         "issuer": 0,
-        "media": 2
+        "media": 3
       }
     },
     "OVZON.ST": {
       "listingId": "OVZON.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -9347,6 +9350,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -9374,11 +9382,6 @@
       "listingId": "P911.DE",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -9440,6 +9443,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -9460,17 +9468,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 0
       }
     },
     "PAAL-B.CO": {
       "listingId": "PAAL-B.CO",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -9533,6 +9536,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -9559,11 +9567,6 @@
     "PAL.VI": {
       "listingId": "PAL.VI",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -9628,6 +9631,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -9652,11 +9660,6 @@
     "PFSE.DE": {
       "listingId": "PFSE.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -9721,6 +9724,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 2
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -9752,21 +9760,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 13
+        "media": 14
       },
       "recent7": {
         "issuer": 0,
-        "media": 7
+        "media": 6
       }
     },
     "PILA.ST": {
       "listingId": "PILA.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -9831,6 +9834,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -9855,11 +9863,6 @@
     "PLCAN.OL": {
       "listingId": "PLCAN.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -9924,6 +9927,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -9965,11 +9973,6 @@
     "PROT.OL": {
       "listingId": "PROT.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -10034,6 +10037,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 2
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -10075,11 +10083,6 @@
     "PROXI.OL": {
       "listingId": "PROXI.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -10144,6 +10147,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -10174,22 +10182,17 @@
         "risk": 0
       },
       "prior7": {
-        "issuer": 1,
+        "issuer": 2,
         "media": 0
       },
       "recent7": {
-        "issuer": 3,
-        "media": 2
+        "issuer": 2,
+        "media": 3
       }
     },
     "PRY.MI": {
       "listingId": "PRY.MI",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -10254,6 +10257,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 7
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 9
         }
       ],
       "potential": [
@@ -10296,7 +10304,7 @@
         "numbers": 2,
         "prices": 0,
         "operations": 0,
-        "potential": 2,
+        "potential": 4,
         "risk": 0
       },
       "prior7": {
@@ -10305,17 +10313,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 20
+        "media": 29
       }
     },
     "QBEN.ST": {
       "listingId": "QBEN.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -10380,6 +10383,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 2
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -10422,11 +10430,6 @@
       "listingId": "QLIRO.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -10490,6 +10493,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -10523,11 +10531,6 @@
     "RACE.MI": {
       "listingId": "RACE.MI",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -10592,6 +10595,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -10616,11 +10624,6 @@
     "RAIL.ST": {
       "listingId": "RAIL.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -10685,9 +10688,22 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
+        {
+          "id": "RAIL.ST:f077b6bafc898d23bba4322663e5cbf35864db773a043a71d16d61c1d30f2c24",
+          "published": "2026-12-01T21:31:48Z",
+          "headline": "Railcare awarded contract to overhaul Traxx locomotives for Real Rail Sweden",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOekJqQXE3NEZuRnAwMC16ZDI2ZE4yMzJzaDF6Q1JaRUdqWlVKbk9qOTlBN2tjLXF6SmdpNmtsZFFOSFFneEJ6YzVOcnFyYmJhb2Z5c0RINVVESWJ6RTFJUDY4SE4wcGpORE9hQWNlVTF5UWtmRHFqcVpPZW5zbmtHdXBQenhaUERmNzZMVGhJTHpobFZsellja2hNVnkzRHAtSDRXX2dMYWoxMkR5UzRYaG5VMA?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
         {
           "id": "RAIL.ST:74ca845fe8b6ba0d5b093397fff118a605d5fad2e63c19d342156d917a07258e",
           "published": "2026-11-24T10:00:00Z",
@@ -10737,8 +10753,8 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 6,
-      "latestRecord": "2026-11-24T10:00:00Z",
+      "observedRecords": 7,
+      "latestRecord": "2026-12-01T21:31:48Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -10748,7 +10764,7 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 5
+        "media": 6
       },
       "recent7": {
         "issuer": 0,
@@ -10758,11 +10774,6 @@
     "REACH.OL": {
       "listingId": "REACH.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 7
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -10827,6 +10838,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -10841,7 +10857,7 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 9
+        "media": 2
       },
       "recent7": {
         "issuer": 0,
@@ -10851,11 +10867,6 @@
     "RMS.PA": {
       "listingId": "RMS.PA",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -10920,6 +10931,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 2
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -10959,21 +10975,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 8
+        "media": 9
       },
       "recent7": {
         "issuer": 0,
-        "media": 12
+        "media": 11
       }
     },
     "S92.DE": {
       "listingId": "S92.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -11038,6 +11049,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -11095,11 +11111,6 @@
     "SAAB-B.ST": {
       "listingId": "SAAB-B.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 2
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -11164,6 +11175,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 10
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 2
         }
       ],
       "potential": [
@@ -11334,26 +11350,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 18,
+        "potential": 16,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 12
+        "media": 13
       },
       "recent7": {
         "issuer": 0,
-        "media": 32
+        "media": 31
       }
     },
     "SALM.OL": {
       "listingId": "SALM.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -11418,13 +11429,18 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
       "observedRecords": 4,
       "latestRecord": "2026-11-24T07:14:04Z",
       "topicCounts": {
-        "numbers": 1,
+        "numbers": 0,
         "prices": 0,
         "operations": 0,
         "potential": 0,
@@ -11436,17 +11452,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 0
       }
     },
     "SALME.OL": {
       "listingId": "SALME.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -11509,6 +11520,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -11536,11 +11552,6 @@
       "listingId": "SAND.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -11602,6 +11613,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 1
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 1
         }
@@ -11651,21 +11667,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 3
+        "media": 6
       },
       "recent7": {
         "issuer": 0,
-        "media": 12
+        "media": 9
       }
     },
     "SAP.DE": {
       "listingId": "SAP.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -11730,6 +11741,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -11754,11 +11770,6 @@
     "SBNOR.OL": {
       "listingId": "SBNOR.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 1,
@@ -11823,6 +11834,11 @@
           "date": "2026-11-30",
           "issuer": 1,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [],
@@ -11841,17 +11857,12 @@
       },
       "recent7": {
         "issuer": 1,
-        "media": 2
+        "media": 3
       }
     },
     "SBO.OL": {
       "listingId": "SBO.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -11916,13 +11927,18 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 2,
+          "media": 0
         }
       ],
       "potential": [],
       "observedRecords": 5,
       "latestRecord": "2026-12-01T15:48:05Z",
       "topicCounts": {
-        "numbers": 0,
+        "numbers": 1,
         "prices": 0,
         "operations": 0,
         "potential": 0,
@@ -11933,18 +11949,13 @@
         "media": 2
       },
       "recent7": {
-        "issuer": 0,
+        "issuer": 2,
         "media": 1
       }
     },
     "SCATC.OL": {
       "listingId": "SCATC.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -12009,6 +12020,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -12031,22 +12047,17 @@
         "risk": 0
       },
       "prior7": {
-        "issuer": 0,
+        "issuer": 1,
         "media": 4
       },
       "recent7": {
-        "issuer": 2,
+        "issuer": 1,
         "media": 7
       }
     },
     "SHT-B.ST": {
       "listingId": "SHT-B.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -12109,6 +12120,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -12135,11 +12151,6 @@
     "SIE.DE": {
       "listingId": "SIE.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 8
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -12204,6 +12215,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 7
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 4
         }
       ],
       "potential": [
@@ -12350,26 +12366,21 @@
         "numbers": 4,
         "prices": 0,
         "operations": 0,
-        "potential": 4,
+        "potential": 3,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 53
+        "media": 52
       },
       "recent7": {
         "issuer": 0,
-        "media": 28
+        "media": 25
       }
     },
     "SKA-B.ST": {
       "listingId": "SKA-B.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -12434,6 +12445,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 3
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -12596,26 +12612,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 7,
+        "potential": 3,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 12
+        "media": 19
       },
       "recent7": {
         "issuer": 0,
-        "media": 26
+        "media": 19
       }
     },
     "SL.MI": {
       "listingId": "SL.MI",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -12678,6 +12689,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -12695,7 +12711,7 @@
       "observedRecords": 9,
       "latestRecord": "2026-11-24T04:29:00Z",
       "topicCounts": {
-        "numbers": 1,
+        "numbers": 0,
         "prices": 0,
         "operations": 0,
         "potential": 0,
@@ -12707,17 +12723,12 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 0
       }
     },
     "SMHN.DE": {
       "listingId": "SMHN.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -12782,6 +12793,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -12805,7 +12821,7 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 2
+        "media": 1
       },
       "recent7": {
         "issuer": 0,
@@ -12815,11 +12831,6 @@
     "SMOP.OL": {
       "listingId": "SMOP.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 1,
@@ -12884,6 +12895,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -12926,11 +12942,6 @@
       "listingId": "SOBI.ST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 5
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -12992,6 +13003,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -13008,7 +13024,7 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 5
+        "media": 0
       },
       "recent7": {
         "issuer": 0,
@@ -13018,11 +13034,6 @@
     "SOFF.OL": {
       "listingId": "SOFF.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -13085,6 +13096,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -13111,11 +13127,6 @@
     "STB.OL": {
       "listingId": "STB.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 2
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -13180,6 +13191,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -13194,7 +13210,7 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 4
+        "media": 2
       },
       "recent7": {
         "issuer": 0,
@@ -13204,11 +13220,6 @@
     "SUBC.OL": {
       "listingId": "SUBC.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -13273,6 +13284,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 2
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 3
         }
       ],
       "potential": [
@@ -13443,26 +13459,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 4,
+        "potential": 6,
         "risk": 0
       },
       "prior7": {
         "issuer": 1,
-        "media": 23
+        "media": 24
       },
       "recent7": {
         "issuer": 1,
-        "media": 8
+        "media": 10
       }
     },
     "TISG.MI": {
       "listingId": "TISG.MI",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 6
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -13527,6 +13538,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 2
         }
       ],
       "potential": [
@@ -13561,26 +13577,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 1,
+        "potential": 0,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 10
+        "media": 5
       },
       "recent7": {
         "issuer": 0,
-        "media": 2
+        "media": 3
       }
     },
     "TKMS.DE": {
       "listingId": "TKMS.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 15
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -13645,6 +13656,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 2
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -13751,26 +13767,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 3,
+        "potential": 4,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 34
+        "media": 21
       },
       "recent7": {
         "issuer": 0,
-        "media": 13
+        "media": 12
       }
     },
     "TPE.DE": {
       "listingId": "TPE.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -13835,6 +13846,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -13858,21 +13874,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 5
+        "media": 7
       },
       "recent7": {
         "issuer": 0,
-        "media": 4
+        "media": 3
       }
     },
     "TRMED.OL": {
       "listingId": "TRMED.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -13937,6 +13948,11 @@
           "date": "2026-11-30",
           "issuer": 1,
           "media": 4
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -13970,11 +13986,6 @@
     "TRYG.CO": {
       "listingId": "TRYG.CO",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -14039,6 +14050,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -14063,11 +14079,6 @@
     "UCG.MI": {
       "listingId": "UCG.MI",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 22
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -14131,7 +14142,12 @@
         {
           "date": "2026-11-30",
           "issuer": 0,
-          "media": 5
+          "media": 6
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -14296,32 +14312,27 @@
           "topic": "Transactions"
         }
       ],
-      "observedRecords": 203,
+      "observedRecords": 204,
       "latestRecord": "2026-12-01T16:15:34Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 8,
+        "potential": 7,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 100
+        "media": 87
       },
       "recent7": {
         "issuer": 0,
-        "media": 63
+        "media": 56
       }
     },
     "VEI.OL": {
       "listingId": "VEI.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -14386,6 +14397,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [
@@ -14419,11 +14435,6 @@
     "VICO.ST": {
       "listingId": "VICO.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -14488,6 +14499,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -14512,11 +14528,6 @@
     "VIG.VI": {
       "listingId": "VIG.VI",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -14581,6 +14592,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 4
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -14631,26 +14647,21 @@
         "numbers": 4,
         "prices": 0,
         "operations": 0,
-        "potential": 2,
+        "potential": 3,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 2
+        "media": 1
       },
       "recent7": {
         "issuer": 0,
-        "media": 7
+        "media": 8
       }
     },
     "VNA.DE": {
       "listingId": "VNA.DE",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 3
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -14715,6 +14726,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -14738,7 +14754,7 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 19
+        "media": 17
       },
       "recent7": {
         "issuer": 0,
@@ -14748,11 +14764,6 @@
     "VOLV-B.ST": {
       "listingId": "VOLV-B.ST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -14815,6 +14826,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -14842,11 +14858,6 @@
       "listingId": "VOS.DE",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -14908,6 +14919,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -14951,11 +14967,6 @@
     "VWS.CO": {
       "listingId": "VWS.CO",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 5
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -15020,6 +15031,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 4
         }
       ],
       "potential": [
@@ -15118,26 +15134,21 @@
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 5,
+        "potential": 6,
         "risk": 0
       },
       "prior7": {
         "issuer": 0,
-        "media": 13
+        "media": 8
       },
       "recent7": {
         "issuer": 0,
-        "media": 8
+        "media": 12
       }
     },
     "WAWI.OL": {
       "listingId": "WAWI.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -15200,6 +15211,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -15227,11 +15243,6 @@
       "listingId": "WWI.OL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -15293,6 +15304,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -15309,7 +15325,7 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 1
+        "media": 0
       },
       "recent7": {
         "issuer": 0,
@@ -15319,11 +15335,6 @@
     "XNAS:AAPL": {
       "listingId": "XNAS:AAPL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -15386,6 +15397,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -15413,11 +15429,6 @@
       "listingId": "XNAS:AMD",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -15479,6 +15490,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -15506,11 +15522,6 @@
       "listingId": "XNAS:AMZN",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -15572,6 +15583,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -15599,11 +15615,6 @@
       "listingId": "XNAS:AVGO",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -15665,6 +15676,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -15692,11 +15708,6 @@
       "listingId": "XNAS:CEG",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -15758,6 +15769,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -15785,11 +15801,6 @@
       "listingId": "XNAS:COST",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -15851,6 +15862,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -15878,11 +15894,6 @@
       "listingId": "XNAS:GOOGL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -15944,6 +15955,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -15959,22 +15975,17 @@
         "risk": 0
       },
       "prior7": {
-        "issuer": 0,
+        "issuer": 1,
         "media": 0
       },
       "recent7": {
-        "issuer": 1,
+        "issuer": 0,
         "media": 0
       }
     },
     "XNAS:HON": {
       "listingId": "XNAS:HON",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -16038,6 +16049,11 @@
         {
           "date": "2026-11-30",
           "issuer": 1,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
           "media": 0
         }
       ],
@@ -16064,11 +16080,6 @@
       "listingId": "XNAS:INTC",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -16130,6 +16141,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -16157,11 +16173,6 @@
       "listingId": "XNAS:META",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -16223,6 +16234,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -16250,11 +16266,6 @@
       "listingId": "XNAS:MSFT",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -16316,6 +16327,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -16343,11 +16359,6 @@
       "listingId": "XNAS:MU",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -16409,6 +16420,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -16436,11 +16452,6 @@
       "listingId": "XNAS:NVDA",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 1,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -16502,6 +16513,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -16517,7 +16533,7 @@
         "risk": 0
       },
       "prior7": {
-        "issuer": 2,
+        "issuer": 1,
         "media": 0
       },
       "recent7": {
@@ -16528,11 +16544,6 @@
     "XNAS:PLTR": {
       "listingId": "XNAS:PLTR",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -16595,6 +16606,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -16622,11 +16638,6 @@
       "listingId": "XNAS:SMCI",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -16688,6 +16699,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -16715,11 +16731,6 @@
       "listingId": "XNAS:TSLA",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -16781,6 +16792,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -16808,11 +16824,6 @@
       "listingId": "XNAS:WMT",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -16875,6 +16886,11 @@
         {
           "date": "2026-11-30",
           "issuer": 1,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
           "media": 0
         }
       ],
@@ -16901,11 +16917,6 @@
       "listingId": "XNYS:ABBV",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -16967,6 +16978,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -16994,11 +17010,6 @@
       "listingId": "XNYS:ANET",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -17060,6 +17071,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -17087,11 +17103,6 @@
       "listingId": "XNYS:BAC",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -17153,6 +17164,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -17180,11 +17196,6 @@
       "listingId": "XNYS:BLK",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -17246,6 +17257,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -17273,11 +17289,6 @@
       "listingId": "XNYS:CAT",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -17339,6 +17350,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -17366,11 +17382,6 @@
       "listingId": "XNYS:COP",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -17432,6 +17443,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -17459,11 +17475,6 @@
       "listingId": "XNYS:CVX",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -17525,6 +17536,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -17552,11 +17568,6 @@
       "listingId": "XNYS:DE",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -17618,6 +17629,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -17645,11 +17661,6 @@
       "listingId": "XNYS:DELL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -17713,6 +17724,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -17726,22 +17742,17 @@
         "risk": 0
       },
       "prior7": {
-        "issuer": 0,
+        "issuer": 1,
         "media": 0
       },
       "recent7": {
-        "issuer": 1,
+        "issuer": 0,
         "media": 0
       }
     },
     "XNYS:FDX": {
       "listingId": "XNYS:FDX",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -17804,6 +17815,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -17831,11 +17847,6 @@
       "listingId": "XNYS:GE",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -17897,6 +17908,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -17924,11 +17940,6 @@
       "listingId": "XNYS:GEV",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -17990,6 +18001,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -18017,11 +18033,6 @@
       "listingId": "XNYS:GS",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -18083,6 +18094,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -18110,11 +18126,6 @@
       "listingId": "XNYS:HD",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 2,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -18176,6 +18187,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -18183,192 +18199,6 @@
       "potential": [],
       "observedRecords": 7,
       "latestRecord": "2026-11-20T21:21:23Z",
-      "topicCounts": {
-        "numbers": 0,
-        "prices": 0,
-        "operations": 0,
-        "potential": 0,
-        "risk": 0
-      },
-      "prior7": {
-        "issuer": 3,
-        "media": 0
-      },
-      "recent7": {
-        "issuer": 0,
-        "media": 0
-      }
-    },
-    "XNYS:JNJ": {
-      "listingId": "XNYS:JNJ",
-      "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-18",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-19",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-20",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-21",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-22",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-23",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-24",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-25",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-26",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-27",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-28",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-29",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-30",
-          "issuer": 0,
-          "media": 0
-        }
-      ],
-      "potential": [],
-      "observedRecords": 7,
-      "latestRecord": "2026-10-21T20:18:47Z",
-      "topicCounts": {
-        "numbers": 0,
-        "prices": 0,
-        "operations": 0,
-        "potential": 0,
-        "risk": 0
-      },
-      "prior7": {
-        "issuer": 0,
-        "media": 0
-      },
-      "recent7": {
-        "issuer": 0,
-        "media": 0
-      }
-    },
-    "XNYS:JPM": {
-      "listingId": "XNYS:JPM",
-      "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 1,
-          "media": 0
-        },
-        {
-          "date": "2026-11-18",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-19",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-20",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-21",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-22",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-23",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-24",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-25",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-26",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-27",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-28",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-29",
-          "issuer": 0,
-          "media": 0
-        },
-        {
-          "date": "2026-11-30",
-          "issuer": 0,
-          "media": 0
-        }
-      ],
-      "potential": [],
-      "observedRecords": 13,
-      "latestRecord": "2026-11-17T13:00:28Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -18385,14 +18215,9 @@
         "media": 0
       }
     },
-    "XNYS:LLY": {
-      "listingId": "XNYS:LLY",
+    "XNYS:JNJ": {
+      "listingId": "XNYS:JNJ",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -18455,6 +18280,197 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 1,
+          "media": 0
+        }
+      ],
+      "potential": [],
+      "observedRecords": 8,
+      "latestRecord": "2026-12-01T21:28:21Z",
+      "topicCounts": {
+        "numbers": 0,
+        "prices": 0,
+        "operations": 0,
+        "potential": 0,
+        "risk": 0
+      },
+      "prior7": {
+        "issuer": 0,
+        "media": 0
+      },
+      "recent7": {
+        "issuer": 1,
+        "media": 0
+      }
+    },
+    "XNYS:JPM": {
+      "listingId": "XNYS:JPM",
+      "daily": [
+        {
+          "date": "2026-11-18",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-19",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-20",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-21",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-22",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-23",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-24",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-25",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-26",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-27",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-28",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-29",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
+        }
+      ],
+      "potential": [],
+      "observedRecords": 13,
+      "latestRecord": "2026-11-17T13:00:28Z",
+      "topicCounts": {
+        "numbers": 0,
+        "prices": 0,
+        "operations": 0,
+        "potential": 0,
+        "risk": 0
+      },
+      "prior7": {
+        "issuer": 0,
+        "media": 0
+      },
+      "recent7": {
+        "issuer": 0,
+        "media": 0
+      }
+    },
+    "XNYS:LLY": {
+      "listingId": "XNYS:LLY",
+      "daily": [
+        {
+          "date": "2026-11-18",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-19",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-20",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-21",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-22",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-23",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-24",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-25",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-26",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-27",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-28",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-29",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -18482,11 +18498,6 @@
       "listingId": "XNYS:LMT",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -18548,6 +18559,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -18575,11 +18591,6 @@
       "listingId": "XNYS:LNG",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 1,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -18642,6 +18653,11 @@
         {
           "date": "2026-11-30",
           "issuer": 1,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
           "media": 0
         }
       ],
@@ -18656,7 +18672,7 @@
         "risk": 0
       },
       "prior7": {
-        "issuer": 1,
+        "issuer": 0,
         "media": 0
       },
       "recent7": {
@@ -18667,11 +18683,6 @@
     "XNYS:MA": {
       "listingId": "XNYS:MA",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -18734,6 +18745,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -18761,11 +18777,6 @@
       "listingId": "XNYS:MS",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -18827,6 +18838,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -18854,11 +18870,6 @@
       "listingId": "XNYS:NEE",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -18920,6 +18931,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -18947,11 +18963,6 @@
       "listingId": "XNYS:NOC",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -19014,6 +19025,11 @@
         {
           "date": "2026-11-30",
           "issuer": 1,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
           "media": 0
         }
       ],
@@ -19040,11 +19056,6 @@
       "listingId": "XNYS:ORCL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -19106,6 +19117,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -19133,11 +19149,6 @@
       "listingId": "XNYS:PG",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -19199,6 +19210,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -19226,11 +19242,6 @@
       "listingId": "XNYS:RTX",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -19292,6 +19303,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -19319,11 +19335,6 @@
       "listingId": "XNYS:SLB",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -19385,6 +19396,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -19412,11 +19428,6 @@
       "listingId": "XNYS:UNH",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -19478,6 +19489,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -19505,11 +19521,6 @@
       "listingId": "XNYS:UNP",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -19571,6 +19582,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -19598,11 +19614,6 @@
       "listingId": "XNYS:UPS",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -19666,6 +19677,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -19690,11 +19706,6 @@
     "XNYS:V": {
       "listingId": "XNYS:V",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -19759,6 +19770,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -19783,11 +19799,6 @@
     "XNYS:VST": {
       "listingId": "XNYS:VST",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -19850,6 +19861,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -19877,11 +19893,6 @@
       "listingId": "XNYS:XOM",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -19945,6 +19956,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 0
         }
       ],
       "potential": [],
@@ -19969,11 +19985,6 @@
     "YACHT.MI": {
       "listingId": "YACHT.MI",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -20038,6 +20049,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 1
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [],
@@ -20052,21 +20068,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 9
+        "media": 10
       },
       "recent7": {
         "issuer": 0,
-        "media": 5
+        "media": 4
       }
     },
     "YAR.OL": {
       "listingId": "YAR.OL",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 1
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -20131,11 +20142,16 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [],
-      "observedRecords": 9,
-      "latestRecord": "2026-11-27T06:14:00Z",
+      "observedRecords": 10,
+      "latestRecord": "2026-12-01T04:06:44Z",
       "topicCounts": {
         "numbers": 1,
         "prices": 0,
@@ -20156,11 +20172,6 @@
       "listingId": "ZAP.OL",
       "daily": [
         {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
-        {
           "date": "2026-11-18",
           "issuer": 0,
           "media": 0
@@ -20222,6 +20233,11 @@
         },
         {
           "date": "2026-11-30",
+          "issuer": 0,
+          "media": 0
+        },
+        {
+          "date": "2026-12-01",
           "issuer": 0,
           "media": 0
         }
@@ -20230,7 +20246,7 @@
       "observedRecords": 1,
       "latestRecord": "2026-11-24T16:59:35Z",
       "topicCounts": {
-        "numbers": 1,
+        "numbers": 0,
         "prices": 0,
         "operations": 0,
         "potential": 0,
@@ -20238,21 +20254,16 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 0
+        "media": 1
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 0
       }
     },
     "ZEAL.CO": {
       "listingId": "ZEAL.CO",
       "daily": [
-        {
-          "date": "2026-11-17",
-          "issuer": 0,
-          "media": 0
-        },
         {
           "date": "2026-11-18",
           "issuer": 0,
@@ -20317,6 +20328,11 @@
           "date": "2026-11-30",
           "issuer": 0,
           "media": 0
+        },
+        {
+          "date": "2026-12-01",
+          "issuer": 0,
+          "media": 1
         }
       ],
       "potential": [
@@ -20329,8 +20345,8 @@
           "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 8,
-      "latestRecord": "2026-11-24T08:31:00Z",
+      "observedRecords": 9,
+      "latestRecord": "2026-12-01T22:51:10Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -20340,7 +20356,7 @@
       },
       "prior7": {
         "issuer": 0,
-        "media": 0
+        "media": 1
       },
       "recent7": {
         "issuer": 0,
