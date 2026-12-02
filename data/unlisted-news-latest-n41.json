@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-02T08:06:55.504013+00:00",
+  "attemptedAt": "2026-12-02T09:07:08.250040+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -487,6 +487,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-022a077a27c62c3d202201834967adb1b3e872ee9edab617cb2e6036f9c14300",
+      "company": "mistral",
+      "date": "2026-11-28T08:00:00+00:00",
+      "category": "Management",
+      "title": "Who is Arthur Mensch? Co-founder and CEO of Mistral AI - أراجيك",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE96UG9mZGpNcnpaMk4zZVU2aG90Y011RUh4SUdhT2M4MXQyZlNzMml0bjlCcThIRlJuejRhdWpmS1BXRGNWdlV4eFRSYmFGMmVIZW90Nndjbw?oc=5",
+      "publisher": "أراجيك - Arageek",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-383a4f06760c40d389b33cc41b6f5dced83925b64d64dbcc16d16e0cf779d4a2",
       "company": "mistral",
       "date": "2026-11-27T06:43:48+00:00",
@@ -582,17 +593,6 @@
       "title": "Deutsche Telekom invests $109 million in Mistral AI as first step in larger partnership",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxORlluWl9lWnNNeENyV1E2SnFMb1NmTlNRSmFnbVQzMEVCZEFfaktCNENReGYxcGFPTW1pNnA3Q1JGcVpMRl96M2M3S0JvaVB1Q1hESE5oeGRZZ1BrMGRoVFd5cjh5V2EyS0NNOExOcHNSdmxkdE8wcW5LUUhndUY1UXBJcFNYYUhJbmM1S2ZQVkNPNVdtNk5LbnZsLWpwZGlub3BSOFFRUWJzSGktUk1QVHBqejUwWnFmaXNhNTJVRFdaWnhfZUlhd0l3?oc=5",
       "publisher": "Data Center Dynamics",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-0cf31d6ad4b791a3293bdcb832ea49bd7c99713e5143192824d7415deb8111b6",
-      "company": "mistral",
-      "date": "2026-11-20T10:42:15+00:00",
-      "category": "General",
-      "title": "Deutsche Telekom invests €100 million in Mistral AI",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE90V3FmLURqS2w4eVNTVFZKell1VlN4R0k1NDJRYnRoMUV0N0RUWkg5SzBuNl85MmdfRjFCTlNrQlpjSFAxLUhUN1VoZ05xdV9lTm0zbjA2R0VfWWFmdHFRRGJyZ2NKVTNiMGNoSXpNQVBCdw?oc=5",
-      "publisher": "Mobile Europe",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1228,88 +1228,74 @@
       "retainedReferences": 0
     },
     "wandercraft": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 1,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 1
     },
     "1x": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "robco": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 1,
-      "httpStatus": 429
+      "retainedReferences": 1
     },
     "lovable": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 4,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 4
     },
     "mistral": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 8,
+      "retainedReferences": 15
     },
     "helsing": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 2
     },
     "monumental": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "iceye": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 13,
+      "retainedReferences": 15
     },
     "quantum-systems": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 8,
+      "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 7,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 7
     },
     "rocsys": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 15
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
