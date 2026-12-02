@@ -49,8 +49,8 @@ export default {async fetch(req,env){
   return new Response(aquisHtml(aq,combinedCoverage(inventory.records,rows,eur,aq)),{status:aq.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
  if(market==="euronext"){
-  const eur=await readEuronext(env,inventory.records,now);
-  return new Response(euronextHtml(eur,combinedCoverage(inventory.records,rows,eur)),{status:eur.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
+  const eur=await readEuronext(env,inventory.records,now),aq=await readAquis(env,inventory.records,target.records,now);
+  return new Response(euronextHtml(eur,combinedCoverage(inventory.records,rows,eur,aq)),{status:eur.length||aq.length||rows.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
  const n=market?rows.filter(r=>r.mic===market).length:rows.length;
  return new Response(html(rows,market,s?.checkedAt,coverageCounts(inventory.records,rows),displayHealth(s,status,now,target.records.length,rows.length)),{status:n?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
