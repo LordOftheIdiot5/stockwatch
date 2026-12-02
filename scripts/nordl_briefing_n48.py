@@ -3,10 +3,12 @@ Public-review candidate contains aggregate catalogue metrics and attributed open
 NVE/USDA observations only. No raw quotes, private profiles or new rankings.
 """
 from __future__ import annotations
-import argparse,json,math
+import argparse,json,math,re
 from datetime import date,datetime,timedelta,timezone
 from html import escape
 from pathlib import Path
+from urllib.request import Request,urlopen
+from html.parser import HTMLParser
 from intelligence_n46 import history,day,weekly_freight
 from intelligence_energy_n46 import reservoirs
 
@@ -95,7 +97,62 @@ def freight_week(doc,as_of,start,end):
             "notice":"USDA ocean grain freight cost index, not a quoted freight rate."})
     return out
 
-def build(stock,freight,energy,leivro,as_of):
+
+LIVE_COVERAGE="https://stockwatch-nasdaq-display.gauchovidar.workers.dev/euronext"
+US_GRID="https://energy.nordl.dev/data/us-grid-v1.json"
+EIA_METHOD="https://www.eia.gov/electricity/930-content/about.html"
+EIA_RIGHTS="https://www.eia.gov/about/copyrights_reuse.php"
+def get_public(url,limit):
+    with urlopen(Request(url,headers={"User-Agent":"Nordl aggregate briefing (+https://nordl.dev/intelligence/)","Accept-Encoding":"identity"}),timeout=15) as r:
+        if r.status!=200 or r.geturl()!=url:raise ValueError("unexpected public source response")
+        raw=r.read(limit+1)
+    if not 0<len(raw)<=limit:raise ValueError("source size")
+    return raw
+class CoverageParagraph(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True);self.paragraph=False;self.parts=[];self.matches=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="p":self.paragraph=True;self.parts=[]
+    def handle_data(self,data):
+        if self.paragraph:self.parts.append(data)
+    def handle_endtag(self,tag):
+        if tag=="p" and self.paragraph:
+            line=" ".join("".join(self.parts).split())
+            m=re.fullmatch(r"Combined dated coverage: (\d+) / (\d+) · (\d+) unique additional listings from current Nasdaq/Euronext snapshots beyond (\d+) existing dated listings\. Not a completed-session freshness count\.",line)
+            if m:self.matches.append(tuple(map(int,m.groups())))
+            self.paragraph=False;self.parts=[]
+def current_coverage(html,baseline,as_of,observed_at):
+    p=CoverageParagraph();p.feed(html);p.close()
+    if len(p.matches)!=1:raise ValueError("coverage page contract")
+    total,universe,added,existing=p.matches[0]
+    stamp=datetime.fromisoformat(observed_at)
+    if stamp.tzinfo is None or stamp.astimezone(timezone.utc).date()!=as_of or universe!=baseline["listings"] or existing!=baseline["datedPrices"] or total!=existing+added or not 0<=existing<=total<=universe:raise ValueError("coverage scope")
+    return {"source":LIVE_COVERAGE,"observedAt":observed_at,"combined":total,"additional":added,"baseline":existing,"universe":universe,
+            "notice":"Observed current-only display coverage, not archived history or a completed-session count. Exchange snapshots can expire. Open the live page for current coverage."}
+def us_grid_summary(doc,as_of):
+    if (doc.get("schemaVersion")!=1 or doc.get("source")!="U.S. Energy Information Administration, Form EIA-930" or doc.get("dataStatus")!="preliminary_reported_values" or doc.get("methodologyUrl")!=EIA_METHOD or doc.get("rightsUrl")!=EIA_RIGHTS or doc.get("units")!={"hourly":"MW","dailyEnergy":"MWh"}):raise ValueError("US grid provenance")
+    d=day(doc["date"])
+    if not 1<=(as_of-d).days<=7:raise ValueError("US grid stale/future")
+    rows=doc["authorities"];codes={r["code"] for r in rows}
+    core={"CISO","ERCO","ISNE","MISO","NYIS","PJM","SWPP"}
+    if len(codes)!=len(rows) or doc["authorityCount"]!=len(rows) or not core<=codes or doc["coreCount"]!=7:raise ValueError("US grid coverage")
+    out=[]
+    for r in rows:
+        if r["code"] not in core:continue
+        if r["date"]!=doc["date"] or r["hours"]!=24 or r.get("coreMarket") is not True:raise ValueError("US grid day")
+        for k in ("peakDemandMW","demandMWh","generationMWh"):
+            if type(r[k]) not in (int,float) or not math.isfinite(r[k]) or abs(r[k])>48e6:raise ValueError("US grid measure")
+        if r["peakDemandMW"]<=0 or r["demandMWh"]<=0:raise ValueError("US grid demand")
+        out.append({k:r[k] for k in ("code","name","peakDemandMW","demandMWh","generationMWh")})
+    return {"source":EIA_METHOD,"sourceSnapshot":US_GRID,"date":doc["date"],"retrievedAt":doc["retrievedAt"],"authorityCount":len(rows),
+        "core":sorted(out,key=lambda r:r["peakDemandMW"],reverse=True),"notice":"Preliminary EIA reported data; aligned UTC day, individual peaks need not coincide. No national total, cause or reliability inference."}
+def render_us_grid(data):
+    if not data:return '<section id="us-grid"><h2>US electricity</h2><p>No eligible published EIA grid snapshot available. <a href="https://energy.nordl.dev/us-grid.html">Energy North America</a>.</p></section>'
+    e=lambda v:escape(str(v),quote=True)
+    rows="".join(f'<tr><th>{e(r["name"])}</th><td>{r["peakDemandMW"]/1000:,.2f}</td><td>{r["demandMWh"]/1000:,.2f}</td><td>{r["generationMWh"]/1000:,.2f}</td></tr>' for r in data["core"])
+    return f'<section id="us-grid"><h2>US electricity · {e(data["date"])} UTC</h2><p>{e(data["authorityCount"])} balancing authorities with complete data. {e(data["notice"])}</p><div class="scroll"><table><thead><tr><th>Authority</th><th>Peak GW</th><th>Demand GWh</th><th>Generation GWh</th></tr></thead><tbody>{rows}</tbody></table></div><p><a href="{EIA_METHOD}">EIA-930 source</a> · <a href="https://energy.nordl.dev/us-grid.html">Energy North America</a></p></section>'
+
+def build(stock,freight,energy,leivro,as_of,*,live_html=None,observed_at=None,us_grid=None,public_aggregate=False):
     start,end=complete_week(as_of);errors={}
     def safe(name,fn,default):
         try:return fn()
@@ -103,6 +160,10 @@ def build(stock,freight,energy,leivro,as_of):
             errors[name]=type(e).__name__;return default
     daily={"date":str(as_of),"stockwatch":safe("stockwatch",lambda:coverage(stock,as_of),None),
            "leivro":safe("leivro",lambda:product_coverage(leivro),None)}
+    if live_html is not None and daily["stockwatch"]:
+        daily["currentPriceCoverage"]=safe("currentPriceCoverage",lambda:current_coverage(live_html,daily["stockwatch"],as_of,observed_at),None)
+    else:daily["currentPriceCoverage"]=None
+    daily["usGrid"]=safe("usGrid",lambda:us_grid_summary(us_grid,as_of),None) if us_grid is not None else None
     hydro=safe("reservoirs",lambda:reservoirs(energy,as_of),[])
     daily["reservoirContext"]=[{**r,"source":ENERGY,"attribution":"NVE; Nordl processing"} for r in hydro]
     latest=safe("freight_context",lambda:weekly_freight(freight,as_of),[])
@@ -112,7 +173,7 @@ def build(stock,freight,energy,leivro,as_of):
             "stockwatch":"Weekly price-performance archive not connected; no inferred returns.",
             "leivro":"Historical catalogue revisions not yet supplied; no inferred changes.",
             "notice":"Completed ISO week. Weekly observations only; not a replay of every daily report."}
-    return {"schemaVersion":1,"publication":"review_candidate_only","asOf":str(as_of),"daily":daily,"weekly":weekly,"themes":[grid_theme(as_of,start,end)],"unavailable":errors}
+    return {"schemaVersion":1,"publication":"public_aggregate_noindex" if public_aggregate else "review_candidate_only","asOf":str(as_of),"daily":daily,"weekly":weekly,"themes":[grid_theme(as_of,start,end)],"unavailable":errors}
 
 def render(d):
     e=lambda v:escape(str(v),quote=True)
@@ -120,21 +181,35 @@ def render(d):
     stock=daily["stockwatch"];products=daily["leivro"]
     cards=""
     if stock:
-        for label,value,sub in (("Stockwatch dated prices",f'{stock["datedPrices"]}/{stock["listings"]}',stock["snapshot"]),("Sector categories",f'{stock["sectors"]}/{stock["listings"]}',f'{stock["provisionalSectors"]} provisional editorial'),("Public fundamentals",stock["publicFundamentals"],"Not private issuer-profile coverage")):
+        for label,value,sub in (("Stockwatch inventory dated prices",f'{stock["datedPrices"]}/{stock["listings"]}',stock["snapshot"]),("Sector categories",f'{stock["sectors"]}/{stock["listings"]}',f'{stock["provisionalSectors"]} provisional editorial'),("Public fundamentals",stock["publicFundamentals"],"Not private issuer-profile coverage")):
             cards+=f'<article><small>{e(label)}</small><strong>{e(value)}</strong><p>{e(sub)}</p></article>'
+    live=daily.get("currentPriceCoverage")
+    if live:
+        cards+=f'<article><small>Combined current-only price coverage</small><strong>{e(live["combined"])}/{e(live["universe"])}</strong><p>Observed {e(live["observedAt"])} · {e(live["notice"])}</p><a href="{LIVE_COVERAGE}">Live coverage</a></article>'
     if products:cards+=f'<article><small>Leivro source entries</small><strong>{e(products["sourceEntries"])}</strong><p>{e(products["collections"])} validated collections; possible overlap</p></article>'
     h="".join(f'<tr><th>{e(r["series"].split(":")[-1])}</th><td>{e(r["date"])}</td><td>{e(r["value"])}%</td><td>{e(r["baseline"])}%</td><td>{e(r["changePp"])} pp</td></tr>' for r in week["reservoirs"])
     f="".join(f'<tr><th>{e(r["route"])}</th><td>{e(r["date"])}</td><td>{e(r["value"])}</td><td>{e(r["changePct"] if r["changePct"] is not None else "Unavailable")}%</td></tr>' for r in week["freight"])
     gaps="".join(f'<li>{e(k)}: unavailable or invalid</li>' for k in d["unavailable"])
-    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Nordl Intelligence Briefing — preview</title><style>
-    *{{box-sizing:border-box}}body{{margin:0;background:#101722;color:#edf4fb;font:16px/1.55 system-ui}}main{{max-width:1120px;margin:auto;padding:28px}}header{{border-bottom:1px solid #3b5064;padding-bottom:24px}}small,p{{color:#becbd9}}h1{{font-size:clamp(28px,5vw,46px);margin:8px 0}}h2{{margin-top:32px}}nav{{display:flex;gap:20px;flex-wrap:wrap}}a{{color:#9ce0ed}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}}article{{background:#1b2939;border:1px solid #3b5064;border-radius:12px;padding:18px}}article strong{{font-size:34px;display:block;margin:8px 0}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;text-align:left}}td,th{{padding:10px;border-bottom:1px solid #3b5064}}footer{{border-top:1px solid #3b5064;margin-top:24px;padding-top:16px}}:focus-visible{{outline:3px solid #9ce0ed}}</style><main><header><small>NORDL / INTELLIGENCE · REVIEW CANDIDATE</small><h1>What the data tells us</h1><p>Briefing date {e(d["asOf"])}. Current catalogue coverage and latest completed-week evidence. Not investment advice or live quotes.</p><nav><a href="#daily">Daily overview</a><a href="#weekly">Weekly report</a><a href="#grid">Grid equipment</a><a href="#gaps">Data gaps</a></nav></header><section id="daily"><h2>Daily overview</h2><div class="grid">{cards}</div><p><a href="{STOCKS}">Stockwatch coverage</a> · <a href="{LEIVRO}">Leivro dataset catalogue</a></p></section><section id="weekly"><h2>Completed week · {e(week["start"])} to {e(week["end"])}</h2><h3>Reservoir deviations from seasonal normal</h3><div class="scroll"><table><thead><tr><th>Zone</th><th>Week ending</th><th>Fill</th><th>Normal</th><th>Deviation</th></tr></thead><tbody>{h or '<tr><td colspan="5">No eligible observations for this week</td></tr>'}</tbody></table></div><p><a href="{ENERGY}">NVE hydropower statistics</a> · NVE attribution; Nordl processing. Significant deviations only, not a generation forecast.</p><h3>Ocean grain cost indices</h3><div class="scroll"><table><thead><tr><th>Route</th><th>Period</th><th>Index</th><th>Week change</th></tr></thead><tbody>{f or '<tr><td colspan="4">No eligible observations for this week</td></tr>'}</tbody></table></div><p><a href="{FREIGHT}">USDA AMS source</a> · 2017=100, not executable freight prices.</p><p>{e(week["stockwatch"])}</p><p>{e(week["leivro"])}</p></section>{render_grid(d["themes"][0])}<section id="gaps"><h2>Data gaps and next research</h2><ul>{gaps}<li>Daily share-price coverage and annual financial histories.</li><li>Energy demand, generation, inflow and outage history.</li><li>Verified product identities, price quotes and compatibility.</li><li>Port waiting times, bunker costs and vessel supply.</li></ul></section><footer>Preview only · source-dated facts; no automatic conclusions about causation or investment returns.</footer></main></html>"""
+    public=d["publication"]=="public_aggregate_noindex"
+    edition="SOURCE-LINKED PUBLIC AGGREGATES" if public else "REVIEW CANDIDATE"
+    footer="Source-dated public aggregates · no raw quote data or inferred causation." if public else "Preview only · source-dated facts; no automatic conclusions about causation or investment returns."
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Nordl Intelligence Briefing</title><style>
+    *{{box-sizing:border-box}}body{{margin:0;background:#101722;color:#edf4fb;font:16px/1.55 system-ui}}main{{max-width:1120px;margin:auto;padding:28px}}header{{border-bottom:1px solid #3b5064;padding-bottom:24px}}small,p{{color:#becbd9}}h1{{font-size:clamp(28px,5vw,46px);margin:8px 0}}h2{{margin-top:32px}}nav{{display:flex;gap:20px;flex-wrap:wrap}}a{{color:#9ce0ed}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}}article{{background:#1b2939;border:1px solid #3b5064;border-radius:12px;padding:18px}}article strong{{font-size:34px;display:block;margin:8px 0}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;text-align:left}}td,th{{padding:10px;border-bottom:1px solid #3b5064}}footer{{border-top:1px solid #3b5064;margin-top:24px;padding-top:16px}}:focus-visible{{outline:3px solid #9ce0ed}}</style><main><header><small>NORDL / INTELLIGENCE · {edition}</small><h1>What the data tells us</h1><p>Briefing date {e(d["asOf"])}. Current catalogue coverage and latest completed-week evidence. Not investment advice or live quotes.</p><nav><a href="https://nordl.dev/">Nordl home</a><a href="#daily">Daily overview</a><a href="#weekly">Weekly report</a><a href="#us-grid">US electricity</a><a href="#grid">Grid equipment</a><a href="#gaps">Data gaps</a></nav></header><section id="daily"><h2>Daily overview</h2><div class="grid">{cards}</div><p><a href="{STOCKS}">Stockwatch coverage</a> · <a href="{LEIVRO}">Leivro dataset catalogue</a></p></section><section id="weekly"><h2>Completed week · {e(week["start"])} to {e(week["end"])}</h2><h3>Reservoir deviations from seasonal normal</h3><div class="scroll"><table><thead><tr><th>Zone</th><th>Week ending</th><th>Fill</th><th>Normal</th><th>Deviation</th></tr></thead><tbody>{h or '<tr><td colspan="5">No eligible observations for this week</td></tr>'}</tbody></table></div><p><a href="{ENERGY}">NVE hydropower statistics</a> · NVE attribution; Nordl processing. Significant deviations only, not a generation forecast.</p><h3>Ocean grain cost indices</h3><div class="scroll"><table><thead><tr><th>Route</th><th>Period</th><th>Index</th><th>Week change</th></tr></thead><tbody>{f or '<tr><td colspan="4">No eligible observations for this week</td></tr>'}</tbody></table></div><p><a href="{FREIGHT}">USDA AMS source</a> · 2017=100, not executable freight prices.</p><p>{e(week["stockwatch"])}</p><p>{e(week["leivro"])}</p></section>{render_us_grid(daily.get("usGrid"))}{render_grid(d["themes"][0])}<section id="gaps"><h2>Data gaps and next research</h2><ul>{gaps}<li>Daily share-price coverage and annual financial histories.</li><li>Energy demand, generation, inflow and outage history.</li><li>Verified product identities, price quotes and compatibility.</li><li>Port waiting times, bunker costs and vessel supply.</li></ul></section><footer>{footer}</footer></main></html>"""
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--as-of",required=True,type=day);p.add_argument("--energy-file",required=True,type=Path)
     p.add_argument("--leivro-file",required=True,type=Path);p.add_argument("--out",required=True,type=Path)
+    p.add_argument("--public-aggregate",action="store_true");p.add_argument("--fetch-public-context",action="store_true")
     a=p.parse_args()
-    d=build(load(ROOT/"data/listing-coverage-v1.json"),load(ROOT/"data/shipping-open.json"),load(a.energy_file),load(a.leivro_file),a.as_of)
+    live_html=None;us_grid=None;observed_at=None
+    if a.fetch_public_context:
+        try:
+            live_html=get_public(LIVE_COVERAGE,1024*1024).decode("utf-8");observed_at=datetime.now(timezone.utc).isoformat()
+        except (OSError,ValueError):pass
+        try:us_grid=json.loads(get_public(US_GRID,2*1024*1024))
+        except (OSError,ValueError):pass
+    d=build(load(ROOT/"data/listing-coverage-v1.json"),load(ROOT/"data/shipping-open.json"),load(a.energy_file),load(a.leivro_file),a.as_of,live_html=live_html,observed_at=observed_at,us_grid=us_grid,public_aggregate=a.public_aggregate)
     a.out.mkdir(parents=True,exist_ok=True)
     (a.out/"briefing.json").write_text(json.dumps(d,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     (a.out/"briefing.html").write_text(render(d),encoding="utf-8")
