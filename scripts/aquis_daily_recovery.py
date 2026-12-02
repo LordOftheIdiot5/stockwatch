@@ -144,8 +144,27 @@ NATIVE_TOKEN=re.compile(r'"([A-Za-z][A-Za-z0-9_ ]*)"\s*:\s*("(?:[^"\\]|\\.)*"|-?
 def projected_private_records(client,now):
     """Reuse the pinned verified Nordic reference receipt; no writes or exports."""
     from nasdaq_reference_rollout import get,RECEIPT,RECEIPT_SHA
+    from private_r2_archive import BUCKET
     from nasdaq_reference_review import review,inventory
-    meta=json.loads(get(client,RECEIPT,RECEIPT_SHA))
+    # Prefer the same weekly verified pointer consumed by the display Worker.
+    # Fall back to the original receipt only when the pointer does not exist.
+    receipt,receipt_sha=RECEIPT,RECEIPT_SHA
+    try:
+        pointer=client.get_object(Bucket=BUCKET,Key="listing-identity/v1/current/nordic.json")
+    except Exception as exc:
+        if getattr(exc,"response",{}).get("ResponseMetadata",{}).get("HTTPStatusCode")!=404:raise
+    else:
+        body=pointer["Body"]
+        try:
+            if not 0<pointer["ContentLength"]<=4096:raise ValueError("pointer bound")
+            raw=body.read(4097)
+        finally:body.close()
+        if len(raw)!=pointer["ContentLength"]:raise ValueError("pointer size")
+        p=json.loads(raw);receipt=p.get("receiptKey","")
+        match=re.fullmatch(r"listing-identity/v1/receipts/([a-f0-9]{64})\.json",receipt)
+        if p.get("schemaVersion")!=1 or p.get("group")!="nordic" or not match:raise ValueError("pointer scope")
+        receipt_sha=match.group(1)
+    meta=json.loads(get(client,receipt,receipt_sha))
     digest=meta["objectSha256"]; source_date=date.fromisoformat(meta["sourceDate"])
     key=meta["objectKey"]
     observed=datetime.fromisoformat(meta["mappingObservedAt"])
