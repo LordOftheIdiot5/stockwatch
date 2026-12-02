@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateAquis,aquisHtml} from "./aquis.mjs";
+const now=Date.parse("2026-12-02T12:00:00Z");
+const inv=[{id:"A",mic:"XHEL",name:"Example",isin:"FI0009000681"}];
+const row={listingId:"A",isin:"FI0009000681",mic:"XHEL",currency:"EUR",executionMic:"AQEU",kind:"observed_last_continuous_trade",price:"4.50",date:"2026-12-01",tradeTime:"2026-12-01T15:00:00Z",publicationTime:"2026-12-01T15:00:01Z",officialClose:false};
+const doc={schemaVersion:1,source:"Aquis EU public post-trade transparency",sourceTerms:"https://www.aquis.eu/markets/statistics",scope:"free_public_delayed_current_only",checkedAt:"2026-12-02T06:35:00Z",rows:[row]};
+test("exact identity and alternate venue",()=>assert.equal(validateAquis(doc,inv,[],now).length,1));
+test("reject expiry and incorrect identity",()=>{assert.deepEqual(validateAquis(doc,inv,[],now+48*3600000),[]);for(const change of [{isin:"FI0009000682"},{currency:"NOK"},{executionMic:"AQEA"},{officialClose:true}])assert.deepEqual(validateAquis({...doc,rows:[{...row,...change}]},inv,[],now),[]);assert.deepEqual(validateAquis({...doc,rows:[row,row]},inv,[],now),[])});
+test("no primary-close or historical claim",()=>{const h=aquisHtml(validateAquis(doc,inv,[],now),{combined:1,universe:1,additional:1,baseline:0});assert.match(h,/not primary-exchange close/);assert.match(h,/Full correction ledger/);assert.match(h,/Combined dated coverage: 1 \/ 1/)});
