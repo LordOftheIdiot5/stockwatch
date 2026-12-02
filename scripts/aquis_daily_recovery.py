@@ -4,6 +4,7 @@ No browser, no provider key, no raw/price logging, no publication or storage.
 import argparse, csv, io, json, os, re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta, date
+from decimal import Decimal
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
@@ -202,7 +203,7 @@ def native_fields(line):
     for m in NATIVE_TOKEN.finditer(line):
         name=norm(m.group(1))
         if name not in NATIVE_KEYS:continue
-        value=json.loads(m.group(2))
+        value=json.loads(m.group(2),parse_float=Decimal)
         if value is None:continue
         value=str(value).strip()
         if name in out and out[name]!=value:raise ValueError("ambiguous native field")
@@ -265,6 +266,97 @@ def native_review(raw,mapping,known):
         "unparsedMessages":unmatched,"unparsedShape":sample_shape,"valueShapes":dict(lexical),"tradeDates":dict(time_days),"tradeTypes":dict(conditions),"unknownTimestampShapes":dict(timestamp_shapes),
         "exactIdentityTradeMatches":len(matches),"missingBaselineTradeMatches":sum(not known[i].get("priceDate") for i in matches),
         "validatedPrices":0,"publicPublication":False}
+
+def native_daily_candidates(raw,mapping,known,now):
+    """Review candidates only, not primary closes or licensed history.
+
+    Use the provider's CLOB statistical inclusion convention (trade types 1/2,
+    AQEU), exclude tests and rate instruments, and apply same-file busts.
+    Native export lacks decoded MMT flags; a successful candidate is NOT
+    regulatory-flag certification or permission to display.
+    """
+    if now.tzinfo is None or now.utcoffset()!=timedelta(0) or not 0<len(raw)<=MAX_BYTES:
+        raise ValueError("input scope")
+    defs={}; blocked=set(); orders={}; cancelled=set(); counts=Counter(); dates=Counter()
+    for n,line in enumerate(io.BytesIO(raw),1):
+        if n>MAX_ROWS:raise ValueError("row limit")
+        r=native_fields(line.decode("utf-8-sig"))
+        msg=r["msgtype"]; sid=r.get("securityid","")
+        if msg not in {"5","6","8"}:raise ValueError("unexpected native message type")
+        if not sid.isdigit():raise ValueError("invalid native security ID")
+        if msg=="8":
+            identity=(r.get("isin"),r.get("currency"),r.get("mic"))
+            if not valid_isin(identity[0] or "") or not identity[1] or not identity[2]:
+                blocked.add(sid);continue
+            target=mapping.get(identity[:2])
+            eligible=(r.get("teststock") in {"0","False","false"} and
+                r.get("ispricedasrate") in {"0","False","false"} and
+                r.get("tradeable") in {"1","True","true"})
+            item=(identity,eligible)
+            if sid in defs and defs[sid]!=item:blocked.add(sid)
+            defs[sid]=item
+            if target and target["mic"]==identity[2] and not eligible:
+                counts["ineligibleDefinitionRows"]+=1
+            continue
+        ref=r.get("traderef","")
+        if not re.fullmatch(r"\d{1,20}",ref):blocked.add(sid);counts["invalidReferences"]+=1;continue
+        key=(sid,ref)
+        if msg=="6":
+            cancelled.add(key);counts["bustMessages"]+=1;continue
+        try:
+            trade=native_timestamp(r.get("timestamp") or "")
+            pub=native_timestamp(r.get("pubtimestamp") or "")
+            if not trade<=pub<=now-timedelta(minutes=15) or not 1<=(now.date()-trade.date()).days<=7:
+                raise ValueError("not prior session")
+        except (ValueError,OverflowError,OSError):
+            blocked.add(sid);counts["invalidTimestamps"]+=1;continue
+        dates[str(trade.date())]+=1
+        if r.get("tradetype") not in {"1","2"} or r.get("mic")!="AQEU":
+            counts["excludedTradeTypesOrVenues"]+=1;continue
+        try:
+            # Printed decimal price is already scaled, unlike the binary u64.
+            # Do not silently interpret an integer or unknown notation as money.
+            if not re.fullmatch(r"\d+\.\d{1,5}",r.get("price","")):
+                raise ValueError("price representation")
+            price=amount(r["price"])
+            if not re.fullmatch(r"\d{1,12}",r.get("quantity","")):
+                raise ValueError("quantity representation")
+            qty=int(r["quantity"])
+            if qty<=0:raise ValueError("quantity")
+        except (ValueError,ArithmeticError):
+            blocked.add(sid);counts["invalidPriceOrQuantity"]+=1;continue
+        sig=(trade,pub,price,qty)
+        if key in orders and orders[key]!=sig:
+            blocked.add(sid);counts["conflictingTradeReferences"]+=1;continue
+        orders[key]=sig
+    if len(dates)!=1:raise ValueError("prior batch has no single verified trade date")
+    per_listing=defaultdict(list)
+    for (sid,ref),(trade,pub,price,qty) in orders.items():
+        if (sid,ref) in cancelled:counts["bustedTradesExcluded"]+=1;continue
+        if sid in blocked or sid not in defs:continue
+        identity,eligible=defs[sid]
+        target=mapping.get(identity[:2])
+        if not eligible or not target or target["mic"]!=identity[2]:continue
+        per_listing[target["listingId"]].append((trade,pub,price,sid))
+    out=[]
+    for ident,rows in per_listing.items():
+        latest=max(r[0] for r in rows)
+        same=[r for r in rows if r[0]==latest]
+        if len({r[2] for r in same})!=1:counts["ambiguousLatestListings"]+=1;continue
+        trade,pub,price,sid=max(same,key=lambda x:x[1])
+        identity=defs[sid][0]
+        out.append({**mapping[identity[:2]],"price":str(price),"date":str(trade.date()),
+            "tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),
+            "executionMic":"AQEU","kind":"alternate_venue_last_continuous_trade",
+            "source":"Aquis EU previous-day post-trade export","publicApproved":False,
+            "regulatoryFlagsVerified":False})
+    bymic=Counter(r["mic"] for r in out)
+    missing=Counter(r["mic"] for r in out if not known[r["listingId"]].get("priceDate"))
+    return out,dict(counts)|{"tradeDate":next(iter(dates)),"continuousTradeReferences":len(orders),
+        "blockedSecurityIds":len(blocked),"candidateListings":len(out),"missingBaselineCandidates":sum(missing.values()),
+        "byPrimaryMic":dict(bymic),"missingByPrimaryMic":dict(missing),"regulatoryFlagsVerified":False,
+        "publicPublication":False,"validatedPublicPrices":0}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--expanded",action="store_true");args=p.parse_args()
     now=datetime.now(timezone.utc)
@@ -277,7 +369,10 @@ def main():
         review=native_review(raw,mapping,known)
         print("AQUIS_NATIVE_REVIEW "+json.dumps(review,sort_keys=True),flush=True)
         if review["unparsedMessages"] or not review["definitions"] or not review["tradeSecurityIds"] or not review["exactIdentityTradeMatches"]:raise SystemExit(1)
-        return # identity diagnostic only; not price acceptance
+        _,candidates=native_daily_candidates(raw,mapping,known,now)
+        print("AQUIS_DAILY_CANDIDATES "+json.dumps(candidates,sort_keys=True),flush=True)
+        if not candidates["candidateListings"]:raise SystemExit(1)
+        return # candidate review only; not price acceptance
     try:
         _,summary=select(raw,mapping,known,datetime.now(timezone.utc))
     except (ValueError,csv.Error) as exc:
