@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-02T12:13:08.597015+00:00",
+  "attemptedAt": "2026-12-02T12:36:25.047004+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -1204,130 +1204,118 @@
   ],
   "coverage": {
     "neura": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 6,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 6
     },
     "agile": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 11,
+      "retainedReferences": 15
     },
     "sitegeist": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 503
+      "retainedReferences": 0
     },
     "sit": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 503
+      "retainedReferences": 0
     },
     "anybotics": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 2
     },
     "exotec": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 10,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 8,
+      "retainedReferences": 10
     },
     "saga": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 1,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 1
     },
     "wandercraft": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 1,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 1
     },
     "1x": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 503
+      "retainedReferences": 0
     },
     "robco": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 1,
-      "httpStatus": 503
+      "retainedReferences": 1
     },
     "lovable": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 4,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 4
     },
     "mistral": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "retainedReferences": 15
     },
     "helsing": {
-      "status": "provider_skipped_after_error",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
       "retainedReferences": 2,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "monumental": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "iceye": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "quantum-systems": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "alice-bob": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 7,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "rocsys": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "lely": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "reetec": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "lkab": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
-      "httpStatus": 503
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
