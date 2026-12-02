@@ -142,8 +142,9 @@ def native_fields(line):
     out={}
     for k,v in NATIVE_FIELD.findall(line):
         k=norm(k)
-        if k in out and out[k]!=v:raise ValueError("conflicting native fields")
-        out[k]=v
+        if k in out and out[k]!=v:
+            out[k]=None # ambiguous fields are not used in identity matches
+        elif k not in out:out[k]=v
     return out
 def native_review(raw,mapping,known):
     # v4.2 message 8 = definition, 5 = trade, 6 = bust.
@@ -154,7 +155,7 @@ def native_review(raw,mapping,known):
         if n>MAX_ROWS:raise ValueError("row limit")
         decoded=line.decode("utf-8-sig")
         pairs=native_fields(decoded)
-        msg=pairs.get("msgtype","")
+        msg=pairs.get("msgtype") or ""
         if not msg.isdigit():
             unmatched+=1
             if sample_shape is None:
@@ -172,9 +173,9 @@ def native_review(raw,mapping,known):
             definitions[sid]=key
         elif msg=="5":
             trades[sid]+=1
-            value=pairs.get("price","")
+            value=pairs.get("price") or ""
             lexical["price_decimal" if re.fullmatch(r"\d+\.\d+",value) else "price_integer" if value.isdigit() else "price_unknown"]+=1
-            value=pairs.get("timestamp","")
+            value=pairs.get("timestamp") or ""
             lexical["timestamp_iso" if re.match(r"\d{4}-\d\d-\d\dT",value) else "timestamp_integer" if value.isdigit() else "timestamp_unknown"]+=1
     matches=set()
     for sid,(isin,currency,mic) in definitions.items():
