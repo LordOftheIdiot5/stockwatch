@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - 'scripts/euronext-internal-daily-policy.json'
+      - 'scripts/euronext-free-display-policy.json'
+      - 'scripts/euronext_free_display.py'
+      - 'tests/test_euronext_free_display.py'
       - 'scripts/euronext_daily_receipt.py'
       - '.github/workflows/euronext-price-stage.yml'
   pull_request:
@@ -13,6 +16,9 @@ on:
       - 'scripts/euronext_price_stage.py'
       - 'scripts/euronext_daily_receipt.py'
       - 'scripts/euronext-internal-daily-policy.json'
+      - 'scripts/euronext-free-display-policy.json'
+      - 'scripts/euronext_free_display.py'
+      - 'tests/test_euronext_free_display.py'
       - 'scripts/private_r2_archive.py'
       - 'tests/test_euronext_daily_receipt.py'
       - 'scripts/euronext_last_trade_r2.py'
@@ -49,6 +55,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_euronext_last_trade_r2.py' -v
           python -m unittest discover -s tests -p 'test_euronext_archive_preflight.py' -v
           python -m unittest discover -s tests -p 'test_euronext_daily_receipt.py' -v
+          python -m unittest discover -s tests -p 'test_euronext_free_display.py' -v
       - name: Verify private archive approval before downloading exchange files
         if: github.event_name == 'workflow_dispatch' && inputs.retain_private
         env:
@@ -70,9 +77,14 @@ jobs:
           STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED: ${{ vars.STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED }}
           RETAIN: ${{ github.event_name == 'workflow_dispatch' && inputs.retain_private }}
           STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED: ${{ vars.STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED }}
+          STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED: ${{ vars.STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            python scripts/euronext_daily_receipt.py --retain-internal-daily
+            if [ "$STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED" = "true" ]; then
+              python scripts/euronext_daily_receipt.py --retain-internal-daily
+            else
+              python scripts/euronext_daily_receipt.py --retain-internal-daily --publish-free-current
+            fi
           elif [ "$RETAIN" = "true" ]; then
             python scripts/euronext_daily_receipt.py --retain-private
           else

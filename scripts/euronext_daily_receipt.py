@@ -67,7 +67,12 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--retain-private",action="store_true")
     mode.add_argument("--retain-internal-daily",action="store_true")
+    p.add_argument("--publish-free-current",action="store_true")
     args=p.parse_args()
+    if args.publish_free_current:
+        from euronext_free_display import approved,project,publish_current
+        approved(json.loads((ROOT/"scripts/euronext-free-display-policy.json").read_text()),os.environ)
+        if not args.retain_internal_daily:raise ValueError("use trusted daily path")
     if args.retain_private:
         from euronext_archive_preflight import check
         check("true",os.environ.get("STOCKWATCH_R2_RETENTION_APPROVED",""),os.environ.get("STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED",""),os.environ.get("GITHUB_REF",""))
@@ -89,7 +94,11 @@ def main():
         retain=archive_live
     elif args.retain_internal_daily:
         retain=lambda quotes,markets:retain_internal(client,quotes,markets)
-    result=inspect(queue,ids,retain=retain,latest_only=True)
+    display=None
+    if args.publish_free_current:
+        inventory=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
+        display=lambda quotes,markets:publish_current(client,project(quotes,markets,inventory,datetime.now(timezone.utc)))
+    result=inspect(queue,ids,retain=retain,latest_only=True,display=display)
     if not result["ephemeralDatedObservations"]:raise ValueError("no daily observations")
 if __name__=="__main__":
     try:main()

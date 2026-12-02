@@ -1,0 +1,64 @@
+"""Current-only Euronext display projection. Never read or expose historical archives.
+
+The published delayed trade-file terms (clauses 1, 5–8) permit free use and
+set conditions on distribution. This policy is limited to the owner-stated
+free non-commercial site; a fee or commercial benefit requires a new review.
+"""
+import json,os,re
+from datetime import datetime,timezone,timedelta,date
+from decimal import Decimal
+from zoneinfo import ZoneInfo
+from euronext_last_trade_r2 import checked,CLASSIFICATION,TERMS
+from private_r2_archive import BUCKET
+from private_trade_bars import ZONES,ts
+KEY="euronext-current/v1/latest.json"
+CURRENCY={"XOSL":"NOK","XPAR":"EUR","XAMS":"EUR","XBRU":"EUR","XLIS":"EUR","XDUB":"EUR","XMIL":"EUR"}
+def approved(policy,env):
+    required={"schemaVersion":1,"source":"Euronext","termsUrl":TERMS,
+        "reviewedDate":"2026-12-02","purpose":"free_noncommercial_current_display",
+        "publicDisplay":True,"paidAccess":False,"commercialBenefit":False,
+        "historicalPublication":False,"rawRedistribution":False,"apiExport":False,
+        "maximumTradeAgeHours":48,"maximumSnapshotAgeHours":24}
+    if not isinstance(policy,dict) or any(type(policy.get(k)) is not type(v) or policy[k]!=v for k,v in required.items()):
+        raise ValueError("current-display policy scope")
+    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"schedule","push","workflow_dispatch"}:
+        raise ValueError("current display requires trusted main")
+    if env.get("STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED")=="true":
+        raise ValueError("current display disabled")
+    return True
+def project(quotes,markets,inventory,now):
+    checked(quotes,markets)
+    records={r["id"]:r for r in inventory}
+    if len(records)!=len(inventory):raise ValueError("duplicate inventory")
+    out=[]; seen=set()
+    for q in quotes:
+        ident=q["listingId"]; mic=q["mic"]
+        if ident in seen:raise ValueError("duplicate latest quote")
+        seen.add(ident)
+        r=records.get(ident)
+        if not r or r.get("mic")!=mic or CURRENCY.get(mic)!=q["currency"]:continue
+        trade=ts(q["lastTradeAt"]);pub=ts(q["lastPublicationAt"])
+        local=trade.astimezone(ZoneInfo(ZONES[mic])).date()
+        if str(local)!=q["date"] or local>=now.astimezone(ZoneInfo(ZONES[mic])).date():continue
+        if not trade<=pub<=now-timedelta(minutes=15) or now-trade>timedelta(hours=48):continue
+        price=str(Decimal(q["lastTradePrice"]))
+        if not re.fullmatch(r"\d{1,12}(?:\.\d{1,12})?",price) or Decimal(price)<=0:raise ValueError("price")
+        out.append({"listingId":ident,"mic":mic,"currency":q["currency"],"price":price,
+            "date":q["date"],"tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),
+            "kind":CLASSIFICATION,"officialClose":False})
+    if not out:raise ValueError("no eligible current display observations")
+    return {"schemaVersion":1,"source":"Euronext","sourceTerms":TERMS,
+        "scope":"free_noncommercial_current_display","checkedAt":now.isoformat(),
+        "maxTradeAgeHours":48,"maxSnapshotAgeHours":24,
+        "rows":sorted(out,key=lambda r:r["listingId"])}
+def publish_current(client,snapshot):
+    """Replace only the designated current object. No raw files or Git history."""
+    raw=json.dumps(snapshot,separators=(",",":"),sort_keys=True,allow_nan=False).encode()
+    if not 0<len(raw)<=512*1024:raise ValueError("snapshot size")
+    client.put_object(Bucket=BUCKET,Key=KEY,Body=raw,ContentType="application/json")
+    body=client.get_object(Bucket=BUCKET,Key=KEY)["Body"]
+    try: readback=body.read(len(raw)+1)
+    finally:body.close()
+    if readback!=raw:raise ValueError("current snapshot readback")
+    return {"displaySnapshotReadbackVerified":True,"currentDisplayRows":len(snapshot["rows"]),
+        "publicWebsiteReadbackVerified":False}
