@@ -10,7 +10,7 @@ export function validateAquis(d,inventory,targets,now){
   if(!r||seen.has(r.listingId))return [];seen.add(r.listingId);
   const x=known.get(r.listingId),t=mapped.get(r.listingId),trade=stamp(r.tradeTime),pub=stamp(r.publicationTime);
   // Inventory or current reviewed Nasdaq target must corroborate listing venue and currency.
-  if(!x||!Object.hasOwn(CCY,r.mic)||x.mic!==r.mic||CCY[r.mic]!==r.currency||(!x.isin&&(!t||t.mic!==r.mic||t.currency!==r.currency))||r.executionMic!=="AQEU"||r.officialClose!==false||r.kind!=="observed_last_continuous_trade"||typeof r.price!=="string"||!/^\d{1,12}(?:\.\d{1,5})?$/.test(r.price)||Number(r.price)<=0)continue;
+  if(!x||!Object.hasOwn(CCY,r.mic)||x.mic!==r.mic||CCY[r.mic]!==r.currency||(x.isin?x.isin!==r.isin:(!t||t.isin!==r.isin||t.mic!==r.mic||t.currency!==r.currency))||!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(r.isin||"")||r.executionMic!=="AQEU"||r.officialClose!==false||r.kind!=="observed_last_continuous_trade"||typeof r.price!=="string"||!/^\d{1,12}(?:\.\d{1,5})?$/.test(r.price)||Number(r.price)<=0)continue;
   if(!(trade<=pub&&pub<=checked-900000&&now-trade<=48*3600000)||new Date(trade).toISOString().slice(0,10)!==r.date||r.date>=new Date(checked).toISOString().slice(0,10))continue;
   out.push({...r,name:x.name||x.id});
  }
