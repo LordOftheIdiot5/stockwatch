@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-02T16:08:01.154410+00:00",
+  "attemptedAt": "2026-12-02T17:08:07.754909+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -1204,13 +1204,12 @@
   ],
   "coverage": {
     "neura": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 6,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 6
     },
     "agile": {
-      "status": "provider_skipped_after_error",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
       "httpStatus": 429

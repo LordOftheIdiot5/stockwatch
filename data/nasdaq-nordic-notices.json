@@ -1,27 +1,49 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-02T16:08:01Z",
+  "generated": "2026-12-02T17:08:08Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-02T16:08:01Z",
-      "lastSuccess": "2026-12-02T16:08:01Z",
+      "lastAttempt": "2026-12-02T17:08:08Z",
+      "lastSuccess": "2026-12-02T17:08:08Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-02T16:08:01Z",
-      "lastSuccess": "2026-12-02T16:08:01Z",
+      "lastAttempt": "2026-12-02T17:08:08Z",
+      "lastSuccess": "2026-12-02T17:08:08Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:f10b8f73c4e8180b8532576963e916f8bf94523d25dce26a4caca4647b738236",
+      "title": "Derivatives - New Strikes Stock Products 236/26",
+      "published": "2026-12-02T16:40:53Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=bd3841dab2606b5c49e0d87d082033f0a&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:d9221fb46fe88bffe176ddecc28a78475543a13e637bbdfbaf1d47c08d1ce152",
+      "title": "OMXS30 Daily Options Expiration Value 123/26",
+      "published": "2026-12-02T16:36:14Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=bd97fcdce905e9e4659380a13ecf3ce60&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:6fdbd2d212f7b19ce39b9db11e197df9c6f4dc40b9c967410a65378cfe4dc0b3",
       "title": "Listing of subscription rights and paid subscription shares of Infant Bacterial Therapeutics AB",
