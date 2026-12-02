@@ -59,7 +59,7 @@ jobs:
           PY
       - name: Build source-linked preview
         run: |
-          python scripts/nordl_briefing_n48.py --as-of "$(date -u +%F)" --energy-file _energy_briefing/data/energy.json --leivro-file "$RUNNER_TEMP/leivro-coverage.json" --out "$RUNNER_TEMP/briefing"
+          python scripts/nordl_briefing_n48.py --as-of "$(date -u +%F)" --energy-file _energy_briefing/data/energy.json --leivro-file "$RUNNER_TEMP/leivro-coverage.json" --out "$RUNNER_TEMP/briefing" --fetch-public-context
       - name: Verify review-only contract
         run: |
           python - <<'PY'
@@ -70,6 +70,8 @@ jobs:
           assert d['publication']=='review_candidate_only'
           assert 'noindex' in (p/'briefing.html').read_text()
           assert d['daily']['stockwatch'] is not None
+          live=d["daily"].get("currentPriceCoverage")
+          if live: assert live["combined"]==live["baseline"]+live["additional"] and live["universe"]==d["daily"]["stockwatch"]["listings"]
           assert d['weekly']['start']<=d['weekly']['end']<d['asOf']
           PY
       - uses: actions/upload-artifact@v4
