@@ -43,4 +43,14 @@ class Recovery(unittest.TestCase):
         self.assertEqual(r["unparsedMessages"],0)
     def test_duplicate_native_key(self):
         with self.assertRaises(ValueError):a.native_fields('{{"msgType_":5,"msgType_":8}}')
+    def test_native_time_shapes(self):
+        for value in ("20261201T15:00:00.123456789","20261201T150000.123456789Z","2026-12-01T15:00:00.123456789Z"):
+            dt=a.native_timestamp(value)
+            self.assertEqual(dt.isoformat(),"2026-12-01T15:00:00.123456+00:00")
+        self.assertEqual(a.native_timestamp("1796137200000000000").tzinfo,timezone.utc)
+        with self.assertRaises(ValueError):a.native_timestamp("20261201")
+    def test_unquoted_compact_native_time(self):
+        d=a.native_fields('{{"msgType_":5},"timestamp_":20261201T15:00:00.123456789,"pubTimestamp_":20261201T15:00:00.123456999}')
+        self.assertEqual(d["timestamp"],"20261201T15:00:00.123456789")
+        self.assertIn("pubtimestamp",d)
 if __name__=="__main__":unittest.main()
