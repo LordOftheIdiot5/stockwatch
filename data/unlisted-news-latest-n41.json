@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-02T07:07:43.949830+00:00",
+  "attemptedAt": "2026-12-02T08:06:55.504013+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -212,17 +212,6 @@
       "dateType": "reported publication time"
     },
     {
-      "id": "web-5a62310113f6fc8ddbdec2a6c6dc052bd709174196799e6c4149b3c6cce4df81",
-      "company": "agile",
-      "date": "2026-11-12T08:00:00+00:00",
-      "category": "General",
-      "title": "Agile Robots Raises $500 Million From SoftBank and Nvidia",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1pcHI4ZEpOTlNCZWhtdk4wcjU0S1JRUkFGVG5hYkJKUldvdWM3MXVZZ1ZWSjVsVjFYWmRrclRDNXM5dGhqa0w1c1NpdnRrTHI3UEVvZ2VMUFcwUW5oWHlCVDNud0ZVcUNuUlR6clBYYURrVnN5TFMwWnNoYw?oc=5",
-      "publisher": "trendingtopics.eu",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
       "id": "web-00dc9947b0bd36a3c3f88716c35963ccec361ee06f8404967bd057e1c1b53799",
       "company": "agile",
       "date": "2026-11-12T08:00:00+00:00",
@@ -230,6 +219,17 @@
       "title": "Meet Europe’s most valuable robotics startup: Agile Robots hits $8.5B valuation",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVHhSQl9iaFNaM2FsRmFQVVM4Q2FSbGgyWU1mTTRsR0t1di1nbXpjT0J1OU5PS2N6ZElrVjJuakNoajd2b3dGU2xwN0JhQWxrZXZRUXRUQ1I2bk5MVlpkVFhGbThBbzJDZllCaTBDbHpXX2tpbWJfSEdFWW9CbGJJUTE5eFVtUQ?oc=5",
       "publisher": "Tech Funding News",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-5a62310113f6fc8ddbdec2a6c6dc052bd709174196799e6c4149b3c6cce4df81",
+      "company": "agile",
+      "date": "2026-11-12T08:00:00+00:00",
+      "category": "General",
+      "title": "Agile Robots Raises $500 Million From SoftBank and Nvidia",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1pcHI4ZEpOTlNCZWhtdk4wcjU0S1JRUkFGVG5hYkJKUldvdWM3MXVZZ1ZWSjVsVjFYWmRrclRDNXM5dGhqa0w1c1NpdnRrTHI3UEVvZ2VMUFcwUW5oWHlCVDNud0ZVcUNuUlR6clBYYURrVnN5TFMwWnNoYw?oc=5",
+      "publisher": "trendingtopics.eu",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1228,74 +1228,88 @@
       "retainedReferences": 0
     },
     "wandercraft": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 1
+      "retainedReferences": 1,
+      "httpStatus": 429
     },
     "1x": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "robco": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 1
+      "retainedReferences": 1,
+      "httpStatus": 429
     },
     "lovable": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "retainedReferences": 4
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 4,
+      "httpStatus": 429
     },
     "mistral": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "helsing": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 2
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 429
     },
     "monumental": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "iceye": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 13,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "quantum-systems": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 8,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "retainedReferences": 7
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 7,
+      "httpStatus": 429
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 9,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
