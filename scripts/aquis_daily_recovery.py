@@ -135,11 +135,13 @@ def select(raw,mapping,known,now):
 # The text export is a native message dump, not a row-oriented CSV.
 # Match known field names and wrappers, never infer numeric values from positions.
 NATIVE_KEYS=("msgType","securityID","ISIN","currency","MIC","tradeType","quantity","price","tradeRef","timestamp","pubTimestamp","testStock","tradeable","isPricedAsRate","exchangeSymbol","marketId","mdFlags","Binary MMT","MMT")
-NATIVE_FIELD=re.compile(r"(?<![A-Za-z0-9_])("+"|".join(re.escape(k) for k in sorted(NATIVE_KEYS,key=len,reverse=True))+r")(?![A-Za-z0-9_])[\s:=\[\(\{\"']*([^,\]\)\}\s\"']+)",re.I)
+def flexible_key(k):
+    return r"[\s_-]*".join(re.escape(c) for c in k if c.isalnum())
+NATIVE_FIELD=re.compile(r"(?<![A-Za-z0-9_])("+"|".join(flexible_key(k) for k in sorted(NATIVE_KEYS,key=len,reverse=True))+r")[\s:=\[\(\{\"']*([^,\]\)\}\s\"']+)",re.I)
 def native_fields(line):
     out={}
     for k,v in NATIVE_FIELD.findall(line):
-        k=k.lower()
+        k=norm(k)
         if k in out and out[k]!=v:raise ValueError("conflicting native fields")
         out[k]=v
     return out
@@ -190,7 +192,7 @@ def main():
     mapping,known=targets(inv,fixed)
     raw=acquire()
     print("AQUIS_SOURCE_RECEIVED "+json.dumps({"bytes":len(raw),"targetMappings":len(mapping)}),flush=True)
-    if re.search(rb"MsgType\b",raw[:500],re.I):
+    if norm(raw[:100].decode("utf-8-sig",errors="replace")).startswith("msgtype"):
         print("AQUIS_NATIVE_REVIEW "+json.dumps(native_review(raw,mapping,known),sort_keys=True),flush=True)
         raise SystemExit(1) # native price validation remains unimplemented
     try:
