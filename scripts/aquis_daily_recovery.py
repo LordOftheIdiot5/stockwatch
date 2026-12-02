@@ -38,7 +38,8 @@ def stamp(s):
 def schema(line):
     candidates=[]
     for delim in (",",";","|","\t"):
-        header=next(csv.reader([line],delimiter=delim,strict=True))
+        try:header=next(csv.reader([line],delimiter=delim,strict=True))
+        except csv.Error:continue
         keys=[norm(x) for x in header]
         if len(set(keys))!=len(keys):continue
         mapping={}
@@ -134,7 +135,20 @@ def main():
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
     mapping,known=targets(inv,fixed)
-    _,summary=select(acquire(),mapping,known,datetime.now(timezone.utc))
+    raw=acquire()
+    print("AQUIS_SOURCE_RECEIVED "+json.dumps({"bytes":len(raw),"targetMappings":len(mapping)}),flush=True)
+    try:
+        _,summary=select(raw,mapping,known,datetime.now(timezone.utc))
+    except (ValueError,csv.Error) as exc:
+        # Only header metadata; no raw data row or source quote ever logged.
+        first=raw.split(b"\n",1)[0].decode("utf-8-sig",errors="replace")
+        fields=[]
+        for delim in (",",";","|","\t"):
+            try:cols=next(csv.reader([first],delimiter=delim,strict=True))
+            except csv.Error:continue
+            fields.append({"separator":repr(delim),"width":len(cols),"headerLabels":[x.strip() for x in cols if re.fullmatch(r"[A-Za-z][A-Za-z _/-]{1,60}",x.strip())] if len(cols)>3 else []})
+        print("AQUIS_SCHEMA_REVIEW "+json.dumps(fields),flush=True)
+        raise
     print("AQUIS_DAILY_REVIEW "+json.dumps(summary,sort_keys=True),flush=True)
     if not summary["candidateListings"]:raise SystemExit(1)
 if __name__=="__main__":
