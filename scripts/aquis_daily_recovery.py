@@ -31,7 +31,8 @@ ALIASES={
     "system":("tradingsystem",),
 }
 REQUIRED=("trade","isin","price","currency","quantity","venue","publication","id","flags")
-def norm(s):return re.sub(r"[^a-z0-9]","",s.lower())
+def clean(s):return s.strip().strip("\\\"\'").strip()
+def norm(s):return re.sub(r"[^a-z0-9]","",clean(s).lower())
 def stamp(s):
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z",s):raise ValueError("UTC timestamp")
     return datetime.fromisoformat(s.replace("Z","+00:00"))
@@ -80,7 +81,7 @@ def select(raw,mapping,known,now):
     text=io.StringIO(raw.decode("utf-8-sig"),newline="")
     first=text.readline()
     delim,width,idx=schema(first)
-    def get(row,k):return row[idx[k]].strip() if k in idx else ""
+    def get(row,k):return clean(row[idx[k]]) if k in idx else ""
     grouped=defaultdict(list); blocked=set(); seen={}; counts=Counter(); dates=Counter(); venue_counts=Counter()
     for n,row in enumerate(csv.reader(text,delimiter=delim,strict=True,skipinitialspace=True),1):
         if n>MAX_ROWS:raise ValueError("row limit")
@@ -146,7 +147,8 @@ def main():
         for delim in (",",";","|","\t"):
             try:cols=next(csv.reader([first],delimiter=delim,strict=False,skipinitialspace=True))
             except csv.Error:continue
-            fields.append({"separator":repr(delim),"width":len(cols),"headerLabels":[x.strip() for x in cols if re.fullmatch(r"[A-Za-z][A-Za-z _/-]{1,60}",x.strip())] if len(cols)>3 else [],"fieldShapes":[("utc" if re.match(r"^\d{4}-\d{2}-\d{2}T",x.strip()) else "isin" if valid_isin(x.strip()) else "numeric" if re.fullmatch(r"\d+(?:\.\d+)?",x.strip()) else "empty" if not x.strip() else "other") for x in cols[:40]]})
+            cols=[clean(x) for x in cols]
+            fields.append({"separator":repr(delim),"width":len(cols),"fieldLengths":[len(x) for x in cols[:40]],"recognizedWords":[[w for w in ("trading","trade","date","time","instrument","identification","isin","price","currency","quantity","venue","execution","publication","transaction","flag","notation","system","missing","size","id","cancel","amend","deferral","algo","aquis") if w in norm(x)] for x in cols[:40]],"headerLabels":[x.strip() for x in cols if re.fullmatch(r"[A-Za-z][A-Za-z _/-]{1,60}",x.strip())] if len(cols)>3 else [],"fieldShapes":[("utc" if re.match(r"^\d{4}-\d{2}-\d{2}T",x.strip()) else "isin" if valid_isin(x.strip()) else "numeric" if re.fullmatch(r"\d+(?:\.\d+)?",x.strip()) else "empty" if not x.strip() else "other") for x in cols[:40]]})
         print("AQUIS_SCHEMA_REVIEW "+json.dumps(fields),flush=True)
         raise
     print("AQUIS_DAILY_REVIEW "+json.dumps(summary,sort_keys=True),flush=True)
