@@ -132,19 +132,32 @@ def select(raw,mapping,known,now):
     return out,dict(counts)|{"tradeDate":next(iter(dates)),"targetMappings":len(mapping),"executionVenues":dict(venue_counts),
           "candidateListings":len(out),"missingBaselineCandidates":additional,"withheldListings":len(blocked),
           "publicPublication":False}
-# The text export is a native message dump, not a row-oriented CSV.
-# Match known field names and wrappers, never infer numeric values from positions.
-NATIVE_KEYS=("msgType","securityID","ISIN","currency","MIC","tradeType","quantity","price","tradeRef","timestamp","pubTimestamp","testStock","tradeable","isPricedAsRate","exchangeSymbol","marketId","mdFlags","Binary MMT","MMT")
-def flexible_key(k):
-    return r"[\s_-]*".join(re.escape(c) for c in k if c.isalnum())
-NATIVE_FIELD=re.compile(r"(?<![A-Za-z0-9_])("+"|".join(flexible_key(k) for k in sorted(NATIVE_KEYS,key=len,reverse=True))+r")[\s:=\[\(\{\"']*([^,\]\)\}\s\"']+)",re.I)
+# Actual export uses JSON-like messages with an anonymous first (header)
+# object, and underscore-suffixed keys. Never interpret fields by position.
+NATIVE_KEYS={"msgtype","securityid","isin","currency","mic","tradetype","quantity","price","traderef","timestamp","pubtimestamp","teststock","tradeable","ispricedasrate","exchangesymbol","marketid","mdflags","binarymmt","mmt"}
 def native_fields(line):
+    line=line.strip()
+    if line.startswith("{{"):
+        line='{"header_":'+line[1:]
+    def strict_pairs(pairs):
+        out={}
+        for k,v in pairs:
+            if k in out:raise ValueError("duplicate native object key")
+            out[k]=v
+        return out
+    doc=json.loads(line,object_pairs_hook=strict_pairs)
+    if not isinstance(doc,dict):raise ValueError("native message object")
     out={}
-    for k,v in NATIVE_FIELD.findall(line):
-        k=norm(k)
-        if k in out and out[k]!=v:
-            out[k]=None # ambiguous fields are not used in identity matches
-        elif k not in out:out[k]=v
+    def walk(obj):
+        for k,v in obj.items():
+            name=norm(k)
+            if isinstance(v,dict):
+                walk(v)
+            elif name in NATIVE_KEYS and v is not None and type(v) in (str,int,float):
+                value=str(v).strip()
+                if name in out and out[name]!=value:out[name]=None
+                elif name not in out:out[name]=value
+    walk(doc)
     return out
 def native_review(raw,mapping,known):
     # v4.2 message 8 = definition, 5 = trade, 6 = bust.
@@ -154,7 +167,8 @@ def native_review(raw,mapping,known):
     for n,line in enumerate(io.BytesIO(raw),1):
         if n>MAX_ROWS:raise ValueError("row limit")
         decoded=line.decode("utf-8-sig")
-        pairs=native_fields(decoded)
+        try:pairs=native_fields(decoded)
+        except (ValueError,TypeError):pairs={}
         msg=pairs.get("msgtype") or ""
         if not msg.isdigit():
             unmatched+=1
@@ -193,9 +207,11 @@ def main():
     mapping,known=targets(inv,fixed)
     raw=acquire()
     print("AQUIS_SOURCE_RECEIVED "+json.dumps({"bytes":len(raw),"targetMappings":len(mapping)}),flush=True)
-    if norm(raw[:100].decode("utf-8-sig",errors="replace")).startswith("msgtype"):
-        print("AQUIS_NATIVE_REVIEW "+json.dumps(native_review(raw,mapping,known),sort_keys=True),flush=True)
-        raise SystemExit(1) # native price validation remains unimplemented
+    if norm(raw[:100].decode("utf-8-sig",errors="replace")).startswith("msgtype") or raw.lstrip().startswith(b"{{"):
+        review=native_review(raw,mapping,known)
+        print("AQUIS_NATIVE_REVIEW "+json.dumps(review,sort_keys=True),flush=True)
+        if review["unparsedMessages"] or not review["definitions"] or not review["tradeSecurityIds"] or not review["exactIdentityTradeMatches"]:raise SystemExit(1)
+        return # identity diagnostic only; not price acceptance
     try:
         _,summary=select(raw,mapping,known,datetime.now(timezone.utc))
     except (ValueError,csv.Error) as exc:
