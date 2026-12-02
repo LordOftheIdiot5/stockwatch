@@ -132,26 +132,48 @@ def select(raw,mapping,known,now):
     return out,dict(counts)|{"tradeDate":next(iter(dates)),"targetMappings":len(mapping),"executionVenues":dict(venue_counts),
           "candidateListings":len(out),"missingBaselineCandidates":additional,"withheldListings":len(blocked),
           "publicPublication":False}
+# The text export is a native message dump, not a row-oriented CSV.
+# Match known field names and wrappers, never infer numeric values from positions.
+NATIVE_KEYS=("msgType","securityID","ISIN","currency","MIC","tradeType","quantity","price","tradeRef","timestamp","pubTimestamp","testStock","tradeable","isPricedAsRate","exchangeSymbol","marketId","mdFlags","Binary MMT","MMT")
+NATIVE_FIELD=re.compile(r"(?<![A-Za-z0-9_])("+"|".join(re.escape(k) for k in sorted(NATIVE_KEYS,key=len,reverse=True))+r")(?![A-Za-z0-9_])[\s:=\[\(\{\"']*([^,\]\)\}\s\"']+)",re.I)
+def native_fields(line):
+    out={}
+    for k,v in NATIVE_FIELD.findall(line):
+        k=k.lower()
+        if k in out and out[k]!=v:raise ValueError("conflicting native fields")
+        out[k]=v
+    return out
 def native_review(raw,mapping,known):
-    # Aquis v4.2 message 8 = security definition, 5 = trade, 6 = bust.
-    # This diagnostic deliberately does not interpret prices, flags or timestamps.
-    fields=re.compile(r"(?<![A-Za-z0-9_])([A-Za-z][A-Za-z0-9_]*)\s*[:=]\s*([^,\s\]\}]+)")
+    # v4.2 message 8 = definition, 5 = trade, 6 = bust.
+    # This diagnostic deliberately does not interpret price scaling or flags.
     types=Counter(); shapes=defaultdict(set); definitions={}; conflicts=set(); trades=Counter()
+    unmatched=0; lexical=Counter(); sample_shape=None
     for n,line in enumerate(io.BytesIO(raw),1):
         if n>MAX_ROWS:raise ValueError("row limit")
-        pairs={k.lower():clean(v) for k,v in fields.findall(line.decode("utf-8-sig"))}
+        decoded=line.decode("utf-8-sig")
+        pairs=native_fields(decoded)
         msg=pairs.get("msgtype","")
-        if not msg.isdigit():continue
+        if not msg.isdigit():
+            unmatched+=1
+            if sample_shape is None:
+                # Preserve punctuation and field names, redact all other content.
+                sample_shape=re.sub(r"[A-Za-z0-9]+",lambda m:m.group(0) if m.group(0).lower() in {k.lower() for k in NATIVE_KEYS} else "#",decoded[:100]).strip()
+            continue
         types[msg]+=1
         shapes[msg].update(pairs)
         sid=pairs.get("securityid")
         if not sid or not sid.isdigit():continue
         if msg=="8":
             key=(pairs.get("isin"),pairs.get("currency"),pairs.get("mic"))
+            if not valid_isin(key[0] or "") or not key[1] or not key[2]:continue
             if sid in definitions and definitions[sid]!=key:conflicts.add(sid)
             definitions[sid]=key
         elif msg=="5":
             trades[sid]+=1
+            value=pairs.get("price","")
+            lexical["price_decimal" if re.fullmatch(r"\d+\.\d+",value) else "price_integer" if value.isdigit() else "price_unknown"]+=1
+            value=pairs.get("timestamp","")
+            lexical["timestamp_iso" if re.match(r"\d{4}-\d\d-\d\dT",value) else "timestamp_integer" if value.isdigit() else "timestamp_unknown"]+=1
     matches=set()
     for sid,(isin,currency,mic) in definitions.items():
         target=mapping.get((isin,currency))
@@ -159,6 +181,7 @@ def native_review(raw,mapping,known):
             matches.add(target["listingId"])
     return {"messageCounts":dict(types),"fieldNamesByType":{k:sorted(v) for k,v in shapes.items()},
         "definitions":len(definitions),"definitionConflicts":len(conflicts),"tradeSecurityIds":len(trades),
+        "unparsedMessages":unmatched,"unparsedShape":sample_shape,"valueShapes":dict(lexical),
         "exactIdentityTradeMatches":len(matches),"missingBaselineTradeMatches":sum(not known[i].get("priceDate") for i in matches),
         "validatedPrices":0,"publicPublication":False}
 def main():
@@ -167,7 +190,7 @@ def main():
     mapping,known=targets(inv,fixed)
     raw=acquire()
     print("AQUIS_SOURCE_RECEIVED "+json.dumps({"bytes":len(raw),"targetMappings":len(mapping)}),flush=True)
-    if re.search(rb"MsgType\s*[:=]",raw[:500],re.I):
+    if re.search(rb"MsgType\b",raw[:500],re.I):
         print("AQUIS_NATIVE_REVIEW "+json.dumps(native_review(raw,mapping,known),sort_keys=True),flush=True)
         raise SystemExit(1) # native price validation remains unimplemented
     try:
