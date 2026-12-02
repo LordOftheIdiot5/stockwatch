@@ -135,29 +135,21 @@ def select(raw,mapping,known,now):
 # Actual export uses JSON-like messages with an anonymous first (header)
 # object, and underscore-suffixed keys. Never interpret fields by position.
 NATIVE_KEYS={"msgtype","securityid","isin","currency","mic","tradetype","quantity","price","traderef","timestamp","pubtimestamp","teststock","tradeable","ispricedasrate","exchangesymbol","marketid","mdflags","binarymmt","mmt"}
+# The vendor's printed native messages are not guaranteed valid JSON.
+# Recognize only quoted, explicitly named scalar fields. This is diagnostic,
+# not a complete message decoder or a price acceptance path.
+NATIVE_TOKEN=re.compile(r'"([A-Za-z][A-Za-z0-9_ ]*)"\s*:\s*("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null)(?=\s*[,}\]])')
 def native_fields(line):
-    line=line.strip()
-    if line.startswith("{{"):
-        line='{"header_":'+line[1:]
-    def strict_pairs(pairs):
-        out={}
-        for k,v in pairs:
-            if k in out:raise ValueError("duplicate native object key")
-            out[k]=v
-        return out
-    doc=json.loads(line,object_pairs_hook=strict_pairs)
-    if not isinstance(doc,dict):raise ValueError("native message object")
     out={}
-    def walk(obj):
-        for k,v in obj.items():
-            name=norm(k)
-            if isinstance(v,dict):
-                walk(v)
-            elif name in NATIVE_KEYS and v is not None and type(v) in (str,int,float):
-                value=str(v).strip()
-                if name in out and out[name]!=value:out[name]=None
-                elif name not in out:out[name]=value
-    walk(doc)
+    for m in NATIVE_TOKEN.finditer(line):
+        name=norm(m.group(1))
+        if name not in NATIVE_KEYS:continue
+        value=json.loads(m.group(2))
+        if value is None:continue
+        value=str(value).strip()
+        if name in out and out[name]!=value:raise ValueError("ambiguous native field")
+        out[name]=value
+    if "msgtype" not in out:raise ValueError("native message header not recognized")
     return out
 def native_review(raw,mapping,known):
     # v4.2 message 8 = definition, 5 = trade, 6 = bust.
