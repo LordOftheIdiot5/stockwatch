@@ -38,7 +38,7 @@ def stamp(s):
 def schema(line):
     candidates=[]
     for delim in (",",";","|","\t"):
-        try:header=next(csv.reader([line],delimiter=delim,strict=True))
+        try:header=next(csv.reader([line],delimiter=delim,strict=False,skipinitialspace=True))
         except csv.Error:continue
         keys=[norm(x) for x in header]
         if len(set(keys))!=len(keys):continue
@@ -82,7 +82,7 @@ def select(raw,mapping,known,now):
     delim,width,idx=schema(first)
     def get(row,k):return row[idx[k]].strip() if k in idx else ""
     grouped=defaultdict(list); blocked=set(); seen={}; counts=Counter(); dates=Counter(); venue_counts=Counter()
-    for n,row in enumerate(csv.reader(text,delimiter=delim,strict=True),1):
+    for n,row in enumerate(csv.reader(text,delimiter=delim,strict=True,skipinitialspace=True),1):
         if n>MAX_ROWS:raise ValueError("row limit")
         if not row:continue
         if len(row)!=width:raise ValueError("row width")
@@ -141,12 +141,12 @@ def main():
         _,summary=select(raw,mapping,known,datetime.now(timezone.utc))
     except (ValueError,csv.Error) as exc:
         # Only header metadata; no raw data row or source quote ever logged.
-        first=raw.split(b"\n",1)[0].decode("utf-8-sig",errors="replace")
+        first=raw.split(b"\n",1)[0].decode("utf-8-sig",errors="replace").strip()
         fields=[]
         for delim in (",",";","|","\t"):
-            try:cols=next(csv.reader([first],delimiter=delim,strict=True))
+            try:cols=next(csv.reader([first],delimiter=delim,strict=False,skipinitialspace=True))
             except csv.Error:continue
-            fields.append({"separator":repr(delim),"width":len(cols),"headerLabels":[x.strip() for x in cols if re.fullmatch(r"[A-Za-z][A-Za-z _/-]{1,60}",x.strip())] if len(cols)>3 else []})
+            fields.append({"separator":repr(delim),"width":len(cols),"headerLabels":[x.strip() for x in cols if re.fullmatch(r"[A-Za-z][A-Za-z _/-]{1,60}",x.strip())] if len(cols)>3 else [],"fieldShapes":[("utc" if re.match(r"^\d{4}-\d{2}-\d{2}T",x.strip()) else "isin" if valid_isin(x.strip()) else "numeric" if re.fullmatch(r"\d+(?:\.\d+)?",x.strip()) else "empty" if not x.strip() else "other") for x in cols[:40]]})
         print("AQUIS_SCHEMA_REVIEW "+json.dumps(fields),flush=True)
         raise
     print("AQUIS_DAILY_REVIEW "+json.dumps(summary,sort_keys=True),flush=True)
