@@ -46,7 +46,7 @@ jobs:
           python tests/test_nasdaq_deploy.py
           python scripts/check_nasdaq_deploy.py
       - name: Validate parser, identity mapping and browser policy
-        run: node --test deploy/nasdaq-common/*.test.mjs deploy/nasdaq-cloud/*.test.mjs
+        run: node --test deploy/nasdaq-common/*.test.mjs deploy/nasdaq-cloud/*.test.mjs deploy/nasdaq-current/*.test.mjs
       - name: Build both Workers without credentials
         run: |
           npx --yes wrangler@4.164.0 deploy --dry-run --config deploy/nasdaq-cloud/wrangler.toml --outdir "$RUNNER_TEMP/collector"
