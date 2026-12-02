@@ -330,6 +330,12 @@ def save_pointer(client,key):
     client.put_object(Bucket=BUCKET,Key=POINTER,Body=raw,ContentType="application/json")
     if get(client,POINTER,hashlib.sha256(raw).hexdigest())!=raw:raise ValueError("pointer readback")
 
+def claim_day(client,day):
+    """One bounded source attempt per UTC day across all workflow triggers."""
+    raw=json.dumps({"schemaVersion":1,"day":day.isoformat(),"purpose":"esef_daily_attempt"},sort_keys=True,separators=(",",":")).encode()
+    key="issuer-fundamentals/v1/esef/attempts/"+day.isoformat()+".json"
+    return immutable_put(client,raw,key,{"dataset":"esef-attempt","publicpublication":"false"},"application/json")=="created"
+
 def main():
     import os
     import boto3
@@ -351,7 +357,14 @@ def main():
     if a.replay_only:
         print("ESEF_REPLAY "+json.dumps({k:v for k,v in prior.items() if k not in ("profiles","outcomes")}|{"readbackVerified":True}),flush=True)
         return
-    result=collect(reference_issuers(client),datetime.now(timezone.utc).date(),a.max_issuers,prior=prior)
+    today=datetime.now(timezone.utc).date()
+    if prior.get("runStatus")=="access_denied" or (prior.get("retryNotBefore") and iso_day(prior["retryNotBefore"])>today):
+        print("ESEF_HOLD source_hold",flush=True)
+        return
+    if prior.get("asOf")==today.isoformat() or not claim_day(client,today):
+        print("ESEF_HOLD daily_attempt_already_recorded",flush=True)
+        return
+    result=collect(reference_issuers(client),today,a.max_issuers,prior=prior)
     if result["runStatus"] in ("rate_limit_cooldown","access_denied") and not result.get("attemptedIssuers"):
         print("ESEF_HOLD "+json.dumps({"runStatus":result["runStatus"],"retryNotBefore":result.get("retryNotBefore")}),flush=True)
         return
