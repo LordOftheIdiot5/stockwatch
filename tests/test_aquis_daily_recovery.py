@@ -53,4 +53,33 @@ class Recovery(unittest.TestCase):
         d=a.native_fields('{{"msgType_":5},"timestamp_":20261201T15:00:00.123456789,"pubTimestamp_":20261201T15:00:00.123456999}')
         self.assertEqual(d["timestamp"],"20261201T15:00:00.123456789")
         self.assertIn("pubtimestamp",d)
+    def native_candidates(self,*trades):
+        definition='{{"msgType_":8},"security_":{"securityId_":7,"isin_":"FI0009000681","currency_":"EUR","mic_":"XHEL","testStock_":0,"isPricedAsRate_":0,"tradeable_":1}}'
+        return a.native_daily_candidates(("\n".join((definition,*trades))+"\n").encode(),self.mapping,self.known,NOW)
+    def native_trade(self,ref=1,price="4.50000",kind=1,venue="AQEU",hour=15):
+        return ('{{"msgType_":5},"securityId_":7,"tradeRef_":%d,"price_":%s,"quantity_":100,"tradeType_":%d,"mic_":"%s","timestamp_":20261201T%02d:00:00.123456+00:00,"pubTimestamp_":20261201T%02d:00:01.123456+00:00}'%(ref,price,kind,venue,hour,hour))
+    def test_native_daily_candidate(self):
+        rows,s=self.native_candidates(self.native_trade())
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["price"],"4.50000")
+        self.assertEqual(rows[0]["executionMic"],"AQEU")
+        self.assertEqual(s["missingBaselineCandidates"],1)
+        self.assertFalse(rows[0]["publicApproved"])
+        self.assertFalse(rows[0]["regulatoryFlagsVerified"])
+    def test_native_exclude_benchmark_and_auction(self):
+        rows,s=self.native_candidates(self.native_trade(),self.native_trade(2,"9.00000",5,hour=16),self.native_trade(3,"9.00000",6,"AQEA",16))
+        self.assertEqual(rows[0]["price"],"4.50000")
+        self.assertEqual(s["excludedTradeTypesOrVenues"],2)
+    def test_native_bust(self):
+        rows,s=self.native_candidates(self.native_trade(),self.native_trade(2,"9.00000",hour=16),'{{"msgType_":6},"securityId_":7,"tradeRef_":2}')
+        self.assertEqual(rows[0]["price"],"4.50000")
+        self.assertEqual(s["bustedTradesExcluded"],1)
+    def test_native_conflict(self):
+        rows,s=self.native_candidates(self.native_trade(),self.native_trade(1,"4.60000"))
+        self.assertEqual(rows,[])
+        self.assertEqual(s["conflictingTradeReferences"],1)
+    def test_native_no_unscaled_price(self):
+        rows,s=self.native_candidates(self.native_trade(price="450000"))
+        self.assertEqual(rows,[])
+        self.assertEqual(s["invalidPriceOrQuantity"],1)
 if __name__=="__main__":unittest.main()
