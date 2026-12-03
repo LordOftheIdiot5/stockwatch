@@ -1,0 +1,24 @@
+name: N56b structured grid registry acceptance
+on:
+  pull_request:
+    paths:
+      - 'data/grid-evidence-registry-v1.json'
+      - 'docs/research/grid-equipment-companies-n50.json'
+      - 'docs/research/grid-supply-expansion-n52.json'
+      - 'data/grid-financial-evidence-n55c.json'
+      - 'investment-themes-n55.js'
+      - 'tests/test_grid_evidence_registry_n56b.py'
+      - '.github/workflows/grid-evidence-registry-n56b.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -p test_grid_evidence_registry_n56b.py -v
+      - run: |
+          python scripts/build_public_pages_v122.py --out "$RUNNER_TEMP/n56b-public"
+          test -f "$RUNNER_TEMP/n56b-public/data/grid-evidence-registry-v1.json"
