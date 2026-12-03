@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-03T13:06:51.962086+00:00",
+  "attemptedAt": "2026-12-03T13:38:35.408555+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -1252,7 +1252,7 @@
     },
     "exotec": {
       "status": "named_references_observed",
-      "freshNamedReferences": 7,
+      "freshNamedReferences": 3,
       "retainedReferences": 10
     },
     "saga": {
@@ -1277,7 +1277,7 @@
     },
     "lovable": {
       "status": "named_references_observed",
-      "freshNamedReferences": 2,
+      "freshNamedReferences": 1,
       "retainedReferences": 3
     },
     "mistral": {
@@ -1326,10 +1326,9 @@
       "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "retainedReferences": 15
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
