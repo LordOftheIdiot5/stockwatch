@@ -31,14 +31,14 @@ const URL="https://www.cboe.com/markets/eu/equities/transparency-data/";
  await choose(1,/DXE|CEUX/i);
  await choose(2,/post.?trade|^trade$/i);
  // Latest completed UTC date; no fabricated date selection.
- const date=new Date(Date.now()-86400000).toISOString().slice(0,10);
- const days=date.replaceAll("-","");
+ const now=Date.now(); const today=new Date(now).toISOString().slice(0,10);
  await boxes.nth(3).click();
  const opts=page.getByRole("option"),labels=await opts.allTextContents();
  console.log("CBOE_DATE_OPTIONS "+JSON.stringify(labels));
- const found=labels.filter(x=>x.includes(date)||x.replace(/[^0-9]/g,"")===days);
- if(found.length===1)await opts.filter({hasText:found[0]}).click();
- else {await page.keyboard.press("Escape");}
+ const prior=labels.map(label=>({label,date:label.match(/\d{4}-\d{2}-\d{2}/)?.[0]})).filter(x=>x.date&&x.date<today&&now-Date.parse(x.date)<=5*86400000).sort((a,b)=>b.date.localeCompare(a.date));
+ if(!prior.length)throw Error("no prior trading day offered");
+ const days=prior[0].date.replaceAll("-","");
+ await opts.filter({hasText:prior[0].label}).click();
  const links=page.locator('a[href*="cdn.cboe.com/data/europe/equities/delayed_data/"]');
  await links.first().waitFor({timeout:15000});
  const all=await links.evaluateAll(xs=>xs.map(x=>x.href));
