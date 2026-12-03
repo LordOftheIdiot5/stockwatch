@@ -14,6 +14,7 @@ on:
       - 'scripts/production_health_notify.py'
       - 'scripts/workflow_alert.py'
       - 'tests/test_production_health.py'
+      - '.github/workflows/cross-site-functional-n58c.yml'
       - '.github/workflows/production-health.yml'
 permissions:
   contents: read
@@ -28,6 +29,9 @@ jobs:
     timeout-minutes: 22
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
