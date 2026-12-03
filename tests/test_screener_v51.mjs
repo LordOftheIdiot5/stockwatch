@@ -41,3 +41,15 @@ test('older individual pair move survives independently of newer retained quote'
  assert.equal(q.dailyMove.saved,true);assert.equal(S.comparable({...r,pairQuote:q},p.priceDate),false);
  assert.equal(S.pairQuote(r,[{...p,aSavedDailyMove:{...saved,ticker:'MAERSK-B.CO'}}]).dailyMove,undefined);
 });
+
+test('reported heatmap can show current dated observations before strict UTC cutoff',()=>{
+ const rows=Array.from({length:12},(_,i)=>({...a,ticker:'T'+i,date:'2026-12-03',changePct:i%2?2:-2}));
+ const snapshot='2026-12-03T21:37:53Z';
+ assert.equal(S.comparisonDate(snapshot,Date.parse(snapshot)),'2026-12-02');
+ assert.equal(S.reportedSession(rows,snapshot),'2026-12-03');
+ assert.equal(S.reportedMetric(rows[0],'change','2026-12-03'),-2);
+ assert.equal(S.comparable(rows[0],'2026-12-02'),false);
+ assert.equal(S.reportedMetric({...rows[0],volume:0},'change','2026-12-03'),null);
+ assert.equal(S.reportedMetric({...rows[0],referenceOnly:true},'change','2026-12-03'),null);
+ assert.equal(S.reportedSession(rows.map(r=>({...r,date:'2026-12-04'})),snapshot),null);
+});
