@@ -7,7 +7,7 @@ subscriber feed agreement or authority to archive, export or charge for data.
 import argparse,json,os,re
 from datetime import datetime,timezone,timedelta
 from decimal import Decimal
-from aquis_daily_recovery import ROOT,URL,CCY,targets,private_records,acquire,native_daily_candidates
+from aquis_daily_recovery import ROOT,URL,EU_FILES,EU_SPLIT_MICS,CCY,targets,private_records,acquire,native_daily_candidates
 from private_r2_archive import BUCKET,configuration
 KEY="aquis-current/v1/latest.json"
 TERMS="https://www.aquis.eu/markets/statistics"
@@ -41,13 +41,36 @@ def publish(snapshot,env):
     try: readback=stream.read(len(raw)+1)
     finally:stream.close()
     if readback!=raw:raise ValueError("readback")
+
+def collect_splits(mapping,known,now,fetch=acquire):
+    """Keep the original Nordic path mandatory; other EU splits are additive."""
+    rows=[];stats={};date=None;seen=set()
+    for split,mics in EU_SPLIT_MICS.items():
+        subset={key:r for key,r in mapping.items() if r["mic"] in mics}
+        if not subset:continue
+        try:
+            raw=fetch(EU_FILES[split]);size=len(raw)
+            quotes,summary=native_daily_candidates(raw,subset,known,now)
+            if split=="OTH":date=summary["tradeDate"]
+            elif summary["tradeDate"]!=date:raise ValueError("split session mismatch")
+            if any(r["listingId"] in seen or r["mic"] not in mics for r in quotes):raise ValueError("split identity conflict")
+            if split=="OTH" and not quotes:raise ValueError("Nordic source has no candidates")
+            seen.update(r["listingId"] for r in quotes);rows.extend(quotes)
+            stats[split]={"status":"ok","bytes":size,"mapped":len(subset),"rows":len(quotes),"tradeDate":summary["tradeDate"],"missingBaseline":sum(not known[r["listingId"]].get("priceDate") for r in quotes)}
+        except (ValueError,OSError,ArithmeticError) as exc:
+            if split=="OTH":raise
+            stats[split]={"status":"unavailable","errorType":type(exc).__name__,"mapped":len(subset)}
+    if not rows:raise ValueError("no split observations")
+    return rows,stats
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--publish",action="store_true");args=p.parse_args()
     now=datetime.now(timezone.utc)
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
     mapping,known=targets(inv,fixed,private_records(now))
-    raw=acquire();rows,summary=native_daily_candidates(raw,mapping,known,now)
+    rows,summary=collect_splits(mapping,known,now)
+    print("AQUIS_SPLITS "+json.dumps(summary,sort_keys=True),flush=True)
     snapshot=project(rows,known,now)
     if args.publish:publish(snapshot,os.environ)
     print("AQUIS_CURRENT "+json.dumps({"rows":len(snapshot["rows"]),"additionalToInventory":sum(not known[r["listingId"]].get("priceDate") for r in snapshot["rows"]),"sourceDate":snapshot["rows"][0]["date"],"snapshotReadback":args.publish,"publicWebsiteReadback":False,"officialClose":False,"fullCorrectionLedgerVerified":False}))
