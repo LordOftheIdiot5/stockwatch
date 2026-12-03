@@ -1,0 +1,24 @@
+name: N55b annual grid company financial comparisons
+on:
+  pull_request:
+    paths:
+      - 'investment-financials-n55b.js'
+      - 'investment-themes.html'
+      - 'investment-themes-n55.css'
+      - 'tests/test_grid_financials_n55b.cjs'
+      - '.github/workflows/grid-financials-n55b.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  facts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: |
+          python scripts/build_public_pages_v122.py --out "$RUNNER_TEMP/n55b-public"
+          node tests/test_grid_financials_n55b.cjs "$RUNNER_TEMP/n55b-public"
