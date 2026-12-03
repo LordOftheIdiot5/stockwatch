@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/aquis*.py'
       - 'tests/test_aquis*.py'
+      - 'scripts/market_source_health_n56d.py'
+      - 'tests/test_market_source_health_n56d.py'
       - 'deploy/nasdaq-current/aquis*'
       - '.github/workflows/aquis-free-current.yml'
   push:
@@ -14,6 +16,7 @@ on:
       - '.github/workflows/aquis-free-current.yml'
   schedule:
     - cron: '20 6 * * 1-5'
+    - cron: '10 13 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,6 +36,10 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install defusedxml==0.7.1 'boto3>=1.40,<2'
       - run: python -m unittest discover -s tests -p 'test_aquis*.py' -v
+      - name: Verify live source health before acquisition
+        run: |
+          python -m unittest discover -s tests -p test_market_source_health_n56d.py -v
+          python scripts/market_source_health_n56d.py
       - name: Validate actual previous-session source; publish only from trusted main
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         env:
@@ -47,3 +54,6 @@ jobs:
           else
             python scripts/aquis_free_current.py
           fi
+      - name: Verify public aggregate after current publication
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.STOCKWATCH_AQUIS_FREE_DISPLAY_DISABLED != 'true'
+        run: python scripts/market_source_health_n56d.py
