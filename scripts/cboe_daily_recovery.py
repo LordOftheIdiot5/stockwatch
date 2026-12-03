@@ -45,7 +45,7 @@ def acquire(url):
         raw=r.read(MAX_BYTES+1)
     if not 0<len(raw)<=MAX_BYTES:raise ValueError("source size")
     return raw
-def review(raw,targets,known,now,live_missing=None):
+def review(raw,targets,known,now,live_missing=None,eod=None):
     if not 0<len(raw)<=MAX_BYTES:raise ValueError("source size")
     reader=csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""),strict=True)
     header=next(reader)
@@ -84,15 +84,20 @@ def review(raw,targets,known,now,live_missing=None):
     by=defaultdict(list)
     for k,(i,t,p,v) in rows.items():
         if k not in cancel and i not in blocked:by[i].append((t,p,v))
-    eligible=set()
+    eligible=set(); identities={i:(isin,ccy) for (isin,ccy),i in targets.items()}
     for i,rs in by.items():
-        latest=max(t for t,_,_ in rs)
-        if len({v for t,_,v in rs if t==latest})==1:eligible.add(i)
+        first=min(t for t,_,_ in rs);latest=max(t for t,_,_ in rs)
+        opens={v for t,_,v in rs if t==first};closes={v for t,_,v in rs if t==latest}
+        if len(closes)!=1 or len(opens)!=1:continue
+        eligible.add(i)
+        if eod is not None:
+            isin,ccy=identities[i]
+            eod.append({"listingId":i,"isin":isin,"mic":known[i]["mic"],"executionMic":"CEUX","currency":ccy,"date":str(latest.date()),"open":str(next(iter(opens))),"high":str(max(v for _,_,v in rs)),"low":str(min(v for _,_,v in rs)),"close":str(next(iter(closes))),"eligibleTradeCount":len(rs),"kind":"observed_ceux_clob_daily_ohlc","officialClose":False})
     missing=Counter(known[i]["mic"] for i in eligible if not known[i].get("priceDate"))
     remaining=Counter(known[i]["mic"] for i in eligible if live_missing is not None and i in live_missing)
     return dict(counts)|{"missingCurrent":sum(remaining.values()) if live_missing is not None else None,"missingCurrentByMic":dict(remaining),"tradeDate":next(iter(dates)),"targetMappings":len(targets),"eligibleListings":len(eligible),"missingBaseline":sum(missing.values()),"missingByMic":dict(missing),"blockedListings":len(blocked),"publicPublication":False}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--url-file",required=True,type=Path);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--url-file",required=True,type=Path);p.add_argument("--validate-eod",action="store_true");args=p.parse_args()
     now=datetime.now(timezone.utc)
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
@@ -104,7 +109,12 @@ def main():
         _,missing=load()
         if not missing<=set(known):raise ValueError("coverage inventory mismatch")
     except (ValueError,OSError):missing=None
-    result=review(raw,targets,known,now,missing)
+    eod=[] if args.validate_eod else None
+    result=review(raw,targets,known,now,missing,eod)
+    if args.validate_eod:
+        from cboe_eod import snapshot
+        doc=snapshot(eod,now,args.url_file.read_text().strip())
+        print("CBOE_EOD_VALIDATED "+json.dumps({"rows":len(doc["rows"]),"date":doc["date"],"publication":False,"policy":doc["policy"]}),flush=True)
     print("CBOE_DAILY_REVIEW "+json.dumps(result,sort_keys=True),flush=True)
     if not result["eligibleListings"]:raise ValueError("no eligible listing")
 if __name__=="__main__":main()
