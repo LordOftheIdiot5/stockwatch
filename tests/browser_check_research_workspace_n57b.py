@@ -13,10 +13,12 @@ with sync_playwright() as p:
  for width in (390,1440):
   for theme in ("light","dark"):
    page=browser.new_page(viewport={"width":width,"height":900},color_scheme=theme)
+   page.add_init_script("localStorage.setItem('stockwatch-theme',"+repr(theme)+")")
    page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(URL) else route.abort())
    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
    page.goto(URL+"investment-themes.html",wait_until="domcontentloaded")
    page.wait_for_function("document.querySelectorAll('#n55-results article').length===28")
+   assert page.locator("body").get_attribute("data-theme")==theme
    assert page.locator("#theme-companies").is_visible()
    assert not page.locator("#theme-financials").is_visible()
    assert page.locator("#theme-companies h2").bounding_box()["y"]<600
@@ -32,6 +34,7 @@ with sync_playwright() as p:
    page.goto(URL+"stocks.html?coverage=all&q=KON%C4%8CAR",wait_until="domcontentloaded")
    page.wait_for_function("document.getElementById('stockCount')?.textContent.includes('of 521 research listings')")
    assert page.locator("#v4app").evaluate("(e)=>e.getBoundingClientRect().top")<500
+   assert page.locator("body").get_attribute("data-theme")==theme
    assert page.locator("#stocksRows tr").count()==3
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    page.screenshot(path=str(OUT/f"screener-{width}-{theme}.png"))
