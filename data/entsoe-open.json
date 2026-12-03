@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-03T01:04:12.960515Z",
+  "generated": "2026-12-03T04:21:12.648527Z",
   "source": "ENTSO-E Transparency Platform",
   "sourceUrl": "https://transparency.entsoe.eu/",
   "license": "CC BY 4.0",
@@ -2332,596 +2332,568 @@
       "status": "ok"
     },
     {
-      "article": "6.1.b",
-      "endUtc": "2026-12-01T00:00:00Z",
       "id": "load-forecast:NO5",
       "kind": "day_ahead_load_forecast",
+      "zone": "NO5",
+      "article": "6.1.b",
+      "startUtc": "2026-12-02T00:00:00Z",
+      "endUtc": "2026-12-03T00:00:00Z",
+      "unit": "MW",
       "points": [
         {
-          "curveType": "A03",
-          "mw": 2110.0,
+          "startUtc": "2026-12-02T00:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:00:00Z"
+          "mw": 1983.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2133.0,
+          "startUtc": "2026-12-02T00:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:15:00Z"
+          "mw": 1993.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2114.0,
+          "startUtc": "2026-12-02T00:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:30:00Z"
+          "mw": 2007.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2108.0,
+          "startUtc": "2026-12-02T00:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:45:00Z"
+          "mw": 1980.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2097.0,
+          "startUtc": "2026-12-02T01:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:00:00Z"
+          "mw": 1962.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2099.0,
+          "startUtc": "2026-12-02T01:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:15:00Z"
+          "mw": 1956.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2087.0,
+          "startUtc": "2026-12-02T01:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:30:00Z"
+          "mw": 1968.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2059.0,
+          "startUtc": "2026-12-02T01:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:45:00Z"
+          "mw": 1966.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2097.0,
+          "startUtc": "2026-12-02T02:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:00:00Z"
+          "mw": 1970.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2078.0,
+          "startUtc": "2026-12-02T02:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:15:00Z"
+          "mw": 1950.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2081.0,
+          "startUtc": "2026-12-02T02:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:30:00Z"
+          "mw": 1954.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2096.0,
+          "startUtc": "2026-12-02T02:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:45:00Z"
+          "mw": 1967.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2072.0,
+          "startUtc": "2026-12-02T03:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:00:00Z"
+          "mw": 1939.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2101.0,
+          "startUtc": "2026-12-02T03:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:15:00Z"
+          "mw": 1960.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2091.0,
+          "startUtc": "2026-12-02T03:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:30:00Z"
+          "mw": 1956.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2094.0,
+          "startUtc": "2026-12-02T03:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:45:00Z"
+          "mw": 1996.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2114.0,
+          "startUtc": "2026-12-02T04:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:00:00Z"
+          "mw": 1987.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2119.0,
+          "startUtc": "2026-12-02T04:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:15:00Z"
+          "mw": 1996.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2137.0,
+          "startUtc": "2026-12-02T04:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:30:00Z"
+          "mw": 2029.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2148.0,
+          "startUtc": "2026-12-02T04:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:45:00Z"
+          "mw": 2027.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2171.0,
+          "startUtc": "2026-12-02T05:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:00:00Z"
+          "mw": 2075.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2198.0,
+          "startUtc": "2026-12-02T05:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:15:00Z"
+          "mw": 2067.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2223.0,
+          "startUtc": "2026-12-02T05:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:30:00Z"
+          "mw": 2083.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
+          "startUtc": "2026-12-02T05:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2131.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T06:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2160.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T06:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2157.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T06:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2179.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T06:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2221.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T07:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2203.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T07:15:00Z",
+          "resolutionMinutes": 15,
           "mw": 2237.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:45:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2247.0,
+          "startUtc": "2026-12-02T07:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:00:00Z"
+          "mw": 2245.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2277.0,
+          "startUtc": "2026-12-02T07:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:15:00Z"
+          "mw": 2293.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
+          "startUtc": "2026-12-02T08:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2269.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T08:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2256.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T08:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2275.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T08:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2265.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T09:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2267.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T09:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2270.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T09:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2257.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T09:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2269.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T10:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2266.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T10:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2268.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T10:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2267.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T10:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2256.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T11:00:00Z",
+          "resolutionMinutes": 15,
           "mw": 2286.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:30:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2314.0,
+          "startUtc": "2026-12-02T11:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:45:00Z"
+          "mw": 2268.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2347.0,
+          "startUtc": "2026-12-02T11:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2357.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2344.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2374.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2358.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2365.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2355.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2360.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2373.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2371.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2363.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2367.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2377.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2363.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2359.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2346.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2330.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2324.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2347.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2332.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2327.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2331.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2327.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2301.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2326.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2341.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2332.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2334.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2350.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2344.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2350.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2345.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2343.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2356.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2348.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2331.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2366.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2359.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2350.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2345.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2347.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2345.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2315.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2316.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2320.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2298.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2301.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2261.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2276.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:00:00Z"
-        },
-        {
-          "curveType": "A03",
           "mw": 2262.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:15:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2258.0,
+          "startUtc": "2026-12-02T12:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:30:00Z"
+          "mw": 2263.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2248.0,
+          "startUtc": "2026-12-02T12:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:45:00Z"
+          "mw": 2270.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2237.0,
+          "startUtc": "2026-12-02T12:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:00:00Z"
+          "mw": 2268.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2232.0,
+          "startUtc": "2026-12-02T13:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:15:00Z"
+          "mw": 2279.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2230.0,
+          "startUtc": "2026-12-02T13:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:30:00Z"
+          "mw": 2247.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2197.0,
+          "startUtc": "2026-12-02T13:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:45:00Z"
+          "mw": 2285.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2196.0,
+          "startUtc": "2026-12-02T13:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:00:00Z"
+          "mw": 2274.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2167.0,
+          "startUtc": "2026-12-02T14:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:15:00Z"
+          "mw": 2270.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2176.0,
+          "startUtc": "2026-12-02T14:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:30:00Z"
+          "mw": 2289.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2146.0,
+          "startUtc": "2026-12-02T14:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:45:00Z"
+          "mw": 2280.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2127.0,
+          "startUtc": "2026-12-02T14:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:00:00Z"
+          "mw": 2302.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2105.0,
+          "startUtc": "2026-12-02T15:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:15:00Z"
+          "mw": 2299.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2110.0,
+          "startUtc": "2026-12-02T15:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:30:00Z"
+          "mw": 2291.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
+          "startUtc": "2026-12-02T15:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2305.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T15:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2296.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T16:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2297.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T16:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2299.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T16:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2302.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T16:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2293.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T17:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2284.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T17:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2293.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T17:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2305.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T17:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2292.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T18:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2273.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T18:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2284.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T18:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2289.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T18:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2251.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T19:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2249.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T19:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2274.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T19:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2250.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T19:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2247.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T20:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2233.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T20:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2216.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T20:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2225.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T20:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2172.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2189.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2158.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2149.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2138.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2119.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2101.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:45:00Z",
+          "resolutionMinutes": 15,
           "mw": 2090.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:45:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2108.0,
+          "startUtc": "2026-12-02T23:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:00:00Z"
+          "mw": 2044.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2114.0,
+          "startUtc": "2026-12-02T23:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:15:00Z"
+          "mw": 2053.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2115.0,
+          "startUtc": "2026-12-02T23:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2114.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:45:00Z"
+          "mw": 2029.0,
+          "curveType": "A03"
         }
       ],
-      "startUtc": "2026-11-30T00:00:00Z",
-      "status": "retained",
-      "unit": "MW",
-      "zone": "NO5",
-      "archiveRecovery": {
-        "snapshotDay": "2026-12-02",
-        "status": "retained"
-      }
+      "status": "ok"
     },
     {
       "id": "load-forecast:SE1",
@@ -4034,590 +4006,586 @@
       "status": "ok"
     },
     {
-      "article": "6.1.b",
-      "endUtc": "2026-12-01T00:00:00Z",
       "id": "load-forecast:SE3",
       "kind": "day_ahead_load_forecast",
+      "zone": "SE3",
+      "article": "6.1.b",
+      "startUtc": "2026-12-02T00:00:00Z",
+      "endUtc": "2026-12-03T00:00:00Z",
+      "unit": "MW",
       "points": [
         {
-          "curveType": "A03",
-          "mw": 10253.0,
+          "startUtc": "2026-12-02T00:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:00:00Z"
+          "mw": 9657.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10230.0,
+          "startUtc": "2026-12-02T00:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:15:00Z"
+          "mw": 9618.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10205.0,
+          "startUtc": "2026-12-02T00:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:30:00Z"
+          "mw": 9583.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10176.0,
+          "startUtc": "2026-12-02T00:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:45:00Z"
+          "mw": 9554.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10144.0,
+          "startUtc": "2026-12-02T01:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:00:00Z"
+          "mw": 9528.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10115.0,
+          "startUtc": "2026-12-02T01:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:15:00Z"
+          "mw": 9507.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10090.0,
+          "startUtc": "2026-12-02T01:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:30:00Z"
+          "mw": 9490.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10067.0,
+          "startUtc": "2026-12-02T01:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:45:00Z"
+          "mw": 9476.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10047.0,
+          "startUtc": "2026-12-02T02:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:00:00Z"
+          "mw": 9467.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10036.0,
+          "startUtc": "2026-12-02T02:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:15:00Z"
+          "mw": 9466.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10033.0,
+          "startUtc": "2026-12-02T02:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:30:00Z"
+          "mw": 9473.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10038.0,
+          "startUtc": "2026-12-02T02:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:45:00Z"
+          "mw": 9488.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10052.0,
+          "startUtc": "2026-12-02T03:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:00:00Z"
+          "mw": 9512.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10071.0,
+          "startUtc": "2026-12-02T03:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:15:00Z"
+          "mw": 9543.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10097.0,
+          "startUtc": "2026-12-02T03:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:30:00Z"
+          "mw": 9582.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10129.0,
+          "startUtc": "2026-12-02T03:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:45:00Z"
+          "mw": 9629.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10181.0,
+          "startUtc": "2026-12-02T04:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:00:00Z"
+          "mw": 9693.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10292.0,
+          "startUtc": "2026-12-02T04:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:15:00Z"
+          "mw": 9805.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10476.0,
+          "startUtc": "2026-12-02T04:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:30:00Z"
+          "mw": 9975.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10733.0,
+          "startUtc": "2026-12-02T04:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:45:00Z"
+          "mw": 10203.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11052.0,
+          "startUtc": "2026-12-02T05:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:00:00Z"
+          "mw": 10482.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11354.0,
+          "startUtc": "2026-12-02T05:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:15:00Z"
+          "mw": 10753.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11626.0,
+          "startUtc": "2026-12-02T05:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:30:00Z"
+          "mw": 11011.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11871.0,
+          "startUtc": "2026-12-02T05:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:45:00Z"
+          "mw": 11253.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12094.0,
+          "startUtc": "2026-12-02T06:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:00:00Z"
+          "mw": 11482.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12263.0,
+          "startUtc": "2026-12-02T06:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:15:00Z"
+          "mw": 11654.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12383.0,
+          "startUtc": "2026-12-02T06:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:30:00Z"
+          "mw": 11770.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12456.0,
+          "startUtc": "2026-12-02T06:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:45:00Z"
+          "mw": 11829.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12498.0,
+          "startUtc": "2026-12-02T07:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:00:00Z"
+          "mw": 11850.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12517.0,
+          "startUtc": "2026-12-02T07:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:15:00Z"
+          "mw": 11852.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12530.0,
+          "startUtc": "2026-12-02T07:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:30:00Z"
+          "mw": 11853.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12538.0,
+          "startUtc": "2026-12-02T07:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:45:00Z"
+          "mw": 11854.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12546.0,
+          "startUtc": "2026-12-02T08:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:00:00Z"
+          "mw": 11859.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12553.0,
+          "startUtc": "2026-12-02T08:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:15:00Z"
+          "mw": 11864.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12563.0,
+          "startUtc": "2026-12-02T08:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:30:00Z"
+          "mw": 11874.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12579.0,
+          "startUtc": "2026-12-02T08:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:45:00Z"
+          "mw": 11889.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12596.0,
+          "startUtc": "2026-12-02T09:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:00:00Z"
+          "mw": 11908.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12605.0,
+          "startUtc": "2026-12-02T09:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:15:00Z"
+          "mw": 11922.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12594.0,
+          "startUtc": "2026-12-02T09:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:45:00Z"
+          "mw": 11932.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12578.0,
+          "startUtc": "2026-12-02T09:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:00:00Z"
+          "mw": 11936.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12566.0,
+          "startUtc": "2026-12-02T10:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:15:00Z"
+          "mw": 11937.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12562.0,
+          "startUtc": "2026-12-02T10:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:30:00Z"
+          "mw": 11935.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12566.0,
+          "startUtc": "2026-12-02T10:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:45:00Z"
+          "mw": 11933.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12577.0,
+          "startUtc": "2026-12-02T10:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:00:00Z"
+          "mw": 11929.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12582.0,
+          "startUtc": "2026-12-02T11:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:15:00Z"
+          "mw": 11926.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12581.0,
+          "startUtc": "2026-12-02T11:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:30:00Z"
+          "mw": 11921.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12572.0,
+          "startUtc": "2026-12-02T11:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:45:00Z"
+          "mw": 11917.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12559.0,
+          "startUtc": "2026-12-02T11:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:00:00Z"
+          "mw": 11914.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12547.0,
+          "startUtc": "2026-12-02T12:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:15:00Z"
+          "mw": 11908.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12538.0,
+          "startUtc": "2026-12-02T12:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:30:00Z"
+          "mw": 11906.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12533.0,
+          "startUtc": "2026-12-02T12:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:45:00Z"
+          "mw": 11903.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12531.0,
+          "startUtc": "2026-12-02T12:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:00:00Z"
+          "mw": 11902.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12538.0,
+          "startUtc": "2026-12-02T13:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:15:00Z"
+          "mw": 11914.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12555.0,
+          "startUtc": "2026-12-02T13:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:30:00Z"
+          "mw": 11941.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12581.0,
+          "startUtc": "2026-12-02T13:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:45:00Z"
+          "mw": 11981.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12616.0,
+          "startUtc": "2026-12-02T14:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:00:00Z"
+          "mw": 12031.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12652.0,
+          "startUtc": "2026-12-02T14:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:15:00Z"
+          "mw": 12079.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12687.0,
+          "startUtc": "2026-12-02T14:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:30:00Z"
+          "mw": 12122.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12723.0,
+          "startUtc": "2026-12-02T14:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:45:00Z"
+          "mw": 12160.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12762.0,
+          "startUtc": "2026-12-02T15:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:00:00Z"
+          "mw": 12196.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12796.0,
+          "startUtc": "2026-12-02T15:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:15:00Z"
+          "mw": 12230.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12829.0,
+          "startUtc": "2026-12-02T15:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12861.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12886.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12892.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12875.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12834.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12773.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12708.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12642.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12576.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12505.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12431.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 12351.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:30:00Z"
-        },
-        {
-          "curveType": "A03",
           "mw": 12265.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:45:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12168.0,
+          "startUtc": "2026-12-02T15:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:00:00Z"
+          "mw": 12301.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12063.0,
+          "startUtc": "2026-12-02T16:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:15:00Z"
+          "mw": 12335.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11947.0,
+          "startUtc": "2026-12-02T16:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:30:00Z"
+          "mw": 12344.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11819.0,
+          "startUtc": "2026-12-02T16:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:45:00Z"
+          "mw": 12327.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11680.0,
+          "startUtc": "2026-12-02T16:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:00:00Z"
+          "mw": 12283.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11543.0,
+          "startUtc": "2026-12-02T17:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:15:00Z"
+          "mw": 12217.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11410.0,
+          "startUtc": "2026-12-02T17:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:30:00Z"
+          "mw": 12148.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11279.0,
+          "startUtc": "2026-12-02T17:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:45:00Z"
+          "mw": 12081.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11147.0,
+          "startUtc": "2026-12-02T17:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:00:00Z"
+          "mw": 12017.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11020.0,
+          "startUtc": "2026-12-02T18:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:15:00Z"
+          "mw": 11951.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10893.0,
+          "startUtc": "2026-12-02T18:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:30:00Z"
+          "mw": 11889.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10768.0,
+          "startUtc": "2026-12-02T18:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:45:00Z"
+          "mw": 11826.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10640.0,
+          "startUtc": "2026-12-02T18:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:00:00Z"
+          "mw": 11763.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10528.0,
+          "startUtc": "2026-12-02T19:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:15:00Z"
+          "mw": 11690.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10428.0,
+          "startUtc": "2026-12-02T19:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:30:00Z"
+          "mw": 11600.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10341.0,
+          "startUtc": "2026-12-02T19:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:45:00Z"
+          "mw": 11485.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10289.0,
+          "startUtc": "2026-12-02T19:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:00:00Z"
+          "mw": 11343.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10224.0,
+          "startUtc": "2026-12-02T20:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:15:00Z"
+          "mw": 11180.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10166.0,
+          "startUtc": "2026-12-02T20:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:30:00Z"
+          "mw": 11035.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10115.0,
+          "startUtc": "2026-12-02T20:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:45:00Z"
+          "mw": 10911.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T20:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 10809.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 10719.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 10624.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 10514.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 10390.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 10253.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 10128.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 10016.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 9918.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T23:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 9807.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T23:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 9743.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T23:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 9691.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T23:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 9650.0,
+          "curveType": "A03"
         }
       ],
-      "startUtc": "2026-11-30T00:00:00Z",
-      "status": "retained",
-      "unit": "MW",
-      "zone": "SE3",
-      "archiveRecovery": {
-        "snapshotDay": "2026-12-02",
-        "status": "retained"
-      }
+      "status": "ok"
     },
     {
       "id": "load-forecast:SE4",
@@ -5184,164 +5152,160 @@
       "status": "ok"
     },
     {
-      "article": "6.1.b",
-      "endUtc": "2026-12-01T00:00:00Z",
       "id": "load-forecast:DK1",
       "kind": "day_ahead_load_forecast",
+      "zone": "DK1",
+      "article": "6.1.b",
+      "startUtc": "2026-12-02T00:00:00Z",
+      "endUtc": "2026-12-03T00:00:00Z",
+      "unit": "MW",
       "points": [
         {
-          "curveType": "A03",
-          "mw": 3103.0,
+          "startUtc": "2026-12-02T00:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T00:00:00Z"
+          "mw": 3435.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3085.0,
+          "startUtc": "2026-12-02T01:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T01:00:00Z"
+          "mw": 3364.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3155.0,
+          "startUtc": "2026-12-02T02:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T02:00:00Z"
+          "mw": 3387.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2989.0,
+          "startUtc": "2026-12-02T03:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T03:00:00Z"
+          "mw": 3223.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2835.0,
+          "startUtc": "2026-12-02T04:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T04:00:00Z"
+          "mw": 2901.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2972.0,
+          "startUtc": "2026-12-02T05:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T05:00:00Z"
+          "mw": 3102.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3297.0,
+          "startUtc": "2026-12-02T06:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T06:00:00Z"
+          "mw": 3447.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3448.0,
+          "startUtc": "2026-12-02T07:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T07:00:00Z"
+          "mw": 3648.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3476.0,
+          "startUtc": "2026-12-02T08:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T08:00:00Z"
+          "mw": 3659.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
+          "startUtc": "2026-12-02T09:00:00Z",
+          "resolutionMinutes": 60,
+          "mw": 3679.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T10:00:00Z",
+          "resolutionMinutes": 60,
+          "mw": 3721.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T11:00:00Z",
+          "resolutionMinutes": 60,
           "mw": 3574.0,
-          "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T09:00:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3532.0,
+          "startUtc": "2026-12-02T12:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T10:00:00Z"
+          "mw": 3490.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3581.0,
+          "startUtc": "2026-12-02T13:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T11:00:00Z"
+          "mw": 3320.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3685.0,
+          "startUtc": "2026-12-02T14:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T12:00:00Z"
+          "mw": 3234.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3538.0,
+          "startUtc": "2026-12-02T15:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T13:00:00Z"
+          "mw": 3298.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3471.0,
+          "startUtc": "2026-12-02T16:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T14:00:00Z"
+          "mw": 3338.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3513.0,
+          "startUtc": "2026-12-02T17:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T15:00:00Z"
+          "mw": 3171.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3526.0,
+          "startUtc": "2026-12-02T18:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T16:00:00Z"
+          "mw": 2960.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3455.0,
+          "startUtc": "2026-12-02T19:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T17:00:00Z"
+          "mw": 2881.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3330.0,
+          "startUtc": "2026-12-02T20:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T18:00:00Z"
+          "mw": 2776.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3186.0,
+          "startUtc": "2026-12-02T21:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T19:00:00Z"
+          "mw": 2700.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 3036.0,
+          "startUtc": "2026-12-02T22:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T20:00:00Z"
+          "mw": 2673.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2974.0,
+          "startUtc": "2026-12-02T23:00:00Z",
           "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T21:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2923.0,
-          "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T22:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 3251.0,
-          "resolutionMinutes": 60,
-          "startUtc": "2026-11-30T23:00:00Z"
+          "mw": 3062.0,
+          "curveType": "A03"
         }
       ],
-      "startUtc": "2026-11-30T00:00:00Z",
-      "status": "retained",
-      "unit": "MW",
-      "zone": "DK1",
-      "archiveRecovery": {
-        "snapshotDay": "2026-12-02",
-        "status": "retained"
-      }
+      "status": "ok"
     },
     {
       "id": "load-forecast:DK2",
@@ -5500,1122 +5464,1108 @@
       "status": "ok"
     },
     {
-      "article": "6.1.b",
-      "endUtc": "2026-12-01T00:00:00Z",
       "id": "load-forecast:FI",
       "kind": "day_ahead_load_forecast",
+      "zone": "FI",
+      "article": "6.1.b",
+      "startUtc": "2026-12-02T00:00:00Z",
+      "endUtc": "2026-12-03T00:00:00Z",
+      "unit": "MW",
       "points": [
         {
-          "curveType": "A03",
-          "mw": 11026.6,
+          "startUtc": "2026-12-02T00:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:00:00Z"
+          "mw": 9823.7,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10971.7,
+          "startUtc": "2026-12-02T00:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:15:00Z"
+          "mw": 9780.1,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11026.6,
+          "startUtc": "2026-12-02T00:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:45:00Z"
+          "mw": 9823.7,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11136.5,
+          "startUtc": "2026-12-02T01:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:00:00Z"
+          "mw": 9883.5,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11152.0,
+          "startUtc": "2026-12-02T01:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:15:00Z"
+          "mw": 9913.5,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11167.6,
+          "startUtc": "2026-12-02T01:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:30:00Z"
+          "mw": 9943.5,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11183.2,
+          "startUtc": "2026-12-02T01:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:45:00Z"
+          "mw": 9973.6,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11233.8,
+          "startUtc": "2026-12-02T02:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:00:00Z"
+          "mw": 9977.1,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11328.8,
+          "startUtc": "2026-12-02T02:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:15:00Z"
+          "mw": 10020.4,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11423.8,
+          "startUtc": "2026-12-02T02:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:30:00Z"
+          "mw": 10063.8,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11518.7,
+          "startUtc": "2026-12-02T02:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:45:00Z"
+          "mw": 10107.1,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11764.2,
+          "startUtc": "2026-12-02T03:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:00:00Z"
+          "mw": 10119.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11867.8,
+          "startUtc": "2026-12-02T03:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:15:00Z"
+          "mw": 10223.3,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11971.4,
+          "startUtc": "2026-12-02T03:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:30:00Z"
+          "mw": 10327.4,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12074.9,
+          "startUtc": "2026-12-02T03:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:45:00Z"
+          "mw": 10431.5,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12134.5,
+          "startUtc": "2026-12-02T04:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:00:00Z"
+          "mw": 10686.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12181.4,
+          "startUtc": "2026-12-02T04:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:15:00Z"
+          "mw": 10812.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12228.3,
+          "startUtc": "2026-12-02T04:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:30:00Z"
+          "mw": 10937.8,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12275.2,
+          "startUtc": "2026-12-02T04:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:45:00Z"
+          "mw": 11063.7,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12281.7,
+          "startUtc": "2026-12-02T05:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:00:00Z"
+          "mw": 11162.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12307.9,
+          "startUtc": "2026-12-02T05:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:15:00Z"
+          "mw": 11242.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12281.7,
+          "startUtc": "2026-12-02T05:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:45:00Z"
+          "mw": 11322.1,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12262.6,
+          "startUtc": "2026-12-02T05:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:00:00Z"
+          "mw": 11402.1,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12240.4,
+          "startUtc": "2026-12-02T06:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:15:00Z"
+          "mw": 11486.8,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12218.3,
+          "startUtc": "2026-12-02T06:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:30:00Z"
+          "mw": 11507.7,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12196.1,
+          "startUtc": "2026-12-02T06:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:45:00Z"
+          "mw": 11521.5,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12153.8,
+          "startUtc": "2026-12-02T06:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:00:00Z"
+          "mw": 11542.3,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12129.7,
+          "startUtc": "2026-12-02T07:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:15:00Z"
+          "mw": 11556.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12105.6,
+          "startUtc": "2026-12-02T07:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:30:00Z"
+          "mw": 11542.3,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12081.4,
+          "startUtc": "2026-12-02T08:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:45:00Z"
+          "mw": 11511.8,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12069.8,
+          "startUtc": "2026-12-02T08:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:00:00Z"
+          "mw": 11506.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12047.5,
+          "startUtc": "2026-12-02T08:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:15:00Z"
+          "mw": 11511.8,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12025.3,
+          "startUtc": "2026-12-02T09:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:30:00Z"
+          "mw": 11522.3,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 12003.0,
+          "startUtc": "2026-12-02T09:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:45:00Z"
+          "mw": 11524.4,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11970.2,
+          "startUtc": "2026-12-02T09:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:00:00Z"
+          "mw": 11522.3,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11949.8,
+          "startUtc": "2026-12-02T10:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:15:00Z"
+          "mw": 11519.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11929.4,
+          "startUtc": "2026-12-02T10:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:30:00Z"
+          "mw": 11517.1,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11909.0,
+          "startUtc": "2026-12-02T10:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:45:00Z"
+          "mw": 11514.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11893.8,
+          "startUtc": "2026-12-02T11:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:00:00Z"
+          "mw": 11485.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11880.1,
+          "startUtc": "2026-12-02T11:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:15:00Z"
+          "mw": 11484.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11866.5,
+          "startUtc": "2026-12-02T11:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:30:00Z"
+          "mw": 11485.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11852.8,
+          "startUtc": "2026-12-02T12:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:45:00Z"
+          "mw": 11486.6,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11838.9,
+          "startUtc": "2026-12-02T12:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:00:00Z"
+          "mw": 11487.5,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11821.7,
+          "startUtc": "2026-12-02T12:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:15:00Z"
+          "mw": 11489.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11838.9,
+          "startUtc": "2026-12-02T13:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:45:00Z"
+          "mw": 11542.4,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11863.0,
+          "startUtc": "2026-12-02T13:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:00:00Z"
+          "mw": 11567.9,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11875.4,
+          "startUtc": "2026-12-02T13:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:15:00Z"
+          "mw": 11593.4,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11887.8,
+          "startUtc": "2026-12-02T13:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:30:00Z"
+          "mw": 11618.9,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11900.2,
+          "startUtc": "2026-12-02T14:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:45:00Z"
+          "mw": 11659.3,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11928.6,
+          "startUtc": "2026-12-02T14:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:00:00Z"
+          "mw": 11680.6,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11929.4,
+          "startUtc": "2026-12-02T14:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:15:00Z"
+          "mw": 11701.9,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11929.8,
+          "startUtc": "2026-12-02T14:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:30:00Z"
+          "mw": 11723.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11930.5,
+          "startUtc": "2026-12-02T15:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:45:00Z"
+          "mw": 11740.7,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11931.0,
+          "startUtc": "2026-12-02T15:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:15:00Z"
+          "mw": 11748.5,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11930.5,
+          "startUtc": "2026-12-02T15:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:45:00Z"
+          "mw": 11753.8,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11913.6,
+          "startUtc": "2026-12-02T15:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:00:00Z"
+          "mw": 11761.6,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11892.4,
+          "startUtc": "2026-12-02T16:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:15:00Z"
+          "mw": 11766.8,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11871.3,
+          "startUtc": "2026-12-02T16:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:30:00Z"
+          "mw": 11761.6,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11850.1,
+          "startUtc": "2026-12-02T17:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:45:00Z"
+          "mw": 11739.1,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11812.3,
+          "startUtc": "2026-12-02T17:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:00:00Z"
+          "mw": 11713.4,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11778.4,
+          "startUtc": "2026-12-02T17:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:15:00Z"
+          "mw": 11687.7,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11744.5,
+          "startUtc": "2026-12-02T17:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:30:00Z"
+          "mw": 11662.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11710.6,
+          "startUtc": "2026-12-02T18:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:45:00Z"
+          "mw": 11649.7,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11694.1,
+          "startUtc": "2026-12-02T18:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:00:00Z"
+          "mw": 11588.8,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11638.4,
+          "startUtc": "2026-12-02T18:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:15:00Z"
+          "mw": 11527.9,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11582.7,
+          "startUtc": "2026-12-02T18:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:30:00Z"
+          "mw": 11467.1,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11527.1,
+          "startUtc": "2026-12-02T19:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:45:00Z"
+          "mw": 11224.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11316.8,
+          "startUtc": "2026-12-02T19:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:00:00Z"
+          "mw": 11203.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11315.5,
+          "startUtc": "2026-12-02T19:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:15:00Z"
+          "mw": 11224.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11316.8,
+          "startUtc": "2026-12-02T20:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:45:00Z"
+          "mw": 11255.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11318.8,
+          "startUtc": "2026-12-02T20:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:00:00Z"
+          "mw": 11276.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11320.1,
+          "startUtc": "2026-12-02T20:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:15:00Z"
+          "mw": 11255.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11318.8,
+          "startUtc": "2026-12-02T21:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:45:00Z"
+          "mw": 11174.6,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11232.9,
+          "startUtc": "2026-12-02T21:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:00:00Z"
+          "mw": 11066.8,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11149.1,
+          "startUtc": "2026-12-02T21:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:15:00Z"
+          "mw": 10959.1,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 11065.2,
+          "startUtc": "2026-12-02T21:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:30:00Z"
+          "mw": 10851.3,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10981.4,
+          "startUtc": "2026-12-02T22:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:45:00Z"
+          "mw": 10512.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10719.8,
+          "startUtc": "2026-12-02T22:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:00:00Z"
+          "mw": 10430.6,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10666.4,
+          "startUtc": "2026-12-02T22:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:15:00Z"
+          "mw": 10376.2,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10630.8,
+          "startUtc": "2026-12-02T22:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:30:00Z"
+          "mw": 10294.6,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10577.4,
+          "startUtc": "2026-12-02T23:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:45:00Z"
+          "mw": 10243.3,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10741.9,
+          "startUtc": "2026-12-02T23:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:00:00Z"
+          "mw": 10201.3,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10686.0,
+          "startUtc": "2026-12-02T23:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:15:00Z"
+          "mw": 10159.3,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 10630.1,
+          "startUtc": "2026-12-02T23:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 10574.1,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:45:00Z"
+          "mw": 10117.3,
+          "curveType": "A03"
         }
       ],
-      "startUtc": "2026-11-30T00:00:00Z",
-      "status": "retained",
-      "unit": "MW",
-      "zone": "FI",
-      "archiveRecovery": {
-        "snapshotDay": "2026-12-02",
-        "status": "retained"
-      }
+      "status": "ok"
     },
     {
-      "article": "6.1.b",
-      "endUtc": "2026-12-01T00:00:00Z",
       "id": "load-forecast:DE-LU",
       "kind": "day_ahead_load_forecast",
+      "zone": "DE-LU",
+      "article": "6.1.b",
+      "startUtc": "2026-12-02T00:00:00Z",
+      "endUtc": "2026-12-03T00:00:00Z",
+      "unit": "MW",
       "points": [
         {
-          "curveType": "A03",
-          "mw": 46957.106576,
+          "startUtc": "2026-12-02T00:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:00:00Z"
+          "mw": 50361.77785,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46755.46034,
+          "startUtc": "2026-12-02T00:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:15:00Z"
+          "mw": 50073.720211,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46474.301,
+          "startUtc": "2026-12-02T00:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:30:00Z"
+          "mw": 49792.175496,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46458.057576,
+          "startUtc": "2026-12-02T00:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:45:00Z"
+          "mw": 49706.879776,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46129.168407,
+          "startUtc": "2026-12-02T01:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:00:00Z"
+          "mw": 49466.826176,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46091.209573,
+          "startUtc": "2026-12-02T01:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:15:00Z"
+          "mw": 49337.379173,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46091.962947,
+          "startUtc": "2026-12-02T01:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:30:00Z"
+          "mw": 49223.611918,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46239.229579,
+          "startUtc": "2026-12-02T01:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:45:00Z"
+          "mw": 49348.757258,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46409.30994,
+          "startUtc": "2026-12-02T02:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:00:00Z"
+          "mw": 49488.979301,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46516.478495,
+          "startUtc": "2026-12-02T02:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:15:00Z"
+          "mw": 49524.861081,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46580.843448,
+          "startUtc": "2026-12-02T02:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:30:00Z"
+          "mw": 49674.673577,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 46640.029505,
+          "startUtc": "2026-12-02T02:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:45:00Z"
+          "mw": 49806.793838,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 47282.190486,
+          "startUtc": "2026-12-02T03:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:00:00Z"
+          "mw": 50348.124197,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 47690.739709,
+          "startUtc": "2026-12-02T03:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:15:00Z"
+          "mw": 50639.032409,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 48153.068726,
+          "startUtc": "2026-12-02T03:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:30:00Z"
+          "mw": 51091.117154,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 49028.329186,
+          "startUtc": "2026-12-02T03:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:45:00Z"
+          "mw": 51603.424744,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 50514.165373,
+          "startUtc": "2026-12-02T04:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:00:00Z"
+          "mw": 52892.454715,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 51447.041828,
+          "startUtc": "2026-12-02T04:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:15:00Z"
+          "mw": 53695.833168,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 54173.454208,
+          "startUtc": "2026-12-02T04:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:30:00Z"
+          "mw": 54451.234628,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 55822.733768,
+          "startUtc": "2026-12-02T04:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:45:00Z"
+          "mw": 55811.78906,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 58223.879407,
+          "startUtc": "2026-12-02T05:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:00:00Z"
+          "mw": 57855.16588,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 60028.348563,
+          "startUtc": "2026-12-02T05:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:15:00Z"
+          "mw": 59481.179242,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 61402.774824,
+          "startUtc": "2026-12-02T05:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:30:00Z"
+          "mw": 60956.073619,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 62991.55132,
+          "startUtc": "2026-12-02T05:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:45:00Z"
+          "mw": 62183.566929,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 64675.261749,
+          "startUtc": "2026-12-02T06:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:00:00Z"
+          "mw": 63915.190244,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 65820.302173,
+          "startUtc": "2026-12-02T06:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:15:00Z"
+          "mw": 65092.536976,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 66677.527151,
+          "startUtc": "2026-12-02T06:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:30:00Z"
+          "mw": 65927.258389,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 67490.408695,
+          "startUtc": "2026-12-02T06:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:45:00Z"
+          "mw": 66613.257213,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68430.925924,
+          "startUtc": "2026-12-02T07:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:00:00Z"
+          "mw": 67483.690111,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69005.049747,
+          "startUtc": "2026-12-02T07:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:15:00Z"
+          "mw": 68091.970649,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69316.797851,
+          "startUtc": "2026-12-02T07:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:30:00Z"
+          "mw": 68518.105394,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69655.136597,
+          "startUtc": "2026-12-02T07:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:45:00Z"
+          "mw": 69051.154824,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69673.672754,
+          "startUtc": "2026-12-02T08:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:00:00Z"
+          "mw": 69092.060395,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69645.921221,
+          "startUtc": "2026-12-02T08:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:15:00Z"
+          "mw": 69337.914322,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69801.428743,
+          "startUtc": "2026-12-02T08:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:30:00Z"
+          "mw": 69826.804322,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69999.953097,
+          "startUtc": "2026-12-02T08:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:45:00Z"
+          "mw": 70237.401648,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69770.256726,
+          "startUtc": "2026-12-02T09:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:00:00Z"
+          "mw": 70344.155936,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69793.46342,
+          "startUtc": "2026-12-02T09:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:15:00Z"
+          "mw": 70674.559612,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69870.673535,
+          "startUtc": "2026-12-02T09:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:30:00Z"
+          "mw": 71121.92314,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 70093.584457,
+          "startUtc": "2026-12-02T09:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:45:00Z"
+          "mw": 71549.131308,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69887.659295,
+          "startUtc": "2026-12-02T10:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:00:00Z"
+          "mw": 71524.693142,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69773.179478,
+          "startUtc": "2026-12-02T10:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:15:00Z"
+          "mw": 71538.325861,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69522.477675,
+          "startUtc": "2026-12-02T10:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:30:00Z"
+          "mw": 71347.058941,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69680.31864,
+          "startUtc": "2026-12-02T10:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:45:00Z"
+          "mw": 71456.260806,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69573.163224,
+          "startUtc": "2026-12-02T11:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:00:00Z"
+          "mw": 71253.997051,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69524.523923,
+          "startUtc": "2026-12-02T11:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:15:00Z"
+          "mw": 71177.722535,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69334.890973,
+          "startUtc": "2026-12-02T11:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:30:00Z"
+          "mw": 71035.093063,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69176.735823,
+          "startUtc": "2026-12-02T11:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:45:00Z"
+          "mw": 70854.684206,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68978.584309,
+          "startUtc": "2026-12-02T12:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:00:00Z"
+          "mw": 70616.674243,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68856.802591,
+          "startUtc": "2026-12-02T12:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:15:00Z"
+          "mw": 70399.412983,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68601.075279,
+          "startUtc": "2026-12-02T12:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:30:00Z"
+          "mw": 69994.014196,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68165.164551,
+          "startUtc": "2026-12-02T12:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:45:00Z"
+          "mw": 69495.802963,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 67712.924143,
+          "startUtc": "2026-12-02T13:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:00:00Z"
+          "mw": 69118.29844,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 67498.085179,
+          "startUtc": "2026-12-02T13:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:15:00Z"
+          "mw": 68654.215635,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 67720.406813,
+          "startUtc": "2026-12-02T13:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:30:00Z"
+          "mw": 68347.767315,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 67958.518592,
+          "startUtc": "2026-12-02T13:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:45:00Z"
+          "mw": 68150.843821,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 67977.740418,
+          "startUtc": "2026-12-02T14:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:00:00Z"
+          "mw": 68056.463719,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68083.799858,
+          "startUtc": "2026-12-02T14:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:15:00Z"
+          "mw": 67937.761001,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68139.558923,
+          "startUtc": "2026-12-02T14:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:30:00Z"
+          "mw": 67787.819175,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68076.372565,
+          "startUtc": "2026-12-02T14:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:45:00Z"
+          "mw": 67729.289225,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68931.113924,
+          "startUtc": "2026-12-02T15:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:00:00Z"
+          "mw": 68317.953072,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69009.408206,
+          "startUtc": "2026-12-02T15:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:15:00Z"
+          "mw": 68186.402542,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69200.467857,
+          "startUtc": "2026-12-02T15:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:30:00Z"
+          "mw": 68437.003501,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69299.836755,
+          "startUtc": "2026-12-02T15:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:45:00Z"
+          "mw": 68576.362484,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69826.849198,
+          "startUtc": "2026-12-02T16:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:00:00Z"
+          "mw": 68987.217206,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 70150.864066,
+          "startUtc": "2026-12-02T16:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:15:00Z"
+          "mw": 69148.51272,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 70491.217703,
+          "startUtc": "2026-12-02T16:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:30:00Z"
+          "mw": 69576.48139,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 70763.181042,
+          "startUtc": "2026-12-02T16:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:45:00Z"
+          "mw": 69578.421677,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 70591.355023,
+          "startUtc": "2026-12-02T17:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:00:00Z"
+          "mw": 69411.350874,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 70349.246011,
+          "startUtc": "2026-12-02T17:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:15:00Z"
+          "mw": 69289.822651,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 70022.213063,
+          "startUtc": "2026-12-02T17:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:30:00Z"
+          "mw": 69208.920094,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69784.046219,
+          "startUtc": "2026-12-02T17:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:45:00Z"
+          "mw": 69142.020522,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 69464.134427,
+          "startUtc": "2026-12-02T18:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:00:00Z"
+          "mw": 68480.623738,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68977.481743,
+          "startUtc": "2026-12-02T18:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:15:00Z"
+          "mw": 67922.274977,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68527.29621,
+          "startUtc": "2026-12-02T18:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:30:00Z"
+          "mw": 67570.035182,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 68038.06836,
+          "startUtc": "2026-12-02T18:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:45:00Z"
+          "mw": 67000.599922,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 66760.145271,
+          "startUtc": "2026-12-02T19:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:00:00Z"
+          "mw": 65722.379551,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 65983.79612,
+          "startUtc": "2026-12-02T19:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:15:00Z"
+          "mw": 64855.541207,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 65157.460026,
+          "startUtc": "2026-12-02T19:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:30:00Z"
+          "mw": 63948.478067,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 64372.100257,
+          "startUtc": "2026-12-02T19:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:45:00Z"
+          "mw": 63253.503477,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 63307.350643,
+          "startUtc": "2026-12-02T20:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:00:00Z"
+          "mw": 62150.501553,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 62559.940242,
+          "startUtc": "2026-12-02T20:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:15:00Z"
+          "mw": 61458.27027,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 61808.944008,
+          "startUtc": "2026-12-02T20:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:30:00Z"
+          "mw": 60526.887345,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 61044.929577,
+          "startUtc": "2026-12-02T20:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:45:00Z"
+          "mw": 59666.673024,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 60387.495062,
+          "startUtc": "2026-12-02T21:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:00:00Z"
+          "mw": 58965.63514,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 59589.633865,
+          "startUtc": "2026-12-02T21:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:15:00Z"
+          "mw": 58157.286671,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 58630.629808,
+          "startUtc": "2026-12-02T21:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:30:00Z"
+          "mw": 57179.875736,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 57810.394031,
+          "startUtc": "2026-12-02T21:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:45:00Z"
+          "mw": 56354.903902,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 56849.480388,
+          "startUtc": "2026-12-02T22:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:00:00Z"
+          "mw": 55291.142963,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 56126.695994,
+          "startUtc": "2026-12-02T22:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:15:00Z"
+          "mw": 54466.472973,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 55413.387128,
+          "startUtc": "2026-12-02T22:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:30:00Z"
+          "mw": 53791.786992,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 54776.420628,
+          "startUtc": "2026-12-02T22:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:45:00Z"
+          "mw": 53243.905214,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 54109.472071,
+          "startUtc": "2026-12-02T23:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:00:00Z"
+          "mw": 54230.396894,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 53392.137738,
+          "startUtc": "2026-12-02T23:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:15:00Z"
+          "mw": 53476.392924,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 52892.679887,
+          "startUtc": "2026-12-02T23:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:30:00Z"
+          "mw": 52812.504263,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 52435.201036,
+          "startUtc": "2026-12-02T23:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:45:00Z"
+          "mw": 52376.358352,
+          "curveType": "A03"
         }
       ],
-      "startUtc": "2026-11-30T00:00:00Z",
-      "status": "retained",
-      "unit": "MW",
-      "zone": "DE-LU",
-      "archiveRecovery": {
-        "snapshotDay": "2026-12-02",
-        "status": "retained"
-      }
+      "status": "ok"
     },
     {
       "id": "load-forecast:FR",
@@ -7789,597 +7739,593 @@
       "status": "ok"
     },
     {
-      "article": "12.1.g",
-      "endUtc": "2026-12-01T00:00:00Z",
-      "from": "SE3",
       "id": "flow:SE3:NO1",
       "kind": "physical_flow",
+      "from": "SE3",
+      "to": "NO1",
+      "article": "12.1.g",
+      "startUtc": "2026-12-02T00:00:00Z",
+      "endUtc": "2026-12-03T00:00:00Z",
+      "unit": "MW",
       "points": [
         {
-          "curveType": "A03",
-          "mw": 618.695038,
+          "startUtc": "2026-12-02T00:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:00:00Z"
+          "mw": 885.043323,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 582.273727,
+          "startUtc": "2026-12-02T00:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:15:00Z"
+          "mw": 914.594822,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 661.36186,
+          "startUtc": "2026-12-02T00:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:30:00Z"
+          "mw": 869.197797,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 722.60484,
+          "startUtc": "2026-12-02T00:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:45:00Z"
+          "mw": 866.771572,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 703.093754,
+          "startUtc": "2026-12-02T01:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:00:00Z"
+          "mw": 1221.944624,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 696.312177,
+          "startUtc": "2026-12-02T01:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:15:00Z"
+          "mw": 1293.105719,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 779.54658,
+          "startUtc": "2026-12-02T01:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:30:00Z"
+          "mw": 1107.910377,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 765.960403,
+          "startUtc": "2026-12-02T01:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:45:00Z"
+          "mw": 1106.103047,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 668.799509,
+          "startUtc": "2026-12-02T02:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:00:00Z"
+          "mw": 1125.467716,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 764.488038,
+          "startUtc": "2026-12-02T02:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:15:00Z"
+          "mw": 1199.559026,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 828.97235,
+          "startUtc": "2026-12-02T02:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:30:00Z"
+          "mw": 1155.586898,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 890.834668,
+          "startUtc": "2026-12-02T02:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:45:00Z"
+          "mw": 1228.190276,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 832.539499,
+          "startUtc": "2026-12-02T03:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:00:00Z"
+          "mw": 1631.577249,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 868.383627,
+          "startUtc": "2026-12-02T03:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:15:00Z"
+          "mw": 1471.259995,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 843.807299,
+          "startUtc": "2026-12-02T03:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:30:00Z"
+          "mw": 1341.389384,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 831.884617,
+          "startUtc": "2026-12-02T03:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T03:45:00Z"
+          "mw": 1450.767879,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 674.387435,
+          "startUtc": "2026-12-02T04:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:00:00Z"
+          "mw": 1294.29198,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 602.968685,
+          "startUtc": "2026-12-02T04:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:15:00Z"
+          "mw": 1248.133032,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 482.483624,
+          "startUtc": "2026-12-02T04:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:30:00Z"
+          "mw": 1362.40933,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 454.703576,
+          "startUtc": "2026-12-02T04:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:45:00Z"
+          "mw": 1417.172281,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 498.133647,
+          "startUtc": "2026-12-02T05:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:00:00Z"
+          "mw": 1116.10167,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 581.718823,
+          "startUtc": "2026-12-02T05:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:15:00Z"
+          "mw": 1001.870428,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 286.94952,
+          "startUtc": "2026-12-02T05:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:30:00Z"
+          "mw": 988.733743,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 261.748899,
+          "startUtc": "2026-12-02T05:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:45:00Z"
+          "mw": 1003.033122,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 423.506224,
+          "startUtc": "2026-12-02T06:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:00:00Z"
+          "mw": 1224.23274,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 348.038152,
+          "startUtc": "2026-12-02T06:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:15:00Z"
+          "mw": 1208.243431,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 244.728795,
+          "startUtc": "2026-12-02T06:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:30:00Z"
+          "mw": 1297.167558,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 306.163825,
+          "startUtc": "2026-12-02T06:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:45:00Z"
+          "mw": 1116.904671,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 195.430643,
+          "startUtc": "2026-12-02T07:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:00:00Z"
+          "mw": 1293.364583,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 146.276305,
+          "startUtc": "2026-12-02T07:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:15:00Z"
+          "mw": 1258.620844,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 151.158951,
+          "startUtc": "2026-12-02T07:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:30:00Z"
+          "mw": 1164.149043,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 158.957002,
+          "startUtc": "2026-12-02T07:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:45:00Z"
+          "mw": 1192.070692,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 337.974321,
+          "startUtc": "2026-12-02T08:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:00:00Z"
+          "mw": 1335.029999,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 235.39997,
+          "startUtc": "2026-12-02T08:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:15:00Z"
+          "mw": 1375.16975,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 169.706244,
+          "startUtc": "2026-12-02T08:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:30:00Z"
+          "mw": 1373.724962,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 276.585741,
+          "startUtc": "2026-12-02T08:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:45:00Z"
+          "mw": 1382.564482,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 404.758124,
+          "startUtc": "2026-12-02T09:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:00:00Z"
+          "mw": 1289.465054,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 466.602825,
+          "startUtc": "2026-12-02T09:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:15:00Z"
+          "mw": 1367.591236,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 406.367906,
+          "startUtc": "2026-12-02T09:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:30:00Z"
+          "mw": 1272.750026,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 437.107442,
+          "startUtc": "2026-12-02T09:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:45:00Z"
+          "mw": 1208.033467,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 588.43454,
+          "startUtc": "2026-12-02T10:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:00:00Z"
+          "mw": 1285.896518,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 675.274844,
+          "startUtc": "2026-12-02T10:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:15:00Z"
+          "mw": 1240.253049,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 675.399912,
+          "startUtc": "2026-12-02T10:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:30:00Z"
+          "mw": 1151.889152,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 698.063723,
+          "startUtc": "2026-12-02T10:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:45:00Z"
+          "mw": 1143.762937,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 505.204645,
+          "startUtc": "2026-12-02T11:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:00:00Z"
+          "mw": 1236.471021,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 580.818519,
+          "startUtc": "2026-12-02T11:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:15:00Z"
+          "mw": 1270.489828,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 566.714289,
+          "startUtc": "2026-12-02T11:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:30:00Z"
+          "mw": 1275.744459,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 682.281437,
+          "startUtc": "2026-12-02T11:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:45:00Z"
+          "mw": 1256.236383,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 508.059334,
+          "startUtc": "2026-12-02T12:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:00:00Z"
+          "mw": 1231.815089,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 425.77211,
+          "startUtc": "2026-12-02T12:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:15:00Z"
+          "mw": 1324.00138,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 468.898939,
+          "startUtc": "2026-12-02T12:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:30:00Z"
+          "mw": 1306.695266,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 555.770564,
+          "startUtc": "2026-12-02T12:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:45:00Z"
+          "mw": 1186.954742,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 471.488878,
+          "startUtc": "2026-12-02T13:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:00:00Z"
+          "mw": 981.696377,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 353.939848,
+          "startUtc": "2026-12-02T13:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:15:00Z"
+          "mw": 914.455548,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 397.689568,
+          "startUtc": "2026-12-02T13:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:30:00Z"
+          "mw": 930.005447,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 514.733914,
+          "startUtc": "2026-12-02T13:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:45:00Z"
+          "mw": 610.651924,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 513.23552,
+          "startUtc": "2026-12-02T14:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:00:00Z"
+          "mw": 527.090616,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 469.93482,
+          "startUtc": "2026-12-02T14:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:15:00Z"
+          "mw": 220.584838,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 513.695268,
+          "startUtc": "2026-12-02T14:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:30:00Z"
+          "mw": 198.919645,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 435.33709,
+          "startUtc": "2026-12-02T14:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:45:00Z"
+          "mw": 326.435289,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 487.812819,
+          "startUtc": "2026-12-02T15:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:00:00Z"
+          "mw": 327.229432,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 490.620976,
+          "startUtc": "2026-12-02T15:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:15:00Z"
+          "mw": 207.380004,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 502.914687,
+          "startUtc": "2026-12-02T15:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:30:00Z"
+          "mw": 183.391225,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 606.991875,
+          "startUtc": "2026-12-02T15:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:45:00Z"
+          "mw": 157.083366,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 656.086031,
+          "startUtc": "2026-12-02T16:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:00:00Z"
+          "mw": 373.641518,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 673.645993,
+          "startUtc": "2026-12-02T16:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:15:00Z"
+          "mw": 283.007515,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 703.75737,
+          "startUtc": "2026-12-02T16:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:30:00Z"
+          "mw": 266.804863,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 659.227093,
+          "startUtc": "2026-12-02T16:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:45:00Z"
+          "mw": 320.181099,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 968.961303,
+          "startUtc": "2026-12-02T17:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:00:00Z"
+          "mw": 469.469673,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 929.631438,
+          "startUtc": "2026-12-02T17:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:15:00Z"
+          "mw": 414.670083,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 748.456102,
+          "startUtc": "2026-12-02T17:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:30:00Z"
+          "mw": 374.224433,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 801.920659,
+          "startUtc": "2026-12-02T17:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:45:00Z"
+          "mw": 316.506239,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 813.017214,
+          "startUtc": "2026-12-02T18:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:00:00Z"
+          "mw": 428.386547,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 863.304265,
+          "startUtc": "2026-12-02T18:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:15:00Z"
+          "mw": 345.929364,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 998.67504,
+          "startUtc": "2026-12-02T18:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:30:00Z"
+          "mw": 338.350847,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 999.719986,
+          "startUtc": "2026-12-02T18:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:45:00Z"
+          "mw": 310.203556,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 855.489912,
+          "startUtc": "2026-12-02T19:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:00:00Z"
+          "mw": 321.840056,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 850.072913,
+          "startUtc": "2026-12-02T19:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:15:00Z"
+          "mw": 518.580906,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1003.727622,
+          "startUtc": "2026-12-02T19:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:30:00Z"
+          "mw": 489.922,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1078.452888,
+          "startUtc": "2026-12-02T19:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:45:00Z"
+          "mw": 482.030011,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1074.865179,
+          "startUtc": "2026-12-02T20:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:00:00Z"
+          "mw": 301.725869,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1158.503043,
+          "startUtc": "2026-12-02T20:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:15:00Z"
+          "mw": 185.279579,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1132.702654,
+          "startUtc": "2026-12-02T20:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:30:00Z"
+          "mw": 418.500155,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1079.912944,
+          "startUtc": "2026-12-02T20:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:45:00Z"
+          "mw": 528.838184,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1104.214913,
+          "startUtc": "2026-12-02T21:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:00:00Z"
+          "mw": 383.787239,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1120.581386,
+          "startUtc": "2026-12-02T21:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:15:00Z"
+          "mw": 588.503706,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1190.685922,
+          "startUtc": "2026-12-02T21:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:30:00Z"
+          "mw": 463.195977,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1190.066102,
+          "startUtc": "2026-12-02T21:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T21:45:00Z"
+          "mw": 271.593464,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1284.574309,
+          "startUtc": "2026-12-02T22:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:00:00Z"
+          "mw": 651.291963,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1187.787575,
+          "startUtc": "2026-12-02T22:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:15:00Z"
+          "mw": 436.935567,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1192.074218,
+          "startUtc": "2026-12-02T22:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:30:00Z"
+          "mw": 575.23367,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1218.538115,
+          "startUtc": "2026-12-02T22:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T22:45:00Z"
+          "mw": 523.562494,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1359.954989,
+          "startUtc": "2026-12-02T23:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:00:00Z"
+          "mw": 366.118008,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1502.464176,
+          "startUtc": "2026-12-02T23:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:15:00Z"
+          "mw": 615.22782,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1385.227458,
+          "startUtc": "2026-12-02T23:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:30:00Z"
+          "mw": 593.429877,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1421.560875,
+          "startUtc": "2026-12-02T23:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:45:00Z"
+          "mw": 627.458319,
+          "curveType": "A03"
         }
       ],
-      "startUtc": "2026-11-30T00:00:00Z",
-      "status": "retained",
-      "to": "NO1",
-      "unit": "MW",
-      "archiveRecovery": {
-        "snapshotDay": "2026-12-02",
-        "status": "retained"
-      }
+      "status": "ok"
     },
     {
       "id": "flow:NO4:SE1",
@@ -8990,501 +8936,359 @@
       "status": "ok"
     },
     {
-      "article": "12.1.g",
-      "endUtc": "2026-12-01T00:00:00Z",
-      "from": "NO2",
       "id": "flow:NO2:DK1",
       "kind": "physical_flow",
+      "from": "NO2",
+      "to": "DK1",
+      "article": "12.1.g",
+      "startUtc": "2026-12-02T00:00:00Z",
+      "endUtc": "2026-12-03T00:00:00Z",
+      "unit": "MW",
       "points": [
         {
-          "curveType": "A03",
-          "mw": 16.08,
+          "startUtc": "2026-12-02T00:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 111.87,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 238.24,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 277.66,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T00:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 187.6,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 10.26,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:15:00Z"
-        },
-        {
-          "curveType": "A03",
           "mw": 0.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T01:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 0.19,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 0.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2.25,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 3.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T02:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 47.94,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 193.19,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 475.54,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 769.31,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T04:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1016.66,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1125.91,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.92,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.84,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T05:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.96,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1137.12,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.96,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1137.04,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T06:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.14,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1126.23,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1125.78,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1135.72,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T07:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1137.04,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.87,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.89,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1130.97,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T08:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1075.47,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1096.7,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1075.68,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1065.68,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T09:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1129.07,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.81,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1137.03,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.97,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T10:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.87,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1137.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1137.1,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.94,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T11:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1126.65,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1024.74,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1002.31,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1068.58,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T12:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1085.96,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1093.59,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1117.94,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1122.95,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T13:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1106.28,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1127.6,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1118.86,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1111.55,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T14:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1107.76,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1098.03,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1132.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.94,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T15:45:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 1136.96,
+          "startUtc": "2026-12-02T05:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.99,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1137.02,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1137.06,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T16:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.98,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1136.37,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1131.53,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1098.59,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T17:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 1026.33,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 982.83,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 902.71,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 744.62,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T18:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 615.14,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 397.38,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 229.05,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 190.8,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T19:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 16.32,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 0.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T20:15:00Z"
-        },
-        {
-          "curveType": "A03",
           "mw": 2.06,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:15:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
+          "startUtc": "2026-12-02T06:00:00Z",
+          "resolutionMinutes": 15,
           "mw": 3.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:30:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2.25,
+          "startUtc": "2026-12-02T10:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-11-30T23:45:00Z"
+          "mw": 95.9,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T10:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 340.37,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T11:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 563.94,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T11:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 705.96,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T11:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 753.14,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T11:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 696.22,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T12:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 639.63,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T12:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 886.12,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T12:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1111.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T12:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.04,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T13:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.02,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T13:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1135.94,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T13:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1135.99,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T13:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.09,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T14:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1134.42,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T14:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1108.79,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T14:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1119.64,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T14:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1024.18,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T15:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1070.52,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T15:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1100.35,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T15:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1103.21,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T15:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1071.35,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T16:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1127.76,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T16:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1130.91,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T16:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1091.79,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T16:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1131.68,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T17:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1137.1,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T17:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1127.17,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T17:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1036.66,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T17:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1080.33,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T18:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1109.61,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T18:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1134.24,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T18:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1128.73,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T18:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1057.44,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T19:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1127.04,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T19:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1137.09,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T19:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.95,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T19:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.87,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T20:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1137.16,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T20:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.77,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T20:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.95,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T20:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1137.06,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1137.02,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1137.05,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.99,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T21:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1137.07,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1137.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.92,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.1,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T22:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1128.02,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T23:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1135.4,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T23:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.95,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T23:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1136.97,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-02T23:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 1137.16,
+          "curveType": "A03"
         }
       ],
-      "startUtc": "2026-11-30T00:00:00Z",
-      "status": "retained",
-      "to": "DK1",
-      "unit": "MW",
-      "archiveRecovery": {
-        "snapshotDay": "2026-12-02",
-        "status": "retained"
-      }
+      "status": "ok"
     },
     {
       "id": "flow:DK1:NO2",
@@ -9757,10 +9561,5 @@
       ],
       "status": "ok"
     }
-  ],
-  "archiveRecovery": {
-    "snapshotDay": "2026-12-02",
-    "restoredSeries": 7,
-    "status": "retained"
-  }
+  ]
 }
