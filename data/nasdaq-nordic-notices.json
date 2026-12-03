@@ -1,27 +1,38 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-03T13:38:44Z",
+  "generated": "2026-12-03T14:06:22Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-03T13:38:44Z",
-      "lastSuccess": "2026-12-03T13:38:44Z",
+      "lastAttempt": "2026-12-03T14:06:22Z",
+      "lastSuccess": "2026-12-03T14:06:22Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-03T13:38:44Z",
-      "lastSuccess": "2026-12-03T13:38:44Z",
+      "lastAttempt": "2026-12-03T14:06:22Z",
+      "lastSuccess": "2026-12-03T14:06:22Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:7b1383839bda020319c3f4bf07479ae342a3f092598adbc5f2a254d6d899b9bd",
+      "title": "Amendments to the Fixed Income Derivatives Fee List",
+      "published": "2026-12-03T14:00:00Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b0f79dadea8844cb7c6e2c65cc4c4a576&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:b54f99453516baebf99b896b940b323bc99457caceef0f250603c24756c3c390",
       "title": "Aktiebolaget Fastator (publ) receives observation status",
