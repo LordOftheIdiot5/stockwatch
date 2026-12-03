@@ -6,12 +6,20 @@ const URL="https://www.cboe.com/markets/eu/equities/transparency-data/";
  try{
  const page=await browser.newPage({acceptDownloads:false});
  await page.goto(URL,{waitUntil:"domcontentloaded",timeout:30000});
+ async function dismissConsent(){
+  const reject=page.locator("#onetrust-reject-all-handler");
+  if(await reject.isVisible())await reject.click();
+  const confirm=page.getByRole("button",{name:/^Confirm My Choices$|^Reject All(?: Cookies)?$/i});
+  if(await confirm.count()===1&&await confirm.isVisible())await confirm.click();
+ }
+ await dismissConsent();
  const boxes=page.getByRole("combobox");
  await boxes.first().waitFor({timeout:20000});
  if(await boxes.count()!==4)throw Error("unexpected provider filter count");
  async function choose(index,pattern){
+  await dismissConsent();
   const box=boxes.nth(index);
-  await box.click();
+  try{await box.click({timeout:5000})}catch(e){await dismissConsent();await box.click({timeout:10000})}
   const options=page.getByRole("option");
   const labels=await options.allTextContents();
   console.log("CBOE_FILTER "+JSON.stringify({index,labels}));
