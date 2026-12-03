@@ -42,3 +42,4 @@ search.disabled=false;category.disabled=false;draw();
 }catch{status.textContent="Company source unavailable. Open Stocks & Sectors directly using the links above.";}}
 search.addEventListener("input",draw);category.addEventListener("change",draw);load();
 })();
+(()=>{const b=document.getElementById("swTheme");if(!b)return;const set=t=>{document.body.dataset.theme=t;b.textContent=t==="dark"?"☾":"☀";b.setAttribute("aria-label","Switch to "+(t==="dark"?"light":"dark")+" theme")};set(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark");b.addEventListener("click",()=>set(document.body.dataset.theme==="dark"?"light":"dark"));})();
