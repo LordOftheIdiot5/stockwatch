@@ -45,7 +45,11 @@
     const count = el('div', 'sw110d-coverage-total');
     count.append(el('strong', '', summary.datedPrice + ' / ' + summary.listings));
     count.id = 'n57c-live-coverage';
-    count.append(el('span', '', 'Inventory only · checking combined coverage…'));
+    const detail='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage';
+    const line=el('span','','Inventory only');
+    const when=el('small','sw-meta','Checking combined coverage…');
+    const source=link(detail,'All-source coverage ↗');
+    count.append(line,when,source);
     body.append(count);
     body.append(el('p', 'sw110d-coverage-caption',
       'Inventory-only map: ' + summary.datedPrice + ' / ' + summary.listings + ' · comparison ' + dated(data.comparisonDate) + ' · not official closes'));
@@ -90,8 +94,8 @@
       if(!response.ok||response.url!==source)throw Error('coverage');
       const d=await response.json(),stamp=Date.parse(d.checkedAt);
       if(d.schemaVersion!==1||d.cohort!=='original-500'||d.universe!==500||![d.covered,d.baseline,d.additional,d.remaining].every(x=>Number.isInteger(x)&&x>=0&&x<=500)||d.covered!==d.baseline+d.additional||d.covered+d.remaining!==500||!Number.isFinite(stamp)||stamp>Date.now()+120000||Date.now()-stamp>15*60000)throw Error('coverage schema');
-      host.replaceChildren(el('strong','',d.covered+' / 500'),el('span','','Combined dated · '+d.remaining+' remaining'),el('small','sw-meta','Checked '+new Date(stamp).toISOString().slice(0,16).replace('T',' ')+' UTC · not same-session'),link(detail,'All-source coverage ↗'));
-    }catch{host.replaceChildren(el('strong','',inventory.datedPrice+' / '+inventory.listings),el('span','','Inventory only · combined coverage unavailable'),link(detail,'All-source coverage ↗'))}
+      host.querySelector('strong').textContent=d.covered+' / 500';host.querySelector('span').textContent='Combined dated · '+d.remaining+' remaining';host.querySelector('small').textContent=new Date(stamp).toISOString().slice(0,16).replace('T',' ')+' UTC · not same-session';
+    }catch{host.querySelector('strong').textContent=inventory.datedPrice+' / '+inventory.listings;host.querySelector('span').textContent='Inventory only';host.querySelector('small').textContent='Combined coverage unavailable'}
     finally{clearTimeout(timer)}
   }
 
