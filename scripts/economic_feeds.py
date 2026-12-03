@@ -85,7 +85,7 @@ def parse_eia_history(html,series_id,today=None):
     if released>today:raise ValueError("history_future_release")
     points={}
     for row in parser.rows:
-        if len(row)!=6:continue
+        if len(row)<6 or any(row[6:]):continue
         match=re.fullmatch(r"(\d{4}) ([A-Za-z]{3})-\s*(\d{1,2}) to ([A-Za-z]{3})-\s*(\d{1,2})",row[0])
         if not match:continue
         y,month,day,endmonth,endday=match.groups()
@@ -118,7 +118,7 @@ def eia_history(series_id):
     return item
 def newest_eia(key,series_id,prior=None):
     # Keep registered API as primary. Query the same official series' history
-    # only if the API observation is older than seven calendar days or absent.
+    # only if the API observation is older than seven calendar days.
     item=eia(key,series_id)
     if (datetime.now(timezone.utc).date()-date.fromisoformat(item["period"])).days>7:
         try:
