@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-02T21:36:18.695468+00:00",
+  "attemptedAt": "2026-12-03T00:55:50.834715+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -212,17 +212,6 @@
       "dateType": "reported publication time"
     },
     {
-      "id": "web-00dc9947b0bd36a3c3f88716c35963ccec361ee06f8404967bd057e1c1b53799",
-      "company": "agile",
-      "date": "2026-11-12T08:00:00+00:00",
-      "category": "General",
-      "title": "Meet Europe’s most valuable robotics startup: Agile Robots hits $8.5B valuation",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVHhSQl9iaFNaM2FsRmFQVVM4Q2FSbGgyWU1mTTRsR0t1di1nbXpjT0J1OU5PS2N6ZElrVjJuakNoajd2b3dGU2xwN0JhQWxrZXZRUXRUQ1I2bk5MVlpkVFhGbThBbzJDZllCaTBDbHpXX2tpbWJfSEdFWW9CbGJJUTE5eFVtUQ?oc=5",
-      "publisher": "Tech Funding News",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
       "id": "web-8e6b542706e9b4e3ca426981e5f3190e79c2835d3150a2811f1ffe8d1c478d32",
       "company": "agile",
       "date": "2026-11-12T08:00:00+00:00",
@@ -230,6 +219,17 @@
       "title": "Agile Robots raises $500M funding led by SoftBank at $8.5B valuation",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaXZ5VlRueEhEd3hNTnEtNVFFZ3FJWGV6Qm9RekVlaHEyQmdONHdfemhESXpHcFQzNnkyXzd0elFPamo5TVBSWjlWWDBZb0c4a01LUDJRT09ZOEt6S2lSRHNMbFY2Vi1LaFhPQzVPWTVCcjkyejBDUnY2UF9IcUZrS0xyQm9FMVBGZk1fUUhoWkxUaW02M1E2S0tVbUxwY3pzTkI1dHh3?oc=5",
       "publisher": "SiliconANGLE",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-6f731639d82ba265e29d236adf9b93bac34f41230a0537ee3f729e877ccf3dbf",
+      "company": "agile",
+      "date": "2026-11-12T08:00:00+00:00",
+      "category": "General",
+      "title": "Agile Robots targets global growth with latest funding",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbTRLaVFCcUZrcV91UW1mNUFublJ2aENBM1FEMG15ZG9HWU9pQ2dCT2ZtbnVmSVNXQ1Q0aVBJcWNfRE5STGh2dnlRS1paMzF2MHBPQWZjSGVYdmxFOXpjcXdDVTloaXpDOGgzSUtLVTJiZ0Y2QXFVOXV4MTBEMW5qbjZhclBIekRzM0VvWXlYblNZYWkwZktEMVl6RzE?oc=5",
+      "publisher": "Mobile World Live",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -368,7 +368,7 @@
     {
       "id": "web-b08e8b6aaa265b71e73a7cd80ae95e692c908c944b3d41a718a8136c7812d0a3",
       "company": "saga",
-      "date": "2026-12-02T21:06:46+00:00",
+      "date": "2026-12-02T21:11:05+00:00",
       "category": "General",
       "title": "Thorvald by Saga Robotics Closes Award-Winning 2026 Season as Global Leader in Autonomous UV-C Crop Protection",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcXRkTkRJRmoyNHhqSmxPQnhLeVoxUGM1elNwZDZrWUJEVzdYd2Z4NmhndWx6bGRPOXB1VFlUV2NOSUdfMmN1a09QbGRwenRWdFE5Z0xHSGtheU9aNnhPS3M3LURaRjYtTXlYbTVtTXU0cU1Tb1JvVGhPU0pnZEdqenlId1BjdVdpNDhucUNXemFIQkNWZmdHTkpoTGlmNlhyTFNNNA?oc=5",
@@ -1250,8 +1250,8 @@
       "retainedReferences": 2
     },
     "wandercraft": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 1
     },
     "1x": {
@@ -1260,12 +1260,13 @@
       "retainedReferences": 0
     },
     "robco": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 1
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 1,
+      "httpStatus": 429
     },
     "lovable": {
-      "status": "provider_http_error",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 4,
       "httpStatus": 429
