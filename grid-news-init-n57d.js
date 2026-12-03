@@ -1,0 +1,1 @@
+(()=>{const host=document.getElementById("grid-issuer-news");if(host)window.StockwatchGridUpdates?.mountNews(host,async p=>{const r=await fetch(p,{cache:"no-cache"});if(!r.ok)throw Error("source");return r.json()}).catch(()=>{host.textContent="Grid company updates unavailable. Open individual company research for source links."})})();
