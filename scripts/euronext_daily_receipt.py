@@ -84,7 +84,8 @@ def main():
     client=boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",region_name="auto",
         aws_access_key_id=os.environ["STOCKWATCH_R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["STOCKWATCH_R2_SECRET_ACCESS_KEY"],
         config=Config(signature_version="s3v4",connect_timeout=15,read_timeout=45,retries={"max_attempts":2}))
-    doc=read_reference(client,"euronext",RECEIPT_SHA)
+    from euronext_reference_refresh import current_reference
+    doc=current_reference(client,RECEIPT_SHA,datetime.now(timezone.utc))
     queue=json.loads((ROOT/"data/price-source-queue-v1.json").read_text())
     ids=candidates_for_queue(queue,doc,datetime.now(timezone.utc).date())
     print("EURONEXT_DAILY_REFERENCE "+json.dumps({"referenceReadbackVerified":True,"newIdentityCandidates":len(ids),"sourceDate":doc["sourceDate"],"publicPublication":False}),flush=True)
