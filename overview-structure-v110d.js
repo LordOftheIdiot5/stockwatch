@@ -48,8 +48,10 @@
     const detail='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage';
     const line=el('span','','Inventory only');
     const when=el('small','sw-meta','Checking combined coverage…');
-    const source=link(detail,'All-source coverage ↗');
-    count.append(line,when,source);
+    const source=link(detail,'All sources ↗');
+    count.append(line,when);
+    // Keep the coverage link in the existing heading, not a third headline row.
+    header.lastChild.replaceWith(source);
     body.append(count);
     body.append(el('p', 'sw110d-coverage-caption',
       'Inventory-only map: ' + summary.datedPrice + ' / ' + summary.listings + ' · comparison ' + dated(data.comparisonDate) + ' · not official closes'));
