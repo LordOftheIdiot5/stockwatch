@@ -39,7 +39,7 @@ def mapping(inventory,extra):
     return {k:v[0] for k,v in pairs.items() if len(v)==1},known
 def acquire(url):
     u=urlsplit(url)
-    if u.scheme!="https" or u.netloc!="cdn.cboe.com" or u.query or u.fragment or not re.fullmatch(r"/data/europe/equities/delayed_data/[^/]+/[A-Za-z0-9]+/(?:[A-Za-z0-9_-]+/)?eqt_(?:trade|posttrade)_CEUX_\d{8}\.csv",u.path,re.I):raise ValueError("source URL")
+    if u.scheme!="https" or u.netloc!="cdn.cboe.com" or u.query or u.fragment or not re.fullmatch(r"/data/europe/equities/delayed_data/[^/]+/[A-Za-z0-9]+/(?:[A-Za-z0-9_-]+/)?eqt_(?:trade|posttrade)_CEUX_\d{8}_daily\.csv",u.path,re.I):raise ValueError("source URL")
     with urlopen(Request(url,headers={"User-Agent":"Nordl Stockwatch research (+https://stocks.nordl.dev/)","Accept-Encoding":"identity"}),timeout=90) as r:
         if r.status!=200 or r.geturl()!=url:raise ValueError("source response")
         raw=r.read(MAX_BYTES+1)
