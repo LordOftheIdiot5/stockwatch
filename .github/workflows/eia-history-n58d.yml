@@ -1,0 +1,45 @@
+name: N58d official petroleum history acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/economic_feeds.py'
+      - 'tests/test_economic_feeds.py'
+      - '.github/workflows/eia-history-n58d.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -p test_economic_feeds.py -v
+      - name: Validate actual official daily history without API credentials
+        run: |
+          python - <<'PY'
+          import json,sys
+          from datetime import date
+          sys.path.insert(0,'scripts')
+          import economic_feeds as m
+          rows=[]
+          for code in ('RBRTE','RWTC'):
+              item=m.eia_history(code)
+              assert item['key']=='eia:'+code
+              assert item['history'][-1]['date']==item['period']
+              assert item['history'][-1]['value']==item['value']
+              assert (date.today()-date.fromisoformat(item['period'])).days<=7
+              rows.append(item)
+              print('EIA_HISTORY',json.dumps({k:item[k] for k in ('key','period','value','sourceReleaseDate','sourceUrl')}))
+          from pathlib import Path
+          Path('eia-history-acceptance.json').write_text(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eia-history-acceptance
+          path: eia-history-acceptance.json
+          if-no-files-found: warn
+          retention-days: 7
