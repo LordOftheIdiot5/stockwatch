@@ -17,7 +17,7 @@ class Audit(HTMLParser):
     def handle_endtag(self,t):
         if t=="p" and self.par is not None:
             v=" ".join("".join(self.par).split())
-            m=re.fullmatch(r"Combined dated coverage: (\d+) / (\d+) · (\d+) unique additional listings from current Nasdaq/Euronext/Aquis snapshots beyond (\d+) existing dated listings\. Not a completed-session freshness count\.",v)
+            m=re.fullmatch(r"Combined dated coverage: (\d+) / (\d+) · (\d+) unique additional listings from current Nasdaq/Euronext/Aquis(?:/Cboe)? snapshots beyond (\d+) existing dated listings\. Not a completed-session freshness count\.",v)
             if m:self.total=tuple(map(int,m.groups()))
             self.par=None
         if t in ("td","th") and self.cell is not None:self.row.append("".join(self.cell).strip());self.cell=None

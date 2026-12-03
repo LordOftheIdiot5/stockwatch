@@ -7,9 +7,20 @@ on:
       - 'scripts/cboe_eod.py'
       - 'tests/test_cboe_daily_recovery.py'
       - '.github/workflows/cboe-daily-recovery.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/cboe_daily*'
+      - 'scripts/cboe_eod.py'
+      - '.github/workflows/cboe-daily-recovery.yml'
+  schedule:
+    - cron: '25 6 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: cboe-eod-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   review:
     runs-on: ubuntu-24.04
@@ -32,10 +43,16 @@ jobs:
           npx playwright install chromium
           node scripts/cboe_daily_discovery.cjs "$RUNNER_TEMP/cboe-url.txt"
       - name: Acquire and validate source without raw persistence
-        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         env:
+          STOCKWATCH_CBOE_EOD_DISABLED: ${{ vars.STOCKWATCH_CBOE_EOD_DISABLED }}
           STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
-        run: python scripts/cboe_daily_recovery.py --url-file "$RUNNER_TEMP/cboe-url.txt" --validate-eod
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ] && [ "$STOCKWATCH_CBOE_EOD_DISABLED" != true ]; then
+            python scripts/cboe_daily_recovery.py --url-file "$RUNNER_TEMP/cboe-url.txt" --validate-eod --publish-eod
+          else
+            python scripts/cboe_daily_recovery.py --url-file "$RUNNER_TEMP/cboe-url.txt" --validate-eod
+          fi

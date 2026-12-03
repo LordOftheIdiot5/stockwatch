@@ -1,5 +1,5 @@
 """Cboe EU regulatory full-day equity trade review, never publish or retain raw files."""
-import argparse,csv,io,json,re
+import argparse,csv,io,json,re,os
 from collections import Counter,defaultdict
 from datetime import datetime,timezone,timedelta
 from decimal import Decimal
@@ -97,7 +97,8 @@ def review(raw,targets,known,now,live_missing=None,eod=None):
     remaining=Counter(known[i]["mic"] for i in eligible if live_missing is not None and i in live_missing)
     return dict(counts)|{"missingCurrent":sum(remaining.values()) if live_missing is not None else None,"missingCurrentByMic":dict(remaining),"tradeDate":next(iter(dates)),"targetMappings":len(targets),"eligibleListings":len(eligible),"missingBaseline":sum(missing.values()),"missingByMic":dict(missing),"blockedListings":len(blocked),"publicPublication":False}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--url-file",required=True,type=Path);p.add_argument("--validate-eod",action="store_true");args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--url-file",required=True,type=Path);p.add_argument("--validate-eod",action="store_true");p.add_argument("--publish-eod",action="store_true");args=p.parse_args()
+    if args.publish_eod and not args.validate_eod:raise ValueError("EOD validation required")
     now=datetime.now(timezone.utc)
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
@@ -115,6 +116,9 @@ def main():
         from cboe_eod import snapshot
         doc=snapshot(eod,now,args.url_file.read_text().strip())
         print("CBOE_EOD_VALIDATED "+json.dumps({"rows":len(doc["rows"]),"date":doc["date"],"publication":False,"policy":doc["policy"]}),flush=True)
+        if args.publish_eod:
+            from cboe_eod import publish
+            print("CBOE_EOD_CURRENT "+json.dumps(publish(doc,os.environ)),flush=True)
     print("CBOE_DAILY_REVIEW "+json.dumps(result,sort_keys=True),flush=True)
     if not result["eligibleListings"]:raise ValueError("no eligible listing")
 if __name__=="__main__":main()
