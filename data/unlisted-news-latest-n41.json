@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-03T06:54:28.493360+00:00",
+  "attemptedAt": "2026-12-03T07:07:46.230270+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -971,6 +971,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-064e79ed0ff63e326858206b9d67a1d2ca17923b8ea76b6b71ab3bdc03e8666d",
+      "company": "alice-bob",
+      "date": "2026-12-03T07:01:10+00:00",
+      "category": "General",
+      "title": "Alice & Bob teams up with HPE on Quantum Scaling Alliance",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTVV1U2ZBeWhSMlZYS0xKbDNPMExFSEtrY2lNNkJLbnhkRjZtTmQybTdreVBPOUV6QWxTVDNOSFBYcjFiRXZRSllWc3RPM3ZIaHFVZWgtVmNXVG50OVBoRDYtT1BORjFSS2hnYVJ0QUZOenMzTjh0WGxkbFBLY2IxZkhTZmo?oc=5",
+      "publisher": "GamesBeat",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-aff709a7c8b57224c388adf38fc6a7e8ddf780df75ab2656414efba9e10ff29f",
       "company": "alice-bob",
       "date": "2026-12-02T04:54:47+00:00",
@@ -1216,7 +1227,7 @@
   "coverage": {
     "neura": {
       "status": "named_references_observed",
-      "freshNamedReferences": 3,
+      "freshNamedReferences": 1,
       "retainedReferences": 6
     },
     "agile": {
@@ -1250,8 +1261,8 @@
       "retainedReferences": 2
     },
     "wandercraft": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "status": "no_usable_results_or_unconfirmed",
+      "freshNamedReferences": 0,
       "retainedReferences": 1
     },
     "1x": {
@@ -1260,8 +1271,8 @@
       "retainedReferences": 0
     },
     "robco": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "status": "no_usable_results_or_unconfirmed",
+      "freshNamedReferences": 0,
       "retainedReferences": 1
     },
     "lovable": {
@@ -1286,18 +1297,18 @@
     },
     "iceye": {
       "status": "named_references_observed",
-      "freshNamedReferences": 11,
+      "freshNamedReferences": 15,
       "retainedReferences": 15
     },
     "quantum-systems": {
       "status": "named_references_observed",
-      "freshNamedReferences": 10,
+      "freshNamedReferences": 12,
       "retainedReferences": 15
     },
     "alice-bob": {
       "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "retainedReferences": 7
+      "freshNamedReferences": 2,
+      "retainedReferences": 8
     },
     "rocsys": {
       "status": "no_usable_results_or_unconfirmed",
@@ -1316,7 +1327,7 @@
     },
     "lkab": {
       "status": "named_references_observed",
-      "freshNamedReferences": 8,
+      "freshNamedReferences": 3,
       "retainedReferences": 15
     }
   },
