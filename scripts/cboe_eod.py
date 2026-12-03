@@ -22,3 +22,24 @@ def snapshot(rows,now,url):
         o,h,l,c=[Decimal(r[k]) for k in ("open","high","low","close")]
         if not l<=o<=h or not l<=c<=h:raise ValueError("EOD range")
     return {"schemaVersion":1,"source":"Cboe Europe CEUX public post-trade daily file","sourceUrl":SOURCE,"policy":POLICY,"scope":"prior_session_eod_aggregate_review_only","date":str(session),"checkedAt":now.isoformat(),"rows":sorted(rows,key=lambda r:r["listingId"])}
+
+KEY="cboe-eod/v1/latest.json"
+SCOPE="completed_session_eod_aggregate"
+def publish(doc,env):
+    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"} or env.get("STOCKWATCH_CBOE_EOD_DISABLED")=="true":
+        raise ValueError("trusted EOD publication only")
+    import json,boto3
+    from botocore.config import Config
+    from private_r2_archive import BUCKET,configuration
+    account=configuration(env,smoke_only=True)
+    client=boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",region_name="auto",aws_access_key_id=env["STOCKWATCH_R2_ACCESS_KEY_ID"],aws_secret_access_key=env["STOCKWATCH_R2_SECRET_ACCESS_KEY"],config=Config(signature_version="s3v4",connect_timeout=15,read_timeout=30,retries={"max_attempts":2}))
+    # Only the compact daily aggregates, not tick times, trade IDs or raw rows.
+    value=dict(doc,scope=SCOPE)
+    raw=json.dumps(value,separators=(",",":"),sort_keys=True,allow_nan=False).encode()
+    if not 0<len(raw)<=512*1024:raise ValueError("snapshot size")
+    client.put_object(Bucket=BUCKET,Key=KEY,Body=raw,ContentType="application/json")
+    body=client.get_object(Bucket=BUCKET,Key=KEY)["Body"]
+    try: result=body.read(len(raw)+1)
+    finally:body.close()
+    if result!=raw:raise ValueError("readback mismatch")
+    return {"rows":len(value["rows"]),"date":value["date"],"snapshotReadback":True,"publicWebsiteReadback":False}
