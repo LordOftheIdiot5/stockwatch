@@ -1,0 +1,49 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import time, urllib.request
+URL="http://127.0.0.1:8768/"
+OUT=Path("visual-audit/n55")
+OUT.mkdir(parents=True,exist_ok=True)
+for _ in range(30):
+    try:
+        urllib.request.urlopen(URL+"investment-themes.html",timeout=1).close()
+        break
+    except OSError:
+        time.sleep(1)
+else:
+    raise RuntimeError("local server not ready")
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    for width in (390,1440):
+        for theme in ("light","dark"):
+            page=browser.new_page(viewport={"width":width,"height":900},color_scheme=theme)
+            page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(URL) else route.abort())
+            errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.goto(URL+"investment-themes.html",wait_until="domcontentloaded")
+            page.wait_for_function("document.querySelectorAll('#n55-results article').length >= 28")
+            assert page.locator("#n55-results article").count()==28
+            assert page.locator("#n55-results").get_by_text("KONČAR Distribution and Special Transformers — preferred",exact=True).count()==1
+            assert page.locator("a[href='investment-themes.html'][aria-current='page']").count()>=1
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            assert page.locator("body").get_attribute("data-theme")==theme
+            page.screenshot(path=str(OUT/f"theme-{width}-{theme}.png"),full_page=True)
+            page.locator("#n55-search").fill("NKT")
+            assert page.locator("#n55-results article").count()==1
+            page.locator("#n55-search").fill("")
+            page.locator("#n55-category").select_option("cables")
+            assert page.locator("#n55-results article").count()>=3
+            page.locator("#n55-search").fill("no-such-company-xyz")
+            assert page.locator("#n55-results article").count()==0
+            page.locator("#swTheme").click()
+            assert page.locator("body").get_attribute("data-theme")!=theme
+            assert not errors,errors
+            page.close()
+    page=browser.new_page()
+    page.route("**/stocks.html",lambda route:route.abort())
+    page.goto(URL+"investment-themes.html",wait_until="domcontentloaded")
+    page.wait_for_function("document.getElementById('n55-status').textContent.includes('unavailable')")
+    assert page.locator("#n55-search").is_disabled()
+    assert page.locator("a[href='stocks.html#grid-equipment-companies']").count()>=1
+    browser.close()
+print("N55: 4 viewport/theme combinations, exact 28 records, filters, theme and source fallback passed")
