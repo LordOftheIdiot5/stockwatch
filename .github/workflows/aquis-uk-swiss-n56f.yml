@@ -1,0 +1,24 @@
+name: N56f UK Swiss Aquis source review
+on:
+  pull_request:
+    paths:
+      - 'scripts/aquis_uk_swiss_review_n56f.py'
+      - 'tests/test_aquis_uk_swiss_n56f.py'
+      - '.github/workflows/aquis-uk-swiss-n56f.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install defusedxml==0.7.1
+      - run: python -m unittest discover -s tests -p test_aquis_uk_swiss_n56f.py -v
+      - run: python scripts/aquis_uk_swiss_review_n56f.py
