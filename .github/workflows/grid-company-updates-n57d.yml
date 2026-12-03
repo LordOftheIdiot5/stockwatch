@@ -1,0 +1,41 @@
+name: N57d expanded company news and financial evidence
+on:
+  pull_request:
+    paths:
+      - 'grid-company-updates-n57d.js'
+      - 'grid-news-init-n57d.js'
+      - 'data/grid-company-updates-n57d.json'
+      - 'scripts/sec_filings.py'
+      - 'scripts/sec_companyfacts.py'
+      - 'tests/*grid_company_updates_n57d*'
+      - '.github/workflows/grid-company-updates-n57d.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          python -m unittest discover -s tests -p test_sec_filings.py -v
+          python -m unittest discover -s tests -p test_sec_companyfacts_v89g.py -v
+          python scripts/build_public_pages_v122.py --out "$RUNNER_TEMP/n57d-public"
+          node tests/test_grid_company_updates_n57d.cjs "$RUNNER_TEMP/n57d-public"
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/n57d-public" >/tmp/n57d-server.log 2>&1 &
+          python tests/browser_check_grid_company_updates_n57d.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n57d-company-news-browser
+          path: visual-audit/n57d/
+          if-no-files-found: warn
