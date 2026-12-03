@@ -47,9 +47,18 @@ function pairQuote(r,pairs){
 function displayPrice(r){return hasPrice(r)?{close:r.close,date:r.date,currency:r.currency,source:'Scanner observation'}:r?.pairQuote||null}
 function latestChange(r){return hasPrice(r)&&num(r.volume)&&r.volume>0&&num(r.changePct)?r.changePct:null}
 function comparable(r,session){return !!(r&&sessionOK(session)&&!r.referenceOnly&&!r.unavailable&&r.priceStatus!=='retained'&&r.date===session&&num(r.close)&&r.close>0&&num(r.changePct)&&num(r.volume)&&r.volume>0)}
+// Reported display date is independent of strict alert and ranking cutoff.
+function reportedComparable(r,day){return hasPrice(r)&&sessionOK(day)&&r.date===day&&num(r.volume)&&r.volume>0&&num(r.changePct);}
+function reportedSession(rows,snapshot,minimum=10){
+ const t=Date.parse(snapshot);if(!Number.isFinite(t))return null;
+ const maxDay=new Date(t).toISOString().slice(0,10),groups=new Map(),seen=new Set();
+ for(const r of rows){if(!r||!reportedComparable(r,r.date)||r.date>maxDay||typeof r.ticker!=='string'||seen.has(r.ticker))continue;seen.add(r.ticker);groups.set(r.date,(groups.get(r.date)||0)+1);}
+ return [...groups.keys()].sort().reverse().find(d=>groups.get(d)>=minimum)||null;
+}
+function reportedMetric(r,key,day){if(!reportedComparable(r,day))return null;if(key==='volume')return !r.thin&&num(r.rvol)?r.rvol:null;return r.changePct;}
 function metric(r,key,session){if(key==='volatility')return !r.referenceOnly&&num(r.annualVolPct)?r.annualVolPct:null;if(!comparable(r,session))return null;if(key==='volume')return !r.thin&&num(r.rvol)?r.rvol:null;return key==='abs'?Math.abs(r.changePct):r.changePct}
 function rank(rows,key,session){const name=(a,b)=>String(a.name||a.ticker).localeCompare(String(b.name||b.ticker))||String(a.ticker).localeCompare(String(b.ticker));return [...rows].sort((a,b)=>{if(key==='name')return name(a,b);const x=metric(a,key,session),y=metric(b,key,session);if(x===null||y===null)return x===y?(Number(!!displayPrice(b))-Number(!!displayPrice(a))||name(a,b)):x===null?1:-1;return (key==='loss'?x-y:y-x)||name(a,b)})}
 function filters(rows,{session,currency='all',coverage='all'}={}){return rows.filter(r=>(currency==='all'||r.currency===currency)&&(coverage==='all'||(coverage==='comparable'?comparable(r,session):coverage==='missing'?!comparable(r,session):true)))}
 function heatValue(r,key,session){return metric(r,key==='volume'?'volume':'gain',session)}
-const api={pairQuote,displayPrice,hasPrice,latestChange,comparisonDate,comparable,metric,rank,filters,heatValue};if(typeof module==='object'&&module.exports)module.exports=api;else global.StockwatchScreener=api;
+const api={reportedComparable,reportedSession,reportedMetric,pairQuote,displayPrice,hasPrice,latestChange,comparisonDate,comparable,metric,rank,filters,heatValue};if(typeof module==='object'&&module.exports)module.exports=api;else global.StockwatchScreener=api;
 })(typeof window!=='undefined'?window:{});

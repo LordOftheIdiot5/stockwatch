@@ -1,0 +1,38 @@
+name: N58 Stockwatch display acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/browser_health_n58.py'
+      - 'screener-v51.js'
+      - 'research-lab.js'
+      - 'overview-layout-v116f.css'
+      - 'terminal.html'
+      - 'index.html'
+      - 'tests/test_screener_v51.mjs'
+      - '.github/workflows/display-health-n58.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --check screener-v51.js
+          node --check research-lab.js
+          node --test tests/test_screener_v51.mjs
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python scripts/browser_health_n58.py --local
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n58-stockwatch-display
+          path: visual-audit/n58/
+          if-no-files-found: warn
+          retention-days: 7

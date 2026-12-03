@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'scripts/browser_health_n58.py'
       - 'scripts/production_health.py'
       - 'scripts/production_health_notify.py'
       - 'scripts/workflow_alert.py'
@@ -19,7 +20,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -28,6 +29,22 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_production_health.py' -v
       - name: Check actual public production endpoints
         run: python scripts/production_health.py --require-sec --require-gleif
+      - name: Install browser monitor
+        if: github.event_name != 'pull_request'
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Check rendered Energy and Stockwatch data panels
+        if: github.event_name != 'pull_request'
+        run: python scripts/browser_health_n58.py
+      - name: Save rendered diagnostics
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v5
+        with:
+          name: rendered-production-health
+          path: visual-audit/n58/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Save diagnostics
         uses: actions/upload-artifact@v5
         with:
