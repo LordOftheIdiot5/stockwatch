@@ -1,0 +1,38 @@
+import csv,io,sys,unittest
+from datetime import datetime,timezone
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+import cboe_daily_recovery as c
+NOW=datetime(2026,12,3,7,tzinfo=timezone.utc)
+ID="ref:XETR:BMW"
+INV=[{"id":ID,"mic":"XETR","isin":"DE0005190003","priceDate":None}]
+HEADER=["TradingDateTime","InstrumentID","Price","PriceCurrency","PriceNotation","Quantity","Venue","TradingSystem","PublicationDateTime","PublicationVenue","TransactionID","Flags"]
+def row(tid="1",flags="ALGO",price="99.0000",hour="15",venue="CEUX"):
+    return [f"2026-12-02 {hour}:00:00.123456","DE0005190003",price,"EUR","MONE","100",venue,"CLOB",f"2026-12-02 {hour}:00:01.123456",venue,tid,flags]
+def raw(*rows):
+    f=io.StringIO();w=csv.writer(f);w.writerow(HEADER);w.writerows(rows);return f.getvalue().encode()
+class Cboe(unittest.TestCase):
+    def run_review(self,*rows):
+        targets,known=c.mapping(INV,[])
+        return c.review(raw(*rows),targets,known,NOW)
+    def test_exact(self):
+        r=self.run_review(row())
+        self.assertEqual((r["eligibleListings"],r["missingBaseline"],r["tradeDate"]),(1,1,"2026-12-02"))
+        self.assertFalse(r["publicPublication"])
+    def test_cancellation(self):
+        r=self.run_review(row(),row(flags="CANC"))
+        self.assertEqual(r["eligibleListings"],0)
+    def test_amendment_withheld(self):
+        r=self.run_review(row(),row(flags="AMND"))
+        self.assertEqual(r["eligibleListings"],0)
+    def test_conflicting_last_price(self):
+        r=self.run_review(row(),row("2",price="100.0000"))
+        self.assertEqual(r["eligibleListings"],0)
+    def test_multi_listing_identity(self):
+        t,_=c.mapping(INV+[{"id":"other","mic":"XPAR","isin":"DE0005190003"}],[])
+        self.assertEqual(t,{})
+    def test_non_price_trade_excluded(self):
+        r=self.run_review(row(),row("2","NPFT",hour="16"))
+        self.assertEqual(r["excluded"],1)
+        self.assertEqual(r["eligibleListings"],1)
+if __name__=="__main__":unittest.main()
