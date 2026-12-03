@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-03T09:07:59.528335+00:00",
+  "attemptedAt": "2026-12-03T10:07:09.799161+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -1227,31 +1227,35 @@
   "coverage": {
     "neura": {
       "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "freshNamedReferences": 3,
       "retainedReferences": 6
     },
     "agile": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 12,
-      "retainedReferences": 15
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "sitegeist": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "sit": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "anybotics": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 2
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 429
     },
     "exotec": {
-      "status": "provider_http_error",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 10,
       "httpStatus": 429

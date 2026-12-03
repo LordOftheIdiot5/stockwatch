@@ -1,27 +1,49 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-03T09:08:01Z",
+  "generated": "2026-12-03T10:07:10Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-03T09:08:01Z",
-      "lastSuccess": "2026-12-03T09:08:01Z",
+      "lastAttempt": "2026-12-03T10:07:10Z",
+      "lastSuccess": "2026-12-03T10:07:10Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-03T09:08:01Z",
-      "lastSuccess": "2026-12-03T09:08:01Z",
+      "lastAttempt": "2026-12-03T10:07:10Z",
+      "lastSuccess": "2026-12-03T10:07:10Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:8d2241e3e08c9cf5b91d75029dec05da59154e1274808a290920608e302c94db",
+      "title": "Reverse Split and Change of ISIN for Alligator Bioscience AB",
+      "published": "2026-12-03T09:47:19Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b1fdfc60138be09343ef848b1938becac&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:4420d6f76db05fa192b8e075fbd55cacacee546a8428609c434134f29d89d0d9",
+      "title": "Genmab A/S - admittance to trading of new shares due to employee warrant exercise",
+      "published": "2026-12-03T09:09:23Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b66eeb0be125695c81781036867d3ac56&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:7d2c296d05f354703a1240ba6314e3ca52eba6630f3833a1fb5a4a5497541305",
       "title": "Lift of Suspension in PortfolioManager Advice Capital Global at XCSE",
