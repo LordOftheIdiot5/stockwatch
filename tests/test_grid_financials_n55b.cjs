@@ -1,0 +1,5 @@
+const assert=require("node:assert/strict");const fs=require("node:fs");const path=require("node:path");const {selectFacts,companies}=require("../investment-financials-n55b.js");
+const root=process.argv[2]||".";const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"));
+const index=read("data/sec-companyfacts/index.json");let rows=[];
+for(const [name,cik,id] of companies){const m=index.issuers[cik];assert(m.listingIds.includes(id));const data=read(m.path),r=selectFacts(data,cik);assert(r.revenue>0);assert(r.periodEnd<=r.filed);assert(r.operatingMargin===null||Number.isFinite(r.operatingMargin));assert(r.freeCashFlow===null||r.freeCashFlow===r.cashFlow-r.capex);rows.push({name,periodEnd:r.periodEnd,revenue:r.revenue,revenueGrowth:r.revenueGrowth,operatingMargin:r.operatingMargin,freeCashFlow:r.freeCashFlow});assert.throws(()=>selectFacts(data,"0000000000"));const noOp=JSON.parse(JSON.stringify(data));for(const [k,v] of Object.entries(noOp.records))if(v.tag==="OperatingIncomeLoss")delete noOp.records[k];assert.equal(selectFacts(noOp,cik).operatingMargin,null);}
+assert.equal(rows.length,6);console.log("GRID_ANNUAL_FACTS",JSON.stringify(rows));
