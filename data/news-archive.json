@@ -1,6 +1,31 @@
 {
-  "generated": "2026-12-03T20:20:02Z",
+  "generated": "2026-12-03T21:38:59Z",
   "items": [
+    {
+      "id": "AIR.PA:3c1b9157961db7886fc416784212879681a250eecd8ac40af19970d60f84d025",
+      "ticker": "AIR.PA",
+      "name": "Airbus",
+      "sector": "Original ten",
+      "type": "news",
+      "headline": "« Un quasi-tailstrike et deux rebonds » : un Airbus A320 filmé pendant son décollage complètement raté",
+      "english": "\"A near tailstrike and two bounces\": an Airbus A320 filmed during a completely botched takeoff",
+      "publisher": "La Voix du Nord",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUDdPU1R2NWdjUW1ObDZja0dVV2V3b2NndXUwd1prN01Rc1NuaWJQanQ4VUZPOTNqVWtCVXdTMVFOZUFqRnNwbGFrU1RKQXpOYkZLaUVGSzZRWjFZZ0d4YWQzcUlEVUZxeGxXYXNQMGlxWVo3QUJLT0FKRXExcVJERV91azVidWNtLTkxaUJlM3EwMHpudmZDQUZFQXBEZ3RKa2h2bjZKWHhZWmZla19SRTJBaEkzV0FZVXFmYTRYeUF5aVU5d2g4NTR1OUp5UQ?oc=5",
+      "published": "2026-12-03T20:50:11Z",
+      "lang": "fr",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
     {
       "id": "VNA.DE:236ac69b8f722498e7f96db2db672699877a0fbb79318fcd217002fbb161d8c8",
       "ticker": "VNA.DE",
@@ -763,6 +788,31 @@
       "priority": "normal"
     },
     {
+      "id": "IWS.OL:e68e831e3991f790bc8e77dd204881681ecaefa1f4e3aeaf96d3f3347c1a1ae7",
+      "ticker": "IWS.OL",
+      "name": "IWS",
+      "sector": "Shipping & offshore",
+      "type": "news",
+      "headline": "Iws: Kontrakter med varighet på 435 dager, øker ordrereserven med EUR 22M",
+      "english": null,
+      "publisher": "Finansavisen",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQjRsMC1YWmoyYkhXUE9OUTc4QlRoNXF1QmoxaFdPSkROcDVndkNseFJrTzIzV1RldkhUUmlMSEhtWnVGU0dWdFdDU1dkRGMtejFwLXNyb3ZPNC01ZG5hQ2xXMHpad3VlQ0dkWlFfTUZ0TjVTZVFpNE0yY2VLZjhYQTY2Y0RfTjNrUXFobE9GWnRXUGsyTEgycUVDZnZXNlgtektQVmxnMV9oSy1zM0FWU3FUekdOTm9jSFptY0RxUmU?oc=5",
+      "published": "2026-12-03T15:36:22Z",
+      "lang": "no",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "review",
+      "identityReviewReason": "no issuer-specific headline reference",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
       "id": "CAF.MC:99722fa7285c90ef8bbed2472d65b4f1a7d4aa8052739dfe291f7d17ca7721b0",
       "ticker": "CAF.MC",
       "name": "CAF",
@@ -1387,7 +1437,8 @@
       "driverVersion": 1,
       "driverTags": [],
       "sourceDomain": "news.google.com",
-      "priority": "normal"
+      "priority": "normal",
+      "duplicateOf": "IWS.OL:e68e831e3991f790bc8e77dd204881681ecaefa1f4e3aeaf96d3f3347c1a1ae7"
     },
     {
       "id": "GFC.PA:20238a58f18ce29910b1ce1f21b75ad1e89c969ade098f307ae9a61596e07f7b",

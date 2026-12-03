@@ -1,6 +1,31 @@
 {
-  "generated": "2026-12-03T20:20:02Z",
+  "generated": "2026-12-03T21:38:59Z",
   "items": [
+    {
+      "id": "AIR.PA:3c1b9157961db7886fc416784212879681a250eecd8ac40af19970d60f84d025",
+      "ticker": "AIR.PA",
+      "name": "Airbus",
+      "sector": "Original ten",
+      "type": "news",
+      "headline": "« Un quasi-tailstrike et deux rebonds » : un Airbus A320 filmé pendant son décollage complètement raté",
+      "english": "\"A near tailstrike and two bounces\": an Airbus A320 filmed during a completely botched takeoff",
+      "publisher": "La Voix du Nord",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUDdPU1R2NWdjUW1ObDZja0dVV2V3b2NndXUwd1prN01Rc1NuaWJQanQ4VUZPOTNqVWtCVXdTMVFOZUFqRnNwbGFrU1RKQXpOYkZLaUVGSzZRWjFZZ0d4YWQzcUlEVUZxeGxXYXNQMGlxWVo3QUJLT0FKRXExcVJERV91azVidWNtLTkxaUJlM3EwMHpudmZDQUZFQXBEZ3RKa2h2bjZKWHhZWmZla19SRTJBaEkzV0FZVXFmYTRYeUF5aVU5d2g4NTR1OUp5UQ?oc=5",
+      "published": "2026-12-03T20:50:11Z",
+      "lang": "fr",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
     {
       "id": "VNA.DE:236ac69b8f722498e7f96db2db672699877a0fbb79318fcd217002fbb161d8c8",
       "ticker": "VNA.DE",
@@ -763,6 +788,31 @@
       "priority": "normal"
     },
     {
+      "id": "IWS.OL:e68e831e3991f790bc8e77dd204881681ecaefa1f4e3aeaf96d3f3347c1a1ae7",
+      "ticker": "IWS.OL",
+      "name": "IWS",
+      "sector": "Shipping & offshore",
+      "type": "news",
+      "headline": "Iws: Kontrakter med varighet på 435 dager, øker ordrereserven med EUR 22M",
+      "english": null,
+      "publisher": "Finansavisen",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQjRsMC1YWmoyYkhXUE9OUTc4QlRoNXF1QmoxaFdPSkROcDVndkNseFJrTzIzV1RldkhUUmlMSEhtWnVGU0dWdFdDU1dkRGMtejFwLXNyb3ZPNC01ZG5hQ2xXMHpad3VlQ0dkWlFfTUZ0TjVTZVFpNE0yY2VLZjhYQTY2Y0RfTjNrUXFobE9GWnRXUGsyTEgycUVDZnZXNlgtektQVmxnMV9oSy1zM0FWU3FUekdOTm9jSFptY0RxUmU?oc=5",
+      "published": "2026-12-03T15:36:22Z",
+      "lang": "no",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "review",
+      "identityReviewReason": "no issuer-specific headline reference",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
       "id": "CAF.MC:99722fa7285c90ef8bbed2472d65b4f1a7d4aa8052739dfe291f7d17ca7721b0",
       "ticker": "CAF.MC",
       "name": "CAF",
@@ -1387,7 +1437,8 @@
       "driverVersion": 1,
       "driverTags": [],
       "sourceDomain": "news.google.com",
-      "priority": "normal"
+      "priority": "normal",
+      "duplicateOf": "IWS.OL:e68e831e3991f790bc8e77dd204881681ecaefa1f4e3aeaf96d3f3347c1a1ae7"
     },
     {
       "id": "GFC.PA:20238a58f18ce29910b1ce1f21b75ad1e89c969ade098f307ae9a61596e07f7b",
@@ -2518,77 +2569,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "ALO.PA:193a82c9efc95d6107a07e8f7cffa642ecc4692add199adcfe98bab7f7ebd068",
-      "ticker": "ALO.PA",
-      "name": "Alstom",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "Alstom Lands £1.7bn Contract for Biggest-Ever UK Mainline Train Order as Southeastern Fleet Renewal Confirmed",
-      "english": null,
-      "publisher": "Rail Technology Magazine",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYm9vSzE3eXNMR3pXSkxkdHZpSF9XR3hzTURhUkdQdjZCYUJCVlZCN2NwdFl1b2lSRHhCWk5hWFVScnRyZmx6RTFjTlgzWThpemVYQjhVaVd5TGFYc1EyYTktUnphbzN4dkZEWFhXakxqN0U5cFJVdExIZnhSQjBKaWJoaTRUUURTaGxlUFA4NHJHRUxDbWtFQmlleTVuR1FHMjMwakRQV2t2cmFsQ3NtemlPcVlHNXlYd1dyVWp1WjNUcFVQMlgzY0JSeDU?oc=5",
-      "published": "2026-12-03T10:27:43Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Contracts",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "potential",
-          "basis": "headline category: Contracts"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
-    },
-    {
-      "id": "SAP.DE:0d9711de9950faeaca4f11fcc5a6a815452090db30e27e0625ce01b1482a26a3",
-      "ticker": "SAP.DE",
-      "name": "SAP",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "SAP-Konkurrent im Fokus: Salesforce - Aktie bricht nach enttäuschendem Ausblick ein",
-      "english": "SAP competitor in focus: Salesforce – share price plummets after disappointing outlook",
-      "publisher": "BörsenNEWS.de",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPYlNxVmR6VGFWMjdjTmV2V2haSVQzMHI0M3BRVFQ2NWoxUVMwUnNZVG8xbWZ6ZS15aEpCNnByMXJScU81N0xOZVNjWFJDYUgtT2h3LThyYXUyNDBpb1FIRi1DczY2TUdZbnFCd3RlUjRiWlZMNW1IWGdhTUdSV3JsX0tBUlI5b05wSjVHc2ZIcmY0TzRqOWh2YXlIWGNpUllIUHUzMmJ5RXJadHc4TkFrNFZqSldFVjRYTklXWU5xSGFaVmVRSEhvM0xUcmpzZVZ5Smc3azBrZXlNSWx3SGhxS0poSQ?oc=5",
-      "published": "2026-12-03T10:11:00Z",
-      "lang": "de",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "review",
-      "identityReviewReason": "no issuer-specific headline reference",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 3901,
+  "totalStored": 3903,
   "limit": 100,
   "quality": {
-    "total": 3901,
+    "total": 3903,
     "relevant": 2488,
-    "review": 1254,
-    "duplicates": 209,
+    "review": 1256,
+    "duplicates": 210,
     "issuerLinked": 489,
     "namedReferences": 2158,
-    "withheldFromIssuerEvents": 1254,
+    "withheldFromIssuerEvents": 1256,
     "identityTiers": {
       "issuer_verified": 489,
       "named_reference": 2158,
-      "review_candidate": 1254
+      "review_candidate": 1256
     },
     "driverClassification": {
       "version": 1,
@@ -2610,7 +2606,7 @@
       "Contracts": 351,
       "Capital & ownership": 6,
       "Management": 146,
-      "General": 2700
+      "General": 2702
     }
   }
 }
