@@ -1,0 +1,52 @@
+name: N58c cross-site functional canary acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/browser_health_n58.py'
+      - '.github/workflows/production-health.yml'
+      - '.github/workflows/cross-site-functional-n58c.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Local Stockwatch regression
+        run: python scripts/browser_health_n58.py --local
+      - name: Exercise read-only public functional monitor without notifications
+        run: |
+          python -c "import json;from pathlib import Path;Path('production-health.json').write_text(json.dumps({'status':'ok','issues':[],'metrics':{}}))"
+          python scripts/browser_health_n58.py
+          python - <<'PY'
+          import json
+          d=json.load(open('production-health.json'))
+          rows=d['metrics']['browserMeasurements']
+          print(json.dumps(d,indent=2))
+          assert len(rows)==15,(len(rows),d['issues'])
+          for name in ('leivro-products','leivro-pc','stocks-delayed'):
+              assert {r['width'] for r in rows if r['page']==name}=={390,1440},name
+          assert all(r.get('cboeRows',1)>0 for r in rows)
+          unexpected=[i for i in d['issues'] if i['code'] not in {'energy_grid_stale','energy_fuels_stale'}]
+          assert not unexpected,unexpected
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n58c-cross-site-functional-monitor
+          path: |
+            visual-audit/n58/
+            production-health.json
+          if-no-files-found: warn
+          retention-days: 7

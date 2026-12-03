@@ -4,17 +4,19 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("visual-audit/n58")
-def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nordl.dev/",local=False):
+def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nordl.dev/",local=False,leivro_base="https://leivro.com/"):
     OUT.mkdir(parents=True,exist_ok=True)
     findings=[]; measured=[]
     def issue(code,message):findings.append({"code":code,"severity":"warning","message":message})
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
         try:
-            pages=[("stocks-home",stock_base),("stocks-terminal",stock_base+"terminal.html")]
-            if not local:pages.insert(0,("energy-home",energy_base))
+            pages=[("stocks-home",stock_base),("stocks-terminal",stock_base+"terminal.html?research=heatmap")]
+            if not local:
+                pages.insert(0,("energy-home",energy_base))
+                pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices")])
             for name,url in pages:
-                for width in (1920,1440,390):
+                for width in ((1440,390) if name.startswith("leivro-") or name=="stocks-delayed" else (1920,1440,390)):
                     page=browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")
                     errors=[];page.on("pageerror",lambda e:errors.append(str(e)[:160]))
                     try:
@@ -46,6 +48,52 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                                     gap=coverage["y"]-summary["y"]-summary["height"]
                                     info["middleGap"]=gap
                                     if gap>120:issue("stock_overview_gap",f"Unused middle-column gap {gap:.0f}px at {width}px")
+                        elif name=="leivro-products":
+                            page.locator("#mp52-pagination").wait_for(timeout=30000)
+                            cards=page.locator(".mp52-product")
+                            visible=page.locator(".mp52-product:visible")
+                            total=cards.count()
+                            expected=min(total,12 if width==390 else 24)
+                            first=visible.first.inner_text()
+                            assert total>=209,"Published model catalogue below accepted baseline"
+                            assert visible.count()==expected,"Incorrect default page size"
+                            page.locator("#mp52-next").click()
+                            assert visible.first.inner_text()!=first,"Next page failed"
+                            page.locator("#mp52-prev").click()
+                            assert visible.first.inner_text()==first,"Previous page failed"
+                            last=cards.last.locator(".mp52-id strong").inner_text()
+                            page.locator("#mp52-query").fill(last)
+                            assert visible.get_by_text(last,exact=True).count()>0,"Search does not reach final model"
+                            page.locator("#mp52-query").fill("")
+                            info.update({"models":total,"visible":visible.count(),"pagination":True,"search":True})
+                            page.locator("#mp52-count").scroll_into_view_if_needed()
+                        elif name=="leivro-pc":
+                            page.wait_for_function("document.getElementById('budget-start-build') && !document.getElementById('budget-start-build').disabled",timeout=30000)
+                            page.locator("#budget-region").select_option("NO")
+                            page.locator("#budget-start-build").click()
+                            host=page.locator("#budget-build-overview")
+                            host.wait_for(timeout=15000)
+                            count=host.locator("ul.n57k-build-list>li").count()
+                            assert count==7,"Generated configuration incomplete"
+                            assert all(page.locator("#budget-part-"+c).input_value() for c in ("cpu","motherboard","ram","gpu","storage","psu","case")),"Missing selected component"
+                            assert host.locator(":scope > strong").count()==0,"Unquoted total shown"
+                            page.wait_for_function("()=>{const el=document.querySelector('#budget-build-overview');const r=el.getBoundingClientRect();return document.activeElement===el && r.top>=50 && r.top<180}",timeout=10000)
+                            info.update({"components":count,"unquotedTotalHidden":True,"resultsVisible":True})
+                        elif name=="stocks-delayed":
+                            page.locator("#labDelayedFrame").wait_for(timeout=30000)
+                            page.wait_for_function("()=>!document.querySelector('#labDelayedCoverage').textContent.startsWith('Checking')",timeout=15000)
+                            status=page.locator("#labDelayedCoverage").inner_text()
+                            info["coverage"]=status[:240]
+                            if status.startswith("Warning:"):issue("stock_delayed_coverage_unavailable",status[:240])
+                            frame=page.frame_locator("#labDelayedFrame")
+                            frame.locator("h1").wait_for(timeout=20000)
+                            assert "coverage" in frame.locator("h1").inner_text().lower(),"Coverage source view failed"
+                            page.locator("#labDelayedSource").select_option("cboe")
+                            frame.locator("h1").filter(has_text="Cboe Europe").wait_for(timeout=20000)
+                            info["cboeRows"]=frame.locator("tbody tr").count()
+                            if not info["cboeRows"]:issue("stock_cboe_empty","Cboe source display contains no eligible observations")
+                            assert page.locator(".sw-side").count()==1,"Stockwatch navigation lost"
+                            page.locator("#labDelayedFrame").scroll_into_view_if_needed()
                         else:
                             page.locator("#labHeat .sw-lab-tiles a").first.wait_for(timeout=40000)
                             actual=page.locator("#labHeat a[data-heat-value='reported']").count()
