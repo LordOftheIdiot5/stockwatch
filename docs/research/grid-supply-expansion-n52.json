@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-03",
+  "notice": "Additional company research outside fixed 500 listing coverage. Overlapping group/subsidiary exposure is not additive; no connected quotes.",
+  "records": [
+    {
+      "id": "grid:XZAG:KOEI",
+      "name": "KONČAR",
+      "mic": "XZAG",
+      "symbol": "KOEI",
+      "isin": "HRKOEIRA0009",
+      "market": "Croatia",
+      "equipment": "Power transmission, distribution and transformer manufacturing",
+      "listingSource": "https://zse.hr/en/instrument/310?isin=HRKOEIRA0009",
+      "exposureSource": "https://koncar.hr/en/news/revenue-exceeds-eur-1-billion-first-nine-months-eur-175-billion-new-orders-secured",
+      "research": "EUR 3.3bn group backlog at September 2026; transmission/distribution represents over 70% of group sales. Track backlog conversion, export markets and capex; group exposure not transformer-only.",
+      "quoteStatus": "not_connected",
+      "baselineMember": false
+    },
+    {
+      "id": "grid:XZAG:KODT",
+      "name": "KONČAR Distribution and Special Transformers",
+      "mic": "XZAG",
+      "symbol": "KODT",
+      "isin": "HRKODTRA0007",
+      "market": "Croatia",
+      "equipment": "Distribution and special transformers",
+      "listingSource": "https://zse.hr/en/instrument/310?isin=HRKODTRA0007",
+      "exposureSource": "https://koncar.hr/en/news/revenue-exceeds-eur-1-billion-first-nine-months-eur-175-billion-new-orders-secured",
+      "research": "Separate ordinary share of group company. Review share split and corporate actions before prices; group figures cannot be assigned directly to subsidiary.",
+      "relatedGroupId": "grid:XZAG:KOEI",
+      "quoteStatus": "not_connected",
+      "baselineMember": false
+    },
+    {
+      "id": "grid:XZAG:KODT2",
+      "name": "KONČAR Distribution and Special Transformers — preferred",
+      "mic": "XZAG",
+      "symbol": "KODT2",
+      "isin": "HRKODTPA0009",
+      "market": "Croatia",
+      "equipment": "Distribution and special transformers",
+      "listingSource": "https://zse.hr/en/instrument/310?isin=HRKODTPA0009",
+      "exposureSource": "https://koncar.hr/en/news/revenue-exceeds-eur-1-billion-first-nine-months-eur-175-billion-new-orders-secured",
+      "research": "Separate preferred share of the same operating issuer as KODT; never duplicate its revenue or orders. Corporate actions need review.",
+      "relatedGroupId": "grid:XZAG:KOEI",
+      "sameIssuerAs": "grid:XZAG:KODT",
+      "quoteStatus": "not_connected",
+      "baselineMember": false
+    },
+    {
+      "id": "grid:XTSE:HPS.A",
+      "name": "Hammond Power Solutions",
+      "mic": "XTSE",
+      "symbol": "HPS.A",
+      "isin": null,
+      "market": "Canada",
+      "equipment": "Dry-type and engineered transformers",
+      "listingSource": "https://americas.hammondpowersolutions.com/investor-relations",
+      "exposureSource": "https://americas.hammondpowersolutions.com/news/2026/september/hps-increases-north-american-capacity",
+      "research": "Fort Worth facility lease announced September 22, 2026; track commissioning, capacity and backlog. Exact ISIN pending.",
+      "quoteStatus": "not_connected",
+      "baselineMember": false
+    },
+    {
+      "id": "grid:XNYS:CLF",
+      "name": "Cleveland-Cliffs",
+      "mic": "XNYS",
+      "symbol": "CLF",
+      "isin": null,
+      "market": "United States",
+      "equipment": "Grain-oriented electrical steel for transformer cores",
+      "listingSource": "https://www.clevelandcliffs.com/news/news-releases/detail/704/cleveland-cliffs-to-host-u-s-secretary-of-energy-chris",
+      "exposureSource": "https://www.clevelandcliffs.com/operations/steelmaking/butler-works",
+      "research": "October 5, 2026 project update: USD 200m Butler Works project targeting up to 25% increase in GOES production, expected early 2028. Steelmaker has substantial non-grid business.",
+      "quoteStatus": "not_connected",
+      "baselineMember": false
+    }
+  ],
+  "operatingEntities": [
+    {
+      "id": "grid:prolec-ge",
+      "name": "Prolec GE",
+      "listedParentId": "grid:XNYS:GEV",
+      "relationship": "fully acquired operating business",
+      "date": "2026-02-02",
+      "source": "https://www.gevernova.com/news/press-releases/ge-vernova-completes-prolec-ge-acquisition",
+      "note": "Remaining 50% purchased for USD 5.275bn; do not treat as separate traded company or double-count financials."
+    }
+  ]
+}
