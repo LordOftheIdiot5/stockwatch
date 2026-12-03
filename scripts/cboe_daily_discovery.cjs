@@ -42,6 +42,7 @@ const URL="https://www.cboe.com/markets/eu/equities/transparency-data/";
  const links=page.locator('a[href*="cdn.cboe.com/data/europe/equities/delayed_data/"]');
  await links.first().waitFor({timeout:15000});
  const all=await links.evaluateAll(xs=>xs.map(x=>x.href));
+ console.log("CBOE_LINK_SHAPES "+JSON.stringify({first:all.slice(0,3),last:all.slice(-3),daily:all.filter(s=>/\/daily\/|\/full.day\/|\d{8}\.csv(?:\.gz)?$|\.zip$|\.csv\.gz$/i.test(s)).slice(0,12)}));
  const eligible=[...new Set(all.filter(s=>{const u=new globalThis.URL(s);return u.protocol==="https:"&&u.hostname==="cdn.cboe.com"&&/^\/data\/europe\/equities\/delayed_data\/.*\/eqt_(?:trade|posttrade)_CEUX_\d{8}\.csv$/i.test(u.pathname)}))];
  console.log("CBOE_DAILY_DISCOVERY "+JSON.stringify({eligible,linkCount:all.length}));
  if(eligible.length!==1)throw Error("no unique full-day EU trade file");
