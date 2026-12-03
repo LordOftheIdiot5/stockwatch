@@ -23,7 +23,7 @@ class Audit(HTMLParser):
         if t in ("td","th") and self.cell is not None:self.row.append("".join(self.cell).strip());self.cell=None
         if t=="tr" and self.row is not None:self.table.append(self.row);self.row=None
         if t=="table" and self.table is not None:self.tables.append(self.table);self.table=None
-def main():
+def load():
     with urlopen(Request(URL,headers={"User-Agent":"Stockwatch deployment verifier","Cache-Control":"no-cache"}),timeout=15) as r:
         if r.status!=200 or r.geturl()!=URL:raise ValueError("coverage readback")
         raw=r.read(1024*1024+1)
@@ -34,5 +34,10 @@ def main():
     if universe!=500 or total!=baseline+added or not 0<=total<=universe:raise ValueError("coverage count")
     rows=[dict(zip(("mic","total","covered","remaining","mapped","unmapped"),[x[0],*map(int,x[1:])])) for x in p.tables[0][1:]]
     if sum(x["total"] for x in rows)!=universe or sum(x["covered"] for x in rows)!=total or sum(x["remaining"] for x in rows)!=universe-total or len(p.tables[2])-1!=universe-total:raise ValueError("coverage reconciliation")
-    print("LIVE_PRICE_COVERAGE "+json.dumps({"combined":total,"universe":universe,"additional":added,"baseline":baseline,"remaining":universe-total,"byVenue":rows,"sources":p.tables[1][1:]}))
+    missing={x[2] for x in p.tables[2][1:]}
+    if len(missing)!=universe-total:raise ValueError("missing ID uniqueness")
+    return {"combined":total,"universe":universe,"additional":added,"baseline":baseline,"remaining":universe-total,"byVenue":rows,"sources":p.tables[1][1:]},missing
+def main():
+    result,_=load()
+    print("LIVE_PRICE_COVERAGE "+json.dumps(result))
 if __name__=="__main__":main()
