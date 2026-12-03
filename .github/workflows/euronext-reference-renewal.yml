@@ -1,0 +1,61 @@
+name: N56c Euronext reference renewal
+on:
+  pull_request:
+    paths:
+      - 'scripts/euronext_reference_refresh.py'
+      - 'tests/test_euronext_reference_refresh.py'
+      - '.github/workflows/euronext-reference-renewal.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/euronext_reference_refresh.py'
+      - '.github/workflows/euronext-reference-renewal.yml'
+  schedule:
+    - cron: '40 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: euronext-daily-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  renew:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install defusedxml==0.7.1 'boto3>=1.40,<2'
+      - run: |
+          python -m unittest discover -s tests -p test_euronext_reference_refresh.py -v
+          python -m unittest discover -s tests -p test_euronext_daily_receipt.py -v
+      - name: Resolve actual Euronext reference candidates
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          STOCKWATCH_OPENFIGI_KEY: ${{ secrets.STOCKWATCH_OPENFIGI_KEY }}
+          STOCKWATCH_IDENTITY_PRIVATE_RETENTION: 'true'
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/euronext_reference_refresh.py
+      - name: Refresh approved daily observations using renewed reference
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED != 'true'
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+          STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED: ${{ vars.STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED }}
+          STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED: ${{ vars.STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED }}
+        run: |
+          if [ "$STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED" = "true" ]; then
+            python scripts/euronext_daily_receipt.py --retain-internal-daily
+          else
+            python scripts/euronext_daily_receipt.py --retain-internal-daily --publish-free-current
+          fi
+          python scripts/live_coverage_readback_n51.py
