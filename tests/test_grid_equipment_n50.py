@@ -31,12 +31,14 @@ class N50(unittest.TestCase):
     def test_sec_cohort(self):
         seeds=load_seeds(ROOT)
         base=json.loads((ROOT/"data/us-equity-seed.json").read_text())["records"]
-        self.assertEqual(len(seeds),len(base)+5)
+        self.assertEqual(len(seeds),len(base)+6)
         self.assertEqual(seeds[:len(base)],base)
         ids=[(s["mic"],s["symbol"]) for s in seeds]
         self.assertEqual(len(ids),len(set(ids)))
-        for symbol in ("ETN","GEV","HUBB","PWR","POWL","VRT"):
+        for symbol in ("ETN","GEV","HUBB","PWR","POWL","VRT","CLF"):
             self.assertEqual(sum(s["symbol"]==symbol for s in seeds),1)
             row=next(s for s in seeds if s["symbol"]==symbol)
             self.assertEqual(row["quoteStatus"],"not_connected")
+        clf=next(s for s in seeds if s["symbol"]=="CLF")
+        self.assertEqual((clf["id"],clf["mic"],clf["cik"]),("grid:XNYS:CLF","XNYS","0000764065"))
 if __name__=="__main__":unittest.main()

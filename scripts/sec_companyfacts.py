@@ -56,7 +56,7 @@ def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
             ids.setdefault(seed["cik"],[]).append(seed["id"])
     agent=(agent if agent is not None else os.environ.get("STOCKWATCH_SEC_USER_AGENT","")).strip()
     allowed="@" in agent;stopped=False;status={}
-    for cik,listings in list(ids.items())[:56]:
+    for cik,listings in list(ids.items())[:57]:
         dest=out/(cik+".json");old=read(dest,{});records=old.get("records",{})
         last=old.get("lastSuccess")
         state="awaiting_contact" if not allowed else "deferred" if stopped else "error"

@@ -102,7 +102,17 @@ def load_seeds(root):
         seeds.append({"id":r["id"],"symbol":sym,"name":r["name"],"mic":mic,"cik":cik,
                       "sector":"Grid & energy","identityStatus":"sec_ticker_exchange_association",
                       "quoteStatus":"not_connected"})
-    if len(seeds)>56:raise ValueError("N50 issuer cap")
+    # N57d: explicit Cleveland-Cliffs SEC identity from issuer 10-Q.
+    expanded=root/"data/grid-listing-expansion-v1.json"
+    if expanded.exists():
+        records=json.loads(expanded.read_text(encoding="utf-8")).get("records",[])
+        clf=[r for r in records if r.get("id")=="grid:XNYS:CLF"]
+        if len(clf)!=1 or clf[0].get("mic")!="XNYS" or clf[0].get("symbol")!="CLF":raise ValueError("CLF listing identity")
+        if ("XNYS","CLF") in seen:
+            if seen[("XNYS","CLF")]!="0000764065":raise ValueError("CLF issuer conflict")
+        else:
+            seeds.append({"id":"grid:XNYS:CLF","symbol":"CLF","name":"Cleveland-Cliffs","mic":"XNYS","cik":"0000764065","sector":"Grid & energy","identityStatus":"sec_ticker_exchange_association","quoteStatus":"not_connected"})
+    if len(seeds)>57:raise ValueError("N57 issuer cap")
     return seeds
 
 def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
