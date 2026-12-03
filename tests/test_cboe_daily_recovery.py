@@ -47,4 +47,7 @@ class Cboe(unittest.TestCase):
         self.assertEqual(snapshot(bars,NOW,url)["date"],"2026-12-02")
         with self.assertRaises(ValueError):snapshot(bars,NOW,url.replace("20261202","20261203"))
         with self.assertRaises(ValueError):snapshot([dict(bars[0],high="80.0000")],NOW,url)
+    def test_eod_no_pr_write(self):
+        from cboe_eod import publish
+        with self.assertRaises(ValueError):publish({},{"GITHUB_REF":"refs/pull/313/merge","GITHUB_EVENT_NAME":"pull_request"})
 if __name__=="__main__":unittest.main()
