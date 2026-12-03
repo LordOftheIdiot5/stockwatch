@@ -51,3 +51,17 @@ body[data-page=index] #n57c-live-coverage span{font-size:11px;line-height:1.25;m
 body[data-page=index] #n57c-live-coverage small{grid-column:1/-1;font-size:10px;line-height:13px;min-height:13px}
 body[data-page=index] #n57c-live-coverage small{margin:0}
 @media(min-width:1320px){body[data-page=index] .sw116c-overview-grid .sw110d-market-coverage .sw110e-world{height:94px}}
+
+/* N58: the spanning chart must not inflate two independent evidence rows.
+   Keep the source SVG's original viewBox and reserve readable space for all cards. */
+@media(min-width:1320px){
+ body[data-page=index] .sw116c-overview-grid{
+   grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.15fr);
+   grid-template-rows:minmax(0,max-content) minmax(0,max-content) auto;
+   align-content:start;
+ }
+ body[data-page=index] .sw116c-overview-grid #overviewMacroPlot svg.sw-overview-chart-svg{
+   width:100%;height:auto!important;max-height:300px!important;
+ }
+ body[data-page=index] .sw116c-overview-grid .sw92-focus-chart{align-self:start}
+}
