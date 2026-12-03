@@ -1,0 +1,27 @@
+name: N57i live coverage homepage verification
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify_live_coverage_summary_n57i.py'
+      - 'tests/browser_live_coverage_n57i.py'
+      - '.github/workflows/live-coverage-summary-n57i.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/verify_live_coverage_summary_n57i.py
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python tests/browser_live_coverage_n57i.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n57i-live-homepage-screenshots
+          path: visual-audit/n57i/
+          if-no-files-found: warn
