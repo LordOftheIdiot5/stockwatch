@@ -1,0 +1,36 @@
+name: N56e Nasdaq collector pause diagnosis
+on:
+  pull_request:
+    paths:
+      - 'scripts/nasdaq_pause_diagnosis_n56e.py'
+      - 'tests/test_nasdaq_pause_diagnosis_n56e.py'
+      - '.github/workflows/nasdaq-pause-diagnosis-n56e.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/nasdaq_pause_diagnosis_n56e.py'
+      - '.github/workflows/nasdaq-pause-diagnosis-n56e.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m unittest discover -s tests -p test_nasdaq_pause_diagnosis_n56e.py -v
+      - name: Read sanitized collector operational receipt
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+        run: python scripts/nasdaq_pause_diagnosis_n56e.py
