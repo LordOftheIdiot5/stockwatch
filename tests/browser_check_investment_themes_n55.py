@@ -40,7 +40,7 @@ with sync_playwright() as p:
             assert not errors,errors
             page.close()
     page=browser.new_page()
-    page.route("**/stocks.html",lambda route:route.abort())
+    page.route("**/data/grid-evidence-registry-v1.json",lambda route:route.abort())
     page.goto(URL+"investment-themes.html",wait_until="domcontentloaded")
     page.wait_for_function("document.getElementById('n55-status').textContent.includes('unavailable')")
     assert page.locator("#n55-search").is_disabled()
