@@ -44,10 +44,10 @@
 
     const count = el('div', 'sw110d-coverage-total');
     count.append(el('strong', '', summary.datedPrice + ' / ' + summary.listings));
-    count.append(el('span', '', 'research listings have a dated price observation'));
+    count.append(el('span', '', 'original inventory dated observations only · excludes current-source recovery'));
     body.append(count);
     body.append(el('p', 'sw110d-coverage-caption',
-      'By listing venue · comparison ' + dated(data.comparisonDate) + ' · not live or official certified closes'));
+      'Inventory-only venue breakdown · comparison ' + dated(data.comparisonDate) + ' · not live or official certified closes'));
 
     const rows = el('div', 'sw110d-venue-list');
     const items = venues
@@ -79,6 +79,23 @@
     foot.append(link('health.html', 'Inspect missing prices ↗'));
     body.append(foot);
     host.append(body);
+    const total=el('div','sw110d-coverage-total n57c-live-coverage');
+    total.id='n57c-live-coverage';
+    total.append(el('strong','','Checking coverage…'),el('span','','Combined dated coverage · original 500'));
+    body.prepend(total);
+    refreshCombined(total);
+  }
+  async function refreshCombined(host){
+    const source='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary',detail='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage';
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+    try{
+      const response=await fetch(source,{cache:'no-store',signal:controller.signal});
+      if(!response.ok||response.url!==source)throw Error('coverage');
+      const d=await response.json(),stamp=Date.parse(d.checkedAt);
+      if(d.schemaVersion!==1||d.cohort!=='original-500'||d.universe!==500||![d.covered,d.baseline,d.additional,d.remaining].every(x=>Number.isInteger(x)&&x>=0&&x<=500)||d.covered!==d.baseline+d.additional||d.covered+d.remaining!==500||!Number.isFinite(stamp)||stamp>Date.now()+120000||Date.now()-stamp>15*60000)throw Error('coverage schema');
+      host.replaceChildren(el('strong','',d.covered+' / 500'),el('span','','Combined dated coverage · '+d.remaining+' remaining'),el('small','sw-meta','Checked '+new Date(stamp).toISOString().slice(0,16).replace('T',' ')+' UTC · not a same-session count'),link(detail,'Inspect four-source coverage ↗'));
+    }catch{host.replaceChildren(el('strong','','Coverage unavailable'),el('span','','Current-source summary not verified; inventory-only counts below.'),link(detail,'Open latest coverage ↗'))}
+    finally{clearTimeout(timer)}
   }
 
   async function updateCoverage(host) {
