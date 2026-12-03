@@ -1,0 +1,38 @@
+name: N56g expanded curated listing universe
+on:
+  pull_request:
+    paths:
+      - 'data/grid-listing-expansion-v1.json'
+      - 'v4.js'
+      - 'brand/global-search.js'
+      - 'tests/test_grid_listing_expansion_n56g.cjs'
+      - 'tests/browser_check_grid_listing_expansion_n56g.py'
+      - '.github/workflows/grid-listing-expansion-n56g.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          python scripts/build_public_pages_v122.py --out "$RUNNER_TEMP/n56g-public"
+          node tests/test_grid_listing_expansion_n56g.cjs "$RUNNER_TEMP/n56g-public"
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python -m http.server 8767 --bind 127.0.0.1 --directory "$RUNNER_TEMP/n56g-public" >/tmp/n56g-server.log 2>&1 &
+          python tests/browser_check_grid_listing_expansion_n56g.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n56g-listing-browser
+          path: visual-audit/n56g/
+          if-no-files-found: warn
