@@ -1,0 +1,30 @@
+name: N57 cross-site public visual audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/cross_site_visual_audit_n57.py'
+      - '.github/workflows/cross-site-visual-audit-n57.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python scripts/cross_site_visual_audit_n57.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nordl-cross-site-live-screenshots
+          path: visual-audit/n57-cross-site/
+          if-no-files-found: warn
