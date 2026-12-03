@@ -12,7 +12,7 @@ MAX_BYTES=256*1024*1024
 MAX_ROWS=3000000
 CCY={"XSTO":"SEK","XCSE":"DKK","XHEL":"EUR","XOSL":"NOK","XETR":"EUR","XPAR":"EUR","XAMS":"EUR","XSWX":"CHF"}
 FIELDS=[
- {"tradingdatetime","tradedatetime","tradingdateandtime","tradetime"},
+ {"tradingdatetime","tradedatetime","tradingdateandtime","tradetime","updatetime"},
  {"instrumentid","instrumentidentificationcode","isin"},
  {"price"},{"pricecurrency","currency"},{"pricenotation"},{"quantity"},
  {"venue","venueofexecution","executionvenue"},{"tradingsystem"},
@@ -45,7 +45,7 @@ def acquire(url):
         raw=r.read(MAX_BYTES+1)
     if not 0<len(raw)<=MAX_BYTES:raise ValueError("source size")
     return raw
-def review(raw,targets,known,now):
+def review(raw,targets,known,now,live_missing=None):
     if not 0<len(raw)<=MAX_BYTES:raise ValueError("source size")
     reader=csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""),strict=True)
     header=next(reader)
@@ -89,7 +89,8 @@ def review(raw,targets,known,now):
         latest=max(t for t,_,_ in rs)
         if len({v for t,_,v in rs if t==latest})==1:eligible.add(i)
     missing=Counter(known[i]["mic"] for i in eligible if not known[i].get("priceDate"))
-    return dict(counts)|{"tradeDate":next(iter(dates)),"targetMappings":len(targets),"eligibleListings":len(eligible),"missingBaseline":sum(missing.values()),"missingByMic":dict(missing),"blockedListings":len(blocked),"publicPublication":False}
+    remaining=Counter(known[i]["mic"] for i in eligible if live_missing is not None and i in live_missing)
+    return dict(counts)|{"missingCurrent":sum(remaining.values()) if live_missing is not None else None,"missingCurrentByMic":dict(remaining),"tradeDate":next(iter(dates)),"targetMappings":len(targets),"eligibleListings":len(eligible),"missingBaseline":sum(missing.values()),"missingByMic":dict(missing),"blockedListings":len(blocked),"publicPublication":False}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--url-file",required=True,type=Path);args=p.parse_args()
     now=datetime.now(timezone.utc)
@@ -98,7 +99,12 @@ def main():
     targets,known=mapping(inv,fixed+private_records(now))
     raw=acquire(args.url_file.read_text().strip())
     print("CBOE_RECEIVED "+json.dumps({"bytes":len(raw),"targetMappings":len(targets)}),flush=True)
-    result=review(raw,targets,known,now)
+    try:
+        from live_coverage_readback_n51 import load
+        _,missing=load()
+        if not missing<=set(known):raise ValueError("coverage inventory mismatch")
+    except (ValueError,OSError):missing=None
+    result=review(raw,targets,known,now,missing)
     print("CBOE_DAILY_REVIEW "+json.dumps(result,sort_keys=True),flush=True)
     if not result["eligibleListings"]:raise ValueError("no eligible listing")
 if __name__=="__main__":main()
