@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T17:29:45Z",
+  "generated": "2026-12-03T17:35:31Z",
   "items": [
     {
       "id": "ALO.PA:7234aa6b7c06ca60a1c0b51a40856b3a662c01c745eab72375a980f5764fb6da",
@@ -332,6 +332,31 @@
       "priority": "normal"
     },
     {
+      "id": "RACE.MI:b0201dff26891286f985ab83bbaf8339a233eeaed636d1af5fe800c0fe770385",
+      "ticker": "RACE.MI",
+      "name": "Ferrari",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "'Everything is very clear' on Ferrari team orders – Leclerc",
+      "english": null,
+      "publisher": "Formula 1",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxORUV3RlJtQXhQUlFqMGRKclVpSVdiblBKVmVaWnVoRG4wdWJQMjdTejY4WW5fYkU3M3lRQ3hmZ1Vpcm1DUnRwell5UmRxUzF6UEFuWndlY29Tdy1lbll0UnFCU2huMUhObElDOC1Bd2Ezby11Z1g1ZlJMQ2tqTUx5WWl5WFVPS0pwWG1zZnJDSmlCWGZiSHc1WkR0aEVabjdaY2tCNU05azlSWHNGQnMzeVdsYkJHVkNFbkVpclR2SFpRTXlCc1ZIVWV0bjl3dGRjMThneUhWajYteVBLcEJYNVlpb2Y?oc=5",
+      "published": "2026-12-03T15:39:00Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Ferrari brand/sport mention lacks issuer-financial context",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
       "id": "CAF.MC:99722fa7285c90ef8bbed2472d65b4f1a7d4aa8052739dfe291f7d17ca7721b0",
       "ticker": "CAF.MC",
       "name": "CAF",
@@ -351,6 +376,31 @@
       "identityReviewReason": "short-acronym CAF lacks rail/issuer context",
       "identityTier": "review_candidate",
       "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "PAL.VI:ef6128c0c24dbf4b5dad9c6a42b93082b6fa097a7c591a4ee17b688bf6fe0e38",
+      "ticker": "PAL.VI",
+      "name": "Palfinger",
+      "sector": "Industry & defence",
+      "type": "news",
+      "headline": "Palfinger launches new MLT loader cranes",
+      "english": null,
+      "publisher": "Construction Index",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONloxOGk5Y1ZfOHBkTnV5VlhqS0JNb0RVN0FGcDU4Y3hRYlRkbDNkdnZsVUpaLXI4ZkRxa01ZbkNFQTQ2TTMtc1JDUmZPS0llQ2RBd3hqanVKRFVnd3dVcmowYTZaamxES0liU1FvVmdWUlduMjh6c1FhMnpMUHEtSDZFUG11LXZtN0JzeUVEeFBTdl9WbU1GM0JoY9IBmwFBVV95cUxONloxOGk5Y1ZfOHBkTnV5VlhqS0JNb0RVN0FGcDU4Y3hRYlRkbDNkdnZsVUpaLXI4ZkRxa01ZbkNFQTQ2TTMtc1JDUmZPS0llQ2RBd3hqanVKRFVnd3dVcmowYTZaamxES0liU1FvVmdWUlduMjh6c1FhMnpMUHEtSDZFUG11LXZtN0JzeUVEeFBTdl9WbU1GM0JoYw?oc=5",
+      "published": "2026-12-03T15:31:12Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "General",
       "driverVersion": 1,
       "driverTags": [],
       "sourceDomain": "news.google.com",
@@ -459,7 +509,8 @@
       "driverVersion": 1,
       "driverTags": [],
       "sourceDomain": "news.google.com",
-      "priority": "normal"
+      "priority": "normal",
+      "duplicateOf": "PAL.VI:ef6128c0c24dbf4b5dad9c6a42b93082b6fa097a7c591a4ee17b688bf6fe0e38"
     },
     {
       "id": "UCG.MI:95ab7219967ad89fbd578d69a85af35a5853d16f2ca2926f23293f0a1eb13f79",
@@ -2525,72 +2576,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "EKTA-B.ST:16df8863a76c087d7968fa141d2fd3edc1738c8c2251581709c76de2eb16b40c",
-      "ticker": "EKTA-B.ST",
-      "name": "Elekta",
-      "sector": "Pharma & medtech",
-      "type": "news",
-      "headline": "Kepler Cheuvreux downgrades Elekta to sell (hold), price target SEK 60",
-      "english": null,
-      "publisher": "www.marketscreener.com",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNa0pLVzJqM1RVQ1Zmdl9LRnV4TUprVmxZc1dKS0N3YXNaMmJyREc2Q2k5M1NqTTN5R3k1Wjh3RzVxckdsOVRsWHU0b0lUU3pkRXBQa0Z2amU4ZkpGV0JweFBzZXNDREhVLVdvT1hQeGcxN1hJODcwbTNNNFl1MXBJRzJRUlA2WFBjM2paX1JvQVlmRUVnaVlwYXlkRDJvbkt5SkIzcHBKdm83cHJ1TXJXVThNR2Vxal9VeF90bw?oc=5",
-      "published": "2026-12-03T08:27:15Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
-    },
-    {
-      "id": "IFX.DE:a9dc5ec7c006d24c6a247fddddd14ca887a175e3167cf3b3e94ea358c9fe795c",
-      "ticker": "IFX.DE",
-      "name": "Infineon",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "STMicro, Infineon, NXP: ST kauft Photonik-Spezialisten – so sind die drei bewertet",
-      "english": "STMicro, Infineon, NXP: ST acquires photonics specialist – here's how the three are rated",
-      "publisher": "Investing.com Deutsch",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOLUQzcFoyTmxtMFc4WmRoQ1VSLU5ZTEtWc2tUU3NCempCWVNTVlZwN1dtMzRZbm1HbE01MlNPWjRTck9QSHcwUFEwcTZsQ2NFZHRHOFplamlONVY2TTZHQ0czN3pIbFEzQWZBM2JIYXloQkswS0VqczhheW1QMjBjNEpueUxkeWJxZFlVaHFmRkF5N3RQcXd5d2V0S0xBNldzbDlaUWo5bTJVTGFIdkhpWm5zb1RGSVF1Q01GMkV6ZjRUN3c1aTJYN0FmUDQ1dw?oc=5",
-      "published": "2026-12-03T08:23:00Z",
-      "lang": "de",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 3878,
+  "totalStored": 3881,
   "limit": 100,
   "quality": {
-    "total": 3878,
-    "relevant": 2477,
-    "review": 1245,
-    "duplicates": 206,
+    "total": 3881,
+    "relevant": 2478,
+    "review": 1246,
+    "duplicates": 207,
     "issuerLinked": 489,
-    "namedReferences": 2144,
-    "withheldFromIssuerEvents": 1245,
+    "namedReferences": 2146,
+    "withheldFromIssuerEvents": 1246,
     "identityTiers": {
       "issuer_verified": 489,
-      "named_reference": 2144,
-      "review_candidate": 1245
+      "named_reference": 2146,
+      "review_candidate": 1246
     },
     "driverClassification": {
       "version": 1,
@@ -2612,7 +2613,7 @@
       "Contracts": 349,
       "Capital & ownership": 6,
       "Management": 145,
-      "General": 2680
+      "General": 2683
     }
   }
 }
