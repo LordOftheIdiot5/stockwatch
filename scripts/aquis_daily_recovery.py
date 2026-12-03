@@ -13,9 +13,11 @@ from nasdaq_official_csv import amount
 
 ROOT=Path(__file__).resolve().parents[1]
 URL="https://aquis-public-files.s3.eu-west-2.amazonaws.com/market_data/previous/EU_OTH_posttrd_previous.txt"
-MAX_BYTES=128*1024*1024
+EU_FILES={"OTH":URL,"ENXT":"https://aquis-public-files.s3.eu-west-2.amazonaws.com/market_data/previous/EU_ENXT_posttrd_previous.txt","XET":"https://aquis-public-files.s3.eu-west-2.amazonaws.com/market_data/previous/EU_XET_posttrd_previous.txt"}
+EU_SPLIT_MICS={"OTH":{"XSTO","XCSE","XHEL","XOSL"},"ENXT":{"XPAR","XAMS","XBRU","XLIS","XDUB"},"XET":{"XETR","XWBO"}}
+MAX_BYTES=256*1024*1024
 MAX_ROWS=2000000
-CCY={"XSTO":"SEK","XCSE":"DKK","XHEL":"EUR","XOSL":"NOK"}
+CCY={"XSTO":"SEK","XCSE":"DKK","XHEL":"EUR","XOSL":"NOK","XETR":"EUR","XWBO":"EUR","XPAR":"EUR","XAMS":"EUR","XBRU":"EUR","XLIS":"EUR","XDUB":"EUR"}
 EXEC={"AQEU","AQEA","AQED"}
 ALIASES={
     "trade":("tradingdateandtime","tradingdatetime","tradetime","tradedatetime"),
@@ -70,10 +72,11 @@ def targets(inventory,fixed,private=None):
     pairs=defaultdict(list)
     for r in by_id.values():pairs[(r["isin"],r["currency"])].append(r)
     return {k:v[0] for k,v in pairs.items() if len(v)==1},known
-def acquire():
-    req=Request(URL,headers={"User-Agent":"Nordl daily regulatory-data source validation (+https://nordl.dev/)","Accept-Encoding":"identity"})
+def acquire(url=URL):
+    if url not in EU_FILES.values():raise ValueError("unapproved source URL")
+    req=Request(url,headers={"User-Agent":"Nordl daily regulatory-data source validation (+https://nordl.dev/)","Accept-Encoding":"identity"})
     with urlopen(req,timeout=40) as response:
-        if response.status!=200 or response.geturl()!=URL:raise ValueError("unexpected source response")
+        if response.status!=200 or response.geturl()!=url:raise ValueError("unexpected source response")
         raw=response.read(MAX_BYTES+1)
     if not 0<len(raw)<=MAX_BYTES:raise ValueError("source size")
     return raw
