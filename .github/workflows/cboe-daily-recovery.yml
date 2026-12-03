@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/cboe_daily*'
+      - 'scripts/cboe_eod.py'
       - 'tests/test_cboe_daily_recovery.py'
       - '.github/workflows/cboe-daily-recovery.yml'
   workflow_dispatch:
@@ -37,4 +38,4 @@ jobs:
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
-        run: python scripts/cboe_daily_recovery.py --url-file "$RUNNER_TEMP/cboe-url.txt"
+        run: python scripts/cboe_daily_recovery.py --url-file "$RUNNER_TEMP/cboe-url.txt" --validate-eod
