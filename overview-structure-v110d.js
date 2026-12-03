@@ -44,10 +44,17 @@
 
     const count = el('div', 'sw110d-coverage-total');
     count.append(el('strong', '', summary.datedPrice + ' / ' + summary.listings));
-    count.append(el('span', '', 'research listings have a dated price observation'));
+    count.id = 'n57c-live-coverage';
+    const detail='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage';
+    const line=el('span','','Inventory only');
+    const when=el('small','sw-meta','Checking combined coverage…');
+    const source=link(detail,'All sources ↗');
+    count.append(line,when);
+    // Keep the coverage link in the existing heading, not a third headline row.
+    header.lastChild.replaceWith(source);
     body.append(count);
     body.append(el('p', 'sw110d-coverage-caption',
-      'By listing venue · comparison ' + dated(data.comparisonDate) + ' · not live or official certified closes'));
+      'Inventory-only map: ' + summary.datedPrice + ' / ' + summary.listings + ' · comparison ' + dated(data.comparisonDate) + ' · not official closes'));
 
     const rows = el('div', 'sw110d-venue-list');
     const items = venues
@@ -79,6 +86,19 @@
     foot.append(link('health.html', 'Inspect missing prices ↗'));
     body.append(foot);
     host.append(body);
+    refreshCombined(count, summary);
+  }
+  async function refreshCombined(host, inventory){
+    const source='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary',detail='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage';
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+    try{
+      const response=await fetch(source,{cache:'no-store',signal:controller.signal});
+      if(!response.ok||response.url!==source)throw Error('coverage');
+      const d=await response.json(),stamp=Date.parse(d.checkedAt);
+      if(d.schemaVersion!==1||d.cohort!=='original-500'||d.universe!==500||![d.covered,d.baseline,d.additional,d.remaining].every(x=>Number.isInteger(x)&&x>=0&&x<=500)||d.covered!==d.baseline+d.additional||d.covered+d.remaining!==500||!Number.isFinite(stamp)||stamp>Date.now()+120000||Date.now()-stamp>15*60000)throw Error('coverage schema');
+      host.querySelector('strong').textContent=d.covered+' / 500';host.querySelector('span').textContent='Combined dated · '+d.remaining+' remaining';host.querySelector('small').textContent=new Date(stamp).toISOString().slice(0,16).replace('T',' ')+' UTC · not same-session';
+    }catch{host.querySelector('strong').textContent=inventory.datedPrice+' / '+inventory.listings;host.querySelector('span').textContent='Inventory only';host.querySelector('small').textContent='Combined coverage unavailable'}
+    finally{clearTimeout(timer)}
   }
 
   async function updateCoverage(host) {
