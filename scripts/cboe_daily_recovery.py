@@ -1,0 +1,104 @@
+"""Cboe EU regulatory full-day equity trade review, never publish or retain raw files."""
+import argparse,csv,io,json,re
+from collections import Counter,defaultdict
+from datetime import datetime,timezone,timedelta
+from decimal import Decimal
+from pathlib import Path
+from urllib.request import Request,urlopen
+from urllib.parse import urlsplit
+from aquis_daily_recovery import ROOT,private_records
+from exchange_identity import valid_isin
+MAX_BYTES=256*1024*1024
+MAX_ROWS=3000000
+CCY={"XSTO":"SEK","XCSE":"DKK","XHEL":"EUR","XOSL":"NOK","XETR":"EUR","XPAR":"EUR","XAMS":"EUR","XSWX":"CHF"}
+FIELDS=[
+ {"tradingdatetime","tradedatetime","tradingdateandtime","tradetime"},
+ {"instrumentid","instrumentidentificationcode","isin"},
+ {"price"},{"pricecurrency","currency"},{"pricenotation"},{"quantity"},
+ {"venue","venueofexecution","executionvenue"},{"tradingsystem"},
+ {"publicationdatetime","publicationdateandtime","publicationtime"},
+ {"publicationvenue","venueofpublication"},{"transactionid","transactionidentificationcode","transactioncode"},{"flags","tradeflags"}]
+def stamp(v):
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d\.\d{6}(?:Z)?",v):raise ValueError("timestamp schema")
+    return datetime.fromisoformat(v.removesuffix("Z")).replace(tzinfo=timezone.utc)
+def mapping(inventory,extra):
+    known={r["id"]:r for r in inventory}
+    if len(known)!=len(inventory):raise ValueError("duplicate inventory")
+    by_id={}
+    for r in inventory:
+        if r.get("mic") in CCY and valid_isin(r.get("isin") or ""):
+            by_id[r["id"]]=(r["isin"],CCY[r["mic"]])
+    for r in extra:
+        i=r["listingId"];mic=r["mic"]
+        if i not in known or known[i]["mic"]!=mic or CCY.get(mic)!=r.get("currency") or not valid_isin(r["isin"]):continue
+        k=(r["isin"],r["currency"])
+        if i in by_id and by_id[i]!=k:raise ValueError("identity conflict")
+        by_id[i]=k
+    pairs=defaultdict(list)
+    for i,k in by_id.items():pairs[k].append(i)
+    return {k:v[0] for k,v in pairs.items() if len(v)==1},known
+def acquire(url):
+    u=urlsplit(url)
+    if u.scheme!="https" or u.netloc!="cdn.cboe.com" or u.query or u.fragment or not re.fullmatch(r"/data/europe/equities/delayed_data/[^/]+/[A-Za-z0-9]+/(?:[A-Za-z0-9_-]+/)?eqt_(?:trade|posttrade)_CEUX_\d{8}\.csv",u.path,re.I):raise ValueError("source URL")
+    with urlopen(Request(url,headers={"User-Agent":"Nordl Stockwatch research (+https://stocks.nordl.dev/)","Accept-Encoding":"identity"}),timeout=90) as r:
+        if r.status!=200 or r.geturl()!=url:raise ValueError("source response")
+        raw=r.read(MAX_BYTES+1)
+    if not 0<len(raw)<=MAX_BYTES:raise ValueError("source size")
+    return raw
+def review(raw,targets,known,now):
+    if not 0<len(raw)<=MAX_BYTES:raise ValueError("source size")
+    reader=csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""),strict=True)
+    header=next(reader)
+    fields=[re.sub("[^a-z0-9]","",x.lower()) for x in header]
+    print("CBOE_HEADER "+json.dumps(fields),flush=True)
+    if len(fields)!=12 or any(x not in allowed for x,allowed in zip(fields,FIELDS)):raise ValueError("header mismatch")
+    rows={};blocked=set();cancel=set();counts=Counter();dates=Counter()
+    for n,r in enumerate(reader,1):
+        if n>MAX_ROWS:raise ValueError("row cap")
+        if len(r)!=12:raise ValueError("row width")
+        t,isin,price,currency,notation,qty,venue,system,pub,pubvenue,tid,flags=[x.strip() for x in r]
+        counts["rows"]+=1
+        ident=targets.get((isin,currency))
+        if not ident:continue
+        counts["matched"]+=1
+        if not re.fullmatch(r"[A-Za-z0-9_.:-]{1,52}",tid):blocked.add(ident);continue
+        key=(venue,tid)
+        tags={x.strip() for x in flags.split(",") if x.strip()}
+        if tags&{"CANC","AMND"}:
+            cancel.add(key)
+            if "AMND" in tags:blocked.add(ident)
+            counts["corrections"]+=1;continue
+        if venue!="CEUX" or pubvenue!="CEUX" or system!="CLOB" or notation!="MONE" or tags-{"ALGO"}:
+            counts["excluded"]+=1;continue
+        try:
+            trade,publication=stamp(t),stamp(pub)
+            if not trade<=publication<=now-timedelta(minutes=15) or not 1<=(now.date()-trade.date()).days<=4:raise ValueError("date")
+            if not re.fullmatch(r"\d+\.\d{4}",price) or not re.fullmatch(r"\d+(?:\.\d+)?",qty) or Decimal(price)<=0 or Decimal(qty)<=0:raise ValueError("price")
+        except (ValueError,ArithmeticError):
+            blocked.add(ident);continue
+        dates[str(trade.date())]+=1
+        value=(ident,trade,publication,Decimal(price))
+        if key in rows and rows[key]!=value:blocked.update((ident,rows[key][0]));continue
+        rows[key]=value
+    if len(dates)!=1:raise ValueError("not a single eligible session")
+    by=defaultdict(list)
+    for k,(i,t,p,v) in rows.items():
+        if k not in cancel and i not in blocked:by[i].append((t,p,v))
+    eligible=set()
+    for i,rs in by.items():
+        latest=max(t for t,_,_ in rs)
+        if len({v for t,_,v in rs if t==latest})==1:eligible.add(i)
+    missing=Counter(known[i]["mic"] for i in eligible if not known[i].get("priceDate"))
+    return dict(counts)|{"tradeDate":next(iter(dates)),"targetMappings":len(targets),"eligibleListings":len(eligible),"missingBaseline":sum(missing.values()),"missingByMic":dict(missing),"blockedListings":len(blocked),"publicPublication":False}
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--url-file",required=True,type=Path);args=p.parse_args()
+    now=datetime.now(timezone.utc)
+    inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
+    fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
+    targets,known=mapping(inv,fixed+private_records(now))
+    raw=acquire(args.url_file.read_text().strip())
+    print("CBOE_RECEIVED "+json.dumps({"bytes":len(raw),"targetMappings":len(targets)}),flush=True)
+    result=review(raw,targets,known,now)
+    print("CBOE_DAILY_REVIEW "+json.dumps(result,sort_keys=True),flush=True)
+    if not result["eligibleListings"]:raise ValueError("no eligible listing")
+if __name__=="__main__":main()
