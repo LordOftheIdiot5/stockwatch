@@ -17,4 +17,24 @@ class Free(unittest.TestCase):
    with self.assertRaises(ValueError):a.project(rows,{ID:{"mic":"XHEL"}},now)
  def test_no_pr_write(self):
   with self.assertRaises(ValueError):a.publish({},{"GITHUB_REF":"refs/pull/1/merge","GITHUB_EVENT_NAME":"pull_request"})
+ def test_optional_eu_splits(self):
+  from unittest.mock import patch
+  germany=dict(ROW,listingId="D",mic="XETR",isin="DE0005190003",currency="EUR")
+  known={ID:{"mic":"XHEL"}, "D":{"mic":"XETR"}}
+  mapping={("FI0009000681","EUR"):{"listingId":ID,"mic":"XHEL"},("DE0005190003","EUR"):{"listingId":"D","mic":"XETR"}}
+  with patch.object(a,"native_daily_candidates",side_effect=[([ROW],{"tradeDate":"2026-12-01"}),([germany],{"tradeDate":"2026-12-01"})]):
+   rows,stats=a.collect_splits(mapping,known,NOW,lambda url:b"data")
+   self.assertEqual(len(rows),2)
+   self.assertEqual(stats["XET"]["rows"],1)
+  with patch.object(a,"native_daily_candidates",side_effect=[([ROW],{"tradeDate":"2026-12-01"}),([germany],{"tradeDate":"2026-11-30"})]):
+   rows,stats=a.collect_splits(mapping,known,NOW,lambda url:b"data")
+   self.assertEqual(len(rows),1)
+   self.assertEqual(stats["XET"]["status"],"unavailable")
+  def failed(url):
+   if url!=a.EU_FILES["OTH"]:raise OSError("source unavailable")
+   return b"data"
+  with patch.object(a,"native_daily_candidates",return_value=([ROW],{"tradeDate":"2026-12-01"})):
+   rows,stats=a.collect_splits(mapping,known,NOW,failed)
+   self.assertEqual(len(rows),1)
+   self.assertEqual(stats["XET"]["status"],"unavailable")
 if __name__=="__main__":unittest.main()

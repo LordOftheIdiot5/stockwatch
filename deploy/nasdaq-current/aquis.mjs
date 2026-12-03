@@ -1,9 +1,9 @@
 // Read only the replace-only Aquis current snapshot. Never expose raw or historic data.
-const KEY="aquis-current/v1/latest.json", SOURCE="https://www.aquis.eu/markets/statistics", CCY={XSTO:"SEK",XCSE:"DKK",XHEL:"EUR",XOSL:"NOK"};
+const KEY="aquis-current/v1/latest.json", SOURCE="https://www.aquis.eu/markets/statistics", CCY={XSTO:"SEK",XCSE:"DKK",XHEL:"EUR",XOSL:"NOK",XETR:"EUR",XWBO:"EUR",XPAR:"EUR",XAMS:"EUR",XBRU:"EUR",XLIS:"EUR",XDUB:"EUR"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stamp=s=>typeof s==="string"&&/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(s)?Date.parse(s):NaN;
 export function validateAquis(d,inventory,targets,now){
- if(!d||d.schemaVersion!==1||d.source!=="Aquis EU public post-trade transparency"||d.sourceTerms!==SOURCE||d.scope!=="free_public_delayed_current_only"||!Array.isArray(d.rows)||d.rows.length>335)return [];
+ if(!d||d.schemaVersion!==1||d.source!=="Aquis EU public post-trade transparency"||d.sourceTerms!==SOURCE||d.scope!=="free_public_delayed_current_only"||!Array.isArray(d.rows)||d.rows.length>500)return [];
  const checked=stamp(d.checkedAt);if(!Number.isFinite(checked)||checked>now||now-checked>24*3600000)return [];
  const known=new Map(inventory.map(r=>[r.id,r])), mapped=new Map(targets.map(r=>[r.listingId,r])),seen=new Set(),out=[];
  for(const r of d.rows){
