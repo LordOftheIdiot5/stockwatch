@@ -1,0 +1,29 @@
+name: N56a live price coverage verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-price-coverage-n56a.yml'
+      - 'scripts/live_coverage_readback_n51.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-price-coverage-n56a.yml'
+      - 'scripts/live_coverage_readback_n51.py'
+  schedule:
+    - cron: '45 16 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile actual public four-source coverage
+        run: python scripts/live_coverage_readback_n51.py
