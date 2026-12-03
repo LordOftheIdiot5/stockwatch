@@ -35,4 +35,16 @@ class Cboe(unittest.TestCase):
         r=self.run_review(row(),row("2","NPFT",hour="16"))
         self.assertEqual(r["excluded"],1)
         self.assertEqual(r["eligibleListings"],1)
+    def test_completed_day_ohlc(self):
+        from cboe_eod import snapshot
+        targets,known=c.mapping(INV,[])
+        bars=[]
+        c.review(raw(row("1",price="90.0000",hour="09"),row("2",price="105.0000",hour="10"),row("3",price="99.0000",hour="15"),row("4",price="999.0000",hour="16",flags="NPFT")),targets,known,NOW,eod=bars)
+        self.assertEqual(len(bars),1)
+        self.assertEqual([bars[0][k] for k in ("open","high","low","close")],["90.0000","105.0000","90.0000","99.0000"])
+        self.assertFalse(bars[0]["officialClose"])
+        url="https://cdn.cboe.com/data/europe/equities/delayed_data/eqt_trade_CEUX/abc/daily/eqt_trade_CEUX_20261202_daily.csv"
+        self.assertEqual(snapshot(bars,NOW,url)["date"],"2026-12-02")
+        with self.assertRaises(ValueError):snapshot(bars,NOW,url.replace("20261202","20261203"))
+        with self.assertRaises(ValueError):snapshot([dict(bars[0],high="80.0000")],NOW,url)
 if __name__=="__main__":unittest.main()
