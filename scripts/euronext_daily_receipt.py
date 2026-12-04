@@ -87,6 +87,9 @@ def main():
     from euronext_reference_refresh import current_reference
     doc=current_reference(client,RECEIPT_SHA,datetime.now(timezone.utc))
     queue=json.loads((ROOT/"data/price-source-queue-v1.json").read_text())
+    from oslo_source_identities_n59c import load,daily_queue
+    inventory=load(json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"])
+    queue=daily_queue(queue,inventory)
     ids=candidates_for_queue(queue,doc,datetime.now(timezone.utc).date())
     print("EURONEXT_DAILY_REFERENCE "+json.dumps({"referenceReadbackVerified":True,"newIdentityCandidates":len(ids),"sourceDate":doc["sourceDate"],"publicPublication":False}),flush=True)
     retain=None
@@ -97,7 +100,6 @@ def main():
         retain=lambda quotes,markets:retain_internal(client,quotes,markets)
     display=None
     if args.publish_free_current:
-        inventory=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
         display=lambda quotes,markets:publish_current(client,project(quotes,markets,inventory,datetime.now(timezone.utc)))
     result=inspect(queue,ids,retain=retain,latest_only=True,display=display)
     if not result["ephemeralDatedObservations"]:raise ValueError("no daily observations")
