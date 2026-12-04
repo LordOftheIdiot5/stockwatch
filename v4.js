@@ -735,7 +735,6 @@ function renderUSReference(root,ticker){
  const jump=document.createElement('a');jump.className='sw-soft-btn';jump.href='#secCompanyFinancials';jump.textContent='Financial statements ↓';root.querySelector('.sw-company-links')?.prepend(jump);
  if(entity)rel.mount($('companyCommercialNetwork'),state.relationships,{selected:entity,review:state.relationshipReview,photos:null});
  const lens=window.StockwatchCompanyEvents,initial=lens?lens.select(state.archive?.items,{ticker:row.symbol,cik:row.cik}):[];
- mountCompanyDelayedPrices(root,'ref:'+target.id);
  const map=document.createElement('section');map.id='companyDriverMap';map.className='sw-panel';financial.after(map);
  const driverMap=window.StockwatchDriverMap?.mount(map,{company:{...row,ticker:row.id,driverKey:row.id},config:state.intelligence,load:get,events:initial,sections:root});
  if(lens){const section=document.createElement('section');section.className='sw-panel sw-panel-pad';section.id='companyEventLens';section.dataset.companySection='filings';root.append(section);lens.mount(section,initial,{sourceStatus:'Latest saved updates'});lens.load(get).then(items=>{if(section.isConnected){const records=lens.select(items,{ticker:row.symbol,cik:row.cik});lens.mount(section,records);driverMap?.updateEvents(records)}}).catch(()=>{});}
@@ -753,8 +752,11 @@ function mountCompanyDelayedPrices(root,id){
  label.append(select);
  const link=document.createElement('a');link.className='sw-textlink';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open this source separately ↗';
  const frame=document.createElement('iframe');frame.title='Exact listing source-specific delayed price';frame.setAttribute('sandbox','');frame.referrerPolicy='no-referrer';frame.loading='lazy';
- function update(){const url='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/'+select.value+'?listing='+encodeURIComponent(id);frame.src=url;link.href=url;}
- select.addEventListener('change',update);panel.append(title,note,label,link,frame);banner.after(panel);update();
+ const load=document.createElement('button');load.type='button';load.className='sw-soft-btn';load.textContent='Load source price';
+ let opened=false;
+ function update(){const url='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/'+select.value+'?listing='+encodeURIComponent(id);link.href=url;if(opened)frame.src=url;}
+ load.addEventListener('click',()=>{if(!opened){opened=true;panel.append(frame);load.textContent='Refresh source price';}update();});
+ select.addEventListener('change',update);panel.append(title,note,label,link,load);banner.after(panel);update();
 }
 function companyPage(){
  const requested=new URLSearchParams(location.search).get('ticker');
@@ -777,6 +779,7 @@ function companyPage(){
  const m=evidence?.currentCandidate||evidence?.lastCandidate||{},fields=[['Exchange MIC',target.mic],['Ticker',target.symbol],['Source-backed ISIN',target.isin],['FIGI candidate',m.figi],['Share-class FIGI candidate',m.shareClassFIGI],['Composite FIGI candidate',m.compositeFIGI],['Provider name',m.providerName],['Mapping method',m.method],['Last provider check',evidence?.lastChecked]];
  document.title=target.name+' — Company research | Stockwatch';const heading=document.querySelector('.sw-page-head h1');if(heading)heading.textContent=target.name;
  root.innerHTML='<section class="sw-panel sw-panel-pad"><div class="sw-company-banner"><div class="sw-company-heading"><div class="sw-ws-eyebrow">'+E(target.mic)+' / '+E(target.symbol)+'</div><h2>'+E(target.name)+'</h2><p>'+E(target.sector||'Reference research')+'</p></div></div><p class="sw-meta">Reference listing · no connected quote feed. FIGI candidates remain unverified.</p><div class="sw-identity-grid">'+fields.map(([k,v])=>'<div><small>'+E(k)+'</small><b>'+E(v||'Not available')+'</b></div>').join('')+'</div><div class="sw-company-links"><a class="sw-soft-btn" href="price-history.html?listing='+encodeURIComponent('ref:'+target.id)+'">Price research &amp; available chart ↗</a><a class="sw-soft-btn" href="intelligence.html?ticker='+encodeURIComponent('ref:'+target.id)+'">Connected intelligence ↗</a><a class="sw-soft-btn" href="research.html?instrument='+encodeURIComponent(target.id)+'#targetDetail">Original mapping history ↗</a></div><h3>Observed mapping history</h3><div class="sw-tablewrap"><table class="sw-table"><thead><tr><th>Observed UTC</th><th>Status</th><th>FIGI candidate</th></tr></thead><tbody>'+((evidence?.mappingHistory||[]).map(e=>'<tr><td>'+E(e.observedAt)+'</td><td>'+E(e.status)+'</td><td>'+E(e.mapping?.figi||'Unavailable')+'</td></tr>').join('')||'<tr><td colspan="3">No mapping observations recorded.</td></tr>')+'</tbody></table></div></section>';
+ mountCompanyDelayedPrices(root,'ref:'+target.id);
  const map=document.createElement('section');map.id='companyDriverMap';map.className='sw-panel';root.firstElementChild.after(map);
  window.StockwatchDriverMap?.mount(map,{company:{...target,ticker:target.id,driverKey:target.id},config:state.intelligence,load:get,events:[],sections:root});return;
  }

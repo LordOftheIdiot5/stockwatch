@@ -15,9 +15,15 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,d
             page=browser.new_page(viewport={"width":width,"height":900})
             page.route("https://stockwatch-nasdaq-display.gauchovidar.workers.dev/**",lambda route:route.fulfill(status=200,content_type="text/html",body="<html><body>Source display fixture — no real price</body></html>"))
             for ident in ("grid:XETR:ENR","ref:XLON:BP/"):
-                page.goto(base+"company.html?ticker="+urllib.parse.quote(ident,safe=""))
+                page.goto(base+"company.html?ticker="+urllib.parse.quote(ident,safe=""),wait_until="domcontentloaded")
                 panel=page.locator(".sw-company-delayed")
-                panel.wait_for(timeout=20000)
+                try:
+                    panel.wait_for(timeout=20000)
+                except Exception:
+                    print("PROFILE",ident,page.locator("#v4app").inner_text()[:1000])
+                    raise
+                assert panel.locator("iframe").count()==0
+                panel.get_by_role("button",name="Load source price").click()
                 frame=panel.locator("iframe")
                 assert frame.get_attribute("sandbox")==""
                 for source in ("cboe","euronext","aquis",""):
