@@ -56,7 +56,7 @@ export default {async fetch(req,env){
  const fullInventory=reportingInventory(originalInventory,gridExpansion);
  if(scope&&!fullInventory.some(r=>r.id===scope))return new Response("Unknown listing",{status:404});
  const scoped=r=>scopeRows(r,scope);
- const london=await readLseg(env,originalInventory,now);
+ const london=["lseg","cboe","aquis","euronext","coverage","coverage-summary","coverage-expanded","coverage-summary-v2"].includes(market)?await readLseg(env,originalInventory,now):[];
  if(market==="lseg")return new Response(lsegHtml(scoped(london)),{status:scoped(london).length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","x-robots-tag":"noindex","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  if(market==="cboe"){
   const [aq,eur,cb]=await Promise.all([readAquis(env,originalInventory,target.records,now),readEuronext(env,originalInventory,now),readCboe(env,fullInventory,target.records,now)]);

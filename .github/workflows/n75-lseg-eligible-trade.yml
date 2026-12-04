@@ -43,3 +43,6 @@ jobs:
           if [ "$STOCKWATCH_LSEG_DISABLED" = true ]; then echo "London display disabled"; exit 0; fi
           python -m pip install 'boto3>=1.40,<2' defusedxml==0.7.1
           python scripts/lseg_eligible_trade_n75.py --publish-current
+      - name: Verify actual public London display and coverage
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.STOCKWATCH_LSEG_DISABLED != 'true'
+        run: python scripts/lseg_public_readback_n75.py
