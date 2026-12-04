@@ -25,6 +25,12 @@ def choose(doc):
     files=[f for f in doc.get("files",[]) if f.get("name")==FILENAME]
     if len(files)!=1:raise ValueError("CSV not advertised in catalog")
     f=files[0];u=f.get("url","");p=urlsplit(u)
+    # Catalog file names are verified before using the canonical ScienceBase file endpoint.
+    # File links may use a different service URL; do not follow those automatically.
+    if not u or p.hostname!="www.sciencebase.gov" or p.path!="/catalog/file/get/"+ITEM or parse_qs(p.query).get("name")!=[FILENAME]:
+        print("N76_MINING_LINK_SHAPE "+json.dumps({"host":p.hostname,"path":p.path[:200],"queryKeys":sorted(parse_qs(p.query)),"canonicalItem":ITEM}),flush=True)
+        from urllib.parse import urlencode
+        u="https://www.sciencebase.gov/catalog/file/get/"+ITEM+"?"+urlencode({"name":FILENAME});p=urlsplit(u)
     if p.scheme!="https" or p.hostname!="www.sciencebase.gov" or p.username or p.password or p.port or p.fragment or p.path!="/catalog/file/get/"+ITEM or parse_qs(p.query).get("name")!=[FILENAME]:raise ValueError("download identity")
     return u
 def review(raw):
