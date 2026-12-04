@@ -80,7 +80,7 @@ async function mount({root,companies,universe,signals,context,licensedPrices,fun
  // cross-frame DOM reads, historical storage or calculated returns.
  function delayedPrices(){
   const base='https://stockwatch-nasdaq-display.gauchovidar.workers.dev';
-  const feeds=[['coverage','Coverage and missing listings'],['cboe','Cboe daily aggregates'],['aquis','Aquis delayed trades'],['euronext','Euronext delayed trades'],['','Nasdaq Nordic delayed trades']];
+  const feeds=[['coverage-expanded','Coverage and missing listings'],['cboe','Cboe daily aggregates'],['aquis','Aquis delayed trades'],['euronext','Euronext delayed trades'],['','Nasdaq Nordic delayed trades']];
   const panel=$('labView');
   panel.innerHTML='<h3>All-source delayed prices</h3><p class="sw-meta">Current, source-specific informational displays. These are not primary-exchange official closes or comparable daily returns. Source pages retain their own attribution, eligibility rules and notices.</p><p id="labDelayedCoverage" role="status" class="sw-meta">Checking combined dated price coverage…</p><div class="sw-lab-controls"><label>Price source <select id="labDelayedSource">'+feeds.map(([id,label])=>'<option value="'+E(id)+'">'+E(label)+'</option>').join('')+'</select></label><button type="button" class="sw-soft-btn" id="labDelayedReload">Refresh source view</button><a class="sw-textlink" id="labDelayedDirect" target="_blank" rel="noopener noreferrer">Open source separately ↗</a></div><p class="sw-meta">The embedded source may show an unavailable or expired snapshot. Use the source status and dates shown below; no missing prices are estimated.</p><iframe id="labDelayedFrame" class="sw-delayed-frame" title="Source-specific delayed price display" sandbox="" referrerpolicy="no-referrer"></iframe>';
   const frame=$('labDelayedFrame'),choice=$('labDelayedSource'),direct=$('labDelayedDirect'),status=$('labDelayedCoverage');
@@ -89,11 +89,11 @@ async function mount({root,companies,universe,signals,context,licensedPrices,fun
    status.textContent='Checking combined dated price coverage…';
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
    try{
-    const url=base+'/coverage-summary',r=await fetch(url,{cache:'no-store',signal:controller.signal});
+    const url=base+'/coverage-summary-v2',r=await fetch(url,{cache:'no-store',signal:controller.signal});
     if(!r.ok||r.url!==url)throw Error('Coverage request failed');
     const d=await r.json(),stamp=Date.parse(d.checkedAt);
-    if(d.schemaVersion!==1||d.cohort!=='original-500'||d.universe!==500||![d.covered,d.baseline,d.additional,d.remaining].every(x=>Number.isInteger(x)&&x>=0&&x<=500)||d.covered!==d.baseline+d.additional||d.covered+d.remaining!==500||!Number.isFinite(stamp)||stamp>Date.now()+120000||Date.now()-stamp>15*60000)throw Error('Coverage unavailable');
-    status.textContent=d.covered+' / 500 combined dated listings · '+d.baseline+' local inventory + '+d.additional+' additional source observations · '+d.remaining+' remaining · checked '+new Date(stamp).toISOString().slice(0,16).replace('T',' ')+' UTC. Not a daily-return count.';
+    if(d.schemaVersion!==2||d.cohort!=='expanded-research'||!Number.isInteger(d.universe)||d.universe<=500||d.universe>1000||![d.covered,d.baseline,d.additional,d.remaining].every(x=>Number.isInteger(x)&&x>=0&&x<=d.universe)||d.covered!==d.baseline+d.additional||d.covered+d.remaining!==d.universe||d.original?.universe!==500||![d.original.covered,d.original.remaining,d.expansion?.listings,d.expansion?.covered,d.expansion?.remaining].every(x=>Number.isInteger(x)&&x>=0&&x<=d.universe)||d.original.covered+d.original.remaining!==500||d.expansion.covered+d.expansion.remaining!==d.expansion.listings||d.original.universe+d.expansion.listings!==d.universe||d.original.covered+d.expansion.covered!==d.covered||d.original.remaining+d.expansion.remaining!==d.remaining||!Number.isFinite(stamp)||stamp>Date.now()+120000||Date.now()-stamp>15*60000)throw Error('Coverage unavailable');
+    status.textContent=d.covered+' / '+d.universe+' combined dated listings · '+d.baseline+' local inventory + '+d.additional+' additional source observations · '+d.remaining+' remaining · checked '+new Date(stamp).toISOString().slice(0,16).replace('T',' ')+' UTC. Original benchmark: '+d.original.covered+' / '+d.original.universe+'; expansion: '+d.expansion.covered+' / '+d.expansion.listings+'. Not a daily-return count.';
    }catch{status.textContent='Warning: combined coverage summary unavailable. Inspect the source view and its dates; no count inferred.';}
    finally{clearTimeout(timer);}
   }
