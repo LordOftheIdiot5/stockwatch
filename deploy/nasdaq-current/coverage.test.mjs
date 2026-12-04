@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {coverageReport,coverageHtml,coverageSummary,summaryResponse} from "./coverage.mjs";
+import fs from "node:fs";
+import {coverageReport,coverageHtml,coverageSummary,summaryResponse,reportingInventory,expandedCoverageSummary,expandedSummaryResponse} from "./coverage.mjs";
 const now=Date.parse("2026-12-03T00:45:00Z");
 const inventory=[{id:"A",name:"A",mic:"XOSL",priceDate:"2026-12-01"},{id:"B",name:"B",mic:"XHEL"},{id:"C",name:"C",mic:"XHEL",isin:"FI0009000681"},{id:"D",name:"D <x>",mic:"XSTO"},{id:"E",name:"E",mic:"XETR",priceDate:"2026-12-04"}];
 test("exact union, overlap, and missing identities",()=>{
@@ -16,3 +17,24 @@ test("duplicate IDs fail closed",()=>assert.throws(()=>coverageReport([...invent
 test("unavailable current sources are not counted",()=>assert.equal(coverageReport(inventory,{Nasdaq:[],Euronext:[],Aquis:[]},[],now).combined,1));
 
 test("aggregate projection omits every security and quote field",async()=>{const d=coverageReport(inventory,{Nasdaq:[{listingId:"B",price:"123.45"}],Euronext:[],Aquis:[],Cboe:[]},[],now);const s=coverageSummary(d);assert.deepEqual([s.covered,s.baseline,s.additional,s.remaining],[2,1,1,3]);assert.equal(s.cohort,"original-500");assert(!("missing" in s));assert(!("byVenue" in s));assert(!JSON.stringify(s).includes("123.45"));const ok=summaryResponse(d,"https://stocks.nordl.dev");assert.equal(ok.headers.get("access-control-allow-origin"),"https://stocks.nordl.dev");assert.equal(ok.headers.get("cache-control"),"no-store");assert.equal(summaryResponse(d,"https://example.com").headers.get("access-control-allow-origin"),null);assert.deepEqual(await ok.json(),s)});
+
+test("real expanded inventory is 521 distinct listings; reference-only additions never fabricate quotes",async()=>{
+ const base=JSON.parse(fs.readFileSync(new URL("../../data/listing-coverage-v1.json",import.meta.url),"utf8")).records;
+ const extra=JSON.parse(fs.readFileSync(new URL("../../data/grid-listing-expansion-v1.json",import.meta.url),"utf8"));
+ const full=reportingInventory(base,extra);
+ assert.equal(base.length,500);assert.equal(extra.records.length,21);assert.equal(full.length,521);
+ const t=Date.parse("2026-12-05T00:00:00Z");
+ const group={Nasdaq:[],Euronext:[],Aquis:[],Cboe:base.filter(r=>!r.priceDate).slice(0,295).map(r=>({listingId:r.id}))};
+ const a=coverageReport(base,group,[],t),b=coverageReport(full,group,[],t),d=expandedCoverageSummary(b,a);
+ assert.equal(d.universe,521);assert.equal(d.covered,a.combined);assert.equal(d.remaining,a.remaining+21);
+ assert.deepEqual(d.expansion,{listings:21,covered:0,remaining:21});
+ assert.equal(d.original.universe,500);assert.equal(b.byVenue.reduce((n,x)=>n+x.total,0),521);
+ assert.equal(b.missing.filter(x=>x.id.startsWith("grid:")).length,21);
+ const response=expandedSummaryResponse(b,a,"https://stocks.nordl.dev");
+ assert.equal(response.headers.get("access-control-allow-origin"),"https://stocks.nordl.dev");
+ assert.deepEqual(await response.json(),d);
+ assert(!JSON.stringify(d).includes(extra.records[0].id));
+ assert.match(coverageHtml({...b,cohort:"expanded-research"}),/Full research universe/);
+ assert.throws(()=>reportingInventory(base,{...extra,records:[...extra.records,extra.records[0]]}));
+ assert.throws(()=>reportingInventory(base,{...extra,records:[{...extra.records[0],priceDate:"2026-12-04"}]}));
+});
