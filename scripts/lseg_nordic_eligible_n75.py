@@ -13,7 +13,7 @@ from lseg_eligible_trade_n75 import timestamp
 ALLOWED={"TGHE":{"TQEX","TQEA","TQEM"},"ECEU":{"SINT"}}
 def eligible(raw,targets,venue,session,now,selected_rows=None):
     if venue not in ALLOWED:raise ValueError("unknown source")
-    counts=Counter();trades={};blocked=set();metadata=Counter()
+    counts=Counter();trades={};blocked=set();metadata=Counter();matched=set()
     with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:
         def lines():
             size=0
@@ -34,7 +34,7 @@ def eligible(raw,targets,venue,session,now,selected_rows=None):
             def get(k):return r[norm[k]].strip()
             ident=targets.get((get("instrumentidentificationcode"),get("pricecurrency")))
             if not ident:continue
-            counts["matched"]+=1
+            counts["matched"]+=1;matched.add(ident)
             mic=get("venueofexecution");publication=get("venueofpublication")
             flags={x.strip() for x in get("flags").split(",") if x.strip()}
             system=get("tradingsystems") if venue=="TGHE" else "APA"
@@ -74,7 +74,7 @@ def eligible(raw,targets,venue,session,now,selected_rows=None):
             trade,pub,value,mic,publication=max(last,key=lambda v:v[1])
             isin,ccy=next(k for k,ident in targets.items() if ident==i)
             selected_rows.append({"listingId":i,"isin":isin,"currency":ccy,"price":format(value,"f"),"date":str(session),"tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),"executionMic":mic,"publicationMic":publication,"kind":"observed_si_reported_trade","officialClose":False})
-    return {"source":venue,"session":str(session),"counts":dict(counts),"metadata":dict(metadata),"eligibleListings":sorted(selected),"blockedListings":sorted(blocked),"ambiguousListings":sorted(ambiguous),"officialClose":False,"publicPublication":False}
+    return {"source":venue,"session":str(session),"counts":dict(counts),"metadata":dict(metadata),"matchedListings":sorted(matched),"eligibleListings":sorted(selected),"blockedListings":sorted(blocked),"ambiguousListings":sorted(ambiguous),"officialClose":False,"publicPublication":False}
 def main():
     from live_coverage_readback_n51 import load
     from aquis_daily_recovery import private_records

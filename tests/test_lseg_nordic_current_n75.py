@@ -2,7 +2,7 @@ import sys,unittest
 from datetime import datetime,timezone,date
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from lseg_nordic_current_n75 import cohort,snapshot
+from lseg_nordic_current_n75 import cohort,snapshot,merge_current
 from lseg_current_n75 import publish
 NOW=datetime(2026,12,4,22,tzinfo=timezone.utc)
 INV=[{"id":"a","mic":"XSTO","isin":"SE0000106270","priceDate":"2026-12-03"}]
@@ -18,4 +18,20 @@ class Test(unittest.TestCase):
         with self.assertRaises(ValueError):snapshot([row],target,INV,date(2026,12,4),NOW)
     with self.assertRaises(ValueError):cohort(INV,[],["unknown"])
     with self.assertRaises(ValueError):publish({},{"GITHUB_REF":"refs/pull/372/merge"},key="lseg-nordic-current/v1/latest.json")
+ def test_absent_only_fallback(self):
+    target=cohort(INV,[],["a"])
+    prior=snapshot([dict(ROW)],target,INV,date(2026,12,4),NOW)
+    later=NOW+__import__("datetime").timedelta(days=1)
+    empty=snapshot([],target,INV,date(2026,12,5),later)
+    report={"matchedListings":[],"blockedListings":[],"ambiguousListings":[]}
+    d,n=merge_current(empty,prior,report,target,INV,later)
+    self.assertEqual(n,1);self.assertEqual(d["rows"][0]["date"],"2026-12-04")
+    for field in report:
+        self.assertEqual(merge_current(empty,prior,{**report,field:["a"]},target,INV,later)[0]["rows"],[])
+    expired=NOW+__import__("datetime").timedelta(days=5)
+    self.assertEqual(merge_current(snapshot([],target,INV,date(2026,12,9),expired),prior,report,target,INV,expired)[0]["rows"],[])
+ def test_session_regression(self):
+    target=cohort(INV,[],["a"])
+    prior=snapshot([dict(ROW)],target,INV,date(2026,12,4),NOW)
+    with self.assertRaises(ValueError):merge_current(snapshot([],target,INV,date(2026,12,3),NOW),prior,{"matchedListings":[],"blockedListings":[],"ambiguousListings":[]},target,INV,NOW)
 if __name__=="__main__":unittest.main()

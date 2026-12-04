@@ -20,15 +20,18 @@ def snapshot(rows,targets,session,now,file_count):
         trade=datetime.fromisoformat(r["tradeTime"]);pub=datetime.fromisoformat(r["publicationTime"])
         if not trade<=pub<=now-timedelta(minutes=15) or now-trade>MAX_AGE or trade.astimezone(LONDON).date()!=session:raise ValueError("timestamp")
     return {"schemaVersion":1,"source":"LSEG","sourceUrl":SOURCE,"scope":SCOPE,"checkedAt":now.isoformat(),"date":str(session),"fileCount":file_count,"rows":sorted(rows,key=lambda x:x["listingId"])}
-def publish(doc,env,*,key=KEY):
-    if key not in {KEY,"lseg-nordic-current/v1/latest.json"}:raise ValueError("snapshot key scope")
-    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"} or env.get("STOCKWATCH_LSEG_DISABLED")=="true":raise ValueError("trusted publication only")
-    if not doc["rows"]:raise ValueError("empty eligible snapshot; existing current object unchanged")
-    from private_r2_archive import BUCKET,storage_configuration
+def storage_client(env):
+    from private_r2_archive import storage_configuration
     import boto3
     from botocore.config import Config
     account=storage_configuration(env)
-    client=boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",region_name="auto",aws_access_key_id=env["STOCKWATCH_R2_ACCESS_KEY_ID"],aws_secret_access_key=env["STOCKWATCH_R2_SECRET_ACCESS_KEY"],config=Config(signature_version="s3v4",connect_timeout=15,read_timeout=30,retries={"max_attempts":2}))
+    return boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",region_name="auto",aws_access_key_id=env["STOCKWATCH_R2_ACCESS_KEY_ID"],aws_secret_access_key=env["STOCKWATCH_R2_SECRET_ACCESS_KEY"],config=Config(signature_version="s3v4",connect_timeout=15,read_timeout=30,retries={"max_attempts":2}))
+def publish(doc,env,*,key=KEY,client=None):
+    if key not in {KEY,"lseg-nordic-current/v1/latest.json"}:raise ValueError("snapshot key scope")
+    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"} or env.get("STOCKWATCH_LSEG_DISABLED")=="true":raise ValueError("trusted publication only")
+    if not doc["rows"] and key==KEY:raise ValueError("empty eligible snapshot; existing current object unchanged")
+    from private_r2_archive import BUCKET
+    if client is None:client=storage_client(env)
     raw=json.dumps(doc,separators=(",",":"),sort_keys=True,allow_nan=False).encode()
     if not 0<len(raw)<=16384:raise ValueError("snapshot size")
     # No timestamped keys, raw rows or public file access. Replace only this object.

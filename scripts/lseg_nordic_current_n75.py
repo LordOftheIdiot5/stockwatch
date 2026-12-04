@@ -6,7 +6,7 @@ from urllib.parse import urlencode
 from lseg_nordic_daily_review_n75 import discover,targets_for,CCY
 from lseg_nordic_eligible_n75 import eligible
 from lseg_source_review_n75 import ROOT,API,read,safe_signed
-from lseg_current_n75 import publish,SOURCE,SCOPE
+from lseg_current_n75 import publish,storage_client,SOURCE,SCOPE
 from lseg_public_readback_n75 import fetch,Rows
 KEY="lseg-nordic-current/v1/latest.json"
 def cohort(inv,extra,ids):
@@ -25,6 +25,49 @@ def snapshot(rows,targets,inv,session,now):
         if not trade<=pub<=now-timedelta(minutes=15) or now-trade>timedelta(days=4) or trade.date()!=session:raise ValueError("timestamp")
         seen.add(ident);r["mic"]=mic
     return {"schemaVersion":1,"source":"TRADEcho","sourceUrl":SOURCE,"scope":SCOPE,"checkedAt":now.isoformat(),"date":str(session),"rows":sorted(rows,key=lambda x:x["listingId"])}
+def read_previous(client):
+    from private_r2_archive import BUCKET
+    try:obj=client.get_object(Bucket=BUCKET,Key=KEY)
+    except Exception as e:
+        if getattr(e,"response",{}).get("ResponseMetadata",{}).get("HTTPStatusCode")==404:return None
+        raise
+    body=obj["Body"]
+    try:
+        if not 0<obj["ContentLength"]<=16384:raise ValueError("prior size")
+        raw=body.read(16385)
+    finally:body.close()
+    if len(raw)!=obj["ContentLength"]:raise ValueError("prior length")
+    return json.loads(raw)
+def merge_current(doc,prior,report,targets,inv,now):
+    """Keep absent-only observations within existing four-day limit.
+    Never restore a previously withheld row; every matched but ineligible
+    identity is removed. No historical key or additional retention window.
+    """
+    if prior is None:return doc,0
+    if prior.get("schemaVersion")!=1 or prior.get("source")!="TRADEcho" or prior.get("sourceUrl")!=SOURCE or prior.get("scope")!=SCOPE or not isinstance(prior.get("rows"),list) or len(prior["rows"])>30:raise ValueError("prior scope")
+    from datetime import date
+    prev_day=date.fromisoformat(prior["date"])
+    new_day=date.fromisoformat(doc["date"])
+    if prev_day>new_day:raise ValueError("session regression")
+    checked=datetime.fromisoformat(prior["checkedAt"])
+    if checked.tzinfo is None or checked>now:raise ValueError("prior check time")
+    rows={r["listingId"]:r for r in doc["rows"]}
+    matched=set(report["matchedListings"])|set(report["blockedListings"])|set(report["ambiguousListings"])
+    # Require valid prior observations and reject duplicate prior identities.
+    seen=set();retained=0
+    for r in prior["rows"]:
+        ident=r["listingId"]
+        if ident in seen:raise ValueError("duplicate prior identity")
+        seen.add(ident)
+        if ident in rows or ident in matched or ident not in targets.values():continue
+        try:
+            day=date.fromisoformat(r["date"])
+            if day>prev_day or now-datetime.fromisoformat(r["tradeTime"])>timedelta(days=4):continue
+            if datetime.fromisoformat(r["publicationTime"])>checked-timedelta(minutes=15):continue
+            valid=snapshot([dict(r)],targets,inv,day,now)["rows"][0]
+        except (ValueError,TypeError,KeyError,ArithmeticError):continue
+        rows[ident]=valid;retained+=1
+    return {**doc,"rows":sorted(rows.values(),key=lambda r:r["listingId"])},retained
 def public_readback():
     d=json.loads(fetch("/coverage-summary-v2"))
     sources=[r for r in d["sourceCounts"] if r["source"]=="TRADEcho"]
@@ -55,7 +98,11 @@ def main():
     report=eligible(read(safe_signed(u),64*1024*1024),targets,"ECEU",day,now,selected)
     doc=snapshot(selected,targets,inv,day,now)
     print("N75_TRADECHO_REVIEW "+json.dumps({"targets":len(targets),"eligible":len(doc["rows"]),"session":str(day),"blocked":len(report["blockedListings"]),"ambiguous":len(report["ambiguousListings"])}),flush=True)
-    if a.publish_current:print("N75_TRADECHO_CURRENT "+json.dumps(publish(doc,os.environ,key=KEY)),flush=True)
+    if a.publish_current:
+        if os.environ.get("GITHUB_REF")!="refs/heads/main" or os.environ.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"} or os.environ.get("STOCKWATCH_LSEG_DISABLED")=="true":raise ValueError("trusted publication only")
+        client=storage_client(os.environ)
+        doc,retained=merge_current(doc,read_previous(client),report,targets,inv,now)
+        print("N75_TRADECHO_CURRENT "+json.dumps(publish(doc,os.environ,key=KEY,client=client)|{"retainedPrior":retained,"withheldMatched":len(set(report["matchedListings"])-set(report["eligibleListings"]))}),flush=True)
 if __name__=="__main__":
     try:main()
     except Exception as e:print("N75_TRADECHO_FAILURE "+type(e).__name__,flush=True);raise SystemExit(1)
