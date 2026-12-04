@@ -16,10 +16,12 @@ def discover(doc,now):
     for venue,section in SECTIONS.items():
         rows=data.get(section,[])
         if not isinstance(rows,list) or len(rows)>10000:raise ValueError("inventory bounds")
-        found=[]
+        found=[];gzip_names=[]
         for r in rows:
             name=r.get("fileName","")
-            if not isinstance(name,str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,120}\.gz",name) or not name.upper().startswith(venue):continue
+            if not isinstance(name,str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,120}\.gz",name):continue
+            gzip_names.append(name)
+            if not name.upper().startswith(venue):continue
             m=re.search(r"(?<!\d)(\d{4}-\d{2}-\d{2}|\d{8})(?!\d)",name)
             if not m:continue
             s=m[1];day=date.fromisoformat(s if "-" in s else s[:4]+"-"+s[4:6]+"-"+s[6:])
@@ -31,7 +33,7 @@ def discover(doc,now):
         if found:
             latest=max(r[0] for r in found);matches=set(r for r in found if r[0]==latest)
             if len(matches)==1:out[venue]=next(iter(matches))
-        print("N75_LSEG_NORDIC_INVENTORY "+json.dumps({"section":venue,"inventory":len(rows),"dailyCandidates":len(found),"selected":out[venue][1] if venue in out else None}),flush=True)
+        print("N75_LSEG_NORDIC_INVENTORY "+json.dumps({"section":venue,"inventory":len(rows),"dailyCandidates":len(found),"gzipInventory":len(gzip_names),"gzipNames":sorted(gzip_names)[-5:],"selected":out[venue][1] if venue in out else None}),flush=True)
     return out
 def targets_for(inventory,extra,missing):
     by_id={r["id"]:r for r in inventory if r.get("mic") in CCY and r["id"] in missing}
@@ -52,7 +54,7 @@ def review(raw,targets,venue,session,now):
             size=0
             for line in z:
                 size+=len(line)
-                if size>256*1024*1024 or len(line)>32768:raise ValueError("decompressed bounds")
+                if size>512*1024*1024 or len(line)>32768:raise ValueError("decompressed bounds")
                 yield line.decode("utf-8-sig")
         reader=csv.DictReader(lines(),delimiter=";",strict=True)
         if not reader.fieldnames:raise ValueError("header")
@@ -66,13 +68,15 @@ def review(raw,targets,venue,session,now):
         print("N75_LSEG_NORDIC_FIELDS "+json.dumps({"venue":venue,"fields":sorted(norm)}),flush=True)
         for r in reader:
             counts["rows"]+=1
-            if counts["rows"]>2000000 or None in r or any(v is None for v in r.values()):raise ValueError("row bounds")
+            if counts["rows"]>4000000:raise ValueError("row count bound")
+            if None in r or any(v is None for v in r.values()):raise ValueError("row width")
             ident=targets.get((r[isin].strip(),r[ccy].strip()))
             if not ident:continue
             matches.add(ident);counts["matched"]+=1
             code=r[mic].strip();mics[code if re.fullmatch(r"[A-Z0-9]{4}",code) else "other"]+=1
-            if "mifidflags" in norm:
-                for tag in r[norm["mifidflags"]].split(","):
+            flag_field=norm.get("mifidflags") or norm.get("flags")
+            if flag_field:
+                for tag in r[flag_field].split(","):
                     tag=tag.strip();flags[tag if re.fullmatch(r"[A-Z0-9]{1,8}",tag) else "blank" if not tag else "other"]+=1
             if not positive_price(r[price]):continue
             positive.add(ident)
@@ -99,4 +103,6 @@ def main():
 if __name__=="__main__":
     try:main()
     except HTTPError as e:print("N75_LSEG_NORDIC_HTTP "+str(e.code),flush=True);raise SystemExit(1)
-    except Exception as e:print("N75_LSEG_NORDIC_FAILURE "+type(e).__name__,flush=True);raise SystemExit(1)
+    except Exception as e:
+        known={"inventory bounds","file key","identity conflict","decompressed bounds","header","duplicate headers","source schema","row count bound","row width","no mapped Nordic gap targets","source size","unexpected source response"}
+        print("N75_LSEG_NORDIC_FAILURE "+json.dumps({"type":type(e).__name__,"reason":str(e) if type(e) is ValueError and str(e) in known else "unclassified"}),flush=True);raise SystemExit(1)
