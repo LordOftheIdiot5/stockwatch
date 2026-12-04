@@ -12,6 +12,10 @@ class Test(unittest.TestCase):
     d=normalize("region;year;observations;Sold one- and two-dwelling buildings\nStockholm;2025;Number;130\nStockholm;2025;Purchase price, average in 1 000 SEK;7100\n".encode())
     self.assertEqual(d["numericReviewed"],2)
     self.assertEqual(d["municipalityCodes"],["0180"])
+ def test_property_types_separate(self):
+    d=normalize("region;year;observations;type of real estate;Sold one- and two-dwelling buildings\n0180 Stockholm;2025;Number;Permanent;130\n0180 Stockholm;2025;Number;Seasonal;10\n".encode())
+    self.assertEqual(d["numericReviewed"],2)
+    self.assertEqual({x["propertyType"] for x in d["observations"]},{"Permanent","Seasonal"})
  def test_archive(self):
     b=io.BytesIO()
     with zipfile.ZipFile(b,"w") as z:z.writestr("TAB1166_en.csv","a;b;c")
