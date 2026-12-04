@@ -4,11 +4,15 @@ on:
     paths:
       - '.github/workflows/live-price-coverage-n56a.yml'
       - 'scripts/live_coverage_readback_n51.py'
+      - 'scripts/expanded_price_recovery_n75.py'
+      - 'tests/test_expanded_price_recovery_n75.py'
   push:
     branches: [main]
     paths:
       - '.github/workflows/live-price-coverage-n56a.yml'
       - 'scripts/live_coverage_readback_n51.py'
+      - 'scripts/expanded_price_recovery_n75.py'
+      - 'tests/test_expanded_price_recovery_n75.py'
   schedule:
     - cron: '45 16 * * 1-5'
   workflow_dispatch:
@@ -25,5 +29,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_expanded_price_recovery_n75.py -v
       - name: Reconcile actual public four-source coverage
         run: python scripts/live_coverage_readback_n51.py
+      - name: Reconcile expanded price recovery queue
+        run: python scripts/expanded_price_recovery_n75.py --out "$RUNNER_TEMP/n75-price-recovery.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expanded-price-recovery
+          path: ${{ runner.temp }}/n75-price-recovery.json
+          if-no-files-found: warn
+          retention-days: 7
