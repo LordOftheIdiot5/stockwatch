@@ -9,7 +9,7 @@ from urllib.request import Request,urlopen
 URL="https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/UK-HPI-full-file-2026-09.csv"
 PAGE="https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-september-2026"
 ATTR="Contains HM Land Registry data © Crown copyright and database right 2020. This data is licensed under the Open Government Licence v3.0."
-TARGET={"E12000007":("London","region"),"E08000003":("Manchester","local authority"),"E08000025":("Birmingham","local authority"),"E08000035":("Leeds","local authority"),"E08000012":("Liverpool","local authority"),"E08000019":("Sheffield","local authority"),"E06000023":("Bristol, City of","local authority"),"E08000021":("Newcastle upon Tyne","local authority"),"E06000018":("Nottingham","local authority"),"E06000016":("Leicester","local authority"),"S12000036":("City of Edinburgh","council area"),"S12000049":("Glasgow City","council area"),"W06000015":("Cardiff","local authority"),"E09000007":("Camden","London borough"),"E09000020":("Kensington and Chelsea","London borough"),"E09000033":("Westminster","London borough"),"E09000012":("Hackney","London borough"),"E09000030":("Tower Hamlets","London borough"),"E09000022":("Lambeth","London borough"),"E09000028":("Southwark","London borough")}
+TARGET={"E12000007":("London","region"),"E08000003":("Manchester","local authority"),"E08000025":("Birmingham","local authority"),"E08000035":("Leeds","local authority"),"E08000012":("Liverpool","local authority"),"E08000019":("Sheffield","local authority"),"E06000023":("City of Bristol","local authority"),"E08000021":("Newcastle upon Tyne","local authority"),"E06000018":("City of Nottingham","local authority"),"E06000016":("Leicester","local authority"),"S12000036":("City of Edinburgh","council area"),"S12000049":("City of Glasgow","council area"),"W06000015":("Cardiff","local authority"),"E09000007":("Camden","London borough"),"E09000020":("Kensington and Chelsea","London borough"),"E09000033":("City of Westminster","London borough"),"E09000012":("Hackney","London borough"),"E09000030":("Tower Hamlets","London borough"),"E09000022":("Lambeth","London borough"),"E09000028":("Southwark","London borough")}
 MAX=128*1024*1024
 def period(s):
     for fmt in ("%d/%m/%Y","%Y-%m-%d","%Y-%m"):
@@ -25,16 +25,18 @@ def normalize(raw,stamp):
     required={"date","regionname","areacode","averageprice","index","salesvolume","detachedprice","semidetachedprice","terracedprice","flatprice"}
     print("N78_UK_FIELDS "+json.dumps(reader.fieldnames),flush=True)
     if len(norm)!=len(reader.fieldnames) or not required<=norm.keys():raise ValueError("source columns")
-    rows=[];seen=set();count=0;missing=0
+    rows=[];seen=set();count=0;missing=0;name_codes=set();mismatches=set()
     metrics=[("averageprice","All property types","price-gbp"),("index","All property types","index-uk"),("salesvolume","All property types","sales"),("detachedprice","Detached houses","price-gbp"),("semidetachedprice","Semi-detached houses","price-gbp"),("terracedprice","Terraced houses","price-gbp"),("flatprice","Flats and maisonettes","price-gbp")]
     for r in reader:
         count+=1
         if count>500000 or None in r or any(v is None for v in r.values()):raise ValueError("row bounds")
         code=r[norm["areacode"]].strip()
+        actual=r[norm["regionname"]].strip()
+        if actual.casefold()=="sheffield":name_codes.add(code)
         if code not in TARGET:continue
         name,scope=TARGET[code];actual=r[norm["regionname"]].strip()
         if actual.casefold()!=name.casefold():
-            print("N78_UK_NAME_MISMATCH "+json.dumps({"code":code,"expected":name,"source":actual}),flush=True)
+            mismatches.add((code,name,actual))
             continue
         d=period(r[norm["date"]].strip())
         if not "2025-01"<=d<="2026-09":continue
@@ -47,6 +49,7 @@ def normalize(raw,stamp):
             except InvalidOperation:raise ValueError("value")
             if not v.is_finite() or v<0 or (metric!="sales" and v<=0) or (metric=="sales" and v!=v.to_integral_value()):raise ValueError("value scope")
             rows.append(["UK",code,actual,scope,segment,d,metric,float(v),"","revision possible"])
+    print("N78_UK_IDENTITY_REVIEW "+json.dumps({"missingCodes":sorted(set(TARGET)-{r[1] for r in rows}),"sheffieldSourceCodes":sorted(name_codes),"mismatches":sorted(mismatches)}),flush=True)
     if not rows or len(rows)>4000:raise ValueError("target coverage")
     return {"schemaVersion":1,"retrievedAt":stamp,"fields":["source","geoCode","geography","geoType","segment","period","metric","value","flag","periodStatus"],"sources":{"UK":{"name":"UK House Price Index, September 2026 release","url":PAGE,"license":"OGL v3.0","attribution":ATTR,"sha256":hashlib.sha256(raw).hexdigest(),"notes":"Mix-adjusted average price in GBP per dwelling, not price per m². HPI January 2023=100. Recent months and sales counts subject to revision."}},"rows":rows,"sourceRows":count,"missingCells":missing}
 def main():
