@@ -1,6 +1,7 @@
 """Official FRED/EIA series importer; credentials from GitHub Actions only."""
 import json,math,os,re,urllib.parse,urllib.request,urllib.error,time
-from datetime import datetime,timezone
+from datetime import date,datetime,timedelta,timezone
+from html.parser import HTMLParser
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 FRED={'PCU483111483111':('US deep sea freight transportation producer price index','index Jun 1988=100'),'DGS2':('US 2-year Treasury yield','percent'),'DGS10':('US 10-year Treasury yield','percent'),'DFF':('US effective federal funds rate','percent'),'UNRATE':('US unemployment rate','percent'),'CPIAUCSL':('US consumer price index','index 1982-84=100'),'INDPRO':('US industrial production','index 2017=100'),'M2SL':('US M2 money stock','billion USD')}
@@ -56,6 +57,80 @@ def eia(key,series_id):
     if not rows:raise ValueError('empty_eia_response')
     return observation('eia',series_id,*EIA[series_id],rows,'Global','https://www.eia.gov/opendata/',
         'Source: U.S. Energy Information Administration (EIA); attribution required')
+EIA_HISTORY={"RBRTE":("https://www.eia.gov/dnav/pet/hist/RBRTED.htm","Europe Brent Spot Price FOB"),
+             "RWTC":("https://www.eia.gov/dnav/pet/hist/RWTCD.htm","Cushing, OK WTI Spot Price FOB")}
+class HistoryRows(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True);self.row=None;self.cell=None;self.rows=[];self.title_text=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="tr":self.row=[];self.cell=None
+        elif tag in ("td","th") and self.row is not None:self.cell=[]
+    def handle_data(self,data):
+        if self.cell is not None:self.cell.append(data)
+        if len(self.title_text)<100000:self.title_text.append(data)
+    def handle_endtag(self,tag):
+        if tag in ("td","th") and self.cell is not None and self.row is not None:
+            self.row.append(" ".join("".join(self.cell).split()));self.cell=None
+        elif tag=="tr" and self.row is not None:
+            self.rows.append(self.row);self.row=None;self.cell=None
+def parse_eia_history(html,series_id,today=None):
+    today=today or datetime.now(timezone.utc).date()
+    _,title=EIA_HISTORY[series_id]
+    parser=HistoryRows();parser.feed(html)
+    page=" ".join(" ".join(parser.title_text).split())
+    if title not in page or "Dollars per Barrel" not in page:raise ValueError("history_series_identity")
+    release=re.search(r"Release Date:\s*(\d{1,2}/\d{1,2}/\d{4})",page)
+    if not release:raise ValueError("history_release_missing")
+    released=datetime.strptime(release.group(1),"%m/%d/%Y").date()
+    if released>today:raise ValueError("history_future_release")
+    points={}
+    for row in parser.rows:
+        if len(row)<6 or any(row[6:]):continue
+        match=re.fullmatch(r"(\d{4}) ([A-Za-z]{3})-\s*(\d{1,2}) to ([A-Za-z]{3})-\s*(\d{1,2})",row[0])
+        if not match:continue
+        y,month,day,endmonth,endday=match.groups()
+        start=datetime.strptime(f"{y} {month} {day}","%Y %b %d").date()
+        end=start+timedelta(days=4)
+        if start.weekday()!=0 or end.strftime("%b")!=endmonth or end.day!=int(endday):raise ValueError("history_week_alignment")
+        for i,cell in enumerate(row[1:]):
+            if cell in ("","-","--","NA","W"):continue
+            if not re.fullmatch(r"-?\d+(?:\.\d+)?",cell):raise ValueError("history_numeric_cell")
+            observed=start+timedelta(days=i)
+            if observed>min(today,released):raise ValueError("history_future_observation")
+            value=number(cell)
+            if value is None:raise ValueError("history_nonfinite")
+            day=observed.isoformat()
+            if day in points and points[day]!=value:raise ValueError("history_duplicate_conflict")
+            points[day]=value
+    if len(points)<20:raise ValueError("history_incomplete_table")
+    return [{"date":d,"value":points[d]} for d in sorted(points)[-370:]],released.isoformat()
+def eia_history(series_id):
+    url,_=EIA_HISTORY[series_id]
+    req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"text/html"})
+    with urllib.request.urlopen(req,timeout=30) as response:
+        if response.geturl()!=url:raise ValueError("history_unexpected_redirect")
+        raw=response.read(5000001)
+    if len(raw)>5000000:raise ValueError("history_response_limit")
+    rows,released=parse_eia_history(raw.decode("utf-8",errors="replace"),series_id)
+    item=observation("eia",series_id,*EIA[series_id],rows,"Global",url,
+        "Source: U.S. Energy Information Administration (EIA); attribution required")
+    item.update(sourceReleaseDate=released,acquisition="official_daily_history")
+    return item
+def newest_eia(key,series_id,prior=None):
+    # Keep registered API as primary. Query the same official series' history
+    # only if the API observation is older than seven calendar days.
+    item=eia(key,series_id)
+    if (datetime.now(timezone.utc).date()-date.fromisoformat(item["period"])).days>7:
+        try:
+            fallback=eia_history(series_id)
+            if fallback["period"]>item["period"]:item=fallback
+        except Exception as err:
+            # Do not log provider messages or secret-bearing request URLs.
+            item["freshnessCheck"]={"status":"history_unavailable","errorType":type(err).__name__}
+    if prior and prior.get("period","")>item["period"]:
+        # Do not replace newer verified history with an older source vintage.
+        return {**prior,"freshnessCheck":{"status":"retained_newer_observation"}}
+    return item
 def observation(provider,code,label,unit,rows,country,source,license):
     return {'key':provider+':'+code,'provider':provider,'label':label,'unit':unit,'country':country,
             'frequency':'business_day' if provider=='eia' else 'official_series',
@@ -77,7 +152,7 @@ def build(root=ROOT):
         count,errors=0,[]
         for code in series:
             try:
-                item=collector(key,code)
+                item=newest_eia(key,code,stored.get('eia:'+code)) if name=='eia' else collector(key,code)
                 stored[item['key']]=item
                 count+=1
             except Exception as err:

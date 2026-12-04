@@ -63,4 +63,33 @@ class EconomicFeedsTests(unittest.TestCase):
             self.assertEqual(result['sources']['fred']['errors'][0]['httpStatus'],401)
             self.assertEqual(result['series'][0]['observedAt'],'2026-11-10T00:00:00Z')
             self.assertNotIn('SENSITIVE',json.dumps(result))
+
+    def test_eia_history_exact_series_and_weekday_alignment(self):
+        def fixture(title='Europe Brent Spot Price FOB',last=''):
+            weeks=['2026 Oct-26 to Oct-30','2026 Nov- 2 to Nov- 6','2026 Nov- 9 to Nov-13','2026 Nov-16 to Nov-20','2026 Nov-23 to Nov-27']
+            rows=''.join('<tr><td>'+week+'</td>'+''.join('<td>'+value+'</td>' for value in ('90.10','91.20','92.30','93.40','94.50'))+'</tr>' for week in weeks)
+            return '<html><h1>'+title+' (Dollars per Barrel)</h1><table>'+rows+'<tr><td>2026 Nov-30 to Dec- 4</td><td>99.13</td><td>98.28</td><td></td><td></td><td>'+last+'</td></tr></table><p>Release Date: 12/2/2026</p></html>'
+        from datetime import date
+        rows,release=m.parse_eia_history(fixture(),'RBRTE',date(2026,12,3))
+        self.assertEqual(release,'2026-12-02')
+        self.assertEqual(rows[-1],{'date':'2026-12-01','value':98.28})
+        self.assertEqual(len(rows),27)
+        with self.assertRaises(ValueError):m.parse_eia_history(fixture('Wrong series'),'RBRTE',date(2026,12,3))
+        with self.assertRaises(ValueError):m.parse_eia_history(fixture(last='99.00'),'RBRTE',date(2026,12,3))
+        with self.assertRaises(ValueError):m.parse_eia_history(fixture().replace('Nov-30 to Dec- 4','Nov-30 to Dec- 5'),'RBRTE',date(2026,12,3))
+    def test_eia_freshness_prefers_newer_and_never_regresses(self):
+        from datetime import datetime,timezone,timedelta
+        today=datetime.now(timezone.utc).date()
+        old={'period':(today-timedelta(days=9)).isoformat(),'value':80}
+        new={'period':(today-timedelta(days=2)).isoformat(),'value':82,'sourceUrl':m.EIA_HISTORY['RBRTE'][0]}
+        with mock.patch.object(m,'eia',return_value=old),mock.patch.object(m,'eia_history',return_value=new) as h:
+            self.assertEqual(m.newest_eia('SECRET','RBRTE'),new)
+            h.assert_called_once_with('RBRTE')
+        with mock.patch.object(m,'eia',return_value=old),mock.patch.object(m,'eia_history',side_effect=TimeoutError):
+            retained=m.newest_eia('SECRET','RBRTE',new)
+            self.assertEqual(retained['period'],new['period'])
+            self.assertEqual(retained['freshnessCheck']['status'],'retained_newer_observation')
+        with mock.patch.object(m,'eia',return_value=new),mock.patch.object(m,'eia_history') as h:
+            self.assertEqual(m.newest_eia('SECRET','RBRTE'),new);h.assert_not_called()
+
 if __name__=='__main__':unittest.main()
