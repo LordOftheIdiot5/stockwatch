@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/nordl_briefing_n48.py'
       - 'tests/test_nordl_briefing_n48.py'
+      - 'scripts/nordl_evidence_graph_n75.py'
+      - 'scripts/test_n75_graph_preview_browser.py'
+      - 'tests/test_nordl_evidence_graph_n75.py'
       - 'scripts/intelligence*n46.py'
       - '.github/workflows/nordl-briefing.yml'
   push:
@@ -74,6 +77,12 @@ jobs:
           if live: assert live["combined"]==live["baseline"]+live["additional"] and live["universe"]==d["daily"]["stockwatch"]["listings"]
           assert d['weekly']['start']<=d['weekly']['end']<d['asOf']
           PY
+      - name: Review graph browser acceptance
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium
+          python scripts/test_n75_graph_preview_browser.py "$RUNNER_TEMP/briefing"
       - uses: actions/upload-artifact@v4
         with:
           name: nordl-briefing-review

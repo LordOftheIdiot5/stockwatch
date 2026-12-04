@@ -184,7 +184,31 @@ def build(stock,freight,energy,leivro,as_of,*,live_html=None,observed_at=None,us
             "notice":"Completed ISO week. Weekly observations only; not a replay of every daily report."}
     return {"schemaVersion":1,"publication":"public_aggregate_noindex" if public_aggregate else "review_candidate_only","asOf":str(as_of),"daily":daily,"weekly":weekly,"themes":[grid_theme(as_of,start,end)],"unavailable":errors}
 
-def render(d):
+def render_graph_preview(graph):
+    """Render only reviewed candidate output, with accessible evidence paths."""
+    if not graph:return '<section id="evidence-graph"><h2>Evidence graph · review preview</h2><p>No eligible graph available.</p></section>'
+    if graph.get("publication")!="review_candidate_only":raise ValueError("graph publication")
+    e=lambda v:escape(str(v),quote=True)
+    nodes={n["id"]:n for n in graph["nodes"]};summary=graph["summary"]
+    if len(nodes)!=len(graph["nodes"]) or summary["nodes"]!=len(nodes) or summary["edges"]!=len(graph["edges"]) or summary["stories"]!=len(graph["stories"]):raise ValueError("graph counts")
+    cards=[]
+    for s in graph["stories"]:
+        related=[x for x in graph["edges"] if x["from"]==s["eventId"]]
+        operating={x["to"] for x in related if x["kind"]=="operating_entity_announced_investment"}
+        related.extend(x for x in graph["edges"] if x["from"] in operating and x["kind"]=="documented_operating_subsidiary")
+        rows=[]
+        for x in related:
+            from urllib.parse import urlsplit
+            url=urlsplit(x["source"])
+            if url.scheme!="https" or not url.hostname or url.username or url.password:raise ValueError("graph source")
+            target=nodes[x["to"]];origin=nodes[x["from"]]
+            rows.append(f'<li><b>{e(origin["name"])}</b> → {e(x["kind"].replace("_"," "))} → <b>{e(target["name"])}</b> <a href="{e(x["source"])}">Evidence</a><small> · source/reference date {e(x["sourceDate"])} · reviewed {e(x["reviewedOn"])} · {e(x["limitation"])}</small></li>')
+        unresolved=s["linkStatus"]=="unresolved"
+        status="Identity review required — no listing edge" if unresolved else "Source-linked research reference"
+        cards.append(f'<article class="graph-story" data-link-status="{e(s["linkStatus"])}"><small>{e(status)} · published {e(s["publishedOn"])}</small><h3>{e(s["title"])}</h3><p>{e(s["fact"])}</p><p><b>Research interpretation:</b> {e(s["interpretation"])}</p><details><summary>Inspect {len(rows)} evidence relationships</summary><ul class="graph-paths">{"".join(rows)}</ul></details><p><b>Next:</b> {e(s["nextResearch"])}</p></article>')
+    return f'<section id="evidence-graph"><h2>Evidence graph · review preview</h2><p>{e(graph["notice"])}</p><p>{e(summary["stories"])} stories · {e(summary["linkedStories"])} source-linked · {e(summary["unresolvedStories"])} unresolved · {e(summary["nodes"])} nodes · {e(summary["edges"])} relationships</p><div class="graph-grid">{"".join(cards) or "<p>No eligible stories.</p>"}</div></section>'
+
+def render(d,*,graph_preview=None):
     e=lambda v:escape(str(v),quote=True)
     daily,week=d["daily"],d["weekly"]
     stock=daily["stockwatch"];products=daily["leivro"]
@@ -201,10 +225,12 @@ def render(d):
     f="".join(f'<tr><th>{e(r["route"])}</th><td>{e(r["date"])}</td><td>{e(r["value"])}</td><td>{e(r["changePct"] if r["changePct"] is not None else "Unavailable")}%</td></tr>' for r in week["freight"])
     gaps="".join(f'<li>{e(k)}: unavailable or invalid</li>' for k in d["unavailable"])
     public=d["publication"]=="public_aggregate_noindex"
+    graph_html="" if public else render_graph_preview(graph_preview)
+    graph_nav="" if public else '<a href="#evidence-graph">Evidence graph</a>'
     edition="SOURCE-LINKED PUBLIC AGGREGATES" if public else "REVIEW CANDIDATE"
     footer="Source-dated public aggregates · no raw quote data or inferred causation." if public else "Preview only · source-dated facts; no automatic conclusions about causation or investment returns."
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Nordl Intelligence Briefing</title><style>
-    *{{box-sizing:border-box}}body{{margin:0;background:#101722;color:#edf4fb;font:16px/1.55 system-ui}}main{{max-width:1120px;margin:auto;padding:28px}}header{{border-bottom:1px solid #3b5064;padding-bottom:24px}}small,p{{color:#becbd9}}h1{{font-size:clamp(28px,5vw,46px);margin:8px 0}}h2{{margin-top:32px}}nav{{display:flex;gap:20px;flex-wrap:wrap}}a{{color:#9ce0ed}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}}article{{background:#1b2939;border:1px solid #3b5064;border-radius:12px;padding:18px}}article strong{{font-size:34px;display:block;margin:8px 0}}.coverage-primary{{border-color:#65a7a5;grid-column:span 2}}@media(max-width:600px){{.coverage-primary{{grid-column:span 1}}}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;text-align:left}}td,th{{padding:10px;border-bottom:1px solid #3b5064}}footer{{border-top:1px solid #3b5064;margin-top:24px;padding-top:16px}}:focus-visible{{outline:3px solid #9ce0ed}}</style><main><header><small>NORDL / INTELLIGENCE · {edition}</small><h1>What the data tells us</h1><p>Briefing date {e(d["asOf"])}. Current catalogue coverage and latest completed-week evidence. Not investment advice or live quotes.</p><nav><a href="https://nordl.dev/">Nordl home</a><a href="#daily">Daily overview</a><a href="#weekly">Weekly report</a><a href="#us-grid">US electricity</a><a href="#grid">Grid equipment</a><a href="#gaps">Data gaps</a></nav></header><section id="daily"><h2>Daily overview</h2><div class="grid">{cards}</div><p><a href="{STOCKS}">Stockwatch coverage</a> · <a href="{LEIVRO}">Leivro dataset catalogue</a></p></section><section id="weekly"><h2>Completed week · {e(week["start"])} to {e(week["end"])}</h2><h3>Reservoir deviations from seasonal normal</h3><div class="scroll"><table><thead><tr><th>Zone</th><th>Week ending</th><th>Fill</th><th>Normal</th><th>Deviation</th></tr></thead><tbody>{h or '<tr><td colspan="5">No eligible observations for this week</td></tr>'}</tbody></table></div><p><a href="{ENERGY}">NVE hydropower statistics</a> · NVE attribution; Nordl processing. Significant deviations only, not a generation forecast.</p><h3>Ocean grain cost indices</h3><div class="scroll"><table><thead><tr><th>Route</th><th>Period</th><th>Index</th><th>Week change</th></tr></thead><tbody>{f or '<tr><td colspan="4">No eligible observations for this week</td></tr>'}</tbody></table></div><p><a href="{FREIGHT}">USDA AMS source</a> · 2017=100, not executable freight prices.</p><p>{e(week["stockwatch"])}</p><p>{e(week["leivro"])}</p></section>{render_us_grid(daily.get("usGrid"))}{render_grid(d["themes"][0])}<section id="gaps"><h2>Data gaps and next research</h2><ul>{gaps}<li>Daily share-price coverage and annual financial histories.</li><li>Energy demand, generation, inflow and outage history.</li><li>Verified product identities, price quotes and compatibility.</li><li>Port waiting times, bunker costs and vessel supply.</li></ul></section><footer>{footer}</footer></main></html>"""
+    *{{box-sizing:border-box}}body{{margin:0;background:#101722;color:#edf4fb;font:16px/1.55 system-ui}}main{{max-width:1120px;margin:auto;padding:28px}}header{{border-bottom:1px solid #3b5064;padding-bottom:24px}}small,p{{color:#becbd9}}h1{{font-size:clamp(28px,5vw,46px);margin:8px 0}}h2{{margin-top:32px}}nav{{display:flex;gap:20px;flex-wrap:wrap}}a{{color:#9ce0ed}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}}article{{background:#1b2939;border:1px solid #3b5064;border-radius:12px;padding:18px}}article strong{{font-size:34px;display:block;margin:8px 0}}.coverage-primary{{border-color:#65a7a5;grid-column:span 2}}@media(max-width:600px){{.coverage-primary{{grid-column:span 1}}}}.graph-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px}}.graph-paths{{padding-inline-start:20px}}.graph-paths li{{margin:10px 0;overflow-wrap:anywhere}}.graph-paths small{{display:block}}summary{{cursor:pointer;padding:8px 0}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;text-align:left}}td,th{{padding:10px;border-bottom:1px solid #3b5064}}footer{{border-top:1px solid #3b5064;margin-top:24px;padding-top:16px}}:focus-visible{{outline:3px solid #9ce0ed}}</style><main><header><small>NORDL / INTELLIGENCE · {edition}</small><h1>What the data tells us</h1><p>Briefing date {e(d["asOf"])}. Current catalogue coverage and latest completed-week evidence. Not investment advice or live quotes.</p><nav><a href="https://nordl.dev/">Nordl home</a><a href="#daily">Daily overview</a><a href="#weekly">Weekly report</a><a href="#us-grid">US electricity</a><a href="#grid">Grid equipment</a>{graph_nav}<a href="#gaps">Data gaps</a></nav></header><section id="daily"><h2>Daily overview</h2><div class="grid">{cards}</div><p><a href="{STOCKS}">Stockwatch coverage</a> · <a href="{LEIVRO}">Leivro dataset catalogue</a></p></section><section id="weekly"><h2>Completed week · {e(week["start"])} to {e(week["end"])}</h2><h3>Reservoir deviations from seasonal normal</h3><div class="scroll"><table><thead><tr><th>Zone</th><th>Week ending</th><th>Fill</th><th>Normal</th><th>Deviation</th></tr></thead><tbody>{h or '<tr><td colspan="5">No eligible observations for this week</td></tr>'}</tbody></table></div><p><a href="{ENERGY}">NVE hydropower statistics</a> · NVE attribution; Nordl processing. Significant deviations only, not a generation forecast.</p><h3>Ocean grain cost indices</h3><div class="scroll"><table><thead><tr><th>Route</th><th>Period</th><th>Index</th><th>Week change</th></tr></thead><tbody>{f or '<tr><td colspan="4">No eligible observations for this week</td></tr>'}</tbody></table></div><p><a href="{FREIGHT}">USDA AMS source</a> · 2017=100, not executable freight prices.</p><p>{e(week["stockwatch"])}</p><p>{e(week["leivro"])}</p></section>{render_us_grid(daily.get("usGrid"))}{render_grid(d["themes"][0])}{graph_html}<section id="gaps"><h2>Data gaps and next research</h2><ul>{gaps}<li>Daily share-price coverage and annual financial histories.</li><li>Energy demand, generation, inflow and outage history.</li><li>Verified product identities, price quotes and compatibility.</li><li>Port waiting times, bunker costs and vessel supply.</li></ul></section><footer>{footer}</footer></main></html>"""
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -222,6 +248,13 @@ def main():
     d=build(load(ROOT/"data/listing-coverage-v1.json"),load(ROOT/"data/shipping-open.json"),load(a.energy_file),load(a.leivro_file),a.as_of,live_html=live_html,observed_at=observed_at,us_grid=us_grid,public_aggregate=a.public_aggregate,expansion=load(ROOT/"data/grid-listing-expansion-v1.json"))
     a.out.mkdir(parents=True,exist_ok=True)
     (a.out/"briefing.json").write_text(json.dumps(d,indent=2,allow_nan=False)+"\n",encoding="utf-8")
-    (a.out/"briefing.html").write_text(render(d),encoding="utf-8")
+    graph_preview=None
+    if not a.public_aggregate:
+        from nordl_evidence_graph_n75 import graph
+        try:
+            graph_preview=graph(load(ROOT/"data/grid-evidence-registry-v1.json"),load(ROOT/"data/grid-listing-expansion-v1.json"),load(ROOT/"data/listing-coverage-v1.json"),a.as_of)
+        except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
+            print("N75_GRAPH_PREVIEW_UNAVAILABLE "+type(exc).__name__)
+    (a.out/"briefing.html").write_text(render(d,graph_preview=graph_preview),encoding="utf-8")
     print("NORDL_BRIEFING "+json.dumps({"date":d["asOf"],"week":d["weekly"]["start"],"weeklyFreight":len(d["weekly"]["freight"]),"weeklyReservoirs":len(d["weekly"]["reservoirs"]),"unavailable":d["unavailable"],"publication":d["publication"]}))
 if __name__=="__main__":main()
