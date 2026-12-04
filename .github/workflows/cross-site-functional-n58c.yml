@@ -43,6 +43,7 @@ jobs:
           generation=[r for r in rows if r['page']=='energy-renewables']
           assert all(len(r.get('generation',{}))==10 for r in generation)
           assert all(r.get('exactPhoto') is True for r in rows if r['page']=='leivro-detail')
+          assert all(r.get('secondExactPhoto') is True and r.get('approvedPhotoEntries',0)>=2 for r in rows if r['page']=='leivro-detail')
           assert all(r.get('detailPurchaseJourney') is True and r.get('detailPurchaseEntries',0)>=223 and r.get('detailPurchaseSearches',0)==2*r.get('detailPurchaseEntries',0) for r in rows if r['page']=='leivro-detail')
           assert all(r.get('optIn') is True and r.get('sourceRows',2)<=1 for r in rows if r['page']=='stocks-company')
           allowed={'energy_grid_stale','energy_fuels_stale','stock_company_source_empty'}
