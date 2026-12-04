@@ -29,7 +29,9 @@ def main():
                     assert page.locator(".mat-module h3").all_text_contents()==["Global mineral atlas","Individual mine profiles","Processing intelligence","Commodity trade"]
                     assert page.locator(".mat-thumb svg").count()==4
                     assert page.locator(".mat-thumb > span").all_text_contents()==["Illustration"]*4
-                    assert page.locator("#sources").inner_text().find("Not populated")>=0
+                    assert "precise locations not yet verified" in page.locator("#sources").inner_text()
+                    page.locator("#mf-body tr").first.wait_for()
+                    assert page.locator("#mf-summary strong").first.inner_text()=="849"
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"overflow")
                     if width in (390,1440):page.screenshot(path=str(OUT/f"materials-{width}-{theme}.png"),animations="disabled")
                     for anchor in ("atlas","mines","processing","trade"):

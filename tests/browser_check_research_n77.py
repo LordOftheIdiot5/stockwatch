@@ -29,7 +29,7 @@ def main():
                     nav=page.locator('.sw-side a[href="real-estate.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="real-estate.html"]')
                     nav.click();page.wait_for_url("**/real-estate.html")
                     page.locator("#rs-body tr").first.wait_for()
-                    assert page.locator("#rs-summary strong").first.inner_text()=="2,723"
+                    assert page.locator("#rs-summary strong").first.inner_text()=="5,623"
                     assert "Helsinki" in page.locator("#rs-body").inner_text() and "5,028" in page.locator("#rs-body").inner_text()
                     page.locator("#rs-city").select_option(label="Helsinki")
                     assert page.locator("#rs-body tr").count()>=20
@@ -50,6 +50,17 @@ def main():
                     assert page.locator("#rs-city").input_value()=="0301"
                     assert page.locator("#rs-body tr").count()==7
                     page.locator("#rs-city").select_option("all")
+                    page.locator("#rs-dataset").select_option("UK")
+                    page.locator("#rs-segment").select_option("All property types")
+                    page.locator("#rs-metric").select_option("price-gbp")
+                    assert "545,579" in page.locator("#rs-body").inner_text()
+                    assert page.locator("#rs-body tr").count()==20
+                    assert "GBP/dwelling" in page.locator("#rs-status").inner_text()
+                    assert "Crown copyright" in page.locator("#rs-source").inner_text()
+                    page.locator("#rs-city").select_option("E12000007")
+                    assert page.locator("#rs-body tr").count()==21
+                    page.locator("#rs-metric").select_option("index-uk")
+                    assert "Jan 2023=100" in page.locator("#rs-status").inner_text()
                     assert page.locator("#mort-output").inner_text().startswith("€")
                     page.locator("#mort-rate").fill("0")
                     assert "800" in page.locator("#mort-output").inner_text()
@@ -60,5 +71,5 @@ def main():
             page=b.new_page();page.route("**/data/housing-n77.json*",lambda route:route.abort())
             page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;b.close()
     finally:s.shutdown();s.server_close()
-    print("N77_RESEARCH_BROWSER "+json.dumps({"views":24,"actualMineralRows":479,"actualHousingRows":2723,"sourceFailureFallback":True}))
+    print("N77_RESEARCH_BROWSER "+json.dumps({"views":24,"actualMineralRows":479,"actualHousingRows":5623,"sourceFailureFallback":True}))
 if __name__=="__main__":main()
