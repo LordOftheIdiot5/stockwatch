@@ -18,7 +18,7 @@ def mining(raw,stamp):
         # Exact source text, no conversions or aggregate arithmetic.
         rows.append([x[k] for k in m.FIELDS])
     if not rows or len(rows)>2500:raise ValueError("mineral projection")
-    return {"schemaVersion":1,"source":"USGS Mineral Commodity Summaries 2026","sourceUrl":"https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release","license":"CC0-1.0","sha256":r["sha256"],"retrievedAt":stamp,"sourceRows":r["counts"]["rows"],"sourceNumeric":r["counts"]["numeric"],"sourceChapters":r["chapters"],"fields":m.FIELDS,"rows":rows}
+    return {"schemaVersion":1,"source":"USGS Mineral Commodity Summaries 2026","sourceUrl":"https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release","license":"CC0-1.0","sha256":r["sha256"],"retrievedAt":stamp,"sourceRows":r["counts"]["rows"],"sourceNumeric":r["counts"].get("numeric",0),"sourceChapters":r["chapters"],"fields":m.FIELDS,"rows":rows}
 def cells(doc,labels=None):
     dims=doc["id"];sizes=doc["size"]
     if len(dims)!=len(sizes) or math.prod(sizes)>2000000 or len(set(dims))!=len(dims):raise ValueError("dimensions")
