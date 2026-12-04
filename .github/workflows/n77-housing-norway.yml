@@ -1,0 +1,22 @@
+name: N77 Norwegian city housing snapshot
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_norway_n77.py'
+      - 'tests/test_housing_norway_n77.py'
+      - '.github/workflows/n77-housing-norway.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_housing_norway_n77.py
+      - run: python scripts/housing_norway_n77.py --out "$RUNNER_TEMP/housing-norway-n77.json" --emit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n77-norwegian-housing-snapshot
+          path: ${{ runner.temp }}/housing-norway-n77.json
