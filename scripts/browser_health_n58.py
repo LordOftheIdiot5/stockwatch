@@ -1,10 +1,111 @@
 """N58 rendered production checks; append findings to the existing incident report."""
-import argparse, functools, http.server, json, re, threading
+import argparse, functools, http.server, json, re, threading, math
 from pathlib import Path
-from datetime import datetime,timezone,date
+from datetime import datetime,timezone,date,timedelta
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("visual-audit/n58")
+US_GENERATION_FIELDS=("solarWithoutStorageMW","solarWithStorageMW","windWithoutStorageMW","windWithStorageMW")
+DK_GENERATION_FIELDS=("OnshoreWindPower","OffshoreWindPower","SolarPower")
+US_GENERATION_CORE=("CISO","ERCO","ISNE","MISO","NYIS","PJM","SWPP")
+def generation_expected(doc,area):
+    """Independently derive the exact source's hourly intervals; no inferred missing data."""
+    def stamp(v):
+        t=datetime.fromisoformat(v.replace("Z","+00:00"))
+        assert t.utcoffset()==timedelta(0),"non-UTC source time"
+        return t
+    def number(v):
+        return type(v) in (int,float) and math.isfinite(v) and abs(v)<=2e6
+    hour=timedelta(hours=1)
+    if area.startswith("US-"):
+        assert doc["source"]=="U.S. Energy Information Administration, Form EIA-930"
+        gen=doc["renewableGeneration"]
+        assert gen["date"]==doc["date"] and gen["sourceSha256"]==doc["sourceSha256"]
+        assert gen["units"]=="MW" and gen["dataStatus"]=="preliminary_reported_values"
+        rows=next(a["hourly"] for a in gen["authorities"] if a["code"]==area[3:])
+        latest=datetime.combine(date.fromisoformat(doc["date"])+timedelta(days=1),datetime.min.time(),timezone.utc)
+        assert len(rows)==24
+        assert [stamp(r["hourEndingUtc"]) for r in rows]==[latest-(23-i)*hour for i in range(24)]
+        values=[[r[k] for k in US_GENERATION_FIELDS] for r in rows]
+        collected=stamp(doc["retrievedAt"])
+    else:
+        fi=area=="FI"
+        assert doc["provider"]==("fingrid" if fi else "energinet")
+        assert doc["license"]=="https://creativecommons.org/licenses/by/4.0/"
+        fields=("value",) if fi else DK_GENERATION_FIELDS
+        step=timedelta(minutes=3) if fi else hour
+        samples={}
+        for r in doc["rows"]:
+            if r["id"]!=("181" if fi else area):continue
+            t=stamp(r["time"]);end=stamp(r["endTime"])
+            assert end-t==step and t not in samples and t.timestamp()%step.total_seconds()==0
+            if fi:assert r["datasetId"]==181 and r["unit"]=="MW"
+            else:assert all(doc["units"][k]=="MWh" for k in fields)
+            samples[t]=[r[k] for k in fields]
+        latest=(max(samples)+step).replace(minute=0,second=0,microsecond=0)
+        values=[]
+        n=int(hour/step)
+        for i in range(24):
+            end=latest-(23-i)*hour
+            intervals=[samples.get(end-hour+j*step) for j in range(n)]
+            values.append([sum(x[k] for x in intervals)/n if all(x is not None and number(x[k]) for x in intervals) else None for k in range(len(fields))])
+        collected=stamp(doc["generated"])
+    assert all(v is None or number(v) for row in values for v in row)
+    assert latest<=datetime.now(timezone.utc)+timedelta(minutes=2)
+    return latest,collected,values
+
+def check_generation(page,responses,width,issue):
+    page.wait_for_function("()=>!document.querySelector('#gen-area').disabled",timeout=30000)
+    sources={}
+    for provider,path in (("dk","energinet-v1.json"),("fi","fingrid-v1.json"),("us","us-grid-v1.json")):
+        response=responses.get(path)
+        assert response and response.ok,"Generation input unavailable: "+path
+        sources[provider]=response.json()
+    coverage={}
+    for area in ("DK1","DK2","FI",*("US-"+a for a in US_GENERATION_CORE)):
+        provider="us" if area.startswith("US-") else "fi" if area=="FI" else "dk"
+        latest,collected,values=generation_expected(sources[provider],area)
+        page.locator("#gen-area").select_option(area)
+        status=page.locator("#gen-status").inner_text()
+        assert "Latest completed source hour: "+latest.strftime("%Y-%m-%d %H:%M UTC") in status,area+" wrong source hour"
+        assert "collected "+collected.strftime("%Y-%m-%d %H:%M UTC") in status,area+" wrong collection timestamp"
+        rows=page.locator("#gen-rows tr").evaluate_all("(rows)=>rows.map(r=>Array.from(r.cells,c=>c.textContent))")
+        assert len(rows)==24,area+" hourly table incomplete"
+        def numeric(text,v):
+            if v is None:return text=="Unavailable"
+            try:return abs(float(text.replace(",",""))-v)<=0.005001
+            except ValueError:return False
+        for i,(r,v) in enumerate(zip(rows,values)):
+            end=latest-timedelta(hours=23-i)
+            assert r[0]==end.strftime("%Y-%m-%d %H:%M UTC") and len(r)==len(v)+2,area+" hourly table alignment"
+            assert all(numeric(t,x) for t,x in zip(r[1:-1],v)),area+" hourly value mismatch"
+        cards=page.locator("#gen-kpis article")
+        charts=page.locator("#gen-chart article")
+        counts=[]
+        assert cards.count()==charts.count()==len(values[0]),area+" series missing"
+        for j in range(len(values[0])):
+            samples=[r[j] for r in values if r[j] is not None]
+            counts.append(len(samples))
+            card=cards.nth(j)
+            assert f"{len(samples)}/24 hours" in card.inner_text(),area+" coverage mismatch"
+            total=card.locator("strong").inner_text()
+            assert (numeric(total.removesuffix(" MWh"),sum(samples)) if len(samples)==24 else total=="Incomplete"),area+" daily total mismatch"
+            chart=charts.nth(j)
+            assert chart.locator("svg rect").count()==len(samples),area+" chart missing or fabricated intervals"
+            if not samples:assert "No reported hourly values" in chart.inner_text()
+        required=[counts[0],counts[2]] if provider=="us" else counts
+        assert any(required),area+" no reported generation"
+        age=(datetime.now(timezone.utc)-latest).total_seconds()/3600
+        if age>(72 if provider=="us" else 6):
+            issue("energy_generation_stale_"+provider,f"{area}: latest source hour {latest.isoformat()}, {age:.1f}h old")
+        if min(required)<24:
+            issue("energy_generation_partial_"+provider,f"{area}: required generation series {required}/24 hours")
+        coverage[area]={"sourceHour":latest.isoformat(),"collected":collected.isoformat(),"reportedHours":counts}
+        if area in ("DK1","FI","US-CISO"):
+            page.locator("#gen-chart").scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/f"generation-{area}-{width}.png"),timeout=15000,animations="disabled")
+    return coverage
+
 def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nordl.dev/",local=False,leivro_base="https://leivro.com/",nordl_base="https://nordl.dev/"):
     OUT.mkdir(parents=True,exist_ok=True)
     findings=[]; measured=[]
@@ -20,6 +121,9 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                 for width in ((1440,390) if name.startswith("leivro-") or name in ("stocks-delayed","nordl-briefing","energy-renewables") else (1920,1440,390)):
                     page=browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")
                     errors=[];page.on("pageerror",lambda e:errors.append(str(e)[:160]))
+                    source_responses={}
+                    if name=="energy-renewables":
+                        page.on("response",lambda r:source_responses.update({r.url.split("?")[0].rsplit("/",1)[-1]:r}) if r.url.split("?")[0].rsplit("/",1)[-1] in ("energinet-v1.json","fingrid-v1.json","us-grid-v1.json") else None)
                     try:
                         response=page.goto(url,wait_until="domcontentloaded",timeout=35000)
                         assert response and response.ok,"Page did not return success"
@@ -61,6 +165,7 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                                 assert page.locator("#enMenu").get_attribute("aria-expanded")=="true","Mobile navigation failed"
                                 page.keyboard.press("Escape")
                             info.update({"sourceCounts":source_counts,"status":page.locator("#renew-status").inner_text(),"sourceFilter":True})
+                            info["generation"]=check_generation(page,source_responses,width,issue)
                             page.locator("#renew-kpis").scroll_into_view_if_needed()
                         elif name=="stocks-home":
                             page.locator(".sw116c-overview-grid").wait_for(timeout=30000)
