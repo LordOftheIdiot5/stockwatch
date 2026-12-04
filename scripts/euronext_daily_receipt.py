@@ -27,6 +27,11 @@ def candidates_for_queue(queue,doc,today):
         seen.add(i)
         r=rows.get(i)
         if not r:continue
+        # A reviewed current issuer/segment mapping supersedes an older
+        # reference candidate. Never use the superseded candidate to price.
+        if r.get("sourceIdentity") and r.get("isin") and r.get("registryMic")=="XOSL":
+            if r.get("figi")!=c.get("figi"):raise ValueError("reviewed FIGI key conflict")
+            continue
         if (r.get("mic")!=c.get("mic") or r.get("figi")!=c.get("figi")
             or not valid_isin(c.get("isin")) or c.get("status")!="exact_candidate_join"
             or c.get("reviewRequired") is not True or c.get("pricePublicationAllowed") is not False):
