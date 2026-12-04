@@ -8,6 +8,12 @@ class Test(unittest.TestCase):
         d,q=select(self.fixture())
         self.assertEqual(q["variables"][0]["values"],["101"])
         self.assertEqual(parse("OMR20;EJKAT20;PRIS20;TID;INDHOLD\nKøbenhavn;Huse;Realiseret;2026K2;12345\n".encode(),d)["numericRows"],1)
+    def test_aarhus_exact_alias(self):
+        m=self.fixture();m["variables"][0]["values"]=[{"id":"751","text":"Århus"}]
+        d,_=select(m)
+        self.assertEqual(d["OMR20"],{"751":"Århus"})
+        m["variables"][0]["values"][0]["id"]="999"
+        with self.assertRaises(ValueError):select(m)
     def test_wrong_area(self):
         m=self.fixture();m["variables"][0]["values"][0]["text"]="Region Hovedstaden"
         with self.assertRaises(ValueError):select(m)
