@@ -22,7 +22,8 @@ def query(meta):
         labels[code]=dict(zip(keys,names))
         lc=code.lower()
         if lc=="region":
-            role="region";selected=[k for k in keys if k in TARGET and (names[keys.index(k)].split(" (")[0].strip()==TARGET[k])]
+            role="region";selected=[k for k in keys if k in TARGET and re.match(r"^"+re.escape(TARGET[k])+r"(?:$|[ (–-])",labels[code][k])]
+            print("N77_SSB_TARGET_LABELS "+json.dumps({k:labels[code].get(k) for k in TARGET},ensure_ascii=False),flush=True)
         elif lc in {"boligtype","bolig","dwellingtype","typebolig"}:
             role="segment";selected=keys
         elif lc=="contentscode":
@@ -57,9 +58,9 @@ def normalize(doc,roles,labels,stamp,raw_hash):
         period=coords[roles["period"]].replace("K","Q")
         if not re.fullmatch(r"20\d\dQ[1-4]",period):raise ValueError("period")
         flag=status.get(str(pos),"") if isinstance(status,dict) else status[int(pos)] if isinstance(status,list) and int(pos)<len(status) else ""
-        rows.append(["NO",geo,TARGET[geo],"municipality",segment,period,kind,value,flag,""])
+        rows.append(["NO",geo,labels[roles["region"]][geo],"municipality",segment,period,kind,value,flag,""])
     if not rows or not any(r[6]=="price-nok" for r in rows):raise ValueError("no price levels")
-    return {"schemaVersion":1,"retrievedAt":stamp,"fields":["source","geoCode","geography","geoType","segment","period","metric","value","flag","periodStatus"],"sources":{"NO":{"name":"Statistics Norway, StatBank 14310","url":"https://www.ssb.no/en/statbank1/table/14310/","license":"CC BY 4.0","sha256":raw_hash,"notes":"Municipal existing dwelling average registered purchase price per square metre, NOK/m²; quarterly. Sales counts separate. No FX conversion or combination with Finnish monthly prices."}},"rows":rows,"explicitNulls":missing}
+    return {"schemaVersion":1,"retrievedAt":stamp,"fields":["source","geoCode","geography","geoType","segment","period","metric","value","flag","periodStatus"],"sources":{"NO":{"name":"Statistics Norway, StatBank 14310","url":"https://www.ssb.no/en/statbank1/table/14310/","license":"CC BY 4.0","sha256":raw_hash,"notes":"Municipal existing dwelling average registered purchase price per square metre, NOK/m²; quarterly. Sales counts separate. No FX conversion or combination with Finnish monthly prices."}},"rows":rows,"explicitNulls":missing,"missingCells":math.prod(sizes)-len(rows)}
 def main():
     a=argparse.ArgumentParser();a.add_argument("--out",required=True);a.add_argument("--emit",action="store_true");args=a.parse_args()
     meta=json.loads(get());print("N77_SSB_METADATA "+json.dumps([{"code":v["code"],"text":v["text"],"examples":list(zip(v["values"],v["valueTexts"]))[:5]} for v in meta["variables"]]),flush=True)
