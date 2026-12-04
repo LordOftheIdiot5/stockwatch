@@ -305,6 +305,18 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             first,last=map(date.fromisoformat,weekly.groups())
                             assert first.weekday()==0 and last.weekday()==6 and (last-first).days==6 and last<date.fromisoformat(stamp.group(1)),"Weekly period invalid"
                             info.update({"date":stamp.group(1),"ageDays":age,"baseline":baseline,"universe":universe,"weekStart":str(first),"weekEnd":str(last)})
+                            paths=page.locator("#public-evidence-paths")
+                            assert paths.count()==1,"Public evidence section missing"
+                            assert paths.locator(".public-path").count()==3,"Public evidence story scope changed"
+                            assert paths.locator("ol li").count()==4,"Evidence path steps changed"
+                            assert page.locator("#evidence-graph,.graph-story,[data-link-status]").count()==0,"Review-only graph exposed"
+                            text=paths.inner_text()
+                            assert all(name in text for name in ("Astor Enerji","Siemens Energy","Hitachi Ltd.")),"Missing reviewed company relationship"
+                            assert "NKT" not in text and "Infineon" not in text,"Unresolved reference promoted"
+                            links=paths.locator('a[href^="https://"]').evaluate_all("(links)=>links.map(a=>a.href)")
+                            assert len(links)==9 and all(urlparse(u).scheme=="https" for u in links),"Evidence destination missing"
+                            info.update({"publicEvidenceStories":3,"publicEvidenceSteps":4,"reviewGraphIsolated":True})
+                            paths.scroll_into_view_if_needed()
                             page.locator("#daily").scroll_into_view_if_needed()
                         elif name=="stocks-delayed":
                             page.locator("#labDelayedFrame").wait_for(timeout=30000)

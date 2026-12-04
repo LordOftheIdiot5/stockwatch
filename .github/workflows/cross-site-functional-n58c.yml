@@ -39,6 +39,7 @@ jobs:
               assert {r['width'] for r in rows if r['page']==name}=={390,1440},name
           assert all(r.get('cboeRows',1)>0 for r in rows)
           assert all(r.get('universe',521)>=521 for r in rows if r['page']=='nordl-briefing')
+          assert all(r.get('publicEvidenceStories')==3 and r.get('publicEvidenceSteps')==4 and r.get('reviewGraphIsolated') is True for r in rows if r['page']=='nordl-briefing')
           generation=[r for r in rows if r['page']=='energy-renewables']
           assert all(len(r.get('generation',{}))==10 for r in generation)
           assert all(r.get('exactPhoto') is True for r in rows if r['page']=='leivro-detail')
