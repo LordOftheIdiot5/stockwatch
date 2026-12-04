@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T19:14:11Z",
+  "generated": "2026-12-04T19:21:02Z",
   "items": [
     {
       "id": "CAF.MC:32e43be58efff72bf6a8e093fe52d553b01daf1eb0274d27b78b26c987e44f6f",
@@ -1723,6 +1723,36 @@
       "priority": "normal"
     },
     {
+      "id": "EMBRAC-B.ST:6bf53248a63ae7e084a1425006eee0ee26f8aa9f546334c0b7148e40a80eb494",
+      "ticker": "EMBRAC-B.ST",
+      "name": "Embracer",
+      "sector": "Original ten",
+      "type": "news",
+      "headline": "Embracer Group Acquires IP Rights To ‘Lord Of The Rings’ And ‘The Hobbit’",
+      "english": null,
+      "publisher": "IMDb",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9CRWFEd0JxLVZubWdBNTV1SlgzMTZWQUlaRFJ3YjVMc2Zrc0dkUy1JZE40T2RYRjkzb2x2Ni00eHo2VjZfOUxQeFd0VlJaSVVuRHNxTEZueU1XUUdHZlNleW45OG9Fek0?oc=5",
+      "published": "2026-12-04T10:15:00Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "M&A",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: M&A"
+        }
+      ],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
+    },
+    {
       "id": "QLIRO.ST:9a4b3e8c1fb9f5d4e2d65c04a36f2c35b2755ec03432c84ac4d6112057522e70",
       "ticker": "QLIRO.ST",
       "name": "Qliro",
@@ -2548,56 +2578,31 @@
       ],
       "sourceDomain": "news.google.com",
       "priority": "high"
-    },
-    {
-      "id": "NOVO-B.CO:993cfcb6ce4a0feeec2ee4052874d4498969a53471f8c1740a8096c076a563c2",
-      "ticker": "NOVO-B.CO",
-      "name": "Novo Nordisk",
-      "sector": "Pharma & medtech",
-      "type": "news",
-      "headline": "Well-funded biotech taps Novo veteran as new CEO",
-      "english": null,
-      "publisher": "MedWatch",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE81YzhvaTVFd0RuZ2tCRFFtTDRRMDRjZC10M2ZUZjB4dXlSSFJJVFZxZnM1NTBOdWxtd0g2SHg2S21IYTdJbDdZUGpUY3FVUTUtOHZlZnJ5LUxnQ0JtYnpoNlpmY1lRdWJjdXNMVnlMVQ?oc=5",
-      "published": "2026-12-04T07:45:11Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "review",
-      "identityReviewReason": "no issuer-specific headline reference",
-      "identityTier": "review_candidate",
-      "category": "Management",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4069,
+  "totalStored": 4070,
   "limit": 100,
   "quality": {
-    "total": 4069,
-    "relevant": 2582,
+    "total": 4070,
+    "relevant": 2583,
     "review": 1320,
     "duplicates": 223,
     "issuerLinked": 496,
-    "namedReferences": 2253,
+    "namedReferences": 2254,
     "withheldFromIssuerEvents": 1320,
     "identityTiers": {
       "issuer_verified": 496,
-      "named_reference": 2253,
+      "named_reference": 2254,
       "review_candidate": 1320
     },
     "driverClassification": {
       "version": 1,
-      "classified": 811,
+      "classified": 812,
       "categories": {
         "numbers": 373,
         "prices": 13,
         "operations": 2,
-        "potential": 455,
+        "potential": 456,
         "risk": 3
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -2605,7 +2610,7 @@
     "categories": {
       "Earnings / results": 406,
       "Dividends": 38,
-      "M&A": 185,
+      "M&A": 186,
       "Guidance": 80,
       "Contracts": 370,
       "Capital & ownership": 6,
