@@ -37,6 +37,27 @@ def mapping(inventory,extra):
     pairs=defaultdict(list)
     for i,k in by_id.items():pairs[k].append(i)
     return {k:v[0] for k,v in pairs.items() if len(v)==1},known
+def expanded_inventory(base,expansion):
+    # Only existing reviewed listing identities enter this source's mapping.
+    # No new source or quote rights are implied by a research listing.
+    if expansion.get("schemaVersion")!=1 or expansion.get("baselineCount")!=len(base):
+        raise ValueError("expanded inventory scope")
+    ids={r["id"] for r in base}
+    if len(ids)!=len(base):raise ValueError("duplicate inventory")
+    pairs={(r["isin"],r["mic"]) for r in base if r.get("isin") and r.get("mic")}
+    accepted=[]
+    for r in expansion["records"]:
+        i=r["id"]
+        if i in ids or not i.startswith("grid:") or r.get("baselineMember") is not False or r.get("priceDate") is not None or r.get("priceStatus")!="not_connected":
+            raise ValueError("invalid expansion")
+        ids.add(i)
+        if r.get("mic") not in CCY or not valid_isin(r.get("isin") or ""):continue
+        if not str(r.get("listingSource","")).startswith("https://"):raise ValueError("missing listing source")
+        pair=(r["isin"],r["mic"])
+        if pair in pairs:raise ValueError("duplicate exact listing")
+        pairs.add(pair)
+        accepted.append({"id":i,"name":r["name"],"mic":r["mic"],"isin":r["isin"],"priceDate":None})
+    return base+accepted
 def acquire(url):
     u=urlsplit(url)
     if u.scheme!="https" or u.netloc!="cdn.cboe.com" or u.query or u.fragment or not re.fullmatch(r"/data/europe/equities/delayed_data/[^/]+/[A-Za-z0-9]+/(?:[A-Za-z0-9_-]+/)?eqt_(?:trade|posttrade)_CEUX_\d{8}_daily\.csv",u.path,re.I):raise ValueError("source URL")
@@ -101,6 +122,7 @@ def main():
     if args.publish_eod and not args.validate_eod:raise ValueError("EOD validation required")
     now=datetime.now(timezone.utc)
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
+    inv=expanded_inventory(inv,json.loads((ROOT/"data/grid-listing-expansion-v1.json").read_text()))
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
     targets,known=mapping(inv,fixed+private_records(now))
     raw=acquire(args.url_file.read_text().strip())
@@ -113,6 +135,7 @@ def main():
     eod=[] if args.validate_eod else None
     result=review(raw,targets,known,now,missing,eod)
     if args.validate_eod:
+        print("CBOE_EXPANDED_ACCEPTANCE "+json.dumps({"eligibleExpandedListings":[r["listingId"] for r in eod if r["listingId"].startswith("grid:")],"expandedTargets":sum(r["id"].startswith("grid:") for r in inv),"date":result["tradeDate"]}),flush=True)
         from cboe_eod import snapshot
         doc=snapshot(eod,now,args.url_file.read_text().strip())
         print("CBOE_EOD_VALIDATED "+json.dumps({"rows":len(doc["rows"]),"date":doc["date"],"publication":False,"policy":doc["policy"]}),flush=True)

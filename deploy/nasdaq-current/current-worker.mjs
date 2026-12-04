@@ -49,11 +49,11 @@ export default {async fetch(req,env){
  const rows=validate(s,now,target.records);
  const fullInventory=reportingInventory(inventory.records,gridExpansion);
  if(market==="cboe"){
-  const [aq,eur,cb]=await Promise.all([readAquis(env,inventory.records,target.records,now),readEuronext(env,inventory.records,now),readCboe(env,inventory.records,target.records,now)]);
+  const [aq,eur,cb]=await Promise.all([readAquis(env,inventory.records,target.records,now),readEuronext(env,inventory.records,now),readCboe(env,fullInventory,target.records,now)]);
   return new Response(cboeHtml(cb,combinedCoverage(fullInventory,rows,eur,aq,cb)),{status:cb.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
  if(["coverage","coverage-summary","coverage-expanded","coverage-summary-v2"].includes(market)){
-  const [aq,eur,cb]=await Promise.all([readAquis(env,inventory.records,target.records,now),readEuronext(env,inventory.records,now),readCboe(env,inventory.records,target.records,now)]);
+  const [aq,eur,cb]=await Promise.all([readAquis(env,inventory.records,target.records,now),readEuronext(env,inventory.records,now),readCboe(env,fullInventory,target.records,now)]);
   const groups={Nasdaq:rows,Euronext:eur,Aquis:aq,Cboe:cb};
   const original=coverageReport(inventory.records,groups,target.records,now);
   const isExpanded=market==="coverage-expanded"||market==="coverage-summary-v2";
@@ -63,11 +63,11 @@ export default {async fetch(req,env){
   return new Response(coverageHtml(report),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
  if(market==="aquis"){
-  const [aq,eur,cb]=await Promise.all([readAquis(env,inventory.records,target.records,now),readEuronext(env,inventory.records,now),readCboe(env,inventory.records,target.records,now)]);
+  const [aq,eur,cb]=await Promise.all([readAquis(env,inventory.records,target.records,now),readEuronext(env,inventory.records,now),readCboe(env,fullInventory,target.records,now)]);
   return new Response(aquisHtml(aq,combinedCoverage(fullInventory,rows,eur,aq,cb)),{status:aq.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
  if(market==="euronext"){
-  const [aq,eur,cb]=await Promise.all([readAquis(env,inventory.records,target.records,now),readEuronext(env,inventory.records,now),readCboe(env,inventory.records,target.records,now)]);
+  const [aq,eur,cb]=await Promise.all([readAquis(env,inventory.records,target.records,now),readEuronext(env,inventory.records,now),readCboe(env,fullInventory,target.records,now)]);
   return new Response(euronextHtml(eur,combinedCoverage(fullInventory,rows,eur,aq,cb)),{status:eur.length||aq.length||rows.length||cb.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
  const n=market?rows.filter(r=>r.mic===market).length:rows.length;
