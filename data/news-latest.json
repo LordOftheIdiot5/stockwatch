@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T21:54:33Z",
+  "generated": "2026-12-04T21:57:07Z",
   "items": [
     {
       "id": "SKA-B.ST:ae04f3af444724222ee624992a46d86fbaa368c090baadc4d2b9a9453be7f18e",
@@ -75,6 +75,31 @@
       "relevance": "review",
       "identityReviewReason": "no issuer-specific headline reference",
       "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "FCT.MI:162b89efd9472ec40e93dff988c46e5be3dd602962e29a509b372ac25ba9a179",
+      "ticker": "FCT.MI",
+      "name": "Fincantieri",
+      "sector": "Industry & defence",
+      "type": "news",
+      "headline": "Fincantieri, commessa da 120 milioni in Albania. La Borsa corre (+4,2%)",
+      "english": "Fincantieri secures a €120 million contract in Albania. The stock market surges (+4.2%)",
+      "publisher": "ItalyPost",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbG9wN2VtajhReVJHSEpoNG9JM2RyMktlNXZKOHFBXzBsTTUyVktxWWJfeHNaN0c4c2x4Qk5VUkdUcGZmdXNYRktSMnpZWERDbHlLbUZRRkZWUklyMUZMREpWU0d2RFF3SkU0UlhfTmdxTEJpQ3h1ZEhoOE1jajh2RnNfbDhsUy1qdGpRRUc2b2d1U3FiTTZNUGdUaDlmcDFyVVJqTFRvMXlEWm9uVm5Cck1DcVZ4bEU?oc=5",
+      "published": "2026-12-04T19:14:22Z",
+      "lang": "it",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -1918,6 +1943,36 @@
       "priority": "normal"
     },
     {
+      "id": "EMBRAC-B.ST:6bf53248a63ae7e084a1425006eee0ee26f8aa9f546334c0b7148e40a80eb494",
+      "ticker": "EMBRAC-B.ST",
+      "name": "Embracer",
+      "sector": "Original ten",
+      "type": "news",
+      "headline": "Embracer Group Acquires IP Rights To ‘Lord Of The Rings’ And ‘The Hobbit’",
+      "english": null,
+      "publisher": "IMDb",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9CRWFEd0JxLVZubWdBNTV1SlgzMTZWQUlaRFJ3YjVMc2Zrc0dkUy1JZE40T2RYRjkzb2x2Ni00eHo2VjZfOUxQeFd0VlJaSVVuRHNxTEZueU1XUUdHZlNleW45OG9Fek0?oc=5",
+      "published": "2026-12-04T10:15:00Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "M&A",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: M&A"
+        }
+      ],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
+    },
+    {
       "id": "QLIRO.ST:9a4b3e8c1fb9f5d4e2d65c04a36f2c35b2755ec03432c84ac4d6112057522e70",
       "ticker": "QLIRO.ST",
       "name": "Qliro",
@@ -2533,81 +2588,31 @@
       ],
       "sourceDomain": "news.google.com",
       "priority": "high"
-    },
-    {
-      "id": "FCT.MI:a6d22c6b3b192e05b471b1f0f81fae6b50ff64da24cadf4ddab9464cef658668",
-      "ticker": "FCT.MI",
-      "name": "Fincantieri",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "Fincantieri - Contratto da 120 milioni con l'Albania",
-      "english": "Fincantieri - €120 million contract with Albania",
-      "publisher": "Websim",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUk4tbzl5bFpscWRLQmFtMXNYSmxQWnJkZEJuMGNVYlpVUk83OUM5WjB4NDRVYnNqTEZFUVpTZHFxVktBbWl1SEk5Z042RHk2RE1sRncxeHpLRndoLUt6MjV6Nms4NjVraE5jMHAzc3N0Ymo0WGZsRWk0U0c1ZEpFRl81ZUFGb2E4WFE3NWY0NE5NUV9q?oc=5",
-      "published": "2026-12-04T08:18:00Z",
-      "lang": "it",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
-    },
-    {
-      "id": "FCT.MI:b643df26d4b0f698156cd6258ed2d00e889b56e0b4a4bc088d868af6eb2792b6",
-      "ticker": "FCT.MI",
-      "name": "Fincantieri",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "MARKET DRIVER: Fincantieri +1%, Isp conferma buy dopo nuovo contratto",
-      "english": "MARKET DRIVERS: Fincantieri +1%, Isp reiterates buy rating after new contract",
-      "publisher": "Milano Finanza",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOSWpKNXVsLVdjRUY2Nk9feGw0cm9KdHlPZkNSc1YtX3kxRUQ5NTZkN2pKbEpJY3NYSEtUMnBCa2dCdmV3SFZja0ZCbVpMSlExWHZGcTdNNzVUNTYxY3RtS0JPX2RjZDl5bTRyS0xjQXBVeS13R3pMZHNrSFAtRDZLLWZfaGxvRWl4ak1jUldKb0VRdkxqMWxKcEotOEliV290dUpTUXQ1YzJuRmtmU2hJSHZJQlRZa1BqVVRlSHVfeDJmeUFIdWxUbmlR?oc=5",
-      "published": "2026-12-04T08:14:00Z",
-      "lang": "it",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4078,
+  "totalStored": 4080,
   "limit": 100,
   "quality": {
-    "total": 4078,
-    "relevant": 2587,
+    "total": 4080,
+    "relevant": 2589,
     "review": 1324,
     "duplicates": 223,
     "issuerLinked": 496,
-    "namedReferences": 2258,
+    "namedReferences": 2260,
     "withheldFromIssuerEvents": 1324,
     "identityTiers": {
       "issuer_verified": 496,
-      "named_reference": 2258,
+      "named_reference": 2260,
       "review_candidate": 1324
     },
     "driverClassification": {
       "version": 1,
-      "classified": 815,
+      "classified": 816,
       "categories": {
         "numbers": 375,
         "prices": 13,
         "operations": 2,
-        "potential": 457,
+        "potential": 458,
         "risk": 3
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -2615,12 +2620,12 @@
     "categories": {
       "Earnings / results": 409,
       "Dividends": 38,
-      "M&A": 185,
+      "M&A": 186,
       "Guidance": 81,
       "Contracts": 371,
       "Capital & ownership": 6,
       "Management": 152,
-      "General": 2836
+      "General": 2837
     }
   }
 }
