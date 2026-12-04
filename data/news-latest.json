@@ -1,6 +1,31 @@
 {
-  "generated": "2026-12-04T20:16:43Z",
+  "generated": "2026-12-04T20:32:29Z",
   "items": [
+    {
+      "id": "SAP.DE:8e1b87367cec46836d8c9f91d6837dd0c1dfb934775c9751c797e7d8cb987a2b",
+      "ticker": "SAP.DE",
+      "name": "SAP",
+      "sector": "Original ten",
+      "type": "news",
+      "headline": "SAP Aktie Prognose: Analysten sehen im Schnitt 238 Euro bei einem Kurs von 191 – trägt die KI-Wende die Erholung der Walldorfer?",
+      "english": null,
+      "publisher": "AktienCheck.de",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORnkzNW9wOWR6QWl0Y3hzM3ZsYmF5ckM1LXpPUUw0dWVfaENPTGpldmdNQnVQTHA2TnZLZmp2cGpldUdWcVBKVGxUNFhfWDJIclpkYUE4ODJzQWhLcEVRQU1RazY4Rm1KaDN5bzhtOW1sWDJhS3p2MlZrZzZLMTlSbDNEWVVlNXVtMXAxVHJ3ZlVXZ3hMOXpBdUl1OWdWSEZ3aHoyb0VvVzJLNVli?oc=5",
+      "published": "2026-12-04T20:13:04Z",
+      "lang": "de",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "review",
+      "identityReviewReason": "no issuer-specific headline reference",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
     {
       "id": "ASML.AS:5a922534f8c3a2f6af249768c5188313ca17eee09bf5382c484763362e556384",
       "ticker": "ASML.AS",
@@ -2548,52 +2573,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "SKA-B.ST:a846742c464ccaae68f988ce2bd99be94b046f8a972cf62dbb3812c565244738",
-      "ticker": "SKA-B.ST",
-      "name": "Skanska",
-      "sector": "Construction",
-      "type": "news",
-      "headline": "Skanska landar order värd 680 miljoner",
-      "english": null,
-      "publisher": "Placera.se",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPQWN2cTM3YUphR3pDeDVteHZsUGNFMjFSU2ZfR0ZfS3BzSFNMbWc5b1lUWEdjRE5hQUI1QXpWVHZZbjMxY01xemtrOEQycjd1ejNpSlNWZmpnbloxMG93dG9KTGxORnFoSmQtQWRENjg4RVF6WjkzblByZVZlN2VxZ05wYzhfMUU?oc=5",
-      "published": "2026-12-04T07:51:48Z",
-      "lang": "sv",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Contracts",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "potential",
-          "basis": "headline category: Contracts"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
     }
   ],
-  "totalStored": 4072,
+  "totalStored": 4074,
   "limit": 100,
   "quality": {
-    "total": 4072,
+    "total": 4074,
     "relevant": 2584,
-    "review": 1321,
+    "review": 1323,
     "duplicates": 223,
     "issuerLinked": 496,
     "namedReferences": 2255,
-    "withheldFromIssuerEvents": 1321,
+    "withheldFromIssuerEvents": 1323,
     "identityTiers": {
       "issuer_verified": 496,
       "named_reference": 2255,
-      "review_candidate": 1321
+      "review_candidate": 1323
     },
     "driverClassification": {
       "version": 1,
@@ -2608,14 +2603,14 @@
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
     },
     "categories": {
-      "Earnings / results": 407,
+      "Earnings / results": 408,
       "Dividends": 38,
       "M&A": 185,
       "Guidance": 81,
       "Contracts": 370,
       "Capital & ownership": 6,
       "Management": 152,
-      "General": 2833
+      "General": 2834
     }
   }
 }
