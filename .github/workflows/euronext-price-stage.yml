@@ -10,11 +10,19 @@ on:
       - 'scripts/euronext_free_display.py'
       - 'tests/test_euronext_free_display.py'
       - 'scripts/euronext_daily_receipt.py'
+      - 'scripts/euronext_price_coverage.py'
+      - 'scripts/oslo_source_identities_n59c.py'
+      - 'data/oslo-source-identities-n59c.json'
+      - 'scripts/private_trade_bars.py'
       - '.github/workflows/euronext-price-stage.yml'
   pull_request:
     paths:
       - 'scripts/euronext_price_stage.py'
       - 'scripts/euronext_daily_receipt.py'
+      - 'scripts/euronext_price_coverage.py'
+      - 'scripts/oslo_source_identities_n59c.py'
+      - 'data/oslo-source-identities-n59c.json'
+      - 'scripts/private_trade_bars.py'
       - 'scripts/euronext-internal-daily-policy.json'
       - 'scripts/euronext-free-display-policy.json'
       - 'scripts/euronext_free_display.py'
@@ -56,6 +64,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_euronext_archive_preflight.py' -v
           python -m unittest discover -s tests -p 'test_euronext_daily_receipt.py' -v
           python -m unittest discover -s tests -p 'test_euronext_free_display.py' -v
+          python -m unittest discover -s tests -p 'test_oslo_source_identities_n59c.py' -v
       - name: Verify private archive approval before downloading exchange files
         if: github.event_name == 'workflow_dispatch' && inputs.retain_private
         env:
