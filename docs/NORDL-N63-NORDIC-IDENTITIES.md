@@ -10,3 +10,7 @@ Official issuer/exchange share evidence; fixed references only. The existing sta
 - `registry:XCSE:BBG000C7VJK2` — AAB, DK0060868966, XCSE, DKK: Aalborg Boldspilklub Copenhagen ordinary shares. [Evidence](https://view.news.eu.nasdaq.com/view?id=bc60aefeed2a188acca6576bec68d4578&lang=en).
 
 Both Cboe and Aquis must run against the actual files and Worker tests must pass before activation. Existing coverage is not incremented based on mappings alone.
+
+## N64 — remaining unmapped Nordic identity
+
+UIE Plc `registry:XCSE:BBG000BQYT35` — UIE, MT0002400118, XCSE, DKK. Official issuer [share information](https://uie.dk/share-information) confirms single share class, Nasdaq Copenhagen and ISIN. [Nasdaq name and ISIN change notice](https://view.news.eu.nasdaq.com/view?id=b6a90eb66adaccdd75a3fbca9d7a6a086&lang=en) confirms effective 16 May 2022. No quote, primary MIC change or FIGI revalidation. Source tests and runtime receipt must pass; mapping alone does not count as a price.
