@@ -9,6 +9,8 @@ test("only exact listing ID on existing display routes",()=>{
  assert.equal(listingScope(url("/cboe?listing=%3Cscript%3E"),"cboe"),false);
  assert.equal(listingScope(url("/cboe?other=X"),"cboe"),false);
  assert.equal(listingScope(url("/cboe"),"cboe"),null);
+ assert.equal(listingScope(url("/cboe?listing=ref%3AXHEL%3ASTE%20A"),"cboe"),"ref:XHEL:STE A");
+ assert.equal(listingScope(url("/euronext?listing=ref%3AXLON%3ABP%2F"),"euronext"),"ref:XLON:BP/");
 });
 test("no partial listing, symbol, or cross-class substitution",()=>{
  const rows=[{listingId:"ref:XSTO:VOLV.A",symbol:"VOLV"},{listingId:"ref:XSTO:VOLV.B",symbol:"VOLV"},{listingId:"VOLV-B.ST"}];

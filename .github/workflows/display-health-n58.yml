@@ -9,6 +9,10 @@ on:
       - 'terminal.html'
       - 'workspaces-v59.css'
       - 'tests/browser_check_delayed_prices_n58b.py'
+      - 'v4.js'
+      - 'company.html'
+      - 'company-v50.css'
+      - 'tests/browser_check_company_prices_n60.py'
       - 'index.html'
       - 'tests/test_screener_v51.mjs'
       - '.github/workflows/display-health-n58.yml'
@@ -32,6 +36,8 @@ jobs:
           python -m playwright install --with-deps chromium
           python scripts/browser_health_n58.py --local
           python tests/browser_check_delayed_prices_n58b.py
+          node --check v4.js
+          python tests/browser_check_company_prices_n60.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

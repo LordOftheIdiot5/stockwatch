@@ -742,7 +742,7 @@ function renderUSReference(root,ticker){
  return true;
 }
 function mountCompanyDelayedPrices(root,id){
- if(!root||typeof id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9:._-]{0,119}$/.test(id))return;
+ if(!root||typeof id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9:._ \/-]{0,119}$/.test(id))return;
  const banner=root.querySelector('.sw-company-banner');if(!banner)return;
  const panel=document.createElement('section');panel.className='sw-company-block sw-company-delayed';panel.setAttribute('aria-label','Source-specific delayed prices');
  const title=document.createElement('h2');title.textContent='Source-specific delayed prices';
