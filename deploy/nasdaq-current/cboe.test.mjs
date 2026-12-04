@@ -16,3 +16,5 @@ test("four-source summary and clear alternate venue",()=>{
  assert.match(h,/Nasdaq\/Euronext\/Aquis\/Cboe/);
  assert.match(h,/not the primary exchange official closing price/);
 });
+
+test("reviewed expanded identities accept only matching CEUX observations",()=>{const identity={id:"grid:XETR:ENR",name:"Siemens Energy",mic:"XETR",isin:"DE000ENER6Y0"};const r={...row,listingId:identity.id,mic:"XETR",isin:identity.isin};assert.equal(validateCboe({...doc,rows:[r]},[identity],[],now).length,1);assert.equal(validateCboe({...doc,rows:[{...r,isin:"DE0005190003"}]},[identity],[],now).length,0);assert.equal(validateCboe({...doc,rows:[r]},[],[],now).length,0)});
