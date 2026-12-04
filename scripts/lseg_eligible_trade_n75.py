@@ -54,7 +54,12 @@ def review(batches,targets,session,now):
             if tags&{"CANC","AMND"} or typ in {"CANC","AMND","C","A"}:
                 cancel.add(key);blocked.add(ident);counts["corrections"]+=1;continue
             if tags-{"ALGO"} or typ not in {""}:counts["excludedFlagsOrType"]+=1;continue
-            if get("sourcevenue")!="XLON":counts["otherSourceVenue"]+=1;continue
+            # sourceVenue is a numeric feed code, not the execution MIC.
+            # Historical public XLON sample reports code 1; retain exact XLON
+            # execution-MIC requirement and separately report aggregate codes.
+            source=get("sourcevenue")
+            counts["sourceVenue_"+(source if re.fullmatch(r"[0-9]{1,4}",source) else "other")]+=1
+            if source not in {"1","XLON"}:counts["otherSourceVenue"]+=1;continue
             if get("instrumentidentificationcodetype") not in {"","ISIN","ISIN_CODE"}:counts["typeMismatch"]+=1;continue
             # UK monetary regulatory reports specify major currency units.
             # Do not silently convert GBX/GBp or nonmonetary notation.
