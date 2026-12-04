@@ -84,6 +84,7 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             page.wait_for_function("()=>!document.querySelector('#labDelayedCoverage').textContent.startsWith('Checking')",timeout=15000)
                             status=page.locator("#labDelayedCoverage").inner_text()
                             info["coverage"]=status[:240]
+                            if not status.startswith("Warning:") and not __import__("re").search(r"\d+ / (?:52[1-9]|5[3-9]\d|[6-9]\d\d|1000) combined dated listings",status):issue("stock_delayed_cohort_mismatch","Delayed-price summary does not show expanded research universe")
                             if status.startswith("Warning:"):issue("stock_delayed_coverage_unavailable",status[:240])
                             frame=page.frame_locator("#labDelayedFrame")
                             frame.locator("h1").wait_for(timeout=20000)
