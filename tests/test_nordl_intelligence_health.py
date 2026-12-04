@@ -1,0 +1,46 @@
+import sys,json,unittest,copy,hashlib
+from pathlib import Path
+from datetime import datetime,timezone
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from nordl_intelligence_health import audit,HOSTS
+class IntelligenceHealthTests(unittest.TestCase):
+    def fixture(self):
+        dates="2026-12-04T00:00:00Z";d={}
+        for k in HOSTS:
+            data={"version":"test","records":[{}]*(17 if k=="sentinel" else 166)}
+            if k=="sentinel":data.update(organizations=[{}]*7,organizationEvidence=[{}]*2)
+            else:data.update(marketMappings=[{}]*156,jurisdictionResearch=[{}]*11)
+            counts={x:len(data[y]) for x,y in ([("records","records"),("organizations","organizations"),("organization_evidence","organizationEvidence")] if k=="sentinel" else [("records","records"),("market_mappings","marketMappings"),("jurisdiction_research","jurisdictionResearch")])}
+            d[k,"data.json"]=data
+            d[k,"api/storage"]={"kind":k,"status":"ok","storage":"cloudflare-d1","version":"test","retainedReleases":2,"documents":[{"path":"data.json","sha256":hashlib.sha256(json.dumps(data).encode()).hexdigest()}],"counts":counts,"marketObservations":5981,"marketCandles":5981,"marketCollector":"not-enabled"}
+            d[k,"api/source-monitor"]={"status":"ok","checkedAt":dates,"retainedRuns":1,"rows":[{"id":str(i),"status":"unchanged"} for i in range(3)]}
+        rows=[{"code":str(i%186)} for i in range(1790)]
+        d["sentinel","national-statistics.json"]={"retrievedAt":dates,"rows":rows}
+        d["sentinel","api/national-statistics"]={"status":"ok","retainedSnapshots":1,"retrievedAt":dates,"sourceUpdated":"2026-11-11","observations":1790,"countries":186}
+        rows=[{"cc":str(i),"entries":14,"future":0} for i in range(30)]
+        p={"commit":"test","rows":rows,"totalEntries":420,"futureEntries":0,"lastDataUpdate":"2026-12-03","generatedAt":dates}
+        d["crypto","mica-country.json"]=p;d["crypto","api/mica-country"]={**copy.deepcopy(p),"status":"ok","retainedSnapshots":1}
+        return d
+    def run_audit(self,d):
+        def get(url):
+            for k,host in HOSTS.items():
+                if url.startswith(host):return json.dumps(d[k,url.removeprefix(host)]),{}
+            raise ValueError("Unexpected URL")
+        return audit(get,datetime(2026,12,4,12,tzinfo=timezone.utc))
+    def test_baselines_and_known_gap(self):
+        a=self.run_audit(self.fixture());self.assertEqual(a["status"],"ok");self.assertEqual(len(a["checks"]),6);self.assertIn("knownCoverageGap",a["metrics"]["crypto"])
+    def test_regression_detected(self):
+        d=self.fixture();d["crypto","api/storage"]["marketCandles"]=5980
+        a=self.run_audit(d);self.assertEqual(a["status"],"critical");self.assertIn("crypto_d1",[i["code"] for i in a["issues"]])
+    def test_version_mismatch_and_mica_mismatch(self):
+        d=self.fixture();d["sentinel","api/storage"]["version"]="old";d["crypto","api/mica-country"]["totalEntries"]=419
+        a=self.run_audit(d);self.assertEqual(a["status"],"critical");self.assertEqual({i["code"] for i in a["issues"]},{"sentinel_d1","crypto_structured_dataset"})
+    def test_pending_and_failed_source_warning(self):
+        d=self.fixture();d["sentinel","api/source-monitor"]={"status":"not-run"};d["crypto","api/source-monitor"]["rows"][0]["status"]="unavailable"
+        a=self.run_audit(d);self.assertEqual(a["status"],"degraded");self.assertEqual(len(a["issues"]),2)
+    def test_stale_monitor_warning(self):
+        d=self.fixture();d["sentinel","api/source-monitor"]["checkedAt"]="2026-11-20T00:00:00Z";a=self.run_audit(d);self.assertIn("sentinel_source_monitor_stale",[i["code"] for i in a["issues"]])
+
+    def test_hash_detects_same_version_stale_archive(self):
+        d=self.fixture();d["sentinel","data.json"]["other"]="changed"
+        a=self.run_audit(d);self.assertEqual(a["status"],"critical");self.assertIn("sentinel_d1",[i["code"] for i in a["issues"]])
