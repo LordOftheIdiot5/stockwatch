@@ -1,27 +1,38 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-04T15:37:13Z",
+  "generated": "2026-12-04T15:48:29Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-04T15:37:13Z",
-      "lastSuccess": "2026-12-04T15:37:13Z",
+      "lastAttempt": "2026-12-04T15:48:29Z",
+      "lastSuccess": "2026-12-04T15:48:29Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-04T15:37:13Z",
-      "lastSuccess": "2026-12-04T15:37:13Z",
+      "lastAttempt": "2026-12-04T15:48:29Z",
+      "lastSuccess": "2026-12-04T15:48:29Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:fa5db635b944a9cce15639f551ec93a015aadade51457dd5125350d5d70d7c87",
+      "title": "Listing of Vertiseit AB (publ) on Nasdaq Stockholm",
+      "published": "2026-12-04T15:41:39Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b97bc1ee3059b9120c05d3362439c0537&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:a27085684b7d5d0b9fc963346d6db67922fdfcff97b4a0698d3db4a53ae7b108",
       "title": "Listing of subscription rights and paid subscription shares of BioInvent International aktiebolag (publ)",
