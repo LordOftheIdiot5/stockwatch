@@ -21,7 +21,10 @@ def discover(doc,now):
             name=r.get("fileName","")
             if not isinstance(name,str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,120}\.gz",name):continue
             gzip_names.append(name)
-            if not name.upper().startswith(venue):continue
+            # Official Turquoise Europe section currently advertises TQEX
+            # daily filenames; do not infer execution MIC from the file prefix.
+            prefixes=("TGHE-","TQEX-") if venue=="TGHE" else ("ECEU-",)
+            if not name.upper().startswith(prefixes):continue
             m=re.search(r"(?<!\d)(\d{4}-\d{2}-\d{2}|\d{8})(?!\d)",name)
             if not m:continue
             s=m[1];day=date.fromisoformat(s if "-" in s else s[:4]+"-"+s[4:6]+"-"+s[6:])

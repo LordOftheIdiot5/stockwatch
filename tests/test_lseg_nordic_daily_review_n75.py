@@ -6,7 +6,7 @@ from lseg_nordic_daily_review_n75 import discover,targets_for,review
 NOW=datetime(2026,12,4,21,tzinfo=timezone.utc)
 class Nordic(unittest.TestCase):
  def test_only_advertised_gzip_daily(self):
-    doc={"result":{"initialPayloadResponse":{"fileDetails":{"Turquoise Europe Post-Trade Documents":[{"fileName":"TGHE-post-2026-12-04.csv.gz","fileKey":"fixture"},{"fileName":"TGHE-post-2026-12-04T16_25.csv.gz","fileKey":"minute"}]}}}}
+    doc={"result":{"initialPayloadResponse":{"fileDetails":{"Turquoise Europe Post-Trade Documents":[{"fileName":"TQEX-post-2026-12-04.csv.gz","fileKey":"fixture"},{"fileName":"TQEX-post-2026-12-04T16_25.csv.gz","fileKey":"minute"}]}}}}
     self.assertEqual(discover(doc,NOW)["TGHE"][2],"fixture")
  def test_exact_identity_currency(self):
     inv=[{"id":"a","mic":"XSTO","isin":"SE0000106270"},{"id":"b","mic":"XCSE","isin":"SE0000106270"}]
