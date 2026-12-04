@@ -3,11 +3,12 @@ import mapping from "../../scripts/nasdaq_official_csv_targets.json";
 import inventory from "../../data/listing-coverage-v1.json";
 import references from "../../data/research-targets.json";
 import expansion from "../../data/research-expansion.json";
+import gridExpansion from "../../data/grid-listing-expansion-v1.json";
 import {expandedTargets,coverageCounts} from "../nasdaq-common/reference.mjs";
 import {displayHealth} from "./health.mjs";
 import {readEuronext,combinedCoverage,euronextHtml} from "./euronext.mjs";
 import {readAquis,aquisHtml} from "./aquis.mjs";
-import {coverageReport,coverageHtml,summaryResponse} from "./coverage.mjs";
+import {coverageReport,coverageHtml,summaryResponse,reportingInventory,expandedSummaryResponse} from "./coverage.mjs";
 import {readCboe,cboeHtml} from "./cboe.mjs";
 const PORTAL="https://tradereports.nasdaq.com/shares/trade-reports/post-trade";
 const markets={XHEL:"Helsinki",XCSE:"Copenhagen",XSTO:"Stockholm"};
@@ -40,7 +41,7 @@ export function html(rows,market,checked,coverage=null,health=null){
 }
 export default {async fetch(req,env){
  const u=new URL(req.url),market=u.pathname==="/"?"":u.pathname.slice(1);
- if(req.method!=="GET"||u.search||(market&&market!=="euronext"&&market!=="aquis"&&market!=="coverage"&&market!=="coverage-summary"&&market!=="cboe"&&!Object.hasOwn(markets,market)))return new Response("Not found",{status:404});
+ if(req.method!=="GET"||u.search||(market&&market!=="euronext"&&market!=="aquis"&&market!=="coverage"&&market!=="coverage-summary"&&market!=="coverage-summary-v2"&&market!=="coverage-expanded"&&market!=="cboe"&&!Object.hasOwn(markets,market)))return new Response("Not found",{status:404});
  let s=null,status=null;try{s=await env.NASDAQ_CURRENT.get("current",{type:"json",cacheTtl:30})}catch{}
  try{status=await env.NASDAQ_CURRENT.get("cloud-collector-status",{type:"json",cacheTtl:30})}catch{}
  const now=Date.now();
@@ -50,9 +51,13 @@ export default {async fetch(req,env){
   const [aq,eur,cb]=await Promise.all([readAquis(env,inventory.records,target.records,now),readEuronext(env,inventory.records,now),readCboe(env,inventory.records,target.records,now)]);
   return new Response(cboeHtml(cb,combinedCoverage(inventory.records,rows,eur,aq,cb)),{status:cb.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
- if(market==="coverage"||market==="coverage-summary"){
+ if(["coverage","coverage-summary","coverage-expanded","coverage-summary-v2"].includes(market)){
   const [aq,eur,cb]=await Promise.all([readAquis(env,inventory.records,target.records,now),readEuronext(env,inventory.records,now),readCboe(env,inventory.records,target.records,now)]);
-  const report=coverageReport(inventory.records,{Nasdaq:rows,Euronext:eur,Aquis:aq,Cboe:cb},target.records,now);
+  const groups={Nasdaq:rows,Euronext:eur,Aquis:aq,Cboe:cb};
+  const original=coverageReport(inventory.records,groups,target.records,now);
+  const isExpanded=market==="coverage-expanded"||market==="coverage-summary-v2";
+  const report=isExpanded?{...coverageReport(reportingInventory(inventory.records,gridExpansion),groups,target.records,now),cohort:"expanded-research"}:original;
+  if(market==="coverage-summary-v2")return expandedSummaryResponse(report,original,req.headers.get("Origin"));
   if(market==="coverage-summary")return summaryResponse(report,req.headers.get("Origin"));
   return new Response(coverageHtml(report),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
