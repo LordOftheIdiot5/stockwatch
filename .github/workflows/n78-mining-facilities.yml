@@ -1,0 +1,30 @@
+name: N78 USGS mining facility source review
+on:
+  pull_request:
+    paths:
+      - 'scripts/mining_facilities_review_n78.py'
+      - 'tests/test_mining_facilities_review_n78.py'
+      - 'scripts/mining_facilities_normalize_n78.py'
+      - 'tests/test_mining_facilities_normalize_n78.py'
+      - '.github/workflows/n78-mining-facilities.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python tests/test_mining_facilities_review_n78.py
+      - run: python scripts/mining_facilities_review_n78.py
+      - run: python tests/test_mining_facilities_normalize_n78.py
+      - run: python scripts/mining_facilities_normalize_n78.py --out "$RUNNER_TEMP/mineral-facilities.sqlite" --receipt "$RUNNER_TEMP/mineral-facilities-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n78-mineral-facility-research-db
+          path: |
+            ${{ runner.temp }}/mineral-facilities.sqlite
+            ${{ runner.temp }}/mineral-facilities-receipt.json
+          retention-days: 30
