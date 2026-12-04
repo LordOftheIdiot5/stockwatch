@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T15:02:02Z",
+  "generated": "2026-12-04T15:07:33Z",
   "items": [
     {
       "id": "YAR.OL:bdaf7a13432c0f6f86fd872c3b246155e1ae6af4a6478bdb7f122f58a5d71a36",
@@ -70,6 +70,31 @@
       "relevance": "review",
       "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
       "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "FCT.MI:076729a3bd45841a7bd6c3008b1c2ab8d265c9b04261cf094385fcf5394492d3",
+      "ticker": "FCT.MI",
+      "name": "Fincantieri",
+      "sector": "Industry & defence",
+      "type": "news",
+      "headline": "Fincantieri: nuovo contratto per una nave militare in Albania",
+      "english": "Fincantieri: new contract for a military vessel in Albania",
+      "publisher": "Benzinga Italia",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQME9QeFJJZ3BPNGUzYlNfbWQ5aF83UFljVm8wSWlITG5wb2xvcXJsOTJnTEMxRDJnbjdUSFE2cjY3bHB6M1pROXRCdy1nN01wNFM3YWVpSEhjX24xVmp2b2M1SXBnZFJxTW5xTFo5d0JHRWk5WUV0SV94aGVacm9wQUdfeVZ2c3VkSEg0T0gtWXVCUF9ubzVyaDFORnNuMndRaWI3bVlONDhIU1Z3c1VsWDVnNUxlN3M2RkE?oc=5",
+      "published": "2026-12-04T14:28:06Z",
+      "lang": "it",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -1796,6 +1821,36 @@
       "priority": "normal"
     },
     {
+      "id": "SKA-B.ST:1c8ee3b8754feb70b76aca29f4df96fe46234434d4048a5bf0caae7a4bf3084d",
+      "ticker": "SKA-B.ST",
+      "name": "Skanska",
+      "sector": "Construction",
+      "type": "news",
+      "headline": "Skanska Signs USD 72 Million Contract for California Clinical Lab",
+      "english": null,
+      "publisher": "TipRanks",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOXdTR0cyc3Vpay1rRDloY3hZT2xoTHFQTFI0MFJFRG4wMjB2dENGMlRJUWhnc2ZxX241RFVUODdCbjEtYTV5RGxmbjFZbFZxNGNNcmlJYkV4SG90ZGE0NE9BUFI1OGtEbGRxNE14VG5MMm9Yb0NzSUJCUVFrZ01HNzU0dHhKOGpvdjNYTXllNVNHak5KRS1mVmVtWEpmaDltbjJxR3hMb0dlbEtSaTF4VGY0NzRiMXYx?oc=5",
+      "published": "2026-12-04T07:21:49Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: Contracts"
+        }
+      ],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
+    },
+    {
       "id": "SKA-B.ST:6b7880f1bdeb20a38cbea5ec61a6bf1a25ced61347ea3abb9873ba954196f242",
       "ticker": "SKA-B.ST",
       "name": "Skanska",
@@ -2524,81 +2579,31 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "AIR.PA:3aae518d9d8827f13223a5b905cd06598f2535e3e88a9452d43fc18c4669db71",
-      "ticker": "AIR.PA",
-      "name": "Airbus",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "FAA orders Airbus A220 throttle replacements after thrust lever jams in flight",
-      "english": null,
-      "publisher": "AeroTime",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9lOWd6OThQQzhNTEJCZ0N4TnJreGRuTktOeTc0MXFVcFhNUUN1c29MWEM4djZ6eTIyNzBuWGEwV3pid212TkhlWEhOWjRRc0puemh0ODZ4d0RmVnpiS011NVZyemtJY3hsTW5HQVhGZUlCQzE2dE9TREJDMHrSAYIBQVVfeXFMT3JxbFZpTUdEcVgxV3YxeUpRVG5fRVhSdl9XUUhxZTBxQmVDdmdfMTRrUHVMSFM1RDJsNTFpZWdKZFJ1bC0xdGVYS1VUd1QwR2hGQlFIbXN2LUhybUtFZy1oaXNtaDlLekZ1NW9fT2h4bmVWelI5M3pyQWxEMy1NdlpGQQ?oc=5",
-      "published": "2026-12-03T22:09:21Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "review",
-      "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
-    },
-    {
-      "id": "SKA-B.ST:98cf1039677728478ea511aa9768c9fdda3e1954061380560fc95d2148ecf3f0",
-      "ticker": "SKA-B.ST",
-      "name": "Skanska",
-      "sector": "Construction",
-      "type": "news",
-      "headline": "Skanska tar laboratoriumorder i USA",
-      "english": null,
-      "publisher": "Privata Affärer",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaE5LYmxKNzFydHlfTmRhbkRtVXhiWm0tbC1LYU9remRGZFFpejNxQnptRlVqWEcxSi1hUE50TDNQbzlxTkduVl9mcWl3Ri1xc2VTOTVzX3dKNE5lQjhuZmI0ZUFVbmNsSDhFbGJTOGVpYWp0UHhGM2swZWJScmpVbS1jMmVQZGxXMlFJSFZ3?oc=5",
-      "published": "2026-12-03T21:51:00Z",
-      "lang": "sv",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4030,
+  "totalStored": 4032,
   "limit": 100,
   "quality": {
-    "total": 4030,
-    "relevant": 2559,
+    "total": 4032,
+    "relevant": 2561,
     "review": 1307,
     "duplicates": 219,
     "issuerLinked": 496,
-    "namedReferences": 2227,
+    "namedReferences": 2229,
     "withheldFromIssuerEvents": 1307,
     "identityTiers": {
       "issuer_verified": 496,
-      "named_reference": 2227,
+      "named_reference": 2229,
       "review_candidate": 1307
     },
     "driverClassification": {
       "version": 1,
-      "classified": 803,
+      "classified": 804,
       "categories": {
         "numbers": 371,
         "prices": 13,
         "operations": 2,
-        "potential": 449,
+        "potential": 450,
         "risk": 3
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -2608,10 +2613,10 @@
       "Dividends": 38,
       "M&A": 183,
       "Guidance": 80,
-      "Contracts": 364,
+      "Contracts": 365,
       "Capital & ownership": 6,
       "Management": 149,
-      "General": 2806
+      "General": 2807
     }
   }
 }

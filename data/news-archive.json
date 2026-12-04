@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T15:02:02Z",
+  "generated": "2026-12-04T15:07:33Z",
   "items": [
     {
       "id": "YAR.OL:bdaf7a13432c0f6f86fd872c3b246155e1ae6af4a6478bdb7f122f58a5d71a36",
@@ -70,6 +70,31 @@
       "relevance": "review",
       "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
       "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "FCT.MI:076729a3bd45841a7bd6c3008b1c2ab8d265c9b04261cf094385fcf5394492d3",
+      "ticker": "FCT.MI",
+      "name": "Fincantieri",
+      "sector": "Industry & defence",
+      "type": "news",
+      "headline": "Fincantieri: nuovo contratto per una nave militare in Albania",
+      "english": "Fincantieri: new contract for a military vessel in Albania",
+      "publisher": "Benzinga Italia",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQME9QeFJJZ3BPNGUzYlNfbWQ5aF83UFljVm8wSWlITG5wb2xvcXJsOTJnTEMxRDJnbjdUSFE2cjY3bHB6M1pROXRCdy1nN01wNFM3YWVpSEhjX24xVmp2b2M1SXBnZFJxTW5xTFo5d0JHRWk5WUV0SV94aGVacm9wQUdfeVZ2c3VkSEg0T0gtWXVCUF9ubzVyaDFORnNuMndRaWI3bVlONDhIU1Z3c1VsWDVnNUxlN3M2RkE?oc=5",
+      "published": "2026-12-04T14:28:06Z",
+      "lang": "it",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -1794,6 +1819,36 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
+    },
+    {
+      "id": "SKA-B.ST:1c8ee3b8754feb70b76aca29f4df96fe46234434d4048a5bf0caae7a4bf3084d",
+      "ticker": "SKA-B.ST",
+      "name": "Skanska",
+      "sector": "Construction",
+      "type": "news",
+      "headline": "Skanska Signs USD 72 Million Contract for California Clinical Lab",
+      "english": null,
+      "publisher": "TipRanks",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOXdTR0cyc3Vpay1rRDloY3hZT2xoTHFQTFI0MFJFRG4wMjB2dENGMlRJUWhnc2ZxX241RFVUODdCbjEtYTV5RGxmbjFZbFZxNGNNcmlJYkV4SG90ZGE0NE9BUFI1OGtEbGRxNE14VG5MMm9Yb0NzSUJCUVFrZ01HNzU0dHhKOGpvdjNYTXllNVNHak5KRS1mVmVtWEpmaDltbjJxR3hMb0dlbEtSaTF4VGY0NzRiMXYx?oc=5",
+      "published": "2026-12-04T07:21:49Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: Contracts"
+        }
+      ],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
     },
     {
       "id": "SKA-B.ST:6b7880f1bdeb20a38cbea5ec61a6bf1a25ced61347ea3abb9873ba954196f242",
