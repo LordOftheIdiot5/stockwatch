@@ -1,0 +1,27 @@
+name: N78 facility explorer browser acceptance
+on:
+  pull_request:
+    paths:
+      - 'materials.html'
+      - 'mineral-facilities-n78.js'
+      - 'data/mineral-facility-summary-n78.json'
+      - 'tests/browser_check_facilities_n78.py'
+      - '.github/workflows/n78-facility-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_check_facilities_n78.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n78-facilities-screenshots
+          path: visual-audit/facilities-n78/
+          if-no-files-found: warn
