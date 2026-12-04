@@ -735,10 +735,26 @@ function renderUSReference(root,ticker){
  const jump=document.createElement('a');jump.className='sw-soft-btn';jump.href='#secCompanyFinancials';jump.textContent='Financial statements ↓';root.querySelector('.sw-company-links')?.prepend(jump);
  if(entity)rel.mount($('companyCommercialNetwork'),state.relationships,{selected:entity,review:state.relationshipReview,photos:null});
  const lens=window.StockwatchCompanyEvents,initial=lens?lens.select(state.archive?.items,{ticker:row.symbol,cik:row.cik}):[];
+ mountCompanyDelayedPrices(root,'ref:'+target.id);
  const map=document.createElement('section');map.id='companyDriverMap';map.className='sw-panel';financial.after(map);
  const driverMap=window.StockwatchDriverMap?.mount(map,{company:{...row,ticker:row.id,driverKey:row.id},config:state.intelligence,load:get,events:initial,sections:root});
  if(lens){const section=document.createElement('section');section.className='sw-panel sw-panel-pad';section.id='companyEventLens';section.dataset.companySection='filings';root.append(section);lens.mount(section,initial,{sourceStatus:'Latest saved updates'});lens.load(get).then(items=>{if(section.isConnected){const records=lens.select(items,{ticker:row.symbol,cik:row.cik});lens.mount(section,records);driverMap?.updateEvents(records)}}).catch(()=>{});}
  return true;
+}
+function mountCompanyDelayedPrices(root,id){
+ if(!root||typeof id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9:._-]{0,119}$/.test(id))return;
+ const banner=root.querySelector('.sw-company-banner');if(!banner)return;
+ const panel=document.createElement('section');panel.className='sw-company-block sw-company-delayed';panel.setAttribute('aria-label','Source-specific delayed prices');
+ const title=document.createElement('h2');title.textContent='Source-specific delayed prices';
+ const note=document.createElement('p');note.className='sw-meta';note.textContent='Separate current informational displays, exact listing only. These observations are not official closing prices or comparable returns. Local history and scanner statistics remain unchanged.';
+ const label=document.createElement('label');label.textContent='Price source ';
+ const select=document.createElement('select');select.setAttribute('aria-label','Company price source');
+ for(const [key,name] of [['cboe','Cboe daily aggregate'],['euronext','Euronext delayed trade'],['aquis','Aquis delayed trade'],['','Nasdaq Nordic delayed trade']]){const opt=document.createElement('option');opt.value=key;opt.textContent=name;select.append(opt);}
+ label.append(select);
+ const link=document.createElement('a');link.className='sw-textlink';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open this source separately ↗';
+ const frame=document.createElement('iframe');frame.title='Exact listing source-specific delayed price';frame.setAttribute('sandbox','');frame.referrerPolicy='no-referrer';frame.loading='lazy';
+ function update(){const url='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/'+select.value+'?listing='+encodeURIComponent(id);frame.src=url;link.href=url;}
+ select.addEventListener('change',update);panel.append(title,note,label,link,frame);banner.after(panel);update();
 }
 function companyPage(){
  const requested=new URLSearchParams(location.search).get('ticker');
@@ -754,7 +770,7 @@ function companyPage(){
  const financial=item.financialEvidence==='international'?'theme-international-financials':item.financialEvidence==='sec_annual'?'theme-financials':null;
  const links=[['Official listing evidence',item.listingSource],['Business exposure source',item.exposureSource]].map(([label,url])=>safe(url)?'<a class="sw-soft-btn" href="'+E(safe(url))+'">'+E(label)+' ↗</a>':'').join('');
  const related=[item.sameIssuerAs,item.relatedGroupId].filter(Boolean).map(id=>{const other=state.gridListings.records.find(r=>r.id===id);return other?'<a class="sw-soft-btn" href="company.html?ticker='+encodeURIComponent(id)+'">'+E(other.name)+' ↗</a>':''}).join('');
- root.innerHTML='<section class="sw-panel sw-panel-pad" id="grid-company-profile"><div class="sw-company-banner"><div class="sw-company-heading"><div class="sw-ws-eyebrow">'+E(item.mic)+' / '+E(item.symbol)+'</div><h2>'+E(item.name)+'</h2><p>'+E(item.sector)+'</p></div><div class="sw-company-last"><small>Price source</small><strong>Not connected</strong><small>Research listing · no market observation</small></div></div><div class="sw-identity-grid">'+[['Market',item.market],['Exchange MIC',item.mic],['Ticker',item.symbol],['ISIN',item.isin||'Not yet confirmed']].map(([k,x])=>'<div><small>'+E(k)+'</small><b>'+E(x)+'</b></div>').join('')+'</div><h3>Business exposure</h3><p>'+E(item.description)+'</p><h3>Research focus</h3><p>'+E(item.research)+'</p><div class="sw-company-links">'+links+(financial?'<a class="sw-soft-btn" href="investment-themes.html#'+financial+'">Financial evidence ↗</a>':'')+related+'<a class="sw-soft-btn" href="https://energy.nordl.dev/grid-supply.html">Grid requirements ↗</a><a class="sw-soft-btn" href="stocks.html?coverage=all">All research listings ↗</a></div><p class="sw-meta">Source-linked listing research; no connected quotes, fabricated financials or inferred supplier contracts.</p></section>';window.StockwatchGridUpdates?.mountCompany(root,item,get);return;
+ root.innerHTML='<section class="sw-panel sw-panel-pad" id="grid-company-profile"><div class="sw-company-banner"><div class="sw-company-heading"><div class="sw-ws-eyebrow">'+E(item.mic)+' / '+E(item.symbol)+'</div><h2>'+E(item.name)+'</h2><p>'+E(item.sector)+'</p></div><div class="sw-company-last"><small>Price source</small><strong>Not connected</strong><small>Research listing · no market observation</small></div></div><div class="sw-identity-grid">'+[['Market',item.market],['Exchange MIC',item.mic],['Ticker',item.symbol],['ISIN',item.isin||'Not yet confirmed']].map(([k,x])=>'<div><small>'+E(k)+'</small><b>'+E(x)+'</b></div>').join('')+'</div><h3>Business exposure</h3><p>'+E(item.description)+'</p><h3>Research focus</h3><p>'+E(item.research)+'</p><div class="sw-company-links">'+links+(financial?'<a class="sw-soft-btn" href="investment-themes.html#'+financial+'">Financial evidence ↗</a>':'')+related+'<a class="sw-soft-btn" href="https://energy.nordl.dev/grid-supply.html">Grid requirements ↗</a><a class="sw-soft-btn" href="stocks.html?coverage=all">All research listings ↗</a></div><p class="sw-meta">Source-linked listing research; no connected quotes, fabricated financials or inferred supplier contracts.</p></section>';mountCompanyDelayedPrices(root,item.id);window.StockwatchGridUpdates?.mountCompany(root,item,get);return;
  }
  if(!c&&renderUSReference(root,ticker))return;
  if(!c&&target){const evidence=(state.researchCoverage?.records||[]).find(x=>x.id===target.id&&x.mic===target.mic&&x.symbol===target.symbol&&x.isin===target.isin);
@@ -792,6 +808,7 @@ async function openStock(t){
  '<section class="sw-company-block" data-company-section="peers"><div class="sw-section-row"><h2>Sector peers</h2><a class="sw-textlink" href="stocks.html?sector='+encodeURIComponent(c.sector||'')+'">Explore sector ↗</a></div><p class="sw-meta">Peers share the Stockwatch sector classification; this is not a verified ownership, competitive or supply-chain relationship. Price changes use the latest scanner observations.</p><div class="sw-company-peers">'+(peers.map(p=>'<a class="sw-peer" href="company.html?ticker='+encodeURIComponent(p.ticker)+'"><strong>'+E(p.name)+'</strong><small>'+E(p.ticker)+' · '+E(p.exchange||'')+'</small><span class="'+sign(p.changePct)+'">'+E(p.unavailable?'Unavailable':P(p.changePct))+'</span></a>').join('')||'<div class="sw-note">No other tracked listing in this sector.</div>')+'</div></section>'+
  '<section class="sw-company-block" data-company-section="events">'+(research?research.actionHTML(t,events,issuer):'<p class="sw-note">Corporate-event coverage unavailable.</p>')+'</section>'+
  '<section class="sw-company-block" data-company-section="identity">'+instrumentIdentityPanel(c.ticker)+'</section><section class="sw-company-block" data-company-section="drivers" id="companyDrivers"></section>'+intelligencePanel(c)+'</div></section>';
+ if(page==='company')mountCompanyDelayedPrices(container,t);
  const rel=window.StockwatchRelationships;
  if(rel){
   const banner=container.querySelector('.sw-company-banner'),photo=rel.photo(state.companyPhotos,t);

@@ -12,6 +12,7 @@ import {readEuronext,combinedCoverage,euronextHtml} from "./euronext.mjs";
 import {readAquis,aquisHtml} from "./aquis.mjs";
 import {coverageReport,coverageHtml,summaryResponse,reportingInventory,expandedSummaryResponse} from "./coverage.mjs";
 import {readCboe,cboeHtml} from "./cboe.mjs";
+import {listingScope,scopeRows} from "./listing-scope.mjs";
 const PORTAL="https://tradereports.nasdaq.com/shares/trade-reports/post-trade";
 const markets={XHEL:"Helsinki",XCSE:"Copenhagen",XSTO:"Stockholm"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -43,7 +44,8 @@ export function html(rows,market,checked,coverage=null,health=null){
 }
 export default {async fetch(req,env){
  const u=new URL(req.url),market=u.pathname==="/"?"":u.pathname.slice(1);
- if(req.method!=="GET"||u.search||(market&&market!=="euronext"&&market!=="aquis"&&market!=="coverage"&&market!=="coverage-summary"&&market!=="coverage-summary-v2"&&market!=="coverage-expanded"&&market!=="cboe"&&!Object.hasOwn(markets,market)))return new Response("Not found",{status:404});
+ const scope=listingScope(u,market);
+ if(req.method!=="GET"||scope===false||(market&&market!=="euronext"&&market!=="aquis"&&market!=="coverage"&&market!=="coverage-summary"&&market!=="coverage-summary-v2"&&market!=="coverage-expanded"&&market!=="cboe"&&!Object.hasOwn(markets,market)))return new Response("Not found",{status:404});
  let s=null,status=null;try{s=await env.NASDAQ_CURRENT.get("current",{type:"json",cacheTtl:30})}catch{}
  try{status=await env.NASDAQ_CURRENT.get("cloud-collector-status",{type:"json",cacheTtl:30})}catch{}
  const now=Date.now();
@@ -51,9 +53,11 @@ export default {async fetch(req,env){
  const rows=validate(s,now,target.records);
  const originalInventory=reviewedOslo(inventory.records,osloIdentities);
  const fullInventory=reportingInventory(originalInventory,gridExpansion);
+ if(scope&&!fullInventory.some(r=>r.id===scope))return new Response("Unknown listing",{status:404});
+ const scoped=r=>scopeRows(r,scope);
  if(market==="cboe"){
   const [aq,eur,cb]=await Promise.all([readAquis(env,originalInventory,target.records,now),readEuronext(env,originalInventory,now),readCboe(env,fullInventory,target.records,now)]);
-  return new Response(cboeHtml(cb,combinedCoverage(fullInventory,rows,eur,aq,cb)),{status:cb.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
+  return new Response(cboeHtml(scoped(cb),combinedCoverage(fullInventory,rows,eur,aq,cb)),{status:scoped(cb).length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
  if(["coverage","coverage-summary","coverage-expanded","coverage-summary-v2"].includes(market)){
   const [aq,eur,cb]=await Promise.all([readAquis(env,originalInventory,target.records,now),readEuronext(env,originalInventory,now),readCboe(env,fullInventory,target.records,now)]);
@@ -67,12 +71,12 @@ export default {async fetch(req,env){
  }
  if(market==="aquis"){
   const [aq,eur,cb]=await Promise.all([readAquis(env,originalInventory,target.records,now),readEuronext(env,originalInventory,now),readCboe(env,fullInventory,target.records,now)]);
-  return new Response(aquisHtml(aq,combinedCoverage(fullInventory,rows,eur,aq,cb)),{status:aq.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
+  return new Response(aquisHtml(scoped(aq),combinedCoverage(fullInventory,rows,eur,aq,cb)),{status:scoped(aq).length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
  if(market==="euronext"){
   const [aq,eur,cb]=await Promise.all([readAquis(env,originalInventory,target.records,now),readEuronext(env,originalInventory,now),readCboe(env,fullInventory,target.records,now)]);
-  return new Response(euronextHtml(eur,combinedCoverage(fullInventory,rows,eur,aq,cb)),{status:eur.length||aq.length||rows.length||cb.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
+  return new Response(euronextHtml(scoped(eur),combinedCoverage(fullInventory,rows,eur,aq,cb)),{status:(scope?scoped(eur).length:eur.length||aq.length||rows.length||cb.length)?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
- const n=market?rows.filter(r=>r.mic===market).length:rows.length;
- return new Response(html(rows,market,s?.checkedAt,coverageCounts(fullInventory,rows),displayHealth(s,status,now,target.records.length,rows.length)),{status:n?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
+ const n=market?scoped(rows).filter(r=>r.mic===market).length:scoped(rows).length;
+ return new Response(html(scoped(rows),market,s?.checkedAt,coverageCounts(fullInventory,rows),displayHealth(s,status,now,target.records.length,rows.length)),{status:n?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
 }};
