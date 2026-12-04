@@ -1,52 +1,50 @@
 {
-  "generated": "2026-12-04T20:32:20+00:00",
+  "generated": "2026-12-04T21:26:00+00:00",
   "meaning": "HTTP transport-level requests only; success does not establish that a feed returned usable data.",
   "providers": {
     "Yahoo prices": {
       "requests": 139,
       "succeeded": 139,
       "failed": 0,
-      "avgLatencyMs": 82.4,
+      "avgLatencyMs": 82.6,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-04T20:31:53+00:00",
+      "lastSuccessAt": "2026-12-04T21:25:25+00:00",
       "lastFailureAt": null
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 312.1,
+      "avgLatencyMs": 436.1,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-04T20:31:55+00:00",
+      "lastSuccessAt": "2026-12-04T21:25:27+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 371.8,
+      "avgLatencyMs": 984.4,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-04T20:31:56+00:00",
+      "lastSuccessAt": "2026-12-04T21:25:28+00:00",
       "lastFailureAt": null
     },
     "Google News": {
       "requests": 598,
-      "succeeded": 536,
-      "failed": 62,
-      "avgLatencyMs": 336.9,
-      "errorTypes": {
-        "HTTPError": 62
-      },
-      "lastSuccessAt": "2026-12-04T20:32:13+00:00",
-      "lastFailureAt": "2026-12-04T20:32:12+00:00"
+      "succeeded": 598,
+      "failed": 0,
+      "avgLatencyMs": 375.3,
+      "errorTypes": {},
+      "lastSuccessAt": "2026-12-04T21:25:47+00:00",
+      "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 2245.5,
+      "avgLatencyMs": 1403.4,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-04T20:31:55+00:00",
+      "lastSuccessAt": "2026-12-04T21:25:27+00:00",
       "lastFailureAt": null
     }
   }
