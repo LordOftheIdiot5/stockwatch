@@ -1,12 +1,12 @@
 // Read one designated current-only snapshot, never list or read historical R2 objects.
 const KEY="euronext-current/v1/latest.json";
 const TERMS="https://marketdata.euronext.com/data-reporting-service/trades-file";
-const CCY={XOSL:"NOK",XPAR:"EUR",XAMS:"EUR",XBRU:"EUR",XLIS:"EUR",XDUB:"EUR",XMIL:"EUR"};
+const CCY={XOSL:"NOK",MERK:"NOK",XOAS:"NOK",XPAR:"EUR",XAMS:"EUR",XBRU:"EUR",XLIS:"EUR",XDUB:"EUR",XMIL:"EUR"};
 const KIND="observed_central_order_book_last_trade_not_official_close";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stamp=s=>typeof s==="string"&&/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(s)?Date.parse(s):NaN;
 const day=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
-const zones={XOSL:"Europe/Oslo",XPAR:"Europe/Paris",XAMS:"Europe/Amsterdam",XBRU:"Europe/Brussels",XLIS:"Europe/Lisbon",XDUB:"Europe/Dublin",XMIL:"Europe/Rome"};
+const zones={XOSL:"Europe/Oslo",MERK:"Europe/Oslo",XOAS:"Europe/Oslo",XPAR:"Europe/Paris",XAMS:"Europe/Amsterdam",XBRU:"Europe/Brussels",XLIS:"Europe/Lisbon",XDUB:"Europe/Dublin",XMIL:"Europe/Rome"};
 const localDay=(t,mic)=>{const a=new Intl.DateTimeFormat("en-CA",{timeZone:zones[mic],year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(t));const v=Object.fromEntries(a.map(x=>[x.type,x.value]));return v.year+"-"+v.month+"-"+v.day};
 export function validateEuronext(doc,inventory,now){
  if(!doc||doc.schemaVersion!==1||doc.source!=="Euronext"||doc.sourceTerms!==TERMS||
