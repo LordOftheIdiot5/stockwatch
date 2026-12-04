@@ -60,7 +60,11 @@ def main():
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
     targets={r["isin"]:r["id"] for r in inv if r.get("mic")=="XLON" and not r.get("priceDate")}
     if len(targets)!=6 or any(not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}[0-9]",i) for i in targets):raise ValueError("London cohort changed")
-    files=choose(json.loads(read(API+"files",16*1024*1024)),datetime.now(timezone.utc))
+    doc=json.loads(read(API+"files",16*1024*1024))
+    offered=doc["result"]["initialPayloadResponse"]["fileDetails"]["LSE Post-Trade Documents"]
+    names=[x["fileName"] for x in offered if isinstance(x.get("fileName"),str) and re.fullmatch(r"XLON-post-\d{4}-\d{2}-\d{2}T\d{2}_\d{2}\.csv",x["fileName"])]
+    print("N75_LSEG_INVENTORY "+json.dumps({"offered":len(offered),"recognized":len(names),"first":min(names,default=None),"last":max(names,default=None)}),flush=True)
+    files=choose(doc,datetime.now(timezone.utc))
     matched=set();reports=[]
     for name,key in files:
         signed=json.loads(read(API+"download?"+urlencode({"fileName":key}),65536))["result"]["preSignedUrl"]
@@ -73,4 +77,6 @@ if __name__=="__main__":
     except HTTPError as e:
         print("N75_LSEG_HTTP "+str(e.code),flush=True);raise SystemExit(1)
     except (OSError,ValueError,TypeError,KeyError) as e:
-        print("N75_LSEG_FAILURE "+type(e).__name__,flush=True);raise SystemExit(1)
+        labels={"unexpected source response","source size","download host","file inventory","file key","ambiguous file","no offered closing-period files","source headers","ambiguous normalized headers","source schema","row bounds","London cohort changed"}
+        reason=str(e) if type(e) is ValueError and str(e) in labels else "unclassified"
+        print("N75_LSEG_FAILURE "+json.dumps({"type":type(e).__name__,"reason":reason}),flush=True);raise SystemExit(1)
