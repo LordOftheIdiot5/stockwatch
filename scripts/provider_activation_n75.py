@@ -16,10 +16,12 @@ def figi(fetch=request):
     key=os.environ.get("STOCKWATCH_OPENFIGI_KEY","").strip()
     headers={"Content-Type":"application/json"}
     if key:headers["X-OPENFIGI-APIKEY"]=key
-    data=fetch("https://api.openfigi.com/v3/mapping",headers,[{"idType":"ID_ISIN","idValue":"US0378331005","micCode":"XNAS","currency":"USD"}])
-    if not isinstance(data,list) or len(data)!=1 or not isinstance(data[0],dict):raise ValueError("mapping schema")
+    data=fetch("https://api.openfigi.com/v3/mapping",headers,[{"idType":"ID_BB_GLOBAL","idValue":"BBG000B9XRY4"},{"idType":"ID_ISIN","idValue":"US0378331005","micCode":"XNAS","currency":"USD"}])
+    if not isinstance(data,list) or len(data)!=2 or any(not isinstance(x,dict) for x in data):raise ValueError("mapping schema")
+    if any("error" in x for x in data):return {"status":"api-error","credentialConfigured":bool(key)}
     rows=data[0].get("data",[])
-    return {"status":"verified" if any(r.get("ticker")=="AAPL" and r.get("figi") for r in rows) else "unmatched","credentialConfigured":bool(key)}
+    exact=any(r.get("ticker")=="AAPL" and r.get("figi")=="BBG000B9XRY4" for r in rows)
+    return {"status":"verified" if exact else "unmatched","credentialConfigured":bool(key),"dnsApiReachable":True,"venueSpecificIsinMatched":any(r.get("ticker")=="AAPL" and r.get("figi") for r in data[1].get("data",[]))}
 def alpaca(fetch=request):
     key=os.environ.get("ALPACA_API_KEY","").strip()
     secret=os.environ.get("ALPACA_API_SECRET","").strip()

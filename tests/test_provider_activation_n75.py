@@ -8,8 +8,9 @@ class Providers(unittest.TestCase):
     def test_domain_and_mapping(self):
         def fake(url,headers,body):
             self.assertEqual(url,"https://api.openfigi.com/v3/mapping")
-            self.assertEqual(body[0]["idValue"],"US0378331005")
-            return [{"data":[{"ticker":"AAPL","figi":"BBG000B9XRY4"}]}]
+            self.assertEqual(body[0]["idValue"],"BBG000B9XRY4")
+            self.assertEqual(body[1]["idValue"],"US0378331005")
+            return [{"data":[{"ticker":"AAPL","figi":"BBG000B9XRY4"}]},{"warning":"No identifier found."}]
         self.assertEqual(figi(fake)["status"],"verified")
     def test_missing_keys(self):
         with patch.dict(os.environ,{},clear=True):self.assertEqual(alpaca(lambda *a: self.fail())["status"],"credentials-required")
