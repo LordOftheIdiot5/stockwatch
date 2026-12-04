@@ -75,6 +75,38 @@ def graph(registry,expansion,baseline,as_of):
     keys={(e["from"],e["to"],e["kind"]) for e in edges}
     if len(keys)!=len(edges):raise ValueError("duplicate graph edge")
     return {"schemaVersion":1,"asOf":str(as_of),"publication":"review_candidate_only","notice":"Existing reviewed source snapshots; no new source acquisition or certified market quotes. Listing references are not verified corporate identity equivalences. No inferred causation or earnings.","nodes":sorted(nodes.values(),key=lambda x:x["id"]),"edges":sorted(edges,key=lambda x:(x["from"],x["to"],x["kind"])),"stories":stories,"summary":{"stories":len(stories),"linkedStories":sum(s["linkStatus"]!="unresolved" for s in stories),"unresolvedStories":sum(s["linkStatus"]=="unresolved" for s in stories),"nodes":len(nodes),"edges":len(edges)}}
+# Explicitly reviewed public facts already in the public briefing; do not
+# automatically promote every linked story or copy internal listing metadata.
+PUBLIC_PATHS={
+    "event:astor-us-contract":(("grid:XIST:ASTOR","issuer_disclosed_event","https://www.kap.org.tr/tr/Bildirim/1575359"),),
+    "event:siemens-us-capex":(("grid:XETR:ENR","issuer_disclosed_event","https://www.siemens-energy.com/global/en/home/press-releases/siemens-energy-is-investing--1-billion-and-creating-highly-skill.html"),),
+    "event:hitachi-ms":(("grid:hitachi-energy","operating_entity_announced_investment","https://www.hitachienergy.com/news-and-events/press-releases/2026/09/hitachi-deepens-commitment-to-u-s-manufacturing-with-528-million-mississippi-transformer-factory"),("grid:XTKS:6501","documented_operating_subsidiary","https://www.hitachienergy.com/company/company-profile")),
+}
+PUBLIC_NAMES={"grid:XIST:ASTOR":"Astor Enerji","grid:XETR:ENR":"Siemens Energy","grid:hitachi-energy":"Hitachi Energy","grid:XTKS:6501":"Hitachi Ltd."}
+PUBLIC_LABELS={"issuer_disclosed_event":"Issuer disclosed event · listing reference","operating_entity_announced_investment":"Operating company announced investment","documented_operating_subsidiary":"Documented operating subsidiary → listed parent reference"}
+def public_projection(g,as_of):
+    """Allowlisted evidence paths, not the underlying review graph or raw prices."""
+    if g["publication"]!="review_candidate_only" or day(g["asOf"])!=as_of:raise ValueError("graph date/scope")
+    nodes=index(g["nodes"])
+    stories={s["eventId"]:s for s in g["stories"]}
+    if len(stories)!=len(g["stories"]):raise ValueError("duplicate story")
+    rows=[]
+    for event,approved in PUBLIC_PATHS.items():
+        s=stories.get(event)
+        if not s:continue
+        if s["linkStatus"]=="unresolved":continue
+        if day(s["publishedOn"])>as_of or day(s["reviewedOn"])>as_of:raise ValueError("future public story")
+        origin=event;steps=[]
+        for target,kind,source in approved:
+            hits=[x for x in g["edges"] if (x["from"],x["to"],x["kind"],x["source"])==(origin,target,kind,source)]
+            if len(hits)!=1 or nodes[target]["name"]!=PUBLIC_NAMES[target]:raise ValueError("public path evidence changed")
+            edge=hits[0]
+            if day(edge["sourceDate"])>as_of or day(edge["reviewedOn"])>as_of:raise ValueError("future edge")
+            steps.append({"name":PUBLIC_NAMES[target],"relationship":PUBLIC_LABELS[kind],"source":https(source),"referenceDate":edge["sourceDate"],"reviewedOn":edge["reviewedOn"]})
+            origin=target
+        if s["source"]!=approved[0][2] or nodes[event]["source"]!=s["source"] or nodes[event]["name"]!=s["title"]:raise ValueError("public event changed")
+        rows.append({"title":s["title"],"publishedOn":s["publishedOn"],"source":s["source"],"steps":steps})
+    return {"schemaVersion":1,"publication":"public_evidence_paths_noindex","asOf":str(as_of),"stories":rows,"notice":"Editorial evidence paths from the existing public grid briefing; listing references are not proof of realized revenue, earnings or price impact. Announced investments are not operating capacity. Reference dates for corporate relationships are review dates."}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--as-of",required=True,type=day);p.add_argument("--data-dir",type=Path,default=ROOT/"data");p.add_argument("--out",required=True,type=Path);a=p.parse_args()
     docs=[json.loads((a.data_dir/name).read_text(encoding="utf-8")) for name in ("grid-evidence-registry-v1.json","grid-listing-expansion-v1.json","listing-coverage-v1.json")]

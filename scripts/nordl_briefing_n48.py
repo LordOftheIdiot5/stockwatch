@@ -208,7 +208,22 @@ def render_graph_preview(graph):
         cards.append(f'<article class="graph-story" data-link-status="{e(s["linkStatus"])}"><small>{e(status)} · published {e(s["publishedOn"])}</small><h3>{e(s["title"])}</h3><p>{e(s["fact"])}</p><p><b>Research interpretation:</b> {e(s["interpretation"])}</p><details><summary>Inspect {len(rows)} evidence relationships</summary><ul class="graph-paths">{"".join(rows)}</ul></details><p><b>Next:</b> {e(s["nextResearch"])}</p></article>')
     return f'<section id="evidence-graph"><h2>Evidence graph · review preview</h2><p>{e(graph["notice"])}</p><p>{e(summary["stories"])} stories · {e(summary["linkedStories"])} source-linked · {e(summary["unresolvedStories"])} unresolved · {e(summary["nodes"])} nodes · {e(summary["edges"])} relationships</p><div class="graph-grid">{"".join(cards) or "<p>No eligible stories.</p>"}</div></section>'
 
-def render(d,*,graph_preview=None):
+def render_public_paths(d):
+    if not d or not d.get("stories"):return ""
+    if d["publication"]!="public_evidence_paths_noindex":raise ValueError("public path scope")
+    e=lambda v:escape(str(v),quote=True)
+    from urllib.parse import urlsplit
+    def source(url):
+        u=urlsplit(url)
+        if u.scheme!="https" or not u.hostname or u.username or u.password:raise ValueError("public source URL")
+        return e(url)
+    cards=[]
+    for story in d["stories"]:
+        steps="".join(f'<li><b>{e(x["name"])}</b><small>{e(x["relationship"])} · reference {e(x["referenceDate"])} · reviewed {e(x["reviewedOn"])} · <a href="{source(x["source"])}">Evidence</a></small></li>' for x in story["steps"])
+        cards.append(f'<article class="public-path"><small>Published {e(story["publishedOn"])}</small><h3>{e(story["title"])}</h3><ol class="graph-paths">{steps}</ol><p><a href="{source(story["source"])}">Original announcement</a></p></article>')
+    return f'<section id="public-evidence-paths"><h2>Company and infrastructure connections</h2><p>{e(d["notice"])}</p><div class="graph-grid">{"".join(cards)}</div><p><a href="#grid">Read the documented developments and limitations</a> · <a href="https://energy.nordl.dev/grid-supply.html">Energy supply-chain research</a> · <a href="https://stocks.nordl.dev/investment-themes.html">Stockwatch investment themes</a></p></section>'
+
+def render(d,*,graph_preview=None,public_paths=None):
     e=lambda v:escape(str(v),quote=True)
     daily,week=d["daily"],d["weekly"]
     stock=daily["stockwatch"];products=daily["leivro"]
@@ -225,8 +240,8 @@ def render(d,*,graph_preview=None):
     f="".join(f'<tr><th>{e(r["route"])}</th><td>{e(r["date"])}</td><td>{e(r["value"])}</td><td>{e(r["changePct"] if r["changePct"] is not None else "Unavailable")}%</td></tr>' for r in week["freight"])
     gaps="".join(f'<li>{e(k)}: unavailable or invalid</li>' for k in d["unavailable"])
     public=d["publication"]=="public_aggregate_noindex"
-    graph_html="" if public else render_graph_preview(graph_preview)
-    graph_nav="" if public else '<a href="#evidence-graph">Evidence graph</a>'
+    graph_html=render_public_paths(public_paths) if public else render_graph_preview(graph_preview)
+    graph_nav=('<a href="#public-evidence-paths">Company connections</a>' if graph_html else "") if public else '<a href="#evidence-graph">Evidence graph</a>'
     edition="SOURCE-LINKED PUBLIC AGGREGATES" if public else "REVIEW CANDIDATE"
     footer="Source-dated public aggregates · no raw quote data or inferred causation." if public else "Preview only · source-dated facts; no automatic conclusions about causation or investment returns."
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Nordl Intelligence Briefing</title><style>
@@ -237,7 +252,9 @@ def main():
     p.add_argument("--as-of",required=True,type=day);p.add_argument("--energy-file",required=True,type=Path)
     p.add_argument("--leivro-file",required=True,type=Path);p.add_argument("--out",required=True,type=Path)
     p.add_argument("--public-aggregate",action="store_true");p.add_argument("--fetch-public-context",action="store_true")
+    p.add_argument("--public-evidence-paths",action="store_true")
     a=p.parse_args()
+    if a.public_evidence_paths and not a.public_aggregate:p.error("public evidence paths require public aggregate edition")
     live_html=None;us_grid=None;observed_at=None
     if a.fetch_public_context:
         try:
@@ -248,13 +265,15 @@ def main():
     d=build(load(ROOT/"data/listing-coverage-v1.json"),load(ROOT/"data/shipping-open.json"),load(a.energy_file),load(a.leivro_file),a.as_of,live_html=live_html,observed_at=observed_at,us_grid=us_grid,public_aggregate=a.public_aggregate,expansion=load(ROOT/"data/grid-listing-expansion-v1.json"))
     a.out.mkdir(parents=True,exist_ok=True)
     (a.out/"briefing.json").write_text(json.dumps(d,indent=2,allow_nan=False)+"\n",encoding="utf-8")
-    graph_preview=None
-    if not a.public_aggregate:
-        from nordl_evidence_graph_n75 import graph
+    graph_preview=None;public_paths=None
+    if not a.public_aggregate or a.public_evidence_paths:
+        from nordl_evidence_graph_n75 import graph,public_projection
         try:
-            graph_preview=graph(load(ROOT/"data/grid-evidence-registry-v1.json"),load(ROOT/"data/grid-listing-expansion-v1.json"),load(ROOT/"data/listing-coverage-v1.json"),a.as_of)
+            candidate=graph(load(ROOT/"data/grid-evidence-registry-v1.json"),load(ROOT/"data/grid-listing-expansion-v1.json"),load(ROOT/"data/listing-coverage-v1.json"),a.as_of)
+            if a.public_aggregate:public_paths=public_projection(candidate,a.as_of)
+            else:graph_preview=candidate
         except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
             print("N75_GRAPH_PREVIEW_UNAVAILABLE "+type(exc).__name__)
-    (a.out/"briefing.html").write_text(render(d,graph_preview=graph_preview),encoding="utf-8")
+    (a.out/"briefing.html").write_text(render(d,graph_preview=graph_preview,public_paths=public_paths),encoding="utf-8")
     print("NORDL_BRIEFING "+json.dumps({"date":d["asOf"],"week":d["weekly"]["start"],"weeklyFreight":len(d["weekly"]["freight"]),"weeklyReservoirs":len(d["weekly"]["reservoirs"]),"unavailable":d["unavailable"],"publication":d["publication"]}))
 if __name__=="__main__":main()
