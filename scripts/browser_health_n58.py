@@ -242,6 +242,23 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             info.update({"detailPurchaseEntries":len(searches),"detailPurchaseSearches":sum(len(x) for x in searches.values()),"detailPurchaseJourney":True})
                             info.update({"exactPhoto":True,"photoBytes":len(asset.body()),"sourceEntry":ident})
                             photo.scroll_into_view_if_needed()
+                            second_id="pc:official:amd-ryzen-5-7600"
+                            second=manifest["images"][second_id]
+                            assert second["path"]=="/assets/product-images/amd-ryzen-5-7600.webp","Second photo identity mismatch"
+                            assert "CC0 1.0" in second["attribution"] and urlparse(second["rights_reference"]).hostname=="commons.wikimedia.org","Second photo rights missing"
+                            assert page.goto(leivro_base+"products/detail/?id=pc%3Aofficial%3Aamd-ryzen-5-7600",wait_until="domcontentloaded").ok
+                            second_photo=page.locator("#lv27-detail img[src='"+second["path"]+"']")
+                            second_photo.wait_for(timeout=20000)
+                            page.wait_for_function("()=>document.querySelector('#lv27-detail img')?.naturalWidth===720 && document.querySelector('#lv27-detail img')?.naturalHeight===720",timeout=15000)
+                            alt=second_photo.get_attribute("alt")
+                            assert "7600" in alt and "7600X" not in alt,"Second photo exact identity missing"
+                            credit=page.locator("#lv27-detail .lv27-art")
+                            assert "CC0 1.0" in credit.inner_text() and credit.locator("a").first.get_attribute("href")==second["rights_reference"],"Second photo rights attribution missing"
+                            asset2=page.request.get(leivro_base.rstrip("/")+second["path"],timeout=15000)
+                            assert asset2.ok and hashlib.sha256(asset2.body()).hexdigest()=="f2989a61830e0c6daa60183ac1091fb3a56ff4fb29987489fa52bd10f6c3c7a2","Second photo bytes differ"
+                            assert page.locator("#lv27-detail .lv27-purchase-panel a[data-purchase-market]").count()==2,"Second photo purchase journey missing"
+                            info.update({"secondExactPhoto":True,"secondPhotoBytes":len(asset2.body()),"approvedPhotoEntries":len(manifest["images"])})
+                            second_photo.scroll_into_view_if_needed()
                         elif name=="stocks-company":
                             ident="grid:XETR:ENR"
                             panel=page.locator(".sw-company-delayed")
