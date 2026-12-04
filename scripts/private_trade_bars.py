@@ -13,7 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from exchange_identity import valid_isin
 ROOT=Path(__file__).resolve().parents[1]
-ZONES={"XOSL":"Europe/Oslo","XPAR":"Europe/Paris","XAMS":"Europe/Amsterdam","XBRU":"Europe/Brussels","XDUB":"Europe/Dublin","XLIS":"Europe/Lisbon","XMIL":"Europe/Rome","XSTO":"Europe/Stockholm","XCSE":"Europe/Copenhagen","XHEL":"Europe/Helsinki"}
+ZONES={"XOSL":"Europe/Oslo","MERK":"Europe/Oslo","XOAS":"Europe/Oslo","XPAR":"Europe/Paris","XAMS":"Europe/Amsterdam","XBRU":"Europe/Brussels","XDUB":"Europe/Dublin","XLIS":"Europe/Lisbon","XMIL":"Europe/Rome","XSTO":"Europe/Stockholm","XCSE":"Europe/Copenhagen","XHEL":"Europe/Helsinki"}
 def private_path(path):
     p=Path(path).expanduser().resolve()
     if p==ROOT or ROOT in p.parents:raise ValueError("All ledger files must remain outside repository")
