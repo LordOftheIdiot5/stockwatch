@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-04T15:06:11+00:00",
+  "generated": "2026-12-04T15:21:41+00:00",
   "listings": 500,
   "totals": {
     "identity": {
-      "resolve_identity": 458,
-      "evidence_present": 42
+      "resolve_identity": 457,
+      "evidence_present": 43
     },
     "price": {
       "dated_observation_present": 152,
-      "review_authorized_price_route": 41,
-      "await_identity": 307
+      "review_authorized_price_route": 42,
+      "await_identity": 306
     },
     "historical_prices": {
-      "await_identity": 458,
-      "review_retention_and_collect": 42
+      "await_identity": 457,
+      "review_retention_and_collect": 43
     },
     "news": {
       "archive_matches_present": 125,
@@ -3907,14 +3907,14 @@
       "venue": "Helsinki",
       "group": "target",
       "mic": "XHEL",
-      "isin": null,
-      "figi": null,
+      "isin": "FI0009005953",
+      "figi": "BBG000G1Q5Y2",
       "priceRoute": "nasdaq_nordic",
       "priceDate": null,
       "tasks": {
-        "identity": "resolve_identity",
-        "price": "await_identity",
-        "historical_prices": "await_identity",
+        "identity": "evidence_present",
+        "price": "review_authorized_price_route",
+        "historical_prices": "review_retention_and_collect",
         "news": "match_issuer_and_collect",
         "financials": "resolve_issuer_then_collect_filings",
         "sector": "classification_present",

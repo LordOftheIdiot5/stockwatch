@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-04T15:06:11+00:00",
+  "generated": "2026-12-04T15:21:41+00:00",
   "missingPrice": 348,
   "queues": {
     "nasdaq_nordic": {
@@ -20,9 +20,9 @@
       "retentionReview": "pending",
       "missing": 270,
       "readiness": {
-        "isinMic": 0,
+        "isinMic": 1,
         "figiMicWithoutISIN": 256,
-        "otherIdentity": 14
+        "otherIdentity": 13
       },
       "records": [
         {
@@ -323,11 +323,11 @@
           "id": "ref:XHEL:STE A",
           "venue": "Helsinki",
           "mic": "XHEL",
-          "isin": null,
-          "figi": null,
-          "identityStatus": "mic_only",
-          "identityReadiness": "otherIdentity",
-          "next": "complete_identity_evidence",
+          "isin": "FI0009005953",
+          "figi": "BBG000G1Q5Y2",
+          "identityStatus": "isin_and_mic",
+          "identityReadiness": "isinMic",
+          "next": "review_provider_mapping_and_rights",
           "collectionEnabled": false,
           "publicDisplayApproved": false,
           "historicalRetentionApproved": false,

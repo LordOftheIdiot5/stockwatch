@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-04T15:06:11+00:00",
+  "generated": "2026-12-04T15:21:41+00:00",
   "comparisonDate": "2026-12-03",
   "totalListings": 500,
   "candidates": [
@@ -59,6 +59,23 @@
       "id": "ref:XAMS:PRX",
       "name": "Prosus",
       "venue": "Amsterdam",
+      "group": "target",
+      "lastSavedDate": null,
+      "lastSavedKind": "missing",
+      "quality": null,
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": true,
+      "needsDailyVerification": true,
+      "reasons": [
+        "no_saved_price",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "ref:XHEL:STE A",
+      "name": "Stora Enso A",
+      "venue": "Helsinki",
       "group": "target",
       "lastSavedDate": null,
       "lastSavedKind": "missing",
@@ -1928,24 +1945,6 @@
     {
       "id": "ref:XHEL:SAMPO",
       "name": "Sampo",
-      "venue": "Helsinki",
-      "group": "target",
-      "lastSavedDate": null,
-      "lastSavedKind": "missing",
-      "quality": null,
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": true,
-      "needsDailyVerification": true,
-      "reasons": [
-        "no_saved_price",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "ref:XHEL:STE A",
-      "name": "Stora Enso A",
       "venue": "Helsinki",
       "group": "target",
       "lastSavedDate": null,
