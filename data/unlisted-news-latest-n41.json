@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-04T13:25:03.703843+00:00",
+  "attemptedAt": "2026-12-04T13:30:51.604191+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -1237,18 +1237,17 @@
   ],
   "coverage": {
     "neura": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 3,
+      "status": "no_usable_results_or_unconfirmed",
+      "freshNamedReferences": 0,
       "retainedReferences": 5
     },
     "agile": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 12,
+      "retainedReferences": 15
     },
     "sitegeist": {
-      "status": "provider_skipped_after_error",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "httpStatus": 429

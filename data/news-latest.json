@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T13:25:06Z",
+  "generated": "2026-12-04T13:30:54Z",
   "items": [
     {
       "id": "PAL.VI:61870c7ff42a66bc23d97ed1da35ef242ee0008232331c9cff0b0c5fa3b33e43",
@@ -45,6 +45,31 @@
       "relevance": "mentioned",
       "identityReviewReason": "named headline reference only; not issuer-confirmed",
       "identityTier": "named_reference",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "RACE.MI:a0a58dd7bee6fb774f1712c7450f6ec2a6feb32e00f4d93fd04aebdd4ae05ec4",
+      "ticker": "RACE.MI",
+      "name": "Ferrari",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "Ferrari team principal Fred Vasseur insists: “I’m not a big fan of team orders”",
+      "english": null,
+      "publisher": "SPEEDWEEK.com",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQYWtJQmtzX0xaSzk4UU5ETnlOTkdwSTFYN2ZrU1czOXViOGV2YndyRE13bkxubW8xMW1LWmwyQWdGZy1NT1Q0SWZSVUs1cm9FTjdMa0lteVh6dk1FTkRsbUhsU2Y4cEp1enpIY25kRWpCZWd6bnEyem1SSEd6Z25IZHJpbnNpTEY2c1MybE1uZmc4aS1ZX1dDQU0xNGgxSVd0ZWhPWGNFX1NzRzR0bU4zcmZwVUlNdw?oc=5",
+      "published": "2026-12-04T13:00:01Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Ferrari brand/sport mention lacks issuer-financial context",
+      "identityTier": "review_candidate",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -2547,47 +2572,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "UCG.MI:64bc8ebcdaf54aef5562b096121b38784f0bfa4761e6a778a3a48de077f51846",
-      "ticker": "UCG.MI",
-      "name": "Unicredit",
-      "sector": "Banks & insurance",
-      "type": "news",
-      "headline": "Commerzbank calls February 4 vote on new board as UniCredit seeks overhaul",
-      "english": null,
-      "publisher": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPT0VZMGh2ZjZnSlBvV3F0X1gtSTkyYVVmR0p0TGJPRFZlbXMzYXdUMUM0YU1sTkVvbEY0NTNKdExIRzgyQXZiS0xVVzIzSHZrbDFsZ1hMaTNLWktjZzhyWDQ1Z083R1p3ckxyMG16UUtCeFp0dDdvOTFjZ1JfSjRPZkRvVUd3TVUzRGlPTC1NSUFCUzdTdDJmbTVGMVdNYWhTTnVWQ29HZHRaZER0bVp3MHFicjFRTWlEMWZRQ0dxYlVwdFU?oc=5",
-      "published": "2026-12-03T17:54:20Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4016,
+  "totalStored": 4017,
   "limit": 100,
   "quality": {
-    "total": 4016,
+    "total": 4017,
     "relevant": 2554,
-    "review": 1300,
+    "review": 1301,
     "duplicates": 215,
     "issuerLinked": 496,
     "namedReferences": 2220,
-    "withheldFromIssuerEvents": 1300,
+    "withheldFromIssuerEvents": 1301,
     "identityTiers": {
       "issuer_verified": 496,
       "named_reference": 2220,
-      "review_candidate": 1300
+      "review_candidate": 1301
     },
     "driverClassification": {
       "version": 1,
@@ -2609,7 +2609,7 @@
       "Contracts": 363,
       "Capital & ownership": 6,
       "Management": 149,
-      "General": 2793
+      "General": 2794
     }
   }
 }
