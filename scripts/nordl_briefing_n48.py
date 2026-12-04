@@ -54,7 +54,7 @@ def complete_week(as_of):
     end=as_of-timedelta(days=as_of.weekday()+1)
     return end-timedelta(days=6),end
 
-def coverage(doc,as_of):
+def coverage(doc,as_of,expansion=None):
     stamp=datetime.fromisoformat(doc["generated"].replace("Z","+00:00"))
     if stamp.tzinfo is None or stamp.astimezone(timezone.utc).date()>as_of:raise ValueError("future or undated inventory")
     rows=doc["records"];s=doc["summary"]
@@ -64,7 +64,16 @@ def coverage(doc,as_of):
     sector=checked_int(s["sector"]);editorial=checked_int(s.get("sectorEditorialCandidates",0))
     if not editorial<=sector<=n:raise ValueError("sector mismatch")
     if not 0<=checked_int(s["fundamentals"])<=n:raise ValueError("fundamental coverage")
-    return {"source":STOCKS,"snapshot":doc["generated"],"listings":n,"datedPrices":p,"missingPrices":m,"sectors":sector,"provisionalSectors":editorial,"publicFundamentals":s["fundamentals"]}
+    original={"listings":n,"datedPrices":p,"missingPrices":m}
+    added=0
+    if expansion is not None:
+        if expansion.get("schemaVersion")!=1 or expansion.get("baselineCount")!=n or day(expansion["reviewed"])>as_of:raise ValueError("expansion scope")
+        ids={r["id"] for r in rows}
+        for r in expansion["records"]:
+            if r["id"] in ids or r.get("baselineMember") is not False or r.get("priceDate") is not None or r.get("priceStatus")!="not_connected":raise ValueError("invalid expansion")
+            ids.add(r["id"]);added+=1
+        n+=added;m+=added
+    return {"source":STOCKS,"snapshot":doc["generated"],"listings":n,"datedPrices":p,"missingPrices":m,"sectors":sector,"provisionalSectors":editorial,"publicFundamentals":s["fundamentals"],"originalInventory":original,"expandedReferenceListings":added,"sectorScope":"original inventory only"}
 
 def product_coverage(doc):
     if doc.get("schema_version")!=1:raise ValueError("coverage schema")
@@ -98,7 +107,7 @@ def freight_week(doc,as_of,start,end):
     return out
 
 
-LIVE_COVERAGE="https://stockwatch-nasdaq-display.gauchovidar.workers.dev/euronext"
+LIVE_COVERAGE="https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-expanded"
 US_GRID="https://energy.nordl.dev/data/us-grid-v1.json"
 EIA_METHOD="https://www.eia.gov/electricity/930-content/about.html"
 EIA_RIGHTS="https://www.eia.gov/about/copyrights_reuse.php"
@@ -152,13 +161,13 @@ def render_us_grid(data):
     rows="".join(f'<tr><th>{e(r["name"])}</th><td>{r["peakDemandMW"]/1000:,.2f}</td><td>{r["demandMWh"]/1000:,.2f}</td><td>{r["generationMWh"]/1000:,.2f}</td></tr>' for r in data["core"])
     return f'<section id="us-grid"><h2>US electricity · {e(data["date"])} UTC</h2><p>{e(data["authorityCount"])} balancing authorities with complete data. {e(data["notice"])}</p><div class="scroll"><table><thead><tr><th>Authority</th><th>Peak GW</th><th>Demand GWh</th><th>Generation GWh</th></tr></thead><tbody>{rows}</tbody></table></div><p><a href="{EIA_METHOD}">EIA-930 source</a> · <a href="https://energy.nordl.dev/us-grid.html">Energy North America</a></p></section>'
 
-def build(stock,freight,energy,leivro,as_of,*,live_html=None,observed_at=None,us_grid=None,public_aggregate=False):
+def build(stock,freight,energy,leivro,as_of,*,live_html=None,observed_at=None,us_grid=None,public_aggregate=False,expansion=None):
     start,end=complete_week(as_of);errors={}
     def safe(name,fn,default):
         try:return fn()
         except (ValueError,TypeError,KeyError,AttributeError,OverflowError) as e:
             errors[name]=type(e).__name__;return default
-    daily={"date":str(as_of),"stockwatch":safe("stockwatch",lambda:coverage(stock,as_of),None),
+    daily={"date":str(as_of),"stockwatch":safe("stockwatch",lambda:coverage(stock,as_of,expansion),None),
            "leivro":safe("leivro",lambda:product_coverage(leivro),None)}
     if live_html is not None and daily["stockwatch"]:
         daily["currentPriceCoverage"]=safe("currentPriceCoverage",lambda:current_coverage(live_html,daily["stockwatch"],as_of,observed_at),None)
@@ -181,7 +190,7 @@ def render(d):
     stock=daily["stockwatch"];products=daily["leivro"]
     cards=""
     if stock:
-        for label,value,sub in (("Stockwatch inventory dated prices",f'{stock["datedPrices"]}/{stock["listings"]}',stock["snapshot"]),("Sector categories",f'{stock["sectors"]}/{stock["listings"]}',f'{stock["provisionalSectors"]} provisional editorial'),("Public fundamentals",stock["publicFundamentals"],"Not private issuer-profile coverage")):
+        for label,value,sub in (("Stockwatch inventory dated prices",f'{stock["datedPrices"]}/{stock["listings"]}',stock["snapshot"]),("Sector categories",f'{stock["sectors"]}/{stock["originalInventory"]["listings"]}',f'{stock["provisionalSectors"]} provisional editorial · original inventory only'),("Public fundamentals",stock["publicFundamentals"],"Not private issuer-profile coverage")):
             cards+=f'<article><small>{e(label)}</small><strong>{e(value)}</strong><p>{e(sub)}</p></article>'
     live=daily.get("currentPriceCoverage")
     if live:
@@ -209,7 +218,7 @@ def main():
         except (OSError,ValueError):pass
         try:us_grid=json.loads(get_public(US_GRID,2*1024*1024))
         except (OSError,ValueError):pass
-    d=build(load(ROOT/"data/listing-coverage-v1.json"),load(ROOT/"data/shipping-open.json"),load(a.energy_file),load(a.leivro_file),a.as_of,live_html=live_html,observed_at=observed_at,us_grid=us_grid,public_aggregate=a.public_aggregate)
+    d=build(load(ROOT/"data/listing-coverage-v1.json"),load(ROOT/"data/shipping-open.json"),load(a.energy_file),load(a.leivro_file),a.as_of,live_html=live_html,observed_at=observed_at,us_grid=us_grid,public_aggregate=a.public_aggregate,expansion=load(ROOT/"data/grid-listing-expansion-v1.json"))
     a.out.mkdir(parents=True,exist_ok=True)
     (a.out/"briefing.json").write_text(json.dumps(d,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     (a.out/"briefing.html").write_text(render(d),encoding="utf-8")
