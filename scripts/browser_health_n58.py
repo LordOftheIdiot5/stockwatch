@@ -1,10 +1,11 @@
 """N58 rendered production checks; append findings to the existing incident report."""
 import argparse, functools, http.server, json, re, threading
 from pathlib import Path
+from datetime import datetime,timezone,date
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("visual-audit/n58")
-def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nordl.dev/",local=False,leivro_base="https://leivro.com/"):
+def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nordl.dev/",local=False,leivro_base="https://leivro.com/",nordl_base="https://nordl.dev/"):
     OUT.mkdir(parents=True,exist_ok=True)
     findings=[]; measured=[]
     def issue(code,message):findings.append({"code":code,"severity":"warning","message":message})
@@ -14,9 +15,9 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
             pages=[("stocks-home",stock_base),("stocks-terminal",stock_base+"terminal.html?research=heatmap")]
             if not local:
                 pages.insert(0,("energy-home",energy_base))
-                pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices")])
+                pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices"),("nordl-briefing",nordl_base+"intelligence/")])
             for name,url in pages:
-                for width in ((1440,390) if name.startswith("leivro-") or name=="stocks-delayed" else (1920,1440,390)):
+                for width in ((1440,390) if name.startswith("leivro-") or name in ("stocks-delayed","nordl-briefing") else (1920,1440,390)):
                     page=browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")
                     errors=[];page.on("pageerror",lambda e:errors.append(str(e)[:160]))
                     try:
@@ -79,6 +80,39 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             assert host.locator(":scope > strong").count()==0,"Unquoted total shown"
                             page.wait_for_function("()=>{const el=document.querySelector('#budget-build-overview');const r=el.getBoundingClientRect();return document.activeElement===el && r.top>=50 && r.top<180}",timeout=10000)
                             info.update({"components":count,"unquotedTotalHidden":True,"resultsVisible":True})
+                        elif name=="nordl-briefing":
+                            page.locator("#daily").wait_for(timeout=20000)
+                            for section in ("daily","weekly","us-grid","grid","gaps"):
+                                assert page.locator("#"+section).count()==1,"Missing report section: "+section
+                            assert page.locator('meta[name=robots]').get_attribute("content")=="noindex","Report indexing guard missing"
+                            stamp=re.search(r"Briefing date (\d{4}-\d{2}-\d{2})",page.locator("header").inner_text())
+                            assert stamp,"Report date missing"
+                            today=datetime.now(timezone.utc)
+                            age=(today.date()-date.fromisoformat(stamp.group(1))).days
+                            assert age>=0,"Future report date"
+                            if age>1 or (age and today.hour>=10):
+                                issue("nordl_briefing_stale","Central briefing date "+stamp.group(1)+" has not advanced after daily publication window")
+                            cards=page.locator("#daily article")
+                            inv=cards.filter(has_text="Stockwatch inventory dated prices")
+                            live=cards.filter(has_text="Combined current-only price coverage")
+                            assert inv.count()==1 and live.count()==1,"Coverage report cards missing"
+                            local_match=re.fullmatch(r"(\d+)\s*/\s*(\d+)",inv.locator("strong").inner_text())
+                            live_match=re.fullmatch(r"(\d+)\s*/\s*(\d+)",live.locator("strong").inner_text())
+                            assert local_match,"Local inventory count missing"
+                            baseline,universe=map(int,local_match.groups())
+                            assert 0<=baseline<=universe and universe>=521,"Expanded universe incorrect"
+                            if not live_match:
+                                issue("nordl_briefing_coverage_unavailable","Central briefing cannot validate current-only combined coverage")
+                            else:
+                                combined,reported_universe=map(int,live_match.groups())
+                                assert reported_universe==universe and baseline<=combined<=universe,"Combined coverage does not reconcile"
+                                info["combined"]=combined
+                            weekly=re.search(r"Completed week · (\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})",page.locator("#weekly h2").inner_text())
+                            assert weekly,"Completed weekly report date range missing"
+                            first,last=map(date.fromisoformat,weekly.groups())
+                            assert first.weekday()==0 and last.weekday()==6 and (last-first).days==6 and last<date.fromisoformat(stamp.group(1)),"Weekly period invalid"
+                            info.update({"date":stamp.group(1),"ageDays":age,"baseline":baseline,"universe":universe,"weekStart":str(first),"weekEnd":str(last)})
+                            page.locator("#daily").scroll_into_view_if_needed()
                         elif name=="stocks-delayed":
                             page.locator("#labDelayedFrame").wait_for(timeout=30000)
                             page.wait_for_function("()=>!document.querySelector('#labDelayedCoverage').textContent.startsWith('Checking')",timeout=15000)
