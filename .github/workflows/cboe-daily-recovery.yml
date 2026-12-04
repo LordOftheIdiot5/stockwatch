@@ -28,7 +28,7 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,7 +46,11 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
-          node scripts/cboe_daily_discovery.cjs "$RUNNER_TEMP/cboe-url.txt"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            node scripts/cboe_daily_discovery.cjs "$RUNNER_TEMP/cboe-url.txt" "$RUNNER_TEMP/cboe-prior-url.txt"
+          else
+            node scripts/cboe_daily_discovery.cjs "$RUNNER_TEMP/cboe-url.txt"
+          fi
       - name: Acquire and validate source without raw persistence
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         env:
@@ -58,6 +62,8 @@ jobs:
         run: |
           if [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ] && [ "$STOCKWATCH_CBOE_EOD_DISABLED" != true ]; then
             python scripts/cboe_daily_recovery.py --url-file "$RUNNER_TEMP/cboe-url.txt" --validate-eod --publish-eod
+          elif [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            python scripts/cboe_daily_recovery.py --url-file "$RUNNER_TEMP/cboe-url.txt" --validate-eod --prior-url-file "$RUNNER_TEMP/cboe-prior-url.txt"
           else
             python scripts/cboe_daily_recovery.py --url-file "$RUNNER_TEMP/cboe-url.txt" --validate-eod
           fi

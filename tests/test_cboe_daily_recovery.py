@@ -47,6 +47,20 @@ class Cboe(unittest.TestCase):
         self.assertEqual(snapshot(bars,NOW,url)["date"],"2026-12-02")
         with self.assertRaises(ValueError):snapshot(bars,NOW,url.replace("20261202","20261203"))
         with self.assertRaises(ValueError):snapshot([dict(bars[0],high="80.0000")],NOW,url)
+    def test_prior_session_recovers_missing_without_overwriting_latest(self):
+        current=[{"listingId":"A","date":"2026-12-02","mic":"XSTO"}]
+        prior=[{"listingId":i,"date":"2026-12-01","mic":"XSTO"} for i in ("A","B","C","D")]
+        r=c.prior_candidates(current,prior,{"C"},{"B","C"},NOW)
+        self.assertEqual(r["additionalEligible"],2)
+        self.assertEqual(r["recoveredListingIds"],["B"])
+        self.assertEqual(r["combinedMissingRecovered"],1)
+        self.assertFalse(r["published"])
+        with self.assertRaises(ValueError):c.prior_candidates(current,[dict(prior[0],date="2026-11-25")],set(),set(),NOW)
+    def test_prior_correction_withheld(self):
+        targets,known=c.mapping(INV,[])
+        withheld=set()
+        c.review(raw(row(),row(flags="CANC")),targets,known,NOW,withheld=withheld)
+        self.assertEqual(withheld,{ID})
     def test_eod_no_pr_write(self):
         from cboe_eod import publish
         with self.assertRaises(ValueError):publish({},{"GITHUB_REF":"refs/pull/313/merge","GITHUB_EVENT_NAME":"pull_request"})
