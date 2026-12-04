@@ -1,0 +1,76 @@
+"""Bounded review of official LSEG public delayed post-trade minute files.
+No price output, signed URL logging, raw persistence, publication, or new schedule.
+"""
+import csv,io,json,re
+from datetime import datetime,timezone,timedelta
+from pathlib import Path
+from urllib.parse import urlsplit,urlencode,unquote
+from urllib.request import Request,build_opener,HTTPRedirectHandler
+from urllib.error import HTTPError
+ROOT=Path(__file__).resolve().parents[1]
+API="https://dmd.lseg.com/api/web/"
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):return None
+def read(url,limit):
+    with build_opener(NoRedirect()).open(Request(url,headers={"User-Agent":"Nordl Stockwatch source review (+https://stocks.nordl.dev/)","Accept-Encoding":"identity"}),timeout=30) as r:
+        if r.status!=200 or r.geturl()!=url:raise ValueError("unexpected source response")
+        raw=r.read(limit+1)
+    if not 0<len(raw)<=limit:raise ValueError("source size")
+    return raw
+def safe_signed(url):
+    u=urlsplit(url)
+    if u.scheme!="https" or not u.hostname or not (u.hostname.endswith(".amazonaws.com") or u.hostname=="dmd.lseg.com") or u.username or u.password or u.port or u.fragment:raise ValueError("download host")
+    return url
+def choose(doc,now):
+    rows=doc["result"]["initialPayloadResponse"]["fileDetails"]["LSE Post-Trade Documents"]
+    if not isinstance(rows,list) or len(rows)>10000:raise ValueError("file inventory")
+    candidates={}
+    for row in rows:
+        name=row["fileName"];match=re.fullmatch(r"XLON-post-(\d{4}-\d{2}-\d{2})T(\d{2})_(\d{2})\.csv",name)
+        if not match:continue
+        t=datetime.fromisoformat(match[1]+"T"+match[2]+":"+match[3]+":00+00:00")
+        if t>now-timedelta(minutes=16) or t<now-timedelta(days=4):continue
+        if t.hour!=16 or not 25<=t.minute<=40:continue
+        key=unquote(row["fileKey"])
+        if not key or len(key)>1024 or any(ord(x)<32 for x in key):raise ValueError("file key")
+        if name in candidates and candidates[name]!=key:raise ValueError("ambiguous file")
+        candidates[name]=key
+    if not candidates:raise ValueError("no offered closing-period files")
+    latest=max(x[10:20] for x in candidates)
+    # Six files near the close, only from the most recent offered session.
+    return sorted(((n,k) for n,k in candidates.items() if n[10:20]==latest),key=lambda x:(abs(int(x[0].removesuffix(".csv").rsplit("_",1)[1])-30),x[0]))[:6]
+def inspect(raw,targets):
+    reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig")),delimiter=";")
+    if not reader.fieldnames or len(set(reader.fieldnames))!=len(reader.fieldnames):raise ValueError("source headers")
+    norm={re.sub(r"[^a-z0-9]","",x.lower()):x for x in reader.fieldnames}
+    if len(norm)!=len(reader.fieldnames):raise ValueError("ambiguous normalized headers")
+    def field(names):
+        hits=[norm[x] for x in names if x in norm]
+        if len(hits)!=1:raise ValueError("source schema")
+        return hits[0]
+    isin=field(("instrumentid","instrumentidentificationcode","isin"))
+    price=field(("mifidprice","price","tradeprice"))
+    rows=0;matched=set()
+    for r in reader:
+        rows+=1
+        if rows>300000 or None in r or any(v is None for v in r.values()):raise ValueError("row bounds")
+        if r[isin].strip() in targets and r[price].strip() not in ("","N/A","NA","NULL","0"):matched.add(targets[r[isin].strip()])
+    return {"rows":rows,"matched":matched,"fields":list(norm)}
+def main():
+    inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
+    targets={r["isin"]:r["id"] for r in inv if r.get("mic")=="XLON" and not r.get("priceDate")}
+    if len(targets)!=6 or any(not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}[0-9]",i) for i in targets):raise ValueError("London cohort changed")
+    files=choose(json.loads(read(API+"files",16*1024*1024)),datetime.now(timezone.utc))
+    matched=set();reports=[]
+    for name,key in files:
+        signed=json.loads(read(API+"download?"+urlencode({"fileName":key}),65536))["result"]["preSignedUrl"]
+        result=inspect(read(safe_signed(signed),32*1024*1024),targets)
+        matched.update(result["matched"]);reports.append({"file":name,"rows":result["rows"],"matched":len(result["matched"]),"fieldNames":result["fields"]})
+        if len(matched)==len(targets):break
+    print("N75_LSEG_REVIEW "+json.dumps({"targets":len(targets),"files":reports,"matchedListings":sorted(matched),"candidateCount":len(matched),"pricesPublished":0,"rawRowsRetained":0,"notice":"Identifier and nonempty price-field presence only; venue, units, corrections, trade eligibility, source rights and freshness remain before publication."}),flush=True)
+if __name__=="__main__":
+    try:main()
+    except HTTPError as e:
+        print("N75_LSEG_HTTP "+str(e.code),flush=True);raise SystemExit(1)
+    except (OSError,ValueError,TypeError,KeyError) as e:
+        print("N75_LSEG_FAILURE "+type(e).__name__,flush=True);raise SystemExit(1)
