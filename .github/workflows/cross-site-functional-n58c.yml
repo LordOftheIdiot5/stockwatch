@@ -34,10 +34,11 @@ jobs:
           d=json.load(open('production-health.json'))
           rows=d['metrics']['browserMeasurements']
           print(json.dumps(d,indent=2))
-          assert len(rows)==15,(len(rows),d['issues'])
-          for name in ('leivro-products','leivro-pc','stocks-delayed'):
+          assert len(rows)==17,(len(rows),d['issues'])
+          for name in ('leivro-products','leivro-pc','stocks-delayed','nordl-briefing'):
               assert {r['width'] for r in rows if r['page']==name}=={390,1440},name
           assert all(r.get('cboeRows',1)>0 for r in rows)
+          assert all(r.get('universe',521)>=521 for r in rows if r['page']=='nordl-briefing')
           allowed={'energy_grid_stale','energy_fuels_stale'}
           # The live site still has the previous cohort during a candidate PR.
           # The candidate's own fixtures independently enforce the new cohort.
