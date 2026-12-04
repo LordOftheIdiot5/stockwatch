@@ -225,6 +225,21 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             assert credit.locator("a").get_attribute("href")==grant["rights_reference"],"Photo rights link mismatch"
                             asset=page.request.get(leivro_base.rstrip("/")+grant["path"],timeout=15000)
                             assert asset.ok and hashlib.sha256(asset.body()).hexdigest()=="ed906a90bbd342d513090c13553a4d392824f11e28e199cfc81fa7a0db1a48ad","Photo bytes differ from reviewed asset"
+                            searches=manifest.get("purchase_searches",{})
+                            assert isinstance(searches,dict) and len(searches)>=223,"Product detail purchase manifest incomplete"
+                            for entry,markets in searches.items():
+                                assert set(markets)=={"NO","SE"},"Incorrect regional search scope"
+                                for market,host in (("NO","www.prisjakt.no"),("SE","www.prisjakt.nu")):
+                                    u=urlparse(markets[market])
+                                    assert u.scheme=="https" and u.hostname==host and not u.query and not u.fragment and u.path.startswith("/s/"),"Unexpected purchase search URL"
+                            panel=page.locator("#lv27-detail .lv27-purchase-panel")
+                            assert panel.locator("a[data-purchase-market]").count()==2,"Missing product detail retailer search links"
+                            for market,href in searches[ident].items():
+                                link=panel.locator('[data-purchase-market="'+market+'"]')
+                                assert link.is_visible() and link.get_attribute("href")==href,"Product purchase source mismatch"
+                                assert link.get_attribute("referrerpolicy")=="no-referrer","Missing referrer protection"
+                            assert "retailer search only" in panel.inner_text() and "No verified current price" in panel.inner_text(),"Missing purchase limitations"
+                            info.update({"detailPurchaseEntries":len(searches),"detailPurchaseSearches":sum(len(x) for x in searches.values()),"detailPurchaseJourney":True})
                             info.update({"exactPhoto":True,"photoBytes":len(asset.body()),"sourceEntry":ident})
                             photo.scroll_into_view_if_needed()
                         elif name=="stocks-company":
