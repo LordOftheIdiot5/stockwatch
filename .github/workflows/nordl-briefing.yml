@@ -6,6 +6,7 @@ on:
       - 'tests/test_nordl_briefing_n48.py'
       - 'scripts/nordl_evidence_graph_n75.py'
       - 'scripts/test_n75_graph_preview_browser.py'
+      - 'scripts/test_n75_public_paths_browser.py'
       - 'tests/test_nordl_evidence_graph_n75.py'
       - 'scripts/intelligence*n46.py'
       - '.github/workflows/nordl-briefing.yml'
@@ -83,6 +84,11 @@ jobs:
           python -m pip install playwright==1.56.0
           python -m playwright install chromium
           python scripts/test_n75_graph_preview_browser.py "$RUNNER_TEMP/briefing"
+      - name: Public evidence projection acceptance
+        if: github.event_name == 'pull_request'
+        run: |
+          python scripts/nordl_briefing_n48.py --as-of "$(date -u +%F)" --energy-file _energy_briefing/data/energy.json --leivro-file "$RUNNER_TEMP/leivro-coverage.json" --out "$RUNNER_TEMP/briefing/public" --public-aggregate --public-evidence-paths --fetch-public-context
+          python scripts/test_n75_public_paths_browser.py "$RUNNER_TEMP/briefing/public"
       - uses: actions/upload-artifact@v4
         with:
           name: nordl-briefing-review

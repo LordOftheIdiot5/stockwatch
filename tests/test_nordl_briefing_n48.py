@@ -125,6 +125,28 @@ class BriefingTests(unittest.TestCase):
         public=b.render(d,graph_preview=g)
         self.assertNotIn('id="evidence-graph"',public)
         self.assertNotIn('class="graph-story"',public)
+    def test_public_paths_explicit_scope(self):
+        from nordl_evidence_graph_n75 import graph,public_projection
+        import json,copy
+        root=Path(__file__).resolve().parents[1]/"data"
+        docs=[json.loads((root/p).read_text()) for p in ("grid-evidence-registry-v1.json","grid-listing-expansion-v1.json","listing-coverage-v1.json")]
+        as_of=max(date(2026,12,4),date.fromisoformat(docs[1]["reviewed"]),date.fromisoformat(docs[0]["reviewed"]))
+        g=graph(*docs,as_of);pub=public_projection(g,as_of)
+        self.assertEqual(len(pub["stories"]),3)
+        self.assertEqual(sum(len(s["steps"]) for s in pub["stories"]),4)
+        raw=json.dumps(pub)
+        for forbidden in ("candidateReference","identityStatus","NKT.CO","IFX.DE","isin","mic","review_candidate_only"):
+            self.assertNotIn(forbidden,raw)
+        d=self.report();d["publication"]="public_aggregate_noindex"
+        page=b.render(d,public_paths=pub)
+        self.assertEqual(page.count('class="public-path"'),3)
+        self.assertNotIn('id="evidence-graph"',page)
+        self.assertNotIn('data-link-status=',page)
+        self.assertNotIn("REVIEW CANDIDATE",page)
+        self.assertNotIn('id="public-evidence-paths"',b.render(d,graph_preview=g))
+        changed=copy.deepcopy(g)
+        next(x for x in changed["edges"] if x["kind"]=="issuer_disclosed_event")["source"]="https://example.com/changed"
+        with self.assertRaises(ValueError):public_projection(changed,as_of)
     def test_unavailable_graph_preview(self):
         self.assertIn("No eligible graph available",b.render(self.report()))
 if __name__=="__main__":unittest.main()
