@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateLseg,readLseg,lsegHtml} from "./lseg.mjs";
+import {coverageReport} from "./coverage.mjs";
+import {listingScope} from "./listing-scope.mjs";
+const now=Date.parse("2026-12-04T20:00:00Z");
+const inventory=[{id:"ref:XLON:BP/",mic:"XLON",isin:"GB0007980591",name:"BP <test>"}];
+const row={listingId:inventory[0].id,isin:inventory[0].isin,mic:"XLON",currency:"GBP",price:"4.1234",date:"2026-12-04",tradeTime:"2026-12-04T16:29:00+00:00",publicationTime:"2026-12-04T16:30:01+00:00",kind:"observed_xlon_sampled_last_trade",officialClose:false};
+const doc={schemaVersion:1,source:"LSEG",sourceUrl:"https://dmd.lseg.com/",scope:"free_informational_current_display",checkedAt:new Date(now).toISOString(),date:row.date,fileCount:13,rows:[row]};
+test("exact listing and coverage with no raw export",()=>{const r=validateLseg(doc,inventory,now);assert.equal(r.length,1);const h=lsegHtml(r);assert.match(h,/BP &lt;test&gt;/);assert.match(h,/not official close/);assert.match(h,/4.1234 GBP/);const c=coverageReport(inventory,{LSEG:r},[],now);assert.equal(c.combined,1);assert.equal(c.sourceCounts[0].exclusive,1);assert.equal(listingScope(new URL("https://example.test/lseg?listing=ref%3AXLON%3ABP%2F"),"lseg"),row.listingId)});
+test("reject wrong unit, identity, future or stale, duplicate",()=>{for(const r of [{...row,currency:"GBX"},{...row,isin:"GB0009895292"},{...row,publicationTime:doc.checkedAt},{...row,officialClose:true}])assert.equal(validateLseg({...doc,rows:[r]},inventory,now).length,0);assert.equal(validateLseg({...doc,rows:[row,row]},inventory,now).length,0);assert.equal(validateLseg(doc,inventory,now+5*86400000).length,0)});
+test("disabled or wrong scope fails closed",async()=>{assert.equal((await readLseg({LSEG_FREE_DISPLAY_DISABLED:"true"},inventory,now)).length,0);assert.equal(validateLseg({...doc,scope:"paid"},inventory,now).length,0)});

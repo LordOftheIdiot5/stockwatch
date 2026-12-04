@@ -748,7 +748,8 @@ function mountCompanyDelayedPrices(root,id){
  const note=document.createElement('p');note.className='sw-meta';note.textContent='Separate current informational displays, exact listing only. These observations are not official closing prices or comparable returns. Local history and scanner statistics remain unchanged.';
  const label=document.createElement('label');label.textContent='Price source ';
  const select=document.createElement('select');select.setAttribute('aria-label','Company price source');
- for(const [key,name] of [['cboe','Cboe daily aggregate'],['euronext','Euronext delayed trade'],['aquis','Aquis delayed trade'],['','Nasdaq Nordic delayed trade']]){const opt=document.createElement('option');opt.value=key;opt.textContent=name;select.append(opt);}
+ for(const [key,name] of [['cboe','Cboe daily aggregate'],['lseg','London delayed trade'],['euronext','Euronext delayed trade'],['aquis','Aquis delayed trade'],['','Nasdaq Nordic delayed trade']]){const opt=document.createElement('option');opt.value=key;opt.textContent=name;select.append(opt);}
+ if(id.startsWith('ref:XLON:'))select.value='lseg';
  label.append(select);
  const link=document.createElement('a');link.className='sw-textlink';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open this source separately ↗';
  const frame=document.createElement('iframe');frame.title='Exact listing source-specific delayed price';frame.setAttribute('sandbox','');frame.referrerPolicy='no-referrer';frame.loading='lazy';

@@ -17,7 +17,8 @@ def read():
     if d["universe"]!=500 or d["covered"]!=d["baseline"]+d["additional"] or d["covered"]+d["remaining"]!=500:raise ValueError("reconciliation")
     stamp=datetime.fromisoformat(d["checkedAt"].replace("Z","+00:00"));now=datetime.now(timezone.utc)
     if not now-timedelta(minutes=15)<=stamp<=now+timedelta(minutes=2):raise ValueError("summary freshness")
-    if {x["source"] for x in d["sourceCounts"]}!={"Nasdaq","Euronext","Aquis","Cboe"} or len(d["sourceCounts"])!=4:raise ValueError("sources")
+    sources={x["source"] for x in d["sourceCounts"]}
+    if not {"Nasdaq","Euronext","Aquis","Cboe"}<=sources<={"Nasdaq","Euronext","Aquis","Cboe","LSEG"} or len(d["sourceCounts"])!=len(sources):raise ValueError("sources")
     for x in d["sourceCounts"]:
         if set(x)!={"source","observations","exclusive"} or not all(type(x[k]) is int and 0<=x[k]<=500 for k in ("observations","exclusive")) or x["exclusive"]>x["observations"]:raise ValueError("source counts")
     return d

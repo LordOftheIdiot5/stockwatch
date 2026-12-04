@@ -1,13 +1,23 @@
-name: N75 London eligible trade review
+name: N75 London current-only price validation
 on:
   pull_request:
     paths:
-      - 'scripts/lseg_eligible_trade_n75.py'
-      - 'tests/test_lseg_eligible_trade_n75.py'
+      - 'scripts/lseg_*n75.py'
+      - 'tests/test_lseg_*n75.py'
+      - '.github/workflows/n75-lseg-eligible-trade.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/lseg_*n75.py'
+      - 'tests/test_lseg_*n75.py'
       - '.github/workflows/n75-lseg-eligible-trade.yml'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
+concurrency:
+  group: lseg-current-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -17,4 +27,22 @@ jobs:
         with:
           persist-credentials: false
       - run: python tests/test_lseg_eligible_trade_n75.py
-      - run: python scripts/lseg_eligible_trade_n75.py
+      - run: python tests/test_lseg_current_n75.py
+      - name: Review live official files without publication
+        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+        run: python scripts/lseg_eligible_trade_n75.py
+      - name: Write one private current snapshot, not historical data
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          STOCKWATCH_LSEG_DISABLED: ${{ vars.STOCKWATCH_LSEG_DISABLED }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: |
+          if [ "$STOCKWATCH_LSEG_DISABLED" = true ]; then echo "London display disabled"; exit 0; fi
+          python -m pip install 'boto3>=1.40,<2' defusedxml==0.7.1
+          python scripts/lseg_eligible_trade_n75.py --publish-current
+      - name: Verify actual public London display and coverage
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.STOCKWATCH_LSEG_DISABLED != 'true'
+        run: python scripts/lseg_public_readback_n75.py

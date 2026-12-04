@@ -26,7 +26,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,d
                 panel.get_by_role("button",name="Load source price").click()
                 frame=panel.locator("iframe")
                 assert frame.get_attribute("sandbox")==""
-                for source in ("cboe","euronext","aquis",""):
+                for source in ("cboe","lseg","euronext","aquis",""):
                     panel.locator("select").select_option(source)
                     u=urllib.parse.urlparse(frame.get_attribute("src"))
                     assert u.hostname=="stockwatch-nasdaq-display.gauchovidar.workers.dev"

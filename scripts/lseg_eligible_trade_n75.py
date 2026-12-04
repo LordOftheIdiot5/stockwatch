@@ -1,5 +1,5 @@
 """Bounded current-only London trade eligibility review. No raw or price output."""
-import csv,io,json,re
+import argparse,csv,io,json,re,os
 from collections import Counter,defaultdict
 from datetime import datetime,timezone,timedelta
 from decimal import Decimal
@@ -30,7 +30,7 @@ def choose_window(doc,now):
     selected=[(s,*files[s]) for s in sorted(files) if s.astimezone(LONDON).date()==session]
     if len(selected)>21:raise ValueError("window bounds")
     return session,selected
-def review(batches,targets,session,now):
+def review(batches,targets,session,now,selected_rows=None):
     counts=Counter();observations={};blocked=set();cancel=set()
     fields={"instrumentidentificationcode","instrumentidentificationcodetype","mifidprice","mifidquantity","venueofexecution","sourcevenue","pricecurrency","pricenotation","tradingdateandtime","publicationdateandtime","transactionidentificationcode","type","mifidflags"}
     for raw in batches:
@@ -81,8 +81,12 @@ def review(batches,targets,session,now):
         latest=max(v[0] for v in values);last=[v for v in values if v[0]==latest]
         if len({v[2] for v in last})!=1:ambiguous.append(ident);continue
         eligible.append(ident)
+        if selected_rows is not None:
+            trade,pub,value=max(last,key=lambda v:v[1])
+            selected_rows.append({"listingId":ident,"isin":next(k for k,v in targets.items() if v==ident),"mic":"XLON","currency":"GBP","price":format(value,"f"),"date":str(session),"tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),"kind":"observed_xlon_sampled_last_trade","officialClose":False})
     return {"session":str(session),"counts":dict(counts),"eligibleListings":sorted(eligible),"eligibleCount":len(eligible),"blockedListings":sorted(blocked),"ambiguousListings":sorted(ambiguous),"officialClose":False,"completeCorrectionLedger":False,"priceValuesExported":0,"publicPublication":False}
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument("--publish-current",action="store_true");args=parser.parse_args()
     now=datetime.now(timezone.utc)
     records=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
     targets={r["isin"]:r["id"] for r in records if r.get("mic")=="XLON" and not r.get("priceDate")}
@@ -92,7 +96,12 @@ def main():
         for _,name,key in files:
             url=json.loads(read(API+"download?"+urlencode({"fileName":key}),65536))["result"]["preSignedUrl"]
             yield read(safe_signed(url),32*1024*1024)
-    result=review(batches(),targets,session,now)
+    rows=[]
+    result=review(batches(),targets,session,now,rows)
+    from lseg_current_n75 import snapshot,publish
+    doc=snapshot(rows,targets,session,now,len(files))
+    if args.publish_current:
+        print("N75_LSEG_CURRENT "+json.dumps(publish(doc,os.environ)),flush=True)
     print("N75_LSEG_ELIGIBLE "+json.dumps(result|{"files":len(files),"window":"16:25–16:45 Europe/London","expectedMinuteSlots":21,"targets":len(targets)}),flush=True)
 if __name__=="__main__":
     try:main()
