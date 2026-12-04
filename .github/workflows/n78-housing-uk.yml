@@ -1,0 +1,22 @@
+name: N78 UK housing official snapshot
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_uk_n78.py'
+      - 'tests/test_housing_uk_n78.py'
+      - '.github/workflows/n78-housing-uk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_housing_uk_n78.py
+      - run: python scripts/housing_uk_n78.py --out "$RUNNER_TEMP/housing-uk-n78.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n78-uk-housing-snapshot
+          path: ${{ runner.temp }}/housing-uk-n78.json
