@@ -7,6 +7,7 @@ class Mining(unittest.TestCase):
     u="https://www.sciencebase.gov/catalog/file/get/"+ITEM+"?name="+FILENAME
     d={"id":ITEM,"title":"Mineral Commodity Summaries 2026 Data Release","files":[{"name":FILENAME,"url":u}]}
     self.assertEqual(choose(d),u)
+    v=u.replace("?name=","?f=");self.assertEqual(choose({**d,"files":[{"name":FILENAME,"url":v}]}),v)
     with self.assertRaises(ValueError):choose({**d,"id":"other"})
     with self.assertRaises(ValueError):choose({**d,"files":[{"name":FILENAME,"url":u.replace("www.sciencebase.gov","example.org")}]})
  def test_values_and_notes(self):
