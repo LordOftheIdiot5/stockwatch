@@ -107,4 +107,24 @@ class BriefingTests(unittest.TestCase):
         self.assertIn("original inventory only",b.render(r))
         extra["records"][0]["id"]="a"
         with self.assertRaises(ValueError):b.coverage(self.stock,self.as_of,extra)
+    def test_graph_review_only_render(self):
+        from nordl_evidence_graph_n75 import graph
+        root=Path(__file__).resolve().parents[1]/"data"
+        import json
+        docs=[json.loads((root/p).read_text()) for p in ("grid-evidence-registry-v1.json","grid-listing-expansion-v1.json","listing-coverage-v1.json")]
+        g=graph(*docs,max(date(2026,12,4),date.fromisoformat(docs[1]["reviewed"]),date.fromisoformat(docs[0]["reviewed"])))
+        d=self.report()
+        html=b.render(d,graph_preview=g)
+        self.assertIn('id="evidence-graph"',html)
+        self.assertEqual(html.count('class="graph-story"'),5)
+        self.assertEqual(html.count('data-link-status="unresolved"'),2)
+        self.assertIn("documented operating subsidiary",html)
+        self.assertIn("Identity review required — no listing edge",html)
+        self.assertIn("5 stories · 3 source-linked · 2 unresolved",html)
+        d["publication"]="public_aggregate_noindex"
+        public=b.render(d,graph_preview=g)
+        self.assertNotIn('id="evidence-graph"',public)
+        self.assertNotIn('class="graph-story"',public)
+    def test_unavailable_graph_preview(self):
+        self.assertIn("No eligible graph available",b.render(self.report()))
 if __name__=="__main__":unittest.main()

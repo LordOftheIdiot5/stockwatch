@@ -1,0 +1,28 @@
+name: N75 live regional generation acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/test_n75_regional_live.py'
+      - '.github/workflows/n75-regional-live.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium
+          python scripts/test_n75_regional_live.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n75-regional-live
+          path: visual-audit/n75-regional-live/
+          if-no-files-found: warn
+          retention-days: 7
