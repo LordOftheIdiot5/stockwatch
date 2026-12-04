@@ -1,0 +1,18 @@
+name: N77 European capital housing source pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_source_review_n77.py'
+      - 'tests/test_housing_source_review_n77.py'
+      - '.github/workflows/n77-housing-source-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_housing_source_review_n77.py
+      - run: python scripts/housing_source_review_n77.py
