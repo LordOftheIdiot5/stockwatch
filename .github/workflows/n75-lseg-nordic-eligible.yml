@@ -1,0 +1,28 @@
+name: N75 Nordic observed trade eligibility
+on:
+  pull_request:
+    paths:
+      - 'scripts/lseg_nordic_eligible_n75.py'
+      - 'tests/test_lseg_nordic_eligible_n75.py'
+      - '.github/workflows/n75-lseg-nordic-eligible.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tests/test_lseg_nordic_eligible_n75.py
+      - run: python -m pip install 'boto3>=1.40,<2' defusedxml==0.7.1
+      - name: Validate actual eligible trade observations
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/lseg_nordic_eligible_n75.py
