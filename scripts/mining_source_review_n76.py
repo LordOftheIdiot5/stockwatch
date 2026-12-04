@@ -28,7 +28,10 @@ def choose(doc):
     q=parse_qs(p.query)
     # Exact official catalog association, observed file endpoint and f/name selector.
     if p.scheme!="https" or p.hostname!="www.sciencebase.gov" or p.username or p.password or p.port or p.fragment or p.path!="/catalog/file/get/"+ITEM:raise ValueError("download identity")
-    if len(q)!=1 or not (q.get("name")==[FILENAME] or (len(q.get("f",[]))==1 and q["f"][0].split("/")[-1]==FILENAME)):raise ValueError("download identity")
+    # ScienceBase supplies an opaque f selector, linked to the exact named file
+    # in the verified catalog item. Do not construct or interpret it as a filename.
+    opaque=q.get("f",[])
+    if len(q)!=1 or not (q.get("name")==[FILENAME] or (len(opaque)==1 and 0<len(opaque[0])<=512 and not any(ord(c)<32 or ord(c)==127 for c in opaque[0]))):raise ValueError("download identity")
     return u
 
 def review(raw):
