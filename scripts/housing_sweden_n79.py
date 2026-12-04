@@ -30,14 +30,21 @@ def normalize(raw):
     year=[f for f in fields if f.strip().lower()=="year"]
     obs=[f for f in fields if f.strip().lower() in {"observations","observation","contents"}]
     if len(region)!=1:raise ValueError("region dimension")
-    regions=set();counts=Counter();examples=[];rows=0;observations=[]
+    regions=set();counts=Counter();examples=[];rows=0;observations=[];source_labels=set();metric_labels=set();seen=set()
     for row in r:
         rows+=1
         if rows>100000 or None in row or any(v is None for v in row.values()):raise ValueError("row bounds")
         label=row[region[0]].strip()
+        if len(source_labels)<500:source_labels.add(label)
+        if len(obs)==1:metric_labels.add(row[obs[0]].strip())
         match=re.fullmatch(r"(\d{4})\s+(.+)",label)
-        if not match or match[1] not in TARGET:continue
-        code,name=match.groups()
+        if match:code,name=match.groups()
+        else:
+            # Exact official English/Swedish municipality labels when bulk data omits codes.
+            aliases={"gothenburg":"1480","malmo":"1280","orebro":"1880","vasteras":"1980","jonkoping":"0680","umea":"2480","lulea":"2580","linkoping":"0580","norrkoping":"0581"}
+            lookup={v.casefold():k for k,v in TARGET.items()}|aliases
+            code=lookup.get(unicodedata.normalize("NFC",label).casefold());name=TARGET.get(code,"")
+        if code not in TARGET:continue
         if unicodedata.normalize("NFC",name).casefold()!=TARGET[code].casefold():raise ValueError("municipality name conflict")
         regions.add(code)
         if len(examples)<5:examples.append({k:row[k] for k in fields[:12]})
@@ -46,15 +53,20 @@ def normalize(raw):
         if len(obs)==1:
             metric=row[obs[0]].strip()
             if metric not in {"Number","Purchase price, average in 1 000 SEK"}:continue
-            columns=[(row[year[0]],f) for f in fields if f.strip().lower() in {"value","values"}] if len(year)==1 else [(f,f) for f in fields if re.fullmatch(r"20\d\d",f)]
+            columns=[(row[year[0]],f) for f in fields if f.strip().lower() in {"value","values","sold one- and two-dwelling buildings"}] if len(year)==1 else [(f,f) for f in fields if re.fullmatch(r"20\d\d",f)]
             for yr,col in columns:
                 if not "2020"<=yr<="2025":continue
                 value=row[col].strip()
                 try:v=Decimal(value.replace(" ","").replace(",","."))
                 except InvalidOperation:counts["withheldOrMissing"]+=1;continue
                 if not v.is_finite() or v<0 or (metric!="Number" and v<=0):raise ValueError("value")
+                key=(code,yr,metric)
+                if key in seen:raise ValueError("duplicate observation")
+                seen.add(key)
                 observations.append({"municipalityCode":code,"label":name,"year":yr,"metric":metric,"rawValue":value})
+    print("N79_SCB_LABELS "+json.dumps({"regionExamples":sorted(source_labels)[:60],"targetLabels":[x for x in sorted(source_labels) if any(v.casefold() in x.casefold() for v in TARGET.values())][:50],"metrics":sorted(metric_labels)},ensure_ascii=True),flush=True)
     if not regions:raise ValueError("no target geography")
+    if not observations:raise ValueError("no supported numeric observations")
     print("N79_SCB_FORMAT "+json.dumps({"rows":rows,"targetCodes":sorted(regions),"examples":examples,"encoding":enc,"delimiter":dialect.delimiter},ensure_ascii=True),flush=True)
     return {"source":"Statistics Sweden TAB1166","sourceUrl":PAGE,"license":"CC0-1.0","sourceRows":rows,"municipalityCodes":sorted(regions),"numericReviewed":len(observations),"missingOrWithheld":counts["withheldOrMissing"],"observations":observations,"published":False}
 def main():

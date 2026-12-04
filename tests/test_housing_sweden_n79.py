@@ -8,6 +8,10 @@ class Test(unittest.TestCase):
     d=normalize(raw);self.assertEqual(d["municipalityCodes"],["0180"]);self.assertEqual(d["numericReviewed"],4)
     self.assertEqual(d["observations"][1]["rawValue"],"7100")
     with self.assertRaises(ValueError):normalize(raw.replace(b"0180 Stockholm",b"0180 Other"))
+ def test_live_long_format(self):
+    d=normalize("region;year;observations;Sold one- and two-dwelling buildings\nStockholm;2025;Number;130\nStockholm;2025;Purchase price, average in 1 000 SEK;7100\n".encode())
+    self.assertEqual(d["numericReviewed"],2)
+    self.assertEqual(d["municipalityCodes"],["0180"])
  def test_archive(self):
     b=io.BytesIO()
     with zipfile.ZipFile(b,"w") as z:z.writestr("TAB1166_en.csv","a;b;c")
