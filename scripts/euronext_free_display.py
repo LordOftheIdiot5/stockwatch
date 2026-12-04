@@ -12,7 +12,7 @@ from euronext_last_trade_r2 import checked,CLASSIFICATION,TERMS
 from private_r2_archive import BUCKET
 from private_trade_bars import ZONES,ts
 KEY="euronext-current/v1/latest.json"
-CURRENCY={"XOSL":"NOK","XPAR":"EUR","XAMS":"EUR","XBRU":"EUR","XLIS":"EUR","XDUB":"EUR","XMIL":"EUR"}
+CURRENCY={"XOSL":"NOK","MERK":"NOK","XOAS":"NOK","XPAR":"EUR","XAMS":"EUR","XBRU":"EUR","XLIS":"EUR","XDUB":"EUR","XMIL":"EUR"}
 def approved(policy,env):
     required={"schemaVersion":1,"source":"Euronext","termsUrl":TERMS,
         "reviewedDate":"2026-12-02","purpose":"free_noncommercial_current_display",

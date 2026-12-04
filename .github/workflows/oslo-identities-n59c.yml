@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'scripts/oslo_source_identities_n59c.py'
+      - 'scripts/euronext_price_coverage.py'
+      - 'scripts/euronext_free_display.py'
+      - 'scripts/euronext_daily_receipt.py'
+      - 'scripts/private_trade_bars.py'
+      - 'deploy/nasdaq-current/euronext*'
       - 'data/oslo-source-identities-n59c.json'
       - 'tests/test_oslo_source_identities_n59c.py'
       - 'deploy/nasdaq-current/oslo-identities*'
@@ -21,11 +26,14 @@ jobs:
       - run: |
           python -m pip install defusedxml==0.7.1
           python -m unittest discover -s tests -p test_oslo_source_identities_n59c.py -v
-          node --test deploy/nasdaq-current/oslo-identities.test.mjs
+          node --test deploy/nasdaq-current/oslo-identities.test.mjs deploy/nasdaq-current/euronext.test.mjs
+          python -m unittest discover -s tests -p test_euronext_free_display.py -v
       - name: Review exact segment presence in authorized Euronext previous-day file
         run: |
           python - <<'PY'
-          import sys,json
+          import sys,json,hashlib
+          from datetime import datetime,timezone
+          from collections import Counter
           sys.path.insert(0,"scripts")
           from oslo_source_identities_n59c import ROOT,load
           from delayed_exchange import downloaded,eur_url
@@ -33,7 +41,14 @@ jobs:
           base=load(json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"])
           rows=[r for r in base if r.get("sourceIdentity")]
           expected={(r["isin"],r["mic"]):[r["id"]] for r in rows}
-          result=parse(downloaded(eur_url("OSL","PREVIOUS_TRADING_DAY")),expected)
+          raw=downloaded(eur_url("OSL","PREVIOUS_TRADING_DAY"))
+          result=parse(raw,expected)
           hits=set(result["matchedListingIds"])
           print("OSLO_SEGMENT_MATCH "+json.dumps({"targets":len(rows),"matched":len(hits),"byMic":{mic:sum(r["id"] in hits for r in rows if r["mic"]==mic) for mic in ("XOSL","MERK","XOAS")},"observationDates":result["matchedTradingDates"],"quotesPublished":0}))
+          from euronext_price_stage import stage
+          from euronext_free_display import project
+          staged,stats=stage(raw,expected)
+          snapshot=project(staged,[{"market":"OSL","sourceSha256":hashlib.sha256(raw).hexdigest(),"eligibleListings":len(rows)}],base,datetime.now(timezone.utc))
+          print("OSLO_SEGMENT_ELIGIBILITY "+json.dumps({"targets":len(rows),"staged":len(staged),"eligible":len(snapshot["rows"]),"byMic":dict(Counter(r["mic"] for r in snapshot["rows"])),"dates":dict(Counter(r["date"] for r in snapshot["rows"])),"quarantined":stats["quarantined"],"published":0}))
+          assert snapshot["rows"],"No eligible Oslo observations"
           PY

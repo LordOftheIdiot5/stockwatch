@@ -24,6 +24,12 @@ class Current(unittest.TestCase):
         self.assertEqual(r["rows"][0]["price"],"10.2500")
         self.assertFalse(r["rows"][0]["officialClose"])
         self.assertNotIn("observedEligibleTrades",r["rows"][0])
+    def test_exact_oslo_segments(self):
+        for mic in ("MERK","XOAS"):
+            q=dict(Q,mic=mic)
+            r=d.project([q],MARKETS,[dict(INV[0],mic=mic)],NOW)
+            self.assertEqual(r["rows"][0]["mic"],mic)
+            with self.assertRaises(ValueError):d.project([q],MARKETS,INV,NOW)
     def test_currency_and_age(self):
         with self.assertRaises(ValueError):d.project([dict(Q,currency="EUR")],MARKETS,INV,NOW)
         with self.assertRaises(ValueError):d.project([Q],MARKETS,INV,NOW+timedelta(days=2))

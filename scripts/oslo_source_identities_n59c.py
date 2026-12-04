@@ -20,17 +20,15 @@ def project(rows,doc):
 def load(rows):
     return project(rows,json.loads((ROOT/"data/oslo-source-identities-n59c.json").read_text()))
 def daily_queue(queue,rows):
-    # Existing direct-file path supports XOSL only; do not pretend MERK/XOAS
-    # are main-market securities. This is a collection projection, not the
-    # public research denominator.
+    # All three reviewed Oslo segments occur in the same OSL report.
+    # Use exact segment MIC, never alias Growth or Expand to XOSL.
     reviewed={r["id"]:r for r in rows if r.get("sourceIdentity")}
     import copy
     out=copy.deepcopy(queue);g=out["queues"]["euronext"];records=[]
     for r in g["records"]:
         v=reviewed.get(r["id"])
         if v:
-            if v["mic"]!="XOSL":continue
-            r={**r,"isin":v["isin"],"identityStatus":"isin_and_mic","identityReadiness":"isinMic"}
+            r={**r,"mic":v["mic"],"isin":v["isin"],"sourceIdentity":v["sourceIdentity"],"registryMic":v["registryMic"],"identityStatus":"isin_and_mic","identityReadiness":"isinMic"}
         records.append(r)
     g["records"]=records;g["missing"]=len(records)
     return out

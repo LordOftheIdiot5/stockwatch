@@ -26,3 +26,5 @@ test("disclaimer, escaped display names and no raw data links",()=>{
  assert.match(html,/Combined dated coverage: 2 \/ 2/);
  assert.doesNotMatch(html,/euronext-current\/v1\/latest.json/);
 });
+
+test("Oslo Growth and Expand preserve their reviewed segment and NOK currency",()=>{for(const mic of ["MERK","XOAS"]){const inv=[{...inventory[0],mic}];const r={...row,mic};assert.equal(validateEuronext({...doc,rows:[r]},inv,now).length,1);assert.deepEqual(validateEuronext({...doc,rows:[r]},inventory,now),[]);assert.deepEqual(validateEuronext({...doc,rows:[{...r,currency:"EUR"}]},inv,now),[]);}});
