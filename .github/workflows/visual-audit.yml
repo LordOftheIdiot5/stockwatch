@@ -4,6 +4,10 @@ on:
     paths:
       - 'scripts/visual_audit.py'
       - 'materials-n76.css'
+      - 'research-explorers-n77.*'
+      - 'data/materials-n77.json'
+      - 'data/housing-n77.json'
+      - 'tests/browser_check_research_n77.py'
       - 'materials-n76.js'
       - 'shell-v47.js'
       - 'tests/browser_check_materials_n76.py'
@@ -104,7 +108,7 @@ jobs:
         id: v116_firstfold
         continue-on-error: true
         run: python tests/browser_check_firstfold_v116.py
-      - name: V116 full 20-route x 6-width x dark/light browser acceptance matrix
+      - name: V116 full 21-route x 6-width x dark/light browser acceptance matrix
         id: v116_matrix
         continue-on-error: true
         run: python scripts/visual_acceptance_v116.py
@@ -112,6 +116,8 @@ jobs:
         run: python tests/browser_check_brand_navigation_v112.py
       - name: N76 Materials reference layout, theme and navigation
         run: python tests/browser_check_materials_n76.py
+      - name: N77 actual source-backed Materials and Real Estate explorers
+        run: python tests/browser_check_research_n77.py
       - name: Capture checkout on desktop and mobile
         run: python scripts/visual_audit.py --output visual-audit/checkout
       - name: Capture public production pages
