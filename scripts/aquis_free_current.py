@@ -67,6 +67,8 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--publish",action="store_true");args=p.parse_args()
     now=datetime.now(timezone.utc)
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
+    from oslo_source_identities_n59c import load
+    inv=load(inv)
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
     mapping,known=targets(inv,fixed,private_records(now))
     rows,summary=collect_splits(mapping,known,now)
