@@ -1,0 +1,30 @@
+name: N75 evidence graph pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/nordl_evidence_graph_n75.py'
+      - 'scripts/nordl_briefing_n48.py'
+      - 'tests/test_nordl_evidence_graph_n75.py'
+      - 'data/grid-evidence-registry-v1.json'
+      - 'data/grid-listing-expansion-v1.json'
+      - '.github/workflows/n75-evidence-graph.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m unittest discover -s tests -p test_nordl_evidence_graph_n75.py -v
+          python scripts/nordl_evidence_graph_n75.py --as-of "$(date -u +%F)" --out "$RUNNER_TEMP/n75-graph/graph.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n75-graph-review
+          path: ${{ runner.temp }}/n75-graph/
+          if-no-files-found: error
+          retention-days: 7
