@@ -47,5 +47,23 @@ const URL="https://www.cboe.com/markets/eu/equities/transparency-data/";
  console.log("CBOE_DAILY_DISCOVERY "+JSON.stringify({eligible,linkCount:all.length}));
  if(eligible.length!==1)throw Error("no unique full-day EU trade file");
  fs.writeFileSync(process.argv[2],eligible[0]);
+ // Optional review-only second completed session. Never invent a CDN path.
+ if(process.argv[3]){
+  fs.writeFileSync(process.argv[3],"");
+  const second=prior.find(x=>x.date<prior[0].date&&Math.floor((Date.parse(today)-Date.parse(x.date))/86400000)<=4);
+  if(second){
+   await boxes.nth(3).click();
+   const option=page.getByRole("option").filter({hasText:second.label});
+   if(await option.count()!==1)throw Error("prior session option not unique");
+   await option.click();
+   const suffix="_"+second.date.replaceAll("-","")+"_daily.csv";
+   const priorLinks=page.locator('a[href$="'+suffix+'"]');
+   try{await priorLinks.first().waitFor({timeout:10000})}catch{}
+   const candidates=[...new Set((await priorLinks.evaluateAll(xs=>xs.map(x=>x.href))).filter(s=>{const u=new globalThis.URL(s);return u.protocol==="https:"&&u.hostname==="cdn.cboe.com"&&!u.search&&!u.hash&&u.pathname.startsWith("/data/europe/equities/delayed_data/")&&u.pathname.endsWith(suffix)&&/eqt_(?:trade|posttrade)_CEUX_/i.test(u.pathname)}))];
+   if(candidates.length>1)throw Error("ambiguous previous daily file");
+   if(candidates.length===1)fs.writeFileSync(process.argv[3],candidates[0]);
+   console.log("CBOE_PRIOR_DISCOVERY "+JSON.stringify({date:second.date,available:candidates.length===1}));
+  }else console.log("CBOE_PRIOR_DISCOVERY "+JSON.stringify({available:false,reason:"No second completed date offered within existing four-day window"}));
+ }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e.message);process.exit(1)});

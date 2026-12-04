@@ -66,7 +66,7 @@ def acquire(url):
         raw=r.read(MAX_BYTES+1)
     if not 0<len(raw)<=MAX_BYTES:raise ValueError("source size")
     return raw
-def review(raw,targets,known,now,live_missing=None,eod=None):
+def review(raw,targets,known,now,live_missing=None,eod=None,withheld=None):
     if not 0<len(raw)<=MAX_BYTES:raise ValueError("source size")
     reader=csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""),strict=True)
     header=next(reader)
@@ -87,6 +87,7 @@ def review(raw,targets,known,now,live_missing=None,eod=None):
         tags={x.strip() for x in flags.split(",") if x.strip()}
         if tags&{"CANC","AMND"}:
             cancel.add(key)
+            if withheld is not None:withheld.add(ident)
             if "AMND" in tags:blocked.add(ident)
             counts["corrections"]+=1;continue
         if venue!="CEUX" or pubvenue!="CEUX" or system!="CLOB" or notation!="MONE" or tags-{"ALGO"}:
@@ -109,16 +110,32 @@ def review(raw,targets,known,now,live_missing=None,eod=None):
     for i,rs in by.items():
         first=min(t for t,_,_ in rs);latest=max(t for t,_,_ in rs)
         opens={v for t,_,v in rs if t==first};closes={v for t,_,v in rs if t==latest}
-        if len(closes)!=1 or len(opens)!=1:continue
+        if len(closes)!=1 or len(opens)!=1:
+            if withheld is not None:withheld.add(i)
+            continue
         eligible.add(i)
         if eod is not None:
             isin,ccy=identities[i]
             eod.append({"listingId":i,"isin":isin,"mic":known[i]["mic"],"executionMic":"CEUX","currency":ccy,"date":str(latest.date()),"open":str(next(iter(opens))),"high":str(max(v for _,_,v in rs)),"low":str(min(v for _,_,v in rs)),"close":str(next(iter(closes))),"eligibleTradeCount":len(rs),"kind":"observed_ceux_clob_daily_ohlc","officialClose":False})
+    if withheld is not None:withheld.update(blocked)
     missing=Counter(known[i]["mic"] for i in eligible if not known[i].get("priceDate"))
     remaining=Counter(known[i]["mic"] for i in eligible if live_missing is not None and i in live_missing)
     return dict(counts)|{"missingCurrent":sum(remaining.values()) if live_missing is not None else None,"missingCurrentByMic":dict(remaining),"tradeDate":next(iter(dates)),"targetMappings":len(targets),"eligibleListings":len(eligible),"missingBaseline":sum(missing.values()),"missingByMic":dict(missing),"blockedListings":len(blocked),"publicPublication":False}
+def prior_candidates(current,prior,withheld,missing,now):
+    """Review only. Preserve the latest actual date; never fill corrections."""
+    current_ids={r["listingId"] for r in current}
+    if not current or not prior or len(current_ids)!=len(current) or len({r["listingId"] for r in prior})!=len(prior):raise ValueError("invalid session candidate scope")
+    latest={r["date"] for r in current};earlier={r["date"] for r in prior}
+    if len(latest)!=1 or len(earlier)!=1:raise ValueError("mixed source sessions")
+    d1=datetime.fromisoformat(next(iter(latest))).date();d2=datetime.fromisoformat(next(iter(earlier))).date()
+    if not d2<d1<now.date() or not 1<=(now.date()-d2).days<=4:raise ValueError("prior session outside existing expiry")
+    eligible=[r for r in prior if r["listingId"] not in current_ids and r["listingId"] not in withheld]
+    recovered=[r for r in eligible if missing is not None and r["listingId"] in missing]
+    return {"latestDate":str(d1),"earlierDate":str(d2),"latestEligible":len(current),"earlierEligible":len(prior),"additionalEligible":len(eligible),"combinedMissingRecovered":len(recovered) if missing is not None else None,"byMic":dict(Counter(r["mic"] for r in recovered)),"recoveredListingIds":sorted(r["listingId"] for r in recovered),"published":False,"rawRowsRetained":False}
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--url-file",required=True,type=Path);p.add_argument("--validate-eod",action="store_true");p.add_argument("--publish-eod",action="store_true");args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--url-file",required=True,type=Path);p.add_argument("--validate-eod",action="store_true");p.add_argument("--publish-eod",action="store_true");p.add_argument("--prior-url-file",type=Path);args=p.parse_args()
+    if args.prior_url_file and (args.publish_eod or not args.validate_eod):raise ValueError("prior session acquisition is review-only")
     if args.publish_eod and not args.validate_eod:raise ValueError("EOD validation required")
     now=datetime.now(timezone.utc)
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
@@ -135,7 +152,9 @@ def main():
         if not missing<=set(known):raise ValueError("coverage inventory mismatch")
     except (ValueError,OSError):missing=None
     eod=[] if args.validate_eod else None
-    result=review(raw,targets,known,now,missing,eod)
+    withheld=set()
+    result=review(raw,targets,known,now,missing,eod,withheld)
+    del raw
     if args.validate_eod:
         print("CBOE_EXPANDED_ACCEPTANCE "+json.dumps({"eligibleExpandedListings":[r["listingId"] for r in eod if r["listingId"].startswith("grid:")],"expandedTargets":sum(r["id"].startswith("grid:") for r in inv),"date":result["tradeDate"]}),flush=True)
         from cboe_eod import snapshot
@@ -144,6 +163,28 @@ def main():
         if args.publish_eod:
             from cboe_eod import publish
             print("CBOE_EOD_CURRENT "+json.dumps(publish(doc,os.environ)),flush=True)
+    if args.prior_url_file:
+        prior_url=args.prior_url_file.read_text().strip()
+        if prior_url:
+            from expanded_price_recovery_n75 import parse,EXPANDED
+            from live_coverage_readback_n51 import Audit
+            # Reconcile the current expanded queue against the same reviewed inventory.
+            try:
+                with urlopen(Request(EXPANDED,headers={"User-Agent":"Nordl expanded coverage verifier","Cache-Control":"no-cache"}),timeout=20) as res:
+                    if res.status!=200 or res.geturl()!=EXPANDED:raise ValueError("coverage HTTP response")
+                    raw_coverage=res.read(1024*1024+1)
+                if len(raw_coverage)>1024*1024:raise ValueError("coverage size")
+                base=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())
+                expansion=json.loads((ROOT/"data/grid-listing-expansion-v1.json").read_text())
+                report=parse(raw_coverage.decode(),base,expansion)
+                live_missing={x["id"] for x in report["missing"]}
+            except (OSError,ValueError):live_missing=None
+            prior=[]
+            prior_summary=review(acquire(prior_url),targets,known,now,live_missing,prior)
+            snapshot(prior,now,prior_url)
+            print("CBOE_PRIOR_RECOVERY "+json.dumps(prior_candidates(eod,prior,withheld,live_missing,now),sort_keys=True),flush=True)
+        else:
+            print("CBOE_PRIOR_RECOVERY "+json.dumps({"available":False,"published":False,"reason":"No second official full-day file within existing expiry"}),flush=True)
     print("CBOE_DAILY_REVIEW "+json.dumps(result,sort_keys=True),flush=True)
     if not result["eligibleListings"]:raise ValueError("no eligible listing")
 if __name__=="__main__":main()
