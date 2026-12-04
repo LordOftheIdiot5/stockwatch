@@ -16,7 +16,7 @@ def main():
             for width in WIDTHS:
                 for theme in ("dark","light"):
                     ctx=b.new_context(viewport={"width":width,"height":920},reduced_motion="reduce")
-                    ctx.add_init_script("localStorage.setItem('stockwatch-theme',"+json.dumps(theme)+")")
+                    ctx.add_init_script("if (!localStorage.getItem('stockwatch-theme')) localStorage.setItem('stockwatch-theme',"+json.dumps(theme)+")")
                     page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                     page.goto(base+"commodities.html",wait_until="domcontentloaded")
                     nav=page.locator('.sw-side a[href="materials.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="materials.html"]')
