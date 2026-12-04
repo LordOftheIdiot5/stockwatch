@@ -1,0 +1,21 @@
+name: N76 mining official source pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/mining_*n76.py'
+      - 'scripts/mining_sources_n76.json'
+      - 'tests/test_mining_source_review_n76.py'
+      - '.github/workflows/n76-mining-source-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tests/test_mining_source_review_n76.py
+      - run: python scripts/mining_source_review_n76.py
