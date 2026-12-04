@@ -39,7 +39,11 @@ jobs:
               assert {r['width'] for r in rows if r['page']==name}=={390,1440},name
           assert all(r.get('cboeRows',1)>0 for r in rows)
           assert all(r.get('universe',521)>=521 for r in rows if r['page']=='nordl-briefing')
+          generation=[r for r in rows if r['page']=='energy-renewables']
+          assert all(len(r.get('generation',{}))==10 for r in generation)
           allowed={'energy_grid_stale','energy_fuels_stale'}
+          # Source age and genuine partial reporting are incidents, not rendering regressions.
+          allowed.update('energy_generation_'+state+'_'+provider for state in ('stale','partial') for provider in ('dk','fi','us'))
           # The live site still has the previous cohort during a candidate PR.
           # The candidate's own fixtures independently enforce the new cohort.
           if __import__('os').environ.get('GITHUB_EVENT_NAME')=='pull_request':
