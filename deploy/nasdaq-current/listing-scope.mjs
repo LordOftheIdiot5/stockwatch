@@ -1,5 +1,5 @@
 // Narrow the existing human-readable, already eligible display; never create a quote API.
-const routes=new Set(["","XSTO","XHEL","XCSE","cboe","aquis","euronext","lseg"]);
+const routes=new Set(["","XSTO","XHEL","XCSE","cboe","aquis","euronext","lseg","tradecho"]);
 export function listingScope(url,market){
  if(!url.search)return null;
  if(!routes.has(market)||[...url.searchParams].length!==1||!url.searchParams.has("listing"))return false;

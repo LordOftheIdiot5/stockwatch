@@ -20,7 +20,8 @@ def snapshot(rows,targets,session,now,file_count):
         trade=datetime.fromisoformat(r["tradeTime"]);pub=datetime.fromisoformat(r["publicationTime"])
         if not trade<=pub<=now-timedelta(minutes=15) or now-trade>MAX_AGE or trade.astimezone(LONDON).date()!=session:raise ValueError("timestamp")
     return {"schemaVersion":1,"source":"LSEG","sourceUrl":SOURCE,"scope":SCOPE,"checkedAt":now.isoformat(),"date":str(session),"fileCount":file_count,"rows":sorted(rows,key=lambda x:x["listingId"])}
-def publish(doc,env):
+def publish(doc,env,*,key=KEY):
+    if key not in {KEY,"lseg-nordic-current/v1/latest.json"}:raise ValueError("snapshot key scope")
     if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"} or env.get("STOCKWATCH_LSEG_DISABLED")=="true":raise ValueError("trusted publication only")
     if not doc["rows"]:raise ValueError("empty eligible snapshot; existing current object unchanged")
     from private_r2_archive import BUCKET,storage_configuration
@@ -31,8 +32,8 @@ def publish(doc,env):
     raw=json.dumps(doc,separators=(",",":"),sort_keys=True,allow_nan=False).encode()
     if not 0<len(raw)<=16384:raise ValueError("snapshot size")
     # No timestamped keys, raw rows or public file access. Replace only this object.
-    client.put_object(Bucket=BUCKET,Key=KEY,Body=raw,ContentType="application/json")
-    body=client.get_object(Bucket=BUCKET,Key=KEY)["Body"]
+    client.put_object(Bucket=BUCKET,Key=key,Body=raw,ContentType="application/json")
+    body=client.get_object(Bucket=BUCKET,Key=key)["Body"]
     try: check=body.read(len(raw)+1)
     finally:body.close()
     if check!=raw:raise ValueError("readback mismatch")

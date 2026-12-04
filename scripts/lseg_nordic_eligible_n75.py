@@ -11,7 +11,7 @@ from lseg_nordic_daily_review_n75 import discover,targets_for,CCY
 from lseg_source_review_n75 import ROOT,API,read,safe_signed,positive_price
 from lseg_eligible_trade_n75 import timestamp
 ALLOWED={"TGHE":{"TQEX","TQEA","TQEM"},"ECEU":{"SINT"}}
-def eligible(raw,targets,venue,session,now):
+def eligible(raw,targets,venue,session,now,selected_rows=None):
     if venue not in ALLOWED:raise ValueError("unknown source")
     counts=Counter();trades={};blocked=set();metadata=Counter()
     with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:
@@ -70,6 +70,10 @@ def eligible(raw,targets,venue,session,now):
         latest=max(v[0] for v in rs);last=[v for v in rs if v[0]==latest]
         if len({v[2] for v in last})!=1:ambiguous.append(i);continue
         selected.append(i)
+        if selected_rows is not None:
+            trade,pub,value,mic,publication=max(last,key=lambda v:v[1])
+            isin,ccy=next(k for k,ident in targets.items() if ident==i)
+            selected_rows.append({"listingId":i,"isin":isin,"currency":ccy,"price":format(value,"f"),"date":str(session),"tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),"executionMic":mic,"publicationMic":publication,"kind":"observed_si_reported_trade","officialClose":False})
     return {"source":venue,"session":str(session),"counts":dict(counts),"metadata":dict(metadata),"eligibleListings":sorted(selected),"blockedListings":sorted(blocked),"ambiguousListings":sorted(ambiguous),"officialClose":False,"publicPublication":False}
 def main():
     from live_coverage_readback_n51 import load
