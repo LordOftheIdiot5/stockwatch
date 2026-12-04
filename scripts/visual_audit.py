@@ -17,6 +17,7 @@ PAGES = {
     "spreads": "spreads.html",
     "shipping": "shipping.html",
     "commodities": "commodities.html",
+    "materials": "materials.html",
     "news": "news.html",
     "calendar": "calendar.html",
     "compare": "compare.html",

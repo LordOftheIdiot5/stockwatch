@@ -1,4 +1,4 @@
-"""V116: 19-route visual evidence matrix and source-failure acceptance.
+"""V116: 20-route visual evidence matrix and source-failure acceptance.
 
 Covers source-rendered DOM at six viewport sizes and both themes. The zoom
 check uses CSS zoom as a diagnostic *proxy*, not a claimed manual 200% audit.
@@ -18,7 +18,7 @@ OUT=ROOT/'visual-audit'/'v116'
 ROUTES={
  'overview':'index.html','stocks':'stocks.html','company':'company.html?ticker=NHY.OL',
  'terminal':'terminal.html','spreads':'spreads.html','shipping':'shipping.html',
- 'commodities':'commodities.html','news':'news.html','calendar':'calendar.html',
+ 'commodities':'commodities.html','materials':'materials.html','news':'news.html','calendar':'calendar.html',
  'compare':'compare.html','shorts':'shorts.html','intelligence':'intelligence.html',
  'directory':'directory.html','history':'price-history.html',
  'research':'research.html','health':'health.html','welcome':'welcome.html',
