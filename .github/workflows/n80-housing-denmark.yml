@@ -1,0 +1,18 @@
+name: N80 Denmark housing source review
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_denmark_n80.py'
+      - 'tests/test_housing_denmark_n80.py'
+      - '.github/workflows/n80-housing-denmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_housing_denmark_n80.py
+      - run: python scripts/housing_denmark_n80.py
