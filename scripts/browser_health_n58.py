@@ -289,6 +289,30 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             toggle.uncheck()
                             assert page.locator("#lv157-matrix tbody tr").count()==all_count
                             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),"Comparison layout overflow"
+                            assert "AMD AMD" not in selected.inner_text() and "AMD AMD" not in page.locator("#lv157-matrix").inner_text(),"Duplicate manufacturer labels"
+                            assert selected.get_by_text("Search only · no verified offer or price.",exact=True).count()==3,"Missing compact purchase limitation"
+                            def luminance(rgb):
+                                v=[int(x)/255 for x in re.findall(r"\d+",rgb)]
+                                assert len(v)==3,"Unexpected computed color"
+                                return sum(k*(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x,k in zip(v,(.2126,.7152,.0722)))
+                            original_theme=page.evaluate("document.documentElement.dataset.theme")
+                            ratios={}
+                            try:
+                                for theme in ("light","dark"):
+                                    page.evaluate("(t)=>document.documentElement.dataset.theme=t",theme)
+                                    th=page.locator("#lv157-matrix tbody th").first
+                                    actual=th.evaluate("e=>[getComputedStyle(e).color,getComputedStyle(e).backgroundColor]")
+                                    a,b=sorted(map(luminance,actual))
+                                    ratio=(b+.05)/(a+.05)
+                                    assert ratio>=4.5,f"Comparison {theme} contrast {ratio:.2f} below 4.5"
+                                    assert (b>.65 if theme=="light" else a<.12),"Unexpected comparison theme colors"
+                                    ratios[theme]=round(ratio,2)
+                                    page.locator("#lv157-matrix").evaluate("e=>e.scrollIntoView({block:'start'})")
+                                    page.screenshot(path=str(OUT/f"leivro-comparison-matrix-{theme}-{width}.png"),timeout=15000,animations="disabled")
+                            finally:
+                                page.evaluate("(t)=>{if(t===null)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t}",original_theme)
+                            info["comparisonContrast"]=ratios
+                            info["comparisonCompactCards"]=True
                             selected.scroll_into_view_if_needed()
                             page.screenshot(path=str(OUT/f"leivro-comparison-{width}.png"),timeout=15000,animations="disabled")
                             page.locator("#lv75-clear").click()
