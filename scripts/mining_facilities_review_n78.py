@@ -24,7 +24,7 @@ def catalog(doc):
     out=[]
     for f in files:
         name=f.get("name","");url=f.get("url","")
-        if not isinstance(name,str) or not re.fullmatch(r"[A-Za-z0-9 _.-]{1,200}",name):continue
+        if not isinstance(name,str) or not re.fullmatch(r"[A-Za-z0-9 _,.-]{1,200}",name):continue
         if not name.lower().endswith((".csv",".zip",".xlsx",".geojson")):continue
         p=urlsplit(url);q=parse_qs(p.query)
         if p.scheme!="https" or p.hostname!="www.sciencebase.gov" or p.username or p.password or p.port or p.fragment or p.path!="/catalog/file/get/"+ITEM:raise ValueError("file URL")
@@ -50,7 +50,31 @@ def review(name,raw):
         d=json.loads(raw)
         if d.get("type")!="FeatureCollection" or not 1<=len(d.get("features",[]))<=100000:raise ValueError("geo schema")
         return [{"format":"geojson","features":len(d["features"]),"fields":sorted({k for f in d["features"] for k in f.get("properties",{})}),"geometryTypes":sorted({str(f.get("geometry",{}).get("type")) for f in d["features"] if f.get("geometry")})}]
-    if name.lower().endswith((".zip",".xlsx")):
+    if name.lower().endswith(".xlsx"):
+        from openpyxl import load_workbook
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            if len(z.infolist())>100 or sum(x.file_size for x in z.infolist())>128*1024*1024:raise ValueError("workbook bound")
+        book=load_workbook(io.BytesIO(raw),read_only=True,data_only=True,keep_links=False)
+        try:
+            out=[]
+            for sheet in book.worksheets:
+                if (sheet.max_row or 0)>100000 or (sheet.max_column or 0)>150:raise ValueError("worksheet bound")
+                populated=0;header=None;header_row=None;counts=None
+                for i,row in enumerate(sheet.iter_rows(values_only=True),1):
+                    if i>100000 or len(row)>150:raise ValueError("worksheet bounds")
+                    if not any(v is not None and str(v).strip() for v in row):continue
+                    if header is None:
+                        # identify column labels rather than title lines
+                        labels=[str(v).strip() if v is not None else "" for v in row]
+                        if sum(bool(v) for v in labels)<3:continue
+                        header=labels;header_row=i;counts=[0]*len(labels);continue
+                    populated+=1
+                    for j,v in enumerate(row):
+                        if v is not None and str(v).strip():counts[j]+=1
+                out.append({"format":"xlsx","sheet":sheet.title,"headerRow":header_row,"fields":header,"rowsAfterHeader":populated,"nonemptyCounts":counts})
+            return out
+        finally:book.close()
+    if name.lower().endswith(".zip"):
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             files=z.infolist()
             if len(files)>100 or sum(x.file_size for x in files)>128*1024*1024:raise ValueError("archive bound")
