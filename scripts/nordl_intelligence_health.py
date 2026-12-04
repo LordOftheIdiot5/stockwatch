@@ -1,6 +1,6 @@
 """DB06: independent production data-health checks; no new scheduler or financial relationship inference."""
 from __future__ import annotations
-import argparse,json
+import argparse,json,hashlib
 from datetime import datetime,timezone
 from pathlib import Path
 from production_health import fetch
@@ -28,11 +28,15 @@ def audit(get=fetch,now=None):
     for kind in HOSTS:
         m={};metrics[kind]=m
         def storage():
-            data=read(kind,"data.json");s=read(kind,"api/storage")
+            raw,_=get(HOSTS[kind]+"data.json");data=json.loads(raw);s=read(kind,"api/storage")
             require(s.get("kind")==kind and s.get("storage")=="cloudflare-d1" and s.get("status")=="ok","D1 unavailable or wrong service")
             require(s.get("version")==data.get("version"),"Deployed archive version differs from reference data")
             require(s.get("retainedReleases",0)>=1 and len(s.get("documents",[]))>=1,"Missing retained archive")
+            document=next((x for x in s["documents"] if x.get("path")=="data.json"),None)
+            require(document and document.get("sha256")==hashlib.sha256(raw.encode("utf-8")).hexdigest(),"Deployed data.json content hash differs from D1 archive")
             counts=s["counts"]
+            if kind=="sentinel" and "financialEnforcement" in data:
+                require(counts.get("financial_enforcement")==len(data["financialEnforcement"]),"Financial enforcement archive coverage mismatch")
             for key,field,minimum in ([("records","records",17),("organizations","organizations",7),("organization_evidence","organizationEvidence",2)] if kind=="sentinel" else [("records","records",166),("market_mappings","marketMappings",156),("jurisdiction_research","jurisdictionResearch",11)]):
                 require(counts.get(key)==len(data[field]) and counts[key]>=minimum,key+" archive coverage mismatch")
             m.update({"version":s["version"],"indexedRows":sum(counts.values()),"retainedReleases":s["retainedReleases"],"referenceCounts":counts})

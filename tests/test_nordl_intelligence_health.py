@@ -1,4 +1,4 @@
-import sys,json,unittest,copy
+import sys,json,unittest,copy,hashlib
 from pathlib import Path
 from datetime import datetime,timezone
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
@@ -12,7 +12,7 @@ class IntelligenceHealthTests(unittest.TestCase):
             else:data.update(marketMappings=[{}]*156,jurisdictionResearch=[{}]*11)
             counts={x:len(data[y]) for x,y in ([("records","records"),("organizations","organizations"),("organization_evidence","organizationEvidence")] if k=="sentinel" else [("records","records"),("market_mappings","marketMappings"),("jurisdiction_research","jurisdictionResearch")])}
             d[k,"data.json"]=data
-            d[k,"api/storage"]={"kind":k,"status":"ok","storage":"cloudflare-d1","version":"test","retainedReleases":2,"documents":[{}],"counts":counts,"marketObservations":5981,"marketCandles":5981,"marketCollector":"not-enabled"}
+            d[k,"api/storage"]={"kind":k,"status":"ok","storage":"cloudflare-d1","version":"test","retainedReleases":2,"documents":[{"path":"data.json","sha256":hashlib.sha256(json.dumps(data).encode()).hexdigest()}],"counts":counts,"marketObservations":5981,"marketCandles":5981,"marketCollector":"not-enabled"}
             d[k,"api/source-monitor"]={"status":"ok","checkedAt":dates,"retainedRuns":1,"rows":[{"id":str(i),"status":"unchanged"} for i in range(3)]}
         rows=[{"code":str(i%186)} for i in range(1790)]
         d["sentinel","national-statistics.json"]={"retrievedAt":dates,"rows":rows}
@@ -40,3 +40,7 @@ class IntelligenceHealthTests(unittest.TestCase):
         a=self.run_audit(d);self.assertEqual(a["status"],"degraded");self.assertEqual(len(a["issues"]),2)
     def test_stale_monitor_warning(self):
         d=self.fixture();d["sentinel","api/source-monitor"]["checkedAt"]="2026-11-20T00:00:00Z";a=self.run_audit(d);self.assertIn("sentinel_source_monitor_stale",[i["code"] for i in a["issues"]])
+
+    def test_hash_detects_same_version_stale_archive(self):
+        d=self.fixture();d["sentinel","data.json"]["other"]="changed"
+        a=self.run_audit(d);self.assertEqual(a["status"],"critical");self.assertIn("sentinel_d1",[i["code"] for i in a["issues"]])
