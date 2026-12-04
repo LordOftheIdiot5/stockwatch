@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/nordl_briefing_n48.py'
+      - 'scripts/nordl_briefing_coverage.py'
+      - 'tests/test_nordl_briefing_coverage.py'
       - 'tests/test_nordl_briefing_n48.py'
       - 'scripts/nordl_evidence_graph_n75.py'
       - 'scripts/test_n75_graph_preview_browser.py'
@@ -14,6 +16,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/nordl_briefing_n48.py'
+      - 'scripts/nordl_briefing_coverage.py'
+      - 'tests/test_nordl_briefing_coverage.py'
       - '.github/workflows/nordl-briefing.yml'
   schedule:
     - cron: '45 6 * * *'
@@ -35,6 +39,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_nordl_briefing_n48.py -v
+      - run: python -m unittest discover -s tests -p test_nordl_briefing_coverage.py -v
       - uses: actions/checkout@v4
         with:
           repository: LordOftheIdiot5/energy
@@ -77,6 +82,15 @@ jobs:
           live=d["daily"].get("currentPriceCoverage")
           if live: assert live["combined"]==live["baseline"]+live["additional"] and live["universe"]==d["daily"]["stockwatch"]["listings"]
           assert d['weekly']['start']<=d['weekly']['end']<d['asOf']
+          coverage=d['daily'].get('sentinelCryptoCoverage')
+          if coverage:
+              assert coverage['scope']=='review_only_aggregate_coverage'
+              assert set(coverage['platforms'])=={'sentinel','crypto'}
+              assert 'id="sentinel-crypto-coverage"' in (p/'briefing.html').read_text()
+              print('DB08_COVERAGE_STATUS',json.dumps({k:{'status':v['status'],'warnings':v['warnings']} for k,v in coverage['platforms'].items()}))
+          else:
+              assert 'sentinelCryptoCoverage' in d['unavailable']
+              print('::warning::Sentinel/Crypto coverage unavailable')
           PY
       - name: Review graph browser acceptance
         if: github.event_name == 'pull_request'
@@ -89,6 +103,13 @@ jobs:
         run: |
           python scripts/nordl_briefing_n48.py --as-of "$(date -u +%F)" --energy-file _energy_briefing/data/energy.json --leivro-file "$RUNNER_TEMP/leivro-coverage.json" --out "$RUNNER_TEMP/briefing/public" --public-aggregate --public-evidence-paths --fetch-public-context
           python scripts/test_n75_public_paths_browser.py "$RUNNER_TEMP/briefing/public"
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'briefing/public'
+          assert 'sentinelCryptoCoverage' not in json.loads((p/'briefing.json').read_text())['daily']
+          assert 'id="sentinel-crypto-coverage"' not in (p/'briefing.html').read_text()
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: nordl-briefing-review
