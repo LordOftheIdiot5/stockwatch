@@ -16,9 +16,9 @@ with sync_playwright() as pw:
             try:
                 response=p.goto(base+"solar-wind.html",wait_until="domcontentloaded");assert response.ok
                 info={}
-                for path in ("solar-wind.html","eia-state-renewables.js","norway-renewables.js","data/eia-state-renewables-v1.json","data/ssb-14093-v1.json"):
-                    rr=p.request.get(base+path,timeout=15000)
-                    info[path]={"status":rr.status,"type":rr.headers.get("content-type"),"etag":rr.headers.get("etag"),"bytes":len(rr.body())}
+                for path in ("solar-wind.html","eia-state-renewables.js","norway-renewables.js","data/eia-state-renewables-v1.json","data/eia-state-renewables-v1.json?v=n70","data/eia-state-renewables-v1.json?revision=20261204","data/ssb-14093-v1.json"):
+                    rr=p.request.get(base+path,timeout=15000,headers={"Cache-Control":"no-cache"})
+                    info[path]={"status":rr.status,"type":rr.headers.get("content-type"),"etag":rr.headers.get("etag"),"bytes":len(rr.body()),"cache":{k:rr.headers.get(k) for k in ("cf-cache-status","age","cache-control","x-cache","last-modified")}}
                 print("N75_REGIONAL_RESOURCES "+json.dumps(info),flush=True)
                 assert p.locator("#state-period").count()==1,"US state panel missing from deployed HTML"
                 assert p.locator("#no-renew-area").count()==1,"Norway panel missing from deployed HTML"
