@@ -1,5 +1,6 @@
 """N58 rendered production checks; append findings to the existing incident report."""
-import argparse, functools, http.server, json, re, threading, math
+import argparse, functools, http.server, json, re, threading, math, hashlib
+from urllib.parse import urlparse,parse_qs
 from pathlib import Path
 from datetime import datetime,timezone,date,timedelta
 from playwright.sync_api import sync_playwright
@@ -116,9 +117,9 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
             pages=[("stocks-home",stock_base),("stocks-terminal",stock_base+"terminal.html?research=heatmap")]
             if not local:
                 pages.insert(0,("energy-home",energy_base))
-                pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices"),("nordl-briefing",nordl_base+"intelligence/"),("energy-renewables",energy_base+"solar-wind.html")])
+                pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices"),("nordl-briefing",nordl_base+"intelligence/"),("energy-renewables",energy_base+"solar-wind.html"),("leivro-detail",leivro_base+"products/detail/?id=pc%3Aofficial%3Aamd-ryzen-7-7800x3d"),("stocks-company",stock_base+"company.html?ticker=grid%3AXETR%3AENR")])
             for name,url in pages:
-                for width in ((1440,390) if name.startswith("leivro-") or name in ("stocks-delayed","nordl-briefing","energy-renewables") else (1920,1440,390)):
+                for width in ((1440,390) if name.startswith("leivro-") or name in ("stocks-delayed","nordl-briefing","energy-renewables","stocks-company") else (1920,1440,390)):
                     page=browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")
                     errors=[];page.on("pageerror",lambda e:errors.append(str(e)[:160]))
                     source_responses={}
@@ -199,8 +200,52 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             page.locator("#mp52-query").fill(last)
                             assert visible.get_by_text(last,exact=True).count()>0,"Search does not reach final model"
                             page.locator("#mp52-query").fill("")
-                            info.update({"models":total,"visible":visible.count(),"pagination":True,"search":True})
+                            for market,host in (("NO","www.prisjakt.no"),("SE","www.prisjakt.nu")):
+                                links=cards.locator('[data-purchase-market="'+market+'"]')
+                                assert links.count()==total,"Missing regional purchase searches"
+                                assert visible.first.locator('[data-purchase-market="'+market+'"]').is_visible(),"Purchase search hidden"
+                                assert all(urlparse(u).hostname==host and urlparse(u).scheme=="https" for u in links.evaluate_all("(links)=>links.map(a=>a.href)")),"Unexpected purchase source"
+                            assert visible.first.get_by_text("Retailer search only",exact=False).is_visible(),"Unverified offer label missing"
+                            info.update({"models":total,"visible":visible.count(),"pagination":True,"search":True,"regionalSearches":total*2})
                             page.locator("#mp52-count").scroll_into_view_if_needed()
+                        elif name=="leivro-detail":
+                            ident="pc:official:amd-ryzen-7-7800x3d"
+                            response=page.request.get(leivro_base+"products/detail/workspace.json",timeout=15000)
+                            assert response.ok,"Product photo manifest unavailable"
+                            manifest=response.json()
+                            grant=manifest["images"][ident]
+                            assert grant["path"]=="/assets/product-images/amd-ryzen-7-7800x3d.webp","Exact photo identity mismatch"
+                            assert "CC0 1.0" in grant["attribution"] and urlparse(grant["rights_reference"]).hostname=="commons.wikimedia.org","Photo rights missing"
+                            photo=page.locator("#lv27-detail img[src='"+grant["path"]+"']")
+                            photo.wait_for(timeout=20000)
+                            page.wait_for_function("()=>document.querySelector('#lv27-detail img')?.naturalWidth===720 && document.querySelector('#lv27-detail img')?.naturalHeight===720",timeout=15000)
+                            assert "7800X3D" in photo.get_attribute("alt"),"Photo alt identity missing"
+                            credit=page.locator("#lv27-detail .lv27-art")
+                            assert "CC0 1.0" in credit.inner_text(),"Photo credit not rendered"
+                            assert credit.locator("a").get_attribute("href")==grant["rights_reference"],"Photo rights link mismatch"
+                            asset=page.request.get(leivro_base.rstrip("/")+grant["path"],timeout=15000)
+                            assert asset.ok and hashlib.sha256(asset.body()).hexdigest()=="ed906a90bbd342d513090c13553a4d392824f11e28e199cfc81fa7a0db1a48ad","Photo bytes differ from reviewed asset"
+                            info.update({"exactPhoto":True,"photoBytes":len(asset.body()),"sourceEntry":ident})
+                            photo.scroll_into_view_if_needed()
+                        elif name=="stocks-company":
+                            ident="grid:XETR:ENR"
+                            panel=page.locator(".sw-company-delayed")
+                            panel.wait_for(timeout=25000)
+                            assert panel.locator("iframe").count()==0,"Company external source loaded without opt-in"
+                            panel.get_by_role("button",name="Load source price").click()
+                            frame=panel.locator("iframe")
+                            assert frame.get_attribute("sandbox")=="","Company source sandbox removed"
+                            panel.locator("select").select_option("cboe")
+                            u=urlparse(frame.get_attribute("src"))
+                            assert u.scheme=="https" and u.hostname=="stockwatch-nasdaq-display.gauchovidar.workers.dev" and u.path=="/cboe" and parse_qs(u.query)=={"listing":[ident]},"Incorrect exact-listing price scope"
+                            view=panel.frame_locator("iframe")
+                            view.locator("h1").filter(has_text="Cboe Europe").wait_for(timeout=25000)
+                            rows=view.locator("tbody tr")
+                            assert rows.count()<=1,"Company source includes unrelated listing rows"
+                            if rows.count()==0:issue("stock_company_source_empty","Siemens Energy exact-listing source contains no eligible observation")
+                            else:assert "ENR" in rows.first.inner_text() or "Siemens Energy" in rows.first.inner_text(),"Incorrect listing in company source"
+                            info.update({"exactListing":ident,"sourceRows":rows.count(),"optIn":True})
+                            panel.scroll_into_view_if_needed()
                         elif name=="leivro-pc":
                             page.wait_for_function("document.getElementById('budget-start-build') && !document.getElementById('budget-start-build').disabled",timeout=30000)
                             page.locator("#budget-region").select_option("NO")
