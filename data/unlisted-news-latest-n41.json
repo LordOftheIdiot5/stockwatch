@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-04T08:07:39.556841+00:00",
+  "attemptedAt": "2026-12-04T09:08:22.158536+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -784,6 +784,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-b2fbb386d46fc94c571c254adbe61e90366550f17dd275ce66a681492a9bbb04",
+      "company": "quantum-systems",
+      "date": "2026-12-03T23:05:06+00:00",
+      "category": "General",
+      "title": "Binance Says Bitcoin Cryptography Remains Secure Against Quantum Systems",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vZUQ1WmNuZmZ6Ny0xSlJRalZkcW1UeUQxZDU4N1dqdlNNcDBIS0lCaFJXUU1DaEtfcGxiUkgxVlVQcVk3X0ZoZk8wTXE4TkpoTmpjTi13WDNZaE0?oc=5",
+      "publisher": "www.tokenpost.com",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-739fb85600e393f3caef43df8579ee22375c86d977aa12c867ccc0ec520d6de1",
       "company": "quantum-systems",
       "date": "2026-12-03T14:13:30+00:00",
@@ -934,17 +945,6 @@
       "title": "New study improves error correction in quantum systems",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQM2NPOFlHQ25aZHM0ekUtOG5FQ3J5N3hDVDlNTkhZV1hiWllnZkRZYnp1dExFLVpBSnBhSWVjUHJwOEJMZ1g0ZnFUS295WDEwLWV1R0oxLWhWS19Ham9ERmJYTXVSVE91R3ZtN3RnalM2TnlUdVY3dTNMUGxsY0J0VXNadU1YZF9JQkJrcGRR?oc=5",
       "publisher": "MIT News",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-e7e08458fc844b3248ea2e8cc678418d45cf1cb4ebf7390cb58281195eec3714",
-      "company": "quantum-systems",
-      "date": "2026-11-30T11:44:59+00:00",
-      "category": "General",
-      "title": "Moldova orders C-UAS platforms from Quantum Systems",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNDhMSnhpM2dLVjJ6VjJ1MWdod3ExUGVvamZWR09Cc2tLY2RLYVRYek9QX3JWaEtORkJMWjlKWnlkYmdiM0pvc1laLThHMzBIMmlnNUhSQ25TaF9QR1JMLVZGZWVZeEYyMHNaMnhJQS15Z3QtdFp3UkdDU1d5WU1peDJhdHVxc1l5TUtUTjZSQy1RZ1NKQ05Cb1dESXlCaW5IeU50MEsyaW9kQXFDdEJEQ0hTZ1lrZlZJeEkw?oc=5",
-      "publisher": "Unmanned airspace",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1237,8 +1237,8 @@
   ],
   "coverage": {
     "neura": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
       "retainedReferences": 5
     },
     "agile": {
@@ -1263,7 +1263,7 @@
     },
     "exotec": {
       "status": "named_references_observed",
-      "freshNamedReferences": 3,
+      "freshNamedReferences": 7,
       "retainedReferences": 11
     },
     "saga": {
@@ -1287,8 +1287,8 @@
       "retainedReferences": 1
     },
     "lovable": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 2
     },
     "mistral": {
@@ -1313,12 +1313,12 @@
     },
     "quantum-systems": {
       "status": "named_references_observed",
-      "freshNamedReferences": 9,
+      "freshNamedReferences": 12,
       "retainedReferences": 15
     },
     "alice-bob": {
       "status": "named_references_observed",
-      "freshNamedReferences": 3,
+      "freshNamedReferences": 7,
       "retainedReferences": 11
     },
     "rocsys": {
@@ -1338,7 +1338,7 @@
     },
     "lkab": {
       "status": "named_references_observed",
-      "freshNamedReferences": 2,
+      "freshNamedReferences": 7,
       "retainedReferences": 15
     }
   },
