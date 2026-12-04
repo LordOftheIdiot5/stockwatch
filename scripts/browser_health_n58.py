@@ -15,9 +15,9 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
             pages=[("stocks-home",stock_base),("stocks-terminal",stock_base+"terminal.html?research=heatmap")]
             if not local:
                 pages.insert(0,("energy-home",energy_base))
-                pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices"),("nordl-briefing",nordl_base+"intelligence/")])
+                pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices"),("nordl-briefing",nordl_base+"intelligence/"),("energy-renewables",energy_base+"solar-wind.html")])
             for name,url in pages:
-                for width in ((1440,390) if name.startswith("leivro-") or name in ("stocks-delayed","nordl-briefing") else (1920,1440,390)):
+                for width in ((1440,390) if name.startswith("leivro-") or name in ("stocks-delayed","nordl-briefing","energy-renewables") else (1920,1440,390)):
                     page=browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")
                     errors=[];page.on("pageerror",lambda e:errors.append(str(e)[:160]))
                     try:
@@ -34,6 +34,34 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                                 if not count:issue("energy_"+id+"_empty",f"{id} preview has no numeric observations ({width}px)")
                                 elif status=="degraded":issue("energy_"+id+"_stale",f"{id} preview is stale or incomplete: "+card.inner_text()[-180:])
                             page.locator("#preview-grid").scroll_into_view_if_needed()
+                        elif name=="energy-renewables":
+                            page.wait_for_function("()=>!document.querySelector('#renew-source').disabled",timeout=20000)
+                            assert page.locator("#enNav a[href='solar-wind.html'][aria-current='page']").count()==1,"Renewables sidebar entry missing"
+                            data=page.evaluate("async()=>{const r=await fetch('data/solar-wind-v1.json',{cache:'no-store'});if(!r.ok)throw Error('inventory unavailable');return r.json()}")
+                            assert data["schema_version"]==1 and {s["id"] for s in data["sources"]}=={"wri","eia","repd"},"Invalid renewable sources"
+                            source_counts={}
+                            for source in data["sources"]:
+                                assert source["release"] and source["scope"],"Source vintage or scope missing"
+                                page.locator("#renew-source").select_option(source["id"])
+                                page.locator("#renew-stage").select_option("")
+                                for technology in ("Solar","Wind"):
+                                    page.locator("#renew-tech").select_option(technology)
+                                    rows=[r for r in source["rows"] if r["technology"]==technology]
+                                    expected=sum(r["records"] for r in rows)
+                                    assert expected>0,"Missing renewable source records"
+                                    shown=page.locator("#renew-kpis article").first.locator("strong").inner_text()
+                                    assert int(shown.replace(",",""))==expected,"Source count mismatch"
+                                    assert page.locator("#renew-chart .renew-bar").count()>0,"Renewables capacity chart empty"
+                                    assert page.locator("#renew-rows tr").count()==min(50,len(rows)),"Regional breakdown incomplete"
+                                    source_counts[source["id"]+"-"+technology]=expected
+                            page.locator("#renew-source").select_option("eia")
+                            assert page.locator("#renew-stage").input_value()=="operating","Default status filter incorrect"
+                            if width==390:
+                                page.locator("#enMenu").click()
+                                assert page.locator("#enMenu").get_attribute("aria-expanded")=="true","Mobile navigation failed"
+                                page.keyboard.press("Escape")
+                            info.update({"sourceCounts":source_counts,"status":page.locator("#renew-status").inner_text(),"sourceFilter":True})
+                            page.locator("#renew-kpis").scroll_into_view_if_needed()
                         elif name=="stocks-home":
                             page.locator(".sw116c-overview-grid").wait_for(timeout=30000)
                             page.locator("#overviewMacroPlot svg").wait_for(timeout=30000)

@@ -34,8 +34,8 @@ jobs:
           d=json.load(open('production-health.json'))
           rows=d['metrics']['browserMeasurements']
           print(json.dumps(d,indent=2))
-          assert len(rows)==17,(len(rows),d['issues'])
-          for name in ('leivro-products','leivro-pc','stocks-delayed','nordl-briefing'):
+          assert len(rows)==19,(len(rows),d['issues'])
+          for name in ('leivro-products','leivro-pc','stocks-delayed','nordl-briefing','energy-renewables'):
               assert {r['width'] for r in rows if r['page']==name}=={390,1440},name
           assert all(r.get('cboeRows',1)>0 for r in rows)
           assert all(r.get('universe',521)>=521 for r in rows if r['page']=='nordl-briefing')
