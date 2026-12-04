@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test deploy/nasdaq-common/reference.test.mjs deploy/nasdaq-cloud/csv.test.mjs deploy/nasdaq-current/health.test.mjs
+      - run: node --test deploy/nasdaq-common/reference.test.mjs deploy/nasdaq-cloud/csv.test.mjs deploy/nasdaq-current/health.test.mjs deploy/nasdaq-current/coverage.test.mjs
       - run: python -m pip install defusedxml==0.7.1 'boto3>=1.40,<2'
       - run: python -m unittest discover -s tests -p test_nasdaq_reference_refresh.py -v
       - name: Read verified private reference receipt (counts only)

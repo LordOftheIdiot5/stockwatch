@@ -38,7 +38,12 @@ jobs:
           for name in ('leivro-products','leivro-pc','stocks-delayed'):
               assert {r['width'] for r in rows if r['page']==name}=={390,1440},name
           assert all(r.get('cboeRows',1)>0 for r in rows)
-          unexpected=[i for i in d['issues'] if i['code'] not in {'energy_grid_stale','energy_fuels_stale'}]
+          allowed={'energy_grid_stale','energy_fuels_stale'}
+          # The live site still has the previous cohort during a candidate PR.
+          # The candidate's own fixtures independently enforce the new cohort.
+          if __import__('os').environ.get('GITHUB_EVENT_NAME')=='pull_request':
+              allowed.add('stock_delayed_cohort_mismatch')
+          unexpected=[i for i in d['issues'] if i['code'] not in allowed]
           assert not unexpected,unexpected
           PY
       - uses: actions/upload-artifact@v4

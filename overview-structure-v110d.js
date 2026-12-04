@@ -45,8 +45,8 @@
     const count = el('div', 'sw110d-coverage-total');
     count.append(el('strong', '', summary.datedPrice + ' / ' + summary.listings));
     count.id = 'n57c-live-coverage';
-    const detail='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage';
-    const line=el('span','','Inventory only');
+    const detail='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-expanded';
+    const line=el('span','','Original inventory only');
     const when=el('small','sw-meta','Checking combined coverage…');
     const source=link(detail,'All sources ↗');
     count.append(line,when);
@@ -54,7 +54,7 @@
     header.lastChild.replaceWith(source);
     body.append(count);
     body.append(el('p', 'sw110d-coverage-caption',
-      'Inventory-only map: ' + summary.datedPrice + ' / ' + summary.listings + ' · comparison ' + dated(data.comparisonDate) + ' · not official closes'));
+      'Original inventory map: ' + summary.datedPrice + ' / ' + summary.listings + ' · comparison ' + dated(data.comparisonDate) + ' · not official closes'));
 
     const rows = el('div', 'sw110d-venue-list');
     const items = venues
@@ -89,15 +89,15 @@
     refreshCombined(count, summary);
   }
   async function refreshCombined(host, inventory){
-    const source='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary',detail='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage';
+    const source='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2',detail='https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-expanded';
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
     try{
       const response=await fetch(source,{cache:'no-store',signal:controller.signal});
       if(!response.ok||response.url!==source)throw Error('coverage');
       const d=await response.json(),stamp=Date.parse(d.checkedAt);
-      if(d.schemaVersion!==1||d.cohort!=='original-500'||d.universe!==500||![d.covered,d.baseline,d.additional,d.remaining].every(x=>Number.isInteger(x)&&x>=0&&x<=500)||d.covered!==d.baseline+d.additional||d.covered+d.remaining!==500||!Number.isFinite(stamp)||stamp>Date.now()+120000||Date.now()-stamp>15*60000)throw Error('coverage schema');
-      host.querySelector('strong').textContent=d.covered+' / 500';host.querySelector('span').textContent='Combined dated · '+d.remaining+' remaining';host.querySelector('small').textContent=new Date(stamp).toISOString().slice(0,16).replace('T',' ')+' UTC · not same-session';
-    }catch{host.querySelector('strong').textContent=inventory.datedPrice+' / '+inventory.listings;host.querySelector('span').textContent='Inventory only';host.querySelector('small').textContent='Combined coverage unavailable'}
+      if(d.schemaVersion!==2||d.cohort!=='expanded-research'||!Number.isInteger(d.universe)||d.universe<=500||d.universe>1000||![d.covered,d.baseline,d.additional,d.remaining].every(x=>Number.isInteger(x)&&x>=0&&x<=d.universe)||d.covered!==d.baseline+d.additional||d.covered+d.remaining!==d.universe||d.original?.universe!==500||![d.original.covered,d.original.remaining,d.expansion?.listings,d.expansion?.covered,d.expansion?.remaining].every(x=>Number.isInteger(x)&&x>=0&&x<=d.universe)||d.original.covered+d.original.remaining!==500||d.expansion.covered+d.expansion.remaining!==d.expansion.listings||d.original.universe+d.expansion.listings!==d.universe||d.original.covered+d.expansion.covered!==d.covered||d.original.remaining+d.expansion.remaining!==d.remaining||!Number.isFinite(stamp)||stamp>Date.now()+120000||Date.now()-stamp>15*60000)throw Error('coverage schema');
+      host.querySelector('strong').textContent=d.covered+' / '+d.universe;host.querySelector('span').textContent='Combined dated · '+d.remaining+' remaining';host.querySelector('small').textContent=new Date(stamp).toISOString().slice(0,16).replace('T',' ')+' UTC · not same-session';
+    }catch{host.querySelector('strong').textContent=inventory.datedPrice+' / '+inventory.listings;host.querySelector('span').textContent='Original inventory only';host.querySelector('small').textContent='Expanded combined coverage unavailable'}
     finally{clearTimeout(timer)}
   }
 
