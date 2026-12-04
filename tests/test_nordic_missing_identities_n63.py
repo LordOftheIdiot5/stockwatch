@@ -6,6 +6,7 @@ from exchange_identity import valid_isin
 from aquis_daily_recovery import targets
 from cboe_daily_recovery import mapping
 EXPECTED=[["ref:XHEL:STE A","STEAV","FI0009005953","XHEL","EUR"],["registry:XHEL:BBG000BVTW60","METSA","FI0009000640","XHEL","EUR"],["registry:XHEL:BBG006X0TY67","SSABAH","SE0000171100","XHEL","EUR"],["registry:XHEL:BBG003569DH8","SOSI1","SE0001057910","XHEL","EUR"],["registry:XSTO:BBG00K665G31","CIBUS","SE0010832204","XSTO","SEK"],["registry:XCSE:BBG000C7VJK2","AAB","DK0060868966","XCSE","DKK"]]
+EXPECTED.append(["registry:XCSE:BBG000BQYT35","UIE","MT0002400118","XCSE","DKK"])
 class NordicIdentity(unittest.TestCase):
     def test_exact_targets(self):
         inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
