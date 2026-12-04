@@ -56,12 +56,25 @@ def inspect(raw,targets):
     venue=field(("venueofexecution","executionvenue"))
     unit=field(("pricecurrency","currency"))
     code_type=norm.get("instrumentidentificationcodetype")
-    rows=0;matched=set()
+    rows=0;matched=set();identity_hits=set();venue_hits=set();unit_hits=set();types={};venues={};units={}
     for r in reader:
         rows+=1
         if rows>300000 or None in r or any(v is None for v in r.values()):raise ValueError("row bounds")
-        if r[isin].strip() in targets and r[venue].strip()=="XLON" and r[unit].strip() in {"GBP","GBX","GBp"} and (not code_type or r[code_type].strip() in {"ISIN","ISIN_CODE"}) and r[price].strip() not in ("","N/A","NA","NULL","0"):matched.add(targets[r[isin].strip()])
-    return {"rows":rows,"matched":matched,"fields":list(norm)}
+        code=r[isin].strip()
+        if code not in targets:continue
+        ident=targets[code];identity_hits.add(ident)
+        typ=r[code_type].strip() if code_type else "absent"
+        mic=r[venue].strip();currency=r[unit].strip()
+        # Metadata only: do not log row values or transaction IDs.
+        for value,counts,pattern in ((typ,types,r"[A-Za-z0-9_]{1,24}"),(mic,venues,r"[A-Z0-9]{4}"),(currency,units,r"[A-Za-z]{3}")):
+            key=value if re.fullmatch(pattern,value) else "other"
+            counts[key]=counts.get(key,0)+1
+        if mic!="XLON":continue
+        venue_hits.add(ident)
+        if currency not in {"GBP","GBX","GBp"}:continue
+        unit_hits.add(ident)
+        if (not code_type or typ in {"ISIN","ISIN_CODE"}) and r[price].strip() not in ("","N/A","NA","NULL","0"):matched.add(ident)
+    return {"rows":rows,"matched":matched,"fields":list(norm),"identityMatches":sorted(identity_hits),"venueMatches":sorted(venue_hits),"currencyMatches":sorted(unit_hits),"identifierTypes":types,"executionMics":venues,"currencyUnits":units}
 def main():
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
     targets={r["isin"]:r["id"] for r in inv if r.get("mic")=="XLON" and not r.get("priceDate")}
@@ -75,7 +88,7 @@ def main():
     for name,key in files:
         signed=json.loads(read(API+"download?"+urlencode({"fileName":key}),65536))["result"]["preSignedUrl"]
         result=inspect(read(safe_signed(signed),32*1024*1024),targets)
-        matched.update(result["matched"]);reports.append({"file":name,"rows":result["rows"],"matched":len(result["matched"]),"fieldNames":result["fields"]})
+        matched.update(result["matched"]);reports.append({"file":name,"rows":result["rows"],"matched":len(result["matched"]),"fieldNames":result["fields"],**{k:result[k] for k in ("identityMatches","venueMatches","currencyMatches","identifierTypes","executionMics","currencyUnits")}})
         if len(matched)==len(targets):break
     print("N75_LSEG_REVIEW "+json.dumps({"targets":len(targets),"files":reports,"matchedListings":sorted(matched),"candidateCount":len(matched),"pricesPublished":0,"rawRowsRetained":0,"notice":"Identifier and nonempty price-field presence only; venue, units, corrections, trade eligibility, source rights and freshness remain before publication."}),flush=True)
 if __name__=="__main__":
