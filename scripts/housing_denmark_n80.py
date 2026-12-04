@@ -24,7 +24,7 @@ def select(meta):
     for k,d in dims.items():
         if len(maps[k])!=len(d["values"]): raise ValueError("duplicate metadata ID")
     # Require exact source municipality labels, never substitute region or metro.
-    areas={k:v for k,v in maps["OMR20"].items() if v in TARGET}
+    areas={k:v for k,v in maps["OMR20"].items() if v in TARGET or (k=="751" and v=="Århus")}
     if not areas or len(set(areas.values()))!=len(areas): raise ValueError("municipality match")
     periods={k:v for k,v in maps["TID"].items() if re.fullmatch(r"202[56]K[1-4]",k)}
     if not periods or len(periods)>8: raise ValueError("period match")
@@ -64,6 +64,7 @@ def main():
     meta=json.loads(raw)
     print("N80_BM010_METADATA "+json.dumps({"id":meta.get("id"),"unit":meta.get("unit"),"updated":meta.get("updated"),"variables":meta.get("variables")},ensure_ascii=True),flush=True)
     chosen,q=select(meta)
+    if len(chosen["OMR20"])!=len(TARGET): raise ValueError("incomplete municipality coverage")
     data=read("data",q)
     receipt=parse(data,chosen)
     receipt.update({"source":"Finans Danmark, Boligmarkedsstatistikken BM010","sourceUrl":SOURCE,"sourceUnit":meta.get("unit"),"updated":meta.get("updated"),"metadataSha256":hashlib.sha256(raw).hexdigest(),"dataSha256":hashlib.sha256(data).hexdigest(),"dimensions":chosen,"published":False})
