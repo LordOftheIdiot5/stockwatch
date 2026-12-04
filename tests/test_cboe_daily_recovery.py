@@ -50,4 +50,16 @@ class Cboe(unittest.TestCase):
     def test_eod_no_pr_write(self):
         from cboe_eod import publish
         with self.assertRaises(ValueError):publish({},{"GITHUB_REF":"refs/pull/313/merge","GITHUB_EVENT_NAME":"pull_request"})
+    def test_expanded_inventory_actual_reviewed_pairs(self):
+        import json
+        root=Path(__file__).resolve().parents[1]
+        base=json.loads((root/"data/listing-coverage-v1.json").read_text())["records"]
+        expansion=json.loads((root/"data/grid-listing-expansion-v1.json").read_text())
+        full=c.expanded_inventory(base,expansion)
+        targets,known=c.mapping(full,[])
+        added=[r for r in full if r["id"].startswith("grid:")]
+        self.assertEqual({r["id"] for r in added},{"grid:XETR:ENR","grid:XSWX:RSGN"})
+        self.assertEqual(targets[("DE000ENER6Y0","EUR")],"grid:XETR:ENR")
+        self.assertEqual(targets[("CH1107979838","CHF")],"grid:XSWX:RSGN")
+        with self.assertRaises(ValueError):c.expanded_inventory(base,{**expansion,"records":expansion["records"]+[expansion["records"][0]]})
 if __name__=="__main__":unittest.main()
