@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/aquis*.py'
+      - 'scripts/nasdaq_official_csv_targets.json'
+      - 'tests/test_nordic_missing_identities_n63.py'
       - 'tests/test_aquis*.py'
       - 'scripts/market_source_health_n56d.py'
       - 'tests/test_market_source_health_n56d.py'
@@ -13,6 +15,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/aquis*.py'
+      - 'scripts/nasdaq_official_csv_targets.json'
+      - 'tests/test_nordic_missing_identities_n63.py'
       - '.github/workflows/aquis-free-current.yml'
   schedule:
     - cron: '20 6 * * 1-5'

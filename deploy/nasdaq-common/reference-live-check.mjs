@@ -15,4 +15,6 @@ const r=await expandedTargets(bucket,fixed,read("data/listing-coverage-v1.json")
 const counts={};for(const x of r.records)counts[x.mic]=(counts[x.mic]||0)+1;
 console.log("NASDAQ_REFERENCE_ROLLOUT "+JSON.stringify({status:r.status,fixed:fixed.length,targets:r.records.length,additional:r.records.length-fixed.length,byMic:counts,pricesPublished:0}));
 assert.equal(r.status,"verified_reference_projection");
-assert.equal(r.records.length,265);
+// Pinned verified reference receipt: 265 before six reviewed fixed mappings; four new, two overlaps.
+assert.equal(r.records.length,269);
+for(const x of fixed)assert.deepEqual(r.records.find(y=>y.listingId===x.listingId),x);

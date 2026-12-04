@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'deploy/nasdaq-common/**'
+      - 'scripts/nasdaq_official_csv_targets.json'
+      - 'tests/test_nordic_missing_identities_n63.py'
       - 'deploy/nasdaq-cloud/**'
       - 'deploy/nasdaq-current/**'
       - 'scripts/nasdaq_reference_rollout.py'
