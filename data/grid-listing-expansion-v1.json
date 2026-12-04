@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-03",
+  "reviewed": "2026-12-04",
   "baselineInventory": "data/listing-coverage-v1.json",
   "baselineCount": 500,
   "notice": "Additive curated listing expansion. Research identities and source links, not verified prices or new market-data permissions. Original 500 remains separately audited. Distinct listed share classes count separately; operating subsidiaries are not extra listed securities.",
@@ -51,8 +51,8 @@
       "mic": "XIST",
       "symbol": "ASTOR",
       "market": "Türkiye",
-      "isin": null,
-      "identityStatus": "listing_reference_research_only",
+      "isin": "TREASTR00013",
+      "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Power and distribution transformers",
       "research": "Disclosed US transformer agreements; monitor delivery, financial recognition and concentration.",
@@ -63,7 +63,10 @@
       "financialEvidence": null,
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.kap.org.tr/tr/Bildirim/1683953",
+      "isinEvidence": "official_disclosure",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XTKS:6501",
@@ -71,8 +74,8 @@
       "mic": "XTKS",
       "symbol": "6501",
       "market": "Japan",
-      "isin": null,
-      "identityStatus": "listing_reference_research_only",
+      "isin": "JP3788600009",
+      "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Listed parent of Hitachi Energy",
       "research": "Track consolidated exposure to the operating subsidiary, not a separate parent-level transformer contract.",
@@ -83,7 +86,10 @@
       "financialEvidence": null,
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.sec.gov/Archives/edgar/data/1350487/000094040026048703/xslFormNPORT-P_X01/primary_doc.xml",
+      "isinEvidence": "filed_fund_security_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XNYS:ETN",
@@ -91,8 +97,8 @@
       "mic": "XNYS",
       "symbol": "ETN",
       "market": "Ireland / US listing",
-      "isin": null,
-      "identityStatus": "issuer_filing_ticker_venue_confirmed",
+      "isin": "IE00B8KQN827",
+      "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Electrical distribution, switchgear, power management",
       "research": "Monitor utility and data-center electrical orders; not an assumed supplier to named projects.",
@@ -103,7 +109,10 @@
       "financialEvidence": "sec_annual",
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.sec.gov/Archives/edgar/data/1771146/000119312526476963/xslFormNPORT-P_X01/primary_doc.xml",
+      "isinEvidence": "filed_fund_security_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XNYS:GEV",
@@ -111,8 +120,8 @@
       "mic": "XNYS",
       "symbol": "GEV",
       "market": "United States",
-      "isin": null,
-      "identityStatus": "issuer_filing_ticker_venue_confirmed",
+      "isin": "US36828A1016",
+      "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Grid equipment, electrification and power generation",
       "research": "Track Electrification and Power segment backlog and capacity.",
@@ -123,7 +132,10 @@
       "financialEvidence": "sec_annual",
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.sec.gov/Archives/edgar/data/1722388/000200032426006514/xslFormNPORT-P_X01/primary_doc.xml",
+      "isinEvidence": "filed_fund_security_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XNYS:HUBB",
@@ -131,8 +143,8 @@
       "mic": "XNYS",
       "symbol": "HUBB",
       "market": "United States",
-      "isin": null,
-      "identityStatus": "issuer_filing_ticker_venue_confirmed",
+      "isin": "US4435106079",
+      "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Utility connectors, grid components and electrical products",
       "research": "Track utility demand and product mix; no specific contract asserted.",
@@ -143,7 +155,10 @@
       "financialEvidence": "sec_annual",
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.sec.gov/Archives/edgar/data/919160/000139834426020818/xslFormNPORT-P_X01/primary_doc.xml",
+      "isinEvidence": "filed_fund_security_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XNYS:PWR",
@@ -151,8 +166,8 @@
       "mic": "XNYS",
       "symbol": "PWR",
       "market": "United States",
-      "isin": null,
-      "identityStatus": "issuer_filing_ticker_venue_confirmed",
+      "isin": "US74762E1029",
+      "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Transmission and distribution engineering and construction",
       "research": "Track project awards and labor capacity rather than transformer manufacturing.",
@@ -163,7 +178,10 @@
       "financialEvidence": "sec_annual",
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.sec.gov/Archives/edgar/data/1683471/000119312526478308/primary_doc.xml",
+      "isinEvidence": "filed_fund_security_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XNAS:POWL",
@@ -171,8 +189,8 @@
       "mic": "XNAS",
       "symbol": "POWL",
       "market": "United States",
-      "isin": null,
-      "identityStatus": "issuer_filing_ticker_venue_confirmed",
+      "isin": "US7391281067",
+      "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Switchgear and engineered electrical distribution",
       "research": "Track disclosed data-center orders and backlog conversion.",
@@ -183,7 +201,10 @@
       "financialEvidence": "sec_annual",
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.sec.gov/Archives/edgar/data/1540305/000119312526440315/xslFormNPORT-P_X01/primary_doc.xml",
+      "isinEvidence": "filed_fund_security_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XNYS:VRT",
@@ -191,8 +212,8 @@
       "mic": "XNYS",
       "symbol": "VRT",
       "market": "United States",
-      "isin": null,
-      "identityStatus": "issuer_filing_ticker_venue_confirmed",
+      "isin": "US92537N1081",
+      "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Data-center critical power and cooling",
       "research": "Track UPS, power and thermal infrastructure demand separately from utility transformers.",
@@ -203,7 +224,10 @@
       "financialEvidence": "sec_annual",
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.sec.gov/Archives/edgar/data/1364608/000094040026020538/xslFormNPORT-P_X01/primary_doc.xml",
+      "isinEvidence": "filed_fund_security_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XTKS:6503",
@@ -211,8 +235,8 @@
       "mic": "XTKS",
       "symbol": "6503",
       "market": "Japan",
-      "isin": null,
-      "identityStatus": "listing_reference_research_only",
+      "isin": "JP3902400005",
+      "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Power systems and industrial electrical equipment",
       "research": "Track transmission and distribution segment exposure.",
@@ -223,7 +247,10 @@
       "financialEvidence": null,
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.sec.gov/Archives/edgar/data/811030/000119312526472098/primary_doc.xml",
+      "isinEvidence": "filed_fund_security_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XKRX:267260",
@@ -231,19 +258,22 @@
       "mic": "XKRX",
       "symbol": "267260",
       "market": "South Korea",
-      "isin": null,
-      "identityStatus": "listing_reference_research_only",
+      "isin": "KR7267260008",
+      "identityStatus": "exchange_reference_isin_confirmed",
       "sector": "Energy & grid infrastructure",
       "description": "Power transformers and electrical equipment",
       "research": "Track North American orders, production and capacity milestones.",
-      "listingSource": "https://www.hd-hyundaielectric.com/elect/en/",
+      "listingSource": "https://kind.krx.co.kr/corpdetail/totalinfo.do?isurCd=26726&method=searchTotalInfo",
       "exposureSource": "https://www.hd-hyundaielectric.com/elect/en/",
       "sameIssuerAs": null,
       "relatedGroupId": null,
       "financialEvidence": "international",
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://kind.krx.co.kr/corpdetail/totalinfo.do?isurCd=26726&method=searchTotalInfo",
+      "isinEvidence": "exchange_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XKRX:298040",
@@ -251,19 +281,22 @@
       "mic": "XKRX",
       "symbol": "298040",
       "market": "South Korea",
-      "isin": null,
-      "identityStatus": "listing_reference_research_only",
+      "isin": "KR7298040007",
+      "identityStatus": "exchange_reference_isin_confirmed",
       "sector": "Energy & grid infrastructure",
       "description": "Heavy electrical equipment and transformers",
       "research": "Track high-voltage product mix and geographic revenue; official identifier verification pending.",
-      "listingSource": "https://finance.yahoo.com/quote/298040.KS/",
+      "listingSource": "https://kind.krx.co.kr/external/2025/04/07/001228/20250407002816/92010.htm",
       "exposureSource": "https://stockanalysis.com/quote/krx/298040/company/",
       "sameIssuerAs": null,
       "relatedGroupId": null,
       "financialEvidence": "international",
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://kind.krx.co.kr/external/2025/04/07/001228/20250407002816/92010.htm",
+      "isinEvidence": "exchange_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XKRX:010120",
@@ -271,19 +304,22 @@
       "mic": "XKRX",
       "symbol": "010120",
       "market": "South Korea",
-      "isin": null,
-      "identityStatus": "listing_reference_research_only",
+      "isin": "KR7010120004",
+      "identityStatus": "exchange_reference_isin_confirmed",
       "sector": "Energy & grid infrastructure",
       "description": "Power distribution and automation",
       "research": "Track power equipment and industrial automation; official identifier verification pending.",
-      "listingSource": "https://stockanalysis.com/quote/krx/010120/company/",
+      "listingSource": "https://kind.krx.co.kr/external/2026/04/10/000814/20260410001941/68155.htm",
       "exposureSource": "https://stockanalysis.com/quote/krx/010120/",
       "sameIssuerAs": null,
       "relatedGroupId": null,
       "financialEvidence": null,
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://kind.krx.co.kr/external/2026/04/10/000814/20260410001941/68155.htm",
+      "isinEvidence": "exchange_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XSHG:600089",
@@ -291,8 +327,8 @@
       "mic": "XSHG",
       "symbol": "600089",
       "market": "China",
-      "isin": null,
-      "identityStatus": "listing_reference_research_only",
+      "isin": "CNE000000RB8",
+      "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Transformers and electrical infrastructure",
       "research": "Track export markets and trade restrictions; no US exposure inferred.",
@@ -303,7 +339,10 @@
       "financialEvidence": null,
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.investing.com/equities/teba-related-indices",
+      "isinEvidence": "secondary_security_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XNSE:CGPOWER",
@@ -391,19 +430,22 @@
       "mic": "XTSE",
       "symbol": "HPS.A",
       "market": "Canada",
-      "isin": null,
+      "isin": "CA4085491039",
       "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Dry-type and engineered transformers",
       "research": "Fort Worth facility lease announced September 22, 2026; track commissioning, capacity and backlog. Exact ISIN pending.",
-      "listingSource": "https://americas.hammondpowersolutions.com/investor-relations",
+      "listingSource": "https://money.tmx.com/quote/HPS.A",
       "exposureSource": "https://americas.hammondpowersolutions.com/news/2026/september/hps-increases-north-american-capacity",
       "sameIssuerAs": null,
       "relatedGroupId": null,
       "financialEvidence": "international",
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.sec.gov/Archives/edgar/data/1318342/000119312526370353/primary_doc.xml",
+      "isinEvidence": "filed_fund_security_reference",
+      "isinReviewed": "2026-12-04"
     },
     {
       "id": "grid:XNYS:CLF",
@@ -411,7 +453,7 @@
       "mic": "XNYS",
       "symbol": "CLF",
       "market": "United States",
-      "isin": null,
+      "isin": "US1858991011",
       "identityStatus": "source_linked_listing_reference",
       "sector": "Energy & grid infrastructure",
       "description": "Grain-oriented electrical steel for transformer cores",
@@ -423,7 +465,10 @@
       "financialEvidence": null,
       "priceStatus": "not_connected",
       "priceDate": null,
-      "baselineMember": false
+      "baselineMember": false,
+      "isinSource": "https://www.sec.gov/Archives/edgar/data/2043390/000200032426002994/primary_doc.xml",
+      "isinEvidence": "filed_fund_security_reference",
+      "isinReviewed": "2026-12-04"
     }
   ]
 }

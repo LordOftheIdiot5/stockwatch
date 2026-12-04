@@ -5,6 +5,7 @@ on:
     paths:
       - 'deploy/nasdaq-*/**'
       - 'scripts/nasdaq_official_csv_targets.json'
+      - 'data/grid-listing-expansion-v1.json'
       - '.github/workflows/nasdaq-worker-deploy.yml'
       - 'scripts/check_nasdaq_deploy.py'
       - 'tests/test_nasdaq_deploy.py'
@@ -13,6 +14,7 @@ on:
     paths:
       - 'deploy/nasdaq-*/**'
       - 'scripts/nasdaq_official_csv_targets.json'
+      - 'data/grid-listing-expansion-v1.json'
       - '.github/workflows/nasdaq-worker-deploy.yml'
       - 'scripts/check_nasdaq_deploy.py'
       - 'tests/test_nasdaq_deploy.py'
