@@ -10,7 +10,7 @@ from pathlib import Path
 from delayed_exchange import eur_url,downloaded,REQUIRED,MAX_EXPANDED
 from exchange_identity import valid_isin
 ROOT=Path(__file__).resolve().parents[1]
-MARKETS={"XOSL":"OSL","XPAR":"PAR","XAMS":"AMS","XBRU":"BRU","XDUB":"DUB","XLIS":"LIS","XMIL":"MIL"}
+MARKETS={"XOSL":"OSL","MERK":"OSL","XOAS":"OSL","XPAR":"PAR","XAMS":"AMS","XBRU":"BRU","XDUB":"DUB","XLIS":"LIS","XMIL":"MIL"}
 def targets(queue):
     rows=queue["queues"]["euronext"]["records"];groups=defaultdict(dict)
     seen=set()
