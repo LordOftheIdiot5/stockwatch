@@ -69,3 +69,8 @@ jobs:
           else
             python scripts/cboe_daily_recovery.py --url-file "$RUNNER_TEMP/cboe-url.txt" --validate-eod
           fi
+
+  london:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/n75-lseg-eligible-trade.yml
+    secrets: inherit
