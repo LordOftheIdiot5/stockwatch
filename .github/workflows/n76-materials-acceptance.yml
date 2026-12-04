@@ -1,0 +1,28 @@
+name: N76 Materials focused browser acceptance
+on:
+  pull_request:
+    paths:
+      - 'materials.html'
+      - 'materials-n76.*'
+      - 'shell-v47.js'
+      - 'tests/browser_check_materials_n76.py'
+      - 'scripts/public-pages-manifest-v122.json'
+      - '.github/workflows/n76-materials-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_check_materials_n76.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n76-materials-screenshots
+          path: visual-audit/materials-n76/
+          if-no-files-found: warn

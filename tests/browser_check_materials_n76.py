@@ -1,0 +1,48 @@
+"""Reference layout, real navigation and accessibility at six sizes, two themes."""
+import functools,http.server,json,threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"visual-audit"/"materials-n76"
+WIDTHS=(320,390,768,1024,1440,1920)
+def main():
+    OUT.mkdir(parents=True,exist_ok=True)
+    server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    base=f"http://127.0.0.1:{server.server_port}/"
+    try:
+        with sync_playwright() as p:
+            b=p.chromium.launch(headless=True,args=["--no-sandbox"])
+            for width in WIDTHS:
+                for theme in ("dark","light"):
+                    ctx=b.new_context(viewport={"width":width,"height":920},reduced_motion="reduce")
+                    ctx.add_init_script("localStorage.setItem('stockwatch-theme',"+json.dumps(theme)+")")
+                    page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+                    page.goto(base+"commodities.html",wait_until="domcontentloaded")
+                    nav=page.locator('.sw-side a[href="materials.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="materials.html"]')
+                    if width<=1050:page.locator(".sw-mobile-more summary").click()
+                    nav.wait_for(state="visible");nav.click()
+                    page.wait_for_url("**/materials.html")
+                    assert page.locator("body").get_attribute("data-theme")==theme
+                    assert page.locator(".sw-side a[href='materials.html'][aria-current='page']").count()==1
+                    assert page.locator(".sw-mobile-drawer a[href='materials.html'][aria-current='page']").count()==1
+                    assert page.locator(".mat-module h3").all_text_contents()==["Global mineral atlas","Individual mine profiles","Processing intelligence","Commodity trade"]
+                    assert page.locator(".mat-thumb svg").count()==4
+                    assert page.locator(".mat-thumb > span").all_text_contents()==["Illustration"]*4
+                    assert page.locator("#sources").inner_text().find("Not populated")>=0
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"overflow")
+                    if width in (390,1440):page.screenshot(path=str(OUT/f"materials-{width}-{theme}.png"),animations="disabled")
+                    for anchor in ("atlas","mines","processing","trade"):
+                        page.locator(f'.mat-module[href="#{anchor}"]').click()
+                        assert page.evaluate("location.hash")=="#"+anchor
+                        assert page.locator("#"+anchor).is_visible()
+                    page.locator("#swTheme").click()
+                    assert page.locator("body").get_attribute("data-theme")!=theme
+                    page.reload(wait_until="domcontentloaded")
+                    assert page.locator("body").get_attribute("data-theme")!=theme
+                    assert not errors,errors
+                    ctx.close()
+            b.close()
+    finally:server.shutdown();server.server_close()
+    print("N76_MATERIALS_BROWSER "+json.dumps({"views":len(WIDTHS)*2,"themes":2,"widths":WIDTHS,"moduleLinks":4,"passed":True}))
+if __name__=="__main__":main()
