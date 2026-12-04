@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T21:29:17Z",
+  "generated": "2026-12-04T21:45:55Z",
   "items": [
     {
       "id": "SKA-B.ST:ae04f3af444724222ee624992a46d86fbaa368c090baadc4d2b9a9453be7f18e",
@@ -75,6 +75,31 @@
       "relevance": "review",
       "identityReviewReason": "no issuer-specific headline reference",
       "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "FCT.MI:162b89efd9472ec40e93dff988c46e5be3dd602962e29a509b372ac25ba9a179",
+      "ticker": "FCT.MI",
+      "name": "Fincantieri",
+      "sector": "Industry & defence",
+      "type": "news",
+      "headline": "Fincantieri, commessa da 120 milioni in Albania. La Borsa corre (+4,2%)",
+      "english": "Fincantieri secures a €120 million contract in Albania. The stock market surges (+4.2%)",
+      "publisher": "ItalyPost",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbG9wN2VtajhReVJHSEpoNG9JM2RyMktlNXZKOHFBXzBsTTUyVktxWWJfeHNaN0c4c2x4Qk5VUkdUcGZmdXNYRktSMnpZWERDbHlLbUZRRkZWUklyMUZMREpWU0d2RFF3SkU0UlhfTmdxTEJpQ3h1ZEhoOE1jajh2RnNfbDhsUy1qdGpRRUc2b2d1U3FiTTZNUGdUaDlmcDFyVVJqTFRvMXlEWm9uVm5Cck1DcVZ4bEU?oc=5",
+      "published": "2026-12-04T19:14:22Z",
+      "lang": "it",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -2558,46 +2583,21 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "FCT.MI:b643df26d4b0f698156cd6258ed2d00e889b56e0b4a4bc088d868af6eb2792b6",
-      "ticker": "FCT.MI",
-      "name": "Fincantieri",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "MARKET DRIVER: Fincantieri +1%, Isp conferma buy dopo nuovo contratto",
-      "english": "MARKET DRIVERS: Fincantieri +1%, Isp reiterates buy rating after new contract",
-      "publisher": "Milano Finanza",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOSWpKNXVsLVdjRUY2Nk9feGw0cm9KdHlPZkNSc1YtX3kxRUQ5NTZkN2pKbEpJY3NYSEtUMnBCa2dCdmV3SFZja0ZCbVpMSlExWHZGcTdNNzVUNTYxY3RtS0JPX2RjZDl5bTRyS0xjQXBVeS13R3pMZHNrSFAtRDZLLWZfaGxvRWl4ak1jUldKb0VRdkxqMWxKcEotOEliV290dUpTUXQ1YzJuRmtmU2hJSHZJQlRZa1BqVVRlSHVfeDJmeUFIdWxUbmlR?oc=5",
-      "published": "2026-12-04T08:14:00Z",
-      "lang": "it",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4078,
+  "totalStored": 4079,
   "limit": 100,
   "quality": {
-    "total": 4078,
-    "relevant": 2587,
+    "total": 4079,
+    "relevant": 2588,
     "review": 1324,
     "duplicates": 223,
     "issuerLinked": 496,
-    "namedReferences": 2258,
+    "namedReferences": 2259,
     "withheldFromIssuerEvents": 1324,
     "identityTiers": {
       "issuer_verified": 496,
-      "named_reference": 2258,
+      "named_reference": 2259,
       "review_candidate": 1324
     },
     "driverClassification": {
@@ -2620,7 +2620,7 @@
       "Contracts": 371,
       "Capital & ownership": 6,
       "Management": 152,
-      "General": 2836
+      "General": 2837
     }
   }
 }
