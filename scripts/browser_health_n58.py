@@ -259,6 +259,42 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             assert page.locator("#lv27-detail .lv27-purchase-panel a[data-purchase-market]").count()==2,"Second photo purchase journey missing"
                             info.update({"secondExactPhoto":True,"secondPhotoBytes":len(asset2.body()),"approvedPhotoEntries":len(manifest["images"])})
                             second_photo.scroll_into_view_if_needed()
+                            third_id="pc:official:amd-ryzen-9-9950x"
+                            third=manifest["images"][third_id]
+                            assert third["path"]=="/assets/product-images/amd-ryzen-9-9950x.webp","Third photo identity mismatch"
+                            assert third["license"]=="CC-BY-4.0" and third["attribution_author"]=="4300streetcar","Third photo attribution missing"
+                            asset3=page.request.get(leivro_base.rstrip("/")+third["path"],timeout=15000)
+                            assert asset3.ok and hashlib.sha256(asset3.body()).hexdigest()=="023b32bb64bc8b7f26904ce6bb32bdcf4c7a7511e42ddae1a9bc03c4e7ff0f3f","Third photo bytes differ"
+                            assert page.goto(leivro_base+"products/detail/?id=pc%3Aofficial%3Aamd-ryzen-9-9950x",wait_until="domcontentloaded").ok
+                            page.locator("#lv27-detail img[src='"+third["path"]+"']").wait_for(timeout=20000)
+                            page.wait_for_function("()=>document.querySelector('#lv27-detail img')?.naturalWidth===720 && document.querySelector('#lv27-detail img')?.naturalHeight===720",timeout=15000)
+                            credit=page.locator("#lv27-detail .lv27-art")
+                            assert "4300streetcar" in credit.inner_text() and "CC BY 4.0" in credit.inner_text() and "converted to WebP" in credit.inner_text()
+                            assert credit.locator("a[href='https://creativecommons.org/licenses/by/4.0/']").count()==1
+                            assert credit.locator("a[href*='oldid=1236482951']").count()==1
+                            assert page.locator("#lv27-detail .lv27-purchase-panel a[data-purchase-market]").count()==2
+                            info.update({"thirdExactPhoto":True,"thirdPhotoBytes":len(asset3.body())})
+                            ids="pc%3Aofficial%3Aamd-ryzen-7-7800x3d%2Cpc%3Aofficial%3Aamd-ryzen-5-7600%2Cpc%3Aofficial%3Aamd-ryzen-9-9950x"
+                            assert page.goto(leivro_base+"products/compare/?ids="+ids,wait_until="domcontentloaded").ok
+                            selected=page.locator("#lv157-selected")
+                            page.wait_for_function("()=>document.querySelectorAll('#lv157-selected img').length===3 && [...document.querySelectorAll('#lv157-selected img')].every(x=>x.complete&&x.naturalWidth===720)",timeout=25000)
+                            assert selected.locator(".lv157-selected-item").count()==3
+                            assert selected.locator("a[data-purchase-market]").count()==6
+                            assert selected.locator("a[href='https://creativecommons.org/licenses/by/4.0/']").count()==1
+                            toggle=page.locator("#lv75-differences")
+                            all_count=page.locator("#lv157-matrix tbody tr").count()
+                            toggle.check()
+                            differences=page.locator("#lv157-matrix tbody tr").count()
+                            assert 0<differences<all_count,"Comparison filter failed"
+                            toggle.uncheck()
+                            assert page.locator("#lv157-matrix tbody tr").count()==all_count
+                            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),"Comparison layout overflow"
+                            selected.scroll_into_view_if_needed()
+                            page.screenshot(path=str(OUT/f"leivro-comparison-{width}.png"),timeout=15000,animations="disabled")
+                            page.locator("#lv75-clear").click()
+                            assert selected.locator(".lv157-selected-item").count()==0
+                            assert page.locator("#lv157-selected-count").inner_text()=="0/4"
+                            info.update({"comparisonJourney":True,"comparisonProducts":3,"comparisonSearchLinks":6,"comparisonAllFields":all_count,"comparisonFilteredFields":differences})
                         elif name=="stocks-company":
                             ident="grid:XETR:ENR"
                             panel=page.locator(".sw-company-delayed")
