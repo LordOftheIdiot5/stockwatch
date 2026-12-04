@@ -18,10 +18,9 @@ class Oslo(unittest.TestCase):
         result=daily_queue(queue,rows)
         ids={r["id"]:r for r in result["queues"]["euronext"]["records"]}
         for r in changed:
-            if r["mic"]=="XOSL":
-                self.assertEqual(ids[r["id"]]["isin"],r["isin"])
-                self.assertEqual(ids[r["id"]]["identityStatus"],"isin_and_mic")
-            else:self.assertNotIn(r["id"],ids)
+            self.assertEqual(ids[r["id"]]["isin"],r["isin"])
+            self.assertEqual(ids[r["id"]]["mic"],r["mic"])
+            self.assertEqual(ids[r["id"]]["identityStatus"],"isin_and_mic")
     def test_conflicts(self):
         for field,value in (("registryName","different"),("isin","NO0000000000"),("mic","XNAS")):
             import copy
