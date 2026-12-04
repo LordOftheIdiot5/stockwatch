@@ -1,0 +1,20 @@
+name: N75 London delayed source review
+on:
+  pull_request:
+    paths:
+      - 'scripts/lseg_source_review_n75.py'
+      - 'tests/test_lseg_source_review_n75.py'
+      - '.github/workflows/n75-lseg-source-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tests/test_lseg_source_review_n75.py
+      - run: python scripts/lseg_source_review_n75.py
