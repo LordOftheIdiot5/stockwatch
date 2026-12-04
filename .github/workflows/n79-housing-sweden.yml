@@ -1,0 +1,18 @@
+name: N79 Swedish municipal housing source
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_sweden_n79.py'
+      - 'tests/test_housing_sweden_n79.py'
+      - '.github/workflows/n79-housing-sweden.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_housing_sweden_n79.py
+      - run: python scripts/housing_sweden_n79.py
