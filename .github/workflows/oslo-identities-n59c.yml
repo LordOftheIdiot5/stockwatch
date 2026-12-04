@@ -1,0 +1,39 @@
+name: N59c Oslo source identities
+on:
+  pull_request:
+    paths:
+      - 'scripts/oslo_source_identities_n59c.py'
+      - 'data/oslo-source-identities-n59c.json'
+      - 'tests/test_oslo_source_identities_n59c.py'
+      - 'deploy/nasdaq-current/oslo-identities*'
+      - '.github/workflows/oslo-identities-n59c.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install defusedxml==0.7.1
+          python -m unittest discover -s tests -p test_oslo_source_identities_n59c.py -v
+          node --test deploy/nasdaq-current/oslo-identities.test.mjs
+      - name: Review exact segment presence in authorized Euronext previous-day file
+        run: |
+          python - <<'PY'
+          import sys,json
+          sys.path.insert(0,"scripts")
+          from oslo_source_identities_n59c import ROOT,load
+          from delayed_exchange import downloaded,eur_url
+          from euronext_price_coverage import parse
+          base=load(json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"])
+          rows=[r for r in base if r.get("sourceIdentity")]
+          expected={(r["isin"],r["mic"]):[r["id"]] for r in rows}
+          result=parse(downloaded(eur_url("OSL","PREVIOUS_TRADING_DAY")),expected)
+          hits=set(result["matchedListingIds"])
+          print("OSLO_SEGMENT_MATCH "+json.dumps({"targets":len(rows),"matched":len(hits),"byMic":{mic:sum(r["id"] in hits for r in rows if r["mic"]==mic) for mic in ("XOSL","MERK","XOAS")},"observationDates":result["matchedTradingDates"],"quotesPublished":0}))
+          PY

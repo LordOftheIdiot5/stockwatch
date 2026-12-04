@@ -122,6 +122,8 @@ def main():
     if args.publish_eod and not args.validate_eod:raise ValueError("EOD validation required")
     now=datetime.now(timezone.utc)
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
+    from oslo_source_identities_n59c import load
+    inv=load(inv)
     inv=expanded_inventory(inv,json.loads((ROOT/"data/grid-listing-expansion-v1.json").read_text()))
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
     targets,known=mapping(inv,fixed+private_records(now))
