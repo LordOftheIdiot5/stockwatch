@@ -1,0 +1,18 @@
+name: N78 USGS mining facility source review
+on:
+  pull_request:
+    paths:
+      - 'scripts/mining_facilities_review_n78.py'
+      - 'tests/test_mining_facilities_review_n78.py'
+      - '.github/workflows/n78-mining-facilities.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_mining_facilities_review_n78.py
+      - run: python scripts/mining_facilities_review_n78.py
