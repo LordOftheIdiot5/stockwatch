@@ -15,4 +15,12 @@ class Test(unittest.TestCase):
     self.assertTrue(any(x["geography"]=="Bergen" for x in d["unmatched"]))
     doc["features"].append(point("Helsinki","Finland",25,60))
     self.assertNotIn("Helsinki",{r["geography"] for r in project(doc)["rows"]})
+ def test_expanded_scope(self):
+    doc={"type":"FeatureCollection","features":[point("Bristol","United Kingdom",-2.58,51.45),point("Gothenburg","Sweden",11.97,57.7),point("Visby","Sweden",18.29,57.64),point("Aarhus","Denmark",10.2,56.15),point("Bristol","United States",1,2)]}
+    rows={r["geography"]:r for r in project(doc)["rows"]}
+    self.assertEqual(rows["City of Bristol"]["place"],"Bristol")
+    self.assertEqual(rows["Göteborg"]["place"],"Gothenburg")
+    self.assertEqual(rows["Gotland"]["place"],"Visby")
+    self.assertEqual(rows["Århus"]["place"],"Aarhus")
+    self.assertNotIn("Camden",rows)
 if __name__=="__main__":unittest.main()
