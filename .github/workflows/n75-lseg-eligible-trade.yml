@@ -46,3 +46,31 @@ jobs:
       - name: Verify actual public London display and coverage
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.STOCKWATCH_LSEG_DISABLED != 'true'
         run: python scripts/lseg_public_readback_n75.py
+
+  nordic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tests/test_lseg_nordic_current_n75.py
+      - run: python -m pip install 'boto3>=1.40,<2' defusedxml==0.7.1
+      - name: Validate stable Nordic cohort and publish on trusted main
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          STOCKWATCH_LSEG_DISABLED: ${{ vars.STOCKWATCH_LSEG_DISABLED }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: |
+          if [ "$STOCKWATCH_LSEG_DISABLED" = true ]; then echo "LSEG disabled"; exit 0; fi
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            python scripts/lseg_nordic_current_n75.py --publish-current
+          else
+            python scripts/lseg_nordic_current_n75.py
+          fi
+      - name: Verify Nordic display and public coverage
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.STOCKWATCH_LSEG_DISABLED != 'true'
+        run: python scripts/lseg_nordic_current_n75.py --readback
