@@ -70,6 +70,16 @@ class BriefingTests(unittest.TestCase):
         self.assertIn("Combined current-only price coverage",b.render(r))
         self.assertIn("noindex",b.render(r))
         self.assertNotIn("REVIEW CANDIDATE",b.render(r))
+    def test_primary_coverage_reconciles_and_explains_subset(self):
+        html="<p><strong>Combined dated coverage: 2 / 2</strong> · 1 unique additional listings from current Nasdaq/Euronext snapshots beyond 1 existing dated listings. Not a completed-session freshness count.</p>"
+        r=b.build(self.stock,self.freight,self.energy,self.leivro,self.as_of,live_html=html,observed_at="2026-12-02T13:00:00+00:00",public_aggregate=True)
+        page=b.render(r)
+        self.assertIn('class="coverage-primary"',page)
+        self.assertLess(page.index("Combined current-only price coverage"),page.index("Stockwatch inventory dated prices"))
+        self.assertIn("1 local dated listings + 1 unique additional source observations · 0 still missing",page)
+        self.assertIn("Local inventory subset, not combined coverage",page)
+        self.assertIn("not archived history or a completed-session count",page)
+        self.assertNotIn('class="coverage-primary"',b.render(self.report()))
     def test_live_coverage_wrong_baseline_is_unavailable(self):
         html="<p><strong>Combined dated coverage: 2 / 3</strong> · 1 unique additional listings from current Nasdaq/Euronext snapshots beyond 1 existing dated listings. Not a completed-session freshness count.</p>"
         r=b.build(self.stock,self.freight,self.energy,self.leivro,self.as_of,live_html=html,observed_at="2026-12-02T13:00:00+00:00")
