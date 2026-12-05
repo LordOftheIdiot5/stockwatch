@@ -22,9 +22,9 @@ with sync_playwright() as p:
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.goto(URL+"investment-themes.html",wait_until="domcontentloaded")
             assert page.locator("#theme-sectors").is_visible()
-            assert page.locator(".n91-sector-grid article").count()==12
+            assert page.locator("#theme-sectors .n91-sector-grid article").count()==12
             assert not page.locator("#theme-opportunity-radar").is_visible()
-            assert page.locator(".n91-sector-grid").get_by_text("Healthcare",exact=True).is_visible()
+            assert page.locator("#theme-sectors .n91-sector-grid").get_by_text("Healthcare",exact=True).is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             page.screenshot(path=str(OUT/f"sector-hub-{width}-{theme}.png"))
             page.locator('a[data-theme-view="radar"]').click()
