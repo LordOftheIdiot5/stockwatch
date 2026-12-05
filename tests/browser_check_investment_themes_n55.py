@@ -28,6 +28,7 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             page.screenshot(path=str(OUT/f"sector-hub-{width}-{theme}.png"))
             page.locator('a[data-theme-view="radar"]').click()
+            page.locator("#theme-opportunity-radar").wait_for(state="visible")
             page.wait_for_function("document.querySelectorAll('#n86-results article').length === 2")
             assert page.locator("#theme-opportunity-radar").is_visible()
             assert page.locator(".n88-intro h1").is_visible()
