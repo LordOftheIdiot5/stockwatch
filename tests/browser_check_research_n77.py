@@ -26,6 +26,9 @@ def main():
                     assert page.locator(".rs-overview-insight").get_by_text("Why it matters").is_visible()
                     if width in (390,1440,2560):page.screenshot(path=str(OUT/f"materials-opening-{width}-{theme}.png"),animations="disabled")
                     assert page.locator("#rs-chapter").input_value()=="COPPER"
+                    assert page.locator("#rs-history-geo").is_enabled()
+                    assert page.locator("#rs-history-status").inner_text().find("shorter than requested range")>=0
+                    assert page.locator("#rs-history-chart circle").count()<=2
                     page.locator("#rs-chapter").select_option("LITHIUM")
                     assert page.locator("#rs-body tr").count()>0
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"materials overflow")
@@ -113,6 +116,15 @@ def main():
                     assert page.locator("#rs-map-pins g").count()==0
                     page.locator("#rs-city").select_option("GM0363")
                     assert page.locator("#rs-body tr").count()==11
+                    assert page.locator("#rs-history-chart circle").count()==11
+                    assert page.locator("#rs-history-rows tr").count()==11
+                    page.locator('[data-history-range="3"]').click()
+                    assert page.locator("#rs-history-chart circle").count()==4
+                    page.locator('[data-history-range="1"]').click()
+                    assert page.locator("#rs-history-chart circle").count()==2
+                    page.locator('[data-history-range="max"]').click()
+                    assert page.locator("#rs-history-chart circle").count()==11
+                    if width in (390,1440,2560):page.locator("#historical-trends").screenshot(path=str(OUT/f"housing-history-{width}-{theme}.png"))
                     assert page.locator("#mort-output").inner_text().startswith("€")
                     page.locator("#mort-rate").fill("0")
                     assert "800" in page.locator("#mort-output").inner_text()
