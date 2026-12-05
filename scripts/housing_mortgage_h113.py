@@ -6,16 +6,16 @@ from urllib.request import Request,urlopen
 from urllib.parse import urlparse
 AREAS="U2 AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split()
 URL="https://data-api.ecb.europa.eu/service/data/MIR/M."+"+".join(AREAS)+".B.A2C.A.R.A.2250.EUR.N?startPeriod=2010-01&format=csvdata"
-DIM={"FREQ":"M","BS_REP_SECTOR":"B","BS_ITEM":"A2C","MATURITY_CAT":"A","DATA_TYPE_MIR":"R","AMOUNT_CAT":"A","BS_COUNT_SECTOR":"2250","CURRENCY_TRANS":"EUR","BS_BUSINESS_COVERAGE":"N"}
+DIM={"FREQ":"M","BS_REP_SECTOR":"B","BS_ITEM":"A2C","MATURITY_NOT_IRATE":"A","DATA_TYPE_MIR":"R","AMOUNT_CAT":"A","BS_COUNT_SECTOR":"2250","CURRENCY_TRANS":"EUR","IR_BUS_COV":"N"}
 def review(raw):
     reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig")),strict=True)
     fields=reader.fieldnames or []
-    if not set(DIM)|{"KEY","REF_AREA","TIME_PERIOD","OBS_VALUE","OBS_STATUS"} <= set(fields) or len(fields)!=len(set(fields)):raise ValueError("schema "+str(fields))
+    if not (set(DIM)|{"KEY","REF_AREA","TIME_PERIOD","OBS_VALUE","OBS_STATUS","UNIT_MULT"}) <= set(fields) or len(fields)!=len(set(fields)):raise ValueError("schema "+str(fields))
     groups=defaultdict(list);seen=set();missing=0
     for i,r in enumerate(reader):
         if i>=10000 or None in r or any(v is None for v in r.values()):raise ValueError("row bounds")
         area,p=r["REF_AREA"],r["TIME_PERIOD"]
-        if area not in AREAS or any(r[k]!=v for k,v in DIM.items()) or r["KEY"]!="MIR.M."+area+".B.A2C.A.R.A.2250.EUR.N" or not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])",p) or not "2010-01"<=p<="2026-12":raise ValueError("scope "+str({k:r.get(k) for k in DIM}))
+        if r["UNIT_MULT"]!="0" or area not in AREAS or any(r[k]!=v for k,v in DIM.items()) or r["KEY"]!="MIR.M."+area+".B.A2C.A.R.A.2250.EUR.N" or not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])",p) or not "2010-01"<=p<="2026-12":raise ValueError("scope "+str({k:r.get(k) for k in DIM}))
         if (area,p) in seen:raise ValueError("duplicate period")
         seen.add((area,p))
         if not r["OBS_VALUE"]:missing+=1;continue
