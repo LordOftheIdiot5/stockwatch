@@ -1,0 +1,41 @@
+name: H122 exact household affordability projection
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_income_projection_h122.py'
+      - '.github/workflows/h122-affordability-projection.yml'
+      - 'data/housing-income-h122.json'
+      - 'data/housing-overburden-h122.json'
+      - 'housing-affordability-h122.js'
+      - 'real-estate.html'
+      - 'tests/browser_check_research_n77.py'
+      - 'housing-financing-h116.css'
+      - 'scripts/public-pages-manifest-v122.json'
+      - 'scripts/verify_pages_release.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: h120-income-review
+          run-id: 47546694664
+          github-token: ${{ github.token }}
+          path: h122-input/income
+      - uses: actions/download-artifact@v4
+        with:
+          name: h120-overburden-review
+          run-id: 47546694664
+          github-token: ${{ github.token }}
+          path: h122-input/overburden
+      - run: |
+          if test -f data/housing-income-h122.json && test -f data/housing-overburden-h122.json; then
+            python scripts/housing_income_projection_h122.py h122-input --check
+          else
+            python scripts/housing_income_projection_h122.py h122-input
+          fi
