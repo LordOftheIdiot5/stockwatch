@@ -1,0 +1,29 @@
+name: H94 global mineral yearbook source review
+on:
+  pull_request:
+    paths:
+      - 'scripts/mineral_yearbooks_h94.py'
+      - 'scripts/mineral_yearbook_tables_h94.py'
+      - 'tests/test_mineral_yearbook_tables_h94.py'
+      - 'tests/test_mineral_yearbooks_h94.py'
+      - '.github/workflows/h94-mineral-yearbooks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_mineral_yearbooks_h94.py
+      - run: python scripts/mineral_yearbooks_h94.py
+      - run: python tests/test_mineral_yearbook_tables_h94.py
+      - run: python scripts/mineral_yearbook_tables_h94.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h94-yearbook-catalog-review
+          path: |
+            h94-yearbook-catalog-review.json
+            h94-yearbook-raw-review/
+          retention-days: 30
