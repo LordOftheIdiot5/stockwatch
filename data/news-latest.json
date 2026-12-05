@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T16:55:40Z",
+  "generated": "2026-12-05T17:07:24Z",
   "items": [
     {
       "id": "PROT.OL:ca1eed91d9f47783d2f7b93b42cfc106709719ffc80cf7e5a9c1139f2ddcea12",
@@ -44,6 +44,31 @@
       "match": "name_mentioned",
       "relevance": "review",
       "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "RACE.MI:c84370d08444aa828234d7c8745c8be1e0b38b3f7b0598d95b5369bcabdfde81",
+      "ticker": "RACE.MI",
+      "name": "Ferrari",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "Ferrari boss reaches decision on Hamilton vs Leclerc team orders at F1 Abu Dhabi GP",
+      "english": null,
+      "publisher": "GPFans",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOeEdYbmVXWU5XQnJjZ3VUS0xHbFBhOEdQZXhKYmZTVWdfZ05qeEJwRlF6VnR1RXZDaEdFMF82S1RFSlUteU9lWnBGVUVIM0NkTXhiYlhoX0hmX25qNU53dERoUG1Hc0VjbzB0OFU5SFdYcS1STWNjMFNXRWhLZk9lYk5hTldLSHJBZERfVDMyZm5VWTNvZ1B4d0lJZUZycm5TejJrYzUzdk9fUERoZWJnOVhpMVlaNjA?oc=5",
+      "published": "2026-12-05T16:07:00Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Ferrari brand/sport mention lacks issuer-financial context",
       "identityTier": "review_candidate",
       "category": "General",
       "driverVersion": 1,
@@ -2580,52 +2605,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "PFSE.DE:824c612b2df93a544e6e43b0d6ebeb4a1494219737ddee920cf5a86372432fc0",
-      "ticker": "PFSE.DE",
-      "name": "Pfisterer",
-      "sector": "Grid & energy",
-      "type": "news",
-      "headline": "Basic earnings per share (basic EPS) von PFISTERER Holding SE – XETR:PFS0",
-      "english": null,
-      "publisher": "TradingView",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNXzQ3Uzc4NmdnWmFZNVhJalNvb0xQZHd1ZDRTRkNQanNEZTNlSmJuR3ppcjRlMl9BQk4tVXRGZG9fOXpXNnVtWE9ZSllqbzFETEViUVdkbE94bENIMzZZTXhmYUoxanVoNlpGTjdWWWJ2RjBqdWRDdjJ6dWQ4ZHhsZ09ZYUxaOHdKam5pdXh5LVFPOVBLRXd1NENFQmVGZDA?oc=5",
-      "published": "2026-12-04T13:10:24Z",
-      "lang": "de",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Earnings / results",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "numbers",
-          "basis": "headline category: Earnings / results"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
     }
   ],
-  "totalStored": 4143,
+  "totalStored": 4144,
   "limit": 100,
   "quality": {
-    "total": 4143,
+    "total": 4144,
     "relevant": 2631,
-    "review": 1343,
+    "review": 1344,
     "duplicates": 225,
     "issuerLinked": 502,
     "namedReferences": 2298,
-    "withheldFromIssuerEvents": 1343,
+    "withheldFromIssuerEvents": 1344,
     "identityTiers": {
       "issuer_verified": 502,
       "named_reference": 2298,
-      "review_candidate": 1343
+      "review_candidate": 1344
     },
     "driverClassification": {
       "version": 1,
@@ -2647,7 +2642,7 @@
       "Contracts": 377,
       "Capital & ownership": 6,
       "Management": 153,
-      "General": 2888
+      "General": 2889
     }
   }
 }
