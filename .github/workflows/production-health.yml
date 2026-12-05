@@ -40,8 +40,10 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_production_health.py' -v
       - run: python -m unittest discover -s tests -p 'test_nordl_intelligence_health.py' -v
       - name: Check actual public production endpoints
+        if: github.event_name != 'pull_request'
         run: python scripts/production_health.py --require-sec --require-gleif
       - name: Check Sentinel and Crypto permanent dataset health
+        if: github.event_name != 'pull_request'
         run: python scripts/nordl_intelligence_health.py
       - name: Install browser monitor
         if: github.event_name != 'pull_request'
@@ -60,6 +62,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
       - name: Save diagnostics
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v5
         with:
           name: production-health
