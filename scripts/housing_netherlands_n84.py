@@ -26,7 +26,7 @@ def select(regions,periods,properties):
         code=str(x["Key"]).strip()
         if code not in TARGET:continue
         name=x["Title"]
-        if not name.startswith(TARGET[code]) or "municipality" not in name.lower():raise ValueError("municipality identity")
+        if not re.fullmatch(r"GM[0-9]{4}",code) or name not in {TARGET[code],TARGET[code]+" (municipality)"}:raise ValueError("municipality identity")
         if code in r:raise ValueError("duplicate geography")
         r[code]={"key":x["Key"],"label":name}
     if set(r)!=set(TARGET):raise ValueError("missing municipality: "+str(sorted(set(TARGET)-set(r))))
@@ -55,11 +55,13 @@ def main():
     for entity in ("Regions","Periods","DataProperties","TableInfos"):
         doc,h=get(entity);hashes[entity]=h;data[entity]=values(doc)
     print("N84_CBS_META "+json.dumps({"regions":[x for x in data["Regions"] if str(x.get("Key","")).strip() in TARGET],"periods":data["Periods"][-15:],"properties":data["DataProperties"],"table":data["TableInfos"]},ensure_ascii=True),flush=True)
+    table=data["TableInfos"]
+    if len(table)!=1 or table[0].get("Identifier")!="83625ENG" or "Reproduction is permitted, provided Statistics Netherlands is quoted as the source." not in table[0].get("Description",""):raise ValueError("table identity or reproduction terms")
     r,p,metric=select(data["Regions"],data["Periods"],data["DataProperties"])
     rows=[]
     for code,g in r.items():
         filt="Regions eq '"+g["key"]+"' and ("+" or ".join("Periods eq '"+v+"'" for v in p.values())+")"
         doc,h=get("TypedDataSet",{"$filter":filt,"$select":"Regions,Periods,"+metric,"$top":100});hashes[code]=h;rows.extend(values(doc))
     out,missing=normalize(rows,r,p,metric)
-    print("N84_CBS_RESULT "+json.dumps({"source":"CBS StatLine 83625ENG","sourceUrl":PAGE,"metric":metric,"unit":"EUR/dwelling","period":"2015–2025","numericRows":len(out),"missing":missing,"sourceHashes":hashes,"rows":out,"published":False},ensure_ascii=True),flush=True)
+    print("N84_CBS_RESULT "+json.dumps({"source":"CBS StatLine 83625ENG","sourceUrl":PAGE,"metric":metric,"rights":"Reproduction permitted with Statistics Netherlands attribution","modified":table[0]["Modified"],"unit":"EUR/dwelling","period":"2015–2025","numericRows":len(out),"missing":missing,"sourceHashes":hashes,"rows":out,"published":False},ensure_ascii=True),flush=True)
 if __name__=="__main__":main()
