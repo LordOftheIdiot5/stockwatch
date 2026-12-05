@@ -6,7 +6,7 @@ from pathlib import Path
 HOUSING={
  "housing-n77.json":{"FI":("Statistics Finland, StatFin 15iq","CC BY 4.0"),"EU":("Eurostat prc_hpi_cap_a","Eurostat reuse policy; attribution required")},
  "housing-norway-n77.json":{"NO":("Statistics Norway, StatBank 14310","CC BY 4.0")},
- "housing-uk-n78.json":{"UK":("UK House Price Index, September 2026 release","OGL v3.0")},
+ "housing-uk-h93-compact.json":{"UK":("UK House Price Index, September 2026 release","OGL v3.0")},
  "housing-sweden-n79.json":{"SE":("Statistics Sweden TAB1169","CC0-1.0")},
  "housing-denmark-n80.json":{"DK":("Finans Danmark, Boligmarkedsstatistikken BM010","Attribution required")},
  "housing-netherlands-n85.json":{"NL":("Statistics Netherlands, CBS StatLine 83625ENG","Reproduction permitted with Statistics Netherlands attribution")},
@@ -30,6 +30,15 @@ def verify(filename,d):
                 if set(hashes)!={"Regions","Periods","DataProperties","TableInfos","GM0363","GM0599","GM0518","GM0344","GM0772","GM0014","GM0855","GM0758","GM0202","GM0268","GM0392","GM0546","GM0935","GM0193","GM0307"} or any(not re.fullmatch(r"[a-f0-9]{64}",v) for v in hashes.values()):raise ValueError("CBS lineage")
             elif not re.fullmatch(r"[a-f0-9]{64}",s.get("sha256","")):raise ValueError("source lineage")
         rows=d.get("rows",[])
+        if filename=="housing-uk-h93-compact.json":
+            if d.get("compactSchema")!="housing-series-v1" or d.get("observationCount")!=16900 or d.get("rowSuffix")!=["","revision possible"] or len(d.get("groups",[]))!=140 or d["sources"]["UK"]["sha256"]!="bce65a8a366038b1568affc7f94819e491d31a5faeebf280941d6cbb5ddf2dc9":raise ValueError("compact history")
+            rows=[]
+            for key,values in d["groups"]:
+                if len(key)!=6 or key[0]!="UK" or key[5] not in {"price-gbp","index-uk","sales"} or not 0<len(values)<=121:raise ValueError("compact series")
+                for period,value in values:
+                    if not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])",period) or not "2016-09"<=period<="2026-09":raise ValueError("compact period")
+                    rows.append([*key[:5],period,key[5],value,*d["rowSuffix"]])
+            if len(rows)!=16900:raise ValueError("compact count")
         if d.get("fields")!=["source","geoCode","geography","geoType","segment","period","metric","value","flag","periodStatus"] or not 0<len(rows)<=20000 or any(len(r)!=10 or r[0] not in sources or type(r[7]) not in (int,float) or not math.isfinite(r[7]) for r in rows):raise ValueError("housing rows")
         if len({(r[0],r[1],r[4],r[5],r[6]) for r in rows})!=len(rows):raise ValueError("duplicate observation")
         return len(rows)
