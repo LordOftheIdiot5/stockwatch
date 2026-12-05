@@ -1,0 +1,43 @@
+name: H120 exact OECD affordability archive
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_affordability_archive_h120.py'
+      - '.github/workflows/h120-affordability-archive.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/housing_affordability_archive_h120.py'
+      - '.github/workflows/h120-affordability-archive.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: h112-affordability-data
+          run-id: 47537539907
+          github-token: ${{ github.token }}
+          path: h120-input
+      - run: python scripts/housing_affordability_archive_h120.py h120-input
+      - name: Reject tampered source bytes
+        run: |
+          cp -r h120-input h120-tamper
+          printf ' ' >> h120-tamper/h112-affordability-source.csv
+          if python scripts/housing_affordability_archive_h120.py h120-tamper; then exit 1; fi
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: pip install 'boto3>=1.40,<2'
+      - name: Store original and normalized snapshots with remote readback
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          STOCKWATCH_SCANNER_RETENTION_APPROVED: ${{ vars.STOCKWATCH_SCANNER_RETENTION_APPROVED }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/housing_affordability_archive_h120.py h120-input --archive
