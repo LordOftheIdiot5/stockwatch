@@ -42,11 +42,13 @@ function mount(){
  const sections=new Map(tabs.map(b=>[b.dataset.companyTab,
    panel.querySelector('[data-company-section="'+b.dataset.companyTab+'"]')]));
  const info=el('p','sw110c-hint',
-   'Choose a research section. Data and source dates are unchanged; use Full report to read everything.');
+   'Start with dated price evidence, then examine financials, disclosures and industry drivers. Missing observations are not estimates.');
  nav.after(info);
+ const guidance={chart:'Price & activity: inspect dated observations and licensed history. A missing chart is not a zero price.',financials:'Financials: assess reported earnings, margins and cash flow. Verify period, currency and scope before valuing a company.',filings:'Company updates: read source-linked disclosures. Headlines do not establish earnings or future returns.',peers:'Peers: compare business exposure and financial scope, not just price movements.',events:'Corporate events: check source dates and listing changes before interpreting prices.',drivers:'Industry drivers: distinguish documented exposure from general market context.',identity:'Identity: verify the exact share class, venue and source identifiers before comparing prices.'};
  function focus(key){
    if(!sections.has(key))return;
    panel.dataset.sw110cTab=key;
+   if(panel.dataset.sw110cMode==='focus')info.textContent=guidance[key];
    for(const [name,section] of sections) section.hidden=name!==key;
    if(panel.dataset.sw110cMode==='focus'){
      for(const b of tabs){
@@ -66,7 +68,7 @@ function mount(){
    mode.setAttribute('aria-label',full?'Show focused company research section':'Expand all company research sections');
    info.textContent=full?
      'Full source-backed report. Select a section above or choose Focused view for a compact workspace.':
-     'Choose a research section. Data and source dates are unchanged; use Full report to read everything.';
+     'Start with dated price evidence, then examine financials, disclosures and industry drivers. Missing observations are not estimates.';
    if(full){
      for(const section of sections.values())section.hidden=false;
      if(advanced.length)extra.open=true;

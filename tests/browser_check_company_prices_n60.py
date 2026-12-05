@@ -23,6 +23,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,d
                     print("PROFILE",ident,page.locator("#v4app").inner_text()[:1000])
                     raise
                 assert panel.locator("iframe").count()==0
+                page.wait_for_function("document.querySelector('.sw-company-research')?.dataset.sw113Ready==='true'",timeout=20000)
+                actions=page.locator(".sw113-research-action")
+                assert actions.count()==4
+                actual=page.locator("#stockDetail").get_attribute("data-current-ticker")
+                assert actual==ident,(actual,ident)
+                assert {urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get("ticker",urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get("q"))[0] for u in actions.evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))")}=={ident}
+                assert "Price & activity" in page.locator(".sw110c-hint").inner_text()
                 panel.get_by_role("button",name="Load source price").click()
                 frame=panel.locator("iframe")
                 assert frame.get_attribute("sandbox")==""

@@ -49,3 +49,6 @@ body[data-page=company][data-theme=light] .sw110c-mode{background:rgba(0,106,94,
  body[data-page=company] .sw110c-mode{margin-left:0;min-height:44px}
  body[data-page=company] .sw110c-more>summary{min-height:44px}
 }
+
+/* N89: section-specific research guidance; retain all source coverage. */
+body[data-page=company] .sw110c-hint{font-size:13px;line-height:1.55;border-left:3px solid var(--sw-mint,#45c8ab);padding:9px 13px;color:var(--sw-text);background:var(--sw-card)}
