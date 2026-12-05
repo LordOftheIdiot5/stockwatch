@@ -6,7 +6,7 @@ class Test(unittest.TestCase):
  def test_actual_snapshots(self):
     a=list(snapshots(ROOT))
     self.assertEqual(len(a),10)
-    self.assertEqual(sum(x[1] for x in a[:6]),6862)
+    self.assertEqual(sum(x[1] for x in a[:6]),20862)
     self.assertEqual(a[-1][1],2125)
  def test_immutable_keys(self):
     calls=[]

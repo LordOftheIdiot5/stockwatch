@@ -37,7 +37,7 @@ def main():
                     nav=page.locator('.sw-side a[href="real-estate.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="real-estate.html"]')
                     nav.click();page.wait_for_url("**/real-estate.html")
                     page.locator("#rs-body tr").first.wait_for()
-                    assert page.locator("#rs-summary strong").first.inner_text()=="6,862"
+                    assert page.locator("#rs-summary strong").first.inner_text()=="20,862"
                     assert page.locator("#housing-overview-heading").bounding_box()["y"]<600
                     assert page.locator(".rs-overview-nav a[href='#housing-map']").is_visible()
                     if width in (390,1440,2560):page.screenshot(path=str(OUT/f"housing-opening-{width}-{theme}.png"),animations="disabled")
@@ -80,11 +80,11 @@ def main():
                     assert "GBP/dwelling" in page.locator("#rs-status").inner_text()
                     assert "Crown copyright" in page.locator("#rs-source").inner_text()
                     page.locator("#rs-city").select_option("E12000007")
-                    assert page.locator("#rs-body tr").count()==21
+                    assert page.locator("#rs-body tr").count()==121
                     page.locator('[data-history-range="10"]').click()
-                    assert page.locator("#rs-history-chart circle").count()==21
-                    assert "2025-01" in page.locator("#rs-history-status").inner_text()
-                    assert "shorter than requested range" in page.locator("#rs-history-status").inner_text()
+                    assert page.locator("#rs-history-chart circle").count()==121
+                    assert "2016-09" in page.locator("#rs-history-status").inner_text()
+                    assert "shorter than requested range" not in page.locator("#rs-history-status").inner_text()
                     page.locator('[data-history-range="1"]').click()
                     assert page.locator("#rs-history-chart circle").count()==13
                     page.locator('[data-history-range="10"]').click()
@@ -142,5 +142,5 @@ def main():
             page=b.new_page();page.route("**/data/housing-n77.json*",lambda route:route.abort())
             page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;b.close()
     finally:s.shutdown();s.server_close()
-    print("N77_RESEARCH_BROWSER "+json.dumps({"views":28,"actualMineralRows":479,"actualHousingRows":6862,"sourceFailureFallback":True}))
+    print("N77_RESEARCH_BROWSER "+json.dumps({"views":28,"actualMineralRows":479,"actualHousingRows":20862,"sourceFailureFallback":True}))
 if __name__=="__main__":main()
