@@ -1,0 +1,21 @@
+name: H113 actual ECB mortgage interest history
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_mortgage_h113.py'
+      - '.github/workflows/h113-mortgage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/housing_mortgage_h113.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h113-mortgage-source
+          path: h113-mortgage-review/
+          retention-days: 30
