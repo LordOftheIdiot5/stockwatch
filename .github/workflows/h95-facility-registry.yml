@@ -1,0 +1,26 @@
+name: H95 international facility registry review
+on:
+  pull_request:
+    paths:
+      - 'scripts/global_facility_registry_h95.py'
+      - 'tests/test_global_facility_registry_h95.py'
+      - '.github/workflows/h95-facility-registry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_global_facility_registry_h95.py
+      - run: python scripts/mineral_yearbook_tables_h94.py
+      - run: python scripts/global_facility_registry_h95.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h95-global-facility-registry-review
+          path: |
+            h95-global-facilities.sqlite
+            h95-global-facility-review.json
+          retention-days: 30
