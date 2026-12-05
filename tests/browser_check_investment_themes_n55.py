@@ -35,7 +35,16 @@ with sync_playwright() as p:
             assert page.locator("#n55-results article").count()>=3
             page.locator("#n55-search").fill("no-such-company-xyz")
             assert page.locator("#n55-results article").count()==0
-            page.locator('a[data-theme-view="radar"]').click()
+            radar_href="investment-themes.html#theme-opportunity-radar"
+            radar_links=page.locator('.sw-links a[href="'+radar_href+'"], .sw-mobile-drawer a[href="'+radar_href+'"]')
+            assert radar_links.count()>=2
+            if width==390:
+                page.locator(".sw-mobile-more>summary").click()
+                page.locator('.sw-mobile-drawer a[href="'+radar_href+'"]').click()
+            else:
+                page.locator('.sw-links a[href="'+radar_href+'"]').click()
+            assert page.locator('.sw-links a[href="'+radar_href+'"][aria-current="location"]').count()==1
+            assert page.locator('.sw-mobile-drawer a[href="'+radar_href+'"][aria-current="location"]').count()==1
             page.locator("#n86-results article").first.wait_for()
             assert page.locator("#n86-results article").count()==8
             assert "7 with reported financial evidence" in page.locator("#n86-status").inner_text()
