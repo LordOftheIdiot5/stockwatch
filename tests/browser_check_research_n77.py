@@ -76,7 +76,7 @@ def main():
                     pin.focus();pin.press("Enter")
                     assert page.locator("#rs-city").input_value()=="0301"
                     assert page.locator("#rs-history-geo").input_value()=="0301"
-                    assert page.locator("#rs-map-labels text").inner_text()=="Oslo"
+                    assert page.locator("#rs-map-labels text").text_content()=="Oslo"
                     assert "101,568" in page.locator(".rs-city-current").inner_text()
                     assert page.locator("#rs-body tr").count()==7
                     page.locator("#rs-history-geo").select_option(label="Bergen")
