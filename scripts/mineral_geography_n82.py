@@ -17,7 +17,10 @@ def normalize(d,strict=True):
         if layer["crsWkt"]!=CRS or layer["fields"]!=fields or layer["count"]!=len(layer["features"]) or (strict and layer["count"]!=expected):raise ValueError("layer contract")
         for i,f in enumerate(layer["features"],1):
             p=f["properties"];pts=f["points"];parts=f["parts"]
-            if set(p)!=set(fields) or f["shapeType"]!=kind or not pts or any(len(pt)!=2 or not all(isinstance(v,(int,float)) and math.isfinite(v) for v in pt) or not -180<=pt[0]<=180 or not -90<=pt[1]<=90 for pt in pts):raise ValueError("record geometry")
+            bad=[pt for pt in pts if len(pt)!=2 or not all(isinstance(v,(int,float)) and math.isfinite(v) for v in pt) or not -180<=pt[0]<=180 or not -90<=pt[1]<=90]
+            if set(p)!=set(fields) or f["shapeType"]!=kind or not pts or bad:
+                print("N82_GEOMETRY_REVIEW "+json.dumps({"layer":name,"ordinal":i,"properties":p,"fields":fields,"actualKind":f["shapeType"],"pointCount":len(pts),"invalidCoordinates":bad[:12]},ensure_ascii=True),flush=True)
+                raise ValueError("record geometry")
             if kind=="POINT":
                 if len(pts)!=1 or parts:raise ValueError("point")
             else:
