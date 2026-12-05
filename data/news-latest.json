@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T14:51:46Z",
+  "generated": "2026-12-05T15:04:22Z",
   "items": [
     {
       "id": "AIR.PA:4d1aa20041fe16b2e882de23cb1e7c06b25b5390d02515ffabb0c9bb81164d5b",
@@ -155,6 +155,36 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
+    },
+    {
+      "id": "ASML.AS:d06b2297dcafff1697ee46729414be84af83ea95d7d1ef28dd23f5c782688928",
+      "ticker": "ASML.AS",
+      "name": "ASML",
+      "sector": "Original ten",
+      "type": "news",
+      "headline": "ABN Amro en ASML belonen Nederlandse beleggers met fors hoger dividend",
+      "english": null,
+      "publisher": "Newsbit",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPN3pjVU9mTzE1X2ZKcVJOTE5LczFnbWFzRThPMV9sUmI5YWtBcUtqQ01EbXBVMlpJUU9tZk9SS1p2YXo1RUV3em16NWx2cXZHS1QxcXFKUkRaZ2RHNF9wMUd2RDZEVWg2c0pYNmpOYlhxM2lXMkVnN1JKWVJMVEdDWHdXN0syOHk5bm1ycDNnRC1oRE1S?oc=5",
+      "published": "2026-12-05T12:01:00Z",
+      "lang": "nl",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "Dividends",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "numbers",
+          "basis": "headline category: Dividends"
+        }
+      ],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
     },
     {
       "id": "FRO.OL:4a82721061794987a0b17b99aa279ebb86da83b96450ead98d8c4745777c0304",
@@ -2586,53 +2616,28 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "OBCK.DE:355704f5253b2cb0c093a65528e01fa8074ac023b0144ea719a46fcc7596d31e",
-      "ticker": "OBCK.DE",
-      "name": "Ottobock",
-      "sector": "Pharma & medtech",
-      "type": "news",
-      "headline": "Ottobock : AlphaValue/Baader Europe hält an seiner Kaufempfehlung fest und erhöht das Kursziel von 70,20 EUR auf 71,10 EUR.",
-      "english": "Ottobock: AlphaValue/Baader Europe maintains its buy recommendation and raises the price target from EUR 70.20 to EUR 71.10.",
-      "publisher": "MarketScreener Schweiz",
-      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPa252a3RkczlZdURORlR0dFJMY2hzT0JVdHFNU0NzZ2R4NXNMZTQ1dC04bnRfVGloY2tNQnliM2M0czBuVVdyVDVGNk1BcnBwUXFqNldReVM4ZUJ3emVEMmlRQ1E3VzZNMWVjVWhVMFdGYWRESFg5cFdmeVppdS1VU1A0TGtEWEdYZzJvWXJHTnpvNG9IbnhfZmxVWHFXb0pPUDd2N1ZOckJxQklFZ3VlaXJnUWllZE4wbEVCd2tTZUU4c1JFTDBnQ25pZmtoOTNWb0ZLMnI2d2FwdlJjTkF1WnNubTRIVGVEdHFyV1ltY2hhdXU2R1hYS1pn?oc=5",
-      "published": "2026-12-04T11:45:04Z",
-      "lang": "de",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4127,
+  "totalStored": 4128,
   "limit": 100,
   "quality": {
-    "total": 4127,
-    "relevant": 2622,
+    "total": 4128,
+    "relevant": 2623,
     "review": 1337,
     "duplicates": 224,
     "issuerLinked": 502,
-    "namedReferences": 2288,
+    "namedReferences": 2289,
     "withheldFromIssuerEvents": 1337,
     "identityTiers": {
       "issuer_verified": 502,
-      "named_reference": 2288,
+      "named_reference": 2289,
       "review_candidate": 1337
     },
     "driverClassification": {
       "version": 1,
-      "classified": 825,
+      "classified": 826,
       "categories": {
-        "numbers": 379,
+        "numbers": 380,
         "prices": 13,
         "operations": 2,
         "potential": 463,
@@ -2642,7 +2647,7 @@
     },
     "categories": {
       "Earnings / results": 412,
-      "Dividends": 39,
+      "Dividends": 40,
       "M&A": 186,
       "Guidance": 81,
       "Contracts": 377,
