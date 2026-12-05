@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T01:26:17Z",
+  "generated": "2026-12-05T03:42:35Z",
   "items": [
     {
       "id": "ASML.AS:8ad84a670802bb2831b57e3d6d0e124c16f1c22148b411f15e9a74f0d049fb0a",
@@ -86,6 +86,36 @@
       "sourceDomain": "news.google.com",
       "priority": "high",
       "duplicateOf": "SCATC.OL:9e47a6db62c81897b72a96df45946aa476ec2e917eaa6520c267f709fb97993c"
+    },
+    {
+      "id": "SCATC.OL:196de198449fc699af7dea7484241ad3ea415e374508daff9220debbc8965617",
+      "ticker": "SCATC.OL",
+      "name": "Scatec",
+      "sector": "Grid & energy",
+      "type": "news",
+      "headline": "Scatec ASA (SCATC) Wins 180 MW Brazil Storage Contract",
+      "english": null,
+      "publisher": "TradingView",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNGlJUks4WEdIMl8zRUk2Tl9ROVZBZnlmaDJfSVZCY3hISTk1bzIxNEMyQU0yR2wwUkEtaE56RFMycWp6bkR4SmZiYndVQVhDcjVfT1NzbFdfNHY4NHFNcUltclZuOXFhajg0dV9qdWFKLWJCM19HTEpPN0VoTGMzeVBxcVFGV2pYZUlOd1ZqVmFKVlF6LXA0eEtYMjR1NnB6TGFpTE55LV9JQkRfUXpGZFNiQlg?oc=5",
+      "published": "2026-12-04T22:07:00Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: Contracts"
+        }
+      ],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
     },
     {
       "id": "sec:0001018724:AMZN:0001104659-26-134848",
@@ -2574,56 +2604,31 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "EL.PA:f6775301889b5f424713f58c87b4d86a17cf4c78770682c6bbeb815454245691",
-      "ticker": "EL.PA",
-      "name": "EssilorLuxottica",
-      "sector": "Luxury",
-      "type": "news",
-      "headline": "EssilorLuxottica : accord pour acquérir 65,12 % de Mazzucchelli, le spécialiste italien de l’acétate de cellulose",
-      "english": "EssilorLuxottica: Agreement to acquire 65.12% of Mazzucchelli, the Italian cellulose acetate specialist",
-      "publisher": "Revue économique de France",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObmZudzE3QWlVdjBjcGVaTENPR1pSdzlOUnZqRjh1MjFkWmE0NldPa2JLeEJIcjdhdWNJWlBYbmJqY2dNeW1JUmx1WERfbE9aaFFfZkZqb1V1SUx0R3dqRHlqdnJFaVdmQjJXQ3poMmdwWXk5aUpTbjJHMEJSWS1jaGVnRjJzb3lHVmNpTUJEQjVHRlNjUmEwb3VtYlA4RDBBRkNocnh2ak5YbG1oNWlEVEkxbGw0ZGdBMDF0WHFfMDM3LXJDbnc?oc=5",
-      "published": "2026-12-04T09:42:59Z",
-      "lang": "fr",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4099,
+  "totalStored": 4100,
   "limit": 100,
   "quality": {
-    "total": 4099,
-    "relevant": 2604,
+    "total": 4100,
+    "relevant": 2605,
     "review": 1327,
     "duplicates": 224,
     "issuerLinked": 502,
-    "namedReferences": 2270,
+    "namedReferences": 2271,
     "withheldFromIssuerEvents": 1327,
     "identityTiers": {
       "issuer_verified": 502,
-      "named_reference": 2270,
+      "named_reference": 2271,
       "review_candidate": 1327
     },
     "driverClassification": {
       "version": 1,
-      "classified": 818,
+      "classified": 819,
       "categories": {
         "numbers": 376,
         "prices": 13,
         "operations": 2,
-        "potential": 459,
+        "potential": 460,
         "risk": 3
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -2633,7 +2638,7 @@
       "Dividends": 38,
       "M&A": 186,
       "Guidance": 81,
-      "Contracts": 373,
+      "Contracts": 374,
       "Capital & ownership": 6,
       "Management": 153,
       "General": 2852
