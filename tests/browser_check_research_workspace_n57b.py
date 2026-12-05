@@ -16,7 +16,7 @@ with sync_playwright() as p:
    page.add_init_script("localStorage.setItem('stockwatch-theme',"+repr(theme)+")")
    page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(URL) else route.abort())
    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-   page.goto(URL+"investment-themes.html",wait_until="domcontentloaded")
+   page.goto(URL+"investment-themes.html#theme-companies",wait_until="domcontentloaded")
    page.wait_for_function("document.querySelectorAll('#n55-results article').length===28")
    assert page.locator("body").get_attribute("data-theme")==theme
    assert page.locator("#theme-companies").is_visible()
@@ -25,6 +25,7 @@ with sync_playwright() as p:
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    page.screenshot(path=str(OUT/f"theme-{width}-{theme}.png"))
    page.locator("#n55-search").fill("NKT");assert page.locator("#n55-results article").count()==1
+   page.locator("#n55-results details summary").click()
    page.locator("#n55-results a[href='#theme-international-financials']").click()
    page.locator("#theme-international-financials").wait_for()
    assert page.locator("#theme-financials").is_visible()
