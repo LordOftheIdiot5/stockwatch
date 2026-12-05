@@ -29,9 +29,29 @@ export default {async fetch(request,env){const url=new URL(request.url);const pa
   if(+(request.headers.get('content-length')||0)>450000)return json({error:'too_large'},413);
   let payload;try{const raw=await request.text();if(new TextEncoder().encode(raw).length>450000)return json({error:'too_large'},413);payload=JSON.parse(raw)}catch{return json({error:'invalid_json'},400)}
   if(!payload||!Array.isArray(payload.items)||payload.items.length>150||payload.items.some(x=>!validItem(x)))return json({error:'invalid_items'},400);
-  const recorded=new Date().toISOString();const q=`INSERT INTO news_items (id,ticker,company_name,sector,kind,headline,original_language,translated_headline,publisher,original_url,published_at,recorded_at,source_match,regulatory) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET source_match=excluded.source_match WHERE source_match='unverified' AND excluded.source_match!='unverified'`;
-  const stmts=payload.items.map(x=>env.DB.prepare(q).bind(x.id,x.ticker,x.name||x.ticker,x.sector||'',x.type,x.headline,x.lang||'',x.english||'',x.publisher||'',x.url,new Date(x.published).toISOString(),recorded,x.match||'unverified',x.regulatory?1:0));
-  for(let i=0;i<stmts.length;i+=50)await env.DB.batch(stmts.slice(i,i+50));return json({accepted:stmts.length});
+  const recorded=new Date().toISOString();
+  // Preserve the original first-insert payload and first evidence upgrade, including on replay.
+  const unique=new Map();
+  for(const x of payload.items){
+   const match=x.match||'unverified',old=unique.get(x.id);
+   if(old){if(old[12]==='unverified'&&match!=='unverified')old[12]=match;continue;}
+   unique.set(x.id,[x.id,x.ticker,x.name||x.ticker,x.sector||'',x.type,x.headline,x.lang||'',x.english||'',x.publisher||'',x.url,new Date(x.published).toISOString(),recorded,match,x.regulatory?1:0]);
+  }
+  const q=`INSERT INTO news_items (id,ticker,company_name,sector,kind,headline,original_language,translated_headline,publisher,original_url,published_at,recorded_at,source_match,regulatory)
+SELECT ${Array.from({length:14},(_,i)=>"json_extract(value,'$["+i+"]')").join(",")} FROM json_each(?) WHERE 1
+ON CONFLICT(id) DO UPDATE SET source_match=excluded.source_match WHERE source_match='unverified' AND excluded.source_match!='unverified'`;
+  const encoder=new TextEncoder(),stmts=[];let parts=[],bytes=2;
+  const flush=()=>{if(parts.length)stmts.push(env.DB.prepare(q).bind('['+parts.join(',')+']'));parts=[];bytes=2;};
+  for(const row of unique.values()){
+   const value=JSON.stringify(row),size=encoder.encode(value).length;
+   if(size+2>64000)return json({error:'row_too_large'},413);
+   if(parts.length>=50||bytes+size+(parts.length?1:0)>64000)flush();
+   bytes+=size+(parts.length?1:0);parts.push(value);
+  }
+  flush();
+  if(stmts.length){const results=await env.DB.batch(stmts);if(!Array.isArray(results)||results.length!==stmts.length||results.some(x=>x.success!==true))return json({error:'database_error'},503);}
+  // Acknowledged input count is the existing contract, not number of newly inserted rows.
+  return json({accepted:payload.items.length});
  }
  return json({error:'not_found'},404)
 }};
