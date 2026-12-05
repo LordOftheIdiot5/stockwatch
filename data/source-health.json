@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-05T00:36:55Z",
-  "latestScan": "2026-12-05T00:36:03+00:00",
+  "generated": "2026-12-05T00:46:02Z",
+  "latestScan": "2026-12-05T00:45:21+00:00",
   "scanAgeHours": 0.01,
   "contextAgeHours": 0.01,
   "priceFreshness": {
@@ -822,7 +822,7 @@
       "missing": 0
     }
   ],
-  "storedStories": 118,
+  "storedStories": 116,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "requests_ok",
@@ -836,59 +836,59 @@
       "requests": 139,
       "succeeded": 139,
       "failed": 0,
-      "avgLatencyMs": 76.5,
+      "avgLatencyMs": 78.3,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T00:36:15+00:00",
+      "lastSuccessAt": "2026-12-05T00:45:33+00:00",
       "lastFailureAt": null
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 367.4,
+      "avgLatencyMs": 217.4,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T00:36:20+00:00",
+      "lastSuccessAt": "2026-12-05T00:45:34+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 875.6,
+      "avgLatencyMs": 771.5,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T00:36:21+00:00",
+      "lastSuccessAt": "2026-12-05T00:45:35+00:00",
       "lastFailureAt": null
     },
     "Google News": {
       "requests": 598,
       "succeeded": 598,
       "failed": 0,
-      "avgLatencyMs": 359.5,
+      "avgLatencyMs": 355.5,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T00:36:40+00:00",
+      "lastSuccessAt": "2026-12-05T00:45:53+00:00",
       "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 5330.0,
+      "avgLatencyMs": 1598.1,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T00:36:20+00:00",
+      "lastSuccessAt": "2026-12-05T00:45:34+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 4096,
-    "relevant": 2601,
+    "total": 4097,
+    "relevant": 2602,
     "review": 1327,
     "duplicates": 224,
     "issuerLinked": 502,
-    "namedReferences": 2267,
+    "namedReferences": 2268,
     "withheldFromIssuerEvents": 1327,
     "identityTiers": {
       "issuer_verified": 502,
-      "named_reference": 2267,
+      "named_reference": 2268,
       "review_candidate": 1327
     },
     "driverClassification": {
@@ -911,7 +911,7 @@
       "Contracts": 373,
       "Capital & ownership": 6,
       "Management": 152,
-      "General": 2850
+      "General": 2851
     }
   },
   "secFilings": {
