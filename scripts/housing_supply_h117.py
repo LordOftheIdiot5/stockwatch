@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 COUNTRIES = set("AT BE BG CH CY CZ DE DK EE EL ES FI FR HR HU IE IS IT LI LT LU LV MT NL NO PL PT RO SE SI SK UK".split())
 SOURCES = {
     "rents": ("prc_hicp_minr", {"freq":"M","unit":"I25","coicop18":"CP041"}, "monthly actual rental payments index, 2025=100; not market asking rent or absolute rent"),
-    "permits": ("sts_cobp_q", {"freq":"Q","indic_bt":"BPRM_DW","cpa2_1":"CPA_F41001","s_adj":"NSA","unit":"I21"}, "quarterly residential building permits for dwellings index, 2021=100, unadjusted; not completed dwellings")
+    "permits": ("sts_cobp_q", {"freq":"Q","indic_bt":"BPRM_DW","cpa2_1":"CPA_F41001_X_410014","s_adj":"NSA","unit":"I21"}, "quarterly residential building permits (excluding residences for communities) for dwellings index, 2021=100, unadjusted; not completed dwellings")
 }
 TERMS = "https://ec.europa.eu/eurostat/help/copyright-notice"
 BASE = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
