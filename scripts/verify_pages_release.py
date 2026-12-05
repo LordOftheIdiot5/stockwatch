@@ -19,7 +19,7 @@ PATHS=("index.html","stocks.html","company.html","calendar.html","price-history.
        "commodities.html","spreads.html","intelligence.html","compare.html",
        "news.html","nasdaq-notices-v100.js","nasdaq-notices-v100.css",
        "unlisted.html","unlisted-n41.css","unlisted-n41.js","shell-v47.js",
-       "data/unlisted-news-reviewed-n41.json","materials.html","materials-n76.css","materials-n76.js","real-estate.html","research-explorers-n77.css","research-explorers-n77.js","data/materials-n77.json","data/housing-n77.json","data/housing-norway-n77.json","data/housing-geography-n77.json","data/housing-uk-n78.json","data/housing-sweden-n79.json","data/housing-denmark-n80.json","data/mineral-facility-summary-n78.json","mineral-facilities-n78.js")
+       "data/unlisted-news-reviewed-n41.json","materials.html","materials-n76.css","materials-n76.js","real-estate.html","research-explorers-n77.css","research-explorers-n77.js","data/materials-n77.json","data/housing-n77.json","data/housing-norway-n77.json","data/housing-geography-n77.json","data/housing-uk-n78.json","data/housing-sweden-n79.json","data/housing-denmark-n80.json","data/mineral-facility-summary-n78.json","mineral-facilities-n78.js","data/mineral-geography-n82.json","mineral-atlas-n83.js","mineral-atlas-n83.css")
 EXCLUDED_PATHS=("docs/NORDL-N04-ARCHIVE-CONTRACT.md","scripts/nordl-private-storage-v122.mjs","tests/test_nordl_runtime_v122.mjs","database/0001_core.sql","data/seen.json","data/gleif-isin-lei/index.json")
 TITLE=re.compile(rb"<title>(.*?)</title>",re.I|re.S)
 
