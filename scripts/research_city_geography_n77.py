@@ -63,6 +63,24 @@ TARGETS += [
 ("Helsingør","Denmark",["Helsingør","Helsingor"]),
 ("Viborg","Denmark",["Viborg"])
 ]
+# CBS 83625ENG municipality labels; use only exact country-qualified place matches.
+TARGETS += [
+("Amersfoort","Netherlands",["Amersfoort"]),
+("Amsterdam","Netherlands",["Amsterdam"]),
+("Arnhem","Netherlands",["Arnhem"]),
+("Breda","Netherlands",["Breda"]),
+("Eindhoven","Netherlands",["Eindhoven"]),
+("'s-Gravenhage (municipality)","Netherlands",["The Hague","Den Haag","'s-Gravenhage"]),
+("Groningen (municipality)","Netherlands",["Groningen"]),
+("Haarlem","Netherlands",["Haarlem"]),
+("Leiden","Netherlands",["Leiden"]),
+("Maastricht","Netherlands",["Maastricht"]),
+("Nijmegen","Netherlands",["Nijmegen"]),
+("Rotterdam","Netherlands",["Rotterdam"]),
+("Tilburg","Netherlands",["Tilburg"]),
+("Utrecht (municipality)","Netherlands",["Utrecht"]),
+("Zwolle","Netherlands",["Zwolle"])
+]
 def norm(s):return unicodedata.normalize("NFC",str(s)).casefold().strip()
 def project(doc):
     if doc.get("type")!="FeatureCollection" or not 1<=len(doc.get("features",[]))<=10000:raise ValueError("geo schema")

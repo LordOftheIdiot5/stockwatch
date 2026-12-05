@@ -23,4 +23,13 @@ class Test(unittest.TestCase):
     self.assertEqual(rows["Gotland"]["place"],"Visby")
     self.assertEqual(rows["Århus"]["place"],"Aarhus")
     self.assertNotIn("Camden",rows)
+ def test_dutch_exact_country_and_ambiguity(self):
+    doc={"type":"FeatureCollection","features":[point("Amsterdam","Netherlands",4.9,52.37),point("Amsterdam","United States",1,2),point("The Hague","Netherlands",4.3,52.08),point("Utrecht","Netherlands",5.1,52.1)]}
+    rows={r["geography"]:r for r in project(doc)["rows"]}
+    self.assertEqual(rows["Amsterdam"]["country"],"Netherlands")
+    self.assertEqual(rows["'s-Gravenhage (municipality)"]["place"],"The Hague")
+    self.assertEqual(rows["Utrecht (municipality)"]["place"],"Utrecht")
+    self.assertNotIn("Rotterdam",rows)
+    doc["features"].append(point("Utrecht","Netherlands",5.2,52.2))
+    self.assertNotIn("Utrecht (municipality)",{r["geography"] for r in project(doc)["rows"]})
 if __name__=="__main__":unittest.main()
