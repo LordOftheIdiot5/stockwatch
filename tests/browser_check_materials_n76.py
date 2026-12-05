@@ -30,6 +30,21 @@ def main():
                     assert page.locator(".mat-thumb svg").count()==4
                     assert page.locator(".mat-thumb > span").all_text_contents()==["Illustration"]*4
                     assert "precise locations not yet verified" in page.locator("#sources").inner_text()
+                    page.locator("#ga-body tr").first.wait_for()
+                    assert page.locator("#ga-points circle").count()==2121
+                    assert page.locator("#ga-polygons path").count()==4
+                    assert page.locator("#ga-body tr").count()==50
+                    page.locator("#ga-kind").select_option("POLYGON")
+                    assert page.locator("#ga-body tr").count()==4
+                    page.locator("#ga-body button").first.click()
+                    assert "Bolivian antimony belt" in page.locator("#ga-detail").inner_text()
+                    assert "current operator/status not established" in page.locator("#ga-detail").inner_text()
+                    page.locator("#ga-kind").select_option("all")
+                    page.locator("#ga-mineral").select_option("Lithium")
+                    assert page.locator("#ga-points circle").count()>0
+                    assert page.locator("#ga-polygons path").count()==0
+                    page.locator("#ga-reset").click()
+                    assert page.locator("#ga-map").get_attribute("viewBox")=="0 0 900 388"
                     page.locator("#mf-body tr").first.wait_for()
                     assert page.locator("#mf-summary strong").first.inner_text()=="849"
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"overflow")
