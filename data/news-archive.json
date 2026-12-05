@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T14:20:30Z",
+  "generated": "2026-12-05T14:23:23Z",
   "items": [
     {
       "id": "FRO.OL:bc9642a8da08a1b09764390c41417d1b064fb10d2612010d6aa30233c5f06a7f",
@@ -255,6 +255,31 @@
       "relevance": "review",
       "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
       "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "NDX1.DE:1395307b59bee09dc056e1328c21a0d98fac38dc08b282e70000e4beebd91441",
+      "ticker": "NDX1.DE",
+      "name": "Nordex",
+      "sector": "Grid & energy",
+      "type": "news",
+      "headline": "BOTSI®-Advisor Hochstufung Nordex von Rang 75 auf ...",
+      "english": "BOTSI® Advisor Upgrade: Nordex from Rank 75 to ...",
+      "publisher": "boerse.de",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdjdWN19IU2lTcDY4SmJYYjRkRmZJd2R6bERTc3VNY2RZWU9QZW9aUkRUT2pqY3hESDA4RlFMRE9GLWhpcnhlSnlvVFhvTzA1MERrTnRUanV5SW1KQTdDRDl2azZabExrZEF4bFh5UE9LODJRZl9RenU3bUQwOGpwUzRNMHprSWo2c2c3X05ZbUJ4OGstZElXMVdjSdIBmwFBVV95cUxNdjdWN19IU2lTcDY4SmJYYjRkRmZJd2R6bERTc3VNY2RZWU9QZW9aUkRUT2pqY3hESDA4RlFMRE9GLWhpcnhlSnlvVFhvTzA1MERrTnRUanV5SW1KQTdDRDl2azZabExrZEF4bFh5UE9LODJRZl9RenU3bUQwOGpwUzRNMHprSWo2c2c3X05ZbUJ4OGstZElXMVdjSQ?oc=5",
+      "published": "2026-12-05T08:51:14Z",
+      "lang": "de",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -4486,6 +4511,36 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
+    },
+    {
+      "id": "TPE.DE:3a1aa93af0959d675dabd4fb3acc42cc1a1fd371df2435b2c53b3370b12f3615",
+      "ticker": "TPE.DE",
+      "name": "PVA Tepla",
+      "sector": "Tech & space",
+      "type": "news",
+      "headline": "PVA TePla Q2: Leichter Umsatzrückgang - Auftragsbestand deutet auf positive zweite Jahreshälfte hin - Aktienanalyse",
+      "english": "PVA TePla Q2: Slight decline in sales – Order backlog indicates a positive second half of the year – Equity analysis",
+      "publisher": "AktienCheck.de",
+      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOcU5WWFhnQmkxNTN3dGJteDNqUllhcURyT0tmMWI0endSNWF3N0tjMlJ1cUcwc2gwMHRXWVU3UGJ3RjlBYy04NnhQSk9qS1hQUFhPLU1JWVEwR2NsWF9VV01JelhUY2QtX3htODdldGtHTXZfSWxPdjdvQTNGYnhwMDNNU2Z0amVZZnNYSUFsRVl1d2lENEFSdUJuVTZDdHpMdDlQN2tjZTVRQ1NLRW5PMmtPQUw5OUlScmFubHUzUVlJVW5MNTB6a0VLNVVBMUh5dUt5dExLYXRMX3N3R3I2UTR2NEU2V3lmdTg1eEt6eTlkTzg?oc=5",
+      "published": "2026-12-04T03:44:54Z",
+      "lang": "de",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "Earnings / results",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "numbers",
+          "basis": "headline category: Earnings / results"
+        }
+      ],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
     },
     {
       "id": "SAP.DE:8c912d5188ea922b5da89134d0eae21caf6ed36e7ee45693ce4cfa082dded949",
