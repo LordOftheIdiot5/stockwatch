@@ -1,0 +1,23 @@
+name: H94 mineral annual production normalization
+on:
+  pull_request:
+    paths:
+      - 'scripts/mineral_production_h94.py'
+      - 'tests/test_mineral_production_h94.py'
+      - '.github/workflows/h94-production-normalization.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_mineral_production_h94.py
+      - run: python scripts/mineral_production_h94.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h94-production-normalization-review
+          path: h94-production-review/
+          retention-days: 30
