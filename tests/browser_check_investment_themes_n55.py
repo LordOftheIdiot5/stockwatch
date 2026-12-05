@@ -43,6 +43,7 @@ with sync_playwright() as p:
                 page.locator('.sw-mobile-drawer a[href="'+radar_href+'"]').click()
             else:
                 page.locator('.sw-links a[href="'+radar_href+'"]').click()
+            page.wait_for_function("location.hash === '#theme-opportunity-radar' && document.querySelectorAll('.sw-links a[aria-current=location]').length === 1 && document.querySelectorAll('.sw-mobile-drawer a[aria-current=location]').length === 1")
             assert page.locator('.sw-links a[href="'+radar_href+'"][aria-current="location"]').count()==1
             assert page.locator('.sw-mobile-drawer a[href="'+radar_href+'"][aria-current="location"]').count()==1
             page.locator("#n86-results article").first.wait_for()
