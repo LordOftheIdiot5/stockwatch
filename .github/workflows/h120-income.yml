@@ -1,0 +1,26 @@
+name: H120 official income and housing cost pressure acquisition
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_income_h120.py'
+      - '.github/workflows/h120-income.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [income, overburden]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/housing_income_h120.py ${{ matrix.source }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h120-${{ matrix.source }}-review
+          path: h120-${{ matrix.source }}-*.json
+          if-no-files-found: error
+          retention-days: 30
