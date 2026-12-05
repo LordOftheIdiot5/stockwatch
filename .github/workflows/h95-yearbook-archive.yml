@@ -1,0 +1,41 @@
+name: H95 immutable USGS yearbook archive
+on:
+  pull_request:
+    paths:
+      - 'scripts/yearbook_archive_h95.py'
+      - 'tests/test_yearbook_archive_h95.py'
+      - '.github/workflows/h95-yearbook-archive.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/yearbook_archive_h95.py'
+      - 'tests/test_yearbook_archive_h95.py'
+      - '.github/workflows/h95-yearbook-archive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: h95-yearbook-archive
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_yearbook_archive_h95.py
+  archive:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install 'boto3>=1.40,<2'
+      - name: Acquire exact files and verify private remote bytes
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/yearbook_archive_h95.py
