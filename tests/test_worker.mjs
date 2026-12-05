@@ -12,7 +12,7 @@ test('unbound D1 fails closed',async()=>{
   assert.equal((await worker.fetch(req('/api/news'),{})).status,503);
 });
 test('health reads actual database row count',async()=>{
-  const db={prepare(sql){assert.match(sql,/COUNT\(\*\)/);return {first:async()=>({articles:22})}}};
+  const db={prepare(sql){assert.equal(sql,'SELECT articles FROM news_archive_count WHERE singleton=1');return {first:async()=>({articles:22})}}};
   const result=await worker.fetch(req('/api/health'),{DB:db});
   assert.equal(result.status,200);assert.equal((await result.json()).articles,22);
 });
@@ -44,3 +44,5 @@ test('ingestion compares normalized BOM-prefixed secret without accepting wrong 
 });
 
 test('public catalog matches metadata file without D1 or restricted payloads',async()=>{const r=await worker.fetch(req('/api/catalog'),{});assert.equal(r.status,200);const data=await r.json();assert.deepEqual(data,JSON.parse(readFileSync(new URL('../data/research-product-catalog.json',import.meta.url),'utf8')));assert.ok(data.datasets.every(x=>x.sourceUrl&&x.accessPolicy));assert.equal((await worker.fetch(req('/api/catalog',{method:'POST'}),{})).status,503)});
+
+test('health fails closed for missing or invalid count, never falls back to full scan',async()=>{for(const row of [null,{articles:-1},{articles:'22'}]){let n=0;const DB={prepare(sql){n++;assert.equal(sql,'SELECT articles FROM news_archive_count WHERE singleton=1');return {first:async()=>row}}};const response=await worker.fetch(req('/api/health'),{DB});assert.equal(response.status,503);assert.equal(n,1)}});
