@@ -81,6 +81,13 @@ def main():
                     assert "Crown copyright" in page.locator("#rs-source").inner_text()
                     page.locator("#rs-city").select_option("E12000007")
                     assert page.locator("#rs-body tr").count()==21
+                    page.locator('[data-history-range="10"]').click()
+                    assert page.locator("#rs-history-chart circle").count()==21
+                    assert "2025-01" in page.locator("#rs-history-status").inner_text()
+                    assert "shorter than requested range" in page.locator("#rs-history-status").inner_text()
+                    page.locator('[data-history-range="1"]').click()
+                    assert page.locator("#rs-history-chart circle").count()==13
+                    page.locator('[data-history-range="10"]').click()
                     page.locator("#rs-metric").select_option("index-uk")
                     assert "Jan 2023=100" in page.locator("#rs-status").inner_text()
                     page.locator("#rs-dataset").select_option("SE")
