@@ -1,0 +1,23 @@
+name: H109 actual long housing history acquisition
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_history_h109.py'
+      - 'scripts/housing_denmark_n80.py'
+      - '.github/workflows/h109-housing-history.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_housing_denmark_n80.py
+      - run: python scripts/housing_history_h109.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h109-actual-housing-history
+          path: h109-housing-review/
+          retention-days: 30
