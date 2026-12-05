@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-05T14:23:23Z",
-  "latestScan": "2026-12-05T14:22:04+00:00",
-  "scanAgeHours": 0.02,
-  "contextAgeHours": 0.02,
+  "generated": "2026-12-05T14:29:00Z",
+  "latestScan": "2026-12-05T14:28:11+00:00",
+  "scanAgeHours": 0.01,
+  "contextAgeHours": 0.01,
   "priceFreshness": {
     "comparisonDate": "2026-12-04",
     "equities": {
@@ -831,60 +831,60 @@
       "requests": 139,
       "succeeded": 139,
       "failed": 0,
-      "avgLatencyMs": 64.5,
+      "avgLatencyMs": 68.6,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T14:22:13+00:00",
+      "lastSuccessAt": "2026-12-05T14:28:21+00:00",
       "lastFailureAt": null
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 393.8,
+      "avgLatencyMs": 559.3,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T14:22:17+00:00",
+      "lastSuccessAt": "2026-12-05T14:28:24+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1097.5,
+      "avgLatencyMs": 1699.5,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T14:22:18+00:00",
+      "lastSuccessAt": "2026-12-05T14:28:26+00:00",
       "lastFailureAt": null
     },
     "Google News": {
       "requests": 598,
       "succeeded": 598,
       "failed": 0,
-      "avgLatencyMs": 350.8,
+      "avgLatencyMs": 306.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T14:22:36+00:00",
+      "lastSuccessAt": "2026-12-05T14:28:42+00:00",
       "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 3320.9,
+      "avgLatencyMs": 2776.2,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T14:22:17+00:00",
+      "lastSuccessAt": "2026-12-05T14:28:24+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 4121,
-    "relevant": 2619,
-    "review": 1334,
+    "total": 4123,
+    "relevant": 2620,
+    "review": 1335,
     "duplicates": 224,
     "issuerLinked": 502,
-    "namedReferences": 2285,
-    "withheldFromIssuerEvents": 1334,
+    "namedReferences": 2286,
+    "withheldFromIssuerEvents": 1335,
     "identityTiers": {
       "issuer_verified": 502,
-      "named_reference": 2285,
-      "review_candidate": 1334
+      "named_reference": 2286,
+      "review_candidate": 1335
     },
     "driverClassification": {
       "version": 1,
@@ -906,7 +906,7 @@
       "Contracts": 377,
       "Capital & ownership": 6,
       "Management": 153,
-      "General": 2867
+      "General": 2869
     }
   },
   "secFilings": {
