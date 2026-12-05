@@ -1,0 +1,21 @@
+name: H114 Norway housing loan rates
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_mortgage_h114.py'
+      - '.github/workflows/h114-norway-mortgage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/housing_mortgage_h114.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h114-norway-mortgage
+          path: h114-norway-review/
+          retention-days: 30
