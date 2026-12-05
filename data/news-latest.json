@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T15:25:35Z",
+  "generated": "2026-12-05T15:31:44Z",
   "items": [
     {
       "id": "AIR.PA:4d1aa20041fe16b2e882de23cb1e7c06b25b5390d02515ffabb0c9bb81164d5b",
@@ -562,6 +562,31 @@
       "publisher": "Yahoo Finance UK",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wSG5mSXhkb0lGVmZyVGdFZmJIMnlqTnV5cS1QTUUyMzRuYjhsRTJld1RpcEQ5akRfODhNaFRjemZKREx6Y3c3ekFqV05KXzlhcV9YOHFCanN0OF9kajQ0TnlNdm9sMTFzNjNuZA?oc=5",
       "published": "2026-12-05T02:27:48Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "INVE-B.ST:e2ab4d796b56d6e70f645ad980793566db92721d2faa90574b5bd27e98d000d3",
+      "ticker": "INVE-B.ST",
+      "name": "Investor AB",
+      "sector": "Banks & insurance",
+      "type": "news",
+      "headline": "Investor AB (publ) (IVSD.DE) Analyst Insights, Price Targets & Recommendations - Yahoo Finance",
+      "english": null,
+      "publisher": "Yahoo! Finance Canada",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBYYllmOUhMQmFZYXNkZ215WmszeGNyZ29QbGFvWV80TEp1WURieHRxOTlBM0tDUS1aUXhoR01DbVllWGxzMER3czBFQWd3RUlJb2JkQlpRX2JhWklsRF9fdUx3V28zaHFoM3N4Tw?oc=5",
+      "published": "2026-12-05T02:13:59Z",
       "lang": "en",
       "regulatory": false,
       "sourceIssuer": null,
@@ -2590,47 +2615,21 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "AIR.PA:a0fd9f3c65defcd1e978860824bae23f3f847fbd01a7dec8201f3fe6b37e4019",
-      "ticker": "AIR.PA",
-      "name": "Airbus",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "FAA Orders Airbus A220 Throttle Swaps After Thrust Lever Jam",
-      "english": null,
-      "publisher": "MiGFlug",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRVRhd0lRZjFPS00yTDY1NnJ6RVl6blFobnFHNW05UGdxcy1rSkFUZWo5V09PZF95Rkptb1NXdVNCQ0QxZnNuTURfSVMzTExYdnJtSkM2SWtqZzlhaWIxMlprRmhuZldaSk0zQjZlVFc1UXg0Tk1ocXZpRVliWDRfbmZPVHNaRzJQUm50Z1JKS24yRnNONHJwcnpPTlY3QQ?oc=5",
-      "published": "2026-12-04T12:21:33Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "review",
-      "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal",
-      "duplicateOf": "AIR.PA:ffe87c49cd29ee4cc1c405bd8347dee095c9f4b96ea1a04b252ff9fe47e65406"
     }
   ],
-  "totalStored": 4131,
+  "totalStored": 4132,
   "limit": 100,
   "quality": {
-    "total": 4131,
-    "relevant": 2625,
+    "total": 4132,
+    "relevant": 2626,
     "review": 1338,
     "duplicates": 224,
     "issuerLinked": 502,
-    "namedReferences": 2291,
+    "namedReferences": 2292,
     "withheldFromIssuerEvents": 1338,
     "identityTiers": {
       "issuer_verified": 502,
-      "named_reference": 2291,
+      "named_reference": 2292,
       "review_candidate": 1338
     },
     "driverClassification": {
@@ -2653,7 +2652,7 @@
       "Contracts": 377,
       "Capital & ownership": 6,
       "Management": 153,
-      "General": 2876
+      "General": 2877
     }
   }
 }
