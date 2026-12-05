@@ -1,0 +1,53 @@
+name: H118 immutable housing supply archive
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_supply_archive_h118.py'
+      - '.github/workflows/h118-housing-supply-archive.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/housing_supply_archive_h118.py'
+      - '.github/workflows/h118-housing-supply-archive.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: h118-housing-supply-archive
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: h117-rents-review
+          run-id: 47544091009
+          github-token: ${{ github.token }}
+          path: h118-input/rents
+      - uses: actions/download-artifact@v4
+        with:
+          name: h117-permits-review
+          run-id: 47544091009
+          github-token: ${{ github.token }}
+          path: h118-input/permits
+      - run: python scripts/housing_supply_archive_h118.py h118-input
+      - name: Confirm tampered data is rejected
+        run: |
+          cp -r h118-input h118-tamper
+          printf ' ' >> h118-tamper/rents/h117-rents-source.json
+          if python scripts/housing_supply_archive_h118.py h118-tamper; then exit 1; fi
+      - name: Install archive dependency
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: pip install 'boto3>=1.40,<2'
+      - name: Store and read back four immutable objects
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          STOCKWATCH_SCANNER_RETENTION_APPROVED: ${{ vars.STOCKWATCH_SCANNER_RETENTION_APPROVED }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/housing_supply_archive_h118.py h118-input --archive
