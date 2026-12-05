@@ -45,6 +45,14 @@ with sync_playwright() as p:
             page.locator("#n99-area").select_option("tech")
             page.locator("#n99-query").fill("NVIDIA")
             assert page.locator("#n99-results article[data-listing-id='XNAS:NVDA']").count()==1
+            history=page.locator("#n99-results article[data-listing-id='XNAS:NVDA'] .n101-history")
+            history.locator("summary").click()
+            history.locator("tbody tr").first.wait_for()
+            assert history.locator("tbody tr").count()>1
+            history.locator("select").select_option("quarter")
+            assert history.locator("tbody tr").count()>1
+            assert "No estimated quarters or valuation" in history.inner_text()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             page.locator("#n99-area").select_option("property")
             page.locator("#n99-query").fill("")
             page.locator("#n99-stage").select_option("all")
