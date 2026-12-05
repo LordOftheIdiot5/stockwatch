@@ -68,10 +68,9 @@ export default {async fetch(req,env){
  if(["coverage","coverage-summary","coverage-expanded","coverage-summary-v2"].includes(market)){
   const [aq,eur,cb]=await Promise.all([readAquis(env,originalInventory,target.records,now),readEuronext(env,originalInventory,now),readCboe(env,fullInventory,target.records,now)]);
   const groups={Nasdaq:rows,Euronext:eur,Aquis:aq,Cboe:cb,LSEG:london,TRADEcho:nordic};
-  const original=coverageReport(originalInventory,groups,target.records,now);
   const isExpanded=market==="coverage-expanded"||market==="coverage-summary-v2";
-  const report=isExpanded?{...coverageReport(fullInventory,groups,target.records,now),cohort:"expanded-research"}:original;
-  if(market==="coverage-summary-v2")return expandedSummaryResponse(report,original,req.headers.get("Origin"));
+  const report=isExpanded?{...coverageReport(fullInventory,groups,target.records,now),cohort:"expanded-research"}:coverageReport(originalInventory,groups,target.records,now);
+  if(market==="coverage-summary-v2")return expandedSummaryResponse(report,coverageReport(originalInventory,groups,target.records,now),req.headers.get("Origin"));
   if(market==="coverage-summary")return summaryResponse(report,req.headers.get("Origin"));
   return new Response(coverageHtml(report),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
