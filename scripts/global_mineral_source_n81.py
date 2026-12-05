@@ -58,7 +58,7 @@ def unpack(raw):
             for record in records:
                 shape=record.shape
                 if any(not math.isfinite(float(v)) for pt in shape.points for v in pt):raise ValueError("nonfinite coordinate")
-                features.append({"properties":dict(zip(fields,record.record)),"shapeType":shape.shapeTypeName,"points":shape.points,"parts":list(shape.parts) if hasattr(shape,"parts") else []})
+                features.append({"properties":dict(zip(fields,record.record)),"shapeType":shape.shapeTypeName,"points":[[float(v) for v in pt] for pt in shape.points],"parts":[int(v) for v in shape.parts] if hasattr(shape,"parts") else []})
             layers.append({"name":name,"crsWkt":prj,"fields":fields,"count":len(records),"geometryTypes":dict(kinds),"features":features})
         if not layers:raise ValueError("no shapefile")
     return layers
@@ -76,6 +76,6 @@ def main():
     if len(blob)!=f["size"]:raise ValueError("archive length")
     layers=unpack(blob)
     receipt={"source":d,"archiveSha256":hashlib.sha256(blob).hexdigest(),"layers":layers}
-    Path("n81-mineral-geography-review.json").write_text(json.dumps(receipt,ensure_ascii=False,default=str)+"\n",encoding="utf-8")
+    Path("n81-mineral-geography-review.json").write_text(json.dumps(receipt,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
     print("N81_MINERAL_GEOMETRY "+json.dumps({"archiveSha256":receipt["archiveSha256"],"layers":[{k:v for k,v in x.items() if k!="features"} for x in layers]},ensure_ascii=True),flush=True)
 if __name__=="__main__":main()

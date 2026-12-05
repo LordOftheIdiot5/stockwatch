@@ -1,0 +1,27 @@
+name: N82 mineral atlas normalized geography
+on:
+  pull_request:
+    paths:
+      - 'scripts/mineral_geography_n82.py'
+      - 'tests/test_mineral_geography_n82.py'
+      - '.github/workflows/n82-mineral-geography.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_mineral_geography_n82.py
+      - run: python -m pip install pyshp==2.3.1
+      - run: python scripts/global_mineral_source_n81.py
+      - run: python scripts/mineral_geography_n82.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n82-normalized-mineral-geography
+          path: |
+            mineral-geography-n82.json
+            mineral-geography-n82.sqlite
+          retention-days: 30
