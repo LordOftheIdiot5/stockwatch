@@ -39,6 +39,16 @@ def main():
                     assert page.locator(".rs-overview-nav a[href='#housing-map']").is_visible()
                     if width in (390,1440,2560):page.screenshot(path=str(OUT/f"housing-opening-{width}-{theme}.png"),animations="disabled")
                     assert "Helsinki" in page.locator("#rs-body").inner_text() and "5,028" in page.locator("#rs-body").inner_text()
+                    assert "EUR/m²" in page.locator("#rs-comparison-context").inner_text()
+                    assert page.locator("#rs-map-pins g").count()==5
+                    view=page.locator("#rs-city-map").get_attribute("viewBox")
+                    assert float(view.split()[2])<151
+                    page.locator("#rs-map-reset").click()
+                    assert page.locator("#rs-city-map").get_attribute("viewBox")=="414 36 151 92"
+                    if width>=1024:
+                        a=page.locator(".rs-housing-ranked").bounding_box();z=page.locator("#housing-map").bounding_box()
+                        assert abs(a["y"]-z["y"])<5 and z["x"]>a["x"]
+                    assert page.locator("#rs-city-map").bounding_box()["height"]<=331
                     page.locator("#rs-city").select_option(label="Helsinki")
                     assert page.locator("#rs-body tr").count()>=20
                     page.locator("#rs-dataset").select_option("EU")
