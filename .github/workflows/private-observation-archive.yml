@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/private_observation_archive.py'
+      - 'scripts/statistical_archive_n85.py'
+      - 'tests/test_statistical_archive_n85.py'
       - '.github/workflows/private-observation-archive.yml'
   schedule:
     - cron: '45 23 * * *'
@@ -11,6 +13,8 @@ on:
   pull_request:
     paths:
       - 'scripts/private_observation_archive.py'
+      - 'scripts/statistical_archive_n85.py'
+      - 'tests/test_statistical_archive_n85.py'
       - 'tests/test_private_observation_archive.py'
       - '.github/workflows/private-observation-archive.yml'
 permissions:
@@ -28,6 +32,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_private_observation_archive.py
+      - run: python tests/test_statistical_archive_n85.py
   archive:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: test
@@ -49,3 +54,12 @@ jobs:
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
         run: python scripts/private_observation_archive.py
+      - name: Archive reviewed housing and mineral statistical snapshots
+        if: always() && !cancelled()
+        env:
+          STOCKWATCH_SCANNER_RETENTION_APPROVED: ${{ vars.STOCKWATCH_SCANNER_RETENTION_APPROVED }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/statistical_archive_n85.py
