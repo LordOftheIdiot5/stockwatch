@@ -1,4 +1,17 @@
 # Nordl master development plan
+Revision 21 | 2026-12-05 | Owner-approved consolidated program; scope frozen
+
+> **AUTHORITATIVE EXECUTION ORDER: [Consolidated delivery master plan (M00–M12)](NORDL-CONSOLIDATED-DELIVERY-PLAN.md).** Read it before every work session, then [the execution log](NORDL-EXECUTION-LOG.md). All prior specialist milestones, acceptance requirements and source receipts below remain preserved; historical priority/order statements below are superseded by M00–M12. No new domains, unrelated initiatives, spending or independent recurring schedules until completion and explicit owner approval. Necessary implementation refinements and corrective maintenance remain within scope; material additions require a recorded owner decision. No work abandoned and no completion inferred.
+
+**Fixed ecosystem:** [Nordl hub](https://nordl.dev/) and [Nordl Intelligence](https://nordl.dev/intelligence/), [Stockwatch](https://stocks.nordl.dev/), [Energy](https://energy.nordl.dev/), [Leivro](https://leivro.com/), [Sentinel](https://sentinel.nordl.dev/), [Crypto](https://crypto.nordl.dev/). Research Labs, atlas, opportunity radar, journal, project tracker, Oracle, logistics and private administration remain paths/features of existing sites, subject to access and rights. Existing private odds and Home Assistant remain separate.
+
+**Current execution checkpoint:** planning only, approved visual reference and architecture recorded in the consolidated plan. Resume at M00: reconcile active releases, complete H125 and pending gates, freeze baseline/coverage targets and work register. Then M01, M02 and subsequent dependency gates. Do not start unrelated work. Existing collectors and required maintenance remain active.
+
+---
+
+# Prior master plan and historical execution records (retained verbatim)
+
+# Nordl master development plan
 Revision 20 | 2026-12-02 | Canonical program across Stockwatch, Energy Nordl, Leivro and the Logistics Nordl development workstream.
 **Resume every session from [the execution log](NORDL-EXECUTION-LOG.md).** Platforms: [Stockwatch](https://stocks.nordl.dev/), [Energy](https://energy.nordl.dev/), [Leivro](https://leivro.com/), [Nordl hub](https://nordl.dev/).
 ## Mission
