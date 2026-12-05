@@ -9,8 +9,8 @@
   "license": "Taiwan Open Government Data License 1.0; attribution required",
   "licenseUrl": "https://data.gov.tw/en/license",
   "notice": "Dated official closing observations. Formosa changes are calculated from adjacent retained source observations when the date gap is at most four calendar days; not live quotes.",
-  "status": "ok",
-  "lastAttempt": "2026-12-05T14:39:09.039479+00:00",
+  "status": "retained_after_error",
+  "lastAttempt": "2026-12-05T14:46:50.940936+00:00",
   "lastSuccessAt": "2026-12-05T14:39:09.039479+00:00",
   "history": [
     {
@@ -169,5 +169,6 @@
     "close": 317.9,
     "changePoints": -7.02,
     "changePct": -2.160532
-  }
+  },
+  "errorType": "RemoteDisconnected"
 }
