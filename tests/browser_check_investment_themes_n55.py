@@ -32,6 +32,27 @@ with sync_playwright() as p:
             assert page.locator("#theme-opportunity-radar").is_visible()
             assert page.locator(".n88-intro h1").is_visible()
             assert page.locator("#n86-context article").count()==4
+            page.wait_for_function("document.querySelectorAll('#n99-results article').length > 0")
+            assert "0 with verified valuation" in page.locator("#n99-summary").inner_text()
+            assert page.locator("#n99-area option").count()==14
+            page.locator("#n99-area").select_option("health")
+            page.locator("#n99-query").fill("Novo Nordisk")
+            assert page.locator("#n99-results article[data-listing-id='NOVO-B.CO']").count()==1
+            assert "Reported" not in page.locator("#n99-results").inner_text() or "Valuation not verified" in page.locator("#n99-results").inner_text()
+            page.locator("#n99-area").select_option("shipping")
+            page.locator("#n99-query").fill("Höegh Autoliners")
+            assert page.locator("#n99-results article[data-listing-id='HAUTO.OL']").count()==1
+            page.locator("#n99-area").select_option("tech")
+            page.locator("#n99-query").fill("NVIDIA")
+            assert page.locator("#n99-results article[data-listing-id='XNAS:NVDA']").count()==1
+            page.locator("#n99-area").select_option("property")
+            page.locator("#n99-query").fill("")
+            page.locator("#n99-stage").select_option("all")
+            assert page.locator("#n99-results article").count()>0
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            page.locator("#n99-area").select_option("all")
+            page.locator("#n99-stage").select_option("evidence")
+            page.screenshot(path=str(OUT/f"cross-sector-radar-{width}-{theme}.png"))
             page.screenshot(path=str(OUT/f"opening-{width}-{theme}.png"))
             page.locator('a[data-theme-view="companies"]').click()
             page.locator("#theme-companies").wait_for()
