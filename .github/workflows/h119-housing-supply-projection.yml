@@ -1,0 +1,36 @@
+name: H119 exact housing supply projection
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_supply_projection_h119.py'
+      - '.github/workflows/h119-housing-supply-projection.yml'
+      - 'data/housing-rents-h119.json'
+      - 'data/housing-permits-h119.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: h117-rents-review
+          run-id: 47544091009
+          github-token: ${{ github.token }}
+          path: h119-input/rents
+      - uses: actions/download-artifact@v4
+        with:
+          name: h117-permits-review
+          run-id: 47544091009
+          github-token: ${{ github.token }}
+          path: h119-input/permits
+      - name: Validate exact data and projection
+        run: |
+          if test -f data/housing-rents-h119.json && test -f data/housing-permits-h119.json; then
+            python scripts/housing_supply_projection_h119.py h119-input --check
+          else
+            python scripts/housing_supply_projection_h119.py h119-input
+          fi
