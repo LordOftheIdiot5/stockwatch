@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-05",
+  "notice": "Editorial source-linked research inputs. Monetary values in millions of original currency. No current market quote, no automatic buy/sell signal. Historical issuer-reported capitalisation is rounded and only for retrospective illustration; no backtest.",
+  "companies": [
+    {
+      "id": "grid:XZAG:KOEI",
+      "currency": "EUR",
+      "metric": "profit_attributable_to_parent",
+      "scope": "consolidated profit attributable to owners of parent",
+      "annual": {
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "published": "2026-04-16",
+        "value": 146.86,
+        "source": "https://financialfilings.com/filings/koncar-elektroindustrija-dd/annual-report/2026/34647806/"
+      },
+      "prior": {
+        "start": "2025-01-01",
+        "end": "2025-09-30",
+        "published": "2026-10-29",
+        "value": 110.867,
+        "source": "https://financialfilings.com/filings/koncar-elektroindustrija-dd/interim-quarterly-report/2026/74921594/"
+      },
+      "current": {
+        "start": "2026-01-01",
+        "end": "2026-09-30",
+        "published": "2026-10-29",
+        "value": 156.338,
+        "source": "https://financialfilings.com/filings/koncar-elektroindustrija-dd/interim-quarterly-report/2026/74921594/"
+      },
+      "historicalMarketCap": {
+        "value": 2800,
+        "asOf": "2026-09-30",
+        "published": "2026-10-29",
+        "currency": "EUR",
+        "source": "https://koncar.hr/en/news/revenue-exceeds-eur-1-billion-first-nine-months-eur-175-billion-new-orders-secured",
+        "precision": "rounded issuer-reported capitalization"
+      },
+      "notes": [
+        "Audited FY2025 owner-attributable profit, comparative 9M figures and current 9M from interim filing. Do not divide equity market cap by group net income including minorities.",
+        "Proposed 10-for-1 share split; current effective share count and dated quote still require verification."
+      ]
+    },
+    {
+      "id": "grid:XSWX:RSGN",
+      "currency": "CHF",
+      "metric": "reported_profit_after_tax",
+      "scope": "issuer-reported group profit after tax; parent attribution not separately established",
+      "annual": {
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "published": "2026-03-05",
+        "value": 58.1,
+        "source": "https://cdn.financialreports.eu/financialreports/media/filings/1033/2026/RNS/1033_rns_2026-03-05_06279fdc-3399-4b4a-b8c7-be4d753754b7.html"
+      },
+      "prior": {
+        "start": "2025-01-01",
+        "end": "2025-06-30",
+        "published": "2026-09-16",
+        "value": 28.8,
+        "source": "https://live.deutsche-boerse.com/news/R-S-Group-publishes-Semi-annual-Report-2026-98c342ed-b66e-4056-9c35-a3e771c8a42e"
+      },
+      "current": {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "published": "2026-09-16",
+        "value": 22.4,
+        "source": "https://live.deutsche-boerse.com/news/R-S-Group-publishes-Semi-annual-Report-2026-98c342ed-b66e-4056-9c35-a3e771c8a42e"
+      },
+      "fcf": {
+        "annual": 48.1,
+        "prior": 5.2,
+        "current": 11.5,
+        "definition": "issuer reported free cash flow; same reported basis"
+      },
+      "netFinancialDebt": {
+        "value": 71.4,
+        "asOf": "2026-06-30"
+      },
+      "notes": [
+        "FY2025 value from preliminary issuer release; verify audited final before publication. Reported group profit and FCF are not normalized mid-cycle earnings.",
+        "No current authorized price or exact dated market cap; no P/E or EV multiple."
+      ]
+    }
+  ]
+}
