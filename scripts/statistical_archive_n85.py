@@ -1,0 +1,66 @@
+"""Archive only reviewed open statistical snapshots, not exchange prices.
+Content-addressed immutable normalized snapshots; no claim of raw source or D1 ingestion.
+"""
+import json,hashlib,math,re
+from pathlib import Path
+HOUSING={
+ "housing-n77.json":{"FI":("Statistics Finland, StatFin 15iq","CC BY 4.0"),"EU":("Eurostat prc_hpi_cap_a","Eurostat reuse policy; attribution required")},
+ "housing-norway-n77.json":{"NO":("Statistics Norway, StatBank 14310","CC BY 4.0")},
+ "housing-uk-n78.json":{"UK":("UK House Price Index, September 2026 release","OGL v3.0")},
+ "housing-sweden-n79.json":{"SE":("Statistics Sweden TAB1169","CC0-1.0")},
+ "housing-denmark-n80.json":{"DK":("Finans Danmark, Boligmarkedsstatistikken BM010","Attribution required")},
+}
+OTHER={
+ "housing-geography-n77.json":("Natural Earth 1:10m populated places simple, v5.1.2","Public domain"),
+ "materials-n77.json":("USGS Mineral Commodity Summaries 2026","CC0-1.0"),
+ "mineral-facility-summary-n78.json":("https://www.usgs.gov/data/mines-smelters-refineries-and-recycling-facilities-united-states","CC0-1.0"),
+ "mineral-geography-n82.json":("USGS PP1802 global critical mineral geography","CC0-1.0"),
+}
+def verify(filename,d):
+    if d.get("schemaVersion")!=1:raise ValueError("schema")
+    if filename in HOUSING:
+        sources=HOUSING[filename]
+        if set(d.get("sources",{}))!=set(sources):raise ValueError("source scope")
+        for code,(name,license) in sources.items():
+            s=d["sources"][code]
+            if (s.get("name"),s.get("license"))!=(name,license) or not re.fullmatch(r"[a-f0-9]{64}",s.get("sha256","")):raise ValueError("source rights or lineage")
+        rows=d.get("rows",[])
+        if d.get("fields")!=["source","geoCode","geography","geoType","segment","period","metric","value","flag","periodStatus"] or not 0<len(rows)<=20000 or any(len(r)!=10 or r[0] not in sources or type(r[7]) not in (int,float) or not math.isfinite(r[7]) for r in rows):raise ValueError("housing rows")
+        if len({(r[0],r[1],r[4],r[5],r[6]) for r in rows})!=len(rows):raise ValueError("duplicate observation")
+        return len(rows)
+    if filename not in OTHER or (d.get("source"),d.get("license"))!=OTHER[filename]:raise ValueError("unreviewed dataset")
+    if not re.fullmatch(r"[a-f0-9]{64}",d.get("archiveSha256",d.get("sha256",""))):raise ValueError("source hash")
+    if filename=="mineral-facility-summary-n78.json":
+        n=d.get("uniqueFacilityIds")
+        if type(n)!=int or not 0<n<=20000:raise ValueError("facility count")
+        return n
+    rows=d.get("rows",[])
+    if not 0<len(rows)<=20000:raise ValueError("rows")
+    if filename=="mineral-geography-n82.json" and (d.get("counts")!={"POINT":2121,"POLYGON":4} or len(rows)!=2125 or d.get("archiveSha256")!="441b009107c1e7f32529026d04c996c4fc1d0db5faeec7068f3aeb89ed5bebdc"):raise ValueError("geometry receipt")
+    return len(rows)
+def snapshots(root):
+    for filename in [*HOUSING,*OTHER]:
+        raw=(root/"data"/filename).read_bytes()
+        if not 0<len(raw)<=8*1024*1024:raise ValueError("size")
+        n=verify(filename,json.loads(raw))
+        digest=hashlib.sha256(raw).hexdigest()
+        yield filename,n,raw,digest
+def archive(client,root,verified_put):
+    results=[]
+    for filename,n,raw,digest in snapshots(root):
+        ident=filename.removesuffix(".json")
+        key=f"official-statistics/v1/{ident}/objects/{digest}.json"
+        status=verified_put(client,raw,key,{"dataset":ident,"publicpublication":"false"},"application/json")
+        results.append({"dataset":ident,"records":n,"bytes":len(raw),"sha256":digest,"storageStatus":status,"readbackVerified":True,"publicPublication":False})
+    return results
+
+def main():
+    import os,sys
+    import boto3
+    from botocore.config import Config
+    from private_r2_archive import configuration
+    from private_observation_archive import verified_put
+    account=configuration(os.environ,smoke_only=True)
+    client=boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",region_name="auto",aws_access_key_id=os.environ["STOCKWATCH_R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["STOCKWATCH_R2_SECRET_ACCESS_KEY"],config=Config(signature_version="s3v4",connect_timeout=15,read_timeout=60,retries={"max_attempts":3,"mode":"standard"}))
+    for result in archive(client,Path(__file__).resolve().parents[1],verified_put):print("N85_STAT_ARCHIVE "+json.dumps(result),flush=True)
+if __name__=="__main__":main()
