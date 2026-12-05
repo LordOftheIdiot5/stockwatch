@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T00:28:21Z",
+  "generated": "2026-12-05T00:34:13Z",
   "items": [
     {
       "id": "SCATC.OL:9e47a6db62c81897b72a96df45946aa476ec2e917eaa6520c267f709fb97993c",
@@ -295,6 +295,31 @@
       "relevance": "mentioned",
       "identityReviewReason": "named headline reference only; not issuer-confirmed",
       "identityTier": "named_reference",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "P911.DE:fa9b3b279522eeb0403f66d4feacd133ea19313b7a60847bb94785a50f44bd5f",
+      "ticker": "P911.DE",
+      "name": "Porsche",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "Dr. Ing. H.C. F. Porsche Aktiengesellschaft Announces Resignation of Matthias Becker as Executive Board Member for Sales and Marketing, Effective September 30, 2027",
+      "english": null,
+      "publisher": "marketscreener.com",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQTDljYmdsaTZ6Z2FhSnJLMzNEZWp2Y1lNN1JmR2xDRnc5WjB3Q0JBa2dBMXNxdnAxSDNVTV9sblpzc1Y5YVRuYWx6aXRmVGxNVmVJcXhYdG82N3ZtaG5lVXVZSVl2T1ZEWk1acGpUZWYzN19nT292YUU0Y3R1OUZDRmR0REhxX29KM1lwdXA5TU1UQk1FUmNvNzd6S1NIVFVBbXV3WmlsMjJ6eTZiUlBOczItVUlRd3VhSGNMd1NENVVFb0tHZ01Kdll3dlQweEdydUYyY0tLY3VhcVVOOGliLXlxOA?oc=5",
+      "published": "2026-12-04T19:06:04Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Porsche brand mention lacks correct legal issuer",
+      "identityTier": "review_candidate",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -2574,47 +2599,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "NOVO-B.CO:44c7b05c1d74b971ea5f60040c5cf0e35d668c4b022fc3d6eed1668d61d6b874",
-      "ticker": "NOVO-B.CO",
-      "name": "Novo Nordisk",
-      "sector": "Pharma & medtech",
-      "type": "news",
-      "headline": "'It's an Eli Lilly vs Novo Nordisk market' in weight loss drugs | The Exchange",
-      "english": null,
-      "publisher": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8yM2dHYVZLbUgtS04xTmVPbE9odGhMVHRsX2M0QjVpRkdTM1FoQjUyWXg0cTAxMXpUNXpsMzVCZERfTzFKRXgzZk5vNERFdzdLdGtpejk4b0ZPRzZQSlpzS1dPeDhGbTQ?oc=5",
-      "published": "2026-12-04T09:18:33Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "review",
-      "identityReviewReason": "possible competitor or cross-issuer mention",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4095,
+  "totalStored": 4096,
   "limit": 100,
   "quality": {
-    "total": 4095,
+    "total": 4096,
     "relevant": 2601,
-    "review": 1326,
+    "review": 1327,
     "duplicates": 224,
     "issuerLinked": 502,
     "namedReferences": 2267,
-    "withheldFromIssuerEvents": 1326,
+    "withheldFromIssuerEvents": 1327,
     "identityTiers": {
       "issuer_verified": 502,
       "named_reference": 2267,
-      "review_candidate": 1326
+      "review_candidate": 1327
     },
     "driverClassification": {
       "version": 1,
@@ -2636,7 +2636,7 @@
       "Contracts": 373,
       "Capital & ownership": 6,
       "Management": 152,
-      "General": 2849
+      "General": 2850
     }
   }
 }
