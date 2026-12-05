@@ -48,6 +48,12 @@ def main():
                     assert float(view.split()[2])<151
                     page.locator("#rs-map-reset").click()
                     assert page.locator("#rs-city-map").get_attribute("viewBox")=="414 36 151 92"
+                    assert page.locator('#rs-city-map image[href="brand/world-borders-ne50-v119c.svg"]').count()==1
+                    page.locator("#rs-map-fit").click()
+                    assert page.locator("#rs-city-map").get_attribute("viewBox")==view
+                    page.locator("#rs-map-zoom-in").click()
+                    assert float(page.locator("#rs-city-map").get_attribute("viewBox").split()[2])<float(view.split()[2])
+                    page.locator("#rs-map-fit").click()
                     if width>=1024:
                         a=page.locator(".rs-housing-ranked").bounding_box();z=page.locator("#housing-map").bounding_box()
                         assert abs(a["y"]-z["y"])<5 and z["x"]>a["x"]
@@ -69,7 +75,16 @@ def main():
                     pin=page.locator("#rs-map-pins g").filter(has=page.locator("title",has_text="Oslo - Oslove")).first
                     pin.focus();pin.press("Enter")
                     assert page.locator("#rs-city").input_value()=="0301"
+                    assert page.locator("#rs-history-geo").input_value()=="0301"
+                    assert page.locator("#rs-map-labels text").inner_text()=="Oslo"
+                    assert "101,568" in page.locator(".rs-city-current").inner_text()
                     assert page.locator("#rs-body tr").count()==7
+                    page.locator("#rs-history-geo").select_option(label="Bergen")
+                    assert page.locator("#rs-city").input_value()==page.locator("#rs-history-geo").input_value()
+                    assert "Bergen" in page.locator("#rs-map-selected").inner_text()
+                    assert page.locator('.mat-modules a[href="#housing-map"]').count()==1
+                    assert page.locator('.mat-modules a[href="#historical-trends"]').count()==1
+                    if width in (390,1440,2560):page.locator(".rs-housing-comparison").screenshot(path=str(OUT/f"norway-map-{width}-{theme}.png"))
                     page.locator("#rs-city").select_option("all")
                     page.locator("#rs-dataset").select_option("UK")
                     page.locator("#rs-segment").select_option("All property types")
