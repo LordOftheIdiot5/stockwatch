@@ -7,8 +7,8 @@ const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textCo
 const svg=(tag,attrs,text)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!=null)n.textContent=text;return n};
 const countries={AT:"Austria",BE:"Belgium",BG:"Bulgaria",CH:"Switzerland",CY:"Cyprus",CZ:"Czechia",DE:"Germany",DK:"Denmark",EE:"Estonia",EL:"Greece",ES:"Spain",FI:"Finland",FR:"France",HR:"Croatia",HU:"Hungary",IE:"Ireland",IS:"Iceland",IT:"Italy",LI:"Liechtenstein",LT:"Lithuania",LU:"Luxembourg",LV:"Latvia",MT:"Malta",NL:"Netherlands",NO:"Norway",PL:"Poland",PT:"Portugal",RO:"Romania",SE:"Sweden",SI:"Slovenia",SK:"Slovakia"};
 const configs=[
- {id:"income",dataset:"ilc_di03",sha:"cdbf52fc6f8ed721182634b6bd0f12e8c9d06dbd8204ecf709ef8a228d2f2f6f",norm:"bf0e499fc2ff89fe25293c000084fc230fe48d79d0f2f91f71652560e1c220bb",title:"Median disposable income",unit:"EUR",scope:"Annual median equivalised disposable net income in EUR per equivalised person. Survey year, not gross wages, household total or purchasing-power-adjusted income."},
- {id:"overburden",dataset:"ilc_lvho07a",sha:"94fa7d6983a7fa850ef4b11b122eb0f82c2ba1b436a216a39598118c18cacab2",norm:"c831b0b9b673ddd1010100645a1402cd3b41f2b6dc87685f40ae82bf5c4bec6c",title:"Housing-cost overburden",unit:"%",scope:"Share of people living in households whose housing costs net of allowances exceed 40% of disposable household income net of allowances. All ages and income groups."}
+ {id:"income",count:474,dataset:"ilc_di03",sha:"cdbf52fc6f8ed721182634b6bd0f12e8c9d06dbd8204ecf709ef8a228d2f2f6f",norm:"bf0e499fc2ff89fe25293c000084fc230fe48d79d0f2f91f71652560e1c220bb",title:"Median disposable income",unit:"EUR",scope:"Annual median equivalised disposable net income in EUR per equivalised person. Survey year, not gross wages, household total or purchasing-power-adjusted income."},
+ {id:"overburden",count:473,dataset:"ilc_lvho07a",sha:"94fa7d6983a7fa850ef4b11b122eb0f82c2ba1b436a216a39598118c18cacab2",norm:"c831b0b9b673ddd1010100645a1402cd3b41f2b6dc87685f40ae82bf5c4bec6c",title:"Housing-cost overburden",unit:"%",scope:"Share of people living in households whose housing costs net of allowances exceed 40% of disposable household income net of allowances. All ages and income groups."}
 ];
 const fmt=(v,c)=>c.id==="income"?new Intl.NumberFormat("en-GB",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(v):v.toLocaleString("en-GB",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
 const breakFlag=f=>f.toLowerCase().includes("b");
@@ -24,7 +24,7 @@ function validate(d,c){
    prev=t;total++;return {date,t,value,flag};
   });out.set(s.geo,rows);
  }
- if(total!==d.observationCount)throw Error("count");
+ if(total!==c.count||total!==d.observationCount)throw Error("count");
  return out;
 }
 const data=new Map(),select=$("h122-country"),range=$("h122-range");
