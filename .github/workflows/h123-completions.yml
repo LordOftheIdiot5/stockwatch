@@ -1,0 +1,26 @@
+name: H123 actual completed dwelling acquisition
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_completions_h123.py'
+      - '.github/workflows/h123-completions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        country: [NO, FI, SE]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/housing_completions_h123.py ${{ matrix.country }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h123-${{ matrix.country }}-review
+          path: h123-${{ matrix.country }}-*.json
+          if-no-files-found: error
+          retention-days: 30
