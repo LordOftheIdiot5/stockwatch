@@ -12,7 +12,7 @@ def main():
     try:
         with sync_playwright() as p:
             b=p.chromium.launch(headless=True,args=["--no-sandbox"])
-            for width in (320,390,768,1024,1440,1920):
+            for width in (320,390,768,1024,1440,1920,2560):
                 for theme in ("dark","light"):
                     c=b.new_context(viewport={"width":width,"height":920},reduced_motion="reduce")
                     c.add_init_script("if (!localStorage.getItem('stockwatch-theme')) localStorage.setItem('stockwatch-theme',"+json.dumps(theme)+")")
@@ -20,16 +20,24 @@ def main():
                     page.goto(base+"materials.html",wait_until="domcontentloaded")
                     page.locator("#rs-body tr").first.wait_for()
                     assert page.locator("#rs-summary strong").first.inner_text()=="479"
+                    page.wait_for_function("document.getElementById('rs-overview-geo-count').textContent==='2,125' && document.getElementById('rs-overview-facility-count').textContent==='849'")
+                    assert page.locator("#rs-overview-mineral-count").inner_text()=="479"
+                    assert page.locator("#materials-overview-heading").bounding_box()["y"]<600
+                    assert page.locator(".rs-overview-insight").get_by_text("Why it matters").is_visible()
+                    if width in (390,1440,2560):page.screenshot(path=str(OUT/f"materials-opening-{width}-{theme}.png"),animations="disabled")
                     assert page.locator("#rs-chapter").input_value()=="COPPER"
                     page.locator("#rs-chapter").select_option("LITHIUM")
                     assert page.locator("#rs-body tr").count()>0
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"materials overflow")
-                    if width in (390,1440):page.screenshot(path=str(OUT/f"materials-{width}-{theme}.png"),animations="disabled")
+                    if width in (390,1440,2560):page.screenshot(path=str(OUT/f"materials-{width}-{theme}.png"),animations="disabled")
                     if width<=1050:page.locator(".sw-mobile-more summary").click()
                     nav=page.locator('.sw-side a[href="real-estate.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="real-estate.html"]')
                     nav.click();page.wait_for_url("**/real-estate.html")
                     page.locator("#rs-body tr").first.wait_for()
                     assert page.locator("#rs-summary strong").first.inner_text()=="6,862"
+                    assert page.locator("#housing-overview-heading").bounding_box()["y"]<600
+                    assert page.locator(".rs-overview-nav a[href='#housing-map']").is_visible()
+                    if width in (390,1440,2560):page.screenshot(path=str(OUT/f"housing-opening-{width}-{theme}.png"),animations="disabled")
                     assert "Helsinki" in page.locator("#rs-body").inner_text() and "5,028" in page.locator("#rs-body").inner_text()
                     page.locator("#rs-city").select_option(label="Helsinki")
                     assert page.locator("#rs-body tr").count()>=20
@@ -99,11 +107,11 @@ def main():
                     page.locator("#mort-rate").fill("0")
                     assert "800" in page.locator("#mort-output").inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"housing overflow")
-                    if width in (390,1440):page.screenshot(path=str(OUT/f"housing-{width}-{theme}.png"),animations="disabled")
+                    if width in (390,1440,2560):page.screenshot(path=str(OUT/f"housing-{width}-{theme}.png"),animations="disabled")
                     assert not errors,errors
                     c.close()
             page=b.new_page();page.route("**/data/housing-n77.json*",lambda route:route.abort())
             page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;b.close()
     finally:s.shutdown();s.server_close()
-    print("N77_RESEARCH_BROWSER "+json.dumps({"views":24,"actualMineralRows":479,"actualHousingRows":6862,"sourceFailureFallback":True}))
+    print("N77_RESEARCH_BROWSER "+json.dumps({"views":28,"actualMineralRows":479,"actualHousingRows":6862,"sourceFailureFallback":True}))
 if __name__=="__main__":main()
