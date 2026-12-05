@@ -1,0 +1,23 @@
+name: N101 financial history normalization
+on:
+  pull_request:
+    paths:
+      - 'scripts/financial_history_n101.py'
+      - 'tests/test_financial_history_n101.py'
+      - '.github/workflows/n101-financial-history.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_financial_history_n101.py
+      - run: python scripts/financial_history_n101.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n101-financial-history-review
+          path: n101-financial-review/
+          retention-days: 30
