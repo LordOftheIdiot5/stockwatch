@@ -29,7 +29,7 @@ def main():
                     nav=page.locator('.sw-side a[href="real-estate.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="real-estate.html"]')
                     nav.click();page.wait_for_url("**/real-estate.html")
                     page.locator("#rs-body tr").first.wait_for()
-                    assert page.locator("#rs-summary strong").first.inner_text()=="5,983"
+                    assert page.locator("#rs-summary strong").first.inner_text()=="6,697"
                     assert "Helsinki" in page.locator("#rs-body").inner_text() and "5,028" in page.locator("#rs-body").inner_text()
                     page.locator("#rs-city").select_option(label="Helsinki")
                     assert page.locator("#rs-body tr").count()>=20
@@ -72,6 +72,16 @@ def main():
                     assert page.locator("#rs-body tr").count()==6
                     page.locator("#rs-segment").select_option("building for seasonal and secondary use")
                     assert "6,841" in page.locator("#rs-body").inner_text()
+                    page.locator("#rs-dataset").select_option("DK")
+                    assert page.locator("#rs-segment").input_value()=="Owner-occupied apartments"
+                    assert page.locator("#rs-metric").input_value()=="price-dkk"
+                    assert page.locator("#rs-body tr").count()==15
+                    assert "75,120" in page.locator("#rs-body").inner_text()
+                    assert "DKK/m²" in page.locator("#rs-status").inner_text()
+                    page.locator("#rs-city").select_option("101")
+                    assert page.locator("#rs-body tr").count()==6
+                    page.locator("#rs-metric").select_option("asking-initial-dkk")
+                    assert "Initial asking" in page.locator("#rs-status").inner_text()
                     assert page.locator("#mort-output").inner_text().startswith("€")
                     page.locator("#mort-rate").fill("0")
                     assert "800" in page.locator("#mort-output").inner_text()
@@ -82,5 +92,5 @@ def main():
             page=b.new_page();page.route("**/data/housing-n77.json*",lambda route:route.abort())
             page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;b.close()
     finally:s.shutdown();s.server_close()
-    print("N77_RESEARCH_BROWSER "+json.dumps({"views":24,"actualMineralRows":479,"actualHousingRows":5983,"sourceFailureFallback":True}))
+    print("N77_RESEARCH_BROWSER "+json.dumps({"views":24,"actualMineralRows":479,"actualHousingRows":6697,"sourceFailureFallback":True}))
 if __name__=="__main__":main()
