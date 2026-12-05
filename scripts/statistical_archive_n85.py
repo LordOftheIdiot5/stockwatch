@@ -11,6 +11,10 @@ HOUSING={
  "housing-denmark-n80.json":{"DK":("Finans Danmark, Boligmarkedsstatistikken BM010","Attribution required")},
  "housing-netherlands-n85.json":{"NL":("Statistics Netherlands, CBS StatLine 83625ENG","Reproduction permitted with Statistics Netherlands attribution")},
 }
+LONG_HOUSING={
+ "housing-history-h109.json":("housing-history-h109-v1",9912,369,{"DK":("Finans Danmark, Boligmarkedsstatistikken BM010","Attribution required",5289),"NOI":("Statistics Norway, StatBank 07221","CC BY 4.0",2820),"NOFQ":("Statistics Norway, StatBank 05963","CC BY 4.0",1200),"NOFA":("Statistics Norway, StatBank 06035","CC BY 4.0",603)}),
+ "housing-finland-h110.json":("housing-history-h110-v1",3414,201,{"FII":("Statistics Finland, StatFin 15it","CC BY 4.0",2820),"FIA":("Statistics Finland, StatFin 13mx","CC BY 4.0",594)})
+}
 OTHER={
  "housing-geography-n77.json":("Natural Earth 1:10m populated places simple, v5.1.2","Public domain"),
  "materials-n77.json":("USGS Mineral Commodity Summaries 2026","CC0-1.0"),
@@ -19,6 +23,22 @@ OTHER={
 }
 def verify(filename,d):
     if d.get("schemaVersion")!=1:raise ValueError("schema")
+    if filename in LONG_HOUSING:
+        from collections import Counter
+        schema,n,g,sources=LONG_HOUSING[filename]
+        if d.get("compactSchema")!=schema or d.get("observationCount")!=n or len(d.get("groups",[]))!=g or set(d.get("sources",{}))!=set(sources):raise ValueError("history schema")
+        for code,(name,license,count) in sources.items():
+            meta=d["sources"][code]
+            if (meta.get("name"),meta.get("license"))!=(name,license) or any(not re.fullmatch(r"[a-f0-9]{64}",meta.get(k,"")) for k in ("sha256","metadataSha256")):raise ValueError("history lineage")
+        seen=set();counts=Counter()
+        for key,values in d["groups"]:
+            if len(key)!=8 or not all(isinstance(k,str) for k in key) or key[0] not in sources or not 0<len(values)<=47:raise ValueError("history group")
+            for p,v in values:
+                ident=(key[0],key[1],key[4],p,key[5])
+                if ident in seen or not re.fullmatch(r"20\d\d(?:Q[1-4])?",p) or type(v) not in (int,float) or not math.isfinite(v) or v<0:raise ValueError("history observation")
+                seen.add(ident);counts[key[0]]+=1
+        if len(seen)!=n or dict(counts)!={k:v[2] for k,v in sources.items()}:raise ValueError("history coverage")
+        return n
     if filename in HOUSING:
         sources=HOUSING[filename]
         if set(d.get("sources",{}))!=set(sources):raise ValueError("source scope")
@@ -53,7 +73,7 @@ def verify(filename,d):
     if filename=="mineral-geography-n82.json" and (d.get("counts")!={"POINT":2121,"POLYGON":4} or len(rows)!=2125 or d.get("archiveSha256")!="441b009107c1e7f32529026d04c996c4fc1d0db5faeec7068f3aeb89ed5bebdc"):raise ValueError("geometry receipt")
     return len(rows)
 def snapshots(root):
-    for filename in [*HOUSING,*OTHER]:
+    for filename in [*HOUSING,*LONG_HOUSING,*OTHER]:
         raw=(root/"data"/filename).read_bytes()
         if not 0<len(raw)<=8*1024*1024:raise ValueError("size")
         n=verify(filename,json.loads(raw))
