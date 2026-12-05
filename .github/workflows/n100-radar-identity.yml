@@ -1,0 +1,23 @@
+name: N100 Radar listing identity audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/radar_identity_n100.py'
+      - 'tests/test_radar_identity_n100.py'
+      - '.github/workflows/n100-radar-identity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_radar_identity_n100.py
+      - run: python scripts/radar_identity_n100.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n100-listing-identity-review
+          path: n100-identity-review.json
+          retention-days: 30
