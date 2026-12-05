@@ -5,15 +5,15 @@ from statistical_archive_n85 import snapshots,archive,verify
 class Test(unittest.TestCase):
  def test_actual_snapshots(self):
     a=list(snapshots(ROOT))
-    self.assertEqual(len(a),9)
-    self.assertEqual(sum(x[1] for x in a[:5]),6697)
+    self.assertEqual(len(a),10)
+    self.assertEqual(sum(x[1] for x in a[:6]),6862)
     self.assertEqual(a[-1][1],2125)
  def test_immutable_keys(self):
     calls=[]
     def put(client,raw,key,metadata,kind):
         calls.append(key);return "stored"
     a=archive(None,ROOT,put);b=archive(None,ROOT,put)
-    self.assertEqual(a,b);self.assertEqual(calls[:9],calls[9:])
+    self.assertEqual(a,b);self.assertEqual(calls[:10],calls[10:])
     self.assertTrue(all(x["readbackVerified"] for x in a))
  def test_unreviewed(self):
     with self.assertRaises(ValueError):verify("signals.json",{"schemaVersion":1})

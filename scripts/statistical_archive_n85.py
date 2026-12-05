@@ -9,6 +9,7 @@ HOUSING={
  "housing-uk-n78.json":{"UK":("UK House Price Index, September 2026 release","OGL v3.0")},
  "housing-sweden-n79.json":{"SE":("Statistics Sweden TAB1169","CC0-1.0")},
  "housing-denmark-n80.json":{"DK":("Finans Danmark, Boligmarkedsstatistikken BM010","Attribution required")},
+ "housing-netherlands-n85.json":{"NL":("Statistics Netherlands, CBS StatLine 83625ENG","Reproduction permitted with Statistics Netherlands attribution")},
 }
 OTHER={
  "housing-geography-n77.json":("Natural Earth 1:10m populated places simple, v5.1.2","Public domain"),
@@ -23,7 +24,11 @@ def verify(filename,d):
         if set(d.get("sources",{}))!=set(sources):raise ValueError("source scope")
         for code,(name,license) in sources.items():
             s=d["sources"][code]
-            if (s.get("name"),s.get("license"))!=(name,license) or not re.fullmatch(r"[a-f0-9]{64}",s.get("sha256","")):raise ValueError("source rights or lineage")
+            if (s.get("name"),s.get("license"))!=(name,license):raise ValueError("source rights")
+            if code=="NL":
+                hashes=s.get("sourceHashes",{})
+                if set(hashes)!={"Regions","Periods","DataProperties","TableInfos","GM0363","GM0599","GM0518","GM0344","GM0772","GM0014","GM0855","GM0758","GM0202","GM0268","GM0392","GM0546","GM0935","GM0193","GM0307"} or any(not re.fullmatch(r"[a-f0-9]{64}",v) for v in hashes.values()):raise ValueError("CBS lineage")
+            elif not re.fullmatch(r"[a-f0-9]{64}",s.get("sha256","")):raise ValueError("source lineage")
         rows=d.get("rows",[])
         if d.get("fields")!=["source","geoCode","geography","geoType","segment","period","metric","value","flag","periodStatus"] or not 0<len(rows)<=20000 or any(len(r)!=10 or r[0] not in sources or type(r[7]) not in (int,float) or not math.isfinite(r[7]) for r in rows):raise ValueError("housing rows")
         if len({(r[0],r[1],r[4],r[5],r[6]) for r in rows})!=len(rows):raise ValueError("duplicate observation")
