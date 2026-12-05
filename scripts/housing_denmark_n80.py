@@ -16,7 +16,7 @@ def read(endpoint, body=None):
     if not 0<len(raw)<=MAX: raise ValueError("response bound")
     return raw
 
-def select(meta):
+def select(meta, start_year=2025):
     if meta.get("id","").upper()!="BM010": raise ValueError("table identity")
     dims={v["id"].upper():v for v in meta["variables"]}
     if set(dims)!={"OMR20","EJKAT20","PRIS20","TID"}: raise ValueError("dimension identity")
@@ -26,8 +26,8 @@ def select(meta):
     # Require exact source municipality labels, never substitute region or metro.
     areas={k:v for k,v in maps["OMR20"].items() if v in TARGET or (k=="751" and v=="Århus")}
     if not areas or len(set(areas.values()))!=len(areas): raise ValueError("municipality match")
-    periods={k:v for k,v in maps["TID"].items() if re.fullmatch(r"202[56]K[1-4]",k)}
-    if not periods or len(periods)>8: raise ValueError("period match")
+    periods={k:v for k,v in maps["TID"].items() if re.fullmatch(r"20\d\dK[1-4]",k) and start_year<=int(k[:4])<=2026}
+    if not periods or len(periods)>4*(2027-start_year): raise ValueError("period match")
     if not 1<=len(maps["EJKAT20"])<=5 or not 1<=len(maps["PRIS20"])<=8: raise ValueError("category bound")
     chosen={"OMR20":areas,"EJKAT20":maps["EJKAT20"],"PRIS20":maps["PRIS20"],"TID":periods}
     query={"table":"BM010","format":"CSV","lang":"da","variables":[{"code":dims[k]["id"],"values":list(v)} for k,v in chosen.items()]}
