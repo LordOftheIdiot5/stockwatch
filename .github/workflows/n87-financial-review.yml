@@ -1,0 +1,19 @@
+name: N87 financial normalization review
+on:
+  pull_request:
+    paths:
+      - 'scripts/opportunity_financial_n87.py'
+      - 'tests/test_opportunity_financial_n87.py'
+      - 'data/opportunity-financial-inputs-n87.json'
+      - '.github/workflows/n87-financial-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python tests/test_opportunity_financial_n87.py
+      - run: python scripts/opportunity_financial_n87.py
