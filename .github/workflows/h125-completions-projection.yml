@@ -1,0 +1,46 @@
+name: H125 exact dwelling completion projection
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_completions_projection_h125.py'
+      - '.github/workflows/h125-completions-projection.yml'
+      - 'data/housing-completions-*-h125.json'
+      - 'housing-completions-h125.js'
+      - 'real-estate.html'
+      - 'housing-financing-h116.css'
+      - 'tests/browser_check_research_n77.py'
+      - 'scripts/public-pages-manifest-v122.json'
+      - 'scripts/verify_pages_release.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: h123-FI-review
+          run-id: 47548602640
+          github-token: ${{ github.token }}
+          path: h125-input/FI
+      - uses: actions/download-artifact@v4
+        with:
+          name: h123-NO-review
+          run-id: 47548602640
+          github-token: ${{ github.token }}
+          path: h125-input/NO
+      - uses: actions/download-artifact@v4
+        with:
+          name: h123-SE-review
+          run-id: 47548602640
+          github-token: ${{ github.token }}
+          path: h125-input/SE
+      - run: |
+          if test -f data/housing-completions-fi-h125.json && test -f data/housing-completions-no-h125.json && test -f data/housing-completions-se-h125.json; then
+            python scripts/housing_completions_projection_h125.py h125-input --check
+          else
+            python scripts/housing_completions_projection_h125.py h125-input
+          fi
