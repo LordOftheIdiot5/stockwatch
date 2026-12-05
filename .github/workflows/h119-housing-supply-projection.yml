@@ -6,6 +6,12 @@ on:
       - '.github/workflows/h119-housing-supply-projection.yml'
       - 'data/housing-rents-h119.json'
       - 'data/housing-permits-h119.json'
+      - 'housing-supply-h119.js'
+      - 'housing-financing-h116.css'
+      - 'real-estate.html'
+      - 'tests/browser_check_research_n77.py'
+      - 'scripts/public-pages-manifest-v122.json'
+      - 'scripts/verify_pages_release.py'
 permissions:
   contents: read
   actions: read
