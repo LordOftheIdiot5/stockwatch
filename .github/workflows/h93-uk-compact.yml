@@ -1,0 +1,23 @@
+name: H93 compact UK decade snapshot
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_uk_compact_h93.py'
+      - 'tests/test_housing_uk_compact_h93.py'
+      - '.github/workflows/h93-uk-compact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_housing_uk_compact_h93.py
+      - run: python scripts/housing_uk_compact_h93.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h93-uk-compact-review
+          path: housing-uk-h93-compact.json
+          retention-days: 30
