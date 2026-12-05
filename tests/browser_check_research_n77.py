@@ -191,13 +191,31 @@ def main():
                     page.locator("#mort-price").fill("300000")
                     page.locator("#mort-rate").fill("0")
                     assert "800" in page.locator("#mort-output").inner_text()
+                    page.locator("#h119-type").select_option("rents")
+                    page.locator("#h119-series").select_option("rents:NO")
+                    assert page.locator("#h119-status").inner_text().startswith("7,851 observed index values")
+                    assert page.locator("#h119-latest").inner_text()=="104.9"
+                    assert "2026-10" in page.locator("#h119-date").inner_text()
+                    page.locator("#h119-range").select_option("1")
+                    assert page.locator("#h119-chart circle").count()==13
+                    page.locator("#h119-range").select_option("5")
+                    assert page.locator("#h119-chart circle").count()==61
+                    page.locator("#h119-type").select_option("permits")
+                    assert page.locator("#h119-series").input_value()=="permits:NO"
+                    assert page.locator("#h119-latest").inner_text()=="66.8"
+                    assert "2026-Q3" in page.locator("#h119-date").inner_text()
+                    page.locator("#h119-range").select_option("10")
+                    assert page.locator("#h119-chart circle").count()>0
+                    assert "2021 = 100" in page.locator("#h119-date").inner_text()
+                    if width in (390,1440,2560):page.locator("#h119-workspace").screenshot(path=str(OUT/f"housing-supply-{width}-{theme}.png"))
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"housing overflow")
                     if width in (390,1440,2560):page.screenshot(path=str(OUT/f"housing-{width}-{theme}.png"),animations="disabled")
                     assert not errors,errors
                     c.close()
             page=b.new_page();page.route("**/data/housing-n77.json*",lambda route:route.abort())
             page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;page.close()
-            page=b.new_page();page.route("**/data/housing-mortgage-h113.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#mort-data-series").select_option("NO:2");assert "465 verified observations" in page.locator("#mort-data-status").inner_text();assert "Unavailable:" in page.locator("#mort-data-status").inner_text();assert page.locator("#mort-data-series option").count()==3;page.close();b.close()
+            page=b.new_page();page.route("**/data/housing-mortgage-h113.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#mort-data-series").select_option("NO:2");assert "465 verified observations" in page.locator("#mort-data-status").inner_text();assert "Unavailable:" in page.locator("#mort-data-status").inner_text();assert page.locator("#mort-data-series option").count()==3;page.close()
+            page=b.new_page();page.route("**/data/housing-rents-h119.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#h119-series").select_option("permits:NO");assert "1,862 observed index values" in page.locator("#h119-status").inner_text();assert "Unavailable: Rental payments" in page.locator("#h119-status").inner_text();assert page.locator("#h119-type option").count()==1;page.close();b.close()
     finally:s.shutdown();s.server_close()
     print("N77_RESEARCH_BROWSER "+json.dumps({"views":28,"actualMineralRows":479,"actualHousingRows":33474,"sourceFailureFallback":True}))
 if __name__=="__main__":main()
