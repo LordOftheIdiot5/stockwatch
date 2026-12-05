@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T16:30:33Z",
+  "generated": "2026-12-05T16:33:00Z",
   "items": [
     {
       "id": "SAND.ST:adfe04c0ff3d4835023b263eeee722c95758498997be4f73003f6e01e836b91a",
@@ -175,6 +175,31 @@
       "relevance": "mentioned",
       "identityReviewReason": "named headline reference only; not issuer-confirmed",
       "identityTier": "named_reference",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "AIR.PA:7ff7126412eec73ae1d3f25455a35d0df47183bffbd8b83ebd91e4792dfc1a94",
+      "ticker": "AIR.PA",
+      "name": "Airbus",
+      "sector": "Original ten",
+      "type": "news",
+      "headline": "La nouvelle Pan Am prépare son démarrage avec un A320",
+      "english": "The new Pan Am is preparing for its launch with an A320",
+      "publisher": "Aerobuzz",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaFl2a0RtZ2dYNXVLdE9yQkVtaDZSTWtrUXRSLU15N3pySGZReDlZWnJINmFaV2ZLeGdnV0JGVndwbWNwM1ZZVG01OVVySndBTFZPZy14Sl90cWwySjR4Tnc3bHM1NThSa3BkVmtvVDR2b280TjZJVktWcFR1YzhyQnByX0c0Rm5vdWFFd2EyUWxVdU1ENVJxOGNPTy1xYnB2SVhINg?oc=5",
+      "published": "2026-12-05T13:03:28Z",
+      "lang": "fr",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "review",
+      "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
+      "identityTier": "review_candidate",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -2585,47 +2610,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "RACE.MI:e5df84862b020957b0b2058895f186cd1fe817ed8bb9aab4d0749af2507c8211",
-      "ticker": "RACE.MI",
-      "name": "Ferrari",
-      "sector": "Luxury",
-      "type": "news",
-      "headline": "Milliardrush i Formel 1: Ferrari-laget verdsettes til 10 milliarder dollar",
-      "english": null,
-      "publisher": "Finansavisen",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaDJIalBOQjNKN3JWTjhHcld0VGY4cWNZUFJraU15Z0Y1S3JWREpIS003SF83eGxzRHEzOWZiUzRFMzlRa3VXUDFLOXZCSU5MNW5oYW1GZnIyZ25RYU9hWGIwaE1sdEhPVlVrQlR3b29VempVdy1QTS1STHNNbnZoekhlM2ktSi1janZKSzc3Z3RXckVJZTBET1Uzd2pBd3MzWWhOU1VqU2Q5OXJicFZId0hMWF9NQ29ZQWN2YndLQmxrSVZX?oc=5",
-      "published": "2026-12-04T12:50:51Z",
-      "lang": "no",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "review",
-      "identityReviewReason": "Ferrari brand/sport mention lacks issuer-financial context",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4137,
+  "totalStored": 4139,
   "limit": 100,
   "quality": {
-    "total": 4137,
+    "total": 4139,
     "relevant": 2629,
-    "review": 1340,
-    "duplicates": 224,
+    "review": 1341,
+    "duplicates": 225,
     "issuerLinked": 502,
-    "namedReferences": 2295,
-    "withheldFromIssuerEvents": 1340,
+    "namedReferences": 2296,
+    "withheldFromIssuerEvents": 1341,
     "identityTiers": {
       "issuer_verified": 502,
-      "named_reference": 2295,
-      "review_candidate": 1340
+      "named_reference": 2296,
+      "review_candidate": 1341
     },
     "driverClassification": {
       "version": 1,
@@ -2647,7 +2647,7 @@
       "Contracts": 377,
       "Capital & ownership": 6,
       "Management": 153,
-      "General": 2882
+      "General": 2884
     }
   }
 }
