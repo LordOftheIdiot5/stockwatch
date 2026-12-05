@@ -1,0 +1,24 @@
+name: H112 actual housing affordability acquisition
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_affordability_h112.py'
+      - '.github/workflows/h112-affordability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/housing_affordability_h112.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h112-affordability-data
+          path: |
+            h93-oecd-affordability-review.json
+            h112-affordability-compact.json
+            h112-affordability-source.csv
+          retention-days: 30
