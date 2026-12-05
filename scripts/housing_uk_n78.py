@@ -16,7 +16,8 @@ def period(s):
         try:return datetime.strptime(s,fmt).strftime("%Y-%m")
         except ValueError:pass
     raise ValueError("date")
-def normalize(raw,stamp):
+def normalize(raw,stamp,start="2025-01",end="2026-09",max_rows=4000):
+    if not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])",start) or not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])",end) or start>end or not 1<=max_rows<=20000:raise ValueError("review window")
     try:text=raw.decode("utf-8-sig")
     except UnicodeDecodeError:text=raw.decode("cp1252")
     reader=csv.DictReader(io.StringIO(text),strict=True)
@@ -39,7 +40,7 @@ def normalize(raw,stamp):
             mismatches.add((code,name,actual))
             continue
         d=period(r[norm["date"]].strip())
-        if not "2025-01"<=d<="2026-09":continue
+        if not start<=d<=end:continue
         if (code,d) in seen:raise ValueError("duplicate geography period")
         seen.add((code,d))
         for column,segment,metric in metrics:
@@ -50,7 +51,7 @@ def normalize(raw,stamp):
             if not v.is_finite() or v<0 or (metric!="sales" and v<=0) or (metric=="sales" and v!=v.to_integral_value()):raise ValueError("value scope")
             rows.append(["UK",code,actual,scope,segment,d,metric,float(v),"","revision possible"])
     print("N78_UK_IDENTITY_REVIEW "+json.dumps({"missingCodes":sorted(set(TARGET)-{r[1] for r in rows}),"sheffieldSourceCodes":sorted(name_codes),"mismatches":sorted(mismatches)}),flush=True)
-    if not rows or len(rows)>4000:raise ValueError("target coverage")
+    if not rows or len(rows)>max_rows:raise ValueError("target coverage")
     return {"schemaVersion":1,"retrievedAt":stamp,"fields":["source","geoCode","geography","geoType","segment","period","metric","value","flag","periodStatus"],"sources":{"UK":{"name":"UK House Price Index, September 2026 release","url":PAGE,"license":"OGL v3.0","attribution":ATTR,"sha256":hashlib.sha256(raw).hexdigest(),"notes":"Mix-adjusted average price in GBP per dwelling, not price per m². HPI January 2023=100. Recent months and sales counts subject to revision."}},"rows":rows,"sourceRows":count,"missingCells":missing}
 def main():
     a=argparse.ArgumentParser();a.add_argument("--out",required=True);args=a.parse_args()
