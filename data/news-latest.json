@@ -1,6 +1,31 @@
 {
-  "generated": "2026-12-05T17:55:19Z",
+  "generated": "2026-12-05T18:38:08Z",
   "items": [
+    {
+      "id": "RACE.MI:7ca3f794db7114ceae7072b82b57e44bdd1140321a20b4bf8834515c2ed6e299",
+      "ticker": "RACE.MI",
+      "name": "Ferrari",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "A Ninetynine l’oscar del Bea World per il lancio di Ferrari Luce",
+      "english": "Ninetynine wins the Bea World Oscar for the launch of Ferrari Luce",
+      "publisher": "Il Sole 24 ORE",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNQ0JzQWlBdTZMSi1ySjZST2dnN0ZTLUJpQ25ZNUpiZi1LdnBtMnVrQUM0bUd5MVFhTlBlbTBjOEtfblJEVlA5Wk9PdHZRWTBKWXJIaTBRMHJwRzJ2YkZGajU2R0paVHFaelRKV0JzM2ZVdlZ4Mkg0YTZpbFBNUFdkRTc1aGxEa0hKRXZGek04dmV6N3pPRzd5dEtR?oc=5",
+      "published": "2026-12-05T18:33:34Z",
+      "lang": "it",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Ferrari brand/sport mention lacks issuer-financial context",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
     {
       "id": "PROT.OL:ca1eed91d9f47783d2f7b93b42cfc106709719ffc80cf7e5a9c1139f2ddcea12",
       "ticker": "PROT.OL",
@@ -2580,47 +2605,22 @@
       ],
       "sourceDomain": "news.google.com",
       "priority": "high"
-    },
-    {
-      "id": "EKTA-B.ST:4c920e2f5ac4f837fde02d47a36bb82277bde5d19559e17e95b865567fc2a69a",
-      "ticker": "EKTA-B.ST",
-      "name": "Elekta",
-      "sector": "Pharma & medtech",
-      "type": "news",
-      "headline": "Elekta Performance Planning launches in India",
-      "english": null,
-      "publisher": "urbanacres.in",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5yVTFUbzJqVk5jOW5QYzUzMzM4elpmRnp6d1lBVTB5cTMyY0c1dVJoTklZMUY2MEZHVE9pY2F5V3FmZVVhTTZMUlF3QVB0bFJBT2JGX1JKQzNqd2Jvc0E4WTVqNm5wVUFJNHNoYXl0OHpXbW03aUgtWGNn?oc=5",
-      "published": "2026-12-04T13:29:27Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4144,
+  "totalStored": 4145,
   "limit": 100,
   "quality": {
-    "total": 4144,
+    "total": 4145,
     "relevant": 2631,
-    "review": 1344,
+    "review": 1345,
     "duplicates": 225,
     "issuerLinked": 502,
     "namedReferences": 2298,
-    "withheldFromIssuerEvents": 1344,
+    "withheldFromIssuerEvents": 1345,
     "identityTiers": {
       "issuer_verified": 502,
       "named_reference": 2298,
-      "review_candidate": 1344
+      "review_candidate": 1345
     },
     "driverClassification": {
       "version": 1,
@@ -2642,7 +2642,7 @@
       "Contracts": 377,
       "Capital & ownership": 6,
       "Management": 153,
-      "General": 2889
+      "General": 2890
     }
   }
 }
