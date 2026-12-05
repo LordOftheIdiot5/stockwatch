@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-05",
+  "notice": "Editorial research cohort; order reflects research workflow, not expected returns. No valuation verified.",
+  "context": [
+    {
+      "label": "Power transformers",
+      "value": "2,820",
+      "period": "Europe · planned additions 2026–2035",
+      "url": "https://energy.nordl.dev/grid-supply.html#global-requirements"
+    },
+    {
+      "label": "Bipolar HVDC stations",
+      "value": "119",
+      "period": "Europe · planned additions 2026–2035",
+      "url": "https://energy.nordl.dev/grid-supply.html#global-requirements"
+    },
+    {
+      "label": "Reviewed procurement notices",
+      "value": "169",
+      "period": "TED · Nov 4–Dec 3 2026; 109 transformer-related",
+      "url": "https://energy.nordl.dev/grid-supply.html#procurement"
+    },
+    {
+      "label": "Transformer producer price index",
+      "value": "483.91",
+      "period": "US · Oct 2026 preliminary · +5.6% YoY",
+      "url": "https://fred.stlouisfed.org/series/PCU335311335311"
+    }
+  ],
+  "cohort": [
+    {
+      "id": "grid:XZAG:KOEI",
+      "stage": "deep-dive",
+      "thesis": "Order intake and transmission exposure support a growth research case.",
+      "risk": "Backlog conversion, normalized margin, liquidity and exact share-class valuation.",
+      "next": "Obtain dated price, shares outstanding, trailing net income and cash flow."
+    },
+    {
+      "id": "grid:XSWX:RSGN",
+      "stage": "deep-dive",
+      "thesis": "Backlog growth alongside a sales decline creates a capacity recovery research case.",
+      "risk": "Factory ramp-up, delivery timing, margins and cash conversion.",
+      "next": "Verify latest factory milestones, full-year guidance and equity valuation."
+    },
+    {
+      "id": "grid:XTSE:HPS.A",
+      "stage": "follow-up",
+      "thesis": "North American transformer capacity expansion.",
+      "risk": "Acquisition-driven growth, integration and capital expenditure.",
+      "next": "Separate organic growth from acquisition effects; normalize earnings."
+    },
+    {
+      "id": "NKT.CO",
+      "stage": "follow-up",
+      "thesis": "Transmission cable backlog and planned capacity expansion.",
+      "risk": "Negative cash flow, capital intensity and segment/group scope differences.",
+      "next": "Track commissioning and free cash flow; compare segment backlog separately."
+    },
+    {
+      "id": "grid:XKRX:267260",
+      "stage": "follow-up",
+      "thesis": "Global transformer and electrical equipment demand.",
+      "risk": "Export concentration, currency and capacity normalization.",
+      "next": "Verify original filings and current valuation."
+    },
+    {
+      "id": "grid:XKRX:010120",
+      "stage": "follow-up",
+      "thesis": "Data-centre power distribution and switchgear manufacturing.",
+      "risk": "Project execution and missing comparable financial observations.",
+      "next": "Review segment financials, orders and factory utilization."
+    },
+    {
+      "id": "grid:XIST:ASTOR",
+      "stage": "follow-up",
+      "thesis": "Power and distribution transformer manufacturer.",
+      "risk": "Currency and inflation comparability; international execution.",
+      "next": "Normalize financial reporting and verify current share valuation."
+    },
+    {
+      "id": "grid:XETR:ENR",
+      "stage": "follow-up",
+      "thesis": "Grid Technologies segment growth and order intake.",
+      "risk": "Segment profitability is not consolidated valuation; other group businesses matter.",
+      "next": "Reconcile group earnings and debt, then assess segment economics."
+    }
+  ]
+}
