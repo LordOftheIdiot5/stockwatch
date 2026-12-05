@@ -1,0 +1,15 @@
+name: N101 Radar financial history unit checks
+on:
+  pull_request:
+    paths:
+      - 'radar-financial-history-n101.js'
+      - 'tests/test_radar_financial_history_n101.cjs'
+      - '.github/workflows/n101-radar-financial.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/test_radar_financial_history_n101.cjs

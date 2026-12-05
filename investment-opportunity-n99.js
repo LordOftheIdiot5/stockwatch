@@ -45,7 +45,7 @@ function setup(base,grid,us,sec,fund,ops,drivers,gridFinancial,gridUpdates){
  if(r.gf){for(const [k,v,u] of (r.gf.metrics||[]).slice(0,2))addMetric(c,k,v,u,r.gf.period,r.gf.source);c.append(node("small",r.gf.scope||"Reported scope"))}
  const p=r.profile?.drivers?.numbers,m=p?.metric,src=drivers?.sources?.[p?.source];if(m&&src)addMetric(c,m.label,m.value,m.unit,m.periodEnd,src.url);
  if(r.op){for(const s of (r.op.series||[]).slice(0,2)){const o=[...(s.observations||[])].sort((a,b)=>b.periodEnd.localeCompare(a.periodEnd))[0];if(o)addMetric(c,s.label,o.value,s.unit,o.periodEnd,o.sourceUrl)}c.append(node("small",r.op.scope||"Operating metrics"))}
- if(r.sec){c.append(node("p","SEC normalized source records: "+r.sec.records+" (not a count of comparable financial metrics)"),a("SEC filer evidence ↗","https://www.sec.gov/edgar/browse/?CIK="+r.sec.cik))}
+ if(r.sec){c.append(node("p","SEC normalized source records: "+r.sec.records+" (not a count of comparable financial metrics)"),a("SEC filer evidence ↗","https://www.sec.gov/edgar/browse/?CIK="+r.sec.cik));window.NordlFinancialHistory?.mount(c,r.sec)}
  const def=areas.find(x=>x[0]===r.area);c.append(node("p","Research next: "+def[5]),node("p","Valuation not verified · no opportunity score"));
  const url=r.group==="registry"&&r.figi?"directory.html?q="+encodeURIComponent(r.figi):"company.html?ticker="+encodeURIComponent(r.id);
  c.append(a("Company research ↗",url));return c}
