@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T15:15:30Z",
+  "generated": "2026-12-05T15:25:35Z",
   "items": [
     {
       "id": "AIR.PA:4d1aa20041fe16b2e882de23cb1e7c06b25b5390d02515ffabb0c9bb81164d5b",
@@ -105,6 +105,31 @@
       ],
       "sourceDomain": "news.google.com",
       "priority": "high"
+    },
+    {
+      "id": "RACE.MI:d570f151b04166009a0e79b54e9e376bbde9d09ad831d89e57a56818fe016608",
+      "ticker": "RACE.MI",
+      "name": "Ferrari",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "Charles Leclerc calls for new Ferrari investigation in F1 2027 warning",
+      "english": null,
+      "publisher": "PlanetF1",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNa2w0RmYzYzJvckVVYzlMamJQR2FSdVJ6bHlsUVRGZXBSamxJZTRDNDVhb2t2RU9zanRPenJrYlFjMXdfVWJBNHpwODhPb3dkU2hLRDhjck41dkpseFNNRmY3b2JtcWNwcE5FUFZCc3dmdVRfNUpjal82S25wS3F3S09OY0VlY1dlUGp4SXg1MmZSOF9O?oc=5",
+      "published": "2026-12-05T13:08:25Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Ferrari brand/sport mention lacks issuer-financial context",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
     },
     {
       "id": "IFX.DE:258dbad8793dc2136682761dff5a7fbeae2407b91a409965f24d8389b9bcd1b2",
@@ -2591,47 +2616,22 @@
       "sourceDomain": "news.google.com",
       "priority": "normal",
       "duplicateOf": "AIR.PA:ffe87c49cd29ee4cc1c405bd8347dee095c9f4b96ea1a04b252ff9fe47e65406"
-    },
-    {
-      "id": "SAP.DE:f5b3eb24ef3808718a8dd522124d13e58dbfaf46555629ce98cb3d1c75ed1f73",
-      "ticker": "SAP.DE",
-      "name": "SAP",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "SAP Aktie Prognose: Kursziele von 215 bis 275 Euro – wer behält bei der KI-Wende recht?",
-      "english": null,
-      "publisher": "AktienCheck.de",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcWthT0FKMUhtWUhQb3UtOUFER3VQa1hkNzFkWWppN1VxZG11MmRVaUxhVUJjeHBJdElEV3J3MlZNbUs3clNpd1UyTDFpNFVxQ0RtY01Fd3AyWUZLYVlHZjdlTWFjM1NKUG9VbE1RakZLYWJkbllZX00yb2kwcHBQcjdRSldWSkt0Rk10eDFVdUN0VmRPU04yaUtZaGxuYVA2NjhuSjRYSENhM0hhNkE?oc=5",
-      "published": "2026-12-04T12:15:13Z",
-      "lang": "de",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "review",
-      "identityReviewReason": "no issuer-specific headline reference",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4130,
+  "totalStored": 4131,
   "limit": 100,
   "quality": {
-    "total": 4130,
+    "total": 4131,
     "relevant": 2625,
-    "review": 1337,
+    "review": 1338,
     "duplicates": 224,
     "issuerLinked": 502,
     "namedReferences": 2291,
-    "withheldFromIssuerEvents": 1337,
+    "withheldFromIssuerEvents": 1338,
     "identityTiers": {
       "issuer_verified": 502,
       "named_reference": 2291,
-      "review_candidate": 1337
+      "review_candidate": 1338
     },
     "driverClassification": {
       "version": 1,
@@ -2653,7 +2653,7 @@
       "Contracts": 377,
       "Capital & ownership": 6,
       "Management": 153,
-      "General": 2875
+      "General": 2876
     }
   }
 }
