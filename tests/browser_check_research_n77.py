@@ -37,7 +37,7 @@ def main():
                     nav=page.locator('.sw-side a[href="real-estate.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="real-estate.html"]')
                     nav.click();page.wait_for_url("**/real-estate.html")
                     page.locator("#rs-body tr").first.wait_for()
-                    assert page.locator("#rs-summary strong").first.inner_text()=="20,862"
+                    assert page.locator("#rs-summary strong").first.inner_text()=="30,060"
                     assert page.locator("#housing-overview-heading").bounding_box()["y"]<600
                     assert page.locator(".rs-overview-nav a[href='#housing-map']").is_visible()
                     if width in (390,1440,2560):page.screenshot(path=str(OUT/f"housing-opening-{width}-{theme}.png"),animations="disabled")
@@ -117,6 +117,12 @@ def main():
                     assert page.locator("#rs-body tr").count()==6
                     page.locator("#rs-segment").select_option("building for seasonal and secondary use")
                     assert "6,841" in page.locator("#rs-body").inner_text()
+                    page.locator("#rs-dataset").select_option("NOI")
+                    page.locator("#rs-segment").select_option("Multi-dwelling")
+                    page.locator("#rs-metric").select_option("index-no")
+                    page.locator("#rs-city").select_option(label="Oslo including Bærum")
+                    assert page.locator("#rs-body tr").count()==47
+                    assert page.locator("#rs-history-chart circle").count()==41
                     page.locator("#rs-dataset").select_option("DK")
                     assert page.locator("#rs-segment").input_value()=="Owner-occupied apartments"
                     assert page.locator("#rs-metric").input_value()=="price-dkk"
@@ -127,7 +133,11 @@ def main():
                     pin=page.locator("#rs-map-pins g").filter(has=page.locator("title",has_text="København")).first
                     pin.focus();pin.press("Enter")
                     assert page.locator("#rs-city").input_value()=="101"
-                    assert page.locator("#rs-body tr").count()==6
+                    assert page.locator("#rs-body tr").count()==46
+                    assert page.locator("#rs-history-chart circle").count()==41
+                    page.locator('[data-history-range="5"]').click()
+                    assert page.locator("#rs-history-chart circle").count()==21
+                    page.locator('[data-history-range="10"]').click()
                     page.locator("#rs-metric").select_option("asking-initial-dkk")
                     assert "Initial asking" in page.locator("#rs-status").inner_text()
                     page.locator("#rs-dataset").select_option("NL")
@@ -161,5 +171,5 @@ def main():
             page=b.new_page();page.route("**/data/housing-n77.json*",lambda route:route.abort())
             page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;b.close()
     finally:s.shutdown();s.server_close()
-    print("N77_RESEARCH_BROWSER "+json.dumps({"views":28,"actualMineralRows":479,"actualHousingRows":20862,"sourceFailureFallback":True}))
+    print("N77_RESEARCH_BROWSER "+json.dumps({"views":28,"actualMineralRows":479,"actualHousingRows":30060,"sourceFailureFallback":True}))
 if __name__=="__main__":main()
