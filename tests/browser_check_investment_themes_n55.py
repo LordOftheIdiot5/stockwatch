@@ -35,6 +35,18 @@ with sync_playwright() as p:
             assert page.locator("#n55-results article").count()>=3
             page.locator("#n55-search").fill("no-such-company-xyz")
             assert page.locator("#n55-results article").count()==0
+            page.locator('a[data-theme-view="radar"]').click()
+            page.locator("#n86-results article").first.wait_for()
+            assert page.locator("#n86-results article").count()==8
+            assert "7 with reported financial evidence" in page.locator("#n86-status").inner_text()
+            assert "0 with verified valuation" in page.locator("#n86-status").inner_text()
+            page.locator("#n86-stage").select_option("deep-dive")
+            assert page.locator("#n86-results article").count()==2
+            assert "KONČAR" in page.locator("#n86-results").inner_text()
+            page.locator("#n86-query").fill("R&S")
+            assert page.locator("#n86-results article").count()==1
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            page.screenshot(path=str(OUT/f"radar-{width}-{theme}.png"),full_page=True)
             page.locator("#swTheme").click()
             assert page.locator("body").get_attribute("data-theme")!=theme
             assert not errors,errors
