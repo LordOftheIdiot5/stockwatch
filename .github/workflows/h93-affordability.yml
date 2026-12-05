@@ -1,0 +1,23 @@
+name: H93 national housing affordability source review
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_affordability_h93.py'
+      - 'tests/test_housing_affordability_h93.py'
+      - '.github/workflows/h93-affordability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_housing_affordability_h93.py
+      - run: python scripts/housing_affordability_h93.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h93-national-affordability-review
+          path: h93-oecd-affordability-review.json
+          retention-days: 30
