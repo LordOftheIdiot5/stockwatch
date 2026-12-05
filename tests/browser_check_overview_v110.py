@@ -22,6 +22,8 @@ def main():
      page.locator('#overviewMacroSeries').wait_for(timeout=30000)
      control=page.locator('#workspaceCoverage')
      assert control.input_value()=='observed'
+     assert page.locator('.sw-overview-head a[href="investment-themes.html#theme-opportunity-radar"]').count()==1
+     assert 'Dated observations, not live quotes' in page.locator('.sw-overview-status').inner_text()
      heat=page.locator('.sw98-market-secondary .sw-ws-heatmap')
      companion=page.locator('.sw98-market-secondary .sw110-heat-companion')
      coverage=page.locator('.sw98-market-secondary .sw110d-market-coverage')

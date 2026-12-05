@@ -9,7 +9,7 @@ class V110cCockpitTests(unittest.TestCase):
   js=(ROOT/'company-cockpit-v110c.js').read_text()
   for k in ('chart','financials','filings','peers','events','drivers','identity'):
    self.assertIn('data-company-section="'+k+'"',original)
-  for k in ('company-cockpit-v110c.css?v=110c','company-cockpit-v110c.js?v=110c'):
+  for k in ('company-cockpit-v110c.css?v=n89','company-cockpit-v110c.js?v=n89'):
    self.assertIn(k,html)
   for k in ('sw110cMode','sw110cTab','Full report','Focused view','MutationObserver',
             'section.hidden','advanced.length','setMode(false)',"focus('chart')"):

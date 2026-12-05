@@ -20,8 +20,9 @@
   const ticker=detail.dataset.currentTicker;
   const links=panel.querySelector('.sw-company-links');
   const tabs=panel.querySelector('.sw-company-tabs');
-  if(!links||!tabs||!ticker||!/^[-A-Za-z0-9.]{1,40}$/.test(ticker))return false;
+  if(!links||!tabs||!ticker||!/^[-A-Za-z0-9.:/]{1,80}$/.test(ticker))return false;
   panel.dataset.sw113Ready='true';
+  // Exact listing identity is carried as an encoded parameter; do not strip share-class characters.
   const actions=[
     ['terminal.html?ticker='+encodeURIComponent(ticker),'Open in terminal'],
     ['compare.html?ticker='+encodeURIComponent(ticker),'Compare company'],

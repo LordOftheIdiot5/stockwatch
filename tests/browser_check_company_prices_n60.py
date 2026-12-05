@@ -23,6 +23,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,d
                     print("PROFILE",ident,page.locator("#v4app").inner_text()[:1000])
                     raise
                 assert panel.locator("iframe").count()==0
+                profile=page.locator("[data-reference-listing]")
+                profile.wait_for()
+                assert profile.get_attribute("data-reference-listing")==ident
+                actions=profile.locator(".sw-reference-research-action")
+                assert actions.count()==4
+                assert {urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get("ticker",urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get("q"))[0] for u in actions.evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))")}=={ident}
+                assert "Reference listing" in profile.locator(".sw110c-hint").inner_text()
                 panel.get_by_role("button",name="Load source price").click()
                 frame=panel.locator("iframe")
                 assert frame.get_attribute("sandbox")==""
