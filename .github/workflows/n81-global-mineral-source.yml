@@ -1,0 +1,24 @@
+name: N81 Global critical mineral catalog review
+on:
+  pull_request:
+    paths:
+      - 'scripts/global_mineral_source_n81.py'
+      - 'tests/test_global_mineral_source_n81.py'
+      - '.github/workflows/n81-global-mineral-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_global_mineral_source_n81.py
+      - run: python -m pip install pyshp==2.3.1
+      - run: python scripts/global_mineral_source_n81.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n81-mineral-geography-review
+          path: n81-mineral-geography-review.json
+          retention-days: 30

@@ -1,0 +1,23 @@
+name: N77 public research snapshots
+on:
+  pull_request:
+    paths:
+      - 'scripts/research_snapshot_n77.py'
+      - 'tests/test_research_snapshot_n77.py'
+      - '.github/workflows/n77-research-snapshot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_research_snapshot_n77.py
+      - run: python scripts/research_snapshot_n77.py --out "$RUNNER_TEMP/n77-snapshot" --emit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n77-reviewed-public-statistics
+          path: ${{ runner.temp }}/n77-snapshot/
+          retention-days: 30

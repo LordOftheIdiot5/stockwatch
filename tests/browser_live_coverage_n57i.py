@@ -13,7 +13,15 @@ with sync_playwright() as p:
   host=page.locator("#n57c-live-coverage")
   host.wait_for(timeout=45000)
   host.get_by_text("Combined dated",exact=False).wait_for(timeout=20000)
-  assert re.fullmatch(r"\d+ / 500",host.locator("strong").inner_text())
+  live=page.request.get("https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2",timeout=20000)
+  assert live.ok,"Expanded coverage endpoint unavailable"
+  doc=live.json()
+  match=re.fullmatch(r"(\d+) / (\d+)",host.locator("strong").inner_text())
+  assert match,"Homepage coverage count missing"
+  shown,total=map(int,match.groups())
+  assert doc["cohort"]=="expanded-research" and total==doc["universe"] and 0<=shown<=total
+  assert doc["original"]["universe"]+doc["expansion"]["listings"]==total
+  assert host.get_by_text(f"{total-shown} remaining",exact=False).is_visible()
   assert host.get_by_text("UTC",exact=False).is_visible()
   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3")
   assert not errors,errors

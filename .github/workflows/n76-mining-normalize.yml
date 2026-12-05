@@ -1,0 +1,23 @@
+name: N76 mining normalized research database
+on:
+  pull_request:
+    paths:
+      - 'scripts/mining_normalize_n76.py'
+      - 'tests/test_mining_normalize_n76.py'
+      - '.github/workflows/n76-mining-normalize.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_mining_normalize_n76.py
+      - run: python scripts/mining_normalize_n76.py --out "$RUNNER_TEMP/mining-mcs-2026.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mining-mcs-2026-research-database
+          path: ${{ runner.temp }}/mining-mcs-2026.sqlite
+          retention-days: 30

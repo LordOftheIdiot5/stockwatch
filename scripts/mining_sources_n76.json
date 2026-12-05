@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-04",
+  "sources": [
+    {
+      "id": "usgs-mcs-2026",
+      "url": "https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release",
+      "doi": "10.5066/P1WKQ63T",
+      "license": "CC0-1.0",
+      "scope": "Country/commodity annual statistics; source notes, units and estimates preserved",
+      "state": "pilot",
+      "candidateScienceBaseId": "696a75d5d4be0228872d3bf8"
+    },
+    {
+      "id": "usgs-us-facilities-2026",
+      "url": "https://www.usgs.gov/data/mines-smelters-refineries-and-recycling-facilities-united-states",
+      "doi": "10.5066/P1BUPUAM",
+      "license": "CC0-1.0",
+      "scope": "US facility inventory; more than 800 according to publisher",
+      "state": "planned"
+    },
+    {
+      "id": "gtk-nordic-deposits",
+      "url": "https://hakku.gtk.fi/en/locations?id=109",
+      "license": "dataset-specific review required",
+      "scope": "Nordic deposits and mines, Estonia and Greenland",
+      "state": "rights-review"
+    },
+    {
+      "id": "ngu-norway",
+      "url": "https://www.ngu.no/en/geological-resources/minerals-and-metals",
+      "license": "dataset-specific review required",
+      "scope": "Norwegian metal, industrial-mineral and stone occurrences",
+      "state": "rights-review"
+    },
+    {
+      "id": "sgu-ores",
+      "url": "https://www.sgu.se/en/products/geological-data/ores-and-minerals--geological-data/ores-and-concentrators/",
+      "license": "dataset-specific review required",
+      "scope": "Swedish mines, production, reserves, concentrators",
+      "state": "rights-review"
+    },
+    {
+      "id": "eu-crma-projects",
+      "url": "https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/strategic-projects-under-crma/selected-projects_en",
+      "license": "dataset-specific review required",
+      "scope": "EU strategic projects; stage not inferred from designation",
+      "state": "planned"
+    },
+    {
+      "id": "iea-critical-minerals",
+      "url": "https://www.iea.org/data-and-statistics/data-tools/critical-minerals-data-explorer",
+      "license": "dataset-specific review required; third-party inputs may differ",
+      "scope": "Demand scenarios, not observed production",
+      "state": "rights-review"
+    },
+    {
+      "id": "bgs-world-mineral-statistics",
+      "url": "https://www.bgs.ac.uk/mineralsuk/statistics/world-mineral-statistics/bgs-mineral-statistics-terms-and-conditions-ipr/",
+      "license": "specific permission for commercial use or provision to third parties",
+      "scope": "Historical research; no public redistribution inferred",
+      "state": "restricted"
+    }
+  ]
+}

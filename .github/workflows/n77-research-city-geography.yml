@@ -1,0 +1,22 @@
+name: N77 verified housing atlas geography
+on:
+  pull_request:
+    paths:
+      - 'scripts/research_city_geography_n77.py'
+      - 'tests/test_research_city_geography_n77.py'
+      - '.github/workflows/n77-research-city-geography.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_research_city_geography_n77.py
+      - run: python scripts/research_city_geography_n77.py --out "$RUNNER_TEMP/housing-geography-n77.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n77-housing-atlas-geography
+          path: ${{ runner.temp }}/housing-geography-n77.json

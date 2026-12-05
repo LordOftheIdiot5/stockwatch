@@ -1,0 +1,101 @@
+"""Actual local source snapshots; six widths and both themes; no fixture values."""
+import functools,http.server,json,threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"visual-audit"/"research-n77"
+def main():
+    OUT.mkdir(parents=True,exist_ok=True)
+    s=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
+    threading.Thread(target=s.serve_forever,daemon=True).start()
+    base=f"http://127.0.0.1:{s.server_port}/"
+    try:
+        with sync_playwright() as p:
+            b=p.chromium.launch(headless=True,args=["--no-sandbox"])
+            for width in (320,390,768,1024,1440,1920):
+                for theme in ("dark","light"):
+                    c=b.new_context(viewport={"width":width,"height":920},reduced_motion="reduce")
+                    c.add_init_script("if (!localStorage.getItem('stockwatch-theme')) localStorage.setItem('stockwatch-theme',"+json.dumps(theme)+")")
+                    page=c.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+                    page.goto(base+"materials.html",wait_until="domcontentloaded")
+                    page.locator("#rs-body tr").first.wait_for()
+                    assert page.locator("#rs-summary strong").first.inner_text()=="479"
+                    assert page.locator("#rs-chapter").input_value()=="COPPER"
+                    page.locator("#rs-chapter").select_option("LITHIUM")
+                    assert page.locator("#rs-body tr").count()>0
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"materials overflow")
+                    if width in (390,1440):page.screenshot(path=str(OUT/f"materials-{width}-{theme}.png"),animations="disabled")
+                    if width<=1050:page.locator(".sw-mobile-more summary").click()
+                    nav=page.locator('.sw-side a[href="real-estate.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="real-estate.html"]')
+                    nav.click();page.wait_for_url("**/real-estate.html")
+                    page.locator("#rs-body tr").first.wait_for()
+                    assert page.locator("#rs-summary strong").first.inner_text()=="6,697"
+                    assert "Helsinki" in page.locator("#rs-body").inner_text() and "5,028" in page.locator("#rs-body").inner_text()
+                    page.locator("#rs-city").select_option(label="Helsinki")
+                    assert page.locator("#rs-body tr").count()>=20
+                    page.locator("#rs-dataset").select_option("EU")
+                    assert page.locator("#rs-metric").input_value()!="price"
+                    assert page.locator("#rs-body tr").count()>0
+                    page.locator("#rs-dataset").select_option("FI")
+                    page.locator("#rs-segment").select_option("Blocks of flats")
+                    page.locator("#rs-metric").select_option("price")
+                    page.locator("#rs-city").select_option("all")
+                    page.locator("#rs-dataset").select_option("NO")
+                    page.locator("#rs-segment").select_option("Multi-dwelling")
+                    page.locator("#rs-metric").select_option("price-nok")
+                    assert "101,568" in page.locator("#rs-body").inner_text()
+                    assert page.locator("#rs-map-pins g").count()==11
+                    pin=page.locator("#rs-map-pins g").filter(has=page.locator("title",has_text="Oslo - Oslove")).first
+                    pin.focus();pin.press("Enter")
+                    assert page.locator("#rs-city").input_value()=="0301"
+                    assert page.locator("#rs-body tr").count()==7
+                    page.locator("#rs-city").select_option("all")
+                    page.locator("#rs-dataset").select_option("UK")
+                    page.locator("#rs-segment").select_option("All property types")
+                    page.locator("#rs-metric").select_option("price-gbp")
+                    assert "545,579" in page.locator("#rs-body").inner_text()
+                    assert page.locator("#rs-body tr").count()==20
+                    assert page.locator("#rs-map-pins g").count()==13,("UK",page.locator("#rs-map-status").inner_text())
+                    assert "GBP/dwelling" in page.locator("#rs-status").inner_text()
+                    assert "Crown copyright" in page.locator("#rs-source").inner_text()
+                    page.locator("#rs-city").select_option("E12000007")
+                    assert page.locator("#rs-body tr").count()==21
+                    page.locator("#rs-metric").select_option("index-uk")
+                    assert "Jan 2023=100" in page.locator("#rs-status").inner_text()
+                    page.locator("#rs-dataset").select_option("SE")
+                    page.locator("#rs-segment").select_option("permanent dwelling (no site leasehold rights)")
+                    page.locator("#rs-metric").select_option("price-sek-thousands")
+                    page.locator("#rs-city").select_option("all")
+                    assert page.locator("#rs-body tr").count()==15
+                    assert "8,850" in page.locator("#rs-body").inner_text()
+                    assert page.locator("#rs-map-pins g").count()==14,("SE",page.locator("#rs-map-status").inner_text())
+                    assert "1,000 SEK/dwelling" in page.locator("#rs-status").inner_text()
+                    page.locator("#rs-city").select_option("0180")
+                    assert page.locator("#rs-body tr").count()==6
+                    page.locator("#rs-segment").select_option("building for seasonal and secondary use")
+                    assert "6,841" in page.locator("#rs-body").inner_text()
+                    page.locator("#rs-dataset").select_option("DK")
+                    assert page.locator("#rs-segment").input_value()=="Owner-occupied apartments"
+                    assert page.locator("#rs-metric").input_value()=="price-dkk"
+                    assert page.locator("#rs-body tr").count()==15
+                    assert "75,120" in page.locator("#rs-body").inner_text()
+                    assert page.locator("#rs-map-pins g").count()==8,("DK",page.locator("#rs-map-status").inner_text())
+                    assert "DKK/m²" in page.locator("#rs-status").inner_text()
+                    pin=page.locator("#rs-map-pins g").filter(has=page.locator("title",has_text="København")).first
+                    pin.focus();pin.press("Enter")
+                    assert page.locator("#rs-city").input_value()=="101"
+                    assert page.locator("#rs-body tr").count()==6
+                    page.locator("#rs-metric").select_option("asking-initial-dkk")
+                    assert "Initial asking" in page.locator("#rs-status").inner_text()
+                    assert page.locator("#mort-output").inner_text().startswith("€")
+                    page.locator("#mort-rate").fill("0")
+                    assert "800" in page.locator("#mort-output").inner_text()
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"housing overflow")
+                    if width in (390,1440):page.screenshot(path=str(OUT/f"housing-{width}-{theme}.png"),animations="disabled")
+                    assert not errors,errors
+                    c.close()
+            page=b.new_page();page.route("**/data/housing-n77.json*",lambda route:route.abort())
+            page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;b.close()
+    finally:s.shutdown();s.server_close()
+    print("N77_RESEARCH_BROWSER "+json.dumps({"views":24,"actualMineralRows":479,"actualHousingRows":6697,"sourceFailureFallback":True}))
+if __name__=="__main__":main()

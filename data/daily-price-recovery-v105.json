@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-04T20:16:00+00:00",
-  "comparisonDate": "2026-12-03",
+  "generated": "2026-12-05T00:27:15+00:00",
+  "comparisonDate": "2026-12-04",
   "totalListings": 500,
   "candidates": [
     {
@@ -6532,24 +6532,6 @@
       ]
     },
     {
-      "id": "1913.HK",
-      "name": "Prada",
-      "venue": "HKSE",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-04",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
       "id": "KCR.HE",
       "name": "Konecranes",
       "venue": "Helsinki",
@@ -6706,6 +6688,7 @@
       "needsSourcePrice": false,
       "needsDailyVerification": true,
       "reasons": [
+        "older_than_comparison_date",
         "monitored_source_quality_no_volume",
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
@@ -7104,6 +7087,24 @@
       "needsDailyVerification": true,
       "reasons": [
         "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "KLDVK.OL",
+      "name": "Kaldvik",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-03",
+      "lastSavedKind": "scanner",
+      "quality": "older",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "older_than_comparison_date",
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]
@@ -8297,6 +8298,24 @@
       ]
     },
     {
+      "id": "SHT-B.ST",
+      "name": "Smart High Tech",
+      "venue": "Stockholm",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-03",
+      "lastSavedKind": "scanner",
+      "quality": "older",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "older_than_comparison_date",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "SKA-B.ST",
       "name": "Skanska",
       "venue": "Stockholm",
@@ -8765,6 +8784,24 @@
       ]
     },
     {
+      "id": "PFSE.DE",
+      "name": "Pfisterer",
+      "venue": "XETRA",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-03",
+      "lastSavedKind": "scanner",
+      "quality": "older",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "older_than_comparison_date",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "S92.DE",
       "name": "SMA Solar",
       "venue": "XETRA",
@@ -8909,45 +8946,11 @@
       ]
     },
     {
-      "id": "KLDVK.OL",
-      "name": "Kaldvik",
-      "venue": "Oslo",
+      "id": "1913.HK",
+      "name": "Prada",
+      "venue": "HKSE",
       "group": "monitored",
-      "lastSavedDate": "2026-12-03",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "SHT-B.ST",
-      "name": "Smart High Tech",
-      "venue": "Stockholm",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-03",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "PFSE.DE",
-      "name": "Pfisterer",
-      "venue": "XETRA",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-03",
+      "lastSavedDate": "2026-12-04",
       "lastSavedKind": "scanner",
       "quality": "comparable",
       "reviewedIdentity": false,

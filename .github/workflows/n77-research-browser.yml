@@ -1,0 +1,29 @@
+name: N77 source-backed research workspaces
+on:
+  pull_request:
+    paths:
+      - 'materials.html'
+      - 'real-estate.html'
+      - 'research-explorers-n77.*'
+      - 'data/materials-n77.json'
+      - 'data/housing-n77.json'
+      - 'tests/browser_check_research_n77.py'
+      - '.github/workflows/n77-research-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_check_research_n77.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n77-research-workspace-screenshots
+          path: visual-audit/research-n77/
+          if-no-files-found: warn

@@ -12,6 +12,7 @@ EXPANDED=URL+"-expanded"
 MAPPED="ISIN mapping available"
 UNMAPPED="Exact ISIN mapping needed"
 SOURCES={"Nasdaq","Euronext","Aquis","Cboe"}
+OPTIONAL_SOURCES={"LSEG","TRADEcho"}
 def count(s):
     if not re.fullmatch(r"[0-9]+",s):raise ValueError("invalid count")
     return int(s)
@@ -36,11 +37,11 @@ def parse(body,base,expansion):
     if sum(x["listings"] for x in venues.values())!=universe or sum(x["covered"] for x in venues.values())!=covered:raise ValueError("venue totals")
     src={}
     for row in p.tables[1][1:]:
-        if len(row)!=4 or row[0] in src or row[0] not in SOURCES:raise ValueError("source row")
+        if len(row)!=4 or row[0] in src or row[0] not in SOURCES|OPTIONAL_SOURCES:raise ValueError("source row")
         n,a,e=map(count,row[1:])
         if not 0<=e<=a<=n<=universe or a>added:raise ValueError("source count")
         src[row[0]]={"source":row[0],"observations":n,"additionalToBaseline":a,"exclusive":e}
-    if set(src)!=SOURCES or sum(x["exclusive"] for x in src.values())>added or sum(x["additionalToBaseline"] for x in src.values())<added:raise ValueError("source totals")
+    if not SOURCES<=set(src)<=SOURCES|OPTIONAL_SOURCES or sum(x["exclusive"] for x in src.values())>added or sum(x["additionalToBaseline"] for x in src.values())<added:raise ValueError("source totals")
     missing={};groups=Counter()
     for row in p.tables[2][1:]:
         if len(row)!=4:raise ValueError("missing row")
