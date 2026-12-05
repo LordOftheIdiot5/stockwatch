@@ -1,0 +1,49 @@
+name: H121 immutable household affordability archive
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_income_archive_h121.py'
+      - '.github/workflows/h121-income-archive.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/housing_income_archive_h121.py'
+      - '.github/workflows/h121-income-archive.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: h120-income-review
+          run-id: 47546694664
+          github-token: ${{ github.token }}
+          path: h121-input/income
+      - uses: actions/download-artifact@v4
+        with:
+          name: h120-overburden-review
+          run-id: 47546694664
+          github-token: ${{ github.token }}
+          path: h121-input/overburden
+      - run: python scripts/housing_income_archive_h121.py h121-input
+      - name: Reject tampered normalized bytes
+        run: |
+          cp -r h121-input h121-tamper
+          printf ' ' >> h121-tamper/overburden/h120-overburden-normalized.json
+          if python scripts/housing_income_archive_h121.py h121-tamper; then exit 1; fi
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: pip install 'boto3>=1.40,<2'
+      - name: Verify permanent storage for original and normalized files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          STOCKWATCH_SCANNER_RETENTION_APPROVED: ${{ vars.STOCKWATCH_SCANNER_RETENTION_APPROVED }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/housing_income_archive_h121.py h121-input --archive
