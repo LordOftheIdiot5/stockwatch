@@ -37,7 +37,7 @@ def main():
                     nav=page.locator('.sw-side a[href="real-estate.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="real-estate.html"]')
                     nav.click();page.wait_for_url("**/real-estate.html")
                     page.locator("#rs-body tr").first.wait_for()
-                    assert page.locator("#rs-summary strong").first.inner_text()=="30,060"
+                    assert page.locator("#rs-summary strong").first.inner_text()=="33,474"
                     assert page.locator("#housing-overview-heading").bounding_box()["y"]<600
                     assert page.locator(".rs-overview-nav a[href='#housing-map']").is_visible()
                     if width in (390,1440,2560):page.screenshot(path=str(OUT/f"housing-opening-{width}-{theme}.png"),animations="disabled")
@@ -160,6 +160,14 @@ def main():
                     assert page.locator("#rs-history-chart circle").count()==2
                     page.locator('[data-history-range="max"]').click()
                     assert page.locator("#rs-history-chart circle").count()==11
+                    page.locator("#rs-dataset").select_option("FII")
+                    page.locator("#rs-segment").select_option("Blocks of flats")
+                    page.locator("#rs-city").select_option(label="Helsinki")
+                    page.locator("#rs-metric").select_option("index-fi-real")
+                    assert page.locator("#rs-history-chart circle").count()==47
+                    page.locator('[data-history-range="5"]').click()
+                    assert page.locator("#rs-history-chart circle").count()==21
+                    page.locator('[data-history-range="10"]').click()
                     if width in (390,1440,2560):page.locator("#historical-trends").screenshot(path=str(OUT/f"housing-history-{width}-{theme}.png"))
                     assert page.locator("#mort-output").inner_text().startswith("€")
                     page.locator("#mort-rate").fill("0")
@@ -171,5 +179,5 @@ def main():
             page=b.new_page();page.route("**/data/housing-n77.json*",lambda route:route.abort())
             page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;b.close()
     finally:s.shutdown();s.server_close()
-    print("N77_RESEARCH_BROWSER "+json.dumps({"views":28,"actualMineralRows":479,"actualHousingRows":30060,"sourceFailureFallback":True}))
+    print("N77_RESEARCH_BROWSER "+json.dumps({"views":28,"actualMineralRows":479,"actualHousingRows":33474,"sourceFailureFallback":True}))
 if __name__=="__main__":main()
