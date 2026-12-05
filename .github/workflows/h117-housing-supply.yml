@@ -1,0 +1,28 @@
+name: H117 official rental and residential permit acquisition
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_supply_h117.py'
+      - 'tests/test_housing_supply_h117.py'
+      - '.github/workflows/h117-housing-supply.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [rents, permits]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -p test_housing_supply_h117.py
+      - run: python scripts/housing_supply_h117.py ${{ matrix.source }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h117-${{ matrix.source }}-review
+          path: h117-${{ matrix.source }}-*.json
+          if-no-files-found: error
+          retention-days: 30
