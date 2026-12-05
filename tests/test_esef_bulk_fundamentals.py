@@ -130,4 +130,17 @@ class ESEFTests(unittest.TestCase):
             self.assertTrue(a.args[2].endswith("/2026-12-02.json"))
             self.assertEqual(a.args[3]["publicpublication"],"false")
 
+    def test_coverage_review(self):
+        row=m.combine([m.extract(report(),F)],[F],["a","b"])
+        state={"asOf":"2026-12-05","profiles":[row],"runStatus":"evaluated"}
+        out=m.coverage_review(state,{LEI:["a"],"other":["c"]},[{"id":"a","mic":"XHEL","sector":"Industry"},{"id":"b"},{"id":"c"}])
+        self.assertEqual((out["matchedIssuers"],out["matchedListings"],out["missingIssuerProfiles"]),(1,1,1))
+        self.assertEqual(out["metricsByIssuer"]["revenue"],1)
+        self.assertFalse(out["publicPublication"])
+        self.assertNotIn("profiles",out)
+    def test_coverage_rejects_bad_period(self):
+        row=m.combine([m.extract(report(),F)],[F],["a"])
+        row["periodStart"]="2025-11-01"
+        with self.assertRaises(ValueError):m.coverage_review({"asOf":"2026-12-05","profiles":[row]},{LEI:["a"]},[{"id":"a"}])
+
 if __name__=="__main__":unittest.main()

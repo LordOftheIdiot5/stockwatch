@@ -47,6 +47,7 @@ jobs:
         run: |
           python scripts/esef_bulk_fundamentals.py --replay-only
           python scripts/esef_bulk_fundamentals.py --reference-only
+          python scripts/esef_bulk_fundamentals.py --coverage-only
       - name: Resume bounded acquisition (main only, private archive)
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:

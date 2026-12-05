@@ -336,6 +336,45 @@ def claim_day(client,day):
     key="issuer-fundamentals/v1/esef/attempts/"+day.isoformat()+".json"
     return immutable_put(client,raw,key,{"dataset":"esef-attempt","publicpublication":"false"},"application/json")=="created"
 
+def coverage_review(state,issuers,inventory):
+    """Private readback coverage audit; aggregate only, never export issuer facts."""
+    by_id={r["id"]:r for r in inventory}
+    if len(by_id)!=len(inventory):raise ValueError("duplicate inventory")
+    counts=Counter();currencies=Counter();periods=Counter();venues=Counter();sectors=Counter()
+    matched=set();matched_listings=set();stale=0;metric_coverage=Counter()
+    as_of=iso_day(state["asOf"])
+    for row in state["profiles"]:
+        lei=row["issuerLei"]
+        if not valid_lei(lei) or row.get("publication")!="private_review_only":
+            raise ValueError("profile identity or rights")
+        current=set(issuers.get(lei,[]))
+        ids=set(row["listingIds"])
+        exact=ids & current & by_id.keys()
+        if not exact:
+            counts["no_current_reference"]+=1
+            continue
+        if lei in matched or exact & matched_listings:raise ValueError("duplicate covered identity")
+        start,end=iso_day(row["periodStart"]),iso_day(row["periodEnd"])
+        if not 350<=(end-start).days+1<=380 or end>as_of:raise ValueError("annual period")
+        if not re.fullmatch(r"[A-Z]{3}",row["currency"]):raise ValueError("currency")
+        if not row.get("sourceFilings"):raise ValueError("source evidence")
+        for f in row["sourceFilings"]:
+            if not report_url(f["jsonUrl"]) or not end<=iso_day(f["availableDate"])<=as_of:raise ValueError("source date")
+        if any(numeric(v) is None for v in row["metrics"].values()):raise ValueError("metric")
+        matched.add(lei);matched_listings.update(exact)
+        currencies[row["currency"]]+=1;periods[str(end.year)]+=1
+        stale+=(as_of-end).days>550
+        for metric in row["metrics"]:metric_coverage[metric]+=1
+        for v in {by_id[i].get("mic") or "unclassified" for i in exact}:venues[v]+=1
+        for v in {by_id[i].get("sector") or "unclassified" for i in exact}:sectors[v]+=1
+    return {"asOf":state["asOf"],"storedIssuers":len(state["profiles"]),"currentReferenceIssuers":len(issuers),
+            "currentReferenceListings":sum(len(v) for v in issuers.values()),"matchedIssuers":len(matched),
+            "matchedListings":len(matched_listings),"missingIssuerProfiles":len(set(issuers)-matched),
+            "staleAnnualProfiles":stale,"currencies":dict(currencies),"periodEndYears":dict(periods),
+            "metricsByIssuer":dict(metric_coverage),"venuesByIssuer":dict(venues),"sectorsByIssuer":dict(sectors),
+            "exclusions":dict(counts),"sourceRunStatus":state.get("runStatus"),"retryNotBefore":state.get("retryNotBefore"),
+            "readbackVerified":True,"publicPublication":False,"consolidationVerified":False}
+
 def main():
     import os
     import boto3
@@ -343,6 +382,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--max-issuers",type=int,default=25,choices=range(1,61))
     p.add_argument("--replay-only",action="store_true",help="Verify prior state without external acquisition or writes")
+    p.add_argument("--coverage-only",action="store_true",help="Audit private profiles against current exact reference receipts, no source requests or writes")
     p.add_argument("--reference-only",action="store_true",help="Verify expanded issuer scope without source requests or writes")
     a=p.parse_args()
     account=configuration(os.environ,smoke_only=True)
@@ -354,6 +394,10 @@ def main():
         print("ESEF_REFERENCE_SCOPE "+json.dumps({"groups":[r[0] for r in REFERENCE_RECEIPTS],"issuers":len(issuers),"listings":sum(map(len,issuers.values())),"readbackVerified":True,"publication":"private_review_only"}),flush=True)
         return
     prior=load_prior(client)
+    if a.coverage_only:
+        inventory=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
+        print("N101_EUROPE_COVERAGE "+json.dumps(coverage_review(prior,reference_issuers(client),inventory)),flush=True)
+        return
     if a.replay_only:
         print("ESEF_REPLAY "+json.dumps({k:v for k,v in prior.items() if k not in ("profiles","outcomes")}|{"readbackVerified":True}),flush=True)
         return
