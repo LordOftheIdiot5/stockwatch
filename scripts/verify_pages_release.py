@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE="https://stocks.nordl.dev/"
 PATHS=("index.html","stocks.html","company.html","calendar.html","price-history.html","health.html",
        "v4.js","research.js","freshness-v96.css","overview-parity-v98.css",
-       "global-market-pulse.js","heatmap-experience-v93.js",
+       "global-market-pulse.js","brand/nordl-foundation-v1.css","heatmap-experience-v93.js",
        "overview-watchlist-v99.js","overview-header-v116b.js","overview-unified-v116c.js","overview-watchlist-v99.css",
        "price-evidence-v97.js","price-evidence-v97.css",
        "overview-target-v110.css","overview-firstfold-v116.css","overview-density-v116b.css","overview-unified-v116c.css","news-compact-v116.css","workspace-density-v110b.css","workspace-density-v110b.js","overview-structure-v110d.css","overview-structure-v110d.js","overview-geo-v110e.css","overview-geo-v110e.js","brand/world-land-ne110.svg","directory.html","research.html","search.html","data-products.html","brand/data-portal.js","brand/data-portal.css","welcome.html","brand/workspace-navigation-v112.css","brand/workspace-navigation-v112.js",
