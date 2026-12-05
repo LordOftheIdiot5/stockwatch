@@ -1,0 +1,55 @@
+name: H124 immutable completed dwelling archive
+on:
+  pull_request:
+    paths:
+      - 'scripts/housing_completions_archive_h124.py'
+      - '.github/workflows/h124-completions-archive.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/housing_completions_archive_h124.py'
+      - '.github/workflows/h124-completions-archive.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: h123-FI-review
+          run-id: 47548602640
+          github-token: ${{ github.token }}
+          path: h124-input/FI
+      - uses: actions/download-artifact@v4
+        with:
+          name: h123-NO-review
+          run-id: 47548602640
+          github-token: ${{ github.token }}
+          path: h124-input/NO
+      - uses: actions/download-artifact@v4
+        with:
+          name: h123-SE-review
+          run-id: 47548602640
+          github-token: ${{ github.token }}
+          path: h124-input/SE
+      - run: python scripts/housing_completions_archive_h124.py h124-input
+      - name: Reject tampered metadata
+        run: |
+          cp -r h124-input h124-tamper
+          printf ' ' >> h124-tamper/NO/h123-NO-metadata.json
+          if python scripts/housing_completions_archive_h124.py h124-tamper; then exit 1; fi
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: pip install 'boto3>=1.40,<2'
+      - name: Store and verify actual remote bytes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          STOCKWATCH_SCANNER_RETENTION_APPROVED: ${{ vars.STOCKWATCH_SCANNER_RETENTION_APPROVED }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/housing_completions_archive_h124.py h124-input --archive
