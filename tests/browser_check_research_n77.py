@@ -135,7 +135,11 @@ def main():
                     assert page.locator("#rs-body tr").count()==15
                     assert "630,621" in page.locator("#rs-body").inner_text()
                     assert "EUR/dwelling" in page.locator("#rs-status").inner_text()
-                    assert page.locator("#rs-map-pins g").count()==0
+                    assert page.locator("#rs-map-pins g").count()==10
+                    assert "10 of 15" in page.locator("#rs-map-status").inner_text()
+                    pin=page.locator("#rs-map-pins g").filter(has=page.locator("title",has_text="Amsterdam")).first
+                    pin.focus();pin.press("Enter")
+                    assert page.locator("#rs-city").input_value()=="GM0363"
                     page.locator("#rs-city").select_option("GM0363")
                     assert page.locator("#rs-body tr").count()==11
                     assert page.locator("#rs-history-chart circle").count()==11
