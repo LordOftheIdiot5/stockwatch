@@ -3,7 +3,7 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/"scripts"))
 from housing_netherlands_n84 import select,normalize,values,TARGET
 class Test(unittest.TestCase):
  def fixture(self):
-    return [{"Key":k,"Title":v+" (municipality)"} for k,v in TARGET.items()],[{"Key":str(y)+"JJ00"} for y in range(2015,2026)],[{"Key":"AveragePurchasePrice_1","Title":"Average purchase price","Unit":"euro"}]
+    return [{"Key":k,"Title":v+(" (municipality)" if k in {"GM0518","GM0014","GM0344"} else "")} for k,v in TARGET.items()],[{"Key":str(y)+"JJ00"} for y in range(2015,2026)],[{"Key":"AveragePurchasePrice_1","Title":"Average purchase price","Unit":"euro"}]
  def test_metadata(self):
     r,p,m=select(*self.fixture());self.assertEqual((len(r),len(p),m),(15,11,"AveragePurchasePrice_1"))
  def test_wrong_geography(self):
