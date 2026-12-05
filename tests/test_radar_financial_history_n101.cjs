@@ -1,0 +1,11 @@
+const assert=require("node:assert/strict");const {history}=require("../radar-financial-history-n101.js");
+const cik="0001045810",acc="0001045810-26-000001";
+const f=(tag,value,extra={})=>{const x={tag,value,unit:"USD",start:"2025-01-01",end:"2025-12-31",filed:"2026-02-01",accession:acc,form:"10-K",...extra};x.sourceUrl="https://www.sec.gov/Archives/edgar/data/1045810/"+x.accession.replaceAll("-","")+"/"+x.accession+"-index.htm";return x};
+const run=(xs,kind="annual")=>history({cik,taxonomy:"us-gaap",records:Object.fromEntries(xs.map((x,i)=>[i,x]))},cik,"2026-12-05",kind);
+let r=run([f("Revenues",100),f("OperatingIncomeLoss",20),f("NetCashProvidedByUsedInOperatingActivities",30),f("PaymentsToAcquirePropertyPlantAndEquipment",10)])[0];assert.equal(r.margin,20);assert.equal(r.freeCashFlow,20);
+r=run([f("Revenues",100),f("Revenues",110)])[0];assert.equal(r.revenue,null);assert.equal(r.revenueConflict,true);
+r=run([f("Revenues",100),f("OperatingIncomeLoss",20),f("Revenues",105,{filed:"2026-03-01",accession:"0001045810-26-000002"})])[0];assert.equal(r.revenue,105);assert.equal(r.margin,null);
+assert.equal(run([f("Revenues",100,{filed:"2027-01-01"})]).length,0);
+assert.equal(run([f("Revenues",100,{start:"2025-01-01",end:"2025-06-30",form:"10-Q"})],"quarter").length,0);
+assert.equal(run([f("Revenues",100,{start:"2025-04-01",end:"2025-06-30",form:"10-Q"})],"quarter").length,1);
+console.log("N101 radar financial history: 6 assertions groups passed");
