@@ -15,6 +15,10 @@ LONG_HOUSING={
  "housing-history-h109.json":("housing-history-h109-v1",9912,369,{"DK":("Finans Danmark, Boligmarkedsstatistikken BM010","Attribution required",5289),"NOI":("Statistics Norway, StatBank 07221","CC BY 4.0",2820),"NOFQ":("Statistics Norway, StatBank 05963","CC BY 4.0",1200),"NOFA":("Statistics Norway, StatBank 06035","CC BY 4.0",603)}),
  "housing-finland-h110.json":("housing-history-h110-v1",3414,201,{"FII":("Statistics Finland, StatFin 15it","CC BY 4.0",2820),"FIA":("Statistics Finland, StatFin 13mx","CC BY 4.0",594)})
 }
+MORTGAGE={
+ "housing-mortgage-h113.json":("ECB MFI interest rate statistics (MIR)",3994,21,"6e10df6620da8fe82ea13156426d9a9b19435bd71fc902900f7aee49ccf00eb9"),
+ "housing-mortgage-h114.json":("Statistics Norway StatBank 10729",465,3,"b4db83f381480b3f633f347afe65b8896bc00e08b2487226e48a8472f37007bf")
+}
 OTHER={
  "housing-geography-n77.json":("Natural Earth 1:10m populated places simple, v5.1.2","Public domain"),
  "materials-n77.json":("USGS Mineral Commodity Summaries 2026","CC0-1.0"),
@@ -23,6 +27,28 @@ OTHER={
 }
 def verify(filename,d):
     if d.get("schemaVersion")!=1:raise ValueError("schema")
+    if filename in MORTGAGE:
+        source,n,g,digest=MORTGAGE[filename]
+        if d.get("source")!=source or d.get("sourceSha256")!=digest or d.get("observationCount")!=n or len(d.get("groups",[]))!=g or d.get("retrievedAt")!="2026-12-05":raise ValueError("mortgage receipt")
+        ecb=filename=="housing-mortgage-h113.json"
+        if ecb:
+            keys=set("U2 AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split())
+            if d.get("unit")!="percent per annum" or d.get("terms")!="https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html" or d.get("attribution")!="Source: ECB statistics, MFI interest rate statistics (MIR)." or not d.get("sourceUrl","").startswith("https://data-api.ecb.europa.eu/service/data/MIR/M.") or d.get("missingCells")!=225:raise ValueError("ECB source scope")
+            pattern=r"20\d\d-(0[1-9]|1[0-2])";first,last="2010-01","2026-10"
+        else:
+            keys={("Households",x,"Interest rates on new loans") for x in ("Credit lines, secured on dwellings","Loans secured on dwellings in total","Repayment loans secured on dwellings")}
+            if d.get("license")!="CC BY 4.0" or d.get("metadataSha256")!="0a9dd803a7832a578b302c93f665ae4c33e7e105669378e0ccfd7e143a28b4ae" or d.get("sourceUrl")!="https://www.ssb.no/en/statbank/table/10729" or d.get("missingCells")!=0:raise ValueError("SSB source scope")
+            pattern=r"20\d\dM(0[1-9]|1[0-2])";first,last="2013M12","2026M10"
+        seen=set();series=set()
+        for key,rows in d["groups"]:
+            key=key if ecb else tuple(key)
+            if key not in keys or key in series or not rows or len(rows)>(202 if ecb else 155):raise ValueError("mortgage series")
+            series.add(key)
+            for period,value,flag in rows:
+                if not re.fullmatch(pattern,period) or not first<=period<=last or (key,period) in seen or type(value) not in (int,float) or not math.isfinite(value) or not -5<=value<=40 or not isinstance(flag,str):raise ValueError("mortgage observation")
+                seen.add((key,period))
+        if series!=keys or len(seen)!=n:raise ValueError("mortgage coverage")
+        return n
     if filename in LONG_HOUSING:
         from collections import Counter
         schema,n,g,sources=LONG_HOUSING[filename]
@@ -73,7 +99,7 @@ def verify(filename,d):
     if filename=="mineral-geography-n82.json" and (d.get("counts")!={"POINT":2121,"POLYGON":4} or len(rows)!=2125 or d.get("archiveSha256")!="441b009107c1e7f32529026d04c996c4fc1d0db5faeec7068f3aeb89ed5bebdc"):raise ValueError("geometry receipt")
     return len(rows)
 def snapshots(root):
-    for filename in [*HOUSING,*LONG_HOUSING,*OTHER]:
+    for filename in [*HOUSING,*LONG_HOUSING,*MORTGAGE,*OTHER]:
         raw=(root/"data"/filename).read_bytes()
         if not 0<len(raw)<=8*1024*1024:raise ValueError("size")
         n=verify(filename,json.loads(raw))
