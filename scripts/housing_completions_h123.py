@@ -6,7 +6,7 @@ from urllib.request import Request,urlopen
 from urllib.parse import urlparse
 SOURCES={
 "NO":("https://data.ssb.no/api/v0/en/table/05940","https://www.ssb.no/en/statbank/table/05940/","Annual completed dwellings, including extensions; source-defined registration period.",["0","0301","1103","4601","5001"]),
-"FI":("https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/raku/statfin_raku_pxt_156f.px","https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__raku/statfin_raku_pxt_156f.px/","Monthly source-defined completed dwelling counts, not annualized.",None),
+"FI":("https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/raku/156f.px","https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__raku/156f.px/","Monthly source-defined completed dwelling counts, not annualized.",None),
 "SE":("https://api.scb.se/OV0104/v1/doris/en/ssd/BO/BO0101/BO0101A/LghReHustypAr","https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0101__BO0101A/LghReHustypAr/","Annual completed dwellings in newly constructed buildings.",["00","0180","1480","1280"])
 }
 def request(url,query=None):
@@ -30,24 +30,26 @@ def select(country,metadata):
             vals=[k for k in available if re.fullmatch(r"20\d\d(?:M(?:0[1-9]|1[0-2]))?",k) and 2010<=int(k[:4])<=2025]
             if not vals:raise ValueError("time selection")
             found_time=True
-        elif text in ("region","area","municipality") or code.lower() in ("region","alue","omrade"):
+        elif text in ("region","area","municipality") or text.startswith("region ") or code.lower() in ("region","alue","omrade"):
             if country=="FI":
-                vals=[k for k,l in pairs(v) if clean(l) in ("whole country","whole of finland","finland","helsinki","espoo","tampere","turku","vantaa","oulu")]
+                vals=list(available)  # national and source-defined regions, not municipalities
                 if not any(clean(available[k]) in ("whole country","whole of finland","finland") for k in vals):raise ValueError("national geography absent")
             else:vals=[k for k in SOURCES[country][3] if k in available]
             if not vals:raise ValueError("geography absent")
             found_geo=True
+        elif (country=="NO" and code=="Byggeareal") or (country=="SE" and code=="Hustyp"):
+            vals=list(available)  # retain each actual building category; no inferred total
         elif country=="NO" and code=="ContentsCode":
             vals=choose(v,lambda l:l=="buildings completed. dwellings");found_complete=True
         elif any("completed" in clean(l) and "dwelling" in clean(l) for _,l in pairs(v)):
             vals=choose(v,lambda l:"completed" in l and "dwelling" in l and not any(x in l for x in ("floor","room","area","percent","rate","average","change","index")));found_complete=True
-        elif any("completed" in clean(l) for _,l in pairs(v)):
-            vals=choose(v,lambda l:l in ("completed","buildings completed","completed buildings","completed building","completed building projects"));found_complete=True
+        elif any("completed" in clean(l) or "completions" in clean(l) for _,l in pairs(v)):
+            vals=choose(v,lambda l:l in ("completed","buildings completed","completed buildings","completed building","completed building projects","building completions"));found_complete=True
         elif country=="SE" and any("dwelling" in clean(l) for _,l in pairs(v)) and text in ("observations","contents","information"):
             vals=choose(v,lambda l:("dwelling" in l and not any(x in l for x in ("room","area","percent","average"))))
             if "completed dwellings" in clean(metadata["title"]):found_complete=True
         elif text in ("information","contents","observations","unit") and country=="FI":
-            vals=choose(v,lambda l:l in ("number of dwellings","dwellings, number","dwellings (number)","dwellings"))
+            vals=choose(v,lambda l:l in ("number of dwellings","dwellings, number","dwellings (number)","dwellings","new dwellings (no.)"))
         else:
             vals=choose(v,lambda l:l in ("total","all","all buildings","all types of building","all types of buildings","buildings, total","total buildings","all building types","type of building, total","total, all types of building","total, all building types","total number of dwellings"))
         scope[code]=vals
