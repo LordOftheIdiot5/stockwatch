@@ -50,6 +50,22 @@ def main():
                     assert page.locator("#ga-map").get_attribute("viewBox")=="0 0 900 388"
                     page.locator("#mf-body tr").first.wait_for()
                     assert page.locator("#mf-summary strong").first.inner_text()=="849"
+                    page.locator("#gf-body tr").first.wait_for()
+                    assert page.locator("#gf-summary strong").first.inner_text()=="1,518"
+                    assert "1,768 source records" in page.locator("#gf-result").inner_text()
+                    page.locator("#gf-commodity").select_option("Lithium")
+                    assert "124 source records" in page.locator("#gf-result").inner_text()
+                    page.locator("#gf-search").fill("ARG0049")
+                    assert page.locator("#gf-body tr").count()>=1
+                    page.locator("#gf-body button").first.click()
+                    assert "Minera Exar" in page.locator("#gf-detail").inner_text()
+                    assert "46.7%" in page.locator("#gf-detail").inner_text()
+                    assert "Not reported" in page.locator("#gf-detail").inner_text()
+                    assert "No direct mine ownership" in page.locator("#gf-detail").inner_text()
+                    assert "-999" not in page.locator("#gf-detail").inner_text()
+                    if width in (390,1440,2560):page.locator("#mines").screenshot(path=str(OUT/f"international-facilities-{width}-{theme}.png"))
+                    page.locator("#gf-search").fill("")
+                    page.locator("#gf-commodity").select_option("all")
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"overflow")
                     if width in (390,1440,2560):page.screenshot(path=str(OUT/f"materials-{width}-{theme}.png"),animations="disabled")
                     for anchor in ("atlas","mines","processing","trade"):
