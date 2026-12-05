@@ -1,0 +1,24 @@
+name: H95 international facility public projection review
+on:
+  pull_request:
+    paths:
+      - 'scripts/facility_projection_h95.py'
+      - 'tests/test_facility_projection_h95.py'
+      - '.github/workflows/h95-facility-projection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/test_facility_projection_h95.py
+      - run: python scripts/mineral_yearbook_tables_h94.py
+      - run: python scripts/facility_projection_h95.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h95-facility-projection-review
+          path: h95-facility-projection/
+          retention-days: 30
