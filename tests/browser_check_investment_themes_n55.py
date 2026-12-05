@@ -38,7 +38,7 @@ with sync_playwright() as p:
             page.locator("#n99-area").select_option("health")
             page.locator("#n99-query").fill("Novo Nordisk")
             assert page.locator("#n99-results article[data-listing-id='NOVO-B.CO']").count()==1
-            assert "Reported" not in page.locator("#n99-results").inner_text() or "Valuation not verified" in page.locator("#n99-results").inner_text()
+            assert "Valuation not verified" in page.locator("#n99-results").inner_text()
             page.locator("#n99-area").select_option("shipping")
             page.locator("#n99-query").fill("Höegh Autoliners")
             assert page.locator("#n99-results article[data-listing-id='HAUTO.OL']").count()==1
