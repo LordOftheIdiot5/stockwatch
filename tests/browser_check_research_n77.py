@@ -169,7 +169,26 @@ def main():
                     assert page.locator("#rs-history-chart circle").count()==21
                     page.locator('[data-history-range="10"]').click()
                     if width in (390,1440,2560):page.locator("#historical-trends").screenshot(path=str(OUT/f"housing-history-{width}-{theme}.png"))
+                    page.locator("#mort-data-series").select_option("NO:2")
+                    assert page.locator("#mort-data-status").inner_text().startswith("4,459 verified observations")
+                    assert page.locator("#mort-data-latest").inner_text()=="5.39%"
+                    assert page.locator("#mort-data-chart circle").count()==121
+                    page.locator("#mort-data-range").select_option("5")
+                    assert page.locator("#mort-data-chart circle").count()==61
+                    page.locator("#mort-data-series").select_option("ECB:FI")
+                    assert page.locator("#mort-data-latest").inner_text()=="3.39%"
+                    page.locator("#mort-data-apply").click()
+                    assert page.locator("#mort-rate").input_value()=="3.39"
+                    assert "2026-10" in page.locator("#mort-scenario-source").inner_text()
                     assert page.locator("#mort-output").inner_text().startswith("€")
+                    page.locator("#mort-data-series").select_option("NO:2")
+                    page.locator("#mort-data-apply").click()
+                    assert page.locator("#mort-currency").input_value()=="NOK"
+                    assert page.locator("#mort-price").input_value()==""
+                    page.locator("#mort-price").fill("3000000")
+                    assert page.locator("#mort-output").inner_text().startswith("NOK ")
+                    page.locator("#mort-currency").select_option("EUR")
+                    page.locator("#mort-price").fill("300000")
                     page.locator("#mort-rate").fill("0")
                     assert "800" in page.locator("#mort-output").inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"housing overflow")
@@ -177,7 +196,8 @@ def main():
                     assert not errors,errors
                     c.close()
             page=b.new_page();page.route("**/data/housing-n77.json*",lambda route:route.abort())
-            page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;b.close()
+            page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;page.close()
+            page=b.new_page();page.route("**/data/housing-mortgage-h113.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#mort-data-series").select_option("NO:2");assert "465 verified observations" in page.locator("#mort-data-status").inner_text();assert "Unavailable:" in page.locator("#mort-data-status").inner_text();assert page.locator("#mort-data-series option").count()==3;page.close();b.close()
     finally:s.shutdown();s.server_close()
     print("N77_RESEARCH_BROWSER "+json.dumps({"views":28,"actualMineralRows":479,"actualHousingRows":33474,"sourceFailureFallback":True}))
 if __name__=="__main__":main()
