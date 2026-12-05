@@ -1,0 +1,20 @@
+name: Q03 Stockwatch first paint and outage recovery
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'global-market-pulse.js'
+      - 'brand/nordl-foundation-v1.css'
+      - 'tests/browser_check_q03_first_paint.py'
+      - '.github/workflows/q03-first-paint.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright==1.56.0
+      - run: python -m playwright install chromium
+      - run: python tests/browser_check_q03_first_paint.py
