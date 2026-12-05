@@ -16,7 +16,9 @@ function drawMap(geo,rows,unit,selected){
  if(!geo||geo.schemaVersion!==1||geo.license!=="Public domain"||!Array.isArray(geo.rows)){status.textContent="Verified map coordinates unavailable";return;}
  const ns="http://www.w3.org/2000/svg",seen=new Set();let count=0;
  for(const r of rows){
-   const point=geo.rows.find(x=>x.geography===r[2]);
+   const country={FI:"Finland",NO:"Norway",UK:"United Kingdom",SE:"Sweden",DK:"Denmark"}[r[0]];
+   const hits=geo.rows.filter(x=>x.geography===r[2]&&(!country||x.country===country));
+   const point=hits.length===1?hits[0]:null;
    if(!point||!Number.isFinite(point.lon)||!Number.isFinite(point.lat)||point.lon< -14.4||point.lon>46||point.lat<30.6||point.lat>73.3||seen.has(r[1]))continue;
    seen.add(r[1]);count++;
    const x=(point.lon+180)*900/360,y=(90-point.lat)*388/180;

@@ -55,6 +55,7 @@ def main():
                     page.locator("#rs-metric").select_option("price-gbp")
                     assert "545,579" in page.locator("#rs-body").inner_text()
                     assert page.locator("#rs-body tr").count()==20
+                    assert page.locator("#rs-map-pins g").count()==13,("UK",page.locator("#rs-map-status").inner_text())
                     assert "GBP/dwelling" in page.locator("#rs-status").inner_text()
                     assert "Crown copyright" in page.locator("#rs-source").inner_text()
                     page.locator("#rs-city").select_option("E12000007")
@@ -67,6 +68,7 @@ def main():
                     page.locator("#rs-city").select_option("all")
                     assert page.locator("#rs-body tr").count()==15
                     assert "8,850" in page.locator("#rs-body").inner_text()
+                    assert page.locator("#rs-map-pins g").count()==14,("SE",page.locator("#rs-map-status").inner_text())
                     assert "1,000 SEK/dwelling" in page.locator("#rs-status").inner_text()
                     page.locator("#rs-city").select_option("0180")
                     assert page.locator("#rs-body tr").count()==6
@@ -77,8 +79,11 @@ def main():
                     assert page.locator("#rs-metric").input_value()=="price-dkk"
                     assert page.locator("#rs-body tr").count()==15
                     assert "75,120" in page.locator("#rs-body").inner_text()
+                    assert page.locator("#rs-map-pins g").count()==8,("DK",page.locator("#rs-map-status").inner_text())
                     assert "DKK/m²" in page.locator("#rs-status").inner_text()
-                    page.locator("#rs-city").select_option("101")
+                    pin=page.locator("#rs-map-pins g").filter(has=page.locator("title",has_text="København")).first
+                    pin.focus();pin.press("Enter")
+                    assert page.locator("#rs-city").input_value()=="101"
                     assert page.locator("#rs-body tr").count()==6
                     page.locator("#rs-metric").select_option("asking-initial-dkk")
                     assert "Initial asking" in page.locator("#rs-status").inner_text()
