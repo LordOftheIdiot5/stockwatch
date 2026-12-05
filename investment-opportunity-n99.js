@@ -25,7 +25,7 @@ function setup(base,grid,us,sec,fund,ops,drivers,gridFinancial,gridUpdates){
  if(base.schemaVersion!==1||grid.schemaVersion!==1||us.schemaVersion!==1||!Array.isArray(base.records)||!Array.isArray(grid.records)||!Array.isArray(us.records))throw Error("inventory schema");
  const inventory=new Map();for(const [source,records] of [["Baseline",base.records],["Grid expansion",grid.records],["US reference",us.records]])for(const r of records){if(typeof r.id!=="string"||!r.id||typeof r.name!=="string")throw Error("identity");if(!inventory.has(r.id))inventory.set(r.id,{...r,source,area:areaFor(r)});}
  if(inventory.size>2000)throw Error("inventory bound");
- const secIndex=new Map();if(sec?.schemaVersion===1)for(const [cik,v] of Object.entries(sec.issuers||{}))if(/^\d{10}$/.test(cik)&&v.status==="ok"&&v.records>0)for(const id of v.listingIds||[]){if(secIndex.has(id)&&secIndex.get(id).cik!==cik)secIndex.set(id,null);else if(!secIndex.has(id))secIndex.set(id,{...v,cik});}
+ const secIndex=new Map();if(sec?.schemaVersion===1)for(const [cik,v] of Object.entries(sec.issuers||{}))if(/^\d{10}$/.test(cik)&&v.status==="ok"&&v.records>0)for(const id of v.listingIds||[]){if(secIndex.has(id)&&secIndex.get(id)?.cik!==cik)secIndex.set(id,null);else if(!secIndex.has(id))secIndex.set(id,{...v,cik});}
  const operating=new Map((ops?.companies||[]).map(x=>[x.ticker,x]));
  const gridFacts=new Map([...(gridFinancial?.rows||[]),...(gridUpdates?.additionalFinancials||[])].map(x=>[x.listingId,x]));
  const rows=[...inventory.values()].map(r=>({...r,sec:secIndex.get(r.id),fund:fund?.companies?.[r.id],op:operating.get(r.id),profile:drivers?.profiles?.[r.id],gf:gridFacts.get(r.id)}));
