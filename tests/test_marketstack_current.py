@@ -1,13 +1,16 @@
+import io
 import json
 import sys
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import marketstack_current as m  # noqa: E402
 
 NOW = datetime(2026, 12, 7, 22, 40, tzinfo=timezone.utc)
+ENV = {"STOCKWATCH_MARKETSTACK_API_KEY": "k", "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "schedule"}
 T = [{"listingId": "ref:XSWX:NESN", "mic": "XSWX", "symbol": "NESN.SW"},
      {"listingId": "grid:XTKS:6501", "mic": "XTKS", "symbol": "6501.T"}]
 
@@ -23,44 +26,75 @@ class FakeBody:
 
 
 class FakeClient:
-    def __init__(self): self.objects = {}
+    def __init__(self, stored=None):
+        self.objects = {} if stored is None else {m.KEY: json.dumps(stored).encode()}
     def put_object(self, Bucket, Key, Body, ContentType): self.objects[Key] = Body
-    def get_object(self, Bucket, Key): return {"Body": FakeBody(self.objects[Key])}
+    def get_object(self, Bucket, Key):
+        if Key not in self.objects:
+            raise KeyError(Key)
+        return {"Body": FakeBody(self.objects[Key])}
 
 
-class MarketstackCurrentTests(unittest.TestCase):
-    def test_target_file_is_valid_and_within_one_request(self):
-        recs = m.load_targets()
+class MarketstackRotationTests(unittest.TestCase):
+    def setUp(self):
+        self.real_load = m.load_targets
+        m.load_targets = lambda path=None: list(T)
+
+    def tearDown(self):
+        m.load_targets = self.real_load
+
+    def test_target_file_is_valid(self):
+        recs = self.real_load()
         self.assertTrue(0 < len(recs) <= 100)
+        self.assertLessEqual(22 * m.PER_RUN, m.MONTHLY_CAP)
 
-    def test_exact_rows(self):
-        rows = m.validate({"data": [bar("NESN.SW"), bar("6501.T", 3912, price_currency="JPY")]}, T, NOW)
-        self.assertEqual([r["listingId"] for r in rows], ["grid:XTKS:6501", "ref:XSWX:NESN"])
-        self.assertEqual(rows[1]["close"], "81.5")
-        self.assertEqual(rows[1]["date"], "2026-12-04")
+    def test_choose_missing_first_then_oldest(self):
+        stored = [{"listingId": "ref:XSWX:NESN", "date": "2026-11-20"}]
+        self.assertEqual([t["listingId"] for t in m.choose(T, stored, 1)], ["grid:XTKS:6501"])
+        stored.append({"listingId": "grid:XTKS:6501", "date": "2026-12-01"})
+        self.assertEqual([t["listingId"] for t in m.choose(T, stored, 1)], ["ref:XSWX:NESN"])
 
-    def test_rejects_unknown_stale_future_bad_close_and_duplicates(self):
-        payload = {"data": [bar("OTHER.SW"), bar("NESN.SW", date="2026-11-20T00:00:00+0000"),
-                            bar("NESN.SW", date="2026-12-09T00:00:00+0000"), bar("6501.T", close=0),
-                            bar("6501.T", close=float("nan"))]}
-        self.assertEqual(m.validate(payload, T, NOW), [])
-        dup = m.validate({"data": [bar("NESN.SW"), bar("NESN.SW", 99)]}, T, NOW)
-        self.assertEqual(len(dup), 1)
-
-    def test_provider_error_yields_nothing(self):
+    def test_validate_rejects_unknown_stale_future_bad_and_errors(self):
+        self.assertEqual(len(m.validate({"data": [bar("NESN.SW")]}, T, NOW)), 1)
+        bad = {"data": [bar("OTHER.SW"), bar("NESN.SW", date="2026-11-20T00:00:00+0000"),
+                        bar("NESN.SW", date="2026-12-09T00:00:00+0000"), bar("6501.T", close=0),
+                        bar("6501.T", close=float("nan"))]}
+        self.assertEqual(m.validate(bad, T, NOW), [])
         self.assertEqual(m.validate({"error": {"code": "usage_limit_reached"}}, T, NOW), [])
-        self.assertEqual(m.validate({"data": "x"}, T, NOW), [])
 
-    def test_publish_only_from_main_and_never_empty(self):
-        doc = m.snapshot(m.validate({"data": [bar("NESN.SW")]}, T, NOW), NOW)
-        env = {"GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "schedule"}
-        client = FakeClient()
-        self.assertEqual(m.publish(doc, env, client)["rows"], 1)
-        self.assertEqual(json.loads(client.objects[m.KEY])["source"], "Marketstack")
+    def test_merge_keeps_latest_and_drops_old_or_unknown(self):
+        stored = [{"listingId": "ref:XSWX:NESN", "symbol": "NESN.SW", "mic": "XSWX", "date": "2026-11-20", "close": "80"},
+                  {"listingId": "grid:XTKS:6501", "symbol": "6501.T", "mic": "XTKS", "date": "2026-10-01", "close": "1"},
+                  {"listingId": "ref:XSWX:GONE", "symbol": "GONE.SW", "mic": "XSWX", "date": "2026-12-01", "close": "1"}]
+        new = [{"listingId": "ref:XSWX:NESN", "symbol": "NESN.SW", "mic": "XSWX", "date": "2026-12-04", "close": "81.5"}]
+        rows = m.merge(stored, new, T, NOW)
+        self.assertEqual([(r["listingId"], r["close"]) for r in rows], [("ref:XSWX:NESN", "81.5")])
+
+    def test_run_publishes_merged_rows_and_counts_usage(self):
+        client = FakeClient({"rows": [{"listingId": "ref:XSWX:NESN", "symbol": "NESN.SW", "mic": "XSWX", "date": "2026-12-01", "close": "80"}],
+                             "usage": {"month": "2026-12", "symbols": 8}})
+        asked = []
+        out = m.run(ENV, client, get=lambda syms, key: asked.extend(syms) or {"data": [bar("6501.T", 3912, price_currency="JPY")]}, now=NOW)
+        self.assertEqual(out["status"], "published")
+        self.assertEqual(asked, ["6501.T", "NESN.SW"])
+        doc = json.loads(client.objects[m.KEY])
+        self.assertEqual(doc["usage"], {"month": "2026-12", "symbols": 10})
+        self.assertEqual(len(doc["rows"]), 2)
+
+    def test_monthly_cap_and_quota_and_untrusted_ref_skip_without_writing(self):
+        client = FakeClient({"rows": [], "usage": {"month": "2026-12", "symbols": m.MONTHLY_CAP}})
+        self.assertEqual(m.run(ENV, client, get=lambda *a: self.fail("must not call"), now=NOW)["status"], "skipped_monthly_cap")
+
+        def quota(*a):
+            raise HTTPError("u", 429, "Too Many Requests", {}, io.BytesIO(b""))
+        client = FakeClient({"rows": [], "usage": {"month": "2026-12", "symbols": 0}})
+        self.assertEqual(m.run(ENV, client, get=quota, now=NOW)["status"], "skipped_provider_quota")
+        self.assertEqual(json.loads(client.objects[m.KEY])["rows"], [])
+        self.assertEqual(m.run({**ENV, "GITHUB_REF": "refs/heads/x"}, None, now=NOW)["status"], "skipped_untrusted_ref")
+
+    def test_never_publishes_empty(self):
         with self.assertRaises(ValueError):
-            m.publish(doc, {"GITHUB_REF": "refs/heads/feature", "GITHUB_EVENT_NAME": "schedule"}, client)
-        with self.assertRaises(ValueError):
-            m.publish(m.snapshot([], NOW), env, client)
+            m.publish(m.snapshot([], NOW, {"month": "2026-12", "symbols": 0}), ENV, FakeClient())
 
 
 if __name__ == "__main__":

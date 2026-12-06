@@ -1,9 +1,10 @@
-"""Daily Marketstack end-of-day prices for listings no other source covers.
+"""Marketstack end-of-day closes for listings no other source covers, in a free-plan rotation.
 
-Reads data/marketstack-targets-v1.json (symbols verified by probe), asks Marketstack once
-(v2 eod/latest, <=100 symbols, about 22 requests a month on weekdays: inside the free plan),
-validates every row against its target and publishes one private R2 object that the coverage
-Worker reads. No timestamped history, no public file: the object is replaced each run.
+Marketstack bills every symbol in a request as one API request (free plan: 100 a month), so
+pricing all targets every day is impossible for free. Each weekday this asks only for the
+PER_RUN listings whose stored close is oldest (missing first), merges them into one private
+R2 object and records the month's symbol usage, never going above MONTHLY_CAP. Each listing is
+refreshed roughly every 3-4 weeks; the Worker shows every close with its session date.
 """
 import json
 import math
@@ -11,6 +12,7 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
@@ -20,7 +22,10 @@ TARGETS = ROOT / "data" / "marketstack-targets-v1.json"
 BASE = "https://api.marketstack.com/v2/eod/latest"
 KEY = "marketstack-current/v1/latest.json"
 SOURCE = "https://marketstack.com/"
-MAX_AGE_DAYS = 6
+PER_RUN = 4            # ~22 weekdays x 4 = 88 symbols a month
+MONTHLY_CAP = 88       # leaves 12 of the free 100 for manual checks
+FRESH_BAR_DAYS = 6     # a newly fetched bar must be recent
+KEEP_DAYS = 40         # stored closes older than this are dropped
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -39,6 +44,12 @@ def load_targets(path=TARGETS):
             raise ValueError("duplicate or empty target")
         ids.add(r["listingId"]); syms.add(r["symbol"])
     return recs
+
+
+def choose(targets, stored_rows, n=PER_RUN):
+    """The n targets with the oldest stored close; never-priced listings first."""
+    last = {r["listingId"]: r["date"] for r in stored_rows}
+    return sorted(targets, key=lambda t: (last.get(t["listingId"], ""), t["listingId"]))[:n]
 
 
 def fetch(symbols, key):
@@ -70,31 +81,71 @@ def validate(payload, targets, now):
             day = datetime.fromisoformat(str(r.get("date", "")).replace("Z", "+00:00")).date()
         except ValueError:
             continue
-        if day > now.date() or (now.date() - day) > timedelta(days=MAX_AGE_DAYS):
+        if day > now.date() or (now.date() - day) > timedelta(days=FRESH_BAR_DAYS):
             continue
         cur = r.get("price_currency")
         seen.add(t["symbol"])
         rows.append({"listingId": t["listingId"], "symbol": t["symbol"], "mic": t["mic"], "date": day.isoformat(),
                      "close": format(close, ".10g"), "currency": cur if isinstance(cur, str) and len(cur) == 3 else None})
-    return sorted(rows, key=lambda x: x["listingId"])
+    return rows
 
 
-def snapshot(rows, now):
+def merge(stored_rows, new_rows, targets, now):
+    """Latest close per target listing; drop unknown listings and closes older than KEEP_DAYS."""
+    known = {t["listingId"]: t for t in targets}
+    best = {}
+    for r in list(stored_rows) + list(new_rows):
+        t = known.get(r.get("listingId"))
+        if not t or r.get("symbol") != t["symbol"]:
+            continue
+        try:
+            day = datetime.fromisoformat(r["date"]).date()
+        except (KeyError, TypeError, ValueError):
+            continue
+        if (now.date() - day) > timedelta(days=KEEP_DAYS) or day > now.date():
+            continue
+        if r["listingId"] not in best or r["date"] >= best[r["listingId"]]["date"]:
+            best[r["listingId"]] = r
+    return sorted(best.values(), key=lambda x: x["listingId"])
+
+
+def usage_after(stored_usage, now, symbols):
+    month = now.strftime("%Y-%m")
+    used = stored_usage.get("symbols", 0) if isinstance(stored_usage, dict) and stored_usage.get("month") == month else 0
+    return {"month": month, "symbols": int(used) + symbols}
+
+
+def snapshot(rows, now, usage):
     if now.tzinfo is None or now.utcoffset() != timedelta(0):
         raise ValueError("UTC time required")
     return {"schemaVersion": 1, "source": "Marketstack", "sourceUrl": SOURCE, "scope": "eod_latest",
-            "checkedAt": now.isoformat(), "rows": rows}
+            "refresh": "rotation", "checkedAt": now.isoformat(), "usage": usage, "rows": rows}
 
 
-def publish(doc, env, client=None):
-    if env.get("GITHUB_REF") != "refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push", "schedule", "workflow_dispatch"}:
+def trusted(env):
+    return env.get("GITHUB_REF") == "refs/heads/main" and env.get("GITHUB_EVENT_NAME") in {"push", "schedule", "workflow_dispatch"}
+
+
+def read_stored(client):
+    from private_r2_archive import BUCKET
+    try:
+        body = client.get_object(Bucket=BUCKET, Key=KEY)["Body"]
+        try:
+            raw = body.read(16385)
+        finally:
+            body.close()
+        doc = json.loads(raw)
+        return doc if isinstance(doc, dict) and isinstance(doc.get("rows"), list) else None
+    except Exception:  # missing object or unreadable: start empty
+        return None
+
+
+def publish(doc, env, client):
+    if not trusted(env):
         raise ValueError("trusted publication only")
     if not doc["rows"]:
         raise ValueError("empty eligible snapshot; existing current object unchanged")
     from private_r2_archive import BUCKET
-    if client is None:
-        from lseg_current_n75 import storage_client
-        client = storage_client(env)
     raw = json.dumps(doc, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()
     if not 0 < len(raw) <= 16384:
         raise ValueError("snapshot size")
@@ -109,17 +160,41 @@ def publish(doc, env, client=None):
     return {"rows": len(doc["rows"]), "snapshotReadback": True}
 
 
-def main():
-    key = os.environ.get("STOCKWATCH_MARKETSTACK_API_KEY", "").strip()
+def run(env, client, get=fetch, now=None):
+    key = env.get("STOCKWATCH_MARKETSTACK_API_KEY", "").strip()
     if not key:
-        print("MARKETSTACK_CURRENT skipped: no key"); return 0
+        return {"status": "skipped_no_key"}
+    if not trusted(env):
+        return {"status": "skipped_untrusted_ref"}
+    now = now or datetime.now(timezone.utc).replace(microsecond=0)
     targets = load_targets()
-    now = datetime.now(timezone.utc).replace(microsecond=0)
-    rows = validate(fetch([t["symbol"] for t in targets], key), targets, now)
-    doc = snapshot(rows, now)
-    result = publish(doc, os.environ)
-    dates = sorted({r["date"] for r in rows})
-    print("MARKETSTACK_CURRENT " + json.dumps({"targets": len(targets), **result, "dates": dates}))
+    stored = read_stored(client) or {}
+    stored_rows = stored.get("rows", [])
+    pick = choose(targets, stored_rows)
+    usage = usage_after(stored.get("usage"), now, len(pick))
+    if usage["symbols"] > MONTHLY_CAP:
+        return {"status": "skipped_monthly_cap", "usage": usage_after(stored.get("usage"), now, 0)}
+    try:
+        payload = get([t["symbol"] for t in pick], key)
+    except HTTPError as e:
+        if e.code == 429:  # quota or rate limit: not billed, keep the stored object
+            return {"status": "skipped_provider_quota"}
+        raise
+    fresh = validate(payload, pick, now)
+    rows = merge(stored_rows, fresh, targets, now)
+    if not rows:
+        return {"status": "nothing_to_publish", "requested": len(pick)}
+    result = publish(snapshot(rows, now, usage), env, client)
+    return {"status": "published", "requested": len(pick), "fresh": len(fresh), **result, "usage": usage}
+
+
+def main():
+    env = dict(os.environ)
+    client = None
+    if env.get("STOCKWATCH_MARKETSTACK_API_KEY") and trusted(env):
+        from lseg_current_n75 import storage_client
+        client = storage_client(env)
+    print("MARKETSTACK_CURRENT " + json.dumps(run(env, client)))
     return 0
 
 
