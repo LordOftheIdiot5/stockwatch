@@ -28,7 +28,15 @@ def audit(get=fetch,now=None):
     for kind in HOSTS:
         m={};metrics[kind]=m
         def storage():
-            raw,_=get(HOSTS[kind]+"data.json");data=json.loads(raw);s=read(kind,"api/storage")
+            raw,_=get(HOSTS[kind]+"data.json");data=json.loads(raw)
+            require(data.get("kind")==kind and isinstance(data.get("version"),str),"Static reference identity mismatch")
+            m["staticVersion"]=data["version"]
+            try:s=read(kind,"api/storage")
+            except Exception as exc:
+                m["archiveHttp"]=getattr(exc,"code",None)
+                raise
+            m["archiveHttp"]=200
+            m["archiveVersion"]=s.get("version")
             require(s.get("kind")==kind and s.get("storage")=="cloudflare-d1" and s.get("status")=="ok","D1 unavailable or wrong service")
             require(s.get("version")==data.get("version"),"Deployed archive version differs from reference data")
             require(s.get("retainedReleases",0)>=1 and len(s.get("documents",[]))>=1,"Missing retained archive")
@@ -48,13 +56,36 @@ def audit(get=fetch,now=None):
                 elif s.get("marketCollector")!="configured; schedule not verified":
                     issue("crypto_collector_unknown","warning","Unexpected collector state; verify configuration")
         check(kind+"_d1",storage)
+        if kind=="crypto":
+            def worker():
+                # Independently detect old Worker code even when D1 is unavailable.
+                h=read(kind,"api/health")
+                m["workerVersion"]=h.get("version")
+                require(h.get("service")=="nordl-crypto" and h.get("status")=="ok","Worker health unavailable")
+                require(isinstance(m.get("staticVersion"),str) and h.get("version")==m["staticVersion"],"Worker and static reference versions differ")
+            check("crypto_worker_cutover",worker)
         def monitor():
-            s=read(kind,"api/source-monitor")
+            p=read(kind,"source-monitor.json")
+            if p.get("status")!="not-run":
+                require(p.get("schema")==1 and isinstance(p.get("rows"),list) and isinstance(p.get("checkedAt"),str),"Static monitor report invalid")
+                m["staticMonitorRows"]=len(p["rows"])
+                m["staticMonitorCheckedAt"]=p["checkedAt"]
+                # JSON.stringify-compatible for this schema (ordered fields, integer HTTP status, text/null).
+                require(all(type(r.get("http")) is int for r in p["rows"]),"Static monitor HTTP values invalid")
+                m["staticMonitorHash"]=hashlib.sha256(json.dumps(p,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode("utf-8")).hexdigest()
+            try:s=read(kind,"api/source-monitor")
+            except Exception as exc:
+                m["monitorHttp"]=getattr(exc,"code",None)
+                raise
+            m["monitorHttp"]=200
             if s.get("status")=="not-run":
+                require(p.get("status")=="not-run","Static monitor report exists but archive reports not-run")
                 m["sourceMonitor"]="not-run"
                 issue(kind+"_source_monitor_pending","warning","First scheduled source check not yet recorded")
                 return
             require(s.get("status")=="ok" and s.get("retainedRuns",0)>=1,"Source monitor archive unavailable")
+            m["archiveMonitorHash"]=s.get("reportId")
+            require(p.get("status")!="not-run" and s.get("reportId")==m.get("staticMonitorHash") and all(s.get(k)==v for k,v in p.items()),"Static monitor report differs from archived report")
             rows=s["rows"];require(len(rows)>=3 and len({r["id"] for r in rows})==len(rows),"Source coverage incomplete")
             require(all(r["status"] in ("baseline","changed","unchanged","unavailable") for r in rows),"Invalid source status")
             days=age(s["checkedAt"])

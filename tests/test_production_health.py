@@ -70,3 +70,16 @@ class HealthTests(unittest.TestCase):
             self.mapping_fixture(d)
             result=self.run_fixture(require_gleif=True,local_root=Path(d),now=datetime(2026,11,23,2,tzinfo=timezone.utc))
             self.assertIn("gleif_refresh",[x["code"] for x in result["issues"]])
+
+    def test_pull_requests_do_not_probe_production_or_publish_diagnostics(self):
+        workflow=(Path(__file__).resolve().parents[1]/".github/workflows/production-health.yml").read_text(encoding="utf-8")
+        guard="        if: github.event_name != 'pull_request'"
+        for name in ("Check actual public production endpoints","Check Sentinel and Crypto permanent dataset health","Install browser monitor","Check rendered Energy, Stockwatch and Leivro functions","Save diagnostics","Flag production failure"):
+            step=workflow.split("      - name: "+name+"\n",1)[1].split("\n      - ",1)[0]
+            self.assertIn(guard,step.splitlines(),name)
+        self.assertIn("    - cron: '17 * * * *'",workflow)
+        self.assertIn("  workflow_dispatch:",workflow)
+        self.assertIn("    workflows: ['Deploy dashboard']",workflow)
+        self.assertIn("github.event.workflow_run.conclusion == 'success'",workflow)
+        self.assertIn("python -m unittest discover -s tests -p 'test_production_health.py' -v",workflow)
+        self.assertIn("python -m unittest discover -s tests -p 'test_nordl_intelligence_health.py' -v",workflow)

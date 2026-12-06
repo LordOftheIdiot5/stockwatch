@@ -35,6 +35,19 @@ class PublicPagesTest(unittest.TestCase):
                     self.assertIn("python scripts/verify_pages_release.py",workflow)
                 uploads.append(path.name)
         self.assertEqual(sorted(uploads),["open-data.yml","pages.yml","scan.yml"])
+    def test_private_m00_documentation_does_not_trigger_pages(self):
+        import fnmatch
+        workflow=(ROOT/".github/workflows/pages.yml").read_text(encoding="utf-8")
+        push=workflow.split("  push:\n",1)[1].split("  workflow_dispatch:",1)[0]
+        self.assertIn("    branches: [main]",push)
+        filters=[line.strip()[3:-1] for line in push.split("    paths-ignore:\n",1)[1].splitlines() if line.strip().startswith("- '")]
+        self.assertEqual(filters,["docs/NORDL-EXECUTION-LOG.md","docs/NORDL-M00-*.md"])
+        def ignored(p):return any(fnmatch.fnmatchcase(p,f) for f in filters)
+        self.assertTrue(ignored("docs/NORDL-EXECUTION-LOG.md"))
+        self.assertTrue(ignored("docs/NORDL-M00-DATA-BASELINE.md"))
+        for p in json.loads(MANIFEST.read_text())["files"]+["data/news-store/2026-12.json","data/sec-companyfacts/0001045810.json","scripts/build_public_pages_v122.py","scripts/public-pages-manifest-v122.json",".github/workflows/pages.yml"]:
+            self.assertFalse(ignored(p),p)
+        self.assertIn("  workflow_dispatch:",workflow)
     def test_unknown_paths_not_published_and_symlink_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             base=Path(d);root=base/"repo";root.mkdir()
