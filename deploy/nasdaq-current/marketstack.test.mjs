@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateMarketstack,readMarketstack,marketstackHtml} from "./marketstack.mjs";
+import {coverageReport} from "./coverage.mjs";
+const now=Date.parse("2026-12-07T22:45:00Z");
+const inventory=[{id:"ref:XSWX:NESN",mic:"XSWX",name:"Nestlé <test>"},{id:"grid:XTKS:6501",mic:"XTKS",name:"Hitachi"}];
+const row={listingId:"ref:XSWX:NESN",symbol:"NESN.SW",mic:"XSWX",date:"2026-12-04",close:"81.5",currency:"CHF"};
+const doc={schemaVersion:1,source:"Marketstack",sourceUrl:"https://marketstack.com/",scope:"eod_latest",checkedAt:"2026-12-07T22:40:00+00:00",rows:[row]};
+test("valid closes count toward coverage and render escaped",()=>{const r=validateMarketstack(doc,inventory,now);assert.equal(r.length,1);const c=coverageReport(inventory,{Marketstack:r},[],now);assert.equal(c.combined,1);const h=marketstackHtml(r);assert.match(h,/Nestlé &lt;test&gt;/);assert.match(h,/81.5 CHF/);assert.match(h,/Not a live quote/)});
+test("rejects unknown listing, wrong MIC, bad close, stale or future bar",()=>{for(const r of [{...row,listingId:"ref:XSWX:XXX"},{...row,mic:"XSTO"},{...row,close:"0"},{...row,close:"abc"},{...row,date:"2026-11-20"},{...row,date:"2026-12-09"},{...row,currency:"chf"}])assert.equal(validateMarketstack({...doc,rows:[r]},inventory,now).length,0)});
+test("fails closed on duplicates, wrong scope, stale check or disabled",async()=>{assert.equal(validateMarketstack({...doc,rows:[row,row]},inventory,now).length,0);assert.equal(validateMarketstack({...doc,scope:"intraday"},inventory,now).length,0);assert.equal(validateMarketstack(doc,inventory,now+5*86400000).length,0);assert.equal((await readMarketstack({MARKETSTACK_DISPLAY_DISABLED:"true"},inventory,now)).length,0);assert.equal((await readMarketstack({REFERENCES:{get:async()=>null}},inventory,now)).length,0)});
