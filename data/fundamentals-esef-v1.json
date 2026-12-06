@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "dataset": "esef-annual-fundamentals",
+ "asOf": null,
+ "generated": null,
+ "source": "https://filings.xbrl.org/",
+ "sourceTerms": "filings.xbrl.org (XBRL International): its About page states there are no restrictions on how the data can be used.",
+ "notice": "Annual figures as tagged by each company in its ESEF annual report (IFRS), taken from filings.xbrl.org. Only facts without extra dimensions are used, and a figure is kept only when every version of the report agrees. Whether a figure is the group (consolidated) total is not independently verified. The listing-to-company match is an exact ISIN, market and FIGI join to the issuer's LEI, not reviewed by a person. Not investment advice.",
+ "companies": [],
+ "coverage": {
+  "companies": 0,
+  "listings": 0,
+  "storedIssuers": 0,
+  "periodEndYears": {}
+ },
+ "status": "awaiting_first_publication"
+}
