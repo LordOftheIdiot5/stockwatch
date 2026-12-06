@@ -1,0 +1,26 @@
+name: Marketstack remaining-listing probe
+on:
+  pull_request:
+    paths:
+      - 'scripts/marketstack_remaining_probe.py'
+      - '.github/workflows/marketstack-remaining-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: marketstack-remaining-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: One OpenFIGI + one Marketstack request; counts only, no prices
+        env:
+          STOCKWATCH_MARKETSTACK_API_KEY: ${{ secrets.STOCKWATCH_MARKETSTACK_API_KEY }}
+          STOCKWATCH_OPENFIGI_KEY: ${{ secrets.STOCKWATCH_OPENFIGI_KEY }}
+        run: python scripts/marketstack_remaining_probe.py
