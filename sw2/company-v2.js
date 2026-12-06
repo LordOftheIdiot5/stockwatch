@@ -47,6 +47,28 @@ function spark(values) {
   return `<svg class="cp-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Last ${v.length} closes, from ${lo} to ${hi}"><path d="${d}L${W},${H}L0,${H}Z" class="a"/><path d="${d}" class="l"/></svg>`;
 }
 
+// ESEF annual figures, exactly as tagged in the filing.
+const big = (v, ccy) => {
+  const x = Number(v); if (!Number.isFinite(x)) return "–";
+  const a = Math.abs(x), s = x < 0 ? "−" : "";
+  const [n, u] = a >= 1e9 ? [a / 1e9, " bn"] : a >= 1e6 ? [a / 1e6, " m"] : a >= 1e3 ? [a / 1e3, " k"] : [a, ""];
+  return `${s}${n.toLocaleString("en-GB", { maximumFractionDigits: n >= 100 ? 0 : 1 })}${u} ${ccy}`;
+};
+function fundCard(f) {
+  if (!f) return "";
+  const m = f.metrics, ccy = f.currency, end = new Date(f.periodEnd + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const net = m.parentNetIncome ?? m.netIncome, eq = m.parentEquity ?? m.equity;
+  const rows = [["Revenue", m.revenue], ["Operating profit", m.operatingIncome], [m.parentNetIncome ? "Net profit to shareholders" : "Net profit", net],
+    ["Operating cash flow", m.operatingCashFlow], ["Total assets", m.assets], [m.parentEquity ? "Equity to shareholders" : "Equity", eq], ["Cash", m.cash]].filter(([, v]) => v !== undefined);
+  const ratios = [];
+  if (m.revenue && Number(m.revenue) > 0 && net !== undefined) ratios.push(["Net margin", (Number(net) / Number(m.revenue) * 100).toFixed(1) + "%"]);
+  if (m.assets && m.equity) ratios.push(["Equity ratio", (Number(m.equity) / Number(m.assets) * 100).toFixed(1) + "%"]);
+  const src = f.filings[0];
+  return `<div class="nk-card cp-fund"><div class="cp-fund-top"><p class="nk-label">Annual report · year to ${esc(end)}</p><span class="nk-chip">${esc(ccy)}</span></div>
+    <dl class="cp-fund-grid">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(big(v, ccy))}</dd></div>`).join("")}${ratios.map(([k, v]) => `<div class="ratio"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    <p class="nk-source">As tagged in the company's ESEF annual report (IFRS)${src?.published ? `, published ${esc(src.published)}` : ""}. Whether these are group totals is not independently verified. <a href="${esc(safeUrl(src?.url) || "#")}" target="_blank" rel="noopener noreferrer">The filing on filings.xbrl.org ↗</a></p></div>`;
+}
+
 function renderList(all, news) {
   const counts = new Map();
   const cut = Date.now() - 7 * 864e5;
@@ -57,7 +79,7 @@ function renderList(all, news) {
       <label class="nw-q"><span class="sw2-sr">Search companies</span><input type="search" id="cp-q" placeholder="Search a company, ticker or ISIN…" autocomplete="off"></label>
       <label><span>Exchange</span><select id="cp-venue"><option value="">All exchanges</option>${venues.map((v) => `<option>${esc(v)}</option>`).join("")}</select></label>
       <label><span>Sector</span><select id="cp-sector"><option value="">All sectors</option>${sectors.map((v) => `<option>${esc(v)}</option>`).join("")}</select></label>
-      <label><span>Coverage</span><select id="cp-group"><option value="">All tracked</option><option value="scan">Hourly scan</option><option value="other">Other tracked listings</option><option value="news">With news this week</option></select></label>
+      <label><span>Coverage</span><select id="cp-group"><option value="">All tracked</option><option value="scan">Hourly scan</option><option value="other">Other tracked listings</option><option value="news">With news this week</option><option value="fund">With annual report figures</option></select></label>
     </form>
     <p class="nw-count" id="cp-count"></p>
     <div class="cp-table-wrap"><table class="cp-table"><thead><tr><th>Company</th><th>Exchange</th><th>Sector</th><th class="n">Last move</th><th class="n">News 7d</th><th>Coverage</th></tr></thead><tbody id="cp-rows"></tbody></table></div>`;
@@ -65,12 +87,12 @@ function renderList(all, news) {
     const q = norm($("cp-q").value.trim()), v = $("cp-venue").value, s = $("cp-sector").value, g = $("cp-group").value;
     const rows = all.filter((u) => (!q || norm(u.name).includes(q) || norm(u.id).includes(q) || norm(u.isin).includes(q) || norm(u.symbol).includes(q))
       && (!v || u.venue === v) && (!s || u.sector === s)
-      && (!g || (g === "scan" ? u.c : g === "other" ? !u.c : counts.get(u.id))))
+      && (!g || (g === "scan" ? u.c : g === "other" ? !u.c : g === "fund" ? u.fund : counts.get(u.id))))
       .sort((a, b) => (counts.get(b.id) || 0) - (counts.get(a.id) || 0) || a.name.localeCompare(b.name));
     $("cp-count").textContent = `${nf(rows.length)} compan${rows.length === 1 ? "y" : "ies"}`;
     $("cp-rows").innerHTML = rows.slice(0, 600).map((u) => `<tr><td><a href="?id=${encodeURIComponent(u.id)}">${esc(u.name)}</a><span>${esc(u.c?.ticker || u.symbol || "")}</span></td><td>${esc(u.venue || "")}</td><td>${esc(u.sector || "")}</td>`
       + `<td class="n">${u.c && num(u.c.changePct) !== null ? `<b class="${u.c.changePct >= 0 ? "up" : "down"}">${esc(pct(u.c.changePct))}</b>` : '<span class="muted">exchange display</span>'}</td>`
-      + `<td class="n">${counts.get(u.id) ? nf(counts.get(u.id)) : '<span class="muted">0</span>'}</td><td><span class="nk-chip">${esc(GROUP[u.group] || "Tracked")}</span></td></tr>`).join("");
+      + `<td class="n">${counts.get(u.id) ? nf(counts.get(u.id)) : '<span class="muted">0</span>'}</td><td><span class="nk-chip">${esc(GROUP[u.group] || "Tracked")}</span>${u.fund ? '<span class="nk-chip cp-fundchip">Annual figures</span>' : ""}</td></tr>`).join("");
   };
   for (const id of ["cp-q", "cp-venue", "cp-sector", "cp-group"]) $(id).addEventListener("input", draw);
   $("cp-filters").addEventListener("submit", (e) => e.preventDefault());
@@ -94,11 +116,12 @@ function renderCompany(u, all, news) {
        <a class="nk-button nk-button--ghost" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a>
        ${safeUrl(u.listingSource) ? `<a class="cp-out" href="${esc(u.listingSource)}" target="_blank" rel="noopener noreferrer">Listing on the exchange website ↗</a>` : ""}</div>`;
   const holds = [["Identity (exchange, ISIN, FIGI)", !!(u.isin || u.figi || u.mic)], ["Sector", !!u.sector], ["Daily price and signals", !!c],
-    ["News archive", mine.length > 0 || (u.newsRecords || 0) > 0], ["Annual report figures (ESEF)", !!u.fundamentalsAvailable], ["Operating metrics", !!u.operatingMetricsAvailable]];
+    ["News archive", mine.length > 0 || (u.newsRecords || 0) > 0], ["Annual report figures (ESEF)", !!(u.fund || u.fundamentalsAvailable)], ["Operating metrics", !!u.operatingMetricsAvailable]];
   const peers = all.filter((x) => x.id !== u.id && x.sector && x.sector === u.sector).sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || a.name.localeCompare(b.name)).slice(0, 12);
   $("cp-view").innerHTML = `<div class="cp-grid">
       <div class="cp-main">
         ${priceCard}
+        ${fundCard(u.fund)}
         <section class="cp-news" aria-labelledby="cp-news-h"><div class="sw2-head"><h2 id="cp-news-h">News and filings</h2><a class="sw2-more" href="news-preview.html?company=${encodeURIComponent(u.id)}">All news for ${esc(u.name)} →</a></div>
           <ul class="sw2-news cp-newslist">${mine.slice(0, 15).map((x) => {
             const link = safeUrl(x.url), text = x.english || x.headline, lang = x.english || !x.lang || x.lang === "en" ? "" : x.lang.toUpperCase();
@@ -118,11 +141,12 @@ function renderCompany(u, all, news) {
 async function main() {
   const id = new URLSearchParams(location.search).get("id");
   const now = new Date(), m = now.toISOString().slice(0, 7), pm = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
-  const want = { signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
+  const want = { fund: "data/fundamentals-esef-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
   if (id) Object.assign(want, { monthA: `data/news-store/${m}.json`, monthB: `data/news-universe/${m}.json`, prevA: `data/news-store/${pm}.json`, prevB: `data/news-universe/${pm}.json` });
   const keys = Object.keys(want), vals = await Promise.all(keys.map((k) => load(want[k])));
   const d = Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
   const all = universe(d), news = newsRows(d);
+  for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = f; }
   const f = $("cp-fresh"); if (d.signals?.generated) { f.dataset.fresh = "fresh"; f.lastElementChild.textContent = "Updated " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
   const u = id && all.find((x) => x.id === id || x.c?.ticker === id);
   if (id && !u) { $("cp-title").textContent = "Company not found"; $("cp-lede").innerHTML = `We do not track “${esc(id)}”. <a href="company-preview.html">See all companies</a>.`; return; }
