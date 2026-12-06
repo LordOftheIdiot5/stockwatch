@@ -267,13 +267,18 @@
     "sw2/stockwatch-v2.css",
     "sw2/stockwatch-v2.js",
     "kit/v1/nordl-kit.css",
-    "brand/world-equalearth-sw2.svg"
+    "brand/world-equalearth-sw2.svg",
+    "news-preview.html",
+    "sw2/news-v2.js",
+    "sw2/news-v2.css"
   ],
   "patterns": [
     "data/news-store/index.json",
     "data/news-store/[0-9]{4}-[0-9]{2}\\.json",
     "data/sec-companyfacts/index.json",
-    "data/sec-companyfacts/[0-9]{10}\\.json"
+    "data/sec-companyfacts/[0-9]{10}\\.json",
+    "data/news-universe/(index|latest)\\.json",
+    "data/news-universe/[0-9]{4}-[0-9]{2}\\.json"
   ],
   "excludedReview": [
     "data/seen.json",

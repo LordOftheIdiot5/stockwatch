@@ -17,7 +17,7 @@ def build(root, out, manifest):
         raise ValueError("Output must not already exist")
     paths = set(manifest["files"])
     patterns = [re.compile(p) for p in manifest["patterns"]]
-    for folder in ("data/news-store", "data/sec-companyfacts"):
+    for folder in ("data/news-store", "data/sec-companyfacts", "data/news-universe"):
         d = root / folder
         if d.is_symlink():
             raise ValueError("Symlinked source directory")

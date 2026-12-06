@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p04">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p05">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -37,8 +37,9 @@
         <a href="investment-themes.html">Investment themes</a>
       </div>
       <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="#news">News today <span class="sw2-badge" id="sw2-news-badge"></span></a>
+        <a href="news-preview.html">All news</a>
         <a href="#filings">Latest filings</a>
-        <a href="news.html">News</a>
         <a href="calendar.html">Calendar</a>
       </div>
       <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
@@ -98,9 +99,17 @@
           </div>
           <div class="sw2-map-stage" id="sw2-map-stage"></div>
           <ul class="sw2-exlist" id="sw2-exlist" aria-label="Exchanges: click to zoom to one"></ul>
-          <figcaption class="sw2-map-cap"><span><i class="sw2-key up"></i>up</span><span><i class="sw2-key down"></i>down</span><span><i class="sw2-key pulse"></i>unusual move (2σ+)</span><span><i class="sw2-key tracked"></i>tracked, price on the exchange display</span><span>Drag to move, scroll or pinch to zoom; names appear as you zoom in.</span></figcaption>
+          <figcaption class="sw2-map-cap"><span><i class="sw2-key up"></i>up</span><span><i class="sw2-key down"></i>down</span><span><i class="sw2-key pulse"></i>unusual move (2σ+)</span><span><i class="sw2-key tracked"></i>tracked, price on the exchange display</span><span><i class="sw2-key newsring"></i>news today</span><span>Drag to move, scroll or pinch to zoom; names appear as you zoom in.</span></figcaption>
         </figure>
       </div>
+    </section>
+
+    <section id="news" class="sw2-section" aria-labelledby="h-news">
+      <div class="sw2-head"><div><p class="nk-label">News &amp; filings</p><h2 id="h-news">News today</h2></div>
+        <a class="sw2-more" href="news-preview.html">All news →</a></div>
+      <p class="nk-meaning" id="sw2-news-note">Headlines and exchange disclosures about the companies we track, newest first. Weak name matches are hidden.</p>
+      <div class="sw2-chips" id="sw2-news-types" role="group" aria-label="Filter by type"></div>
+      <ul class="sw2-news" id="sw2-news-list"></ul>
     </section>
 
     <section id="heatmap" class="sw2-section" aria-labelledby="h-heat">
@@ -123,7 +132,7 @@
         <p class="nk-label">News &amp; filings</p><h2 id="h-filings">Latest filings and notices</h2>
         <p class="nk-meaning">Official filings and exchange notices, newest first.</p>
         <ul class="sw2-feed" id="sw2-filings"></ul>
-        <a class="sw2-more" href="news.html">All news and filings →</a>
+        <a class="sw2-more" href="news-preview.html">All news and filings →</a>
       </section>
     </div>
 
@@ -155,6 +164,6 @@
   </main>
 </div>
 <div class="sw2-tip" id="sw2-tip" role="tooltip" hidden></div>
-<script type="module" src="sw2/stockwatch-v2.js?v=p04"></script>
+<script type="module" src="sw2/stockwatch-v2.js?v=p05"></script>
 </body>
 </html>
