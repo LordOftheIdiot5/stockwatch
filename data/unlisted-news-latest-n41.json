@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-06T20:25:53.946179+00:00",
+  "attemptedAt": "2026-12-06T20:38:19.650882+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -586,13 +586,13 @@
       "dateType": "reported publication time"
     },
     {
-      "id": "web-82c9bb6a563688ffeb0d97bff5cd0528b10a3179a6efefb99ef08f02865db003",
+      "id": "web-ff3326815038b87d67143105a40cb07d51abe8a84d216bbeb0b6f6d6eafef21b",
       "company": "iceye",
-      "date": "2026-12-06T12:07:02+00:00",
+      "date": "2026-12-06T12:27:02+00:00",
       "category": "General",
       "title": "Iceye Bids to Buy Avio: Is This How Europe Finally Catches Up to SpaceX?",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcUZiaExXSG00ZFB2aE1tWVpKUzRRVHZkbGtjampBLVUydW9tVTNJeGJjOU96UFQ3Rmk1TWhTbG9zQjJuM1FMX1cxVmVOTk9yamNDTzN1UzA2b3NuX3U2aXdVaDZvVG1kYmRJRG9FazJKSHJWRVNVaUlLRHJJTF8xSE1JUTZGSVoza3A0UUJwaWR5ZTZ2X0hXVWNkcnJjXzdnLWFTbHZtY09TSjVpZlNOYnY0dw?oc=5",
-      "publisher": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVXh4d1NYUmZYbVk2U1JHUThYT2FuZFJ3dlR0Wnd5ZlJ3RF80YXV6eXhfUEllS0tFVlRWX1djOFRFb0YwcHlXWFNDbHV1XzdzZ1d4NEpsN2p6NVQzbUc2R2lwLTRueDJhdHVrMi0tbTNfaVdGbTVqajdlOUFnTThpVmZxMnJocTgtQ2RKUndkMEFPYXhFVlE?oc=5",
+      "publisher": "Yahoo Finance",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1281,64 +1281,54 @@
       "retainedReferences": 2
     },
     "mistral": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 15
     },
     "helsing": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "retainedReferences": 2
     },
     "monumental": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "iceye": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 15,
+      "retainedReferences": 15
     },
     "quantum-systems": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 6,
+      "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 13,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 9,
+      "retainedReferences": 13
     },
     "rocsys": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 15
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
