@@ -25,4 +25,10 @@ class ExpandedQueueTests(unittest.TestCase):
             with self.subTest(a=a),self.assertRaises(ValueError):parse(html.replace(a,b),base,extra)
         extra["records"][0]["id"]="a"
         with self.assertRaises(ValueError):parse(html,base,extra)
+class ReviewedMarketTests(unittest.TestCase):
+    def test_reviewed_oslo_market_is_known(self):
+        from expanded_price_recovery_n75 import reviewed_mics
+        r=reviewed_mics()
+        self.assertEqual(r.get("registry:XOSL:BBG00BVLQCB7"),"MERK")
+        self.assertTrue(set(r.values())<={"XOSL","MERK","XOAS"})
 if __name__=="__main__":unittest.main()

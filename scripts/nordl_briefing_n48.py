@@ -128,7 +128,7 @@ class CoverageParagraph(HTMLParser):
     def handle_endtag(self,tag):
         if tag=="p" and self.paragraph:
             line=" ".join("".join(self.parts).split())
-            m=re.fullmatch(r"Combined dated coverage: (\d+) / (\d+) · (\d+) unique additional listings from current Nasdaq/Euronext(?:/Aquis(?:/Cboe)?)? snapshots beyond (\d+) existing dated listings\. Not a completed-session freshness count\.",line)
+            m=re.fullmatch(r"Combined dated coverage: (\d+) / (\d+) · (\d+) unique additional listings from current Nasdaq/Euronext(?:/Aquis(?:/Cboe)?)?(?:/LSEG)?(?:/TRADEcho)?(?:/Marketstack)? snapshots beyond (\d+) existing dated listings\. Not a completed-session freshness count\.",line)
             if m:self.matches.append(tuple(map(int,m.groups())))
             self.paragraph=False;self.parts=[]
 def current_coverage(html,baseline,as_of,observed_at):
