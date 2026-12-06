@@ -82,7 +82,7 @@ function render() {
     if (d !== last) { html += `<h2 class="nw-day">${esc(dayLabel(x.published))}</h2>`; last = d; }
     const u = safeUrl(x.url), text = x.english || x.headline, lang = x.english || !x.lang || x.lang === "en" ? "" : x.lang.toUpperCase();
     const cat = x.type === "disclosure" ? "Filing" : x.category !== "General" ? x.category.replace(" / results", "") : "";
-    const companyLink = x.scope === "scan" ? "company.html?ticker=" + encodeURIComponent(x.ticker) : "?company=" + encodeURIComponent(x.ticker);
+    const companyLink = "company-preview.html?id=" + encodeURIComponent(x.ticker);
     html += `<article class="nw-item"><div class="co"><a href="${companyLink}">${esc(x.name)}</a><span>${esc(x.venue || "")}${x.sector ? " · " + esc(x.sector) : ""}</span></div>`
       + `<a class="hl" href="${esc(u || "#")}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
       + `<div class="meta">${cat ? `<span class="nk-chip">${esc(cat)}</span>` : ""}${lang ? `<span class="lang">${esc(lang)}</span>` : ""}${esc(x.publisher || "")} · ${esc(timeLabel(x.published))}`
@@ -107,7 +107,7 @@ function renderCompany() {
   const x = state.rows.find((r) => r.ticker === state.company);
   box.hidden = false;
   box.innerHTML = `<b>${esc(x ? x.name : state.company)}</b><span>${esc(x?.venue || "")}${x?.sector ? " · " + esc(x.sector) : ""}</span>`
-    + (x?.scope === "scan" ? `<a href="company.html?ticker=${encodeURIComponent(state.company)}">Company page →</a>` : "")
+    + `<a href="company-preview.html?id=${encodeURIComponent(state.company)}">Company page →</a>`
     + `<a href="#" id="nw-clear">Show all companies</a>`;
   $("nw-clear").addEventListener("click", (e) => { e.preventDefault(); state.company = ""; state.shown = PAGE; render(); });
 }
