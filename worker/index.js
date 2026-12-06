@@ -8,7 +8,7 @@ export default {async fetch(request,env){const url=new URL(request.url);const pa
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
  if(path==='/api/health'&&request.method==='GET'){
   if(!env.DB)return json({status:'unconfigured',storage:'d1'},503);
-  try {const row=await env.DB.prepare('SELECT COUNT(*) AS articles FROM news_items').first();return json({status:'ok',storage:'d1',articles:Number(row?.articles||0)});}
+  try {const row=await env.DB.prepare('SELECT articles FROM news_archive_count WHERE singleton=1').first();if(!Number.isSafeInteger(row?.articles)||row.articles<0)throw Error('News count unavailable');return json({status:'ok',storage:'d1',articles:row.articles});}
   catch{return json({status:'database_error',storage:'d1'},503)}
  }
  if(path==='/api/catalog'&&request.method==='GET')return json({"schemaVersion":1,"version":"45-preview","notice":"Public descriptive metadata only. No licence to redistribute underlying records is granted. Product availability and rights require separate agreements.","datasets":[{"id":"instrument-reference","title":"European listing and FIGI discovery","category":"Equity identity","status":"reference metadata","sourceUrl":"https://www.openfigi.com/api/documentation","accessPolicy":"Metadata discovery; review source rights before resale","description":"Venue-level instrument identification and research candidates, not verified active listings or quotes."},{"id":"energy-spot","title":"Brent and WTI daily spot observations","category":"Energy oil","status":"connected official observations","sourceUrl":"https://www.eia.gov/opendata/","accessPolicy":"Source attribution and applicable series rights","description":"Dated EIA energy market observations, not executable securities."},{"id":"fx","title":"ECB reference FX rates","category":"Currency FX","status":"connected reference observations","sourceUrl":"https://data.ecb.europa.eu/","accessPolicy":"Review ECB reuse terms; reference rates only","description":"Reference exchange-rate observations, no trade execution or guaranteed conversion rates."},{"id":"rates","title":"US government yield and policy rates","category":"Macroeconomics","status":"connected official series","sourceUrl":"https://fred.stlouisfed.org/","accessPolicy":"Per-series source and reuse rights apply","description":"Treasury yield and monetary context from official statistical series."},{"id":"trade","title":"GDP and trade statistics","category":"Macroeconomics trade","status":"connected official series","sourceUrl":"https://data.worldbank.org/","accessPolicy":"Indicator-level third-party exceptions apply","description":"Country-level economic statistics from the World Bank."},{"id":"shipping","title":"Shipping and freight indicators","category":"Maritime shipping","status":"selected series connected; broader rights pending","sourceUrl":"https://www.ams.usda.gov/services/transportation-analysis","accessPolicy":"Source-specific terms; Baltic indices not included","description":"Selected transportation and port context; no claim of comprehensive spot-rate coverage."},{"id":"euronext-history","title":"Private Euronext archive infrastructure","category":"Equity price history","status":"storage connection verified; collection disabled","sourceUrl":"https://marketdata.euronext.com/data-reporting-service/trades-file","accessPolicy":"No archive access or public redistribution; retention review pending","description":"Private exchange report archive infrastructure, not a historical market data product."},{"id":"company-financials","title":"Source-reviewed company financial statements","category":"Fundamentals","status":"initial issuer announcements linked; broader collection pending","sourceUrl":"https://www.esma.europa.eu/issuer-disclosure/electronic-reporting","accessPolicy":"Source-specific filing review before publication or resale","description":"Reported figures with source evidence, time period and currency; no fabricated values."}]});
@@ -29,9 +29,29 @@ export default {async fetch(request,env){const url=new URL(request.url);const pa
   if(+(request.headers.get('content-length')||0)>450000)return json({error:'too_large'},413);
   let payload;try{const raw=await request.text();if(new TextEncoder().encode(raw).length>450000)return json({error:'too_large'},413);payload=JSON.parse(raw)}catch{return json({error:'invalid_json'},400)}
   if(!payload||!Array.isArray(payload.items)||payload.items.length>150||payload.items.some(x=>!validItem(x)))return json({error:'invalid_items'},400);
-  const recorded=new Date().toISOString();const q=`INSERT INTO news_items (id,ticker,company_name,sector,kind,headline,original_language,translated_headline,publisher,original_url,published_at,recorded_at,source_match,regulatory) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET source_match=excluded.source_match WHERE source_match='unverified' AND excluded.source_match!='unverified'`;
-  const stmts=payload.items.map(x=>env.DB.prepare(q).bind(x.id,x.ticker,x.name||x.ticker,x.sector||'',x.type,x.headline,x.lang||'',x.english||'',x.publisher||'',x.url,new Date(x.published).toISOString(),recorded,x.match||'unverified',x.regulatory?1:0));
-  for(let i=0;i<stmts.length;i+=50)await env.DB.batch(stmts.slice(i,i+50));return json({accepted:stmts.length});
+  const recorded=new Date().toISOString();
+  // Preserve the original first-insert payload and first evidence upgrade, including on replay.
+  const unique=new Map();
+  for(const x of payload.items){
+   const match=x.match||'unverified',old=unique.get(x.id);
+   if(old){if(old[12]==='unverified'&&match!=='unverified')old[12]=match;continue;}
+   unique.set(x.id,[x.id,x.ticker,x.name||x.ticker,x.sector||'',x.type,x.headline,x.lang||'',x.english||'',x.publisher||'',x.url,new Date(x.published).toISOString(),recorded,match,x.regulatory?1:0]);
+  }
+  const q=`INSERT INTO news_items (id,ticker,company_name,sector,kind,headline,original_language,translated_headline,publisher,original_url,published_at,recorded_at,source_match,regulatory)
+SELECT ${Array.from({length:14},(_,i)=>"json_extract(value,'$["+i+"]')").join(",")} FROM json_each(?) WHERE 1
+ON CONFLICT(id) DO UPDATE SET source_match=excluded.source_match WHERE source_match='unverified' AND excluded.source_match!='unverified'`;
+  const encoder=new TextEncoder(),stmts=[];let parts=[],bytes=2;
+  const flush=()=>{if(parts.length)stmts.push(env.DB.prepare(q).bind('['+parts.join(',')+']'));parts=[];bytes=2;};
+  for(const row of unique.values()){
+   const value=JSON.stringify(row),size=encoder.encode(value).length;
+   if(size+2>64000)return json({error:'row_too_large'},413);
+   if(parts.length>=50||bytes+size+(parts.length?1:0)>64000)flush();
+   bytes+=size+(parts.length?1:0);parts.push(value);
+  }
+  flush();
+  if(stmts.length){const results=await env.DB.batch(stmts);if(!Array.isArray(results)||results.length!==stmts.length||results.some(x=>x.success!==true))return json({error:'database_error'},503);}
+  // Acknowledged input count is the existing contract, not number of newly inserted rows.
+  return json({accepted:payload.items.length});
  }
  return json({error:'not_found'},404)
 }};
