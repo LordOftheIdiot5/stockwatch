@@ -13,10 +13,16 @@ MAPPED="ISIN mapping available"
 UNMAPPED="Exact ISIN mapping needed"
 SOURCES={"Nasdaq","Euronext","Aquis","Cboe"}
 OPTIONAL_SOURCES={"LSEG","TRADEcho","Marketstack"}
+def reviewed_mics(path=None):
+    """Reviewed exchange overlay (N59c): listing id -> actual market MIC, as the display Worker applies it."""
+    doc=json.loads(Path(path or ROOT/"data/oslo-source-identities-n59c.json").read_text(encoding="utf-8"))
+    if doc.get("schemaVersion")!=1 or not isinstance(doc.get("records"),list):raise ValueError("Oslo identity schema")
+    return {r["listingId"]:r["mic"] for r in doc["records"] if r.get("mic") in ("XOSL","MERK","XOAS")}
 def count(s):
     if not re.fullmatch(r"[0-9]+",s):raise ValueError("invalid count")
     return int(s)
-def parse(body,base,expansion):
+def parse(body,base,expansion,reviewed=None):
+    reviewed=reviewed_mics() if reviewed is None else reviewed
     if base.get("schemaVersion")!=1 or expansion.get("schemaVersion")!=1 or expansion["baselineCount"]!=len(base["records"]):raise ValueError("inventory contract")
     inventory={r["id"]:("original",r) for r in base["records"]}
     if len(inventory)!=len(base["records"]):raise ValueError("duplicate baseline")
@@ -48,7 +54,7 @@ def parse(body,base,expansion):
         name,mic,ident,state=row
         if ident not in inventory or ident in missing or mic not in venues or state not in (MAPPED,UNMAPPED):raise ValueError("missing identity")
         cohort,ref=inventory[ident]
-        if ref.get("mic") and ref["mic"]!=mic:raise ValueError("MIC changed")
+        if ref.get("mic") and ref["mic"]!=mic and reviewed.get(ident)!=mic:raise ValueError("MIC changed")
         if cohort=="expansion" and ref["name"]!=name:raise ValueError("expanded name changed")
         mapped=state==MAPPED
         missing[ident]={"id":ident,"name":name,"mic":mic,"cohort":cohort,"identityMappingAvailable":mapped,"next":"review_permitted_source_and_observation" if mapped else "review_exact_listing_identity"}
