@@ -84,6 +84,108 @@ function renderHero(d) {
   fresh.lastElementChild.textContent = "Updated " + new Date(s.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
 }
 
+/* ---------- live Europe map ---------- */
+// Same projection as brand/europe-laea-sw2.svg (built from Natural Earth 1:50m, Lambert azimuthal equal-area).
+const PROJ = { lon0: 12.0, lat0: 54.0, r: 2279.7762, x0: -552.4912, y0: -512.4182, w: 1000, h: 1199 };
+function project(lon, lat) {
+  const rad = Math.PI / 180, l = (lon - PROJ.lon0) * rad, p = lat * rad, p0 = PROJ.lat0 * rad;
+  const k = Math.sqrt(2 / (1 + Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l)));
+  return [PROJ.r * k * Math.cos(p) * Math.sin(l) - PROJ.x0, -PROJ.r * k * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l)) - PROJ.y0];
+}
+// Exchange city, label side (x direction, y direction).
+const VENUES = {
+  // Oslo and Stockholm are nudged apart slightly so their large clusters do not overlap.
+  Oslo: { city: "Oslo", at: [9.9, 60.2], side: [-1, 0] }, Stockholm: { city: "Stockholm", at: [18.9, 59.3], side: [1, 0.25] },
+  Copenhagen: { city: "Copenhagen", at: [12.57, 55.68], side: [-1, 0.6] }, Helsinki: { city: "Helsinki", at: [24.94, 60.17], side: [1, -0.6] },
+  XETRA: { city: "Frankfurt · XETRA", at: [8.68, 50.11], side: [1, 0.2] }, Paris: { city: "Paris", at: [2.35, 48.86], side: [-1, 0.3] },
+  Milan: { city: "Milan", at: [9.19, 45.46], side: [1, 0.5] }, Vienna: { city: "Vienna", at: [16.37, 48.21], side: [1, 0] },
+  Brussels: { city: "Brussels", at: [4.35, 50.85], side: [-1, 0] }, Amsterdam: { city: "Amsterdam", at: [4.9, 52.37], side: [-1, -0.4] },
+  MCE: { city: "Madrid", at: [-3.7, 40.42], side: [1, 0.3] }, Irish: { city: "Dublin", at: [-6.26, 53.35], side: [1, -0.5] },
+};
+const DOT_R = 8.5, SPACING = 18.5, GOLDEN = Math.PI * (3 - Math.sqrt(5));
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function renderMap(d) {
+  const s = d.signals, stage = $("sw2-map-stage");
+  if (!s) { $("sw2-map").hidden = true; return; }
+  const date = s.marketComparisonDate;
+  const by = new Map();
+  for (const c of s.companies) { if (!by.has(c.exchange)) by.set(c.exchange, []); by.get(c.exchange).push(c); }
+  const venues = [...by].map(([ex, list]) => {
+    const v = VENUES[ex];
+    const live = list.filter((c) => num(c.changePct) !== null && c.date === date);
+    return { ex, v, list, med: median(live.map((c) => c.changePct)), at: v ? project(...v.at) : null };
+  }).sort((a, b) => b.list.length - a.list.length);
+  const placed = venues.filter((x) => x.at), elsewhere = venues.filter((x) => !x.at);
+  // Companies elsewhere get a small cluster in the bottom-right corner.
+  if (elsewhere.length) { const all = elsewhere.flatMap((x) => x.list); placed.push({ ex: "Elsewhere", v: { city: "Outside Europe", side: [-1, 0] }, list: all, med: median(all.map((c) => c.changePct).filter((p) => num(p) !== null)), at: [PROJ.w - 60, PROJ.h - 60], corner: true }); }
+
+  let dots = "", halos = "", labels = "", pulses = "";
+  const points = [];
+  placed.forEach((g, gi) => {
+    const list = [...g.list].sort((a, b) => Math.abs(b.excessSigma ?? b.sigma ?? 0) - Math.abs(a.excessSigma ?? a.sigma ?? 0));
+    const R = SPACING * 0.62 * Math.sqrt(list.length) + DOT_R + 10;
+    halos += `<circle class="halo" cx="${g.at[0].toFixed(1)}" cy="${g.at[1].toFixed(1)}" r="${R.toFixed(1)}" style="--hd:${(gi * 0.35).toFixed(2)}s"/>`;
+    list.forEach((c, i) => {
+      const rr = SPACING * 0.62 * Math.sqrt(i + 0.5), a = i * GOLDEN;
+      const x = g.at[0] + rr * Math.cos(a), y = g.at[1] + rr * Math.sin(a);
+      const stale = c.date !== date, sig = Math.abs(c.excessSigma ?? c.sigma ?? 0);
+      points.push({ x, y, c });
+      const delay = (0.25 + gi * 0.08 + i * 0.012).toFixed(3);
+      dots += `<circle class="dot${stale ? " stale" : ""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT_R}" style="fill:${moveColor(stale ? null : c.changePct)};--d:${delay}s" data-i="${points.length - 1}"/>`;
+      if (!stale && sig >= 2) pulses += `<circle class="pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT_R}" style="stroke:${c.changePct >= 0 ? "var(--sw2-up)" : "var(--sw2-down)"};--d:${(Number(delay) + 0.6).toFixed(2)}s"/>`;
+    });
+    const [sx, sy] = g.v.side, lx = g.at[0] + sx * (R + 8), ly = g.at[1] + sy * (R + 8);
+    const anchor = sx < 0 ? "end" : "start";
+    labels += `<g class="lab" style="--d:${(0.6 + gi * 0.08).toFixed(2)}s"><text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="${anchor}" class="city">${esc(g.v.city)}</text>`
+      + `<text x="${lx.toFixed(1)}" y="${(ly + 26).toFixed(1)}" text-anchor="${anchor}" class="stat">${g.list.length} · ${esc(pct(g.med))}</text></g>`;
+  });
+  stage.innerHTML = `<svg class="sw2-map-svg" viewBox="0 0 ${PROJ.w} ${PROJ.h}" role="img" aria-label="Map of Europe with ${s.companies.length} tracked companies at ${placed.length} exchanges, coloured by their last daily move">`
+    + `<defs><radialGradient id="sw2-glow"><stop offset="0" stop-color="#6ca8ff" stop-opacity=".22"/><stop offset="1" stop-color="#6ca8ff" stop-opacity="0"/></radialGradient>`
+    + `<linearGradient id="sw2-sweep" x1="0" x2="1"><stop offset="0" stop-color="#6ca8ff" stop-opacity="0"/><stop offset=".5" stop-color="#6ca8ff" stop-opacity=".07"/><stop offset="1" stop-color="#6ca8ff" stop-opacity="0"/></linearGradient></defs>`
+    + `<image href="brand/europe-laea-sw2.svg" x="0" y="0" width="${PROJ.w}" height="${PROJ.h}"/>`
+    + `<rect class="sweep" x="-300" y="0" width="300" height="${PROJ.h}" fill="url(#sw2-sweep)"/>`
+    + `<g class="halos">${halos}</g><g class="pulses">${pulses}</g><g class="dots">${dots}</g><g class="labels">${labels}</g>`
+    + `<circle class="focus" r="${DOT_R + 5}" visibility="hidden"/></svg>`;
+  const svg = stage.querySelector("svg"), focus = svg.querySelector(".focus");
+  const toSvg = (e) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * PROJ.w, (e.clientY - r.top) / r.height * PROJ.h, r.width / PROJ.w]; };
+  const nearest = (e) => {
+    const [x, y, k] = toSvg(e); let best = null, bd = (18 / k) ** 2;
+    for (const p of points) { const dd = (p.x - x) ** 2 + (p.y - y) ** 2; if (dd < bd) { bd = dd; best = p; } }
+    return best;
+  };
+  const tipFor = (c) => `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)} · ${esc(c.sector)}<br><span class="m">${esc(nf(c.close, 2))} ${esc(c.currency)} · ${esc(pct(c.changePct, 2))}</span>`
+    + (num(c.excessSigma ?? c.sigma) !== null ? `<br>${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move · volume ${esc(nf(c.rvol, 1))}× usual` : "")
+    + (c.date !== date ? `<br>Last price ${esc(day(c.date))}` : "");
+  svg.addEventListener("pointermove", (e) => {
+    const p = nearest(e);
+    if (!p) { focus.setAttribute("visibility", "hidden"); svg.style.cursor = ""; return hideTip(); }
+    focus.setAttribute("cx", p.x); focus.setAttribute("cy", p.y); focus.setAttribute("visibility", "visible"); svg.style.cursor = "pointer";
+    showTip(tipFor(p.c), e.clientX, e.clientY);
+  });
+  svg.addEventListener("pointerleave", () => { focus.setAttribute("visibility", "hidden"); hideTip(); });
+  svg.addEventListener("click", (e) => { const p = nearest(e); if (p) location.href = companyUrl(p.c.ticker); });
+  // Exchange list beside the map; hovering one lights up its cluster.
+  $("sw2-exlist").innerHTML = venues.map((g) => `<li data-ex="${esc(g.ex)}"><span class="nk-dot" style="background:${moveColor(g.med)}"></span><b>${esc(g.v ? g.v.city.split(" · ")[0] : g.ex)}</b><span>${g.list.length}</span><span class="m">${esc(pct(g.med))}</span></li>`).join("");
+  $("sw2-exlist").addEventListener("pointerover", (e) => {
+    const li = e.target.closest("li"); svg.classList.toggle("dim", !!li);
+    svg.querySelectorAll(".dot").forEach((n) => n.classList.toggle("lit", !!li && points[n.dataset.i].c.exchange === li.dataset.ex));
+  });
+  $("sw2-exlist").addEventListener("pointerleave", () => { svg.classList.remove("dim"); svg.querySelectorAll(".dot.lit").forEach((n) => n.classList.remove("lit")); });
+}
+
+/* ---------- count-up for the key numbers ---------- */
+function countUp(root) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  root.querySelectorAll(".nk-value").forEach((el) => {
+    const node = el.firstChild; if (!node || node.nodeType !== 3) return;
+    const m = node.textContent.match(/^([+−-]?)([\d,]+)(\.\d+)?(%?)$/); if (!m) return;
+    const target = Number((m[2] + (m[3] || "")).replace(/,/g, "")), dec = m[3] ? m[3].length - 1 : 0, t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / 1100), e = 1 - (1 - k) ** 3; node.textContent = m[1] + (target * e).toLocaleString("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[4]; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
 /* ---------- heatmap ---------- */
 function renderHeat(d) {
   const s = d.signals, box = $("sw2-heat");
@@ -234,8 +336,9 @@ async function main() {
   const keys = Object.keys(FILES);
   const vals = await Promise.all(keys.map((k) => load(FILES[k])));
   const d = Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
-  for (const [fn, f] of [["hero", renderHero], ["heat", renderHeat], ["movers", renderMovers], ["filings", renderFilings], ["macro", renderMacro], ["comm", renderComm], ["data", renderData]]) {
+  for (const [fn, f] of [["hero", renderHero], ["map", renderMap], ["heat", renderHeat], ["movers", renderMovers], ["filings", renderFilings], ["macro", renderMacro], ["comm", renderComm], ["data", renderData]]) {
     try { f(d); } catch (err) { console.error("Stockwatch overview section failed:", fn, err); }
   }
+  countUp($("sw2-kpis"));
 }
 main();

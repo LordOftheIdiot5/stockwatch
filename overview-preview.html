@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p01">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p02">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -70,9 +70,18 @@
     <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
 
     <section id="today" class="sw2-hero" aria-labelledby="sw2-headline">
-      <p class="nk-label" id="sw2-date">Today</p>
-      <h1 id="sw2-headline">Nordic and European listed companies, in one view</h1>
-      <p class="sw2-lede" id="sw2-lede">Prices, company news, filings, commodities and the real economy, collected from public and official sources every hour on weekdays.</p>
+      <div class="sw2-hero-grid">
+        <div class="sw2-hero-text">
+          <p class="nk-label" id="sw2-date">Today</p>
+          <h1 id="sw2-headline">Nordic and European listed companies, in one view</h1>
+          <p class="sw2-lede" id="sw2-lede">Prices, company news, filings, commodities and the real economy, collected from public and official sources every hour on weekdays.</p>
+          <ul class="sw2-exlist" id="sw2-exlist" aria-label="Exchanges today"></ul>
+        </div>
+        <figure class="sw2-map" id="sw2-map">
+          <div class="sw2-map-stage" id="sw2-map-stage"></div>
+          <figcaption class="sw2-map-cap"><span><i class="sw2-key up"></i>up</span><span><i class="sw2-key down"></i>down</span><span><i class="sw2-key pulse"></i>unusual move (2σ+)</span><span>Each dot is one company at its exchange. Hover for details, click to open.</span></figcaption>
+        </figure>
+      </div>
       <div class="sw2-kpis" id="sw2-kpis" aria-live="polite"></div>
     </section>
 
@@ -128,6 +137,6 @@
   </main>
 </div>
 <div class="sw2-tip" id="sw2-tip" role="tooltip" hidden></div>
-<script type="module" src="sw2/stockwatch-v2.js?v=p01"></script>
+<script type="module" src="sw2/stockwatch-v2.js?v=p02"></script>
 </body>
 </html>
