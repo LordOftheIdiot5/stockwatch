@@ -38,3 +38,17 @@ test("real expanded inventory is 521 distinct listings; reference-only additions
  assert.throws(()=>reportingInventory(base,{...extra,records:[...extra.records,extra.records[0]]}));
  assert.throws(()=>reportingInventory(base,{...extra,records:[{...extra.records[0],priceDate:"2026-12-04"}]}));
 });
+
+// Compare the single-pass attribution against a straightforward independent oracle.
+test("source attribution matches exhaustive overlap oracle across six feeds",()=>{
+ const names=["Nasdaq","Euronext","Aquis","Cboe","LSEG","TRADEcho"];
+ const base=Array.from({length:521},(_,i)=>({id:"L"+i,mic:"XHEL",priceDate:i%7===0?"2026-12-01":i%11===0?"2026-12-04":null}));
+ for(let trial=0;trial<20;trial++){
+  const groups=Object.fromEntries(names.map((name,j)=>[name,base.filter((r,i)=>(i*(j+3)+trial+j)%17<5).flatMap(r=>[{listingId:r.id},{listingId:r.id}]).concat({listingId:"unknown"})]));
+  const known=new Set(base.map(r=>r.id)),baseline=new Set(base.filter(r=>r.priceDate==="2026-12-01").map(r=>r.id));
+  const sets=Object.fromEntries(names.map(name=>[name,new Set(groups[name].map(r=>r.listingId).filter(id=>known.has(id)))]));
+  const expected=names.map(source=>{const rows=[...sets[source]],additional=rows.filter(id=>!baseline.has(id));return {source,observations:rows.length,additionalToBaseline:additional.length,exclusive:additional.filter(id=>names.every(other=>other===source||!sets[other].has(id))).length};});
+  const report=coverageReport(base,groups,[],now),union=new Set([...baseline,...Object.values(sets).flatMap(s=>[...s])]);
+  assert.deepEqual(report.sourceCounts,expected);assert.equal(report.combined,union.size);assert.equal(report.remaining,base.length-union.size);assert.equal(report.baseline,baseline.size);
+ }
+});
