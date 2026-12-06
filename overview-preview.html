@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p02">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p04">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -75,14 +75,32 @@
           <p class="nk-label" id="sw2-date">Today</p>
           <h1 id="sw2-headline">Nordic and European listed companies, in one view</h1>
           <p class="sw2-lede" id="sw2-lede">Prices, company news, filings, commodities and the real economy, collected from public and official sources every hour on weekdays.</p>
-          <ul class="sw2-exlist" id="sw2-exlist" aria-label="Exchanges today"></ul>
+          <div class="sw2-breadth" id="sw2-breadth"></div>
         </div>
+        <div class="sw2-hero-kpis"><div class="sw2-kpis" id="sw2-kpis" aria-live="polite"></div></div>
         <figure class="sw2-map" id="sw2-map">
+          <div class="sw2-map-bar">
+            <div class="sw2-seg" role="group" aria-label="Companies shown">
+              <button type="button" data-mode="all" aria-pressed="true">All <span id="sw2-n-all">521</span></button>
+              <button type="button" data-mode="watch" aria-pressed="false">Hourly scan <span id="sw2-n-watch">139</span></button>
+            </div>
+            <div class="sw2-find">
+              <label class="sw2-sr" for="sw2-search">Find a company</label>
+              <input id="sw2-search" type="search" placeholder="Find a company…" autocomplete="off" aria-controls="sw2-results" aria-expanded="false">
+              <ul id="sw2-results" class="sw2-results" role="listbox" hidden></ul>
+            </div>
+            <div class="sw2-zoom" role="group" aria-label="Map zoom">
+              <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+              <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+              <button type="button" data-zoom="reset" aria-label="Back to Europe">⤢</button>
+              <button type="button" data-zoom="world" aria-label="Show the whole world" class="sw2-world">World</button>
+            </div>
+          </div>
           <div class="sw2-map-stage" id="sw2-map-stage"></div>
-          <figcaption class="sw2-map-cap"><span><i class="sw2-key up"></i>up</span><span><i class="sw2-key down"></i>down</span><span><i class="sw2-key pulse"></i>unusual move (2σ+)</span><span>Each dot is one company at its exchange. Hover for details, click to open.</span></figcaption>
+          <ul class="sw2-exlist" id="sw2-exlist" aria-label="Exchanges: click to zoom to one"></ul>
+          <figcaption class="sw2-map-cap"><span><i class="sw2-key up"></i>up</span><span><i class="sw2-key down"></i>down</span><span><i class="sw2-key pulse"></i>unusual move (2σ+)</span><span><i class="sw2-key tracked"></i>tracked, price on the exchange display</span><span>Drag to move, scroll or pinch to zoom; names appear as you zoom in.</span></figcaption>
         </figure>
       </div>
-      <div class="sw2-kpis" id="sw2-kpis" aria-live="polite"></div>
     </section>
 
     <section id="heatmap" class="sw2-section" aria-labelledby="h-heat">
@@ -137,6 +155,6 @@
   </main>
 </div>
 <div class="sw2-tip" id="sw2-tip" role="tooltip" hidden></div>
-<script type="module" src="sw2/stockwatch-v2.js?v=p02"></script>
+<script type="module" src="sw2/stockwatch-v2.js?v=p04"></script>
 </body>
 </html>
