@@ -95,6 +95,12 @@ class BriefingTests(unittest.TestCase):
         self.assertIn("No national total",b.render(r))
         d["date"]="2026-11-01"
         self.assertIsNone(b.build(self.stock,self.freight,self.energy,self.leivro,self.as_of,us_grid=d)["daily"]["usGrid"])
+    def test_live_wording_with_all_current_sources(self):
+        # The coverage page names LSEG and TRADEcho since they were connected; Marketstack may follow.
+        for sources in ("Nasdaq/Euronext/Aquis/Cboe/LSEG/TRADEcho","Nasdaq/Euronext/Aquis/Cboe/LSEG/TRADEcho/Marketstack"):
+            html=f"<p><strong>Combined dated coverage: 2 / 2</strong> · 1 unique additional listings from current {sources} snapshots beyond 1 existing dated listings. Not a completed-session freshness count.</p>"
+            r=b.build(self.stock,self.freight,self.energy,self.leivro,self.as_of,live_html=html,observed_at="2026-12-02T13:00:00+00:00")
+            self.assertEqual(r["daily"]["currentPriceCoverage"]["combined"],2,sources)
     def test_expanded_inventory_reconciles_live_coverage(self):
         extra={"schemaVersion":1,"baselineCount":2,"reviewed":"2026-12-02","records":[{"id":"c","baselineMember":False,"priceDate":None,"priceStatus":"not_connected"}]}
         html="<p><strong>Combined dated coverage: 3 / 3</strong> · 2 unique additional listings from current Nasdaq/Euronext/Aquis/Cboe snapshots beyond 1 existing dated listings. Not a completed-session freshness count.</p>"

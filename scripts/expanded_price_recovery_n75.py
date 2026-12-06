@@ -12,7 +12,7 @@ EXPANDED=URL+"-expanded"
 MAPPED="ISIN mapping available"
 UNMAPPED="Exact ISIN mapping needed"
 SOURCES={"Nasdaq","Euronext","Aquis","Cboe"}
-OPTIONAL_SOURCES={"LSEG","TRADEcho"}
+OPTIONAL_SOURCES={"LSEG","TRADEcho","Marketstack"}
 def count(s):
     if not re.fullmatch(r"[0-9]+",s):raise ValueError("invalid count")
     return int(s)
