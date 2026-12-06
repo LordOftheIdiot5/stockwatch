@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockwatch news (preview) | Nordl</title>
+<meta name="description" content="News and exchange disclosures for every company Stockwatch tracks, searchable by company, exchange, sector and type.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p05">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="overview-preview.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation">
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="overview-preview.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="overview-preview.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="overview-preview.html#news">News today</a>
+        <a href="news-preview.html" aria-current="page">All news</a>
+        <a href="overview-preview.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="overview-preview.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="overview-preview.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="news.html">Classic news page</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="overview-preview.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Preview of the new news page · <a href="news.html">back to classic</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="nw-fresh"><span class="nk-dot"></span><span>Loading news…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="nw-head" aria-labelledby="nw-title">
+      <p class="nk-label">News &amp; filings</p>
+      <h1 id="nw-title">News for every company we track</h1>
+      <p class="sw2-lede" id="nw-lede">Headlines and exchange disclosures, newest first, with a link to every original source.</p>
+      <div class="nw-company" id="nw-company" hidden></div>
+    </section>
+
+    <form class="nw-filters" id="nw-filters" role="search" aria-label="Filter news">
+      <label class="nw-q"><span class="sw2-sr">Search headlines or companies</span><input type="search" id="nw-q" placeholder="Search a company or a word in the headline…" autocomplete="off"></label>
+      <label><span>Period</span><select id="nw-period"></select></label>
+      <label><span>Exchange</span><select id="nw-venue"><option value="">All exchanges</option></select></label>
+      <label><span>Sector</span><select id="nw-sector"><option value="">All sectors</option></select></label>
+      <label class="nw-check"><input type="checkbox" id="nw-weak"> Include weak name matches</label>
+      <label class="nw-check"><input type="checkbox" id="nw-routine"> Include routine notices</label>
+    </form>
+    <div class="sw2-chips" id="nw-types" role="group" aria-label="Filter by type"></div>
+
+    <div class="nw-body">
+      <section class="nw-list-wrap" aria-labelledby="nw-count">
+        <p class="nw-count" id="nw-count" aria-live="polite">Loading…</p>
+        <div id="nw-list"></div>
+        <button class="nk-button nk-button--ghost nw-more" id="nw-more" type="button" hidden>Show more</button>
+      </section>
+      <aside class="nw-rail" aria-label="Most covered companies">
+        <p class="nk-label">Most news in this view</p>
+        <ol class="nw-top" id="nw-top"></ol>
+        <p class="nk-source" id="nw-sources">Sources: the hourly scan's archive (139 companies, issuer filings, SEC EDGAR, open web) and the rotating search over every other tracked listing (Oslo NewsWeb, MFN, Google News). Original links only; nothing is rewritten.</p>
+      </aside>
+    </div>
+
+    <footer class="sw2-foot">
+      <p class="nk-source">Headlines belong to their publishers; we store the headline, time, source and link only. Weak name matches are kept for transparency and hidden by default.</p>
+      <p class="nk-source"><a href="news.html">Classic news page</a> · <a href="overview-preview.html">Overview</a> · <a href="https://nordl.dev/">nordl.dev</a></p>
+    </footer>
+  </main>
+</div>
+<script type="module" src="sw2/news-v2.js?v=n01"></script>
+</body>
+</html>

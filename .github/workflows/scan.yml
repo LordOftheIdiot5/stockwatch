@@ -77,6 +77,10 @@ jobs:
         continue-on-error: true
         run: python scripts/unlisted_news_n41.py
 
+      - name: Collect news for every tracked listing outside the hourly scan (rotating batch)
+        continue-on-error: true
+        run: python scripts/news_universe.py
+
       - name: Collect original Nasdaq Nordic notices (official bounded RSS)
         continue-on-error: true
         run: python scripts/nasdaq_nordic_notices.py

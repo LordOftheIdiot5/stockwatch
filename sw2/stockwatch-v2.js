@@ -3,7 +3,7 @@ const FILES = {
   signals: "data/signals.json", context: "data/context.json", econ: "data/economic-feeds.json",
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",
   catalog: "data/dataset-catalog.json", news: "data/news-latest.json", open: "data/open-data.json",
-  listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
+  listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", newsU: "data/news-universe/latest.json",
   coverage: "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2",
 };
 const $ = (id) => document.getElementById(id);
@@ -91,6 +91,46 @@ function renderHero(d) {
   fresh.lastElementChild.textContent = "Updated " + new Date(s.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
 }
 
+/* ---------- news: the hourly scan's archive plus every other tracked listing ---------- */
+const NEWS_TYPES = [["all", "All"], ["Earnings / results", "Results"], ["Dividends", "Dividends"], ["M&A", "M&A"], ["Contracts", "Contracts"], ["Guidance", "Guidance"], ["Management", "Management"], ["Capital & ownership", "Capital"], ["disclosure", "Filings"]];
+function allNews(d) {
+  const rows = [];
+  for (const x of d.news?.items || []) rows.push({ ...x, scope: "scan" });
+  for (const x of d.newsU?.items || []) rows.push({ ...x, scope: "universe" });
+  const seen = new Set();
+  return rows.filter((x) => x.url && !seen.has(x.url) && seen.add(x.url))
+    .filter((x) => x.identityTier !== "review_candidate" && !x.routine && !x.duplicate && !x.duplicateOf)
+    .sort((a, b) => String(b.published).localeCompare(String(a.published)));
+}
+function newsCounts(d) {
+  const cut = Date.now() - 24 * 36e5, m = new Map();
+  for (const x of allNews(d)) if (Date.parse(x.published) >= cut) m.set(x.ticker, (m.get(x.ticker) || 0) + 1);
+  return m;
+}
+const ago = (iso) => { const h = (Date.now() - Date.parse(iso)) / 36e5; return h < 1 ? Math.max(1, Math.round(h * 60)) + " min ago" : h < 24 ? Math.round(h) + " h ago" : day(iso); };
+function renderNewsToday(d) {
+  const all = allNews(d), box = $("sw2-news-list"), chips = $("sw2-news-types");
+  const day1 = all.filter((x) => Date.parse(x.published) >= Date.now() - 24 * 36e5);
+  const pool = day1.length >= 8 ? day1 : all.filter((x) => Date.parse(x.published) >= Date.now() - 72 * 36e5);
+  $("sw2-news-badge").textContent = day1.length ? nf(day1.length) : "";
+  const companies = new Set(pool.map((x) => x.ticker)).size;
+  $("sw2-news-note").textContent = `${nf(pool.length)} headlines and disclosures about ${nf(companies)} companies in the last ${day1.length >= 8 ? "24 hours" : "3 days"}, newest first. Weak name matches, routine notices and duplicates are hidden.`;
+  let type = "all";
+  const draw = () => {
+    const rows = pool.filter((x) => type === "all" || (type === "disclosure" ? x.type === "disclosure" : x.category === type)).slice(0, 12);
+    box.innerHTML = rows.map((x) => {
+      const u = safeUrl(x.url), text = x.english || x.headline, lang = x.english || !x.lang || x.lang === "en" ? "" : x.lang.toUpperCase();
+      const cat = x.type === "disclosure" ? "Filing" : x.category && x.category !== "General" ? x.category.replace(" / results", "") : "";
+      const company = x.scope === "scan" ? companyUrl(x.ticker) : "news-preview.html?company=" + encodeURIComponent(x.ticker);
+      return `<li><a class="co" href="${company}">${esc(titleCase(x.name || x.ticker))}</a><a class="hl" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+        + `<span class="meta">${cat ? `<span class="nk-chip">${esc(cat)}</span>` : ""}${lang ? `<span class="lang">${esc(lang)}</span>` : ""}${esc(x.publisher || "")} · ${esc(ago(x.published))}</span></li>`;
+    }).join("") || '<li class="sw2-empty">No news of this type in this period.</li>';
+  };
+  chips.innerHTML = NEWS_TYPES.map(([k, l]) => { const n = k === "all" ? pool.length : pool.filter((x) => (k === "disclosure" ? x.type === "disclosure" : x.category === k)).length; return n || k === "all" ? `<button type="button" data-k="${esc(k)}" aria-pressed="${k === "all"}">${esc(l)} <span>${n}</span></button>` : ""; }).join("");
+  chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; type = b.dataset.k; chips.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
+  draw();
+}
+
 /* ---------- live Europe map: all tracked companies, pan, zoom, search ---------- */
 // Same projection as brand/world-equalearth-sw2.svg (scripts/build_world_map_sw2.py, Natural Earth 1:50m, Equal Earth).
 const PROJ = { lon0: 10.0, scale: 2104.2275, x0: -5695.3652, y0: -2749.6217, w: 11391, h: 4982 };
@@ -143,7 +183,7 @@ function buildUniverse(d) {
 }
 
 function renderMap(d) {
-  const stage = $("sw2-map-stage"), uni = buildUniverse(d);
+  const stage = $("sw2-map-stage"), uni = buildUniverse(d), newsToday = newsCounts(d);
   if (!uni.length) { $("sw2-map").hidden = true; return; }
   const date = d.signals?.marketComparisonDate;
   $("sw2-n-all").textContent = nf(uni.length);
@@ -170,7 +210,7 @@ function renderMap(d) {
       return { key, v, at, items, med: median(moves), scanned: moves.length, R: SPACING * 0.62 * Math.sqrt(items.length) + DOT + 6 };
     }).sort((a, b) => b.items.length - a.items.length);
     points = [];
-    let halos = "", pulses = "", dots = "", names = "", labels = "";
+    let halos = "", pulses = "", dots = "", names = "", labels = "", rings = "";
     groups.forEach((g, gi) => {
       halos += `<circle class="halo" cx="${g.at[0].toFixed(1)}" cy="${g.at[1].toFixed(1)}" r="${(g.R + 12).toFixed(1)}" style="--hd:${(gi * 0.3).toFixed(2)}s"/>`;
       g.items.forEach((u, i) => {
@@ -179,6 +219,7 @@ function renderMap(d) {
         const idx = points.push({ x, y, u, g }) - 1;
         const delay = reduced ? 0 : (0.2 + gi * 0.06 + i * 0.004).toFixed(3);
         const cls = u.c ? (p === null ? "dot stale" : "dot") : "dot trk";
+        if (newsToday.get(u.id)) rings += `<circle class="newsring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT}"/>`;
         dots += `<circle class="${cls}" data-i="${idx}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT}" style="${u.c ? `fill:${moveColor(p)};` : ""}--d:${delay}s"/>`;
         if (p !== null && sigOf(u) >= 2) pulses += `<circle class="pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT}" style="stroke:${p >= 0 ? "var(--sw2-up)" : "var(--sw2-down)"};--d:${(Number(delay) + 0.6).toFixed(2)}s"/>`;
         names += `<text x="${(x + DOT + 1.5).toFixed(1)}" y="${y.toFixed(1)}" data-i="${idx}">${esc(shortName(u))}</text>`;
@@ -189,7 +230,7 @@ function renderMap(d) {
       + `<linearGradient id="sw2-sweep" x1="0" x2="1"><stop offset="0" stop-color="#6ca8ff" stop-opacity="0"/><stop offset=".5" stop-color="#6ca8ff" stop-opacity=".07"/><stop offset="1" stop-color="#6ca8ff" stop-opacity="0"/></linearGradient></defs>`
       + `<image href="brand/world-equalearth-sw2.svg" x="0" y="0" width="${PROJ.w}" height="${PROJ.h}"/>`
       + `<rect class="sweep" x="-3000" y="0" width="3000" height="${PROJ.h}" fill="url(#sw2-sweep)"/>`
-      + `<g class="halos">${halos}</g><g class="pulses">${pulses}</g><g class="dots">${dots}</g><g class="names">${names}</g><g class="labels">${labels}</g>`
+      + `<g class="halos">${halos}</g><g class="pulses">${pulses}</g><g class="rings">${rings}</g><g class="dots">${dots}</g><g class="names">${names}</g><g class="labels">${labels}</g>`
       + `<g class="eu-lab"><text class="city"></text><text class="stat"></text></g>`
       + `<circle class="focus" r="${DOT + 4}" visibility="hidden"/>`;
     svg.setAttribute("aria-label", `World map of ${list.length} tracked companies at ${groups.length} exchanges; companies in the hourly scan are coloured by their last daily move`);
@@ -229,6 +270,7 @@ function renderMap(d) {
     const [sw] = stageSize(), upp = vb.w / sw; // map units per screen pixel
     const r = Math.max(DOT * 0.6, Math.min(SPACING * 0.5, 4.2 * upp * Math.pow(PROJ.w / vb.w, 0.35)));
     svg.querySelectorAll(".dot,.pulse").forEach((n) => n.setAttribute("r", r.toFixed(2)));
+    svg.querySelectorAll(".newsring").forEach((n) => { n.setAttribute("r", (r + 2.2 * upp).toFixed(2)); n.setAttribute("stroke-width", (1.3 * upp).toFixed(2)); });
     svg.querySelector(".focus").setAttribute("r", (r + 3.5 * upp).toFixed(2));
     svg.querySelector(".focus").setAttribute("stroke-width", (2.2 * upp).toFixed(2));
     const names = svg.querySelector(".names");
@@ -291,11 +333,12 @@ function renderMap(d) {
     const c = u.c;
     if (c) return `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)} · ${esc(c.sector)}<br><span class="m">${esc(nf(c.close, 2))} ${esc(c.currency)} · ${esc(pct(c.changePct, 2))}</span>`
       + (num(c.excessSigma ?? c.sigma) !== null ? `<br>${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move · volume ${esc(nf(c.rvol, 1))}× usual` : "")
-      + (c.date !== date ? `<br>Last price ${esc(day(c.date))}` : "") + "<br><em>Click to open the company</em>";
+      + (c.date !== date ? `<br>Last price ${esc(day(c.date))}` : "") + newsLine(u) + "<br><em>Click to open the company</em>";
     return `<strong>${esc(u.name)}</strong>${esc(u.venue || "")}${u.sector ? " · " + esc(u.sector) : ""}<br>Tracked. Its price is on the exchange display, not in the hourly scan.`
-      + (u.news ? `<br>${esc(nf(u.news))} news items stored` : "") + "<br><em>Click to search for it</em>";
+      + newsLine(u) + (u.news ? `<br>${esc(nf(u.news))} news items stored` : "") + "<br><em>Click to see its news</em>";
   }
-  const open = (u) => { location.href = u.c ? companyUrl(u.c.ticker) : "search.html?q=" + encodeURIComponent(u.name); };
+  const newsLine = (u) => { const n = newsToday.get(u.id); return n ? `<br><b>${n} news item${n > 1 ? "s" : ""} in the last 24 hours</b>` : ""; };
+  const open = (u) => { location.href = u.c ? companyUrl(u.c.ticker) : "news-preview.html?company=" + encodeURIComponent(u.id); };
 
   /* pointer: drag to pan, pinch to zoom, click to open */
   const ptrs = new Map();
@@ -554,7 +597,7 @@ async function main() {
   const keys = Object.keys(FILES);
   const vals = await Promise.all(keys.map((k) => load(FILES[k])));
   const d = Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
-  for (const [fn, f] of [["hero", renderHero], ["map", renderMap], ["heat", renderHeat], ["movers", renderMovers], ["filings", renderFilings], ["macro", renderMacro], ["comm", renderComm], ["data", renderData]]) {
+  for (const [fn, f] of [["hero", renderHero], ["map", renderMap], ["news", renderNewsToday], ["heat", renderHeat], ["movers", renderMovers], ["filings", renderFilings], ["macro", renderMacro], ["comm", renderComm], ["data", renderData]]) {
     try { f(d); } catch (err) { console.error("Stockwatch overview section failed:", fn, err); }
   }
   countUp($("sw2-kpis"));
