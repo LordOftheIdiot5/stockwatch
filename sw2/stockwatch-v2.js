@@ -112,7 +112,7 @@ function renderNewsToday(d) {
   const all = allNews(d), box = $("sw2-news-list"), chips = $("sw2-news-types");
   const day1 = all.filter((x) => Date.parse(x.published) >= Date.now() - 24 * 36e5);
   const pool = day1.length >= 8 ? day1 : all.filter((x) => Date.parse(x.published) >= Date.now() - 72 * 36e5);
-  $("sw2-news-badge").textContent = day1.length ? nf(day1.length) : "";
+  document.querySelectorAll("[data-news-badge]").forEach((b) => { b.textContent = day1.length ? nf(day1.length) : ""; });
   const companies = new Set(pool.map((x) => x.ticker)).size;
   $("sw2-news-note").textContent = `${nf(pool.length)} headlines and disclosures about ${nf(companies)} companies in the last ${day1.length >= 8 ? "24 hours" : "3 days"}, newest first. Weak name matches, routine notices and duplicates are hidden.`;
   let type = "all";
@@ -121,7 +121,7 @@ function renderNewsToday(d) {
     box.innerHTML = rows.map((x) => {
       const u = safeUrl(x.url), text = x.english || x.headline, lang = x.english || !x.lang || x.lang === "en" ? "" : x.lang.toUpperCase();
       const cat = x.type === "disclosure" ? "Filing" : x.category && x.category !== "General" ? x.category.replace(" / results", "") : "";
-      const company = x.scope === "scan" ? companyUrl(x.ticker) : "news-preview.html?company=" + encodeURIComponent(x.ticker);
+      const company = "company-preview.html?id=" + encodeURIComponent(x.ticker);
       return `<li><a class="co" href="${company}">${esc(titleCase(x.name || x.ticker))}</a><a class="hl" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
         + `<span class="meta">${cat ? `<span class="nk-chip">${esc(cat)}</span>` : ""}${lang ? `<span class="lang">${esc(lang)}</span>` : ""}${esc(x.publisher || "")} · ${esc(ago(x.published))}</span></li>`;
     }).join("") || '<li class="sw2-empty">No news of this type in this period.</li>';
@@ -335,10 +335,10 @@ function renderMap(d) {
       + (num(c.excessSigma ?? c.sigma) !== null ? `<br>${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move · volume ${esc(nf(c.rvol, 1))}× usual` : "")
       + (c.date !== date ? `<br>Last price ${esc(day(c.date))}` : "") + newsLine(u) + "<br><em>Click to open the company</em>";
     return `<strong>${esc(u.name)}</strong>${esc(u.venue || "")}${u.sector ? " · " + esc(u.sector) : ""}<br>Tracked. Its price is on the exchange display, not in the hourly scan.`
-      + newsLine(u) + (u.news ? `<br>${esc(nf(u.news))} news items stored` : "") + "<br><em>Click to see its news</em>";
+      + newsLine(u) + (u.news ? `<br>${esc(nf(u.news))} news items stored` : "") + "<br><em>Click to open the company</em>";
   }
   const newsLine = (u) => { const n = newsToday.get(u.id); return n ? `<br><b>${n} news item${n > 1 ? "s" : ""} in the last 24 hours</b>` : ""; };
-  const open = (u) => { location.href = u.c ? companyUrl(u.c.ticker) : "news-preview.html?company=" + encodeURIComponent(u.id); };
+  const open = (u) => { location.href = "company-preview.html?id=" + encodeURIComponent(u.id); };
 
   /* pointer: drag to pan, pinch to zoom, click to open */
   const ptrs = new Map();
