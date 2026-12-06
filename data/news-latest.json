@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T20:38:28Z",
+  "generated": "2026-12-06T20:54:02Z",
   "items": [
     {
       "id": "NOVO-B.CO:7bf41fd2a09a68a27eab293e222f92cbe6097ee484981f64fb6d97e81b6c7ab6",
@@ -30,6 +30,31 @@
       ],
       "sourceDomain": "news.google.com",
       "priority": "high"
+    },
+    {
+      "id": "RACE.MI:d90421c1d83a80b5bee6b5dfa8c1146480eb8db55bb32cc08497ce2d76601504",
+      "ticker": "RACE.MI",
+      "name": "Ferrari",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "F1, il finale di stagione di Abu Dhabi è uno show di Verstappen. Ferrari fuori dai radar",
+      "english": "F1: The Abu Dhabi season finale is a Verstappen show. Ferrari off the radar",
+      "publisher": "Il Sole 24 ORE",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTms2cE82NUNoLXhENDJYRnZDWVdYQnE2TlRuZ3BORjZxSnh3THVjMmhQRHprUkNoWFU0YWN5NHZ2MVRvUGVaSmZjV0RmNF8tNWpXYTc4aXdPNWRnbHFqQ3VFT2dwZTVEcHc0WGFXYld0N2J5ajRVNXlsNUVnaGR5b3hMWS1WZ1U0alNXdHhGci1MZk91dzlER0hSa2pMT05oT1dQSFp5VHZrNkE?oc=5",
+      "published": "2026-12-06T19:01:07Z",
+      "lang": "it",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "review",
+      "identityReviewReason": "Ferrari brand/sport mention lacks issuer-financial context",
+      "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
     },
     {
       "id": "ASML.AS:456730bfc0d2d9fdaa7089748948f53b1d4adae02d2615be3204df2217bb9946",
@@ -2571,47 +2596,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "P911.DE:fa9b3b279522eeb0403f66d4feacd133ea19313b7a60847bb94785a50f44bd5f",
-      "ticker": "P911.DE",
-      "name": "Porsche",
-      "sector": "Luxury",
-      "type": "news",
-      "headline": "Dr. Ing. H.C. F. Porsche Aktiengesellschaft Announces Resignation of Matthias Becker as Executive Board Member for Sales and Marketing, Effective September 30, 2027",
-      "english": null,
-      "publisher": "marketscreener.com",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQTDljYmdsaTZ6Z2FhSnJLMzNEZWp2Y1lNN1JmR2xDRnc5WjB3Q0JBa2dBMXNxdnAxSDNVTV9sblpzc1Y5YVRuYWx6aXRmVGxNVmVJcXhYdG82N3ZtaG5lVXVZSVl2T1ZEWk1acGpUZWYzN19nT292YUU0Y3R1OUZDRmR0REhxX29KM1lwdXA5TU1UQk1FUmNvNzd6S1NIVFVBbXV3WmlsMjJ6eTZiUlBOczItVUlRd3VhSGNMd1NENVVFb0tHZ01Kdll3dlQweEdydUYyY0tLY3VhcVVOOGliLXlxOA?oc=5",
-      "published": "2026-12-04T19:06:04Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "review",
-      "identityReviewReason": "Porsche brand mention lacks correct legal issuer",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4185,
+  "totalStored": 4184,
   "limit": 100,
   "quality": {
-    "total": 4185,
-    "relevant": 2651,
-    "review": 1364,
+    "total": 4184,
+    "relevant": 2649,
+    "review": 1365,
     "duplicates": 226,
-    "issuerLinked": 494,
+    "issuerLinked": 492,
     "namedReferences": 2327,
-    "withheldFromIssuerEvents": 1364,
+    "withheldFromIssuerEvents": 1365,
     "identityTiers": {
-      "issuer_verified": 494,
+      "issuer_verified": 492,
       "named_reference": 2327,
-      "review_candidate": 1364
+      "review_candidate": 1365
     },
     "driverClassification": {
       "version": 1,
@@ -2633,7 +2633,7 @@
       "Contracts": 381,
       "Capital & ownership": 6,
       "Management": 154,
-      "General": 2921
+      "General": 2920
     }
   }
 }
