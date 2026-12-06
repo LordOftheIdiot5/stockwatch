@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-06T17:45:22+00:00",
+  "generated": "2026-12-06T19:23:01+00:00",
   "comparisonDate": "2026-12-04",
   "totalListings": 500,
   "candidates": [
@@ -6287,13 +6287,14 @@
       "group": "monitored",
       "lastSavedDate": "2026-11-05",
       "lastSavedKind": "scanner",
-      "quality": "older",
+      "quality": "no_volume",
       "reviewedIdentity": false,
       "licensedHistory": false,
       "needsSourcePrice": false,
       "needsDailyVerification": true,
       "reasons": [
         "older_than_comparison_date",
+        "monitored_source_quality_no_volume",
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T17:46:40Z",
+  "generated": "2026-12-06T19:23:50Z",
   "items": [
     {
       "id": "ASML.AS:456730bfc0d2d9fdaa7089748948f53b1d4adae02d2615be3204df2217bb9946",
@@ -170,6 +170,31 @@
       "relevance": "review",
       "identityReviewReason": "Ferrari brand/sport mention lacks issuer-financial context",
       "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "TISG.MI:9ed77545ad312a85fc2b6ba1367edc70c4eed6eefa6077e77a7d9625dcfa0057",
+      "ticker": "TISG.MI",
+      "name": "The Italian Sea Group",
+      "sector": "Luxury",
+      "type": "news",
+      "headline": "Sri global: «Pronti a salvare The italian sea group ma serve un contratto»",
+      "english": null,
+      "publisher": "Il Sole 24 ORE",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZjF6MldDS2hEUXNFSTk3NnBnaGtYYmNYSkFfVHZYZ2JDSTlxTG1xamlYQ2FNVDZ2MmpTZ0Z5Mk90N0JZa0VYR0VTZVhoVVIySmd1T2lJbTdGZUc5NzFVLWFCY3JHYjRwRnViMlBYcUJnemhQT2s0dWt1eVNXNlJNOUxpNWxlZTJRbUh3b3FWa05YMFNwYWdPSXZWQkxwaWNPSVpwUVEtcGhwbmc?oc=5",
+      "published": "2026-12-06T15:08:45Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -791,6 +816,31 @@
       "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
       "identityTier": "review_candidate",
       "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "CAF.MC:4d594028fd998f90dbdabb6940eef02b8aea4be26c9b84628cba6dda172a0c63",
+      "ticker": "CAF.MC",
+      "name": "CAF",
+      "sector": "Industry & defence",
+      "type": "news",
+      "headline": "Gor Mahia Spelschema, Avsparkstider & Senaste Resultat | All Football",
+      "english": null,
+      "publisher": "懂球帝",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5WZUdFTXo4NWwwcUdZTDZ6R1QweWFOSzBwNXVsSHdVX19KZGF0UC0zaFhrSzdERWdIUUxuMXhrdUdDV21iU2R2YkFYTXVmYTRhSGtzeHRhYlRSQ1dQUTBVNjJvR2xEZw?oc=5",
+      "published": "2026-12-06T03:22:07Z",
+      "lang": "sv",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "review",
+      "identityReviewReason": "short-acronym CAF lacks rail/issuer context",
+      "identityTier": "review_candidate",
+      "category": "Earnings / results",
       "driverVersion": 1,
       "driverTags": [],
       "sourceDomain": "news.google.com",
@@ -2545,77 +2595,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "AKRBP.OL:4417aebe0d616d91ec60894334cf55e4a2b01e70789aeb4289947f4d328d4679",
-      "ticker": "AKRBP.OL",
-      "name": "Aker BP",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "Forvaltere: Dumpet Nvidia i børsstormen",
-      "english": null,
-      "publisher": "E24",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORTRlLXNhTEtnRGZ1UHdhQTVNMVp4UHE2eWtsS1l4SzNKRVZuTzlod2hSblp5VURla3VsY2drV0lzVTlpVWJ3VWJOWjltNHdjeGJaU1hNMzZhRWlkcDQ0SXQzM3BVamt5dWlxX2J1NENnbmIzRklQSHdVMXRLRmoxTWZSNlN6UQ?oc=5",
-      "published": "2026-12-04T18:31:47Z",
-      "lang": "no",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "review",
-      "identityReviewReason": "no issuer-specific headline reference",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
-    },
-    {
-      "id": "CAF.MC:77377b6df8b1a0bcbe69d24f3bb8dfd533d3e0c4a039b7ed03a038854e8e5e03",
-      "ticker": "CAF.MC",
-      "name": "CAF",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "CAF Awards 2026: Men and Women Voting Results",
-      "english": null,
-      "publisher": "www.cafonline.com",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQXzdrT0o4WjBPSDFidkd6ZERiNVVkcnFQQk5ablBZVGN4T3ktTVl0UVJ1U3ZhZDBkZkdnZDBkSjJSZG1LWV9OdDdtNk92dnB5LXVqY29oWjhvRW5DcWktOVJucXptemZmRGhObnVKX0xUS3VpMW15eVR4SzREQVlYWGNR?oc=5",
-      "published": "2026-12-04T18:27:51Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "mentioned",
-      "identityReviewReason": "CAF plus railway/business context only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Earnings / results",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "numbers",
-          "basis": "headline category: Earnings / results"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
     }
   ],
-  "totalStored": 4184,
+  "totalStored": 4186,
   "limit": 100,
   "quality": {
-    "total": 4184,
-    "relevant": 2653,
-    "review": 1362,
+    "total": 4186,
+    "relevant": 2654,
+    "review": 1363,
     "duplicates": 225,
     "issuerLinked": 498,
-    "namedReferences": 2324,
-    "withheldFromIssuerEvents": 1362,
+    "namedReferences": 2325,
+    "withheldFromIssuerEvents": 1363,
     "identityTiers": {
       "issuer_verified": 498,
-      "named_reference": 2324,
-      "review_candidate": 1362
+      "named_reference": 2325,
+      "review_candidate": 1363
     },
     "driverClassification": {
       "version": 1,
@@ -2630,14 +2625,14 @@
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
     },
     "categories": {
-      "Earnings / results": 413,
+      "Earnings / results": 414,
       "Dividends": 41,
       "M&A": 186,
       "Guidance": 82,
       "Contracts": 381,
       "Capital & ownership": 6,
       "Management": 154,
-      "General": 2921
+      "General": 2922
     }
   }
 }
