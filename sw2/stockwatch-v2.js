@@ -92,16 +92,19 @@ function renderHero(d) {
 }
 
 /* ---------- live Europe map: all tracked companies, pan, zoom, search ---------- */
-// Same projection as brand/europe-laea-sw2.svg (built from Natural Earth 1:50m, Lambert azimuthal equal-area).
-const PROJ = { lon0: 12.0, lat0: 54.0, r: 2279.7762, x0: -552.4912, y0: -512.4182, w: 1000, h: 1199 };
+// Same projection as brand/world-equalearth-sw2.svg (scripts/build_world_map_sw2.py, Natural Earth 1:50m, Equal Earth).
+const PROJ = { lon0: 10.0, scale: 2104.2275, x0: -5695.3652, y0: -2749.6217, w: 11391, h: 4982 };
 function project(lon, lat) {
-  const rad = Math.PI / 180, l = (lon - PROJ.lon0) * rad, p = lat * rad, p0 = PROJ.lat0 * rad;
-  const k = Math.sqrt(2 / (1 + Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l)));
-  return [PROJ.r * k * Math.cos(p) * Math.sin(l) - PROJ.x0, -PROJ.r * k * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l)) - PROJ.y0];
+  const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
+  const l = ((((lon - PROJ.lon0 + 180) % 360) + 360) % 360 - 180) * Math.PI / 180;
+  const th = Math.asin(M * Math.sin(lat * Math.PI / 180)), t2 = th * th, t6 = t2 * t2 * t2;
+  const x = 2 * l * Math.cos(th) / (Math.sqrt(3) * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)));
+  const y = th * (A1 + A2 * t2 + t6 * (A3 + A4 * t2));
+  return [x * PROJ.scale - PROJ.x0, -y * PROJ.scale - PROJ.y0];
 }
 // Exchange city and label side. Oslo, Stockholm and Helsinki are nudged apart a little so their large clusters do not overlap.
 const VENUES = {
-  Oslo: { city: "Oslo", at: [9.2, 60.5], side: [-1, 0] }, Stockholm: { city: "Stockholm", at: [19.2, 59.1], side: [0, 1] },
+  Oslo: { city: "Oslo", at: [9.2, 60.5], side: [-1, 0] }, Stockholm: { city: "Stockholm", at: [19.2, 59.1], side: [1, 0.15] },
   Copenhagen: { city: "Copenhagen", at: [11.4, 55.6], side: [1, 0.7] }, Helsinki: { city: "Helsinki", at: [27.8, 62.2], side: [0, -1] },
   XETRA: { city: "Frankfurt · XETRA", at: [8.68, 50.11], side: [1, 0.2] }, Paris: { city: "Paris", at: [2.35, 48.86], side: [-1, 0.3] },
   Milan: { city: "Milan", at: [9.19, 45.46], side: [1, 0.5] }, Vienna: { city: "Vienna", at: [16.37, 48.21], side: [1, 0] },
@@ -109,9 +112,14 @@ const VENUES = {
   MCE: { city: "Madrid", at: [-3.7, 40.42], side: [1, 0.3] }, Irish: { city: "Dublin", at: [-6.26, 53.35], side: [-1, -0.5] },
   London: { city: "London", at: [-0.1, 51.5], side: [-1, 0.6] }, "SIX Swiss": { city: "Zurich · SIX", at: [8.54, 47.37], side: [-1, 0.4] },
   Zagreb: { city: "Zagreb", at: [15.98, 45.81], side: [1, 0.6] }, Istanbul: { city: "Istanbul", at: [28.98, 41.01], side: [-1, 0.6] },
+  "New York": { city: "New York", at: [-74.0, 40.7], side: [-1, 0.4] }, Toronto: { city: "Toronto", at: [-79.4, 43.7], side: [-1, -0.6] },
+  Seoul: { city: "Seoul", at: [127.0, 37.6], side: [-1, -0.6] }, Tokyo: { city: "Tokyo", at: [139.7, 35.7], side: [1, 0] },
+  Shanghai: { city: "Shanghai", at: [121.5, 31.2], side: [-1, 0.4] }, HKSE: { city: "Hong Kong", at: [114.2, 22.3], side: [1, 0.8] },
+  Mumbai: { city: "Mumbai", at: [72.9, 19.1], side: [-1, 0.3] },
 };
 // Research-expansion listings carry a market identifier code instead of a venue name.
 const MIC_VENUE = { XETR: "XETRA", XSWX: "SIX Swiss", XZAG: "Zagreb", XIST: "Istanbul", XNYS: "New York", XNAS: "New York", XKRX: "Seoul", XTKS: "Tokyo", XSHG: "Shanghai", XNSE: "Mumbai", XTSE: "Toronto", XOSL: "Oslo", XSTO: "Stockholm", XCSE: "Copenhagen", XHEL: "Helsinki" };
+const AWAY = new Set(["New York", "Toronto", "Seoul", "Tokyo", "Shanghai", "HKSE", "Mumbai", "Other"]);
 const SPACING = 12, DOT = 5, GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
 // Registry names arrive in capitals ("AASEN SPAREBANK"); show them in title case.
@@ -153,10 +161,10 @@ function renderMap(d) {
   function layout() {
     const list = mode === "all" ? uni : uni.filter((u) => u.c);
     const by = new Map();
-    for (const u of list) { const key = VENUES[u.venue] ? u.venue : "Elsewhere"; if (!by.has(key)) by.set(key, []); by.get(key).push(u); }
+    for (const u of list) { const key = VENUES[u.venue] ? u.venue : "Other"; if (!by.has(key)) by.set(key, []); by.get(key).push(u); }
     groups = [...by].map(([key, items]) => {
-      const v = VENUES[key] || { city: "Outside Europe", side: [-1, 0] };
-      const at = VENUES[key] ? project(...v.at) : [PROJ.w - 90, PROJ.h - 90];
+      const v = VENUES[key] || { city: "Other exchanges", side: [-1, 0] };
+      const at = VENUES[key] ? project(...v.at) : project(-30, 30);
       const moves = items.map(move).filter((p) => p !== null);
       items.sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || sigOf(b) - sigOf(a) || a.name.localeCompare(b.name));
       return { key, v, at, items, med: median(moves), scanned: moves.length, R: SPACING * 0.62 * Math.sqrt(items.length) + DOT + 6 };
@@ -175,15 +183,16 @@ function renderMap(d) {
         if (p !== null && sigOf(u) >= 2) pulses += `<circle class="pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT}" style="stroke:${p >= 0 ? "var(--sw2-up)" : "var(--sw2-down)"};--d:${(Number(delay) + 0.6).toFixed(2)}s"/>`;
         names += `<text x="${(x + DOT + 1.5).toFixed(1)}" y="${y.toFixed(1)}" data-i="${idx}">${esc(shortName(u))}</text>`;
       });
-      labels += `<g class="lab${g.items.length < 8 ? " minor" : ""}" data-g="${gi}" style="--d:${reduced ? 0 : (0.5 + gi * 0.06).toFixed(2)}s"><text class="city"></text><text class="stat"></text></g>`;
+      labels += `<g class="lab${g.items.length < 8 ? " minor" : ""}${AWAY.has(g.key) ? " away" : ""}" data-g="${gi}" style="--d:${reduced ? 0 : (0.5 + gi * 0.06).toFixed(2)}s"><text class="city"></text><text class="stat"></text></g>`;
     });
     svg.innerHTML = `<defs><radialGradient id="sw2-glow"><stop offset="0" stop-color="#6ca8ff" stop-opacity=".2"/><stop offset="1" stop-color="#6ca8ff" stop-opacity="0"/></radialGradient>`
       + `<linearGradient id="sw2-sweep" x1="0" x2="1"><stop offset="0" stop-color="#6ca8ff" stop-opacity="0"/><stop offset=".5" stop-color="#6ca8ff" stop-opacity=".07"/><stop offset="1" stop-color="#6ca8ff" stop-opacity="0"/></linearGradient></defs>`
-      + `<image href="brand/europe-laea-sw2.svg" x="0" y="0" width="${PROJ.w}" height="${PROJ.h}"/>`
-      + `<rect class="sweep" x="-300" y="0" width="300" height="${PROJ.h}" fill="url(#sw2-sweep)"/>`
+      + `<image href="brand/world-equalearth-sw2.svg" x="0" y="0" width="${PROJ.w}" height="${PROJ.h}"/>`
+      + `<rect class="sweep" x="-3000" y="0" width="3000" height="${PROJ.h}" fill="url(#sw2-sweep)"/>`
       + `<g class="halos">${halos}</g><g class="pulses">${pulses}</g><g class="dots">${dots}</g><g class="names">${names}</g><g class="labels">${labels}</g>`
+      + `<g class="eu-lab"><text class="city"></text><text class="stat"></text></g>`
       + `<circle class="focus" r="${DOT + 4}" visibility="hidden"/>`;
-    svg.setAttribute("aria-label", `Map of ${list.length} tracked companies at ${groups.length} exchanges; companies in the hourly scan are coloured by their last daily move`);
+    svg.setAttribute("aria-label", `World map of ${list.length} tracked companies at ${groups.length} exchanges; companies in the hourly scan are coloured by their last daily move`);
     renderExchanges();
     applyView();
   }
@@ -210,7 +219,7 @@ function renderMap(d) {
     const [sw, sh] = stageSize(), aspect = sw / sh;
     const maxW = Math.max(FULL.w, FULL.h * aspect) * 1.05;
     let w = Math.min(maxW, Math.max(70, v.w)), h = w / aspect;
-    const cx = Math.min(FULL.w + 60, Math.max(-60, v.x + v.w / 2)), cy = Math.min(FULL.h + 60, Math.max(-60, v.y + v.h / 2));
+    const cx = Math.min(FULL.w, Math.max(0, v.x + v.w / 2)), cy = Math.min(FULL.h, Math.max(0, v.y + v.h / 2));
     return { x: cx - w / 2, y: cy - h / 2, w, h };
   }
   function applyView() {
@@ -227,6 +236,12 @@ function renderMap(d) {
     names.setAttribute("stroke-width", (3 * upp).toFixed(2));
     svg.classList.toggle("named", SPACING / upp >= 34);
     svg.classList.toggle("near", SPACING / upp >= 11);
+    svg.classList.toggle("far", vb.w > 3200);
+    const eu = svg.querySelector(".eu-lab"), [ex, ey] = project(12, 64.5), inEu = groups.filter((g) => !AWAY.has(g.key));
+    const [ec, es] = eu.children;
+    for (const [n, dy, fs] of [[ec, -26, 15], [es, -10, 12]]) { n.setAttribute("x", ex.toFixed(1)); n.setAttribute("y", (ey + dy * upp).toFixed(1)); n.setAttribute("text-anchor", "middle"); n.setAttribute("font-size", (fs * upp).toFixed(2)); n.setAttribute("stroke-width", (4 * upp).toFixed(2)); }
+    ec.textContent = "Europe";
+    es.textContent = `${inEu.reduce((n, g) => n + g.items.length, 0)} tracked · ${inEu.length} exchanges`;
     names.querySelectorAll("text").forEach((t) => { const p = points[t.dataset.i]; t.setAttribute("x", (p.x + r + 2 * upp).toFixed(1)); t.setAttribute("y", (p.y + 4 * upp).toFixed(1)); });
     svg.querySelectorAll(".lab").forEach((lab) => {
       const g = groups[lab.dataset.g], [sx, sy] = g.v.side, off = g.R + 10 * upp;
@@ -318,6 +333,7 @@ function renderMap(d) {
   document.querySelector(".sw2-zoom").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.zoom === "reset") return flyTo(homeView());
+    if (b.dataset.zoom === "world") return flyTo(fit({ x: 0, y: PROJ.h * 0.08, w: PROJ.w, h: PROJ.h * 0.7 }), 900);
     const f = b.dataset.zoom === "in" ? 1.8 : 1 / 1.8, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
     flyTo({ x: cx - vb.w / f / 2, y: cy - vb.h / f / 2, w: vb.w / f, h: vb.h / f }, 350);
   });

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p03">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p04">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -92,7 +92,8 @@
             <div class="sw2-zoom" role="group" aria-label="Map zoom">
               <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
               <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
-              <button type="button" data-zoom="reset" aria-label="Show all of Europe">⤢</button>
+              <button type="button" data-zoom="reset" aria-label="Back to Europe">⤢</button>
+              <button type="button" data-zoom="world" aria-label="Show the whole world" class="sw2-world">World</button>
             </div>
           </div>
           <div class="sw2-map-stage" id="sw2-map-stage"></div>
@@ -154,6 +155,6 @@
   </main>
 </div>
 <div class="sw2-tip" id="sw2-tip" role="tooltip" hidden></div>
-<script type="module" src="sw2/stockwatch-v2.js?v=p03"></script>
+<script type="module" src="sw2/stockwatch-v2.js?v=p04"></script>
 </body>
 </html>

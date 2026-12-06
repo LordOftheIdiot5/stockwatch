@@ -99,7 +99,7 @@ h2{font-size:clamp(20px,1.6vw,24px);font-weight:600;margin:4px 0 6px}
 @keyframes sw2-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes sw2-ring{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(3.2)}}
 @keyframes sw2-breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-@keyframes sw2-sweep{from{transform:translateX(0)}to{transform:translateX(1600px)}}
+@keyframes sw2-sweep{from{transform:translateX(0)}to{transform:translateX(15000px)}}
 @media (prefers-reduced-motion:reduce){.sw2-map-svg *{animation:none!important}.sw2-map-svg .pulse{opacity:.8}.sw2-map-svg .sweep{display:none}}
 .sw2-hero h1{font-size:clamp(26px,2.7vw,40px);line-height:1.15;font-weight:700;max-width:28ch;margin:8px 0 10px}
 .sw2-lede{max-width:78ch;margin:0;font-size:16px;color:var(--nk-body)}
@@ -216,3 +216,8 @@ h2{font-size:clamp(20px,1.6vw,24px);font-weight:600;margin:4px 0 6px}
   .sw2-legend{display:none}
 }
 @media (forced-colors:active){.sw2-tile{border:1px solid CanvasText}}
+.sw2-zoom .sw2-world{padding:0 11px;font-size:13px;font-weight:600}
+.sw2-map-svg .eu-lab{display:none;pointer-events:none}
+.sw2-map-svg.far .eu-lab{display:inline}
+.sw2-map-svg.far .lab:not(.away){display:none}
+.sw2-map-svg.far .lab.away{display:inline}
