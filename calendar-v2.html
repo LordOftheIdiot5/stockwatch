@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings calendar | Nordl Stockwatch</title>
+<meta name="description" content="Source-dated future company events and separately published issuer disclosures.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/calendar-v2.css?v=ca01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="calendar.html">Classic earnings calendar</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Event research · <a href="calendar.html">classic calendar</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head"><p class="nk-label">News &amp; filings / company event research</p><h1>Earnings &amp; dividend calendar</h1><p class="sw2-lede">Find upcoming dates supported by original company announcements. Inspect recent filings separately, even when the future-date collection has no records.</p><p class="nk-source">Calendar dates use UTC. Provisional headline-derived dates require issuer confirmation. No future date is extrapolated from past earnings or dividend schedules.</p></section>
+    <div class="ca-kpis"><article class="nk-card"><span class="nk-label">Sourced upcoming entries</span><strong id="ca-total">—</strong></article><article class="nk-card"><span class="nk-label">Verified future / today</span><strong id="ca-verified">—</strong></article><article class="nk-card"><span class="nk-label">Provisional entries</span><strong id="ca-provisional">—</strong></article><article class="nk-card"><span class="nk-label">Recent verified filings</span><strong id="ca-recent">—</strong></article></div>
+    <p id="ca-status" class="nk-source" role="status">Loading source snapshots…</p>
+    <nav class="ca-jump" aria-label="Calendar research sections"><a href="#calendarUpcoming">Upcoming dates</a><a href="#calendarDisclosures">Published filings</a><a href="#calendarCoverage">Coverage &amp; sources</a></nav>
+    <section class="nk-card ca-panel" id="calendarUpcoming"><h2>Upcoming source-backed events</h2><div class="ca-controls"><label>Company or ticker<input id="ca-q" type="search" maxlength="160" placeholder="Search events"></label><label>Industry<select id="ca-sector"><option value="all">All industries</option></select></label><label>Type<select id="ca-type"><option value="all">All event types</option><option value="earnings">Results / earnings</option><option value="dividend">Dividends</option></select></label><label>Evidence<select id="ca-evidence"><option value="all">All sourced entries</option><option value="verified">Verified issuer record</option><option value="provisional">Provisional date</option></select></label></div><p id="ca-count" role="status" class="nk-source"></p><div class="ca-table" tabindex="0" role="region" aria-label="Upcoming source-backed events"><table class="nk-table"><thead><tr><th>Event date (UTC)</th><th>Company</th><th>Event</th><th>Evidence</th><th>Original source</th></tr></thead><tbody id="ca-events"></tbody></table></div><p class="nk-source">Dividend ex-date, payment date and amount are not inferred. Consult the original issuer record.</p></section>
+    <section class="nk-card ca-panel" id="calendarDisclosures"><h2>Recently published issuer disclosures</h2><p class="nk-source" id="ca-filings-status"></p><p class="nk-source">These dates are publication dates, not upcoming event dates. Strictly verified issuer records only.</p><div class="ca-table" tabindex="0" role="region" aria-label="Recent issuer disclosures"><table class="nk-table"><thead><tr><th>Published (UTC)</th><th>Issuer</th><th>Disclosure</th><th>Source</th></tr></thead><tbody id="ca-filings"></tbody></table></div><p><a href="news-desk-v2.html">Monitored news &amp; filings desk ↗</a> · <a href="news-preview.html">All tracked-company news ↗</a></p></section>
+    <section class="nk-card ca-panel" id="calendarCoverage"><h2>Coverage &amp; source health</h2><p id="ca-coverage" class="nk-source"></p><p class="nk-source">A successful snapshot does not establish that every issuer calendar was checked. Missing dates are a coverage gap, not evidence that no events are scheduled. <a href="health-v2.html">Data health ↗</a></p></section>
+    <footer class="sw2-foot">
+      <p class="nk-source">Source-dated event research. <a href="calendar.html">Classic earnings calendar</a> · <a href="health-v2.html">Data health</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m11"></script>
+<script type="module" src="sw2/calendar-v2.js?v=ca05"></script>
+</body>
+</html>

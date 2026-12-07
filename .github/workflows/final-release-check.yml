@@ -245,6 +245,28 @@ jobs:
           python tests/browser_check_shorts_v2.py
           node --check sw2/menu-v2.js
           python tests/browser_check_batch3_navigation.py
+      - name: Batch 4 monitored news desk preview acceptance
+        run: |
+          node --check sw2/news-desk-v2.js
+          python tests/browser_check_news_desk_v2.py
+          node --check sw2/calendar-v2.js
+          python tests/browser_check_calendar_v2.py
+          node --check sw2/data-products-v2.js
+          python tests/browser_check_data_products_v2.py
+          node --check sw2/research-v2.js
+          python tests/browser_check_research_v2.py
+          node --check sw2/health-v2.js
+          python tests/browser_check_health_v2.py
+          node --check sw2/about-v2.js
+          python tests/browser_check_about_v2.py
+          python tests/browser_check_batch4_navigation.py
+      - name: Preserve Batch 4 screenshots
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: stockwatch-batch4-previews
+          path: workspace-previews/batch4-*.png
+          if-no-files-found: warn
       - name: Preserve Batch 3 screenshots
         if: always() && startsWith(github.head_ref, 'feat/rebuild-companies-batch3')
         uses: actions/upload-artifact@v5

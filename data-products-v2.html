@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data products &amp; research inventory | Nordl Stockwatch</title>
+<meta name="description" content="Source-linked research inventory, metadata-only product profiles and source-rights limits.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/data-products-v2.css?v=dp01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="data-products.html">Classic data products</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Research inventory · <a href="data-products.html">classic data products</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head"><p class="nk-label">Data &amp; platform / research inventory</p><h1>Data products &amp; research coverage</h1><p class="sw2-lede">Understand what Stockwatch collects, where observations come from, and which research products could be built from them. Explore actual source-index metadata and proposed integration schemas.</p><p class="nk-source">Nordl's focus is derived intelligence and source-linked research, not resale of restricted market data. Public commercial API and redistribution entitlements are not offered here.</p></section>
+    <nav class="dp-jump" aria-label="Data research sections"><a href="#dpInventory">Research inventory</a><a href="#dataPortal">Product profiles &amp; schemas</a><a href="#dpRights">Rights &amp; integration</a></nav>
+    <section class="nk-card dp-inventory" id="dpInventory" aria-labelledby="dpi-title"><h2 id="dpi-title">Indexed research coverage</h2><p class="nk-source" id="dpi-status" role="status">Loading published research index…</p>
+      <div class="dpi-kpis"><article><small>Dataset entries</small><strong id="dpi-datasets">—</strong></article><article><small>Distinct provider labels</small><strong id="dpi-providers">—</strong></article><article><small>Indexed record counts</small><strong id="dpi-records">—</strong></article><article><small>OK status entries</small><strong id="dpi-ok">—</strong></article></div>
+      <p class="nk-source">Record counts are sums of reported index counts, not distinct observations, validated coverage or licensed data. An OK status represents the index's collection state, not permission to redistribute.</p><div id="dpi-statuses" class="dpi-statuses" aria-label="Collection states"></div>
+      <div class="dpi-controls"><label>Search datasets<input id="dpi-query" type="search" maxlength="180" placeholder="Dataset, provider, unit or source rights"></label><label>Provider<select id="dpi-provider"><option value="">All providers</option></select></label><label>Collection status<select id="dpi-state"><option value="">All statuses</option></select></label></div>
+      <div class="dpi-table" tabindex="0" role="region" aria-label="Research index metadata"><table class="nk-table"><thead><tr><th>Dataset / provider</th><th>Records</th><th>Frequency / unit</th><th>Reported period / retrieved</th><th>Collection state</th><th>Source terms</th></tr></thead><tbody id="dpi-rows"></tbody></table></div>
+      <div class="dpi-pager"><button id="dpi-prev" type="button" class="nk-button nk-button--ghost">Previous</button><span id="dpi-page" role="status">Loading…</span><button id="dpi-next" type="button" class="nk-button nk-button--ghost">Next</button></div>
+      <p class="nk-source">Reported period is the index's stored period field, not a complete historical range. Retrieval date is separate from the observation date. <a href="health.html">Inspect source health ↗</a></p>
+    </section>
+    <section id="dataPortal" aria-label="Research product catalogue"><p class="nk-source">Loading product profiles…</p></section>
+    <footer class="sw2-foot">
+      <p class="nk-source">Metadata-only catalogue. <a href="data-products.html">Classic data products</a> · <a href="health-v2.html">Data health</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m11"></script>
+<script type="module" src="sw2/data-products-v2.js?v=dp04"></script>
+</body>
+</html>
