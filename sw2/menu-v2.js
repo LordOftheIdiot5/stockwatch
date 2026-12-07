@@ -11,7 +11,7 @@
 (function () {
   "use strict";
   var MENU = [
-    ["Overview", [["Today", "overview-preview.html"], ["Classic overview", "index.html"], ["Research terminal", "terminal.html"]]],
+    ["Overview", [["Today", "overview-preview.html"], ["Market workspace", "index.html"], ["Research terminal", "terminal.html"]]],
     ["Markets", [["Sector heatmap", "overview-preview.html#heatmap"], ["Stocks & sectors", "stocks.html"], ["Unlisted companies", "unlisted.html"], ["Price history", "price-history.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
     ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare", "compare.html"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
     ["News & filings", [["News today", "overview-preview.html#news", "badge"], ["All news", "news-preview.html"], ["Classic news & filings", "news.html"], ["Earnings calendar", "calendar.html"]]],
@@ -20,6 +20,15 @@
   ];
   // The phone drawer keeps three sections, as the classic scripts expect.
   var DRAWER = [["Markets & companies", [0, 1, 2]], ["News & real economy", [3, 4]], ["Data & tools", [5]]];
+  // Shown on hover (title), so a name never has to explain everything.
+  var DESC = {
+    "overview-preview.html": "Today's market: map of every tracked company, the day's headline, news and the sector heatmap",
+    "index.html": "Dense research view: your saved watchlist, market pulse, signals, economic charts and research shortcuts",
+    "terminal.html": "Charts, price history and official datasets for one company or series",
+    "news.html": "Company news and exchange filings for the hourly-scan companies, in the classic layout",
+    "news-preview.html": "Every headline and filing for all tracked companies, searchable by company, exchange, sector and type",
+    "company-preview.html": "All tracked companies: identity, price where we may show it, news, annual figures"
+  };
   var LOGO = "brand/nordl-stockwatch-dark.svg";
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -28,7 +37,7 @@
   if (!current && page === "company.html") current = "company-preview.html";
   var link = function (l, cls, classic) {
     var here = l[1] === current;
-    return '<a class="' + cls + (here ? " active" : "") + '" href="' + esc(l[1]) + '"' + (here ? ' aria-current="page"' : "") + ">"
+    return '<a class="' + cls + (here ? " active" : "") + '" href="' + esc(l[1]) + '"' + (here ? ' aria-current="page"' : "") + (DESC[l[1]] ? ' title="' + esc(DESC[l[1]]) + '"' : "") + ">"
       + (classic ? '<span class="sw-link-icon" aria-hidden="true">·</span>' : "") + "<span>" + esc(l[0]) + "</span>"
       + (l[2] === "badge" ? '<span class="sw2-badge" data-news-badge></span>' : "") + (classic ? '<span class="sw-link-arr" aria-hidden="true">›</span>' : "") + "</a>";
   };
