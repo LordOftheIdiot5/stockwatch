@@ -253,6 +253,8 @@ jobs:
           python tests/browser_check_calendar_v2.py
           node --check sw2/data-products-v2.js
           python tests/browser_check_data_products_v2.py
+          node --check sw2/research-v2.js
+          python tests/browser_check_research_v2.py
       - name: Preserve Batch 4 screenshots
         if: always()
         uses: actions/upload-artifact@v5

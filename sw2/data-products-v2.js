@@ -1,6 +1,6 @@
 /* Commercial discovery: metadata only; no automatic sale, raw export or licensed feed. */
 import {drawer} from "./common-v2.js";
-const nextRoutes={"news.html":"news-desk-v2.html","calendar.html":"calendar-v2.html","data-products.html":"data-products-v2.html"};
+const nextRoutes={"news.html":"news-desk-v2.html","calendar.html":"calendar-v2.html","data-products.html":"data-products-v2.html","research.html":"research-v2.html"};
 for(const a of document.querySelectorAll(".sw2-nav a")){const h=a.getAttribute("href");if(nextRoutes[h])a.href=nextRoutes[h];if(h==="data-products.html"){for(const b of document.querySelectorAll(".sw2-nav a[aria-current]")){b.removeAttribute("aria-current");b.classList.remove("active");}a.classList.add("active");a.setAttribute("aria-current","page");}}
 drawer();
 (function(global){'use strict';
@@ -14,7 +14,7 @@ const groups={
 'trade':{kind:'Dated statistical observations',prefixes:['NE.EXP.','NY.GDP.','NE.IMP.'],fields:['indicatorId','country','date','value','unit','sourceUrl'],route:'terminal.html?research=official'},
 'shipping':{kind:'Dated indicators',paths:['data/shipping-open.json','data/shipping-ports.json','data/shipping-connectivity.json'],fields:['seriesId','date','value','unit','frequency','sourceUrl'],route:'shipping-v2.html'},
 'euronext-history':{kind:'Infrastructure only',fields:[],route:'price-history.html'},
-'company-financials':{kind:'Reported filing facts',fields:['subject','periodEnd','periodLabel','currency','metric','value','sourceUrl','revision'],route:'research.html'}
+'company-financials':{kind:'Reported filing facts',fields:['subject','periodEnd','periodLabel','currency','metric','value','sourceUrl','revision'],route:'research-v2.html'}
 };
 function catalog(data,index,coverage){
  return (data?.datasets||[]).filter(p=>p.id&&groups[p.id]&&safe(p.sourceUrl)).map(p=>{
@@ -121,7 +121,7 @@ async function mount(host){
  '<li>Describe intended use, locations, users, frequency and any redistribution.</li>'+
  '<li>Review source-by-source collection, retention, display and export rights before terms or delivery are offered.</li>'+
  '<li>Only after approval: agree a tested delivery, contract, authentication and support plan.</li></ol>'+
- '<p><a href="research.html">Review the research methodology ↗</a> · '+
+ '<p><a href="research-v2.html">Review the research methodology ↗</a> · '+
  '<a href="health.html">Inspect actual data coverage and source freshness ↗</a></p></section>';
  const grid=host.querySelector('#dpGrid'),q=host.querySelector('#dpQuery'),status=host.querySelector('#dpStatus');
  function draw(){
