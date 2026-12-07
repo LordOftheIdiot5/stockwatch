@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "scope": "internal_discovery_only",
+  "publicPublication": false,
+  "notice": "Pinned repository evidence, not live freshness or permission to redistribute. No raw observations, private identity mappings, credentials or account IDs. Counts have different units and must not be summed.",
+  "projects": [
+    {
+      "id": "stockwatch",
+      "repository": "LordOfTheIdiot5/stockwatch",
+      "revision": "c7e6ea770c58d453e5d4fc9ae767a2967d63f165",
+      "contracts": [
+        {
+          "id": "dataset-catalogue",
+          "path": "data/dataset-catalog.json",
+          "kind": "catalogue",
+          "scope": "source_specific",
+          "topics": [
+            "equities",
+            "macro",
+            "shipping",
+            "housing",
+            "materials"
+          ],
+          "notes": "Existing Stockwatch catalogue. Individual source terms prevail.",
+          "metrics": {
+            "entries": 17
+          }
+        },
+        {
+          "id": "archive-receipts",
+          "path": "scripts/d1_archive_health_cf01.py",
+          "kind": "health_contract",
+          "scope": "private_metadata",
+          "topics": [
+            "archive",
+            "housing",
+            "materials",
+            "shipping",
+            "macro"
+          ],
+          "notes": "Dedicated D1 metadata index only; source values remain in private R2. Scanner retention remains permission-gated."
+        },
+        {
+          "id": "research-links",
+          "path": "scripts/intelligence_context_n46.py",
+          "kind": "research_contract",
+          "scope": "private_review_only",
+          "topics": [
+            "equities",
+            "energy",
+            "shipping",
+            "materials"
+          ],
+          "notes": "Evidence-linked hypotheses, not causal findings."
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "repository": "LordOfTheIdiot5/energy",
+      "revision": "336576b1a0406cd21b9d58a22223ac95ed597a28",
+      "contracts": [
+        {
+          "id": "dataset-catalogue",
+          "path": "data/catalog-v1.json",
+          "kind": "catalogue",
+          "scope": "source_specific",
+          "topics": [
+            "energy",
+            "hydro",
+            "grid",
+            "weather"
+          ],
+          "notes": "Mixed source rights. Shared ENTSO-E reference overlaps Stockwatch; count once by series and interval.",
+          "metrics": {
+            "entries": 18
+          }
+        },
+        {
+          "id": "monthly-archive",
+          "path": "data/archive/index-v1.json",
+          "kind": "archive_index",
+          "scope": "source_specific",
+          "topics": [
+            "energy",
+            "hydro",
+            "weather",
+            "grid"
+          ],
+          "notes": "Repository partition index, not live storage readback. Counts include forecasts and revisions; not unique measurements.",
+          "metrics": {
+            "partitions": 10,
+            "partitionRows": 5388
+          }
+        },
+        {
+          "id": "commercial-catalogue",
+          "path": "data/commercial-catalog-v1.json",
+          "kind": "catalogue",
+          "scope": "source_specific",
+          "topics": [
+            "energy",
+            "grid"
+          ],
+          "notes": "Review explicit commercial selection and attribution per dataset; no implied blanket approval."
+        }
+      ]
+    },
+    {
+      "id": "crypto",
+      "repository": "LordOfTheIdiot5/nordl-crypto",
+      "revision": "2b9a86fa0a27dd8f43384013a463e2af651e3eab",
+      "contracts": [
+        {
+          "id": "market-archive",
+          "path": "src/market-archive.mjs",
+          "kind": "storage_contract",
+          "scope": "private_metadata",
+          "topics": [
+            "crypto",
+            "markets"
+          ],
+          "notes": "Repository implementation, production coverage checked separately."
+        },
+        {
+          "id": "network-archive",
+          "path": "src/network-activity-archive.mjs",
+          "kind": "storage_contract",
+          "scope": "private_metadata",
+          "topics": [
+            "crypto",
+            "network"
+          ],
+          "notes": "Source and chain-specific validation and rights required."
+        },
+        {
+          "id": "mica-archive",
+          "path": "src/mica-archive.mjs",
+          "kind": "storage_contract",
+          "scope": "source_specific",
+          "topics": [
+            "crypto",
+            "regulation"
+          ],
+          "notes": "Official regulatory reference, no implication of investment suitability."
+        },
+        {
+          "id": "source-monitor",
+          "path": "src/source-monitor.mjs",
+          "kind": "health_contract",
+          "scope": "metadata_only",
+          "topics": [
+            "crypto",
+            "regulation"
+          ],
+          "notes": "Source health, not an investment signal."
+        }
+      ]
+    },
+    {
+      "id": "sentinel",
+      "repository": "LordOfTheIdiot5/nordl-sentinel",
+      "revision": "b2c1dacd1af79a6dae4acdbea7f2ac06446285ed",
+      "contracts": [
+        {
+          "id": "reference-archive",
+          "path": "src/reference-storage.mjs",
+          "kind": "storage_contract",
+          "scope": "private_metadata",
+          "topics": [
+            "crime",
+            "corporate-risk",
+            "sanctions"
+          ],
+          "notes": "Documented records only; associations do not establish wrongdoing."
+        },
+        {
+          "id": "national-statistics",
+          "path": "src/statistics-archive.mjs",
+          "kind": "storage_contract",
+          "scope": "source_specific",
+          "topics": [
+            "crime",
+            "statistics"
+          ],
+          "notes": "Official statistics retain definitions, geography and observation date."
+        },
+        {
+          "id": "source-monitor",
+          "path": "src/source-monitor.mjs",
+          "kind": "health_contract",
+          "scope": "metadata_only",
+          "topics": [
+            "crime",
+            "regulation"
+          ],
+          "notes": "Source monitoring only; no inferred guilt."
+        }
+      ]
+    },
+    {
+      "id": "leivro",
+      "repository": "LordOfTheIdiot5/models",
+      "revision": "e3df1863e9343e5350d02ddf072d921777b05567",
+      "contracts": [
+        {
+          "id": "source-catalogue",
+          "path": "model2-data-factory/free_sources/catalog.py",
+          "kind": "catalogue",
+          "scope": "source_specific",
+          "topics": [
+            "products",
+            "hardware",
+            "smart-home",
+            "energy"
+          ],
+          "notes": "Descriptive source registry; access does not imply redistribution or verified compatibility."
+        },
+        {
+          "id": "dataset-discovery",
+          "path": "model2-data-factory/dataset_discovery.py",
+          "kind": "research_contract",
+          "scope": "source_specific",
+          "topics": [
+            "products",
+            "hardware",
+            "smart-home"
+          ],
+          "notes": "Discovery implementation, not evidence of live offers or stock."
+        },
+        {
+          "id": "source-health",
+          "path": "model2-data-factory/source_health.py",
+          "kind": "health_contract",
+          "scope": "metadata_only",
+          "topics": [
+            "products",
+            "hardware",
+            "smart-home"
+          ],
+          "notes": "Source diagnostics; no secrets or raw commercial data."
+        }
+      ]
+    }
+  ],
+  "sharedSeries": [
+    {
+      "id": "entsoe-selected-reference",
+      "projects": [
+        "stockwatch",
+        "energy"
+      ],
+      "rule": "Match source series identity, observation interval, unit and revision before joining; never add overlapping observations."
+    }
+  ]
+}
