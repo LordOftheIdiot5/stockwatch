@@ -317,9 +317,6 @@ async function housing(){
  companyList(d,/real estate|property|construction|building|homebuild/i,"Listed housing and construction research");
  companyEvidence(d,[],["skanska-land","fastpartner"]);
 }
-// Preview-to-preview links only. Production shared menu remains unchanged until owner acceptance.
-const previewRoutes={"shipping.html":"shipping-v2.html","commodities.html":"commodities-v2.html","materials.html":"materials-v2.html","real-estate.html":"housing-v2.html"};
-for(const a of document.querySelectorAll(".sw2-nav a")){const target=previewRoutes[a.getAttribute("href")];if(target){a.href=target;const here=target===kind+"-v2.html";a.classList.toggle("active",here);if(here)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}}
 drawer();
 const run={shipping,commodities,materials,housing}[kind];
 if(run)run().then(()=>{status.textContent="Existing public source snapshots loaded where available. Dates are observation periods, not live refresh promises."+(missingSnapshots.size?" Unavailable snapshots: "+[...missingSnapshots].join(", "):"");const f=$("pg-fresh");if(f)f.lastElementChild.textContent="Source-dated evidence";}).catch(()=>{status.textContent="Some source data could not be rendered. Use the classic page for complete research tools.";});

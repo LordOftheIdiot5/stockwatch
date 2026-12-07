@@ -23,13 +23,28 @@ try:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for width in (1440, 375):
+            home = browser.new_page(viewport={"width": width, "height": 1000}, reduced_motion="reduce")
+            home.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+            home.goto(base + "index.html")
+            links = home.locator(".sw2-nav a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
+            assert len(links) == len(set(links)) == 29, links
+            assert all(n + ".html" in links for n in PAGES)
+            assert all(classic not in links for classic, _, _ in PAGES.values())
+            assert all(href.split("#")[0].split("?")[0] in manifest for href in links)
+            home.close()
             for name, (classic, h1, h2) in PAGES.items():
                 assert name + ".html" in manifest
                 page = browser.new_page(viewport={"width": width, "height": 1000}, reduced_motion="reduce")
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
-                page.goto(base + name + ".html")
+                page.goto(base + "index.html")
+                if width == 375:
+                    page.locator(".sw2-menu").click()
+                    page.locator("#sw2-drawer a[href='" + name + ".html']").click()
+                else:
+                    page.locator(".sw2-nav a[href='" + name + ".html']").click()
+                assert page.url == base + name + ".html"
                 page.wait_for_function("document.querySelector('#re-status').textContent.startsWith('Existing public source snapshots loaded')", timeout=25000)
                 assert page.get_by_role("heading", name=h1, exact=True).count() == 1
                 assert page.get_by_role("heading", name=h2, exact=True).count() == 1
@@ -38,6 +53,7 @@ try:
                 assert len(links) == len(set(links)) == 29, (name, links)
                 assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href") == name + ".html"
                 assert all(n + ".html" in links for n in PAGES)
+                assert all(old not in links for old, _, _ in PAGES.values())
                 if width == 1440:
                     assert page.locator(".sw2-side").is_visible()
                 else:
@@ -134,6 +150,21 @@ try:
                 page.screenshot(path=str(OUT / f"batch2-{name}-{width}.png"), full_page=True)
                 print(json.dumps({"page": name, "width": width, "menu": len(links), "status": "preview pass"}))
                 page.close()
+            for name, (classic, _, _) in PAGES.items():
+                legacy = browser.new_page(viewport={"width": width, "height": 1000})
+                legacy.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+                response = legacy.goto(base + classic)
+                assert response and response.status == 200, classic
+                if width == 375:
+                    legacy.locator(".sw-mobile-more summary").click()
+                    nav = legacy.locator(".sw-mobile-drawer")
+                else:
+                    nav = legacy.locator(".sw-side .sw-nav")
+                targets = nav.locator("a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
+                assert len(targets) == len(set(targets)) == 29, (classic,width,targets)
+                assert all(n + ".html" in targets for n in PAGES), (classic,targets)
+                assert all(old not in targets for old, _, _ in PAGES.values()), (classic,targets)
+                legacy.close()
         browser.close()
 finally:
     server.shutdown()

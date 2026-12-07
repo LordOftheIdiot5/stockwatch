@@ -16,13 +16,17 @@
     ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks-v2.html"], ["Unlisted companies", "unlisted.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
     ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare companies", "terminal-v2.html?tab=co"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
     ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["Classic news & filings", "news.html"], ["Earnings calendar", "calendar.html"]]],
-    ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities.html"], ["Materials", "materials.html"], ["Housing", "real-estate.html"], ["Shipping & freight", "shipping.html"]]],
+    ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities-v2.html"], ["Materials", "materials-v2.html"], ["Housing", "housing-v2.html"], ["Shipping & freight", "shipping-v2.html"]]],
     ["Data", [["Coverage & datasets", "index.html#data"], ["Search", "search.html"], ["Data products", "data-products.html"], ["Research methodology", "research.html"], ["Data health", "health.html"], ["About Stockwatch", "welcome.html"]]],
   ];
   // The phone drawer keeps three sections, as the classic scripts expect.
   var DRAWER = [["Markets & companies", [0, 1, 2]], ["News & real economy", [3, 4]], ["Data & tools", [5]]];
   // Shown on hover (title), so a name never has to explain everything.
   var DESC = {
+    "commodities-v2.html": "Dated commodity references and source-linked company research",
+    "materials-v2.html": "Mineral geography, facilities, production and reserves",
+    "housing-v2.html": "European housing prices, financing, affordability and construction",
+    "shipping-v2.html": "Maritime atlas, cargo, freight and charter scenarios",
     "index.html": "Today's market: map of every tracked company, the day's headline, news and the sector heatmap",
     "workspace-v2.html": "Your watchlist, the day in numbers, biggest movers, sectors, Taiwan indices, economic charts and new filings",
     "stocks-v2.html": "Screener over every tracked listing: filter by exchange, sector and price source, sort by move, surprise or volume",
@@ -38,6 +42,8 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var current = null;
   MENU.forEach(function (g) { g[1].forEach(function (l) { if (!current && l[1].toLowerCase() === page) current = l[1]; }); });
+  var classicRealEconomy = {"commodities.html":"commodities-v2.html","materials.html":"materials-v2.html","real-estate.html":"housing-v2.html","shipping.html":"shipping-v2.html"};
+  if (!current && classicRealEconomy[page]) current = classicRealEconomy[page];
   if (!current && page === "company.html") current = "company-preview.html";
   if (!current && page === "workspace.html") current = "workspace-v2.html";
   if (!current && page === "stocks.html") current = "stocks-v2.html";
