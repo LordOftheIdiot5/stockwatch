@@ -1,0 +1,21 @@
+@import url("workspace-v2.css");
+@import url("../investment-themes-n55.css");
+.sw2-main{--sw-edge:var(--nk-line);--border:var(--nk-line);--sw-card:#101a2a;--sw-panel:#17263a;--sw-muted:var(--nk-muted);--sw-text:var(--nk-text);--sw-mint:var(--nk-accent)}
+.th-panel{min-width:0;margin-bottom:16px;overflow-wrap:anywhere;scroll-margin-top:85px}
+.th-panel h2{margin:0 0 8px;font-size:20px}.th-panel p{line-height:1.55}.th-panel-pad{min-width:0}
+.n57-theme-tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;background:#101a2a;padding:8px;border:1px solid var(--nk-line);border-radius:8px;margin:12px 0}
+.n57-theme-tabs a{padding:9px 11px;font-size:13px;border-radius:6px;flex:0 1 auto}
+.n57-theme-tabs a[aria-current=true]{background:#20354b;color:var(--nk-text);border-bottom:2px solid var(--nk-accent)}
+.n55-grid article,.n91-sector-grid article{border-color:var(--nk-line);background:#101a2a}
+.n55-controls label{font-size:12px;color:var(--nk-muted);flex:1 1 190px}
+.n55-controls input,.n55-controls select,.n101-history select{background:#0b1422;color:var(--nk-text);border-color:var(--nk-line-2);min-height:44px}
+.n55-controls option{background:#0b1422;color:var(--nk-text)}
+.n88-intro .n88-meta{color:var(--nk-muted)}
+.n55-financial-scroll{max-height:450px;border:1px solid var(--nk-line);border-radius:8px}
+.n55-financial-scroll th{position:sticky;top:0;background:#17263a}
+.n101-history .rs-tablewrap{overscroll-behavior-x:contain}
+.n57-theme-view .n55-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.n57-theme-view #n86-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+.th-panel :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--nk-accent);outline-offset:2px}
+.th-panel [id^="theme-"]{scroll-margin-top:100px}
+@media(max-width:640px){.n57-theme-tabs{position:static;gap:4px;padding:5px}.n57-theme-tabs a{font-size:12px;padding:7px}.th-panel{padding:10px}.n55-controls label{flex:1 1 100%}.n57-theme-view #n86-results,.n57-theme-view #n55-results{grid-template-columns:1fr}.n88-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}

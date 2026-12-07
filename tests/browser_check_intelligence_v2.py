@@ -40,6 +40,7 @@ try:
             page.locator("#ig-kind").select_option("supplies")
             assert page.locator("#ig-records [data-edge]").count()>0
             assert "37.04% ownership" in page.locator("#ig-ownership").inner_text()
+            assert "64.400 USD/m³ · 2026-09-30" in page.locator("#ig-ownership").inner_text()
             page.locator("#ig-query").fill("no-such-listing-zzzz")
             assert "No matching listings" in page.locator("#ig-instrument").inner_text()
             page.locator("#ig-query").fill("Frontline")

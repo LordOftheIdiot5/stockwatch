@@ -1,5 +1,5 @@
 import {$,drawer,nf} from "./common-v2.js";
-const routes={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html"};
+const routes={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar"};
 for(const a of document.querySelectorAll(".sw2-nav a")){
  const next=routes[a.getAttribute("href")];if(!next)continue;a.href=next;
  a.classList.toggle("active",next==="search-v2.html");

@@ -102,7 +102,29 @@ function graphNeighborhood(graph,ticker){
  const peers=graph.edges.filter(e=>e.to===sector&&e.type==='classified_as'&&e.from!==id).map(e=>nodeById.get(e.from)).filter(Boolean).sort((a,b)=>a.label.localeCompare(b.label));
  return {center,direct:direct.map(e=>({...nodeById.get(e.to),evidence:e.evidence,relation:e.type})),context,peers};
 }
-const preview={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html"};
+function companyOperatingRows(data,ticker){
+ const date=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+ if(data?.schemaVersion!==1||!date(data.compiledOn)||!Array.isArray(data.companies))return [];
+ const hosts={'WAWI.OL':'www.walleniuswilhelmsen.com','HAUTO.OL':'www.hoeghautoliners.com'};
+ const counts=new Map();for(const c of data.companies)counts.set(c?.ticker,(counts.get(c?.ticker)||0)+1);
+ return data.companies.filter(c=>c&&Object.hasOwn(hosts,c.ticker)&&counts.get(c.ticker)===1&&(!ticker||c.ticker===ticker)&&typeof c.issuer==='string'&&typeof c.scope==='string'&&Array.isArray(c.series)).map(c=>{
+  const seen=new Set(),series=[];
+  for(const v of c.series||[]){
+   if(!v||typeof v.key!=='string'||seen.has(v.key)||typeof v.label!=='string'||typeof v.unit!=='string'||!['monthly','quarterly'].includes(v.frequency)||!Array.isArray(v.observations))continue;
+   seen.add(v.key);
+   const duplicates=new Map();
+   for(const p of v.observations||[])duplicates.set(p?.periodEnd,(duplicates.get(p?.periodEnd)||0)+1);
+   const observations=v.observations.filter(p=>{
+    if(!p||duplicates.get(p.periodEnd)!==1||!date(p.periodEnd)||!date(p.publishedOn)||p.periodEnd>p.publishedOn||p.publishedOn>data.compiledOn||!Number.isFinite(p.value)||p.value<0)return false;
+    if(v.unit==='%'&&p.value>100)return false;
+    try{const u=new URL(p.sourceUrl);return u.protocol==='https:'&&!u.username&&!u.password&&typeof p.sourceLocator==='string'&&(u.hostname===hosts[c.ticker]||(c.ticker==='HAUTO.OL'&&u.hostname==='live.euronext.com'&&/^\/en\/products\/equities\/company-news\/\d{4}-\d{2}-\d{2}-hoegh-autoliners-asa-hauto-[a-z]+-\d{4}-trading-update$/.test(u.pathname)))}catch{return false}
+   }).sort((a,b)=>a.periodEnd.localeCompare(b.periodEnd));
+   if(observations.length)series.push({...v,observations});
+  }
+  return {...c,series};
+ }).filter(c=>c.series.length);
+}
+const preview={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar"};
 for(const a of document.querySelectorAll(".sw2-nav a")){const p=preview[a.getAttribute("href")];if(p){a.href=p;a.classList.toggle("active",p==="intelligence-v2.html");if(p==="intelligence-v2.html")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}}
 drawer();
 const params=new URLSearchParams(location.search),rel=window.StockwatchRelationships,industry=window.StockwatchIndustry;
@@ -167,7 +189,12 @@ function instruments(d){
   for(const x of n.direct){branches.append(card(node("small",({identifier:"Unverified identifier candidate",sector:"Editorial sector",issuer:"Reported investment",venue:"Directory venue"})[x.type]||x.type),node("strong",x.label),note(x.evidence)));}
   $("ig-instrument").append(center,branches,note("Venue is not domicile; sector and identifier candidates are not evidence of ownership or transactions."));
   const holdings=ownership.filter(x=>x.ownerTickers.includes(current)||x.targetTicker===current);
-  for(const x of holdings){const last=x.ownership.at(-1),profit=x.profitContribution.at(-1),c=card(node("strong",x.ownerName+" → "+x.targetName),node("b",nf(last.percent,2)+"% ownership · "+last.asOf),note(x.relationship.replaceAll("_"," ")+" · published "+last.publishedOn));if(profit)c.append(note("Equity-accounted profit contribution: USD "+nf(profit.usdMillion,1)+"m · "+profit.periodEnd));if(x.bookValue)c.append(note("Accounting book value: USD "+nf(x.bookValue.usdMillion,1)+"m · "+x.bookValue.periodEnd));const detail=node("details");detail.append(node("summary","Ownership observations"));for(const h of x.ownership)detail.append(note(h.asOf+" · "+nf(h.percent,2)+"% · published "+h.publishedOn),external(h.sourceLocator,h.sourceUrl));c.append(detail,external(last.sourceLocator,last.sourceUrl));if(x.targetTicker)c.append(local("Investee research",companyUrl(x.targetTicker)));$("ig-ownership").append(c);}
+  for(const x of holdings){const last=x.ownership.at(-1),profit=x.profitContribution.at(-1),c=card(node("strong",x.ownerName+" → "+x.targetName),node("b",nf(last.percent,2)+"% ownership · "+last.asOf),note(x.relationship.replaceAll("_"," ")+" · published "+last.publishedOn));if(profit)c.append(note("Equity-accounted profit contribution: USD "+nf(profit.usdMillion,1)+"m · "+profit.periodEnd));if(x.bookValue)c.append(note("Accounting book value: USD "+nf(x.bookValue.usdMillion,1)+"m · "+x.bookValue.periodEnd));const detail=node("details");detail.append(node("summary","Ownership observations"));for(const h of x.ownership)detail.append(note(h.asOf+" · "+nf(h.percent,2)+"% · published "+h.publishedOn),external(h.sourceLocator,h.sourceUrl));c.append(detail,external(last.sourceLocator,last.sourceUrl));const outgoing=x.ownerTickers.includes(current),target=outgoing?x.targetTicker:x.ownerTickers[0],quote=live.get(target);
+  if(quote&&Number.isFinite(quote.close)&&quote.date)c.append(note("Related share price: "+nf(quote.close,3)+" "+(quote.currency||"currency not reported")+" · "+quote.date));
+  else c.append(note("Related dated share price unavailable."));
+  const rate=outgoing&&x.targetTicker?companyOperatingRows(d.operating,x.targetTicker)[0]?.series.find(v=>v.key==="net_freight"):null,lastRate=rate?.observations.at(-1);
+  if(lastRate)c.append(note("Investee "+rate.label+": "+nf(lastRate.value,3)+" "+rate.unit+" · "+lastRate.periodEnd),external(lastRate.sourceLocator,lastRate.sourceUrl),local("Investee freight history","company.html?ticker="+encodeURIComponent(x.targetTicker)+"#issuerOperatingMetrics"));
+  if(x.targetTicker)c.append(local("Investee research",companyUrl(x.targetTicker)));$("ig-ownership").append(c);}
   if(!holdings.length)empty($("ig-ownership"),"No reviewed ownership records for this listing.");
   for(const x of n.context){const c=card(node("small",x.source),local(x.label,contextLink(x.href)),note(x.evidence),note("Checking published coverage…"));$("ig-context").append(c);get(x.file).then(payload=>{if(rev!==version)return;const desc=industry.describe(x,payload);c.lastElementChild.textContent=desc.status+" · "+(desc.count??0)+" records"+(desc.period?" · "+desc.period:"")+(desc.unit?" · "+desc.unit:"");if(desc.license)c.append(note(desc.license));if(desc.source)c.append(external("Original source",desc.source));});}
   if(!n.context.length)empty($("ig-context"),"No curated contextual series. No exposure inferred.");
@@ -180,7 +207,7 @@ function instruments(d){
 }
 function us(d){const records=usSeedRows(d.us),host=$("ig-us");let limit=12;$("ig-us-status").textContent=d.us?nf(records.length)+" SEC-associated reference listings · not connected prices":"US reference snapshot unavailable";function draw(){host.replaceChildren();for(const r of records.slice(0,limit))host.append(card(local(r.name,"company.html?ticker="+encodeURIComponent(r.id)),note(r.exchange+" · "+r.symbol),note(r.group),external("SEC source",r.sourceUrl)));$("ig-us-more").hidden=records.length<=limit;}$("ig-us-more").onclick=()=>{limit+=12;draw()};draw();}
 async function start(){
- const d=await loadAll({relationships:"data/company-relationships.json",review:"data/relationship-review.json",photos:"data/company-image-catalog.json",watchlist:"watchlist.json",signals:"data/signals.json",targets:"data/research-targets.json",coverage:"data/research-coverage.json",expansion:"data/research-expansion.json",grid:"data/grid-listing-expansion-v1.json",config:"data/intelligence-context.json",identities:"data/registered-source-status.json",investments:"data/issuer-investments.json",us:"data/us-equity-seed.json"});
+ const d=await loadAll({relationships:"data/company-relationships.json",review:"data/relationship-review.json",photos:"data/company-image-catalog.json",watchlist:"watchlist.json",signals:"data/signals.json",targets:"data/research-targets.json",coverage:"data/research-coverage.json",expansion:"data/research-expansion.json",grid:"data/grid-listing-expansion-v1.json",config:"data/intelligence-context.json",identities:"data/registered-source-status.json",investments:"data/issuer-investments.json",operating:"data/company-operating-metrics.json",us:"data/us-equity-seed.json"});
  for(const [fn,status] of [[commercial,"ig-commercial-status"],[instruments,"ig-instrument-status"],[us,"ig-us-status"]]){try{fn(d)}catch{$(status).textContent="Source data unavailable or invalid; no records inferred.";}}
  $("pg-fresh").lastElementChild.textContent="Source-dated research";
 }

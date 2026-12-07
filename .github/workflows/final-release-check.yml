@@ -236,6 +236,9 @@ jobs:
           python tests/browser_check_search_v2.py
           node --check sw2/intelligence-v2.js
           python tests/browser_check_intelligence_v2.py
+          node --check sw2/themes-v2.js
+          node --check sw2/themes-directory-v2.js
+          python tests/browser_check_themes_v2.py
       - name: Preserve Batch 3 screenshots
         if: always() && startsWith(github.head_ref, 'feat/rebuild-companies-batch3')
         uses: actions/upload-artifact@v5
