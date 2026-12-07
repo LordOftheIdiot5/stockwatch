@@ -58,10 +58,13 @@ function fundCard(f) {
   if (!f) return "";
   const m = f.metrics, ccy = f.currency, end = new Date(f.periodEnd + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   const net = m.parentNetIncome ?? m.netIncome, eq = m.parentEquity ?? m.equity;
-  const rows = [["Revenue", m.revenue], ["Operating profit", m.operatingIncome], [m.parentNetIncome ? "Net profit to shareholders" : "Net profit", net],
+  // Revenue as the company tagged it: the general element first, then the IFRS 15 and IFRS 17 ones.
+  const [revLabel, rev] = m.revenue !== undefined ? ["Revenue", m.revenue] : m.revenueFromContracts !== undefined ? ["Revenue from customers", m.revenueFromContracts]
+    : m.insuranceRevenue !== undefined ? ["Insurance revenue", m.insuranceRevenue] : ["Revenue", undefined];
+  const rows = [[revLabel, rev], ["Operating profit", m.operatingIncome], [m.parentNetIncome ? "Net profit to shareholders" : "Net profit", net],
     ["Operating cash flow", m.operatingCashFlow], ["Total assets", m.assets], [m.parentEquity ? "Equity to shareholders" : "Equity", eq], ["Cash", m.cash]].filter(([, v]) => v !== undefined);
   const ratios = [];
-  if (m.revenue && Number(m.revenue) > 0 && net !== undefined) ratios.push(["Net margin", (Number(net) / Number(m.revenue) * 100).toFixed(1) + "%"]);
+  if (rev && Number(rev) > 0 && net !== undefined) ratios.push(["Net margin", (Number(net) / Number(rev) * 100).toFixed(1) + "%"]);
   if (m.assets && m.equity) ratios.push(["Equity ratio", (Number(m.equity) / Number(m.assets) * 100).toFixed(1) + "%"]);
   const src = f.filings[0];
   return `<div class="nk-card cp-fund"><div class="cp-fund-top"><p class="nk-label">Annual report · year to ${esc(end)}</p><span class="nk-chip">${esc(ccy)}</span></div>
