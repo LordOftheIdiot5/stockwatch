@@ -71,6 +71,56 @@ def store(client,doc):
     status=verified_put(client,raw,key,{"type":"archive-verification","publicpublication":"false"},"application/json")
     return {"status":status,"readbackVerified":True,"verifiedObjects":doc["verifiedObjects"],"verifiedBytes":doc["verifiedBytes"],"createdObjects":doc["createdObjects"],"reusedObjects":doc["reusedObjects"],"scannerRetentionStatuses":doc["scannerRetentionStatuses"],"publicPublication":False}
 
+POINTER="archive-verification/v1/current.json"
+def pointer_for(doc):
+    stamp=doc["checkedAt"]
+    return {"schemaVersion":1,"scope":"private_archive_verification_pointer","checkedAt":stamp,
+        "receiptKey":"archive-verification/v1/"+stamp[:10]+"/"+hashlib.sha256(payload(doc)).hexdigest()+".json",
+        "publicPublication":False}
+
+def checked_pointer(doc):
+    if not isinstance(doc,dict) or set(doc)!={"schemaVersion","scope","checkedAt","receiptKey","publicPublication"} or type(doc["schemaVersion"]) is not int or doc["schemaVersion"]!=1 or doc["scope"]!="private_archive_verification_pointer" or doc["publicPublication"] is not False:
+        raise ValueError("pointer schema")
+    stamp=doc["checkedAt"]
+    if not isinstance(stamp,str) or not isinstance(doc["receiptKey"],str):raise ValueError("pointer type")
+    ts=datetime.fromisoformat(stamp)
+    if ts.utcoffset()!=timezone.utc.utcoffset(ts) or ts.date().isoformat()!=stamp[:10] or not re.fullmatch(r"archive-verification/v1/"+re.escape(stamp[:10])+r"/[a-f0-9]{64}\.json",doc["receiptKey"]):
+        raise ValueError("pointer scope")
+    return ts
+
+def read_pointer(client):
+    from private_r2_archive import BUCKET
+    try:obj=client.get_object(Bucket=BUCKET,Key=POINTER)
+    except Exception as exc:
+        if getattr(exc,"response",{}).get("ResponseMetadata",{}).get("HTTPStatusCode")==404:return None
+        raise
+    body=obj["Body"]
+    try:raw=body.read(4097)
+    finally:body.close()
+    if not 0<len(raw)<=4096:raise ValueError("pointer bound")
+    doc=json.loads(raw)
+    checked_pointer(doc)
+    return doc
+
+def promote_pointer(client,doc):
+    """Call only after verified immutable receipt storage.
+    The existing archive workflow serializes this sole producer; no cross-client lock.
+    """
+    from private_r2_archive import BUCKET
+    proposed=pointer_for(doc)
+    stamp=checked_pointer(proposed)
+    prior=read_pointer(client)
+    if prior is not None:
+        previous=checked_pointer(prior)
+        if previous>stamp:raise ValueError("pointer regression")
+        if previous==stamp:
+            if prior!=proposed:raise ValueError("pointer timestamp conflict")
+            return "already_current"
+    raw=payload(proposed)
+    client.put_object(Bucket=BUCKET,Key=POINTER,Body=raw,ContentType="application/json")
+    if read_pointer(client)!=proposed:raise ValueError("pointer readback mismatch")
+    return "updated"
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--observations",required=True,type=Path)
@@ -81,7 +131,11 @@ def main():
     for path in (args.observations,args.statistics):
         if path.stat().st_size>128*1024:raise ValueError("receipt input bound")
     doc=build(parse_lines(args.observations.read_text()),parse_lines(args.statistics.read_text(),True),env["GITHUB_RUN_ID"],env["GITHUB_RUN_ATTEMPT"],env["ARCHIVE_REVISION"],datetime.now(timezone.utc))
-    print("CF01_ARCHIVE_VERIFICATION "+json.dumps(store(storage_client(env),doc),sort_keys=True),flush=True)
+    client=storage_client(env)
+    receipt=store(client,doc)
+    print("CF01_ARCHIVE_VERIFICATION "+json.dumps(receipt,sort_keys=True),flush=True)
+    pointer_status=promote_pointer(client,doc)
+    print("CF01_ARCHIVE_POINTER "+json.dumps({"status":pointer_status,"readbackVerified":True,"publicPublication":False},sort_keys=True),flush=True)
 
 if __name__=="__main__":
     try:main()

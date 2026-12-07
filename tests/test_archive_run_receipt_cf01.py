@@ -32,4 +32,49 @@ class Receipt(unittest.TestCase):
     def test_parse_bounded_and_prefixed(self):
         self.assertEqual(m.parse_lines('N85_STAT_ARCHIVE {"dataset":"x"}',True),[{"dataset":"x"}])
         with self.assertRaises(ValueError):m.parse_lines("x"*131073)
+class Missing(Exception):
+    response={"ResponseMetadata":{"HTTPStatusCode":404}}
+class MemoryClient:
+    def __init__(self):self.objects={};self.writes=0
+    def get_object(self,**kw):
+        import io
+        if kw["Key"] not in self.objects:raise Missing()
+        return {"Body":io.BytesIO(self.objects[kw["Key"]])}
+    def put_object(self,**kw):
+        self.writes+=1;self.objects[kw["Key"]]=kw["Body"]
+
+class PointerTests(unittest.TestCase):
+    def manifest(self):
+        a,b=Receipt().fixtures()
+        return m.build(a,b,"123","1","b"*40,NOW)
+    def test_create_replay_and_newer(self):
+        c=MemoryClient();doc=self.manifest()
+        self.assertEqual(m.promote_pointer(c,doc),"updated")
+        self.assertEqual(m.read_pointer(c),m.pointer_for(doc))
+        self.assertEqual(m.promote_pointer(c,doc),"already_current")
+        self.assertEqual(c.writes,1)
+        newer=dict(doc,checkedAt="2026-12-07T22:00:00+00:00")
+        self.assertEqual(m.promote_pointer(c,newer),"updated")
+        self.assertEqual(c.writes,2)
+        with self.assertRaisesRegex(ValueError,"regression"):m.promote_pointer(c,doc)
+    def test_conflict_and_invalid_prior_fail_closed(self):
+        c=MemoryClient();doc=self.manifest()
+        m.promote_pointer(c,doc)
+        with self.assertRaisesRegex(ValueError,"timestamp conflict"):m.promote_pointer(c,dict(doc,attempt="2"))
+        c.objects[m.POINTER]=b'{"bad":true}'
+        with self.assertRaises(ValueError):m.promote_pointer(c,doc)
+        self.assertEqual(c.writes,1)
+    def test_missing_is_distinct_from_denial_and_readback(self):
+        class Denied(MemoryClient):
+            def get_object(self,**kw):raise PermissionError("private")
+        c=Denied()
+        with self.assertRaises(PermissionError):m.promote_pointer(c,self.manifest())
+        self.assertEqual(c.writes,0)
+        class Lost(MemoryClient):
+            def put_object(self,**kw):self.writes+=1
+        with self.assertRaisesRegex(ValueError,"readback mismatch"):m.promote_pointer(Lost(),self.manifest())
+    def test_wrong_namespace_and_timestamp(self):
+        doc=m.pointer_for(self.manifest())
+        for patch in ({"receiptKey":"private/other"},{"checkedAt":"2026-12-07T21:00:00+02:00"},{"publicPublication":True}):
+            with self.assertRaises(ValueError):m.checked_pointer(dict(doc,**patch))
 if __name__=="__main__":unittest.main()

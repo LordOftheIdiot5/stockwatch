@@ -11,3 +11,6 @@ Proposed dedicated database name: `nordl-private-research-index`. This name is a
 - No schedule, new database, Worker, provider request or permission change in this PR. No live D1 query or migration. Existing R2 receipts continue independently.
 
 Record production preflight outcome in CF01 master plan before selecting placement.
+
+## Production result — 2026-12-07 22:05 UTC
+#489 merged 8a59ff4; actual 47930094325 returned HTTP 401 permission_denied (no resource creation or SQL). #488 accepted 2/2 and merged 11688b1. Inventory, actual account usage and production placement remain unverified. Operator: create a dedicated Cloudflare account-scoped D1 Read token for the existing account; store only as repository Actions secret CLOUDFLARE_D1_READ_TOKEN, never in chat or Git. Do not replace the existing deployment token or grant D1 Write for this inventory check. Rerun the existing preflight from main once configured. The HTTP 401 does not prove which credential or permission failed.
