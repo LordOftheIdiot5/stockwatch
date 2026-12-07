@@ -5,6 +5,8 @@ Revision 21 | 2026-12-05 | Owner-approved consolidated program; scope frozen
 
 **Fixed ecosystem:** [Nordl hub](https://nordl.dev/) and [Nordl Intelligence](https://nordl.dev/intelligence/), [Stockwatch](https://stocks.nordl.dev/), [Energy](https://energy.nordl.dev/), [Leivro](https://leivro.com/), [Sentinel](https://sentinel.nordl.dev/), [Crypto](https://crypto.nordl.dev/). Research Labs, atlas, opportunity radar, journal, project tracker, Oracle, logistics and private administration remain paths/features of existing sites, subject to access and rights. Existing private odds and Home Assistant remain separate.
 
+**Stockwatch new-design rebuild (M08, owner-approved 2026-12-07):** remaining pages, order, build steps and checks are in [STOCKWATCH-NEW-DESIGN-REBUILD.md](STOCKWATCH-NEW-DESIGN-REBUILD.md). Any session can continue it from there.
+
 **Current execution checkpoint:** planning only, approved visual reference and architecture recorded in the consolidated plan. Resume at M00: reconcile active releases, complete H125 and pending gates, freeze baseline/coverage targets and work register. Then M01, M02 and subsequent dependency gates. Do not start unrelated work. Existing collectors and required maintenance remain active.
 
 ---

@@ -1,0 +1,116 @@
+# Stockwatch new-design rebuild — handoff plan
+
+Revision 1 · 2026-12-07 · Owner-approved (option 2: real rebuilds, page by page). Part of **M08 — specialist product completion** in the [consolidated delivery plan](NORDL-CONSOLIDATED-DELIVERY-PLAN.md).
+
+This file is self-contained: a new session or tool can pick up the next batch from here without the original conversation.
+
+## Goal
+
+Every page in the Stockwatch menu uses the new design (the one on the front page, `index.html`). The owner chose **real rebuilds**, not a reskin of the classic pages: each classic page gets a new page with the new layout, and the menu points to it.
+
+## Owner rules for this work
+
+- Build each new page **next to** the classic one (`name-v2.html`, or fold it into an existing new page). Never delete or rewrite the classic page: it is the rollback. Every new page links to its classic version (top bar and sidebar-foot button).
+- Keep everything the classic page shows that is real data. Leave out duplicated controls and dense side panels. If the data has no dates, say so on the page; never present undated values as a history.
+- Merges happen **only on the owner's explicit OK**, and only **after CI has finished**. Report CI honestly.
+- Never print or log secret values; the owner enters tokens and pays for services.
+- Use registered or free APIs unless there is a clear terms restriction, and stay inside free limits.
+- One batch = one PR. Test at 1440 px and 375 px, with no sideways overflow and no console errors from the new files.
+
+## Status (2026-12-07)
+
+About 25 menu pages: **5 done, 1 batch in review, about 20 left.**
+
+| Page | New file | State |
+|---|---|---|
+| Today (map, heatmap, headline) | `index.html` + `sw2/stockwatch-v2.js` | Live. Map replay "Last 30 sessions" #468 |
+| All companies + company pages | `company-preview.html` + `sw2/company-v2.js` | Live |
+| All news | `news-preview.html` + `sw2/news-v2.js` | Live |
+| Market workspace | `workspace-v2.html` + `sw2/workspace-v2.js` | Live, #470 |
+| Stocks & sectors | `stocks-v2.html` + `sw2/stocks-v2.js` | Live, #470 |
+| Research terminal + Compare | `terminal-v2.html` + `sw2/terminal-v2.js` | **PR #471, waiting for CI and owner OK** |
+| Price history | folded into company pages (they show the last 30 closes) | Leaves the menu in #471 |
+| Classic pages (all) | `sw2/classic-theme-v2.css` | New colours only (#469). Fonts are NOT changed: the bigger font broke the first-fold heatmap check |
+
+## Remaining batches (do in this order)
+
+The "data" column lists what the classic page's scripts load. Pages marked *v4* get their data through `v4.js`; read `v4.js` for the paths.
+
+### Batch 2 — real economy
+| Classic page | What it shows today | Data | Plan |
+|---|---|---|---|
+| `shipping.html` (Maritime atlas) | Port map, connectivity, RoRo traffic, offshore rates, USDA ocean rates, freight routes | `shipping-world-atlas-v118.json`, `shipping-world-borders-v119.json`, `shipping-ports.json`, `shipping-connectivity.json`, `shipping-roro-traffic.json`, `offshore-rate-evidence-v117s.json`, `shipping-usda-ocean-rates-s1.json`, `freight-routes.json` | `shipping-v2.html`: map first (reuse the Equal Earth approach from `stockwatch-v2.js`), rate charts with `multiChart`, listed shipping companies from `universe()` |
+| `commodities.html` | Commodity prices and related listed companies | *v4*, plus `economic-feeds.json`, `open-data.json` | `commodities-v2.html`: price tiles, `multiChart` comparisons, companies per commodity |
+| `materials.html` | Mineral facilities atlas, global facilities | `mineral-facility-summary-n78.json`, `mineral-geography-n82.json`, `global-facilities-h95-pilot.json` | `materials-v2.html`: facility map + list, link companies |
+| `real-estate.html` (Housing) | Prices, mortgage, supply, affordability, completions for NO/SE/DK/FI/NL/UK | `housing-*.json` (many) | `housing-v2.html`: country chooser, indexed comparisons, latest-value tiles |
+
+Menu rule: Commodities, Materials and Housing must stay in **one menu group** (classic scripts expect it).
+
+### Batch 3 — companies and markets extras
+| Classic page | Data | Plan |
+|---|---|---|
+| `directory.html` (Instrument directory) | `instrument-directory.json` | Fold into All companies (`company-preview.html`): add the identifier fields (ISIN, MIC, FIGI) to the list and search |
+| `search.html` (Global search) | `instrument-directory.json`, `issuer-identities.json`, `research-index.json`, `news-archive.json`, `free-research.json`, `freight-routes.json` … | Fold into a site-wide search box in the new top bar, plus a results page `search-v2.html` |
+| `unlisted.html` (Unlisted & IPO watch) | `unlisted-news-latest-n41.json`, `unlisted-news-reviewed-n41.json`, `instrument-directory.json` | `unlisted-v2.html` |
+| `intelligence.html` (Intelligence graph) | `company-relationships.json`, `free-research.json`, `hydro-plants-v1.json`, `shared-energy-context.json` | `intelligence-v2.html`: relationship graph + company links |
+| `investment-themes.html` (+ Opportunity radar) | `grid-evidence-registry-v1.json`, `grid-financial-evidence-n55c.json`, `opportunity-radar-n86.json`, `sec-companyfacts/index.json` | `themes-v2.html` with the radar as its first tab |
+| `spreads.html` (A/B share spreads) | *v4* (daily A/B indicators) | `spreads-v2.html`: the ratio series with `multiChart` |
+| `shorts.html` (Short positions) | *v4* | `shorts-v2.html` |
+
+Menu rules: Intelligence graph, Investment themes and the radar link stay in one group; Stocks and Unlisted stay in one group; **Search and Data products stay in the last group and in the last drawer section**. `v4.js` used to re-add About, Directory, Methodology and Intelligence links when they were missing. Since #471 it skips this when the shared menu is present, but `browser_check_shell_v47.py` still asserts some of these links, so update the test when a link changes.
+
+### Batch 4 — news, calendar and data pages
+| Classic page | Plan |
+|---|---|
+| `news.html` (classic news) | Fold into All news (`news-preview.html`); add anything missing (Nasdaq notices, catalyst evidence) first |
+| `calendar.html` (Earnings calendar, `events.json`) | `calendar-v2.html`: month and list views |
+| `data-products.html` | `data-products-v2.html` |
+| `research.html` (Methodology) | `methodology-v2.html` |
+| `health.html` (Data health) | `health-v2.html`: source freshness, price coverage (`daily-price-coverage-v105.json`), collectors |
+| `welcome.html` (About) | `about-v2.html` |
+
+## How to build a page
+
+1. **Shell.** Copy `terminal-v2.html`. Change `<title>`, the meta description, the `sw2-preview` line and the classic-page button, the page stylesheet (`sw2/<page>-v2.css?v=x01`) and the module script (`sw2/<page>-v2.js?v=x01`), and replace everything between the header and `<footer class="sw2-foot">` with the page's own sections.
+2. **Shared code.** Import from `sw2/common-v2.js`:
+   - **Formatting:** `$`, `esc`, `safeUrl`, `num`, `nf`, `pct`, `day`, `longDay`, `median`, `norm`
+   - **Data:** `loadAll({key: path})`, `sessionDate(signals)` (use this, never `marketComparisonDate`), `universe(d)`. `universe` returns every listing with `c` (scan price), `ms` (Marketstack close) and `fund` (ESEF or SEC figures).
+   - **Watchlist:** `favorites` (shared with the classic pages: `localStorage['stockwatch-v4-favorites']`)
+   - **Charts and UI:** `spark`, `lineChart`, `multiChart(host, labels, series, {unit, base})`, `SERIES_COLORS`, `tooltip`, `drawer`, `fresh`
+3. **Style.** Start the page CSS with `@import url("workspace-v2.css");` (cards, lists, tables, chips, stars). Use the kit tokens (`--nk-*`). Colours:
+   - Up/down: `--nk-up` / `--nk-down` (colour-blind-safe blue/orange).
+   - Compared series: `SERIES_COLORS`, in that fixed order.
+   - Any new categorical palette must pass the dataviz validator on surface `#101a2a`.
+4. **Escape everything** that comes from data (`esc`, `safeUrl`). Links to sources open with `rel="noopener noreferrer"`.
+5. **Menu.** In `sw2/menu-v2.js`:
+   - Point the menu item at the new page and add a hover description in `DESC`.
+   - Add a `current` mapping so the classic page still highlights the right item.
+   - Bump the version in **every** HTML file: `menu-v2.js?v=mNN`. Today it is `m07` on main and `m08` in #471.
+6. **Publishing.** Add each new file to `scripts/public-pages-manifest-v122.json` **and** to `PATHS` in `scripts/verify_pages_release.py`. The build publishes only listed files.
+
+## Checks
+
+- Run tests as `python tests/<name>.py`; local `pytest` is broken by an unrelated package.
+- **Menu and shell:** `browser_check_shell_v47`, `browser_check_mobile_v48`, `browser_check_sitewide_v111`, `browser_check_brand_navigation_v112`.
+- **Unit tests:** `test_shell_v47`, `test_v4_structure`, `test_asset_cache_v96b`. The `v4.js` query must keep `release=v96b-20261121`.
+- Also run the page's own classic checks if the page's script is touched.
+- **Tests that hard-code menu links** (`browser_check_shell_v47.py`): update them to the new hrefs. That is expected; do not weaken other assertions.
+- **Known flake:** `browser_check_sitewide_v111` can miss the terminal `h1` (drawn by `terminal.js` after load). Re-run before treating it as real.
+- **Known failures on main, not caused by this work:**
+  - "Shipping Nordic EU and NavProfit integration" (expects 2026-Q2, data is Q3)
+  - `browser_check_v21` / `v28` / `v29` / `v60`, `source_integrity_v96`
+  - 12 Windows-only unit tests
+
+## Gotchas
+
+- Classic pages load `sw2/menu-v2.js` **synchronously, just before `shell-v47.js`**, and the menu writes the classic markup. Hidden duplicate links broke the release checks once (#457 → #460).
+- GitHub Pages lets browsers cache files for about 10 minutes. After a release, a visitor can see the old menu until they press Ctrl+F5. This is not a bug in the release.
+- `coverage-summary-v2` (Worker) and the research API only allow `https://stocks.nordl.dev`. On localhost those cards show their "could not be reached" text.
+- `data/marketstack-closes-v1.json` stays empty until the weekday job's first run on main (22:40 UTC). Pages must handle 0 rows.
+- The 30-point `spark` in `signals.json` is the **last 30 trading-day closes** (no dates). Label it that way.
+- Write project files without a UTF-8 BOM.
+
+## After the last batch
+
+- Every menu item opens a new-design page; classic pages are reachable only from the "classic" links.
+- Then decide with the owner whether to retire classic pages (separate decision, never automatic).
