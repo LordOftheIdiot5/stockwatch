@@ -77,6 +77,20 @@ try:
                     layer.select_option("0")
                     assert page.get_by_role("heading", name="What changed in maritime markets?", exact=True).count() == 1
                     assert page.get_by_role("heading", name="Documented company relationships", exact=True).count() == 1
+                    assert page.get_by_role("heading", name="Nordic and European shipping pulse", exact=True).count() == 1
+                    assert page.locator("[data-regional-table] tbody tr").count() >= 3
+                    osv = page.locator("[data-osv-form]")
+                    assert osv.locator("[data-osv-basis] option").count() > 0
+                    assert osv.locator("[data-osv-source] a").count() == 1
+                    osv.locator("[data-osv-rate]").fill("10000")
+                    assumptions = {"serviceDays":10,"billableDays":8,"transitDays":2,"dailyOpex":1000,"fuelTonnesPerDay":2,"bunkerUsdPerTonne":500,"portCosts":3000,"otherCosts":1000,"commissionPct":5,"contingencyPct":10}
+                    for key, value in assumptions.items():
+                        osv.locator(f'input[name="{key}"]').fill(str(value))
+                    osv.locator('button[type="submit"]').click()
+                    assert "$45,200" in osv.locator("[data-osv-result]").inner_text()
+                    osv.locator('input[name="billableDays"]').fill("11")
+                    osv.locator('button[type="submit"]').click()
+                    assert "must not exceed" in osv.locator("[data-osv-result]").inner_text()
                     voyage = page.locator("[data-voyage-mount]")
                     assert voyage.locator("input").count() == 15
                     values = {"ladenMiles": 2400, "ballastMiles": 1200, "speedLaden": 10, "speedBallast": 10, "portDays": 5, "cargoTonnes": 10000, "freightPerTonne": 20, "commissionPct": 0, "fuelLaden": 10, "fuelBallast": 10, "fuelPort": 0, "fuelPrice": 500, "portCosts": 10000, "otherVoyageCosts": 0, "dailyOpex": 1000}
@@ -104,7 +118,12 @@ try:
                     assert page.locator(".re-map circle").count() > 0
                     page.locator("[data-find]").fill("Helsinki")
                     page.locator("[data-locations]").get_by_role("button", name="Helsinki", exact=True).click()
-                    assert "Helsinki" in page.locator("#housing-series [data-latest]").inner_text()
+                    selected_city = page.locator("#housing-series [data-city] option:checked").text_content()
+                    latest = page.locator("#housing-series [data-latest]")
+                    assert selected_city.startswith("Helsinki ·"), (selected_city, page.locator("[data-info]").inner_text(), errors)
+                    assert latest.locator(".nk-label").first.text_content() == "Helsinki", (latest.inner_text(), errors)
+                    assert latest.locator("strong").first.inner_text() not in ("Unavailable", "")
+                    assert page.locator("#housing-series [data-chart] svg").count() == 1
                     assert "Selected Helsinki" in page.locator("[data-info]").inner_text()
                     select = page.locator("[data-country]")
                     select.select_option("NO")

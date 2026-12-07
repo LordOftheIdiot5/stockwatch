@@ -192,9 +192,38 @@ function voyageScenario(){
  if(window.StockwatchVoyage?.mount)window.StockwatchVoyage.mount(c.querySelector("[data-voyage-mount]"));else c.querySelector("[data-voyage-mount]").textContent="Scenario module unavailable. Use the classic Shipping page.";
 }
 
+
+function regionalShipping(d){
+ const codes=["NO","SE","DK","NL","DE","EU27_2020"],r=d.roro,p=d.ports;
+ const valid=r?.schemaVersion===1&&r.provider==="Eurostat"&&r.datasetCode==="mar_go_qmc";
+ const rows=valid?arr(r.series).filter(s=>codes.includes(s.countryCode)&&s.key==="eurostat:mar_go_qmc:RO_TOT:"+s.countryCode&&s.unit==="thousand tonnes"&&s.frequency==="quarterly").map(s=>{
+  const h=normalized(arr(s.history).filter(x=>Number.isFinite(x.value)&&x.value>=0),"quarterly"),last=h.points.at(-1);
+  if(!last)return null;const prev=h.points.find(x=>x[0]===String(+last[0].slice(0,4)-1)+last[0].slice(4));return {code:s.countryCode,label:s.label,period:last[0],value:last[1],delta:prev&&prev[1]>0?100*(last[1]/prev[1]-1):null};
+ }).filter(Boolean).sort((a,b)=>codes.indexOf(a.code)-codes.indexOf(b.code)):[];
+ const nor=p?.source?.sourceUrl==="https://data.worldbank.org/indicator/IS.SHP.GOOD.TU"?arr(p.series).find(s=>s.countryCode==="NOR"&&s.unit==="TEU"&&s.frequency==="annual"&&/^\d{4}$/.test(s.period)&&Number.isFinite(s.value)&&s.value>0):null;
+ const cards=["NO","SE","EU27_2020"].map(code=>rows.find(x=>x.code===code)).filter(Boolean).map(x=>[x.label,fmt(x.value/1000)+"m",x.period+" · million tonnes"]);
+ if(nor)cards.push(["Norway · container throughput",fmt(nor.value),nor.period+" · TEU / year"]);
+ const box=card("Nordic and European shipping pulse","Latest source-reported country and region aggregates. Reporting quarters may differ. EU-27 overlaps its member countries; never add them. Annual container throughput and quarterly Ro-Ro cargo are distinct measures.",kpis(cards)+'<div data-regional-table></div><p class="nk-source">'+src(r?.sourceUrl,"Eurostat original series")+' · '+src(p?.source?.sourceUrl,"World Bank / UNCTAD")+' · '+src("https://kystdatahuset.kystverket.no/ws/swagger/index.html","Kystverket coastal data API")+' · '+src("https://www.ssb.no/en/statbank1/table/09518/","SSB port calls")+' · '+src("https://www.ssb.no/en/statbank1/table/08923/","SSB maritime goods")+'</p>');
+ table(box.querySelector("[data-regional-table]"),["Country / region","Latest quarter","Thousand tonnes","Same-quarter annual change"],rows.map(x=>[text(x.label),text(x.period),fmt(x.value),x.delta===null?"Unavailable":fmt(x.delta)+"%"]));
+}
+function offshoreScenario(d){
+ const sources=new Map(arr(d?.sources).map(s=>[s.id,s]));
+ const rows=d?.schemaVersion===1&&d.brokerSpotRatesLicensed===0?arr(d.observations).filter(r=>r.rateType==="issuer_reported_quarterly_average"&&r.sourceFactStatus==="original_issuer_disclosed"&&r.isBrokerSpotQuote===false&&r.unit==="USD/day"&&/^\d{4}-Q[1-4]$/.test(r.period)&&Number.isFinite(r.value)&&r.value>0&&safeUrl(sources.get(r.sourceId)?.url)).sort((a,b)=>b.period.localeCompare(a.period)):[];
+ const fields=[["serviceDays","Service days",30,1,365],["billableDays","Billable days",25,1,365],["transitDays","Unpaid transit days",3,0,100],["dailyOpex","Assumed OPEX (USD/day)",12000,0,200000],["fuelTonnesPerDay","Assumed fuel (tonnes/day)",5,0,200],["bunkerUsdPerTonne","Assumed bunker cost (USD/tonne)",600,0,50000],["portCosts","Port and mobilization fees (USD)",20000,0,50000000],["otherCosts","Other costs (USD)",0,0,50000000],["commissionPct","Commission (%)",2,0,99],["contingencyPct","Cost contingency (%)",5,0,100]];
+ const box=card("Offshore charter economics","Existing NavProfit-derived scenario model. Original issuer dayrate is a historical starting point, not a broker quotation. Assumptions are hypothetical; contribution excludes capital cost, taxes, financing, depreciation and corporate overhead.",'<form data-osv-form><div class="re-controls"><label>Issuer-reported basis <select data-osv-basis required></select></label><label>Scenario dayrate (USD/day) <input data-osv-rate type="number" min="1" max="2000000" step="any" required></label></div><p data-osv-source class="nk-source"></p><div class="re-controls">'+fields.map(([k,label,value,min,max])=>'<label>'+esc(label)+'<input name="'+k+'" type="number" step="any" value="'+value+'" min="'+min+'" max="'+max+'" required></label>').join("")+'</div><button type="submit">Calculate illustrative contribution</button><div data-osv-result role="status"></div></form><p class="re-note">'+src("https://github.com/LordOfTheIdiot5/navprofit","NavProfit research project")+'</p>');
+ const form=box.querySelector("form"),basis=box.querySelector("[data-osv-basis]"),rate=box.querySelector("[data-osv-rate]"),citation=box.querySelector("[data-osv-source]"),result=box.querySelector("[data-osv-result]"),compute=window.StockwatchOSVEconomics?.compute;
+ const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+ choices(basis,rows.map((r,i)=>[i,sources.get(r.sourceId).issuer+" · "+r.vesselClass+" · "+r.region+" · "+r.period]));
+ if(!rows.length||typeof compute!=="function"){form.querySelectorAll("input,select,button").forEach(e=>e.disabled=true);citation.textContent="Original issuer-rate basis or scenario engine unavailable.";return;}
+ function sync(){const r=rows[+basis.value],s=sources.get(r.sourceId);rate.value=String(r.value);citation.innerHTML=src(s.url,s.issuer+" original disclosure")+" · "+esc(r.period)+" · "+esc(money.format(r.value))+"/day (reported average). Scenario values may be edited.";result.replaceChildren();}
+ basis.onchange=sync;sync();
+ form.onsubmit=e=>{e.preventDefault();if(!form.reportValidity())return;const r=rows[+basis.value],v={rate:rate.valueAsNumber};for(const [k] of fields)v[k]=form.elements.namedItem(k).valueAsNumber;const o=compute(v);if(!o){result.textContent="Check assumptions: billable days must not exceed service days; rate and service days must be positive.";return;}result.innerHTML=kpis([["Gross revenue",money.format(o.gross),"Hypothetical charter"],["Fuel cost",money.format(o.bunkerCost),"Assumed fuel"],["Operating cost",money.format(o.operatingCost),"Assumed OPEX"],["Commission, other and contingency",money.format(o.commission+o.otherCosts+o.contingencyCost),"Scenario expenses"],["Operating contribution",money.format(o.contribution),"Illustrative, not accounting profit"],["Break-even dayrate",money.format(o.breakEvenDayrate),"USD/day"]])+'<p class="nk-source">User-entered scenario · reported basis '+esc(r.period)+' · not a live quote or reported margin.</p>';};
+}
+
 async function shipping(){
  const d=await loadChecked({...listings,atlas:"data/shipping-world-atlas-v118.json",borders:"data/shipping-world-borders-v119.json",ports:"data/shipping-ports.json",network:"data/shipping-connectivity.json",roro:"data/shipping-roro-traffic.json",offshore:"data/offshore-rate-evidence-v117s.json",rates:"data/shipping-usda-ocean-rates-s1.json",routes:"data/freight-routes.json",cost:"data/shipping-open.json",operating:"data/company-operating-metrics.json",investment:"data/issuer-investments.json"});
  shippingMap(d);
+ regionalShipping(d);
  maritimePulse(d);
  seriesCard("Ocean grain transport costs",d.cost?.notice||"USDA cost indices, not executable rates.",seriesFrom(d.cost));
  seriesCard("Liner network connectivity",d.network?.notice||"Monthly connectivity index, not freight rates.",seriesFrom(d.network));
@@ -212,6 +241,7 @@ async function shipping(){
  table(inv.querySelector("[data-table]"),["Owner","Investment","Relationship","Reported equity","Date","Disclosure"],arr(d.investment?.owners).flatMap(o=>arr(o.investments).flatMap(i=>arr(i.ownership).map(p=>[text(o.name),text(i.targetName),text(i.relationship),fmt(p.percent)+"%",text(p.asOf),src(p.sourceUrl)]))));
  companyList(d,/shipping|maritime|offshore|marine|tanker|freight/i,"Listed maritime companies");
  companyEvidence(d,["FRO.OL"],["hoegh","dof","subsea7"]);
+ offshoreScenario(d.offshore);
  voyageScenario();
 }
 async function commodities(){
