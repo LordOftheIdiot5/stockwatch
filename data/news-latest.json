@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T22:55:01Z",
+  "generated": "2026-12-07T23:08:42Z",
   "items": [
     {
       "id": "FRO.OL:308d9bb1540054511d7e479c22d4f789280b295ee8f44e2c57a44289d2509b71",
@@ -71,6 +71,31 @@
       "identityReviewReason": "common word Frontline lacks shipping/issuer context",
       "identityTier": "review_candidate",
       "category": "Earnings / results",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "CAF.MC:df44ffee803e2c5d9e6627f77d586257a342248f5a579409a65485cfeeaa48c2",
+      "ticker": "CAF.MC",
+      "name": "CAF",
+      "sector": "Industry & defence",
+      "type": "news",
+      "headline": "Hakimi speak about Lagos during Caf awards",
+      "english": null,
+      "publisher": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5BNlgzZXMya3NzaWxCMlJhdXoyZlJMSTBzakdpSzlKc08yX0RvMzJOM2NoWHlUQVV1TUNEWlB1OG9qaVd4Z0Mtc2pWNmRDOUZQeVMyQ3JWUkhsdw?oc=5",
+      "published": "2026-12-07T21:06:53Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "mentioned",
+      "identityReviewReason": "CAF plus railway/business context only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "General",
       "driverVersion": 1,
       "driverTags": [],
       "sourceDomain": "news.google.com",
@@ -2589,47 +2614,21 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "VWS.CO:6d5aeee6535d07af977a4932311da3cefde92c8e9a2c9a6e463e761adae0ecc6",
-      "ticker": "VWS.CO",
-      "name": "Vestas",
-      "sector": "Grid & energy",
-      "type": "news",
-      "headline": "Vestas raser på København-børsen",
-      "english": null,
-      "publisher": "E24",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE13MUhDRWFTU1JSSHpFdnFmRzJBeDVLSktlUnNidEdUQUxzZktTV3VPMnVlSENnZW5SQWxyRm13T3hxUXU2a2Q4SUZ6SG5NdE12RExtbF9Hd1lVSUx0dWV3TDhvOE1TUQ?oc=5",
-      "published": "2026-12-07T10:17:54Z",
-      "lang": "no",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal",
-      "duplicateOf": "VWS.CO:fc28b7b2ce2b1fd8c8ba53c3faf9319383eacaf090940e0d49b8e00d765a9bcf"
     }
   ],
-  "totalStored": 4378,
+  "totalStored": 4379,
   "limit": 100,
   "quality": {
-    "total": 4378,
-    "relevant": 2772,
+    "total": 4379,
+    "relevant": 2773,
     "review": 1425,
     "duplicates": 237,
     "issuerLinked": 494,
-    "namedReferences": 2459,
+    "namedReferences": 2460,
     "withheldFromIssuerEvents": 1425,
     "identityTiers": {
       "issuer_verified": 494,
-      "named_reference": 2459,
+      "named_reference": 2460,
       "review_candidate": 1425
     },
     "driverClassification": {
@@ -2652,7 +2651,7 @@
       "Contracts": 401,
       "Capital & ownership": 8,
       "Management": 167,
-      "General": 3050
+      "General": 3051
     }
   }
 }
