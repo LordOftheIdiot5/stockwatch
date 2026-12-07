@@ -3,7 +3,7 @@ const FILES = {
   signals: "data/signals.json", context: "data/context.json", econ: "data/economic-feeds.json",
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",
   catalog: "data/dataset-catalog.json", news: "data/news-latest.json", open: "data/open-data.json",
-  listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", newsU: "data/news-universe/latest.json",
+  listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", newsU: "data/news-universe/latest.json", ms: "data/marketstack-closes-v1.json",
   coverage: "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2",
 };
 const $ = (id) => document.getElementById(id);
@@ -177,6 +177,8 @@ function buildUniverse(d) {
     if (seen.has(r.id)) continue; seen.add(r.id);
     out.push({ id: r.id, name: r.name || r.id, venue: MIC_VENUE[r.mic] || r.market || r.mic, sector: r.sector, news: 0, c: null, symbol: r.symbol });
   }
+  const ms = new Map((d.ms?.rows || []).map((r) => [r.listingId, r]));
+  for (const u of out) if (!u.c && ms.has(u.id)) u.ms = ms.get(u.id);
   // Watchlist companies missing from the listing inventory are still shown.
   for (const [t, c] of sig) if (!seen.has(t)) out.push({ id: t, name: c.name, venue: c.exchange, sector: c.sector, news: 0, c });
   return out;
@@ -218,7 +220,7 @@ function renderMap(d) {
         const x = g.at[0] + rr * Math.cos(a), y = g.at[1] + rr * Math.sin(a), p = move(u);
         const idx = points.push({ x, y, u, g }) - 1;
         const delay = reduced ? 0 : (0.2 + gi * 0.06 + i * 0.004).toFixed(3);
-        const cls = u.c ? (p === null ? "dot stale" : "dot") : "dot trk";
+        const cls = u.c ? (p === null ? "dot stale" : "dot") : u.ms ? "dot trk msd" : "dot trk";
         if (newsToday.get(u.id)) rings += `<circle class="newsring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT}"/>`;
         dots += `<circle class="${cls}" data-i="${idx}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT}" style="${u.c ? `fill:${moveColor(p)};` : ""}--d:${delay}s"/>`;
         if (p !== null && sigOf(u) >= 2) pulses += `<circle class="pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT}" style="stroke:${p >= 0 ? "var(--sw2-up)" : "var(--sw2-down)"};--d:${(Number(delay) + 0.6).toFixed(2)}s"/>`;
@@ -334,7 +336,8 @@ function renderMap(d) {
     if (c) return `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)} · ${esc(c.sector)}<br><span class="m">${esc(nf(c.close, 2))} ${esc(c.currency)} · ${esc(pct(c.changePct, 2))}</span>`
       + (num(c.excessSigma ?? c.sigma) !== null ? `<br>${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move · volume ${esc(nf(c.rvol, 1))}× usual` : "")
       + (c.date !== date ? `<br>Last price ${esc(day(c.date))}` : "") + newsLine(u) + "<br><em>Click to open the company</em>";
-    return `<strong>${esc(u.name)}</strong>${esc(u.venue || "")}${u.sector ? " · " + esc(u.sector) : ""}<br>Tracked. Its price is on the exchange display, not in the hourly scan.`
+    const msLine = u.ms ? `<br><span class="m">${esc(nf(u.ms.close, 2))} ${esc(u.ms.currency || "")}</span> last close ${esc(day(u.ms.date))} (Marketstack, end of day)` + (u.ms.previous ? `<br>${esc(pct((u.ms.close / u.ms.previous.close - 1) * 100))} since ${esc(day(u.ms.previous.date))}` : "") : "";
+    return `<strong>${esc(u.name)}</strong>${esc(u.venue || "")}${u.sector ? " · " + esc(u.sector) : ""}${msLine || "<br>Tracked. Its price is on the exchange display, not in the hourly scan."}`
       + newsLine(u) + (u.news ? `<br>${esc(nf(u.news))} news items stored` : "") + "<br><em>Click to open the company</em>";
   }
   const newsLine = (u) => { const n = newsToday.get(u.id); return n ? `<br><b>${n} news item${n > 1 ? "s" : ""} in the last 24 hours</b>` : ""; };
