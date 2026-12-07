@@ -15,6 +15,8 @@ function table(host,heads,rows,limit=35){
   draw();
 }
 function points(history){const m=new Map();for(const p of arr(history)){const d=Array.isArray(p)?p[0]:p.date||p.period||p.periodEnd,v=Array.isArray(p)?p[1]:p.value;if(typeof d==="string"&&/^\d{4}(?:[-]?(?:Q[1-4]|M?\d{2})(?:-\d{2})?)?$/.test(d)&&num(v)!==null){const old=m.get(d);if(old!==undefined&&old!==v)m.set(d,null);else if(!m.has(d))m.set(d,v);}}return [...m].filter(([,v])=>v!==null).sort((a,b)=>a[0].localeCompare(b[0]));}
+function periodDay(s){const m=/^(\d{4})(?:-?(?:Q([1-4])|M?(\d{2}))(?:-(\d{2}))?)?$/.exec(s);if(!m)return NaN;return Date.UTC(+m[1],m[2]?+m[2]*3-1:m[3]?+m[3]-1:11,m[4]?+m[4]:1);}
+function inRange(s,last,years){if(!years)return true;const d=new Date(periodDay(last));d.setUTCFullYear(d.getUTCFullYear()-years);return periodDay(s)>=+d;}
 function choices(el,values){el.replaceChildren(...values.map(([id,label])=>new Option(label,id)));}
 function seriesCard(title,note,series){
  const list=arr(series).filter(s=>points(s.history).length);
@@ -24,8 +26,8 @@ function seriesCard(title,note,series){
  const draw=()=>{const main=list[+a.value];if(!main){box.querySelector("[data-chart]").textContent=empty;return;}
  const other=b.value!==""?list[+b.value]:null;
  const selected=[main,...(other&&other!==main?[other]:[])],h=selected.map(s=>points(s.history));
- const latest=h[0].at(-1),cut=range.value==="0"?0:Number(latest[0].slice(0,4))-Number(range.value);
- const labels=[...new Set(h.flatMap(v=>v.map(p=>p[0])))].filter(d=>Number(d.slice(0,4))>=cut).sort();
+ const latest=h[0].at(-1);
+ const labels=[...new Set(h.flatMap(v=>v.map(p=>p[0])))].filter(d=>inRange(d,latest[0],Number(range.value))).sort();
  let indexed=false,base=null;const maps=h.map(x=>new Map(x));
  if(selected.length>1){base=labels.find(d=>maps.every(m=>num(m.get(d))!==null&&m.get(d)>0));indexed=!!base;}
  const chart=box.querySelector("[data-chart]");
@@ -103,7 +105,7 @@ function priceSeries(docs){
 async function housing(){
  const names=["housing-n77","housing-norway-n77","housing-denmark-n80","housing-sweden-n79","housing-netherlands-n85","housing-finland-h110","housing-history-h109","housing-uk-h93-compact","housing-uk-n78","housing-mortgage-h113","housing-mortgage-h114","housing-rents-h119","housing-permits-h119","housing-income-h122","housing-overburden-h122","housing-completions-no-h125","housing-completions-se-h125","housing-completions-fi-h125"];
  const d=await loadAll(Object.fromEntries(names.map(n=>[n,"data/"+n+".json"])));
- const prices=priceSeries(names.slice(0,9).map(n=>d[n]));
+ const prices=priceSeries(names.slice(0,9).map(n=>d[n])).filter(s=>points(s.history).length);
  const c=card("Choose a housing market","Source definitions remain separate: completed transactions, asking prices, indexes and transaction counts are different measures.",'<div class="re-controls"><label>Country / source <select data-country></select></label><label>Measurement <select data-metric></select></label><label>Property type <select data-type></select></label><label>City / region <select data-city></select></label><label>Compare another city <select data-compare></select></label><label>Range <select data-range><option value="1">1Y</option><option value="3">3Y</option><option value="5">5Y</option><option value="10">10Y</option><option value="0" selected>All</option></select></label></div><div data-latest></div><div data-chart></div><p data-source class="nk-source"></p><div data-table></div>');
  const get=n=>c.querySelector("[data-"+n+"]"),co=get("country"),me=get("metric"),ty=get("type"),city=get("city"),cmp=get("compare"),range=get("range");
  const u=xs=>[...new Set(xs)].sort();choices(co,u(prices.map(s=>s.source)).map(s=>[s,(countries[s]||s)+" · "+s]));
@@ -111,7 +113,7 @@ async function housing(){
  function filter(){const country=prices.filter(s=>s.source===co.value);choices(me,u(country.map(s=>s.metric)).map(s=>[s,priceMetrics[s]||s]));type();}
  function type(){const list=prices.filter(s=>s.source===co.value&&s.metric===me.value);choices(ty,u(list.map(s=>s.segment)).map(s=>[s,s]));places();}
  function places(){selected=prices.filter(s=>s.source===co.value&&s.metric===me.value&&s.segment===ty.value);choices(city,selected.map((s,i)=>[i,s.city+" · "+s.code]));choices(cmp,[["","None"],...selected.map((s,i)=>[i,s.city+" · "+s.code])]);draw();}
- function draw(){const a=selected[+city.value],b=cmp.value===""?null:selected[+cmp.value];if(!a){get("chart").textContent=empty;return;}const list=[a,...(b&&b!==a?[b]:[])],h=list.map(s=>points(s.history)),maps=h.map(x=>new Map(x)),last=h[0].at(-1);if(!last){get("chart").textContent=empty;return;}const cut=range.value==="0"?0:+last[0].slice(0,4)-Number(range.value),labels=[...new Set(h.flatMap(x=>x.map(p=>p[0])))].filter(p=>+p.slice(0,4)>=cut).sort(),base=list.length>1?labels.find(p=>maps.every(m=>num(m.get(p))!==null&&m.get(p)>0)):null;get("latest").innerHTML=kpis(list.map((s,i)=>[s.city,fmt(h[i].at(-1)?.[1]),(h[i].at(-1)?.[0]||"No date")+" · "+s.unit]));
+ function draw(){const a=selected[+city.value],b=cmp.value===""?null:selected[+cmp.value];if(!a){get("chart").textContent=empty;return;}const list=[a,...(b&&b!==a?[b]:[])],h=list.map(s=>points(s.history)),maps=h.map(x=>new Map(x)),last=h[0].at(-1);if(!last){get("chart").textContent=empty;return;}const labels=[...new Set(h.flatMap(x=>x.map(p=>p[0])))].filter(p=>inRange(p,last[0],Number(range.value))).sort(),base=list.length>1?labels.find(p=>maps.every(m=>num(m.get(p))!==null&&m.get(p)>0)):null;get("latest").innerHTML=kpis(list.map((s,i)=>[s.city,fmt(h[i].at(-1)?.[1]),(h[i].at(-1)?.[0]||"No date")+" · "+s.unit]));
  if(list.length>1&&!base)get("chart").textContent="No comparable shared observation period.";else{const lab=base?labels.filter(p=>p>=base):labels;multiChart(get("chart"),lab,list.map((s,i)=>({name:s.city,values:lab.map(p=>maps[i].has(p)?base?maps[i].get(p)/maps[i].get(base)*100:maps[i].get(p):null)})),{unit:base?"index":a.unit,base:base?100:null});}
  get("source").innerHTML=src(a.url,a.provider||"Source")+(base?" · Rebased to 100 at "+esc(base):"")+" · Existing source flags and observation periods retained below.";
  table(get("table"),["Period","Value","Measurement","Source flag"],a.history.slice().sort((x,y)=>String(y[0]).localeCompare(String(x[0]))).map(r=>[text(r[0]),fmt(r[1]),text(a.unit),text(r[2])]));}

@@ -1,0 +1,69 @@
+"""Batch 2 preview acceptance: existing public data, desktop and mobile, no live external calls."""
+import functools
+import http.server
+import json
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "workspace-previews"
+OUT.mkdir(exist_ok=True)
+PAGES = {
+    "shipping-v2": ("shipping.html", "Global maritime atlas", "Ocean grain transport costs"),
+    "commodities-v2": ("commodities.html", "Market references", "Official commodity-related history"),
+    "materials-v2": ("materials.html", "Global mineral deposit geography", "Global facility evidence"),
+    "housing-v2": ("real-estate.html", "Choose a housing market", "Mortgage financing"),
+}
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT)))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}/"
+manifest = json.loads((ROOT / "scripts/public-pages-manifest-v122.json").read_text())["files"]
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        for width in (1440, 375):
+            for name, (classic, h1, h2) in PAGES.items():
+                assert name + ".html" in manifest
+                page = browser.new_page(viewport={"width": width, "height": 1000}, reduced_motion="reduce")
+                errors = []
+                page.on("pageerror", lambda e: errors.append(str(e)))
+                page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+                page.goto(base + name + ".html")
+                page.wait_for_function("document.querySelector('#re-status').textContent.startsWith('Existing public source snapshots loaded')", timeout=25000)
+                assert page.get_by_role("heading", name=h1, exact=True).count() == 1
+                assert page.get_by_role("heading", name=h2, exact=True).count() == 1
+                assert page.locator(".sw2-side-foot a[href='" + classic + "']").count() == 1
+                links = page.locator(".sw2-nav a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
+                assert len(links) == len(set(links)) == 29, (name, links)
+                if width == 1440:
+                    assert page.locator(".sw2-side").is_visible()
+                else:
+                    page.locator(".sw2-menu").click()
+                    assert page.locator("#sw2-drawer").is_visible()
+                    assert page.locator("#sw2-drawer a").count() == 29
+                    page.locator(".sw2-menu").click()
+                assert page.locator("#re-content table tbody tr").count() > 0
+                assert page.locator("#re-content svg.sw2-multi").count() > 0 if name in ("shipping-v2", "commodities-v2", "housing-v2") else True
+                if name in ("shipping-v2", "materials-v2"):
+                    assert page.locator(".re-map circle").count() > 0
+                    page.locator("[data-location]").first.click()
+                    assert page.locator(".re-map").get_attribute("viewBox") != "0 0 11391 4982"
+                    page.locator("[data-reset]").click()
+                    assert page.locator(".re-map").get_attribute("viewBox") == "0 0 11391 4982"
+                if name == "materials-v2":
+                    page.locator("[data-record]").first.click()
+                    assert page.locator("[data-detail] dl dt").count() >= 40
+                if name == "housing-v2":
+                    select = page.locator("[data-country]")
+                    select.select_option("NO")
+                    assert page.locator("[data-city] option").count() > 0
+                    assert page.locator("#re-content [data-latest]").first.inner_text().strip()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (name, width)
+                assert not errors, (name, width, errors)
+                page.screenshot(path=str(OUT / f"batch2-{name}-{width}.png"), full_page=True)
+                print(json.dumps({"page": name, "width": width, "menu": len(links), "status": "preview pass"}))
+                page.close()
+        browser.close()
+finally:
+    server.shutdown()
