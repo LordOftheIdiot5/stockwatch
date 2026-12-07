@@ -1,37 +1,8 @@
-/* Stockwatch menu v2 on classic pages. Scoped to .sw2m so it never restyles page content. */
-.sw2m{--m-side:#0b1320;--m-line:#1d2a40;--m-text:#eef3fa;--m-body:#cfd9e7;--m-faint:#8494ad;--m-accent:#6ca8ff;
-  display:flex;flex-direction:column;gap:18px;padding:20px 12px 18px;background:var(--m-side);border-right:1px solid var(--m-line);box-sizing:border-box;font-family:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif}
-.sw2m *{box-sizing:border-box}
-.sw2m > *{flex-shrink:0}
-.sw2m .sw2m-nav{align-items:stretch;justify-content:flex-start;margin:0;padding:0;width:100%}
-.sw2m .sw2m-group{width:100%;margin:0;padding:0}
-.sw2m-logo{display:block;padding:0 8px;margin:0;background:none;border:0;min-height:0}
-.sw2m-logo img{display:block;width:100%;max-width:200px;height:auto}
-.sw2m-nav{display:flex;flex-direction:column;gap:14px}
-.sw2m-group{display:flex;flex-direction:column;gap:1px}
-.sw2m-title{margin:0;padding:0 10px 5px;font:600 10.5px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--m-faint)}
-.sw2m-link{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 10px;border-radius:9px;color:var(--m-body);font-size:13.5px;font-weight:500;text-decoration:none;line-height:1.2}
-.sw2m-link:hover{background:#132037;color:var(--m-text)}
-.sw2m-link.active{background:#132a3d;color:var(--m-text);box-shadow:inset 3px 0 0 var(--m-accent)}
-.sw2m-link:focus-visible{outline:2px solid var(--m-accent);outline-offset:2px}
-.sw2m .sw2-badge{display:inline-block;min-width:22px;margin-left:auto;padding:2px 7px;border-radius:999px;background:#132a3d;color:var(--m-accent);font:600 11px "JetBrains Mono",monospace;text-align:center}
-.sw2m .sw2-badge:empty{display:none}
-.sw2m-home{margin-top:auto;padding:0 10px;font:500 12px "JetBrains Mono",monospace;color:var(--m-faint);text-decoration:none}
-.sw2m-home:hover{color:var(--m-text)}
-/* Old sidebar pages: the new menu takes the sidebar's place and width. */
-.sw-layout > .sw-side.sw2m{padding:20px 12px 18px;gap:18px}
-html.sw2m-on .sw-layout{grid-template-columns:248px minmax(0,1fr)}
-/* Header-only pages: a fixed sidebar on wide screens; the old header keeps its search and brand. */
-.sw2m-fixed{position:fixed;left:0;top:0;bottom:0;width:248px;overflow-y:auto;z-index:40}
-body.sw2m-has-side{padding-left:248px}
-body.sw2m-has-side > header > nav[aria-label="Main navigation"]{display:none!important}
-@media (max-width:980px){
-  .sw2m-fixed{display:none}
-  body.sw2m-has-side{padding-left:0}
-  body.sw2m-has-side > header > nav[aria-label="Main navigation"]{display:flex!important}
-  html.sw2m-on .sw-layout{grid-template-columns:none}
-  .sw-layout > .sw-side.sw2m{display:none}
-}
-.sw-side.sw2m > .sw-logo[hidden],.sw-side.sw2m > .sw-nav[hidden]{display:none!important}
-.sw-side.sw2m > .sw-side-bottom{margin-top:auto}
-body.sw2m-has-side > header > a.brand{visibility:hidden}
+/* Stockwatch menu v2 on classic pages: only the new logo and the news badge need styles;
+   the links keep the classic sidebar and drawer styling (classic markup). */
+.sw-side .sw2m-logo{display:block;margin:18px 16px 14px;padding:0;background:none;border:0}
+.sw-side .sw2m-logo img{display:block;width:100%;max-width:196px;height:auto}
+.sw-side.sw2m-side > .sw-logo[hidden]{display:none!important}
+.sw-link .sw2-badge,.sw-mobile-drawer-link .sw2-badge{display:inline-block;min-width:22px;margin-left:auto;padding:2px 7px;border-radius:999px;background:#132a3d;color:#6ca8ff;font:600 11px "JetBrains Mono",monospace;text-align:center}
+.sw2-badge:empty{display:none}
+@media (max-width:1050px){.sw-side .sw2m-logo{margin:10px 14px;max-width:180px}}
