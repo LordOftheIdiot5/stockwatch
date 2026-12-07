@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/private_observation_archive.py'
       - 'scripts/statistical_archive_n85.py'
+      - 'scripts/archive_run_receipt_cf01.py'
+      - 'tests/test_archive_run_receipt_cf01.py'
       - 'tests/test_statistical_archive_n85.py'
       - '.github/workflows/private-observation-archive.yml'
   schedule:
@@ -14,6 +16,8 @@ on:
     paths:
       - 'scripts/private_observation_archive.py'
       - 'scripts/statistical_archive_n85.py'
+      - 'scripts/archive_run_receipt_cf01.py'
+      - 'tests/test_archive_run_receipt_cf01.py'
       - 'tests/test_statistical_archive_n85.py'
       - 'tests/test_private_observation_archive.py'
       - '.github/workflows/private-observation-archive.yml'
@@ -33,6 +37,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_private_observation_archive.py
       - run: python tests/test_statistical_archive_n85.py
+      - run: python tests/test_archive_run_receipt_cf01.py
   archive:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: test
@@ -47,14 +52,18 @@ jobs:
           python-version: '3.12'
       - run: pip install 'boto3>=1.40,<2'
       - name: Store immutable private observation objects
+        id: observations
         env:
           STOCKWATCH_SCANNER_RETENTION_APPROVED: ${{ vars.STOCKWATCH_SCANNER_RETENTION_APPROVED }}
           STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
-        run: python scripts/private_observation_archive.py
+        run: |
+          set -o pipefail
+          python scripts/private_observation_archive.py | tee "$RUNNER_TEMP/cf01-observations.jsonl"
       - name: Archive reviewed housing and mineral statistical snapshots
+        id: statistics
         if: always() && !cancelled()
         env:
           STOCKWATCH_SCANNER_RETENTION_APPROVED: ${{ vars.STOCKWATCH_SCANNER_RETENTION_APPROVED }}
@@ -62,4 +71,16 @@ jobs:
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
-        run: python scripts/statistical_archive_n85.py
+        run: |
+          set -o pipefail
+          python scripts/statistical_archive_n85.py | tee "$RUNNER_TEMP/cf01-statistics.jsonl"
+      - name: Preserve complete private archive verification receipt
+        if: steps.observations.outcome == 'success' && steps.statistics.outcome == 'success'
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: |
+          export ARCHIVE_REVISION="$(git rev-parse HEAD)"
+          python scripts/archive_run_receipt_cf01.py --observations "$RUNNER_TEMP/cf01-observations.jsonl" --statistics "$RUNNER_TEMP/cf01-statistics.jsonl"

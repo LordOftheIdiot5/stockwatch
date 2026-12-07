@@ -1,0 +1,90 @@
+"""Persist compact, private, immutable archive verification receipts, not source data."""
+import argparse,hashlib,json,os,re
+from datetime import datetime,timezone
+from pathlib import Path
+from private_observation_archive import verified_put,payload
+from lseg_current_n75 import storage_client
+
+OBSERVATIONS={"eurostat-roro","usda-grain-indices","worldbank-port-traffic","unctad-connectivity","official-energy-macro","official-fx-macro","entsoe-open","twse-taiex","tpex-tpex","twse-formosa","esma-identity"}
+STATISTICS={"housing-n77","housing-norway-n77","housing-uk-h93-compact","housing-sweden-n79","housing-denmark-n80","housing-netherlands-n85","housing-history-h109","housing-finland-h110","housing-mortgage-h113","housing-mortgage-h114","housing-geography-n77","materials-n77","mineral-facility-summary-n78","mineral-geography-n82"}
+STORED={"created","already_present"}
+def parse_lines(raw,statistics=False):
+    if not isinstance(raw,str) or len(raw)>128*1024:raise ValueError("receipt input bound")
+    out=[]
+    for line in raw.splitlines():
+        if statistics:
+            if not line.startswith("N85_STAT_ARCHIVE "):continue
+            line=line.removeprefix("N85_STAT_ARCHIVE ")
+        elif not line.startswith("{"):continue
+        row=json.loads(line)
+        if not isinstance(row,dict):raise ValueError("receipt row")
+        out.append(row)
+    return out
+
+def build(observation_rows,statistic_rows,run_id,attempt,revision,now):
+    if not re.fullmatch(r"[1-9][0-9]{0,20}",run_id) or not re.fullmatch(r"[1-9][0-9]{0,5}",attempt) or not re.fullmatch(r"[a-f0-9]{40}",revision) or now.utcoffset()!=timezone.utc.utcoffset(now):
+        raise ValueError("run identity")
+    rows=[];seen=set()
+    for raw,allowed in ((observation_rows,OBSERVATIONS|{"scanner-observations"}),(statistic_rows,STATISTICS)):
+        for row in raw:
+            ident=row.get("dataset");status=row.get("storageStatus")
+            if ident not in allowed or row.get("publicPublication") is not False:raise ValueError("dataset scope")
+            # Scanner may have multiple distinct market-date partitions. Never
+            # copy prices, keys, private identities or unreviewed fields.
+            day=row.get("day")
+            key=(ident,day if ident=="scanner-observations" else None)
+            if key in seen:raise ValueError("duplicate receipt")
+            seen.add(key)
+            item={"dataset":ident,"status":status}
+            if status in STORED:
+                if row.get("readbackVerified") is not True or type(row.get("bytes")) is not int or not 0<row["bytes"]<=64*1024*1024:raise ValueError("unverified object")
+                item.update(readbackVerified=True,bytes=row["bytes"])
+                for field in ("records","series","observations"):
+                    if field in row:
+                        n=row[field]
+                        if type(n) is not int or not 0<=n<=1000000:raise ValueError("count bound")
+                        item[field]=n
+                for field in ("day","throughDate","sourceDate"):
+                    if field in row:
+                        value=row[field]
+                        if not isinstance(value,str) or datetime.strptime(value,"%Y-%m-%d").date().isoformat()!=value or value>now.date().isoformat():raise ValueError("source date")
+                        item[field]=value
+                if ident in STATISTICS:
+                    digest=row.get("sha256")
+                    if not isinstance(digest,str) or not re.fullmatch(r"[a-f0-9]{64}",digest):raise ValueError("statistical digest")
+                    item["sha256"]=digest
+            elif ident=="scanner-observations" and status in {"permission_pending","no_valid_observations"}:
+                item["readbackVerified"]=False
+            else:raise ValueError("failed or unknown archive status")
+            rows.append(item)
+    if {r["dataset"] for r in rows}!=OBSERVATIONS|STATISTICS|{"scanner-observations"}:raise ValueError("incomplete archive receipt")
+    stored=[r for r in rows if r["status"] in STORED]
+    return {"schemaVersion":1,"scope":"private_archive_verification_metadata","runId":run_id,"attempt":attempt,"revision":revision,"checkedAt":now.isoformat(),
+        "verifiedObjects":len(stored),"verifiedBytes":sum(r["bytes"] for r in stored),"createdObjects":sum(r["status"]=="created" for r in stored),
+        "reusedObjects":sum(r["status"]=="already_present" for r in stored),"scannerRetentionStatuses":sorted({r["status"] for r in rows if r["dataset"]=="scanner-observations"}),"datasets":sorted(rows,key=lambda r:(r["dataset"],r.get("day",""))),"publicPublication":False}
+
+def store(client,doc):
+    raw=payload(doc)
+    if not 0<len(raw)<=65536:raise ValueError("manifest bound")
+    digest=hashlib.sha256(raw).hexdigest()
+    key="archive-verification/v1/"+doc["checkedAt"][:10]+"/"+digest+".json"
+    status=verified_put(client,raw,key,{"type":"archive-verification","publicpublication":"false"},"application/json")
+    return {"status":status,"readbackVerified":True,"verifiedObjects":doc["verifiedObjects"],"verifiedBytes":doc["verifiedBytes"],"createdObjects":doc["createdObjects"],"reusedObjects":doc["reusedObjects"],"scannerRetentionStatuses":doc["scannerRetentionStatuses"],"publicPublication":False}
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--observations",required=True,type=Path)
+    parser.add_argument("--statistics",required=True,type=Path)
+    args=parser.parse_args()
+    env=dict(os.environ)
+    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"}:raise ValueError("trusted main required")
+    for path in (args.observations,args.statistics):
+        if path.stat().st_size>128*1024:raise ValueError("receipt input bound")
+    doc=build(parse_lines(args.observations.read_text()),parse_lines(args.statistics.read_text(),True),env["GITHUB_RUN_ID"],env["GITHUB_RUN_ATTEMPT"],env["ARCHIVE_REVISION"],datetime.now(timezone.utc))
+    print("CF01_ARCHIVE_VERIFICATION "+json.dumps(store(storage_client(env),doc),sort_keys=True),flush=True)
+
+if __name__=="__main__":
+    try:main()
+    except Exception as exc:
+        print("CF01_ARCHIVE_VERIFICATION_FAILED "+type(exc).__name__,flush=True)
+        raise SystemExit(1) from None
