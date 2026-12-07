@@ -6,14 +6,15 @@
    Classic pages load this synchronously, just before shell-v47.js, so those scripts see these links.
    Grouping rules the classic scripts rely on (otherwise they add duplicate links):
      Commodities + Materials + Housing, Intelligence graph + Investment themes + Opportunity radar,
-     Stocks + Unlisted share a group; the first group holds Research terminal (v4.js); the last group
-     holds Search and Data products; in the drawers the third (last) section holds both. */
+     Stocks + Unlisted share a group; the last group holds Search and Data products; in the drawers the
+     third (last) section holds both. This file sets <html data-sw-menu>, which tells v4.js not to add
+     its own Research terminal / About / Directory / Methodology / Intelligence links. */
 (function () {
   "use strict";
   var MENU = [
-    ["Overview", [["Today", "index.html"], ["Market workspace", "workspace-v2.html"], ["Research terminal", "terminal.html"]]],
-    ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks-v2.html"], ["Unlisted companies", "unlisted.html"], ["Price history", "price-history.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
-    ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare", "compare.html"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
+    ["Overview", [["Today", "index.html"], ["Market workspace", "workspace-v2.html"], ["Research terminal", "terminal-v2.html"]]],
+    ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks-v2.html"], ["Unlisted companies", "unlisted.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
+    ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare companies", "terminal-v2.html?tab=co"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
     ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["Classic news & filings", "news.html"], ["Earnings calendar", "calendar.html"]]],
     ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities.html"], ["Materials", "materials.html"], ["Housing", "real-estate.html"], ["Shipping & freight", "shipping.html"]]],
     ["Data", [["Coverage & datasets", "index.html#data"], ["Search", "search.html"], ["Data products", "data-products.html"], ["Research methodology", "research.html"], ["Data health", "health.html"], ["About Stockwatch", "welcome.html"]]],
@@ -25,19 +26,22 @@
     "index.html": "Today's market: map of every tracked company, the day's headline, news and the sector heatmap",
     "workspace-v2.html": "Your watchlist, the day in numbers, biggest movers, sectors, Taiwan indices, economic charts and new filings",
     "stocks-v2.html": "Screener over every tracked listing: filter by exchange, sector and price source, sort by move, surprise or volume",
-    "terminal.html": "Charts, price history and official datasets for one company or series",
+    "terminal-v2.html": "Put up to four companies or official economic series on one chart and compare them side by side",
+    "terminal-v2.html?tab=co": "Compare up to four companies: 30-day price lines, daily swing, volume, news and annual revenue",
     "news.html": "Company news and exchange filings for the hourly-scan companies, in the classic layout",
     "news-preview.html": "Every headline and filing for all tracked companies, searchable by company, exchange, sector and type",
     "company-preview.html": "All tracked companies: identity, price where we may show it, news, annual figures"
   };
   var LOGO = "brand/nordl-stockwatch-dark.svg";
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  document.documentElement.setAttribute("data-sw-menu", "v2");
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var current = null;
   MENU.forEach(function (g) { g[1].forEach(function (l) { if (!current && l[1].toLowerCase() === page) current = l[1]; }); });
   if (!current && page === "company.html") current = "company-preview.html";
   if (!current && page === "workspace.html") current = "workspace-v2.html";
   if (!current && page === "stocks.html") current = "stocks-v2.html";
+  if (!current && (page === "terminal.html" || page === "compare.html")) current = "terminal-v2.html";
   var link = function (l, cls, classic) {
     var here = l[1] === current;
     return '<a class="' + cls + (here ? " active" : "") + '" href="' + esc(l[1]) + '"' + (here ? ' aria-current="page"' : "") + (DESC[l[1]] ? ' title="' + esc(DESC[l[1]]) + '"' : "") + ">"
