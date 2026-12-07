@@ -78,4 +78,26 @@ class ReviewedMarketTests(unittest.TestCase):
         r=reviewed_mics()
         self.assertEqual(r.get("registry:XOSL:BBG00BVLQCB7"),"MERK")
         self.assertTrue(set(r.values())<={"XOSL","MERK","XOAS"})
+class ConfiguredRecoveryRoutesTests(unittest.TestCase):
+    def test_exact_intersections_and_overlap(self):
+        from expanded_price_recovery_n75 import configured_recovery_routes
+        report={"remaining":4,"missing":[{"id":i,"mic":mic,"cohort":"original","identityMappingAvailable":True} for i,mic in (("a","XOSL"),("b","XCSE"),("c","XHEL"),("d","XSWX"))]}
+        ms={"schemaVersion":1,"records":[{"listingId":"a","mic":"XOSL"},{"listingId":"d","mic":"XPAR"},{"listingId":"covered","mic":"XOSL"}]}
+        nd={"schemaVersion":1,"records":[{"listingId":"a","mic":"XOSL"},{"listingId":"b","mic":"XCSE"}]}
+        tc={"schemaVersion":1,"listingIds":["b","c"]}
+        result=configured_recovery_routes(report,ms,tc,nd)
+        self.assertEqual(result["missingWithConfiguredTarget"],3)
+        self.assertEqual(result["missingWithoutConfiguredTarget"],1)
+        self.assertEqual(result["missingRouteCounts"],{"Marketstack":1,"Nasdaq_fixed":2,"TRADEcho_stable":1,"TRADEcho_stable_reference_review":1})
+        self.assertEqual(sum(result["overlapGroups"].values()),4)
+        self.assertEqual(result["rows"][-1]["configuredRoutes"],[])
+        self.assertNotIn("price",str(result["rows"]))
+    def test_reject_duplicate_and_wrong_scope(self):
+        from expanded_price_recovery_n75 import configured_recovery_routes
+        report=parse(*fixture(),reviewed={})
+        empty={"schemaVersion":1,"records":[]}
+        with self.assertRaises(ValueError):configured_recovery_routes(report,empty,{"schemaVersion":1,"listingIds":["a","a"]},empty)
+        with self.assertRaises(ValueError):configured_recovery_routes(dict(report,remaining=2),empty,{"schemaVersion":1,"listingIds":[]},empty)
+        duplicate={"schemaVersion":1,"records":[{"listingId":"a","mic":"XOSL"}]*2}
+        with self.assertRaises(ValueError):configured_recovery_routes(report,duplicate,{"schemaVersion":1,"listingIds":[]},empty)
 if __name__=="__main__":unittest.main()
