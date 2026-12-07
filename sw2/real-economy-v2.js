@@ -12,8 +12,9 @@ const text=v=>esc(v??"Not reported");
 const card=(title,desc,body)=>{const s=document.createElement("section");s.className="nk-card";s.innerHTML="<h2>"+esc(title)+"</h2><p class='re-note'>"+esc(desc)+"</p>"+body;root.append(s);return s;};
 const kpis=items=>'<div class="re-kpis">'+items.map(([a,b,c])=>'<div class="re-kpi"><span class="nk-label">'+esc(a)+'</span><strong>'+esc(b)+'</strong><span class="nk-source">'+esc(c)+'</span></div>').join("")+'</div>';
 function table(host,heads,rows,limit=35){
+  limit=Math.min(limit,window.matchMedia("(max-width: 640px)").matches?10:20);
   let page=0;
-  const draw=()=>{host.innerHTML='<div class="re-table"><table class="nk-table"><thead><tr>'+heads.map(h=>'<th scope="col">'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.slice(page*limit,(page+1)*limit).map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+(rows.length?'<div class="re-pager"><button type="button" data-prev>Previous</button><span>'+ (page*limit+1)+'–'+Math.min(rows.length,(page+1)*limit)+' of '+nf(rows.length)+'</span><button type="button" data-next>Next</button></div>':'<p class="re-note">'+empty+'</p>');
+  const draw=()=>{host.innerHTML='<div class="re-table" tabindex="0" role="region" aria-label="Research data table" style="--re-table-width:'+Math.max(300,heads.length*105)+'px"><table class="nk-table"><thead><tr>'+heads.map(h=>'<th scope="col">'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.slice(page*limit,(page+1)*limit).map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+(rows.length?'<div class="re-pager"><button type="button" data-prev>Previous</button><span>'+ (page*limit+1)+'–'+Math.min(rows.length,(page+1)*limit)+' of '+nf(rows.length)+'</span><button type="button" data-next>Next</button></div>':'<p class="re-note">'+empty+'</p>');
   const prev=host.querySelector("[data-prev]"),next=host.querySelector("[data-next]");
   if(prev){prev.disabled=page===0;next.disabled=(page+1)*limit>=rows.length;prev.onclick=()=>{page--;draw()};next.onclick=()=>{page++;draw()};}};
   draw();
@@ -321,6 +322,19 @@ async function housing(){
  companyList(d,/real estate|property|construction|building|homebuild/i,"Listed housing and construction research");
  companyEvidence(d,[],["skanska-land","fastpartner"]);
 }
+function sectionNavigation(){
+ const sections=[...root.querySelectorAll(":scope > section.nk-card")];
+ if(!sections.length)return;
+ const nav=document.createElement("nav");nav.className="re-section-nav nk-card";nav.setAttribute("aria-label","Research sections");
+ const label=document.createElement("label");label.textContent="Jump to research section";
+ const select=document.createElement("select");select.setAttribute("aria-label","Jump to research section");select.append(new Option("Choose a section",""));
+ sections.forEach((s,i)=>{if(!s.id)s.id="re-section-"+(i+1);select.append(new Option(s.querySelector("h2")?.textContent||"Section "+(i+1),s.id));});
+ const go=document.createElement("button");go.type="button";go.textContent="Go";go.disabled=true;
+ select.onchange=()=>{go.disabled=!select.value;};go.onclick=()=>{const section=document.getElementById(select.value);if(!section)return;const h=section.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}section.scrollIntoView({block:"start"});};
+ label.append(select);nav.append(label,go);
+ const hint=document.createElement("span");hint.className="nk-source";hint.textContent=sections.length+" research sections · all source records remain accessible through pagination.";
+ nav.append(hint);root.prepend(nav);
+}
 drawer();
 const run={shipping,commodities,materials,housing}[kind];
-if(run)run().then(()=>{status.textContent="Existing public source snapshots loaded where available. Dates are observation periods, not live refresh promises."+(missingSnapshots.size?" Unavailable snapshots: "+[...missingSnapshots].join(", "):"");const f=$("pg-fresh");if(f)f.lastElementChild.textContent="Source-dated evidence";}).catch(()=>{status.textContent="Some source data could not be rendered. Use the classic page for complete research tools.";});
+if(run)run().then(()=>{sectionNavigation();status.textContent="Existing public source snapshots loaded where available. Dates are observation periods, not live refresh promises."+(missingSnapshots.size?" Unavailable snapshots: "+[...missingSnapshots].join(", "):"");const f=$("pg-fresh");if(f)f.lastElementChild.textContent="Source-dated evidence";}).catch(()=>{status.textContent="Some source data could not be rendered. Use the classic page for complete research tools.";});

@@ -48,6 +48,16 @@ try:
                 page.wait_for_function("document.querySelector('#re-status').textContent.startsWith('Existing public source snapshots loaded')", timeout=25000)
                 assert page.get_by_role("heading", name=h1, exact=True).count() == 1
                 assert page.get_by_role("heading", name=h2, exact=True).count() == 1
+                nav = page.get_by_role("navigation", name="Research sections")
+                section_options = nav.locator("select option")
+                assert section_options.count() == page.locator("#re-content > section.nk-card").count() + 1
+                nav.locator("select").select_option(index=1)
+                nav.get_by_role("button", name="Go", exact=True).click()
+                assert page.locator("#re-content > section.nk-card").first.locator("h2").evaluate("(e)=>document.activeElement===e")
+                page.evaluate("window.scrollTo(0,0)")
+                page.screenshot(path=str(OUT / f"batch2-firstfold-{name}-{width}.png"))
+                assert page.locator(".re-table").first.evaluate("(e)=>e.clientHeight<=461")
+                assert page.locator(".re-table tbody").first.locator("tr").count() <= (10 if width==375 else 20)
                 assert page.locator(".sw2-side-foot a[href='" + classic + "']").count() == 1
                 links = page.locator(".sw2-nav a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
                 assert len(links) == len(set(links)) == 29, (name, links)
@@ -157,7 +167,9 @@ try:
                     assert page.locator("#re-content [data-latest]").first.inner_text().strip()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (name, width)
                 assert not errors, (name, width, errors)
+                page.evaluate("window.scrollTo(0,0)")
                 page.screenshot(path=str(OUT / f"batch2-{name}-{width}.png"), full_page=True)
+                print(json.dumps({"page":name,"width":width,"documentHeight":page.evaluate("document.documentElement.scrollHeight")}))
                 print(json.dumps({"page": name, "width": width, "menu": len(links), "status": "preview pass"}))
                 page.close()
             for name, (classic, _, _) in PAGES.items():
