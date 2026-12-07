@@ -6,12 +6,6 @@ on:
       - 'tests/test_d1_archive_canary_cf01.py'
       - 'scripts/nordl-archive-index-rehearsal-cf01.mjs'
       - '.github/workflows/d1-archive-canary-cf01.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/d1_archive_canary_cf01.py'
-      - 'tests/test_d1_archive_canary_cf01.py'
-      - '.github/workflows/d1-archive-canary-cf01.yml'
   workflow_dispatch:
 permissions:
   contents: read

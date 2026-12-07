@@ -42,8 +42,9 @@ def api(account,ident,token,body=None):
     if not isinstance(doc,dict) or doc.get("success") is not True:raise ValueError("api result")
     return doc["result"]
 
-def resolve(env,inventory=fetch,call=api):
-    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","workflow_dispatch"}:raise ValueError("trusted main required")
+def resolve(env,inventory=fetch,call=api,incremental=False):
+    allowed={"push","workflow_dispatch","schedule"} if incremental else {"push","workflow_dispatch"}
+    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in allowed:raise ValueError("trusted main required")
     account=env.get("CLOUDFLARE_ACCOUNT_ID","").strip()
     read=env.get("CLOUDFLARE_D1_READ_TOKEN","").strip()
     write=env.get("CLOUDFLARE_D1_WRITE_TOKEN","").strip()
@@ -93,8 +94,14 @@ def insert_query(table,cols,rows,conflict):
     expr=",".join(f"json_extract(value,'$[{i}]')" for i in range(10))
     return q(f"INSERT INTO {table} ({cols}) SELECT {expr} FROM json_each(?) WHERE true ON CONFLICT({conflict}) DO NOTHING",[compact(rows)])
 
-def migrate_and_index(env,plan,inventory=fetch,call=api):
-    account,ident,read,write=resolve(env,inventory,call)
+def check_archive_run(env,plan):
+    run=plan["run"]
+    if (run[1],run[2],run[3])!=(env.get("GITHUB_RUN_ID"),env.get("GITHUB_RUN_ATTEMPT"),env.get("ARCHIVE_REVISION")):
+        raise ValueError("receipt does not belong to this completed archive run")
+
+def migrate_and_index(env,plan,inventory=fetch,call=api,incremental=False):
+    if incremental:check_archive_run(env,plan)
+    account,ident,read,write=resolve(env,inventory,call,incremental)
     def query(queries):return execute(call,account,ident,read,queries)
     def mutate(queries):return execute(call,account,ident,write,queries)
     expected=expected_schema()
@@ -102,6 +109,7 @@ def migrate_and_index(env,plan,inventory=fetch,call=api):
     if before and before!=expected:raise ValueError("unexpected existing schema")
     migrated=False
     if not before:
+        if incremental:raise ValueError("incremental indexing requires existing accepted schema")
         statements=sql_statements()
         if len(statements)!=4:raise ValueError("migration scope")
         mutate([q(x) for x in statements]);migrated=True
@@ -117,10 +125,16 @@ def migrate_and_index(env,plan,inventory=fetch,call=api):
 
 def main():
     env=dict(os.environ)
-    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","workflow_dispatch"}:raise ValueError("trusted main required")
+    args=sys.argv[1:]
+    if args not in ([],["--incremental"]):raise ValueError("unsupported invocation")
+    incremental=bool(args)
+    allowed={"push","workflow_dispatch","schedule"} if incremental else {"push","workflow_dispatch"}
+    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in allowed:raise ValueError("trusted main required")
     key,raw=read_current(storage_client(env),datetime.now(timezone.utc))
     plan=plan_from_receipt(key,raw)
-    print("CF01_D1_CANARY "+json.dumps(migrate_and_index(env,plan),sort_keys=True),flush=True)
+    result=migrate_and_index(env,plan,incremental=incremental)
+    result["mode"]="incremental" if incremental else "canary"
+    print("CF01_D1_CANARY "+json.dumps(result,sort_keys=True),flush=True)
 
 if __name__=="__main__":
     try:main()
