@@ -54,7 +54,28 @@ try:
                 if name == "materials-v2":
                     page.locator("[data-record]").first.click()
                     assert page.locator("[data-detail] dl dt").count() >= 40
+                if name == "shipping-v2":
+                    voyage = page.locator("[data-voyage-mount]")
+                    assert voyage.locator("input").count() == 15
+                    values = {"ladenMiles": 2400, "ballastMiles": 1200, "speedLaden": 10, "speedBallast": 10, "portDays": 5, "cargoTonnes": 10000, "freightPerTonne": 20, "commissionPct": 0, "fuelLaden": 10, "fuelBallast": 10, "fuelPort": 0, "fuelPrice": 500, "portCosts": 10000, "otherVoyageCosts": 0, "dailyOpex": 1000}
+                    for key, value in values.items():
+                        voyage.locator(f'input[name="{key}"]').fill(str(value))
+                    voyage.locator('button[type="submit"]').click()
+                    assert "User-entered scenario" in voyage.locator("[data-voyage-output]").inner_text()
+                    assert "5,750" in voyage.locator("[data-voyage-output]").inner_text()
+                if name == "materials-v2":
+                    assert page.get_by_role("heading", name="Historical mineral trends", exact=True).count() == 1
+                    assert page.locator("[data-chapter] option").count() > 0
+                    page.locator("[data-chapter]").select_option("COPPER")
+                    assert page.locator("[data-history] tbody tr").count() > 0
                 if name == "housing-v2":
+                    page.locator("[data-price]").fill("100000")
+                    page.locator("[data-deposit]").fill("0")
+                    page.locator("[data-rate]").fill("0")
+                    page.locator("[data-term]").fill("25")
+                    assert "333.33" in page.locator("[data-payment]").inner_text()
+                    assert page.get_by_role("heading", name="European housing geography", exact=True).count() == 1
+                    assert page.locator(".re-map circle").count() > 0
                     select = page.locator("[data-country]")
                     select.select_option("NO")
                     assert page.locator("[data-city] option").count() > 0
