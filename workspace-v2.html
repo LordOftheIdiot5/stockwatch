@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market workspace | Nordl Stockwatch</title>
+<meta name="description" content="Your watchlist, today's market snapshot, indices, economic charts, coverage and verified issuer filings in one view.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p05">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/workspace-v2.css?v=w01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="workspace.html">Classic workspace</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">The dense research view · <a href="workspace.html">classic workspace</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head" aria-labelledby="pg-title">
+      <p class="nk-label" id="ws-date">Market workspace</p>
+      <h1 id="pg-title">Market workspace</h1>
+      <p class="sw2-lede">Your watchlist, today's market, indices and the official data behind them, in one place.</p>
+    </section>
+    <div class="ws-grid">
+      <section class="nk-card ws-watch" aria-labelledby="ws-watch-h">
+        <div class="pg-card-head"><h2 id="ws-watch-h">My watchlist</h2><span class="nk-source" id="ws-watch-n"></span></div>
+        <div class="ws-add"><label class="sw2-sr" for="ws-add">Add a company to the watchlist</label><input id="ws-add" type="search" placeholder="Add a company…" autocomplete="off"><ul id="ws-add-results" class="sw2-results" role="listbox" hidden></ul></div>
+        <div id="ws-watch"></div>
+      </section>
+      <section class="nk-card ws-snap" aria-labelledby="ws-snap-h">
+        <div class="pg-card-head"><h2 id="ws-snap-h">Market snapshot</h2><span class="nk-source" id="ws-snap-date"></span></div>
+        <div id="ws-snap"></div>
+      </section>
+      <section class="nk-card ws-movers" aria-labelledby="ws-movers-h">
+        <div class="pg-card-head"><h2 id="ws-movers-h">Biggest moves</h2><a class="sw2-more" href="stocks-v2.html">All stocks →</a></div>
+        <div id="ws-movers"></div>
+      </section>
+      <section class="nk-card ws-sectors" aria-labelledby="ws-sectors-h">
+        <div class="pg-card-head"><h2 id="ws-sectors-h">Sectors today</h2><a class="sw2-more" href="index.html#heatmap">Heatmap →</a></div>
+        <div id="ws-sectors"></div>
+      </section>
+      <section class="nk-card ws-indices" aria-labelledby="ws-idx-h">
+        <div class="pg-card-head"><h2 id="ws-idx-h">Verified market indices</h2><span class="nk-source">Official closing values</span></div>
+        <div id="ws-indices" class="ws-idx"></div>
+      </section>
+      <section class="nk-card ws-chart" aria-labelledby="ws-chart-h">
+        <div class="pg-card-head"><h2 id="ws-chart-h">Official economic chart</h2>
+          <div class="ws-chart-ctl"><label class="sw2-sr" for="ws-series">Series</label><select id="ws-series"></select>
+            <div class="sw2-chips" id="ws-range" role="group" aria-label="Range"><button type="button" data-r="90">3M</button><button type="button" data-r="365" aria-pressed="true">1Y</button><button type="button" data-r="1825">5Y</button><button type="button" data-r="0">All</button></div></div></div>
+        <p class="ws-chart-value" id="ws-chart-value"></p>
+        <div id="ws-chart"></div>
+        <p class="nk-source" id="ws-chart-src"></p>
+      </section>
+      <section class="nk-card ws-cover" aria-labelledby="ws-cover-h">
+        <div class="pg-card-head"><h2 id="ws-cover-h">Exchange price coverage</h2><a class="sw2-more" href="health.html">Data health →</a></div>
+        <div id="ws-cover"></div>
+      </section>
+      <section class="nk-card ws-filings" aria-labelledby="ws-fil-h">
+        <div class="pg-card-head"><h2 id="ws-fil-h">Verified issuer disclosures</h2><a class="sw2-more" href="news-preview.html">All news →</a></div>
+        <ul class="sw2-news ws-fil" id="ws-filings"></ul>
+      </section>
+    </div>
+
+    <footer class="sw2-foot">
+      <p class="nk-source">Not investment advice. Prices are delayed and shown only where we may show them; sources and licences are on <a href="health.html">Data health</a>.</p>
+      <p class="nk-source"><a href="workspace.html">Classic workspace</a> · <a href="index.html">Today</a> · <a href="https://nordl.dev/">nordl.dev</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m07"></script>
+<script type="module" src="sw2/workspace-v2.js?v=w02"></script>
+</body>
+</html>

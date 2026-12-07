@@ -1,0 +1,103 @@
+// Stocks & sectors (new design): one screener over every tracked listing.
+import { $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, universe, favorites, spark, drawer, fresh } from "./common-v2.js";
+
+const PAGE = 150;
+const state = { q: "", venue: "", sector: "", cov: "", quick: "", sort: "move", dir: "desc", shown: PAGE };
+
+function value(u, key, date, news) {
+  const c = u.c, live = c && c.date === date;
+  switch (key) {
+    case "name": return u.name.toLowerCase();
+    case "venue": return (u.venue || "").toLowerCase();
+    case "sector": return (u.sector || "").toLowerCase();
+    case "price": return c ? c.close : u.ms ? u.ms.close : null;
+    case "move": return live ? c.changePct : null;
+    case "sigma": return live ? Math.abs(c.excessSigma ?? c.sigma ?? 0) : null;
+    case "rvol": return live ? c.rvol : null;
+    case "news": return news.get(u.id) || 0;
+    default: return null;
+  }
+}
+
+async function main() {
+  drawer();
+  const d = await loadAll({ signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
+    ms: "data/marketstack-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json",
+    fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json" });
+  fresh($("pg-fresh"), d.signals?.generated);
+  const all = universe(d), date = sessionDate(d.signals);
+  const news = new Map(), cut = Date.now() - 7 * 864e5;
+  for (const x of [...(d.news?.items || []), ...(d.newsU?.items || [])]) if (Date.parse(x.published) >= cut && x.identityTier !== "review_candidate") news.set(x.ticker, (news.get(x.ticker) || 0) + 1);
+  $("st-date").textContent = (date > (d.signals?.marketComparisonDate || "") ? "Latest prices, session not yet closed · " : "Market close · ") + longDay(date);
+  const nMs = all.filter((u) => u.ms).length;
+  $("st-lede").textContent = `${nf(all.length)} tracked listings on ${nf(new Set(all.map((u) => u.venue)).size)} exchanges. ${nf(all.filter((u) => u.c).length)} have a daily price from the hourly scan${nMs ? `, ${nf(nMs)} an end-of-day close` : ""}; the rest link to their exchange's own price display.`;
+
+  const params = new URLSearchParams(location.search);
+  state.sector = params.get("sector") || ""; state.venue = params.get("venue") || ""; state.q = params.get("q") || "";
+  const opts = (sel, values) => { sel.innerHTML = sel.options[0].outerHTML + values.map((v) => `<option>${esc(v)}</option>`).join(""); };
+  opts($("st-venue"), [...new Set(all.map((u) => u.venue).filter(Boolean))].sort());
+  opts($("st-sector"), [...new Set(all.map((u) => u.sector).filter(Boolean))].sort());
+  $("st-venue").value = state.venue; $("st-sector").value = state.sector; $("st-q").value = state.q;
+
+  // Sector cards: median move of today's priced companies, listing count.
+  const bySector = new Map();
+  for (const u of all) { if (!u.sector) continue; if (!bySector.has(u.sector)) bySector.set(u.sector, []); bySector.get(u.sector).push(u); }
+  const sectors = [...bySector].map(([s, us]) => ({ s, n: us.length, med: median(us.filter((u) => u.c && u.c.date === date && num(u.c.changePct) !== null).map((u) => u.c.changePct)) }))
+    .sort((a, b) => b.n - a.n).slice(0, 18);
+  const drawSectors = () => { $("st-sectors").innerHTML = sectors.map((x) => `<button type="button" data-s="${esc(x.s)}" aria-pressed="${x.s === state.sector}">${esc(x.s)}<b style="color:${x.med === null ? "var(--nk-faint)" : x.med >= 0 ? "var(--nk-up)" : "var(--nk-down)"}">${x.med === null ? "–" : esc(pct(x.med))}</b><span>${x.n} listings</span></button>`).join(""); };
+
+  const quick = {
+    move3: (u) => Math.abs(value(u, "move", date, news) ?? 0) >= 3,
+    sigma2: (u) => (value(u, "sigma", date, news) ?? 0) >= 2,
+    vol: (u) => (value(u, "rvol", date, news) ?? 0) >= 2.5,
+    news: (u) => (news.get(u.id) || 0) > 0,
+    fund: (u) => !!u.fund,
+    fav: (u) => favorites.get().has(u.id),
+  };
+  function draw() {
+    const q = norm(state.q);
+    let rows = all.filter((u) => (!q || norm(u.name).includes(q) || norm(u.id).includes(q) || norm(u.isin).includes(q) || norm(u.symbol).includes(q))
+      && (!state.venue || u.venue === state.venue) && (!state.sector || u.sector === state.sector)
+      && (!state.cov || (state.cov === "scan" ? u.c : state.cov === "ms" ? u.ms : !u.c && !u.ms))
+      && (!state.quick || quick[state.quick](u)));
+    const dir = state.dir === "asc" ? 1 : -1;
+    rows.sort((a, b) => {
+      const x = value(a, state.sort, date, news), y = value(b, state.sort, date, news);
+      if (x === null && y === null) return a.name.localeCompare(b.name);
+      if (x === null) return 1; if (y === null) return -1;
+      if (state.sort === "move") return dir * (Math.abs(y) - Math.abs(x)) * -1 || 0;
+      return (x < y ? -1 : x > y ? 1 : 0) * dir;
+    });
+    $("st-count").textContent = `${nf(rows.length)} listing${rows.length === 1 ? "" : "s"}`;
+    const favs = favorites.get();
+    $("st-rows").innerHTML = rows.slice(0, state.shown).map((u) => {
+      const c = u.c, live = c && c.date === date, move = live ? c.changePct : null;
+      const price = c ? `${nf(c.close, 2)}<small>${esc(c.currency || "")}</small>` : u.ms ? `${nf(u.ms.close, 2)}<small>${esc(u.ms.currency || "")} · ${esc(day(u.ms.date))}</small>` : '<span class="muted">exchange display</span>';
+      return `<tr><td><button type="button" class="star${favs.has(u.id) ? " on" : ""}" data-fav="${esc(u.id)}" aria-pressed="${favs.has(u.id)}" aria-label="${favs.has(u.id) ? "Remove" : "Add"} ${esc(u.name)} ${favs.has(u.id) ? "from" : "to"} the watchlist">★</button></td>`
+        + `<td><a href="${companyUrl(u.id)}">${esc(u.name)}</a><span>${esc(c?.ticker || u.symbol || "")}</span></td><td>${esc(u.venue || "")}</td><td class="hide-s">${esc(u.sector || "")}</td>`
+        + `<td class="n">${price}</td><td class="n">${move !== null ? `<b class="${move >= 0 ? "up" : "down"}" style="background:${moveColor(move)};padding:2px 6px;border-radius:4px;color:#fff">${esc(pct(move, 2))}</b>` : c ? `<span class="muted">${esc(day(c.date))}</span>` : ""}</td>`
+        + `<td class="n hide-s">${live && num(c.excessSigma ?? c.sigma) !== null ? esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1)) : ""}</td>`
+        + `<td class="n hide-s">${live && num(c.rvol) !== null ? esc(c.rvol.toFixed(1)) + "×" : ""}</td>`
+        + `<td class="hide-m">${c ? spark(c.spark, 110, 28) : ""}</td><td class="n hide-s">${news.get(u.id) ? nf(news.get(u.id)) : ""}</td></tr>`;
+    }).join("") || '<tr><td colspan="10" class="sw2-empty">Nothing matches these filters.</td></tr>';
+    $("st-more").hidden = rows.length <= state.shown;
+    $("st-more").textContent = `Show more (${nf(rows.length - state.shown)} left)`;
+    document.querySelectorAll(".st-table th button").forEach((b) => { if (b.dataset.sort === state.sort) b.dataset.dir = state.dir; else delete b.dataset.dir; });
+    const url = new URL(location.href);
+    for (const [k, v] of [["sector", state.sector], ["venue", state.venue], ["q", state.q]]) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+    history.replaceState(null, "", url);
+    drawSectors();
+  }
+  let t = 0;
+  $("st-q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { state.q = $("st-q").value.trim(); state.shown = PAGE; draw(); }, 150); });
+  for (const [id, k] of [["st-venue", "venue"], ["st-sector", "sector"], ["st-cov", "cov"]]) $(id).addEventListener("change", (e) => { state[k] = e.target.value; state.shown = PAGE; draw(); });
+  $("st-filters").addEventListener("submit", (e) => e.preventDefault());
+  $("st-quick").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; state.quick = b.dataset.q; state.shown = PAGE; $("st-quick").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
+  $("st-sectors").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; state.sector = state.sector === b.dataset.s ? "" : b.dataset.s; $("st-sector").value = state.sector; state.shown = PAGE; draw(); });
+  document.querySelector(".st-table thead").addEventListener("click", (e) => { const b = e.target.closest("button[data-sort]"); if (!b) return; const text = ["name", "venue", "sector"].includes(b.dataset.sort);
+    state.dir = state.sort === b.dataset.sort ? (state.dir === "desc" ? "asc" : "desc") : text ? "asc" : "desc"; state.sort = b.dataset.sort; draw(); });
+  $("st-rows").addEventListener("click", (e) => { const b = e.target.closest("[data-fav]"); if (!b) return; const on = favorites.toggle(b.dataset.fav); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+  $("st-more").addEventListener("click", () => { state.shown += PAGE; draw(); });
+  draw();
+}
+main();
