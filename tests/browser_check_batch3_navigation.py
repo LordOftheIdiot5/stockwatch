@@ -35,6 +35,12 @@ try:
                     target_panel=dest.split("#")[1]
                     page.locator("#"+target_panel).wait_for(state="visible")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),dest
+                if width==375:
+                    bounded={"unlisted-v2.html":"#ul-news-items","intelligence-v2.html":"#ig-records","themes-v2.html#theme-opportunity-radar":"#n99-results","spreads-v2.html":"#ab-candidates"}.get(dest)
+                    if bounded:
+                        panel=page.locator(bounded)
+                        assert panel.get_attribute("tabindex")=="0"
+                        assert panel.evaluate("(e)=>getComputedStyle(e).overflowY")== "auto"
                 page.evaluate("scrollTo(0,0)")
                 page.screenshot(path=str(OUT/f"batch3-integrated-{dest.replace('.html','').replace('#','-')}-{width}.png"))
                 if width==375:

@@ -17,3 +17,6 @@
 .ig-panel .sw55-drivers{margin:10px 0}.ig-panel .sw55-source{min-width:0;overflow-wrap:anywhere}.ig-panel meter{max-width:100%}
 .ig-panel :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--nk-accent);outline-offset:2px}
 @media(max-width:640px){.ig-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ig-network{grid-template-columns:1fr}.ig-center{grid-row:1}.ig-controls label{flex:1 1 100%}.ig-panel{padding:10px}}
+
+.ig-mobile-hint{display:none}
+@media(max-width:640px){.ig-jump{position:sticky;top:0;z-index:6;flex-wrap:nowrap;overflow-x:auto;background:#101a2a;border:1px solid var(--nk-line);border-radius:8px;padding:6px;max-width:100%;margin:8px 0}.ig-jump a{flex:none;font-size:12px;white-space:nowrap;min-height:36px}.ig-mobile-hint{display:block}.ig-panel #ig-records,.ig-panel #ig-peers,.ig-panel #ig-us{max-height:460px;overflow:auto;align-content:start;overscroll-behavior-y:auto;border:1px solid var(--nk-line);border-radius:8px;padding:6px}.ig-panel #ig-network{max-height:600px;overflow:auto}.ig-panel #ig-records:focus-visible,.ig-panel #ig-peers:focus-visible,.ig-panel #ig-us:focus-visible,.ig-panel #ig-network:focus-visible{outline:2px solid #63a9e5;outline-offset:2px}}

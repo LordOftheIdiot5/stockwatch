@@ -172,6 +172,8 @@ async function start(){
  all=(d.context?.shareClasses||[]).filter(valid);target=comparisonDate(d.context?.generated);
  $("ab-count").textContent=d.context?nf(all.length):"—";$("ab-stable").textContent=d.context?nf(all.filter(p=>p.stationary).length):"—";
  $("ab-fresh-count").textContent=d.context?nf(all.filter(p=>target&&p.priceDate===target&&p.aLatestDate===target&&p.bLatestDate===target&&p.latestPairEligible===true).length)+" / "+nf(all.length):"—";$("ab-target").textContent=target||"Comparison date unavailable";
+ const newer=all.filter(p=>target&&p.priceDate>target&&p.aLatestDate===p.priceDate&&p.bLatestDate===p.priceDate&&p.latestPairEligible===true);
+ $("ab-latest-session").textContent=newer.length?newer.length+" newer matched observations · excluded from closed-session threshold review":"";
  $("ab-status").textContent=d.context?"Scanner snapshot "+(d.context.generated||"undated")+" · "+(d.observations?"Ratio snapshots loaded":"Ratio snapshots unavailable")+" · "+(d.licensed?"Licensed registry: "+nf(d.licensed.records?.length||0)+" records":"Licensed registry unavailable"):"Share-class scanner context unavailable. Reference candidates remain separate.";
  $("pg-fresh").lastElementChild.textContent=d.context?"Source-dated ratios":"Scanner unavailable";
  const feed=node("table",undefined,"nk-table"),head=node("thead"),tr=node("tr");for(const h of ["Pair","A latest bar","B latest bar"])tr.append(node("th",h));head.append(tr);const body=node("tbody");feed.append(head,body);table(body,(d.context?.shareClassFeedHealth||[]).map(r=>[r.name,(r.aHealth?.status||"Unavailable")+" · "+(r.aHealth?.reportedDate||"—"),(r.bHealth?.status||"Unavailable")+" · "+(r.bHealth?.reportedDate||"—")]));$("ab-feed").append(feed);

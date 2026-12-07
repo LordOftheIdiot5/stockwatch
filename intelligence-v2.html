@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
 <link rel="stylesheet" href="sw2/news-v2.css?v=n01">
 <link rel="stylesheet" href="sw2/company-v2.css?v=c01">
-<link rel="stylesheet" href="sw2/intelligence-v2.css?v=i01">
+<link rel="stylesheet" href="sw2/intelligence-v2.css?v=i02">
 <link rel="stylesheet" href="industry-v55.css?v=55">
 <link rel="stylesheet" href="native-chart.css?v=49">
 </head>
@@ -80,8 +80,8 @@
       <h1>Intelligence graph</h1>
       <p class="sw2-lede">Explore who supplies, finances or invests in whom, and distinguish documented issuer disclosures from instrument classifications and regional market context.</p>
       <p class="nk-source">Amounts are announced or reported, not realized cash flows. A shared sector is not proof of a commercial relationship.</p>
-      <nav class="ig-jump" aria-label="Research sections"><a href="#commercialNetwork">Commercial evidence</a><a href="#instrumentGraph">Instrument graph</a><a href="#sharedEnergyContext">Energy context</a><a href="#usResearch">US research cohort</a></nav>
     </section>
+      <nav class="ig-jump" aria-label="Research sections"><a href="#commercialNetwork">Commercial evidence</a><a href="#instrumentGraph">Instrument graph</a><a href="#sharedEnergyContext">Energy context</a><a href="#usResearch">US research cohort</a></nav>
     <div class="ig-grid ig-kpis" aria-label="Evidence coverage">
       <article class="nk-card"><span class="nk-label">Documented entities</span><strong id="ig-entities">—</strong></article>
       <article class="nk-card"><span class="nk-label">Disclosed relationships</span><strong id="ig-edges">—</strong></article>
@@ -92,9 +92,9 @@
       <h2>Commercial &amp; capital relationships</h2>
       <p class="nk-source" id="ig-commercial-status" role="status">Loading disclosed relationships…</p>
       <div class="ig-controls"><label>Company<select id="ig-company"></select></label><label>Relationship<select id="ig-kind"><option value="all">All types</option></select></label><label>Depth<select id="ig-hops"><option value="1">Direct</option><option value="2">Two hops</option></select></label></div>
-      <div id="ig-network"></div>
+      <div id="ig-network" tabindex="0" role="region" aria-label="Directional relationship network"></div>
       <div id="ig-photo"></div>
-      <h3>Source-backed connections</h3><div id="ig-records" class="ig-grid"></div>
+      <h3>Source-backed connections</h3><p class="nk-source ig-mobile-hint">Scroll the evidence list to inspect every matching record.</p><div id="ig-records" class="ig-grid" tabindex="0" role="region" aria-label="All matching disclosed relationships"></div>
       <p class="nk-source">Arrows follow goods/services or announced capital relationships, not necessarily payment direction. Unverified news leads never become edges.</p>
     </section>
     <section class="nk-card ig-panel" id="instrumentGraph">
@@ -105,14 +105,14 @@
       <h3>Disclosed ownership &amp; investment economics</h3><div id="ig-ownership" class="ig-grid"></div>
       <h3>Sector research context</h3><div id="ig-context" class="ig-grid"></div>
       <div id="ig-drivers"></div>
-      <h3>Other listings in this sector</h3><p class="nk-source" id="ig-peer-status"></p><div id="ig-peers" class="ig-grid"></div><button id="ig-more" class="nk-button nk-button--ghost" type="button" hidden>Show more peers</button>
+      <h3>Other listings in this sector</h3><p class="nk-source" id="ig-peer-status"></p><div id="ig-peers" class="ig-grid" tabindex="0" role="region" aria-label="Sector peer listings"></div><button id="ig-more" class="nk-button nk-button--ghost" type="button" hidden>Show more peers</button>
     </section>
     <section class="nk-card ig-panel" id="sharedEnergyContext">
       <h2>Norwegian hydro capacity</h2>
       <p id="sharedEnergyStatus" class="nk-source" role="status">Loading shared energy data…</p><div id="sharedEnergyRows"></div>
       <p class="nk-source">Regional reported nameplate capacity, not production or company exposure. <a href="https://energy.nordl.dev/">Nordl Energy ↗</a> · <a href="https://api.nve.no/web/Powerplant/GetHydroPowerPlantsInOperation">NVE</a> · <a href="https://data.norge.no/nlod/">NLOD</a> · <a href="https://energy.nordl.dev/data/hydro-plants-v1.json">Source snapshot</a></p>
     </section>
-    <section class="nk-card ig-panel" id="usResearch"><h2>US research cohort</h2><p class="nk-source" id="ig-us-status">Loading SEC-associated references…</p><div class="ig-grid" id="ig-us"></div><button class="nk-button nk-button--ghost" id="ig-us-more" type="button" hidden>Show more references</button></section>
+    <section class="nk-card ig-panel" id="usResearch"><h2>US research cohort</h2><p class="nk-source" id="ig-us-status">Loading SEC-associated references…</p><div class="ig-grid" id="ig-us" tabindex="0" role="region" aria-label="US reference listings"></div><button class="nk-button nk-button--ghost" id="ig-us-more" type="button" hidden>Show more references</button></section>
     <footer class="sw2-foot">
       <p class="nk-source">Evidence research only. <a href="intelligence.html">Classic graph</a> · <a href="research.html">Methodology</a> · <a href="health.html">Data health</a></p>
     </footer>

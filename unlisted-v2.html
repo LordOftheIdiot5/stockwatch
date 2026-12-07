@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
 <link rel="stylesheet" href="sw2/news-v2.css?v=n01">
 <link rel="stylesheet" href="sw2/company-v2.css?v=c01">
-<link rel="stylesheet" href="sw2/unlisted-v2.css?v=u01">
+<link rel="stylesheet" href="sw2/unlisted-v2.css?v=u02">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -126,7 +126,7 @@
       <p class="nk-source">Reviewed original announcements and scanner-discovered named references are separate evidence types. A named reference does not confirm an issuer event or an IPO.</p>
       <div class="ul-controls"><label>Company<select id="ul-news-company"><option value="">All companies</option></select></label><label>Evidence<select id="ul-news-tier"><option value="">All evidence</option><option value="reviewed">Reviewed source announcements</option><option value="named reference">Open-web references</option></select></label><label>Topic<select id="ul-news-category"><option value="">All topics</option></select></label></div>
       <p id="ul-news-status" role="status" class="nk-source">Loading dated company news…</p>
-      <div id="ul-news-items" class="ul-news-list"></div>
+      <div id="ul-news-items" class="ul-news-list" tabindex="0" role="region" aria-label="Matching company news records"></div>
       <button type="button" class="nk-button nk-button--ghost" id="ul-news-more" hidden>Show more news</button>
     </section>
     <section id="grid-equipment-unlisted" class="nk-card ul-section"><h2>Grid equipment operating companies</h2><p>Separate operating-company records; no standalone traded share price assumed.</p><div class="ul-event-grid"><article id="grid:hitachi-energy"><h3>Hitachi Energy</h3><p>Power transformers and HVDC; track factory additions and orders separately from listed parent.</p><a target="_blank" rel="noopener noreferrer" href="https://www.hitachienergy.com/company/company-profile">Company source ↗</a></article><article id="grid:sgb-smit"><h3>SGB-SMIT Group</h3><p>Transformer manufacturing; track capacity and ownership without assigning a stock ticker.</p><a target="_blank" rel="noopener noreferrer" href="https://www.sgb-smit.com/news">Company source ↗</a></article></div><p><a href="stocks.html#grid-equipment-companies">Listed grid equipment research ↗</a></p></section>

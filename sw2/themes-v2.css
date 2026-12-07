@@ -19,3 +19,5 @@
 .th-panel :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--nk-accent);outline-offset:2px}
 .th-panel [id^="theme-"]{scroll-margin-top:100px}
 @media(max-width:640px){.n57-theme-tabs{position:static;gap:4px;padding:5px}.n57-theme-tabs a{font-size:12px;padding:7px}.th-panel{padding:10px}.n55-controls label{flex:1 1 100%}.n57-theme-view #n86-results,.n57-theme-view #n55-results{grid-template-columns:1fr}.n88-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:640px){.n57-theme-tabs{position:sticky;top:0;z-index:6;flex-wrap:nowrap;overflow-x:auto;max-width:100%}.n57-theme-tabs a{flex:none;white-space:nowrap;min-height:36px}.n57-theme-view #n99-results,.n57-theme-view #n86-results,.n57-theme-view #n55-results{max-height:640px;overflow:auto;align-content:start;border:1px solid var(--nk-line);border-radius:8px;padding:6px}.n57-theme-view :is(#n99-results,#n86-results,#n55-results):focus-visible{outline:2px solid #63a9e5;outline-offset:2px}.n57-theme-view #n99-results article,.n57-theme-view #n86-results article{padding:10px}}
