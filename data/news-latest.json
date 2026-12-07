@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T21:02:13Z",
+  "generated": "2026-12-07T21:15:48Z",
   "items": [
     {
       "id": "NOVO-B.CO:8b3d48e1541303e3e98dcd4a8a114ebf36820dfe924db623012744aaab8e5aa1",
@@ -588,6 +588,31 @@
       "identityReviewReason": "named headline reference only; not issuer-confirmed",
       "identityTier": "named_reference",
       "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "PROXI.OL:68fd7e05264c268251c80180bafd495a00f050f071588df75b9ddf6eb780644f",
+      "ticker": "PROXI.OL",
+      "name": "Proximar Seafood",
+      "sector": "Aquaculture",
+      "type": "news",
+      "headline": "PROXIMAR: EMISJON PÅ INNTIL 90M IFM RESTRUKTURERING, KURS 0,015",
+      "english": null,
+      "publisher": "Finansavisen",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSWRiRUtFQkViMlBKekFXaTFfY0VRSjM1YzlDN2p5eGMyLXBvSHRZUG5hci1VaE94SkpxTk9uY18tZTR6aURaaFNpYTd6UjJmeVJWaFU4dGprR2NiVG5hM1A3N3lkTy1Lb09kdUFINUdEZG9sVXNrbXpEa1FiTy1UN0tmTFZVVGlEWnZzOFFLM1I3SU1RZTB3RzRNYWgzVWh0aVVETjFjQnA1Slo1OG92MkR2bw?oc=5",
+      "published": "2026-12-07T16:02:50Z",
+      "lang": "no",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "review",
+      "identityReviewReason": "no issuer-specific headline reference",
+      "identityTier": "review_candidate",
+      "category": "Capital & ownership",
       "driverVersion": 1,
       "driverTags": [],
       "sourceDomain": "news.google.com",
@@ -2597,47 +2622,22 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "PROXI.OL:4db53593b17eac9ffe121211f2fe001db1b63c033bd0e52d75cff1a7a8dd9413",
-      "ticker": "PROXI.OL",
-      "name": "Proximar Seafood",
-      "sector": "Aquaculture",
-      "type": "disclosure",
-      "headline": "Proximar Seafood: Production update November 2026 - steady growth conditions and feeding ratio at highest level this year",
-      "english": null,
-      "publisher": "Oslo NewsWeb",
-      "url": "https://newsweb.oslobors.no/message/688276",
-      "published": "2026-12-07T09:56:50Z",
-      "lang": "no",
-      "regulatory": false,
-      "sourceIssuer": "PROXI",
-      "sourceFeed": "newsweb",
-      "match": "issuer_code",
-      "relevance": "strong",
-      "identityReviewReason": "source-provided issuer code on disclosure",
-      "identityTier": "issuer_verified",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "newsweb.oslobors.no",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4368,
+  "totalStored": 4370,
   "limit": 100,
   "quality": {
-    "total": 4368,
-    "relevant": 2769,
-    "review": 1420,
+    "total": 4370,
+    "relevant": 2770,
+    "review": 1421,
     "duplicates": 235,
     "issuerLinked": 493,
-    "namedReferences": 2455,
-    "withheldFromIssuerEvents": 1420,
+    "namedReferences": 2456,
+    "withheldFromIssuerEvents": 1421,
     "identityTiers": {
       "issuer_verified": 493,
-      "named_reference": 2455,
-      "review_candidate": 1420
+      "named_reference": 2456,
+      "review_candidate": 1421
     },
     "driverClassification": {
       "version": 1,
@@ -2657,9 +2657,9 @@
       "M&A": 188,
       "Guidance": 89,
       "Contracts": 400,
-      "Capital & ownership": 7,
+      "Capital & ownership": 8,
       "Management": 166,
-      "General": 3045
+      "General": 3046
     }
   }
 }
