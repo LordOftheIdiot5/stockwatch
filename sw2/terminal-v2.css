@@ -5,7 +5,8 @@
 .tm-tabs button:hover{color:var(--nk-text)}
 .tm-pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:6px}
 .tm-pick .ws-add{margin:0;flex:0 1 320px}
-.tm-pick .ws-chart-ctl select{max-width:380px}
+.tm-pick .ws-chart-ctl{min-width:0;max-width:100%}
+.tm-pick .ws-chart-ctl select{min-width:0;max-width:min(380px,100%)}
 .tm-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .tm-chips li{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border:1px solid var(--nk-line-2);border-radius:999px;font:600 13px var(--nk-head);color:var(--nk-text)}
 .tm-chips li i,.sw2-legend i,.tm-sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
