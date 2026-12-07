@@ -8,6 +8,12 @@ on:
       - 'tests/test_marketstack_public.py'
       - 'data/marketstack-targets-v1.json'
       - '.github/workflows/marketstack-current.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/marketstack_current.py'
+      - 'tests/test_marketstack_current.py'
+      - '.github/workflows/marketstack-current.yml'
   schedule:
     # Weekdays after the US close. Marketstack bills per symbol: 4 symbols a run, capped at 88 a month (free plan: 100).
     - cron: '40 22 * * 1-5'
@@ -27,9 +33,30 @@ jobs:
           python-version: '3.12'
       - run: python tests/test_marketstack_current.py
       - run: python tests/test_marketstack_public.py
+  readiness:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Check existing configuration and snapshot without provider requests
+        env:
+          STOCKWATCH_MARKETSTACK_API_KEY: ${{ secrets.STOCKWATCH_MARKETSTACK_API_KEY }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/marketstack_current.py --readiness
   collect:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -52,7 +79,7 @@ jobs:
     # Shows the stored closes on the site: reads the private object (read-only) and commits
     # data/marketstack-closes-v1.json only when it changes. Display context only, never resold.
     needs: collect
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:

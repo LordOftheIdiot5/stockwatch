@@ -188,9 +188,55 @@ def run(env, client, get=fetch, now=None):
     return {"status": "published", "requested": len(pick), "fresh": len(fresh), **result, "usage": usage}
 
 
+def readiness(env, client=None):
+    """Metadata-only diagnostic: no provider request, quote output or write."""
+    key_present=bool(env.get("STOCKWATCH_MARKETSTACK_API_KEY","").strip())
+    result={"keyConfigured":key_present,"providerContacted":False,"storageWritten":False}
+    if not trusted(env):
+        return {**result,"status":"untrusted_ref"}
+    if client is None:
+        return {**result,"status":"storage_unavailable"}
+    from private_r2_archive import BUCKET
+    try:
+        body=client.get_object(Bucket=BUCKET,Key=KEY)["Body"]
+        try: raw=body.read(16385)
+        finally: body.close()
+    except Exception as exc:
+        response=getattr(exc,"response",{})
+        code=response.get("ResponseMetadata",{}).get("HTTPStatusCode")
+        return {**result,"status":"snapshot_missing" if code==404 else "storage_unavailable"}
+    try:
+        if not 0<len(raw)<=16384:raise ValueError("snapshot size")
+        doc=json.loads(raw)
+        if not isinstance(doc,dict) or doc.get("schemaVersion")!=1 or doc.get("source")!="Marketstack" or not isinstance(doc.get("rows"),list) or len(doc["rows"])>100:
+            raise ValueError("snapshot schema")
+        usage=doc.get("usage")
+        if not isinstance(usage,dict) or type(usage.get("symbols")) is not int or not 0<=usage["symbols"]<=MONTHLY_CAP or not isinstance(usage.get("month"),str):
+            raise ValueError("usage schema")
+        month=datetime.strptime(usage["month"],"%Y-%m")
+        if month.strftime("%Y-%m")!=usage["month"]:raise ValueError("usage month")
+        checked=datetime.fromisoformat(doc["checkedAt"].replace("Z","+00:00"))
+        if checked.tzinfo is None or checked>datetime.now(timezone.utc):raise ValueError("timestamp")
+        return {**result,"status":"snapshot_available","rows":len(doc["rows"]),"checkedAt":checked.astimezone(timezone.utc).isoformat(),"usageMonth":usage["month"],"recordedSymbols":usage["symbols"]}
+    except (ValueError,TypeError,KeyError,AttributeError,OverflowError):
+        return {**result,"status":"snapshot_invalid"}
+
+
 def main():
     env = dict(os.environ)
     client = None
+    if sys.argv[1:]==["--readiness"]:
+        if trusted(env):
+            try:
+                from lseg_current_n75 import storage_client
+                client=storage_client(env)
+            except Exception:
+                pass
+        result=readiness(env,client)
+        print("MARKETSTACK_READINESS "+json.dumps(result),flush=True)
+        return 1 if result["status"] in {"storage_unavailable","snapshot_invalid","untrusted_ref"} else 0
+    if sys.argv[1:]:
+        raise ValueError("unsupported invocation")
     if env.get("STOCKWATCH_MARKETSTACK_API_KEY") and trusted(env):
         from lseg_current_n75 import storage_client
         client = storage_client(env)
@@ -199,4 +245,11 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        # urllib exceptions may contain a request URL with the API key.
+        kind=type(exc).__name__
+        if kind not in {"HTTPError","URLError","TimeoutError","ValueError","ClientError","OSError","TypeError","KeyError","JSONDecodeError"}:kind="other"
+        print("MARKETSTACK_FAILED "+json.dumps({"type":kind,"httpStatus":exc.code if isinstance(exc,HTTPError) else None}),flush=True)
+        sys.exit(1)
