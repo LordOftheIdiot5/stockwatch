@@ -46,14 +46,14 @@ def main():
          assert page.locator('header nav[aria-label="Main navigation"] > a[href="terminal.html"]').count()==1
          assert page.locator('header nav[aria-label="Main navigation"] > a[href="stocks.html"]').count()==1
          assert page.locator('header nav[aria-label="Main navigation"] > a[href="search-v2.html"]').count()==1
-         assert page.locator('header nav[aria-label="Main navigation"] > a[href="data-products.html"]').count()==1
+         assert page.locator('header nav[aria-label="Main navigation"] > a[href="data-products-v2.html"]').count()==1
          if route!='welcome.html':
-          assert page.locator('header nav[aria-label="Main navigation"] > a.sw112-active[aria-current="page"]').get_attribute('href')=={'directory.html':'directory-v2.html','search.html':'search-v2.html'}.get(route,route)
+          assert page.locator('header nav[aria-label="Main navigation"] > a.sw112-active[aria-current="page"]').get_attribute('href')=={'directory.html':'directory-v2.html','search.html':'search-v2.html','research.html':'research-v2.html','data-products.html':'data-products-v2.html','welcome.html':'about-v2.html'}.get(route,route)
          else:
           assert page.locator('header a.brand[aria-current="page"]').count()==1
          assert page.locator('.sw-mobile-drawer a[href="search-v2.html"]').count()==1, (route,width,'mobile-search-links',page.locator('.sw-mobile-drawer a[href="search-v2.html"]').count(),page.locator('.sw-mobile-drawer').inner_text()[-500:])
-         assert page.locator('.sw-mobile-drawer a[href="data-products.html"]').count()==1
-         assert page.locator('.sw-mobile-drawer a.active[aria-current="page"]').get_attribute('href')=={'directory.html':'directory-v2.html','search.html':'search-v2.html'}.get(route,route)
+         assert page.locator('.sw-mobile-drawer a[href="data-products-v2.html"]').count()==1
+         assert page.locator('.sw-mobile-drawer a.active[aria-current="page"]').get_attribute('href')=={'directory.html':'directory-v2.html','search.html':'search-v2.html','research.html':'research-v2.html','data-products.html':'data-products-v2.html','welcome.html':'about-v2.html'}.get(route,route)
          assert page.evaluate('getComputedStyle(document.querySelector("header>a.brand")).backgroundImage')=='none'
          assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(route,width,theme)
          assert page.locator('body').get_attribute('data-theme')==theme,(route,theme)
@@ -63,7 +63,7 @@ def main():
           details=page.locator('.sw-mobile-more')
           details.locator('summary').click()
           assert details.get_attribute('open') is not None
-          assert details.locator('a[href="data-products.html"]').is_visible()
+          assert details.locator('a[href="data-products-v2.html"]').is_visible()
          else:
           details=page.locator('header .sw-brand-more')
           assert details.is_visible()

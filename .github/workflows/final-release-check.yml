@@ -259,6 +259,7 @@ jobs:
           python tests/browser_check_health_v2.py
           node --check sw2/about-v2.js
           python tests/browser_check_about_v2.py
+          python tests/browser_check_batch4_navigation.py
       - name: Preserve Batch 4 screenshots
         if: always()
         uses: actions/upload-artifact@v5

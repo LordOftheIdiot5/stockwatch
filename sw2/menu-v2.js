@@ -15,7 +15,7 @@
     ["Overview", [["Today", "index.html"], ["Market workspace", "workspace-v2.html"], ["Research terminal", "terminal-v2.html"]]],
     ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks-v2.html"], ["Unlisted companies", "unlisted.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
     ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare companies", "terminal-v2.html?tab=co"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
-    ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["Classic news & filings", "news.html"], ["Earnings calendar", "calendar.html"]]],
+    ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["News & filings desk", "news.html"], ["Earnings calendar", "calendar.html"]]],
     ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities-v2.html"], ["Materials", "materials-v2.html"], ["Housing", "housing-v2.html"], ["Shipping & freight", "shipping-v2.html"]]],
     ["Data", [["Coverage & datasets", "index.html#data"], ["Search", "search.html"], ["Data products", "data-products.html"], ["Research methodology", "research.html"], ["Data health", "health.html"], ["About Stockwatch", "welcome.html"]]],
   ];
@@ -32,7 +32,12 @@
     "stocks-v2.html": "Screener over every tracked listing: filter by exchange, sector and price source, sort by move, surprise or volume",
     "terminal-v2.html": "Put up to four companies or official economic series on one chart and compare them side by side",
     "terminal-v2.html?tab=co": "Compare up to four companies: 30-day price lines, daily swing, volume, news and annual revenue",
-    "news.html": "Company news and exchange filings for the hourly-scan companies, in the classic layout",
+    "news-desk-v2.html": "Monitored-company news, issuer disclosures and local, monthly and D1 archives",
+    "calendar-v2.html": "Source-backed future event dates and separately published filings",
+    "data-products-v2.html": "Research inventory, source rights and metadata-only schemas",
+    "research-v2.html": "Historical coverage, instrument identities and evidence rules",
+    "health-v2.html": "Operational coverage, freshness, source and archive diagnostics",
+    "about-v2.html": "Platform guide and connected Nordl research tools",
     "news-preview.html": "Every headline and filing for all tracked companies, searchable by company, exchange, sector and type",
     "company-preview.html": "All tracked companies: identity, price where we may show it, news, annual figures"
   };
@@ -55,9 +60,9 @@
       + (l[2] === "badge" ? '<span class="sw2-badge" data-news-badge></span>' : "") + (classic ? '<span class="sw-link-arr" aria-hidden="true">›</span>' : "") + "</a>";
   };
 
-  // Batch 3 canonical routes. Classic scripts initialize against retained legacy
+  // Batch 3 and 4 canonical routes. Classic scripts initialize against retained legacy
   // menu identifiers before the navigation-only migration, avoiding duplicates.
-  var successors={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html#theme-sectors","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html","shorts.html":"shorts-v2.html"};
+  var successors={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html#theme-sectors","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html","shorts.html":"shorts-v2.html","news.html":"news-desk-v2.html","calendar.html":"calendar-v2.html","data-products.html":"data-products-v2.html","research.html":"research-v2.html","health.html":"health-v2.html","welcome.html":"about-v2.html"};
   function canonicalizeMenu(){MENU.forEach(function(g){g[1].forEach(function(l){if(successors[l[1]])l[1]=successors[l[1]];});});}
   function classicCutover(){
     var selector=".sw-nav a[href],.sw-mobile-drawer a[href],.sw-brand-drawer a[href],header nav[aria-label='Main navigation'] > a[href]";
