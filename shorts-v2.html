@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short positions | Nordl Stockwatch</title>
+<meta name="description" content="Explore dated publicly disclosed Norwegian short-position records, reporting funds and source availability.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p05">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/shorts-v2.css?v=s01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="shorts.html">Classic short positions</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Disclosure research · <a href="shorts.html">classic short positions</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head"><p class="nk-label">Market intelligence / public disclosures</p><h1>Short positions</h1><p class="sw2-lede">Explore publicly disclosed short holdings in monitored Norwegian companies. Compare the last and previous recorded disclosures, dates and reporting holders.</p><p class="nk-source">Public disclosure is thresholded. A zero record is not proof of zero short interest. A missing record is not zero. <a href="https://ssr.finanstilsynet.no/" target="_blank" rel="noopener noreferrer">Official Finanstilsynet register ↗</a></p></section>
+    <div class="sh-kpis"><article class="nk-card"><span class="nk-label">Monitored listings with records</span><strong id="sh-count">—</strong></article><article class="nk-card"><span class="nk-label">Positive disclosed positions</span><strong id="sh-positive">—</strong></article><article class="nk-card"><span class="nk-label">Highest disclosed</span><strong id="sh-high">—</strong><small id="sh-high-name"></small></article><article class="nk-card"><span class="nk-label">Latest recorded disclosure</span><strong id="sh-date">—</strong><small>Not a live holding date</small></article></div>
+    <section class="nk-card sh-panel"><h2>Largest recorded public positions</h2><p class="nk-source">Last recorded percentage for each listing. Observation dates differ; this is not a same-day comparison or market ranking.</p><div id="sh-chart" aria-label="Largest publicly disclosed short positions"></div></section>
+    <section class="nk-card sh-panel" id="shortsDisclosurePanel"><div class="pg-card-head"><h2>Disclosure register explorer</h2><span class="nk-source" id="sh-matches" role="status">Loading</span></div><div class="sh-controls"><label>Company, ticker or holder<input id="sh-query" type="search" placeholder="Search disclosures" maxlength="160"></label><label>Disclosure state<select id="sh-state"><option value="all">All records</option><option value="positive">Positive disclosed</option><option value="zero">Zero disclosed</option><option value="increase">Increased vs previous</option><option value="decrease">Decreased vs previous</option></select></label><label>Sort<select id="sh-sort"><option value="position">Largest last reported</option><option value="change">Largest increase (pp)</option><option value="date">Latest observation</option><option value="name">Company name</option></select></label><button class="nk-button nk-button--ghost" id="sh-clear" type="button">Clear filters</button></div><div class="sh-table" tabindex="0" role="region" aria-label="Public short disclosures"><table class="nk-table"><thead><tr><th>Company research</th><th>Last reported</th><th>Previous reported</th><th>Change (pp)</th><th>Reporting funds</th><th>Largest holder</th><th>Observation date</th></tr></thead><tbody id="sh-rows"></tbody></table></div><p class="nk-source">Change is the difference from the previous stored disclosure in percentage points, not necessarily a daily change. No price or short-interest inference from missing data.</p></section>
+    <section class="nk-card sh-panel"><h2>Source and observation health</h2><p id="sh-status" class="nk-source" role="status">Reading published snapshots…</p><p id="sh-source" class="nk-source"></p><p class="nk-source">Source request success does not establish that each holding is current. No fabricated time series. Only publicly disclosed positions are included. <a href="health.html">Data health ↗</a></p></section>
+    <footer class="sw2-foot">
+      <p class="nk-source">Public disclosure research only. <a href="shorts.html">Classic short positions</a> · <a href="health.html">Data health</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m09"></script>
+<script type="module" src="sw2/shorts-v2.js?v=s01"></script>
+</body>
+</html>

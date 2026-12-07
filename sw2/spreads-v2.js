@@ -94,7 +94,7 @@ function thresholdEpisodes(points,lookback=60,limit=2){
  completed.sort((a,b)=>a-b);const m=Math.floor(completed.length/2);
  return {entries,completed:completed.length,unresolved:active?1:0,medianSessions:completed.length?(completed.length%2?completed[m]:(completed[m-1]+completed[m])/2):null};
 }
-const routes={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html"};
+const routes={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html","shorts.html":"shorts-v2.html"};
 for(const a of document.querySelectorAll(".sw2-nav a")){const p=routes[a.getAttribute("href")];if(p){a.href=p;a.classList.toggle("active",p==="spreads-v2.html");if(p==="spreads-v2.html")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}}
 drawer();
 const Q=window.StockwatchQuant,params=new URLSearchParams(location.search);

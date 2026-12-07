@@ -1,7 +1,7 @@
 import {$,esc,nf,drawer} from "./common-v2.js";
 // Local preview links only; shared production menu remains unchanged.
 for(const a of document.querySelectorAll(".sw2-nav a")){
- const routes={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html"};
+ const routes={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html","shorts.html":"shorts-v2.html"};
  const next=routes[a.getAttribute("href")];if(next){a.href=next;if(next==="directory-v2.html"){a.classList.add("active");a.setAttribute("aria-current","page");}else{a.classList.remove("active");a.removeAttribute("aria-current");}}
 }
 drawer();

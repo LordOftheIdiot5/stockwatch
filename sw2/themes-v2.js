@@ -1,5 +1,5 @@
 import {drawer} from "./common-v2.js";
-const routes={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html"};
+const routes={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html","shorts.html":"shorts-v2.html"};
 for(const a of document.querySelectorAll(".sw2-nav a")){const next=routes[a.getAttribute("href")];if(next){a.href=next;a.classList.remove("active");a.removeAttribute("aria-current");}}
 drawer();
 const links=[...document.querySelectorAll("[data-theme-view]")],panels=[...document.querySelectorAll("[data-theme-panel]")];

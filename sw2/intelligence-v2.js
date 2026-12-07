@@ -124,7 +124,7 @@ function companyOperatingRows(data,ticker){
   return {...c,series};
  }).filter(c=>c.series.length);
 }
-const preview={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html"};
+const preview={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html","shorts.html":"shorts-v2.html"};
 for(const a of document.querySelectorAll(".sw2-nav a")){const p=preview[a.getAttribute("href")];if(p){a.href=p;a.classList.toggle("active",p==="intelligence-v2.html");if(p==="intelligence-v2.html")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}}
 drawer();
 const params=new URLSearchParams(location.search),rel=window.StockwatchRelationships,industry=window.StockwatchIndustry;

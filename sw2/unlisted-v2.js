@@ -7,6 +7,7 @@ const search=document.querySelector('.sw2-nav a[href="search.html"]');if(search)
 const intelligence=document.querySelector('.sw2-nav a[href="intelligence.html"]');if(intelligence)intelligence.href="intelligence-v2.html";
 for(const a of document.querySelectorAll('.sw2-nav a')){const h=a.getAttribute("href");if(h==="investment-themes.html"||h==="investment-themes.html#theme-opportunity-radar")a.href=h.replace("investment-themes.html","themes-v2.html");}
 const spreads=document.querySelector('.sw2-nav a[href="spreads.html"]');if(spreads)spreads.href="spreads-v2.html";
+const shorts=document.querySelector('.sw2-nav a[href="shorts.html"]');if(shorts)shorts.href="shorts-v2.html";
 drawer();
 const cards=[...document.querySelectorAll(".ul-company")],names=new Map(cards.map(c=>[c.id,c.querySelector("h3").textContent]));
 const node=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e;};
