@@ -25,13 +25,17 @@ class FakeBody:
     def close(self): pass
 
 
+class MissingObject(Exception):
+    response={"ResponseMetadata":{"HTTPStatusCode":404}}
+
+
 class FakeClient:
     def __init__(self, stored=None):
         self.objects = {} if stored is None else {m.KEY: json.dumps(stored).encode()}
     def put_object(self, Bucket, Key, Body, ContentType): self.objects[Key] = Body
     def get_object(self, Bucket, Key):
         if Key not in self.objects:
-            raise KeyError(Key)
+            raise MissingObject(Key)
         return {"Body": FakeBody(self.objects[Key])}
 
 
@@ -54,7 +58,7 @@ class MarketstackRotationTests(unittest.TestCase):
         self.assertFalse(missing["providerContacted"])
         self.assertFalse(missing["storageWritten"])
         self.assertNotIn("secret",json.dumps(missing))
-        self.assertEqual(m.readiness(ENV,FakeClient())["status"],"storage_unavailable")
+        self.assertEqual(m.readiness(ENV,FakeClient())["status"],"snapshot_missing")
         self.assertEqual(m.readiness(ENV,FakeClient({"rows":[]}))["status"],"snapshot_invalid")
         doc=m.snapshot([{"listingId":"test","close":"123.45"}],datetime(2026,12,1,tzinfo=timezone.utc),{"month":"2026-12","symbols":4})
         client=FakeClient(doc);before=dict(client.objects)
@@ -94,7 +98,7 @@ class MarketstackRotationTests(unittest.TestCase):
         self.assertEqual([(r["listingId"], r["close"]) for r in rows], [("ref:XSWX:NESN", "81.5")])
 
     def test_run_publishes_merged_rows_and_counts_usage(self):
-        client = FakeClient({"rows": [{"listingId": "ref:XSWX:NESN", "symbol": "NESN.SW", "mic": "XSWX", "date": "2026-12-01", "close": "80"}],
+        client = FakeClient({"schemaVersion":1,"source":"Marketstack","rows": [{"listingId": "ref:XSWX:NESN", "symbol": "NESN.SW", "mic": "XSWX", "date": "2026-12-01", "close": "80"}],
                              "usage": {"month": "2026-12", "symbols": 8}})
         asked = []
         out = m.run(ENV, client, get=lambda syms, key: asked.extend(syms) or {"data": [bar("6501.T", 3912, price_currency="JPY")]}, now=NOW)
@@ -105,15 +109,46 @@ class MarketstackRotationTests(unittest.TestCase):
         self.assertEqual(len(doc["rows"]), 2)
 
     def test_monthly_cap_and_quota_and_untrusted_ref_skip_without_writing(self):
-        client = FakeClient({"rows": [], "usage": {"month": "2026-12", "symbols": m.MONTHLY_CAP}})
+        client = FakeClient({"schemaVersion":1,"source":"Marketstack","rows": [], "usage": {"month": "2026-12", "symbols": m.MONTHLY_CAP}})
         self.assertEqual(m.run(ENV, client, get=lambda *a: self.fail("must not call"), now=NOW)["status"], "skipped_monthly_cap")
 
         def quota(*a):
             raise HTTPError("u", 429, "Too Many Requests", {}, io.BytesIO(b""))
-        client = FakeClient({"rows": [], "usage": {"month": "2026-12", "symbols": 0}})
+        client = FakeClient({"schemaVersion":1,"source":"Marketstack","rows": [], "usage": {"month": "2026-12", "symbols": 0}})
         self.assertEqual(m.run(ENV, client, get=quota, now=NOW)["status"], "skipped_provider_quota")
         self.assertEqual(json.loads(client.objects[m.KEY])["rows"], [])
         self.assertEqual(m.run({**ENV, "GITHUB_REF": "refs/heads/x"}, None, now=NOW)["status"], "skipped_untrusted_ref")
+
+    def test_failed_or_empty_response_reserves_before_contact(self):
+        client=FakeClient()
+        def empty(syms,key):
+            self.assertEqual(json.loads(client.objects[m.USAGE_KEY])["usage"]["symbols"],2)
+            return {"data":[]}
+        out=m.run(ENV,client,get=empty,now=NOW)
+        self.assertEqual(out["status"],"nothing_to_publish")
+        self.assertNotIn(m.KEY,client.objects)
+        def fail(syms,key):
+            self.assertEqual(json.loads(client.objects[m.USAGE_KEY])["usage"]["symbols"],4)
+            raise TimeoutError("private URL")
+        with self.assertRaises(TimeoutError):m.run(ENV,client,get=fail,now=NOW)
+        self.assertEqual(json.loads(client.objects[m.USAGE_KEY])["usage"]["symbols"],4)
+    def test_bad_ledger_and_failed_readback_fail_closed(self):
+        client=FakeClient()
+        client.objects[m.USAGE_KEY]=b"not json"
+        with self.assertRaises(ValueError):m.run(ENV,client,get=lambda *a:self.fail("must not contact"),now=NOW)
+        client=FakeClient()
+        original=client.get_object
+        def damaged(**kw):
+            if kw["Key"]==m.USAGE_KEY and m.USAGE_KEY in client.objects:return {"Body":FakeBody(b"damaged")}
+            return original(**kw)
+        client.get_object=damaged
+        with self.assertRaisesRegex(ValueError,"readback mismatch"):m.run(ENV,client,get=lambda *a:self.fail("must not contact"),now=NOW)
+    def test_separate_ledger_enforces_cap_and_resets_month(self):
+        client=FakeClient()
+        client.objects[m.USAGE_KEY]=json.dumps({"schemaVersion":1,"source":"Marketstack","scope":"local_request_reservations","usage":{"month":"2026-12","symbols":88}}).encode()
+        self.assertEqual(m.run(ENV,client,get=lambda *a:self.fail("must not contact"),now=NOW)["status"],"skipped_monthly_cap")
+        next_month=datetime(2027,1,4,22,40,tzinfo=timezone.utc)
+        self.assertEqual(m.run(ENV,client,get=lambda *a:{"data":[]},now=next_month)["usage"],{"month":"2027-01","symbols":2})
 
     def test_never_publishes_empty(self):
         with self.assertRaises(ValueError):
