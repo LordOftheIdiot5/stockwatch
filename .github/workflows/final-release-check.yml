@@ -232,6 +232,8 @@ jobs:
           python tests/browser_check_unlisted_v2.py
           node --check sw2/directory-v2.js
           python tests/browser_check_directory_v2.py
+          node --check sw2/search-v2.js
+          python tests/browser_check_search_v2.py
       - name: Preserve Batch 3 screenshots
         if: always() && startsWith(github.head_ref, 'feat/rebuild-companies-batch3')
         uses: actions/upload-artifact@v5
