@@ -1,0 +1,19 @@
+@import url("workspace-v2.css");
+.ig-panel{margin-bottom:16px;min-width:0;overflow-wrap:anywhere;scroll-margin-top:80px}
+.ig-panel h2{margin:0 0 8px;font-size:19px}.ig-panel h3{margin:18px 0 8px;font-size:16px}
+.ig-grid,.ig-panel .sw-intel-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:10px 0}
+.ig-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.ig-kpis article,.ig-card,.ig-panel .sw-peer{display:grid;align-content:start;gap:6px;min-width:0;padding:12px;border:1px solid var(--nk-line);border-radius:8px;background:var(--nk-surface)}
+.ig-kpis strong{font:600 clamp(21px,3vw,32px) var(--nk-mono)}.ig-card small,.ig-panel small,.ig-card p,.ig-panel .sw-meta{font-size:12px;color:var(--nk-muted);margin:0}
+.ig-card strong{font-size:15px}.ig-card a{overflow-wrap:anywhere}.ig-card button{text-align:left}
+.ig-controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:end}
+.ig-controls label{display:grid;gap:5px;flex:1 1 180px;min-width:0;color:var(--nk-muted);font-size:12px}
+.ig-controls input,.ig-controls select{width:100%;min-width:0;min-height:44px;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line-2);border-radius:8px;padding:8px;font:inherit}
+.ig-jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ig-jump a{padding:7px 10px;border:1px solid var(--nk-line);border-radius:8px}
+.ig-network{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:10px;align-items:start;margin:15px 0}
+.ig-network>div{display:grid;gap:8px;min-width:0}.ig-center{padding:16px;border:1px solid var(--nk-accent);border-radius:10px;text-align:center;align-self:center}
+.ig-network button{white-space:normal;overflow-wrap:anywhere;text-align:left;width:100%;min-width:0}
+.ig-panel figure{margin:12px 0}.ig-panel figure img{max-width:100%;height:auto;max-height:180px;object-fit:contain}.ig-panel figcaption{font-size:12px;color:var(--nk-muted)}
+.ig-panel .sw55-drivers{margin:10px 0}.ig-panel .sw55-source{min-width:0;overflow-wrap:anywhere}.ig-panel meter{max-width:100%}
+.ig-panel :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--nk-accent);outline-offset:2px}
+@media(max-width:640px){.ig-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ig-network{grid-template-columns:1fr}.ig-center{grid-row:1}.ig-controls label{flex:1 1 100%}.ig-panel{padding:10px}}
