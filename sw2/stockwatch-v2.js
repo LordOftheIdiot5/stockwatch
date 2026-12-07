@@ -40,8 +40,18 @@ function showTip(html, x, y) {
 const hideTip = () => { tip.hidden = true; };
 
 /* ---------- hero ---------- */
+// The scan's own comparison date is the last *closed* session; during a trading day most companies
+// already carry today's (delayed) price. Use the newest date that most companies have a price for.
+function sessionDate(s) {
+  const count = new Map();
+  for (const c of s?.companies || []) if (c.date && num(c.changePct) !== null) count.set(c.date, (count.get(c.date) || 0) + 1);
+  const total = [...count.values()].reduce((a, b) => a + b, 0);
+  const dates = [...count].sort((a, b) => b[0].localeCompare(a[0]));
+  const major = dates.find(([, n]) => n >= total * 0.3);
+  return major ? major[0] : s?.marketComparisonDate;
+}
 function compared(s) {
-  const date = s.marketComparisonDate;
+  const date = sessionDate(s);
   return s.companies.filter((c) => num(c.changePct) !== null && (!date || c.date === date));
 }
 function sectorStats(rows) {
@@ -56,8 +66,8 @@ function renderHero(d) {
   const med = median(rows.map((c) => c.changePct));
   const secs = sectorStats(rows).filter((x) => x.n >= 3);
   const top = [...rows].sort((a, b) => Math.abs(b.excessSigma ?? b.sigma ?? 0) - Math.abs(a.excessSigma ?? a.sigma ?? 0))[0];
-  const when = day(s.marketComparisonDate);
-  $("sw2-date").textContent = "Market close · " + longDay(s.marketComparisonDate);
+  const session = sessionDate(s), when = day(session);
+  $("sw2-date").textContent = (session > (s.marketComparisonDate || "") ? "Latest prices, session not yet closed · " : "Market close · ") + longDay(session);
   if (secs.length >= 2 && top) {
     const best = secs[0], worst = secs[secs.length - 1];
     $("sw2-headline").textContent = `${best.sector} led on ${when} (${pct(best.med)}), ${worst.sector} lagged (${pct(worst.med)})`;
@@ -187,7 +197,7 @@ function buildUniverse(d) {
 function renderMap(d) {
   const stage = $("sw2-map-stage"), uni = buildUniverse(d), newsToday = newsCounts(d);
   if (!uni.length) { $("sw2-map").hidden = true; return; }
-  const date = d.signals?.marketComparisonDate;
+  const date = sessionDate(d.signals);
   $("sw2-n-all").textContent = nf(uni.length);
   $("sw2-n-watch").textContent = nf(uni.filter((u) => u.c).length);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -454,7 +464,7 @@ function countUp(root) {
 function renderHeat(d) {
   const s = d.signals, box = $("sw2-heat");
   if (!s) { box.innerHTML = '<p class="sw2-empty">Prices are not available right now.</p>'; return; }
-  const date = s.marketComparisonDate;
+  const date = sessionDate(s);
   const by = new Map();
   for (const c of s.companies) { if (!by.has(c.sector)) by.set(c.sector, []); by.get(c.sector).push(c); }
   const groups = [...by].map(([sector, list]) => {
