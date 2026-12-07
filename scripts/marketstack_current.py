@@ -27,6 +27,10 @@ PER_RUN = 4            # ~22 weekdays x 4 = 88 symbols a month
 MONTHLY_CAP = 88       # leaves 12 of the free 100 for manual checks
 FRESH_BAR_DAYS = 6     # a newly fetched bar must be recent
 KEEP_DAYS = 40         # stored closes older than this are dropped
+# Production run 47937487131 observed HTTP 429 on 2026-12-07.
+# This rejection predates persistent guard metadata. Do not retry until reviewed.
+INITIAL_REJECTION = {"checkedAt":"2026-12-07T22:46:25Z","reason":"http_429"}
+REVIEW_ENV = "STOCKWATCH_MARKETSTACK_REVIEWED_AFTER"
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -185,7 +189,35 @@ def checked_usage(value,now):
     return usage_after(value,now,0)
 
 
-def reserve_usage(client,usage,env,attempts=None):
+def utc_stamp(value):
+    if not isinstance(value,str) or len(value)!=20 or not value.endswith("Z"):
+        raise ValueError("provider guard timestamp")
+    parsed=datetime.strptime(value,"%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    if parsed.strftime("%Y-%m-%dT%H:%M:%SZ")!=value:raise ValueError("provider guard timestamp")
+    return parsed
+
+
+def provider_guard(ledger,env,now):
+    """No automatic retry after an explicit rejection, including month rollover."""
+    rejection=dict(INITIAL_REJECTION)
+    if ledger is not None and "providerPause" in ledger:
+        candidate=ledger["providerPause"]
+        if not isinstance(candidate,dict) or set(candidate)!={"checkedAt","reason"} or candidate["reason"] not in {"http_429","http_401","http_403","provider_error"}:
+            raise ValueError("provider pause schema")
+        stamp=utc_stamp(candidate["checkedAt"])
+        if stamp>now:raise ValueError("future provider pause")
+        if stamp>=utc_stamp(rejection["checkedAt"]):rejection=candidate
+    reviewed=env.get(REVIEW_ENV,"").strip()
+    if not reviewed:
+        return rejection,False
+    try:
+        approved=utc_stamp(reviewed)
+    except ValueError:
+        return rejection,False
+    return rejection,utc_stamp(rejection["checkedAt"])<approved<=now
+
+
+def reserve_usage(client,usage,env,attempts=None,pause=None):
     """Reserve before contact, including failed/ambiguous provider calls.
     Existing workflow concurrency serializes scheduled/manual acquisition.
     This is not a distributed lock or a provider billing meter.
@@ -194,6 +226,7 @@ def reserve_usage(client,usage,env,attempts=None):
     from private_r2_archive import BUCKET
     doc={"schemaVersion":1,"source":"Marketstack","scope":"local_request_reservations","usage":usage}
     if attempts is not None:doc["lastAttemptDates"]=attempts
+    if pause is not None:doc["providerPause"]=pause
     raw=json.dumps(doc,separators=(",",":"),sort_keys=True).encode()
     if not 0<len(raw)<=16384:raise ValueError("reservation size")
     client.put_object(Bucket=BUCKET,Key=USAGE_KEY,Body=raw,ContentType="application/json")
@@ -246,6 +279,9 @@ def run(env, client, get=fetch, now=None):
         reserved=checked_usage(ledger.get("usage"),now)
         prior={"month":zero["month"],"symbols":max(prior["symbols"],reserved["symbols"])}
         attempts=checked_attempts(ledger.get("lastAttemptDates",{}),targets,now)
+    pause,approved=provider_guard(ledger,env,now)
+    if not approved:
+        return {"status":"skipped_provider_review","usage":prior,"providerPause":pause,"providerContacted":False}
     stored_rows=(stored or {}).get("rows",[])
     pick=choose(targets,stored_rows,attempts=attempts)
     usage=usage_after(prior,now,len(pick))
@@ -254,13 +290,20 @@ def run(env, client, get=fetch, now=None):
     # Count attempted symbols conservatively, even if a network failure or
     # empty response prevents publication. Never spend on failed R2 readback.
     for target in pick:attempts[target["listingId"]]=now.date().isoformat()
-    reserve_usage(client,usage,env,attempts)
+    reserve_usage(client,usage,env,attempts,pause)
     try:
         payload=get([t["symbol"] for t in pick],key)
     except HTTPError as e:
-        if e.code==429:
-            return {"status":"skipped_provider_quota","usage":usage}
+        if e.code in {401,403,429}:
+            rejected={"checkedAt":now.strftime("%Y-%m-%dT%H:%M:%SZ"),"reason":f"http_{e.code}"}
+            # A request failure must not leak its URL or body. Preserve reservation.
+            reserve_usage(client,usage,env,attempts,rejected)
+            return {"status":"skipped_provider_quota" if e.code==429 else "skipped_provider_denied","usage":usage,"providerPause":rejected}
         raise
+    if isinstance(payload,dict) and "error" in payload:
+        rejected={"checkedAt":now.strftime("%Y-%m-%dT%H:%M:%SZ"),"reason":"provider_error"}
+        reserve_usage(client,usage,env,attempts,rejected)
+        return {"status":"skipped_provider_error","usage":usage,"providerPause":rejected}
     fresh = validate(payload, pick, now)
     rows = merge(stored_rows, fresh, targets, now)
     if not rows:
@@ -278,6 +321,17 @@ def readiness(env, client=None):
     if client is None:
         return {**result,"status":"storage_unavailable"}
     from private_r2_archive import BUCKET
+    try:
+        ledger=read_budget_object(client,USAGE_KEY)
+        now=datetime.now(timezone.utc)
+        if ledger is not None:
+            if ledger.get("schemaVersion")!=1 or ledger.get("source")!="Marketstack" or ledger.get("scope")!="local_request_reservations":raise ValueError("reservation schema")
+            local=checked_usage(ledger.get("usage"),now)
+            result.update(localReservationMonth=local["month"],localReservedSymbols=local["symbols"])
+        pause,approved=provider_guard(ledger,env,now)
+        result.update(acquisitionAllowedAfterReview=approved,providerPause=pause)
+    except Exception:
+        return {**result,"status":"budget_invalid_or_unavailable"}
     try:
         body=client.get_object(Bucket=BUCKET,Key=KEY)["Body"]
         try: raw=body.read(16385)
@@ -315,7 +369,7 @@ def main():
                 pass
         result=readiness(env,client)
         print("MARKETSTACK_READINESS "+json.dumps(result),flush=True)
-        return 1 if result["status"] in {"storage_unavailable","snapshot_invalid","untrusted_ref"} else 0
+        return 1 if result["status"] in {"storage_unavailable","snapshot_invalid","untrusted_ref","budget_invalid_or_unavailable"} else 0
     if sys.argv[1:]:
         raise ValueError("unsupported invocation")
     if env.get("STOCKWATCH_MARKETSTACK_API_KEY") and trusted(env):

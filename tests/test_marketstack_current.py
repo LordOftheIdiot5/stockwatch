@@ -2,15 +2,15 @@ import io
 import json
 import sys
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import marketstack_current as m  # noqa: E402
 
-NOW = datetime(2026, 12, 7, 22, 40, tzinfo=timezone.utc)
-ENV = {"STOCKWATCH_MARKETSTACK_API_KEY": "k", "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "schedule"}
+NOW = datetime(2026, 12, 7, 22, 50, tzinfo=timezone.utc)
+ENV = {"STOCKWATCH_MARKETSTACK_API_KEY": "k", "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "schedule", m.REVIEW_ENV:"2026-12-07T22:49:00Z"}
 T = [{"listingId": "ref:XSWX:NESN", "mic": "XSWX", "symbol": "NESN.SW"},
      {"listingId": "grid:XTKS:6501", "mic": "XTKS", "symbol": "6501.T"}]
 
@@ -116,6 +116,7 @@ class MarketstackRotationTests(unittest.TestCase):
             raise HTTPError("u", 429, "Too Many Requests", {}, io.BytesIO(b""))
         client = FakeClient({"schemaVersion":1,"source":"Marketstack","rows": [], "usage": {"month": "2026-12", "symbols": 0}})
         self.assertEqual(m.run(ENV, client, get=quota, now=NOW)["status"], "skipped_provider_quota")
+        self.assertEqual(json.loads(client.objects[m.USAGE_KEY])["providerPause"],{"checkedAt":"2026-12-07T22:50:00Z","reason":"http_429"})
         self.assertEqual(json.loads(client.objects[m.KEY])["rows"], [])
         self.assertEqual(m.run({**ENV, "GITHUB_REF": "refs/heads/x"}, None, now=NOW)["status"], "skipped_untrusted_ref")
 
@@ -180,6 +181,45 @@ class MarketstackRotationTests(unittest.TestCase):
             client=FakeClient()
             client.objects[m.USAGE_KEY]=json.dumps({"schemaVersion":1,"source":"Marketstack","scope":"local_request_reservations","usage":{"month":"2026-12","symbols":0},"lastAttemptDates":value}).encode()
             with self.assertRaises(ValueError):m.run(ENV,client,get=lambda *a:self.fail("must not contact"),now=NOW)
+
+    def test_actual_prior_rejection_requires_explicit_review_without_spending(self):
+        client=FakeClient()
+        before=dict(client.objects)
+        for value in ("","bad","2026-12-07T22:46:25Z","2026-12-08T00:00:00Z"):
+            out=m.run({**ENV,m.REVIEW_ENV:value},client,get=lambda *a:self.fail("must not contact"),now=NOW)
+            self.assertEqual(out["status"],"skipped_provider_review")
+            self.assertEqual(out["usage"]["symbols"],0)
+        self.assertEqual(client.objects,before)
+
+    def test_repeated_rejection_blocks_next_month_until_new_review(self):
+        for code in (401,403,429):
+            client=FakeClient()
+            def denied(*a):raise HTTPError("private URL",code,"denied",{},io.BytesIO(b"private"))
+            result=m.run(ENV,client,get=denied,now=NOW)
+            self.assertEqual(result["providerPause"]["reason"],f"http_{code}")
+            before=dict(client.objects)
+            next_month=datetime(2027,1,4,22,40,tzinfo=timezone.utc)
+            out=m.run(ENV,client,get=lambda *a:self.fail("must not contact"),now=next_month)
+            self.assertEqual(out["status"],"skipped_provider_review")
+            self.assertEqual(client.objects,before)
+            updated={**ENV,m.REVIEW_ENV:"2027-01-04T22:39:00Z"}
+            out=m.run(updated,client,get=lambda *a:{"data":[]},now=next_month)
+            self.assertEqual(out["status"],"nothing_to_publish")
+            self.assertEqual(out["usage"],{"month":"2027-01","symbols":2})
+
+    def test_explicit_error_body_pauses_without_logging_details(self):
+        client=FakeClient()
+        out=m.run(ENV,client,get=lambda *a:{"error":{"message":"private response"}},now=NOW)
+        self.assertEqual(out["status"],"skipped_provider_error")
+        self.assertNotIn("private response",json.dumps(out))
+        before=dict(client.objects)
+        self.assertEqual(m.run(ENV,client,get=lambda *a:self.fail("must not contact"),now=NOW+timedelta(days=1))["status"],"skipped_provider_review")
+        self.assertEqual(before,client.objects)
+
+    def test_invalid_pause_blocks_contact(self):
+        client=FakeClient()
+        client.objects[m.USAGE_KEY]=json.dumps({"schemaVersion":1,"source":"Marketstack","scope":"local_request_reservations","usage":{"month":"2026-12","symbols":4},"providerPause":{"checkedAt":"bad","reason":"http_429"}}).encode()
+        with self.assertRaises(ValueError):m.run(ENV,client,get=lambda *a:self.fail("must not contact"),now=NOW)
 
     def test_never_publishes_empty(self):
         with self.assertRaises(ValueError):
