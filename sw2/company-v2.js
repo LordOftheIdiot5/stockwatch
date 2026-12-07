@@ -65,11 +65,13 @@ function fundCard(f) {
     ["Operating cash flow", m.operatingCashFlow], ["Total assets", m.assets], [m.parentEquity ? "Equity to shareholders" : "Equity", eq], ["Cash", m.cash]].filter(([, v]) => v !== undefined);
   const ratios = [];
   if (rev && Number(rev) > 0 && net !== undefined) ratios.push(["Net margin", (Number(net) / Number(rev) * 100).toFixed(1) + "%"]);
-  if (m.assets && m.equity) ratios.push(["Equity ratio", (Number(m.equity) / Number(m.assets) * 100).toFixed(1) + "%"]);
+  if (m.assets && eq) ratios.push(["Equity ratio", (Number(eq) / Number(m.assets) * 100).toFixed(1) + "%"]);
   const src = f.filings[0];
   return `<div class="nk-card cp-fund"><div class="cp-fund-top"><p class="nk-label">Annual report · year to ${esc(end)}</p><span class="nk-chip">${esc(ccy)}</span></div>
     <dl class="cp-fund-grid">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(big(v, ccy))}</dd></div>`).join("")}${ratios.map(([k, v]) => `<div class="ratio"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-    <p class="nk-source">As tagged in the company's ESEF annual report (IFRS)${src?.published ? `, published ${esc(src.published)}` : ""}. Whether these are group totals is not independently verified. <a href="${esc(safeUrl(src?.url) || "#")}" target="_blank" rel="noopener noreferrer">The filing on filings.xbrl.org ↗</a></p></div>`;
+    <p class="nk-source">${f.kind === "sec"
+      ? `As reported in the company's annual report to the SEC (US GAAP)${src?.published ? `, filed ${esc(src.published)}` : ""}. Net profit and equity are the shareholders' share. <a href="${esc(safeUrl(src?.url) || "#")}" target="_blank" rel="noopener noreferrer">The filing on SEC EDGAR ↗</a>`
+      : `As tagged in the company's ESEF annual report (IFRS)${src?.published ? `, published ${esc(src.published)}` : ""}. Whether these are group totals is not independently verified. <a href="${esc(safeUrl(src?.url) || "#")}" target="_blank" rel="noopener noreferrer">The filing on filings.xbrl.org ↗</a>`}</p></div>`;
 }
 
 function renderList(all, news) {
@@ -120,7 +122,7 @@ function renderCompany(u, all, news) {
        <a class="nk-button nk-button--ghost" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a>
        ${safeUrl(u.listingSource) ? `<a class="cp-out" href="${esc(u.listingSource)}" target="_blank" rel="noopener noreferrer">Listing on the exchange website ↗</a>` : ""}</div>`;
   const holds = [["Identity (exchange, ISIN, FIGI)", !!(u.isin || u.figi || u.mic)], ["Sector", !!u.sector], ["Daily price and signals", !!c], ["End-of-day close (Marketstack)", !!u.ms],
-    ["News archive", mine.length > 0 || (u.newsRecords || 0) > 0], ["Annual report figures (ESEF)", !!(u.fund || u.fundamentalsAvailable)], ["Operating metrics", !!u.operatingMetricsAvailable]];
+    ["News archive", mine.length > 0 || (u.newsRecords || 0) > 0], ["Annual report figures (ESEF or SEC)", !!(u.fund || u.fundamentalsAvailable)], ["Operating metrics", !!u.operatingMetricsAvailable]];
   const peers = all.filter((x) => x.id !== u.id && x.sector && x.sector === u.sector).sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || a.name.localeCompare(b.name)).slice(0, 12);
   $("cp-view").innerHTML = `<div class="cp-grid">
       <div class="cp-main">
@@ -145,13 +147,14 @@ function renderCompany(u, all, news) {
 async function main() {
   const id = new URLSearchParams(location.search).get("id");
   const now = new Date(), m = now.toISOString().slice(0, 7), pm = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
-  const want = { ms: "data/marketstack-closes-v1.json", fund: "data/fundamentals-esef-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
+  const want = { ms: "data/marketstack-closes-v1.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
   if (id) Object.assign(want, { monthA: `data/news-store/${m}.json`, monthB: `data/news-universe/${m}.json`, prevA: `data/news-store/${pm}.json`, prevB: `data/news-universe/${pm}.json` });
   const keys = Object.keys(want), vals = await Promise.all(keys.map((k) => load(want[k])));
   const d = Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
   const all = universe(d), news = newsRows(d);
   for (const r of d.ms?.rows || []) { const u = all.find((x) => x.id === r.listingId && !x.c); if (u) u.ms = r; }
-  for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = f; }
+  for (const f of d.sec?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = { ...f, kind: "sec" }; }
+  for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u && !u.fund) u.fund = f; }
   const f = $("cp-fresh"); if (d.signals?.generated) { f.dataset.fresh = "fresh"; f.lastElementChild.textContent = "Updated " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
   const u = id && all.find((x) => x.id === id || x.c?.ticker === id);
   if (id && !u) { $("cp-title").textContent = "Company not found"; $("cp-lede").innerHTML = `We do not track “${esc(id)}”. <a href="company-preview.html">See all companies</a>.`; return; }
