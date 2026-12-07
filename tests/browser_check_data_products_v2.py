@@ -40,8 +40,14 @@ def main():
         page.locator('.sw2-menu').click()
         assert page.locator('#sw2-drawer a').count()==29
         page.locator('.sw2-menu').click()
-       page.locator('#dpi-state').select_option('stale')
-       assert page.locator('#dpi-rows tr[data-state=stale]').count()==min(6 if width==375 else 12,sum(r['status']=='stale' for r in rows))
+       states=sorted({r['status'] for r in rows if r.get('status')})
+       assert states
+       state='stale' if 'stale' in states else next((s for s in states if s!='ok'),states[0])
+       assert set(page.locator('#dpi-state option').evaluate_all("(xs)=>xs.map(x=>x.value)"))==set(states)|{''}
+       page.locator('#dpi-state').select_option(state)
+       visible=page.locator('#dpi-rows tr[data-state]')
+       assert visible.count()==min(6 if width==375 else 12,sum(r['status']==state for r in rows))
+       assert all(x==state for x in visible.evaluate_all("(xs)=>xs.map(x=>x.dataset.state)"))
        page.locator('#dpi-state').select_option('')
        page.locator('#dpi-query').fill('no-such-index-record-xyz')
        assert 'No matching dataset entries' in page.locator('#dpi-rows').inner_text()
@@ -104,6 +110,7 @@ def main():
     fail.goto(base+'data-products-v2.html')
     fail.wait_for_function("document.querySelector('#dpi-status').textContent.includes('unavailable')")
     assert fail.locator('#dpi-datasets').inner_text()=='—'
+    fail.locator('#dpGrid .dp-product').first.wait_for()
     assert fail.locator('#dpGrid .dp-product').count()==8
     fail.close()
    finally:browser.close()
