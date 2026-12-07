@@ -40,6 +40,20 @@ export function archiveIndexPlan(key,bytes){
  if(names.size!==ALL.size||doc.verifiedObjects!==created+reused||doc.verifiedBytes!==totalBytes||doc.createdObjects!==created||doc.reusedObjects!==reused||!Array.isArray(doc.scannerRetentionStatuses)||JSON.stringify([...scanner].sort())!==JSON.stringify(doc.scannerRetentionStatuses))fail();
  return {sha,run:[sha,doc.runId,doc.attempt,doc.revision,doc.checkedAt,key,created+reused,totalBytes,created,reused],rows};
 }
+// Read-only bounded adapter for receipts written by the existing Python producer.
+// Do not widen the observation-store writer's key allowlist.
+export function privateArchiveReceiptReader(bucket){
+ if(!bucket||typeof bucket.get!=='function')throw Error('missing_private_bucket');
+ return Object.freeze({async get(key){
+  if(typeof key!=='string'||!/^archive-verification\/v1\/\d{4}-\d{2}-\d{2}\/[a-f0-9]{64}\.json$/.test(key))fail();
+  const object=await bucket.get(key);
+  if(!object)return null;
+  if(!int(object.size,65536)||object.size<1)fail();
+  const bytes=new Uint8Array(await object.arrayBuffer());
+  if(bytes.byteLength!==object.size)fail();
+  return bytes;
+ }});
+}
 export async function indexArchiveReceipt(key,{store,db}){
  if(!store||typeof store.get!=='function'||!db||typeof db.batch!=='function'||typeof db.prepare!=='function')throw Error('private_bindings_required');
  if(typeof key!=='string'||!/^archive-verification\/v1\/\d{4}-\d{2}-\d{2}\/[a-f0-9]{64}\.json$/.test(key))fail();
