@@ -135,18 +135,30 @@ def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",reta
         "rawRowsRetained":0,"internalArchiveWritten":False}
     # Metadata-only checkpoint survives later retention/publication failure.
     print("EURONEXT_ACQUISITION_RECEIPT "+json.dumps({"eligibleListings":summary["eligibleListings"],"ephemeralDatedObservations":summary["ephemeralDatedObservations"],"markets":[{"market":m["market"],"observedDates":m["observedDates"],"ephemeralDatedObservations":m["ephemeralDatedObservations"],"quarantined":m["quarantined"]} for m in out],"publicPublication":False},sort_keys=True),flush=True)
+    # Retention and display validate only markets that produced observations.
+    # Preserve the full market receipt, including quarantined/empty markets.
+    # Never filter observations themselves or relax the strict archive validator.
+    nonempty=[m for m in out if m["ephemeralDatedObservations"]>0]
+    empty=[m["market"] for m in out if m["ephemeralDatedObservations"]==0]
+    if retain is not None or display is not None:
+        if not private_candidates:raise ValueError("No bounded derived observations")
+        actual=Counter(MARKETS[q["mic"]] for q in private_candidates)
+        expected={m["market"]:m["ephemeralDatedObservations"] for m in nonempty}
+        if dict(actual)!=expected:raise ValueError("market receipt count mismatch")
+        summary["emptyMarketsExcludedFromStorage"]=empty
     if retain is not None:
         try:
-            receipt=retain(private_candidates,out)
+            receipt=retain(private_candidates,nonempty)
         except Exception as exc:
             print("EURONEXT_STAGE_DIAGNOSTIC "+json.dumps(stage_failure(exc,"retain")),flush=True)
             raise
         if receipt.get("publicPublication") is not False or receipt.get("readbackVerified") is not True or receipt.get("retainedObservations")!=len(private_candidates):
             raise ValueError("Invalid private archive receipt")
         summary.update(internalArchiveWritten=True,retainedPrivateDatedObservations=receipt["retainedObservations"],readbackVerified=True)
+        print("EURONEXT_RETENTION_RECEIPT "+json.dumps({"retainedPrivateDatedObservations":receipt["retainedObservations"],"readbackVerified":True,"markets":[m["market"] for m in nonempty],"emptyMarkets":empty,"publicPublication":False}),flush=True)
     if display is not None:
         try:
-            summary.update(display(private_candidates,out))
+            summary.update(display(private_candidates,nonempty))
         except Exception as exc:
             print("EURONEXT_STAGE_DIAGNOSTIC "+json.dumps(stage_failure(exc,"display")),flush=True)
             raise
