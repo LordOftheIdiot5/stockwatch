@@ -1,14 +1,22 @@
-import sys,unittest,io
+import sys,unittest,io,gzip
 from unittest.mock import Mock
 from datetime import datetime,timezone,date
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from lseg_nordic_current_n75 import cohort,snapshot,merge_current,failure_metadata,read_eceu
 from lseg_current_n75 import publish
+from lseg_nordic_eligible_n75 import eligible
 NOW=datetime(2026,12,4,22,tzinfo=timezone.utc)
 INV=[{"id":"a","mic":"XSTO","isin":"SE0000106270","priceDate":"2026-12-03"}]
 ROW={"listingId":"a","isin":"SE0000106270","currency":"SEK","price":"123.45","date":"2026-12-04","tradeTime":"2026-12-04T16:00:00+00:00","publicationTime":"2026-12-04T16:00:01+00:00","executionMic":"SINT","publicationMic":"ECEU","kind":"observed_si_reported_trade","officialClose":False}
 class Test(unittest.TestCase):
+ def test_decompression_limits_distinct(self):
+    with self.assertRaisesRegex(ValueError,"decompressed size limit"):
+        eligible(gzip.compress(b"abcd\n"),{},"ECEU",date(2026,12,4),NOW,max_decompressed_bytes=4)
+    with self.assertRaisesRegex(ValueError,"decompressed line limit"):
+        eligible(gzip.compress(b"a"*32769+b"\n"),{},"ECEU",date(2026,12,4),NOW)
+    with self.assertRaisesRegex(ValueError,"decompression limit"):
+        eligible(b"",{},"ECEU",date(2026,12,4),NOW,max_decompressed_bytes=1024*1024*1024+1)
  def test_bounded_download(self):
     url="https://dmd.lseg.com/example"
     for payload,reason in [(b"", "empty source"),(b"12345","compressed source exceeds limit"),(b"1234",None)]:

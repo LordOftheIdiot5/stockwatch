@@ -12,7 +12,7 @@ from lseg_public_readback_n75 import fetch,Rows
 KEY="lseg-nordic-current/v1/latest.json"
 # Only locally defined, fixed validation categories are exported. Never log
 # exception text from HTTP, storage, signed URLs, or external payloads.
-FAILURE_REASONS=frozenset({"cohort","stable cohort identity missing","row scope","price","timestamp","prior size","prior length","prior scope","session regression","prior check time","duplicate prior identity","coverage","display contract","display mismatch","cohort schema","trusted publication only","unexpected source response","source size","empty source","compressed source exceeds limit","download host","unknown source","decompressed bounds","header","schema","trading system absent","missing price field absent","row bounds"})
+FAILURE_REASONS=frozenset({"cohort","stable cohort identity missing","row scope","price","timestamp","prior size","prior length","prior scope","session regression","prior check time","duplicate prior identity","coverage","display contract","display mismatch","cohort schema","trusted publication only","unexpected source response","source size","empty source","compressed source exceeds limit","download host","unknown source","decompressed bounds","decompressed size limit","decompressed line limit","decompression limit","header","schema","trading system absent","missing price field absent","row bounds"})
 STAGES=frozenset({"initialization","public_readback","identity","inventory","download_link","download","parse","snapshot","publication_guard","storage","prior_read","merge","publish"})
 _stage="initialization"
 def stage(name):
@@ -24,8 +24,9 @@ def failure_metadata(exc,name):
     if kind not in {"ValueError","TypeError","KeyError","HTTPError","URLError","TimeoutError","OSError","BadGzipFile","UnicodeDecodeError","ClientError","JSONDecodeError","Error","SystemExit"}:kind="other"
     return {"stage":name if name in STAGES else "unknown","type":kind,"reason":str(exc) if type(exc) is ValueError and str(exc) in FAILURE_REASONS else "unclassified"}
 # ECEU daily archive only; all discovery and other source limits unchanged.
-# Keep the existing 512 MiB decompression and 4M row ceilings in eligible().
+# ECEU current archive only: streamed decompression, 4M row ceiling unchanged.
 ECEU_COMPRESSED_LIMIT=128*1024*1024
+ECEU_DECOMPRESSED_LIMIT=1024*1024*1024
 def read_eceu(url,limit=ECEU_COMPRESSED_LIMIT,*,opener=None):
     url=safe_signed(url)
     opener=opener or build_opener(NoRedirect())
@@ -129,7 +130,7 @@ def main():
     raw=read_eceu(u)
     print("N75_TRADECHO_DOWNLOAD "+json.dumps({"compressedBytes":len(raw),"limitBytes":ECEU_COMPRESSED_LIMIT}),flush=True)
     stage("parse")
-    report=eligible(raw,targets,"ECEU",day,now,selected)
+    report=eligible(raw,targets,"ECEU",day,now,selected,max_decompressed_bytes=ECEU_DECOMPRESSED_LIMIT)
     stage("snapshot")
     doc=snapshot(selected,targets,inv,day,now)
     print("N75_TRADECHO_REVIEW "+json.dumps({"targets":len(targets),"eligible":len(doc["rows"]),"session":str(day),"blocked":len(report["blockedListings"]),"ambiguous":len(report["ambiguousListings"])}),flush=True)

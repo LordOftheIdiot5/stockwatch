@@ -11,15 +11,17 @@ from lseg_nordic_daily_review_n75 import discover,targets_for,CCY
 from lseg_source_review_n75 import ROOT,API,read,safe_signed,positive_price
 from lseg_eligible_trade_n75 import timestamp
 ALLOWED={"TGHE":{"TQEX","TQEA","TQEM"},"ECEU":{"SINT"}}
-def eligible(raw,targets,venue,session,now,selected_rows=None):
+def eligible(raw,targets,venue,session,now,selected_rows=None,*,max_decompressed_bytes=512*1024*1024):
     if venue not in ALLOWED:raise ValueError("unknown source")
+    if not 1<=max_decompressed_bytes<=1024*1024*1024:raise ValueError("decompression limit")
     counts=Counter();trades={};blocked=set();metadata=Counter();matched=set()
     with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:
         def lines():
             size=0
             for line in z:
                 size+=len(line)
-                if size>512*1024*1024 or len(line)>32768:raise ValueError("decompressed bounds")
+                if size>max_decompressed_bytes:raise ValueError("decompressed size limit")
+                if len(line)>32768:raise ValueError("decompressed line limit")
                 yield line.decode("utf-8-sig")
         reader=csv.DictReader(lines(),delimiter=";",strict=True)
         if not reader.fieldnames:raise ValueError("header")
