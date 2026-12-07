@@ -97,12 +97,24 @@ def stage(raw,expected):
     stats["matchedPairs"]=len(matched);stats["derivedSessions"]=len(candidates)
     return candidates,{"counts":dict(stats),"quarantined":dict(reasons)}
 
+def stage_failure(exc,step,market=None):
+    known={"ambiguous exact listing","mandatory condition fields missing","unexpected MIC","malformed timestamp in matching trade","Invalid exchange source scope","No bounded derived observations","Duplicate or unmatched quote","Future session","Public data / rights claim prohibited","Invalid quote metadata","Invalid price","Invalid price precision","Inconsistent venue-local session date","Invalid source provenance","Missing source data for a scope","Private archive readback mismatch","Invalid private archive receipt","duplicate inventory","duplicate latest quote","no eligible current display observations","price","snapshot size","current snapshot readback"}
+    return {"stage":step if step in {"download","parse","retain","display"} else "unknown","market":market if market in MARKETS.values() else None,"type":type(exc).__name__ if type(exc).__name__ in {"ValueError","HTTPError","URLError","TimeoutError","OSError","KeyError","TypeError","BadZipFile","ClientError","Error"} else "other","reason":str(exc) if type(exc) is ValueError and str(exc) in known else "unclassified"}
+
 def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",retain=None,latest_only=False,display=None):
     groups,total,added=joined(queue,candidates)
     out=[];private_candidates=[]
     for market,expected in sorted(groups.items()):
-        raw=fetch(eur_url(market,window))
-        staged,stats=stage(raw,expected)
+        try:
+            raw=fetch(eur_url(market,window))
+        except Exception as exc:
+            print("EURONEXT_STAGE_DIAGNOSTIC "+json.dumps(stage_failure(exc,"download",market)),flush=True)
+            raise
+        try:
+            staged,stats=stage(raw,expected)
+        except Exception as exc:
+            print("EURONEXT_STAGE_DIAGNOSTIC "+json.dumps(stage_failure(exc,"parse",market)),flush=True)
+            raise
         if latest_only:
             # Keep one actual last trade per listing, with its original session.
             latest={}
@@ -121,13 +133,23 @@ def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",reta
         "ephemeralDatedObservations":len(private_candidates),
         "markets":out,"publishedPrices":0,"officialCloses":0,
         "rawRowsRetained":0,"internalArchiveWritten":False}
+    # Metadata-only checkpoint survives later retention/publication failure.
+    print("EURONEXT_ACQUISITION_RECEIPT "+json.dumps({"eligibleListings":summary["eligibleListings"],"ephemeralDatedObservations":summary["ephemeralDatedObservations"],"markets":[{"market":m["market"],"observedDates":m["observedDates"],"ephemeralDatedObservations":m["ephemeralDatedObservations"],"quarantined":m["quarantined"]} for m in out],"publicPublication":False},sort_keys=True),flush=True)
     if retain is not None:
-        receipt=retain(private_candidates,out)
+        try:
+            receipt=retain(private_candidates,out)
+        except Exception as exc:
+            print("EURONEXT_STAGE_DIAGNOSTIC "+json.dumps(stage_failure(exc,"retain")),flush=True)
+            raise
         if receipt.get("publicPublication") is not False or receipt.get("readbackVerified") is not True or receipt.get("retainedObservations")!=len(private_candidates):
             raise ValueError("Invalid private archive receipt")
         summary.update(internalArchiveWritten=True,retainedPrivateDatedObservations=receipt["retainedObservations"],readbackVerified=True)
     if display is not None:
-        summary.update(display(private_candidates,out))
+        try:
+            summary.update(display(private_candidates,out))
+        except Exception as exc:
+            print("EURONEXT_STAGE_DIAGNOSTIC "+json.dumps(stage_failure(exc,"display")),flush=True)
+            raise
     print("EURONEXT_PRICE_STAGE "+json.dumps(summary,sort_keys=True),flush=True)
     return summary
 
