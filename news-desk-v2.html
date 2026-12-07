@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News &amp; filings desk | Nordl Stockwatch</title>
+<meta name="description" content="Monitored company news, issuer disclosures and permanent source-linked archive research.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/news-desk-v2.css?v=nd01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="news.html">Classic news &amp; filings</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Monitored news desk · <a href="news.html">classic news</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head"><p class="nk-label">News &amp; filings / monitored-company desk</p><h1>News &amp; filings research</h1><p class="sw2-lede">Read the latest monitored-company headlines and original issuer disclosures. Filter by evidence confidence, event topic, company driver or date; search older retained records without treating a headline as confirmed issuer evidence.</p><p class="nk-source">This desk uses the hourly scanner and its retained archive. <a href="news-preview.html">All tracked-company news ↗</a> is the separate expanded coverage workspace.</p></section>
+    <div class="nd-kpis"><article class="nk-card"><span class="nk-label">Latest snapshot records</span><strong id="nd-latest">—</strong></article><article class="nk-card"><span class="nk-label">Stored archive records</span><strong id="nd-total">—</strong></article><article class="nk-card"><span class="nk-label">Issuer-verified archive records</span><strong id="nd-verified">—</strong></article><article class="nk-card"><span class="nk-label">Identity review candidates</span><strong id="nd-review">—</strong></article></div>
+    <p id="nd-status" class="nk-source" role="status">Loading retained source metadata…</p>
+    <nav class="nd-jump" aria-label="News research sections"><a href="#app">Latest &amp; archive search</a><a href="#nasdaqNordicNotices">Nasdaq notices</a><a href="#grid-issuer-news">Grid company filings</a><a href="#catalystPanel">Catalyst evidence</a><a href="#d1Search">Permanent D1 archive</a><a href="#archiveMonth">Monthly archive</a></nav>
+    <section class="nk-card nd-panel" id="app"><p class="nk-source">Loading retained news records…</p></section>
+    <div class="nd-specialists"><section id="grid-issuer-news" class="sw-panel sw-panel-pad"><h2>Grid &amp; infrastructure company updates</h2><p>Loading source-linked issuer records…</p></section><details class="sw-panel" id="catalystPanel"><summary class="sw-panel-pad"><strong>Company catalysts &amp; historical event evidence</strong></summary><div class="sw-panel-pad"><p class="sw-meta">Reviewed corporate disclosures and separate headline-based research leads. No inferred deal values or predicted price impact.</p><div id="catalystEvidence" aria-live="polite">Open to explore the retained evidence index.</div></div></details><details class="sw100-notices" id="nasdaqNordicNotices" open><summary><strong>Original Nasdaq Nordic notices</strong> · <span id="nasdaqNoticeCount">Checking official source…</span></summary><p id="nasdaqNoticeStatus" class="sw100-notice-context" role="status">Loading source-dated notices…</p><p class="sw100-notice-context">These are original Nasdaq Nordic exchange and investor announcements. Issuers are not inferred from headlines, and this is not a stock-price feed. <a href="https://subscribe.news.eu.nasdaq.com/rss" target="_blank" rel="noopener noreferrer">Source directory ↗</a></p><div id="nasdaqNoticeItems" aria-live="polite"></div></details></div>
+    <footer class="sw2-foot">
+      <p class="nk-source">Source-linked news research only. <a href="news.html">Classic news &amp; filings</a> · <a href="health.html">Data health</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m10"></script>
+<script src="grid-company-updates-n57d.js?v=57d" defer></script>
+<script src="grid-news-init-n57d.js" defer></script>
+<script src="catalyst-evidence-v1.js?v=89d" defer></script>
+<script src="nasdaq-notices-v100.js?v=100a" defer></script>
+<script type="module" src="sw2/news-desk-v2.js?v=nd01"></script>
+</body>
+</html>
