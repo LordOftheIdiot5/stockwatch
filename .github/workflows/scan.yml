@@ -97,6 +97,10 @@ jobs:
           STOCKWATCH_SEC_USER_AGENT: ${{ vars.STOCKWATCH_SEC_USER_AGENT }}
         run: python scripts/sec_companyfacts.py
 
+      - name: Latest annual US-GAAP figures for tracked SEC filers (from stored company facts)
+        continue-on-error: true
+        run: python scripts/sec_public_fundamentals.py
+
       - name: Reuse Nordl Energy hydro context (daily)
         continue-on-error: true
         run: python scripts/shared_energy.py
