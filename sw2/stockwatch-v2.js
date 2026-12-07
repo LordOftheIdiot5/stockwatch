@@ -155,7 +155,7 @@ function project(lon, lat) {
 // Exchange city and label side. Oslo, Stockholm and Helsinki are nudged apart a little so their large clusters do not overlap.
 const VENUES = {
   Oslo: { city: "Oslo", at: [9.2, 60.5], side: [-1, 0] }, Stockholm: { city: "Stockholm", at: [19.2, 59.1], side: [1, 0.15] },
-  Copenhagen: { city: "Copenhagen", at: [11.4, 55.6], side: [1, 0.7] }, Helsinki: { city: "Helsinki", at: [27.8, 62.2], side: [0, -1] },
+  Copenhagen: { city: "Copenhagen", at: [11.4, 55.6], side: [1, 0.7] }, Helsinki: { city: "Helsinki", at: [27.8, 62.2], side: [1, 0.35] },
   XETRA: { city: "Frankfurt · XETRA", at: [8.68, 50.11], side: [1, 0.2] }, Paris: { city: "Paris", at: [2.35, 48.86], side: [-1, 0.3] },
   Milan: { city: "Milan", at: [9.19, 45.46], side: [1, 0.5] }, Vienna: { city: "Vienna", at: [16.37, 48.21], side: [1, 0] },
   Brussels: { city: "Brussels", at: [4.35, 50.85], side: [-1, 0] }, Amsterdam: { city: "Amsterdam", at: [4.9, 52.37], side: [-1, -0.4] },
@@ -281,7 +281,7 @@ function renderMap(d) {
     svg.setAttribute("viewBox", `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`);
     const [sw] = stageSize(), upp = vb.w / sw; // map units per screen pixel
     const r = Math.max(DOT * 0.6, Math.min(SPACING * 0.5, 4.2 * upp * Math.pow(PROJ.w / vb.w, 0.35)));
-    svg.querySelectorAll(".dot,.pulse").forEach((n) => n.setAttribute("r", r.toFixed(2)));
+    svg.querySelectorAll(".dot,.pulse").forEach((n) => n.setAttribute("r", (n.classList.contains("trk") && !n.classList.contains("msd") ? r * 0.55 : r).toFixed(2)));
     svg.querySelectorAll(".newsring").forEach((n) => { n.setAttribute("r", (r + 2.2 * upp).toFixed(2)); n.setAttribute("stroke-width", (1.3 * upp).toFixed(2)); });
     svg.querySelector(".focus").setAttribute("r", (r + 3.5 * upp).toFixed(2));
     svg.querySelector(".focus").setAttribute("stroke-width", (2.2 * upp).toFixed(2));
@@ -394,6 +394,64 @@ function renderMap(d) {
     flyTo({ x: cx - vb.w / f / 2, y: cy - vb.h / f / 2, w: vb.w / f, h: vb.h / f }, 350);
   });
   addEventListener("resize", () => { if (vb) applyView(); });
+
+  /* replay: the last 30 trading sessions of the hourly-scan companies, from their stored closes */
+  const play = $("sw2-play"), panel = $("sw2-replay"), range = $("sw2-replay-range"), label = $("sw2-replay-label"), toggle = $("sw2-replay-toggle");
+  const scanPts = () => points.filter((p) => p.u.c && Array.isArray(p.u.c.spark) && p.u.c.spark.length >= 3);
+  let timer = 0, sessions = 0;
+  const sessionLabel = (i) => {
+    // spark holds the last closes in order; the newest is the company's latest session date.
+    const back = sessions - 1 - i;
+    if (back === 0) return day(date);
+    let d = new Date(date + "T12:00:00Z"), n = back;
+    while (n > 0) { d = new Date(d.getTime() - 864e5); if (d.getUTCDay() % 6) n--; }
+    return "≈ " + d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  };
+  function paint(i) {
+    let up = 0, down = 0, flat = 0;
+    svg.querySelectorAll(".replay-ring").forEach((n) => n.remove());
+    for (const p of scanPts()) {
+      const sp = p.u.c.spark, k = sp.length - sessions + i;
+      const node = svg.querySelector(`.dot[data-i="${points.indexOf(p)}"]`);
+      if (!node || k < 1) continue;
+      const chg = (sp[k] / sp[k - 1] - 1) * 100;
+      node.style.fill = moveColor(chg);
+      if (chg > 0.05) up++; else if (chg < -0.05) down++; else flat++;
+      if (Math.abs(chg) >= 4) {
+        const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        ring.setAttribute("class", "replay-ring"); ring.setAttribute("cx", p.x); ring.setAttribute("cy", p.y); ring.setAttribute("r", node.getAttribute("r"));
+        ring.style.stroke = chg > 0 ? "var(--sw2-up)" : "var(--sw2-down)";
+        svg.querySelector(".pulses").appendChild(ring);
+      }
+    }
+    const total = up + down + flat || 1;
+    label.innerHTML = `<b>${esc(sessionLabel(i))}</b> · session ${i} of ${sessions - 1} · <span class="u">${up} up</span> · <span class="d">${down} down</span>`;
+    const bars = panel.querySelectorAll(".sw2-replay-bar i");
+    bars[0].style.width = (up / total * 100) + "%"; bars[1].style.width = (flat / total * 100) + "%"; bars[2].style.width = (down / total * 100) + "%";
+    range.value = String(i);
+  }
+  function stop() { clearInterval(timer); timer = 0; toggle.textContent = "▶"; toggle.setAttribute("aria-label", "Play"); }
+  function start() {
+    stop(); toggle.textContent = "❚❚"; toggle.setAttribute("aria-label", "Pause");
+    timer = setInterval(() => { const i = Number(range.value) + 1; if (i > sessions - 1) { stop(); return; } paint(i); }, reduced ? 900 : 380);
+  }
+  function close() {
+    stop(); panel.hidden = true; play.setAttribute("aria-pressed", "false"); play.textContent = "▶ Last 30 sessions";
+    svg.classList.remove("replaying"); svg.querySelectorAll(".replay-ring").forEach((n) => n.remove());
+    for (const p of scanPts()) { const node = svg.querySelector(`.dot[data-i="${points.indexOf(p)}"]`); if (node) node.style.fill = moveColor(p.u.c.date === date ? p.u.c.changePct : null); }
+  }
+  play.addEventListener("click", () => {
+    if (!panel.hidden) return close();
+    sessions = Math.max(0, ...scanPts().map((p) => p.u.c.spark.length));
+    if (sessions < 3) return;
+    range.max = String(sessions - 1);
+    panel.hidden = false; play.setAttribute("aria-pressed", "true"); play.textContent = "■ Stop replay";
+    svg.classList.add("replaying");
+    paint(1); start();
+  });
+  toggle.addEventListener("click", () => (timer ? stop() : (Number(range.value) >= sessions - 1 && paint(1), start())));
+  range.addEventListener("input", () => { stop(); paint(Number(range.value)); });
+  document.querySelector(".sw2-seg").addEventListener("click", () => { if (!panel.hidden) close(); });
 
   /* exchanges: zoom to one; hovering lights it up */
   function renderExchanges() {
