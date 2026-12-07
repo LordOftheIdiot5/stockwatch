@@ -3,12 +3,14 @@ Read the public coverage metadata only; never request or persist quote rows.
 """
 import argparse,json,re
 from collections import Counter
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from urllib.request import Request,urlopen
 from live_coverage_readback_n51 import Audit,URL
 ROOT=Path(__file__).resolve().parents[1]
 EXPANDED=URL+"-expanded"
+SUMMARY=URL+"-summary-v2"
+ORIGIN="https://stocks.nordl.dev"
 MAPPED="ISIN mapping available"
 UNMAPPED="Exact ISIN mapping needed"
 SOURCES={"Nasdaq","Euronext","Aquis","Cboe"}
@@ -67,6 +69,43 @@ def parse(body,base,expansion,reviewed=None):
         m=sum(x["cohort"]==cohort for x in missing.values());by_cohort[cohort]={"listings":total,"covered":total-m,"remaining":m}
     stamp=[x for x in p.parts if x] # Existing parser records no quote values.
     return {"schemaVersion":1,"scope":"expanded_current_only_coverage_metadata","universe":universe,"covered":covered,"baseline":baseline,"additional":added,"remaining":len(missing),"byCohort":by_cohort,"byVenue":sorted(venues.values(),key=lambda x:(-x["remaining"],x["mic"])),"sources":list(src.values()),"missing":sorted(missing.values(),key=lambda x:(not x["identityMappingAvailable"],-venues[x["mic"]]["remaining"],x["mic"],x["id"])),"notice":"Coverage metadata, not saved price history or completed-session freshness. Mapping availability does not establish a licensed source or a tradable listing. No quote values captured."}
+def reconcile_summary(summary,report,now):
+    """Match the live v2 aggregate to the exact HTML recovery queue; no prices."""
+    keys={"schemaVersion","cohort","universe","covered","baseline","additional","remaining","checkedAt","sourceCounts","original","expansion"}
+    if not isinstance(summary,dict) or set(summary)!=keys or type(summary["schemaVersion"]) is not int or summary["schemaVersion"]!=2 or summary["cohort"]!="expanded-research":raise ValueError("expanded summary schema")
+    for k in ("universe","covered","baseline","additional","remaining"):
+        if type(summary[k]) is not int or summary[k]<0 or summary[k]>summary["universe"] or summary[k]!=report[k]:raise ValueError("expanded summary totals mismatch")
+    if summary["covered"]!=summary["baseline"]+summary["additional"] or summary["covered"]+summary["remaining"]!=summary["universe"]:raise ValueError("expanded summary arithmetic")
+    for name in ("original","expansion"):
+        expected=report["byCohort"][name]
+        supplied=summary[name]
+        count_key="universe" if name=="original" else "listings"
+        if not isinstance(supplied,dict) or set(supplied)!={count_key,"covered","remaining"}:raise ValueError("expanded summary cohort schema")
+        for a,b in ((count_key,"listings"),("covered","covered"),("remaining","remaining")):
+            if type(supplied[a]) is not int or supplied[a]!=expected[b]:raise ValueError("expanded summary cohort mismatch")
+    stamp=summary["checkedAt"]
+    try:
+        if not isinstance(stamp,str):raise ValueError("timestamp")
+        checked=datetime.fromisoformat(stamp.replace("Z","+00:00"))
+        if checked.utcoffset()!=timedelta(0) or not now-timedelta(minutes=15)<=checked<=now+timedelta(minutes=2):raise ValueError("timestamp")
+    except (TypeError,ValueError,OverflowError) as e:raise ValueError("expanded summary timestamp") from e
+    expected={x["source"]:(x["observations"],x["exclusive"]) for x in report["sources"]}
+    observed={}
+    if not isinstance(summary["sourceCounts"],list):raise ValueError("expanded summary source schema")
+    for row in summary["sourceCounts"]:
+        if not isinstance(row,dict) or set(row)!={"source","observations","exclusive"} or not isinstance(row["source"],str) or row["source"] in observed:raise ValueError("expanded summary source schema")
+        if not all(type(row[k]) is int and 0<=row[k]<=summary["universe"] for k in ("observations","exclusive")) or row["exclusive"]>row["observations"]:raise ValueError("expanded summary source count")
+        observed[row["source"]]=(row["observations"],row["exclusive"])
+    if observed!=expected:raise ValueError("expanded summary source mismatch")
+    return {"schemaVersion":2,"endpoint":SUMMARY,"checkedAt":stamp,"exactQueueMatch":True}
+
+def read_summary():
+    with urlopen(Request(SUMMARY,headers={"Origin":ORIGIN,"User-Agent":"Nordl expanded coverage verifier","Cache-Control":"no-cache"}),timeout=15) as r:
+        if r.status!=200 or r.geturl()!=SUMMARY or r.headers.get("Access-Control-Allow-Origin")!=ORIGIN or "no-store" not in r.headers.get("Cache-Control",""):raise ValueError("expanded summary HTTP/CORS contract")
+        raw=r.read(16385)
+    if len(raw)>16384:raise ValueError("expanded summary size")
+    return json.loads(raw)
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--out",required=True,type=Path);args=parser.parse_args()
     base=json.loads((ROOT/"data/listing-coverage-v1.json").read_text());expansion=json.loads((ROOT/"data/grid-listing-expansion-v1.json").read_text())
@@ -75,7 +114,10 @@ def main():
         raw=r.read(1024*1024+1)
     if len(raw)>1024*1024:raise ValueError("coverage size")
     report=parse(raw.decode(),base,expansion)
-    report["observedAt"]=datetime.now(timezone.utc).isoformat()
+    summary=read_summary()
+    now=datetime.now(timezone.utc)
+    report["summaryVerification"]=reconcile_summary(summary,report,now)
+    report["observedAt"]=now.isoformat()
     args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     print("N75_EXPANDED_PRICE_QUEUE "+json.dumps({k:v for k,v in report.items() if k!="missing"}),flush=True)
 if __name__=="__main__":main()
