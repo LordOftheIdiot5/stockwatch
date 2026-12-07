@@ -114,7 +114,8 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
         try:
-            pages=[("stocks-home",stock_base),("stocks-terminal",stock_base+"terminal.html?research=heatmap")]
+            # The classic overview moved to workspace.html when the new overview became the front page.
+            pages=[("stocks-front",stock_base),("stocks-home",stock_base+"workspace.html"),("stocks-terminal",stock_base+"terminal.html?research=heatmap")]
             if not local:
                 pages.insert(0,("energy-home",energy_base))
                 pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices"),("nordl-briefing",nordl_base+"intelligence/"),("energy-renewables",energy_base+"solar-wind.html"),("leivro-detail",leivro_base+"products/detail/?id=pc%3Aofficial%3Aamd-ryzen-7-7800x3d"),("stocks-company",stock_base+"company.html?ticker=grid%3AXETR%3AENR")])
@@ -168,6 +169,14 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             info.update({"sourceCounts":source_counts,"status":page.locator("#renew-status").inner_text(),"sourceFilter":True})
                             info["generation"]=check_generation(page,source_responses,width,issue)
                             page.locator("#renew-kpis").scroll_into_view_if_needed()
+                        elif name=="stocks-front":
+                            # New front page: the map of tracked companies, the key numbers and the news panel render.
+                            page.locator(".sw2-map-svg .dot").first.wait_for(timeout=30000)
+                            dots=page.locator(".sw2-map-svg .dot").count()
+                            if dots<100:issue("stock_front_map_sparse",f"Front-page map shows {dots} companies at {width}px")
+                            assert page.locator("#sw2-kpis .sw2-kpi").count()>=5,"Front-page key numbers missing"
+                            page.locator("#sw2-news-list li").first.wait_for(timeout=30000)
+                            info.update({"mapDots":dots})
                         elif name=="stocks-home":
                             page.locator(".sw116c-overview-grid").wait_for(timeout=30000)
                             page.locator("#overviewMacroPlot svg").wait_for(timeout=30000)
