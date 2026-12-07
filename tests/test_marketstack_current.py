@@ -150,6 +150,37 @@ class MarketstackRotationTests(unittest.TestCase):
         next_month=datetime(2027,1,4,22,40,tzinfo=timezone.utc)
         self.assertEqual(m.run(ENV,client,get=lambda *a:{"data":[]},now=next_month)["usage"],{"month":"2027-01","symbols":2})
 
+    def test_empty_batches_rotate_through_all_targets(self):
+        many=[{"listingId":f"test:{i:02}","mic":"XSWX","symbol":f"T{i}"} for i in range(10)]
+        m.load_targets=lambda path=None:many
+        client=FakeClient();asked=[]
+        def empty(syms,key):
+            asked.extend(syms)
+            return {"data":[]}
+        from datetime import timedelta
+        for day in range(3):
+            m.run(ENV,client,get=empty,now=NOW+timedelta(days=day))
+        self.assertEqual(len(set(asked[:10])),10)
+        self.assertEqual(len(asked),12)
+        self.assertEqual(json.loads(client.objects[m.USAGE_KEY])["usage"]["symbols"],12)
+        self.assertNotIn(m.KEY,client.objects)
+    def test_attempt_metadata_survives_timeout_and_month_rollover(self):
+        from datetime import timedelta
+        many=[{"listingId":f"test:{i}","mic":"XSWX","symbol":f"T{i}"} for i in range(8)]
+        m.load_targets=lambda path=None:many
+        client=FakeClient()
+        def fail(*args):raise TimeoutError("private URL")
+        with self.assertRaises(TimeoutError):m.run(ENV,client,get=fail,now=datetime(2026,12,31,22,40,tzinfo=timezone.utc))
+        asked=[]
+        out=m.run(ENV,client,get=lambda syms,key:asked.extend(syms) or {"data":[]},now=datetime(2027,1,1,22,40,tzinfo=timezone.utc))
+        self.assertEqual(asked,["T4","T5","T6","T7"])
+        self.assertEqual(out["usage"],{"month":"2027-01","symbols":4})
+    def test_attempt_validation_fails_closed(self):
+        for value in ([],{"test":"2026-12-08"},{"test":"bad"},{"test":None}):
+            client=FakeClient()
+            client.objects[m.USAGE_KEY]=json.dumps({"schemaVersion":1,"source":"Marketstack","scope":"local_request_reservations","usage":{"month":"2026-12","symbols":0},"lastAttemptDates":value}).encode()
+            with self.assertRaises(ValueError):m.run(ENV,client,get=lambda *a:self.fail("must not contact"),now=NOW)
+
     def test_never_publishes_empty(self):
         with self.assertRaises(ValueError):
             m.publish(m.snapshot([], NOW, {"month": "2026-12", "symbols": 0}), ENV, FakeClient())
