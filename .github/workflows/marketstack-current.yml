@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/marketstack_current.py'
       - 'tests/test_marketstack_current.py'
+      - 'scripts/marketstack_public.py'
+      - 'tests/test_marketstack_public.py'
       - 'data/marketstack-targets-v1.json'
       - '.github/workflows/marketstack-current.yml'
   schedule:
@@ -24,6 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tests/test_marketstack_current.py
+      - run: python tests/test_marketstack_public.py
   collect:
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -45,3 +48,42 @@ jobs:
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
         run: python scripts/marketstack_current.py
+  publish:
+    # Shows the stored closes on the site: reads the private object (read-only) and commits
+    # data/marketstack-closes-v1.json only when it changes. Display context only, never resold.
+    needs: collect
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Write the public closes from the private object (read-only)
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/marketstack_public.py
+      - name: Commit when the closes changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/marketstack-closes-v1.json
+          if git diff --cached --quiet; then echo "No change in published closes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish Marketstack end-of-day closes"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then break; fi
+            git pull --rebase origin main
+          done
+          gh workflow run pages.yml --ref main

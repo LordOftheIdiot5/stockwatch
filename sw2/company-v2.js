@@ -94,7 +94,7 @@ function renderList(all, news) {
       .sort((a, b) => (counts.get(b.id) || 0) - (counts.get(a.id) || 0) || a.name.localeCompare(b.name));
     $("cp-count").textContent = `${nf(rows.length)} compan${rows.length === 1 ? "y" : "ies"}`;
     $("cp-rows").innerHTML = rows.slice(0, 600).map((u) => `<tr><td><a href="?id=${encodeURIComponent(u.id)}">${esc(u.name)}</a><span>${esc(u.c?.ticker || u.symbol || "")}</span></td><td>${esc(u.venue || "")}</td><td>${esc(u.sector || "")}</td>`
-      + `<td class="n">${u.c && num(u.c.changePct) !== null ? `<b class="${u.c.changePct >= 0 ? "up" : "down"}">${esc(pct(u.c.changePct))}</b>` : '<span class="muted">exchange display</span>'}</td>`
+      + `<td class="n">${u.c && num(u.c.changePct) !== null ? `<b class="${u.c.changePct >= 0 ? "up" : "down"}">${esc(pct(u.c.changePct))}</b>` : u.ms ? `<span class="muted">close ${esc(day(u.ms.date))}</span>` : '<span class="muted">exchange display</span>'}</td>`
       + `<td class="n">${counts.get(u.id) ? nf(counts.get(u.id)) : '<span class="muted">0</span>'}</td><td><span class="nk-chip">${esc(GROUP[u.group] || "Tracked")}</span>${u.fund ? '<span class="nk-chip cp-fundchip">Annual figures</span>' : ""}</td></tr>`).join("");
   };
   for (const id of ["cp-q", "cp-venue", "cp-sector", "cp-group"]) $(id).addEventListener("input", draw);
@@ -115,10 +115,11 @@ function renderCompany(u, all, news) {
     ? `<div class="nk-card cp-price"><p class="nk-label">Last close · ${esc(day(c.date))}</p><p class="nk-value">${esc(nf(c.close, 2))} <small>${esc(c.currency)}</small></p>
        <p class="cp-move ${c.changePct >= 0 ? "up" : "down"}">${esc(pct(c.changePct))}${num(c.excessSigma ?? c.sigma) !== null ? ` · ${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move` : ""}${num(c.rvol) !== null ? ` · volume ${esc(nf(c.rvol, 1))}× usual` : ""}</p>
        ${spark(c.spark)}<p class="nk-source">Last 30 closes from the hourly scan. <a href="company.html?ticker=${encodeURIComponent(c.ticker)}">Full research page →</a></p></div>`
+    : u.ms ? `<div class="nk-card cp-price"><p class="nk-label">Last close · ${esc(day(u.ms.date))}</p><p class="nk-value">${esc(nf(u.ms.close, 2))} <small>${esc(u.ms.currency || "")}</small></p>${u.ms.previous ? `<p class="cp-move ${u.ms.close >= u.ms.previous.close ? "up" : "down"}">${esc(pct((u.ms.close / u.ms.previous.close - 1) * 100))} since ${esc(day(u.ms.previous.date))}</p>` : ""}<p class="nk-source">End-of-day close from Marketstack. This listing is refreshed about every 3–4 weeks (free plan), so the close can be weeks old. Not a live quote.</p><a class="cp-out" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a></div>`
     : `<div class="nk-card cp-price"><p class="nk-label">Price</p><p class="nk-meaning">This listing is not in the hourly scan. Its delayed price is shown on the exchange's own display, which we may link to but not republish.</p>
        <a class="nk-button nk-button--ghost" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a>
        ${safeUrl(u.listingSource) ? `<a class="cp-out" href="${esc(u.listingSource)}" target="_blank" rel="noopener noreferrer">Listing on the exchange website ↗</a>` : ""}</div>`;
-  const holds = [["Identity (exchange, ISIN, FIGI)", !!(u.isin || u.figi || u.mic)], ["Sector", !!u.sector], ["Daily price and signals", !!c],
+  const holds = [["Identity (exchange, ISIN, FIGI)", !!(u.isin || u.figi || u.mic)], ["Sector", !!u.sector], ["Daily price and signals", !!c], ["End-of-day close (Marketstack)", !!u.ms],
     ["News archive", mine.length > 0 || (u.newsRecords || 0) > 0], ["Annual report figures (ESEF)", !!(u.fund || u.fundamentalsAvailable)], ["Operating metrics", !!u.operatingMetricsAvailable]];
   const peers = all.filter((x) => x.id !== u.id && x.sector && x.sector === u.sector).sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || a.name.localeCompare(b.name)).slice(0, 12);
   $("cp-view").innerHTML = `<div class="cp-grid">
@@ -144,11 +145,12 @@ function renderCompany(u, all, news) {
 async function main() {
   const id = new URLSearchParams(location.search).get("id");
   const now = new Date(), m = now.toISOString().slice(0, 7), pm = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
-  const want = { fund: "data/fundamentals-esef-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
+  const want = { ms: "data/marketstack-closes-v1.json", fund: "data/fundamentals-esef-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
   if (id) Object.assign(want, { monthA: `data/news-store/${m}.json`, monthB: `data/news-universe/${m}.json`, prevA: `data/news-store/${pm}.json`, prevB: `data/news-universe/${pm}.json` });
   const keys = Object.keys(want), vals = await Promise.all(keys.map((k) => load(want[k])));
   const d = Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
   const all = universe(d), news = newsRows(d);
+  for (const r of d.ms?.rows || []) { const u = all.find((x) => x.id === r.listingId && !x.c); if (u) u.ms = r; }
   for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = f; }
   const f = $("cp-fresh"); if (d.signals?.generated) { f.dataset.fresh = "fresh"; f.lastElementChild.textContent = "Updated " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
   const u = id && all.find((x) => x.id === id || x.c?.ticker === id);
