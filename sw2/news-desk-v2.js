@@ -76,6 +76,7 @@ async function showNews(){
    catch{oldItems=[];$('archivedResults').innerHTML='<div class="notice">Could not load the selected archived month.</div>'}
  });
 }
+const healthLink=document.querySelector('.sw2-nav a[href="health.html"]');if(healthLink)healthLink.href="health-v2.html";
 const researchLink=document.querySelector('.sw2-nav a[href="research.html"]');if(researchLink)researchLink.href="research-v2.html";
 const productsLink=document.querySelector('.sw2-nav a[href="data-products.html"]');if(productsLink)productsLink.href="data-products-v2.html";
 const calendarLink=document.querySelector('.sw2-nav a[href="calendar.html"]');if(calendarLink)calendarLink.href="calendar-v2.html";

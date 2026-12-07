@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data health | Nordl Stockwatch</title>
+<meta name="description" content="Operational source diagnostics, market coverage, research retention and database health.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/health-v2.css?v=h01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="health.html">Classic data health</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Operational research · <a href="health.html">classic health</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head"><p class="nk-label">Data &amp; platform / operational monitoring</p><h1>Data health &amp; coverage</h1><p class="sw2-lede">Identify missing prices, incomplete source requests, research gaps and archive connectivity. Separate stored observations from completed-session eligibility and live source checks.</p><p id="dh-status" class="nk-source" role="status">Loading independent health snapshots…</p></section>
+    <div class="dh-kpis"><article class="nk-card"><small>Hourly scanner priced / tracked</small><strong id="dh-scan">—</strong></article><article class="nk-card"><small>Strict session comparable / tracked</small><strong id="dh-session">—</strong></article><article class="nk-card"><small>Source requests with failures</small><strong id="dh-failures">—</strong></article><article class="nk-card"><small>Indexed research datasets</small><strong id="dh-index">—</strong></article></div>
+    <nav class="dh-jump" aria-label="Operational monitoring sections"><a href="#dh-priorities">Attention needed</a><a href="#marketCoverage">Expanded price coverage</a><a href="#dailyPriceCoverage">Daily audit</a><a href="#venuePriceEvidence">Session evidence</a><a href="#app">Scanner &amp; sources</a><a href="#dh-database">Database</a><a href="#officialDataPanel">Official sources</a></nav>
+    <section class="nk-card dh-panel" id="dh-priorities"><h2>Attention needed</h2><p class="nk-source">Independent findings derived from the stored snapshots; not a single system uptime score.</p><div id="dh-issues" role="status">Checking evidence…</div></section>
+    <section class="nk-card dh-panel" id="marketCoverage"><h2>Expanded exchange coverage</h2><p class="nk-source">The homepage's existing coverage-summary endpoint includes expanded exchange sources. Its scope is different from the scanner and legacy daily audit. Request the current summary on demand.</p><button id="dh-coverage-check" type="button" class="nk-button">Check expanded coverage</button><p id="dh-coverage-result" role="status">Not checked on this visit.</p><p><a href="index.html">Homepage coverage ↗</a> · <a href="health.html#marketCoverage">Classic market-movement coverage ↗</a></p></section>
+    <section class="nk-card dh-panel" aria-labelledby="dailyPriceCoverageHeading"><h2 id="dailyPriceCoverageHeading">Daily prices — baseline listing audit</h2><p class="nk-source" id="dh-daily-stamp">Loading baseline audit date…</p><p class="nk-source">This older baseline audit does not include every expanded exchange-source observation. Missing here does not establish missing on the homepage.</p><div id="dailyPriceCoverage" role="region" aria-label="Daily price coverage across research listings" aria-live="polite">Loading daily price coverage…</div></section>
+    <section class="nk-card dh-panel" aria-labelledby="venueEvidenceHeading"><h2 id="venueEvidenceHeading">Session and provider evidence by exchange</h2><div id="venuePriceEvidence" role="region" aria-label="Venue price quality" aria-live="polite">Loading source quality…</div></section>
+    <div id="app" class="dh-panel"><p class="nk-source">Loading scanner diagnostics…</p></div>
+    <section class="nk-card dh-panel" id="dh-database"><h2>Permanent archive connectivity</h2><p class="nk-source">Uses the existing D1 news API health endpoint only when requested. A connected news database does not certify every Nordl archive, quota or retention policy.</p><button id="dh-d1-check" type="button" class="nk-button">Check database connectivity</button><p id="d1ArchiveStatus" role="status">Not checked on this visit.</p><p id="dh-archive" class="nk-source"></p></section>
+    <section class="nk-card dh-panel" id="officialDataPanel"><h2>Official open-data sources</h2><p class="nk-source">Source-specific collection states and reuse constraints.</p><div id="officialStatusBody" role="status">Loading official source diagnostics…</div></section>
+    <footer class="sw2-foot">
+      <p class="nk-source">Operational source diagnostics. <a href="health.html">Classic data health</a> · <a href="health.html">Data health</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m10"></script>
+<script src="daily-price-coverage-v105.js?v=105a" defer></script>
+<script src="price-evidence-v97.js?v=97b-20261121" defer></script>
+<script type="module" src="sw2/health-v2.js?v=h01"></script>
+</body>
+</html>
