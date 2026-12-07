@@ -45,22 +45,28 @@ try:
             assert history.locator("tbody tr").count()>1
             assert "No estimated quarters or valuation" in history.inner_text()
             page.locator("[data-theme-view=sectors]").click()
+            page.locator("#theme-sectors").wait_for(state="visible")
             assert page.locator("#theme-sectors .n91-sector-grid article").count()==12
             assert page.locator("#theme-sectors").is_visible()
             page.locator("[data-theme-view=companies]").click()
+            page.locator("#theme-companies").wait_for(state="visible")
             page.wait_for_function("document.querySelectorAll('#n55-results article').length===28")
             page.locator("#n55-search").fill("NKT")
             assert page.locator("#n55-results article").count()==1
             page.locator("[data-theme-view=financials]").click()
+            page.locator("#theme-financials").wait_for(state="visible")
             page.wait_for_selector("#n55-financial-rows tr")
             assert page.locator("#n55-financial-rows tr").count()==6
             assert page.locator("#theme-international-financials [data-evidence-id]").count()==7
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             page.locator("[data-theme-view=drivers]").click()
+            page.locator("#theme-drivers").wait_for(state="visible")
             assert page.locator("#theme-drivers").is_visible()
             page.locator("[data-theme-view=methodology]").click()
+            page.locator("#theme-methodology").wait_for(state="visible")
             assert page.locator("#theme-methodology").is_visible()
             page.locator("[data-theme-view=radar]").click()
+            page.locator("#theme-opportunity-radar").wait_for(state="visible")
             page.locator("#n86-stage").select_option("all")
             assert page.locator("#n86-results article").count()==8
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")

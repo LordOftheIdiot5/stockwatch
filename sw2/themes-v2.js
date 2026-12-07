@@ -1,5 +1,5 @@
 import {drawer} from "./common-v2.js";
-const routes={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar"};
+const routes={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html"};
 for(const a of document.querySelectorAll(".sw2-nav a")){const next=routes[a.getAttribute("href")];if(next){a.href=next;a.classList.remove("active");a.removeAttribute("aria-current");}}
 drawer();
 const links=[...document.querySelectorAll("[data-theme-view]")],panels=[...document.querySelectorAll("[data-theme-panel]")];
@@ -14,5 +14,6 @@ function sync(scroll=false){
  }
  if(scroll&&el)requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));
 }
-window.addEventListener("hashchange",()=>sync(true));sync(Boolean(location.hash));
+for(const a of links)a.addEventListener("click",e=>{e.preventDefault();const hash=a.getAttribute("href");if(location.hash!==hash)history.pushState(null,"",hash);sync(true);});
+window.addEventListener("popstate",()=>sync(true));window.addEventListener("hashchange",()=>sync(true));sync(Boolean(location.hash));
 document.querySelector(".sw2-top .nk-fresh").lastElementChild.textContent="Source-linked research";
