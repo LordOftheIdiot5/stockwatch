@@ -59,4 +59,25 @@ class Canary(unittest.TestCase):
         with self.assertRaises(ValueError):m.resolve(ENV,inventory,wrong)
         for env in ({**ENV,"GITHUB_REF":"refs/heads/feature"},{**ENV,"CLOUDFLARE_D1_WRITE_TOKEN":""}):
             with self.assertRaises(ValueError):m.resolve(env,lambda *a:self.fail("unexpected contact"),fake)
+    def test_incremental_only_existing_schema_and_exact_current_run(self):
+        plan=self.plan()
+        env={**ENV,"GITHUB_EVENT_NAME":"schedule","GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1","ARCHIVE_REVISION":"b"*40}
+        fake=Fake()
+        with self.assertRaisesRegex(ValueError,"existing accepted schema"):m.migrate_and_index(env,plan,inventory,fake,incremental=True)
+        self.assertEqual(fake.writes,0)
+        m.migrate_and_index(ENV,plan,inventory,fake)
+        replay=m.migrate_and_index(env,plan,inventory,fake,incremental=True)
+        self.assertFalse(replay["productionD1Written"])
+        self.assertEqual(fake.writes,6)
+        for key,bad in (("GITHUB_RUN_ID","124"),("GITHUB_RUN_ATTEMPT","2"),("ARCHIVE_REVISION","a"*40)):
+            with self.assertRaisesRegex(ValueError,"does not belong"):m.migrate_and_index({**env,key:bad},plan,lambda *a:self.fail("no contact"),fake,incremental=True)
+        a,b=Receipt().fixtures()
+        doc=receipts.build(a,b,"124","1","b"*40,NOW)
+        new=m.plan_from_receipt(receipts.pointer_for(doc)["receiptKey"],receipts.payload(doc))
+        result=m.migrate_and_index({**env,"GITHUB_RUN_ID":"124"},new,inventory,fake,incremental=True)
+        self.assertFalse(result["schemaCreated"]);self.assertTrue(result["productionD1Written"])
+        self.assertEqual(fake.writes,8)
+        self.assertEqual(fake.db.execute(f"SELECT count(*) FROM {m.RUN}").fetchone()[0],2)
+        self.assertEqual(fake.db.execute(f"SELECT count(*) FROM {m.DATA}").fetchone()[0],52)
+        with self.assertRaises(ValueError):m.migrate_and_index(env,plan,inventory,fake)
 if __name__=="__main__":unittest.main()
