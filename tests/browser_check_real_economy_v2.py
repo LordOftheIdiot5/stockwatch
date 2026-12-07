@@ -55,6 +55,19 @@ try:
                     page.locator("[data-record]").first.click()
                     assert page.locator("[data-detail] dl dt").count() >= 40
                 if name == "shipping-v2":
+                    layer = page.locator("[data-layer]")
+                    assert layer.locator("option").count() == 6
+                    layer.select_option("1")
+                    assert page.locator(".re-map circle").count() > 0
+                    assert "country" in page.locator("[data-locations]").inner_text().lower()
+                    layer.select_option("4")
+                    assert page.locator(".re-lane").count() == 2
+                    layer.select_option("5")
+                    assert page.locator(".re-map circle").count() == 0
+                    assert "No permitted AIS" in page.locator("[data-info]").inner_text()
+                    layer.select_option("0")
+                    assert page.get_by_role("heading", name="What changed in maritime markets?", exact=True).count() == 1
+                    assert page.get_by_role("heading", name="Documented company relationships", exact=True).count() == 1
                     voyage = page.locator("[data-voyage-mount]")
                     assert voyage.locator("input").count() == 15
                     values = {"ladenMiles": 2400, "ballastMiles": 1200, "speedLaden": 10, "speedBallast": 10, "portDays": 5, "cargoTonnes": 10000, "freightPerTonne": 20, "commissionPct": 0, "fuelLaden": 10, "fuelBallast": 10, "fuelPort": 0, "fuelPrice": 500, "portCosts": 10000, "otherVoyageCosts": 0, "dailyOpex": 1000}
@@ -64,6 +77,10 @@ try:
                     assert "User-entered scenario" in voyage.locator("[data-voyage-output]").inner_text()
                     assert "5,750" in voyage.locator("[data-voyage-output]").inner_text()
                 if name == "materials-v2":
+                    page.locator("[data-layer]").select_option("2")
+                    assert page.locator(".re-district").count() == 4
+                    assert page.locator(".re-map circle").count() == 0
+                    page.locator("[data-layer]").select_option("0")
                     assert page.get_by_role("heading", name="Historical mineral trends", exact=True).count() == 1
                     assert page.locator("[data-chapter] option").count() > 0
                     page.locator("[data-chapter]").select_option("COPPER")
