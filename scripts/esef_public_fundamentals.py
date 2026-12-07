@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 OUT = ROOT / "data" / "fundamentals-esef-v1.json"
-METRICS = ("revenue", "operatingIncome", "netIncome", "parentNetIncome", "assets", "liabilities", "equity",
+METRICS = ("revenue", "revenueFromContracts", "insuranceRevenue", "operatingIncome", "netIncome", "parentNetIncome", "assets", "liabilities", "equity",
            "parentEquity", "cash", "operatingCashFlow", "ppePurchases")
 NOTICE = ("Annual figures as tagged by each company in its ESEF annual report (IFRS), taken from filings.xbrl.org. "
           "Only facts without extra dimensions are used, and a figure is kept only when every version of the "
