@@ -1,5 +1,5 @@
 import {$,esc,safeUrl,num,nf,pct,loadAll,universe,companyUrl,multiChart,drawer} from "./common-v2.js";
-import {normalized,aligned} from "./re-calendar-v2.mjs";
+import {normalized,aligned,period} from "./re-calendar-v2.mjs";
 import {buildMaritimePulse} from "../scripts/maritime-pulse-v121.mjs";
 const root=$("re-content"), status=$("re-status"), kind=document.body.dataset.rebuild;
 const empty="No eligible observations in this published snapshot.";
@@ -245,11 +245,24 @@ async function shipping(){
  offshoreScenario(d.offshore);
  voyageScenario();
 }
+function materialDriverSelection(d,choicesList,title){
+ const profiles=d.drivers?.profiles||{},sources=d.drivers?.sources||{},ids=new Set(universe(d).map(x=>x.id));
+ const panel=card(title,"Exact reviewed driver links only. Sector membership is not proof of material exposure, ownership or a price sensitivity.",'<div class="re-controls"><label>Material / benchmark <select data-material-driver></select></label></div><div data-material-evidence></div><p data-material-note class="nk-source"></p>');
+ const select=panel.querySelector("[data-material-driver]"),host=panel.querySelector("[data-material-evidence]");
+ choices(select,choicesList.map(([label])=>[label,label]));
+ function draw(){
+  const item=choicesList.find(x=>x[0]===select.value),matches=arr(item?.[1]).flatMap(([id,driver,context])=>{const p=profiles[id],v=p?.drivers?.[driver],s=sources[v?.source];return v&&safeUrl(s?.url)?[[ids.has(id)?'<a href="'+esc(companyUrl(id))+'">'+esc(p.name)+'</a>':esc(p.name),text(v.sub),text(context),text(v.description),src(s.url,s.label)]]:[];});
+  table(host,["Company","Reviewed driver","Relationship scope","Research context","Original source"],matches);
+  panel.querySelector("[data-material-note]").textContent=matches.length?"Source-linked research context only; no numerical price sensitivity or investment conclusion established.":"No reviewed company-driver link for this exact material in the current evidence register. Related sector candidates below are not verified exposure.";
+ }
+ select.onchange=draw;draw();
+}
 async function commodities(){
  const d=await loadChecked({...listings,context:"data/context.json",official:"data/economic-feeds.json",open:"data/open-data.json"});
  const rows=arr(d.context?.commodities),box=card("Market references","Saved observations from existing Stockwatch context. Proxy and retained values are explicitly marked.",'<div class="re-controls"><label>Market group <select data-group></select></label></div><div data-tiles></div><div data-table></div>');
  const select=box.querySelector("select");choices(select,[["","All markets"],...[...new Set(rows.map(r=>r.group))].map(x=>[x,x])]);function draw(){const list=rows.filter(r=>!select.value||r.group===select.value);box.querySelector("[data-tiles]").innerHTML=kpis(list.map(r=>[r.name,fmt(r.last),(r.unit||"")+" · "+(r.date||"Date unavailable")+" · "+(r.proxy?"Proxy":r.observationStatus==="retained"?"Last known":"Market reference")]));table(box.querySelector("[data-table]"),["Market","Last saved","Reported 1D","Reported 1M","52-week range","Observation type"],list.map(r=>[text(r.name)+" · "+text(r.ticker),fmt(r.last)+" "+text(r.unit)+" · "+text(r.date),esc(pct(r.changePct)),esc(pct(r.monthPct)),fmt(r.yearLow)+"–"+fmt(r.yearHigh),r.proxy?"Proxy":r.observationStatus==="retained"?"Retained prior observation":"Market reference"]));}select.onchange=draw;draw();
  seriesCard("Official commodity-related history","Only genuinely dated official series; price observations and producer-price indices are distinct measures.",seriesFrom(d.official).filter(s=>/crude|steel|fertili[sz]er|freight/i.test(s.label)));
+ materialDriverSelection(d,rows.map(r=>[r.name,r.name==="Aluminium"?[["NHY.OL","prices","Aluminium and electricity price research"]]:r.name==="Brent crude"?[["FRO.OL","prices","Oil-market context only; Brent is not tanker freight or bunker cost"]]:[]]),"Company research by commodity");
  companyList(d,/oil|gas|energy|metal|mining|steel|fertili[sz]er|commodity|forest|paper|agricultur/i,"Related industry research");
  companyEvidence(d,["NHY.OL","FRO.OL","XOSL:MOWI"],[]);
 }
@@ -270,6 +283,7 @@ async function materials(){
  const stats=card("Mineral production and reserves","USGS selected source observations; values retain original units, estimate notes and periods.",'<div class="re-controls"><label>Search material or geography <input data-q type="search"></label></div><div data-table></div><p class="nk-source">'+src(d.stats?.sourceUrl,"USGS commodity summaries")+'</p>');
  function filter(){const q=stats.querySelector("[data-q]").value.toLowerCase();const rows=arr(d.stats?.rows).filter(r=>!q||r.join(" ").toLowerCase().includes(q));table(stats.querySelector("[data-table]"),arr(d.stats?.fields),rows.map(r=>r.map(text)));}stats.querySelector("[data-q]").oninput=filter;filter();
  mineralHistory(d.stats);
+ materialDriverSelection(d,[["Bauxite and alumina",[["NHY.OL","prices","Alumina input and aluminium research context"]]],["Aluminium",[["NHY.OL","prices","Aluminium market and electricity research"]]],...["Cobalt","Copper","Iron ore","Lithium","Nickel","Rare earths"].map(x=>[x,[]])],"Company research by material");
  companyList(d,/mining|metal|steel|material|alumin|copper|chemical/i,"Materials industry research");
  companyEvidence(d,["NHY.OL"],[]);
 }
@@ -279,7 +293,7 @@ function priceSeries(docs){
  const merged=new Map();
  for(const doc of docs.filter(Boolean)){
   const local=new Map();
-  function add(key,p,v,flag,doc){if(!Array.isArray(key)||key.length<6||num(v)===null)return;const [source,code,city,type,segment,metric]=key;const id=JSON.stringify(key.slice(0,6));let s=local.get(id);if(!s){const z=doc.sources?.[source];s={source,code,city,type,segment,metric,label:city+" · "+segment+" · "+metric,unit:priceMetrics[metric]||metric,provider:z?.name,url:z?.url,notes:z?.notes,license:z?.license,history:[]};local.set(id,s);}s.history.push([p,v,flag]);}
+  function add(key,p,v,flag,doc){if(!Array.isArray(key)||key.length<6||num(v)===null)return;const [source,code,city,type,segment,metric]=key;const id=JSON.stringify(key.slice(0,6));let s=local.get(id);if(!s){const z=doc.sources?.[source];s={source,code,city,type,segment,metric,label:city+" · "+segment+" · "+metric,unit:priceMetrics[metric]||metric,provider:z?.name,url:z?.url,notes:z?.notes,license:z?.license,attribution:z?.attribution,history:[]};local.set(id,s);}s.history.push([p,v,flag]);}
   for(const r of arr(doc.rows))add([r[0],r[1],r[2],r[3],r[4],r[6]],r[5],r[7],[r[8],r[9]].filter(Boolean).join(" · "),doc);
   for(const [k,obs] of arr(doc.groups))for(const p of arr(obs))add(k,p[0],p[1],[k[6]||p[2]||doc.rowSuffix?.[0],k[7]||doc.rowSuffix?.[1]].filter(Boolean).join(" · "),doc);
   // One snapshot per exact series, longest validated observation span wins;
@@ -292,7 +306,7 @@ async function housing(){
  const names=["housing-n77","housing-norway-n77","housing-denmark-n80","housing-sweden-n79","housing-netherlands-n85","housing-finland-h110","housing-history-h109","housing-uk-h93-compact","housing-uk-n78","housing-mortgage-h113","housing-mortgage-h114","housing-rents-h119","housing-permits-h119","housing-income-h122","housing-overburden-h122","housing-completions-no-h125","housing-completions-se-h125","housing-completions-fi-h125","housing-geography-n77"];
  const d=await loadChecked({...listings,...Object.fromEntries(names.map(n=>[n,"data/"+n+".json"]))});
  const prices=priceSeries(names.slice(0,9).map(n=>d[n])).filter(s=>points(s.history).length);
- const c=card("Choose a housing market","Source definitions remain separate: completed transactions, asking prices, indexes and transaction counts are different measures.",'<div class="re-controls"><label>Country / source <select data-country></select></label><label>Measurement <select data-metric></select></label><label>Property type <select data-type></select></label><label>City / region <select data-city></select></label><label>Compare another city <select data-compare></select></label><label>Range <select data-range><option value="1">1Y</option><option value="3">3Y</option><option value="5">5Y</option><option value="10">10Y</option><option value="0" selected>All</option></select></label></div><div data-latest></div><div data-chart></div><p data-source class="nk-source"></p><div data-table></div>');
+ const c=card("Choose a housing market","Source definitions remain separate: completed transactions, asking prices, indexes and transaction counts are different measures.",'<div class="re-controls"><label>Country / source <select data-country></select></label><label>Measurement <select data-metric></select></label><label>Property type <select data-type></select></label><label>City / region <select data-city></select></label><label>Compare another city <select data-compare></select></label><label>Range <select data-range><option value="1">1Y</option><option value="3">3Y</option><option value="5">5Y</option><option value="10">10Y</option><option value="0" selected>All</option></select></label></div><div data-latest></div><div data-chart></div><p data-source class="nk-source"></p><div data-table></div><details data-ranked><summary>Compare locations in the same reporting period</summary><p class="re-note">Only matching source, measure, property type, geography level and reporting period. No mixed currencies or imputed observations.</p><div class="re-controls"><label>Reporting period <select data-rank-period></select></label></div><p data-rank-status class="nk-source"></p><div data-rank-table></div></details>');
  c.id="housing-series";
  const get=n=>c.querySelector("[data-"+n+"]"),co=get("country"),me=get("metric"),ty=get("type"),city=get("city"),cmp=get("compare"),range=get("range");
  const u=xs=>[...new Set(xs)].sort();choices(co,u(prices.map(s=>s.source)).map(s=>[s,(countries[s]||s)+" · "+s]));
@@ -300,10 +314,24 @@ async function housing(){
  function filter(preferred=null){const country=prices.filter(s=>s.source===co.value);choices(me,u(country.map(s=>s.metric)).map(s=>[s,priceMetrics[s]||s]));if(preferred&&country.some(s=>s.metric===preferred.metric))me.value=preferred.metric;type(preferred);}
  function type(preferred=null){const list=prices.filter(s=>s.source===co.value&&s.metric===me.value);choices(ty,u(list.map(s=>s.segment)).map(s=>[s,s]));if(preferred&&list.some(s=>s.segment===preferred.segment))ty.value=preferred.segment;places(preferred);}
  function places(preferred=null){selected=prices.filter(s=>s.source===co.value&&s.metric===me.value&&s.segment===ty.value);choices(city,selected.map((s,i)=>[i,s.city+" · "+s.code+" · "+s.type]));choices(cmp,[["","None"],...selected.map((s,i)=>[i,s.city+" · "+s.code])]);const idx=selected.indexOf(preferred);if(idx>=0)city.value=String(idx);draw();}
+ let rankContext="";
+ function ranking(a){
+  const n=normalized(a.history),peers=selected.filter(s=>s.type===a.type&&s.unit===a.unit).map(s=>({s,n:normalized(s.history)})).filter(x=>x.n.kind===n.kind&&x.n.points.length);
+  const periods=[...new Set(peers.flatMap(x=>x.n.points.map(p=>p[0])))].sort().reverse();
+  const key=[a.source,a.metric,a.segment,a.type,n.kind].join("|"),pick=get("rank-period"),previous=pick.value;
+  choices(pick,periods.map(p=>[p,p]));if(rankContext===key&&periods.includes(previous))pick.value=previous;rankContext=key;
+  function show(){
+   const p=period(pick.value),rows=p?peers.flatMap(({s,n})=>{const v=n.values.get(p.n);return typeof v==="number"?[{s,v,flags:[...new Set(s.history.filter(r=>period(r[0])?.key===p.key).map(r=>r[2]).filter(Boolean))].join(" · ")}]:[];}).sort((a,b)=>b.v-a.v||a.s.city.localeCompare(b.s.city)):[];
+   get("rank-status").textContent=rows.length+" / "+peers.length+" locations · "+(pick.value||"No observations")+" · "+a.unit+" · "+a.type+" · "+a.segment+". Sorted by reported measure, not investment attractiveness.";
+   const host=get("rank-table");table(host,["Location","Reported value","Source flag"],rows.map(({s,v,flags})=>['<button type="button" data-rank-city="'+selected.indexOf(s)+'">'+esc(s.city)+'</button>',fmt(v)+" "+esc(s.unit),text(flags||"Not flagged")]));
+   host.onclick=e=>{const i=e.target.closest("[data-rank-city]")?.dataset.rankCity;if(i===undefined)return;city.value=i;draw();};
+  }
+  pick.onchange=show;show();
+ }
  function draw(){const a=selected[+city.value],b=cmp.value===""?null:selected[+cmp.value];if(!a){get("chart").textContent=empty;return;}const list=[a,...(b&&b!==a?[b]:[])],h=list.map(s=>points(s.history)),maps=h.map(x=>new Map(x)),last=h[0].at(-1);if(!last){get("chart").textContent=empty;return;}const chartData=aligned(list,Number(range.value),{indexed:list.length>1}),base=chartData.base||null;get("latest").innerHTML=kpis(list.map((s,i)=>[s.city,fmt(h[i].at(-1)?.[1]),(h[i].at(-1)?.[0]||"No date")+" · "+s.unit]));
  if(chartData.error)get("chart").textContent=chartData.error;else multiChart(get("chart"),chartData.labels,list.map((s,i)=>({name:s.city,values:chartData.values[i]})),{unit:base?"index":a.unit,base:base?100:null});
- get("source").innerHTML=src(a.url,a.provider||"Source")+(a.license?" · "+esc(a.license):"")+(a.notes?" · "+esc(a.notes):"")+(base?" · Rebased to 100 at "+esc(base):"")+" · Source flags retained; missing periods remain gaps. Each series uses one published snapshot.";
- table(get("table"),["Period","Value","Measurement","Source flag"],a.history.slice().sort((x,y)=>String(y[0]).localeCompare(String(x[0]))).map(r=>[text(r[0]),fmt(r[1]),text(a.unit),text(r[2])]));}
+ get("source").innerHTML=src(a.url,a.provider||"Source")+(a.license?" · "+esc(a.license):"")+(a.attribution?" · "+esc(a.attribution):"")+(a.notes?" · "+esc(a.notes):"")+(base?" · Rebased to 100 at "+esc(base):"")+" · Source flags retained; missing periods remain gaps. Each series uses one published snapshot.";
+ table(get("table"),["Period","Value","Measurement","Source flag"],a.history.slice().sort((x,y)=>String(y[0]).localeCompare(String(x[0]))).map(r=>[text(r[0]),fmt(r[1]),text(a.unit),text(r[2])]));ranking(a);}
  co.onchange=()=>filter();me.onchange=()=>type();ty.onchange=()=>places();city.onchange=draw;cmp.onchange=draw;range.onchange=draw;filter();
  const e=d["housing-mortgage-h113"],n=d["housing-mortgage-h114"];
  const mortgageSeries=[...arr(e?.groups).map(([k,h])=>({label:k+" · ECB new housing loans",unit:e.unit,history:h,frequency:"monthly",url:e.sourceUrl,provider:e.source,currency:"EUR"})),...arr(n?.groups).map(([k,h])=>({label:"Norway · "+k.join(" · "),unit:"percent per annum",history:h,frequency:"monthly",url:n.sourceUrl,provider:n.source,currency:"NOK"}))];

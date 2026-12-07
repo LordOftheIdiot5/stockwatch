@@ -135,7 +135,19 @@ try:
                     voyage.locator('button[type="submit"]').click()
                     assert "User-entered scenario" in voyage.locator("[data-voyage-output]").inner_text()
                     assert "5,750" in voyage.locator("[data-voyage-output]").inner_text()
+                if name == "commodities-v2":
+                    page.locator("[data-material-driver]").select_option("Aluminium")
+                    assert "Norsk Hydro" in page.locator("[data-material-evidence]").inner_text()
+                    page.locator("[data-material-driver]").select_option("Brent crude")
+                    assert "Frontline" in page.locator("[data-material-evidence]").inner_text()
+                    assert "not tanker freight" in page.locator("[data-material-evidence]").inner_text()
+                    page.locator("[data-material-driver]").select_option("Gold")
+                    assert "No reviewed company-driver link" in page.locator("[data-material-note]").inner_text()
                 if name == "materials-v2":
+                    page.locator("[data-material-driver]").select_option("Bauxite and alumina")
+                    assert "Norsk Hydro" in page.locator("[data-material-evidence]").inner_text()
+                    page.locator("[data-material-driver]").select_option("Lithium")
+                    assert "No reviewed company-driver link" in page.locator("[data-material-note]").inner_text()
                     page.locator("[data-layer]").select_option("2")
                     assert page.locator(".re-district").count() == 4
                     assert page.locator(".re-map circle").count() == 0
@@ -163,6 +175,17 @@ try:
                     assert "Selected Helsinki" in page.locator("[data-info]").inner_text()
                     select = page.locator("[data-country]")
                     select.select_option("NO")
+                    page.locator("[data-metric]").select_option("price-nok")
+                    page.locator("[data-type]").select_option("Multi-dwelling")
+                    page.locator("[data-ranked] summary").click()
+                    page.locator("[data-rank-period]").select_option("2026-Q3")
+                    rank = page.locator("[data-rank-table]")
+                    assert "NOK/m²" in page.locator("[data-rank-status]").inner_text()
+                    assert "2026-Q3" in page.locator("[data-rank-status]").inner_text()
+                    oslo = rank.get_by_role("button", name="Oslo - Oslove", exact=True)
+                    assert "101,568" in oslo.locator("xpath=ancestor::tr").inner_text()
+                    oslo.click()
+                    assert "Oslo - Oslove" in page.locator("#housing-series [data-latest]").text_content()
                     assert page.locator("[data-city] option").count() > 0
                     assert page.locator("#re-content [data-latest]").first.inner_text().strip()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (name, width)
