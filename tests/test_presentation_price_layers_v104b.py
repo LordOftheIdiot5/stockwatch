@@ -106,7 +106,7 @@ class PricePresentationV104bTests(unittest.TestCase):
         self.assertEqual(compose_display_layers("SALM.OL", None, invalid, True)["selectedLayer"], "unavailable")
 
     def test_existing_visualization_elements_are_not_removed_by_eod_release(self):
-        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        index = (ROOT / "workspace.html").read_text(encoding="utf-8")
         app = (ROOT / "v4.js").read_text(encoding="utf-8")
         heatmap = (ROOT / "heatmap-experience-v93.js").read_text(encoding="utf-8")
         workflow = (ROOT / ".github" / "workflows" / "scan.yml").read_text(encoding="utf-8")

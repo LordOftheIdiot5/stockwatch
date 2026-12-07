@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-PAGES="index stocks company compare terminal directory research intelligence price-history spreads news calendar shorts commodities shipping health welcome search data-products".split()
+PAGES="workspace stocks company compare terminal directory research intelligence price-history spreads news calendar shorts commodities shipping health welcome search data-products".split()
 VIEWPORTS=[(1440,1000),(768,1024),(390,844),(320,800)]
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
@@ -25,7 +25,7 @@ def check_interactions(browser):
             interaction.append({"name":name,"passed":True})
         except Exception as e:interaction.append({"name":name,"passed":False,"error":traceback.format_exc()[-2000:]})
     def overview_prices():
-        page.goto(base+"index.html")
+        page.goto(base+"workspace.html")
         page.locator("#workspaceHeatmap .sw-heat-cell").first.wait_for()
         assert page.locator("#workspaceCoverage").input_value()=="priced"
         assert page.locator("#workspaceHeatmap .sw-heat-cell").count()>=100

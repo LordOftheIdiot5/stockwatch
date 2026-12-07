@@ -7,7 +7,7 @@ from urllib.error import HTTPError
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://stocks.nordl.dev/"
-PATHS=("index.html","overview-preview.html","news-preview.html","company-preview.html","sw2/company-v2.js","sw2/company-v2.css","sw2/menu-v2.js","sw2/menu-v2.css","sw2/news-v2.js","sw2/news-v2.css","sw2/stockwatch-v2.css","sw2/stockwatch-v2.js","kit/v1/nordl-kit.css","brand/world-equalearth-sw2.svg","stocks.html","company.html","calendar.html","price-history.html","health.html",
+PATHS=("index.html","workspace.html","overview-preview.html","news-preview.html","company-preview.html","sw2/company-v2.js","sw2/company-v2.css","sw2/menu-v2.js","sw2/menu-v2.css","sw2/news-v2.js","sw2/news-v2.css","sw2/stockwatch-v2.css","sw2/stockwatch-v2.js","kit/v1/nordl-kit.css","brand/world-equalearth-sw2.svg","stocks.html","company.html","calendar.html","price-history.html","health.html",
        "v4.js","research.js","freshness-v96.css","overview-parity-v98.css",
        "global-market-pulse.js","brand/nordl-foundation-v1.css","heatmap-experience-v93.js",
        "overview-watchlist-v99.js","overview-header-v116b.js","overview-unified-v116c.js","overview-watchlist-v99.css",

@@ -21,14 +21,14 @@ def main():
  from playwright.sync_api import sync_playwright
  with sync_playwright() as p:
   b=p.chromium.launch(headless=True,executable_path='/usr/bin/chromium',args=['--no-sandbox'])
-  for width,height,name in [(1440,950,'index.html'),(390,844,'index.html'),(1440,900,'stocks.html'),(1440,900,'shipping.html'),(1440,900,'spreads.html'),(1440,900,'news.html'),(390,844,'news.html'),(1440,900,'compare.html'),(1440,900,'calendar.html'),(1440,900,'health.html'),(1440,900,'shorts.html'),(1440,900,'commodities.html')]:
+  for width,height,name in [(1440,950,'workspace.html'),(390,844,'workspace.html'),(1440,900,'stocks.html'),(1440,900,'shipping.html'),(1440,900,'spreads.html'),(1440,900,'news.html'),(390,844,'news.html'),(1440,900,'compare.html'),(1440,900,'calendar.html'),(1440,900,'health.html'),(1440,900,'shorts.html'),(1440,900,'commodities.html')]:
    pg=b.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
    pg.add_init_script('window.__DATA='+json.dumps(payload))
    errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
    load(pg,name)
    txt=pg.locator('#v4app').inner_text() if pg.locator('#v4app').count() else pg.locator('#app').inner_text()
    print(name,width,'content',len(txt),'errors',errs[:2])
-   if name=='index.html':
+   if name=='workspace.html':
        assert pg.locator('.sw-module').count()==9,txt[:1000]
        if width==1440:pg.screenshot(path=str(ROOT/'home-desktop.png'),full_page=True)
        else:pg.screenshot(path=str(ROOT/'home-mobile.png'),full_page=True)

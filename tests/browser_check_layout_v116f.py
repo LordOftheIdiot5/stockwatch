@@ -32,7 +32,7 @@ def main():
                         errors=[]
                         page.on('pageerror',lambda e:errors.append(str(e)))
                         try:
-                            page.goto(f'http://127.0.0.1:{server.server_port}/index.html',
+                            page.goto(f'http://127.0.0.1:{server.server_port}/workspace.html',
                                 wait_until='domcontentloaded',timeout=30000)
                             page.locator('.sw110e-world').wait_for(timeout=30000)
                             page.locator('.sw116c-overview-grid').wait_for(timeout=30000)
@@ -71,7 +71,7 @@ def main():
                 page=browser.new_page(viewport={'width':1440,'height':900},
                     reduced_motion='reduce')
                 try:
-                    page.goto(f'http://127.0.0.1:{server.server_port}/index.html',
+                    page.goto(f'http://127.0.0.1:{server.server_port}/workspace.html',
                         wait_until='domcontentloaded',timeout=30000)
                     before=page.evaluate('({width:innerWidth,dpr:devicePixelRatio})')
                     for _ in range(5):page.keyboard.press('Control+Equal')

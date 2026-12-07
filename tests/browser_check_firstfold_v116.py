@@ -24,7 +24,7 @@ def main():
       page.add_init_script('localStorage.setItem("stockwatch-theme",'+json.dumps(theme)+')')
       errors=[];page.on('pageerror',lambda err:errors.append(str(err)))
       try:
-       page.goto('http://127.0.0.1:'+str(server.server_port)+'/index.html',
+       page.goto('http://127.0.0.1:'+str(server.server_port)+'/workspace.html',
          wait_until='domcontentloaded',timeout=30000)
        page.locator('#overviewMacroPlot svg').wait_for(timeout=30000)
        page.locator('.sw110e-world').wait_for(timeout=30000)

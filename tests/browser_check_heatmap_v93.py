@@ -18,7 +18,7 @@ def main():
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
-            for name in ("index","stocks"):
+            for name in ("workspace","stocks"):
                 for device,width in SIZES.items():
                     for theme in ("dark","light"):
                         page=browser.new_page(viewport={"width":width,"height":900})
@@ -31,7 +31,7 @@ def main():
                                 wait_until="domcontentloaded",timeout=25000)
                             if name=="stocks":
                                 page.locator('[data-stk-view="heat"]').click(timeout=25000)
-                            root=page.locator("#workspaceHeatmap" if name=="index" else "#stkHeat")
+                            root=page.locator("#workspaceHeatmap" if name=="workspace" else "#stkHeat")
                             tiles=root.locator("a.sw-heat-cell")
                             tiles.first.wait_for(timeout=25000)
                             dock=page.locator(".sw93-heat-inspector")

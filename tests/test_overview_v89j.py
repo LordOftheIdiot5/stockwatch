@@ -3,7 +3,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 class OverviewTests(unittest.TestCase):
     def test_single_pulse_and_scoped_css(self):
-        html=(ROOT/"index.html").read_text()
+        html=(ROOT/"workspace.html").read_text()
         self.assertEqual(html.count('id="globalMarketPulse"'),1)
         self.assertIn('overview-v89j.css',html)
         self.assertIn('id="globalIndexData"',html)
