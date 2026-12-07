@@ -1,4 +1,5 @@
 import {$,esc,safeUrl,num,nf,pct,loadAll,universe,companyUrl,multiChart,drawer} from "./common-v2.js";
+import {normalized,aligned} from "./re-calendar-v2.mjs";
 import {buildMaritimePulse} from "../scripts/maritime-pulse-v121.mjs";
 const root=$("re-content"), status=$("re-status"), kind=document.body.dataset.rebuild;
 const empty="No eligible observations in this published snapshot.";
@@ -15,31 +16,27 @@ function table(host,heads,rows,limit=35){
   if(prev){prev.disabled=page===0;next.disabled=(page+1)*limit>=rows.length;prev.onclick=()=>{page--;draw()};next.onclick=()=>{page++;draw()};}};
   draw();
 }
-function points(history){const m=new Map();for(const p of arr(history)){const d=Array.isArray(p)?p[0]:p.date||p.period||p.periodEnd,v=Array.isArray(p)?p[1]:p.value;if(typeof d==="string"&&/^\d{4}(?:[-]?(?:Q[1-4]|M?\d{2})(?:-\d{2})?)?$/.test(d)&&num(v)!==null){const old=m.get(d);if(old!==undefined&&old!==v)m.set(d,null);else if(!m.has(d))m.set(d,v);}}return [...m].filter(([,v])=>v!==null).sort((a,b)=>a[0].localeCompare(b[0]));}
-function periodDay(s){const m=/^(\d{4})(?:-?(?:Q([1-4])|M?(\d{2}))(?:-(\d{2}))?)?$/.exec(s);if(!m)return NaN;return Date.UTC(+m[1],m[2]?+m[2]*3-1:m[3]?+m[3]-1:11,m[4]?+m[4]:1);}
-function inRange(s,last,years){if(!years)return true;const d=new Date(periodDay(last));d.setUTCFullYear(d.getUTCFullYear()-years);return periodDay(s)>=+d;}
+const points=(history,frequency)=>normalized(history,frequency).points;
 function choices(el,values){el.replaceChildren(...values.map(([id,label])=>new Option(label,id)));}
 function seriesCard(title,note,series){
- const list=arr(series).filter(s=>points(s.history).length);
+ const list=arr(series).filter(s=>points(s.history,s.frequency).length);
  const box=card(title,note,'<div class="re-controls"><label>Series <select data-series></select></label><label>Range <select data-range><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="10">10 years</option><option value="0" selected>All</option></select></label><label>Compare with <select data-compare></select></label></div><div data-latest></div><div data-chart></div><p data-source class="nk-source"></p><details><summary>Source observations</summary><div data-rows></div></details>');
  const a=box.querySelector("[data-series]"),b=box.querySelector("[data-compare]"),range=box.querySelector("[data-range]");
  choices(a,list.map((s,i)=>[i,s.label]));choices(b,[["","None"],...list.map((s,i)=>[i,s.label])]);
  const draw=()=>{const main=list[+a.value];if(!main){box.querySelector("[data-chart]").textContent=empty;return;}
  const other=b.value!==""?list[+b.value]:null;
- const selected=[main,...(other&&other!==main?[other]:[])],h=selected.map(s=>points(s.history));
- const latest=h[0].at(-1);
- const labels=[...new Set(h.flatMap(v=>v.map(p=>p[0])))].filter(d=>inRange(d,latest[0],Number(range.value))).sort();
- let indexed=false,base=null;const maps=h.map(x=>new Map(x));
- if(selected.length>1){base=labels.find(d=>maps.every(m=>num(m.get(d))!==null&&m.get(d)>0));indexed=!!base;}
+ const selected=[main,...(other&&other!==main?[other]:[])],h=selected.map(s=>points(s.history,s.frequency));
+ const indexed=selected.length>1&&!/percent|%/i.test(main.unit||"");
+ const alignedData=aligned(selected,Number(range.value),{indexed}),base=alignedData.base||null;
  const chart=box.querySelector("[data-chart]");
- if(selected.length>1&&!base){chart.textContent="No shared positive observation period. Select a comparable series.";}
- else{const lab=base?labels.filter(d=>d>=base):labels;multiChart(chart,lab,selected.map((s,i)=>({name:s.label,values:lab.map(d=>maps[i].has(d)?indexed?maps[i].get(d)/maps[i].get(base)*100:maps[i].get(d):null)})),{unit:indexed?"index":main.unit||"",base:indexed?100:null});}
+ if(alignedData.error)chart.textContent=alignedData.error;
+ else multiChart(chart,alignedData.labels,selected.map((s,i)=>({name:s.label,values:alignedData.values[i]})),{unit:base?"index":main.unit||"",base:base?100:null});
  box.querySelector("[data-latest]").innerHTML=kpis(selected.map((s,i)=>[s.label,fmt(h[i].at(-1)[1]),h[i].at(-1)[0]+" · "+(s.unit||"Unit not reported")]));
- box.querySelector("[data-source]").innerHTML=selected.map(s=>src(s.url,s.provider||"Original source")+" · "+esc(s.unit||"")).join(" · ")+(indexed?" · Common-period index = 100 on "+esc(base)+". Not a comparison of absolute levels.":"");
+ box.querySelector("[data-source]").innerHTML=selected.map(s=>src(s.url,s.provider||"Original source")+" · "+esc(s.unit||"")).join(" · ")+(base?" · Common-period index = 100 on "+esc(base)+". Not a comparison of absolute levels.":"")+" · Missing periods remain gaps; no interpolation.";
  table(box.querySelector("[data-rows]"),["Period","Value","Unit","Source flag"],arr(main.history).slice().reverse().map(p=>[text(Array.isArray(p)?p[0]:p.date||p.period||p.periodEnd),fmt(Array.isArray(p)?p[1]:p.value),text(main.unit),text(Array.isArray(p)?p[2]:p.flag)]));
  };a.onchange=draw;b.onchange=draw;range.onchange=draw;draw();
 }
-const seriesFrom=d=>arr(d?.series).map(s=>({label:s.label,unit:s.unit,history:s.history,url:s.sourceUrl||d.sourceUrl,provider:s.provider||d.provider||d.source?.name||"Original source"}));
+const seriesFrom=d=>arr(d?.series).map(s=>({label:s.label,unit:s.unit,history:s.history,frequency:s.frequency,url:s.sourceUrl||d.sourceUrl,provider:s.provider||d.provider||d.source?.name||"Original source"}));
 const geo={lon0:10,scale:2104.2275,x0:-5695.3652,y0:-2749.6217,w:11391,h:4982};
 function project(lon,lat){const A1=1.340264,A2=-0.081106,A3=0.000893,A4=0.003796,M=Math.sqrt(3)/2,l=((((lon-geo.lon0+180)%360)+360)%360-180)*Math.PI/180,th=Math.asin(M*Math.sin(lat*Math.PI/180)),t2=th*th,t6=t2*t2*t2;return [2*l*Math.cos(th)/(Math.sqrt(3)*(A1+3*A2*t2+t6*(7*A3+9*A4*t2)))*geo.scale-geo.x0,-th*(A1+A2*t2+t6*(A3+A4*t2))*geo.scale-geo.y0];}
 
@@ -58,7 +55,7 @@ function mapCard(title,note,rows,source,{layers=null,borders=null}={}){
  function setView(x,y,w){w=Math.max(700,Math.min(geo.w,w));const h=w*geo.h/geo.w;view=[Math.max(0,Math.min(geo.w-w,x-w/2)),Math.max(0,Math.min(geo.h-h,y-h/2)),w,h];svg.setAttribute("viewBox",view.join(" "));}
  function reset(){view=[0,0,geo.w,geo.h];svg.setAttribute("viewBox","0 0 11391 4982");}
  function focus(r){const [x,y]=project(r.lon,r.lat);setView(x,y,2400);box.querySelector("[data-info]").innerHTML=esc(r.label)+" · "+esc(r.group)+" · "+esc(r.detail||"Geographic reference only")+(r.sourceUrl?" · "+src(r.sourceUrl,r.source||"Source"):"");}
- if(borders){const g=box.querySelector("[data-boundaries]");g.innerHTML=arr(borders.features).filter(f=>f.geometry?.type==="LineString").map(f=>projectedPath(f.geometry.coordinates)).filter(Boolean).map(d=>'<path d="'+d+'"/>').join("");box.querySelector("[data-borders]").onchange=e=>g.style.display=e.target.checked?"":"none";}
+ if(borders){const g=box.querySelector("[data-boundaries]");g.innerHTML=arr(borders.features).flatMap(f=>f.geometry?.type==="LineString"?[f.geometry.coordinates]:f.geometry?.type==="MultiLineString"?f.geometry.coordinates:[]).map(p=>projectedPath(p)).filter(Boolean).map(d=>'<path d="'+d+'"/>').join("");box.querySelector("[data-borders]").onchange=e=>g.style.display=e.target.checked?"":"none";}
  if(layer)choices(layer,layerList.map(([n],i)=>[i,n]));
  function switchLayer(){good=arr(layerList[layer?+layer.value:0]?.[1]).filter(r=>coordinate([r.lon,r.lat]));choices(select,[["","All"],...[...new Set(good.map(r=>r.group))].sort().map(x=>[x,x])]);reset();draw();}
  function draw(){
@@ -194,7 +191,7 @@ async function shipping(){
  table(off.querySelector("[data-table]"),["Segment / class","Region","Period","Rate","Original disclosure"],arr(d.offshore?.observations).map(r=>[text(r.segment+" · "+r.vesselClass),text(r.region),text(r.period),fmt(r.value)+" "+text(r.unit),src(sources.get(r.sourceId)?.url,sources.get(r.sourceId)?.issuer||"Disclosure")]));
  const routes=card("Freight route directory","Definitions only unless publication rights and a dated rate are confirmed.",'<div data-table></div>');
  table(routes.querySelector("[data-table]"),["Code","Route","Vessel","Unit","Rate / date","Source"],arr(d.routes?.routes).map(r=>[text(r.code),text(r.name),text(r.vessel),text(r.unit),r.redistributionPermitted===true&&num(r.quote)!==null&&r.asOf?fmt(r.quote)+" · "+text(r.asOf):"Not licensed / unavailable",src(r.sourceUrl)]));
- seriesCard("Issuer operating history","Corporate operating metrics are specific to issuer and reporting period.",arr(d.operating?.companies).flatMap(c=>arr(c.series).map(s=>({label:c.issuer+" · "+s.label,unit:s.unit,history:s.observations,url:s.observations?.at(-1)?.sourceUrl,provider:c.issuer}))));
+ seriesCard("Issuer operating history","Corporate operating metrics are specific to issuer and reporting period.",arr(d.operating?.companies).flatMap(c=>arr(c.series).map(s=>({label:c.issuer+" · "+s.label,unit:s.unit,history:s.observations,frequency:s.frequency,url:s.observations?.at(-1)?.sourceUrl,provider:c.issuer}))));
  const inv=card("Reported investment relationships","Dated issuer-reported ownership of investments, not an inferred exposure.",'<div data-table></div>');
  table(inv.querySelector("[data-table]"),["Owner","Investment","Relationship","Reported equity","Date","Disclosure"],arr(d.investment?.owners).flatMap(o=>arr(o.investments).flatMap(i=>arr(i.ownership).map(p=>[text(o.name),text(i.targetName),text(i.relationship),fmt(p.percent)+"%",text(p.asOf),src(p.sourceUrl)]))));
  companyList(d,/shipping|maritime|offshore|marine|tanker|freight/i,"Listed maritime companies");
@@ -228,10 +225,17 @@ async function materials(){
 const countries={FI:"Finland",FII:"Finland",FIA:"Finland",NO:"Norway",NOI:"Norway",NOFQ:"Norway",NOFA:"Norway",SE:"Sweden",DK:"Denmark",NL:"Netherlands",UK:"United Kingdom",EU:"Eurostat"};
 const priceMetrics={"price":"EUR/m²","price-nok":"NOK/m²","price-dkk":"DKK/m², transactions","asking-initial-dkk":"DKK/m², initial asking","asking-delisting-dkk":"DKK/m², delisting asking","price-gbp":"GBP/dwelling","price-sek-thousands":"thousand SEK/dwelling","price-eur-dwelling":"EUR/dwelling","price-nok-freeholder":"NOK/m², historical freeholder basis","index-fi-long":"Index (2015=100)","index-fi-real":"Real index (2015=100)","index-no":"Index (2015=100)","index-no-sa":"Seasonally adjusted index (2015=100)","index-uk":"UK HPI","index":"Source-defined index","sales":"Transactions"};
 function priceSeries(docs){
- const m=new Map();
- function add(key,p,v,flag,doc){if(!Array.isArray(key)||key.length<6||num(v)===null)return;const [source,code,city,type,segment,metric]=key;const id=JSON.stringify(key.slice(0,6));let s=m.get(id);if(!s){const z=doc.sources?.[source];s={source,code,city,type,segment,metric,label:city+" · "+segment+" · "+metric,unit:priceMetrics[metric]||metric,provider:z?.name,url:z?.url,history:[]};m.set(id,s);}s.history.push([p,v,flag]);}
- for(const d of docs.filter(Boolean)){for(const r of arr(d.rows))add([r[0],r[1],r[2],r[3],r[4],r[6]],r[5],r[7],r[8],d);for(const [k,obs] of arr(d.groups))for(const p of arr(obs))add(k,p[0],p[1],k[6]||p[2],d);}
- return [...m.values()];
+ const merged=new Map();
+ for(const doc of docs.filter(Boolean)){
+  const local=new Map();
+  function add(key,p,v,flag,doc){if(!Array.isArray(key)||key.length<6||num(v)===null)return;const [source,code,city,type,segment,metric]=key;const id=JSON.stringify(key.slice(0,6));let s=local.get(id);if(!s){const z=doc.sources?.[source];s={source,code,city,type,segment,metric,label:city+" · "+segment+" · "+metric,unit:priceMetrics[metric]||metric,provider:z?.name,url:z?.url,history:[]};local.set(id,s);}s.history.push([p,v,flag]);}
+  for(const r of arr(doc.rows))add([r[0],r[1],r[2],r[3],r[4],r[6]],r[5],r[7],[r[8],r[9]].filter(Boolean).join(" · "),doc);
+  for(const [k,obs] of arr(doc.groups))for(const p of arr(obs))add(k,p[0],p[1],[k[6]||p[2]||doc.rowSuffix?.[0],k[7]||doc.rowSuffix?.[1]].filter(Boolean).join(" · "),doc);
+  // One snapshot per exact series, longest validated observation span wins;
+  // never splice conflicting releases or synthesize missing periods.
+  for(const [id,s] of local){const n=points(s.history).length;if(n>(merged.get(id)?.count||0))merged.set(id,{s,count:n});}
+ }
+ return [...merged.values()].map(x=>x.s);
 }
 async function housing(){
  const names=["housing-n77","housing-norway-n77","housing-denmark-n80","housing-sweden-n79","housing-netherlands-n85","housing-finland-h110","housing-history-h109","housing-uk-h93-compact","housing-uk-n78","housing-mortgage-h113","housing-mortgage-h114","housing-rents-h119","housing-permits-h119","housing-income-h122","housing-overburden-h122","housing-completions-no-h125","housing-completions-se-h125","housing-completions-fi-h125","housing-geography-n77"];
@@ -244,21 +248,24 @@ async function housing(){
  function filter(){const country=prices.filter(s=>s.source===co.value);choices(me,u(country.map(s=>s.metric)).map(s=>[s,priceMetrics[s]||s]));type();}
  function type(){const list=prices.filter(s=>s.source===co.value&&s.metric===me.value);choices(ty,u(list.map(s=>s.segment)).map(s=>[s,s]));places();}
  function places(){selected=prices.filter(s=>s.source===co.value&&s.metric===me.value&&s.segment===ty.value);choices(city,selected.map((s,i)=>[i,s.city+" · "+s.code]));choices(cmp,[["","None"],...selected.map((s,i)=>[i,s.city+" · "+s.code])]);draw();}
- function draw(){const a=selected[+city.value],b=cmp.value===""?null:selected[+cmp.value];if(!a){get("chart").textContent=empty;return;}const list=[a,...(b&&b!==a?[b]:[])],h=list.map(s=>points(s.history)),maps=h.map(x=>new Map(x)),last=h[0].at(-1);if(!last){get("chart").textContent=empty;return;}const labels=[...new Set(h.flatMap(x=>x.map(p=>p[0])))].filter(p=>inRange(p,last[0],Number(range.value))).sort(),base=list.length>1?labels.find(p=>maps.every(m=>num(m.get(p))!==null&&m.get(p)>0)):null;get("latest").innerHTML=kpis(list.map((s,i)=>[s.city,fmt(h[i].at(-1)?.[1]),(h[i].at(-1)?.[0]||"No date")+" · "+s.unit]));
- if(list.length>1&&!base)get("chart").textContent="No comparable shared observation period.";else{const lab=base?labels.filter(p=>p>=base):labels;multiChart(get("chart"),lab,list.map((s,i)=>({name:s.city,values:lab.map(p=>maps[i].has(p)?base?maps[i].get(p)/maps[i].get(base)*100:maps[i].get(p):null)})),{unit:base?"index":a.unit,base:base?100:null});}
- get("source").innerHTML=src(a.url,a.provider||"Source")+(base?" · Rebased to 100 at "+esc(base):"")+" · Existing source flags and observation periods retained below.";
+ function draw(){const a=selected[+city.value],b=cmp.value===""?null:selected[+cmp.value];if(!a){get("chart").textContent=empty;return;}const list=[a,...(b&&b!==a?[b]:[])],h=list.map(s=>points(s.history)),maps=h.map(x=>new Map(x)),last=h[0].at(-1);if(!last){get("chart").textContent=empty;return;}const chartData=aligned(list,Number(range.value),{indexed:list.length>1}),base=chartData.base||null;get("latest").innerHTML=kpis(list.map((s,i)=>[s.city,fmt(h[i].at(-1)?.[1]),(h[i].at(-1)?.[0]||"No date")+" · "+s.unit]));
+ if(chartData.error)get("chart").textContent=chartData.error;else multiChart(get("chart"),chartData.labels,list.map((s,i)=>({name:s.city,values:chartData.values[i]})),{unit:base?"index":a.unit,base:base?100:null});
+ get("source").innerHTML=src(a.url,a.provider||"Source")+(base?" · Rebased to 100 at "+esc(base):"")+" · Source flags retained; missing periods remain gaps. Each series uses one published snapshot.";
  table(get("table"),["Period","Value","Measurement","Source flag"],a.history.slice().sort((x,y)=>String(y[0]).localeCompare(String(x[0]))).map(r=>[text(r[0]),fmt(r[1]),text(a.unit),text(r[2])]));}
  co.onchange=filter;me.onchange=type;ty.onchange=places;city.onchange=draw;cmp.onchange=draw;range.onchange=draw;filter();
  const e=d["housing-mortgage-h113"],n=d["housing-mortgage-h114"];
- const mortgageSeries=[...arr(e?.groups).map(([k,h])=>({label:k+" · ECB new housing loans",unit:e.unit,history:h,url:e.sourceUrl,provider:e.source,currency:"EUR"})),...arr(n?.groups).map(([k,h])=>({label:"Norway · "+k.join(" · "),unit:"percent per annum",history:h,url:n.sourceUrl,provider:n.source,currency:"NOK"}))];
+ const mortgageSeries=[...arr(e?.groups).map(([k,h])=>({label:k+" · ECB new housing loans",unit:e.unit,history:h,frequency:"monthly",url:e.sourceUrl,provider:e.source,currency:"EUR"})),...arr(n?.groups).map(([k,h])=>({label:"Norway · "+k.join(" · "),unit:"percent per annum",history:h,frequency:"monthly",url:n.sourceUrl,provider:n.source,currency:"NOK"}))];
  seriesCard("Mortgage financing","ECB euro-area new housing loans and Norwegian loan types. Different loan definitions and currencies; not personal borrowing quotes.",mortgageSeries);
  mortgageScenario(mortgageSeries);
  const geography=d["housing-geography-n77"];
  mapCard("European housing geography","Representative populated-place reference points for source geographies, not individual properties, boundaries or transaction locations.",arr(geography?.rows).map(r=>({lon:r.lon,lat:r.lat,label:r.geography,group:r.country,detail:r.scope||"Geographic reference"})),geography?.sourceUrl);
- for(const [key,title,unit] of [["housing-rents-h119","Rental market","Source rent index"],["housing-permits-h119","Residential building permits","Source permits index"],["housing-income-h122","Household income","EUR/equivalised person"],["housing-overburden-h122","Housing cost overburden","percent"],["housing-completions-no-h125","Completed dwellings · Norway","dwellings"],["housing-completions-se-h125","Completed dwellings · Sweden","dwellings"],["housing-completions-fi-h125","Completed dwellings · Finland","dwellings"]]){const x=d[key];seriesCard(title,x?.scope||"Source snapshot unavailable.",arr(x?.series).map(s=>({label:(s.geoName||s.geo)+(s.buildingName?" · "+s.buildingName:""),history:s.observations,unit:x.unit||unit,url:x.sourceDataBrowser||x.sourceUrl,provider:x.source})));}
+ for(const [key,title,unit] of [["housing-rents-h119","Rental market","Source rent index"],["housing-permits-h119","Residential building permits","Source permits index"],["housing-income-h122","Household income","EUR/equivalised person"],["housing-overburden-h122","Housing cost overburden","percent"],["housing-completions-no-h125","Completed dwellings · Norway","dwellings"],["housing-completions-se-h125","Completed dwellings · Sweden","dwellings"],["housing-completions-fi-h125","Completed dwellings · Finland","dwellings"]]){const x=d[key];seriesCard(title,x?.scope||"Source snapshot unavailable.",arr(x?.series).map(s=>({label:(s.geoName||s.geo)+(s.buildingName?" · "+s.buildingName:""),history:s.observations,frequency:x.frequency,unit:x.unit||unit,url:x.sourceDataBrowser||x.sourceUrl,provider:x.source})));}
  companyList(d,/real estate|property|construction|building|homebuild/i,"Listed housing and construction research");
  companyEvidence(d,[],["skanska-land","fastpartner"]);
 }
+// Preview-to-preview links only. Production shared menu remains unchanged until owner acceptance.
+const previewRoutes={"shipping.html":"shipping-v2.html","commodities.html":"commodities-v2.html","materials.html":"materials-v2.html","real-estate.html":"housing-v2.html"};
+for(const a of document.querySelectorAll(".sw2-nav a")){const target=previewRoutes[a.getAttribute("href")];if(target){a.href=target;const here=target===kind+"-v2.html";a.classList.toggle("active",here);if(here)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}}
 drawer();
 const run={shipping,commodities,materials,housing}[kind];
 if(run)run().then(()=>{status.textContent="Existing public source snapshots loaded where available. Dates are observation periods, not live refresh promises.";const f=$("pg-fresh");if(f)f.lastElementChild.textContent="Source-dated evidence";}).catch(()=>{status.textContent="Some source data could not be rendered. Use the classic page for complete research tools.";});

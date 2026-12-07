@@ -36,6 +36,8 @@ try:
                 assert page.locator(".sw2-side-foot a[href='" + classic + "']").count() == 1
                 links = page.locator(".sw2-nav a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
                 assert len(links) == len(set(links)) == 29, (name, links)
+                assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href") == name + ".html"
+                assert all(n + ".html" in links for n in PAGES)
                 if width == 1440:
                     assert page.locator(".sw2-side").is_visible()
                 else:
