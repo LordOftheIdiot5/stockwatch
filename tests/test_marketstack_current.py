@@ -43,6 +43,29 @@ class MarketstackRotationTests(unittest.TestCase):
     def tearDown(self):
         m.load_targets = self.real_load
 
+    def test_readiness_is_read_only_and_sanitized(self):
+        class Missing(Exception):
+            response={"ResponseMetadata":{"HTTPStatusCode":404}}
+        class Unavailable:
+            def get_object(self,**kw):raise Missing("secret URL")
+        missing=m.readiness(ENV,Unavailable())
+        self.assertEqual(missing["status"],"snapshot_missing")
+        self.assertTrue(missing["keyConfigured"])
+        self.assertFalse(missing["providerContacted"])
+        self.assertFalse(missing["storageWritten"])
+        self.assertNotIn("secret",json.dumps(missing))
+        self.assertEqual(m.readiness(ENV,FakeClient())["status"],"storage_unavailable")
+        self.assertEqual(m.readiness(ENV,FakeClient({"rows":[]}))["status"],"snapshot_invalid")
+        doc=m.snapshot([{"listingId":"test","close":"123.45"}],datetime(2026,12,1,tzinfo=timezone.utc),{"month":"2026-12","symbols":4})
+        client=FakeClient(doc);before=dict(client.objects)
+        out=m.readiness({**ENV,"STOCKWATCH_MARKETSTACK_API_KEY":""},client)
+        self.assertEqual(out["status"],"snapshot_available")
+        self.assertFalse(out["keyConfigured"])
+        self.assertEqual(out["rows"],1)
+        self.assertNotIn("123.45",json.dumps(out))
+        self.assertEqual(client.objects,before)
+        self.assertEqual(m.readiness({**ENV,"GITHUB_REF":"refs/heads/test"},None)["status"],"untrusted_ref")
+
     def test_target_file_is_valid(self):
         recs = self.real_load()
         self.assertTrue(0 < len(recs) <= 100)
