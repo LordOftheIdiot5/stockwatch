@@ -1,27 +1,49 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-07T16:28:24Z",
+  "generated": "2026-12-07T17:08:13Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-07T16:28:24Z",
-      "lastSuccess": "2026-12-07T16:28:24Z",
+      "lastAttempt": "2026-12-07T17:08:13Z",
+      "lastSuccess": "2026-12-07T17:08:13Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-07T16:28:24Z",
-      "lastSuccess": "2026-12-07T16:28:24Z",
+      "lastAttempt": "2026-12-07T17:08:13Z",
+      "lastSuccess": "2026-12-07T17:08:13Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:fef7f7a6ac6fd4b51b93d824f067dd95734253b83e96bdf2bbd9b7eeb40f001e",
+      "title": "Derivatives - New Strikes Stock Products 239/26",
+      "published": "2026-12-07T16:48:50Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b93ab744db4e4bc26be3276eb8f2844ab&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:6d49d493967c39a8d67c3ca42facb91f287a5fe1d6a811f50735de96ff7452ee",
+      "title": "OMXS30 Daily Options Expiration Value 125/26",
+      "published": "2026-12-07T16:37:55Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b16f852481c4a0b0b975f76b95ad5ca56&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:b4a0a4c7d74cba2bbaf4d003d07cfda28e20ffa788831a0e255db10c28e3a3dc",
       "title": "Risk Management 24/26: Collateral haircut update",
