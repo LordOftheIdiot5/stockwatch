@@ -2,12 +2,16 @@ import sys,unittest
 from datetime import datetime,timezone,date
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from lseg_nordic_current_n75 import cohort,snapshot,merge_current
+from lseg_nordic_current_n75 import cohort,snapshot,merge_current,failure_metadata
 from lseg_current_n75 import publish
 NOW=datetime(2026,12,4,22,tzinfo=timezone.utc)
 INV=[{"id":"a","mic":"XSTO","isin":"SE0000106270","priceDate":"2026-12-03"}]
 ROW={"listingId":"a","isin":"SE0000106270","currency":"SEK","price":"123.45","date":"2026-12-04","tradeTime":"2026-12-04T16:00:00+00:00","publicationTime":"2026-12-04T16:00:01+00:00","executionMic":"SINT","publicationMic":"ECEU","kind":"observed_si_reported_trade","officialClose":False}
 class Test(unittest.TestCase):
+ def test_failure_metadata(self):
+    self.assertEqual(failure_metadata(ValueError('source size'),'download'),{'stage':'download','type':'ValueError','reason':'source size'})
+    self.assertEqual(failure_metadata(ValueError('private signed URL'),'parse'),{'stage':'parse','type':'ValueError','reason':'unclassified'})
+    self.assertEqual(failure_metadata(KeyError('private token'),'unexpected'),{'stage':'unknown','type':'KeyError','reason':'unclassified'})
  def test_stable_even_if_already_covered(self):
     target=cohort(INV,[],["a"])
     self.assertEqual(target,{("SE0000106270","SEK"):"a"})
