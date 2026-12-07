@@ -1,0 +1,1190 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-07T01:24:11Z",
+ "source": "data/instrument-directory.json (OpenFIGI reference records)",
+ "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
+ "matched": [
+  {
+   "listingId": "AFG.OL",
+   "mic": "XOSL",
+   "figi": "BBG000BZ6QM1",
+   "compositeFIGI": "BBG000BZ6QF9",
+   "shareClassFIGI": "BBG001SB7GM5",
+   "directoryName": "AF GRUPPEN ASA",
+   "directoryTicker": "AFG",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "AFISH.OL",
+   "mic": "XOSL",
+   "figi": "BBG00Z7J15V6",
+   "compositeFIGI": "BBG00Z7J15T9",
+   "shareClassFIGI": "BBG00Z7J1HL1",
+   "directoryName": "ARCTIC FISH HOLDING AS",
+   "directoryTicker": "AFISH",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "AIR.PA",
+   "mic": "XPAR",
+   "figi": "BBG000CSHLR0",
+   "compositeFIGI": "BBG000CSHL18",
+   "shareClassFIGI": "BBG001S8TFZ6",
+   "directoryName": "AIRBUS SE",
+   "directoryTicker": "AIR",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "AKRBP.OL",
+   "mic": "XOSL",
+   "figi": "BBG000QJ5Q24",
+   "compositeFIGI": "BBG000QJ5PT7",
+   "shareClassFIGI": "BBG001SS78R1",
+   "directoryName": "AKER BP ASA",
+   "directoryTicker": "AKRBP",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "ALO.PA",
+   "mic": "XPAR",
+   "figi": "BBG000DQ7884",
+   "compositeFIGI": "BBG000DQ77T3",
+   "shareClassFIGI": "BBG001S68RJ5",
+   "directoryName": "ALSTOM",
+   "directoryTicker": "ALO",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "ALPER.PA",
+   "mic": "XPAR",
+   "figi": "BBG000DQVDR5",
+   "compositeFIGI": "BBG000DQVD77",
+   "shareClassFIGI": "BBG001S8C7Z2",
+   "directoryName": "GERARD PERRIER ELECTRIC",
+   "directoryTicker": "ALPER",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "ALRIB.PA",
+   "mic": "XPAR",
+   "figi": "BBG000DNS7V4",
+   "compositeFIGI": "BBG000DNS7N3",
+   "shareClassFIGI": "BBG001SFJ4C1",
+   "directoryName": "RIBER SA",
+   "directoryTicker": "ALRIB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "AM.PA",
+   "mic": "XPAR",
+   "figi": "BBG000BBR565",
+   "compositeFIGI": "BBG000BBR4K2",
+   "shareClassFIGI": "BBG001S64CQ4",
+   "directoryName": "DASSAULT AVIATION SA",
+   "directoryTicker": "AM",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "ANDF.OL",
+   "mic": "XOSL",
+   "figi": "BBG00Q3T2BG1",
+   "compositeFIGI": "BBG00Q3T2BD4",
+   "shareClassFIGI": "BBG00Q3T2BK6",
+   "directoryName": "ANDFJORD SALMON GROUP AS",
+   "directoryTicker": "ANDF",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "ASML.AS",
+   "mic": "XAMS",
+   "figi": "BBG000C1HT47",
+   "compositeFIGI": "BBG000C1HSN8",
+   "shareClassFIGI": "BBG001S7Q066",
+   "directoryName": "ASML HOLDING NV",
+   "directoryTicker": "ASML",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "AUSS.OL",
+   "mic": "XOSL",
+   "figi": "BBG000KRXW00",
+   "compositeFIGI": "BBG000KRXV57",
+   "shareClassFIGI": "BBG001SPVGM7",
+   "directoryName": "AUSTEVOLL SEAFOOD ASA",
+   "directoryTicker": "AUSS",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "AUTO.OL",
+   "mic": "XOSL",
+   "figi": "BBG0130YK040",
+   "compositeFIGI": "BBG0130YK031",
+   "shareClassFIGI": "BBG0130YK0F8",
+   "directoryName": "AUTOSTORE HOLDINGS LTD",
+   "directoryTicker": "AUTO",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "AVARDA.ST",
+   "mic": "XSTO",
+   "figi": "BBG009XGHY32",
+   "compositeFIGI": "BBG007HWM527",
+   "shareClassFIGI": "BBG007HWM536",
+   "directoryName": "AVARDA BANK AB",
+   "directoryTicker": "AVARDA",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "AZA.ST",
+   "mic": "XSTO",
+   "figi": "BBG000BWT638",
+   "compositeFIGI": "BBG000BWT5W8",
+   "shareClassFIGI": "BBG001SHNJR3",
+   "directoryName": "AVANZA BANK HOLDING AB",
+   "directoryTicker": "AZA",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "BALD-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG000DMFMW6",
+   "compositeFIGI": "BBG000DMFMD7",
+   "shareClassFIGI": "BBG001SHYN38",
+   "directoryName": "FASTIGHETS AB BALDER-B SHRS",
+   "directoryTicker": "BALDB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "BMAX.ST",
+   "mic": "XSTO",
+   "figi": "BBG000WD5G68",
+   "compositeFIGI": "BBG000WD5FW1",
+   "shareClassFIGI": "BBG001T8R3K0",
+   "directoryName": "BYGGMAX GROUP AB",
+   "directoryTicker": "BMAX",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "BOHUS.OL",
+   "mic": "XOSL",
+   "figi": "BBG022W02NB2",
+   "compositeFIGI": "BBG0018FYG57",
+   "shareClassFIGI": "BBG001TDYKQ7",
+   "directoryName": "BOHUS ASA",
+   "directoryTicker": "BOHUS",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "BOL.ST",
+   "mic": "XSTO",
+   "figi": "BBG000C2VT85",
+   "compositeFIGI": "BBG000C2VSX9",
+   "shareClassFIGI": "BBG001SCQB07",
+   "directoryName": "BOLIDEN AB",
+   "directoryTicker": "BOL",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "BONEX.ST",
+   "mic": "XSTO",
+   "figi": "BBG00GXCDBZ4",
+   "compositeFIGI": "BBG00356SP44",
+   "shareClassFIGI": "BBG00356SP53",
+   "directoryName": "BONESUPPORT HOLDING AB",
+   "directoryTicker": "BONEX",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "BONHR.OL",
+   "mic": "XOSL",
+   "figi": "BBG000BDB4L4",
+   "compositeFIGI": "BBG000BDB318",
+   "shareClassFIGI": "BBG001S6H2S0",
+   "directoryName": "BONHEUR ASA",
+   "directoryTicker": "BONHR",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "CADLR.OL",
+   "mic": "XOSL",
+   "figi": "BBG00Y3JQ2N2",
+   "compositeFIGI": "BBG006YGRS20",
+   "shareClassFIGI": "BBG006YGRS39",
+   "directoryName": "CADELER A/S",
+   "directoryTicker": "CADLR",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "CAMX.ST",
+   "mic": "XSTO",
+   "figi": "BBG00BH3V452",
+   "compositeFIGI": "BBG00732K0D9",
+   "shareClassFIGI": "BBG00732K0F7",
+   "directoryName": "CAMURUS AB",
+   "directoryTicker": "CAMX",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "CLOUD.OL",
+   "mic": "XOSL",
+   "figi": "BBG00SY1FL23",
+   "compositeFIGI": "BBG00SY1FL14",
+   "shareClassFIGI": "BBG00SY1FL41",
+   "directoryName": "CLOUDBERRY CLEAN ENERGY ASA",
+   "directoryTicker": "CLOUD",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "CMBTO.OL",
+   "mic": "XOSL",
+   "figi": "BBG01WSYVDM6",
+   "compositeFIGI": "BBG01WSYVDL7",
+   "shareClassFIGI": "BBG001SKWXZ6",
+   "directoryName": "CMB TECH NV",
+   "directoryTicker": "CMBTO",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "DNORD.CO",
+   "mic": "XCSE",
+   "figi": "BBG000BF6SH7",
+   "compositeFIGI": "BBG000BF6RX1",
+   "shareClassFIGI": "BBG001S7HMC1",
+   "directoryName": "D/S NORDEN",
+   "directoryTicker": "DNORD",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "DOFG.OL",
+   "mic": "XOSL",
+   "figi": "BBG01H2PWZ19",
+   "compositeFIGI": "BBG01H2PWZ00",
+   "shareClassFIGI": "BBG01H2PWZ37",
+   "directoryName": "DOF GROUP ASA",
+   "directoryTicker": "DOFG",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "DSV.CO",
+   "mic": "XCSE",
+   "figi": "BBG000BSNXK5",
+   "compositeFIGI": "BBG000BSNX70",
+   "shareClassFIGI": "BBG001SDC291",
+   "directoryName": "DSV A/S",
+   "directoryTicker": "DSV",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "EKTA-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG000BH56D6",
+   "compositeFIGI": "BBG000BH5600",
+   "shareClassFIGI": "BBG001S7R298",
+   "directoryName": "ELEKTA AB-B SHS",
+   "directoryTicker": "EKTAB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "EL.PA",
+   "mic": "XPAR",
+   "figi": "BBG000BC16D1",
+   "compositeFIGI": "BBG000BC15X1",
+   "shareClassFIGI": "BBG001S63ND5",
+   "directoryName": "ESSILORLUXOTTICA",
+   "directoryTicker": "EL",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "ELLOS.ST",
+   "mic": "XSTO",
+   "figi": "BBG023DTM8R2",
+   "compositeFIGI": "BBG023DTM8Q3",
+   "shareClassFIGI": "BBG007K9RXQ2",
+   "directoryName": "ELLOS 3 AB",
+   "directoryTicker": "ELLOS",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "EMBRAC-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG00F7Z9CB3",
+   "compositeFIGI": "BBG00F7Z9C96",
+   "shareClassFIGI": "BBG00F7Z9CG8",
+   "directoryName": "EMBRACER GROUP AB",
+   "directoryTicker": "EMBRACB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "FABG.ST",
+   "mic": "XSTO",
+   "figi": "BBG000BSP6H6",
+   "compositeFIGI": "BBG000BSP5X0",
+   "shareClassFIGI": "BBG001SDCJ21",
+   "directoryName": "FABEGE AB",
+   "directoryTicker": "FABG",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "FRO.OL",
+   "mic": "XOSL",
+   "figi": "BBG000BFHCT7",
+   "compositeFIGI": "BBG000BFHC62",
+   "shareClassFIGI": "BBG001S66K75",
+   "directoryName": "FRONTLINE PLC",
+   "directoryTicker": "FRO",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "GJF.OL",
+   "mic": "XOSL",
+   "figi": "BBG00188QF09",
+   "compositeFIGI": "BBG000G6J4S9",
+   "shareClassFIGI": "BBG001SPGCM3",
+   "directoryName": "GJENSIDIGE FORSIKRING ASA",
+   "directoryTicker": "GJF",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "GMAB.CO",
+   "mic": "XCSE",
+   "figi": "BBG000BKPC99",
+   "compositeFIGI": "BBG000BKPC35",
+   "shareClassFIGI": "BBG001SCV1W8",
+   "directoryName": "GENMAB A/S",
+   "directoryTicker": "GMAB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "GUBRA.CO",
+   "mic": "XCSE",
+   "figi": "BBG01FZSSTW6",
+   "compositeFIGI": "BBG01FZSSTV7",
+   "shareClassFIGI": "BBG01FZSSTZ3",
+   "directoryName": "GUBRA A/S",
+   "directoryTicker": "GUBRA",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "HAUTO.OL",
+   "mic": "XOSL",
+   "figi": "BBG013NSS1P5",
+   "compositeFIGI": "BBG0063BT0W1",
+   "shareClassFIGI": "BBG0063BT0X0",
+   "directoryName": "HOEGH AUTOLINERS ASA",
+   "directoryTicker": "HAUTO",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "HEBA-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG000CKYQW1",
+   "compositeFIGI": "BBG000CKYQ24",
+   "shareClassFIGI": "BBG001S824M4",
+   "directoryName": "HEBA FASTIGHETS AB-B",
+   "directoryTicker": "HEBAB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "HNSA.ST",
+   "mic": "XSTO",
+   "figi": "BBG000QCYH36",
+   "compositeFIGI": "BBG000QCYGQ3",
+   "shareClassFIGI": "BBG001SMMNF7",
+   "directoryName": "HANSA BIOPHARMA AB",
+   "directoryTicker": "HNSA",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "HOFI.ST",
+   "mic": "XSTO",
+   "figi": "BBG0086LK426",
+   "compositeFIGI": "BBG0086LK417",
+   "shareClassFIGI": "BBG0086LK462",
+   "directoryName": "HOIST FINANCE AB",
+   "directoryTicker": "HOFI",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "INSTA.OL",
+   "mic": "XOSL",
+   "figi": "BBG00DYBZB42",
+   "compositeFIGI": "BBG00DYBZB24",
+   "shareClassFIGI": "BBG00DYBZB33",
+   "directoryName": "INSTABANK ASA",
+   "directoryTicker": "INSTA",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "INVE-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG000BG97S6",
+   "compositeFIGI": "BBG000BG97J6",
+   "shareClassFIGI": "BBG001S723X6",
+   "directoryName": "INVESTOR AB-B SHS",
+   "directoryTicker": "INVEB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "ISLAX.OL",
+   "mic": "XOSL",
+   "figi": "BBG00QVFM1B5",
+   "compositeFIGI": "BBG00NBGJQM9",
+   "shareClassFIGI": "BBG00NBGJQN8",
+   "directoryName": "ICELANDIC SALMON AS",
+   "directoryTicker": "ISLAX",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "KCC.OL",
+   "mic": "XOSL",
+   "figi": "BBG00M4WN7Q7",
+   "compositeFIGI": "BBG00M4VVHL3",
+   "shareClassFIGI": "BBG00M4VVHM2",
+   "directoryName": "KLAVENESS COMBINATION CARRIE",
+   "directoryTicker": "KCC",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "KCR.HE",
+   "mic": "XHEL",
+   "figi": "BBG000GFPW64",
+   "compositeFIGI": "BBG000GFPVK0",
+   "shareClassFIGI": "BBG001S8V380",
+   "directoryName": "KONECRANES OYJ",
+   "directoryTicker": "KCR",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "KLDVK.OL",
+   "mic": "XOSL",
+   "figi": "BBG00V3LCFB2",
+   "compositeFIGI": "BBG00V3LCF95",
+   "shareClassFIGI": "BBG00V3LCFJ4",
+   "directoryName": "KALDVIK AS",
+   "directoryTicker": "KLDVK",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "LOGI-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG013KDNPZ2",
+   "compositeFIGI": "BBG013CYBKN2",
+   "shareClassFIGI": "BBG013CYBKV3",
+   "directoryName": "LOGISTEA AB-B",
+   "directoryTicker": "LOGIB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "MORROW.ST",
+   "mic": "XSTO",
+   "figi": "BBG01Z5LSYK2",
+   "compositeFIGI": "BBG01TRKKT41",
+   "shareClassFIGI": "BBG01TRKKTB3",
+   "directoryName": "MORROW BANK AB",
+   "directoryTicker": "MORROW",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "MTRS.ST",
+   "mic": "XSTO",
+   "figi": "BBG00GLM1NH2",
+   "compositeFIGI": "BBG00GLM1NG3",
+   "shareClassFIGI": "BBG00GLM1NN5",
+   "directoryName": "MUNTERS GROUP AB",
+   "directoryTicker": "MTRS",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "MYCR.ST",
+   "mic": "XSTO",
+   "figi": "BBG000DQWVV9",
+   "compositeFIGI": "BBG000DQWVG6",
+   "shareClassFIGI": "BBG001SD4FZ2",
+   "directoryName": "MYCRONIC AB",
+   "directoryTicker": "MYCR",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "NELLY.ST",
+   "mic": "XSTO",
+   "figi": "BBG001BCTW06",
+   "compositeFIGI": "BBG000QRXP81",
+   "shareClassFIGI": "BBG001T8JJ51",
+   "directoryName": "NELLY GROUP AB",
+   "directoryTicker": "NELLY",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "NEX.PA",
+   "mic": "XPAR",
+   "figi": "BBG000BVCKZ2",
+   "compositeFIGI": "BBG000BVCK82",
+   "shareClassFIGI": "BBG001SF8XZ4",
+   "directoryName": "NEXANS SA",
+   "directoryTicker": "NEX",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "NHY.OL",
+   "mic": "XOSL",
+   "figi": "BBG000C34KL7",
+   "compositeFIGI": "BBG000C34K73",
+   "shareClassFIGI": "BBG001S6FHB7",
+   "directoryName": "NORSK HYDRO ASA",
+   "directoryTicker": "NHY",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "NIBE-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG000BWPL11",
+   "compositeFIGI": "BBG000BWPKS4",
+   "shareClassFIGI": "BBG001SB1HB1",
+   "directoryName": "NIBE INDUSTRIER AB-B SHS",
+   "directoryTicker": "NIBEB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "NKT.CO",
+   "mic": "XCSE",
+   "figi": "BBG000BSCYF1",
+   "compositeFIGI": "BBG000BSCY61",
+   "shareClassFIGI": "BBG001SGFR32",
+   "directoryName": "NKT A/S",
+   "directoryTicker": "NKT",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "NOBA.ST",
+   "mic": "XSTO",
+   "figi": "BBG01XFYM7R6",
+   "compositeFIGI": "BBG000QSYCK3",
+   "shareClassFIGI": "BBG001T8L200",
+   "directoryName": "NOBA BANK GROUP AB",
+   "directoryTicker": "NOBA",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "NOHAL.OL",
+   "mic": "XOSL",
+   "figi": "BBG00ZZNNX50",
+   "compositeFIGI": "BBG00ZZNNX41",
+   "shareClassFIGI": "BBG00ZZNNX96",
+   "directoryName": "NORDIC HALIBUT AS",
+   "directoryTicker": "NOHAL",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "NOVO-B.CO",
+   "mic": "XCSE",
+   "figi": "BBG000F8TZ33",
+   "compositeFIGI": "BBG000F8TYC6",
+   "shareClassFIGI": "BBG001S6RN12",
+   "directoryName": "NOVO NORDISK A/S-B",
+   "directoryTicker": "NOVOB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "NRC.OL",
+   "mic": "XOSL",
+   "figi": "BBG000BGSCW9",
+   "compositeFIGI": "BBG000BGSCN9",
+   "shareClassFIGI": "BBG001S71F97",
+   "directoryName": "NRC GROUP ASA",
+   "directoryTicker": "NRC",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "ODF.OL",
+   "mic": "XOSL",
+   "figi": "BBG000BKSFK6",
+   "compositeFIGI": "BBG000BKSFD4",
+   "shareClassFIGI": "BBG001S77XJ1",
+   "directoryName": "ODFJELL SE-A SHS",
+   "directoryTicker": "ODF",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "OVZON.ST",
+   "mic": "XSTO",
+   "figi": "BBG00KTLWMJ3",
+   "compositeFIGI": "BBG00KTLWMH5",
+   "shareClassFIGI": "BBG00KTLWMN8",
+   "directoryName": "OVZON AB",
+   "directoryTicker": "OVZON",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "PAAL-B.CO",
+   "mic": "XCSE",
+   "figi": "BBG000BQHG32",
+   "compositeFIGI": "BBG000BQHFT6",
+   "shareClassFIGI": "BBG001SB30P1",
+   "directoryName": "PER AARSLEFF HOLDING A/S",
+   "directoryTicker": "PAALB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "PLCAN.OL",
+   "mic": "XOSL",
+   "figi": "BBG023D8FXV6",
+   "compositeFIGI": "BBG023D8FXT9",
+   "shareClassFIGI": "BBG023D8FXX4",
+   "directoryName": "PELICAN AQUA HOLDING PLC",
+   "directoryTicker": "PLCAN",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "PROT.OL",
+   "mic": "XOSL",
+   "figi": "BBG000C3SSH9",
+   "compositeFIGI": "BBG000C3SSB5",
+   "shareClassFIGI": "BBG001SR9QP3",
+   "directoryName": "PROTECTOR FORSIKRING ASA",
+   "directoryTicker": "PROT",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "PROXI.OL",
+   "mic": "XOSL",
+   "figi": "BBG00YZH16P7",
+   "compositeFIGI": "BBG00YZH16N9",
+   "shareClassFIGI": "BBG00YZH16T3",
+   "directoryName": "PROXIMAR SEAFOOD AS",
+   "directoryTicker": "PROXI",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "QLIRO.ST",
+   "mic": "XSTO",
+   "figi": "BBG00XNP9417",
+   "compositeFIGI": "BBG00H9Q3FH0",
+   "shareClassFIGI": "BBG00H9Q3FJ8",
+   "directoryName": "QLIRO AB",
+   "directoryTicker": "QLIRO",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "RAIL.ST",
+   "mic": "XSTO",
+   "figi": "BBG000SJXR38",
+   "compositeFIGI": "BBG000SJXQR4",
+   "shareClassFIGI": "BBG001SX96L8",
+   "directoryName": "RAILCARE GROUPS AB",
+   "directoryTicker": "RAIL",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "REACH.OL",
+   "mic": "XOSL",
+   "figi": "BBG000BDCX75",
+   "compositeFIGI": "BBG000BDCWZ6",
+   "shareClassFIGI": "BBG001S6H898",
+   "directoryName": "REACH SUBSEA ASA",
+   "directoryTicker": "REACH",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "RMS.PA",
+   "mic": "XPAR",
+   "figi": "BBG000BDYY97",
+   "compositeFIGI": "BBG000BDYXR9",
+   "shareClassFIGI": "BBG001S7CH28",
+   "directoryName": "HERMES INTERNATIONAL",
+   "directoryTicker": "RMS",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SAAB-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG000BP5H35",
+   "compositeFIGI": "BBG000BP5GK8",
+   "shareClassFIGI": "BBG001S97QM8",
+   "directoryName": "SAAB AB-B",
+   "directoryTicker": "SAABB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SALM.OL",
+   "mic": "XOSL",
+   "figi": "BBG000P3KW39",
+   "compositeFIGI": "BBG000P3KVK2",
+   "shareClassFIGI": "BBG001SQWCZ9",
+   "directoryName": "SALMAR ASA",
+   "directoryTicker": "SALM",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SALME.OL",
+   "mic": "XOSL",
+   "figi": "BBG00XDGSQP2",
+   "compositeFIGI": "BBG00XDGSQN4",
+   "shareClassFIGI": "BBG00XDGSQR0",
+   "directoryName": "SALMON EVOLUTION ASA",
+   "directoryTicker": "SALME",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SAND.ST",
+   "mic": "XSTO",
+   "figi": "BBG000BR0GN6",
+   "compositeFIGI": "BBG000BR0GF5",
+   "shareClassFIGI": "BBG001S77WN8",
+   "directoryName": "SANDVIK AB",
+   "directoryTicker": "SAND",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SAP.DE",
+   "mic": "XETR",
+   "figi": "BBG000BG7GX2",
+   "compositeFIGI": "BBG000BG7DY8",
+   "shareClassFIGI": "BBG001S6RK27",
+   "directoryName": "SAP SE",
+   "directoryTicker": "SAP",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SBNOR.OL",
+   "mic": "XOSL",
+   "figi": "BBG000DYK9K6",
+   "compositeFIGI": "BBG000DYK971",
+   "shareClassFIGI": "BBG001S8F8S5",
+   "directoryName": "SPAREBANKEN NORGE",
+   "directoryTicker": "SBNOR",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SBO.OL",
+   "mic": "XOSL",
+   "figi": "BBG00328NPG5",
+   "compositeFIGI": "BBG00328NPF6",
+   "shareClassFIGI": "BBG00328NPJ2",
+   "directoryName": "SELVAAG BOLIG ASA",
+   "directoryTicker": "SBO",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SCATC.OL",
+   "mic": "XOSL",
+   "figi": "BBG00747Z8D4",
+   "compositeFIGI": "BBG000G1FJ38",
+   "shareClassFIGI": "BBG001T2S6M3",
+   "directoryName": "SCATEC ASA",
+   "directoryTicker": "SCATC",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SIE.DE",
+   "mic": "XETR",
+   "figi": "BBG000BCCT76",
+   "compositeFIGI": "BBG000BCCRV3",
+   "shareClassFIGI": "BBG001S69GV4",
+   "directoryName": "SIEMENS AG-REG",
+   "directoryTicker": "SIE",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SKA-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG000BCD9M2",
+   "compositeFIGI": "BBG000BCD988",
+   "shareClassFIGI": "BBG001S69HQ8",
+   "directoryName": "SKANSKA AB-B SHS",
+   "directoryTicker": "SKAB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SMHN.DE",
+   "mic": "XETR",
+   "figi": "BBG000BC7299",
+   "compositeFIGI": "BBG000BC70T1",
+   "shareClassFIGI": "BBG001S65WN2",
+   "directoryName": "SUSS MICROTEC SE",
+   "directoryTicker": "SMHN",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SMOP.OL",
+   "mic": "XOSL",
+   "figi": "BBG000DLJLC8",
+   "compositeFIGI": "BBG000DLJKP6",
+   "shareClassFIGI": "BBG001SDNRW8",
+   "directoryName": "SMARTOPTICS GROUP ASA",
+   "directoryTicker": "SMOP",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SOFF.OL",
+   "mic": "XOSL",
+   "figi": "BBG000F5NTZ4",
+   "compositeFIGI": "BBG000F5LR80",
+   "shareClassFIGI": "BBG001SDP8P6",
+   "directoryName": "SOLSTAD OFFSHORE ASA",
+   "directoryTicker": "SOFF",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "STB.OL",
+   "mic": "XOSL",
+   "figi": "BBG000BDT4N3",
+   "compositeFIGI": "BBG000BDT426",
+   "shareClassFIGI": "BBG001S6H9G8",
+   "directoryName": "STOREBRAND ASA",
+   "directoryTicker": "STB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "SUBC.OL",
+   "mic": "XOSL",
+   "figi": "BBG000BS3L50",
+   "compositeFIGI": "BBG000BS3KW2",
+   "shareClassFIGI": "BBG001SD36Q3",
+   "directoryName": "SUBSEA 7 SA",
+   "directoryTicker": "SUBC",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "TRMED.OL",
+   "mic": "XOSL",
+   "figi": "BBG006S3S8T0",
+   "compositeFIGI": "BBG006G4LGZ3",
+   "shareClassFIGI": "BBG006G4LF30",
+   "directoryName": "THOR MEDICAL ASA",
+   "directoryTicker": "TRMED",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "TRYG.CO",
+   "mic": "XCSE",
+   "figi": "BBG000QMPGL6",
+   "compositeFIGI": "BBG000QMPFL8",
+   "shareClassFIGI": "BBG001SCL5C2",
+   "directoryName": "TRYG A/S",
+   "directoryTicker": "TRYG",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "VEI.OL",
+   "mic": "XOSL",
+   "figi": "BBG000BCR2Q8",
+   "compositeFIGI": "BBG000BCR2B4",
+   "shareClassFIGI": "BBG001S6HB19",
+   "directoryName": "VEIDEKKE ASA",
+   "directoryTicker": "VEI",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "VICO.ST",
+   "mic": "XSTO",
+   "figi": "BBG00BM6H589",
+   "compositeFIGI": "BBG0039D29W8",
+   "shareClassFIGI": "BBG0039D29X7",
+   "directoryName": "VICORE PHARMA HOLDING AB",
+   "directoryTicker": "VICO",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "VOLV-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG000BCH2F1",
+   "compositeFIGI": "BBG000BCH216",
+   "shareClassFIGI": "BBG001S69SV8",
+   "directoryName": "VOLVO AB-B SHS",
+   "directoryTicker": "VOLVB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "VOS.DE",
+   "mic": "XETR",
+   "figi": "BBG000BF83M4",
+   "compositeFIGI": "BBG000BF82S0",
+   "shareClassFIGI": "BBG001S6VJH9",
+   "directoryName": "VOSSLOH AG",
+   "directoryTicker": "VOS",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "VWS.CO",
+   "mic": "XCSE",
+   "figi": "BBG000BJBK53",
+   "compositeFIGI": "BBG000BJBJM7",
+   "shareClassFIGI": "BBG001S7TVH3",
+   "directoryName": "VESTAS WIND SYSTEMS A/S",
+   "directoryTicker": "VWS",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "WAWI.OL",
+   "mic": "XOSL",
+   "figi": "BBG000QHQBV6",
+   "compositeFIGI": "BBG000QHQBL7",
+   "shareClassFIGI": "BBG001T721V1",
+   "directoryName": "WALLENIUS WILHELMSEN ASA",
+   "directoryTicker": "WAWI",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "WWI.OL",
+   "mic": "XOSL",
+   "figi": "BBG000BDDCR8",
+   "compositeFIGI": "BBG000BDDBX3",
+   "shareClassFIGI": "BBG001S6H9Y8",
+   "directoryName": "WILH WILHELMSEN HOLDING-A",
+   "directoryTicker": "WWI",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "YAR.OL",
+   "mic": "XOSL",
+   "figi": "BBG000KDG7R6",
+   "compositeFIGI": "BBG000KDG6T6",
+   "shareClassFIGI": "BBG001SJL7Z8",
+   "directoryName": "YARA INTERNATIONAL ASA",
+   "directoryTicker": "YAR",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "ZAP.OL",
+   "mic": "XOSL",
+   "figi": "BBG00XNP0VB5",
+   "compositeFIGI": "BBG00XNP0T93",
+   "shareClassFIGI": "BBG00XNP0TB0",
+   "directoryName": "ZAPTEC ASA",
+   "directoryTicker": "ZAP",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "ZEAL.CO",
+   "mic": "XCSE",
+   "figi": "BBG0018JWYS7",
+   "compositeFIGI": "BBG000KSQJR6",
+   "shareClassFIGI": "BBG001SPVN33",
+   "directoryName": "ZEALAND PHARMA A/S",
+   "directoryTicker": "ZEAL",
+   "match": "exact_mic_ticker_and_name"
+  }
+ ],
+ "unmatched": [
+  {
+   "listingId": "1913.HK",
+   "mic": "XHKG",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "1AST.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "4DS.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "AAC.ST",
+   "mic": "XSTO",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "BEAMMW-B.ST",
+   "mic": "XSTO",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "BLUE.ST",
+   "mic": "XSTO",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "CAF.MC",
+   "mic": "XMAD",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "CHEF.ST",
+   "mic": "XSTO",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "EIOF.OL",
+   "mic": "XOSL",
+   "reason": "name_mismatch"
+  },
+  {
+   "listingId": "ELI.BR",
+   "mic": "XBRU",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "EUZ.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "FCT.MI",
+   "mic": "XMIL",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "FYB.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "GFC.PA",
+   "mic": "XPAR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "GOMX.ST",
+   "mic": "XSTO",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "GVR.IR",
+   "mic": "XDUB",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "IBAB.BR",
+   "mic": "XBRU",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "IFX.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "IVU.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "IWS.OL",
+   "mic": "XOSL",
+   "reason": "name_mismatch"
+  },
+  {
+   "listingId": "MRL.MC",
+   "mic": "XMAD",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "NANEXA.ST",
+   "mic": "XSTO",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "NDX1.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "OBCK.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "ORSTED.CO",
+   "mic": "XCSE",
+   "reason": "name_mismatch"
+  },
+  {
+   "listingId": "P911.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "PAL.VI",
+   "mic": "XWBO",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "PFSE.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "PILA.ST",
+   "mic": "XSTO",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "PRY.MI",
+   "mic": "XMIL",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "QBEN.ST",
+   "mic": "XSTO",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "RACE.MI",
+   "mic": "XMIL",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "S92.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "SHT-B.ST",
+   "mic": "XSTO",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "SL.MI",
+   "mic": "XMIL",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "SOBI.ST",
+   "mic": "XSTO",
+   "reason": "name_mismatch"
+  },
+  {
+   "listingId": "TISG.MI",
+   "mic": "XMIL",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "TKMS.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "TPE.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "UCG.MI",
+   "mic": "XMIL",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "VIG.VI",
+   "mic": "XWBO",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "VNA.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
+   "listingId": "YACHT.MI",
+   "mic": "XMIL",
+   "reason": "venue_not_in_directory"
+  }
+ ],
+ "coverage": {
+  "listings": 139,
+  "mic": 139,
+  "figi": 96
+ }
+}

@@ -127,6 +127,10 @@ jobs:
 
       - name: Build historical catalyst evidence index
         run: python scripts/catalyst_evidence.py
+      - name: Exchange code and FIGI for hourly-scan listings (offline, exact directory match)
+        continue-on-error: true
+        run: python scripts/scan_listing_identity.py
+
       - name: Build listing coverage inventory
         run: node scripts/audit_listing_coverage.cjs --write
 
