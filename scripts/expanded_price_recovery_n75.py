@@ -7,6 +7,7 @@ from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from urllib.request import Request,urlopen
 from live_coverage_readback_n51 import Audit,URL
+from market_source_health_n56d import read_nasdaq
 ROOT=Path(__file__).resolve().parents[1]
 EXPANDED=URL+"-expanded"
 SUMMARY=URL+"-summary-v2"
@@ -106,6 +107,31 @@ def read_summary():
     if len(raw)>16384:raise ValueError("expanded summary size")
     return json.loads(raw)
 
+def recovery_actions(report,nasdaq,marketstack=None):
+    """Classify actual coverage gaps; do not treat zero eligible rows as an outage proof."""
+    by_source={x["source"]:x["observations"] for x in report["sources"]}
+    actions=[]
+    for source,n in by_source.items():
+        state="eligible_observations_present" if n else "no_eligible_observations"
+        next_step="verify_original_dates_and_retention" if n else "review_existing_source_receipt_and_eligibility"
+        if source=="Nasdaq" and isinstance(nasdaq,dict):
+            if nasdaq.get("state")=="Collector paused":
+                state="collector_paused"
+                next_step="read_private_pause_receipt_before_any_retry"
+            elif nasdaq.get("state")=="Cloud refresh verified" and nasdaq.get("eligible",0)>0 and n:
+                state="public_refresh_verified"
+            elif not n:
+                next_step="inspect_existing_collector_receipt"
+        if source=="Marketstack" and not n and isinstance(marketstack,dict) and marketstack.get("status")=="awaiting_first_publication" and marketstack.get("rows")==[]:
+            state="no_eligible_observations"
+            next_step="verify_first_publication_and_existing_provider_key_entitlement"
+        actions.append({"source":source,"eligible":n,"state":state,"next":next_step})
+    groups=Counter()
+    for row in report["missing"]:
+        groups[(row["mic"],"mapped" if row["identityMappingAvailable"] else "unmapped")]+=1
+    venues=[{"mic":v["mic"],"mapped":groups[(v["mic"],"mapped")],"unmapped":groups[(v["mic"],"unmapped")]} for v in report["byVenue"] if v["remaining"]]
+    return {"sources":actions,"identityMappedMissing":sum(v["mapped"] for v in venues),"identityUnmappedMissing":sum(v["unmapped"] for v in venues),"byVenue":venues,"notice":"Recovery priorities only; no source access, retry or publication authorized by this report."}
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--out",required=True,type=Path);args=parser.parse_args()
     base=json.loads((ROOT/"data/listing-coverage-v1.json").read_text());expansion=json.loads((ROOT/"data/grid-listing-expansion-v1.json").read_text())
@@ -118,6 +144,15 @@ def main():
     now=datetime.now(timezone.utc)
     report["summaryVerification"]=reconcile_summary(summary,report,now)
     report["observedAt"]=now.isoformat()
+    try:
+        report["nasdaqPublicHealth"]=read_nasdaq()
+    except (OSError,ValueError,TypeError,KeyError):
+        report["nasdaqPublicHealth"]={"state":"unavailable"}
+    try:
+        marketstack=json.loads((ROOT/"data/marketstack-closes-v1.json").read_text())
+    except (OSError,ValueError):
+        marketstack=None
+    report["recoveryActions"]=recovery_actions(report,report["nasdaqPublicHealth"],marketstack)
     args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     print("N75_EXPANDED_PRICE_QUEUE "+json.dumps({k:v for k,v in report.items() if k!="missing"}),flush=True)
 if __name__=="__main__":main()

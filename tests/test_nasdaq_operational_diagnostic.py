@@ -9,6 +9,10 @@ class DiagnosticTests(unittest.TestCase):
             {"status":"browser_http_422","paused":True,"errorKind":"timeout","revision":"browser-422-v2","elapsedMs":12000})
     def test_no_raw_payload(self):
         self.assertEqual(sanitize({"status":"secret text","stage":"private URL","message":"secret","rows":[1,2],"token":"secret","elapsedMs":-1}),{"status":"unclassified"})
+    def test_timestamp_only_when_valid_and_dated(self):
+        self.assertEqual(sanitize({"status":"ok","checkedAt":"2026-12-07T17:00:00Z"})["checkedAt"],"2026-12-07T17:00:00+00:00")
+        for value in ("private message","2026-12-07T17:00:00",None):
+            self.assertNotIn("checkedAt",sanitize({"status":"ok","checkedAt":value}))
     def test_accepted_stage(self):
         self.assertEqual(sanitize({"status":"download_stream_unsupported","stage":"download_stream","completed":2}),
                          {"status":"download_stream_unsupported","stage":"download_stream","completed":2})

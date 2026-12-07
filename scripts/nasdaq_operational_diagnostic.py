@@ -2,6 +2,7 @@
 import json
 import os
 import re
+from datetime import datetime,timezone
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -28,6 +29,12 @@ def sanitize(doc):
         v=doc.get(k)
         if type(v) is int and 0<=v<=100000000:result[k]=v
     if doc.get("revision") in ("browser-422-v2","navigation-timeout-v3"):result["revision"]=doc["revision"]
+    stamp=doc.get("checkedAt")
+    if isinstance(stamp,str) and len(stamp)<=40:
+        try:
+            checked=datetime.fromisoformat(stamp.replace("Z","+00:00"))
+            if checked.tzinfo is not None:result["checkedAt"]=checked.astimezone(timezone.utc).isoformat()
+        except (ValueError,OverflowError):pass
     return result
 
 def main():

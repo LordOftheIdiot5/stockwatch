@@ -2,7 +2,7 @@ import sys,unittest,copy
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from expanded_price_recovery_n75 import parse,reconcile_summary
+from expanded_price_recovery_n75 import parse,reconcile_summary,recovery_actions
 def table(headers,rows):
     return "<table><tr>"+"".join("<th>"+x+"</th>" for x in headers)+"</tr>"+"".join("<tr>"+"".join("<td>"+str(x)+"</td>" for x in row)+"</tr>" for row in rows)+"</table>"
 def fixture():
@@ -53,6 +53,24 @@ class ExpandedSummaryTests(unittest.TestCase):
         for stamp in ("not-a-date",None,(self.now-timedelta(minutes=16)).isoformat(),(self.now+timedelta(minutes=3)).isoformat(),"2026-12-07T17:00:00"):
             d=copy.deepcopy(self.summary);d["checkedAt"]=stamp
             with self.subTest(stamp=stamp),self.assertRaises(ValueError):reconcile_summary(d,self.report,self.now)
+
+class RecoveryActionTests(unittest.TestCase):
+    def test_paused_source_does_not_authorize_retry(self):
+        report=parse(*fixture(),reviewed={})
+        actions=recovery_actions(report,{"state":"Collector paused","eligible":0})
+        nasdaq=next(x for x in actions["sources"] if x["source"]=="Nasdaq")
+        self.assertEqual(nasdaq["state"],"collector_paused")
+        self.assertEqual(nasdaq["next"],"read_private_pause_receipt_before_any_retry")
+        self.assertEqual(actions["identityMappedMissing"],1)
+        self.assertEqual(actions["identityUnmappedMissing"],0)
+    def test_zero_is_not_outage(self):
+        report=parse(*fixture(),reviewed={})
+        report["sources"].append({"source":"Marketstack","observations":0})
+        actions=recovery_actions(report,{"state":"unavailable"},{"status":"awaiting_first_publication","rows":[]})
+        source={x["source"]:x for x in actions["sources"]}
+        self.assertEqual(source["Nasdaq"]["state"],"no_eligible_observations")
+        self.assertEqual(source["Marketstack"]["next"],"verify_first_publication_and_existing_provider_key_entitlement")
+        self.assertEqual(source["Euronext"]["state"],"eligible_observations_present")
 
 class ReviewedMarketTests(unittest.TestCase):
     def test_reviewed_oslo_market_is_known(self):
