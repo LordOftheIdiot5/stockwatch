@@ -98,7 +98,7 @@ async function start(){
  const d=await loadAll({health:"data/source-health.json",daily:"data/daily-price-coverage-v105.json",index:"data/research-index.json",events:"data/events.json",history:"data/history-coverage.json",archive:"data/news-store/index.json",context:"data/context.json"});
  const h=d.health,f=h?.priceFreshness,eq=f?.equities,s=d.daily?.summary,rows=Array.isArray(d.index?.datasets)?d.index.datasets:null,req=h?.sourceRequests,failures=req&&typeof req==="object"?Object.values(req).filter(x=>validCount(x.failed)&&x.failed>0):null;
  $("dh-scan").textContent=ratio(h?.priced,h?.tracked);$("dh-session").textContent=ratio(eq?.comparable,f?.total);$("dh-failures").textContent=failures?fmt(failures.length):"—";$("dh-index").textContent=rows?fmt(rows.length):"—";
- $("dh-status").textContent="Scanner health: "+(h?.generated||"unavailable")+" · baseline daily audit: "+(d.daily?.generated||"unavailable")+" · research index: "+(d.index?.generated||"unavailable");
+ const stamp=x=>Number.isFinite(Date.parse(x))?new Date(x).toISOString().slice(0,16).replace("T"," ")+" UTC":"unavailable";$("dh-status").title="Scanner "+(h?.generated||"unavailable")+" · daily audit "+(d.daily?.generated||"unavailable")+" · index "+(d.index?.generated||"unavailable");$("dh-status").textContent="Scanner health: "+stamp(h?.generated)+" · baseline audit: "+stamp(d.daily?.generated)+" · research index: "+stamp(d.index?.generated);
  $("pg-fresh").lastElementChild.textContent=h?"Source-dated diagnostics":"Scanner health unavailable";
  $("dh-daily-stamp").textContent="Baseline audit generated "+(d.daily?.generated||"unavailable")+" · "+fmt(s?.listings)+" listing scope.";
  const host=$("dh-issues");host.replaceChildren();
@@ -112,7 +112,9 @@ async function start(){
  if(!host.children.length)host.append(el("p","No attention findings from the checked rules; this is not an all-systems health certification."));
  $("dh-archive").textContent=Array.isArray(d.archive?.months)?"Git monthly archive: "+fmt(d.archive.total)+" records across "+fmt(d.archive.months.length)+" month partitions · "+(d.archive.generated||"undated"):"Git monthly archive index unavailable.";
  state.health=h;state.context=d.context;showHealth();
- for(const x of document.querySelectorAll("#app .tablewrap,#venuePriceEvidence .sw-v97-scroll,#dailyPriceCoverage .sw105-table-wrap")){x.tabIndex=0;x.setAttribute("role","region");x.setAttribute("aria-label","Scrollable source diagnostic table");}
+ markTables();
 }
+function markTables(){for(const x of document.querySelectorAll(".dh-panel .statuslist,#app .tablewrap,#venuePriceEvidence .sw-v97-scroll,#dailyPriceCoverage .sw105-table-wrap,#officialStatusBody .tablewrap")){x.tabIndex=0;x.setAttribute("role","region");x.setAttribute("aria-label","Scrollable source diagnostic table");}}
+for(const id of ["dailyPriceCoverage","venuePriceEvidence","officialStatusBody"])new MutationObserver(markTables).observe($(id),{childList:true,subtree:true});
 start().catch(()=>{$("dh-status").textContent="One or more health snapshots could not be rendered; no all-system status inferred.";});
-loadOfficialSourceHealth().catch(()=>{$("officialStatusBody").textContent="Official source diagnostics unavailable.";});
+loadOfficialSourceHealth().then(markTables).catch(()=>{$("officialStatusBody").textContent="Official source diagnostics unavailable.";});

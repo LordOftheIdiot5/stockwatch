@@ -62,6 +62,9 @@ try:
             assert "Port of Rijeka" in page.locator("#grid-issuer-news").inner_text()
             page.locator("#catalystPanel summary").click()
             page.wait_for_selector("#catalystEvidence select")
+            assert page.locator("#newsGroups .nd-result-list").get_attribute("tabindex")=="0"
+            assert page.locator("#newsGroups > .sw-v48-pager").count()==1
+            assert page.locator("#newsGroups .nd-result-list").evaluate("(e)=>getComputedStyle(e).overflowY")== "auto"
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             assert not errors,errors
             page.evaluate("scrollTo(0,0)")

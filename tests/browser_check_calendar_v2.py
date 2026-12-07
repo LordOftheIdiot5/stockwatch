@@ -32,6 +32,7 @@ try:
                 page.locator(".sw2-menu").click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             page.screenshot(path=str(OUT/f"batch4-calendar-firstfold-{width}.png"))
+            page.screenshot(path=str(OUT/f"batch4-calendar-{width}.png"),full_page=True)
             now=datetime.now(timezone.utc)
             future=(now+timedelta(days=14)).date().isoformat()
             past=(now-timedelta(days=14)).date().isoformat()
