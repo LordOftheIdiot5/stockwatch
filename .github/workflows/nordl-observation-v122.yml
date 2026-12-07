@@ -13,6 +13,8 @@ on:
       - 'tests/test_nordl_runtime_v122.mjs'
       - 'docs/nordl-schema/**'
       - 'tests/test_nordl_schema_v122.py'
+      - 'scripts/nordl-archive-index-cf01.mjs'
+      - 'tests/test_nordl_archive_index_cf01.mjs'
       - '.github/workflows/nordl-observation-v122.yml'
       - 'data/shipping-open.json'
   workflow_dispatch:
@@ -37,3 +39,4 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock wrangler@4.164.0
       - run: CLOUDFLARE_CF_FETCH_ENABLED=false timeout 120s node --test tests/test_nordl_runtime_v122.mjs
+      - run: CLOUDFLARE_CF_FETCH_ENABLED=false timeout 120s node --test tests/test_nordl_archive_index_cf01.mjs
