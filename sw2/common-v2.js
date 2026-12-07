@@ -1,0 +1,117 @@
+// Shared helpers for the new Stockwatch pages (workspace, stocks, and the pages that follow).
+export const $ = (id) => document.getElementById(id);
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : null);
+export const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+export const nf = (v, d = 0) => (num(v) === null ? "–" : v.toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d }));
+export const pct = (v, d = 1) => (num(v) === null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d) + "%");
+export const day = (iso) => { const t = Date.parse(iso); return Number.isNaN(t) ? "" : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); };
+export const longDay = (iso) => { const t = Date.parse(iso); return Number.isNaN(t) ? "" : new Date(t).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
+export const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
+export const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+export const titleCase = (s) => (s && s === s.toUpperCase() && /[A-Z]{4}/.test(s)
+  ? s.toLowerCase().replace(/(^|[\s\-/(])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\b(Asa|Ab|Oyj|Plc|Se|Sa|Nv|Ag)\b/g, (m) => m.toUpperCase())
+  : s);
+export const companyUrl = (id) => "company-preview.html?id=" + encodeURIComponent(id);
+
+export async function load(path) {
+  try { const r = await fetch(path, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch { return null; }
+}
+export async function loadAll(map) {
+  const keys = Object.keys(map), vals = await Promise.all(keys.map((k) => load(map[k])));
+  return Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
+}
+
+/** Orange (down) – neutral – blue (up), saturating at ±3%; the same scale as the front page. */
+export function moveColor(p) {
+  if (num(p) === null) return "var(--sw2-mid)";
+  const k = Math.min(1, Math.abs(p) / 3);
+  return `color-mix(in oklab, ${p >= 0 ? "var(--sw2-up)" : "var(--sw2-down)"} ${Math.round(18 + k * 82)}%, var(--sw2-mid))`;
+}
+
+/** The newest date most companies have a price for (the scan's own comparison date is the last closed session). */
+export function sessionDate(s) {
+  const count = new Map();
+  for (const c of s?.companies || []) if (c.date && num(c.changePct) !== null) count.set(c.date, (count.get(c.date) || 0) + 1);
+  const total = [...count.values()].reduce((a, b) => a + b, 0);
+  const major = [...count].sort((a, b) => b[0].localeCompare(a[0])).find(([, n]) => n >= total * 0.3);
+  return major ? major[0] : s?.marketComparisonDate;
+}
+
+const MIC_VENUE = { XETR: "XETRA", XSWX: "SIX Swiss", XZAG: "Zagreb", XIST: "Istanbul", XNYS: "New York", XNAS: "New York", XKRX: "Seoul", XTKS: "Tokyo", XSHG: "Shanghai", XNSE: "Mumbai", XTSE: "Toronto" };
+/** Every tracked listing with whatever we may show for it: scan price (c), Marketstack close (ms), annual figures (fund). */
+export function universe(d) {
+  const sig = new Map((d.signals?.companies || []).map((c) => [c.ticker, c]));
+  const out = new Map();
+  for (const r of d.listing?.records || []) out.set(r.id, { ...r, name: titleCase(r.name || r.id), c: sig.get(r.id) || null });
+  for (const r of d.grid?.records || []) if (!out.has(r.id)) out.set(r.id, { ...r, name: titleCase(r.name), venue: MIC_VENUE[r.mic] || r.market, group: "expansion", c: null });
+  for (const [t, c] of sig) if (!out.has(t)) out.set(t, { id: t, name: c.name, venue: c.exchange, sector: c.sector, group: "monitored", c });
+  for (const r of d.ms?.rows || []) { const u = out.get(r.listingId); if (u && !u.c) u.ms = r; }
+  for (const f of [...(d.sec?.companies || []), ...(d.fund?.companies || [])]) for (const id of f.listingIds) { const u = out.get(id); if (u && !u.fund) u.fund = f; }
+  return [...out.values()];
+}
+
+/** Watchlist: the same browser storage the classic pages use, so saved companies carry over. */
+const FAV_KEY = "stockwatch-v4-favorites";
+export const favorites = {
+  get() { try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch { return new Set(); } },
+  toggle(id) { const f = this.get(); f.has(id) ? f.delete(id) : f.add(id); try { localStorage.setItem(FAV_KEY, JSON.stringify([...f])); } catch { /* private mode */ } return f.has(id); },
+};
+
+/** Tooltip shared by charts and tiles. */
+export function tooltip() {
+  let el = $("sw2-tip");
+  if (!el) { el = document.createElement("div"); el.id = "sw2-tip"; el.className = "sw2-tip"; el.setAttribute("role", "tooltip"); el.hidden = true; document.body.appendChild(el); }
+  return {
+    show(html, x, y) { el.innerHTML = html; el.hidden = false; const w = el.offsetWidth, h = el.offsetHeight; el.style.left = Math.min(innerWidth - w - 8, Math.max(8, x + 14)) + "px"; el.style.top = (y + h + 20 > innerHeight ? y - h - 12 : y + 16) + "px"; },
+    hide() { el.hidden = true; },
+  };
+}
+
+/** Small sparkline from a list of numbers. */
+export function spark(values, w = 120, h = 32) {
+  const v = (values || []).filter((x) => num(x) !== null);
+  if (v.length < 2) return "";
+  const lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1, up = v[v.length - 1] >= v[0];
+  const d = v.map((y, i) => `${i ? "L" : "M"}${(i / (v.length - 1) * w).toFixed(1)},${(h - 2 - (y - lo) / span * (h - 4)).toFixed(1)}`).join("");
+  return `<svg class="sw2-spark ${up ? "up" : "down"}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
+}
+
+/** Line chart with a hover crosshair. points: [{date, value}] */
+export function lineChart(host, points, { unit = "", label = "" } = {}) {
+  const pts = (points || []).filter((p) => num(p.value) !== null && p.date);
+  if (pts.length < 2) { host.innerHTML = '<p class="sw2-empty">Not enough observations to draw.</p>'; return; }
+  const W = 800, H = 260, P = { l: 52, r: 12, t: 12, b: 26 };
+  const vs = pts.map((p) => p.value), lo = Math.min(...vs), hi = Math.max(...vs), span = hi - lo || 1;
+  const x = (i) => P.l + (i / (pts.length - 1)) * (W - P.l - P.r), y = (v) => P.t + (1 - (v - lo) / span) * (H - P.t - P.b);
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
+  const ticks = [lo, lo + span / 2, hi];
+  const fmt = (v) => (Math.abs(v) >= 1000 ? nf(v, 0) : nf(v, 2));
+  host.innerHTML = `<svg class="sw2-line" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}: ${esc(pts[0].date)} to ${esc(pts.at(-1).date)}, ${esc(fmt(lo))} to ${esc(fmt(hi))} ${esc(unit)}">`
+    + ticks.map((t) => `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${P.l - 6}" y="${y(t) + 4}" text-anchor="end">${esc(fmt(t))}</text>`).join("")
+    + `<text class="ax" x="${P.l}" y="${H - 6}">${esc(pts[0].date)}</text><text class="ax" x="${W - P.r}" y="${H - 6}" text-anchor="end">${esc(pts.at(-1).date)}</text>`
+    + `<path class="area" d="${d}L${x(pts.length - 1)},${H - P.b}L${P.l},${H - P.b}Z"/><path class="ln" d="${d}"/>`
+    + `<line class="cross" y1="${P.t}" y2="${H - P.b}" visibility="hidden"/><circle class="pt" r="5" visibility="hidden"/><rect class="hit" x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}"/></svg>`;
+  const svg = host.querySelector("svg"), tip = tooltip(), cross = svg.querySelector(".cross"), pt = svg.querySelector(".pt");
+  const at = (e) => { const r = svg.getBoundingClientRect(); const f = ((e.clientX - r.left) / r.width * W - P.l) / (W - P.l - P.r); return Math.max(0, Math.min(pts.length - 1, Math.round(f * (pts.length - 1)))); };
+  svg.addEventListener("pointermove", (e) => {
+    const i = at(e), cx = x(i), cy = y(pts[i].value);
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+    pt.setAttribute("cx", cx); pt.setAttribute("cy", cy); pt.setAttribute("visibility", "visible");
+    tip.show(`<strong>${esc(pts[i].date)}</strong><span class="m">${esc(fmt(pts[i].value))} ${esc(unit)}</span>`, e.clientX, e.clientY);
+  });
+  svg.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); pt.setAttribute("visibility", "hidden"); tip.hide(); });
+}
+
+/** Phone menu drawer, filled from the shared menu. */
+export function drawer() {
+  const btn = document.querySelector(".sw2-menu"), dr = $("sw2-drawer"), nav = document.querySelector(".sw2-nav");
+  if (!btn || !dr || !nav) return;
+  dr.innerHTML = nav.innerHTML;
+  btn.addEventListener("click", () => { const open = dr.hidden; dr.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+}
+export function fresh(el, iso) {
+  if (!el || !iso) return;
+  el.dataset.fresh = (Date.now() - Date.parse(iso)) / 36e5 < 26 ? "fresh" : "old";
+  el.lastElementChild.textContent = "Updated " + new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+}

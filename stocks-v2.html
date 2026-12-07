@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stocks & sectors | Nordl Stockwatch</title>
+<meta name="description" content="Screen all 521 tracked listings by exchange, sector, move, volume and coverage, with sector summaries and your watchlist.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p05">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/stocks-v2.css?v=s01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="stocks.html">Classic screener</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Screener for every tracked listing · <a href="stocks.html">classic screener</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head" aria-labelledby="pg-title">
+      <p class="nk-label" id="st-date">Markets</p>
+      <h1 id="pg-title">Stocks &amp; sectors</h1>
+      <p class="sw2-lede" id="st-lede">Every tracked listing in one screener.</p>
+    </section>
+    <div class="st-sectors" id="st-sectors" role="group" aria-label="Sectors"></div>
+    <form class="nw-filters" id="st-filters" role="search" aria-label="Screen stocks">
+      <label class="nw-q"><span class="sw2-sr">Search</span><input type="search" id="st-q" placeholder="Search a company, ticker or ISIN…" autocomplete="off"></label>
+      <label><span>Exchange</span><select id="st-venue"><option value="">All exchanges</option></select></label>
+      <label><span>Sector</span><select id="st-sector"><option value="">All sectors</option></select></label>
+      <label><span>Prices</span><select id="st-cov"><option value="">All listings</option><option value="scan">Daily price (hourly scan)</option><option value="ms">End-of-day close (Marketstack)</option><option value="none">Exchange display only</option></select></label>
+    </form>
+    <div class="sw2-chips" id="st-quick" role="group" aria-label="Quick screens">
+      <button type="button" data-q="" aria-pressed="true">All</button><button type="button" data-q="move3">Moves ≥ 3%</button><button type="button" data-q="sigma2">Unusual (2σ+)</button><button type="button" data-q="vol">Volume ≥ 2.5×</button><button type="button" data-q="news">News this week</button><button type="button" data-q="fund">Annual figures</button><button type="button" data-q="fav">★ My watchlist</button>
+    </div>
+    <p class="nw-count" id="st-count" aria-live="polite">Loading…</p>
+    <div class="cp-table-wrap"><table class="cp-table st-table"><thead><tr>
+      <th scope="col"><span class="sw2-sr">Watchlist</span></th>
+      <th scope="col"><button type="button" data-sort="name">Company</button></th>
+      <th scope="col"><button type="button" data-sort="venue">Exchange</button></th>
+      <th scope="col" class="hide-s"><button type="button" data-sort="sector">Sector</button></th>
+      <th scope="col" class="n"><button type="button" data-sort="price">Last</button></th>
+      <th scope="col" class="n"><button type="button" data-sort="move">Change</button></th>
+      <th scope="col" class="n hide-s"><button type="button" data-sort="sigma">σ</button></th>
+      <th scope="col" class="n hide-s"><button type="button" data-sort="rvol">Volume</button></th>
+      <th scope="col" class="hide-m">30 sessions</th>
+      <th scope="col" class="n hide-s"><button type="button" data-sort="news">News 7d</button></th>
+    </tr></thead><tbody id="st-rows"></tbody></table></div>
+    <button class="nk-button nk-button--ghost nw-more" id="st-more" type="button" hidden>Show more</button>
+
+    <footer class="sw2-foot">
+      <p class="nk-source">Not investment advice. Prices are delayed and shown only where we may show them; sources and licences are on <a href="health.html">Data health</a>.</p>
+      <p class="nk-source"><a href="stocks.html">Classic screener</a> · <a href="index.html">Today</a> · <a href="https://nordl.dev/">nordl.dev</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m07"></script>
+<script type="module" src="sw2/stocks-v2.js?v=s02"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+/* Shared by the rebuilt pages */
+.pg-head{padding:30px 0 14px}
+.pg-head h1{font-size:clamp(28px,2.6vw,40px);font-weight:700;margin:8px 0 8px}
+.pg-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.pg-card-head h2{font-size:18px;margin:0}
+.sw2-spark{display:block;width:120px;height:32px}
+.sw2-spark path{fill:none;stroke-width:1.8;vector-effect:non-scaling-stroke}
+.sw2-spark.up path{stroke:var(--nk-up)}.sw2-spark.down path{stroke:var(--nk-down)}
+.sw2-line{display:block;width:100%;height:auto}
+.sw2-line .grid{stroke:var(--nk-line);stroke-width:1}
+.sw2-line .ax{fill:var(--nk-faint);font:500 11px var(--nk-mono)}
+.sw2-line .ln{fill:none;stroke:var(--nk-accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.sw2-line .area{fill:color-mix(in srgb,var(--nk-accent) 10%,transparent)}
+.sw2-line .cross{stroke:var(--nk-muted)}.sw2-line .pt{fill:var(--nk-accent);stroke:var(--nk-surface);stroke-width:2}
+.sw2-line .hit{fill:transparent;cursor:crosshair}
+.star{border:0;background:transparent;color:var(--nk-faint);font-size:18px;line-height:1;cursor:pointer;min-width:32px;min-height:32px}
+.star.on{color:#f5c451}
+.star:hover{color:#f5c451}
+.muted{color:var(--nk-faint);font-size:12px}
+.hide-s{} .hide-m{}
+@media (max-width:900px){.hide-m{display:none}}
+@media (max-width:640px){.hide-s{display:none}}
+
+/* Market workspace */
+.ws-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:6px}
+.ws-watch{grid-column:span 7}.ws-snap{grid-column:span 5}
+.ws-movers{grid-column:span 6}.ws-sectors{grid-column:span 6}
+.ws-indices{grid-column:span 12}
+.ws-chart{grid-column:span 8}.ws-cover{grid-column:span 4}
+.ws-filings{grid-column:span 12}
+.ws-add{position:relative;max-width:360px;margin:4px 0 10px}
+.ws-add input{width:100%;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--nk-line-2);background:#0b1422;color:var(--nk-text);font:500 14px var(--nk-body-font)}
+.ws-wtable td{vertical-align:middle}
+.ws-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.ws-kpis .nk-value{font-size:24px}
+.ws-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ws-list{list-style:none;margin:6px 0 0;padding:0}
+.ws-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-top:1px solid var(--nk-line)}
+.ws-list li a{color:var(--nk-text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ws-list li span{grid-row:2;font:500 11.5px var(--nk-mono);color:var(--nk-faint)}
+.ws-list li b{grid-row:1/3;grid-column:2;align-self:center;font:600 14px var(--nk-mono)}
+.ws-sec{list-style:none;margin:6px 0 0;padding:0}
+.ws-sec li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(60px,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--nk-line);font-size:14px}
+.ws-sec a{color:var(--nk-text)}
+.ws-sec .bar,.ws-src .bar{display:block;height:8px;border-radius:4px;background:var(--nk-line)}
+.ws-sec .bar i,.ws-src .bar i{display:block;height:100%;border-radius:4px}
+.ws-src .bar i{background:var(--nk-accent)}
+.ws-sec b{font:600 13px var(--nk-mono);color:var(--nk-text)}
+.ws-sec small{font:500 11.5px var(--nk-mono);color:var(--nk-faint)}
+.ws-idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ws-ix .sw2-spark{width:100%;height:40px}
+.ws-chart-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ws-chart-ctl select{min-height:36px;max-width:340px;padding:0 10px;border-radius:10px;border:1px solid var(--nk-line-2);background:#0b1422;color:var(--nk-text);font:500 13.5px var(--nk-body-font)}
+.ws-chart-ctl .sw2-chips{margin:0}
+.ws-chart-value{margin:4px 0 2px;font:500 13px var(--nk-mono);color:var(--nk-muted)}
+.ws-chart-value b{font-size:24px;color:var(--nk-text)}
+.ws-src{list-style:none;margin:10px 0;padding:0}
+.ws-src li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:13.5px}
+.ws-src b{font:600 12.5px var(--nk-mono)}
+.ws-fil{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+@media (max-width:1180px){.ws-watch,.ws-snap,.ws-movers,.ws-sectors,.ws-chart,.ws-cover{grid-column:span 12}}
+@media (max-width:640px){.ws-two{grid-template-columns:1fr}.ws-kpis{grid-template-columns:1fr 1fr}}

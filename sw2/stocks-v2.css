@@ -1,0 +1,12 @@
+@import url("workspace-v2.css");
+.st-sectors{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:6px 0 14px}
+.st-sectors button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;border-radius:12px;border:1px solid var(--nk-line);background:var(--nk-surface);color:var(--nk-body);text-align:left;cursor:pointer;font:600 13px var(--nk-head)}
+.st-sectors button span{font:500 11.5px var(--nk-mono);color:var(--nk-faint)}
+.st-sectors button b{font:600 15px var(--nk-mono)}
+.st-sectors button[aria-pressed=true]{border-color:var(--nk-accent);background:#132a3d;color:var(--nk-text)}
+.st-table th button{border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0}
+.st-table th button[data-dir]::after{content:" ↓"}
+.st-table th button[data-dir=asc]::after{content:" ↑"}
+.st-table td .sw2-spark{width:110px;height:28px}
+.st-table td b.up{color:var(--nk-up)}.st-table td b.down{color:var(--nk-down)}
+.st-table td small{color:var(--nk-faint);font-size:11px;margin-left:3px}

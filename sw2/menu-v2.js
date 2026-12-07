@@ -11,8 +11,8 @@
 (function () {
   "use strict";
   var MENU = [
-    ["Overview", [["Today", "index.html"], ["Market workspace", "workspace.html"], ["Research terminal", "terminal.html"]]],
-    ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks.html"], ["Unlisted companies", "unlisted.html"], ["Price history", "price-history.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
+    ["Overview", [["Today", "index.html"], ["Market workspace", "workspace-v2.html"], ["Research terminal", "terminal.html"]]],
+    ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks-v2.html"], ["Unlisted companies", "unlisted.html"], ["Price history", "price-history.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
     ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare", "compare.html"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
     ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["Classic news & filings", "news.html"], ["Earnings calendar", "calendar.html"]]],
     ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities.html"], ["Materials", "materials.html"], ["Housing", "real-estate.html"], ["Shipping & freight", "shipping.html"]]],
@@ -23,7 +23,8 @@
   // Shown on hover (title), so a name never has to explain everything.
   var DESC = {
     "index.html": "Today's market: map of every tracked company, the day's headline, news and the sector heatmap",
-    "workspace.html": "Dense research view: your saved watchlist, market pulse, signals, economic charts and research shortcuts",
+    "workspace-v2.html": "Your watchlist, the day in numbers, biggest movers, sectors, Taiwan indices, economic charts and new filings",
+    "stocks-v2.html": "Screener over every tracked listing: filter by exchange, sector and price source, sort by move, surprise or volume",
     "terminal.html": "Charts, price history and official datasets for one company or series",
     "news.html": "Company news and exchange filings for the hourly-scan companies, in the classic layout",
     "news-preview.html": "Every headline and filing for all tracked companies, searchable by company, exchange, sector and type",
@@ -35,6 +36,8 @@
   var current = null;
   MENU.forEach(function (g) { g[1].forEach(function (l) { if (!current && l[1].toLowerCase() === page) current = l[1]; }); });
   if (!current && page === "company.html") current = "company-preview.html";
+  if (!current && page === "workspace.html") current = "workspace-v2.html";
+  if (!current && page === "stocks.html") current = "stocks-v2.html";
   var link = function (l, cls, classic) {
     var here = l[1] === current;
     return '<a class="' + cls + (here ? " active" : "") + '" href="' + esc(l[1]) + '"' + (here ? ' aria-current="page"' : "") + (DESC[l[1]] ? ' title="' + esc(DESC[l[1]]) + '"' : "") + ">"
