@@ -6,6 +6,8 @@ on:
       - 'scripts/live_coverage_readback_n51.py'
       - 'scripts/expanded_price_recovery_n75.py'
       - 'tests/test_expanded_price_recovery_n75.py'
+      - 'scripts/euronext_private_recovery_audit.py'
+      - 'tests/test_euronext_private_recovery_audit.py'
   push:
     branches: [main]
     paths:
@@ -13,6 +15,8 @@ on:
       - 'scripts/live_coverage_readback_n51.py'
       - 'scripts/expanded_price_recovery_n75.py'
       - 'tests/test_expanded_price_recovery_n75.py'
+      - 'scripts/euronext_private_recovery_audit.py'
+      - 'tests/test_euronext_private_recovery_audit.py'
   schedule:
     - cron: '45 16 * * 1-5'
   workflow_dispatch:
@@ -34,6 +38,20 @@ jobs:
         run: python scripts/live_coverage_readback_n51.py
       - name: Reconcile expanded price recovery queue
         run: python scripts/expanded_price_recovery_n75.py --out "$RUNNER_TEMP/n75-price-recovery.json"
+      - name: Test private reference reconciliation without credentials
+        run: |
+          python -m pip install defusedxml==0.7.1
+          python -m unittest discover -s tests -p test_euronext_private_recovery_audit.py -v
+      - name: Reconcile existing private Euronext reference (trusted main only)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: |
+          python -m pip install 'boto3>=1.40,<2'
+          python scripts/euronext_private_recovery_audit.py --report "$RUNNER_TEMP/n75-price-recovery.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

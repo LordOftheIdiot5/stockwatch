@@ -132,6 +132,52 @@ def recovery_actions(report,nasdaq,marketstack=None):
     venues=[{"mic":v["mic"],"mapped":groups[(v["mic"],"mapped")],"unmapped":groups[(v["mic"],"unmapped")]} for v in report["byVenue"] if v["remaining"]]
     return {"sources":actions,"identityMappedMissing":sum(v["mapped"] for v in venues),"identityUnmappedMissing":sum(v["unmapped"] for v in venues),"byVenue":venues,"notice":"Recovery priorities only; no source access, retry or publication authorized by this report."}
 
+def configured_recovery_routes(report,marketstack,tradecho,nasdaq):
+    """Exact ID intersections with current missing queue, not provider entitlement.
+    No price fields, credential use, acquisition or changes to the collectors.
+    """
+    def records(doc,label):
+        if not isinstance(doc,dict) or doc.get("schemaVersion")!=1 or not isinstance(doc.get("records"),list):
+            raise ValueError(label+" target schema")
+        ids={}
+        for r in doc["records"]:
+            if not isinstance(r,dict) or not isinstance(r.get("listingId"),str) or not r["listingId"] or not isinstance(r.get("mic"),str) or r["listingId"] in ids:
+                raise ValueError(label+" target identity")
+            ids[r["listingId"]]=r["mic"]
+        return ids
+    ms=records(marketstack,"Marketstack")
+    nd=records(nasdaq,"Nasdaq")
+    if not isinstance(tradecho,dict) or tradecho.get("schemaVersion")!=1 or not isinstance(tradecho.get("listingIds"),list):
+        raise ValueError("TRADEcho target schema")
+    ids=tradecho["listingIds"]
+    if any(not isinstance(i,str) or not i for i in ids) or len(set(ids))!=len(ids) or len(ids)>30:
+        raise ValueError("TRADEcho target identity")
+    tc=set(ids)
+    counts=Counter()
+    combinations=Counter()
+    route_rows=[]
+    missing=report["missing"]
+    if len({r["id"] for r in missing})!=len(missing) or len(missing)!=report["remaining"]:
+        raise ValueError("missing routing scope")
+    for row in missing:
+        ident,mic=row["id"],row["mic"]
+        routes=[]
+        if ms.get(ident)==mic:routes.append("Marketstack")
+        if nd.get(ident)==mic:routes.append("Nasdaq_fixed")
+        if ident in tc and nd.get(ident)==mic:routes.append("TRADEcho_stable")
+        # A reviewed stable TRADEcho target may resolve via the private reference
+        # rather than the public fixed mapping. Record its configured membership
+        # separately, without making an exact public mapping claim.
+        if ident in tc and "TRADEcho_stable" not in routes:routes.append("TRADEcho_stable_reference_review")
+        for route in routes:counts[route]+=1
+        combinations["+".join(routes) if routes else "no_configured_exact_target"]+=1
+        route_rows.append({"id":ident,"mic":mic,"cohort":row["cohort"],"identityMappingAvailable":row["identityMappingAvailable"],"configuredRoutes":routes})
+    return {"remaining":len(missing),"configuredTargetCounts":{"Marketstack":len(ms),"Nasdaq_fixed":len(nd),"TRADEcho_stable":len(tc)},
+        "missingRouteCounts":dict(counts),"overlapGroups":dict(combinations),
+        "missingWithConfiguredTarget":sum(bool(r["configuredRoutes"]) for r in route_rows),
+        "missingWithoutConfiguredTarget":sum(not r["configuredRoutes"] for r in route_rows),
+        "rows":route_rows,"notice":"Public configured target intersections only. Private reference mappings and other provider coverage are not enumerated; no access, acquisition, eligibility or net coverage claim."}
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--out",required=True,type=Path);args=parser.parse_args()
     base=json.loads((ROOT/"data/listing-coverage-v1.json").read_text());expansion=json.loads((ROOT/"data/grid-listing-expansion-v1.json").read_text())
@@ -153,6 +199,13 @@ def main():
     except (OSError,ValueError):
         marketstack=None
     report["recoveryActions"]=recovery_actions(report,report["nasdaqPublicHealth"],marketstack)
+    routes=configured_recovery_routes(report,
+        json.loads((ROOT/"data/marketstack-targets-v1.json").read_text()),
+        json.loads((ROOT/"deploy/nasdaq-current/lseg-nordic-targets.json").read_text()),
+        json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text()))
+    report["configuredRecoveryRoutes"]=routes
+
     args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
-    print("N75_EXPANDED_PRICE_QUEUE "+json.dumps({k:v for k,v in report.items() if k!="missing"}),flush=True)
+    print("N75_EXPANDED_PRICE_QUEUE "+json.dumps({k:v for k,v in report.items() if k not in {"missing","configuredRecoveryRoutes"}}),flush=True)
+    print("CF01_CONFIGURED_RECOVERY_ROUTES "+json.dumps({k:v for k,v in routes.items() if k!="rows"}),flush=True)
 if __name__=="__main__":main()
