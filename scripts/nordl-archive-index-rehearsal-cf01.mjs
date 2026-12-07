@@ -34,6 +34,10 @@ async function main(){
  let input='';for await(const chunk of process.stdin){input+=chunk;if(input.length>100000)throw Error('input_bound');}
  const x=JSON.parse(input);if(typeof x.key!=='string'||typeof x.receipt!=='string')throw Error('input_schema');
  const raw=Buffer.from(x.receipt,'base64');
- console.log(JSON.stringify(await rehearse(x.key,raw)));
+ if(process.argv[2]==='--plan'){
+  await rehearse(x.key,raw);
+  console.log(JSON.stringify(archiveIndexPlan(x.key,raw)));
+ }else if(process.argv.length===2)console.log(JSON.stringify(await rehearse(x.key,raw)));
+ else throw Error('unsupported_mode');
 }
 try{await main();}catch{console.error('archive_index_rehearsal_failed');process.exitCode=1;}
