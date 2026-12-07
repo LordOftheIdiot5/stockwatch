@@ -49,6 +49,7 @@ jobs:
       - name: Check existing configuration and snapshot without provider requests
         env:
           STOCKWATCH_MARKETSTACK_API_KEY: ${{ secrets.STOCKWATCH_MARKETSTACK_API_KEY }}
+          STOCKWATCH_MARKETSTACK_REVIEWED_AFTER: ${{ vars.STOCKWATCH_MARKETSTACK_REVIEWED_AFTER }}
           STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
@@ -70,6 +71,7 @@ jobs:
       - name: Rotate 4 oldest listings, validate, merge into the private R2 object
         env:
           STOCKWATCH_MARKETSTACK_API_KEY: ${{ secrets.STOCKWATCH_MARKETSTACK_API_KEY }}
+          STOCKWATCH_MARKETSTACK_REVIEWED_AFTER: ${{ vars.STOCKWATCH_MARKETSTACK_REVIEWED_AFTER }}
           STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
