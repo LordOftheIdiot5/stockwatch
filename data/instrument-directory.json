@@ -1,55 +1,55 @@
 {
-  "generated": "2026-12-04T15:12:43Z",
+  "generated": "2026-12-07T12:56:28Z",
   "sourceUrl": "https://www.openfigi.com/api/documentation",
   "notice": "Reference records only; not independently verified primary listings or monitored prices. Per-venue results may overlap at issuer or share-class level.",
   "venues": {
     "XOSL": {
       "status": "ok",
-      "records": 1323,
+      "records": 1322,
       "complete": true,
-      "checkedAt": "2026-12-04T15:10:24Z"
+      "checkedAt": "2026-12-07T12:54:02Z"
     },
     "XSTO": {
       "status": "ok",
-      "records": 421,
+      "records": 420,
       "complete": true,
-      "checkedAt": "2026-12-04T15:10:43Z"
+      "checkedAt": "2026-12-07T12:54:21Z"
     },
     "XCSE": {
       "status": "ok",
       "records": 116,
       "complete": true,
-      "checkedAt": "2026-12-04T15:10:50Z"
+      "checkedAt": "2026-12-07T12:54:29Z"
     },
     "XHEL": {
       "status": "ok",
-      "records": 154,
+      "records": 155,
       "complete": true,
-      "checkedAt": "2026-12-04T15:10:57Z"
+      "checkedAt": "2026-12-07T12:54:36Z"
     },
     "XETR": {
       "status": "partial",
       "records": 105,
       "complete": false,
-      "checkedAt": "2026-12-04T15:11:30Z"
+      "checkedAt": "2026-12-07T12:55:09Z"
     },
     "XPAR": {
       "status": "ok",
       "records": 742,
       "complete": true,
-      "checkedAt": "2026-12-04T15:12:00Z"
+      "checkedAt": "2026-12-07T12:55:40Z"
     },
     "XAMS": {
       "status": "ok",
       "records": 124,
       "complete": true,
-      "checkedAt": "2026-12-04T15:12:07Z"
+      "checkedAt": "2026-12-07T12:55:48Z"
     },
     "XLON": {
       "status": "partial",
       "records": 474,
       "complete": false,
-      "checkedAt": "2026-12-04T15:12:40Z"
+      "checkedAt": "2026-12-07T12:56:24Z"
     }
   },
   "records": [
@@ -822,13 +822,13 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG000BGG9X8",
-      "name": "HAL TRUST",
+      "figi": "BBG0277BX5T1",
+      "name": "HAL HOLDING NV",
       "ticker": "HAL",
       "mic": "XAMS",
       "venue": "Amsterdam",
-      "shareClassFIGI": "BBG001S74827",
-      "compositeFIGI": "BBG000BGG9J4",
+      "shareClassFIGI": "BBG0277BX5X6",
+      "compositeFIGI": "BBG0277BX5S2",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -4122,18 +4122,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG000BFQRT4",
-      "name": "UMT UNITED MOBILITY TECHNOLO",
-      "ticker": "WAI",
-      "mic": "XETR",
-      "venue": "XETRA",
-      "shareClassFIGI": "BBG001SGM9M3",
-      "compositeFIGI": "BBG000BFQQQ9",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG000BFN8J0",
       "name": "UNICREDIT SPA",
       "ticker": "CRIN",
@@ -4189,6 +4177,18 @@
       "venue": "XETRA",
       "shareClassFIGI": "BBG001S6VJH9",
       "compositeFIGI": "BBG000BF82S0",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG000BFQRT4",
+      "name": "WAYDEAR AG",
+      "ticker": "WAI",
+      "mic": "XETR",
+      "venue": "XETRA",
+      "shareClassFIGI": "BBG001SGM9M3",
+      "compositeFIGI": "BBG000BFQQQ9",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -5413,6 +5413,18 @@
       "venue": "Helsinki",
       "shareClassFIGI": "BBG00BP1ZKD8",
       "compositeFIGI": "BBG00BP1ZKF6",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG0277DM0X5",
+      "name": "RAINMAKER OYJ",
+      "ticker": "RAINMKR",
+      "mic": "XHEL",
+      "venue": "Helsinki",
+      "shareClassFIGI": "BBG01GHDBZ88",
+      "compositeFIGI": "BBG01GHDBZ79",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -21858,18 +21870,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG00ZSJDYW6",
-      "name": "NORSE ATLANTIC ASA",
-      "ticker": "NORSE",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG00ZSJDZ08",
-      "compositeFIGI": "BBG00ZSJDYV7",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG000C34KL7",
       "name": "NORSK HYDRO ASA",
       "ticker": "NHY",
@@ -28074,18 +28074,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG00HPSV0B6",
-      "name": "ALVEEN SA",
-      "ticker": "MLALV",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG00HPSV0D4",
-      "compositeFIGI": "BBG00HPSV099",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG011JD3W85",
       "name": "AMA CORP PLC",
       "ticker": "ALAMA",
@@ -28938,18 +28926,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG01YYPDBF6",
-      "name": "BOUYGUES NV26",
-      "ticker": "ENNV",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG01YYPDC37",
-      "compositeFIGI": "BBG01YYPDBD8",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG000BBXV34",
       "name": "BOUYGUES SA",
       "ticker": "EN",
@@ -28957,6 +28933,18 @@
       "venue": "Paris",
       "shareClassFIGI": "BBG001S5YH82",
       "compositeFIGI": "BBG000BBXSY7",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG0277M72R5",
+      "name": "BOUYGUES SA-NV27",
+      "ticker": "ENNV",
+      "mic": "XPAR",
+      "venue": "Paris",
+      "shareClassFIGI": "BBG0277M7393",
+      "compositeFIGI": "BBG0277M72Q6",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -33450,18 +33438,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG0118H8ZX8",
-      "name": "NAM R SA",
-      "ticker": "ALNMR",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG01184MZM3",
-      "compositeFIGI": "BBG01184MZL4",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG003CRPJP4",
       "name": "NANOBIOTIX",
       "ticker": "NANO",
@@ -35526,6 +35502,30 @@
       "quoteStatus": "not_connected"
     },
     {
+      "figi": "BBG01YYNKYC6",
+      "name": "TELEVISION FRANCAISE 1 NV26",
+      "ticker": "2701690D",
+      "mic": "XPAR",
+      "venue": "Paris",
+      "shareClassFIGI": "BBG01YYNKYF3",
+      "compositeFIGI": "BBG01YYNKYB7",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG0277M1MP9",
+      "name": "TELEVISION FRANCAISE-NV27",
+      "ticker": "TFINV",
+      "mic": "XPAR",
+      "venue": "Paris",
+      "shareClassFIGI": "BBG0277M1N40",
+      "compositeFIGI": "BBG0277M1MM2",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
       "figi": "BBG001XZ8PV5",
       "name": "TELEVISTA SA - REGP",
       "ticker": "MLVST",
@@ -37208,7 +37208,7 @@
     {
       "figi": "BBG026BW7334",
       "name": "BIOINVENT I-BTA",
-      "ticker": "2693299D",
+      "ticker": "BINVBTA",
       "mic": "XSTO",
       "venue": "Stockholm",
       "shareClassFIGI": "BBG026BW7398",
@@ -39949,18 +39949,6 @@
       "venue": "Stockholm",
       "shareClassFIGI": "BBG001SPP3S7",
       "compositeFIGI": "BBG000R0CC90",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG025PNR0T7",
-      "name": "OREXO AB-BTA",
-      "ticker": "ORXBTA",
-      "mic": "XSTO",
-      "venue": "Stockholm",
-      "shareClassFIGI": "BBG025PNR268",
-      "compositeFIGI": "BBG025PNR0Q0",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
