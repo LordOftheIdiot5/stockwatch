@@ -249,6 +249,8 @@ jobs:
         run: |
           node --check sw2/news-desk-v2.js
           python tests/browser_check_news_desk_v2.py
+          node --check sw2/calendar-v2.js
+          python tests/browser_check_calendar_v2.py
       - name: Preserve Batch 4 screenshots
         if: always()
         uses: actions/upload-artifact@v5

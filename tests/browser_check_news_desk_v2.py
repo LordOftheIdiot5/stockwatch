@@ -36,8 +36,15 @@ try:
             page.wait_for_function("document.querySelector('#newsScope').getAttribute('aria-pressed')==='true'")
             assert f"{len(archive['items'])} available" in page.locator("#newsCount").inner_text()
             page.locator("#relevance").select_option("strong")
-            allowed={r.get("headline") or r.get("english") for r in archive["items"] if r.get("match")=="issuer_code" and r.get("sourceIssuer") and r.get("regulatory") is True and r.get("relevance")=="strong"}
-            assert all(t.removesuffix(" ↗") in allowed for t in page.locator("#newsGroups .news-item-title").all_inner_texts())
+            allowed={r["id"]:r for r in archive["items"] if r.get("match")=="issuer_code" and r.get("sourceIssuer") and r.get("regulatory") is True and r.get("relevance")=="strong"}
+            displayed=page.locator("#newsGroups .news-item")
+            assert displayed.count()>0
+            for item in displayed.all():
+                rid=item.get_attribute("data-record-id")
+                assert rid in allowed and item.get_attribute("data-evidence")=="strong",rid
+                source=allowed[rid]
+                assert " ".join(item.locator(".news-item-title").inner_text().removesuffix(" ↗").split())==" ".join((source.get("headline") or source.get("english")).split()),rid
+                assert item.locator(".news-item-title a").get_attribute("href")==source["url"],rid
             page.locator("#q").fill("no-such-headline-xyz")
             assert "No articles" in page.locator("#newsGroups").inner_text()
             page.locator("#q").fill("")
