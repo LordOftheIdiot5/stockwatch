@@ -76,6 +76,7 @@ async function showNews(){
    catch{oldItems=[];$('archivedResults').innerHTML='<div class="notice">Could not load the selected archived month.</div>'}
  });
 }
+const productsLink=document.querySelector('.sw2-nav a[href="data-products.html"]');if(productsLink)productsLink.href="data-products-v2.html";
 const calendarLink=document.querySelector('.sw2-nav a[href="calendar.html"]');if(calendarLink)calendarLink.href="calendar-v2.html";
 const preview=document.querySelector('.sw2-nav a[href="news.html"]');
 if(preview){preview.href="news-desk-v2.html";for(const a of document.querySelectorAll(".sw2-nav a[aria-current]")){a.removeAttribute("aria-current");a.classList.remove("active");}preview.classList.add("active");preview.setAttribute("aria-current","page");}
