@@ -1,0 +1,32 @@
+/* Stockwatch classic pages in the new Nordl look (dark theme).
+   Loaded last on every classic page. It only re-points the classic design tokens (--sw-*) and type
+   to the nordl-kit palette (colours only), so layouts, scripts and their checks are unchanged. The light theme keeps
+   its own tokens. Heatmap tiles use the same colour-blind-safe blue (up) / orange (down) scale as the
+   front page. */
+html body:not([data-theme="light"]) {
+  --sw-bg: #0a101b;
+  --sw-surface: #101a2a;
+  --sw-card: #101a2a;
+  --sw-card-hi: #14223a;
+  --sw-sidebar: #0b1320;
+  --sw-edge: #1d2a40;
+  --sw-edge-soft: #16233a;
+  --sw-text: #eef3fa;
+  --sw-muted: #97a6bd;
+  --sw-dim: #8494ad;
+  --sw-radius: 16px;
+  --sw-shadow: 0 14px 40px rgba(0, 0, 0, .28);
+  --sw-heat-pos: #1d4f7c;
+  --sw-heat-neg: #7d4220;
+  --sw-heat-ink: #f4f8ff;
+  background: #0a101b;
+}
+
+/* Type stays the classic pages' own: a different font changes line heights and moves tested layouts. */
+
+/* Panels and cards: the kit's rounded, flat surfaces. */
+html body:not([data-theme="light"]) :is(.sw-panel, .sw-card, .sw-ws-module, .sw-kpi) { border-color: var(--sw-edge); }
+html body:not([data-theme="light"]) .sw-main { background: #0a101b; }
+
+/* Header-only classic pages (directory, search, methodology, about, data products, unlisted). */
+html body:not([data-theme="light"]) > header { background: #0b1320; border-bottom: 1px solid #1d2a40; }

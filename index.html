@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p06">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p08">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -90,12 +90,20 @@
               <input id="sw2-search" type="search" placeholder="Find a company…" autocomplete="off" aria-controls="sw2-results" aria-expanded="false">
               <ul id="sw2-results" class="sw2-results" role="listbox" hidden></ul>
             </div>
+            <button type="button" class="sw2-play" id="sw2-play" aria-pressed="false" title="Replay the last 30 trading sessions of the hourly-scan companies">▶ Last 30 sessions</button>
             <div class="sw2-zoom" role="group" aria-label="Map zoom">
               <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
               <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
               <button type="button" data-zoom="reset" aria-label="Back to Europe">⤢</button>
               <button type="button" data-zoom="world" aria-label="Show the whole world" class="sw2-world">World</button>
             </div>
+          </div>
+          <div class="sw2-replay" id="sw2-replay" hidden>
+            <button type="button" id="sw2-replay-toggle" aria-label="Pause">❚❚</button>
+            <label class="sw2-sr" for="sw2-replay-range">Trading session</label>
+            <input type="range" id="sw2-replay-range" min="1" max="29" value="1">
+            <p id="sw2-replay-label" aria-live="polite"></p>
+            <div class="sw2-replay-bar" aria-hidden="true"><i class="up"></i><i class="flat"></i><i class="down"></i></div>
           </div>
           <div class="sw2-map-stage" id="sw2-map-stage"></div>
           <ul class="sw2-exlist" id="sw2-exlist" aria-label="Exchanges: click to zoom to one"></ul>
@@ -165,6 +173,6 @@
 </div>
 <div class="sw2-tip" id="sw2-tip" role="tooltip" hidden></div>
 <script src="sw2/menu-v2.js?v=m07"></script>
-<script type="module" src="sw2/stockwatch-v2.js?v=p07"></script>
+<script type="module" src="sw2/stockwatch-v2.js?v=p08"></script>
 </body>
 </html>
