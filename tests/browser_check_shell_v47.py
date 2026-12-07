@@ -24,7 +24,7 @@ try:
                     summary=mobile.locator("summary")
                     summary.click()
                     assert mobile.locator(".sw-mobile-drawer").is_visible(),name
-                    assert mobile.locator("a[href='search.html']").last.is_visible(),name
+                    assert mobile.locator("a[href='search-v2.html']").last.is_visible(),name
                     page.keyboard.press("Escape")
                     assert not mobile.locator(".sw-mobile-drawer").is_visible(),name
                     assert mobile.evaluate("(e)=>Math.round(e.getBoundingClientRect().bottom)===innerHeight"),name
@@ -37,7 +37,7 @@ try:
                     else:
                         assert page.locator(".sw-side a[href='terminal-v2.html']").count()==1,name
                         assert page.locator(".sw-side a[href='company-preview.html']").count()==1,name
-                        assert page.locator(".sw-side a[href='intelligence.html']").count()==1,name
+                        assert page.locator(".sw-side a[href='intelligence-v2.html']").count()==1,name
                         links=page.locator(".sw-side .sw-nav a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
                         assert len(links)==len(set(links)), (name,links)
                 # Verify the shared navigation remains in bounds. Existing page-specific

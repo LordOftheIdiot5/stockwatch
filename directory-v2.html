@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrument directory | Nordl Stockwatch</title>
+<meta name="description" content="Search European common-stock reference instruments and OpenFIGI venue coverage.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/directory-v2.css?v=d01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="directory.html">Classic instrument directory</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Reference research · <a href="directory.html">classic directory</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head" aria-labelledby="pg-title">
+      <p class="nk-label">Reference research / instrument identity</p>
+      <h1 id="pg-title">Instrument directory</h1>
+      <p class="sw2-lede">Find European common-stock reference instruments by company name, ticker, FIGI, share class, composite FIGI or trading venue. These records are not necessarily primary listings or unique companies.</p>
+      <p class="nk-source">OpenFIGI symbology metadata only. No prices are connected in this directory, and no market-data rights or verified listing identity are implied. <a href="stocks-v2.html">Monitored listings ↗</a></p>
+    </section>
+    <div class="dir-kpis" aria-label="Directory coverage">
+      <div class="nk-card"><span class="nk-label">Reference records</span><strong id="dir-records">—</strong><small>Not unique issuers</small></div>
+      <div class="nk-card"><span class="nk-label">Venues with records</span><strong id="dir-venues">—</strong><small>Trading MICs</small></div>
+      <div class="nk-card"><span class="nk-label">Complete collections</span><strong id="dir-complete">—</strong><small>Provider traversal status</small></div>
+      <div class="nk-card"><span class="nk-label">Partial collections</span><strong id="dir-partial">—</strong><small>Coverage not exhaustive</small></div>
+    </div>
+    <section class="nk-card dir-panel" aria-labelledby="dir-heading">
+      <div class="pg-card-head"><h2 id="dir-heading">Search reference instruments</h2><span id="dir-matches" class="nk-source" role="status">Loading</span></div>
+      <div class="dir-controls" role="search" aria-label="Filter reference instruments">
+        <label>Instrument name or identifier<input id="dir-query" type="search" maxlength="250" placeholder="Name, ticker, FIGI or MIC"></label>
+        <label>Trading venue<select id="dir-venue"><option value="">All venues</option></select></label>
+        <button id="dir-clear" type="button" class="nk-button nk-button--ghost">Clear filters</button>
+      </div>
+      <p id="dir-status" role="status" class="nk-source">Reading existing published reference snapshot…</p>
+      <div class="dir-table" tabindex="0" role="region" aria-label="Instrument reference results">
+        <table class="nk-table"><thead><tr><th scope="col">Instrument</th><th scope="col">Venue / MIC</th><th scope="col">FIGI</th><th scope="col">Share-class / composite FIGI</th><th scope="col">Research</th></tr></thead><tbody id="dir-rows"></tbody></table>
+      </div>
+      <div class="dir-pager"><button id="dir-prev" class="nk-button nk-button--ghost" type="button" disabled>Previous</button><span id="dir-page" class="nk-source"></span><button id="dir-next" class="nk-button nk-button--ghost" type="button" disabled>Next</button></div>
+      <p class="nk-source">The stock research link is a ticker search, not an asserted instrument match. Check venue and identifiers before linking to a monitored company.</p>
+    </section>
+    <section class="nk-card dir-panel" aria-labelledby="dir-coverage-heading">
+      <h2 id="dir-coverage-heading">Collection coverage by venue</h2>
+      <p class="nk-source">A completed source traversal is not a guarantee of complete exchange coverage. Partial and failed collections can retain earlier reference records.</p>
+      <div id="dir-coverage" class="dir-coverage"></div>
+      <p id="dir-notice" class="nk-source"></p>
+      <p class="nk-source">Original source: <a href="https://www.openfigi.com/api/documentation" target="_blank" rel="noopener noreferrer">OpenFIGI documentation ↗</a> · <a href="research.html">Research methodology</a> · <a href="health.html">Data health</a></p>
+    </section>
+    <footer class="sw2-foot">
+      <p class="nk-source">Reference research only. <a href="directory.html">Classic directory</a> · <a href="health.html">Data health</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m10"></script>
+<script type="module" src="sw2/directory-v2.js?v=d01"></script>
+</body>
+</html>

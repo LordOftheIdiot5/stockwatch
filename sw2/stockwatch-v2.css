@@ -260,3 +260,6 @@ h2{font-size:clamp(20px,1.6vw,24px);font-weight:600;margin:4px 0 6px}
 @media (prefers-reduced-motion:reduce){.sw2-map-svg .dot{transition:none}.sw2-map-svg .replay-ring{animation:none;opacity:.8}}
 @media (max-width:560px){.sw2-replay{grid-template-areas:"btn range" "label label" "bar bar";grid-template-columns:auto 1fr}.sw2-play{order:4}}
 .sw2-map-svg .dot.trk.msd{opacity:1}
+
+/* Batch 3 shared global index entry point; no data fetch until navigation. */
+.sw2-global-search{display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 320px;margin:6px 0}.sw2-global-search input{min-width:0;flex:1;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line);border-radius:6px;padding:8px;font:inherit}.sw2-global-search button{border:1px solid var(--nk-line);background:#17263a;color:var(--nk-text);padding:8px 10px;border-radius:6px;font:inherit;cursor:pointer}.sw2-global-search :focus-visible{outline:2px solid #63a9e5;outline-offset:2px}@media(max-width:1050px){.sw2-global-search{order:6;flex:1 1 100%;margin:0 0 8px}}

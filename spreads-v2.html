@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B share spreads | Nordl Stockwatch</title>
+<meta name="description" content="Compare share-class ratios, dated observations, price freshness and hypothetical transaction costs.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/spreads-v2.css?v=a02">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="spreads.html">Classic A/B spreads</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Share-class research · <a href="spreads.html">classic spreads</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head"><p class="nk-label">Market research / share classes</p><h1>A/B share spreads</h1><p class="sw2-lede">Compare two share classes of the same business. Inspect dated relative prices, historical variation, liquidity and hypothetical switching costs.</p><p class="nk-source">A/B ratios are descriptive research, not a buy or sell instruction. Voting rights, dividends, tax, liquidity and corporate actions may differ.</p></section>
+    <div class="ab-kpis ab-grid"><article class="nk-card"><span class="nk-label">Tracked pairs</span><strong id="ab-count">—</strong></article><article class="nk-card"><span class="nk-label">Eligible last closed comparison session</span><strong id="ab-fresh-count">—</strong><small id="ab-target"></small><small id="ab-latest-session"></small></article><article class="nk-card"><span class="nk-label">Low-drift heuristic</span><strong id="ab-stable">—</strong><small>Not a formal stationarity test</small></article><article class="nk-card"><span class="nk-label">Reference candidates</span><strong id="ab-candidate-count">—</strong><small>Not included in tracked pairs</small></article></div>
+    <nav class="ab-jump" aria-label="Share-class research sections"><a href="#ab-watchlist">Watchlist</a><a href="#ab-detail">Pair &amp; history</a><a href="#ab-scenario">Calculator</a><a href="#abDiscovery">Research candidates</a></nav><section class="nk-card ab-panel" id="ab-watchlist"><h2>Share-class watchlist</h2><p id="ab-status" class="nk-source" role="status">Loading scanner context…</p><p class="nk-source">Sorted by absolute reported deviation; hypothetical round trip: 100 shares, 0.15% broker fee and 0.20% slippage per leg, 2σ threshold. Not ranked by investment attractiveness.</p><div class="ab-table" tabindex="0" role="region" aria-label="Share-class watchlist"><table class="nk-table"><thead><tr><th>Company / price date</th><th>A/B ratio</th><th>Deviation</th><th>Review direction</th><th>Hypothetical net</th><th>Data status</th></tr></thead><tbody id="ab-rows"></tbody></table></div><details><summary>Provider diagnostics</summary><div id="ab-feed" class="ab-table" tabindex="0"></div></details></section>
+    <section class="nk-card ab-panel" id="ab-detail"><h2>Pair research</h2><label class="ab-field">Select pair<select id="ab-pair"></select></label><div id="ab-summary" class="ab-grid"></div><div id="ab-reference"></div><h3>Historical ratio observations</h3><div class="ab-windows" role="group" aria-label="History range"><button class="nk-button nk-button--ghost" data-days="30">1M</button><button class="nk-button nk-button--ghost" data-days="90">3M</button><button class="nk-button nk-button--ghost" data-days="365">1Y</button><button class="nk-button nk-button--ghost" data-days="0">All</button></div><p id="ab-history-status" class="nk-source" role="status"></p><div id="ab-chart"></div><div id="ab-inspect"></div><div id="ab-statistics" class="ab-grid"></div><p id="ab-episodes" class="nk-source"></p><h3>Rolling ratio references</h3><p class="nk-source">Scanner summary statistics by number of trading observations, not calendar days.</p><div id="ab-rolling" class="ab-grid"></div><p id="ab-links" class="nk-source"></p></section>
+    <section class="nk-card ab-panel" id="ab-scenario"><h2>Share-class switching calculator</h2><p class="nk-source">Illustrative conversion at reported scanner prices, not executable bid/ask quotes. Tax, FX, voting rights, settlement and liquidity constraints are excluded.</p><div class="ab-controls"><label>Direction<select id="abDirection"><option value="A-to-B">Sell A · buy B</option><option value="B-to-A">Sell B · buy A</option></select></label><label>Shares held<input id="abHoldings" type="number" min="1" max="100000000" step="1" value="100"></label><label>Broker fee per leg (%)<input id="abFee" type="number" min="0" max="10" step=".05" value=".15"></label><label>Slippage per leg (%)<input id="abSlippage" type="number" min="0" max="10" step=".05" value=".20"></label><label>Minimum fee per leg<input id="abFlat" type="number" min="0" max="1000000" step="1" value="0"></label></div><div id="abCalcResult" class="ab-grid" role="status"></div><p id="ab-liquidity" class="nk-source"></p><h3>Browser-local threshold monitor</h3><div class="ab-controls"><label class="ab-check"><input id="abFollow" type="checkbox"> Watch this pair</label><label>Z-score threshold<select id="abThreshold"><option value="1">1.0σ</option><option value="1.5">1.5σ</option><option value="2">2.0σ</option><option value="2.5">2.5σ</option></select></label></div><p id="abAlertText" role="status"></p><p class="nk-source">No push or email. Threshold review requires matched fresh prices, drift and range checks, and positive hypothetical net after four legs. No mean-reversion guarantee.</p></section>
+    <section class="nk-card ab-panel" id="abDiscovery"><h2>Additional A/B research candidates</h2><p id="ab-candidate-status" class="nk-source"></p><div id="ab-candidates" class="ab-grid" tabindex="0" role="region" aria-label="Additional reference candidates"></div><p class="nk-source">Reference metadata does not establish active listing status, equal economic rights or liquidity. Candidates are separate from tracked pairs. <a href="directory-v2.html">Instrument directory ↗</a></p></section>
+    <footer class="sw2-foot">
+      <p class="nk-source">Share-class research only. <a href="spreads.html">Classic spreads</a> · <a href="health.html">Data health</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m10"></script>
+<script src="quant-v53.js?v=53"></script>
+<script src="native-chart.js?v=113-history-rights"></script>
+<script type="module" src="sw2/spreads-v2.js?v=a02"></script>
+</body>
+</html>

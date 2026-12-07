@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global research search | Nordl Stockwatch</title>
+<meta name="description" content="Search existing public company, instrument, news, dataset and freight research metadata.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/search-v2.css?v=s01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="search.html">Classic global search</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Discovery · <a href="search.html">classic search</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head" aria-labelledby="pg-title">
+      <p class="nk-label">Discovery / public research index</p>
+      <h1 id="pg-title">Global research search</h1>
+      <p class="sw2-lede">Find companies, reference instruments, news, datasets, research products and freight routes across Stockwatch's existing public indexes.</p>
+      <p class="nk-source">Search results are metadata, not verified live prices or investment recommendations. Source availability and collection limits are shown below.</p>
+    </section>
+    <section class="nk-card sr-panel" aria-labelledby="sr-heading">
+      <h2 id="sr-heading">Search research</h2>
+      <form id="sr-form" class="sr-controls" role="search">
+        <label>Search terms<input id="sr-q" name="q" type="search" maxlength="180" placeholder="Company, ticker, FIGI, news or dataset"></label>
+        <label>Category<select id="sr-kind" name="kind"><option value="all">All categories</option><option>Company</option><option>Instrument</option><option>News</option><option>Dataset</option><option>Product</option><option>Freight route</option></select></label>
+        <button class="nk-button" type="submit">Search</button>
+        <button id="sr-clear" class="nk-button nk-button--ghost" type="button">Clear</button>
+      </form>
+      <p id="sr-status" class="nk-source" role="status">Loading public indexes…</p>
+      <div id="sr-results" class="sr-results"></div>
+      <div class="sr-pager"><button id="sr-prev" class="nk-button nk-button--ghost" type="button" disabled>Previous</button><span id="sr-page" class="nk-source"></span><button id="sr-next" class="nk-button nk-button--ghost" type="button" disabled>Next</button></div>
+    </section>
+    <section class="nk-card sr-panel" aria-labelledby="sr-sources-heading">
+      <h2 id="sr-sources-heading">Public index availability</h2>
+      <p class="nk-source">Loaded means the existing index could be read; it does not certify completeness, freshness, prices or redistribution rights. Counts are searchable entries, not unique issuers.</p>
+      <div id="sr-counts" class="sr-counts"></div>
+      <div id="sr-sources" class="sr-counts"></div>
+    </section>
+    <footer class="sw2-foot">
+      <p class="nk-source">Public metadata only. <a href="search.html">Classic search</a> · <a href="health.html">Data health</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m10"></script>
+<script src="brand/global-search.js?v=57"></script>
+<script type="module" src="sw2/search-v2.js?v=s01"></script>
+</body>
+</html>

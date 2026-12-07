@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligence graph | Nordl Stockwatch</title>
+<meta name="description" content="Explore issuer-disclosed relationships, instrument classifications, ownership evidence and regional energy context.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/intelligence-v2.css?v=i02">
+<link rel="stylesheet" href="industry-v55.css?v=55">
+<link rel="stylesheet" href="native-chart.css?v=49">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="intelligence.html">Classic intelligence graph</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Evidence research · <a href="intelligence.html">classic intelligence graph</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head">
+      <p class="nk-label">Company research / evidence network</p>
+      <h1>Intelligence graph</h1>
+      <p class="sw2-lede">Explore who supplies, finances or invests in whom, and distinguish documented issuer disclosures from instrument classifications and regional market context.</p>
+      <p class="nk-source">Amounts are announced or reported, not realized cash flows. A shared sector is not proof of a commercial relationship.</p>
+    </section>
+      <nav class="ig-jump" aria-label="Research sections"><a href="#commercialNetwork">Commercial evidence</a><a href="#instrumentGraph">Instrument graph</a><a href="#sharedEnergyContext">Energy context</a><a href="#usResearch">US research cohort</a></nav>
+    <div class="ig-grid ig-kpis" aria-label="Evidence coverage">
+      <article class="nk-card"><span class="nk-label">Documented entities</span><strong id="ig-entities">—</strong></article>
+      <article class="nk-card"><span class="nk-label">Disclosed relationships</span><strong id="ig-edges">—</strong></article>
+      <article class="nk-card"><span class="nk-label">Unverified review leads</span><strong id="ig-leads">—</strong><small>Excluded from graph</small></article>
+      <article class="nk-card"><span class="nk-label">Curated instrument records</span><strong id="ig-listings">—</strong><small>Not unique companies</small></article>
+    </div>
+    <section class="nk-card ig-panel" id="commercialNetwork">
+      <h2>Commercial &amp; capital relationships</h2>
+      <p class="nk-source" id="ig-commercial-status" role="status">Loading disclosed relationships…</p>
+      <div class="ig-controls"><label>Company<select id="ig-company"></select></label><label>Relationship<select id="ig-kind"><option value="all">All types</option></select></label><label>Depth<select id="ig-hops"><option value="1">Direct</option><option value="2">Two hops</option></select></label></div>
+      <div id="ig-network" tabindex="0" role="region" aria-label="Directional relationship network"></div>
+      <div id="ig-photo"></div>
+      <h3>Source-backed connections</h3><p class="nk-source ig-mobile-hint">Scroll the evidence list to inspect every matching record.</p><div id="ig-records" class="ig-grid" tabindex="0" role="region" aria-label="All matching disclosed relationships"></div>
+      <p class="nk-source">Arrows follow goods/services or announced capital relationships, not necessarily payment direction. Unverified news leads never become edges.</p>
+    </section>
+    <section class="nk-card ig-panel" id="instrumentGraph">
+      <h2>Instrument graph</h2>
+      <p class="nk-source" id="ig-instrument-status" role="status">Loading curated research universe…</p>
+      <div class="ig-controls"><label>Filter listings<input id="ig-query" type="search" placeholder="Name or ticker"></label><label>Selected listing<select id="ig-listing"></select></label></div>
+      <div id="ig-instrument"></div>
+      <h3>Disclosed ownership &amp; investment economics</h3><div id="ig-ownership" class="ig-grid"></div>
+      <h3>Sector research context</h3><div id="ig-context" class="ig-grid"></div>
+      <div id="ig-drivers"></div>
+      <h3>Other listings in this sector</h3><p class="nk-source" id="ig-peer-status"></p><div id="ig-peers" class="ig-grid" tabindex="0" role="region" aria-label="Sector peer listings"></div><button id="ig-more" class="nk-button nk-button--ghost" type="button" hidden>Show more peers</button>
+    </section>
+    <section class="nk-card ig-panel" id="sharedEnergyContext">
+      <h2>Norwegian hydro capacity</h2>
+      <p id="sharedEnergyStatus" class="nk-source" role="status">Loading shared energy data…</p><div id="sharedEnergyRows"></div>
+      <p class="nk-source">Regional reported nameplate capacity, not production or company exposure. <a href="https://energy.nordl.dev/">Nordl Energy ↗</a> · <a href="https://api.nve.no/web/Powerplant/GetHydroPowerPlantsInOperation">NVE</a> · <a href="https://data.norge.no/nlod/">NLOD</a> · <a href="https://energy.nordl.dev/data/hydro-plants-v1.json">Source snapshot</a></p>
+    </section>
+    <section class="nk-card ig-panel" id="usResearch"><h2>US research cohort</h2><p class="nk-source" id="ig-us-status">Loading SEC-associated references…</p><div class="ig-grid" id="ig-us" tabindex="0" role="region" aria-label="US reference listings"></div><button class="nk-button nk-button--ghost" id="ig-us-more" type="button" hidden>Show more references</button></section>
+    <footer class="sw2-foot">
+      <p class="nk-source">Evidence research only. <a href="intelligence.html">Classic graph</a> · <a href="research.html">Methodology</a> · <a href="health.html">Data health</a></p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m10"></script>
+<script src="company-network-v84.js?v=84c-news"></script>
+<script src="industry-v55.js?v=55"></script>
+<script src="native-chart.js?v=52"></script>
+<script src="shared-energy-v87d.js"></script>
+<script type="module" src="sw2/intelligence-v2.js?v=i01"></script>
+</body>
+</html>
