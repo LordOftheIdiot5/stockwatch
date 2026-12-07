@@ -1,0 +1,25 @@
+@import url("workspace-v2.css");
+.tm-tabs{display:flex;gap:6px;margin:4px 0 12px;border-bottom:1px solid var(--nk-line)}
+.tm-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--nk-muted);font:600 15px var(--nk-head);padding:10px 14px;cursor:pointer;min-height:44px}
+.tm-tabs button[aria-selected=true]{color:var(--nk-text);border-bottom-color:var(--nk-accent)}
+.tm-tabs button:hover{color:var(--nk-text)}
+.tm-pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:6px}
+.tm-pick .ws-add{margin:0;flex:0 1 320px}
+.tm-pick .ws-chart-ctl select{max-width:380px}
+.tm-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tm-chips li{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border:1px solid var(--nk-line-2);border-radius:999px;font:600 13px var(--nk-head);color:var(--nk-text)}
+.tm-chips li i,.sw2-legend i,.tm-sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.tm-chips button{border:0;background:transparent;color:var(--nk-faint);font-size:17px;line-height:1;cursor:pointer;min-width:28px;min-height:28px;border-radius:50%}
+.tm-chips button:hover{color:var(--nk-text);background:var(--nk-line)}
+.sw2-legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:8px 0 2px;padding:0;font:500 12.5px var(--nk-body-font);color:var(--nk-muted)}
+.sw2-legend li{display:flex;align-items:center;gap:6px}
+.sw2-multi .ml{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.sw2-multi .base{stroke:var(--nk-muted);stroke-dasharray:3 4;stroke-width:1}
+.sw2-multi .pt{stroke:var(--nk-surface);stroke-width:2}
+.tm-table td:first-child{white-space:nowrap}
+.tm-table td:first-child .tm-sw{margin-right:8px;vertical-align:middle}
+.tm-table td small{color:var(--nk-faint);font-size:11px;margin-left:3px}
+.tm-panel{margin-bottom:18px}
+.sw2-tip .m i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+#sw2-tip .m{display:block;margin-top:2px}
+.tm-table td:first-child span{display:block;margin-left:18px;font:500 11.5px var(--nk-mono);color:var(--nk-faint)}

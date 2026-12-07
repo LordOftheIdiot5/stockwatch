@@ -103,6 +103,45 @@ export function lineChart(host, points, { unit = "", label = "" } = {}) {
   svg.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); pt.setAttribute("visibility", "hidden"); tip.hide(); });
 }
 
+/** Fixed order for compared series (validated for colour-blind separation on the dark surface). */
+export const SERIES_COLORS = ["#3d95e0", "#c2841c", "#27a07a", "#b874d0"];
+
+/**
+ * Several series on one shared x axis, with a crosshair that lists every value.
+ * labels: x labels (dates or "−29 d" style); series: [{name, values}] aligned to labels (null = no value).
+ */
+export function multiChart(host, labels, series, { unit = "", base = null } = {}) {
+  const all = series.flatMap((s) => s.values.filter((v) => num(v) !== null));
+  if (labels.length < 2 || !all.length) { host.innerHTML = '<p class="sw2-empty">Not enough shared observations to draw.</p>'; return; }
+  const W = 800, H = 300, P = { l: 56, r: 16, t: 14, b: 28 };
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (base !== null) { lo = Math.min(lo, base); hi = Math.max(hi, base); }
+  const span = hi - lo || 1; lo -= span * 0.04; hi += span * 0.04;
+  const x = (i) => P.l + (i / (labels.length - 1)) * (W - P.l - P.r), y = (v) => P.t + (1 - (v - lo) / (hi - lo)) * (H - P.t - P.b);
+  const fmt = (v) => (Math.abs(v) >= 1000 ? nf(v, 0) : nf(v, Math.abs(v) >= 100 ? 1 : 2));
+  const path = (vals) => { let d = "", pen = false; vals.forEach((v, i) => { if (num(v) === null) { pen = false; return; } d += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; }); return d; };
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => lo + (hi - lo) * f);
+  const mid = Math.floor((labels.length - 1) / 2);
+  host.innerHTML = `<ul class="sw2-legend">${series.map((s, i) => `<li><i style="background:${SERIES_COLORS[i]}"></i>${esc(s.name)}</li>`).join("")}</ul>`
+    + `<svg class="sw2-line sw2-multi" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map((s) => s.name).join(", "))}: ${esc(labels[0])} to ${esc(labels.at(-1))}">`
+    + ticks.map((t) => `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${P.l - 6}" y="${y(t) + 4}" text-anchor="end">${esc(fmt(t))}</text>`).join("")
+    + (base !== null ? `<line class="base" x1="${P.l}" x2="${W - P.r}" y1="${y(base)}" y2="${y(base)}"/>` : "")
+    + `<text class="ax" x="${P.l}" y="${H - 8}">${esc(labels[0])}</text><text class="ax" x="${x(mid)}" y="${H - 8}" text-anchor="middle">${esc(labels[mid])}</text><text class="ax" x="${W - P.r}" y="${H - 8}" text-anchor="end">${esc(labels.at(-1))}</text>`
+    + series.map((s, i) => `<path class="ml" style="stroke:${SERIES_COLORS[i]}" d="${path(s.values)}"/>`).join("")
+    + `<line class="cross" y1="${P.t}" y2="${H - P.b}" visibility="hidden"/>`
+    + series.map((s, i) => `<circle class="pt" data-i="${i}" r="4.5" style="fill:${SERIES_COLORS[i]}" visibility="hidden"/>`).join("")
+    + `<rect class="hit" x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}"/></svg>`;
+  const svg = host.querySelector("svg"), tip = tooltip(), cross = svg.querySelector(".cross"), dots = [...svg.querySelectorAll(".pt")];
+  svg.addEventListener("pointermove", (e) => {
+    const r = svg.getBoundingClientRect(), f = ((e.clientX - r.left) / r.width * W - P.l) / (W - P.l - P.r);
+    const i = Math.max(0, Math.min(labels.length - 1, Math.round(f * (labels.length - 1)))), cx = x(i);
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+    dots.forEach((d, k) => { const v = series[k].values[i]; if (num(v) === null) { d.setAttribute("visibility", "hidden"); return; } d.setAttribute("cx", cx); d.setAttribute("cy", y(v)); d.setAttribute("visibility", "visible"); });
+    tip.show(`<strong>${esc(labels[i])}</strong>` + series.map((s, k) => `<span class="m"><i style="background:${SERIES_COLORS[k]}"></i>${esc(s.name)}: ${num(s.values[i]) === null ? "–" : esc(fmt(s.values[i])) + (unit ? " " + esc(unit) : "")}</span>`).join(""), e.clientX, e.clientY);
+  });
+  svg.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); tip.hide(); });
+}
+
 /** Phone menu drawer, filled from the shared menu. */
 export function drawer() {
   const btn = document.querySelector(".sw2-menu"), dr = $("sw2-drawer"), nav = document.querySelector(".sw2-nav");

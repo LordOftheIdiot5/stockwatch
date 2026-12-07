@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research terminal | Nordl Stockwatch</title>
+<meta name="description" content="Compare up to four companies or official economic series on one chart, with a side-by-side table.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/stockwatch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p05">
+<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
+<link rel="stylesheet" href="sw2/terminal-v2.css?v=t01">
+</head>
+<body>
+<a class="sw2-skip" href="#main">Skip to content</a>
+<div class="sw2-shell">
+  <aside class="sw2-side" aria-label="Stockwatch">
+    <a class="sw2-logo" href="index.html" aria-label="Nordl Stockwatch overview"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="208" height="70"></a>
+    <nav class="sw2-nav" aria-label="Main navigation" data-sw2-menu>
+      <div class="nk-side-group"><p class="nk-side-title">Overview</p>
+        <a href="index.html">Today</a>
+        <a href="intelligence.html">Daily intelligence</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Markets</p>
+        <a href="index.html#heatmap">Sector heatmap</a>
+        <a href="stocks.html">All stocks</a>
+        <a href="price-history.html">Price history</a>
+        <a href="spreads.html">A/B share spreads</a>
+        <a href="shorts.html">Short positions</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Companies</p>
+        <a href="directory.html">Company directory</a>
+        <a href="compare.html">Compare</a>
+        <a href="research.html">Research</a>
+        <a href="investment-themes.html">Investment themes</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">News &amp; filings</p>
+        <a href="index.html#news">News today</a>
+        <a href="news-preview.html">All news</a>
+        <a href="index.html#filings">Latest filings</a>
+        <a href="calendar.html">Calendar</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Real economy</p>
+        <a href="index.html#economy">Macro</a>
+        <a href="commodities.html">Commodities</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="materials.html">Materials</a>
+        <a href="real-estate.html">Housing</a>
+      </div>
+      <div class="nk-side-group"><p class="nk-side-title">Data</p>
+        <a href="index.html#data">Coverage &amp; datasets</a>
+        <a href="data-products.html">Data products</a>
+        <a href="health.html">Source health</a>
+      </div>
+    </nav>
+    <div class="sw2-side-foot">
+      <a class="nk-button nk-button--ghost" href="terminal.html">Classic terminal</a>
+      <a class="sw2-home" href="https://nordl.dev/">Part of Nordl Intelligence ↗</a>
+    </div>
+  </aside>
+
+  <main id="main" class="sw2-main">
+    <header class="sw2-top">
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <p class="sw2-preview">Charts and comparisons · <a href="terminal.html">classic terminal</a></p>
+      <span class="nk-fresh" data-fresh="archive" id="pg-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+    </header>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+
+    <section class="pg-head" aria-labelledby="pg-title">
+      <p class="nk-label" id="tm-date">Research terminal</p>
+      <h1 id="pg-title">Research terminal</h1>
+      <p class="sw2-lede">Put up to four companies, or up to four official economic series, on one chart and compare them side by side.</p>
+    </section>
+    <div class="tm-tabs" role="tablist" aria-label="What to compare">
+      <button type="button" role="tab" id="tm-tab-co" aria-controls="tm-co" aria-selected="true">Compare companies</button>
+      <button type="button" role="tab" id="tm-tab-ec" aria-controls="tm-ec" aria-selected="false" tabindex="-1">Economy &amp; markets</button>
+    </div>
+    <section class="nk-card tm-panel" id="tm-co" role="tabpanel" aria-labelledby="tm-tab-co">
+      <div class="tm-pick">
+        <div class="ws-add"><label class="sw2-sr" for="tm-co-add">Add a company</label><input id="tm-co-add" type="search" placeholder="Add a company (up to 4)…" autocomplete="off"><ul id="tm-co-results" class="sw2-results" role="listbox" hidden></ul></div>
+        <ul class="tm-chips" id="tm-co-chips" aria-label="Companies on the chart"></ul>
+        <div class="sw2-chips" id="tm-co-fill" role="group" aria-label="Quick picks"><button type="button" data-f="fav">My watchlist</button><button type="button" data-f="movers">Biggest moves today</button><button type="button" data-f="sector">Same sector</button></div>
+      </div>
+      <p class="nk-source" id="tm-co-note"></p>
+      <div id="tm-co-chart"></div>
+      <div class="cp-table-wrap"><table class="nk-table tm-table">
+        <thead><tr><th scope="col">Company</th><th scope="col" class="n">Last</th><th scope="col" class="n">Today</th><th scope="col" class="n">30 days</th><th scope="col" class="n hide-s">30-day range</th><th scope="col" class="n hide-s">Daily swing</th><th scope="col" class="n hide-m">Surprise σ</th><th scope="col" class="n hide-m">Volume ×</th><th scope="col" class="n hide-m">News 7d</th><th scope="col" class="n hide-s">Revenue (last year)</th></tr></thead>
+        <tbody id="tm-co-rows"></tbody>
+      </table></div>
+      <p class="nk-source">Prices are the last 30 trading-day closes from the hourly scan, each line indexed to 100 on its first close. Daily swing is the typical size of a day's move over those 30 days. Annual revenue comes from the company's own ESEF or SEC filing.</p>
+    </section>
+    <section class="nk-card tm-panel" id="tm-ec" role="tabpanel" aria-labelledby="tm-tab-ec" hidden>
+      <div class="tm-pick">
+        <div class="ws-chart-ctl"><label class="sw2-sr" for="tm-ec-add">Add a series</label><select id="tm-ec-add"><option value="">Add a series (up to 4)…</option></select>
+          <div class="sw2-chips" id="tm-ec-range" role="group" aria-label="Range"><button type="button" data-r="90">3M</button><button type="button" data-r="365" aria-pressed="true">1Y</button><button type="button" data-r="1825">5Y</button><button type="button" data-r="0">All</button></div></div>
+        <ul class="tm-chips" id="tm-ec-chips" aria-label="Series on the chart"></ul>
+      </div>
+      <p class="nk-source" id="tm-ec-note"></p>
+      <div id="tm-ec-chart"></div>
+      <div class="cp-table-wrap"><table class="nk-table tm-table">
+        <thead><tr><th scope="col">Series</th><th scope="col" class="n">Latest</th><th scope="col" class="n">Change in range</th><th scope="col" class="hide-s">Date</th><th scope="col" class="hide-s">Source</th></tr></thead>
+        <tbody id="tm-ec-rows"></tbody>
+      </table></div>
+    </section>
+    <footer class="sw2-foot">
+      <p class="nk-source">Not investment advice. Prices are delayed and shown only where we may show them; sources and licences are on <a href="health.html">Data health</a>.</p>
+    </footer>
+  </main>
+</div>
+<script src="sw2/menu-v2.js?v=m08"></script>
+<script type="module" src="sw2/terminal-v2.js?v=t01"></script>
+</body>
+</html>
