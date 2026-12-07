@@ -1,6 +1,31 @@
 {
-  "generated": "2026-12-07T21:28:35Z",
+  "generated": "2026-12-07T21:42:34Z",
   "items": [
+    {
+      "id": "FRO.OL:308d9bb1540054511d7e479c22d4f789280b295ee8f44e2c57a44289d2509b71",
+      "ticker": "FRO.OL",
+      "name": "Frontline",
+      "sector": "Shipping & offshore",
+      "type": "disclosure",
+      "headline": "FRO - 2026 Annual General Meeting",
+      "english": null,
+      "publisher": "Oslo NewsWeb",
+      "url": "https://newsweb.oslobors.no/message/688330",
+      "published": "2026-12-07T21:30:01Z",
+      "lang": "no",
+      "regulatory": true,
+      "sourceIssuer": "FRO",
+      "sourceFeed": "newsweb",
+      "match": "issuer_code",
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "newsweb.oslobors.no",
+      "priority": "normal"
+    },
     {
       "id": "P911.DE:0a65779f61a70943d5ccccc87e7841c777b99a2b922860d01346b5e448097e14",
       "ticker": "P911.DE",
@@ -2603,45 +2628,20 @@
       ],
       "sourceDomain": "news.google.com",
       "priority": "high"
-    },
-    {
-      "id": "PROXI.OL:db36060a0038064b31859dda5fc6f4053afa33c08a90473c65570bd70d36da45",
-      "ticker": "PROXI.OL",
-      "name": "Proximar Seafood",
-      "sector": "Aquaculture",
-      "type": "news",
-      "headline": "PROXIMAR: SLAKTET 188 TONN I NOVEMBER, NETTO SALGSPRIS PÅ CA 77 KR/KG",
-      "english": null,
-      "publisher": "Finansavisen",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPS3VQRktTNEdyV3htcV85LXRJVjliZXhfUEE2LWxUSlFCUHkyTzlUTmJjREMwSTc4OWtfYzFVRElDd19lZVVxYXJ6X3RJRVNiaUVKbFpyc3I2MUprX3BKTzdZRGplbEZQVkt0bEY3RDQ2RGdlMjRaWjJaSFBMWS1zOGl6bVUwZXdmc0JidmVJVm1QNzZ6bHRxMjZzUVBKbi1zR2ZKcjF5UE0tSG9Jc0dZcnVIa1d5amFXR2lz?oc=5",
-      "published": "2026-12-07T10:00:59Z",
-      "lang": "no",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "review",
-      "identityReviewReason": "no issuer-specific headline reference",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 4374,
+  "totalStored": 4375,
   "limit": 100,
   "quality": {
-    "total": 4374,
-    "relevant": 2770,
+    "total": 4375,
+    "relevant": 2771,
     "review": 1424,
     "duplicates": 236,
-    "issuerLinked": 493,
+    "issuerLinked": 494,
     "namedReferences": 2457,
     "withheldFromIssuerEvents": 1424,
     "identityTiers": {
-      "issuer_verified": 493,
+      "issuer_verified": 494,
       "named_reference": 2457,
       "review_candidate": 1424
     },
@@ -2665,7 +2665,7 @@
       "Contracts": 401,
       "Capital & ownership": 8,
       "Management": 167,
-      "General": 3046
+      "General": 3047
     }
   }
 }
