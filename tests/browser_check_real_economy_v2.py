@@ -59,6 +59,13 @@ try:
                 if name == "shipping-v2":
                     layer = page.locator("[data-layer]")
                     assert layer.locator("option").count() == 6
+                    assert page.locator(".re-cluster").count() > 0
+                    page.locator(".re-cluster").first.click()
+                    assert "grouped port references" in page.locator("[data-info]").inner_text()
+                    page.locator("[data-reset]").click()
+                    page.locator("[data-group]").select_option("nordic")
+                    assert page.locator(".re-map").get_attribute("viewBox") != "0 0 11391 4982"
+                    page.locator("[data-group]").select_option("")
                     layer.select_option("1")
                     assert page.locator(".re-map circle").count() > 0
                     assert "country" in page.locator("[data-locations]").inner_text().lower()
@@ -95,6 +102,10 @@ try:
                     assert "333.33" in page.locator("[data-payment]").inner_text()
                     assert page.get_by_role("heading", name="European housing geography", exact=True).count() == 1
                     assert page.locator(".re-map circle").count() > 0
+                    page.locator("[data-find]").fill("Helsinki")
+                    page.locator("[data-locations]").get_by_role("button", name="Helsinki", exact=True).click()
+                    assert "Helsinki" in page.locator("#housing-series [data-latest]").inner_text()
+                    assert "Selected Helsinki" in page.locator("[data-info]").inner_text()
                     select = page.locator("[data-country]")
                     select.select_option("NO")
                     assert page.locator("[data-city] option").count() > 0
