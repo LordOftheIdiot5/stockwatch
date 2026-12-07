@@ -55,8 +55,30 @@
       + (l[2] === "badge" ? '<span class="sw2-badge" data-news-badge></span>' : "") + (classic ? '<span class="sw-link-arr" aria-hidden="true">›</span>' : "") + "</a>";
   };
 
+  // Batch 3 canonical routes. Classic scripts initialize against retained legacy
+  // menu identifiers before the navigation-only migration, avoiding duplicates.
+  var successors={"unlisted.html":"unlisted-v2.html","directory.html":"directory-v2.html","search.html":"search-v2.html","intelligence.html":"intelligence-v2.html","investment-themes.html":"themes-v2.html#theme-sectors","investment-themes.html#theme-opportunity-radar":"themes-v2.html#theme-opportunity-radar","spreads.html":"spreads-v2.html","shorts.html":"shorts-v2.html"};
+  function canonicalizeMenu(){MENU.forEach(function(g){g[1].forEach(function(l){if(successors[l[1]])l[1]=successors[l[1]];});});}
+  function classicCutover(){
+    var selector=".sw-nav a[href],.sw-mobile-drawer a[href],.sw-brand-drawer a[href],header nav[aria-label='Main navigation'] > a[href]";
+    document.querySelectorAll(selector).forEach(function(a){var dest=successors[a.getAttribute("href")];if(dest)a.setAttribute("href",dest);});
+    canonicalizeMenu();
+  }
+  function globalSearch(){
+    var top=document.querySelector(".sw2-top");if(!top||top.querySelector(".sw2-global-search"))return;
+    var form=document.createElement("form");form.className="sw2-global-search";form.action="search-v2.html";form.method="get";form.setAttribute("role","search");form.setAttribute("aria-label","Global research search");
+    var input=document.createElement("input");input.type="search";input.name="q";input.maxLength=180;input.required=true;input.placeholder="Search companies, news, data…";input.setAttribute("aria-label","Search all research indexes");
+    var submit=document.createElement("button");submit.type="submit";submit.textContent="Search";form.append(input,submit);top.append(form);
+  }
   // New pages.
   var fresh = document.querySelectorAll("nav[data-sw2-menu]");
+  if(fresh.length){
+    canonicalizeMenu();
+    if(successors[page])current=successors[page];
+    else if(page==="themes-v2.html")current=location.hash==="#theme-sectors"?"themes-v2.html#theme-sectors":"themes-v2.html#theme-opportunity-radar";
+    else if(MENU.some(function(g){return g[1].some(function(l){return l[1]===page;});}))current=page;
+    globalSearch();
+  }
   fresh.forEach(function (nav) {
     nav.innerHTML = MENU.map(function (g) {
       return '<div class="nk-side-group"><p class="nk-side-title">' + esc(g[0]) + "</p>" + g[1].map(function (l) { return link(l, "", false); }).join("") + "</div>";
@@ -91,4 +113,5 @@
     }).join("");
   });
   window.SW2_MENU = MENU;
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",classicCutover,{once:true});else classicCutover();
 })();

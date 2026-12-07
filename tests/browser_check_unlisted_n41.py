@@ -58,8 +58,8 @@ def main():
                             assert page.locator(".n41-news-row").count()==1
                             assert page.locator("body").get_attribute("data-theme")==theme
                             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),(width,theme)
-                            assert page.locator(".sw-mobile-drawer a[href='unlisted.html']").count()==1
-                            assert page.locator(".sw-brand-drawer a[href='unlisted.html']").count()==1
+                            assert page.locator(".sw-mobile-drawer a[href='unlisted-v2.html']").count()==1
+                            assert page.locator(".sw-brand-drawer a[href='unlisted-v2.html']").count()==1
                             assert not errors,errors
                             page.goto(base+"stocks.html",wait_until="load")
                             page.locator("#n41-listed-expansion summary").click()

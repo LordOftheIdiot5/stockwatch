@@ -243,6 +243,8 @@ jobs:
           python tests/browser_check_spreads_v2.py
           node --check sw2/shorts-v2.js
           python tests/browser_check_shorts_v2.py
+          node --check sw2/menu-v2.js
+          python tests/browser_check_batch3_navigation.py
       - name: Preserve Batch 3 screenshots
         if: always() && startsWith(github.head_ref, 'feat/rebuild-companies-batch3')
         uses: actions/upload-artifact@v5
