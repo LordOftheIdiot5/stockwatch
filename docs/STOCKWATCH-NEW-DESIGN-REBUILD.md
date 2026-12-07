@@ -1,6 +1,6 @@
 # Stockwatch new-design rebuild — handoff plan
 
-Revision 1 · 2026-12-07 · Owner-approved (option 2: real rebuilds, page by page). Part of **M08 — specialist product completion** in the [consolidated delivery plan](NORDL-CONSOLIDATED-DELIVERY-PLAN.md).
+Revision 2 · 2026-12-07 · Owner-approved (option 2: real rebuilds, page by page). Part of **M08 — specialist product completion** in the [consolidated delivery plan](NORDL-CONSOLIDATED-DELIVERY-PLAN.md).
 
 This file is self-contained: a new session or tool can pick up the next batch from here without the original conversation.
 
@@ -19,7 +19,7 @@ Every page in the Stockwatch menu uses the new design (the one on the front page
 
 ## Status (2026-12-07)
 
-About 25 menu pages: **5 done, 1 batch in review, about 20 left.**
+Verified current main menu: **29 entries, 11 new-design destinations sharing 6 rebuilt HTML files, 18 classic destinations sharing 17 files.** Owner screenshots show 30 entries because Price History was present in the previous menu. Its removed dedicated functionality must be compared before retirement. PR #471 merged; Batch 2 is next.
 
 | Page | New file | State |
 |---|---|---|
@@ -28,9 +28,14 @@ About 25 menu pages: **5 done, 1 batch in review, about 20 left.**
 | All news | `news-preview.html` + `sw2/news-v2.js` | Live |
 | Market workspace | `workspace-v2.html` + `sw2/workspace-v2.js` | Live, #470 |
 | Stocks & sectors | `stocks-v2.html` + `sw2/stocks-v2.js` | Live, #470 |
-| Research terminal + Compare | `terminal-v2.html` + `sw2/terminal-v2.js` | **PR #471, waiting for CI and owner OK** |
-| Price history | folded into company pages (they show the last 30 closes) | Leaves the menu in #471 |
+| Research terminal + Compare | `terminal-v2.html` + `sw2/terminal-v2.js` | Merged #471; live route requires browser recheck. |
+| Price history | folded into company pages (they show the last 30 closes) | Removed from current menu in #471; audit licensed historical functionality before treating as complete. |
 | Classic pages (all) | `sw2/classic-theme-v2.css` | New colours only (#469). Fonts are NOT changed: the bigger font broke the first-fold heatmap check |
+
+## Navigation defect audit and exact inventory
+Main ca332e65e96c8be4ef6115fc5f7dfd8ccb87dd83: six new HTML files (index, workspace-v2, terminal-v2, stocks-v2, company-preview, news-preview) use the new sidebar. Menu counts by group (new/classic): Overview 3/0; Markets 2/3; Companies 2/4; News & filings 2/2; Real economy 1/4; Data 1/5. Six classic routes lack the desktop sidebar markup: unlisted.html, directory.html, search.html, data-products.html, research.html, welcome.html. A shared menu script alone cannot create a missing classic sidebar. Prioritize Unlisted and the other sidebar gaps after Batch 2, using real rebuilds and retaining classics. Do not silently drop Price History, company comparisons, source flags, calculators, charts or data; compare feature parity explicitly.
+
+Acceptance: enumerate every menu destination from the shared menu, navigate directly and through links at 1440 and 375 px, check active item, persistent desktop sidebar/mobile drawer, source rendering, meaningful interaction, no horizontal document overflow, no console errors from new code. Keep legacy-link rollback. No merge without owner approval and completed CI. Batch 2 draft: four new preview routes under development; keep production menu on classic destinations until full parity, all-HTML cache version bump, manifest and browser acceptance are ready.
 
 ## Remaining batches (do in this order)
 

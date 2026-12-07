@@ -1,0 +1,26 @@
+@import url("workspace-v2.css");
+.re-layout{display:grid;gap:16px;min-width:0;margin-top:12px}
+.re-layout>.nk-card{min-width:0;overflow:hidden}
+.re-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.re-kpi{background:var(--nk-surface);border:1px solid var(--nk-line);border-radius:10px;padding:12px;min-width:0}
+.re-kpi strong{display:block;font:600 23px var(--nk-mono);overflow-wrap:anywhere;margin:5px 0}
+.re-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}
+.re-controls label{display:grid;gap:4px;min-width:0;max-width:100%;font-size:12px;color:var(--nk-muted)}
+.re-controls select,.re-controls input,.re-controls button,.re-layout button{font:500 13px var(--nk-body-font);min-height:44px;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line-2);border-radius:8px;padding:8px 10px;max-width:100%;cursor:pointer}
+.re-controls select{width:min(100%,320px)}
+.re-layout button:focus-visible,.re-layout select:focus-visible,.re-layout input:focus-visible,.re-map [tabindex]:focus-visible{outline:2px solid var(--nk-accent);outline-offset:3px}
+.re-map{width:100%;display:block;max-height:520px;aspect-ratio:11391/4982;background:#0b1422;border-radius:12px}
+.re-map circle{fill:#3d95e0;stroke:#0b1422;stroke-width:16;cursor:pointer}
+.re-map circle:focus,.re-map circle:hover{fill:#e2c47c;stroke:#fff}
+.re-map-info{padding:10px;border-top:1px solid var(--nk-line);overflow-wrap:anywhere}
+.re-table{overflow:auto;max-width:100%;margin-top:8px}
+.re-table table{border-collapse:collapse;min-width:100%;font-size:13px}
+.re-table th,.re-table td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--nk-line);white-space:normal;overflow-wrap:anywhere}
+.re-table td:last-child{min-width:110px}
+.re-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.re-note{color:var(--nk-muted);font-size:13px;overflow-wrap:anywhere}
+.re-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 12px;font-size:13px;overflow-wrap:anywhere}
+.re-detail dt{color:var(--nk-muted)}.re-detail dd{margin:0}
+.re-pager{display:flex;align-items:center;gap:10px;margin:12px 0}
+.re-layout a{overflow-wrap:anywhere}
+@media(max-width:640px){.re-layout>.nk-card{padding:12px}.re-map{min-height:200px}.re-detail{grid-template-columns:1fr}.re-detail dd{margin-bottom:6px}.re-controls label{width:100%}.re-controls input,.re-controls select{width:100%}}
