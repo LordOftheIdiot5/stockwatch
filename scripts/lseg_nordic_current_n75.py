@@ -3,10 +3,9 @@ import argparse,json,os,re,time
 from datetime import datetime,timezone,timedelta
 from decimal import Decimal
 from urllib.parse import urlencode
-from urllib.request import Request,build_opener
 from lseg_nordic_daily_review_n75 import discover,targets_for,CCY
-from lseg_nordic_eligible_n75 import eligible
-from lseg_source_review_n75 import ROOT,API,read,safe_signed,NoRedirect
+from lseg_nordic_eligible_n75 import eligible,read_eceu,ECEU_COMPRESSED_LIMIT,ECEU_DECOMPRESSED_LIMIT
+from lseg_source_review_n75 import ROOT,API,read,safe_signed
 from lseg_current_n75 import publish,storage_client,SOURCE,SCOPE
 from lseg_public_readback_n75 import fetch,Rows
 KEY="lseg-nordic-current/v1/latest.json"
@@ -23,19 +22,6 @@ def failure_metadata(exc,name):
     kind=type(exc).__name__
     if kind not in {"ValueError","TypeError","KeyError","HTTPError","URLError","TimeoutError","OSError","BadGzipFile","UnicodeDecodeError","ClientError","JSONDecodeError","Error","SystemExit"}:kind="other"
     return {"stage":name if name in STAGES else "unknown","type":kind,"reason":str(exc) if type(exc) is ValueError and str(exc) in FAILURE_REASONS else "unclassified"}
-# ECEU daily archive only; all discovery and other source limits unchanged.
-# ECEU current archive only: streamed decompression, 4M row ceiling unchanged.
-ECEU_COMPRESSED_LIMIT=128*1024*1024
-ECEU_DECOMPRESSED_LIMIT=1024*1024*1024
-def read_eceu(url,limit=ECEU_COMPRESSED_LIMIT,*,opener=None):
-    url=safe_signed(url)
-    opener=opener or build_opener(NoRedirect())
-    with opener.open(Request(url,headers={"User-Agent":"Nordl Stockwatch source review (+https://stocks.nordl.dev/)","Accept-Encoding":"identity"}),timeout=30) as r:
-        if r.status!=200 or r.geturl()!=url:raise ValueError("unexpected source response")
-        raw=r.read(limit+1)
-    if not raw:raise ValueError("empty source")
-    if len(raw)>limit:raise ValueError("compressed source exceeds limit")
-    return raw
 def cohort(inv,extra,ids):
     if not 1<=len(ids)<=30 or len(set(ids))!=len(ids):raise ValueError("cohort")
     targets=targets_for(inv,extra,set(ids))

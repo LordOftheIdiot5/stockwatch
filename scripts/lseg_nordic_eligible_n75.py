@@ -7,10 +7,24 @@ from datetime import datetime,timezone,timedelta
 from decimal import Decimal
 from urllib.parse import urlencode
 from urllib.error import HTTPError
+from urllib.request import Request,build_opener
 from lseg_nordic_daily_review_n75 import discover,targets_for,CCY
-from lseg_source_review_n75 import ROOT,API,read,safe_signed,positive_price
+from lseg_source_review_n75 import ROOT,API,read,safe_signed,positive_price,NoRedirect
 from lseg_eligible_trade_n75 import timestamp
 ALLOWED={"TGHE":{"TQEX","TQEA","TQEM"},"ECEU":{"SINT"}}
+# ECEU daily archive only; all discovery and other source limits unchanged.
+# ECEU current archive only: streamed decompression, 4M row ceiling unchanged.
+ECEU_COMPRESSED_LIMIT=128*1024*1024
+ECEU_DECOMPRESSED_LIMIT=1024*1024*1024
+def read_eceu(url,limit=ECEU_COMPRESSED_LIMIT,*,opener=None):
+    url=safe_signed(url)
+    opener=opener or build_opener(NoRedirect())
+    with opener.open(Request(url,headers={"User-Agent":"Nordl Stockwatch source review (+https://stocks.nordl.dev/)","Accept-Encoding":"identity"}),timeout=30) as r:
+        if r.status!=200 or r.geturl()!=url:raise ValueError("unexpected source response")
+        raw=r.read(limit+1)
+    if not raw:raise ValueError("empty source")
+    if len(raw)>limit:raise ValueError("compressed source exceeds limit")
+    return raw
 def eligible(raw,targets,venue,session,now,selected_rows=None,*,max_decompressed_bytes=512*1024*1024):
     if venue not in ALLOWED:raise ValueError("unknown source")
     if not 1<=max_decompressed_bytes<=1024*1024*1024:raise ValueError("decompression limit")
@@ -88,8 +102,18 @@ def main():
     offered=discover(json.loads(read(API+"files",16*1024*1024)),now)
     reports=[]
     for venue,(session,name,key) in offered.items():
-        u=json.loads(read(API+"download?"+urlencode({"fileName":key}),65536))["result"]["preSignedUrl"]
-        reports.append(eligible(read(safe_signed(u),64*1024*1024),targets,venue,session,now))
+        stage="download_link"
+        try:
+            u=json.loads(read(API+"download?"+urlencode({"fileName":key}),65536))["result"]["preSignedUrl"]
+            stage="download"
+            raw=read_eceu(u) if venue=="ECEU" else read(safe_signed(u),64*1024*1024)
+            print("N75_NORDIC_DOWNLOAD "+json.dumps({"source":venue,"compressedBytes":len(raw)}),flush=True)
+            stage="parse"
+            reports.append(eligible(raw,targets,venue,session,now,max_decompressed_bytes=ECEU_DECOMPRESSED_LIMIT if venue=="ECEU" else 512*1024*1024))
+        except (ValueError,OSError,HTTPError) as e:
+            allowed={"source size","empty source","compressed source exceeds limit","decompressed size limit","decompressed line limit","row bounds","schema","download host","unexpected source response"}
+            print("N75_NORDIC_STAGE_FAILURE "+json.dumps({"source":venue,"stage":stage,"type":type(e).__name__,"reason":str(e) if type(e) is ValueError and str(e) in allowed else "unclassified"}),flush=True)
+            raise
     print("N75_NORDIC_ELIGIBLE "+json.dumps({"targets":len(targets),"reports":reports,"eligibleUnique":len(set(x for r in reports for x in r["eligibleListings"])),"published":False}),flush=True)
 if __name__=="__main__":
     try:main()
