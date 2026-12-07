@@ -3,15 +3,16 @@ import argparse,json,os,re,time
 from datetime import datetime,timezone,timedelta
 from decimal import Decimal
 from urllib.parse import urlencode
+from urllib.request import Request,build_opener
 from lseg_nordic_daily_review_n75 import discover,targets_for,CCY
 from lseg_nordic_eligible_n75 import eligible
-from lseg_source_review_n75 import ROOT,API,read,safe_signed
+from lseg_source_review_n75 import ROOT,API,read,safe_signed,NoRedirect
 from lseg_current_n75 import publish,storage_client,SOURCE,SCOPE
 from lseg_public_readback_n75 import fetch,Rows
 KEY="lseg-nordic-current/v1/latest.json"
 # Only locally defined, fixed validation categories are exported. Never log
 # exception text from HTTP, storage, signed URLs, or external payloads.
-FAILURE_REASONS=frozenset({"cohort","stable cohort identity missing","row scope","price","timestamp","prior size","prior length","prior scope","session regression","prior check time","duplicate prior identity","coverage","display contract","display mismatch","cohort schema","trusted publication only","unexpected source response","source size","download host","unknown source","decompressed bounds","header","schema","trading system absent","missing price field absent","row bounds"})
+FAILURE_REASONS=frozenset({"cohort","stable cohort identity missing","row scope","price","timestamp","prior size","prior length","prior scope","session regression","prior check time","duplicate prior identity","coverage","display contract","display mismatch","cohort schema","trusted publication only","unexpected source response","source size","empty source","compressed source exceeds limit","download host","unknown source","decompressed bounds","header","schema","trading system absent","missing price field absent","row bounds"})
 STAGES=frozenset({"initialization","public_readback","identity","inventory","download_link","download","parse","snapshot","publication_guard","storage","prior_read","merge","publish"})
 _stage="initialization"
 def stage(name):
@@ -22,6 +23,18 @@ def failure_metadata(exc,name):
     kind=type(exc).__name__
     if kind not in {"ValueError","TypeError","KeyError","HTTPError","URLError","TimeoutError","OSError","BadGzipFile","UnicodeDecodeError","ClientError","JSONDecodeError","Error","SystemExit"}:kind="other"
     return {"stage":name if name in STAGES else "unknown","type":kind,"reason":str(exc) if type(exc) is ValueError and str(exc) in FAILURE_REASONS else "unclassified"}
+# ECEU daily archive only; all discovery and other source limits unchanged.
+# Keep the existing 512 MiB decompression and 4M row ceilings in eligible().
+ECEU_COMPRESSED_LIMIT=128*1024*1024
+def read_eceu(url,limit=ECEU_COMPRESSED_LIMIT,*,opener=None):
+    url=safe_signed(url)
+    opener=opener or build_opener(NoRedirect())
+    with opener.open(Request(url,headers={"User-Agent":"Nordl Stockwatch source review (+https://stocks.nordl.dev/)","Accept-Encoding":"identity"}),timeout=30) as r:
+        if r.status!=200 or r.geturl()!=url:raise ValueError("unexpected source response")
+        raw=r.read(limit+1)
+    if not raw:raise ValueError("empty source")
+    if len(raw)>limit:raise ValueError("compressed source exceeds limit")
+    return raw
 def cohort(inv,extra,ids):
     if not 1<=len(ids)<=30 or len(set(ids))!=len(ids):raise ValueError("cohort")
     targets=targets_for(inv,extra,set(ids))
@@ -113,7 +126,8 @@ def main():
     u=json.loads(read(API+"download?"+urlencode({"fileName":key}),65536))["result"]["preSignedUrl"]
     selected=[]
     stage("download")
-    raw=read(safe_signed(u),64*1024*1024)
+    raw=read_eceu(u)
+    print("N75_TRADECHO_DOWNLOAD "+json.dumps({"compressedBytes":len(raw),"limitBytes":ECEU_COMPRESSED_LIMIT}),flush=True)
     stage("parse")
     report=eligible(raw,targets,"ECEU",day,now,selected)
     stage("snapshot")
