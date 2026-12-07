@@ -72,6 +72,16 @@ try:
                 if name == "materials-v2":
                     page.locator("[data-record]").first.click()
                     assert page.locator("[data-detail] dl dt").count() >= 40
+                    facility = page.locator("section").filter(has=page.get_by_role("heading", name="Global facility evidence", exact=True))
+                    assert "1,768" in facility.locator("[data-facility-count]").inner_text()
+                    facility.locator("[data-m]").select_option("Lithium")
+                    assert "124 source records" in facility.locator("[data-facility-count]").inner_text()
+                    facility.locator("[data-q]").fill("ARG0049")
+                    facility.locator("[data-record]").first.click()
+                    detail = facility.locator("[data-detail]").inner_text()
+                    assert "Minera Exar" in detail and "46.7" in detail and "-999" not in detail
+                    facility.locator("[data-q]").fill("")
+                    facility.locator("[data-m]").select_option("")
                 if name == "shipping-v2":
                     layer = page.locator("[data-layer]")
                     assert layer.locator("option").count() == 6
