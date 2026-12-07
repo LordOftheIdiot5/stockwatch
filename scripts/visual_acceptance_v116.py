@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'visual-audit'/'v116'
 ROUTES={
- 'overview':'index.html','stocks':'stocks.html','company':'company.html?ticker=NHY.OL',
+ 'overview':'workspace.html','stocks':'stocks.html','company':'company.html?ticker=NHY.OL',
  'terminal':'terminal.html','spreads':'spreads.html','shipping':'shipping.html',
  'commodities':'commodities.html','materials':'materials.html','real-estate':'real-estate.html','news':'news.html','calendar':'calendar.html',
  'compare':'compare.html','shorts':'shorts.html','intelligence':'intelligence.html',
@@ -106,7 +106,7 @@ def main():
     try:
      fixture.route('**/data/daily-price-coverage-v105.json*',
        lambda route:route.abort('failed'))
-     fixture.goto(base+'index.html',wait_until='domcontentloaded',timeout=30000)
+     fixture.goto(base+'workspace.html',wait_until='domcontentloaded',timeout=30000)
      fixture.locator('.sw110d-market-coverage').wait_for(timeout=30000)
      fixture.wait_for_timeout(350)
      text=fixture.locator('.sw110d-market-coverage').inner_text()
@@ -117,7 +117,7 @@ def main():
     # CSS zoom is a proxy; native user browser zoom must be inspected separately.
     zoom=browser.new_page(viewport={'width':1440,'height':900})
     try:
-     zoom.goto(base+'index.html',wait_until='domcontentloaded',timeout=30000)
+     zoom.goto(base+'workspace.html',wait_until='domcontentloaded',timeout=30000)
      zoom.locator('#overviewMacroSeries').wait_for(timeout=30000)
      zoom.evaluate("document.documentElement.style.zoom='2'")
      zoom.wait_for_timeout(100)

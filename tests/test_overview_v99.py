@@ -6,7 +6,7 @@ class V99WatchlistTests(TestCase):
  def test_uses_existing_saved_symbols_only(self):
   js=(ROOT/"v4.js").read_text(encoding="utf8")
   module=(ROOT/"overview-watchlist-v99.js").read_text(encoding="utf8")
-  html=(ROOT/"index.html").read_text(encoding="utf8")
+  html=(ROOT/"workspace.html").read_text(encoding="utf8")
   css=(ROOT/"overview-watchlist-v99.css").read_text(encoding="utf8")
   for expected in ("stockwatch-terminal-v31","stockwatch-v4-favorites",
                    "No saved companies yet","Last saved","Price unavailable",

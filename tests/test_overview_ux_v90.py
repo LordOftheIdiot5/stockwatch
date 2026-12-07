@@ -6,7 +6,7 @@ import re
 ROOT=Path(__file__).resolve().parents[1]
 class OverviewUXV90Tests(unittest.TestCase):
     def setUp(self):
-        self.html=(ROOT/"index.html").read_text(encoding="utf-8")
+        self.html=(ROOT/"workspace.html").read_text(encoding="utf-8")
         self.css=(ROOT/"overview-ux-v90.css").read_text(encoding="utf-8")
     def test_overview_only_stylesheet_and_accessible_skip(self):
         self.assertIn('overview-v89j.css?v=1',self.html)

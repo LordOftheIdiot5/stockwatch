@@ -11,19 +11,19 @@
 (function () {
   "use strict";
   var MENU = [
-    ["Overview", [["Today", "overview-preview.html"], ["Market workspace", "index.html"], ["Research terminal", "terminal.html"]]],
-    ["Markets", [["Sector heatmap", "overview-preview.html#heatmap"], ["Stocks & sectors", "stocks.html"], ["Unlisted companies", "unlisted.html"], ["Price history", "price-history.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
+    ["Overview", [["Today", "index.html"], ["Market workspace", "workspace.html"], ["Research terminal", "terminal.html"]]],
+    ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks.html"], ["Unlisted companies", "unlisted.html"], ["Price history", "price-history.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
     ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare", "compare.html"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
-    ["News & filings", [["News today", "overview-preview.html#news", "badge"], ["All news", "news-preview.html"], ["Classic news & filings", "news.html"], ["Earnings calendar", "calendar.html"]]],
-    ["Real economy", [["Macro", "overview-preview.html#economy"], ["Commodities", "commodities.html"], ["Materials", "materials.html"], ["Housing", "real-estate.html"], ["Shipping & freight", "shipping.html"]]],
-    ["Data", [["Coverage & datasets", "overview-preview.html#data"], ["Search", "search.html"], ["Data products", "data-products.html"], ["Research methodology", "research.html"], ["Data health", "health.html"], ["About Stockwatch", "welcome.html"]]],
+    ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["Classic news & filings", "news.html"], ["Earnings calendar", "calendar.html"]]],
+    ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities.html"], ["Materials", "materials.html"], ["Housing", "real-estate.html"], ["Shipping & freight", "shipping.html"]]],
+    ["Data", [["Coverage & datasets", "index.html#data"], ["Search", "search.html"], ["Data products", "data-products.html"], ["Research methodology", "research.html"], ["Data health", "health.html"], ["About Stockwatch", "welcome.html"]]],
   ];
   // The phone drawer keeps three sections, as the classic scripts expect.
   var DRAWER = [["Markets & companies", [0, 1, 2]], ["News & real economy", [3, 4]], ["Data & tools", [5]]];
   // Shown on hover (title), so a name never has to explain everything.
   var DESC = {
-    "overview-preview.html": "Today's market: map of every tracked company, the day's headline, news and the sector heatmap",
-    "index.html": "Dense research view: your saved watchlist, market pulse, signals, economic charts and research shortcuts",
+    "index.html": "Today's market: map of every tracked company, the day's headline, news and the sector heatmap",
+    "workspace.html": "Dense research view: your saved watchlist, market pulse, signals, economic charts and research shortcuts",
     "terminal.html": "Charts, price history and official datasets for one company or series",
     "news.html": "Company news and exchange filings for the hourly-scan companies, in the classic layout",
     "news-preview.html": "Every headline and filing for all tracked companies, searchable by company, exchange, sector and type",
@@ -64,7 +64,7 @@
     var old = side.querySelector(":scope > .sw-logo");
     if (old && !side.querySelector(":scope > .sw2m-logo")) {
       var a = document.createElement("a");
-      a.className = "sw2m-logo"; a.href = "overview-preview.html"; a.setAttribute("aria-label", "Nordl Stockwatch overview");
+      a.className = "sw2m-logo"; a.href = "index.html"; a.setAttribute("aria-label", "Nordl Stockwatch overview");
       a.innerHTML = '<img src="' + LOGO + '" alt="Nordl Stockwatch" width="200" height="67">';
       side.insertBefore(a, old);
       old.hidden = true;

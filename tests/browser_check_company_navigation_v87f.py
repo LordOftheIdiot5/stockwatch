@@ -13,7 +13,7 @@ try:
    page=browser.new_page(viewport={"width":width,"height":900})
    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-   page.goto(base+"index.html")
+   page.goto(base+"workspace.html")
    page.locator("#workspaceHeatmap .sw-heat-cell").first.wait_for()
    pending=page.locator("#workspacePending a[href='company.html?ticker=NHY.OL']")
    if pending.count():

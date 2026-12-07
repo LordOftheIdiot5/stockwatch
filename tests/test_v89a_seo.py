@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "https://stocks.nordl.dev/"
-PAGES = ["index.html","welcome.html","terminal.html","stocks.html","compare.html","news.html","calendar.html","spreads.html","shipping.html","commodities.html","shorts.html","intelligence.html","directory.html","price-history.html","research.html","health.html","data-products.html"]
+PAGES = ["index.html","workspace.html","welcome.html","terminal.html","stocks.html","compare.html","news.html","calendar.html","spreads.html","shipping.html","commodities.html","shorts.html","intelligence.html","directory.html","price-history.html","research.html","health.html","data-products.html"]
 
 class Head(HTMLParser):
     def __init__(self):

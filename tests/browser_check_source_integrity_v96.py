@@ -14,7 +14,7 @@ def main():
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
-            for name in ("index","calendar"):
+            for name in ("workspace","calendar"):
                 for device,width in WIDTHS.items():
                     for theme in ("dark","light"):
                         page=browser.new_page(viewport={"width":width,"height":900},
@@ -27,7 +27,7 @@ def main():
                               f"http://127.0.0.1:{server.server_port}/{name}.html",
                               wait_until="domcontentloaded",timeout=25000)
                             assert response is not None and response.status==200
-                            if name=="index":
+                            if name=="workspace":
                                 status=page.locator(".sw96-source-status")
                                 status.wait_for(timeout=25000)
                                 summary=status.locator("summary")

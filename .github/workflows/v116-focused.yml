@@ -23,6 +23,7 @@ on:
       - 'tests/browser_check_zoom_equivalent_v116b.py'
       - 'news.html'
       - 'index.html'
+      - 'workspace.html'
   workflow_dispatch:
 permissions:
   contents: read

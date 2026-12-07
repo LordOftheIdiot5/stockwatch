@@ -3,7 +3,7 @@ import functools,http.server,threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-PAGES="index stocks company compare terminal directory research intelligence price-history spreads news calendar shorts commodities shipping health welcome".split()
+PAGES="workspace stocks company compare terminal directory research intelligence price-history spreads news calendar shorts commodities shipping health welcome".split()
 handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -43,7 +43,7 @@ try:
                 # Verify the shared navigation remains in bounds. Existing page-specific
                 # table overflow is a separate V48 gate, not waived or marked passed.
                 assert page.locator("body").evaluate("(e)=>e.dataset.theme") in ("dark","light")
-                if name in ("index","terminal","welcome"):
+                if name in ("workspace","terminal","welcome"):
                     page.screenshot(path=str(out/f"v47-{name}-{width}-dark.png"))
                     theme=page.locator("#swTheme,#brandTheme")
                     theme.click()

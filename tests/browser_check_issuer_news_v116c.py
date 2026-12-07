@@ -41,7 +41,7 @@ def main():
                     errors=[]
                     page.on('pageerror',lambda e:errors.append(str(e)))
                     try:
-                        resp=page.goto(f'http://127.0.0.1:{server.server_port}/index.html',
+                        resp=page.goto(f'http://127.0.0.1:{server.server_port}/workspace.html',
                          wait_until='domcontentloaded',timeout=30000)
                         page.locator('.sw-overview-news').wait_for(timeout=30000)
                         page.locator('.sw-overview-news .sw-panel-hd').wait_for(timeout=30000)

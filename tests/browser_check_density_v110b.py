@@ -12,7 +12,7 @@ def main():
  try:
   with sync_playwright() as p:
    browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
-   for route in ('index','company','stocks','shipping','commodities','news'):
+   for route in ('workspace','company','stocks','shipping','commodities','news'):
     for width in (390,1440):
      page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
      errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -20,7 +20,7 @@ def main():
      page.goto(f'http://127.0.0.1:{server.server_port}/{route}.html{suffix}',
        wait_until='domcontentloaded',timeout=30000)
      assert page.locator('link[href*="workspace-density-v110b.css"]').count()==1
-     if route=='index':
+     if route=='workspace':
       page.locator('#overviewMacroSeries').wait_for(timeout=30000)
       heat=page.locator('.sw98-market-secondary .sw-ws-heatmap')
       watch=page.locator('#overviewWatchlist');watch.wait_for(timeout=30000)
@@ -83,7 +83,7 @@ def main():
       assert 'sw110b-spacious' not in page.locator('body').get_attribute('class')
      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(route,width)
      assert not errors,(route,width,errors)
-     if width==1440 and route in ('index','company','stocks'):
+     if width==1440 and route in ('workspace','company','stocks'):
       page.screenshot(path=str(out/f'v110b-{route}-1440.png'),animations='disabled')
      checks.append({'route':route,'width':width});page.close()
    browser.close()
