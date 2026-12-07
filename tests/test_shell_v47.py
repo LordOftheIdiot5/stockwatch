@@ -14,7 +14,8 @@ class ShellTests(unittest.TestCase):
     def test_all_routes(self):
         for page in PAGES:
             with self.subTest(page=page):
-                p=Markup();p.feed((ROOT/(page+".html")).read_text(encoding="utf-8"))
+                # The classic overview now lives at workspace.html; index.html is the new front page.
+                p=Markup();p.feed((ROOT/(("workspace" if page=="index" else page)+".html")).read_text(encoding="utf-8"))
                 self.assertEqual(p.mobile,1);self.assertTrue(p.css)
                 self.assertTrue(set(x+".html" for x in PAGES if x!="company")<=set(p.links))
                 self.assertEqual(len(p.ids),len(set(p.ids)))
