@@ -3,7 +3,7 @@
 Marketstack bills every symbol in a request as one API request (free plan: 100 a month), so
 pricing all targets every day is impossible for free. Each weekday this asks only for the
 PER_RUN listings whose stored close is oldest (missing first), merges them into one private
-R2 object and records the month's symbol usage, never going above MONTHLY_CAP. Each listing is
+R2 object and reserves the month's local symbol budget before each provider request. Each listing is
 refreshed roughly every 3-4 weeks; the Worker shows every close with its session date.
 """
 import json
@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 TARGETS = ROOT / "data" / "marketstack-targets-v1.json"
 BASE = "https://api.marketstack.com/v2/eod/latest"
 KEY = "marketstack-current/v1/latest.json"
+USAGE_KEY = "marketstack-current/v1/request-budget.json"
 SOURCE = "https://marketstack.com/"
 PER_RUN = 4            # ~22 weekdays x 4 = 88 symbols a month
 MONTHLY_CAP = 88       # leaves 12 of the free 100 for manual checks
@@ -140,6 +141,48 @@ def read_stored(client):
         return None
 
 
+def read_budget_object(client, key):
+    """Missing is distinct from denied, malformed or oversized storage."""
+    from private_r2_archive import BUCKET
+    try:
+        body=client.get_object(Bucket=BUCKET,Key=key)["Body"]
+    except Exception as exc:
+        if getattr(exc,"response",{}).get("ResponseMetadata",{}).get("HTTPStatusCode")==404:
+            return None
+        raise
+    try: raw=body.read(16385)
+    finally: body.close()
+    if not 0<len(raw)<=16384:raise ValueError("budget object size")
+    doc=json.loads(raw)
+    if not isinstance(doc,dict):raise ValueError("budget object schema")
+    return doc
+
+
+def checked_usage(value,now):
+    if not isinstance(value,dict) or not isinstance(value.get("month"),str) or type(value.get("symbols")) is not int:
+        raise ValueError("usage schema")
+    month=datetime.strptime(value["month"],"%Y-%m")
+    if month.strftime("%Y-%m")!=value["month"] or value["month"]>now.strftime("%Y-%m") or not 0<=value["symbols"]<=MONTHLY_CAP:
+        raise ValueError("usage scope")
+    return usage_after(value,now,0)
+
+
+def reserve_usage(client,usage,env):
+    """Reserve before contact, including failed/ambiguous provider calls.
+    Existing workflow concurrency serializes scheduled/manual acquisition.
+    This is not a distributed lock or a provider billing meter.
+    """
+    if not trusted(env):raise ValueError("trusted reservation only")
+    from private_r2_archive import BUCKET
+    doc={"schemaVersion":1,"source":"Marketstack","scope":"local_request_reservations","usage":usage}
+    raw=json.dumps(doc,separators=(",",":"),sort_keys=True).encode()
+    client.put_object(Bucket=BUCKET,Key=USAGE_KEY,Body=raw,ContentType="application/json")
+    body=client.get_object(Bucket=BUCKET,Key=USAGE_KEY)["Body"]
+    try: check=body.read(len(raw)+1)
+    finally: body.close()
+    if check!=raw:raise ValueError("usage readback mismatch")
+
+
 def publish(doc, env, client):
     if not trusted(env):
         raise ValueError("trusted publication only")
@@ -168,22 +211,37 @@ def run(env, client, get=fetch, now=None):
         return {"status": "skipped_untrusted_ref"}
     now = now or datetime.now(timezone.utc).replace(microsecond=0)
     targets = load_targets()
-    stored = read_stored(client) or {}
-    stored_rows = stored.get("rows", [])
-    pick = choose(targets, stored_rows)
-    usage = usage_after(stored.get("usage"), now, len(pick))
-    if usage["symbols"] > MONTHLY_CAP:
-        return {"status": "skipped_monthly_cap", "usage": usage_after(stored.get("usage"), now, 0)}
+    stored = read_budget_object(client,KEY)
+    ledger = read_budget_object(client,USAGE_KEY)
+    zero={"month":now.strftime("%Y-%m"),"symbols":0}
+    prior=zero
+    if stored is not None:
+        if stored.get("schemaVersion")!=1 or stored.get("source")!="Marketstack" or not isinstance(stored.get("rows"),list) or len(stored["rows"])>100:
+            raise ValueError("stored snapshot schema")
+        prior=checked_usage(stored.get("usage"),now)
+    if ledger is not None:
+        if ledger.get("schemaVersion")!=1 or ledger.get("source")!="Marketstack" or ledger.get("scope")!="local_request_reservations":
+            raise ValueError("reservation schema")
+        reserved=checked_usage(ledger.get("usage"),now)
+        prior={"month":zero["month"],"symbols":max(prior["symbols"],reserved["symbols"])}
+    stored_rows=(stored or {}).get("rows",[])
+    pick=choose(targets,stored_rows)
+    usage=usage_after(prior,now,len(pick))
+    if usage["symbols"]>MONTHLY_CAP:
+        return {"status":"skipped_monthly_cap","usage":prior}
+    # Count attempted symbols conservatively, even if a network failure or
+    # empty response prevents publication. Never spend on failed R2 readback.
+    reserve_usage(client,usage,env)
     try:
-        payload = get([t["symbol"] for t in pick], key)
+        payload=get([t["symbol"] for t in pick],key)
     except HTTPError as e:
-        if e.code == 429:  # quota or rate limit: not billed, keep the stored object
-            return {"status": "skipped_provider_quota"}
+        if e.code==429:
+            return {"status":"skipped_provider_quota","usage":usage}
         raise
     fresh = validate(payload, pick, now)
     rows = merge(stored_rows, fresh, targets, now)
     if not rows:
-        return {"status": "nothing_to_publish", "requested": len(pick)}
+        return {"status": "nothing_to_publish", "requested": len(pick), "usage": usage}
     result = publish(snapshot(rows, now, usage), env, client)
     return {"status": "published", "requested": len(pick), "fresh": len(fresh), **result, "usage": usage}
 
