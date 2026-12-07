@@ -225,6 +225,18 @@ jobs:
         run: python tests/browser_check_brand_navigation_v112.py
       - name: N41 company news and listing watch browser acceptance
         run: python tests/browser_check_unlisted_n41.py
+      - name: Batch 3 Unlisted v2 preview acceptance
+        if: startsWith(github.head_ref, 'feat/rebuild-companies-batch3')
+        run: |
+          node --check sw2/unlisted-v2.js
+          python tests/browser_check_unlisted_v2.py
+      - name: Preserve Batch 3 screenshots
+        if: always() && startsWith(github.head_ref, 'feat/rebuild-companies-batch3')
+        uses: actions/upload-artifact@v5
+        with:
+          name: stockwatch-batch3-previews
+          path: workspace-previews/batch3-*.png
+          if-no-files-found: warn
       - name: Preserve N41 browser evidence
         if: always() && startsWith(github.head_ref, 'feature/n41-')
         uses: actions/upload-artifact@v5
