@@ -29,7 +29,7 @@ def parse(body,code):
     attempt=re.search(r"last cloud attempt (\S+)$",a)
     age=re.search(r"(\d+) min since snapshot check",a)
     return {"http":code,"eligible":n,"state":a.split(" · ")[0],"targets":int(target[1]) if target else None,"snapshotAgeMinutes":int(age[1]) if age else None,"attemptAt":stamp(attempt[1]) if attempt else None}
-def main():
+def read_nasdaq():
     url=DISPLAY+"/"
     try:r=urlopen(Request(url,headers={"User-Agent":"Stockwatch deployment verifier","Cache-Control":"no-cache"}),timeout=15)
     except HTTPError as exc:r=exc
@@ -37,7 +37,9 @@ def main():
         if r.geturl()!=url:raise ValueError("display redirect")
         raw=r.read(1024*1024+1)
         if len(raw)>1024*1024:raise ValueError("display bound")
-        state=parse(raw.decode(),r.code)
+        return parse(raw.decode(),r.code)
+def main():
+    state=read_nasdaq()
     coverage,_=load()
     print("SOURCE_HEALTH "+json.dumps({"checkedAt":datetime.now(timezone.utc).isoformat(),"nasdaq":state,"coverage":coverage}))
 if __name__=="__main__":main()

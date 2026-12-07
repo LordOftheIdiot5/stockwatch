@@ -13,20 +13,31 @@ KEY="aquis-current/v1/latest.json"
 TERMS="https://www.aquis.eu/markets/statistics"
 QA="https://www.esma.europa.eu/publications-data/questions-answers/1553"
 SCOPE="free_public_delayed_current_only"
+class ExpiredCandidates(ValueError):
+    """A valid candidate batch exists, but none satisfies current display age."""
+    def __init__(self,count,dates):
+        super().__init__("no unexpired candidates")
+        self.count=count
+        self.dates=sorted(dates)
+
 def project(rows,known,now):
     if now.tzinfo is None or now.utcoffset()!=timedelta(0):raise ValueError("UTC required")
-    out=[];seen=set()
+    out=[];seen=set();expired=0;dates=set()
     for r in rows:
         ident=r["listingId"];mic=r["mic"]
         if ident in seen or ident not in known or known[ident].get("mic")!=mic or CCY.get(mic)!=r["currency"] or r["executionMic"]!="AQEU" or r["kind"]!="alternate_venue_last_continuous_trade":raise ValueError("candidate identity")
         seen.add(ident)
         trade=datetime.fromisoformat(r["tradeTime"]);pub=datetime.fromisoformat(r["publicationTime"])
         if trade.tzinfo is None or pub.tzinfo is None or str(trade.date())!=r["date"] or trade.date()>=now.date():raise ValueError("source date")
-        if not trade<=pub<=now-timedelta(minutes=15) or now-trade>timedelta(hours=48):continue
+        if not trade<=pub<=now-timedelta(minutes=15):raise ValueError("publication timing")
         p=str(Decimal(r["price"]))
         if not re.fullmatch(r"\d{1,12}(?:\.\d{1,5})?",p) or Decimal(p)<=0:raise ValueError("price")
+        if now-trade>timedelta(hours=48):
+            expired+=1;dates.add(r["date"]);continue
         out.append({"listingId":ident,"isin":r["isin"],"mic":mic,"executionMic":"AQEU","currency":r["currency"],"price":p,"date":r["date"],"tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),"kind":"observed_last_continuous_trade","officialClose":False})
-    if not out:raise ValueError("no unexpired candidates")
+    if not out:
+        if expired and expired==len(seen):raise ExpiredCandidates(expired,dates)
+        raise ValueError("no candidates")
     return {"schemaVersion":1,"source":"Aquis EU public post-trade transparency","sourceTerms":TERMS,"scope":SCOPE,"checkedAt":now.isoformat(),"rows":sorted(out,key=lambda r:r["listingId"])}
 def publish(snapshot,env):
     if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"} or env.get("STOCKWATCH_AQUIS_FREE_DISPLAY_DISABLED")=="true":raise ValueError("trusted current display only")
@@ -64,7 +75,7 @@ def collect_splits(mapping,known,now,fetch=acquire):
     return rows,stats
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--publish",action="store_true");args=p.parse_args()
+    p=argparse.ArgumentParser();mode=p.add_mutually_exclusive_group();mode.add_argument("--publish",action="store_true");mode.add_argument("--review-only",action="store_true",help="Validate actual source without treating an expired batch as live publication acceptance");args=p.parse_args()
     now=datetime.now(timezone.utc)
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
     from oslo_source_identities_n59c import load
@@ -73,7 +84,11 @@ def main():
     mapping,known=targets(inv,fixed,private_records(now))
     rows,summary=collect_splits(mapping,known,now)
     print("AQUIS_SPLITS "+json.dumps(summary,sort_keys=True),flush=True)
-    snapshot=project(rows,known,now)
+    try:snapshot=project(rows,known,now)
+    except ExpiredCandidates as exc:
+        print("AQUIS_CURRENT "+json.dumps({"status":"expired_source_batch","candidateListings":exc.count,"sourceDates":exc.dates,"eligible":0,"snapshotReadback":False,"publicWebsiteReadback":False,"publicationAccepted":False,"maximumTradeAgeHours":48,"reviewOnly":args.review_only}),flush=True)
+        if args.review_only:return
+        raise
     if args.publish:publish(snapshot,os.environ)
     print("AQUIS_CURRENT "+json.dumps({"rows":len(snapshot["rows"]),"additionalToInventory":sum(not known[r["listingId"]].get("priceDate") for r in snapshot["rows"]),"sourceDate":snapshot["rows"][0]["date"],"snapshotReadback":args.publish,"publicWebsiteReadback":False,"officialClose":False,"fullCorrectionLedgerVerified":False}))
 if __name__=="__main__":main()
