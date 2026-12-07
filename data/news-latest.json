@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T21:42:34Z",
+  "generated": "2026-12-07T21:45:30Z",
   "items": [
     {
       "id": "FRO.OL:308d9bb1540054511d7e479c22d4f789280b295ee8f44e2c57a44289d2509b71",
@@ -537,6 +537,32 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
+    },
+    {
+      "id": "SIE.DE:30bc5ab0d8d7c1082dc7cf3d80c357974b25bb538df7ad7e9fe831b9075ece07",
+      "ticker": "SIE.DE",
+      "name": "Siemens",
+      "sector": "Industry & defence",
+      "type": "news",
+      "headline": "Siemens Aktie DAX Verlierer des Tages: Schwache Industrieaufträge und Tech-Flucht – warum der DAX-Schwergewicht jetzt Federn lässt",
+      "english": "Siemens share is DAX's biggest loser of the day: Weak industrial orders and flight from tech – why the DAX heavyweight is now losing ground",
+      "publisher": "AktienCheck.de",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbXl2TEgyT3RibnR6d3lxNHBZaTRTTVYxREVjaG1EdDlOWGVPVGNKb1ZuWVpiREx5anVzcWtSeGxRekIwQm1ZelZ6U25jR21reVVnN2g0RV94LUtkbjBrOEJzLTNTQnQxRFprc2JGT3RxUWhxeWVheDQwMVhMYk8zRmlZYU9KcHRhMGxlMVRTaDJ3OU5oaVE0QldoTGFXaTVtdTNkLV8wZTg?oc=5",
+      "published": "2026-12-07T17:00:13Z",
+      "lang": "de",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal",
+      "duplicateOf": "SIE.DE:ca67f8aa4d9c38d259c74106b25fbef47544fe42e05f9ed8276e89023672b78a"
     },
     {
       "id": "AIR.PA:99e795c23c91712f22768be3bfd139ae5136c2bca37ec06fb35bbb413ddb90d2",
@@ -2594,55 +2620,21 @@
       ],
       "sourceDomain": "news.google.com",
       "priority": "high"
-    },
-    {
-      "id": "TKMS.DE:a285d498f560d02510425757e24228fb43d72ef893ebf5107f28859f3e35d521",
-      "ticker": "TKMS.DE",
-      "name": "TKMS",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "TKMS lifts margin outlook above 7% after record orders and earnings",
-      "english": null,
-      "publisher": "Marine News Magazine",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNY0dzZTIwRThiQnhZV0dIZFZjNkxzeUh0UVJueFpVMGdZenlDQnJuWm5MX0Rab3Z3RFJWRC1EN3BtV2RiSWljaEJVN2tkSEpJNjJ1QzE0V0plV0hja01mRmhfRDRkWDhNMjI1VENORUNYLXlGSDZlbWJWSDV2ZVc1TmZMY3JfcGJ4OTVIeUNQR3h4bEZZc2xyX0JGUi1haEFjUHVNcA?oc=5",
-      "published": "2026-12-07T10:08:20Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Earnings / results",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "numbers",
-          "basis": "headline category: Earnings / results"
-        },
-        {
-          "driver": "potential",
-          "basis": "headline phrase: outlook"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
     }
   ],
-  "totalStored": 4375,
+  "totalStored": 4376,
   "limit": 100,
   "quality": {
-    "total": 4375,
+    "total": 4376,
     "relevant": 2771,
     "review": 1424,
-    "duplicates": 236,
+    "duplicates": 237,
     "issuerLinked": 494,
-    "namedReferences": 2457,
+    "namedReferences": 2458,
     "withheldFromIssuerEvents": 1424,
     "identityTiers": {
       "issuer_verified": 494,
-      "named_reference": 2457,
+      "named_reference": 2458,
       "review_candidate": 1424
     },
     "driverClassification": {
@@ -2665,7 +2657,7 @@
       "Contracts": 401,
       "Capital & ownership": 8,
       "Management": 167,
-      "General": 3047
+      "General": 3048
     }
   }
 }
