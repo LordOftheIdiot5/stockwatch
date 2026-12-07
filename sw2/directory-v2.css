@@ -1,0 +1,24 @@
+@import url("workspace-v2.css");
+.dir-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.dir-kpis .nk-card{display:grid;gap:6px;min-width:0;padding:12px}
+.dir-kpis strong{font:600 clamp(20px,2.4vw,30px) var(--nk-mono);color:var(--nk-text)}
+.dir-kpis small,.dir-coverage small{color:var(--nk-muted);font-size:12px}
+.dir-panel{min-width:0;margin-bottom:16px;overflow-wrap:anywhere}
+.dir-panel h2{margin:0 0 8px;font-size:19px}
+.dir-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+.dir-controls label{display:grid;gap:4px;flex:1 1 200px;min-width:0;color:var(--nk-muted);font-size:12px}
+.dir-controls input,.dir-controls select{width:100%;min-width:0;min-height:44px;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line-2);border-radius:8px;padding:8px 10px;font:500 13px var(--nk-body-font)}
+.dir-table{max-height:500px;overflow:auto;max-width:100%;border:1px solid var(--nk-line);border-radius:8px;overscroll-behavior-x:contain;scrollbar-gutter:stable}
+.dir-table table{min-width:850px;width:100%;border-collapse:collapse;font-size:13px}
+.dir-table th{position:sticky;top:0;background:#142237;z-index:1}
+.dir-table td,.dir-table th{white-space:normal;text-align:left;vertical-align:top;padding:9px 10px}
+.dir-table td small{display:block;color:var(--nk-muted);font-size:12px;margin-top:3px}
+.dir-table td:nth-child(3),.dir-table td:nth-child(4){font:500 12px var(--nk-mono)}
+.dir-pager{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.dir-coverage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:12px 0}
+.dir-venue-card{border:1px solid var(--nk-line);border-radius:8px;padding:10px;min-width:0;display:grid;gap:4px}
+.dir-venue-card strong{font:600 19px var(--nk-mono)}
+.dir-venue-card h3{margin:0;font-size:14px}
+.dir-venue-card[data-status="partial"]{border-left:3px solid #d6a64c}
+.dir-panel :is(input,select,button,a,.dir-table):focus-visible{outline:2px solid var(--nk-accent);outline-offset:2px}
+@media(max-width:640px){.dir-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dir-panel{padding:10px}.dir-table{max-height:320px}.dir-controls label{flex:1 1 100%}}

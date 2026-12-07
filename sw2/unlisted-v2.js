@@ -2,6 +2,7 @@ import {$,drawer} from "./common-v2.js";
 // Preview-only active link. Global menu switch requires Batch 3 acceptance.
 const preview=document.querySelector('.sw2-nav a[href="unlisted.html"]');
 if(preview){preview.href="unlisted-v2.html";for(const a of document.querySelectorAll(".sw2-nav a[aria-current]")){a.removeAttribute("aria-current");a.classList.remove("active");}preview.setAttribute("aria-current","page");preview.classList.add("active");}
+const directory=document.querySelector('.sw2-nav a[href="directory.html"]');if(directory)directory.href="directory-v2.html";
 drawer();
 const cards=[...document.querySelectorAll(".ul-company")],names=new Map(cards.map(c=>[c.id,c.querySelector("h3").textContent]));
 const node=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e;};
