@@ -2,7 +2,7 @@
 
 Marketstack bills every symbol in a request as one API request (free plan: 100 a month), so
 pricing all targets every day is impossible for free. Each weekday this asks only for the
-PER_RUN listings whose stored close is oldest (missing first), merges them into one private
+PER_RUN listings least recently visited (including unsuccessful attempts), merges them into one private
 R2 object and reserves the month's local symbol budget before each provider request. Each listing is
 refreshed roughly every 3-4 weeks; the Worker shows every close with its session date.
 """
@@ -47,10 +47,28 @@ def load_targets(path=TARGETS):
     return recs
 
 
-def choose(targets, stored_rows, n=PER_RUN):
-    """The n targets with the oldest stored close; never-priced listings first."""
+def choose(targets, stored_rows, n=PER_RUN, attempts=None):
+    """Oldest effective visit first; unsuccessful requests also advance rotation."""
     last = {r["listingId"]: r["date"] for r in stored_rows}
-    return sorted(targets, key=lambda t: (last.get(t["listingId"], ""), t["listingId"]))[:n]
+    attempts=attempts or {}
+    return sorted(targets,key=lambda t:(max(last.get(t["listingId"],""),attempts.get(t["listingId"],"")),t["listingId"]))[:n]
+
+
+def checked_attempts(value,targets,now):
+    """Accept the old ledger without attempts; bound and validate new metadata."""
+    if not isinstance(value,dict) or len(value)>100:
+        raise ValueError("attempt ledger schema")
+    known={t["listingId"] for t in targets}
+    result={}
+    for ident,day in value.items():
+        if not isinstance(ident,str) or not 0<len(ident)<=200 or not isinstance(day,str):
+            raise ValueError("attempt ledger identity")
+        parsed=datetime.strptime(day,"%Y-%m-%d").date()
+        if parsed.isoformat()!=day or parsed>now.date():
+            raise ValueError("attempt ledger date")
+        if ident in known:
+            result[ident]=day
+    return result
 
 
 def fetch(symbols, key):
@@ -167,7 +185,7 @@ def checked_usage(value,now):
     return usage_after(value,now,0)
 
 
-def reserve_usage(client,usage,env):
+def reserve_usage(client,usage,env,attempts=None):
     """Reserve before contact, including failed/ambiguous provider calls.
     Existing workflow concurrency serializes scheduled/manual acquisition.
     This is not a distributed lock or a provider billing meter.
@@ -175,7 +193,9 @@ def reserve_usage(client,usage,env):
     if not trusted(env):raise ValueError("trusted reservation only")
     from private_r2_archive import BUCKET
     doc={"schemaVersion":1,"source":"Marketstack","scope":"local_request_reservations","usage":usage}
+    if attempts is not None:doc["lastAttemptDates"]=attempts
     raw=json.dumps(doc,separators=(",",":"),sort_keys=True).encode()
+    if not 0<len(raw)<=16384:raise ValueError("reservation size")
     client.put_object(Bucket=BUCKET,Key=USAGE_KEY,Body=raw,ContentType="application/json")
     body=client.get_object(Bucket=BUCKET,Key=USAGE_KEY)["Body"]
     try: check=body.read(len(raw)+1)
@@ -215,6 +235,7 @@ def run(env, client, get=fetch, now=None):
     ledger = read_budget_object(client,USAGE_KEY)
     zero={"month":now.strftime("%Y-%m"),"symbols":0}
     prior=zero
+    attempts={}
     if stored is not None:
         if stored.get("schemaVersion")!=1 or stored.get("source")!="Marketstack" or not isinstance(stored.get("rows"),list) or len(stored["rows"])>100:
             raise ValueError("stored snapshot schema")
@@ -224,14 +245,16 @@ def run(env, client, get=fetch, now=None):
             raise ValueError("reservation schema")
         reserved=checked_usage(ledger.get("usage"),now)
         prior={"month":zero["month"],"symbols":max(prior["symbols"],reserved["symbols"])}
+        attempts=checked_attempts(ledger.get("lastAttemptDates",{}),targets,now)
     stored_rows=(stored or {}).get("rows",[])
-    pick=choose(targets,stored_rows)
+    pick=choose(targets,stored_rows,attempts=attempts)
     usage=usage_after(prior,now,len(pick))
     if usage["symbols"]>MONTHLY_CAP:
         return {"status":"skipped_monthly_cap","usage":prior}
     # Count attempted symbols conservatively, even if a network failure or
     # empty response prevents publication. Never spend on failed R2 readback.
-    reserve_usage(client,usage,env)
+    for target in pick:attempts[target["listingId"]]=now.date().isoformat()
+    reserve_usage(client,usage,env,attempts)
     try:
         payload=get([t["symbol"] for t in pick],key)
     except HTTPError as e:
