@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-07T12:08:54.639337+00:00",
+  "attemptedAt": "2026-12-07T13:07:46.436955+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -1283,76 +1283,88 @@
       "retainedReferences": 2
     },
     "wandercraft": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 1
-    },
-    "1x": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
-      "retainedReferences": 0
-    },
-    "robco": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
-      "retainedReferences": 1
-    },
-    "lovable": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 2
-    },
-    "mistral": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "retainedReferences": 15
-    },
-    "helsing": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 2
-    },
-    "monumental": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
-      "retainedReferences": 0
-    },
-    "iceye": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 15,
-      "retainedReferences": 15
-    },
-    "quantum-systems": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 8,
-      "retainedReferences": 15
-    },
-    "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 9,
-      "retainedReferences": 15
-    },
-    "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
-      "retainedReferences": 0
-    },
-    "lely": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
-      "retainedReferences": 0
-    },
-    "reetec": {
       "status": "provider_http_error",
       "freshNamedReferences": 0,
+      "retainedReferences": 1,
+      "httpStatus": 429
+    },
+    "1x": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
+    },
+    "robco": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 1,
+      "httpStatus": 429
+    },
+    "lovable": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 429
+    },
+    "mistral": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
+    },
+    "helsing": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 429
+    },
+    "monumental": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 0,
+      "httpStatus": 429
+    },
+    "iceye": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
+    },
+    "quantum-systems": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
+    },
+    "alice-bob": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
+    },
+    "rocsys": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 0,
+      "httpStatus": 429
+    },
+    "lely": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 0,
+      "httpStatus": 429
+    },
+    "reetec": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
-      "httpStatus": 503
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
