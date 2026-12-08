@@ -2,9 +2,26 @@
 // This reconstructs source-like rows from a published projection; it is not raw API parity.
 // No fetch, credentials, bindings, storage writes, cron, or publication.
 // More conservative than the Python collector: conflicting duplicates fail closed;
-// raw finite numeric values are retained here, not rounded to Python's 3 decimals.
-// A real raw-response replay, explicit rounding policy and last-good merge are required before integration.
+// round finite positive binary64 values like Python round(x, 3), without hiding raw duplicate conflicts.
+// Real raw-response replay and last-good persistence are required before integration.
 const CODES=["WLD","CHN","SGP","USA","NLD","DEU","NOR","SWE","DNK","GBR","JPN","KOR","IND","ARE","VNM"];
+// Exact binary64 rational rounding to thousandths, ties to even. The scaled
+// integer is <= 10^15, exactly representable in binary64 before division.
+export function roundPortValue(value){
+  if(typeof value!=="number"||!Number.isFinite(value)||value<=0||value>1e12)throw Error("invalid-round-input");
+  const view=new DataView(new ArrayBuffer(8));
+  view.setFloat64(0,value);
+  const bits=view.getBigUint64(0), exponent=Number((bits>>52n)&2047n);
+  const mantissa=(bits&((1n<<52n)-1n))+(exponent===0?0n:1n<<52n);
+  const shift=exponent===0?-1074:exponent-1023-52;
+  const numerator=mantissa*1000n;
+  if(shift>=0)return Number(numerator<<BigInt(shift))/1000;
+  const denominator=1n<<BigInt(-shift);
+  let q=numerator/denominator;
+  const twice=2n*(numerator%denominator);
+  if(twice>denominator||(twice===denominator&&(q&1n)===1n))q++;
+  return Number(q)/1000;
+}
 export function normalizePortRows(payload, maxYear=2026){
   if(!Number.isInteger(maxYear)||maxYear<2005||maxYear>9999)throw Error("invalid-year-bound");
   if(!Array.isArray(payload)||payload.length!==2||!payload[0]||payload[0].pages!==1||!Array.isArray(payload[1]))throw Error("invalid-or-paginated-response");
@@ -22,7 +39,7 @@ export function normalizePortRows(payload, maxYear=2026){
     if(map.has(date)&&map.get(date)!==value)throw Error("conflicting-duplicate");
     map.set(date,value);
   }
-  const result=CODES.map(code=>({code,history:[...points.get(code)].sort((a,b)=>a[0].localeCompare(b[0])).map(([date,value])=>({date,value}))})).filter(s=>s.history.length);
+  const result=CODES.map(code=>({code,history:[...points.get(code)].sort((a,b)=>a[0].localeCompare(b[0])).map(([date,value])=>({date,value:roundPortValue(value)}))})).filter(s=>s.history.length);
   const populated=result.filter(s=>s.history.length>=2);
   if(!populated.some(s=>s.code==="WLD")||populated.length<5)throw Error("insufficient-coverage");
   return result;
