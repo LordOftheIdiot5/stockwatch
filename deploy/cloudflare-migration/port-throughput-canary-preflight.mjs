@@ -33,7 +33,7 @@ export async function proposePortCanary(snapshot){
 }
 // Single bounded GET. Never store the raw response or accept a changed/partial candidate.
 // Even a matching candidate is NOT authorization to perform a write.
-export async function reviewPortCanary(snapshot,fetcher,approval,{checkedAt=new Date().toISOString(),clock=()=>new Date().toISOString()}={}){
+export async function preparePortCanary(snapshot,fetcher,approval,{checkedAt=new Date().toISOString(),clock=()=>new Date().toISOString()}={}){
   validateCanaryApproval(approval,checkedAt);
   if(Math.abs(time(clock())-time(checkedAt))>5000)throw Error("stale-check-time");
   const baseline=await proposePortCanary(snapshot);
@@ -44,5 +44,6 @@ export async function reviewPortCanary(snapshot,fetcher,approval,{checkedAt=new 
   validateCanaryApproval(approval,finished);
   if(time(finished)<time(checkedAt)||time(finished)-time(checkedAt)>40000)throw Error("source-check-window");
   if(candidate.plan.sourceChange!=="unchanged"||!candidate.bytes||candidate.contentSha256!==approval.contentSha256)throw Error("source-change-review-required");
-  return {scope:"single-port-version-preflight-only",status:"matching-candidate-review",checkedAt,finishedAt:finished,contentSha256:candidate.contentSha256,responseSha256:candidate.responseSha256,objectKey:candidate.objectKey,bytes:candidate.bytes.byteLength,observations:candidate.plan.index.observations,series:candidate.plan.index.series,throughDate:candidate.plan.index.throughDate,approvalEvidence:"operator-attested-not-independently-verified",productionStorageAuthorized:false,storageWrites:0,publicationAllowed:false};
+  return {candidate,receipt:{scope:"single-port-version-preflight-only",status:"matching-candidate-review",checkedAt,finishedAt:finished,contentSha256:candidate.contentSha256,responseSha256:candidate.responseSha256,objectKey:candidate.objectKey,bytes:candidate.bytes.byteLength,observations:candidate.plan.index.observations,series:candidate.plan.index.series,throughDate:candidate.plan.index.throughDate,approvalEvidence:"operator-attested-not-independently-verified",productionStorageAuthorized:false,storageWrites:0,publicationAllowed:false}};
 }
+export async function reviewPortCanary(...args){return (await preparePortCanary(...args)).receipt;}
