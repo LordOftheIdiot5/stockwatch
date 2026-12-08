@@ -51,3 +51,69 @@ export function verifyPortReplay(snapshot,maxYear=2026){
   rejects([{pages:1},Array(2001).fill(rows[0])],"row-limit");checks.push("row-limit");
   return {scope:"reconstructed-published-projection-replay-only",geographies:result.length,observations:rows.length,checks};
 }
+
+
+const PROVIDER="World Bank WDI (source: UNCTAD)";
+const SOURCE="https://data.worldbank.org/indicator/IS.SHP.GOOD.TU";
+const LICENSE="CC BY 4.0 — World Bank WDI / UNCTAD-origin indicator; attribution required";
+function index(series,maxYear){
+  if(!Array.isArray(series)||!series.length||series.length>15)throw Error("invalid-series");
+  const map=new Map(), codes=new Set();
+  for(const s of series){
+    if(!s||!CODES.includes(s.code)||codes.has(s.code)||!Array.isArray(s.history)||!s.history.length)throw Error("invalid-series");
+    codes.add(s.code);
+    for(const p of s.history){
+      if(!p||typeof p.date!=="string"||!/^\d{4}-12-31$/.test(p.date)||+p.date.slice(0,4)<2005||+p.date.slice(0,4)>maxYear||typeof p.value!=="number"||!Number.isFinite(p.value)||p.value<=0||p.value>1e12)throw Error("invalid-point");
+      const key=s.code+":"+p.date;
+      if(map.has(key))throw Error("duplicate-point");
+      map.set(key,p.value);
+    }
+  }
+  return map;
+}
+export function assessPortCandidate(snapshot,payload,maxYear=2026){
+  // Validate trusted previous projection independently. Never bootstrap from a broken baseline.
+  if(snapshot?.source?.status!=="ok"||snapshot.source.sourceUrl!==SOURCE||!Array.isArray(snapshot.series))throw Error("invalid-baseline");
+  const prev=snapshot.series.map(s=>{
+    if(s.key!=="worldbank:container-port-teu:"+s.countryCode||s.provider!==PROVIDER||s.sourceUrl!==SOURCE||s.license!==LICENSE||s.unit!=="TEU"||s.frequency!=="annual"||s.isActualRate!==false||s.isBalticBenchmark!==false)throw Error("invalid-baseline-contract");
+    return {code:s.countryCode,history:s.history};
+  });
+  const old=index(prev,maxYear);
+  if(prev.length!==snapshot.source.series||old.size!==snapshot.source.observations)throw Error("invalid-baseline-count");
+  const receipt={scope:"offline-change-review-only",provider:PROVIDER,sourceUrl:SOURCE,license:LICENSE,baselineObservations:old.size,publicationAllowed:false,storageWrites:0};
+  try{
+    const candidate=normalizePortRows(payload,maxYear), next=index(candidate,maxYear);
+    const missing=[...old.keys()].filter(k=>!next.has(k)).sort();
+    const revisions=[...old].filter(([k,v])=>next.has(k)&&next.get(k)!==v).map(([k,v])=>({key:k,previous:v,candidate:next.get(k)})).sort((a,b)=>a.key.localeCompare(b.key));
+    const additions=[...next.keys()].filter(k=>!old.has(k)).sort();
+    return {...receipt,status:missing.length?"retain-last-good":revisions.length?"revision-review":additions.length?"addition-review":"unchanged",candidateObservations:next.size,missing,revisions,additions};
+  }catch(e){
+    // No upstream data or exception contents returned.
+    return {...receipt,status:"retain-last-good",reason:"candidate-invalid",candidateObservations:null,missing:[],revisions:[],additions:[]};
+  }
+}
+export function verifyPortChangeGate(snapshot,maxYear=2026){
+  const rows=snapshot.series.flatMap(s=>s.history.map(p=>({indicator:{id:"IS.SHP.GOOD.TU"},countryiso3code:s.countryCode,date:p.date.slice(0,4),value:p.value})));
+  const payload=r=>[{pages:1},r], check=(ok,name)=>{if(!ok)throw Error("gate:"+name);checks.push(name);};
+  const checks=[], before=JSON.stringify(snapshot);
+  const a=assessPortCandidate(snapshot,payload(rows),maxYear);
+  check(a.status==="unchanged"&&a.additions.length===0&&a.revisions.length===0,"unchanged-not-new-data");
+  const b=assessPortCandidate(snapshot,payload(rows.slice(1)),maxYear);
+  check(b.status==="retain-last-good"&&b.missing.length===1,"missing-observation-retained");
+  const c=assessPortCandidate(snapshot,payload(rows.filter(r=>r.countryiso3code!=="NOR")),maxYear);
+  check(c.status==="retain-last-good"&&c.missing.length===snapshot.series.find(s=>s.countryCode==="NOR").history.length,"missing-geography-retained");
+  const d=assessPortCandidate(snapshot,payload(rows.map((r,i)=>i===0?{...r,value:r.value+1}:r)),maxYear);
+  check(d.status==="revision-review"&&d.revisions.length===1&&d.additions.length===0,"revision-not-addition");
+  const w=rows.filter(r=>r.countryiso3code==="WLD"), latest=Math.max(...w.map(r=>+r.date));
+  if(latest<maxYear){
+    const e=assessPortCandidate(snapshot,payload([...rows,{...w[0],date:String(latest+1)}]),maxYear);
+    check(e.status==="addition-review"&&e.additions.length===1,"new-period-review");
+  }
+  const f=assessPortCandidate(snapshot,[{pages:2},rows],maxYear);
+  check(f.status==="retain-last-good"&&f.reason==="candidate-invalid","invalid-source-retained");
+  check([a,b,c,d,f].every(r=>!r.publicationAllowed&&r.storageWrites===0),"no-publication-or-storage");
+  check(JSON.stringify(snapshot)===before,"baseline-immutable");
+  let rejected=false;try{assessPortCandidate({...snapshot,source:{...snapshot.source,observations:0}},payload(rows),maxYear);}catch{rejected=true;}
+  check(rejected,"invalid-baseline-rejected");
+  return {checks,baselineObservations:a.baselineObservations};
+}
