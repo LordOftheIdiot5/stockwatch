@@ -19,6 +19,9 @@ class Monthly(unittest.TestCase):
         self.assertEqual((r["firstPeriod"],r["lastPeriod"],r["records"],r["internalMissingMonths"]),("2000-01","2020-12",251,1))
         self.assertEqual(r["unit"],"USD/barrel")
         self.assertEqual(r["sourceReleaseDate"],"2022-01-05")
+    def test_exact_official_monthly_routes(self):
+        for key,code in (("brent","rbrte"),("wti","rwtc")):
+            self.assertEqual(m.SOURCES[key][0],"https://www.eia.gov/dnav/pet/hist/leafhandler.ashx?f=m&n=pet&s="+code)
     def test_case_insensitive_benchmark_identity(self):
         raw=fixture().replace(b'Europe Brent Spot Price FOB',b'EUROPE BRENT SPOT PRICE FOB').replace(b'Dollars per Barrel',b'Dollars per barrel')
         self.assertEqual(m.parse(raw,'brent',date(2022,1,6))['records'],252)

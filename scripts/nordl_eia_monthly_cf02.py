@@ -4,8 +4,8 @@ from datetime import date,datetime,timezone
 from urllib.request import Request,build_opener,HTTPRedirectHandler
 from economic_feeds import HistoryRows
 SOURCES={
- "brent":("https://www.eia.gov/dnav/pet/hist/RBRTEM.htm","Europe Brent Spot Price FOB","Dollars per Barrel","USD/barrel"),
- "wti":("https://www.eia.gov/dnav/pet/hist/RWTCM.htm","Cushing, OK WTI Spot Price FOB","Dollars per Barrel","USD/barrel"),
+ "brent":("https://www.eia.gov/dnav/pet/hist/leafhandler.ashx?f=m&n=pet&s=rbrte","Europe Brent Spot Price FOB","Dollars per Barrel","USD/barrel"),
+ "wti":("https://www.eia.gov/dnav/pet/hist/leafhandler.ashx?f=m&n=pet&s=rwtc","Cushing, OK WTI Spot Price FOB","Dollars per Barrel","USD/barrel"),
  "henry_hub":("https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm","Henry Hub Natural Gas Spot Price","Dollars per Million Btu","USD/MMBtu")}
 TERMS="https://www.eia.gov/about/copyrights_reuse.php"
 MONTHS="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
