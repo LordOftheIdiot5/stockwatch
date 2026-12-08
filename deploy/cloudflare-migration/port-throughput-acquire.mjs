@@ -8,7 +8,7 @@ export async function acquirePortBytes(fetcher,{timeoutMs=35000,maxBytes=MAX_BYT
   const controller=new AbortController();
   let reader,timer,complete=false;
   const task=async()=>{
-    const r=await fetcher(PORT_URL,{method:"GET",redirect:"error",headers:{Accept:"application/json"},signal:controller.signal});
+    const r=await fetcher(PORT_URL,{method:"GET",redirect:"manual",headers:{Accept:"application/json"},signal:controller.signal});
     if(!r||r.status!==200||r.redirected||r.url!==PORT_URL)throw Error("unexpected-response");
     if(!/^application\/json(?:\s*;|$)/i.test(r.headers.get("content-type")||""))throw Error("unexpected-content-type");
     const length=r.headers.get("content-length");

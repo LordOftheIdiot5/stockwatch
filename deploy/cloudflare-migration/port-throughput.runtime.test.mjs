@@ -8,7 +8,7 @@ const snapshot=JSON.parse(readFileSync(new URL("../../data/shipping-ports.json",
 test("actual workerd streams, BigInt rounding, review-only receipt and bounded rejection",async()=>{
   const mf=new Miniflare(convertV4MiniflareOptions({modules:files.map(path=>({type:"ESModule",path,contents:readFileSync(path,"utf8")})),compatibilityDate:"2026-11-20"}));
   try{
-    const call=async(path)=>{const r=await mf.dispatchFetch("http://localhost/"+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(snapshot)});assert.equal(r.status,200);return r.json();};
+    const call=async(path)=>{const r=await mf.dispatchFetch("http://localhost/"+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(snapshot)});const body=await r.text();assert.equal(r.status,200,body.slice(0,2000));return JSON.parse(body);};
     const a=await call("replay");
     assert.equal(a.calls,1);assert.equal(a.geographies,snapshot.source.series);assert.equal(a.observations,snapshot.source.observations);
     assert.equal(a.assessment.status,"unchanged");assert.equal(a.assessment.publicationAllowed,false);assert.equal(a.assessment.storageWrites,0);

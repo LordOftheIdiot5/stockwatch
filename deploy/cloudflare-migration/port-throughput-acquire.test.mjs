@@ -9,7 +9,7 @@ function response(chunks=[bytes],overrides={}){
 test('one exact GET, no redirects and unchanged bytes',async()=>{
   let calls=0;
   const got=await acquirePortBytes(async(url,opts)=>{
-    calls++;assert.equal(url,PORT_URL);assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');assert.equal(opts.headers.Accept,'application/json');return response([bytes.slice(0,2),bytes.slice(2)]);
+    calls++;assert.equal(url,PORT_URL);assert.equal(opts.method,'GET');assert.equal(opts.redirect,'manual');assert.equal(opts.headers.Accept,'application/json');return response([bytes.slice(0,2),bytes.slice(2)]);
   });
   assert.equal(calls,1);assert.deepEqual(got,bytes);
 });

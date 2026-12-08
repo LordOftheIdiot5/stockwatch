@@ -10,7 +10,7 @@ export default {async fetch(request){
   const fake=async(url,opts)=>{
     calls++;
     const req=new Request(url,opts);
-    if(req.url!==PORT_URL||req.method!=="GET"||req.redirect!=="error"||req.headers.get("Accept")!=="application/json")throw Error("request-contract");
+    if(req.url!==PORT_URL||req.method!=="GET"||req.redirect!=="manual"||req.headers.get("Accept")!=="application/json")throw Error("request-contract");
     if(path==="/timeout"){
       return new Promise((_,reject)=>opts.signal.addEventListener("abort",()=>reject(Error("aborted")),{once:true}));
     }
