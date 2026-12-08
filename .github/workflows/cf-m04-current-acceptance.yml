@@ -1,0 +1,29 @@
+name: CF-M04 isolated current version acceptance
+on:
+  pull_request:
+    branches: [research/cf-m04-schema-transition]
+    paths:
+      - '.github/workflows/cf-m04-current-acceptance.yml'
+      - 'deploy/cloudflare-migration/port-throughput-current*.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: cf-m04-current-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/cf-m04-current-version'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned local runtime
+        run: npm install --no-save --no-package-lock --ignore-scripts wrangler@4.164.0
+      - name: Isolated historical read and current pointer tests
+        run: node --test deploy/cloudflare-migration/port-throughput-current.runtime.test.mjs
