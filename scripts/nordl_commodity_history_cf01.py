@@ -17,6 +17,20 @@ TARGETS={
 }
 CORE={"copper","aluminium","nickel","zinc","gold","silver","brent","wti"}
 def norm(v):return " ".join(str(v or "").split()).strip().lower()
+def source_name(v):
+    # Only remove recognized trailing footnote markers, not economic qualifiers.
+    return re.sub(r"\s+(?:[a-z]/|\([a-z]\))$","",norm(v))
+def source_units(row,selected):
+    result={k:str(row[i] or "").strip() if i<len(row) else "" for k,i in selected.items()}
+    if all(re.fullmatch(r"\(?\s*(?:US\s*)?\$\s*/\s*[A-Za-z0-9 ._-]{1,40}\s*\)?",v,re.I) for v in result.values()):
+        return result
+    return None
+ERRORS={"sheet bounds","header missing","ambiguous commodity column","core commodity columns missing","unit missing",
+"invalid period","date scope or duplicate","unexpected commodity value","no core observations","download bound",
+"workbook zip bound","sheet identity","sheet dimension","source allowlist","source response","ambiguous units"}
+def failure(stage,exc):
+    detail=str(exc) if isinstance(exc,ValueError) and str(exc) in ERRORS else type(exc).__name__
+    print("CF01_COMMODITY_SOURCE_FAILED "+json.dumps({"stage":stage,"reason":detail},sort_keys=True),flush=True)
 def month(v):
     if not isinstance(v,str):return None
     m=re.fullmatch(r"(19\d\d|20\d\d)[M-](0[1-9]|1[0-2])",v.strip())
@@ -24,26 +38,37 @@ def month(v):
     return int(m[1])*12+int(m[2])-1
 def label(i):return f"{i//12:04d}-{i%12+1:02d}"
 def parse_rows(rows,latest):
-    head=None;units=None;selected={};seen=set();data={};blank={}
+    head=None;units=None;selected={};seen=set();data={};blank={};prefix=[];first_data=False
     for n,row in enumerate(rows):
         if n>1500 or len(row)>200:raise ValueError("sheet bounds")
         if head is None:
             if n>15:raise ValueError("header missing")
-            names=[norm(v) for v in row]
-            if "copper" not in names or "crude oil, brent" not in names:continue
-            head=names
+            names=[source_name(v) for v in row]
+            if "copper" not in names or "crude oil, brent" not in names:
+                prefix.append(row);continue
+            head=[str(v or "").strip() for v in row]
             for key,aliases in TARGETS.items():
                 cols=[i for i,v in enumerate(names) if v in aliases]
                 if len(cols)>1:raise ValueError("ambiguous commodity column")
                 if cols:selected[key]=cols[0]
             if not CORE<=selected.keys():raise ValueError("core commodity columns missing")
             data={k:set() for k in selected};blank={k:0 for k in selected}
-            continue
-        if units is None:
-            units={k:str(row[i] or "").strip() if i<len(row) else "" for k,i in selected.items()}
-            if any(not v or len(v)>100 for v in units.values()):raise ValueError("unit missing")
+            for prior in prefix:
+                candidate=source_units(prior,selected)
+                if candidate is not None:
+                    if units is not None and candidate!=units:raise ValueError("ambiguous units")
+                    units=candidate
             continue
         idx=month(row[0]) if row else None
+        if not first_data and idx is None and n<=18:
+            candidate=source_units(row,selected)
+            if candidate is not None:
+                if units is not None and units!=candidate:raise ValueError("ambiguous units")
+                units=candidate
+                continue
+        if idx is not None:
+            if units is None:raise ValueError("unit missing")
+            first_data=True
         if idx is None:
             if row and re.match(r"^(19|20)\d\d[M-]",str(row[0]).strip()):raise ValueError("invalid period")
             continue
@@ -51,7 +76,7 @@ def parse_rows(rows,latest):
         seen.add(idx)
         for k,i in selected.items():
             value=row[i] if i<len(row) else None
-            if value is None or (isinstance(value,str) and norm(value) in {"","..","...","-","—","n/a","na"}):
+            if value is None or (isinstance(value,str) and norm(value) in {"","..","...","…","-","—","n/a","na"}):
                 blank[k]+=1;continue
             if type(value) not in (int,float) or not math.isfinite(value) or value<0:raise ValueError("unexpected commodity value")
             data[k].add(idx)
@@ -89,18 +114,26 @@ def fetch(url):
         raw=r.read(MAX+1)
     if not 0<len(raw)<=MAX:raise ValueError("download bound")
     return raw
+def review_edition(url,latest,edition):
+    try:raw=fetch(url)
+    except Exception as exc:
+        failure("download_"+edition,exc);raise
+    print("CF01_COMMODITY_DOWNLOAD "+json.dumps({"edition":edition,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"xlsxSignature":raw.startswith(b"PK\\x03\\x04")}),flush=True)
+    try:return inspect(raw,latest)
+    except Exception as exc:
+        failure("workbook_"+edition,exc);raise
 def main():
     now=datetime.now(timezone.utc)
     latest=now.year*12+now.month-2
-    current=inspect(fetch(CURRENT),latest)
+    current=review_edition(CURRENT,latest,"2026")
     print("CF01_COMMODITY_SOURCE "+json.dumps({"edition":"2026",**current},sort_keys=True),flush=True)
     # A split workbook must not silently be treated as a full historical source.
     # Inspect the preceding edition separately; no splicing or double counting.
     if any(s["monthsSince2005"]<240 for s in current["series"] if s["id"] in CORE):
-        previous=inspect(fetch(PREVIOUS),latest)
+        previous=review_edition(PREVIOUS,latest,"2025")
         print("CF01_COMMODITY_SOURCE "+json.dumps({"edition":"2025",**previous},sort_keys=True),flush=True)
 if __name__=="__main__":
     try:main()
     except Exception as exc:
-        print("CF01_COMMODITY_SOURCE_FAILED "+type(exc).__name__,flush=True)
+        failure("review",exc)
         sys.exit(1)
