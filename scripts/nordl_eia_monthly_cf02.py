@@ -1,0 +1,66 @@
+"""CF02a: official EIA monthly spot price history, independent source review."""
+import hashlib,json,math,re,sys
+from datetime import date,datetime,timezone
+from urllib.request import Request,build_opener,HTTPRedirectHandler
+from economic_feeds import HistoryRows
+SOURCES={
+ "brent":("https://www.eia.gov/dnav/pet/hist/rbrtem.htm","Europe Brent Spot Price FOB","Dollars per Barrel","USD/barrel"),
+ "wti":("https://www.eia.gov/dnav/pet/hist/rwtcm.htm","Cushing, OK WTI Spot Price FOB","Dollars per Barrel","USD/barrel"),
+ "henry_hub":("https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm","Henry Hub Natural Gas Spot Price","Dollars per Million Btu","USD/MMBtu")}
+TERMS="https://www.eia.gov/about/copyrights_reuse.php"
+MONTHS="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):return None
+def parse(raw,key,today):
+    if not 0<len(raw)<=2_000_000:raise ValueError("response bound")
+    url,title,source_unit,unit=SOURCES[key]
+    parser=HistoryRows();parser.feed(raw.decode("utf-8",errors="strict"))
+    page=" ".join(" ".join(parser.title_text).split())
+    if title not in page or source_unit not in page:raise ValueError("series identity")
+    release=re.search(r"Release Date:\s*(\d{1,2}/\d{1,2}/\d{4})",page)
+    if not release:raise ValueError("release date")
+    released=datetime.strptime(release.group(1),"%m/%d/%Y").date()
+    if released>today:raise ValueError("future release")
+    header=False;points={};years=set()
+    for row in parser.rows:
+        if row[:13]==["Year",*MONTHS]:
+            header=True;continue
+        if not header or not row or not re.fullmatch(r"\d{4}",row[0]):continue
+        y=int(row[0])
+        if len(row)!=13 or not 1900<=y<=today.year or y in years:raise ValueError("year row")
+        years.add(y)
+        for month,cell in enumerate(row[1:],1):
+            if cell in ("","-","--","NA","W"):continue
+            if not re.fullmatch(r"-?\d+(?:\.\d+)?",cell):raise ValueError("numeric cell")
+            value=float(cell)
+            if not math.isfinite(value) or abs(value)>10000:raise ValueError("value bound")
+            if date(y,month,1)>=date(released.year,released.month,1):raise ValueError("incomplete or future month")
+            points[f"{y:04d}-{month:02d}"]=value
+    if not header or not 240<=len(points)<=1600:raise ValueError("historical coverage")
+    periods=sorted(points)
+    def idx(p):return int(p[:4])*12+int(p[-2:])-1
+    return {"id":key,"source":"U.S. Energy Information Administration","sourceUrl":url,"sourceReleaseDate":released.isoformat(),
+            "attribution":"Source: U.S. Energy Information Administration ("+released.isoformat()+").",
+            "reuseTerms":TERMS,"unit":unit,"frequency":"monthly","kind":"official_spot_price",
+            "sourceSha256":hashlib.sha256(raw).hexdigest(),"history":[[p,points[p]] for p in periods],
+            "firstPeriod":periods[0],"lastPeriod":periods[-1],"records":len(points),
+            "internalMissingMonths":idx(periods[-1])-idx(periods[0])+1-len(points)}
+def acquire(key,today):
+    url=SOURCES[key][0]
+    with build_opener(NoRedirect()).open(Request(url,headers={"User-Agent":"Nordl public statistics research","Accept":"text/html"}),timeout=45) as response:
+        if response.status!=200 or response.geturl()!=url:raise ValueError("response scope")
+        raw=response.read(2_000_001)
+    return parse(raw,key,today)
+def main():
+    today=datetime.now(timezone.utc).date()
+    for key in SOURCES:
+        try:
+            item=acquire(key,today)
+            # Do not publish, persist or emit source price values in review.
+            print("CF02_EIA_MONTHLY "+json.dumps({k:v for k,v in item.items() if k!="history"},sort_keys=True),flush=True)
+        except Exception as exc:
+            print("CF02_EIA_MONTHLY_FAILED "+json.dumps({"series":key,"type":type(exc).__name__}),flush=True)
+            raise
+if __name__=="__main__":
+    try:main()
+    except Exception:sys.exit(1)

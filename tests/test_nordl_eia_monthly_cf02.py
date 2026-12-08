@@ -1,0 +1,25 @@
+import sys,unittest
+from datetime import date
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+import nordl_eia_monthly_cf02 as m
+def fixture(duplicate=False,future=False,gap=False):
+    def row(c):return "<tr>"+"".join("<td>"+str(x)+"</td>" for x in c)+"</tr>"
+    rows=[row(["Year",*m.MONTHS])]
+    for y in range(2000,2021):
+        values=["1.25"]*12
+        if y==2005 and gap:values[0]="W"
+        rows.append(row([y,*values]))
+    if duplicate:rows.append(row([2000,*["1.25"]*12]))
+    if future:rows.append(row([2022,*["1"]*12]))
+    return ("<html>Europe Brent Spot Price FOB (Dollars per Barrel) Release Date: 1/5/2022<table>"+"".join(rows)+"</table></html>").encode()
+class Monthly(unittest.TestCase):
+    def test_exact_grid_and_missing(self):
+        r=m.parse(fixture(gap=True),"brent",date(2022,1,6))
+        self.assertEqual((r["firstPeriod"],r["lastPeriod"],r["records"],r["internalMissingMonths"]),("2000-01","2020-12",251,1))
+        self.assertEqual(r["unit"],"USD/barrel")
+        self.assertEqual(r["sourceReleaseDate"],"2022-01-05")
+    def test_reject_duplicate_future_and_wrong_identity(self):
+        for raw,key in [(fixture(duplicate=True),"brent"),(fixture(future=True),"brent"),(fixture(),"wti")]:
+            with self.assertRaises(ValueError):m.parse(raw,key,date(2022,1,6))
+if __name__=="__main__":unittest.main()
