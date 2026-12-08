@@ -71,4 +71,8 @@ async function main(args){
   console.log(JSON.stringify({scope:args[0]==="--projection-replay"?"reconstructed-projection-not-raw":args[0]==="--file"?"operator-supplied-bytes-provenance-unverified":"single-live-source-response",...receipt},null,2));
   if(!receipt.exactParity||receipt.changeStatus==="retain-last-good")process.exitCode=2;
 }
-if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)main(process.argv.slice(2)).catch(()=>{console.error("PORT_REVIEW_FAILED: no publication or storage");process.exitCode=2;});
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)main(process.argv.slice(2)).catch(error=>{
+  const allowed=new Set(["invalid-review-budget","unexpected-response","unexpected-content-type","response-limit","missing-response-body","invalid-body","empty-body","review-timeout","invalid-review-bytes","invalid-or-paginated-response","row-limit","conflicting-duplicate","insufficient-coverage","python-review-failed","invalid-baseline","invalid-baseline-contract","invalid-baseline-count"]);
+  const category=allowed.has(error?.message)?error.message:error instanceof SyntaxError?"invalid-json":error?.cause?.code==="ENOTFOUND"?"dns-unavailable":error instanceof TypeError?"transport-or-input-error":"unverified-error";
+  console.error("PORT_REVIEW_FAILED",JSON.stringify({category,publicationAllowed:false,storageWrites:0}));process.exitCode=2;
+});
