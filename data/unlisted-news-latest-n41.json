@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-08T07:47:23.186687+00:00",
+  "attemptedAt": "2026-12-08T08:06:17.460069+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -1253,12 +1253,13 @@
       "retainedReferences": 4
     },
     "agile": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 12,
-      "retainedReferences": 15
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "sitegeist": {
-      "status": "provider_http_error",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "httpStatus": 429
