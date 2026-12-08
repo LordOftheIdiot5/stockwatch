@@ -19,6 +19,13 @@ class Monthly(unittest.TestCase):
         self.assertEqual((r["firstPeriod"],r["lastPeriod"],r["records"],r["internalMissingMonths"]),("2000-01","2020-12",251,1))
         self.assertEqual(r["unit"],"USD/barrel")
         self.assertEqual(r["sourceReleaseDate"],"2022-01-05")
+    def test_upstream_rights_not_assumed(self):
+        for key in m.SOURCES:
+            raw=fixture().replace(b"Europe Brent Spot Price FOB",m.SOURCES[key][1].encode()).replace(b"Dollars per Barrel",m.SOURCES[key][2].encode())
+            r=m.parse(raw,key,date(2022,1,6))
+            self.assertEqual(r["rightsStatus"],"third_party_permission_unverified")
+            self.assertEqual(r["upstreamEvidenceUrl"],m.UPSTREAM_EVIDENCE)
+            self.assertTrue(all(r[k] is False for k in ("retentionApproved","publicationApproved","archiveWritten","publicPublication")))
     def test_exact_official_monthly_routes(self):
         for key,code in (("brent","rbrte"),("wti","rwtc")):
             self.assertEqual(m.SOURCES[key][0],"https://www.eia.gov/dnav/pet/hist/leafhandler.ashx?f=m&n=pet&s="+code)
