@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/cf-m03-m04-consolidated-release' || github.head_ref == 'research/cf-m04-port-year-rollover' || github.head_ref == 'research/cf-m04-port-canary-preflight')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/cf-m03-m04-consolidated-release' || github.head_ref == 'research/cf-m04-port-year-rollover' || github.head_ref == 'research/cf-m04-port-canary-preflight' || github.head_ref == 'research/cf-m04-port-storage-executor')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -28,7 +28,7 @@ jobs:
           node-version: '22'
       - name: Node and existing Python collector projection parity
         run: |
-          node --test deploy/cloudflare-migration/port-throughput-{acquire,compare,rounding,archive-plan,year,canary-preflight}.test.mjs
+          node --test deploy/cloudflare-migration/port-throughput-{acquire,compare,rounding,archive-plan,year,canary-preflight,storage-executor}.test.mjs
           node deploy/cloudflare-migration/port-throughput-compare.mjs --projection-replay
       - name: SQLite schema compatibility and exact-base canary integration
         run: |

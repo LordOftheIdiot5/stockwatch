@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {createHash} from "node:crypto";
+import {DatabaseSync} from "node:sqlite";
+import {executePortStorageCanary} from "./port-throughput-storage-executor.mjs";
+import {proposePortCanary,TARGET} from "./port-throughput-canary-preflight.mjs";
+import {archiveIndexPlan} from "../../scripts/nordl-archive-index-cf01.mjs";
+const snapshot=JSON.parse(await fs.readFile(new URL("../../data/shipping-ports.json",import.meta.url),"utf8"));
+const proposal=await proposePortCanary(snapshot);
+const legacy=await fs.readFile(new URL("../../docs/nordl-schema/0004_archive_verification.sql",import.meta.url),"utf8");
+const expanded=await fs.readFile(new URL("port-throughput-d1-fixture.sql",import.meta.url),"utf8");
+const at="2026-12-09T00:10:00.000Z",checked="2026-12-08T23:50:00.000Z";
+const obs="eurostat-roro usda-grain-indices worldbank-port-traffic unctad-connectivity official-energy-macro official-fx-macro entsoe-open twse-taiex tpex-tpex tpex-formosa esma-identity".split(" ");
+const stat="housing-n77 housing-norway-n77 housing-uk-h93-compact housing-sweden-n79 housing-denmark-n80 housing-netherlands-n85 housing-history-h109 housing-finland-h110 housing-mortgage-h113 housing-mortgage-h114 housing-geography-n77 materials-n77 mineral-facility-summary-n78 mineral-geography-n82".split(" ");
+const doc={schemaVersion:1,scope:"private_archive_verification_metadata",publicPublication:false,runId:"1",attempt:"1",revision:"a".repeat(40),checkedAt:checked,datasets:[...obs.map(dataset=>({dataset,status:"created",bytes:1,readbackVerified:true})),...stat.map(dataset=>({dataset,status:"already_present",bytes:1,readbackVerified:true,sha256:"b".repeat(64)})),{dataset:"scanner-observations",status:"permission_pending",readbackVerified:false}],verifiedObjects:25,verifiedBytes:25,createdObjects:11,reusedObjects:14,scannerRetentionStatuses:["permission_pending"]};
+const bytes=new TextEncoder().encode(JSON.stringify(doc));const sha=createHash("sha256").update(bytes).digest("hex"),key="archive-verification/v1/2026-12-08/"+sha+".json";
+const plan=archiveIndexPlan(key,bytes);
+const approval={scope:"single-port-version-preflight",...TARGET,contentSha256:proposal.contentSha256,budgetReviewedAt:"2026-12-09T00:00:00.000Z",expiresAt:"2026-12-09T00:30:00.000Z",budgetWithinPlan:true,privateBucketVerified:true,retentionVerified:true,singleWriterVerified:true,archiveReceiptCheckedAt:checked,archiveReceiptSha:sha};
+const writeApproval={scope:"single-port-version-storage-write",bucket:TARGET.bucket,databaseId:TARGET.databaseId,contentSha256:proposal.contentSha256,archiveReceiptSha:sha,expiresAt:approval.expiresAt,bindingInventoryVerified:true};
+function fixture({missingReceipt=false,legacyOnly=false,corruptIndex=false}={}){
+ const local=new DatabaseSync(":memory:");local.exec(legacy);if(!legacyOnly)local.exec(expanded);
+ local.prepare("INSERT INTO nordl_archive_verification_runs VALUES (?,?,?,?,?,?,?,?,?,?)").run(...plan.run);
+ for(const r of plan.rows)local.prepare("INSERT INTO nordl_archive_verification_datasets VALUES (?,?,?,?,?,?,?,?,?,?)").run(...r);
+ if(corruptIndex)local.exec("UPDATE nordl_archive_verification_runs SET verified_bytes=26");
+ const store=new Map(missingReceipt?[]:[[key,bytes]]);let puts=0,inserts=0,fetches=0;
+ const bucket={get:async k=>{const b=store.get(k);return b?{key:k,size:b.length,body:new Response(b).body}:null;},put:async(k,b,o)=>{puts++;assert.equal(o.onlyIf.get("If-None-Match"),"*");if(store.has(k))return null;store.set(k,b);return {key:k};}};
+ const db={prepare:sql=>({bind:(...a)=>({all:async()=>({success:true,results:local.prepare(sql).all(...a)}),first:async()=>local.prepare(sql).get(...a)||null,run:async()=>{inserts++;return {success:true,meta:{changes:Number(local.prepare(sql).run(...a).changes)}};}})})};
+ const rows=snapshot.series.flatMap(s=>s.history.map(p=>({indicator:{id:"IS.SHP.GOOD.TU"},countryiso3code:s.countryCode,date:p.date.slice(0,4),value:p.value})));
+ const fetcher=async url=>{fetches++;return {status:200,url,redirected:false,headers:new Headers({"content-type":"application/json"}),body:new Response(JSON.stringify([{pages:1},rows])).body};};
+ const args={bucket,db,snapshot,fetcher,approval,writeApproval,clock:()=>at};
+ return {local,store,args,counts:()=>({puts,inserts,fetches})};
+}
+test("real SQLite, verified receipt, one immutable version, no replay writes",async()=>{const f=fixture();try{const r=await executePortStorageCanary(f.args);assert.deepEqual(f.counts(),{puts:1,inserts:1,fetches:1});assert.equal(r.ordinaryArchiveReceiptRows,26);assert.equal(r.productionWrites,2);assert.equal(r.repeat.putAttempts+r.repeat.insertAttempts,0);assert.equal(r.pointerWrites,0);assert.equal(r.publicPublication,false);const again=await executePortStorageCanary(f.args);assert.equal(again.productionWrites,0);assert.deepEqual(f.counts(),{puts:1,inserts:1,fetches:2});}finally{f.local.close();}});
+test("reject wrong receipt, legacy schema and missing write approval before network",async()=>{for(const option of [{missingReceipt:true},{legacyOnly:true},{corruptIndex:true},{}]){const f=fixture(option);try{await assert.rejects(executePortStorageCanary({...f.args,...(Object.keys(option).length?{}:{writeApproval:null})}));assert.deepEqual(f.counts(),{puts:0,inserts:0,fetches:0});}finally{f.local.close();}}});
+test("orphan recovered without object put and missing indexed object fails closed",async()=>{const f=fixture();try{await executePortStorageCanary(f.args);f.local.exec("DELETE FROM nordl_port_archive_versions_v2");const r=await executePortStorageCanary(f.args);assert.equal(r.first.putAttempts,0);assert.equal(r.first.versionsCreated,1);f.store.delete(proposal.objectKey);await assert.rejects(executePortStorageCanary(f.args),/index-without-object/);assert.equal(f.counts().puts,1);}finally{f.local.close();}});
