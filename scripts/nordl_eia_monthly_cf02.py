@@ -8,6 +8,7 @@ SOURCES={
  "wti":("https://www.eia.gov/dnav/pet/hist/leafhandler.ashx?f=m&n=pet&s=rwtc","Cushing, OK WTI Spot Price FOB","Dollars per Barrel","USD/barrel"),
  "henry_hub":("https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm","Henry Hub Natural Gas Spot Price","Dollars per Million Btu","USD/MMBtu")}
 TERMS="https://www.eia.gov/about/copyrights_reuse.php"
+UPSTREAM_EVIDENCE="https://www.eia.gov/outlooks/steo/archives/nov25.pdf#page=33"
 MONTHS="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
@@ -48,7 +49,10 @@ def parse(raw,key,today):
     def idx(p):return int(p[:4])*12+int(p[-2:])-1
     return {"id":key,"source":"U.S. Energy Information Administration","sourceUrl":url,"sourceReleaseDate":released.isoformat(),
             "attribution":"Source: U.S. Energy Information Administration ("+released.isoformat()+").",
-            "reuseTerms":TERMS,"unit":unit,"frequency":"monthly","kind":"official_spot_price",
+            "reuseTerms":TERMS,"upstreamProviderEvidence":"Refinitiv (LSEG) via EIA; STEO Table 2",
+            "upstreamEvidenceUrl":UPSTREAM_EVIDENCE,"rightsStatus":"third_party_permission_unverified",
+            "retentionApproved":False,"publicationApproved":False,"archiveWritten":False,"publicPublication":False,
+            "unit":unit,"frequency":"monthly","kind":"official_spot_price",
             "sourceSha256":hashlib.sha256(raw).hexdigest(),"history":[[p,points[p]] for p in periods],
             "firstPeriod":periods[0],"lastPeriod":periods[-1],"records":len(points),
             "internalMissingMonths":idx(periods[-1])-idx(periods[0])+1-len(points)}

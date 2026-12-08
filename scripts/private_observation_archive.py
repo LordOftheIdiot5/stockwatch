@@ -94,7 +94,10 @@ def eligible_series(kind,r):
     if kind=="unctad-connectivity":
         return key.startswith("unctad:lsci-monthly:") and host_is(url,"unctadstat.unctad.org") and "CC BY 3.0 IGO" in r["license"]
     if kind=="official-energy-macro":
-        return (key in ("eia:RBRTE","eia:RWTC") and host_is(url,"www.eia.gov") and r.get("provider")=="eia") or (key in {"fred:PCU483111483111","fred:WPU301301","fred:WPU301302","fred:WPU1017","fred:WPU0652"} and host_is(url,"fred.stlouisfed.org") and "public domain" in r["license"])
+        # EIA STEO Table 2 attributes Brent/WTI/Henry Hub spot prices to Refinitiv.
+        # Publicly accessible EIA tables do not establish third-party retention rights.
+        # Keep the existing approved BLS series; preserve old archives unchanged.
+        return key in {"fred:PCU483111483111","fred:WPU301301","fred:WPU301302","fred:WPU1017","fred:WPU0652"} and host_is(url,"fred.stlouisfed.org") and "public domain" in r["license"]
     if kind=="official-fx-macro":
         return (key in ("fx:EUR/NOK","fx:USD/NOK") and host_is(url,"data.norges-bank.no") and r["license"]=="NLOD 2.0") or (key=="fx:EUR/USD" and host_is(url,"data-api.ecb.europa.eu") and r.get("provider")=="ecb") or (key.startswith("hicp_yoy:") and host_is(url,"ec.europa.eu") and r.get("provider")=="eurostat") or (key.split(":")[0] in ("NE.EXP.GNFS.ZS","NY.GDP.MKTP.KD.ZG") and host_is(url,"api.worldbank.org") and "CC BY 4.0" in r["license"])
     return False

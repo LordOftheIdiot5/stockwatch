@@ -40,13 +40,18 @@ class ArchiveTests(unittest.TestCase):
                 self.assertFalse(status[-1]["publicPublication"])
     def test_eligible_series_only(self):
         eia={"key":"eia:RBRTE","provider":"eia","sourceUrl":"https://www.eia.gov/opendata/","license":"EIA attribution","unit":"USD/barrel","history":[{"date":"2026-11-17","value":80}]}
-        denied={**eia,"key":"fred:UNKNOWN"}
-        spoof={**eia,"sourceUrl":"https://www.eia.gov.example.com/"}
-        out=archive.official_snapshot("official-energy-macro",{"generated":STAMP,"series":[eia,denied,spoof],"privateMetadata":"not archived"})
-        self.assertEqual(out["series"],[eia])
+        bls={**eia,"key":"fred:WPU1017","provider":"fred","sourceUrl":"https://fred.stlouisfed.org/series/WPU1017","license":"U.S. Bureau of Labor Statistics via FRED; public domain, citation requested","unit":"index 1982=100"}
+        denied={**bls,"key":"fred:UNKNOWN"}
+        spoof={**bls,"sourceUrl":"https://fred.stlouisfed.org.example.com/"}
+        wti={**eia,"key":"eia:RWTC"}
+        claimed={**eia,"license":"public domain"}
+        out=archive.official_snapshot("official-energy-macro",{"generated":STAMP,"series":[eia,wti,claimed,bls,denied,spoof],"privateMetadata":"not archived"})
+        self.assertEqual(out["series"],[bls])
+        for row in (eia,wti,claimed):
+            self.assertFalse(archive.eligible_series("official-energy-macro",row))
         self.assertNotIn("privateMetadata",out)
         with self.assertRaises(ValueError):
-            archive.official_snapshot("official-energy-macro",{"series":[denied]})
+            archive.official_snapshot("official-energy-macro",{"series":[denied,eia,wti]})
     def test_reviewed_index_objects_and_hash(self):
         with tempfile.TemporaryDirectory() as temp:
             root=pathlib.Path(temp);(root/"data").mkdir()
