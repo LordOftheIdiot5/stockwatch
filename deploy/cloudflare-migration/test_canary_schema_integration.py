@@ -34,7 +34,7 @@ def candidate():
     }
     m = types.ModuleType('candidate_canary')
     with patch.dict(sys.modules, stubs):
-        exec(compile(prepare(SOURCE),'candidate_canary.py','exec'),m.__dict__)
+        exec(compile(SOURCE,'candidate_canary.py','exec'),m.__dict__)
     return m
 
 
@@ -87,8 +87,9 @@ class Integration(unittest.TestCase):
         self.addCleanup(f.db.close)
         return f
 
-    def test_exact_source_required(self):
-        with self.assertRaisesRegex(ValueError,'source changed'): prepare(SOURCE+b'\n')
+    def test_applied_guard_and_generator_rejects_reapplication(self):
+        self.assertEqual(self.m.classify_schema.__module__, 'schema_guard')
+        with self.assertRaisesRegex(ValueError,'source changed'): prepare(SOURCE)
 
     def test_legacy_and_expanded_index_and_replay(self):
         for schema in (LEGACY, LEGACY+EXPANSION):

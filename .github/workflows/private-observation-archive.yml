@@ -46,6 +46,8 @@ jobs:
         with:
           node-version: '24'
       - run: python tests/test_d1_archive_canary_cf01.py
+      - run: python -B deploy/cloudflare-migration/test_schema_guard.py
+      - run: python -B deploy/cloudflare-migration/test_canary_schema_integration.py
   archive:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: test
