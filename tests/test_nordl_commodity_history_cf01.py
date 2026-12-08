@@ -32,6 +32,13 @@ class History(unittest.TestCase):
     def test_invalid_values_and_duplicate(self):
         for raw in [workbook(duplicate=True),workbook(bad=True)]:
             with self.assertRaises(ValueError):m.inspect(raw,2026*12)
+    def test_potash_footnotes_and_normalization(self):
+        self.assertEqual(m.source_name("Potassium chloride **"),"potassium chloride")
+        self.assertIn(m.source_name("Potassium chloride (muriate of potash)"),m.TARGETS["potassium_chloride"])
+        normalized={}
+        r=m.inspect(workbook(),2026*12,normalized)
+        self.assertEqual(normalized["copper"],[["2005-01",1],["2005-03",3]])
+        self.assertEqual(sum(map(len,normalized.values())),r["numericObservations"])
     def test_future_and_invalid_period(self):
         with self.assertRaises(ValueError):m.inspect(workbook(),2005*12)
         self.assertIsNone(m.month("2005M13"))
