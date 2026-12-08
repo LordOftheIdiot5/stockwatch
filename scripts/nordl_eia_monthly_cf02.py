@@ -16,7 +16,13 @@ def parse(raw,key,today):
     url,title,source_unit,unit=SOURCES[key]
     parser=HistoryRows();parser.feed(raw.decode("utf-8",errors="strict"))
     page=" ".join(" ".join(parser.title_text).split())
-    if title not in page or source_unit not in page:raise ValueError("series identity")
+    # EIA typography may differ across its petroleum and gas templates.
+    # Require the full benchmark title and unit; only case is normalized.
+    title_ok=title.casefold() in page.casefold()
+    unit_ok=source_unit.casefold() in page.casefold()
+    if not title_ok or not unit_ok:
+        print("CF02_EIA_IDENTITY_DIAGNOSTIC "+json.dumps({"series":key,"titleMatched":title_ok,"unitMatched":unit_ok,"responseBytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()},sort_keys=True),flush=True)
+        raise ValueError("series identity")
     release=re.search(r"Release Date:\s*(\d{1,2}/\d{1,2}/\d{4})",page)
     if not release:raise ValueError("release date")
     released=datetime.strptime(release.group(1),"%m/%d/%Y").date()

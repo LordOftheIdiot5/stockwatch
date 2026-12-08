@@ -19,6 +19,9 @@ class Monthly(unittest.TestCase):
         self.assertEqual((r["firstPeriod"],r["lastPeriod"],r["records"],r["internalMissingMonths"]),("2000-01","2020-12",251,1))
         self.assertEqual(r["unit"],"USD/barrel")
         self.assertEqual(r["sourceReleaseDate"],"2022-01-05")
+    def test_case_insensitive_benchmark_identity(self):
+        raw=fixture().replace(b'Europe Brent Spot Price FOB',b'EUROPE BRENT SPOT PRICE FOB').replace(b'Dollars per Barrel',b'Dollars per barrel')
+        self.assertEqual(m.parse(raw,'brent',date(2022,1,6))['records'],252)
     def test_case_insensitive_month_header(self):
         raw=fixture().replace(b"<td>Year</td>",b"<td>YEAR</td>").replace(b"<td>Jan</td>",b"<td>JAN</td>")
         self.assertEqual(m.parse(raw,"brent",date(2022,1,6))["records"],252)
