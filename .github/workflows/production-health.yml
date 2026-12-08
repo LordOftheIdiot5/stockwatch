@@ -12,6 +12,8 @@ on:
       - 'scripts/browser_health_n58.py'
       - 'scripts/production_health.py'
       - 'scripts/nordl_intelligence_health.py'
+      - 'scripts/nordl_catalogue_health_cf01.py'
+      - 'tests/test_nordl_catalogue_health_cf01.py'
       - 'tests/test_nordl_intelligence_health.py'
       - 'scripts/production_health_notify.py'
       - 'scripts/workflow_alert.py'
@@ -43,6 +45,10 @@ jobs:
         run: python scripts/production_health.py --require-sec --require-gleif
       - name: Check Sentinel and Crypto permanent dataset health
         run: python scripts/nordl_intelligence_health.py
+      - run: python tests/test_nordl_catalogue_health_cf01.py
+      - name: Project existing verified dataset health into discovery metadata
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python scripts/nordl_catalogue_health_cf01.py
       - name: Install browser monitor
         if: github.event_name != 'pull_request'
         run: |
