@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/cf-m04-r2-acceptance.yml'
       - 'deploy/cloudflare-migration/port-throughput-r2*.mjs'
+      - 'deploy/cloudflare-migration/port-throughput-d1*'
       - 'deploy/cloudflare-migration/port-throughput-archive-plan*.mjs'
 permissions:
   contents: read
@@ -30,3 +31,5 @@ jobs:
         run: npm install --no-save --no-package-lock --ignore-scripts wrangler@4.164.0
       - name: Isolated native R2 acceptance (no production binding)
         run: node --test deploy/cloudflare-migration/port-throughput-r2.runtime.test.mjs
+      - name: Isolated native D1 acceptance (no production binding)
+        run: node --test deploy/cloudflare-migration/port-throughput-d1.runtime.test.mjs
