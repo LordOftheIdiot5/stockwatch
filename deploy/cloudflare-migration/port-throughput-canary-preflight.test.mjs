@@ -1,0 +1,18 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {proposePortCanary,reviewPortCanary,TARGET} from "./port-throughput-canary-preflight.mjs";
+import {PORT_URL} from "./port-throughput-acquire.mjs";
+const snapshot=JSON.parse(await fs.readFile(new URL("../../data/shipping-ports.json",import.meta.url),"utf8"));
+const baseline=await proposePortCanary(snapshot);
+const at="2026-12-09T00:10:00.000Z";
+const approval={scope:"single-port-version-preflight",...TARGET,contentSha256:baseline.contentSha256,budgetReviewedAt:"2026-12-09T00:00:00.000Z",expiresAt:"2026-12-09T00:30:00.000Z",budgetWithinPlan:true,privateBucketVerified:true,retentionVerified:true,singleWriterVerified:true,archiveReceiptCheckedAt:"2026-12-08T23:50:00.000Z",archiveReceiptSha:"a".repeat(64)};
+const rows=snapshot.series.flatMap(s=>s.history.map(p=>({indicator:{id:"IS.SHP.GOOD.TU"},countryiso3code:s.countryCode,date:p.date.slice(0,4),value:p.value})));
+const fake=r=>async url=>({status:200,url,redirected:false,headers:new Headers({"content-type":"application/json"}),body:new Response(JSON.stringify([{pages:1},r])).body});
+const call=(a=approval,f=fake(rows),t=at,clock=()=>t)=>reviewPortCanary(snapshot,f,a,{checkedAt:t,clock});
+test("baseline proposal is stable and not provider evidence",()=>{assert.equal(baseline.bytes,9615);assert.equal(baseline.observations,225);assert.equal(baseline.series,15);assert.equal(baseline.throughDate,"2024-12-31");assert.equal(baseline.scope,"reconstructed-baseline-not-source-evidence");assert.match(baseline.contentSha256,/^[a-f0-9]{64}$/);console.log("CF_PORT_APPROVAL_CANDIDATE "+JSON.stringify(baseline));});
+test("matching single response produces review only",async()=>{let calls=0;const r=await call(approval,async(url,opts)=>{calls++;assert.equal(url,PORT_URL);assert.equal(opts.redirect,"manual");return fake(rows)(url);});assert.equal(calls,1);assert.equal(r.contentSha256,baseline.contentSha256);assert.match(r.responseSha256,/^[a-f0-9]{64}$/);assert.equal(r.productionStorageAuthorized,false);assert.equal(r.storageWrites,0);assert.equal(r.publicationAllowed,false);});
+test("target and review gates reject before GET",async()=>{for(const patch of [{bucket:"wrong"},{databaseId:"wrong"},{contentSha256:"f".repeat(64)},{budgetWithinPlan:false},{privateBucketVerified:false},{retentionVerified:false},{singleWriterVerified:false},{budgetReviewedAt:"2026-12-08T20:00:00.000Z"},{expiresAt:at},{archiveReceiptCheckedAt:"2026-12-08T19:00:00.000Z"},{archiveReceiptSha:null}]){let calls=0;await assert.rejects(call({...approval,...patch},async()=>{calls++;throw Error("unexpected");}));assert.equal(calls,0);}});
+test("changed or partial data never becomes a matching candidate",async()=>{for(const r of [rows.slice(1),rows.map((p,i)=>i===0?{...p,value:p.value+1}:p),[...rows,{...rows[0],date:"2025"}]])await assert.rejects(call(approval,fake(r)),/source-change-review-required/);});
+test("stale time and expiry during read rejected",async()=>{let calls=0;await assert.rejects(call(approval,async()=>{calls++;},at,()=>"2026-12-09T00:11:00.000Z"),/stale-check-time/);assert.equal(calls,0);let ticks=0;await assert.rejects(call({...approval,expiresAt:"2026-12-09T00:10:01.000Z"},fake(rows),at,()=>++ticks===1?at:"2026-12-09T00:10:02.000Z"),/approval-window/);});
+test("2027 requires new cross-collector parity before canary",async()=>{let calls=0;await assert.rejects(call(approval,async()=>{calls++;},"2027-01-01T00:10:00.000Z"),/fresh-cross-collector-parity-required/);assert.equal(calls,0);});
