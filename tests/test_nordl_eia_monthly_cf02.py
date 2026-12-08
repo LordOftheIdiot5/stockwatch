@@ -19,6 +19,9 @@ class Monthly(unittest.TestCase):
         self.assertEqual((r["firstPeriod"],r["lastPeriod"],r["records"],r["internalMissingMonths"]),("2000-01","2020-12",251,1))
         self.assertEqual(r["unit"],"USD/barrel")
         self.assertEqual(r["sourceReleaseDate"],"2022-01-05")
+    def test_case_insensitive_month_header(self):
+        raw=fixture().replace(b"<td>Year</td>",b"<td>YEAR</td>").replace(b"<td>Jan</td>",b"<td>JAN</td>")
+        self.assertEqual(m.parse(raw,"brent",date(2022,1,6))["records"],252)
     def test_reject_duplicate_future_and_wrong_identity(self):
         for raw,key in [(fixture(duplicate=True),"brent"),(fixture(future=True),"brent"),(fixture(),"wti")]:
             with self.assertRaises(ValueError):m.parse(raw,key,date(2022,1,6))

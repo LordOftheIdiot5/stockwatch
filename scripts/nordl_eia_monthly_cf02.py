@@ -4,8 +4,8 @@ from datetime import date,datetime,timezone
 from urllib.request import Request,build_opener,HTTPRedirectHandler
 from economic_feeds import HistoryRows
 SOURCES={
- "brent":("https://www.eia.gov/dnav/pet/hist/rbrtem.htm","Europe Brent Spot Price FOB","Dollars per Barrel","USD/barrel"),
- "wti":("https://www.eia.gov/dnav/pet/hist/rwtcm.htm","Cushing, OK WTI Spot Price FOB","Dollars per Barrel","USD/barrel"),
+ "brent":("https://www.eia.gov/dnav/pet/hist/RBRTEM.htm","Europe Brent Spot Price FOB","Dollars per Barrel","USD/barrel"),
+ "wti":("https://www.eia.gov/dnav/pet/hist/RWTCM.htm","Cushing, OK WTI Spot Price FOB","Dollars per Barrel","USD/barrel"),
  "henry_hub":("https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm","Henry Hub Natural Gas Spot Price","Dollars per Million Btu","USD/MMBtu")}
 TERMS="https://www.eia.gov/about/copyrights_reuse.php"
 MONTHS="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -23,7 +23,7 @@ def parse(raw,key,today):
     if released>today:raise ValueError("future release")
     header=False;points={};years=set()
     for row in parser.rows:
-        if row[:13]==["Year",*MONTHS]:
+        if [c.lower() for c in row[:13]]==["year",*[m.lower() for m in MONTHS]]:
             header=True;continue
         if not header or not row or not re.fullmatch(r"\d{4}",row[0]):continue
         y=int(row[0])
@@ -36,7 +36,8 @@ def parse(raw,key,today):
             if not math.isfinite(value) or abs(value)>10000:raise ValueError("value bound")
             if date(y,month,1)>=date(released.year,released.month,1):raise ValueError("incomplete or future month")
             points[f"{y:04d}-{month:02d}"]=value
-    if not header or not 240<=len(points)<=1600:raise ValueError("historical coverage")
+    if not header:raise ValueError("month header")
+    if not 240<=len(points)<=1600:raise ValueError("historical coverage")
     periods=sorted(points)
     def idx(p):return int(p[:4])*12+int(p[-2:])-1
     return {"id":key,"source":"U.S. Energy Information Administration","sourceUrl":url,"sourceReleaseDate":released.isoformat(),
@@ -53,14 +54,18 @@ def acquire(key,today):
     return parse(raw,key,today)
 def main():
     today=datetime.now(timezone.utc).date()
+    failures=0
     for key in SOURCES:
         try:
             item=acquire(key,today)
             # Do not publish, persist or emit source price values in review.
             print("CF02_EIA_MONTHLY "+json.dumps({k:v for k,v in item.items() if k!="history"},sort_keys=True),flush=True)
         except Exception as exc:
-            print("CF02_EIA_MONTHLY_FAILED "+json.dumps({"series":key,"type":type(exc).__name__}),flush=True)
-            raise
+            reasons={"response bound","series identity","release date","future release","year row","numeric cell","value bound","incomplete or future month","month header","historical coverage","response scope"}
+            reason=str(exc) if isinstance(exc,ValueError) and str(exc) in reasons else type(exc).__name__
+            print("CF02_EIA_MONTHLY_FAILED "+json.dumps({"series":key,"reason":reason}),flush=True)
+            failures+=1
+    if failures:raise ValueError("incomplete source review")
 if __name__=="__main__":
     try:main()
     except Exception:sys.exit(1)
