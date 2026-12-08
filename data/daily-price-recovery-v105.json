@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-07T23:45:08+00:00",
+  "generated": "2026-12-08T01:26:45+00:00",
   "comparisonDate": "2026-12-07",
   "totalListings": 500,
   "candidates": [
@@ -6549,9 +6549,45 @@
       ]
     },
     {
+      "id": "1913.HK",
+      "name": "Prada",
+      "venue": "HKSE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-08",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "KCR.HE",
       "name": "Konecranes",
       "venue": "Helsinki",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-07",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "GVR.IR",
+      "name": "Glenveagh Properties",
+      "venue": "Irish",
       "group": "monitored",
       "lastSavedDate": "2026-12-07",
       "lastSavedKind": "scanner",
@@ -8921,40 +8957,6 @@
       "needsDailyVerification": true,
       "reasons": [
         "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "1913.HK",
-      "name": "Prada",
-      "venue": "HKSE",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-07",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "GVR.IR",
-      "name": "Glenveagh Properties",
-      "venue": "Irish",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-07",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]
