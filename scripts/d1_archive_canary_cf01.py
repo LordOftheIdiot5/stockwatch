@@ -9,6 +9,8 @@ from pathlib import Path
 from archive_index_rehearsal_cf01 import read_current,ROOT
 from d1_placement_preflight_cf01 import PROPOSED,NoRedirect,fetch,classify
 from lseg_current_n75 import storage_client
+sys.path.insert(0,str(ROOT/"deploy/cloudflare-migration"))
+from schema_guard import classify as classify_schema, require_stable
 
 SCHEMA=ROOT/"docs/nordl-schema/0004_archive_verification.sql"
 RUN="nordl_archive_verification_runs"
@@ -104,16 +106,15 @@ def migrate_and_index(env,plan,inventory=fetch,call=api,incremental=False):
     account,ident,read,write=resolve(env,inventory,call,incremental)
     def query(queries):return execute(call,account,ident,read,queries)
     def mutate(queries):return execute(call,account,ident,write,queries)
-    expected=expected_schema()
-    before=normal_schema(query([q(SCHEMA_QUERY)])[0]["results"])
-    if before and before!=expected:raise ValueError("unexpected existing schema")
+    before=classify_schema(query([q(SCHEMA_QUERY)])[0]["results"],ROOT)
     migrated=False
-    if not before:
+    if before=="empty":
         if incremental:raise ValueError("incremental indexing requires existing accepted schema")
         statements=sql_statements()
         if len(statements)!=4:raise ValueError("migration scope")
         mutate([q(x) for x in statements]);migrated=True
-    if normal_schema(query([q(SCHEMA_QUERY)])[0]["results"])!=expected:raise ValueError("schema readback")
+    after=classify_schema(query([q(SCHEMA_QUERY)])[0]["results"],ROOT)
+    require_stable(before,after,initial_creation=migrated)
     prior=readback(query,plan)
     if not prior:
         mutate([insert_query(RUN,RUN_COLS,[plan["run"]],"receipt_sha"),insert_query(DATA,DATA_COLS,plan["rows"],"receipt_sha,dataset,partition_day")])
