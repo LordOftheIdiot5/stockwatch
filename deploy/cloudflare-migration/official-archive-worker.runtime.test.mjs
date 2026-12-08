@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,readdirSync} from "node:fs";
 import {join} from "node:path";
-import {Miniflare} from "miniflare";
+import {Miniflare,convertV4MiniflareOptions} from "miniflare";
 import {makeStorageFixture} from "./port-throughput-storage-test-input.mjs";
 import {proposePortCanary} from "./port-throughput-canary-preflight.mjs";
 const dir=process.env.NORDL_ARCHIVE_DRY_RUN_DIR;
@@ -12,10 +12,10 @@ const caller=`export default {async fetch(request,env){const path=new URL(reques
 test("bundled private Worker denies HTTP, leaves disabled canary inert, verifies exact schema and rejects old receipts",async()=>{
  assert.ok(dir,"dry-run bundle required");
  const scripts=readdirSync(dir).filter(x=>/\.(m?js)$/.test(x));assert.equal(scripts.length,1);
- const mf=new Miniflare({workers:[
+ const mf=new Miniflare(convertV4MiniflareOptions({workers:[
   {name:"caller",modules:true,script:caller,compatibilityDate:"2026-11-20",serviceBindings:{ARCHIVE:"archive"}},
   {name:"archive",modules:true,scriptPath:join(dir,scripts[0]),compatibilityDate:"2026-11-20",compatibilityFlags:["nodejs_compat"],bindings:{PORT_CANARY_ENABLED:"0"},r2Buckets:{ARCHIVE:"isolated-official-archive-r2"},d1Databases:{INDEX:"isolated-official-archive-d1"}}
- ]});
+ ]}));
  try{
   const call=async path=>{const r=await mf.dispatchFetch("http://localhost"+path);assert.equal(r.status,200);return r.json();};
   const db=await mf.getD1Database("INDEX","archive"),bucket=await mf.getR2Bucket("ARCHIVE","archive");
