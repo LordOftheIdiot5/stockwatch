@@ -24,9 +24,9 @@ test("actual Python subprocess and JS parsing of same reconstructed bytes",async
   assert.equal(r.exactParity,true);assert.equal(r.pythonObservations,snapshot.source.observations);
   assert.equal(r.changeStatus,"unchanged");assert.equal(r.publicationAllowed,false);assert.equal(r.storageWrites,0);
 });
-test("actual Python rounding discrepancy is visible",async()=>{
+test("actual Python rounding now matches and does not invent a revision",async()=>{
   const rows=JSON.parse(new TextDecoder().decode(reconstructProjection(snapshot)));
   rows[1][0].value+=0.0004;
   const r=await compareResponse(snapshot,new TextEncoder().encode(JSON.stringify(rows)));
-  assert.equal(r.exactParity,false);assert.equal(r.valueDifferences.length,1);assert.equal(r.publicationAllowed,false);
+  assert.equal(r.exactParity,true);assert.equal(r.valueDifferences.length,0);assert.equal(r.changeStatus,"unchanged");assert.equal(r.publicationAllowed,false);
 });
