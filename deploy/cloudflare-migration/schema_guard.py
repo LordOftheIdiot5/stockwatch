@@ -1,6 +1,7 @@
 """Review-only exact D1 schema compatibility guard; no network or writes."""
 import re
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 QUERY = "SELECT type,name,tbl_name,sql FROM sqlite_master WHERE substr(name,1,7)!='sqlite_' AND substr(name,1,4)!='_cf_' ORDER BY name"
@@ -25,7 +26,7 @@ def fingerprint(rows):
 
 def expected(root):
     root = Path(root)
-    with sqlite3.connect(':memory:') as db:
+    with closing(sqlite3.connect(':memory:')) as db:
         db.row_factory = sqlite3.Row
         db.executescript((root / 'docs/nordl-schema/0004_archive_verification.sql').read_text(encoding='utf-8'))
         legacy = fingerprint(db.execute(QUERY))
