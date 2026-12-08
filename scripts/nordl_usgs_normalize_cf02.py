@@ -71,7 +71,17 @@ def normalized_sheet(key,name,rows):
     expected=["Year"]+[label for _,label in fields]
     check([norm(v) for v in rows[4][:len(expected)]]==expected,"metric headers")
     check(all(src.year(row[0],end)==y for y,row in enumerate(rows[5:5+n],first)),"annual year grid")
-    check(not any(row and src.year(row[0],end) is not None for row in rows[5+n:]),"extra annual year")
+    extra_year_rows=[]
+    for j,row in enumerate(rows[5+n:],6+n):
+        if row and src.year(row[0],end) is not None:
+            extra_year_rows.append({"row":j,"yearLikeLabel":src.year(row[0],end),
+                "numericCellsAfterLabel":sum(type(v) in (int,float) for v in row[1:]),
+                "textColumns":[i+1 for i,v in enumerate(row) if i and isinstance(v,str) and v.strip()],
+                "nonblankColumns":[i+1 for i,v in enumerate(row) if v is not None and (not isinstance(v,str) or v.strip())],
+                "rowSha256":hashlib.sha256(json.dumps(row,ensure_ascii=False,default=str,separators=(",",":")).encode()).hexdigest()})
+    if extra_year_rows:
+        print("CF02_USGS_TRAILING_ROW_DIAGNOSTIC "+json.dumps({"id":key,"sheet":name,"rows":extra_year_rows[:32]},sort_keys=True),flush=True)
+        raise ValueError("extra annual year")
     series=[];excluded=0;unclassified_nonblank=0
     for i,(metric,label) in enumerate(fields,1):
         unit,kind,scope=basis(key,metric)
