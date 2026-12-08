@@ -8,6 +8,12 @@ on:
     paths:
       - 'watchlist.json'
       - 'scripts/**'
+      # Isolated source-review programs have their own PR/manual acceptance.
+      # A change in another runtime file still triggers the existing scanner.
+      - '!scripts/nordl_eia_monthly_cf02.py'
+      - '!scripts/nordl_usgs_history_cf02.py'
+      - '!scripts/nordl_usgs_normalize_cf02.py'
+      - '!scripts/nordl_usgs_vintage_cf02.py'
       - '.github/workflows/scan.yml'
   # Hourly across European market hours. Cron is UTC and does not know about
   # daylight saving, so the window is deliberately wide: 06:00-17:00 UTC covers
