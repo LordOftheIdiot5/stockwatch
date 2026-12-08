@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/nordl_commodity_history_cf01.py'
+      - 'scripts/nordl_commodity_metadata_cf01.py'
+      - 'tests/test_nordl_commodity_metadata_cf01.py'
       - 'tests/test_nordl_commodity_history_cf01.py'
       - '.github/workflows/nordl-commodity-history-cf01.yml'
   workflow_dispatch:
@@ -21,4 +23,5 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install openpyxl==3.1.5
       - run: python tests/test_nordl_commodity_history_cf01.py
-      - run: python scripts/nordl_commodity_history_cf01.py
+      - run: python tests/test_nordl_commodity_metadata_cf01.py
+      - run: python scripts/nordl_commodity_metadata_cf01.py

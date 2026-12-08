@@ -13,13 +13,13 @@ TARGETS={
  "lead":("lead",),"tin":("tin",),"platinum":("platinum",),"brent":("crude oil, brent",),"wti":("crude oil, wti",),
  "dubai":("crude oil, dubai",),"gas_europe":("natural gas, europe",),"gas_us":("natural gas, us",),
  "lng_japan":("liquefied natural gas, japan","lng, japan"),"coal_australia":("coal, australian","coal, australia"),
- "wheat_us_hrw":("wheat, us hrw",),"maize":("maize",),"urea":("urea","urea, bulk"),"potassium_chloride":("potassium chloride",)
+ "wheat_us_hrw":("wheat, us hrw",),"maize":("maize",),"urea":("urea","urea, bulk"),"potassium_chloride":("potassium chloride","potassium chloride (muriate of potash)","potassium chloride (potash)","potash")
 }
 CORE={"copper","aluminium","nickel","zinc","gold","silver","brent","wti"}
 def norm(v):return " ".join(str(v or "").split()).strip().lower()
 def source_name(v):
     # Only remove recognized trailing footnote markers, not economic qualifiers.
-    return re.sub(r"\s+(?:[a-z]/|\([a-z]\))$","",norm(v))
+    return re.sub(r"\s*(?:\*{1,2}|\s+[a-z]/|\s+\([a-z]\))$","",norm(v))
 def source_units(row,selected):
     result={k:str(row[i] or "").strip() if i<len(row) else "" for k,i in selected.items()}
     if all(re.fullmatch(r"\(?\s*(?:US\s*)?\$\s*/\s*[A-Za-z0-9 ._-]{1,40}\s*\)?",v,re.I) for v in result.values()):
@@ -37,7 +37,7 @@ def month(v):
     if not m:return None
     return int(m[1])*12+int(m[2])-1
 def label(i):return f"{i//12:04d}-{i%12+1:02d}"
-def parse_rows(rows,latest):
+def parse_rows(rows,latest,normalized=None):
     head=None;units=None;selected={};seen=set();data={};blank={};prefix=[];first_data=False
     for n,row in enumerate(rows):
         if n>1500 or len(row)>200:raise ValueError("sheet bounds")
@@ -80,6 +80,7 @@ def parse_rows(rows,latest):
                 blank[k]+=1;continue
             if type(value) not in (int,float) or not math.isfinite(value) or value<0:raise ValueError("unexpected commodity value")
             data[k].add(idx)
+            if normalized is not None:normalized.setdefault(k,[]).append([label(idx),value])
     if not seen or not CORE<=data.keys() or any(not data[k] for k in CORE):raise ValueError("no core observations")
     out=[]
     for k,i in selected.items():
@@ -92,7 +93,7 @@ def parse_rows(rows,latest):
     return {"series":sorted(out,key=lambda r:r["id"]),"missingTargetColumns":sorted(set(TARGETS)-selected.keys()),
         "emptySeries":sorted(k for k in selected if not data[k]),"sourcePeriodRows":len(seen),"sourceFirstPeriod":label(min(seen)),"sourceLastPeriod":label(max(seen)),
         "numericObservations":sum(len(x) for x in data.values())}
-def inspect(raw,latest):
+def inspect(raw,latest,normalized=None):
     if not 0<len(raw)<=MAX:raise ValueError("download bound")
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         files=archive.infolist()
@@ -102,7 +103,7 @@ def inspect(raw,latest):
         if "Monthly Prices" not in book.sheetnames:raise ValueError("sheet identity")
         sheet=book["Monthly Prices"]
         if sheet.max_row is not None and sheet.max_row>1500 or sheet.max_column is not None and sheet.max_column>200:raise ValueError("sheet dimension")
-        result=parse_rows(sheet.iter_rows(values_only=True),latest)
+        result=parse_rows(sheet.iter_rows(values_only=True),latest,normalized)
         result["sheets"]=list(book.sheetnames)
     finally:book.close()
     return {**result,"sourceSha256":hashlib.sha256(raw).hexdigest(),"downloadBytes":len(raw),"frequency":"monthly","kind":"nominal_commodity_prices",
@@ -118,7 +119,7 @@ def review_edition(url,latest,edition):
     try:raw=fetch(url)
     except Exception as exc:
         failure("download_"+edition,exc);raise
-    print("CF01_COMMODITY_DOWNLOAD "+json.dumps({"edition":edition,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"xlsxSignature":raw.startswith(b"PK\\x03\\x04")}),flush=True)
+    print("CF01_COMMODITY_DOWNLOAD "+json.dumps({"edition":edition,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"xlsxSignature":raw.startswith(bytes((80,75,3,4)))}),flush=True)
     try:return inspect(raw,latest)
     except Exception as exc:
         failure("workbook_"+edition,exc);raise
