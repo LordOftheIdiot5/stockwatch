@@ -180,6 +180,12 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                         elif name=="stocks-home":
                             page.locator(".sw116c-overview-grid").wait_for(timeout=30000)
                             page.locator("#overviewMacroPlot svg").wait_for(timeout=30000)
+                            # Match the accepted V116f gate: wait for the real coverage
+                            # map, then the font/layout settling point. Do not retry
+                            # selectively on an out-of-limit heatmap measurement.
+                            page.locator(".sw110e-world").wait_for(timeout=30000)
+                            page.wait_for_function("()=>!document.fonts || document.fonts.status==='loaded'",timeout=15000)
+                            page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
                             heat=page.locator(".sw-ws-heatmap").bounding_box()
                             chart=page.locator("#overviewMacroPlot svg").bounding_box()
                             info.update({"heatTop":heat["y"],"chartHeight":chart["height"]})
