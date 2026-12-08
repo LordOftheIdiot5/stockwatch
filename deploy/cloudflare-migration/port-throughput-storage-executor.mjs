@@ -92,3 +92,19 @@ export async function executePortStorageCanary({bucket,db,snapshot,fetcher,appro
  await schema(db);
  return {scope:"single-port-version-storage-canary",contentSha256:receipt.contentSha256,responseSha256:receipt.responseSha256,observations:receipt.observations,series:receipt.series,bytes:receipt.bytes,expandedSchemaVerified:true,ordinaryArchiveReceiptVerified:true,ordinaryArchiveReceiptRows:receiptRows,first,repeat,productionWrites: first.objectsCreated+first.versionsCreated,publicPublication:false,pointerWrites:0};
 }
+
+// Read-only readiness RPC helper. Binding identity is still verified by deployed configuration.
+// No provider acquisition, writes, pointer mutation or receipt payload returned.
+export async function inspectPortStorageReadiness(bucket,db,at=new Date().toISOString()){
+ await schema(db);
+ const rows=await all(db,"SELECT receipt_sha,checked_at FROM nordl_archive_verification_runs ORDER BY checked_at DESC LIMIT 1");
+ if(rows.length===0)return {status:"ordinary-receipt-missing",expandedSchemaVerified:true,storageWrites:0};
+ const row=rows[0], t=Date.parse(row.checked_at), now=Date.parse(at);
+ if(!Number.isFinite(t)||!Number.isFinite(now)||!/^[a-f0-9]{64}$/.test(row.receipt_sha))throw Error("invalid-latest-receipt");
+ const receiptCheckedAt=new Date(t).toISOString();
+ const base={expandedSchemaVerified:true,receiptSha:row.receipt_sha,receiptCheckedAt,storageWrites:0};
+ if(t<=Date.parse("2026-12-08T19:42:00.000Z"))return {...base,status:"pre-expansion-receipt"};
+ if(t>now||now-t>86400000)return {...base,status:"receipt-outside-window"};
+ const receiptRows=await verifyReceipt(bucket,db,{archiveReceiptSha:row.receipt_sha,archiveReceiptCheckedAt:receiptCheckedAt});
+ return {...base,status:"readiness-verified",ordinaryArchiveReceiptRows:receiptRows};
+}
