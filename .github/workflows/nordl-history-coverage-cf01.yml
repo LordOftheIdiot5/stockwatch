@@ -3,6 +3,14 @@ on:
   pull_request:
     paths:
       - 'scripts/nordl_history_coverage_cf01.py'
+      - 'scripts/nordl_history_archive_cf01.py'
+      - 'tests/test_nordl_history_archive_cf01.py'
+      - 'scripts/archive_index_rehearsal_cf01.py'
+      - 'scripts/d1_archive_canary_cf01.py'
+      - 'scripts/archive_run_receipt_cf01.py'
+      - 'scripts/nordl-archive-index-cf01.mjs'
+      - 'scripts/nordl-archive-index-rehearsal-cf01.mjs'
+      - 'scripts/statistical_archive_n85.py'
       - 'tests/test_nordl_history_coverage_cf01.py'
       - '.github/workflows/nordl-history-coverage-cf01.yml'
   workflow_dispatch:
@@ -10,6 +18,14 @@ on:
     branches: [main]
     paths:
       - 'scripts/nordl_history_coverage_cf01.py'
+      - 'scripts/nordl_history_archive_cf01.py'
+      - 'tests/test_nordl_history_archive_cf01.py'
+      - 'scripts/archive_index_rehearsal_cf01.py'
+      - 'scripts/d1_archive_canary_cf01.py'
+      - 'scripts/archive_run_receipt_cf01.py'
+      - 'scripts/nordl-archive-index-cf01.mjs'
+      - 'scripts/nordl-archive-index-rehearsal-cf01.mjs'
+      - 'scripts/statistical_archive_n85.py'
       - 'tests/test_nordl_history_coverage_cf01.py'
       - '.github/workflows/nordl-history-coverage-cf01.yml'
 permissions:
@@ -27,3 +43,19 @@ jobs:
           python-version: '3.12'
       - run: python tests/test_nordl_history_coverage_cf01.py
       - run: python scripts/nordl_history_coverage_cf01.py
+
+      - run: python tests/test_nordl_history_archive_cf01.py
+      - uses: actions/setup-node@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          node-version: '24'
+      - name: Reconcile historical coverage with verified private R2 receipt
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: |
+          python -m pip install 'boto3>=1.40,<2'
+          python scripts/nordl_history_archive_cf01.py
