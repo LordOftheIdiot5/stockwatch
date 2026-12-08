@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-08T17:08:08.979080+00:00",
+  "attemptedAt": "2026-12-08T18:02:17.431683+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -586,6 +586,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-1d6b25a0c58dd16f4709069cf3785b3aea36855eecc61ca5edf1c01ccf59bc2e",
+      "company": "iceye",
+      "date": "2026-12-08T17:40:11+00:00",
+      "category": "General",
+      "title": "Zelenskyy met with the leadership of ICEYE and Nokia in Finland: satellite communications among the topics",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOUU5CRUI0TkFKYUdlcEw4QmZTM1N4eTZmNVZKSnc1UGpLTHEtZ25GQUtkUDdvTndnNUthR005clE0ck5jQjhaNS1uVS1JdFZaa0RPQjNKa1BteEdpSzVrOHhfSldEZGVkQUpoSjJJVjA5T25LSjc5cERfVm5yT1FRd1VBZ0FMZGxpWE1NVmtwY0ZLZHAxdUsyOGtUVVJfallSbzd1U1VudHMxM0lUY3Q2X3lFaF81U2xRcjZ4eERiUGNjREthS0ZV0gHGAUFVX3lxTE5LR2dDbFktMVpLcGdmeEtkMXNwNjltOGE2N2VFRHlKZ05BT1lHYk5ucy05MEZoWVllcnRUcUJ1MFEtQ0RXdDRPdXlLZ0pNQVdDVkIyUmxZN0dwUXc0VVJtaXNES1pjTzZqT2xWNUVYdnFJRnI5VWZqYWprU3RXS2t3WFRMVlNqUW5pNENFTHR3RkJ3ZzMxQUViREF0QzRXdVFVT0VORnNuZXd3cWdtZ3oxdEFTTEtKcERoc2ZHZlMtWEhSQnU3dw?oc=5",
+      "publisher": "Українські Національні Новини (УНН)",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-0735a74b570fa5adf50b2692395d07d8c89b69fc734f9d32f91dcd98b7273963",
       "company": "iceye",
       "date": "2026-12-07T10:58:43+00:00",
@@ -736,17 +747,6 @@
       "title": "Iceye's acquisition bid for Avio is heaven-sent for ESA and the European Commission, even if they won't say so",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNT29YeUtFTUc0Q0d6RjFRSXBBM0RtWS1HYXNJRmpGUENtNWxiZDNNTy0tUG5VUzJPdzdDa0hvbFE2QkF4ZmdYQ2o0czZOWmFxUnNOTGdDLWFlMmZWSVVLV3E1dzdUbExLalJ1TEdBZXVOcmlEbml1UEZuLU1BSHBSUDFvYUFpRkJmYUN2NDRoVkhCTkZUS2h0a0FBVTRlOWpwVnExQUhKWXlOMWJpcFFpeXZSam4ybVdXaC1WYjYwNENZd1RDS05aSGhoTjVycHR2TlRYOGhKX0E?oc=5",
       "publisher": "Space Intel Report",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-07c6035468dedd146705359d4ecab4a2bed55684f708d98af91742a309bbba17",
-      "company": "iceye",
-      "date": "2026-12-03T18:47:42+00:00",
-      "category": "General",
-      "title": "Reading the Economics of Radar Satellites: A Research Framework for ICEYE",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBYa2hTdUVlY2hJb2psdTZpU1BpcUtZemlXbTlYM1ZDU1VJdEROSXNVYlo4aVRvVkdVWFhDSmFUTjkyaGFPdTdoNTFrTHZOdVJ1azBTR3F3SFE1TlFCb0lJdmFuTUt5cWtYaUh3VmRjTDdRQ2RGNXhLSjVFRQ?oc=5",
-      "publisher": "Racine County Eye",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1328,29 +1328,34 @@
       "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 8,
-      "retainedReferences": 15
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
