@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/nordl_usgs_history_cf02.py'
       - 'tests/test_nordl_usgs_history_cf02.py'
+      - 'scripts/nordl_usgs_normalize_cf02.py'
+      - 'tests/test_nordl_usgs_normalize_cf02.py'
       - '.github/workflows/nordl-usgs-history-cf02.yml'
   workflow_dispatch:
 permissions:
@@ -18,4 +20,5 @@ jobs:
           persist-credentials: false
       - run: python -m pip install openpyxl==3.1.5
       - run: python tests/test_nordl_usgs_history_cf02.py
-      - run: python scripts/nordl_usgs_history_cf02.py
+      - run: python tests/test_nordl_usgs_normalize_cf02.py
+      - run: python scripts/nordl_usgs_normalize_cf02.py

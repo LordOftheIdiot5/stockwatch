@@ -84,12 +84,14 @@ def inspect(raw,key):
         "sourcePageUsage":"Public Domain","sourceSha256":hashlib.sha256(raw).hexdigest(),"sourceBytes":len(raw),
         "sheets":sheets,"annualGridCandidates":candidates,"scope":"structural_review_only",
         "unitDefinitionsVerified":False,"admittedObservations":0,"archiveWritten":False,"publicPublication":False}
-def fetch(key):
+def fetch_raw(key):
     url=BASE+SOURCES[key][1]
     with build_opener(NoRedirect()).open(Request(url,headers={"User-Agent":"Nordl USGS historical statistics research","Accept":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),timeout=30) as resp:
         check(resp.status==200 and resp.geturl()==url,"source response")
         raw=resp.read(MAX+1)
-    return inspect(raw,key)
+    return raw
+def fetch(key):
+    return inspect(fetch_raw(key),key)
 def main():
     failed=0
     for key in SOURCES:
