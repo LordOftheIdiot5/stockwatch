@@ -1,0 +1,72 @@
+import sqlite3
+import unittest
+from pathlib import Path
+from schema_guard import QUERY, classify, require_stable, fingerprint
+
+ROOT = Path(__file__).resolve().parents[2]
+LEGACY = (ROOT / 'docs/nordl-schema/0004_archive_verification.sql').read_text(encoding='utf-8')
+EXPANSION = (ROOT / 'deploy/cloudflare-migration/port-throughput-d1-fixture.sql').read_text(encoding='utf-8')
+
+class GuardTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(':memory:')
+        self.db.row_factory = sqlite3.Row
+        self.addCleanup(self.db.close)
+
+    def state(self):
+        return classify(self.db.execute(QUERY), ROOT)
+
+    def test_empty(self):
+        self.assertEqual(self.state(), 'empty')
+
+    def test_legacy(self):
+        self.db.executescript(LEGACY)
+        self.assertEqual(self.state(), 'legacy')
+
+    def test_expanded(self):
+        self.db.executescript(LEGACY + EXPANSION)
+        self.assertEqual(self.state(), 'expanded')
+
+    def test_partial(self):
+        self.db.executescript(LEGACY + EXPANSION)
+        self.db.execute('DROP INDEX nordl_port_versions_through_v2')
+        with self.assertRaises(ValueError): self.state()
+
+    def test_unknown(self):
+        self.db.executescript(LEGACY + EXPANSION + 'CREATE TABLE unexpected(x);')
+        with self.assertRaises(ValueError): self.state()
+
+    def test_modified_legacy(self):
+        self.db.executescript(LEGACY.replace('verified_objects>=0', 'verified_objects>=-1') + EXPANSION)
+        with self.assertRaises(ValueError): self.state()
+
+    def test_literal_case(self):
+        self.db.executescript(LEGACY + EXPANSION.replace('CC BY 4.0', 'cc by 4.0'))
+        with self.assertRaises(ValueError): self.state()
+
+    def test_literal_spacing(self):
+        self.db.executescript(LEGACY + EXPANSION.replace('attribution required', 'attribution  required'))
+        with self.assertRaises(ValueError): self.state()
+
+    def test_formatting(self):
+        self.db.executescript(LEGACY.replace('CREATE TABLE', 'create  table') + EXPANSION.replace('CREATE INDEX', 'create  index'))
+        self.assertEqual(self.state(), 'expanded')
+
+    def test_expansion_without_legacy(self):
+        self.db.executescript(EXPANSION)
+        with self.assertRaises(ValueError): self.state()
+
+    def test_transitions(self):
+        for state in ('legacy', 'expanded'):
+            self.assertEqual(require_stable(state, state), state)
+        self.assertEqual(require_stable('empty', 'legacy', initial_creation=True), 'legacy')
+        for before, after in [('legacy','expanded'), ('expanded','legacy'), ('empty','legacy'), ('empty','empty')]:
+            with self.assertRaises(ValueError): require_stable(before, after)
+        with self.assertRaises(ValueError): require_stable('empty','expanded',initial_creation=True)
+
+    def test_duplicate(self):
+        self.db.executescript(LEGACY)
+        rows = list(self.db.execute(QUERY))
+        with self.assertRaises(ValueError): fingerprint(rows + [rows[0]])
+
+if __name__ == '__main__': unittest.main()
