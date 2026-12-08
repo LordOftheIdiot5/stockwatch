@@ -1,0 +1,32 @@
+name: CF-M04 isolated R2 archive acceptance
+on:
+  pull_request:
+    branches: [research/cf-m03-port-throughput-replay]
+    paths:
+      - '.github/workflows/cf-m04-r2-acceptance.yml'
+      - 'deploy/cloudflare-migration/port-throughput-r2*.mjs'
+      - 'deploy/cloudflare-migration/port-throughput-archive-plan*.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: cf-m04-r2-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/cf-m04-port-archive-plan'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Archive plan regression tests
+        run: node --test deploy/cloudflare-migration/port-throughput-archive-plan.test.mjs
+      - name: Install pinned local runtime
+        run: npm install --no-save --no-package-lock --ignore-scripts wrangler@4.164.0
+      - name: Isolated native R2 acceptance (no production binding)
+        run: node --test deploy/cloudflare-migration/port-throughput-r2.runtime.test.mjs
