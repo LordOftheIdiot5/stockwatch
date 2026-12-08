@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import {portYear,portUrl} from "./port-throughput-year.mjs";
-import {acquirePortBytes} from "./port-throughput-acquire.mjs";
+import {acquirePortBytes,reviewPortBytes} from "./port-throughput-acquire.mjs";
 import {archivePlan} from "./port-throughput-archive-plan.mjs";
 const snapshot=JSON.parse(await fs.readFile(new URL("../../data/shipping-ports.json",import.meta.url),"utf8"));
 const rows=snapshot.series.flatMap(s=>s.history.map(p=>({indicator:{id:"IS.SHP.GOOD.TU"},countryiso3code:s.countryCode,date:p.date.slice(0,4),value:p.value})));
@@ -14,3 +14,4 @@ test("unknown year rejected before network",async()=>{let calls=0;await assert.r
 test("unchanged stable bytes across UTC rollover",()=>{assert.equal(plan(rows).content,plan(rows,{checkedAt:"2026-12-31T23:59:59.999Z"}).content);});
 test("2027 additions require review; future years excluded",()=>{const p={...rows[0],date:"2027"};const r=plan([...rows,p,{...p,date:"2028"}]);assert.equal(r.index.throughDate,"2027-12-31");assert.equal(r.additions,1);assert.equal(r.publicationAllowed,false);});
 test("330 observation cap never silently truncates",()=>{const all=snapshot.series.flatMap(s=>Array.from({length:23},(_,i)=>({indicator:{id:"IS.SHP.GOOD.TU"},countryiso3code:s.countryCode,date:String(2005+i),value:s.history.find(p=>p.date===String(2005+i)+"-12-31")?.value||1})));assert.equal(all.length,345);const r=plan(all);assert.equal(r.decision,"capacity-review-required");assert.equal(r.content,null);assert.equal(r.index,null);});
+test("review requires explicit shared year and retains 2027 data",()=>{const p={...rows[0],date:"2027"};const bytes=new TextEncoder().encode(JSON.stringify([{pages:1},[...rows,p]]));assert.throws(()=>reviewPortBytes(snapshot,bytes),/year-review-required/);assert.equal(reviewPortBytes(snapshot,bytes,2027).assessment.additions.length,1);});

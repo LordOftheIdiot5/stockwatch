@@ -40,7 +40,8 @@ export async function acquirePortBytes(fetcher,{timeoutMs=35000,maxBytes=MAX_BYT
     if(reader&&complete)reader.releaseLock();
   }
 }
-export function reviewPortBytes(snapshot,bytes,maxYear=2026){
+export function reviewPortBytes(snapshot,bytes,maxYear){
+  portUrl(maxYear); // require explicit shared year, never silently default to 2026
   if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>MAX_BYTES)throw Error("invalid-review-bytes");
   const payload=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
   return {bytes:bytes.byteLength,assessment:assessPortCandidate(snapshot,payload,maxYear),normalized:normalizePortRows(payload,maxYear)};

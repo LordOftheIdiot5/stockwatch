@@ -54,7 +54,7 @@ async function boundedFile(path){
   }finally{await f.close();}
 }
 export async function compareResponse(snapshot,bytes){
-  const candidate=reviewPortBytes(snapshot,bytes);
+  const candidate=reviewPortBytes(snapshot,bytes,2026);
   const p=spawnSync(PYTHON,["-B","-c",PY_CODE,ROOT],{input:bytes,encoding:"utf8",timeout:10000,maxBuffer:2*MAX_BYTES,windowsHide:true});
   if(p.error||p.status!==0)throw Error("python-review-failed");
   const parity=compareNormalized(JSON.parse(p.stdout),candidate.normalized);
