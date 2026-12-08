@@ -1,0 +1,59 @@
+"""Review-only exact D1 schema compatibility guard; no network or writes."""
+import re
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+QUERY = "SELECT type,name,tbl_name,sql FROM sqlite_master WHERE substr(name,1,7)!='sqlite_' AND substr(name,1,4)!='_cf_' ORDER BY name"
+TOKEN = re.compile(r"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"|[A-Za-z_][A-Za-z_0-9]*|\d+|\s+|[^\s]")
+
+
+def fingerprint(rows):
+    """Preserve literal case and spaces; normalize only SQL formatting."""
+    result = []
+    for r in rows:
+        sql = r['sql']
+        if not isinstance(sql, str) or not sql or len(sql) > 32768:
+            raise ValueError('invalid schema SQL')
+        tokens = [t if t[0] in "'\"" else t.lower() for t in TOKEN.findall(sql) if not t.isspace()]
+        if tokens[:2] in (['create', 'table'], ['create', 'index']) and tokens[2:5] == ['if', 'not', 'exists']:
+            del tokens[2:5]
+        result.append((r['type'], r['name'], r['tbl_name'], tuple(tokens)))
+    if len({r[1] for r in result}) != len(result):
+        raise ValueError('duplicate schema object')
+    return sorted(result)
+
+
+def expected(root):
+    root = Path(root)
+    with closing(sqlite3.connect(':memory:')) as db:
+        db.row_factory = sqlite3.Row
+        db.executescript((root / 'docs/nordl-schema/0004_archive_verification.sql').read_text(encoding='utf-8'))
+        legacy = fingerprint(db.execute(QUERY))
+        db.executescript((root / 'deploy/cloudflare-migration/port-throughput-d1-fixture.sql').read_text(encoding='utf-8'))
+        expanded = fingerprint(db.execute(QUERY))
+    if len(legacy) != 4 or len(expanded) != 6 or not set(legacy) < set(expanded):
+        raise ValueError('unexpected reviewed schema definitions')
+    return legacy, expanded
+
+
+def classify(rows, root):
+    actual = fingerprint(rows)
+    legacy, expanded = expected(root)
+    if not actual:
+        return 'empty'
+    if actual == legacy:
+        return 'legacy'
+    if actual == expanded:
+        return 'expanded'
+    raise ValueError('unexpected existing schema')
+
+
+def require_stable(before, after, *, initial_creation=False):
+    """No schema migration is performed here. Only the existing initial legacy creation is allowed."""
+    if initial_creation:
+        if (before, after) != ('empty', 'legacy'):
+            raise ValueError('unexpected initial schema transition')
+    elif before not in ('legacy', 'expanded') or after != before:
+        raise ValueError('unexpected schema transition')
+    return after

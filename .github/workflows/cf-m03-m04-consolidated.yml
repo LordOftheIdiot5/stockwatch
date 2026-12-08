@@ -1,0 +1,40 @@
+name: CF-M03 M04 consolidated offline acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'deploy/cloudflare-migration/**'
+      - '.github/workflows/cf-m03-m04-consolidated.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cf-m03-m04-consolidated-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/cf-m03-m04-consolidated-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Node and existing Python collector projection parity
+        run: |
+          node --test deploy/cloudflare-migration/port-throughput-{acquire,compare,rounding,archive-plan}.test.mjs
+          node deploy/cloudflare-migration/port-throughput-compare.mjs --projection-replay
+      - name: SQLite schema compatibility and exact-base canary integration
+        run: |
+          python -B deploy/cloudflare-migration/test_schema_guard.py
+          python -B deploy/cloudflare-migration/test_canary_schema_integration.py
+      - name: Install pinned isolated runtime
+        run: npm install --no-save --no-package-lock --ignore-scripts wrangler@4.164.0
+      - name: Workerd collector, R2, D1 and current retrieval acceptance
+        run: node --test deploy/cloudflare-migration/*.runtime.test.mjs
