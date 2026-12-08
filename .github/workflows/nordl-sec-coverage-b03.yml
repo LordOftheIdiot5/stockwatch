@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'scripts/nordl_sec_coverage_b03.py'
+      - 'scripts/nordl_expenditure_review_b03.py'
+      - 'tests/test_nordl_expenditure_review_b03.py'
+      - 'docs/research/b03-expenditure-review.json'
       - 'tests/test_nordl_sec_coverage_b03.py'
       - '.github/workflows/nordl-sec-coverage-b03.yml'
 permissions:
@@ -31,3 +34,8 @@ jobs:
           assert all(d[k] is False for k in ("normalizedStatements","valuationReady","archiveWritten","publicPublication","historicalUniverseReplay"))
           print("B03_ACTUAL_CONTRACT_OK")
           PY
+
+      - name: Review filing expenditure candidates
+        run: |
+          python tests/test_nordl_expenditure_review_b03.py
+          python scripts/nordl_expenditure_review_b03.py --as-of "$(date -u +%F)"
