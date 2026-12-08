@@ -236,6 +236,8 @@ def normalize(raw,key,*,review_metadata=False):
     if review_metadata:
         print("CF02_USGS_SOURCE_NOTES "+json.dumps({"id":key,"notes":note_review(sheets)},ensure_ascii=False,sort_keys=True),flush=True)
         result["recentComparison"]=compare_recent(key,series_summary,recent_snapshot())
+        from nordl_usgs_vintage_cf02 import embedded_inventory
+        result["embeddedParts"]=embedded_inventory(raw)
     return result
 def main():
     failed=0
