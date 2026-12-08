@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {acquirePortBytes,PORT_URL} from './port-throughput-acquire.mjs';
+import {acquirePortBytes as acquire,PORT_URL} from './port-throughput-acquire.mjs';
+const acquirePortBytes=(f,opts={})=>acquire(f,{checkedAt:'2026-12-08T00:00:00.000Z',...opts});
 const bytes=new TextEncoder().encode('[{},[]]');
 function response(chunks=[bytes],overrides={}){
   const body=new ReadableStream({start(c){for(const b of chunks)c.enqueue(b);c.close();}});

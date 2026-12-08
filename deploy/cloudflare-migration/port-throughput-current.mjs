@@ -1,6 +1,7 @@
 // Isolated review fixture: no deployed routes, production bindings or owner authorization.
 import {normalizePortRows} from "./port-throughput-replay.mjs";
 import {objectKeyForDigest} from "./port-throughput-archive-plan.mjs";
+import {portYear,PORT_MAX_OBSERVATIONS} from "./port-throughput-year.mjs";
 const DATASET="worldbank-port-traffic", SOURCE="https://data.worldbank.org/indicator/IS.SHP.GOOD.TU", LICENSE="CC BY 4.0 — World Bank WDI / UNCTAD-origin indicator; attribution required";
 export const POINTER_KEY="official-statistics/v2/worldbank-port-traffic/current.json";
 const SHA=/^[0-9a-f]{64}$/;
@@ -17,16 +18,18 @@ async function bounded(obj,key,max){
 }
 function validatedContent(text,row){
   const doc=JSON.parse(text);
+  const maxYear=portYear(row.first_indexed_check);
   if(!Array.isArray(doc.series)||doc.series.length<5||doc.series.length>15)throw Error("archive-series");
   const rows=[];
   for(const s of doc.series){
-    if(!Array.isArray(s.history)||s.history.length<1||s.history.length>22)throw Error("archive-series");
+    if(!Array.isArray(s.history)||s.history.length<1||s.history.length>maxYear-2005+1)throw Error("archive-series");
     for(const p of s.history){
       if(typeof p.date!=="string"||!/^\d{4}-12-31$/.test(p.date)||typeof p.value!=="number"||!Number.isFinite(p.value)||p.value<=0)throw Error("archive-point");
       rows.push({indicator:{id:"IS.SHP.GOOD.TU"},countryiso3code:s.code,date:p.date.slice(0,4),value:p.value});
     }
   }
-  const normalized=normalizePortRows([{pages:1},rows],2026).sort((a,b)=>a.code.localeCompare(b.code));
+  if(rows.length>PORT_MAX_OBSERVATIONS)throw Error("archive-capacity");
+  const normalized=normalizePortRows([{pages:1},rows],maxYear).sort((a,b)=>a.code.localeCompare(b.code));
   const canonical={schemaVersion:2,dataset:DATASET,provider:"World Bank WDI (source: UNCTAD)",indicator:"IS.SHP.GOOD.TU",sourceUrl:SOURCE,license:LICENSE,licenseUrl:"https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",unit:"TEU",frequency:"annual",isActualRate:false,isBalticBenchmark:false,series:normalized};
   if(JSON.stringify(canonical)!==text)throw Error("archive-contract");
   const through=rows.map(r=>r.date+"-12-31").sort().at(-1);

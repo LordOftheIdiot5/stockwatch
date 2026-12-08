@@ -1,6 +1,7 @@
 // Isolated workerd fixture; never a deployed or publicly routed Worker.
-import {acquirePortBytes,reviewPortBytes,PORT_URL} from "./port-throughput-acquire.mjs";
+import {acquirePortBytes as acquire,reviewPortBytes,PORT_URL} from "./port-throughput-acquire.mjs";
 import {verifyPortReplay,verifyPortChangeGate} from "./port-throughput-replay.mjs";
+const acquirePortBytes=(f,opts={})=>acquire(f,{checkedAt:"2026-12-08T00:00:00.000Z",...opts});
 export default {async fetch(request){
   const path=new URL(request.url).pathname;
   const snapshot=await request.json();
