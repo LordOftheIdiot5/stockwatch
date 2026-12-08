@@ -48,6 +48,21 @@ class Normalize(unittest.TestCase):
         self.assertEqual(r["additionalDuplicateNumericCells"],7)
         self.assertEqual(r["duplicateYearRows"][0]["row"],128)
         with self.assertRaises(ValueError):m.normalized_sheet("lithium","Lithium statistics",rows)
+    def test_source_notes_only(self):
+        r=m.normalized_sheet("lithium","Lithium statistics",fixture())
+        self.assertEqual(m.note_review([r]),[{"sheet":"Lithium statistics","row":128,"column":1,"text":"1 Original notes"}])
+    def test_recent_comparison_never_splices(self):
+        doc={"schemaVersion":1,"source":"USGS Mineral Commodity Summaries 2026","sourceUrl":m.RECENT_SOURCE,
+             "license":"CC0-1.0","fields":m.RECENT_FIELDS,"sha256":"a"*64,"rows":[]}
+        for y in ("2024","2025"):
+            doc["rows"].append(["LITHIUM","World Mine Production and Reserves","Lithium","World total","Production","Mine production: rounded","metric tons",y,"1","Estimated. -- Excludes U.S. production.","Yes","notes"])
+        hist=[{"id":m.HISTORICAL_WORLD["lithium"],"lastNumericYear":2021}]
+        result=m.compare_recent("lithium",hist,doc)
+        self.assertEqual(result["intermediateYears"],[2022,2023])
+        self.assertIn("recent_world_total_excludes_US",result["reasons"])
+        self.assertFalse(result["spliceApproved"])
+        doc["rows"][0][6]="kilograms"
+        with self.assertRaises(ValueError):m.compare_recent("lithium",hist,doc)
     def test_actual_contract_shape_in_memory(self):
         b=Workbook();s=b.active;s.title="Lithium statistics"
         for row in fixture():s.append(row)

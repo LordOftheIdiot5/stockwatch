@@ -2,7 +2,8 @@
 No publication, storage, market spot price or permission inference.
 """
 from collections import Counter
-import hashlib,io,json,math,sys
+import hashlib,io,json,math,sys,re
+from pathlib import Path
 from openpyxl import load_workbook
 import nordl_usgs_history_cf02 as src
 
@@ -133,7 +134,60 @@ def normalized_sheet(key,name,rows):
                                   for y,(j,row) in sorted(duplicate_rows.items())],
             "additionalDuplicateNumericCells":sum(type(v) in (int,float) and math.isfinite(v)
                                   for _,row in duplicate_rows.values() for v in row[1:])}
-def normalize(raw,key):
+# Recent MCS is a separately reviewed, existing repository snapshot.
+RECENT_SOURCE="https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release"
+RECENT_FIELDS=["MCS chapter","Section","Commodity","Country","Statistics","Statistics_detail","Unit","Year","Value","Notes","Is critical mineral 2025","Other notes"]
+RECENT_CHAPTER={"lithium":"LITHIUM","nickel":"NICKEL","rare_earths":"RARE EARTHS"}
+HISTORICAL_WORLD={"lithium":"lithium:Lithium statistics:world_lithium",
+                  "nickel":"nickel:Nickel:world_production",
+                  "rare_earths":"rare_earths:Rare earths:world_production"}
+def note_review(sheets):
+    out=[]
+    for sheet in sheets:
+        for note in sheet["sourceNotes"]:
+            value=note["sourceText"]
+            # Only prose note cells from the three checksum-pinned USGS files.
+            # Do not print numeric data cells or duplicate-year source alternatives.
+            if not any(c.isalpha() for c in value):continue
+            check(len(value)<=12000,"note review bound")
+            out.append({"sheet":sheet["sheet"],"row":note["row"],"column":note["column"],"text":value})
+    check(len(out)<=64 and sum(len(x["text"]) for x in out)<=64000,"note review bound")
+    return out
+def compare_recent(key,summary,doc):
+    check(doc.get("schemaVersion")==1 and doc.get("source")=="USGS Mineral Commodity Summaries 2026"
+          and doc.get("sourceUrl")==RECENT_SOURCE and doc.get("license")=="CC0-1.0"
+          and doc.get("fields")==RECENT_FIELDS and re.fullmatch(r"[a-f0-9]{64}",doc.get("sha256","")),"recent source scope")
+    rows=doc["rows"];check(isinstance(rows,list) and 0<len(rows)<=20000,"recent rows")
+    selected=[r for r in rows if isinstance(r,list) and len(r)==12 and r[0]==RECENT_CHAPTER[key]]
+    check(selected and all(all(isinstance(v,str) for v in r) and r[7] in ("2024","2025") for r in selected),"recent row schema")
+    world=[r for r in selected if r[1]=="World Mine Production and Reserves" and r[3]=="World total"
+           and r[4]=="Production" and r[5]=="Mine production: rounded" and r[6]=="metric tons"]
+    check(len(world)==2 and {r[7] for r in world}=={"2024","2025"},"recent world identity")
+    historic=[s for s in summary if s["id"]==HISTORICAL_WORLD[key]]
+    check(len(historic)==1 and historic[0]["lastNumericYear"] is not None,"historic world identity")
+    historic=historic[0];last=historic["lastNumericYear"]
+    check(last<2024,"unexpected historical overlap")
+    counts=Counter(r[4] for r in selected)
+    reasons=["historical_definition_review_pending","no_overlapping_years_for_validation","intermediate_years_missing"]
+    if key=="lithium" and any("Excludes U.S. production." in r[9] for r in world):
+        reasons.append("recent_world_total_excludes_US")
+    if key=="nickel":
+        reasons.extend(["historical_production_scope_not_verified_as_mine_production","historical_2019_duplicate_conflict"])
+    if key=="rare_earths":
+        reasons.append("recent_element_scope_includes_lanthanides_yttrium_excludes_most_scandium")
+    return {"recentSourceSha256":doc["sha256"],"recentSourceRows":len(selected),
+       "recentProductionRows":counts["Production"],"recentReserveRows":counts["Reserves"],
+       "historicalSeriesId":historic["id"],"historicalLastNumericYear":last,
+       "recentWorldYears":[int(r[7]) for r in sorted(world,key=lambda r:r[7])],
+       "recentWorldNotes":[{"year":int(r[7]),"notes":r[9]} for r in sorted(world,key=lambda r:r[7])],
+       "intermediateYears":list(range(last+1,2024)),"overlapYears":[],
+       "compatibility":"not_established","spliceApproved":False,"reasons":reasons}
+def recent_snapshot():
+    path=Path(__file__).resolve().parents[1]/"data/materials-n77.json"
+    with path.open("rb") as f:raw=f.read(2*1024*1024+1)
+    check(0<len(raw)<=2*1024*1024,"recent snapshot bound")
+    return json.loads(raw)
+def normalize(raw,key,*,review_metadata=False):
     check(hashlib.sha256(raw).hexdigest()==PINS[key],"source changed; re-review required")
     evidence=src.inspect(raw,key)
     book=load_workbook(io.BytesIO(raw),read_only=True,data_only=True,keep_links=False)
@@ -166,7 +220,7 @@ def normalize(raw,key):
     primary=sum(s["primaryNumericCells"] for s in sheets)
     withheld=sum(s["withheldPrimaryNumericCells"] for s in sheets)
     check(primary+excluded==discovered and classified+withheld==primary,"numeric reconciliation")
-    return {"id":key,"sourceSha256":PINS[key],"candidateSha256":hashlib.sha256(raw_candidate).hexdigest(),
+    result {"id":key,"sourceSha256":PINS[key],"candidateSha256":hashlib.sha256(raw_candidate).hexdigest(),
        "candidateBytes":len(raw_candidate),"series":len(series_summary),"numericCells":classified,
        "excludedNumericCells":excluded,"discoveredNumericCells":discovered,
        "withheldPrimaryNumericCells":withheld,
@@ -179,14 +233,18 @@ def normalize(raw,key):
        "sourceNoteSha256":hashlib.sha256(json.dumps([s["sourceNotes"] for s in sheets],sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
        "seriesCoverage":series_summary,"scope":"in_memory_normalization_candidate",
        "footnoteReviewComplete":False,"admittedObservations":0,"archiveWritten":False,"publicPublication":False}
+    if review_metadata:
+        print("CF02_USGS_SOURCE_NOTES "+json.dumps({"id":key,"notes":note_review(sheets)},ensure_ascii=False,sort_keys=True),flush=True)
+        result["recentComparison"]=compare_recent(key,series_summary,recent_snapshot())
+    return result
 def main():
     failed=0
     for key in src.SOURCES:
         try:
-            print("CF02_USGS_NORMALIZATION "+json.dumps(normalize(src.fetch_raw(key),key),sort_keys=True),flush=True)
+            print("CF02_USGS_NORMALIZATION "+json.dumps(normalize(src.fetch_raw(key),key,review_metadata=True),sort_keys=True),flush=True)
         except Exception as exc:
             failed+=1
-            reason=str(exc) if isinstance(exc,ValueError) and str(exc) in {"source changed; re-review required","sheet identities","agency header","unit header","metric headers","annual year grid","extra annual year","annual row count","unsupported value type","nonfinite value","note type","numeric reconciliation"} else type(exc).__name__
+            reason=str(exc) if isinstance(exc,ValueError) and str(exc) in {"source changed; re-review required","sheet identities","agency header","unit header","metric headers","annual year grid","extra annual year","annual row count","unsupported value type","nonfinite value","note type","numeric reconciliation","note review bound","recent source scope","recent rows","recent row schema","recent world identity","historic world identity","unexpected historical overlap","recent snapshot bound"} else type(exc).__name__
             print("CF02_USGS_NORMALIZATION_FAILED "+json.dumps({"id":key,"reason":reason}),flush=True)
     return int(bool(failed))
 if __name__=="__main__":sys.exit(main())
