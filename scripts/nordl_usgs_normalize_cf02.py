@@ -220,7 +220,7 @@ def normalize(raw,key,*,review_metadata=False):
     primary=sum(s["primaryNumericCells"] for s in sheets)
     withheld=sum(s["withheldPrimaryNumericCells"] for s in sheets)
     check(primary+excluded==discovered and classified+withheld==primary,"numeric reconciliation")
-    result {"id":key,"sourceSha256":PINS[key],"candidateSha256":hashlib.sha256(raw_candidate).hexdigest(),
+    result={"id":key,"sourceSha256":PINS[key],"candidateSha256":hashlib.sha256(raw_candidate).hexdigest(),
        "candidateBytes":len(raw_candidate),"series":len(series_summary),"numericCells":classified,
        "excludedNumericCells":excluded,"discoveredNumericCells":discovered,
        "withheldPrimaryNumericCells":withheld,
