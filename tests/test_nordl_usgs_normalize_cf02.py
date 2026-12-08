@@ -32,6 +32,22 @@ class Normalize(unittest.TestCase):
         self.assertIsNone(m.cell("10 e")["value"])
         self.assertEqual(m.cell(0)["value"],0)
         with self.assertRaises(ValueError):m.cell(True)
+    def test_exact_duplicate_year_preserves_conflicts(self):
+        rows=fixture()
+        duplicate=list(rows[-2]);duplicate[1]=99
+        rows.insert(-1,duplicate)
+        label=("lithium","Lithium statistics",128,2021)
+        with patch.dict(m.REVIEWED_DUPLICATES,{label:m.row_digest(duplicate)}):
+            r=m.normalized_sheet("lithium","Lithium statistics",rows)
+        point=r["series"][0]["observations"][-1]
+        self.assertEqual(point["status"],"duplicate_year_conflict")
+        self.assertIsNone(point["value"])
+        self.assertEqual([x["value"] for x in point["sourceAlternatives"]],[1,99])
+        self.assertEqual(r["series"][1]["observations"][-1]["duplicateSourceRows"],[127,128])
+        self.assertEqual(r["withheldPrimaryNumericCells"],1)
+        self.assertEqual(r["additionalDuplicateNumericCells"],7)
+        self.assertEqual(r["duplicateYearRows"][0]["row"],128)
+        with self.assertRaises(ValueError):m.normalized_sheet("lithium","Lithium statistics",rows)
     def test_actual_contract_shape_in_memory(self):
         b=Workbook();s=b.active;s.title="Lithium statistics"
         for row in fixture():s.append(row)

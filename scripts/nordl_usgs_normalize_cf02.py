@@ -63,6 +63,13 @@ def cell(v):
     # Keep every annotation verbatim; W, NA, dashes and flagged numerics are
     # not interchangeable. Never infer numeric values from strings.
     return {"status":"source_text_review","value":None,"sourceText":v}
+# Exact pinned source row independently identified in focused run 48068378534.
+# This is a duplicate-year record, not another annual period or a footnote.
+REVIEWED_DUPLICATES={
+ ("nickel","Nickel",126,2019):
+ "f59bf8da1bad4e6b59344af2ab447ec1a9b00018cc380527523b1c716bda5cc7"}
+def row_digest(row):
+    return hashlib.sha256(json.dumps(row,ensure_ascii=False,default=str,separators=(",",":")).encode()).hexdigest()
 def normalized_sheet(key,name,rows):
     first,fields=TABLES[key][name];end=src.SOURCES[key][0];n=end-first+1
     check(len(rows)>=5+n and len(rows)<=2000,"annual row count")
@@ -71,21 +78,38 @@ def normalized_sheet(key,name,rows):
     expected=["Year"]+[label for _,label in fields]
     check([norm(v) for v in rows[4][:len(expected)]]==expected,"metric headers")
     check(all(src.year(row[0],end)==y for y,row in enumerate(rows[5:5+n],first)),"annual year grid")
-    extra_year_rows=[]
+    duplicate_rows={};extra_year_rows=[]
     for j,row in enumerate(rows[5+n:],6+n):
         if row and src.year(row[0],end) is not None:
-            extra_year_rows.append({"row":j,"yearLikeLabel":src.year(row[0],end),
-                "numericCellsAfterLabel":sum(type(v) in (int,float) for v in row[1:]),
-                "textColumns":[i+1 for i,v in enumerate(row) if i and isinstance(v,str) and v.strip()],
-                "nonblankColumns":[i+1 for i,v in enumerate(row) if v is not None and (not isinstance(v,str) or v.strip())],
-                "rowSha256":hashlib.sha256(json.dumps(row,ensure_ascii=False,default=str,separators=(",",":")).encode()).hexdigest()})
+            y=src.year(row[0],end);digest=row_digest(row)
+            if REVIEWED_DUPLICATES.get((key,name,j,y))==digest and first<=y<=end and y not in duplicate_rows:
+                duplicate_rows[y]=(j,row)
+            else:
+                extra_year_rows.append({"row":j,"yearLikeLabel":y,
+                    "numericCellsAfterLabel":sum(type(v) in (int,float) for v in row[1:]),
+                    "rowSha256":digest})
     if extra_year_rows:
         print("CF02_USGS_TRAILING_ROW_DIAGNOSTIC "+json.dumps({"id":key,"sheet":name,"rows":extra_year_rows[:32]},sort_keys=True),flush=True)
         raise ValueError("extra annual year")
+    primary_numeric=0;withheld_primary_numeric=0
     series=[];excluded=0;unclassified_nonblank=0
     for i,(metric,label) in enumerate(fields,1):
         unit,kind,scope=basis(key,metric)
-        points=[{"year":y,**cell(row[i] if i<len(row) else None)} for y,row in enumerate(rows[5:5+n],first)]
+        points=[]
+        for y,row in enumerate(rows[5:5+n],first):
+            value=cell(row[i] if i<len(row) else None)
+            primary_numeric+=int(value["status"]=="numeric")
+            point={"year":y,**value}
+            if y in duplicate_rows:
+                extra_row,extra_values=duplicate_rows[y]
+                alternative=cell(extra_values[i] if i<len(extra_values) else None)
+                if value==alternative:
+                    point["duplicateSourceRows"]=[y-first+6,extra_row]
+                else:
+                    withheld_primary_numeric+=int(value["status"]=="numeric")
+                    point={"year":y,"status":"duplicate_year_conflict","value":None,
+                           "sourceAlternatives":[{"row":y-first+6,**value},{"row":extra_row,**alternative}]}
+            points.append(point)
         series.append({"id":key+":"+name+":"+metric,"sourceSheet":name,"sourceColumn":i+1,
             "sourceLabel":label,"sourceUnitHeader":rows[2][0],"unitCandidate":unit,
             "measureKind":kind,"geographyCandidate":scope,"mineral":key,"frequency":"annual",
@@ -95,13 +119,20 @@ def normalized_sheet(key,name,rows):
             if type(v) in (int,float) and math.isfinite(v):excluded+=1
             if v is not None and (not isinstance(v,str) or v.strip()):unclassified_nonblank+=1
     notes=[]
+    duplicate_row_numbers={j for j,_ in duplicate_rows.values()}
     for j,row in enumerate(rows[5+n:],6+n):
+        if j in duplicate_row_numbers:continue
         for i,v in enumerate(row,1):
             if v is not None and (not isinstance(v,str) or v.strip()):
                 check(type(v) in (str,int,float) and (not isinstance(v,str) or len(v)<=32000),"note type")
                 notes.append({"row":j,"column":i,"sourceText":str(v)})
     return {"sheet":name,"sourceTitle":rows[0][0],"sourceModification":rows[3][0],"series":series,
-            "sourceNotes":notes,"excludedNumericCells":excluded,"unclassifiedNonblankCells":unclassified_nonblank}
+            "sourceNotes":notes,"excludedNumericCells":excluded,"unclassifiedNonblankCells":unclassified_nonblank,
+            "primaryNumericCells":primary_numeric,"withheldPrimaryNumericCells":withheld_primary_numeric,
+            "duplicateYearRows":[{"year":y,"row":j,"rowSha256":row_digest(row),"sourceCells":list(row)}
+                                  for y,(j,row) in sorted(duplicate_rows.items())],
+            "additionalDuplicateNumericCells":sum(type(v) in (int,float) and math.isfinite(v)
+                                  for _,row in duplicate_rows.values() for v in row[1:])}
 def normalize(raw,key):
     check(hashlib.sha256(raw).hexdigest()==PINS[key],"source changed; re-review required")
     evidence=src.inspect(raw,key)
@@ -126,15 +157,22 @@ def normalize(raw,key):
               "measureKind":s["measureKind"],"geographyCandidate":s["geographyCandidate"],
               "yearCells":len(points),"numericCells":len(years),"blankCells":counts["blank_or_uncached"],
               "sourceTextCells":counts["source_text_review"],"distinctSourceTextMarkers":len(markers),
+              "duplicateConflictCells":counts["duplicate_year_conflict"],
               "firstNumericYear":min(years) if years else None,"lastNumericYear":max(years) if years else None,
               "internalMissingYears":max(years)-min(years)+1-len(years) if years else None})
     classified=sum(s["numericCells"] for s in series_summary)
     excluded=sum(s["excludedNumericCells"] for s in sheets)
     discovered=sum(x.get("numericCellsUnclassified",0) for x in evidence["annualGridCandidates"])
-    check(classified+excluded==discovered,"numeric reconciliation")
+    primary=sum(s["primaryNumericCells"] for s in sheets)
+    withheld=sum(s["withheldPrimaryNumericCells"] for s in sheets)
+    check(primary+excluded==discovered and classified+withheld==primary,"numeric reconciliation")
     return {"id":key,"sourceSha256":PINS[key],"candidateSha256":hashlib.sha256(raw_candidate).hexdigest(),
        "candidateBytes":len(raw_candidate),"series":len(series_summary),"numericCells":classified,
        "excludedNumericCells":excluded,"discoveredNumericCells":discovered,
+       "withheldPrimaryNumericCells":withheld,
+       "additionalDuplicateNumericCells":sum(s["additionalDuplicateNumericCells"] for s in sheets),
+       "duplicateYearRows":sum(len(s["duplicateYearRows"]) for s in sheets),
+       "duplicateConflictCells":sum(s["duplicateConflictCells"] for s in series_summary),
        "yearCells":sum(s["yearCells"] for s in series_summary),"blankCells":sum(s["blankCells"] for s in series_summary),
        "sourceTextCells":sum(s["sourceTextCells"] for s in series_summary),
        "sourceNoteCells":sum(len(s["sourceNotes"]) for s in sheets),
