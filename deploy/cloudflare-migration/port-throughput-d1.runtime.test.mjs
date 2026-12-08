@@ -10,7 +10,7 @@ test("isolated native D1 version index: R2-first, repeat, race, recovery and cor
   const mf=new Miniflare(convertV4MiniflareOptions({modules:files.map(path=>({type:"ESModule",path,contents:readFileSync(path,"utf8")})),compatibilityDate:"2026-11-20",r2Buckets:{FIXTURE:"isolated-port-index-r2"},d1Databases:{INDEX:"isolated-port-index-d1"}}));
   try{
     const db=await mf.getD1Database("INDEX");
-    for(const sql of schema.replace(/^--.*$/gm,"").split(";").map(s=>s.trim()).filter(Boolean))await db.prepare(sql).run();
+    for(const sql of schema.replace(/^--.*$/gm,"").split(/;\s*(?=CREATE |$)/).map(s=>s.trim()).filter(Boolean))await db.prepare(sql).run();
     const call=async(operation,expected=200)=>{
       const r=await mf.dispatchFetch("http://localhost/test",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({snapshot,operation})});
       const body=await r.text();assert.equal(r.status,expected,body);return JSON.parse(body);
