@@ -1,0 +1,33 @@
+name: B03 SEC financial coverage acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/nordl_sec_coverage_b03.py'
+      - 'tests/test_nordl_sec_coverage_b03.py'
+      - '.github/workflows/nordl-sec-coverage-b03.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tests/test_nordl_sec_coverage_b03.py
+      - name: Review actual stored SEC cohort
+        run: python scripts/nordl_sec_coverage_b03.py --as-of "$(date -u +%F)" --out "$RUNNER_TEMP/b03-sec-coverage.json"
+      - name: Verify actual audit contract
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"b03-sec-coverage.json").read_text())
+          s=d["summary"]
+          assert s["readIssuers"]>=56 and s["facts"]>=33275
+          assert s["readIssuers"]+s["unavailableIssuers"]==s["indexedIssuers"]
+          assert 0<=s["nonOverlappingSixFieldIntervals"]<=s["sixFieldIntervals"]<=s["annualIntervals"]
+          assert all(d[k] is False for k in ("normalizedStatements","valuationReady","archiveWritten","publicPublication","historicalUniverseReplay"))
+          print("B03_ACTUAL_CONTRACT_OK")
+          PY
