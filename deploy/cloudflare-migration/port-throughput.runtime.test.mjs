@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {Miniflare,convertV4MiniflareOptions} from "miniflare";
-const files=["port-throughput-runtime-fixture.mjs","port-throughput-acquire.mjs","port-throughput-replay.mjs"].map(name=>fileURLToPath(new URL(name,import.meta.url)));
+const files=["port-throughput-runtime-fixture.mjs","port-throughput-acquire.mjs","port-throughput-replay.mjs","port-throughput-year.mjs"].map(name=>fileURLToPath(new URL(name,import.meta.url)));
 const snapshot=JSON.parse(readFileSync(new URL("../../data/shipping-ports.json",import.meta.url),"utf8"));
 test("actual workerd streams, BigInt rounding, review-only receipt and bounded rejection",async()=>{
   const mf=new Miniflare(convertV4MiniflareOptions({modules:files.map(path=>({type:"ESModule",path,contents:readFileSync(path,"utf8")})),compatibilityDate:"2026-11-20"}));

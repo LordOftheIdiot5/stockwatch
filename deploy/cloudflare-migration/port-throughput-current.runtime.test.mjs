@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {Miniflare,convertV4MiniflareOptions} from "miniflare";
-const files=["port-throughput-current-fixture.mjs","port-throughput-current.mjs","port-throughput-d1.mjs","port-throughput-r2.mjs","port-throughput-archive-plan.mjs","port-throughput-replay.mjs"].map(name=>fileURLToPath(new URL(name,import.meta.url)));
+const files=["port-throughput-current-fixture.mjs","port-throughput-current.mjs","port-throughput-d1.mjs","port-throughput-r2.mjs","port-throughput-archive-plan.mjs","port-throughput-replay.mjs","port-throughput-year.mjs"].map(name=>fileURLToPath(new URL(name,import.meta.url)));
 const snapshot=JSON.parse(readFileSync(new URL("../../data/shipping-ports.json",import.meta.url),"utf8"));
 const schema=readFileSync(new URL("port-throughput-d1-fixture.sql",import.meta.url),"utf8");
 test("native fixture: explicit current selection, CAS, historical readback, coverage and corruption",async()=>{

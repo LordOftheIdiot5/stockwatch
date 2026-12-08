@@ -54,7 +54,7 @@ async function boundedFile(path){
   }finally{await f.close();}
 }
 export async function compareResponse(snapshot,bytes){
-  const candidate=reviewPortBytes(snapshot,bytes);
+  const candidate=reviewPortBytes(snapshot,bytes,2026);
   const p=spawnSync(PYTHON,["-B","-c",PY_CODE,ROOT],{input:bytes,encoding:"utf8",timeout:10000,maxBuffer:2*MAX_BYTES,windowsHide:true});
   if(p.error||p.status!==0)throw Error("python-review-failed");
   const parity=compareNormalized(JSON.parse(p.stdout),candidate.normalized);
@@ -66,7 +66,7 @@ export async function compareResponse(snapshot,bytes){
 async function main(args){
   if(!(args.length===1&&["--projection-replay","--live"].includes(args[0]))&&!(args.length===2&&args[0]==="--file"))throw Error("usage: --projection-replay | --file PATH | --live");
   const snapshot=JSON.parse(await fs.readFile(SNAPSHOT,"utf8"));
-  const bytes=args[0]==="--projection-replay"?reconstructProjection(snapshot):args[0]==="--file"?await boundedFile(args[1]):await acquirePortBytes(fetch);
+  const bytes=args[0]==="--projection-replay"?reconstructProjection(snapshot):args[0]==="--file"?await boundedFile(args[1]):await acquirePortBytes(fetch,{checkedAt:"2026-12-08T00:00:00.000Z"}); // pinned to existing Python parity window
   const receipt=await compareResponse(snapshot,bytes);
   console.log(JSON.stringify({scope:args[0]==="--projection-replay"?"reconstructed-projection-not-raw":args[0]==="--file"?"operator-supplied-bytes-provenance-unverified":"single-live-source-response",...receipt},null,2));
   if(!receipt.exactParity||receipt.changeStatus==="retain-last-good")process.exitCode=2;

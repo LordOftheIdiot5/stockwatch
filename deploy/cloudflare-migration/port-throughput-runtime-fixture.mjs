@@ -1,6 +1,7 @@
 // Isolated workerd fixture; never a deployed or publicly routed Worker.
-import {acquirePortBytes,reviewPortBytes,PORT_URL} from "./port-throughput-acquire.mjs";
+import {acquirePortBytes as acquire,reviewPortBytes,PORT_URL} from "./port-throughput-acquire.mjs";
 import {verifyPortReplay,verifyPortChangeGate} from "./port-throughput-replay.mjs";
+const acquirePortBytes=(f,opts={})=>acquire(f,{checkedAt:"2026-12-08T00:00:00.000Z",...opts});
 export default {async fetch(request){
   const path=new URL(request.url).pathname;
   const snapshot=await request.json();
@@ -29,6 +30,6 @@ export default {async fetch(request){
     return Response.json({calls,error});
   }
   if(path!=="/replay")return new Response("Not found",{status:404});
-  const result=reviewPortBytes(snapshot,await acquirePortBytes(fake));
+  const result=reviewPortBytes(snapshot,await acquirePortBytes(fake),2026);
   return Response.json({calls,observations:result.normalized.reduce((n,s)=>n+s.history.length,0),geographies:result.normalized.length,assessment:result.assessment,normalization:verifyPortReplay(snapshot),protection:verifyPortChangeGate(snapshot)});
 }};

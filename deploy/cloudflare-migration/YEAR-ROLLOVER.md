@@ -1,0 +1,3 @@
+# Bounded 2027 rollover review
+
+Production D1 additive schema accepted on owner-supplied evidence: six exact objects, 162 unchanged legacy records. No schema edits in this PR. UTC 2026/2027 acquisition window; 2028 requires review. Archive and retrieval enforce existing 330 observation bound; oversize coverage stops rather than truncates. Historical retrieval validates year against first-indexed timestamp. Legacy Python and comparator remain pinned to 2026; live parity for 2027 is not established. Existing production archive compatibility, authenticated bindings, fresh source parity, bounded canary and approval are outstanding. No activation or new schedules.
