@@ -1,0 +1,41 @@
+name: CF-M03 isolated port collector acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/cf-m03-port-acceptance.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cf-m03-port-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/cf-m03-port-throughput-replay'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact candidate offline Node and Python tests
+        id: offline
+        run: |
+          node --test deploy/cloudflare-migration/port-throughput-{acquire,compare,rounding}.test.mjs
+          node deploy/cloudflare-migration/port-throughput-compare.mjs --projection-replay
+      - name: One genuine public World Bank response, identical-byte parity
+        if: steps.offline.outcome == 'success'
+        run: node deploy/cloudflare-migration/port-throughput-compare.mjs --live
+      - name: Install pinned isolated Workerd runtime
+        if: "!cancelled() && steps.offline.outcome == 'success'"
+        run: npm install --no-save --no-package-lock --ignore-scripts wrangler@4.164.0
+      - name: Workerd isolated fixture tests (no external calls)
+        if: "!cancelled() && steps.offline.outcome == 'success'"
+        run: node --test deploy/cloudflare-migration/port-throughput.runtime.test.mjs
