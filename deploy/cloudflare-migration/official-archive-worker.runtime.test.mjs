@@ -14,7 +14,7 @@ test("bundled private Worker denies HTTP, leaves disabled canary inert, verifies
  const scripts=readdirSync(dir).filter(x=>/\.(m?js)$/.test(x));assert.equal(scripts.length,1);
  const mf=new Miniflare(convertV4MiniflareOptions({workers:[
   {name:"caller",modules:true,script:caller,compatibilityDate:"2026-11-20",serviceBindings:{ARCHIVE:"archive"}},
-  {name:"archive",modules:true,scriptPath:join(dir,scripts[0]),compatibilityDate:"2026-11-20",compatibilityFlags:["nodejs_compat"],bindings:{PORT_CANARY_ENABLED:"0"},r2Buckets:{ARCHIVE:"isolated-official-archive-r2"},d1Databases:{INDEX:"isolated-official-archive-d1"}}
+  {name:"archive",modulesRoot:dir,modules:[{type:"ESModule",path:join(dir,scripts[0]),contents:readFileSync(join(dir,scripts[0]),"utf8")}],compatibilityDate:"2026-11-20",compatibilityFlags:["nodejs_compat"],bindings:{PORT_CANARY_ENABLED:"0"},r2Buckets:{ARCHIVE:"isolated-official-archive-r2"},d1Databases:{INDEX:"isolated-official-archive-d1"}}
  ]}));
  try{
   const call=async path=>{const r=await mf.dispatchFetch("http://localhost"+path);assert.equal(r.status,200);return r.json();};
