@@ -35,6 +35,20 @@ class Health(unittest.TestCase):
         self.fake.db.execute(f"UPDATE {m.DATA} SET verified_bytes=99 WHERE dataset='housing-n77'")
         with self.assertRaises(ValueError):m.health(self.env,self.plan,inventory,self.read)
         self.assertEqual(self.fake.writes,6)
+    def test_exact_expanded_and_source_checked_read_only(self):
+        root=Path(__file__).resolve().parents[1]
+        for path in ("port-throughput-d1-fixture.sql","port-source-schema-migration.review.sql"):
+            self.fake.db.executescript((root/"deploy/cloudflare-migration"/path).read_text(encoding="utf-8"))
+            out=m.health(self.env,self.plan,inventory,self.read)
+            self.assertEqual(out["status"],"healthy")
+            self.assertTrue(out["schemaVerified"])
+            self.assertFalse(out["productionD1Written"])
+            self.assertEqual(self.fake.writes,6)
+        self.fake.db.execute("DROP TABLE nordl_port_check_attempts_v1")
+        with self.assertRaises(ValueError):m.health(self.env,self.plan,inventory,self.read)
+        self.fake.db.execute("CREATE TABLE nordl_port_check_attempts_v1(scheduled_at TEXT PRIMARY KEY)")
+        with self.assertRaises(ValueError):m.health(self.env,self.plan,inventory,self.read)
+        self.assertEqual(self.fake.writes,6)
     def test_unknown_ref_and_schema(self):
         with self.assertRaises(ValueError):m.resolve_read({**self.env,"GITHUB_REF":"refs/heads/feature"},lambda *a:self.fail("contact"),self.read)
         self.fake.db.execute("CREATE TABLE unrelated(a)")
