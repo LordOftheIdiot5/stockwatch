@@ -1,0 +1,1755 @@
+{
+  "schemaVersion": 1,
+  "source": "Brønnøysundregistrene — Regnskapsregisteret",
+  "licence": "NLOD 2.0",
+  "licenceUrl": "https://data.norge.no/nlod/no/2.0",
+  "catalogueUrl": "https://data.norge.no/nb/data-services/4dabc5ea-b57b-3b68-9e48-2ff993be3f6e/nokkeltall-fra-arsregnskapet",
+  "attribution": "Inneholder data under Norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Brønnøysundregistrene. Nordl har valgt ut, strukturert og gitt feltene engelske navn.",
+  "retrievedDate": "2026-12-09",
+  "retrievalGranularity": "date-only",
+  "adapterBlob": "3febc8cb8696c691ad8052b6e2c3b2c09923f5cd",
+  "scope": "Public AS/ASA financial key figures; normalized pilot artifact, not original response bytes or production archive.",
+  "notice": "Source-reported values, not independently audited. Currency, scope, period and accounting labels must be preserved. No person data, PDFs, inferred filing dates or inferred corporate relationships.",
+  "totals": {
+    "issuers": 5,
+    "accounts": 30,
+    "observations": 207
+  },
+  "issuers": [
+    {
+      "name": "Mowi ASA",
+      "identitySource": "https://virksomhet.brreg.no/nb/oppslag/enheter/964118191",
+      "schemaVersion": 1,
+      "source": "BRREG annual accounts",
+      "orgnr": "964118191",
+      "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/964118191/csv",
+      "accounts": [
+        {
+          "accountId": "4779509",
+          "journalNumber": "2024373566",
+          "orgnr": "964118191",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "currency": "EUR",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/964118191/4779509",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "8239000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "3754000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "4484000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "303000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "5506000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "981000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "440000000.00",
+              "currency": "EUR"
+            }
+          ]
+        },
+        {
+          "accountId": "4779507",
+          "journalNumber": "2024373566",
+          "orgnr": "964118191",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "currency": "EUR",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/964118191/4779507",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "8258000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "3013000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "5245000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "159000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "1913000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "277000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "240000000.00",
+              "currency": "EUR"
+            }
+          ]
+        },
+        {
+          "accountId": "6300615",
+          "journalNumber": "2025741982",
+          "orgnr": "964118191",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "currency": "EUR",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/964118191/6300615",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "8555000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "4006000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "4549000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "290000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "5604000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "759000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "475000000.00",
+              "currency": "EUR"
+            }
+          ]
+        },
+        {
+          "accountId": "6300613",
+          "journalNumber": "2025741982",
+          "orgnr": "964118191",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "currency": "EUR",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/964118191/6300613",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "6440000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "2919000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "3521000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "163000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "1931000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "267000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "194000000.00",
+              "currency": "EUR"
+            }
+          ]
+        },
+        {
+          "accountId": "7141387",
+          "journalNumber": "2026670877",
+          "orgnr": "964118191",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "currency": "EUR",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/964118191/7141387",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "10229000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "4565000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "5664000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "289000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "6146000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "960000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "706000000.00",
+              "currency": "EUR"
+            }
+          ]
+        },
+        {
+          "accountId": "7141385",
+          "journalNumber": "2026670877",
+          "orgnr": "964118191",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "currency": "EUR",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/964118191/7141385",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "7081000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "2856000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "4225000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "70000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "1887000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "242000000.00",
+              "currency": "EUR"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "64000000.00",
+              "currency": "EUR"
+            }
+          ]
+        }
+      ],
+      "notice": "Reported decimal strings; scope, currency and journal preserved. No inferred publication dates, conversion, completeness or accounting-equivalence claims."
+    },
+    {
+      "name": "SalMar ASA",
+      "identitySource": "https://virksomhet.brreg.no/nb/oppslag/enheter/960514718",
+      "schemaVersion": 1,
+      "source": "BRREG annual accounts",
+      "orgnr": "960514718",
+      "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/960514718/csv",
+      "accounts": [
+        {
+          "accountId": "5073335",
+          "journalNumber": "2024529234",
+          "orgnr": "960514718",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "currency": "NOK",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/960514718/5073335",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "53330911000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "23078842000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "30252069000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "785271000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "28218548000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "8509224000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "3402179000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "5073333",
+          "journalNumber": "2024529234",
+          "orgnr": "960514718",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "currency": "NOK",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/960514718/5073333",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "29839605000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "10049628000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "19789977000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "15557000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "836826000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "157244000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "4042062000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "6300635",
+          "journalNumber": "2025742349",
+          "orgnr": "960514718",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "currency": "NOK",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/960514718/6300635",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "54433000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "20240000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "34193000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "518000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "26427000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "5292000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "3105000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "6300633",
+          "journalNumber": "2025742349",
+          "orgnr": "960514718",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "currency": "NOK",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/960514718/6300633",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "35439000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "10093000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "25346000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "19000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "331000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "62000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "2837000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "6973382",
+          "journalNumber": "2026579983",
+          "orgnr": "960514718",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "currency": "NOK",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/960514718/6973382",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "57946000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "20148000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "37798000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "759000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "27394000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "2916000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "1120000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "6973380",
+          "journalNumber": "2026579983",
+          "orgnr": "960514718",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "currency": "NOK",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/960514718/6973380",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "36715000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "11856000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "24859000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "70000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "228000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "-70000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "1202000000.00",
+              "currency": "NOK"
+            }
+          ]
+        }
+      ],
+      "notice": "Reported decimal strings; scope, currency and journal preserved. No inferred publication dates, conversion, completeness or accounting-equivalence claims."
+    },
+    {
+      "name": "Veidekke ASA",
+      "identitySource": "https://virksomhet.brreg.no/nb/oppslag/enheter/917103801",
+      "schemaVersion": 1,
+      "source": "BRREG annual accounts",
+      "orgnr": "917103801",
+      "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/917103801/csv",
+      "accounts": [
+        {
+          "accountId": "5182751",
+          "journalNumber": "2024554911",
+          "orgnr": "917103801",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "currency": "NOK",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/917103801/5182751",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "18212000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "3099000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "15113000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "2063000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "43169000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "1409000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "1151000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "5182749",
+          "journalNumber": "2024554911",
+          "orgnr": "917103801",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "currency": "NOK",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/917103801/5182749",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "5568000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "1134000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "4434000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "918000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "127000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "-166000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "934000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "6110191",
+          "journalNumber": "2025655300",
+          "orgnr": "917103801",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "currency": "NOK",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/917103801/6110191",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "18804000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "3357000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "15447000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "2379000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "41403000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "1605000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "1352000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "6110189",
+          "journalNumber": "2025655300",
+          "orgnr": "917103801",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "currency": "NOK",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/917103801/6110189",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "5153000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "1228000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "3925000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "579000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "133000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "-186000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "1294000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "6951934",
+          "journalNumber": "2026555244",
+          "orgnr": "917103801",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "currency": "NOK",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/917103801/6951934",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "19648000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "3762000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "15885000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "2596000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "43143000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "1956000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "1627000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "6951932",
+          "journalNumber": "2026555244",
+          "orgnr": "917103801",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "currency": "NOK",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/917103801/6951932",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "6808000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "1355000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "5453000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "1447000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "124000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "-195000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "1640000000.00",
+              "currency": "NOK"
+            }
+          ]
+        }
+      ],
+      "notice": "Reported decimal strings; scope, currency and journal preserved. No inferred publication dates, conversion, completeness or accounting-equivalence claims."
+    },
+    {
+      "name": "Aker Solutions ASA",
+      "identitySource": "https://virksomhet.brreg.no/nb/oppslag/enheter/913748174",
+      "schemaVersion": 1,
+      "source": "BRREG annual accounts",
+      "orgnr": "913748174",
+      "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/913748174/csv",
+      "accounts": [
+        {
+          "accountId": "4879103",
+          "journalNumber": "2024418920",
+          "orgnr": "913748174",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "currency": "NOK",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/913748174/4879103",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "41253000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "18953000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "22300000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "6003000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "36262000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "422000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "-15000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "4879101",
+          "journalNumber": "2024418920",
+          "orgnr": "913748174",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "currency": "NOK",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/913748174/4879101",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "34956000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "15336000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "19620000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "4997000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "41000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "-46000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "9262000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "6174799",
+          "journalNumber": "2025560698",
+          "orgnr": "913748174",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "currency": "NOK",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/913748174/6174799",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "36157000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "11125000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "25032000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "2860000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "53201000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "3389000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "2666000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "6174797",
+          "journalNumber": "2025560698",
+          "orgnr": "913748174",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "currency": "NOK",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/913748174/6174797",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "21262000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "4759000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "16503000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "1854000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "57000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "-46000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "1470000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "7141143",
+          "journalNumber": "2026655495",
+          "orgnr": "913748174",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "currency": "NOK",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/913748174/7141143",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "38351000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "11245000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "27106000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "3715000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "63202000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "3566000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "2533000000.00",
+              "currency": "NOK"
+            }
+          ]
+        },
+        {
+          "accountId": "7141141",
+          "journalNumber": "2026655495",
+          "orgnr": "913748174",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "currency": "NOK",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/913748174/7141141",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "23674000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "7346000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "16328000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "2621000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "53000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "-42000000.00",
+              "currency": "NOK"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "4064000000.00",
+              "currency": "NOK"
+            }
+          ]
+        }
+      ],
+      "notice": "Reported decimal strings; scope, currency and journal preserved. No inferred publication dates, conversion, completeness or accounting-equivalence claims."
+    },
+    {
+      "name": "Wallenius Wilhelmsen ASA",
+      "identitySource": "https://virksomhet.brreg.no/nb/oppslag/enheter/995216604",
+      "schemaVersion": 1,
+      "source": "BRREG annual accounts",
+      "orgnr": "995216604",
+      "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/995216604/csv",
+      "accounts": [
+        {
+          "accountId": "5356587",
+          "journalNumber": "2024200093",
+          "orgnr": "995216604",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "currency": "USD",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/995216604/5356587",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "8642000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "4056000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "4586000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "1705000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "5149000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "1218000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "968000000.00",
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "accountId": "5356585",
+          "journalNumber": "2024200093",
+          "orgnr": "995216604",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "currency": "USD",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/995216604/5356585",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "3330000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "2656000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "674000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "131000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": null,
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "-18000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "316000000.00",
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "accountId": "6300445",
+          "journalNumber": "2025200194",
+          "orgnr": "995216604",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "currency": "USD",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/995216604/6300445",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "8401000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "3322000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "5079000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "1393000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "5308000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "1289000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "1065000000.00",
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "accountId": "6300443",
+          "journalNumber": "2025200194",
+          "orgnr": "995216604",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "currency": "USD",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/995216604/6300443",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "4319000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "3299000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "1018000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "2000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": null,
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "-34000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "702000000.00",
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "accountId": "7231848",
+          "journalNumber": "2026200059",
+          "orgnr": "995216604",
+          "legalForm": "ASA",
+          "scope": "KONSERN",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "currency": "USD",
+          "accountingStandard": "IFRS",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/995216604/7231848",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "7817000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "3302000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "4517000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "1071000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": "5240000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "1150000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "1104000000.00",
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "accountId": "7231846",
+          "journalNumber": "2026200059",
+          "orgnr": "995216604",
+          "legalForm": "ASA",
+          "scope": "SELSKAP",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "currency": "USD",
+          "accountingStandard": "REGNSKAPSLOVEN_ALMINNELIG_REGLER",
+          "sourceUrl": "https://data.brreg.no/regnskapsregisteret/regnskap/995216604/7231846",
+          "observations": [
+            {
+              "metric": "totalAssets",
+              "sourceField": "eiendeler.sumEiendeler",
+              "value": "3937000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalEquity",
+              "sourceField": "egenkapitalGjeld.egenkapital.sumEgenkapital",
+              "value": "3037000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "totalLiabilities",
+              "sourceField": "egenkapitalGjeld.gjeldOversikt.sumGjeld",
+              "value": "899000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "cashAndBankDeposits",
+              "sourceField": "eiendeler.sumBankinnskuddOgKontanter",
+              "value": "3000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingRevenue",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsinntekter.sumDriftsinntekter",
+              "value": null,
+              "currency": "USD"
+            },
+            {
+              "metric": "operatingResult",
+              "sourceField": "resultatregnskapsResultat.driftsresultat.driftsresultat",
+              "value": "-37000000.00",
+              "currency": "USD"
+            },
+            {
+              "metric": "annualResult",
+              "sourceField": "resultatregnskapsResultat.aarsresultat",
+              "value": "628000000.00",
+              "currency": "USD"
+            }
+          ]
+        }
+      ],
+      "notice": "Reported decimal strings; scope, currency and journal preserved. No inferred publication dates, conversion, completeness or accounting-equivalence claims."
+    }
+  ]
+}
