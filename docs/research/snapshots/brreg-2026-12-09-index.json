@@ -3,11 +3,11 @@
   "source": "Brønnøysundregistrene — Regnskapsregisteret",
   "licence": "NLOD 2.0",
   "retrievedDate": "2026-12-09",
-  "snapshotInputCommit": "2e18108e8025be83def792d9137ef39c62dde924",
+  "snapshotInputCommit": "3e7883ce57f035f2db1fbb94aac05c99c0ce016d",
   "totals": {
-    "issuers": 11,
-    "accounts": 66,
-    "observations": 459,
+    "issuers": 16,
+    "accounts": 96,
+    "observations": 669,
     "missing": 3
   },
   "batches": [
@@ -26,6 +26,14 @@
       "accounts": 30,
       "observations": 207,
       "missing": 3
+    },
+    {
+      "path": "docs/research/snapshots/brreg-2026-12-09-no02-batch03.json",
+      "blob": "b7a3f78038be1cada1ebb493e861b35977f76150",
+      "issuers": 5,
+      "accounts": 30,
+      "observations": 210,
+      "missing": 0
     }
   ],
   "notice": "Research snapshot inventory, not production publication. Counts reconcile across disjoint pilot issuer batches. Missing values excluded from non-null observation counts. Source values not independently audited."
