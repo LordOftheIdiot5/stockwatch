@@ -9,7 +9,7 @@ import {inspectPortArchive} from "./port-throughput-r2.mjs";
 import {FIRST} from "./port-throughput-first-promotion.mjs";
 const s=JSON.parse(readFileSync(new URL("./port-throughput-accepted-fixture.json",import.meta.url),"utf8"));
 const rows=s.series.flatMap(x=>x.history.map(p=>({indicator:{id:"IS.SHP.GOOD.TU"},countryiso3code:x.countryCode,date:p.date.slice(0,4),value:p.value})));
-const schemas=["port-throughput-d1-fixture.sql","port-throughput-source-receipt-fixture.sql","port-throughput-source-check-fixture.sql"].map(p=>readFileSync(new URL(p,import.meta.url),"utf8"));
+const schemas=["../../docs/nordl-schema/0004_archive_verification.sql","port-throughput-d1-fixture.sql","port-source-schema-migration.review.sql"].map(p=>readFileSync(new URL(p,import.meta.url),"utf8"));
 const encode=r=>new TextEncoder().encode(JSON.stringify([{pages:1},r]));
 const approval=minute=>({scope:"first-private-port-source-check",databaseId:"9a645cce-930c-4dfa-8db9-c674d9862e3b",contentSha:FIRST.contentSha,expectedGeneration:1,scheduledAt:"2026-12-09T15:"+minute+":00.000Z",approvedAt:"2026-12-09T15:00:00.000Z",expiresAt:"2026-12-09T15:59:00.000Z",providerRequestsAuthorized:1,claimWritesAuthorized:1,receiptWritesAuthorized:1,publicPublication:false,budgetWithinPlan:true,privateBindingsVerified:true,singleWriterVerified:true});
 test("native guarded source check claims once, stores only unchanged receipt, retains old version on revision and outage",async()=>{
@@ -28,6 +28,10 @@ test("native guarded source check claims once, stores only unchanged receipt, re
  assert.equal((await run("02","same",{approval:{...approval("02"),budgetWithinPlan:false}})).status,"preflight-blocked");
  assert.equal(calls,0);
  assert.deepEqual(await executeFirstPortSourceCheck({enabled:false}),{scope:"first-private-port-source-check",publicPublication:false,productionWrites:0,versionWrites:0,pointerWrites:0,r2Writes:0,status:"disabled",claimWrites:0,receiptWrites:0,providerRequests:0});
+ await db.prepare("CREATE TABLE unexpected_source_schema(x)").run();
+ assert.equal((await run("02")).status,"preflight-blocked");assert.equal(calls,0);
+ assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM nordl_port_check_attempts_v1").first()).n,0);
+ await db.prepare("DROP TABLE unexpected_source_schema").run();
  const race=await Promise.all([run("02"),run("02"),run("02")]);assert.equal(calls,1);assert.equal(race.filter(r=>r.status==="unchanged-verified").length,1);assert.equal(race.reduce((n,r)=>n+r.claimWrites,0),1);assert.equal(race.reduce((n,r)=>n+r.receiptWrites,0),1);
  const current=await retrieveCurrentPort(bucket,db);const latest=await readLatestPortReceipt(db,current,{now:"2026-12-09T15:03:00.000Z"});assert.equal(latest.checkedAt,"2026-12-09T15:02:10.000Z");
  const revision=await run("17","revision");assert.equal(revision.status,"revision-review");assert.equal(revision.receiptWrites,0);assert.equal(revision.newVersionRequired,true);
