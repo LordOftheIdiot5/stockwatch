@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {projectPortVersion} from "./port-throughput-dashboard-projection.mjs";
+const snapshot=JSON.parse(readFileSync(new URL("../../data/shipping-ports.json",import.meta.url),"utf8"));
+const version={"sha":"7871e73a8743f796247a7d51558cec2f29c2362d428d5b30960db632dbe3d1d3","index":{"content_sha":"7871e73a8743f796247a7d51558cec2f29c2362d428d5b30960db632dbe3d1d3","object_key":"official-statistics/v2/worldbank-port-traffic/objects/7871e73a8743f796247a7d51558cec2f29c2362d428d5b30960db632dbe3d1d3.json","dataset":"worldbank-port-traffic","source_url":"https://data.worldbank.org/indicator/IS.SHP.GOOD.TU","license":"CC BY 4.0 — World Bank WDI / UNCTAD-origin indicator; attribution required","first_indexed_check":"2026-12-08T16:02:25.000Z","observations":225,"series":15,"through_date":"2024-12-31"},"doc":{"schemaVersion":2,"dataset":"worldbank-port-traffic","provider":"World Bank WDI (source: UNCTAD)","indicator":"IS.SHP.GOOD.TU","sourceUrl":"https://data.worldbank.org/indicator/IS.SHP.GOOD.TU","license":"CC BY 4.0 — World Bank WDI / UNCTAD-origin indicator; attribution required","licenseUrl":"https://www.worldbank.org/ext/en/legal/terms-conditions/datasets","unit":"TEU","frequency":"annual","isActualRate":false,"isBalticBenchmark":false,"series":[]}};
+version.doc.series=snapshot.series.map(s=>({code:s.countryCode,history:s.history})).sort((a,b)=>a.code.localeCompare(b.code));
+version.index.first_indexed_check=new Date(snapshot.source.lastSuccessAt).toISOString();
+version.index.observations=snapshot.series.reduce((n,s)=>n+s.history.length,0);
+version.index.series=snapshot.series.length;
+version.index.through_date=snapshot.series.flatMap(s=>s.history.map(p=>p.date)).sort().at(-1);
+const normalize=x=>JSON.parse(JSON.stringify(x,(k,v)=>["generated","observedAt","lastSuccessAt"].includes(k)?new Date(v).toISOString():v));
+test("existing shipping dashboard contract, all data and attribution preserved",()=>assert.deepEqual(normalize(projectPortVersion(version)),normalize(snapshot)));
+for(const [name,mutate] of [["count",v=>v.index.observations--],["rate",v=>v.doc.isActualRate=true],["value",v=>v.doc.series[0].history[0].value=-1],["duplicate",v=>v.doc.series.push(v.doc.series[0])],["time",v=>v.index.first_indexed_check="invalid"],["key",v=>v.index.object_key="wrong"],["license",v=>v.doc.license="unknown"]])test("reject "+name,()=>{const v=structuredClone(version);mutate(v);assert.throws(()=>projectPortVersion(v));});
