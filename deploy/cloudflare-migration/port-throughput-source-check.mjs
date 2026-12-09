@@ -21,6 +21,32 @@ function selected(c){
  if(i.first_indexed_check!==FIRST.indexedAt||i.response_sha!==FIRST.responseSha||i.byte_count!==9615||i.observations!==225||i.series!==15||i.through_date!=="2024-12-31")throw Error("lineage-unverified");
  return c;
 }
+// Read-only incident diagnosis. The historical clock is used ONLY to replay the
+// expired approval gate; never passed to the live execution path. No write or fetch dependency.
+export async function inspectBlockedSourcePreflight({bucket,db,approvalRaw,now=new Date().toISOString()}={}){
+ const base={scope:"private-source-preflight-readonly",publicPublication:false,providerRequests:0,productionWrites:0,claimWrites:0,receiptWrites:0,r2Writes:0,versionWrites:0,pointerWrites:0};
+ let stage="approval-parse";
+ try{
+  if(typeof approvalRaw!=="string"||approvalRaw.length>8192)throw Error("approval-required");
+  const a=JSON.parse(approvalRaw);
+  stage="approval-validation";
+  if(!a||a.scheduledAt!=="2026-12-09T23:02:00.000Z"||!stamp(now)||!stamp(a.expiresAt)||now<a.expiresAt)throw Error("expired-incident-required");
+  gate(a,"2026-12-09T23:02:10.000Z");
+  stage="schema-verification";
+  await verifyPortArchiveSchema(db,{sourceRequired:true});
+  stage="current-retrieval";
+  const c=await retrieveCurrentPort(bucket,db);
+  stage="selected-lineage";
+  selected(c);
+  stage="receipt-read";
+  const prior=await readLatestPortReceipt(db,c,{now});
+  stage="claim-read";
+  const claim=await db.prepare("SELECT scheduled_at FROM nordl_port_check_attempts_v1 WHERE scheduled_at=?").bind(a.scheduledAt).first();
+  if(prior||claim)return {...base,status:"existing-evidence-review-required",stage:"existing-evidence"};
+  return {...base,status:"verified-readonly",stage:"complete"};
+ }catch{return {...base,status:"diagnostic-blocked",stage};}
+}
+
 async function executeSourceCheck({enabled=false,bucket,db,approval,fetcher,clock=()=>new Date().toISOString()}={}){
  const base={scope:"isolated-first-source-check",publicPublication:false,productionWrites:0,versionWrites:0,pointerWrites:0,r2Writes:0};
  const result=(status,claimWrites=0,receiptWrites=0,providerRequests=0)=>({...base,status,claimWrites,receiptWrites,providerRequests});

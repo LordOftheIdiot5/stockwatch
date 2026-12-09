@@ -16,7 +16,7 @@ test("bundled private Worker denies HTTP, leaves disabled canary inert, verifies
  const scripts=readdirSync(dir).filter(x=>/\.(m?js)$/.test(x));assert.equal(scripts.length,1);
  const mf=new Miniflare(convertV4MiniflareOptions({workers:[
   {name:"caller",modules:true,script:caller,compatibilityDate:"2026-11-20",serviceBindings:{ARCHIVE:"archive"}},
-  {name:"archive",modulesRoot:dir,modules:[{type:"ESModule",path:join(dir,scripts[0]),contents:readFileSync(join(dir,scripts[0]),"utf8")}],compatibilityDate:"2026-11-20",compatibilityFlags:["nodejs_compat"],bindings:{PORT_CANARY_ENABLED:"0",PORT_FIRST_POINTER_ENABLED:"0",PORT_RESEARCH_READ_ENABLED:"0",PORT_SOURCE_CHECK_ENABLED:"0"},r2Buckets:{ARCHIVE:"isolated-official-archive-r2"},d1Databases:{INDEX:"isolated-official-archive-d1"}}
+  {name:"archive",modulesRoot:dir,modules:[{type:"ESModule",path:join(dir,scripts[0]),contents:readFileSync(join(dir,scripts[0]),"utf8")}],compatibilityDate:"2026-11-20",compatibilityFlags:["nodejs_compat"],bindings:{PORT_CANARY_ENABLED:"0",PORT_FIRST_POINTER_ENABLED:"0",PORT_RESEARCH_READ_ENABLED:"0",PORT_SOURCE_CHECK_ENABLED:"0",PORT_SOURCE_DIAGNOSTIC_ENABLED:"1",PORT_SOURCE_CHECK_APPROVAL:"malformed-fixture"},r2Buckets:{ARCHIVE:"isolated-official-archive-r2"},d1Databases:{INDEX:"isolated-official-archive-d1"}}
  ]}));
  try{
   const call=async path=>{const r=await mf.dispatchFetch("http://localhost"+path);assert.equal(r.status,200);return r.json();};
@@ -25,7 +25,7 @@ test("bundled private Worker denies HTTP, leaves disabled canary inert, verifies
   assert.equal((await call("/canary")).status,"disabled");
   assert.deepEqual(await call("/pointer"),{scope:"first-private-port-pointer",publicPublication:false,providerRequests:0,d1Writes:0,pointerWrites:0,status:"disabled"});
   assert.deepEqual(await call("/source-check"),{scope:"first-private-port-source-check",publicPublication:false,productionWrites:0,versionWrites:0,pointerWrites:0,r2Writes:0,claimWrites:0,receiptWrites:0,providerRequests:0,status:"disabled"});
-  assert.equal((await call("/status")).status,"verification-failed");
+  const diagnosticStatus=await call("/status");assert.equal(diagnosticStatus.status,"verification-failed");assert.equal(diagnosticStatus.diagnostic.stage,"approval-parse");assert.equal(diagnosticStatus.diagnostic.providerRequests,0);assert.equal(diagnosticStatus.diagnostic.productionWrites,0);
   for(const sql of schema.replace(/^--.*$/gm,"").split(/;\s*(?=CREATE |$)/).map(s=>s.trim()).filter(Boolean))await db.prepare(sql).run();
   assert.equal((await call("/status")).status,"ordinary-receipt-missing");
   const migration=readFileSync(new URL("port-source-schema-migration.review.sql",import.meta.url),"utf8");
