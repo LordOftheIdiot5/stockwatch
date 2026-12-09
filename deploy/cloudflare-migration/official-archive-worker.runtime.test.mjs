@@ -28,6 +28,10 @@ test("bundled private Worker denies HTTP, leaves disabled canary inert, verifies
   assert.equal((await call("/status")).status,"verification-failed");
   for(const sql of schema.replace(/^--.*$/gm,"").split(/;\s*(?=CREATE |$)/).map(s=>s.trim()).filter(Boolean))await db.prepare(sql).run();
   assert.equal((await call("/status")).status,"ordinary-receipt-missing");
+  const migration=readFileSync(new URL("port-source-schema-migration.review.sql",import.meta.url),"utf8");
+  for(const sql of migration.replace(/^--.*$/gm,"").split(/;\s*(?=CREATE |$)/).map(s=>s.trim()).filter(Boolean))await db.prepare(sql).run();
+  assert.equal((await call("/status")).status,"ordinary-receipt-missing");
+  assert.equal((await call("/source-check")).status,"disabled");
   const f=makeStorageFixture(await proposePortCanary(snapshot));const row=[...f.plan.run];row[4]="2026-12-08T19:22:02.258966+00:00";
   await db.prepare("INSERT INTO nordl_archive_verification_runs VALUES (?,?,?,?,?,?,?,?,?,?)").bind(...row).run();
   const status=await call("/status");assert.equal(status.status,"pre-expansion-receipt");assert.equal(status.canaryEnabled,false);

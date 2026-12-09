@@ -2,6 +2,7 @@
 // One explicitly approved existing scheduler minute; durable D1 claim BEFORE any provider request.
 // Interrupted attempts remain claimed. Do not automatically retry. No R2/version/pointer writes.
 import {FIRST} from "./port-throughput-first-promotion.mjs";
+import {verifyPortArchiveSchema} from "./port-throughput-storage-schema.mjs";
 import {retrieveCurrentPort} from "./port-throughput-current.mjs";
 import {reviewRecurringPort} from "./port-throughput-recurring-review.mjs";
 import {planPortSourceReceipt} from "./port-throughput-source-receipt.mjs";
@@ -27,6 +28,7 @@ async function executeSourceCheck({enabled=false,bucket,db,approval,fetcher,cloc
  let c,prior,claimedAt;
  try{
   gate(approval,clock());
+  await verifyPortArchiveSchema(db,{sourceRequired:true});
   c=selected(await retrieveCurrentPort(bucket,db));
   prior=await readLatestPortReceipt(db,c,{now:clock()});
   if(prior&&prior.checkedAt>=approval.scheduledAt)return result("already-verified-or-newer");

@@ -32,20 +32,26 @@ def expected(root):
         legacy = fingerprint(db.execute(QUERY))
         db.executescript((root / 'deploy/cloudflare-migration/port-throughput-d1-fixture.sql').read_text(encoding='utf-8'))
         expanded = fingerprint(db.execute(QUERY))
+        db.executescript((root / 'deploy/cloudflare-migration/port-source-schema-migration.review.sql').read_text(encoding='utf-8'))
+        source_checked = fingerprint(db.execute(QUERY))
     if len(legacy) != 4 or len(expanded) != 6 or not set(legacy) < set(expanded):
         raise ValueError('unexpected reviewed schema definitions')
-    return legacy, expanded
+    if len(source_checked) != 8 or not set(expanded) < set(source_checked):
+        raise ValueError('unexpected source-check schema definitions')
+    return legacy, expanded, source_checked
 
 
 def classify(rows, root):
     actual = fingerprint(rows)
-    legacy, expanded = expected(root)
+    legacy, expanded, source_checked = expected(root)
     if not actual:
         return 'empty'
     if actual == legacy:
         return 'legacy'
     if actual == expanded:
         return 'expanded'
+    if actual == source_checked:
+        return 'source-checked'
     raise ValueError('unexpected existing schema')
 
 
@@ -54,6 +60,6 @@ def require_stable(before, after, *, initial_creation=False):
     if initial_creation:
         if (before, after) != ('empty', 'legacy'):
             raise ValueError('unexpected initial schema transition')
-    elif before not in ('legacy', 'expanded') or after != before:
+    elif before not in ('legacy', 'expanded', 'source-checked') or after != before:
         raise ValueError('unexpected schema transition')
     return after

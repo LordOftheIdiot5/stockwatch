@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = (ROOT / 'scripts/d1_archive_canary_cf01.py').read_bytes()
 LEGACY = (ROOT / 'docs/nordl-schema/0004_archive_verification.sql').read_text(encoding='utf-8')
 EXPANSION = (ROOT / 'deploy/cloudflare-migration/port-throughput-d1-fixture.sql').read_text(encoding='utf-8')
+SOURCE_CHECK = (ROOT / 'deploy/cloudflare-migration/port-source-schema-migration.review.sql').read_text(encoding='utf-8')
 ENV = {'GITHUB_REF':'refs/heads/main','GITHUB_EVENT_NAME':'push','CLOUDFLARE_ACCOUNT_ID':'a'*32,'CLOUDFLARE_D1_READ_TOKEN':'read','CLOUDFLARE_D1_WRITE_TOKEN':'write'}
 IDENT = '00000000-0000-0000-0000-000000000001'
 TARGET = 'nordl-private-research-index'
@@ -92,7 +93,7 @@ class Integration(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'source changed'): prepare(SOURCE)
 
     def test_legacy_and_expanded_index_and_replay(self):
-        for schema in (LEGACY, LEGACY+EXPANSION):
+        for schema in (LEGACY, LEGACY+EXPANSION, LEGACY+EXPANSION+SOURCE_CHECK):
             with self.subTest(expanded=schema.endswith(EXPANSION)):
                 f = self.fake(schema)
                 before = list(map(tuple,f.db.execute(self.m.SCHEMA_QUERY)))
@@ -103,6 +104,13 @@ class Integration(unittest.TestCase):
                 self.assertEqual(list(map(tuple,f.db.execute(self.m.SCHEMA_QUERY))),before)
                 self.assertFalse(self.run_on(f)['productionD1Written'])
                 self.assertEqual(f.writes,2)
+
+    def test_incremental_source_checked_index_and_replay(self):
+        f = self.fake(LEGACY+EXPANSION+SOURCE_CHECK)
+        env = {**ENV,'GITHUB_EVENT_NAME':'schedule','GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'1','ARCHIVE_REVISION':'b'*40}
+        self.assertTrue(self.m.migrate_and_index(env,PLAN,inventory,f,incremental=True)['productionD1Written'])
+        self.assertFalse(self.m.migrate_and_index(env,PLAN,inventory,f,incremental=True)['productionD1Written'])
+        self.assertEqual(f.writes,2)
 
     def test_empty_creates_legacy_only(self):
         f = self.fake()
