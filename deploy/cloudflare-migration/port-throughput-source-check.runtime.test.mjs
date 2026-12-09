@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {Miniflare,convertV4MiniflareOptions} from "miniflare";
+import {executePortSourceCheckFixture} from "./port-throughput-source-check.mjs";
+import {readLatestPortReceipt} from "./port-throughput-source-receipt-store.mjs";
+import {retrieveCurrentPort,POINTER_KEY} from "./port-throughput-current.mjs";
+import {inspectPortArchive} from "./port-throughput-r2.mjs";
+import {FIRST} from "./port-throughput-first-promotion.mjs";
+const s=JSON.parse(readFileSync(new URL("./port-throughput-accepted-fixture.json",import.meta.url),"utf8"));
+const rows=s.series.flatMap(x=>x.history.map(p=>({indicator:{id:"IS.SHP.GOOD.TU"},countryiso3code:x.countryCode,date:p.date.slice(0,4),value:p.value})));
+const schemas=["port-throughput-d1-fixture.sql","port-throughput-source-receipt-fixture.sql","port-throughput-source-check-fixture.sql"].map(p=>readFileSync(new URL(p,import.meta.url),"utf8"));
+const encode=r=>new TextEncoder().encode(JSON.stringify([{pages:1},r]));
+const approval=minute=>({scope:"first-private-port-source-check",databaseId:"9a645cce-930c-4dfa-8db9-c674d9862e3b",contentSha:FIRST.contentSha,expectedGeneration:1,scheduledAt:"2026-12-09T15:"+minute+":00.000Z",approvedAt:"2026-12-09T15:00:00.000Z",expiresAt:"2026-12-09T15:59:00.000Z",providerRequestsAuthorized:1,claimWritesAuthorized:1,receiptWritesAuthorized:1,publicPublication:false,budgetWithinPlan:true,privateBindingsVerified:true,singleWriterVerified:true});
+test("native guarded source check claims once, stores only unchanged receipt, retains old version on revision and outage",async()=>{
+ const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:"export default {fetch(){return new Response('ok')}}",compatibilityDate:"2026-11-20",r2Buckets:{ARCHIVE:"isolated-source-check-r2"},d1Databases:{INDEX:"isolated-source-check-d1"}}));
+ try{
+ const bucket=await mf.getR2Bucket("ARCHIVE"),db=await mf.getD1Database("INDEX");
+ for(const schema of schemas)for(const sql of schema.replace(/^--.*$/gm,"").split(/;\s*(?=CREATE |$)/).map(x=>x.trim()).filter(Boolean))await db.prepare(sql).run();
+ const c=await inspectPortArchive(s,encode(rows),FIRST.indexedAt);assert.equal(c.contentSha256,FIRST.contentSha);
+ await bucket.put(c.objectKey,c.bytes);
+ await db.prepare("INSERT INTO nordl_port_archive_versions_v2 VALUES (?,?,?,?,?,?,?,?,?,?,?)").bind(FIRST.contentSha,c.objectKey,c.plan.index.dataset,9615,225,15,"2024-12-31",FIRST.indexedAt,FIRST.responseSha,c.plan.index.sourceUrl,c.plan.index.license).run();
+ await bucket.put(POINTER_KEY,JSON.stringify({schemaVersion:1,dataset:"worldbank-port-traffic",generation:1,contentSha:FIRST.contentSha,previousSha:null,approvedAt:"2026-12-09T03:02:09.288Z"}));
+ const before=(await bucket.list()).objects.map(o=>[o.key,o.etag]).sort();
+ let calls=0;
+ const run=(minute,variant="same",extra={})=>executePortSourceCheckFixture({enabled:true,bucket,db,approval:approval(minute),clock:()=>"2026-12-09T15:"+minute+":10.000Z",fetcher:async url=>{calls++;if(variant==="outage")throw Error("unavailable");const next=variant==="revision"?rows.map((x,i)=>i===0?{...x,value:x.value+1}:x):rows;return {status:200,url,redirected:false,headers:new Headers({"content-type":"application/json"}),body:new Response(encode(next)).body};},...extra});
+ assert.equal((await run("02","same",{enabled:false})).status,"disabled");
+ assert.equal((await run("02","same",{approval:{...approval("02"),budgetWithinPlan:false}})).status,"preflight-blocked");
+ assert.equal(calls,0);
+ const race=await Promise.all([run("02"),run("02"),run("02")]);assert.equal(calls,1);assert.equal(race.filter(r=>r.status==="unchanged-verified").length,1);assert.equal(race.reduce((n,r)=>n+r.claimWrites,0),1);assert.equal(race.reduce((n,r)=>n+r.receiptWrites,0),1);
+ const current=await retrieveCurrentPort(bucket,db);const latest=await readLatestPortReceipt(db,current,{now:"2026-12-09T15:03:00.000Z"});assert.equal(latest.checkedAt,"2026-12-09T15:02:10.000Z");
+ const revision=await run("17","revision");assert.equal(revision.status,"revision-review");assert.equal(revision.receiptWrites,0);assert.equal(revision.newVersionRequired,true);
+ assert.equal((await run("17")).status,"already-claimed");
+ const outage=await run("32","outage");assert.equal(outage.status,"retain-last-good");assert.equal(outage.receiptWrites,0);
+ assert.equal((await run("32")).status,"already-claimed");assert.equal(calls,3);
+ assert.deepEqual(await readLatestPortReceipt(db,current,{now:"2026-12-09T15:33:00.000Z"}),latest);
+ assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM nordl_port_source_checks_v1").first()).n,1);
+ assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM nordl_port_check_attempts_v1").first()).n,3);
+ assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM nordl_port_archive_versions_v2").first()).n,1);
+ assert.deepEqual((await bucket.list()).objects.map(o=>[o.key,o.etag]).sort(),before);
+ console.log("CF_PORT_GUARDED_CHECK_NATIVE "+JSON.stringify({isolated:true,concurrentRequests:1,successfulReceipts:1,failedChecksRetainedPrior:true,automaticRetries:0,versionWrites:0,pointerWrites:0,r2Writes:0,productionWrites:0}));
+ }finally{await mf.dispose();}
+});
