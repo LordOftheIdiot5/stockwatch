@@ -25,15 +25,21 @@ async function executeSourceCheck({enabled=false,bucket,db,approval,fetcher,cloc
  const base={scope:"isolated-first-source-check",publicPublication:false,productionWrites:0,versionWrites:0,pointerWrites:0,r2Writes:0};
  const result=(status,claimWrites=0,receiptWrites=0,providerRequests=0)=>({...base,status,claimWrites,receiptWrites,providerRequests});
  if(enabled!==true)return result("disabled");
- let c,prior,claimedAt;
+ let c,prior,claimedAt,preflightStage="approval-validation";
  try{
   gate(approval,clock());
+  preflightStage="schema-verification";
   await verifyPortArchiveSchema(db,{sourceRequired:true});
-  c=selected(await retrieveCurrentPort(bucket,db));
+  preflightStage="current-retrieval";
+  c=await retrieveCurrentPort(bucket,db);
+  preflightStage="selected-lineage";
+  c=selected(c);
+  preflightStage="receipt-read";
   prior=await readLatestPortReceipt(db,c,{now:clock()});
   if(prior&&prior.checkedAt>=approval.scheduledAt)return result("already-verified-or-newer");
+  preflightStage="approval-revalidation";
   claimedAt=clock();gate(approval,claimedAt);
- }catch{return result("preflight-blocked");}
+ }catch{return {...result("preflight-blocked"),preflightStage};}
  try{
   const x=await db.prepare("INSERT INTO nordl_port_check_attempts_v1 (scheduled_at,content_sha,generation,claimed_at) VALUES (?,?,?,?) ON CONFLICT(scheduled_at) DO NOTHING").bind(approval.scheduledAt,FIRST.contentSha,1,claimedAt).run();
   if(x?.success!==true||![0,1].includes(x?.meta?.changes))throw Error("claim-write-unverified");
