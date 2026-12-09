@@ -7,3 +7,6 @@ Next gates in order: CF-M04 actual canary result and shutdown; independent objec
 
 ## Offline read selection
 Added opt-in reader using existing exact pointer and hash/index retrieval. Disabled reads perform zero storage accesses. Missing, malformed, future or older version, coverage loss or read failure retains release-owned fallback with original acquisition dates and visible notice. Success reports archived acquisition date, not current read time. No automatic promotion or source retrieval. Nine selector checks executed with synthetic projected data in connector-side JS, ten Node integration/unit checks committed but not yet executed; no production binding, route, merge or deployment. Future runtime/browser tests must exercise actual pointer verification and cache policy before live delivery.
+
+## Integrated acceptance candidate
+Use existing focused offline workflow (no new scheduled workflow). Native test-only workerd fixture exercises actual isolated R2/D1: disabled=0 reads, missing pointer=1 R2/0 D1, verified current=2 R2 gets/1 indexed D1 query; validates full series, original acquisition dates, unchanged R2 ETags and index count, and corrupt pointer/object fallback. These are acceptance assertions, not measured production costs; runtime result pending. No deployment, production bindings or current pointer activation.
