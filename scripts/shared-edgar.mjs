@@ -48,4 +48,36 @@ function pageObservations(snapshot,{tag=null,unit=null,offset=0,limit=100}={}) {
   return {schemaVersion:1,cik:snapshot.cik,taxonomy:snapshot.taxonomy,collectionStatus:snapshot.collectionStatus,lastAttempt:snapshot.lastAttempt,lastSuccess:snapshot.lastSuccess,sourceUrl:snapshot.sourceUrl,tag,unit,total:records.length,offset,limit,nextOffset:offset+limit<records.length?offset+limit:null,observations:records.slice(offset,offset+limit).map(r=>({...r}))};
 }
 
-export {normalizeIssuer,pageObservations};
+function selectFilingVintages(snapshot,{mode="latest",asOf=null,tag=null,unit=null}={}){
+  if(!plainRecord(snapshot)||snapshot.schemaVersion!==1||!Array.isArray(snapshot.observations)||!validTimestamp(snapshot.lastSuccess))throw new Error("invalid_snapshot");
+  if(!["first","latest","as-of"].includes(mode))throw new Error("invalid_vintage_mode");
+  if(mode==="as-of"?(!validDay(asOf)||asOf>snapshot.lastSuccess.slice(0,10)):asOf!==null)throw new Error("invalid_cutoff");
+  for(const f of [tag,unit])if(f!==null&&(typeof f!=="string"||!f||f.length>128))throw new Error("invalid_filter");
+  const groups=new Map();
+  for(const row of snapshot.observations){
+    if((tag!==null&&row.tag!==tag)||(unit!==null&&row.unit!==unit))continue;
+    const key=JSON.stringify([row.cik,row.taxonomy,row.tag,row.unit,row.start,row.end]);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  const periods=[];
+  for(const rows of groups.values()){
+    const eligible=rows.filter(r=>mode!=="as-of"||r.filed<=asOf);
+    // Do not expose future filings or even their existence in historical views.
+    if(!eligible.length)continue;
+    const sorted=eligible.slice().sort((a,b)=>compareAscii(a.filed,b.filed)||compareAscii(a.id,b.id));
+    const date=mode==="first"?sorted[0].filed:sorted[sorted.length-1].filed;
+    const sameDay=sorted.filter(r=>r.filed===date);
+    const values=new Set(sameDay.map(r=>r.value));
+    const first=sameDay[0];
+    periods.push({cik:first.cik,taxonomy:first.taxonomy,tag:first.tag,unit:first.unit,start:first.start,end:first.end,
+      selectedFiled:date,status:values.size===1?"reported":"same-day-conflict",value:values.size===1?first.value:null,
+      selectedEvidence:sameDay.map(r=>({...r})),
+      retainedEligibleVintages:sorted.length});
+  }
+  periods.sort((a,b)=>compareAscii(a.end,b.end)||compareAscii(a.start??"",b.start??"")||compareAscii(a.tag,b.tag)||compareAscii(a.unit,b.unit));
+  return {schemaVersion:1,cik:snapshot.cik,mode,asOf,tag,unit,collectionStatus:snapshot.collectionStatus,lastSuccess:snapshot.lastSuccess,
+    notice:"First/latest retained reported fact per exact concept, unit and period. Filing-date cutoff is not historical snapshot availability or proof of restatement. Scope differences may remain.",periods};
+}
+
+export {normalizeIssuer,pageObservations,selectFilingVintages};
