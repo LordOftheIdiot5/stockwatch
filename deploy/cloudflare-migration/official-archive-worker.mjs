@@ -13,7 +13,8 @@ export default class OfficialArchive extends WorkerEntrypoint {
    return {...result,scope:"private-official-archive-readiness",canaryEnabled:this.env.PORT_CANARY_ENABLED==="1",publicPublication:false};
   }catch{return {scope:"private-official-archive-readiness",status:"verification-failed",storageWrites:0,publicPublication:false};}
  }
- async runPortCanary(){
+ async runPortCanary(){return {status:"legacy-method-disabled",storageWrites:0,publicPublication:false};}
+ async runPortCanaryOnce(){
   // No input parameters are trusted. Only deployment-owned settings and approval.
   if(this.env.PORT_CANARY_ENABLED!=="1")return {status:"disabled",storageWrites:0,publicPublication:false};
   try{

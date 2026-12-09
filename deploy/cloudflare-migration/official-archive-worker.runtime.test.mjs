@@ -10,7 +10,7 @@ import {proposePortCanary} from "./port-throughput-canary-preflight.mjs";
 const dir=process.env.NORDL_ARCHIVE_DRY_RUN_DIR;
 const schema=["../../docs/nordl-schema/0004_archive_verification.sql","port-throughput-d1-fixture.sql"].map(n=>readFileSync(new URL(n,import.meta.url),"utf8")).join("\n");
 const snapshot=JSON.parse(readFileSync(new URL("../../data/shipping-ports.json",import.meta.url),"utf8"));
-const caller=`export default {async fetch(request,env){const path=new URL(request.url).pathname;return path==="/status"?Response.json(await env.ARCHIVE.storageStatus()):path==="/canary"?Response.json(await env.ARCHIVE.runPortCanary()):env.ARCHIVE.fetch(request);}}`;
+const caller=`export default {async fetch(request,env){const path=new URL(request.url).pathname;return path==="/status"?Response.json(await env.ARCHIVE.storageStatus()):path==="/canary"?Response.json(await env.ARCHIVE.runPortCanaryOnce()):env.ARCHIVE.fetch(request);}}`;
 test("bundled private Worker denies HTTP, leaves disabled canary inert, verifies exact schema and rejects old receipts",async()=>{
  assert.ok(dir,"dry-run bundle required");
  const scripts=readdirSync(dir).filter(x=>/\.(m?js)$/.test(x));assert.equal(scripts.length,1);
