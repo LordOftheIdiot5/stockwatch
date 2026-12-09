@@ -3,7 +3,7 @@ import json,os,re,sys
 from datetime import datetime,timezone
 from urllib.error import HTTPError
 from archive_index_rehearsal_cf01 import read_current
-from d1_archive_canary_cf01 import api,execute,q,plan_from_receipt,readback,normal_schema,expected_schema,SCHEMA_QUERY,RUN,DATA
+from d1_archive_canary_cf01 import api,execute,q,plan_from_receipt,readback,classify_schema,ROOT,SCHEMA_QUERY,RUN,DATA
 from d1_placement_preflight_cf01 import PROPOSED,fetch,classify
 from lseg_current_n75 import storage_client
 
@@ -25,7 +25,8 @@ def health(env,plan,inventory=fetch,call=api):
     def query(queries):
         if any(not x["sql"].startswith("SELECT ") for x in queries):raise ValueError("read only")
         return execute(call,account,ident,token,queries)
-    if normal_schema(query([q(SCHEMA_QUERY)])[0]["results"])!=expected_schema():raise ValueError("schema mismatch")
+    schema_state=classify_schema(query([q(SCHEMA_QUERY)])[0]["results"],ROOT)
+    if schema_state not in {"legacy","expanded","source-checked"}:raise ValueError("schema mismatch")
     current=readback(query,plan)
     # Count only a bounded recent sample (max 31 runs, max 65 rows per selected receipt).
     # Never call COUNT(*) over the growing archive history on routine monitoring.
