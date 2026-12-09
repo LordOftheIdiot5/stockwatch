@@ -34,6 +34,8 @@ jobs:
         run: |
           python -B deploy/cloudflare-migration/test_schema_guard.py
           python -B deploy/cloudflare-migration/test_canary_schema_integration.py
+      - name: Independent targeted recovery regression
+        run: python -B deploy/cloudflare-migration/test_verify_port_recovery.py
       - name: Install pinned isolated runtime
         run: npm install --no-save --no-package-lock --ignore-scripts wrangler@4.164.0
       - name: Workerd collector, R2, D1 and current retrieval acceptance
@@ -47,3 +49,20 @@ jobs:
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps chromium
           python deploy/cloudflare-migration/test_port_dashboard_browser.py
+
+  recovery:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/cf-m04-port-independent-recovery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -B deploy/cloudflare-migration/test_verify_port_recovery.py
