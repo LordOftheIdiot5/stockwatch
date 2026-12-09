@@ -28,7 +28,7 @@ jobs:
           node-version: '22'
       - name: Node and existing Python collector projection parity
         run: |
-          node --test deploy/cloudflare-migration/port-throughput-{acquire,compare,rounding,archive-plan,year,canary-preflight,storage-executor,dashboard-projection,dashboard-reader}.test.mjs
+          node --test deploy/cloudflare-migration/port-throughput-{acquire,compare,rounding,archive-plan,year,canary-preflight,storage-executor,dashboard-projection,dashboard-reader,dashboard-http}.test.mjs
           node deploy/cloudflare-migration/port-throughput-compare.mjs --projection-replay
       - name: SQLite schema compatibility and exact-base canary integration
         run: |
