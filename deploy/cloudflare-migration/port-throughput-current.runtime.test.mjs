@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {Miniflare,convertV4MiniflareOptions} from "miniflare";
 const files=["port-throughput-current-fixture.mjs","port-throughput-dashboard-reader.mjs","port-throughput-dashboard-projection.mjs","port-throughput-current.mjs","port-throughput-d1.mjs","port-throughput-r2.mjs","port-throughput-archive-plan.mjs","port-throughput-replay.mjs","port-throughput-year.mjs"].map(name=>fileURLToPath(new URL(name,import.meta.url)));
-const snapshot=JSON.parse(readFileSync(new URL("../../data/shipping-ports.json",import.meta.url),"utf8"));
+const snapshot=JSON.parse(readFileSync(new URL("./port-throughput-accepted-fixture.json",import.meta.url),"utf8"));
 const schema=readFileSync(new URL("port-throughput-d1-fixture.sql",import.meta.url),"utf8");
 test("native fixture: explicit current selection, CAS, historical readback, coverage and corruption",async()=>{
  const mf=new Miniflare(convertV4MiniflareOptions({modules:files.map(path=>({type:"ESModule",path,contents:readFileSync(path,"utf8")})),compatibilityDate:"2026-11-20",r2Buckets:{FIXTURE:"isolated-port-current-r2"},d1Databases:{INDEX:"isolated-port-current-d1"}}));
