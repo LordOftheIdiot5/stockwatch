@@ -29,8 +29,10 @@ export default class OfficialArchive extends WorkerEntrypoint {
   if(this.env.PORT_SOURCE_CHECK_ENABLED!=="1"||this.env.PORT_CANARY_ENABLED!=="0"||this.env.PORT_FIRST_POINTER_ENABLED!=="0"||this.env.PORT_RESEARCH_READ_ENABLED!=="0")return {...base,status:"disabled"};
   let approval;
   try{const raw=this.env.PORT_SOURCE_CHECK_APPROVAL;if(typeof raw!=="string"||raw.length>8192)throw Error("approval-required");approval=JSON.parse(raw);}
-  catch{return {...base,status:"preflight-blocked"};}
-  return executeFirstPortSourceCheck({enabled:true,bucket:this.env.ARCHIVE,db:this.env.INDEX,approval,fetcher:(url,init)=>fetch(url,init)});
+  catch{console.log("CF_M05_SOURCE_PREFLIGHT",JSON.stringify({stage:"approval-parse",status:"preflight-blocked",providerRequests:0,productionWrites:0}));return {...base,status:"preflight-blocked",preflightStage:"approval-parse"};}
+  const result=await executeFirstPortSourceCheck({enabled:true,bucket:this.env.ARCHIVE,db:this.env.INDEX,approval,fetcher:(url,init)=>fetch(url,init)});
+  if(result.status==="preflight-blocked")console.log("CF_M05_SOURCE_PREFLIGHT",JSON.stringify({stage:result.preflightStage,status:result.status,providerRequests:0,productionWrites:0}));
+  return result;
  }
  async runPortCanary(){return {status:"legacy-method-disabled",storageWrites:0,publicPublication:false};}
  async runPortCanaryOnce(){

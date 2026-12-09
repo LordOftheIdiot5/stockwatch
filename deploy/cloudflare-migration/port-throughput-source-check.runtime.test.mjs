@@ -25,13 +25,16 @@ test("native guarded source check claims once, stores only unchanged receipt, re
  let calls=0;
  const run=(minute,variant="same",extra={})=>executePortSourceCheckFixture({enabled:true,bucket,db,approval:approval(minute),clock:()=>"2026-12-09T15:"+minute+":10.000Z",fetcher:async url=>{calls++;if(variant==="outage")throw Error("unavailable");const next=variant==="revision"?rows.map((x,i)=>i===0?{...x,value:x.value+1}:x):rows;return {status:200,url,redirected:false,headers:new Headers({"content-type":"application/json"}),body:new Response(encode(next)).body};},...extra});
  assert.equal((await run("02","same",{enabled:false})).status,"disabled");
- assert.equal((await run("02","same",{approval:{...approval("02"),budgetWithinPlan:false}})).status,"preflight-blocked");
+ const badApproval=await run("02","same",{approval:{...approval("02"),budgetWithinPlan:false}});assert.equal(badApproval.status,"preflight-blocked");assert.equal(badApproval.preflightStage,"approval-validation");
  assert.equal(calls,0);
  assert.deepEqual(await executeFirstPortSourceCheck({enabled:false}),{scope:"first-private-port-source-check",publicPublication:false,productionWrites:0,versionWrites:0,pointerWrites:0,r2Writes:0,status:"disabled",claimWrites:0,receiptWrites:0,providerRequests:0});
  await db.prepare("CREATE TABLE unexpected_source_schema(x)").run();
- assert.equal((await run("02")).status,"preflight-blocked");assert.equal(calls,0);
+ const badSchema=await run("02");assert.equal(badSchema.status,"preflight-blocked");assert.equal(badSchema.preflightStage,"schema-verification");assert.equal(calls,0);
  assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM nordl_port_check_attempts_v1").first()).n,0);
  await db.prepare("DROP TABLE unexpected_source_schema").run();
+ const missing=await run("02","same",{bucket:{get:async()=>null}});assert.equal(missing.preflightStage,"selected-lineage");
+ const denied=await run("02","same",{bucket:{get:async()=>{throw Error("sensitive fixture error");}}});assert.equal(denied.preflightStage,"current-retrieval");assert.ok(!JSON.stringify(denied).includes("sensitive fixture error"));
+ assert.equal(calls,0);assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM nordl_port_check_attempts_v1").first()).n,0);
  const race=await Promise.all([run("02"),run("02"),run("02")]);assert.equal(calls,1);assert.equal(race.filter(r=>r.status==="unchanged-verified").length,1);assert.equal(race.reduce((n,r)=>n+r.claimWrites,0),1);assert.equal(race.reduce((n,r)=>n+r.receiptWrites,0),1);
  const current=await retrieveCurrentPort(bucket,db);const latest=await readLatestPortReceipt(db,current,{now:"2026-12-09T15:03:00.000Z"});assert.equal(latest.checkedAt,"2026-12-09T15:02:10.000Z");
  const revision=await run("17","revision");assert.equal(revision.status,"revision-review");assert.equal(revision.receiptWrites,0);assert.equal(revision.newVersionRequired,true);
