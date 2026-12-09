@@ -1,4 +1,4 @@
-// Isolated first fresh source check coordinator; not a deployed Worker entrypoint.
+// Guarded first fresh source check core; production wrapper reports actual write counts.
 // One explicitly approved existing scheduler minute; durable D1 claim BEFORE any provider request.
 // Interrupted attempts remain claimed. Do not automatically retry. No R2/version/pointer writes.
 import {FIRST} from "./port-throughput-first-promotion.mjs";
@@ -20,7 +20,7 @@ function selected(c){
  if(i.first_indexed_check!==FIRST.indexedAt||i.response_sha!==FIRST.responseSha||i.byte_count!==9615||i.observations!==225||i.series!==15||i.through_date!=="2024-12-31")throw Error("lineage-unverified");
  return c;
 }
-export async function executePortSourceCheckFixture({enabled=false,bucket,db,approval,fetcher,clock=()=>new Date().toISOString()}={}){
+async function executeSourceCheck({enabled=false,bucket,db,approval,fetcher,clock=()=>new Date().toISOString()}={}){
  const base={scope:"isolated-first-source-check",publicPublication:false,productionWrites:0,versionWrites:0,pointerWrites:0,r2Writes:0};
  const result=(status,claimWrites=0,receiptWrites=0,providerRequests=0)=>({...base,status,claimWrites,receiptWrites,providerRequests});
  if(enabled!==true)return result("disabled");
@@ -54,4 +54,12 @@ export async function executePortSourceCheckFixture({enabled=false,bucket,db,app
   if(stored.status!=="stored"||stored.receiptWrites!==1)throw Error("receipt-store-review-required");
   return {...result("unchanged-verified",1,1,requests),checkedAt:r.checkedAt,responseSha:r.responseSha,observations:r.observations,series:r.series};
  }catch{return result("interrupted-review-required",1,receiptStarted?"unknown":0,requests);}
+}
+
+// Explicit wrappers: isolated accounting must never be confused with production accounting.
+export const executePortSourceCheckFixture=options=>executeSourceCheck(options);
+export async function executeFirstPortSourceCheck(options){
+ const r=await executeSourceCheck(options);
+ const productionWrites=Number.isInteger(r.claimWrites)&&Number.isInteger(r.receiptWrites)?r.claimWrites+r.receiptWrites:"unknown";
+ return {...r,scope:"first-private-port-source-check",productionWrites};
 }

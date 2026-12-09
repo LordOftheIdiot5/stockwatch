@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {Miniflare,convertV4MiniflareOptions} from "miniflare";
-import {executePortSourceCheckFixture} from "./port-throughput-source-check.mjs";
+import {executePortSourceCheckFixture,executeFirstPortSourceCheck} from "./port-throughput-source-check.mjs";
 import {readLatestPortReceipt} from "./port-throughput-source-receipt-store.mjs";
 import {retrieveCurrentPort,POINTER_KEY} from "./port-throughput-current.mjs";
 import {inspectPortArchive} from "./port-throughput-r2.mjs";
@@ -27,6 +27,7 @@ test("native guarded source check claims once, stores only unchanged receipt, re
  assert.equal((await run("02","same",{enabled:false})).status,"disabled");
  assert.equal((await run("02","same",{approval:{...approval("02"),budgetWithinPlan:false}})).status,"preflight-blocked");
  assert.equal(calls,0);
+ assert.deepEqual(await executeFirstPortSourceCheck({enabled:false}),{scope:"first-private-port-source-check",publicPublication:false,productionWrites:0,versionWrites:0,pointerWrites:0,r2Writes:0,status:"disabled",claimWrites:0,receiptWrites:0,providerRequests:0});
  const race=await Promise.all([run("02"),run("02"),run("02")]);assert.equal(calls,1);assert.equal(race.filter(r=>r.status==="unchanged-verified").length,1);assert.equal(race.reduce((n,r)=>n+r.claimWrites,0),1);assert.equal(race.reduce((n,r)=>n+r.receiptWrites,0),1);
  const current=await retrieveCurrentPort(bucket,db);const latest=await readLatestPortReceipt(db,current,{now:"2026-12-09T15:03:00.000Z"});assert.equal(latest.checkedAt,"2026-12-09T15:02:10.000Z");
  const revision=await run("17","revision");assert.equal(revision.status,"revision-review");assert.equal(revision.receiptWrites,0);assert.equal(revision.newVersionRequired,true);
@@ -37,6 +38,8 @@ test("native guarded source check claims once, stores only unchanged receipt, re
  assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM nordl_port_source_checks_v1").first()).n,1);
  assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM nordl_port_check_attempts_v1").first()).n,3);
  assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM nordl_port_archive_versions_v2").first()).n,1);
+ const prod=await executeFirstPortSourceCheck({enabled:true,bucket,db,approval:approval("47"),clock:()=>"2026-12-09T15:47:10.000Z",fetcher:async url=>({status:200,url,redirected:false,headers:new Headers({"content-type":"application/json"}),body:new Response(encode(rows)).body})});
+ assert.equal(prod.status,"unchanged-verified");assert.equal(prod.productionWrites,2);assert.equal(prod.claimWrites,1);assert.equal(prod.receiptWrites,1);
  assert.deepEqual((await bucket.list()).objects.map(o=>[o.key,o.etag]).sort(),before);
  console.log("CF_PORT_GUARDED_CHECK_NATIVE "+JSON.stringify({isolated:true,concurrentRequests:1,successfulReceipts:1,failedChecksRetainedPrior:true,automaticRetries:0,versionWrites:0,pointerWrites:0,r2Writes:0,productionWrites:0}));
  }finally{await mf.dispose();}

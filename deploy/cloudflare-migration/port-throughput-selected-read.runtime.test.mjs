@@ -9,7 +9,7 @@ import {POINTER_KEY} from "./port-throughput-current.mjs";
 const dir=process.env.NORDL_ARCHIVE_DRY_RUN_DIR;
 const schema=readFileSync(new URL("port-throughput-d1-fixture.sql",import.meta.url),"utf8");
 const s=JSON.parse(readFileSync(new URL("./port-throughput-accepted-fixture.json",import.meta.url),"utf8"));
-const caller=`export default {async fetch(request,env){const p=new URL(request.url).pathname;if(p==="/read")return Response.json(await env.READER.readPortProjection());if(p==="/attempt-write"){try{await env.READER.promoteFirstPortPointer();return Response.json({denied:false});}catch{return Response.json({denied:true});}}if(p==="/attempt-collect"){try{await env.READER.runPortCanaryOnce();return Response.json({denied:false});}catch{return Response.json({denied:true});}}return env.READER.fetch(request);}}`;
+const caller=`export default {async fetch(request,env){const p=new URL(request.url).pathname;if(p==="/read")return Response.json(await env.READER.readPortProjection());if(p==="/attempt-write"){try{await env.READER.promoteFirstPortPointer();return Response.json({denied:false});}catch{return Response.json({denied:true});}}if(p==="/attempt-check"){try{await env.READER.runFirstPortSourceCheck();return Response.json({denied:false});}catch{return Response.json({denied:true});}}if(p==="/attempt-collect"){try{await env.READER.runPortCanaryOnce();return Response.json({denied:false});}catch{return Response.json({denied:true});}}return env.READER.fetch(request);}}`;
 test("named service binding restricts privileges, validates exact private selection and leaves storage immutable",async()=>{
  assert.ok(dir);
  const scripts=readdirSync(dir).filter(x=>/\.(m?js)$/.test(x));assert.equal(scripts.length,1);
@@ -22,7 +22,7 @@ test("named service binding restricts privileges, validates exact private select
  const call=async p=>{const r=await mf.dispatchFetch("http://localhost"+p);assert.equal(r.status,200);return r.json();};
  const db=await mf.getD1Database("INDEX","archive"),bucket=await mf.getR2Bucket("ARCHIVE","archive");
  assert.equal((await mf.dispatchFetch("http://localhost/anything")).status,404);
- for(const path of ["/attempt-write","/attempt-collect"])assert.equal((await call(path)).denied,true);
+ for(const path of ["/attempt-write","/attempt-collect","/attempt-check"])assert.equal((await call(path)).denied,true);
  assert.equal((await call("/read")).status,enabled?"unavailable":"disabled");
  if(!enabled)continue;
  for(const sql of schema.replace(/^--.*$/gm,"").split(/;\s*(?=CREATE |$)/).map(s=>s.trim()).filter(Boolean))await db.prepare(sql).run();

@@ -6,6 +6,7 @@ import {claimPortOnce} from "./port-throughput-one-shot.mjs";
 import {validateCanaryApproval,TARGET} from "./port-throughput-canary-preflight.mjs";
 import {promoteFirstPrivatePort} from "./port-throughput-first-promotion.mjs";
 import {readSelectedPortProjection} from "./port-throughput-selected-read.mjs";
+import {executeFirstPortSourceCheck} from "./port-throughput-source-check.mjs";
 const DIGEST="7871e73a8743f796247a7d51558cec2f29c2362d428d5b30960db632dbe3d1d3";
 export default class OfficialArchive extends WorkerEntrypoint {
  async fetch(){return new Response("Not found",{status:404,headers:{"cache-control":"no-store"}});}
@@ -22,6 +23,14 @@ export default class OfficialArchive extends WorkerEntrypoint {
   try{const raw=this.env.PORT_FIRST_POINTER_APPROVAL;if(typeof raw!=="string"||raw.length>8192)throw Error("approval-required");approval=JSON.parse(raw);}
   catch{return {...base,status:"preflight-blocked-review-required"};}
   return promoteFirstPrivatePort({enabled:true,bucket:this.env.ARCHIVE,db:this.env.INDEX,approval});
+ }
+ async runFirstPortSourceCheck(){
+  const base={scope:"first-private-port-source-check",publicPublication:false,productionWrites:0,versionWrites:0,pointerWrites:0,r2Writes:0,claimWrites:0,receiptWrites:0,providerRequests:0};
+  if(this.env.PORT_SOURCE_CHECK_ENABLED!=="1"||this.env.PORT_CANARY_ENABLED!=="0"||this.env.PORT_FIRST_POINTER_ENABLED!=="0"||this.env.PORT_RESEARCH_READ_ENABLED!=="0")return {...base,status:"disabled"};
+  let approval;
+  try{const raw=this.env.PORT_SOURCE_CHECK_APPROVAL;if(typeof raw!=="string"||raw.length>8192)throw Error("approval-required");approval=JSON.parse(raw);}
+  catch{return {...base,status:"preflight-blocked"};}
+  return executeFirstPortSourceCheck({enabled:true,bucket:this.env.ARCHIVE,db:this.env.INDEX,approval,fetcher:(url,init)=>fetch(url,init)});
  }
  async runPortCanary(){return {status:"legacy-method-disabled",storageWrites:0,publicPublication:false};}
  async runPortCanaryOnce(){
