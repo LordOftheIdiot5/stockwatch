@@ -14,7 +14,7 @@ jobs:
   verify:
     if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/cf-m03-m04-consolidated-release' || github.head_ref == 'research/cf-m04-port-year-rollover' || github.head_ref == 'research/cf-m04-port-canary-preflight' || github.head_ref == 'research/cf-m04-port-storage-executor' || github.head_ref == 'research/cf-m04-private-archive-worker' || github.head_ref == 'research/cf-m04-port-one-shot' || github.head_ref == 'research/cf-m05-port-dashboard-projection')
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,3 +41,9 @@ jobs:
           export NORDL_ARCHIVE_DRY_RUN_DIR="$(mktemp -d)"
           npx --no-install wrangler deploy --config deploy/cloudflare-migration/wrangler.official-archive.toml --dry-run --outdir "$NORDL_ARCHIVE_DRY_RUN_DIR"
           node --test deploy/cloudflare-migration/*.runtime.test.mjs
+      - name: Isolated Shipping browser parity
+        if: github.head_ref == 'research/cf-m05-port-dashboard-projection'
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python deploy/cloudflare-migration/test_port_dashboard_browser.py
