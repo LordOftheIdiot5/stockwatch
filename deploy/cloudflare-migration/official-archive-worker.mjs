@@ -5,6 +5,7 @@ import {executePortStorageCanary,inspectPortStorageReadiness,writeGate} from "./
 import {claimPortOnce} from "./port-throughput-one-shot.mjs";
 import {validateCanaryApproval,TARGET} from "./port-throughput-canary-preflight.mjs";
 import {promoteFirstPrivatePort} from "./port-throughput-first-promotion.mjs";
+import {readSelectedPortProjection} from "./port-throughput-selected-read.mjs";
 const DIGEST="7871e73a8743f796247a7d51558cec2f29c2362d428d5b30960db632dbe3d1d3";
 export default class OfficialArchive extends WorkerEntrypoint {
  async fetch(){return new Response("Not found",{status:404,headers:{"cache-control":"no-store"}});}
@@ -45,5 +46,13 @@ export default class OfficialArchive extends WorkerEntrypoint {
    // Never claim zero writes here, automatically retry or expose raw errors.
    return {status:"blocked-or-interrupted-review-required",storageWrites:"unknown",publicPublication:false};
   }
+ }
+}
+
+// Named service binding only. The public-facing caller must bind this export, never default.
+export class PortResearchReader extends WorkerEntrypoint {
+ async fetch(){return new Response("Not found",{status:404,headers:{"cache-control":"no-store"}});}
+ async readPortProjection(){
+  return readSelectedPortProjection({enabled:this.env.PORT_RESEARCH_READ_ENABLED==="1"&&this.env.PORT_CANARY_ENABLED==="0"&&this.env.PORT_FIRST_POINTER_ENABLED==="0",bucket:this.env.ARCHIVE,db:this.env.INDEX});
  }
 }
