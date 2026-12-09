@@ -41,3 +41,19 @@ jobs:
           export NORDL_ARCHIVE_DRY_RUN_DIR="$(mktemp -d)"
           npx --no-install wrangler deploy --config deploy/cloudflare-migration/wrangler.official-archive.toml --dry-run --outdir "$NORDL_ARCHIVE_DRY_RUN_DIR"
           node --test deploy/cloudflare-migration/*.runtime.test.mjs
+  recovery:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/cf-m04-port-independent-recovery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -B deploy/cloudflare-migration/test_verify_port_recovery.py

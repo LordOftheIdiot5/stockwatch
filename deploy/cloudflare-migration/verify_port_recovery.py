@@ -53,7 +53,7 @@ def verify(claim_raw, object_raw, query_raw, snapshot, digest=DIGEST, receipt=RE
     require(set(claim) == {"schemaVersion","scope","contentSha256","archiveReceiptSha","claimedAt","expiresAt","publicPublication"}, "claim-fields")
     require(claim["schemaVersion"] == 1 and claim["scope"] == "single-port-version-attempt" and claim["contentSha256"] == digest and claim["archiveReceiptSha"] == receipt and claim["publicPublication"] is False, "claim-identity")
     start, expiry = stamp(claim["claimedAt"]), stamp(claim["expiresAt"])
-    require(0 < (expiry-start).total_seconds() <= 3600, "claim-window")
+    require(stamp("2026-12-09T02:17:00.000Z") <= start < stamp("2026-12-09T02:19:00.000Z") and expiry == stamp("2026-12-09T02:21:00.000Z"), "claim-window")
     require(isinstance(query,list) and len(query)==1 and query[0].get("success") is True, "d1-query")
     require(query[0].get("meta",{}).get("rows_written")==0 and query[0].get("meta",{}).get("changed_db") is False, "d1-read-only")
     rows=query[0].get("results")
@@ -62,8 +62,8 @@ def verify(claim_raw, object_raw, query_raw, snapshot, digest=DIGEST, receipt=RE
     require(set(row)==set(COLS), "index-fields")
     expected={"content_sha":digest,"object_key":PREFIX+"objects/"+digest+".json","dataset":DATASET,"byte_count":9615,"observations":225,"series":15,"through_date":"2024-12-31","source_url":SOURCE,"license":LICENSE}
     require(all(row[k]==v for k,v in expected.items()), "index-identity")
-    require(start <= stamp(row["first_indexed_check"]) < expiry, "index-time")
-    require(isinstance(row["response_sha"],str) and re.fullmatch(r"[0-9a-f]{64}",row["response_sha"]), "response-digest")
+    require(row["first_indexed_check"] == "2026-12-09T02:17:12.163Z" and start <= stamp(row["first_indexed_check"]) < expiry, "index-time")
+    require(row["response_sha"] == "c5199484d4e04a00fb155680575eecb15f8568d30caaeab161e1c4bf8472a1cf", "response-digest")
     metadata={"schemaVersion":2,"dataset":DATASET,"provider":"World Bank WDI (source: UNCTAD)","indicator":"IS.SHP.GOOD.TU","sourceUrl":SOURCE,"license":LICENSE,"licenseUrl":TERMS,"unit":"TEU","frequency":"annual","isActualRate":False,"isBalticBenchmark":False}
     require(set(doc)==set(metadata)|{"series"} and all(doc[k]==v for k,v in metadata.items()), "dataset-contract")
     points={}
