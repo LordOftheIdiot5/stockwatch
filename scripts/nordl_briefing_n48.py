@@ -139,6 +139,27 @@ def current_coverage(html,baseline,as_of,observed_at):
     if stamp.tzinfo is None or stamp.astimezone(timezone.utc).date()!=as_of or universe!=baseline["listings"] or existing!=baseline["datedPrices"] or total!=existing+added or not 0<=existing<=total<=universe:raise ValueError("coverage scope")
     return {"source":LIVE_COVERAGE,"observedAt":observed_at,"combined":total,"additional":added,"baseline":existing,"universe":universe,
             "notice":"Observed current-only display coverage, not archived history or a completed-session count. Exchange snapshots can expire. Open the live page for current coverage."}
+def price_recovery_brief(html,stock,expansion,live):
+    """Reuse the already fetched expanded coverage page. Review-only aggregates."""
+    from expanded_price_recovery_n75 import parse
+    report=parse(html,stock,expansion)
+    if any(report[k]!=live[v] for k,v in (("covered","combined"),("universe","universe"),("baseline","baseline"),("additional","additional"))):
+        raise ValueError("briefing coverage reconciliation")
+    venues=[{k:r[k] for k in ("mic","remaining","mapped","unmapped")} for r in report["byVenue"] if r["remaining"]]
+    if any(not re.fullmatch(r"[A-Z0-9]{4}",r["mic"]) for r in venues):
+        raise ValueError("venue identity")
+    return {"scope":"review_only_price_recovery_aggregates","observedAt":live["observedAt"],"source":LIVE_COVERAGE,
+            "remaining":report["remaining"],"byCohort":report["byCohort"],"byVenue":venues,
+            "mappingAvailable":sum(r["mapped"] for r in venues),"mappingNeeded":sum(r["unmapped"] for r in venues),
+            "notice":"Mapping availability is not source entitlement. A missing mapping is a public coverage state; private references may already exist. No price history, provider outage or collection authorization inferred."}
+
+def render_price_recovery(data):
+    e=lambda v:escape(str(v),quote=True)
+    if not data:return '<section id="price-recovery"><h2>Price recovery priorities</h2><p>Verified recovery breakdown unavailable; use the live coverage page.</p></section>'
+    rows="".join(f'<tr><th>{e(r["mic"])}</th><td>{r["remaining"]}</td><td>{r["mapped"]}</td><td>{r["unmapped"]}</td></tr>' for r in data["byVenue"])
+    cohorts=data["byCohort"]
+    return f'<section id="price-recovery"><h2>Price recovery priorities</h2><p>{data["remaining"]} missing dated listings: {cohorts["original"]["remaining"]} original inventory and {cohorts["expansion"]["remaining"]} expansion. Observed {e(data["observedAt"])}.</p><p>{data["mappingAvailable"]} with public mapping available: review permitted price sources and observation dates. {data["mappingNeeded"]} need mapping review: reconcile existing private references before searching for new identities.</p><div class="scroll"><table><thead><tr><th>Market MIC</th><th>Missing</th><th>Mapping available</th><th>Mapping needed</th></tr></thead><tbody>{rows or "<tr><td colspan=4>No missing listings in this scope</td></tr>"}</tbody></table></div><p>{e(data["notice"])} <a href="{LIVE_COVERAGE}">Live coverage evidence</a></p></section>'
+
 def us_grid_summary(doc,as_of):
     if (doc.get("schemaVersion")!=1 or doc.get("source")!="U.S. Energy Information Administration, Form EIA-930" or doc.get("dataStatus")!="preliminary_reported_values" or doc.get("methodologyUrl")!=EIA_METHOD or doc.get("rightsUrl")!=EIA_RIGHTS or doc.get("units")!={"hourly":"MW","dailyEnergy":"MWh"}):raise ValueError("US grid provenance")
     d=day(doc["date"])
@@ -173,6 +194,9 @@ def build(stock,freight,energy,leivro,as_of,*,live_html=None,observed_at=None,us
     if live_html is not None and daily["stockwatch"]:
         daily["currentPriceCoverage"]=safe("currentPriceCoverage",lambda:current_coverage(live_html,daily["stockwatch"],as_of,observed_at),None)
     else:daily["currentPriceCoverage"]=None
+    if not public_aggregate:
+        daily["priceRecovery"]=safe("priceRecovery",lambda:price_recovery_brief(live_html,stock,expansion,daily["currentPriceCoverage"]),None) if expansion is not None and daily["currentPriceCoverage"] else None
+        if daily["priceRecovery"] is None:errors.setdefault("priceRecovery","Verified recovery breakdown unavailable")
     daily["usGrid"]=safe("usGrid",lambda:us_grid_summary(us_grid,as_of),None) if us_grid is not None else None
     hydro=safe("reservoirs",lambda:reservoirs(energy,as_of),[])
     daily["reservoirContext"]=[{**r,"source":ENERGY,"attribution":"NVE; Nordl processing"} for r in hydro]
@@ -242,7 +266,7 @@ def render(d,*,graph_preview=None,public_paths=None):
     gaps="".join(f'<li>{e(k)}: unavailable or invalid</li>' for k in d["unavailable"])
     public=d["publication"]=="public_aggregate_noindex"
     graph_html=render_public_paths(public_paths) if public else render_graph_preview(graph_preview)
-    intelligence_html="" if public else render_intelligence_coverage(daily.get("sentinelCryptoCoverage"))
+    intelligence_html="" if public else render_price_recovery(daily.get("priceRecovery"))+render_intelligence_coverage(daily.get("sentinelCryptoCoverage"))
     graph_nav=('<a href="#public-evidence-paths">Company connections</a>' if graph_html else "") if public else '<a href="#evidence-graph">Evidence graph</a>'
     edition="SOURCE-LINKED PUBLIC AGGREGATES" if public else "REVIEW CANDIDATE"
     footer="Source-dated public aggregates · no raw quote data or inferred causation." if public else "Preview only · source-dated facts; no automatic conclusions about causation or investment returns."
