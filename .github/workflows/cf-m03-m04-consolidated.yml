@@ -12,9 +12,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/cf-m03-m04-consolidated-release' || github.head_ref == 'research/cf-m04-port-year-rollover' || github.head_ref == 'research/cf-m04-port-canary-preflight' || github.head_ref == 'research/cf-m04-port-storage-executor' || github.head_ref == 'research/cf-m04-private-archive-worker' || github.head_ref == 'research/cf-m04-port-one-shot')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/cf-m03-m04-consolidated-release' || github.head_ref == 'research/cf-m04-port-year-rollover' || github.head_ref == 'research/cf-m04-port-canary-preflight' || github.head_ref == 'research/cf-m04-port-storage-executor' || github.head_ref == 'research/cf-m04-private-archive-worker' || github.head_ref == 'research/cf-m04-port-one-shot' || github.head_ref == 'research/cf-m05-port-dashboard-projection' || github.head_ref == 'research/cf-m05-first-private-pointer')
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,12 +28,14 @@ jobs:
           node-version: '22'
       - name: Node and existing Python collector projection parity
         run: |
-          node --test deploy/cloudflare-migration/port-throughput-{acquire,compare,rounding,archive-plan,year,canary-preflight,storage-executor}.test.mjs
+          node --test deploy/cloudflare-migration/port-throughput-{acquire,compare,rounding,archive-plan,year,canary-preflight,storage-executor,dashboard-projection,dashboard-reader,dashboard-http,dashboard-client,first-promotion}.test.mjs
           node deploy/cloudflare-migration/port-throughput-compare.mjs --projection-replay
       - name: SQLite schema compatibility and exact-base canary integration
         run: |
           python -B deploy/cloudflare-migration/test_schema_guard.py
           python -B deploy/cloudflare-migration/test_canary_schema_integration.py
+      - name: Independent targeted recovery regression
+        run: python -B deploy/cloudflare-migration/test_verify_port_recovery.py
       - name: Install pinned isolated runtime
         run: npm install --no-save --no-package-lock --ignore-scripts wrangler@4.164.0
       - name: Workerd collector, R2, D1 and current retrieval acceptance
@@ -41,6 +43,13 @@ jobs:
           export NORDL_ARCHIVE_DRY_RUN_DIR="$(mktemp -d)"
           npx --no-install wrangler deploy --config deploy/cloudflare-migration/wrangler.official-archive.toml --dry-run --outdir "$NORDL_ARCHIVE_DRY_RUN_DIR"
           node --test deploy/cloudflare-migration/*.runtime.test.mjs
+      - name: Isolated Shipping browser parity
+        if: github.head_ref == 'research/cf-m05-port-dashboard-projection'
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python deploy/cloudflare-migration/test_port_dashboard_browser.py
+
   recovery:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/cf-m04-port-independent-recovery'
     runs-on: ubuntu-24.04
