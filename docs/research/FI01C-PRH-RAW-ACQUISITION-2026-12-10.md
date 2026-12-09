@@ -1,0 +1,12 @@
+# FI01c — bounded raw PRH acquisition, 2026-12-10
+
+Prior workflow 48425773234 completed successfully at edf46e1e2da10a8bb56b1b4067c1b7108627aadf. Dedicated new tests not explicitly confirmed in that workflow.
+
+Official applicable taxonomy versions, last updated 2026-09-17:
+https://prh.fi/en/companiesandorganisations/financial_statements/digital-financial-reporting/taxonomies/applicable-taxonomy-versions.html
+
+For ordinary limited-company SBR reporting, financial periods starting 2024 or 2025 use SBR-DPM-2022-09-30; 2026 uses SBR-DPM-2025-12-31_fix_2026-02-19. PRH specifies separate individual and consolidated entry points, with paths ending oytp_gaap_ind.xsd and oytp_gaap_con.xsd respectively. The published 2026 path includes 2025-10-16; do not invent a replacement path based on the taxonomy label. IFRS 2025 applies where eligible for 2025 and 2026 starts; listed consolidated ESEF reporting uses applicable ESEF edition (PRH lists ESEF 2024 for 2024/2025 starts and ESEF 2025 for 2026 starts). Other business forms excluded from this pilot. These are source-supported version expectations, not validated taxonomy packages or observed filing namespaces.
+
+Raw web access and download to the working runtime failed for the previously identified PRH statement endpoint. Prior extracted text cannot preserve XBRL facts, namespaces, units or context references. No raw filing acquired; no financial observations accepted.
+
+Implemented scripts/shared-prh-xml-acquisition.mjs at candidate 3dc43b3799ddaf732f37562976bcb87abf1bad16, twelve isolated JavaScript fixture checks passed. Exact source/test readback verified. Fixed HTTPS endpoint, GET only, redirect error, business-ID checksum, strict date, response URL and media-type checks, bounded streamed bytes (4 MiB maximum), source denial / throttle deferral, separate not-found, empty response rejection. Returned bytes are raw-unvalidated. Caller must supply a deadline-bound AbortSignal, honor retry-after and shared pacing, and verify corporate legal form before acquisition. No automatic execution, live transport validation, XML parsing, hashing, archival or publication; no resource deployment. Strict media-type allowlist is conservative and must be compared with actual PRH headers before production. XML parser must prohibit DTD/entity expansion and external resolution, verify context, entity, dimensions, units, precision and taxonomy. No changes to CF-M05, recurring schedules or subscription.
