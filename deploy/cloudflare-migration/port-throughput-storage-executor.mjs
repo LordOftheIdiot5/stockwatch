@@ -42,7 +42,7 @@ async function verifyReceipt(bucket,db,approval){
  if(JSON.stringify(tuples(run,RUN))!==JSON.stringify([plan.run])||JSON.stringify(order(tuples(rows,DATA)))!==JSON.stringify(order(plan.rows)))throw Error("archive-receipt-index-mismatch");
  return plan.rows.length;
 }
-function writeGate(approval,write,at){
+export function writeGate(approval,write,at){
  validateCanaryApproval(approval,at);
  if(!write||write.scope!=="single-port-version-storage-write"||write.contentSha256!==approval.contentSha256||write.archiveReceiptSha!==approval.archiveReceiptSha||write.expiresAt!==approval.expiresAt||write.bucket!==TARGET.bucket||write.databaseId!==TARGET.databaseId||write.bindingInventoryVerified!==true)throw Error("storage-write-not-approved");
 }
