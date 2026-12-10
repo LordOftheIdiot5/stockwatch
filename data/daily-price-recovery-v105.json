@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-10T13:06:07+00:00",
+  "generated": "2026-12-10T14:06:13+00:00",
   "comparisonDate": "2026-12-09",
   "totalListings": 500,
   "candidates": [
@@ -7125,6 +7125,24 @@
       ]
     },
     {
+      "id": "KLDVK.OL",
+      "name": "Kaldvik",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-10",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "NOHAL.OL",
       "name": "Nordic Halibut",
       "venue": "Oslo",
@@ -8187,6 +8205,24 @@
       ]
     },
     {
+      "id": "PILA.ST",
+      "name": "Pila Pharma",
+      "venue": "Stockholm",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-10",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "QBEN.ST",
       "name": "Qben Infra",
       "venue": "Stockholm",
@@ -8884,40 +8920,6 @@
       "needsDailyVerification": true,
       "reasons": [
         "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "KLDVK.OL",
-      "name": "Kaldvik",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-09",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "PILA.ST",
-      "name": "Pila Pharma",
-      "venue": "Stockholm",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-09",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]
