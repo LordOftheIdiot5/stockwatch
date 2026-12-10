@@ -53,3 +53,10 @@ test("read projections never copy unknown deserialized row fields",()=>{
  assert.equal(pageObservations(s).observations.some(r=>Object.hasOwn(r,"untrustedExtra")),false);
  assert.equal(selectFilingVintages(s).periods.some(p=>p.selectedEvidence.some(r=>Object.hasOwn(r,"untrustedExtra"))),false);
 });
+
+test("reviewed SEC period types reject malformed instant and duration facts",()=>{
+ for(const [tag,start] of [["Assets","2024-01-01"],["Revenues",null]]){
+  const {cik,index,document}=fixture();const key=Object.keys(document.records)[0],r=document.records[key];delete document.records[key];r.tag=tag;r.start=start;document.records[[r.tag,r.unit,r.start??"",r.end,r.accession].join("|")]=r;
+  assert.throws(()=>normalizeIssuer(index,document,cik),/invalid_observation_period_type/);
+ }
+});
