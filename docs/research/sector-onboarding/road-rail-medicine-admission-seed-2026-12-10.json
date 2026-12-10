@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "kind": "sector_onboarding_acceptance_seed",
+  "asOf": "2026-12-10",
+  "baseline": "d6346554314197d7f6760c264ed75a73f7c50611",
+  "pins": [
+    {
+      "path": "data/listing-coverage-v1.json",
+      "blob": "ad316c0ee94094ec19ebbac21070d4a46cd874ae"
+    },
+    {
+      "path": "data/grid-listing-expansion-v1.json",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+    },
+    {
+      "path": "data/issuer-identities.json",
+      "blob": "cb355c80a0ff89934472206e4c213e97f7a6496d"
+    }
+  ],
+  "identity": {
+    "listingId": "EUZ.DE",
+    "existingName": "Eckert & Ziegler",
+    "proposedLegalName": "Eckert & Ziegler SE",
+    "mic": "XETR",
+    "symbol": "EUZ",
+    "isin": "DE0005659700",
+    "country": "DE",
+    "currency": "EUR",
+    "evidence": "issuer share reference",
+    "source": "share",
+    "disposition": "enrich_existing_never_duplicate",
+    "benchmarkMember": true,
+    "originalRow": {
+      "id": "EUZ.DE",
+      "name": "Eckert & Ziegler",
+      "venue": "XETRA",
+      "group": "monitored",
+      "mic": "XETR",
+      "isin": null,
+      "figi": null,
+      "figiStatus": "missing",
+      "identityStatus": "mic_only",
+      "priceStatus": "scanner",
+      "priceDate": "2026-12-10",
+      "licensedHistory": false,
+      "sector": "Pharma & medtech",
+      "sectorStatus": "existing_editorial",
+      "descriptionAvailable": false,
+      "newsRecords": 11,
+      "newsAssociation": "exact_archive_ticker_only",
+      "fundamentalsAvailable": false,
+      "operatingMetricsAvailable": false,
+      "next": "identity_evidence"
+    }
+  },
+  "sourceUrls": {
+    "share": "https://www.ezag.com/investors/share/",
+    "investors": "https://www.ezag.com/investors/",
+    "fy25": "https://www.ezag.com/press/detail/?newsid=fed5ee7c-c71d-44e7-91f8-4c4f68dae342",
+    "q326": "https://www.ezag.com/press/detail/?newsid=9eed2a67-11a7-4433-b1a4-a8d3576b3b73",
+    "split": "https://www.ezag.com/press/detail/?newsid=6ea826a5-fe40-40b2-84af-f49925902c7a",
+    "spinoff": "https://www.ezag.com/press/detail/?newsid=ce4367c4-6181-4fa1-b6be-e439a0bfa644",
+    "news": "https://www.ezag.com/press/press-releases/",
+    "calendar": "https://www.ezag.com/investors/financial-calendar/"
+  },
+  "observations": [
+    {
+      "metric": "revenue",
+      "period": "FY2025",
+      "value": 312,
+      "unit": "EURm",
+      "basis": "reported annual",
+      "source": "fy25",
+      "publicationAuthorized": false
+    },
+    {
+      "metric": "adjustedEBIT",
+      "period": "FY2025",
+      "value": 77.7,
+      "unit": "EURm",
+      "basis": "issuer-defined adjusted EBIT",
+      "source": "investors",
+      "publicationAuthorized": false
+    },
+    {
+      "metric": "employees",
+      "period": "FY2025",
+      "value": 1116,
+      "unit": "persons",
+      "basis": "issuer profile; headcount definition unresolved",
+      "source": "investors",
+      "publicationAuthorized": false
+    },
+    {
+      "metric": "revenue",
+      "period": "9M2025",
+      "value": 224.1,
+      "unit": "EURm",
+      "basis": "issuer reported",
+      "source": "q326",
+      "publicationAuthorized": false
+    },
+    {
+      "metric": "adjustedEBIT",
+      "period": "9M2025",
+      "value": 50.8,
+      "unit": "EURm",
+      "basis": "before special items",
+      "source": "q326",
+      "publicationAuthorized": false
+    },
+    {
+      "metric": "netIncome",
+      "period": "9M2025",
+      "value": 29.9,
+      "unit": "EURm",
+      "basis": "issuer reported; scope review required",
+      "source": "q326",
+      "publicationAuthorized": false
+    },
+    {
+      "metric": "revenue",
+      "period": "9M2026",
+      "value": 229,
+      "unit": "EURm",
+      "basis": "issuer reported",
+      "source": "q326",
+      "publicationAuthorized": false
+    },
+    {
+      "metric": "adjustedEBIT",
+      "period": "9M2026",
+      "value": 52.6,
+      "unit": "EURm",
+      "basis": "before special items",
+      "source": "q326",
+      "publicationAuthorized": false
+    },
+    {
+      "metric": "netIncome",
+      "period": "9M2026",
+      "value": 35.4,
+      "unit": "EURm",
+      "basis": "issuer reported; scope review required",
+      "source": "q326",
+      "publicationAuthorized": false
+    },
+    {
+      "metric": "revenueGuidance",
+      "period": "FY2026",
+      "value": 320,
+      "unit": "EURm",
+      "basis": "approximate management guidance confirmed Nov12, not realized",
+      "source": "q326",
+      "publicationAuthorized": false
+    },
+    {
+      "metric": "adjustedEBITGuidance",
+      "period": "FY2026",
+      "value": 80,
+      "unit": "EURm",
+      "basis": "approximate management guidance confirmed Nov12, not realized",
+      "source": "q326",
+      "publicationAuthorized": false
+    }
+  ],
+  "events": [
+    {
+      "type": "share_split",
+      "effectiveDate": "2025-08-15",
+      "newSharesPerOld": 3,
+      "source": "split",
+      "priceAdjustmentAuthorized": false
+    },
+    {
+      "type": "spin_off",
+      "year": 2024,
+      "relatedCompany": "Pentixapharm Holding AG",
+      "source": "spinoff",
+      "note": "distinct issuer candidate; confirm effective date and economic adjustment before historical comparisons"
+    },
+    {
+      "type": "accounting_review",
+      "disclosedDate": "2026-07-22",
+      "source": "news",
+      "note": "Issuer press archive lists BaFin review concerning recognition of Pentixapharm spin-off; retrieve full notice and outcome before any approval."
+    }
+  ],
+  "candidateDiscovery": [
+    {
+      "sector": "road",
+      "term": "vinci",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "eiffage",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "ferrovial",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "hochtief",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "skanska",
+      "matches": [
+        {
+          "id": "SKA-B.ST",
+          "name": "Skanska",
+          "isin": null
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "strabag",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "veidekke",
+      "matches": [
+        {
+          "id": "VEI.OL",
+          "name": "Veidekke",
+          "isin": null
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "alstom",
+      "matches": [
+        {
+          "id": "ALO.PA",
+          "name": "Alstom",
+          "isin": null
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "stadler",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "wabtec",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "vossloh",
+      "matches": [
+        {
+          "id": "VOS.DE",
+          "name": "Vossloh",
+          "isin": null
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "caterpillar",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "road",
+      "term": "komatsu",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "novo nordisk",
+      "matches": [
+        {
+          "id": "NOVO-B.CO",
+          "name": "Novo Nordisk",
+          "isin": null
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "eli lilly",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "roche",
+      "matches": [
+        {
+          "id": "ref:XSWX:ROP",
+          "name": "Roche participation certificate",
+          "isin": "CH1499059983"
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "astrazeneca",
+      "matches": [
+        {
+          "id": "ref:XLON:AZN",
+          "name": "AstraZeneca",
+          "isin": "GB0009895292"
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "elekta",
+      "matches": [
+        {
+          "id": "EKTA-B.ST",
+          "name": "Elekta",
+          "isin": null
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "siemens healthineers",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "ge healthcare",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "intuitive surgical",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "getinge",
+      "matches": [
+        {
+          "id": "registry:XSTO:BBG000LCKCM6",
+          "name": "GETINGE AB-B SHS",
+          "isin": null
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "medtronic",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "fresenius",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "eckert",
+      "matches": [
+        {
+          "id": "EUZ.DE",
+          "name": "Eckert & Ziegler",
+          "isin": null
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "pentixapharm",
+      "matches": [],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "thor medical",
+      "matches": [
+        {
+          "id": "TRMED.OL",
+          "name": "Thor Medical",
+          "isin": null
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    },
+    {
+      "sector": "medicine",
+      "term": "ion beam applications",
+      "matches": [
+        {
+          "id": "IBAB.BR",
+          "name": "Ion Beam Applications",
+          "isin": null
+        }
+      ],
+      "method": "substring discovery only; not exhaustive identity or absence proof",
+      "admissionAuthorized": false
+    }
+  ],
+  "validationRequirements": [
+    "Existing EUZ.DE returned for issuer identity and no duplicate record",
+    "New company from either sector receives same common tool contract without company-specific code",
+    "Unlisted company receives applicable tools, no fabricated price",
+    "Same issuer/listing aliases and share classes deduplicate correctly",
+    "Historical price and EPS corporate action adjustments require accepted evidence",
+    "No unsupported financial values, missing inputs clearly labeled",
+    "Sector tag changes do not alter benchmark denominator"
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false,
+  "sourceBytesArchived": false,
+  "limitations": [
+    "Discovery is name-substring only, not complete identity check.",
+    "Issuer HTML evidence, no machine fact authentication, no original document bytes archived.",
+    "Financial observations are research-only, no source rights or valuation approval."
+  ],
+  "checks": {
+    "method": "direct JS checks on retained JSON and seed",
+    "passed": 8,
+    "cases": [
+      "500 frozen",
+      "21 expansion",
+      "one EUZ listing",
+      "issuer registry agrees on ticker",
+      "no conflicting existing ISIN in frozen records",
+      "ISIN checksum",
+      "research-only metrics",
+      "all candidates held"
+    ]
+  }
+}
