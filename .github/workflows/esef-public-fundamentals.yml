@@ -15,6 +15,10 @@ on:
     paths:
       - 'scripts/esef_public_fundamentals.py'
       - 'tests/test_esef_public_fundamentals.py'
+      - 'scripts/esef_publication_hold.py'
+      - 'tests/test_esef_publication_hold.py'
+      - 'tests/test_esef_publish_push_gate.py'
+      - 'scripts/build_public_pages_v122.py'
       - '.github/workflows/esef-public-fundamentals.yml'
 permissions:
   contents: read
@@ -32,6 +36,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_esef_public_fundamentals.py' -v
+      - run: python tests/test_esef_publication_hold.py
+      - run: python tests/test_esef_publish_push_gate.py
   publish:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
@@ -64,9 +70,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Publish ESEF annual fundamentals summary"
+          pushed=0
           for attempt in 1 2 3 4 5; do
-            if git push origin HEAD:main; then break; fi
-            git pull --rebase origin main
+            if git push origin HEAD:main; then pushed=1; break; fi
+            if [ "$attempt" -lt 5 ]; then git pull --rebase origin main; fi
           done
+          if [ "$pushed" -ne 1 ]; then
+            echo "::error::ESEF publication push failed; Pages dispatch withheld"
+            exit 1
+          fi
           # A push made with GITHUB_TOKEN does not start other workflows; deploy the site explicitly.
           gh workflow run pages.yml --ref main

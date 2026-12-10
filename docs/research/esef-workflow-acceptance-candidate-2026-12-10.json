@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "containment_workflow_acceptance_candidate",
+  "baseline": "45d76281606fad8000f0b815d00ff3140dae2e13",
+  "mainObserved": "d6346554314197d7f6760c264ed75a73f7c50611",
+  "mainRefreshPaths": [
+    "data/dataset-catalog.json",
+    "data/economic-feeds.json",
+    "data/entsoe-open.json",
+    "data/free-research.json",
+    "data/history-coverage.json",
+    "data/instrument-directory.json",
+    "data/open-data.json",
+    "data/registered-source-status.json",
+    "data/research-coverage.json",
+    "data/research-index.json",
+    "data/shipping-connectivity.json",
+    "data/shipping-open.json",
+    "data/shipping-ports.json"
+  ],
+  "overlapWithCandidateAndNewPaths": [],
+  "sourcePins": [
+    {
+      "path": ".github/workflows/esef-public-fundamentals.yml",
+      "blob": "e047a05ecca31d91c4e4c06d4685752998e6f5ba"
+    },
+    {
+      "path": ".github/workflows/public-pages-v122.yml",
+      "blob": "9470ff07b7206f991b55ba301746f2924762fd2b"
+    },
+    {
+      "path": "tests/test_public_pages_v122.py",
+      "blob": "d495899587f7cc9e784b1738cbccd1e09fa1bebd"
+    }
+  ],
+  "checks": {
+    "patchAnchors": "unique",
+    "staticGate": "explicit successful push required before dispatch",
+    "native": "not run",
+    "fullManifest": "not run",
+    "browser": "not run",
+    "workflowDispatch": "not performed"
+  },
+  "limitations": [
+    "Candidate branch still based on earlier main; latest main refresh preserved, exact combined-head acceptance remains pending.",
+    "No new schedule; expanded existing pull-request test filters and read-only test steps only.",
+    "Full workflow, tests, production and actual cache acceptance remain pending.",
+    "Push test simulates git/gh in bash; no remote side effects."
+  ],
+  "productionAuthorized": false
+}

@@ -5,6 +5,7 @@ import json
 import re
 import shutil
 from pathlib import Path
+from esef_publication_hold import PATH as ESEF_PATH, held_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).with_name("public-pages-manifest-v122.json")
@@ -35,11 +36,16 @@ def build(root, out, manifest):
             raise ValueError("Private manifest path")
         if not p.is_file() or any(q.is_symlink() for q in [p,*p.parents] if q != root and root in q.parents):
             raise ValueError("Missing or unsafe required file: " + rel)
+    # Validate and project before creating any output; malformed ESEF fails closed.
+    esef = held_bytes((root / ESEF_PATH).read_bytes()) if ESEF_PATH in paths else None
     out.mkdir(parents=True)
     for rel in sorted(paths):
         dest = out / rel
         dest.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(root / rel,dest)
+        if rel == ESEF_PATH:
+            dest.write_bytes(esef)
+        else:
+            shutil.copyfile(root / rel,dest)
     (out / ".nojekyll").touch()
     actual = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
     if actual != paths | {".nojekyll"}:

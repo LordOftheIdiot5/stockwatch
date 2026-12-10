@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from build_public_pages_v122 import build,MANIFEST
 from verify_pages_release import PATHS,EXCLUDED_PATHS
+from esef_publication_hold import PATH as ESEF_PATH, expected_public_bytes, STATUS
 
 class PublicPagesTest(unittest.TestCase):
     def test_actual_manifest_and_release_parity(self):
@@ -14,7 +15,20 @@ class PublicPagesTest(unittest.TestCase):
             out=Path(d)/"public"
             build(ROOT,out,json.loads(MANIFEST.read_text()))
             for p in PATHS:
-                self.assertEqual((out/p).read_bytes(),(ROOT/p).read_bytes(),p)
+                self.assertEqual((out/p).read_bytes(),expected_public_bytes(p,(ROOT/p).read_bytes()),p)
+            # Compare every emitted file, not just the release-verifier subset.
+            for artifact in out.rglob("*"):
+                if not artifact.is_file():
+                    continue
+                rel=artifact.relative_to(out).as_posix()
+                if rel==".nojekyll":
+                    self.assertEqual(artifact.read_bytes(),b"")
+                    continue
+                self.assertEqual(artifact.read_bytes(),expected_public_bytes(rel,(ROOT/rel).read_bytes()),rel)
+            held=json.loads((out/ESEF_PATH).read_bytes())
+            self.assertEqual(held['publicationStatus'],STATUS)
+            self.assertEqual(held['companies'],[])
+            self.assertEqual(held['coverage']['listings'],0)
             for p in ("docs","tests","database","deploy","worker",".github","scripts/nordl-private-storage-v122.mjs","data/seen.json"):
                 self.assertFalse((out/p).exists(),p)
             for p in EXCLUDED_PATHS:

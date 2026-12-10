@@ -4,10 +4,11 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request,urlopen,build_opener,HTTPRedirectHandler
 from urllib.error import HTTPError
+from esef_publication_hold import PATH as ESEF_PATH, expected_public_bytes
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://stocks.nordl.dev/"
-PATHS=("about-v2.html","sw2/about-v2.js","sw2/about-v2.css","health-v2.html","sw2/health-v2.js","sw2/health-v2.css","research-v2.html","sw2/research-v2.js","sw2/research-v2.css","data-products-v2.html","sw2/data-products-v2.js","sw2/data-products-v2.css","calendar-v2.html","sw2/calendar-v2.js","sw2/calendar-v2.css","news-desk-v2.html","sw2/news-desk-v2.js","sw2/news-desk-v2.css","shorts-v2.html","sw2/shorts-v2.js","sw2/shorts-v2.css","spreads-v2.html","sw2/spreads-v2.js","sw2/spreads-v2.css","themes-v2.html","sw2/themes-v2.css","sw2/themes-v2.js","sw2/themes-directory-v2.js","intelligence-v2.html","sw2/intelligence-v2.js","sw2/intelligence-v2.css","search-v2.html","sw2/search-v2.js","sw2/search-v2.css","directory-v2.html","sw2/directory-v2.js","sw2/directory-v2.css","unlisted-v2.html","sw2/unlisted-v2.css","sw2/unlisted-v2.js","sw2/re-calendar-v2.mjs","shipping-v2.html","commodities-v2.html","materials-v2.html","housing-v2.html","sw2/real-economy-v2.css","sw2/real-economy-v2.js","index.html","workspace.html","overview-preview.html","news-preview.html","company-preview.html","sw2/company-v2.js","sw2/company-v2.css","sw2/menu-v2.js","sw2/menu-v2.css","sw2/news-v2.js","sw2/news-v2.css","workspace-v2.html","stocks-v2.html","sw2/common-v2.js","sw2/workspace-v2.js","sw2/workspace-v2.css","sw2/stocks-v2.js","sw2/stocks-v2.css","terminal-v2.html","sw2/terminal-v2.js","sw2/terminal-v2.css","sw2/stockwatch-v2.css","sw2/stockwatch-v2.js","kit/v1/nordl-kit.css","brand/world-equalearth-sw2.svg","stocks.html","company.html","calendar.html","price-history.html","health.html",
+PATHS=(ESEF_PATH,"about-v2.html","sw2/about-v2.js","sw2/about-v2.css","health-v2.html","sw2/health-v2.js","sw2/health-v2.css","research-v2.html","sw2/research-v2.js","sw2/research-v2.css","data-products-v2.html","sw2/data-products-v2.js","sw2/data-products-v2.css","calendar-v2.html","sw2/calendar-v2.js","sw2/calendar-v2.css","news-desk-v2.html","sw2/news-desk-v2.js","sw2/news-desk-v2.css","shorts-v2.html","sw2/shorts-v2.js","sw2/shorts-v2.css","spreads-v2.html","sw2/spreads-v2.js","sw2/spreads-v2.css","themes-v2.html","sw2/themes-v2.css","sw2/themes-v2.js","sw2/themes-directory-v2.js","intelligence-v2.html","sw2/intelligence-v2.js","sw2/intelligence-v2.css","search-v2.html","sw2/search-v2.js","sw2/search-v2.css","directory-v2.html","sw2/directory-v2.js","sw2/directory-v2.css","unlisted-v2.html","sw2/unlisted-v2.css","sw2/unlisted-v2.js","sw2/re-calendar-v2.mjs","shipping-v2.html","commodities-v2.html","materials-v2.html","housing-v2.html","sw2/real-economy-v2.css","sw2/real-economy-v2.js","index.html","workspace.html","overview-preview.html","news-preview.html","company-preview.html","sw2/company-v2.js","sw2/company-v2.css","sw2/menu-v2.js","sw2/menu-v2.css","sw2/news-v2.js","sw2/news-v2.css","workspace-v2.html","stocks-v2.html","sw2/common-v2.js","sw2/workspace-v2.js","sw2/workspace-v2.css","sw2/stocks-v2.js","sw2/stocks-v2.css","terminal-v2.html","sw2/terminal-v2.js","sw2/terminal-v2.css","sw2/stockwatch-v2.css","sw2/stockwatch-v2.js","kit/v1/nordl-kit.css","brand/world-equalearth-sw2.svg","stocks.html","company.html","calendar.html","price-history.html","health.html",
        "v4.js","research.js","freshness-v96.css","overview-parity-v98.css",
        "global-market-pulse.js","brand/nordl-foundation-v1.css","heatmap-experience-v93.js",
        "overview-watchlist-v99.js","overview-header-v116b.js","overview-unified-v116c.js","overview-watchlist-v99.css",
@@ -57,7 +58,7 @@ def check(base=BASE,attempts=12,interval=10,fetch=None,probe=None):
                 if r.geturl().split("?")[0]!=base+path:raise ValueError("Unexpected public release redirect")
                 return r.read(2*1024*1024)
     if probe is None:probe=lambda path,n:exclusion_status(base,path,n)
-    expected={p:(ROOT/p).read_bytes() for p in PATHS}
+    expected={p:expected_public_bytes(p,(ROOT/p).read_bytes()) for p in PATHS}
     for n in range(1,attempts+1):
         statuses={}
         for path,blob in expected.items():
