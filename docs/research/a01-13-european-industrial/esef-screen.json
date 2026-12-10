@@ -1,0 +1,3389 @@
+{
+  "asOf": "2026-12-10",
+  "source": {
+    "path": "data/fundamentals-esef-v1.json",
+    "gitBlob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+    "commit": "0c6c53efa01890cfec974047c96e03984286d0f6"
+  },
+  "counts": {
+    "issuers": 96,
+    "listingIds": 98,
+    "benchmark": 521
+  },
+  "rows": [
+    {
+      "name": "Neste",
+      "listingIds": [
+        "ref:XHEL:NESTE"
+      ],
+      "issuerLei": "5493009GY1X8GQ66AM14",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "15749000000.0",
+        "cash": "1367000000.0",
+        "equity": "7314000000.0",
+        "liabilities": "8435000000.0",
+        "netIncome": "144000000.0",
+        "operatingCashFlow": "1747000000.0",
+        "operatingIncome": "503000000.0",
+        "parentEquity": "7314000000.0",
+        "parentNetIncome": "144000000.0",
+        "revenue": "19016000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493009GY1X8GQ66AM14-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-03",
+          "available": "2026-03-03"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/5493009GY1X8GQ66AM14-2025-12-31-ESEF-FI-1",
+          "published": "2026-03-03",
+          "available": "2026-03-03"
+        }
+      ],
+      "reportedRevenueMargin": 0.026451409339503577,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 3.4731610337972167,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "Nokia",
+      "listingIds": [
+        "ref:XHEL:NOKIA"
+      ],
+      "issuerLei": "549300A0JPRWG1KI7U06",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "37597000000.0",
+        "cash": "5462000000.0",
+        "equity": "21058000000.0",
+        "liabilities": "16539000000.0",
+        "netIncome": "660000000.0",
+        "operatingCashFlow": "2071000000.0",
+        "operatingIncome": "885000000.0",
+        "parentEquity": "20967000000.0",
+        "parentNetIncome": "651000000.0",
+        "revenueFromContracts": "19889000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300A0JPRWG1KI7U06-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-05",
+          "available": "2026-03-05"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.044496958117552415,
+      "ocfToOperatingIncome": 2.3401129943502825,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "UPM-Kymmene",
+      "listingIds": [
+        "ref:XHEL:UPM"
+      ],
+      "issuerLei": "213800EC6PW5VU4J9U64",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "17532000000.0",
+        "cash": "715000000.0",
+        "equity": "10335000000.0",
+        "liabilities": "7197000000.0",
+        "netIncome": "491000000.0",
+        "operatingCashFlow": "1405000000.0",
+        "operatingIncome": "749000000.0",
+        "parentEquity": "10001000000.0",
+        "parentNetIncome": "480000000.0",
+        "revenueFromContracts": "9656000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800EC6PW5VU4J9U64-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-04",
+          "available": "2026-03-04"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.07756835128417565,
+      "ocfToOperatingIncome": 1.875834445927904,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "Sanofi",
+      "listingIds": [
+        "ref:XPAR:SAN"
+      ],
+      "issuerLei": "549300E9PC51EN656011",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "126805000000.0",
+        "cash": "7657000000.0",
+        "equity": "71710000000.0",
+        "netIncome": "7851000000.0",
+        "operatingCashFlow": "10750000000.0",
+        "operatingIncome": "6344000000.0",
+        "parentEquity": "71376000000.0",
+        "parentNetIncome": "7813000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300E9PC51EN656011-2025-12-31-ESEF-FR-0",
+          "published": "2026-02-17",
+          "available": "2026-02-17"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.694514501891551,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "EQT",
+      "listingIds": [
+        "ref:XSTO:EQT"
+      ],
+      "issuerLei": "213800U7P9GOIRKCTB34",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "11368000000.0",
+        "cash": "978600000.0",
+        "equity": "7513900000.0",
+        "liabilities": "3854100000.0",
+        "netIncome": "727800000.0",
+        "operatingCashFlow": "430300000.0",
+        "operatingIncome": "952800000.0",
+        "parentEquity": "7513900000.0",
+        "parentNetIncome": "727800000.0",
+        "revenue": "2632400000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800U7P9GOIRKCTB34-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-23",
+          "available": "2026-03-23"
+        }
+      ],
+      "reportedRevenueMargin": 0.3619510712657651,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.4516162888329135,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "DFDS A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000BCZ3D1"
+      ],
+      "issuerLei": "549300JZVW1Y1UZ5UK38",
+      "currency": "DKK",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "metrics": {
+        "assets": "37328000000.0",
+        "cash": "1896000000.0",
+        "equity": "13454000000.0",
+        "liabilities": "23874000000.0",
+        "netIncome": "-16000000.0",
+        "operatingCashFlow": "3631000000.0",
+        "operatingIncome": "961000000.0",
+        "parentEquity": "13377000000.0",
+        "parentNetIncome": "-21000000.0",
+        "revenue": "31536000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300JZVW1Y1UZ5UK38-2026-06-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-02"
+        }
+      ],
+      "reportedRevenueMargin": 0.030473110096397766,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 3.7783558792924037,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "FLUEGGER GROUP A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000BF7FM8"
+      ],
+      "issuerLei": "5493008AHEOXL9ETQO38",
+      "currency": "DKK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "metrics": {
+        "assets": "1849000000.0",
+        "cash": "22000000.0",
+        "equity": "880000000.0",
+        "netIncome": "68000000.0",
+        "operatingCashFlow": "314000000.0",
+        "operatingIncome": "108000000.0",
+        "parentEquity": "837000000.0",
+        "parentNetIncome": "63000000.0",
+        "revenue": "2313000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493008AHEOXL9ETQO38-2026-04-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-02"
+        }
+      ],
+      "reportedRevenueMargin": 0.04669260700389105,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 2.9074074074074074,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "CARLSBERG-A",
+      "listingIds": [
+        "registry:XCSE:BBG000BLV7S0"
+      ],
+      "issuerLei": "5299001O0WJQYB5GYZ19",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "153955000000.0",
+        "cash": "9585000000.0",
+        "equity": "30676000000.0",
+        "liabilities": "123279000000.0",
+        "netIncome": "6978000000.0",
+        "operatingCashFlow": "12431000000.0",
+        "parentEquity": "27804000000.0",
+        "parentNetIncome": "5955000000.0",
+        "revenue": "89095000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5299001O0WJQYB5GYZ19-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-03-24"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "OSTASIATISKE KOMPAGNI A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000BML0M0"
+      ],
+      "issuerLei": "529900YDWLU9NTC23Q52",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "32700000.0",
+        "cash": "7800000.0",
+        "equity": "32600000.0",
+        "liabilities": "100000.0",
+        "netIncome": "-2200000.0",
+        "operatingCashFlow": "-1500000.0",
+        "operatingIncome": "-2500000.0",
+        "parentEquity": "32600000.0",
+        "parentNetIncome": "-2200000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900YDWLU9NTC23Q52-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-27"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "AMBU A/S-B",
+      "listingIds": [
+        "registry:XCSE:BBG000BP3TK2"
+      ],
+      "issuerLei": "5299008W2A69WX355710",
+      "currency": "DKK",
+      "periodStart": "2025-10-01",
+      "periodEnd": "2026-09-30",
+      "metrics": {
+        "assets": "8224000000.0",
+        "cash": "536000000.0",
+        "equity": "6251000000.0",
+        "liabilities": "1973000000.0",
+        "netIncome": "642000000.0",
+        "operatingCashFlow": "1065000000.0",
+        "operatingIncome": "851000000.0",
+        "revenue": "6471000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5299008W2A69WX355710-2026-09-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-11-11"
+        }
+      ],
+      "reportedRevenueMargin": 0.13150981301189923,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.2514688601645123,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "PARK STREET A/S - A",
+      "listingIds": [
+        "registry:XCSE:BBG000BPKNV4"
+      ],
+      "issuerLei": "213800VGJC18MRKMZC33",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "2431586000.0",
+        "cash": "24607000.0",
+        "equity": "981078000.0",
+        "liabilities": "1450507000.0",
+        "netIncome": "18624000.0",
+        "operatingCashFlow": "-11313000.0",
+        "operatingIncome": "90213000.0",
+        "revenue": "151900000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800VGJC18MRKMZC33-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-29"
+        }
+      ],
+      "reportedRevenueMargin": 0.5938973008558261,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": -0.12540321239732632,
+      "balanceGap": 4.1125421844014567e-7,
+      "flags": [
+        "profit_negative_ocf"
+      ],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "HARBOES BRYGGERI AS-B",
+      "listingIds": [
+        "registry:XCSE:BBG000BPT4R2"
+      ],
+      "issuerLei": "529900HHQ61RRUM90490",
+      "currency": "DKK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "metrics": {
+        "assets": "1535388000.0",
+        "cash": "1281000.0",
+        "equity": "787083000.0",
+        "liabilities": "748305000.0",
+        "netIncome": "27028000.0",
+        "operatingCashFlow": "38255000.0",
+        "operatingIncome": "48652000.0",
+        "parentNetIncome": "27028000.0",
+        "revenue": "1741760000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900HHQ61RRUM90490-2026-04-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-08"
+        }
+      ],
+      "reportedRevenueMargin": 0.027932665809296344,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.7862986105401628,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "BRDR A & O JOHANSEN AS-B",
+      "listingIds": [
+        "registry:XCSE:BBG000BPXMP9"
+      ],
+      "issuerLei": "5299004B6ZEGVCR9ZR75",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "4096000000.0",
+        "cash": "61400000.0",
+        "equity": "1668000000.0",
+        "liabilities": "2428000000.0",
+        "netIncome": "200700000.0",
+        "operatingCashFlow": "312400000.0",
+        "operatingIncome": "292600000.0",
+        "revenue": "6120800000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5299004B6ZEGVCR9ZR75-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-07"
+        }
+      ],
+      "reportedRevenueMargin": 0.04780420860018298,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.0676691729323309,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "BANG & OLUFSEN A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000BSFT05"
+      ],
+      "issuerLei": "52990018KGR3ILFDNJ20",
+      "currency": "DKK",
+      "periodStart": "2025-06-01",
+      "periodEnd": "2026-05-31",
+      "metrics": {
+        "assets": "2222000000.0",
+        "cash": "134000000.0",
+        "equity": "1006000000.0",
+        "liabilities": "1216000000.0",
+        "netIncome": "-107000000.0",
+        "operatingCashFlow": "104000000.0",
+        "operatingIncome": "-76000000.0",
+        "revenue": "2468000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/52990018KGR3ILFDNJ20-2026-05-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-02"
+        }
+      ],
+      "reportedRevenueMargin": -0.03079416531604538,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0,
+      "flags": [
+        "loss_positive_ocf"
+      ],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ENNOGIE SOLAR GROUP A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000BTV3M8"
+      ],
+      "issuerLei": "549300JUGBT2EH17X827",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "76667000.0",
+        "cash": "2586000.0",
+        "equity": "19566000.0",
+        "liabilities": "57101000.0",
+        "netIncome": "-3756000.0",
+        "operatingCashFlow": "-2027000.0",
+        "operatingIncome": "-2823000.0",
+        "revenue": "52789000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300JUGBT2EH17X827-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "reportedRevenueMargin": -0.05347705014302222,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "CEMAT A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000BVCGV5"
+      ],
+      "issuerLei": "213800899MWAZT9KQZ78",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "363412000.0",
+        "cash": "40489000.0",
+        "equity": "256827000.0",
+        "liabilities": "106585000.0",
+        "netIncome": "65865000.0",
+        "operatingCashFlow": "52559000.0",
+        "operatingIncome": "39896000.0",
+        "parentEquity": "240356000.0",
+        "parentNetIncome": "61748000.0",
+        "revenue": "164662000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800899MWAZT9KQZ78-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-07"
+        }
+      ],
+      "reportedRevenueMargin": 0.24229026733551154,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.3174002406256267,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "DEMANT A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000J940M0"
+      ],
+      "issuerLei": "213800RM6L9LN78BVA56",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "39074000000.0",
+        "cash": "1330000000.0",
+        "equity": "9919000000.0",
+        "liabilities": "29155000000.0",
+        "netIncome": "1544000000.0",
+        "operatingCashFlow": "3852000000.0",
+        "operatingIncome": "3832000000.0",
+        "parentEquity": "9842000000.0",
+        "parentNetIncome": "1545000000.0",
+        "revenue": "22971000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800RM6L9LN78BVA56-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-03-10"
+        }
+      ],
+      "reportedRevenueMargin": 0.166819032693396,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.0052192066805845,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "NORTH MEDIA AS",
+      "listingIds": [
+        "registry:XCSE:BBG000JLF3C6"
+      ],
+      "issuerLei": "5493005TQSCPQXY1NP67",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1541300000.0",
+        "cash": "112600000.0",
+        "equity": "1213500000.0",
+        "liabilities": "327800000.0",
+        "netIncome": "66200000.0",
+        "operatingCashFlow": "79600000.0",
+        "operatingIncome": "66200000.0",
+        "parentNetIncome": "66200000.0",
+        "revenue": "1296000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493005TQSCPQXY1NP67-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-15"
+        }
+      ],
+      "reportedRevenueMargin": 0.05108024691358025,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.202416918429003,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "NEWCAP HOLDING A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000MPYVS3"
+      ],
+      "issuerLei": "213800SJHIABLO5U1413",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "28130000000.0",
+        "cash": "11895000000.0",
+        "equity": "25713000000.0",
+        "liabilities": "2417000000.0",
+        "netIncome": "4973000000.0",
+        "operatingCashFlow": "4217000000.0",
+        "operatingIncome": "5969000000.0",
+        "parentNetIncome": "4973000000.0",
+        "revenue": "11965000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800SJHIABLO5U1413-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-29"
+        }
+      ],
+      "reportedRevenueMargin": 0.49887170915169243,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.7064834980733792,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "quarantine_absolute_values",
+      "productionAuthorized": false
+    },
+    {
+      "name": "CBRAIN A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000MR2JK9"
+      ],
+      "issuerLei": "529900E1K2W6SBYF8W02",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "388880000.0",
+        "cash": "41945000.0",
+        "equity": "318296000.0",
+        "netIncome": "43122000.0",
+        "operatingCashFlow": "88616000.0",
+        "operatingIncome": "58727000.0",
+        "revenue": "251256000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900E1K2W6SBYF8W02-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "reportedRevenueMargin": 0.2337337217817684,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.5089481839698946,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "FIRSTFARMS A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000QGTYF3"
+      ],
+      "issuerLei": "2138007DFVFLUCCSX925",
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1744808000.0",
+        "cash": "12057000.0",
+        "equity": "899268000.0",
+        "liabilities": "845540000.0",
+        "netIncome": "-20624000.0",
+        "operatingCashFlow": "17247000.0",
+        "operatingIncome": "12657000.0",
+        "parentEquity": "898548000.0",
+        "revenue": "379235000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/2138007DFVFLUCCSX925-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "reportedRevenueMargin": 0.03337508405078645,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.3626451765821284,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "CHEMOMETEC A/S",
+      "listingIds": [
+        "registry:XCSE:BBG000R59D46"
+      ],
+      "issuerLei": "213800533NBKECGONO68",
+      "currency": "DKK",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "metrics": {
+        "assets": "860899000.0",
+        "cash": "290170000.0",
+        "equity": "725394000.0",
+        "liabilities": "135505000.0",
+        "netIncome": "201836000.0",
+        "operatingCashFlow": "210356000.0",
+        "operatingIncome": "250995000.0",
+        "revenue": "511057000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800533NBKECGONO68-2026-06-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-10-15"
+        }
+      ],
+      "reportedRevenueMargin": 0.49112916954468877,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.8380884081356202,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "GERMAN HIGH STREET PROPERTIE",
+      "listingIds": [
+        "registry:XCSE:BBG000RWJ6F9"
+      ],
+      "issuerLei": "529900BT3M81VV58P678",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "94292000.0",
+        "cash": "3485000.0",
+        "equity": "57172000.0",
+        "netIncome": "-5927000.0",
+        "operatingCashFlow": "1445000.0",
+        "operatingIncome": "-5445000.0",
+        "parentEquity": "57092000.0",
+        "parentNetIncome": "-5893000.0",
+        "revenue": "4976000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900BT3M81VV58P678-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "reportedRevenueMargin": -1.0942524115755627,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": null,
+      "flags": [
+        "loss_positive_ocf"
+      ],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "OUTOKUMPU OYJ",
+      "listingIds": [
+        "registry:XHEL:BBG000BQ5Z60"
+      ],
+      "issuerLei": "5493009YRUJJDCFF0R80",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "5705000000.0",
+        "cash": "362000000.0",
+        "equity": "3405000000.0",
+        "netIncome": "-137000000.0",
+        "operatingCashFlow": "79000000.0",
+        "operatingIncome": "-134000000.0",
+        "revenueFromContracts": "5468000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493009YRUJJDCFF0R80-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-27",
+          "available": "2026-02-27"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/5493009YRUJJDCFF0R80-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-27",
+          "available": "2026-02-27"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": -0.024506217995610827,
+      "ocfToOperatingIncome": null,
+      "balanceGap": null,
+      "flags": [
+        "loss_positive_ocf"
+      ],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "FINNAIR OYJ",
+      "listingIds": [
+        "registry:XHEL:BBG000BRP820"
+      ],
+      "issuerLei": "213800SB6EOB8SSK9W63",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "3686900000.0",
+        "cash": "529600000.0",
+        "equity": "636700000.0",
+        "liabilities": "3050200000.0",
+        "netIncome": "18400000.0",
+        "operatingCashFlow": "401900000.0",
+        "operatingIncome": "64200000.0",
+        "parentNetIncome": "18400000.0",
+        "revenue": "3106200000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800SB6EOB8SSK9W63-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-26",
+          "available": "2026-02-26"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/213800SB6EOB8SSK9W63-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-26",
+          "available": "2026-02-26"
+        }
+      ],
+      "reportedRevenueMargin": 0.02066834073787908,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 6.2601246105919,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "TIETO OYJ",
+      "listingIds": [
+        "registry:XHEL:BBG000BS1PK6"
+      ],
+      "issuerLei": "549300EW2KM4KROKQV31",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "2247400000.0",
+        "cash": "146200000.0",
+        "equity": "1083800000.0",
+        "netIncome": "-140500000.0",
+        "operatingCashFlow": "295900000.0",
+        "operatingIncome": "75200000.0",
+        "parentNetIncome": "-140500000.0",
+        "revenueFromContracts": "1852300000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300EW2KM4KROKQV31-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-12",
+          "available": "2026-02-12"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/549300EW2KM4KROKQV31-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-12",
+          "available": "2026-02-12"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/549300EW2KM4KROKQV31-2025-12-31-ESEF-NO-0",
+          "published": "2026-02-12",
+          "available": "2026-02-12"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.04059817524159153,
+      "ocfToOperatingIncome": 3.934840425531915,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "HUHTAMAKI OYJ",
+      "listingIds": [
+        "registry:XHEL:BBG000BVF0D7"
+      ],
+      "issuerLei": "5493007050SJVMXN6L29",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "4565900000.0",
+        "cash": "378600000.0",
+        "equity": "1930200000.0",
+        "liabilities": "2635800000.0",
+        "netIncome": "198800000.0",
+        "operatingCashFlow": "477000000.0",
+        "operatingIncome": "320500000.0",
+        "parentEquity": "1848000000.0",
+        "parentNetIncome": "191800000.0",
+        "revenue": "3960200000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493007050SJVMXN6L29-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-03",
+          "available": "2026-03-03"
+        }
+      ],
+      "reportedRevenueMargin": 0.08093025604767436,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.4882995319812793,
+      "balanceGap": -0.000021901487110974836,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "HIAB OYJ",
+      "listingIds": [
+        "registry:XHEL:BBG000C3VXP5"
+      ],
+      "issuerLei": "5493002B0GOVF42KWX33",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1628200000.0",
+        "cash": "459700000.0",
+        "equity": "1010000000.0",
+        "netIncome": "164400000.0",
+        "operatingCashFlow": "189300000.0",
+        "operatingIncome": "207600000.0",
+        "parentEquity": "1010000000.0",
+        "parentNetIncome": "164000000.0",
+        "revenueFromContracts": "1556300000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493002B0GOVF42KWX33-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-19",
+          "available": "2026-02-19"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.13339330463278287,
+      "ocfToOperatingIncome": 0.911849710982659,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "KONE OYJ-B",
+      "listingIds": [
+        "registry:XHEL:BBG000C3VY91"
+      ],
+      "issuerLei": "2138001CNF45JP5XZK38",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "9052000000.0",
+        "cash": "440500000.0",
+        "equity": "2826800000.0",
+        "netIncome": "991900000.0",
+        "operatingCashFlow": "1316000000.0",
+        "operatingIncome": "1336200000.0",
+        "parentEquity": "2797400000.0",
+        "parentNetIncome": "980100000.0",
+        "revenue": "11245200000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/2138001CNF45JP5XZK38-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-06",
+          "available": "2026-02-06"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/2138001CNF45JP5XZK38-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-06",
+          "available": "2026-02-06"
+        }
+      ],
+      "reportedRevenueMargin": 0.11882403158681037,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.9848825026193684,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "SOTKAMO SILVER AB",
+      "listingIds": [
+        "registry:XHEL:BBG003569DH8"
+      ],
+      "issuerLei": "213800R2TQW1OZGYDX93",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "609300000.0",
+        "cash": "13700000.0",
+        "equity": "243500000.0",
+        "liabilities": "365800000.0",
+        "netIncome": "-52800000.0",
+        "operatingCashFlow": "27800000.0",
+        "operatingIncome": "8800000.0",
+        "parentEquity": "243500000.0",
+        "revenue": "393400000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800R2TQW1OZGYDX93-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/213800R2TQW1OZGYDX93-2025-12-31-ESEF-SE-1",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "reportedRevenueMargin": 0.022369089984748347,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 3.159090909090909,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "VALMET OYJ",
+      "listingIds": [
+        "registry:XHEL:BBG005PTLS84"
+      ],
+      "issuerLei": "213800D9O7FUQDH83V62",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "6634000000.0",
+        "cash": "535000000.0",
+        "equity": "2590000000.0",
+        "liabilities": "4044000000.0",
+        "netIncome": "279000000.0",
+        "operatingCashFlow": "581000000.0",
+        "operatingIncome": "438000000.0",
+        "parentEquity": "2584000000.0",
+        "parentNetIncome": "280000000.0",
+        "revenue": "5197000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800D9O7FUQDH83V62-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-24",
+          "available": "2026-02-24"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/213800D9O7FUQDH83V62-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-24",
+          "available": "2026-02-24"
+        }
+      ],
+      "reportedRevenueMargin": 0.08427939195689821,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.32648401826484,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "SSAB AB-A SHARES",
+      "listingIds": [
+        "registry:XHEL:BBG006X0TY67"
+      ],
+      "issuerLei": "529900329VS14ZIML164",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "106129000000.0",
+        "cash": "22766000000.0",
+        "equity": "67821000000.0",
+        "netIncome": "4906000000.0",
+        "operatingCashFlow": "10079000000.0",
+        "operatingIncome": "6116000000.0",
+        "parentEquity": "67785000000.0",
+        "parentNetIncome": "4902000000.0",
+        "revenueFromContracts": "96220000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900329VS14ZIML164-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-17",
+          "available": "2026-03-17"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.06356266888380795,
+      "ocfToOperatingIncome": 1.6479725310660562,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ANORA GROUP OYJ",
+      "listingIds": [
+        "registry:XHEL:BBG00K60SBR4"
+      ],
+      "issuerLei": "52990007AXNSS4PNX352",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1032200000.0",
+        "cash": "182600000.0",
+        "equity": "393000000.0",
+        "liabilities": "639200000.0",
+        "netIncome": "5700000.0",
+        "operatingCashFlow": "50300000.0",
+        "operatingIncome": "23800000.0",
+        "parentEquity": "392700000.0",
+        "parentNetIncome": "5500000.0",
+        "revenue": "657900000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/52990007AXNSS4PNX352-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-18",
+          "available": "2026-03-18"
+        }
+      ],
+      "reportedRevenueMargin": 0.03617571059431524,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 2.1134453781512605,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "NEL ASA",
+      "listingIds": [
+        "registry:XOSL:BBG000C33229"
+      ],
+      "issuerLei": "549300G6XN5IXMRKEG37",
+      "currency": "NOK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "4956832000.0",
+        "cash": "1617458000.0",
+        "equity": "3933183000.0",
+        "liabilities": "1023649000.0",
+        "operatingCashFlow": "-252795000.0",
+        "operatingIncome": "-1364667000.0",
+        "parentNetIncome": "-1265117000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300G6XN5IXMRKEG37-2025-12-31-ESEF-NO-0",
+          "published": "2026-02-26",
+          "available": "2026-02-26"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "WEBSTEP ASA",
+      "listingIds": [
+        "registry:XOSL:BBG00HJ3SKM6"
+      ],
+      "issuerLei": "213800IQHG9H6OHKI983",
+      "currency": "NOK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "593606000.0",
+        "cash": "105547000.0",
+        "equity": "331305000.0",
+        "liabilities": "262301000.0",
+        "netIncome": "40359000.0",
+        "operatingCashFlow": "102038000.0",
+        "operatingIncome": "55949000.0",
+        "parentEquity": "331305000.0",
+        "revenue": "835197000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800IQHG9H6OHKI983-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-23",
+          "available": "2026-04-23"
+        }
+      ],
+      "reportedRevenueMargin": 0.06698898583208512,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.8237680744964164,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "NORBIT ASA",
+      "listingIds": [
+        "registry:XOSL:BBG00P35HCT3"
+      ],
+      "issuerLei": "254900C08RCMXVZYFY97",
+      "currency": "NOK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "2622800000.0",
+        "cash": "158900000.0",
+        "equity": "1211500000.0",
+        "liabilities": "1411400000.0",
+        "netIncome": "404300000.0",
+        "operatingCashFlow": "500600000.0",
+        "operatingIncome": "555400000.0",
+        "revenue": "2502500000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900C08RCMXVZYFY97-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-23",
+          "available": "2026-04-23"
+        }
+      ],
+      "reportedRevenueMargin": 0.22193806193806193,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.901332373064458,
+      "balanceGap": -0.00003812719231355803,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "BEWI AS",
+      "listingIds": [
+        "registry:XOSL:BBG00WYWVWB4"
+      ],
+      "issuerLei": "254900N95EUYYZZA5F19",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1145100000.0",
+        "cash": "64500000.0",
+        "equity": "459900000.0",
+        "liabilities": "685200000.0",
+        "netIncome": "16200000.0",
+        "operatingIncome": "3600000.0",
+        "parentEquity": "448600000.0",
+        "parentNetIncome": "15600000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900N95EUYYZZA5F19-2025-12-31-ESEF-NO-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "AGILYX ASA",
+      "listingIds": [
+        "registry:XOSL:BBG00XNPBYR0"
+      ],
+      "issuerLei": "5493000E25PBC2PXV881",
+      "currency": "USD",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "98760248.0",
+        "cash": "5619416.0",
+        "equity": "22520910.0",
+        "liabilities": "76239338.0",
+        "netIncome": "-148016502.0",
+        "operatingIncome": "-13307473.0",
+        "parentNetIncome": "-148041760.0",
+        "revenueFromContracts": "1214525.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493000E25PBC2PXV881-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-28",
+          "available": "2026-04-28"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": -10.956936250797638,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "TEKNA HOLDING ASA",
+      "listingIds": [
+        "registry:XOSL:BBG00ZRYSWB5"
+      ],
+      "issuerLei": "549300B8BGP6YLHH0K80",
+      "currency": "CAD",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "72513000.0",
+        "cash": "17424000.0",
+        "equity": "55904000.0",
+        "netIncome": "-11048000.0",
+        "operatingCashFlow": "-5263000.0",
+        "operatingIncome": "-7925000.0",
+        "parentEquity": "55904000.0",
+        "parentNetIncome": "-11048000.0",
+        "revenue": "35576000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300B8BGP6YLHH0K80-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-09",
+          "available": "2026-04-09"
+        }
+      ],
+      "reportedRevenueMargin": -0.22276253654148864,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ELOPAK ASA",
+      "listingIds": [
+        "registry:XOSL:BBG011C7K335"
+      ],
+      "issuerLei": "529900BIDQN2AOKV6N08",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1064126000.0",
+        "cash": "62168000.0",
+        "equity": "347731000.0",
+        "liabilities": "716396000.0",
+        "netIncome": "61490000.0",
+        "operatingCashFlow": "171079000.0",
+        "operatingIncome": "108444000.0",
+        "parentEquity": "338850000.0",
+        "parentNetIncome": "61559000.0",
+        "revenue": "1205588000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900BIDQN2AOKV6N08-2025-12-31-ESEF-NO-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "reportedRevenueMargin": 0.08995112758255723,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.5775792113902105,
+      "balanceGap": -9.397383392568174e-7,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "CAVENDISH HYDROGEN ASA",
+      "listingIds": [
+        "registry:XOSL:BBG01N74YYH2"
+      ],
+      "issuerLei": "254900D1PHII0FANVY07",
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "59021000.0",
+        "cash": "20198000.0",
+        "equity": "48683000.0",
+        "liabilities": "10337000.0",
+        "operatingCashFlow": "-18324000.0",
+        "operatingIncome": "-25096000.0",
+        "parentNetIncome": "-26644000.0",
+        "revenueFromContracts": "15309000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900D1PHII0FANVY07-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-28",
+          "available": "2026-04-28"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": -1.639297145469985,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0.000016943121939648598,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "LUNDBERGS AB-B SHS",
+      "listingIds": [
+        "registry:XSTO:BBG000BCNP81"
+      ],
+      "issuerLei": "529900BPSFZS6O3A9R04",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "241553000000.0",
+        "cash": "1534000000.0",
+        "equity": "179067000000.0",
+        "liabilities": "62487000000.0",
+        "netIncome": "14421000000.0",
+        "operatingCashFlow": "8247000000.0",
+        "operatingIncome": "16077000000.0",
+        "parentEquity": "127786000000.0",
+        "parentNetIncome": "12079000000.0",
+        "revenue": "28781000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900BPSFZS6O3A9R04-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-04",
+          "available": "2026-03-04"
+        }
+      ],
+      "reportedRevenueMargin": 0.5585976859733852,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.5129688374696771,
+      "balanceGap": -0.000004139878204783215,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "HUFVUDSTADEN AB-A SHS",
+      "listingIds": [
+        "registry:XSTO:BBG000BDSFG7"
+      ],
+      "issuerLei": "213800UEV5ZAFFVQ4J85",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "50185600000.0",
+        "cash": "572500000.0",
+        "equity": "27859400000.0",
+        "liabilities": "22326200000.0",
+        "netIncome": "836600000.0",
+        "operatingCashFlow": "1320700000.0",
+        "operatingIncome": "1399900000.0",
+        "revenue": "3291800000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800UEV5ZAFFVQ4J85-2025-12-31-ESEF-SE-0",
+          "published": "2026-02-16",
+          "available": "2026-02-16"
+        }
+      ],
+      "reportedRevenueMargin": 0.42526884986937236,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.9434245303235945,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "RATOS AB-B SHS",
+      "listingIds": [
+        "registry:XSTO:BBG000BF20X4",
+        "registry:XSTO:BBG000BHRPV0"
+      ],
+      "issuerLei": "2138008KECUUB9VR4798",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "27885000000.0",
+        "cash": "1138000000.0",
+        "equity": "15434000000.0",
+        "liabilities": "12451000000.0",
+        "netIncome": "2532000000.0",
+        "operatingCashFlow": "2294000000.0",
+        "operatingIncome": "284000000.0",
+        "parentEquity": "13308000000.0",
+        "parentNetIncome": "2130000000.0",
+        "revenueFromContracts": "18832000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/2138008KECUUB9VR4798-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-04",
+          "available": "2026-03-04"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.01508071367884452,
+      "ocfToOperatingIncome": 8.077464788732394,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "CATELLA AB",
+      "listingIds": [
+        "registry:XSTO:BBG000BHPFZ0"
+      ],
+      "issuerLei": "213800WNI4X4LCFHV831",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "4144000000.0",
+        "cash": "1611000000.0",
+        "equity": "1927000000.0",
+        "liabilities": "2216000000.0",
+        "netIncome": "62000000.0",
+        "operatingCashFlow": "1010000000.0",
+        "operatingIncome": "291000000.0",
+        "parentEquity": "1892000000.0",
+        "parentNetIncome": "48000000.0",
+        "revenue": "1890000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800WNI4X4LCFHV831-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "reportedRevenueMargin": 0.15396825396825398,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 3.470790378006873,
+      "balanceGap": 0.00024131274131274132,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "HAKI SAFETY AB",
+      "listingIds": [
+        "registry:XSTO:BBG000BHRWB7"
+      ],
+      "issuerLei": "213800FDUNKI9PVKJ456",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1429000000.0",
+        "cash": "17000000.0",
+        "equity": "684000000.0",
+        "netIncome": "34000000.0",
+        "operatingCashFlow": "51000000.0",
+        "operatingIncome": "69000000.0",
+        "parentEquity": "684000000.0",
+        "parentNetIncome": "34000000.0",
+        "revenueFromContracts": "1179000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800FDUNKI9PVKJ456-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-20",
+          "available": "2026-03-20"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.058524173027989825,
+      "ocfToOperatingIncome": 0.7391304347826086,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "BEIJER ALMA AB",
+      "listingIds": [
+        "registry:XSTO:BBG000BK7GN4"
+      ],
+      "issuerLei": "549300HJX9BNG5055Z38",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "9603000000.0",
+        "cash": "418000000.0",
+        "equity": "4504000000.0",
+        "netIncome": "586000000.0",
+        "operatingCashFlow": "940000000.0",
+        "operatingIncome": "952000000.0",
+        "parentEquity": "4382000000.0",
+        "parentNetIncome": "568000000.0",
+        "revenue": "7750000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HJX9BNG5055Z38-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "reportedRevenueMargin": 0.12283870967741936,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.9873949579831933,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ADDNODE GROUP AB",
+      "listingIds": [
+        "registry:XSTO:BBG000BM0LT0"
+      ],
+      "issuerLei": "213800CQXEA3W1YWXZ31",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "9800000000.0",
+        "cash": "625000000.0",
+        "equity": "2733000000.0",
+        "netIncome": "384000000.0",
+        "operatingCashFlow": "430000000.0",
+        "operatingIncome": "607000000.0",
+        "parentNetIncome": "384000000.0",
+        "revenueFromContracts": "5793000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800CQXEA3W1YWXZ31-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.10478163300535129,
+      "ocfToOperatingIncome": 0.7084019769357496,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "BONG AB",
+      "listingIds": [
+        "registry:XSTO:BBG000BQG7Y9"
+      ],
+      "issuerLei": "5493003RPM8YGS44WV97",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1446504000.0",
+        "cash": "111749000.0",
+        "equity": "512160000.0",
+        "netIncome": "-29043000.0",
+        "operatingCashFlow": "104902000.0",
+        "operatingIncome": "15855000.0",
+        "parentEquity": "512921000.0",
+        "parentNetIncome": "-29202000.0",
+        "revenue": "1809289000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493003RPM8YGS44WV97-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-22",
+          "available": "2026-04-22"
+        }
+      ],
+      "reportedRevenueMargin": 0.008763110813142622,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 6.616335540838852,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "STOCKWIK AB",
+      "listingIds": [
+        "registry:XSTO:BBG000BRTH80"
+      ],
+      "issuerLei": "213800X1259MBEKD5H24",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "832200000.0",
+        "cash": "68800000.0",
+        "equity": "217200000.0",
+        "netIncome": "-11300000.0",
+        "operatingCashFlow": "34500000.0",
+        "operatingIncome": "47100000.0",
+        "parentNetIncome": "-11300000.0",
+        "revenueFromContracts": "906300000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800X1259MBEKD5H24-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-13",
+          "available": "2026-04-13"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.05196954650777888,
+      "ocfToOperatingIncome": 0.732484076433121,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "CASTELLUM AB",
+      "listingIds": [
+        "registry:XSTO:BBG000BRX5Y2"
+      ],
+      "issuerLei": "549300GU5OHTR1T5IY68",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "155889000000.0",
+        "cash": "120000000.0",
+        "equity": "78311000000.0",
+        "liabilities": "77578000000.0",
+        "netIncome": "938000000.0",
+        "operatingCashFlow": "3921000000.0",
+        "operatingIncome": "6524000000.0",
+        "parentEquity": "78311000000.0",
+        "parentNetIncome": "938000000.0",
+        "revenue": "9593000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300GU5OHTR1T5IY68-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "reportedRevenueMargin": 0.6800792244344834,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.6010116492949111,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "LINDAB INTERNATIONAL AB",
+      "listingIds": [
+        "registry:XSTO:BBG000BV5823"
+      ],
+      "issuerLei": "54930085MH6IRQ1JP227",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "14629000000.0",
+        "cash": "442000000.0",
+        "equity": "7319000000.0",
+        "netIncome": "760000000.0",
+        "operatingCashFlow": "1347000000.0",
+        "operatingIncome": "1097000000.0",
+        "parentNetIncome": "760000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/54930085MH6IRQ1JP227-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-10",
+          "available": "2026-04-10"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.227894257064722,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "NOVOTEK AB-B SHS",
+      "listingIds": [
+        "registry:XSTO:BBG000BY26C3"
+      ],
+      "issuerLei": "5493008I42W5RB05GU19",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "614821000.0",
+        "cash": "116602000.0",
+        "equity": "236364000.0",
+        "netIncome": "40885000.0",
+        "operatingCashFlow": "44685000.0",
+        "operatingIncome": "53073000.0",
+        "parentEquity": "229161000.0",
+        "parentNetIncome": "39036000.0",
+        "revenueFromContracts": "502873000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493008I42W5RB05GU19-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-09",
+          "available": "2026-04-09"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.10553956963288942,
+      "ocfToOperatingIncome": 0.8419535356961166,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "CLAS OHLSON AB-B SHS",
+      "listingIds": [
+        "registry:XSTO:BBG000C2P138"
+      ],
+      "issuerLei": "549300MH8OETHBBKJU80",
+      "currency": "SEK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "metrics": {
+        "assets": "7887300000.0",
+        "cash": "1836500000.0",
+        "equity": "3154100000.0",
+        "netIncome": "1168900000.0",
+        "operatingCashFlow": "2118800000.0",
+        "operatingIncome": "1527100000.0",
+        "parentNetIncome": "1168900000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300MH8OETHBBKJU80-2026-04-30-ESEF-SE-0",
+          "published": "2026-07-03",
+          "available": "2026-07-03"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.387466439656866,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "MEKO AB",
+      "listingIds": [
+        "registry:XSTO:BBG000CLKT12"
+      ],
+      "issuerLei": "529900R809HC1RFRQA91",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "17519000000.0",
+        "cash": "566000000.0",
+        "equity": "6014000000.0",
+        "netIncome": "61000000.0",
+        "operatingCashFlow": "1013000000.0",
+        "operatingIncome": "500000000.0",
+        "parentEquity": "5862000000.0",
+        "parentNetIncome": "36000000.0",
+        "revenue": "18014000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900R809HC1RFRQA91-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-15",
+          "available": "2026-04-15"
+        }
+      ],
+      "reportedRevenueMargin": 0.027756189630287555,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 2.026,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "EPENDION AB",
+      "listingIds": [
+        "registry:XSTO:BBG000CQN8Q7"
+      ],
+      "issuerLei": "549300HBZGNQOTYZPJ54",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "3225848000.0",
+        "cash": "159563000.0",
+        "equity": "1626732000.0",
+        "liabilities": "1599116000.0",
+        "netIncome": "146741000.0",
+        "operatingCashFlow": "374548000.0",
+        "operatingIncome": "232073000.0",
+        "parentEquity": "1626732000.0",
+        "parentNetIncome": "146741000.0",
+        "revenue": "2231753000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HBZGNQOTYZPJ54-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-30",
+          "available": "2026-03-30"
+        }
+      ],
+      "reportedRevenueMargin": 0.10398686593005588,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.6139232051983643,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "SYSTEMAIR AB",
+      "listingIds": [
+        "registry:XSTO:BBG000CT59T6"
+      ],
+      "issuerLei": "529900RK1R6HF8KKOI20",
+      "currency": "SEK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "metrics": {
+        "assets": "9886500000.0",
+        "cash": "426800000.0",
+        "equity": "6113100000.0",
+        "liabilities": "3773400000.0",
+        "netIncome": "763500000.0",
+        "operatingCashFlow": "1163400000.0",
+        "operatingIncome": "1133800000.0",
+        "parentEquity": "6107700000.0",
+        "parentNetIncome": "760800000.0",
+        "revenue": "12502700000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900RK1R6HF8KKOI20-2026-04-30-ESEF-SE-0",
+          "published": "2026-08-06",
+          "available": "2026-08-06"
+        }
+      ],
+      "reportedRevenueMargin": 0.09068441216697193,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.026106897159993,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "AQ GROUP AB",
+      "listingIds": [
+        "registry:XSTO:BBG000FF9BP8"
+      ],
+      "issuerLei": "549300CN568MD1JD3E40",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "6909000000.0",
+        "cash": "992000000.0",
+        "equity": "4688000000.0",
+        "liabilities": "2221000000.0",
+        "netIncome": "677000000.0",
+        "operatingCashFlow": "921000000.0",
+        "operatingIncome": "840000000.0",
+        "parentEquity": "4667000000.0",
+        "parentNetIncome": "676000000.0",
+        "revenue": "9071000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300CN568MD1JD3E40-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "reportedRevenueMargin": 0.09260280013228972,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.0964285714285715,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "CATENA AB",
+      "listingIds": [
+        "registry:XSTO:BBG000GMMB77"
+      ],
+      "issuerLei": "549300EMLM7AH5LDLY65",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "46798000000.0",
+        "cash": "444000000.0",
+        "equity": "23972000000.0",
+        "netIncome": "1644000000.0",
+        "operatingCashFlow": "1576000000.0",
+        "parentEquity": "23972000000.0",
+        "parentNetIncome": "1644000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300EMLM7AH5LDLY65-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-24",
+          "available": "2026-03-24"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "AAK AB",
+      "listingIds": [
+        "registry:XSTO:BBG000HL0165"
+      ],
+      "issuerLei": "549300GK4LGIDDWJWL07",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "32622000000.0",
+        "cash": "1566000000.0",
+        "equity": "19968000000.0",
+        "netIncome": "3436000000.0",
+        "operatingCashFlow": "862000000.0",
+        "operatingIncome": "4675000000.0",
+        "parentEquity": "19897000000.0",
+        "parentNetIncome": "3429000000.0",
+        "revenue": "46021000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300GK4LGIDDWJWL07-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-13",
+          "available": "2026-04-13"
+        }
+      ],
+      "reportedRevenueMargin": 0.10158405945112015,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.18438502673796792,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "GETINGE AB-B SHS",
+      "listingIds": [
+        "registry:XSTO:BBG000LCKCM6"
+      ],
+      "issuerLei": "5493003PZ4F570G3W735",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "56505000000.0",
+        "cash": "3401000000.0",
+        "equity": "29494000000.0",
+        "netIncome": "2276000000.0",
+        "operatingCashFlow": "3949000000.0",
+        "operatingIncome": "3789000000.0",
+        "parentEquity": "29430000000.0",
+        "parentNetIncome": "2258000000.0",
+        "revenue": "34969000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493003PZ4F570G3W735-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "reportedRevenueMargin": 0.10835311275701336,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.0422275006598047,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "CELLAVISION AB",
+      "listingIds": [
+        "registry:XSTO:BBG000LKHWQ4"
+      ],
+      "issuerLei": "529900IUBZBZ0HXFJ114",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1094888000.0",
+        "cash": "188216000.0",
+        "equity": "887578000.0",
+        "netIncome": "153078000.0",
+        "operatingCashFlow": "200532000.0",
+        "operatingIncome": "202073000.0",
+        "parentEquity": "887578000.0",
+        "revenue": "758968000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900IUBZBZ0HXFJ114-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "reportedRevenueMargin": 0.266247061799707,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.9923740430438505,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "TELIA CO AB",
+      "listingIds": [
+        "registry:XSTO:BBG000M3HZX6"
+      ],
+      "issuerLei": "213800FSR9RNDUOTXO25",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "189251000000.0",
+        "cash": "11527000000.0",
+        "equity": "54820000000.0",
+        "netIncome": "4291000000.0",
+        "operatingCashFlow": "27602000000.0",
+        "operatingIncome": "10426000000.0",
+        "parentEquity": "51069000000.0",
+        "parentNetIncome": "3525000000.0",
+        "revenue": "80982000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800FSR9RNDUOTXO25-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-18",
+          "available": "2026-03-18"
+        }
+      ],
+      "reportedRevenueMargin": 0.1287446593070065,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 2.647419911759064,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "DIOS FASTIGHETER AB",
+      "listingIds": [
+        "registry:XSTO:BBG000PKP8L9"
+      ],
+      "issuerLei": "549300G3VF7LZQ9IW435",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "33364000000.0",
+        "cash": "321000000.0",
+        "equity": "12179000000.0",
+        "netIncome": "808000000.0",
+        "operatingCashFlow": "897000000.0",
+        "operatingIncome": "1828000000.0",
+        "parentEquity": "12179000000.0",
+        "parentNetIncome": "808000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300G3VF7LZQ9IW435-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-09",
+          "available": "2026-03-09"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.4907002188183807,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "REJLERS AB",
+      "listingIds": [
+        "registry:XSTO:BBG000PL0745"
+      ],
+      "issuerLei": "549300K5464VN6QLVB64",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "3967600000.0",
+        "cash": "66900000.0",
+        "equity": "2095800000.0",
+        "netIncome": "200700000.0",
+        "operatingCashFlow": "312800000.0",
+        "operatingIncome": "302100000.0",
+        "parentEquity": "2095800000.0",
+        "parentNetIncome": "197400000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300K5464VN6QLVB64-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-07",
+          "available": "2026-04-07"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.0354187355180404,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "INDUTRADE AB",
+      "listingIds": [
+        "registry:XSTO:BBG000QB05C1"
+      ],
+      "issuerLei": "549300FISLQ6CEFP1867",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "33229000000.0",
+        "cash": "2393000000.0",
+        "equity": "17119000000.0",
+        "liabilities": "16110000000.0",
+        "netIncome": "2562000000.0",
+        "operatingCashFlow": "3990000000.0",
+        "operatingIncome": "3769000000.0",
+        "parentEquity": "17114000000.0",
+        "parentNetIncome": "2560000000.0",
+        "revenue": "32229000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300FISLQ6CEFP1867-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-10",
+          "available": "2026-03-10"
+        }
+      ],
+      "reportedRevenueMargin": 0.11694436687455398,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.0586362430352878,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "STENDORREN FASTIGHETER AB",
+      "listingIds": [
+        "registry:XSTO:BBG00193BR09"
+      ],
+      "issuerLei": "5493003YS3NSPZJ5WU39",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "16721000000.0",
+        "cash": "340000000.0",
+        "equity": "5833000000.0",
+        "netIncome": "173000000.0",
+        "operatingCashFlow": "366000000.0",
+        "parentEquity": "5833000000.0",
+        "revenue": "1050000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493003YS3NSPZJ5WU39-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-29",
+          "available": "2026-04-29"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "BULTEN AB",
+      "listingIds": [
+        "registry:XSTO:BBG001PJBHW3"
+      ],
+      "issuerLei": "549300HUR75YN61F4108",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "4447000000.0",
+        "cash": "289000000.0",
+        "equity": "1766000000.0",
+        "netIncome": "18000000.0",
+        "operatingCashFlow": "429000000.0",
+        "operatingIncome": "141000000.0",
+        "parentEquity": "1723000000.0",
+        "parentNetIncome": "-11000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HUR75YN61F4108-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 3.0425531914893615,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "MANGOLD AB",
+      "listingIds": [
+        "registry:XSTO:BBG0035ZSQZ4"
+      ],
+      "issuerLei": "549300F7ULEE3V59UW34",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1334518000.0",
+        "cash": "162851000.0",
+        "equity": "234315000.0",
+        "liabilities": "1100202000.0",
+        "netIncome": "22753000.0",
+        "operatingCashFlow": "77914000.0",
+        "parentNetIncome": "22753000.0",
+        "revenue": "195905000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300F7ULEE3V59UW34-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-08",
+          "available": "2026-04-08"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 7.493342165485966e-7,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "GRANGES AB",
+      "listingIds": [
+        "registry:XSTO:BBG0077PSKF0"
+      ],
+      "issuerLei": "5493006UG44TYSIXOB13",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "20634000000.0",
+        "cash": "547000000.0",
+        "equity": "10255000000.0",
+        "netIncome": "1058000000.0",
+        "operatingCashFlow": "1342000000.0",
+        "operatingIncome": "1614000000.0",
+        "parentEquity": "9710000000.0",
+        "parentNetIncome": "1015000000.0",
+        "revenue": "28333000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493006UG44TYSIXOB13-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-17",
+          "available": "2026-03-17"
+        }
+      ],
+      "reportedRevenueMargin": 0.0569653760632478,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.8314745972738538,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "NP3 FASTIGHETER AB",
+      "listingIds": [
+        "registry:XSTO:BBG007NFV689"
+      ],
+      "issuerLei": "549300MGVITW8GYJHZ50",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "27543000000.0",
+        "cash": "291000000.0",
+        "equity": "10710000000.0",
+        "netIncome": "1287000000.0",
+        "operatingCashFlow": "1027000000.0",
+        "parentEquity": "10671000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300MGVITW8GYJHZ50-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-10",
+          "available": "2026-04-10"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ALIMAK GROUP AB",
+      "listingIds": [
+        "registry:XSTO:BBG009CB8V14"
+      ],
+      "issuerLei": "549300LC2ER06GDV6565",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "13422000000.0",
+        "cash": "1159000000.0",
+        "equity": "7195000000.0",
+        "netIncome": "604000000.0",
+        "operatingCashFlow": "829000000.0",
+        "operatingIncome": "977000000.0",
+        "parentNetIncome": "604000000.0",
+        "revenue": "6874000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300LC2ER06GDV6565-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-17",
+          "available": "2026-03-17"
+        }
+      ],
+      "reportedRevenueMargin": 0.142129764329357,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.8485158648925282,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "BRAVIDA HOLDING AB",
+      "listingIds": [
+        "registry:XSTO:BBG00B2GTWX9"
+      ],
+      "issuerLei": "549300H88IJGPNNL3T61",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "23460000000.0",
+        "cash": "956000000.0",
+        "equity": "9127000000.0",
+        "liabilities": "14332000000.0",
+        "netIncome": "1234000000.0",
+        "operatingCashFlow": "1453000000.0",
+        "operatingIncome": "1668000000.0",
+        "parentEquity": "9115000000.0",
+        "parentNetIncome": "1231000000.0",
+        "revenue": "28208000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300H88IJGPNNL3T61-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "reportedRevenueMargin": 0.059132161089052754,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.8711031175059952,
+      "balanceGap": 0.00004262574595055413,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ADDLIFE AB-B",
+      "listingIds": [
+        "registry:XSTO:BBG00CDXJ7Y3"
+      ],
+      "issuerLei": "5493005T3M7CD7XWE013",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "12711000000.0",
+        "cash": "813000000.0",
+        "equity": "5447000000.0",
+        "liabilities": "7264000000.0",
+        "netIncome": "562000000.0",
+        "operatingCashFlow": "1392000000.0",
+        "operatingIncome": "993000000.0",
+        "parentEquity": "5443000000.0",
+        "parentNetIncome": "560000000.0",
+        "revenueFromContracts": "10442000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493005T3M7CD7XWE013-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.09509672476537062,
+      "ocfToOperatingIncome": 1.4018126888217524,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ACADEMEDIA AB",
+      "listingIds": [
+        "registry:XSTO:BBG00D0Q4DZ2"
+      ],
+      "issuerLei": "549300H47PGHY4JNKO68",
+      "currency": "SEK",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "metrics": {
+        "assets": "25438000000.0",
+        "cash": "948000000.0",
+        "equity": "7018000000.0",
+        "netIncome": "955000000.0",
+        "operatingCashFlow": "3930000000.0",
+        "operatingIncome": "1947000000.0",
+        "parentNetIncome": "955000000.0",
+        "revenue": "20360000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300H47PGHY4JNKO68-2026-06-30-ESEF-SE-0",
+          "published": "2026-10-22",
+          "available": "2026-10-22"
+        }
+      ],
+      "reportedRevenueMargin": 0.0956286836935167,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 2.0184899845916795,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "KEO CAPITAL AB",
+      "listingIds": [
+        "registry:XSTO:BBG00D1P2JY3"
+      ],
+      "issuerLei": "213800USNX47LQFQQN20",
+      "currency": "USD",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "115492000.0",
+        "cash": "50999000.0",
+        "equity": "98807000.0",
+        "liabilities": "16685000.0",
+        "netIncome": "-24746000.0",
+        "operatingCashFlow": "-3755000.0",
+        "operatingIncome": "-14885000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800USNX47LQFQQN20-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-16",
+          "available": "2026-04-16"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ALLIGATOR BIOSCIENCE AB",
+      "listingIds": [
+        "registry:XSTO:BBG00F5R5G37"
+      ],
+      "issuerLei": "549300E15VI0MB7LXV19",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "110603000.0",
+        "cash": "62198000.0",
+        "equity": "6859000.0",
+        "netIncome": "-51350000.0",
+        "operatingCashFlow": "-155985000.0",
+        "operatingIncome": "-105826000.0",
+        "revenueFromContracts": "514000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300E15VI0MB7LXV19-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": -205.88715953307394,
+      "ocfToOperatingIncome": null,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "SAGAX AB-D",
+      "listingIds": [
+        "registry:XSTO:BBG00F6NXGJ7"
+      ],
+      "issuerLei": "549300LJX28T6OM8DT95",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "88506000000.0",
+        "cash": "16000000.0",
+        "equity": "42792000000.0",
+        "liabilities": "45714000000.0",
+        "netIncome": "4081000000.0",
+        "operatingCashFlow": "3617000000.0",
+        "parentEquity": "42622000000.0",
+        "parentNetIncome": "4048000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300LJX28T6OM8DT95-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-16",
+          "available": "2026-04-16"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "MIPS AB",
+      "listingIds": [
+        "registry:XSTO:BBG00G6Q7WG5"
+      ],
+      "issuerLei": "549300LZSA4S0L54VQ25",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1307000000.0",
+        "cash": "214000000.0",
+        "equity": "562000000.0",
+        "netIncome": "120000000.0",
+        "operatingCashFlow": "148000000.0",
+        "operatingIncome": "156000000.0",
+        "revenue": "533000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300LZSA4S0L54VQ25-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-19",
+          "available": "2026-03-19"
+        }
+      ],
+      "reportedRevenueMargin": 0.2926829268292683,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.9487179487179487,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "AMBEA AB",
+      "listingIds": [
+        "registry:XSTO:BBG00G90FCF5"
+      ],
+      "issuerLei": "549300AEVNZRHYI5HV24",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "20475000000.0",
+        "cash": "133000000.0",
+        "equity": "5200000000.0",
+        "netIncome": "665000000.0",
+        "operatingCashFlow": "2169000000.0",
+        "operatingIncome": "1379000000.0",
+        "parentNetIncome": "665000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300AEVNZRHYI5HV24-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.5728788977519943,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ACTIC GROUP AB",
+      "listingIds": [
+        "registry:XSTO:BBG00GBNWL72"
+      ],
+      "issuerLei": "549300HI1JEY110HXM08",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1321428000.0",
+        "cash": "90213000.0",
+        "equity": "234319000.0",
+        "liabilities": "1087110000.0",
+        "netIncome": "78380000.0",
+        "operatingCashFlow": "183400000.0",
+        "operatingIncome": "120193000.0",
+        "parentEquity": "233577000.0",
+        "parentNetIncome": "77892000.0",
+        "revenue": "762254000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HI1JEY110HXM08-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-15",
+          "available": "2026-04-15"
+        }
+      ],
+      "reportedRevenueMargin": 0.15768103545537315,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.525879210935745,
+      "balanceGap": -7.567570840030634e-7,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "INSTALCO AB",
+      "listingIds": [
+        "registry:XSTO:BBG00GM92TM0"
+      ],
+      "issuerLei": "549300DZ9ONT2AXY4029",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "10267000000.0",
+        "cash": "348000000.0",
+        "equity": "3397000000.0",
+        "liabilities": "6870000000.0",
+        "netIncome": "376000000.0",
+        "operatingCashFlow": "1010000000.0",
+        "operatingIncome": "668000000.0",
+        "parentEquity": "3228000000.0",
+        "parentNetIncome": "344000000.0",
+        "revenue": "13598000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300DZ9ONT2AXY4029-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-18",
+          "available": "2026-03-18"
+        }
+      ],
+      "reportedRevenueMargin": 0.04912487130460362,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.5119760479041917,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "BOOZT AB",
+      "listingIds": [
+        "registry:XSTO:BBG00GNN0V81"
+      ],
+      "issuerLei": "549300HOEUKTVLRKQQ57",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "5704000000.0",
+        "cash": "1098000000.0",
+        "equity": "2793000000.0",
+        "liabilities": "2911000000.0",
+        "netIncome": "301000000.0",
+        "operatingCashFlow": "1032000000.0",
+        "operatingIncome": "404000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HOEUKTVLRKQQ57-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-23",
+          "available": "2026-03-23"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 2.5544554455445545,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ESSITY AKTIEBOLAG-A",
+      "listingIds": [
+        "registry:XSTO:BBG00GV10D71",
+        "registry:XSTO:BBG00GV10DH0"
+      ],
+      "issuerLei": "549300G8E6YUVJ1DA153",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "167116000000.0",
+        "cash": "8487000000.0",
+        "equity": "86040000000.0",
+        "netIncome": "12718000000.0",
+        "operatingCashFlow": "15459000000.0",
+        "operatingIncome": "18531000000.0",
+        "parentEquity": "85625000000.0",
+        "parentNetIncome": "12656000000.0",
+        "revenue": "138494000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300G8E6YUVJ1DA153-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-02",
+          "available": "2026-03-02"
+        }
+      ],
+      "reportedRevenueMargin": 0.13380363048218696,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.8342237332038206,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "FASTIGHETS AB TRIANON",
+      "listingIds": [
+        "registry:XSTO:BBG00GVM2L02"
+      ],
+      "issuerLei": "213800SWOEKEF29R3C35",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "13701800000.0",
+        "cash": "138400000.0",
+        "equity": "5312400000.0",
+        "netIncome": "308600000.0",
+        "operatingCashFlow": "212300000.0",
+        "operatingIncome": "217200000.0",
+        "parentEquity": "5312400000.0",
+        "parentNetIncome": "308600000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800SWOEKEF29R3C35-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.9774401473296501,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "Q-LINEA AB",
+      "listingIds": [
+        "registry:XSTO:BBG00MJLWLZ4"
+      ],
+      "issuerLei": "549300BXVB4XRM8WSC73",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "369668000.0",
+        "cash": "258106000.0",
+        "equity": "338004000.0",
+        "liabilities": "31665000.0",
+        "netIncome": "-182485000.0",
+        "operatingCashFlow": "-162120000.0",
+        "operatingIncome": "-176688000.0",
+        "parentEquity": "338004000.0",
+        "parentNetIncome": "-182485000.0",
+        "revenue": "11098000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300BXVB4XRM8WSC73-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-24",
+          "available": "2026-04-24"
+        }
+      ],
+      "reportedRevenueMargin": -15.920706433591638,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": -0.000002705130008548211,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "VIAPLAY GROUP AB-A",
+      "listingIds": [
+        "registry:XSTO:BBG00NKG5HL5"
+      ],
+      "issuerLei": "5493006E0IJD0DHJSR89",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "19000000000.0",
+        "cash": "1132000000.0",
+        "equity": "2291000000.0",
+        "liabilities": "16709000000.0",
+        "netIncome": "-1267000000.0",
+        "operatingIncome": "-486000000.0",
+        "parentNetIncome": "-1267000000.0",
+        "revenueFromContracts": "17682000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493006E0IJD0DHJSR89-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": -0.027485578554462164,
+      "ocfToOperatingIncome": null,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ELECTROLUX PROFESSIONAL AB-B",
+      "listingIds": [
+        "registry:XSTO:BBG00S8Y04V2"
+      ],
+      "issuerLei": "254900KI62Q46ZWD8084",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "13045000000.0",
+        "cash": "854000000.0",
+        "equity": "5523000000.0",
+        "netIncome": "736000000.0",
+        "operatingIncome": "1016000000.0",
+        "parentEquity": "5523000000.0",
+        "parentNetIncome": "736000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900KI62Q46ZWD8084-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ANNEHEM FASTIGHETER AB-B",
+      "listingIds": [
+        "registry:XSTO:BBG00YCNW1R4"
+      ],
+      "issuerLei": "5493001IZXU12M8NYV95",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "5287300000.0",
+        "cash": "215800000.0",
+        "equity": "2568000000.0",
+        "liabilities": "2719300000.0",
+        "netIncome": "-4400000.0",
+        "operatingCashFlow": "142600000.0",
+        "operatingIncome": "108600000.0",
+        "parentNetIncome": "-4400000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493001IZXU12M8NYV95-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.3130755064456723,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "YUBICO AB",
+      "listingIds": [
+        "registry:XSTO:BBG00ZL78BL7"
+      ],
+      "issuerLei": "549300I9RBIU9DW59H39",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "2214400000.0",
+        "cash": "895000000.0",
+        "equity": "1659900000.0",
+        "liabilities": "554600000.0",
+        "netIncome": "128100000.0",
+        "operatingCashFlow": "254300000.0",
+        "operatingIncome": "199900000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300I9RBIU9DW59H39-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-07",
+          "available": "2026-04-07"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.272136068034017,
+      "balanceGap": -0.00004515895953757225,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "HEMNET GROUP AB",
+      "listingIds": [
+        "registry:XSTO:BBG00ZYVMKP0"
+      ],
+      "issuerLei": "5493008VIU67J3HUAR07",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "2097400000.0",
+        "cash": "103300000.0",
+        "equity": "1072200000.0",
+        "netIncome": "520600000.0",
+        "operatingCashFlow": "598100000.0",
+        "operatingIncome": "673800000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493008VIU67J3HUAR07-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.8876521222914812,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "SLEEP CYCLE AB",
+      "listingIds": [
+        "registry:XSTO:BBG0118K5KK1"
+      ],
+      "issuerLei": "549300I6C77EO26G2U47",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "200148000.0",
+        "cash": "120846000.0",
+        "equity": "71833000.0",
+        "netIncome": "53209000.0",
+        "operatingCashFlow": "52931000.0",
+        "operatingIncome": "65960000.0",
+        "parentEquity": "71833000.0",
+        "revenue": "247879000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300I6C77EO26G2U47-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-12",
+          "available": "2026-03-12"
+        }
+      ],
+      "reportedRevenueMargin": 0.26609757179914395,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 0.8024711946634324,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ACAST AB",
+      "listingIds": [
+        "registry:XSTO:BBG011BZQT95"
+      ],
+      "issuerLei": "5493004UROJFQSP6RC85",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "2124055000.0",
+        "cash": "589334000.0",
+        "equity": "1181277000.0",
+        "netIncome": "-112411000.0",
+        "operatingCashFlow": "62176000.0",
+        "operatingIncome": "-18035000.0",
+        "parentEquity": "1181277000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493004UROJFQSP6RC85-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-17",
+          "available": "2026-04-17"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": null,
+      "balanceGap": null,
+      "flags": [
+        "loss_positive_ocf"
+      ],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "NORDISK BERGTEKNIK AB-B",
+      "listingIds": [
+        "registry:XSTO:BBG012Q9GH92"
+      ],
+      "issuerLei": "549300AVDXS5RAHMDK92",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "3404500000.0",
+        "cash": "58300000.0",
+        "equity": "1225700000.0",
+        "netIncome": "28500000.0",
+        "operatingCashFlow": "237600000.0",
+        "operatingIncome": "125600000.0",
+        "parentEquity": "1225700000.0",
+        "parentNetIncome": "28500000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300AVDXS5RAHMDK92-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": null,
+      "ocfToOperatingIncome": 1.89171974522293,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ENGCON AB",
+      "listingIds": [
+        "registry:XSTO:BBG01836R8F1"
+      ],
+      "issuerLei": "549300EMZ2B768S85S50",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "1210000000.0",
+        "cash": "42000000.0",
+        "equity": "708000000.0",
+        "liabilities": "502000000.0",
+        "netIncome": "223000000.0",
+        "operatingCashFlow": "95000000.0",
+        "operatingIncome": "321000000.0",
+        "parentEquity": "685000000.0",
+        "parentNetIncome": "218000000.0",
+        "revenueFromContracts": "1889000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300EMZ2B768S85S50-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.16993118051879302,
+      "ocfToOperatingIncome": 0.29595015576323985,
+      "balanceGap": 0,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    },
+    {
+      "name": "ALLEIMA AB",
+      "listingIds": [
+        "registry:XSTO:BBG019CG5BR1"
+      ],
+      "issuerLei": "529900EBHTYGLA6PGP77",
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "metrics": {
+        "assets": "22531000000.0",
+        "cash": "1891000000.0",
+        "equity": "16516000000.0",
+        "netIncome": "671000000.0",
+        "operatingCashFlow": "2011000000.0",
+        "operatingIncome": "938000000.0",
+        "parentEquity": "16516000000.0",
+        "parentNetIncome": "671000000.0",
+        "revenueFromContracts": "18630000000.0"
+      },
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900EBHTYGLA6PGP77-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-23",
+          "available": "2026-03-23"
+        }
+      ],
+      "reportedRevenueMargin": null,
+      "contractRevenueMargin": 0.05034889962426194,
+      "ocfToOperatingIncome": 2.1439232409381663,
+      "balanceGap": null,
+      "flags": [],
+      "decision": "reported_tag_screen_only",
+      "productionAuthorized": false
+    }
+  ],
+  "productionAuthorized": false
+}

@@ -1,0 +1,1012 @@
+{
+  "asOf": "2026-12-10",
+  "parent": "0c6c53efa01890cfec974047c96e03984286d0f6",
+  "accountingReference": "d4a4397d2422a6c577a4430b5bf10d69366aa8fd",
+  "pins": {
+    "esef": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+    "listing": "a5de7d0d6513ffed101432a2a4b2f1f8673329c4",
+    "expansion": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad",
+    "intake": "e7e8073dd1f46f76e2f87a6e0e4c9c9946ef971b"
+  },
+  "benchmarkCount": 521,
+  "targets": [
+    {
+      "listingId": "grid:XSWX:RSGN",
+      "name": "R&S Group Holding",
+      "lane": "transformers",
+      "annualEsef": null,
+      "rank": 1,
+      "evidenceIds": [
+        "rs-cmd",
+        "rs-opening",
+        "rs-h1"
+      ],
+      "next": "monthly output and deliveries; FY cash capex, net debt and divestment bridge",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "grid:XZAG:KOEI",
+      "name": "KONČAR",
+      "lane": "grid equipment",
+      "annualEsef": null,
+      "rank": 2,
+      "evidenceIds": [
+        "koncar-9m",
+        "koncar-cash",
+        "koncar-capacity",
+        "koncar-foundation"
+      ],
+      "next": "cash-flow screenshot, JV perimeter, asset spend and orders by delivery year",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "NKT.CO",
+      "name": "NKT A/S",
+      "lane": "cables",
+      "annualEsef": null,
+      "rank": 3,
+      "evidenceIds": [
+        "nkt-q3",
+        "nkt-cash"
+      ],
+      "next": "2027 project conversion, milestone payments, plant utilization",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "MTRS.ST",
+      "name": "Munters",
+      "lane": "cooling",
+      "annualEsef": null,
+      "rank": 4,
+      "evidenceIds": [
+        "munters-q3"
+      ],
+      "next": "DCT inventory, direct cash flow and PPE, margin recovery",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "registry:XSTO:BBG000CT59T6",
+      "name": "SYSTEMAIR AB",
+      "lane": "ventilation",
+      "annualEsef": {
+        "listingIds": [
+          "registry:XSTO:BBG000CT59T6"
+        ],
+        "issuerLei": "529900RK1R6HF8KKOI20",
+        "periodStart": "2025-05-01",
+        "periodEnd": "2026-04-30",
+        "currency": "SEK",
+        "metrics": {
+          "assets": "9886500000.0",
+          "cash": "426800000.0",
+          "equity": "6113100000.0",
+          "liabilities": "3773400000.0",
+          "netIncome": "763500000.0",
+          "operatingCashFlow": "1163400000.0",
+          "operatingIncome": "1133800000.0",
+          "parentEquity": "6107700000.0",
+          "parentNetIncome": "760800000.0",
+          "revenue": "12502700000.0"
+        },
+        "filings": [
+          {
+            "url": "https://filings.xbrl.org/filing/529900RK1R6HF8KKOI20-2026-04-30-ESEF-SE-0",
+            "published": "2026-08-06",
+            "available": "2026-08-06"
+          }
+        ],
+        "consolidationVerified": false,
+        "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+      },
+      "rank": 5,
+      "evidenceIds": [
+        "systemair-q2"
+      ],
+      "next": "adjustment note; isolate AI cooling sales and investments",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "grid:XZAG:KODT",
+      "name": "KONČAR Distribution and Special Transformers",
+      "lane": "transformers",
+      "annualEsef": null,
+      "rank": 6,
+      "evidenceIds": [
+        "kodt-intake"
+      ],
+      "next": "retrieve exact exchange consolidated filing, new acquisition effects",
+      "status": "primary_portal_only",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "grid:XZAG:KODT2",
+      "name": "KONČAR Distribution and Special Transformers — preferred",
+      "lane": "transformers",
+      "annualEsef": null,
+      "rank": 7,
+      "evidenceIds": [
+        "kodt-intake"
+      ],
+      "next": "shared issuer filing, separate security lifecycle only",
+      "status": "primary_portal_only",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "grid:XETR:ENR",
+      "name": "Siemens Energy",
+      "lane": "grid equipment",
+      "annualEsef": null,
+      "rank": 8,
+      "evidenceIds": [
+        "siemens-fy"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "PRY.MI",
+      "name": "Prysmian",
+      "lane": "cables",
+      "annualEsef": null,
+      "rank": 9,
+      "evidenceIds": [
+        "prysmian-9m"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "NEX.PA",
+      "name": "Nexans",
+      "lane": "cables",
+      "annualEsef": null,
+      "rank": 10,
+      "evidenceIds": [
+        "nexans-9m"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "ref:XPAR:SU",
+      "name": "Schneider Electric",
+      "lane": "electrification",
+      "annualEsef": null,
+      "rank": 11,
+      "evidenceIds": [
+        "schneider-q3",
+        "schneider-cooling"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "registry:XSTO:BBG00B2GTWX9",
+      "name": "BRAVIDA HOLDING AB",
+      "lane": "installation",
+      "annualEsef": {
+        "listingIds": [
+          "registry:XSTO:BBG00B2GTWX9"
+        ],
+        "issuerLei": "549300H88IJGPNNL3T61",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-12-31",
+        "currency": "SEK",
+        "metrics": {
+          "assets": "23460000000.0",
+          "cash": "956000000.0",
+          "equity": "9127000000.0",
+          "liabilities": "14332000000.0",
+          "netIncome": "1234000000.0",
+          "operatingCashFlow": "1453000000.0",
+          "operatingIncome": "1668000000.0",
+          "parentEquity": "9115000000.0",
+          "parentNetIncome": "1231000000.0",
+          "revenue": "28208000000.0"
+        },
+        "filings": [
+          {
+            "url": "https://filings.xbrl.org/filing/549300H88IJGPNNL3T61-2025-12-31-ESEF-SE-0",
+            "published": "2026-04-01",
+            "available": "2026-04-01"
+          }
+        ],
+        "consolidationVerified": false,
+        "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+      },
+      "rank": 12,
+      "evidenceIds": [
+        "bravida-q3"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "ref:XSTO:ALFA",
+      "name": "Alfa Laval",
+      "lane": "heat transfer",
+      "annualEsef": null,
+      "rank": 13,
+      "evidenceIds": [
+        "alfa-q3"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "ref:XSTO:ABB",
+      "name": "ABB",
+      "lane": "electrification",
+      "annualEsef": null,
+      "rank": 14,
+      "evidenceIds": [
+        "abb-q3"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "ref:XHEL:WRT1V",
+      "name": "Wärtsilä",
+      "lane": "energy equipment",
+      "annualEsef": null,
+      "rank": 15,
+      "evidenceIds": [
+        "wartsila-q3"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "registry:XSTO:BBG000BJ94K5",
+      "name": "BEIJER REF AB",
+      "lane": "cooling distribution",
+      "annualEsef": null,
+      "rank": 16,
+      "evidenceIds": [
+        "beijer-q3"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "KCR.HE",
+      "name": "Konecranes",
+      "lane": "industrial equipment",
+      "annualEsef": null,
+      "rank": 17,
+      "evidenceIds": [
+        "konecranes-q3"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "registry:XSTO:BBG000BHRR37",
+      "name": "AFRY AB",
+      "lane": "engineering",
+      "annualEsef": null,
+      "rank": 18,
+      "evidenceIds": [
+        "afry-q3"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "registry:XOSL:BBG008NN03P2",
+      "name": "MULTICONSULT ASA",
+      "lane": "engineering",
+      "annualEsef": null,
+      "rank": 19,
+      "evidenceIds": [
+        "multiconsult-q3"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "AFG.OL",
+      "name": "AF Gruppen",
+      "lane": "construction",
+      "annualEsef": null,
+      "rank": 20,
+      "evidenceIds": [
+        "af-q3"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    },
+    {
+      "listingId": "VEI.OL",
+      "name": "Veidekke",
+      "lane": "construction",
+      "annualEsef": null,
+      "rank": 21,
+      "evidenceIds": [
+        "veidekke-q3"
+      ],
+      "next": "recover original full statements and exact segment cash/debt/capacity; test perimeter and disclosure basis",
+      "status": "issuer_release_screened",
+      "productionAuthorized": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "rs-cmd",
+      "source": "https://live.deutsche-boerse.com/news/R-S-Groups-Capital-Markets-Day-demonstrates-how-the-Group-is-Stepping-up-in-Power-3ac23a2f-d75e-4acc-9876-577662f2338d",
+      "published": "2026-11-04",
+      "period": "2026-10-31",
+      "currency": "CHF",
+      "scope": "issuer group; plant capex separate",
+      "metrics": {
+        "backlog": 380000000,
+        "plantInvestment": 29000000,
+        "guidanceFYRevenueMin": 410000000,
+        "guidanceFYRevenueMax": 420000000,
+        "paybackTargetMonths": 18
+      },
+      "notes": "Issuer reports operations began October 2026, inauguration 2026-11-03. Payback target not realized cash flow; no full output claim.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "rs-opening",
+      "source": "https://the-rsgroup.com/pl/rs-group-opens-new-power-transformer-plant-in-lodz-expanding-capacity-for-europes-energy-infrastructure/",
+      "published": "2026-11-05",
+      "period": "2026-11-03",
+      "currency": null,
+      "scope": "ZREW facility",
+      "metrics": {
+        "areaSquareMetres": 20000,
+        "outputTargetMultiplier": 2,
+        "targetYear": 2028
+      },
+      "notes": "Opening completed; doubling ZREW output is 2028 target, not current group capacity.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "rs-h1",
+      "source": "https://live.deutsche-boerse.com/news/R-S-Group-publishes-Semi-annual-Report-2026-98c342ed-b66e-4056-9c35-a3e771c8a42e",
+      "published": "2026-09-16",
+      "period": "2026-01-01/2026-06-30",
+      "currency": "CHF",
+      "scope": "group",
+      "metrics": {
+        "netSales": 179200000,
+        "priorReportedSales": 206300000,
+        "priorAdjustedSales": 201400000,
+        "backlog": 357900000,
+        "priorBacklog": 305700000,
+        "orderIntake": 216800000,
+        "priorAdjustedOrderIntake": 240600000,
+        "issuerFCF": 11500000,
+        "netFinancialDebt": 71400000,
+        "priorYearEndNetFinancialDebt": 62900000,
+        "EBITDA": 34000000
+      },
+      "notes": "Divestment affects comparative basis; equipment delivery H2 impacts cash capex.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "koncar-9m",
+      "source": "https://koncar.hr/en/news/revenue-exceeds-eur-1-billion-first-nine-months-eur-175-billion-new-orders-secured",
+      "published": "2026-10-29",
+      "period": "2026-01-01/2026-09-30",
+      "currency": "EUR",
+      "scope": "group",
+      "metrics": {
+        "sales": 1095900000,
+        "EBITDA": 232900000,
+        "netProfit": 230600000,
+        "orderIntakeRounded": 1750000000,
+        "backlogRounded": 3300000000,
+        "ordersFor2027AndBeyond": 2760000000,
+        "reportedSalesGrowthPct": 19.9
+      },
+      "notes": "Reported growth not organic; backlog not revenue; net profit attribution needs notes.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "koncar-cash",
+      "source": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf#page=21",
+      "published": "2026-10-29",
+      "period": "2026-01-01/2026-09-30",
+      "currency": "EUR",
+      "scope": "unaudited consolidated direct cash flow; ADP 014 and 022",
+      "metrics": {
+        "ocf": 175676610,
+        "priorOcf": 182701233,
+        "ppeAndIntangibleCashPayments": 61724490,
+        "priorPpeAndIntangibleCashPayments": 55549594
+      },
+      "notes": "Combined tangible/intangible cash purchases, not PPE only. Text extracted; screenshot unavailable, secondary visual review HOLD.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "koncar-capacity",
+      "source": "https://www.koncar.hr/en/news/koncar-secures-eu320-million-investment-support-package-consortium-leading-international-and",
+      "published": "2026-07-30",
+      "period": "2026-07-30",
+      "currency": "EUR",
+      "scope": "group announced investment plan",
+      "metrics": {
+        "financingSupport": 320000000,
+        "projectValue": 370000000,
+        "threeYearPlan": 550000000,
+        "combinedPartnerPlanLowerBound": 800000000
+      },
+      "notes": "Overlapping amounts not additive. Funding not cash spend. Partner project scope separately reviewed.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "koncar-foundation",
+      "source": "https://www.koncar.hr/en/news/foundation-stone-laid-for-expansion-koncar-power-transformers-factory-zagrebs-jankomir",
+      "published": "2026-05-05",
+      "period": "2026-05-05",
+      "currency": null,
+      "scope": "KONČAR Power Transformers Ltd",
+      "metrics": {},
+      "notes": "Foundation ceremony completed, not commissioning.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "kodt-intake",
+      "source": "https://koncar.hr/en/dist/dst-investitors",
+      "published": null,
+      "period": "2026-09-30",
+      "currency": null,
+      "scope": "same issuer KODT and KODT2",
+      "metrics": {},
+      "notes": "Primary investor portal located; 9M report mirror identified, original exact filing not recovered here. No duplicate issuer sum or adjustment.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "nkt-q3",
+      "source": "https://investors.nkt.com/financial-reports/nkt-as-interim-report-q1-q3-2026-continued-solid-financial-and-operational-execution/",
+      "published": "2026-11-19",
+      "period": "2026-07-01/2026-09-30",
+      "currency": "EUR",
+      "scope": "group cash and sales; transmission backlog only",
+      "metrics": {
+        "revenue": 966000000,
+        "priorRevenue": 936000000,
+        "standardMetalRevenue": 673000000,
+        "priorStandardMetalRevenue": 726000000,
+        "organicGrowthPct": -7,
+        "transmissionBacklog": 12400000000,
+        "priorQuarterBacklog": 13000000000,
+        "excludedTennetAwardsLowerBound": 2500000000,
+        "netInterestBearingDebt": -471000000,
+        "issuerFCF": -127000000
+      },
+      "notes": "Backlog decline reflects execution; awards separate. Negative net debt is net cash under issuer definition.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "nkt-cash",
+      "source": "https://investors.nkt.com/files/Public/23044/4426667/nkt-interim-report-q1-q3-2026.pdf",
+      "published": "2026-11-19",
+      "period": "2026-01-01/2026-09-30",
+      "currency": "EUR",
+      "scope": "group cash flow statement, EURm scaled once",
+      "metrics": {
+        "ocf": -64000000,
+        "priorOcf": -74000000,
+        "ppePayments": 374000000,
+        "priorPpePayments": 475000000,
+        "intangiblePayments": 30000000,
+        "priorIntangiblePayments": 36000000,
+        "issuerFCF": -468000000,
+        "priorIssuerFCF": -585000000,
+        "workingCapitalChange": -354000000,
+        "priorWorkingCapitalChange": -367000000,
+        "q3Ocf": 27000000,
+        "priorQ3Ocf": 68000000,
+        "q3PpePayments": 145000000
+      },
+      "notes": "Q3 and 9M fields explicitly separated. Issuer FCF includes intangibles; not simple PPE-only FCF. Denmark ramp-up slower; Portugal inaugurated Oct; Q4 contribution expected; Karlskrona Q2 2027, Cologne and vessel 2027 plans.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "munters-q3",
+      "source": "https://news.cision.com/munters-group-ab/r/significant-order-growth-as-operational-improvements-progress,c4414224",
+      "published": "2026-10-23",
+      "period": "2026-07-01/2026-09-30",
+      "currency": "SEK",
+      "scope": "group; DCT segment drivers",
+      "metrics": {
+        "reportedOrderGrowthPct": 70,
+        "reportedSalesGrowthPct": 18,
+        "leverage": 3.4,
+        "priorQuarterLeverage": 3.2
+      },
+      "notes": "Negative OCF, inventory build and advances, DCT component shortages and ramp inefficiencies; numeric OCF and capex not recovered from this release.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "systemair-q2",
+      "source": "https://group.systemair.com/news/press-releases/2026/systemair-ab-interim-report-q2-202627-aug-oct/",
+      "published": "2026-12-10",
+      "period": "2026-08-01/2026-10-31",
+      "currency": "SEK",
+      "scope": "group",
+      "metrics": {
+        "sales": 3505000000,
+        "priorSales": 3271000000,
+        "organicGrowthPct": 4,
+        "reportedEBIT": 268000000,
+        "priorEBIT": 390000000,
+        "adjustedEBIT": 384000000,
+        "priorAdjustedEBIT": 390000000,
+        "ocf": 347000000,
+        "priorOcf": 328000000,
+        "h1Ocf": 530000000,
+        "priorH1Ocf": 546000000
+      },
+      "notes": "Quarter EBIT adjustment gap 116m; cause requires notes; H1 OCF separate May-Oct.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "siemens-fy",
+      "source": "https://www.siemens-energy.com/content/siemensenergy-aem/global/en/home/press-releases/siemens-energy-reports-record-year-and-sets-ambitious-targets-fo.html",
+      "published": "2026-11-11",
+      "period": "2025-10-01/2026-09-30",
+      "currency": "EUR",
+      "scope": "group, grid segment separate",
+      "metrics": {
+        "revenue": 44200000000,
+        "comparableGrowthPct": 15.5,
+        "orders": 68100000000,
+        "backlog": 164000000000,
+        "gridOrders": 24000000000,
+        "gridOrdersComparableGrowthPct": 14.5,
+        "profitBeforeSpecialItems": 5500000000,
+        "issuerFcfPreTax": 8800000000,
+        "gridFcfPreTax": 4100000000
+      },
+      "notes": "Customer advances contribute; FCF pre-tax not standardized; existing-site expansions contribute to output per issuer.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "prysmian-9m",
+      "source": "https://na.prysmian.com/sites/na.prysmian.com/files/media/documents/PR_Prysmian%20to%20Exceed%202028%20Financial%20Targets%20Two%20Years%20Early%2C%20Raises%202026%20Guidance%20Again%20After%20its%20Best%20Quarter%20to%20Date.pdf#page=4",
+      "published": "2026-10-29",
+      "period": "2026-01-01/2026-09-30",
+      "currency": "EUR",
+      "scope": "group and separate transmission/power grid segments",
+      "metrics": {
+        "groupRevenueCurrentMetal": 17656000000,
+        "groupOrganicGrowthPct": 9.2,
+        "transmissionRevenue": 2724000000,
+        "priorTransmissionRevenue": 2363000000,
+        "transmissionOrganicGrowthPct": 13.2,
+        "transmissionAdjustedEBITDA": 538000000,
+        "powerGridRevenue": 3397000000,
+        "priorPowerGridRevenue": 2850000000,
+        "powerGridAdjustedEBITDA": 377000000,
+        "priorPowerGridAdjustedEBITDA": 375000000,
+        "transmissionBacklogOct29": 16500000000,
+        "excludedAwardedProjectsApprox": 2000000000
+      },
+      "notes": "Backlog as of Oct 29 includes Xtera, acquired Oct 13; Atkore closed Oct 19. Current-metal vs standard-metal margins distinct.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "nexans-9m",
+      "source": "https://www.nexans.com/regulated-informations/9m-2026-financial-information-press-release/",
+      "published": null,
+      "period": "2026-01-01/2026-09-30",
+      "currency": "EUR",
+      "scope": "group standard sales; PWR-Transmission backlog",
+      "metrics": {
+        "standardSales": 4946700000,
+        "reportedGrowthPct": 10.1,
+        "organicGrowthPct": 3.9,
+        "scopeGrowthPct": 5.6,
+        "fxPct": 0.6,
+        "adjustedBacklog": 7800000000,
+        "bondIssued": 500000000,
+        "bondRatePct": 4.25
+      },
+      "notes": "Acquisition contribution larger than organic; bond refinancing bridge loan, not total debt.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "schneider-q3",
+      "source": "https://www.se.com/ww/en/about-us/investor-relations/financial-results/",
+      "published": "2026-10-16",
+      "period": "2026-07-01/2026-09-30",
+      "currency": "EUR",
+      "scope": "group",
+      "metrics": {
+        "revenueRounded": 11500000000,
+        "organicGrowthPct": 17
+      },
+      "notes": "Data-center demand growth distinguished from revenue; acquisition announcement not treated as closing.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "schneider-cooling",
+      "source": "https://www.se.com/uk/en/about-us/newsroom/news/press-releases/Schneider-Electric-industrialises-European-liquid-cooling-manufacturing-capacity-to-underpin-AI-data-centre-demand-6b06a4e7e9b60ef0230a1d8f/",
+      "published": null,
+      "period": "2026-12-10",
+      "currency": null,
+      "scope": "Conselve facility Italy",
+      "metrics": {
+        "liquidCoolingCapacityMultiplier": 2,
+        "chillerCapacityGrowthTargetPct": 50
+      },
+      "notes": "Issuer expansion announcement; chiller target end 2026; physical units and achieved output not independently established.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "konecranes-q3",
+      "source": "https://investors.konecranes.com/press/konecranes-plcs-interim-report-january-september-2026-strong-deliveries-third-quarter-2491800",
+      "published": "2026-10-23",
+      "period": "2026-07-01/2026-09-30",
+      "currency": "EUR",
+      "scope": "group",
+      "metrics": {
+        "orderIntake": 1011300000,
+        "priorOrderIntake": 1148600000,
+        "issuerFCF": 145800000,
+        "priorIssuerFCF": 214200000
+      },
+      "notes": "Order intake fell; industrial handling not pure grid exposure.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "af-q3",
+      "source": "https://www.afgruppen.com/news/2026/11/strong-growth-and-good-results-in-the-3rd-quarter/",
+      "published": "2026-11-13",
+      "period": "2026-07-01/2026-09-30",
+      "currency": "NOK",
+      "scope": "group",
+      "metrics": {
+        "revenue": 8881000000,
+        "priorRevenue": 7803000000,
+        "backlog": 45958000000,
+        "priorBacklog": 44382000000,
+        "netInterestBearingReceivables": 959000000
+      },
+      "notes": "Construction mix; no grid revenue inference.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "veidekke-q3",
+      "source": "https://www.veidekke.com/investor-relations/company-disclosures/veidekke-q3-2026-results/",
+      "published": "2026-11-12",
+      "period": "2026-07-01/2026-09-30",
+      "currency": "NOK",
+      "scope": "group",
+      "metrics": {
+        "orders": 8300000000,
+        "backlog": 52600000000,
+        "pretaxProfit": 904000000,
+        "priorPretaxProfit": 721000000
+      },
+      "notes": "General construction; isolate infrastructure contracts.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "abb-q3",
+      "source": "https://view.news.eu.nasdaq.com/view?id=bc2e3fa6a9610212b4b80fb8be5baec89&lang=en&src=listed",
+      "published": "2026-10-20",
+      "period": "2026-07-01/2026-09-30",
+      "currency": "USD",
+      "scope": "group US GAAP",
+      "metrics": {},
+      "notes": "Record orders; use original statements, separate acquisition and portfolio effects. No GAAP comparability promotion.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "alfa-q3",
+      "source": "https://www.alfalaval.com/media/news/investors/2026/alfa-laval-ab-publ-interim-report-1-july-30-september-2026/",
+      "published": "2026-10-27",
+      "period": "2026-07-01/2026-09-30",
+      "currency": "SEK",
+      "scope": "group",
+      "metrics": {
+        "orderIntake": 23233000000,
+        "priorOrderIntake": 17068000000
+      },
+      "notes": "Reported amounts; isolate heat-transfer/data-center scope.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "wartsila-q3",
+      "source": "https://www.wartsila.com/gbr/media/news/27-10-2026-wartsila-s-interim-report-january-september-2026-3806530",
+      "published": "2026-10-27",
+      "period": "2026-07-01/2026-09-30",
+      "currency": "EUR",
+      "scope": "group",
+      "metrics": {},
+      "notes": "Issuer reports strong orders, improved profitability; isolate data-center power contracts.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "multiconsult-q3",
+      "source": "https://www.multiconsultgroup.com/investor-relations/news/news-item/2026/november/multiconsult-third-quarter-2026-results/",
+      "published": null,
+      "period": "2026-09-30",
+      "currency": "NOK",
+      "scope": "group",
+      "metrics": {
+        "backlog": 3823000000,
+        "priorBacklog": 4316000000
+      },
+      "notes": "Framework agreements separately disclosed; no assumption of backlog conversion.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "afry-q3",
+      "source": "https://afry.com/en/investor-relations",
+      "published": "2026-10-22",
+      "period": "2026-09-30",
+      "currency": "SEK",
+      "scope": "group",
+      "metrics": {
+        "backlog": 22100000000,
+        "priorBacklog": 20400000000
+      },
+      "notes": "Order book; energy engineering segment needed.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "beijer-q3",
+      "source": "https://view.news.eu.nasdaq.com/view?id=bd4dafdaada30687a5276f758b60c13af&lang=en&src=listed",
+      "published": null,
+      "period": "2026-07-01/2026-09-30",
+      "currency": "SEK",
+      "scope": "group",
+      "metrics": {
+        "reportedSalesGrowthPct": 20,
+        "reportedEBITAGrowthPct": 19,
+        "ocfLowerBound": 2000000000
+      },
+      "notes": "Acquisitions explicitly relevant; OCF lower bound, not exact value.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "bravida-q3",
+      "source": "https://view.news.eu.nasdaq.com/view?id=b78a7837243258887163ccb65e6113ae9&lang=en&src=listed",
+      "published": null,
+      "period": "2026-07-01/2026-09-30",
+      "currency": "SEK",
+      "scope": "group",
+      "metrics": {
+        "orderIntake": 10317000000,
+        "backlog": 24216000000,
+        "orderGrowthPct": 72,
+        "backlogGrowthPct": 48,
+        "organicGrowthPct": 9,
+        "netSales": 7027000000,
+        "ocf": 800000000
+      },
+      "notes": "Orders are not revenue; issuer notes seasonality and payment timing.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "eai-9m",
+      "source": "https://electroalfa.ro/nachricht/electro-alfa-international-reports-over-ron-634mn-revenues/",
+      "published": "2026-11-20",
+      "period": "2026-01-01/2026-09-30",
+      "currency": "RON",
+      "scope": "group and manufacturing segment",
+      "metrics": {
+        "revenue": 634100000,
+        "reportedGrowthPct": 32.3,
+        "EBITDA": 77400000,
+        "netProfit": 61700000,
+        "manufacturingExternalRevenue": 343000000,
+        "manufacturingOperatingProfit": 43200000
+      },
+      "notes": "BVB EAI listed 2026-03-03. Acquisitions contribute; manufacturing figures separate from group. Not added to benchmark.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "eai-factory",
+      "source": "https://electroalfa.ro/nouvelles/electro-alfa-international-and-sgb-smit-group-inaugurate-the-sgb-alfa-factory-a-strategic-investment-for-the-regional-energy-industry/",
+      "published": "2026-07-01",
+      "period": "2026-07-01",
+      "currency": "EUR",
+      "scope": "SGB-ELECTROALFA joint factory",
+      "metrics": {
+        "investmentApprox": 20000000
+      },
+      "notes": "Inaugurated; JV consolidation share and utilization unknown.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "kolektor",
+      "source": "https://www.kolektor.com/en/about-us/media/news/kolektor-etra-beograd-pursues-ambitious-development-plans-with-new-production-hall-2026-09-28",
+      "published": "2026-09-28",
+      "period": "2026-09-28",
+      "currency": "EUR",
+      "scope": "Barajevo plant, private group",
+      "metrics": {
+        "investment": 21500000,
+        "reportedAnnualUnitsApprox": 70,
+        "targetAnnualUnits2030": 150,
+        "newHallSquareMetres": 3100
+      },
+      "notes": "New hall opened; output 150 is target; smaller transformer manufacturing shifts free Ljubljana capacity; no direct customer inference.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "newcap-scale",
+      "source": "https://www.newcap.dk/wordpress/wp-content/uploads/2026/03/NewCap_AR2025.pdf#page=4",
+      "published": null,
+      "period": "2025-01-01/2025-12-31",
+      "currency": "DKK",
+      "scope": "group annual report page 4, t.DKK",
+      "metrics": {
+        "feeRevenue": 11965000,
+        "profitBeforeFinancialItems": 5969000,
+        "netProfit": 4973000,
+        "assets": 28130000,
+        "equity": 25713000,
+        "liabilities": 2417000,
+        "ppeInvestment": 0,
+        "retainedRevenue": 11965000000,
+        "retainedAssets": 28130000000
+      },
+      "notes": "Confirmed 1000x mismatch for multiple absolute fields, screenshot reviewed. Root cause not established; quarantine, no auto division. Ratios can conceal uniform scale error.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "iea",
+      "source": "https://www.iea.org/news/rising-component-prices-and-supply-chain-pressures-are-hindering-the-development-of-transmission-grid-infrastructure",
+      "published": "2025-02-25",
+      "period": "2025-02-25",
+      "currency": null,
+      "scope": "industry survey",
+      "metrics": {
+        "cableLeadTimeYearsMin": 2,
+        "cableLeadTimeYearsMax": 3,
+        "largeTransformerLeadTimeYearsUpper": 4
+      },
+      "notes": "Structural shortage established public knowledge, not original.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    },
+    {
+      "id": "rs-media",
+      "source": "https://transformer-technology.com/power-transformers/news/rs-inaugurates-35-6m-power-transformer-plant-in-poland/",
+      "published": null,
+      "period": "2026-11",
+      "currency": null,
+      "scope": "trade press",
+      "metrics": {},
+      "notes": "Opening and payback already reported externally; no originality claim.",
+      "sourceBytesArchived": false,
+      "productionAuthorized": false
+    }
+  ],
+  "calculations": {
+    "rsBacklogChangeFromJunePct": 6.17490919251189,
+    "rsH1ReportedSalesChangePct": -13.136209403780907,
+    "rsH1AdjustedComparisonPct": -11.022840119165844,
+    "koncarBacklog2027PlusSharePct": 83.63636363636363,
+    "koncarOcfChangePct": -3.8448689615575793,
+    "koncarSimpleCombinedPpeIntangibleFcf": 113952120,
+    "koncarPriorSimpleCombinedPpeIntangibleFcf": 127151639,
+    "nktSimplePpeOnlyFcf9m": -438000000,
+    "nktIssuerFCF9m": -468000000,
+    "systemairQuarterAdjustmentGap": 116000000,
+    "systemairReportedEbitChangePct": -31.28205128205128,
+    "systemairAdjustedEbitChangePct": -1.538461538461533,
+    "kolektorTargetGrowthPct": 114.28571428571428,
+    "eaiManufacturingOperatingMarginPct": 12.594752186588924
+  },
+  "calculationPolicy": "Descriptive arithmetic on rounded or reported inputs; no original market-knowledge claim; no forecast. Same issuer/scope/unit/date required; no TTM.",
+  "externalQueue": [
+    {
+      "name": "Electro-Alfa International",
+      "ticker": "EAI",
+      "priority": 1,
+      "listingMembership": "not added; verify existing ID separately",
+      "evidenceIds": [
+        "eai-9m",
+        "eai-factory"
+      ]
+    },
+    {
+      "name": "Kolektor Etra",
+      "priority": 2,
+      "evidenceIds": [
+        "kolektor"
+      ],
+      "status": "private group research; verify ownership and accounts"
+    },
+    {
+      "name": "SGB-SMIT",
+      "priority": 3,
+      "evidenceIds": [
+        "eai-factory"
+      ],
+      "status": "JV perimeter and ownership research"
+    }
+  ],
+  "novelty": {
+    "established": [
+      "IEA structural shortage",
+      "R&S opening already covered by trade press",
+      "all issuer statements publicly disclosed"
+    ],
+    "originalCalculations": [
+      "rsBacklogChangeFromJunePct",
+      "rsH1ReportedSalesChangePct",
+      "rsH1AdjustedComparisonPct",
+      "koncarBacklog2027PlusSharePct",
+      "koncarOcfChangePct",
+      "koncarSimpleCombinedPpeIntangibleFcf",
+      "koncarPriorSimpleCombinedPpeIntangibleFcf",
+      "nktSimplePpeOnlyFcf9m",
+      "nktIssuerFCF9m",
+      "systemairQuarterAdjustmentGap",
+      "systemairReportedEbitChangePct",
+      "systemairAdjustedEbitChangePct",
+      "kolektorTargetGrowthPct",
+      "eaiManufacturingOperatingMarginPct"
+    ],
+    "potentiallyUnderreported": [
+      "NewCap retained-vs-primary scale discrepancy (internal data finding)",
+      "cross-company conversion and working-capital comparison",
+      "Kolektor and Electro-Alfa manufacturing milestones"
+    ],
+    "claim": "No exhaustive prior research or analyst consensus search; no assertion of market originality."
+  },
+  "productionAuthorized": false,
+  "valuationAuthorized": false,
+  "ttmAuthorized": false
+}
