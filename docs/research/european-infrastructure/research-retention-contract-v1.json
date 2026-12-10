@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "proposed_research_retention_contract",
+  "status": "research_design_only",
+  "layers": [
+    {
+      "name": "original_source",
+      "required": [
+        "provider",
+        "stableSourceId",
+        "retrievedAtUTC",
+        "originalMediaType",
+        "sha256",
+        "byteLength",
+        "rightsBasis",
+        "storageObjectKey"
+      ],
+      "rules": "Retain permitted original bytes in approved archive; never label a link or transcription as original bytes. No secrets or contact data in public repo. Restricted sources segregated."
+    },
+    {
+      "name": "normalized_observation",
+      "required": [
+        "sourceId",
+        "sourceDigestOrNull",
+        "entityIdentity",
+        "publicationDate",
+        "eventDateOrNull",
+        "valueOrNull",
+        "currencyOrNull",
+        "scope",
+        "version",
+        "evidenceStatus"
+      ],
+      "rules": "Append revisions, preserve missing values and corrections. No inferred winner or value."
+    },
+    {
+      "name": "research_derivation",
+      "required": [
+        "inputPins",
+        "methodVersion",
+        "result",
+        "limitations",
+        "reviewStatus"
+      ],
+      "rules": "Reproducible; research-only until separately authorized."
+    }
+  ],
+  "procurementStatus": [
+    "unreviewed",
+    "primary_access_blocked",
+    "secondary_award_reported",
+    "secondary_cancellation_reported",
+    "issuer_contract_confirmed",
+    "primary_award_verified",
+    "primary_no_award_verified",
+    "primary_cancelled_verified"
+  ],
+  "commercialRights": "TED legal notice allows commercial reuse unless otherwise noted; verify per-source exceptions and attribution; no TED logo reuse without permission. Do not redistribute third-party content or raw data without established rights.",
+  "archivePlan": "Reuse approved R2/D1 archival architecture only after read/write permissions, retention, costs, integrity and privacy acceptance. Current GitHub research branch retains structured observations, not immutable source archive. No provisioning or schedule change.",
+  "sourceUrls": [
+    "https://ted.europa.eu/en/legal-notice",
+    "https://docs.ted.europa.eu/ODS/latest/reuse/download-direct.html"
+  ],
+  "productionAuthorized": false
+}

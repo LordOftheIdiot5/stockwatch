@@ -1,0 +1,3 @@
+# Contract intelligence and evidence retention — research only
+
+Six notices attempted, two issuer-confirmed signed contracts (PLN 331,678,000 net combined), one secondary award, one secondary cancellation, two blocked. 70 unreviewed. Original TED bytes retained: zero. The original 76-entry queue is unchanged. Source registry and factual overlay retained; no public release. Separate future archive design covers byte hashes, retrieval timestamps, rights, versioning, privacy, and reproducibility. No new archive infrastructure or schedule. No native tests run; direct assertions checked queue membership, unique notices, source references and confirmed aggregation.
