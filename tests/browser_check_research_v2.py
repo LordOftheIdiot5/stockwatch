@@ -25,7 +25,8 @@ try:
             assert f"{h['series']:,} series / {h['observations']:,} dated closes" in page.locator("#historyMetrics").inner_text()
             page.wait_for_function("document.querySelector('#targetStatus').textContent.includes('research listings')")
             assert f"of {len(coverage['records'])} research listings" in page.locator("#targetStatus").inner_text()
-            assert page.locator(".sw2-nav a").count()==29
+            assert page.locator(".sw2-nav a").count()==30
+            assert page.locator(".sw2-nav a[href='aviation-v2.html']").count()==1
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")=="research-v2.html"
             if width==375:
                 page.locator(".sw2-menu").click()
