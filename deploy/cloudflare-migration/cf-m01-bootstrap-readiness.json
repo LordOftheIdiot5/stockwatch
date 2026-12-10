@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-10",
+  "scope": "authenticated connector metadata inspection; no production effect or authorization",
+  "repository": {
+    "id": 1345480681,
+    "fullName": "LordOfTheIdiot5/stockwatch",
+    "defaultBranch": "main"
+  },
+  "main": {
+    "commit": "3b93ec83bb014ee9cfbf8206641915921281921b",
+    "tree": "52e8e32757859b2ed36b1a6df57e1887341b3cab",
+    "protected": false,
+    "requiredChecksEnforcement": "off",
+    "visibleRulesets": 0,
+    "detailedProtection": "403",
+    "effectiveRulesEndpoint": "connector_not_supported"
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "id": 341638522,
+      "blob": "e476ba6029d8865536d6d433d209f81e3184186d",
+      "risk": "push deploys public artifact"
+    },
+    {
+      "path": ".github/workflows/scan.yml",
+      "id": 341635782,
+      "blob": "55d6e7d56063da8b3ddd319a8b076f790fffa67a",
+      "risk": "direct main data writes and independent Pages deployment"
+    },
+    {
+      "path": ".github/workflows/production-health.yml",
+      "id": 424368336,
+      "blob": "ea23b27cbec7346e866b848334413acf49c31a29",
+      "risk": "workflow_run checks success/name identity then checks out moving main; issue and optional Telegram effects"
+    },
+    {
+      "path": ".github/workflows/esef-bulk-fundamentals.yml",
+      "blob": "ab3a77fd57a1e9a1ece36febf1b0238ea7f88b4e",
+      "risk": "completion-triggered acquisition with archive credential references"
+    },
+    {
+      "path": ".github/workflows/d1-archive-health-cf01.yml",
+      "blob": "f604e28acdc1767b666ad2fedec1ee367b3fffc2",
+      "risk": "completion-triggered diagnostic checks out moving main"
+    },
+    {
+      "path": ".github/workflows/workflow-alert.yml",
+      "blob": "032c81756a8a98f1a1ac347f0e13485c0388b952",
+      "risk": "failure alert checks out moving main; optional Telegram effect"
+    }
+  ],
+  "historicalPages": {
+    "run": 48440393304,
+    "attempt": 1,
+    "latestAttemptBefore": 1,
+    "latestAttemptAfter": 1,
+    "workflow": 341638522,
+    "head": "4c8fe77e93e4ffeb36ceef99c9109f4dea423434",
+    "repository": 1345480681,
+    "headRepository": 1345480681,
+    "branch": "main",
+    "origin": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "totalJobs": 1,
+    "job": 148790205224,
+    "requiredSuccessfulSteps": [
+      4,
+      5,
+      7,
+      8
+    ],
+    "artifact": {
+      "id": 16352471535,
+      "name": "github-pages",
+      "expired": false,
+      "size": 10754606,
+      "digest": "sha256:153d36b956e357bfbcbceff84931e4a1d90d626315d622ca9bbdeebd1f6aed70"
+    },
+    "artifactBytesVerified": false,
+    "latestProductionStateVerified": false,
+    "headMatchesCurrentMain": false
+  },
+  "release": {
+    "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+    "stage": "0c88057b604086e90361027256cc36366e0a1926",
+    "stageTree": "850ac3f0557ac851f14a5ef540347479485dc376",
+    "completeTrees": true,
+    "mainChangedPaths": 45,
+    "nonDataChanges": 0,
+    "workflowCount": 138,
+    "stageAdditions": 84,
+    "pathCollisions": 0,
+    "baselineStale": true
+  },
+  "decision": "hold",
+  "authorizesExecution": false
+}
