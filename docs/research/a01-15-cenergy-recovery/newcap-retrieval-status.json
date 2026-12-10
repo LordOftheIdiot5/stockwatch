@@ -1,0 +1,22 @@
+{
+  "issuer": "NewCap",
+  "lei": "213800SJHIABLO5U1413",
+  "status": "quarantine_root_cause_unresolved",
+  "attemptedSources": [
+    "https://filings.xbrl.org/filing/213800SJHIABLO5U1413-2025-12-31-ESEF-DK-0",
+    "https://attachment.news.eu.nasdaq.com/a25ea6163858cbe2e77ec0d4016bec570"
+  ],
+  "retrieval": "web retrieval failed; no original package bytes or normalized facts obtained",
+  "lexicalValue": null,
+  "scale": null,
+  "sign": null,
+  "decimals": null,
+  "unitRef": null,
+  "contextRef": null,
+  "normalizedXbrlJson": null,
+  "priorMismatchCount": 9,
+  "automaticRescaling": false,
+  "archiveAuthorized": false,
+  "commercialUseAuthorized": false,
+  "notes": "Need original exact filing, package hash, raw fact extraction, transformation and normalized JSON before attributing fault. FSA decision is distinct from scale incident."
+}
