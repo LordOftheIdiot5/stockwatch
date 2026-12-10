@@ -1,0 +1,618 @@
+{
+  "kind": "cross_sector_research_review_index",
+  "projects": [
+    {
+      "id": "project:NO:drammen",
+      "versions": [
+        {
+          "origin": "a01_17",
+          "record": {
+            "id": "project:NO:drammen",
+            "name": "Nytt sykehus Drammen",
+            "buyer": "Helse Sør-Øst RHF",
+            "stage": "in operation reported",
+            "source": "https://www.sykehusbygg.no/nyheter/nedtellingen-er-i-gang-i-drammen/",
+            "budget": null,
+            "budgetBasis": null,
+            "commissioning": null,
+            "contractors": [],
+            "equipmentSuppliers": [],
+            "publicationAuthorized": false,
+            "retentionAuthorized": false,
+            "executionAuthorized": false,
+            "admissionAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    },
+    {
+      "id": "project:NO:hammerfest",
+      "versions": [
+        {
+          "origin": "a01_17",
+          "record": {
+            "id": "project:NO:hammerfest",
+            "name": "Nye Hammerfest sykehus",
+            "buyer": "Finnmarkssykehuset HF",
+            "stage": "opening reported",
+            "source": "https://www.sykehusbygg.no/nyheter/god-sommer/",
+            "budget": null,
+            "budgetBasis": null,
+            "commissioning": null,
+            "contractors": [],
+            "equipmentSuppliers": [],
+            "areaM2": 25000,
+            "areaSource": "https://kunnskapsbanken.sykehusbygg.no/eksempler/sengeomrader-nye-hammerfest-sykehus",
+            "publicationAuthorized": false,
+            "retentionAuthorized": false,
+            "executionAuthorized": false,
+            "admissionAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    },
+    {
+      "id": "project:NO:haukeland-proton",
+      "versions": [
+        {
+          "origin": "a01_17",
+          "record": {
+            "id": "project:NO:haukeland-proton",
+            "name": "Haukeland proton building",
+            "buyer": "Helse Bergen HF",
+            "stage": "equipment installation documented",
+            "source": "https://www.helse-bergen.no/nyheitsarkiv/nyheiter-2024/syklotronen-ulrikke-er-pa-plass-i-protonbygget/",
+            "budget": 1400000000,
+            "budgetBasis": "approximate total incl tunnel/lift and medical equipment",
+            "commissioning": null,
+            "contractors": [],
+            "equipmentSuppliers": [
+              {
+                "name": "Varian Medical Systems",
+                "role": "proton equipment",
+                "source": "https://www.sykehusbygg.no/nyheter/kontrakt-for-utstyr-til-prontonsentra-i-noreg-signert/"
+              }
+            ],
+            "currency": "NOK",
+            "initialTreatmentRooms": 1,
+            "publicationAuthorized": false,
+            "retentionAuthorized": false,
+            "executionAuthorized": false,
+            "admissionAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    },
+    {
+      "id": "project:NO:narvik",
+      "versions": [
+        {
+          "origin": "a01_17",
+          "record": {
+            "id": "project:NO:narvik",
+            "name": "Nye UNN Narvik",
+            "buyer": "Universitetssykehuset Nord-Norge HF",
+            "stage": "opening reported",
+            "source": "https://www.sykehusbygg.no/nyheter/god-sommer/",
+            "budget": null,
+            "budgetBasis": null,
+            "commissioning": null,
+            "contractors": [],
+            "equipmentSuppliers": [],
+            "areaM2": 26860,
+            "areaSource": "https://kunnskapsbanken.sykehusbygg.no/eksempler/nye-unn-narvikplgmp",
+            "publicationAuthorized": false,
+            "retentionAuthorized": false,
+            "executionAuthorized": false,
+            "admissionAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    },
+    {
+      "id": "project:NO:nye-aker",
+      "versions": [
+        {
+          "origin": "a01_17",
+          "record": {
+            "id": "project:NO:nye-aker",
+            "name": "Nye Aker",
+            "buyer": "Helse Sør-Øst RHF",
+            "stage": "project record",
+            "source": "https://www.sykehusbygg.no/byggeprosjekt/prosjekter-i-helse-sor-ost-rhf/nye-aker/",
+            "budget": null,
+            "budgetBasis": null,
+            "commissioning": null,
+            "contractors": [],
+            "equipmentSuppliers": [],
+            "completionTarget": "2031",
+            "targetSource": "https://kunnskapsbanken.sykehusbygg.no/funksjon/1A/9/kunnskapsgrunnlag/i/j0qJK/referanseprosjekter",
+            "publicationAuthorized": false,
+            "retentionAuthorized": false,
+            "executionAuthorized": false,
+            "admissionAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    },
+    {
+      "id": "project:NO:nye-rikshospitalet",
+      "versions": [
+        {
+          "origin": "lead_pilot",
+          "record": {
+            "id": "project:NO:nye-rikshospitalet",
+            "entityId": "org:NO:814630722",
+            "role": "project management resources",
+            "stage": "project_record",
+            "disclosed": null,
+            "sourceUpdated": "2026-05-07",
+            "source": "https://www.sykehusbygg.no/byggeprosjekt/prosjekter-i-helse-sor-ost-rhf/nye-rikshospitalet/",
+            "observations": [
+              {
+                "metric": "project_cost_ceiling",
+                "value": 17300000000,
+                "unit": "NOK",
+                "basis": "kostnadsramme"
+              },
+              {
+                "metric": "gross_floor_area",
+                "value": 150769,
+                "unit": "m2",
+                "basis": "planned gross area"
+              }
+            ],
+            "buyer": "Helse Sør-Øst RHF",
+            "suppliers": [],
+            "publicationAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        },
+        {
+          "origin": "a01_17",
+          "record": {
+            "id": "project:NO:nye-rikshospitalet",
+            "name": "Nye Rikshospitalet",
+            "buyer": "Helse Sør-Øst RHF",
+            "stage": "project record",
+            "source": "https://www.sykehusbygg.no/byggeprosjekt/prosjekter-i-helse-sor-ost-rhf/nye-rikshospitalet/",
+            "budget": null,
+            "budgetBasis": null,
+            "commissioning": null,
+            "contractors": [],
+            "equipmentSuppliers": [],
+            "completionTarget": "2031",
+            "targetSource": "https://kunnskapsbanken.sykehusbygg.no/funksjon/1A/9/kunnskapsgrunnlag/i/j0qJK/referanseprosjekter",
+            "pilotReuse": true,
+            "publicationAuthorized": false,
+            "retentionAuthorized": false,
+            "executionAuthorized": false,
+            "admissionAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    },
+    {
+      "id": "project:NO:nykirke-barkaker",
+      "versions": [
+        {
+          "origin": "lead_pilot",
+          "record": {
+            "id": "project:NO:nykirke-barkaker",
+            "entityId": "org:NO:917082308",
+            "role": "infrastructure project operator",
+            "stage": "full_traffic_confirmed",
+            "eventDate": "2026-12-07",
+            "disclosed": "2026-12-08",
+            "source": "https://www.banenor.no/prosjekter/alle-prosjekter/nytt-dobbeltspor-nykirke-barkaker/2026/na-er-dobbeltsporet-mellom-nykirke-og-barkaker-fullt-apnet/",
+            "observations": [
+              {
+                "metric": "double_track_route_length",
+                "value": 13.6,
+                "unit": "km",
+                "basis": "route length, not track-km"
+              }
+            ],
+            "suppliers": [],
+            "publicationAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    },
+    {
+      "id": "project:NO:radium-proton",
+      "versions": [
+        {
+          "origin": "a01_17",
+          "record": {
+            "id": "project:NO:radium-proton",
+            "name": "Radiumhospitalet proton building",
+            "buyer": "Helse Sør-Øst RHF",
+            "stage": "building completed",
+            "source": "https://www.oslo-universitetssykehus.no/om-oss/nye-oslo-universitetssykehus/nye-radiumhospitalet/",
+            "budget": 1840000000,
+            "budgetBasis": "reported proton building project cost",
+            "commissioning": null,
+            "contractors": [],
+            "equipmentSuppliers": [
+              {
+                "name": "Varian Medical system Scandinavia A/S",
+                "role": "proton equipment",
+                "source": "https://www.oslo-universitetssykehus.no/om-oss/nye-oslo-universitetssykehus/nye-radiumhospitalet/"
+              }
+            ],
+            "currency": "NOK",
+            "completion": "2024-12",
+            "commissioningTarget": "2025",
+            "areaM2": 9000,
+            "plannedRooms": 3,
+            "initialTreatmentRooms": 2,
+            "publicationAuthorized": false,
+            "retentionAuthorized": false,
+            "executionAuthorized": false,
+            "admissionAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    },
+    {
+      "id": "project:NO:skien-radiotherapy",
+      "versions": [
+        {
+          "origin": "lead_pilot",
+          "record": {
+            "id": "project:NO:skien-radiotherapy",
+            "entityId": "org:NO:814630722",
+            "role": "project delivery involvement; no supplier award inferred",
+            "stage": "approved",
+            "disclosed": "2026-06-22",
+            "source": "https://www.sykehusbygg.no/nyheter/gront-lys-for-nytt-stralesenter-i-skien/",
+            "observations": [
+              {
+                "metric": "project_control_budget",
+                "value": 709000000,
+                "unit": "NOK",
+                "basis": "styringsramme"
+              },
+              {
+                "metric": "planned_treatment_rooms",
+                "value": 3,
+                "unit": "rooms",
+                "basis": "planned total"
+              },
+              {
+                "metric": "initial_treatment_rooms",
+                "value": 2,
+                "unit": "rooms",
+                "basis": "planned at opening"
+              }
+            ],
+            "targets": {
+              "completion": "2028-Q4",
+              "operations": "early 2029"
+            },
+            "buyer": "Helse Sør-Øst RHF",
+            "suppliers": [],
+            "publicationAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        },
+        {
+          "origin": "a01_17",
+          "record": {
+            "id": "project:NO:skien-radiotherapy",
+            "name": "Skien radiotherapy centre",
+            "buyer": "Helse Sør-Øst RHF",
+            "stage": "construction reported",
+            "source": "https://www.sykehusbygg.no/nyheter/gront-lys-for-nytt-stralesenter-i-skien/",
+            "budget": 709000000,
+            "budgetBasis": "control budget",
+            "commissioning": null,
+            "contractors": [
+              {
+                "name": "Consto",
+                "role": "construction contractor",
+                "source": "https://www.sykehusbygg.no/nyheter/kontrakt-inngatt-med-entreprenor-for-nytt-stralesenter/"
+              }
+            ],
+            "equipmentSuppliers": [],
+            "disclosed": "2026-06-22",
+            "currency": "NOK",
+            "plannedRooms": 3,
+            "initialRooms": 2,
+            "completionTarget": "2028-Q4",
+            "commissioningTarget": "early 2029",
+            "stageSource": "https://www.sykehusbygg.no/nyheter/fra-planer-til-virkelighet-na-bygges-nytt-stralesenter-i-telemark/",
+            "pilotReuse": true,
+            "publicationAuthorized": false,
+            "retentionAuthorized": false,
+            "executionAuthorized": false,
+            "admissionAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    },
+    {
+      "id": "project:NO:snr",
+      "versions": [
+        {
+          "origin": "a01_17",
+          "record": {
+            "id": "project:NO:snr",
+            "name": "Sjukehuset Nordmøre og Romsdal",
+            "buyer": "Helse Møre og Romsdal HF",
+            "stage": "opening reported",
+            "source": "https://www.sykehusbygg.no/nyheter/god-sommer/",
+            "budget": null,
+            "budgetBasis": null,
+            "commissioning": null,
+            "contractors": [],
+            "equipmentSuppliers": [],
+            "areaM2": 60000,
+            "plannedSomaticBeds": 196,
+            "plannedPsychiatryBeds": 39,
+            "areaSource": "https://kunnskapsbanken.sykehusbygg.no/eksempler/sengeomrader-sjukehuset-nordmore-og-romsdal-snr",
+            "publicationAuthorized": false,
+            "retentionAuthorized": false,
+            "executionAuthorized": false,
+            "admissionAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    },
+    {
+      "id": "project:NO:sus",
+      "versions": [
+        {
+          "origin": "a01_17",
+          "record": {
+            "id": "project:NO:sus",
+            "name": "Nye SUS Ullandhaug phase 1",
+            "buyer": "Helse Stavanger HF",
+            "stage": "official opening reported",
+            "source": "https://www.helse-stavanger.no/om-oss/nyheter/sus-ullandhaug-er-offisielt-apnet",
+            "budget": null,
+            "budgetBasis": null,
+            "commissioning": null,
+            "contractors": [],
+            "equipmentSuppliers": [],
+            "disclosed": "2026-01-14",
+            "moveInDate": "2025-11-16",
+            "moveInSource": "https://www.helse-stavanger.no/om-oss/nye-sus/fakta-om-nytt-universitetssykehus/",
+            "publicationAuthorized": false,
+            "retentionAuthorized": false,
+            "executionAuthorized": false,
+            "admissionAuthorized": false,
+            "sourceBytesArchived": false
+          }
+        }
+      ],
+      "publicationAuthorized": false
+    }
+  ],
+  "priceRows": [
+    {
+      "id": "NO|058815|NOK|maximum_pharmacy_retail|2026-12-10",
+      "packageId": "f30812a2-a99c-4038-b901-3a5e0051ae58",
+      "number": "058815",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_retail",
+      "value": 1748.2,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=f30812a2-a99c-4038-b901-3a5e0051ae58&pane=0&searchquery=Wegovy",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|058815|NOK|maximum_pharmacy_acquisition|2026-12-10",
+      "packageId": "f30812a2-a99c-4038-b901-3a5e0051ae58",
+      "number": "058815",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_acquisition",
+      "value": 1336.18,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=f30812a2-a99c-4038-b901-3a5e0051ae58&pane=0&searchquery=Wegovy",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|191243|NOK|maximum_pharmacy_retail|2026-12-10",
+      "packageId": "e0c216e7-4194-43a0-ab48-73523c880e44",
+      "number": "191243",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_retail",
+      "value": 1748.2,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=e0c216e7-4194-43a0-ab48-73523c880e44&pane=0&searchquery=Wegovy",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|191243|NOK|maximum_pharmacy_acquisition|2026-12-10",
+      "packageId": "e0c216e7-4194-43a0-ab48-73523c880e44",
+      "number": "191243",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_acquisition",
+      "value": 1336.18,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=e0c216e7-4194-43a0-ab48-73523c880e44&pane=0&searchquery=Wegovy",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|187290|NOK|maximum_pharmacy_retail|2026-12-10",
+      "packageId": "a202658e-d559-4648-a4f1-722e427378b2",
+      "number": "187290",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_retail",
+      "value": 2605,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://www.legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=a202658e-d559-4648-a4f1-722e427378b2&pane=&searchquery=Wegovy",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|187290|NOK|maximum_pharmacy_acquisition|2026-12-10",
+      "packageId": "a202658e-d559-4648-a4f1-722e427378b2",
+      "number": "187290",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_acquisition",
+      "value": 2004.9,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://www.legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=a202658e-d559-4648-a4f1-722e427378b2&pane=&searchquery=Wegovy",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|436011|NOK|maximum_pharmacy_retail|2026-12-10",
+      "packageId": "c4ccff40-0c1e-44fb-a789-0b8c4b4470e4",
+      "number": "436011",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_retail",
+      "value": 2370.6,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=c4ccff40-0c1e-44fb-a789-0b8c4b4470e4&pane=0&searchquery=Mounjaro",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|436011|NOK|maximum_pharmacy_acquisition|2026-12-10",
+      "packageId": "c4ccff40-0c1e-44fb-a789-0b8c4b4470e4",
+      "number": "436011",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_acquisition",
+      "value": 1821.9,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=c4ccff40-0c1e-44fb-a789-0b8c4b4470e4&pane=0&searchquery=Mounjaro",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|499441|NOK|maximum_pharmacy_retail|2026-12-10",
+      "packageId": "14549072-305b-4616-8835-5302ee988352",
+      "number": "499441",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_retail",
+      "value": 4489.7,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://www.legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMtI%3BVir%3BATC%3BVar%3BMar%3BMid%3BAvr%3Bgen%3Bpar%3B&pakningId=14549072-305b-4616-8835-5302ee988352&pane=0&searchquery=tirzepatid",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|499441|NOK|maximum_pharmacy_acquisition|2026-12-10",
+      "packageId": "14549072-305b-4616-8835-5302ee988352",
+      "number": "499441",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_acquisition",
+      "value": 3475.84,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://www.legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMtI%3BVir%3BATC%3BVar%3BMar%3BMid%3BAvr%3Bgen%3Bpar%3B&pakningId=14549072-305b-4616-8835-5302ee988352&pane=0&searchquery=tirzepatid",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|519495|NOK|maximum_pharmacy_retail|2026-12-10",
+      "packageId": "3621cc67-ab07-48c5-9d09-266e58a34a40",
+      "number": "519495",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_retail",
+      "value": 5753.7,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=3621cc67-ab07-48c5-9d09-266e58a34a40&pane=0&searchquery=Mounjaro",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "NO|519495|NOK|maximum_pharmacy_acquisition|2026-12-10",
+      "packageId": "3621cc67-ab07-48c5-9d09-266e58a34a40",
+      "number": "519495",
+      "market": "NO",
+      "currency": "NOK",
+      "priceType": "maximum_pharmacy_acquisition",
+      "value": 4462.38,
+      "observedOn": "2026-12-10",
+      "effectiveDate": null,
+      "source": "https://legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=3621cc67-ab07-48c5-9d09-266e58a34a40&pane=0&searchquery=Mounjaro",
+      "sourceAccess": "cached full regulator text",
+      "disposition": "research_only_cached_reference",
+      "currentPriceEligible": false,
+      "publicationAuthorized": false
+    }
+  ],
+  "summary": {
+    "distinctProjects": 11,
+    "projectVersions": 13,
+    "overlap": 2,
+    "medicinePriceReferences": 12,
+    "currentPricesEligible": 0,
+    "priceLeadsHeld": 5,
+    "transportObservations": 145
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

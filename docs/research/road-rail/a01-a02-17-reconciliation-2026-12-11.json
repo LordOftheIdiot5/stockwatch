@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "baseline": "e330255d6eaf4f62268dc1b681c4b2c26e71e4ac",
+  "main": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+  "pins": [
+    {
+      "commit": "8ca10eb921f584243f26c9bc9b93215a735b6de5",
+      "path": "docs/research/a01-17-medicine-intelligence/dataset.json",
+      "blob": "72bc56efe6e2d491108b649f90539cfc11bb10a6"
+    },
+    {
+      "commit": "5ea676588905853edfad47ec26b9e917152d57a2",
+      "path": "docs/research/sector-onboarding/sector-pilot-unlisted-projects-2026-12-10.json",
+      "blob": "90141e2fbebe2016ea28bbdcb6f5230159569b81"
+    },
+    {
+      "commit": "e330255d6eaf4f62268dc1b681c4b2c26e71e4ac",
+      "path": "docs/research/road-rail/norway-transport-baseline-2026-12-10.json",
+      "blob": "2c4b36df9ab023653b1a4a7a400c7f5afd5b29fc"
+    },
+    {
+      "commit": "8466d5dd384fd8fa0b7885cd661acbf443075672",
+      "path": "docs/research/a02-17-containment-onboarding/reconciliation.json",
+      "blob": "45e58da349cc320c9927d08ebc5713d6ffee28b0"
+    }
+  ],
+  "summary": {
+    "distinctProjects": 11,
+    "projectVersions": 13,
+    "overlap": 2,
+    "medicinePriceReferences": 12,
+    "currentPricesEligible": 0,
+    "priceLeadsHeld": 5,
+    "transportObservations": 145
+  },
+  "checks": {
+    "method": "direct JS execution of exact reconciliation module against connector-fetched inputs; no native or browser run",
+    "passed": 14,
+    "cases": [
+      "11 unique projects",
+      "13 original versions",
+      "two overlapping project IDs",
+      "Rikshospitalet cost ceiling preserved",
+      "Rikshospitalet floor area preserved",
+      "Skien both stages retained",
+      "no current price promotion",
+      "five snippet leads excluded",
+      "transport baseline unchanged",
+      "duplicate project rejected",
+      "conflicting buyer rejected",
+      "duplicate price rejected",
+      "authority escalation rejected",
+      "31 refresh paths separate from 23 containment paths"
+    ]
+  },
+  "agentAcceptance": {
+    "A01": {
+      "head": "8ca10eb921f584243f26c9bc9b93215a735b6de5",
+      "reportedDirectChecks": 14,
+      "financialReviewed": 179,
+      "financialTotal": 825
+    },
+    "A02": {
+      "head": "8466d5dd384fd8fa0b7885cd661acbf443075672",
+      "reportedNativeMethods": 39,
+      "reportedPrototypeBrowserChecks": 2,
+      "productionAcceptance": false,
+      "secProjectionHeld": {
+        "issuer": "GEV",
+        "metrics": 7
+      },
+      "remaining": "Full artifact/browser, authentic identity/rights/anchor, actual retained publisher execution and durable dispatch."
+    }
+  },
+  "limitations": [
+    "Index retains both source versions, not a current-state adjudication. No supplier award or budget inferred; no sum across projects.",
+    "Cached prices are source-reference observations, not effective-dated current prices or price history. Price snippet leads excluded.",
+    "No new source retrieval or original bytes, rights grant, admission or publication.",
+    "Agent tests reported, not rerun; new checks direct JavaScript only."
+  ],
+  "productionAuthorized": false
+}
