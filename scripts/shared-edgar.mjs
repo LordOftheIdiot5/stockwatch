@@ -15,6 +15,31 @@ function plainRecord(x) {
 
 function compareAscii(a,b){return a<b?-1:a>b?1:0;}
 
+const units={RevenueFromContractWithCustomerExcludingAssessedTax:"USD",Revenues:"USD",SalesRevenueNet:"USD",NetIncomeLoss:"USD",OperatingIncomeLoss:"USD",Assets:"USD",Liabilities:"USD",StockholdersEquity:"USD",CashAndCashEquivalentsAtCarryingValue:"USD",NetCashProvidedByUsedInOperatingActivities:"USD",PaymentsToAcquirePropertyPlantAndEquipment:"USD",EarningsPerShareDiluted:"USD/shares",CommonStockSharesOutstanding:"shares",LongTermDebtCurrent:"USD",LongTermDebtNoncurrent:"USD"};
+const forms=new Set(["10-K","10-Q","20-F","40-F","10-K/A","10-Q/A","20-F/A","40-F/A"]);
+const sourceUrl="https://www.sec.gov/search-filings/edgar-application-programming-interfaces";
+function factKey(r,cik,lastSuccess){
+  if(!plainRecord(r)||!Object.hasOwn(units,r.tag)||units[r.tag]!==r.unit||!forms.has(r.form)||!validDay(r.end)||!validDay(r.filed)||r.end>r.filed||r.filed>lastSuccess.slice(0,10)||!(r.start===null||validDay(r.start)&&r.start<=r.end)||typeof r.accession!=="string"||!/^\d{10}-\d{2}-\d{6}$/.test(r.accession)||typeof r.value!=="number"||!Number.isFinite(r.value)||Number.isInteger(r.value)&&!Number.isSafeInteger(r.value))throw Error("invalid_observation");
+  const key=[r.tag,r.unit,r.start??"",r.end,r.accession].join("|");
+  const expectedUrl=`https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${r.accession.replaceAll("-","")}/${r.accession}-index.htm`;
+  if(r.sourceUrl!==expectedUrl)throw Error("observation_provenance_mismatch");
+  return key;
+}
+function projectFact(r){
+  const {id,cik,taxonomy,tag,unit,start,end,filed,accession,form,value,sourceUrl}=r;
+  return {id,cik,taxonomy,tag,unit,start,end,filed,accession,form,value,sourceUrl};
+}
+// Deserialized snapshots are untrusted at every public read boundary.
+// This validates structural provenance, not original filing authenticity.
+function validateSnapshot(snapshot){
+  if(!plainRecord(snapshot)||snapshot.schemaVersion!==1||typeof snapshot.cik!=="string"||!/^\d{10}$/.test(snapshot.cik)||snapshot.cik==="0000000000"||snapshot.taxonomy!=="us-gaap"||!validTimestamp(snapshot.lastSuccess)||!validTimestamp(snapshot.lastAttempt)||snapshot.lastSuccess>snapshot.lastAttempt||typeof snapshot.collectionStatus!=="string"||!snapshot.collectionStatus||snapshot.sourceUrl!==sourceUrl||!Array.isArray(snapshot.observations)||snapshot.observations.length>100000)throw Error("invalid_snapshot");
+  const ids=new Set();
+  for(const r of snapshot.observations){
+    const key=factKey(r,snapshot.cik,snapshot.lastSuccess);
+    if(r.cik!==snapshot.cik||r.taxonomy!==snapshot.taxonomy||r.id!==`sec:${snapshot.cik}:us-gaap:${key}`||ids.has(r.id))throw Error("invalid_observation_identity_or_duplicate");
+    ids.add(r.id);
+  }
+}
 function normalizeIssuer(index,document,cik) {
   if(typeof cik!=="string"||!/^\d{10}$/.test(cik)||cik==="0000000000")throw new Error("invalid_cik");
   if(!plainRecord(index)||index.schemaVersion!==1||!validTimestamp(index.lastAttempt)||!plainRecord(index.issuers))throw new Error("invalid_index");
@@ -26,14 +51,10 @@ function normalizeIssuer(index,document,cik) {
   if(!Array.isArray(meta.listingIds)||!meta.listingIds.length||meta.listingIds.some(x=>typeof x!=="string"||!x||x.length>150)||new Set(meta.listingIds).size!==meta.listingIds.length)throw new Error("invalid_listing_ids");
   const entries=Object.entries(document.records);
   if(entries.length!==meta.records)throw new Error("record_count_mismatch");
-  const units={RevenueFromContractWithCustomerExcludingAssessedTax:"USD",Revenues:"USD",SalesRevenueNet:"USD",NetIncomeLoss:"USD",OperatingIncomeLoss:"USD",Assets:"USD",Liabilities:"USD",StockholdersEquity:"USD",CashAndCashEquivalentsAtCarryingValue:"USD",NetCashProvidedByUsedInOperatingActivities:"USD",PaymentsToAcquirePropertyPlantAndEquipment:"USD",EarningsPerShareDiluted:"USD/shares",CommonStockSharesOutstanding:"shares",LongTermDebtCurrent:"USD",LongTermDebtNoncurrent:"USD"};
-  const forms=new Set(["10-K","10-Q","20-F","40-F","10-K/A","10-Q/A","20-F/A","40-F/A"]);
   const observations=[];
   for(const [key,r] of entries){
-    if(!plainRecord(r)||!Object.hasOwn(units,r.tag)||units[r.tag]!==r.unit||!forms.has(r.form)||!validDay(r.end)||!validDay(r.filed)||r.end>r.filed||r.filed>meta.lastSuccess.slice(0,10)||!(r.start===null||validDay(r.start)&&r.start<=r.end)||typeof r.accession!=="string"||!/^\d{10}-\d{2}-\d{6}$/.test(r.accession)||typeof r.value!=="number"||!Number.isFinite(r.value)||Number.isInteger(r.value)&&!Number.isSafeInteger(r.value))throw new Error("invalid_observation");
-    const expected=[r.tag,r.unit,r.start??"",r.end,r.accession].join("|");
-    const expectedUrl=`https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${r.accession.replaceAll("-","")}/${r.accession}-index.htm`;
-    if(key!==expected||r.sourceUrl!==expectedUrl)throw new Error("observation_provenance_mismatch");
+    const expected=factKey(r,cik,meta.lastSuccess);
+    if(key!==expected)throw new Error("observation_provenance_mismatch");
     observations.push({id:`sec:${cik}:us-gaap:${expected}`,cik,taxonomy:"us-gaap",tag:r.tag,unit:r.unit,start:r.start,end:r.end,filed:r.filed,accession:r.accession,form:r.form,value:r.value,sourceUrl:r.sourceUrl});
   }
   observations.sort((a,b)=>compareAscii(a.id,b.id));
@@ -41,15 +62,15 @@ function normalizeIssuer(index,document,cik) {
 }
 
 function pageObservations(snapshot,{tag=null,unit=null,offset=0,limit=100}={}) {
-  if(!plainRecord(snapshot)||snapshot.schemaVersion!==1||!Array.isArray(snapshot.observations))throw new Error("invalid_snapshot");
+  validateSnapshot(snapshot);
   if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>250||!Number.isSafeInteger(offset+limit))throw new Error("invalid_page");
   for(const filter of [tag,unit])if(filter!==null&&(typeof filter!=="string"||!filter||filter.length>128))throw new Error("invalid_filter");
   const records=snapshot.observations.filter(r=>(tag===null||r.tag===tag)&&(unit===null||r.unit===unit));
-  return {schemaVersion:1,cik:snapshot.cik,taxonomy:snapshot.taxonomy,collectionStatus:snapshot.collectionStatus,lastAttempt:snapshot.lastAttempt,lastSuccess:snapshot.lastSuccess,sourceUrl:snapshot.sourceUrl,tag,unit,total:records.length,offset,limit,nextOffset:offset+limit<records.length?offset+limit:null,observations:records.slice(offset,offset+limit).map(r=>({...r}))};
+  return {schemaVersion:1,cik:snapshot.cik,taxonomy:snapshot.taxonomy,collectionStatus:snapshot.collectionStatus,lastAttempt:snapshot.lastAttempt,lastSuccess:snapshot.lastSuccess,sourceUrl:snapshot.sourceUrl,tag,unit,total:records.length,offset,limit,nextOffset:offset+limit<records.length?offset+limit:null,observations:records.slice(offset,offset+limit).map(projectFact)};
 }
 
 function selectFilingVintages(snapshot,{mode="latest",asOf=null,tag=null,unit=null}={}){
-  if(!plainRecord(snapshot)||snapshot.schemaVersion!==1||!Array.isArray(snapshot.observations)||!validTimestamp(snapshot.lastSuccess))throw new Error("invalid_snapshot");
+  validateSnapshot(snapshot);
   if(!["first","latest","as-of"].includes(mode))throw new Error("invalid_vintage_mode");
   if(mode==="as-of"?(!validDay(asOf)||asOf>snapshot.lastSuccess.slice(0,10)):asOf!==null)throw new Error("invalid_cutoff");
   for(const f of [tag,unit])if(f!==null&&(typeof f!=="string"||!f||f.length>128))throw new Error("invalid_filter");
@@ -72,7 +93,7 @@ function selectFilingVintages(snapshot,{mode="latest",asOf=null,tag=null,unit=nu
     const first=sameDay[0];
     periods.push({cik:first.cik,taxonomy:first.taxonomy,tag:first.tag,unit:first.unit,start:first.start,end:first.end,
       selectedFiled:date,status:values.size===1?"reported":"same-day-conflict",value:values.size===1?first.value:null,
-      selectedEvidence:sameDay.map(r=>({...r})),
+      selectedEvidence:sameDay.map(projectFact),
       retainedEligibleVintages:sorted.length});
   }
   periods.sort((a,b)=>compareAscii(a.end,b.end)||compareAscii(a.start??"",b.start??"")||compareAscii(a.tag,b.tag)||compareAscii(a.unit,b.unit));

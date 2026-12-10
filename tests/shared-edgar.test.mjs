@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeIssuer,pageObservations} from '../scripts/shared-edgar.mjs';
+import {normalizeIssuer,pageObservations,selectFilingVintages} from '../scripts/shared-edgar.mjs';
 
 function fixture() {
   const cik="0000000001",lastSuccess="2026-12-09T06:08:28Z";
@@ -29,3 +29,27 @@ function checks(assert) {
 }
 
 for(const [name,run] of checks(assert)) test(name,run);
+
+// A02-02-01: adversarial serialized snapshot boundary cases.
+test("reject forged, duplicate, invalid and future-filed facts before filtering",()=>{
+ const {cik,index,document}=fixture();const fresh=()=>normalizeIssuer(index,document,cik);
+ const mutations=[
+  s=>s.observations.push({...s.observations[0]}),
+  s=>s.observations[0].cik="0000000002",
+  s=>s.observations[0].sourceUrl="https://example.invalid/",
+  s=>s.observations[0].id="forged",
+  s=>s.observations[0].value=null,
+  s=>s.observations[0].value=Infinity,
+  s=>s.observations[0].filed="2026-02-30",
+  s=>s.observations[0].filed="2027-01-01",
+  s=>s.observations[0].unit="EUR",
+  s=>s.observations[0].form="8-K"
+ ];
+ for(const mutate of mutations){const s=fresh();mutate(s);assert.throws(()=>pageObservations(s,{tag:"Assets"}),/invalid_|provenance/);assert.throws(()=>selectFilingVintages(s,{mode:"as-of",asOf:"2025-01-01"}),/invalid_|provenance/)}
+});
+test("read projections never copy unknown deserialized row fields",()=>{
+ const {cik,index,document}=fixture();const s=normalizeIssuer(index,document,cik);
+ s.observations.forEach(r=>{r.untrustedExtra="not projected"});
+ assert.equal(pageObservations(s).observations.some(r=>Object.hasOwn(r,"untrustedExtra")),false);
+ assert.equal(selectFilingVintages(s).periods.some(p=>p.selectedEvidence.some(r=>Object.hasOwn(r,"untrustedExtra"))),false);
+});
