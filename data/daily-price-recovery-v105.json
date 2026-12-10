@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-10T09:06:49+00:00",
+  "generated": "2026-12-10T10:05:27+00:00",
   "comparisonDate": "2026-12-09",
   "totalListings": 500,
   "candidates": [
@@ -6783,6 +6783,24 @@
       ]
     },
     {
+      "id": "AFISH.OL",
+      "name": "Arctic Fish",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-10",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "AKRBP.OL",
       "name": "Aker BP",
       "venue": "Oslo",
@@ -8866,23 +8884,6 @@
       "needsDailyVerification": true,
       "reasons": [
         "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "AFISH.OL",
-      "name": "Arctic Fish",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-09",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]
