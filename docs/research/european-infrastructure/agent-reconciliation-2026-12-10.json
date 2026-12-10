@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "agent_research_reconciliation",
+  "asOf": "2026-12-10",
+  "agents": [
+    {
+      "id": "A01-13",
+      "comment": 7594942554,
+      "commit": "15ab9fbec3dbf1650a4250fc84eb51c1eec67e78",
+      "evidenceBlob": "7b3c500db9963a4ad9a3c5e2b7d365a7ab61ec52",
+      "reportedNewNativeTests": 12,
+      "disposition": "research accepted; primary units incident confirmed separately; no normalization"
+    },
+    {
+      "id": "A02-13",
+      "comment": 7594978408,
+      "commit": "156db95fd3732f05bd4fe7286bb04aad1c40b4f6",
+      "nativeLogBlob": "c06af944c1fa711cdd1ef66ab02cccdb89ddd3e7",
+      "reportedNewNativeTests": 28,
+      "disposition": "synthetic prototype accepted; actual normalizers/native retained input reruns open"
+    }
+  ],
+  "componentCasesReported": 850,
+  "leadNewNativeTests": 0,
+  "agentIndustrialEvidenceReference": {
+    "commit": "15ab9fbec3dbf1650a4250fc84eb51c1eec67e78",
+    "path": "docs/research/a01-13-european-industrial/industrial-evidence.json",
+    "blob": "7b3c500db9963a4ad9a3c5e2b7d365a7ab61ec52"
+  },
+  "researchPriority": [
+    "unit integrity and current exposure review",
+    "retain permitted original primary evidence",
+    "TED award verification and lot linkage",
+    "actual discovery normalization and native retained inputs"
+  ],
+  "productionAuthorized": false
+}

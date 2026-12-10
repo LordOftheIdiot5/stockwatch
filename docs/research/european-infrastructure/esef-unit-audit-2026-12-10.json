@@ -1,0 +1,2249 @@
+{
+  "schemaVersion": 1,
+  "kind": "esef_unit_integrity_research_quarantine",
+  "asOf": "2026-12-10",
+  "evidence": {
+    "issuerLei": "213800SJHIABLO5U1413",
+    "listingId": "registry:XCSE:BBG000MPYVS3",
+    "currency": "DKK",
+    "periodStart": "2025-01-01",
+    "periodEnd": "2025-12-31",
+    "scope": "consolidated",
+    "source": "https://www.newcap.dk/wordpress/wp-content/uploads/2026/03/NewCap_AR2025.pdf",
+    "sourceBytesArchived": false,
+    "visualReview": "2026-12-10",
+    "displayUnit": "thousand DKK",
+    "displayMultiplier": 1000,
+    "observations": [
+      {
+        "metric": "revenue",
+        "displayed": 11965,
+        "page": 25
+      },
+      {
+        "metric": "operatingIncome",
+        "displayed": 5969,
+        "page": 25
+      },
+      {
+        "metric": "netIncome",
+        "displayed": 4973,
+        "page": 25
+      },
+      {
+        "metric": "parentNetIncome",
+        "displayed": 4973,
+        "page": 25
+      },
+      {
+        "metric": "assets",
+        "displayed": 28130,
+        "page": 27
+      },
+      {
+        "metric": "equity",
+        "displayed": 25713,
+        "page": 27
+      },
+      {
+        "metric": "liabilities",
+        "displayed": 2417,
+        "page": 27
+      },
+      {
+        "metric": "cash",
+        "displayed": 11895,
+        "page": 27
+      },
+      {
+        "metric": "operatingCashFlow",
+        "displayed": 4217,
+        "page": 30
+      }
+    ],
+    "notes": [
+      "Annual report p5 describes reverse acquisition under IFRS 3 and restated comparative figures; do not infer ordinary organic growth.",
+      "Cash flow page footer says 2024 but columns are explicitly 2025/2024 in 2025 report; context checked.",
+      "Primary PDF observed through web renderer, original bytes not retained. XBRL source unavailable via web."
+    ]
+  },
+  "comparisons": [
+    {
+      "metric": "revenue",
+      "displayed": 11965,
+      "displayUnit": "thousand DKK",
+      "sourceValue": 11965000,
+      "retained": 11965000000,
+      "ratio": 1000,
+      "page": 25,
+      "decision": "quarantine"
+    },
+    {
+      "metric": "operatingIncome",
+      "displayed": 5969,
+      "displayUnit": "thousand DKK",
+      "sourceValue": 5969000,
+      "retained": 5969000000,
+      "ratio": 1000,
+      "page": 25,
+      "decision": "quarantine"
+    },
+    {
+      "metric": "netIncome",
+      "displayed": 4973,
+      "displayUnit": "thousand DKK",
+      "sourceValue": 4973000,
+      "retained": 4973000000,
+      "ratio": 1000,
+      "page": 25,
+      "decision": "quarantine"
+    },
+    {
+      "metric": "parentNetIncome",
+      "displayed": 4973,
+      "displayUnit": "thousand DKK",
+      "sourceValue": 4973000,
+      "retained": 4973000000,
+      "ratio": 1000,
+      "page": 25,
+      "decision": "quarantine"
+    },
+    {
+      "metric": "assets",
+      "displayed": 28130,
+      "displayUnit": "thousand DKK",
+      "sourceValue": 28130000,
+      "retained": 28130000000,
+      "ratio": 1000,
+      "page": 27,
+      "decision": "quarantine"
+    },
+    {
+      "metric": "equity",
+      "displayed": 25713,
+      "displayUnit": "thousand DKK",
+      "sourceValue": 25713000,
+      "retained": 25713000000,
+      "ratio": 1000,
+      "page": 27,
+      "decision": "quarantine"
+    },
+    {
+      "metric": "liabilities",
+      "displayed": 2417,
+      "displayUnit": "thousand DKK",
+      "sourceValue": 2417000,
+      "retained": 2417000000,
+      "ratio": 1000,
+      "page": 27,
+      "decision": "quarantine"
+    },
+    {
+      "metric": "cash",
+      "displayed": 11895,
+      "displayUnit": "thousand DKK",
+      "sourceValue": 11895000,
+      "retained": 11895000000,
+      "ratio": 1000,
+      "page": 27,
+      "decision": "quarantine"
+    },
+    {
+      "metric": "operatingCashFlow",
+      "displayed": 4217,
+      "displayUnit": "thousand DKK",
+      "sourceValue": 4217000,
+      "retained": 4217000000,
+      "ratio": 1000,
+      "page": 30,
+      "decision": "quarantine"
+    }
+  ],
+  "rows": [
+    {
+      "issuerLei": "5493009GY1X8GQ66AM14",
+      "listingIds": [
+        "ref:XHEL:NESTE"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493009GY1X8GQ66AM14-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-03",
+          "available": "2026-03-03"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/5493009GY1X8GQ66AM14-2025-12-31-ESEF-FI-1",
+          "published": "2026-03-03",
+          "available": "2026-03-03"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300A0JPRWG1KI7U06",
+      "listingIds": [
+        "ref:XHEL:NOKIA"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300A0JPRWG1KI7U06-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-05",
+          "available": "2026-03-05"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800EC6PW5VU4J9U64",
+      "listingIds": [
+        "ref:XHEL:UPM"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800EC6PW5VU4J9U64-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-04",
+          "available": "2026-03-04"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300E9PC51EN656011",
+      "listingIds": [
+        "ref:XPAR:SAN"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300E9PC51EN656011-2025-12-31-ESEF-FR-0",
+          "published": "2026-02-17",
+          "available": "2026-02-17"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800U7P9GOIRKCTB34",
+      "listingIds": [
+        "ref:XSTO:EQT"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800U7P9GOIRKCTB34-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-23",
+          "available": "2026-03-23"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300JZVW1Y1UZ5UK38",
+      "listingIds": [
+        "registry:XCSE:BBG000BCZ3D1"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300JZVW1Y1UZ5UK38-2026-06-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-02"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493008AHEOXL9ETQO38",
+      "listingIds": [
+        "registry:XCSE:BBG000BF7FM8"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493008AHEOXL9ETQO38-2026-04-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-02"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5299001O0WJQYB5GYZ19",
+      "listingIds": [
+        "registry:XCSE:BBG000BLV7S0"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5299001O0WJQYB5GYZ19-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-03-24"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900YDWLU9NTC23Q52",
+      "listingIds": [
+        "registry:XCSE:BBG000BML0M0"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900YDWLU9NTC23Q52-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-27"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5299008W2A69WX355710",
+      "listingIds": [
+        "registry:XCSE:BBG000BP3TK2"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-10-01",
+      "periodEnd": "2026-09-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5299008W2A69WX355710-2026-09-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-11-11"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800VGJC18MRKMZC33",
+      "listingIds": [
+        "registry:XCSE:BBG000BPKNV4"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800VGJC18MRKMZC33-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-29"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900HHQ61RRUM90490",
+      "listingIds": [
+        "registry:XCSE:BBG000BPT4R2"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900HHQ61RRUM90490-2026-04-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-08"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5299004B6ZEGVCR9ZR75",
+      "listingIds": [
+        "registry:XCSE:BBG000BPXMP9"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5299004B6ZEGVCR9ZR75-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-07"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "52990018KGR3ILFDNJ20",
+      "listingIds": [
+        "registry:XCSE:BBG000BSFT05"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-06-01",
+      "periodEnd": "2026-05-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/52990018KGR3ILFDNJ20-2026-05-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-02"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300JUGBT2EH17X827",
+      "listingIds": [
+        "registry:XCSE:BBG000BTV3M8"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300JUGBT2EH17X827-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800899MWAZT9KQZ78",
+      "listingIds": [
+        "registry:XCSE:BBG000BVCGV5"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800899MWAZT9KQZ78-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-07"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800RM6L9LN78BVA56",
+      "listingIds": [
+        "registry:XCSE:BBG000J940M0"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800RM6L9LN78BVA56-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-03-10"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493005TQSCPQXY1NP67",
+      "listingIds": [
+        "registry:XCSE:BBG000JLF3C6"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493005TQSCPQXY1NP67-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-15"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800SJHIABLO5U1413",
+      "listingIds": [
+        "registry:XCSE:BBG000MPYVS3"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800SJHIABLO5U1413-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-29"
+        }
+      ],
+      "metricCount": 9,
+      "status": "confirmed_scale_discrepancy_quarantined",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900E1K2W6SBYF8W02",
+      "listingIds": [
+        "registry:XCSE:BBG000MR2JK9"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900E1K2W6SBYF8W02-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "2138007DFVFLUCCSX925",
+      "listingIds": [
+        "registry:XCSE:BBG000QGTYF3"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/2138007DFVFLUCCSX925-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800533NBKECGONO68",
+      "listingIds": [
+        "registry:XCSE:BBG000R59D46"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800533NBKECGONO68-2026-06-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-10-15"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900BT3M81VV58P678",
+      "listingIds": [
+        "registry:XCSE:BBG000RWJ6F9"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900BT3M81VV58P678-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493009YRUJJDCFF0R80",
+      "listingIds": [
+        "registry:XHEL:BBG000BQ5Z60"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493009YRUJJDCFF0R80-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-27",
+          "available": "2026-02-27"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/5493009YRUJJDCFF0R80-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-27",
+          "available": "2026-02-27"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800SB6EOB8SSK9W63",
+      "listingIds": [
+        "registry:XHEL:BBG000BRP820"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800SB6EOB8SSK9W63-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-26",
+          "available": "2026-02-26"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/213800SB6EOB8SSK9W63-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-26",
+          "available": "2026-02-26"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300EW2KM4KROKQV31",
+      "listingIds": [
+        "registry:XHEL:BBG000BS1PK6"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300EW2KM4KROKQV31-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-12",
+          "available": "2026-02-12"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/549300EW2KM4KROKQV31-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-12",
+          "available": "2026-02-12"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/549300EW2KM4KROKQV31-2025-12-31-ESEF-NO-0",
+          "published": "2026-02-12",
+          "available": "2026-02-12"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493007050SJVMXN6L29",
+      "listingIds": [
+        "registry:XHEL:BBG000BVF0D7"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493007050SJVMXN6L29-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-03",
+          "available": "2026-03-03"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493002B0GOVF42KWX33",
+      "listingIds": [
+        "registry:XHEL:BBG000C3VXP5"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493002B0GOVF42KWX33-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-19",
+          "available": "2026-02-19"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "2138001CNF45JP5XZK38",
+      "listingIds": [
+        "registry:XHEL:BBG000C3VY91"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/2138001CNF45JP5XZK38-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-06",
+          "available": "2026-02-06"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/2138001CNF45JP5XZK38-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-06",
+          "available": "2026-02-06"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800R2TQW1OZGYDX93",
+      "listingIds": [
+        "registry:XHEL:BBG003569DH8"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800R2TQW1OZGYDX93-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/213800R2TQW1OZGYDX93-2025-12-31-ESEF-SE-1",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800D9O7FUQDH83V62",
+      "listingIds": [
+        "registry:XHEL:BBG005PTLS84"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800D9O7FUQDH83V62-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-24",
+          "available": "2026-02-24"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/213800D9O7FUQDH83V62-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-24",
+          "available": "2026-02-24"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900329VS14ZIML164",
+      "listingIds": [
+        "registry:XHEL:BBG006X0TY67"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900329VS14ZIML164-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-17",
+          "available": "2026-03-17"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "52990007AXNSS4PNX352",
+      "listingIds": [
+        "registry:XHEL:BBG00K60SBR4"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/52990007AXNSS4PNX352-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-18",
+          "available": "2026-03-18"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300G6XN5IXMRKEG37",
+      "listingIds": [
+        "registry:XOSL:BBG000C33229"
+      ],
+      "currency": "NOK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300G6XN5IXMRKEG37-2025-12-31-ESEF-NO-0",
+          "published": "2026-02-26",
+          "available": "2026-02-26"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800IQHG9H6OHKI983",
+      "listingIds": [
+        "registry:XOSL:BBG00HJ3SKM6"
+      ],
+      "currency": "NOK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800IQHG9H6OHKI983-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-23",
+          "available": "2026-04-23"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "254900C08RCMXVZYFY97",
+      "listingIds": [
+        "registry:XOSL:BBG00P35HCT3"
+      ],
+      "currency": "NOK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900C08RCMXVZYFY97-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-23",
+          "available": "2026-04-23"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "254900N95EUYYZZA5F19",
+      "listingIds": [
+        "registry:XOSL:BBG00WYWVWB4"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900N95EUYYZZA5F19-2025-12-31-ESEF-NO-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493000E25PBC2PXV881",
+      "listingIds": [
+        "registry:XOSL:BBG00XNPBYR0"
+      ],
+      "currency": "USD",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493000E25PBC2PXV881-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-28",
+          "available": "2026-04-28"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300B8BGP6YLHH0K80",
+      "listingIds": [
+        "registry:XOSL:BBG00ZRYSWB5"
+      ],
+      "currency": "CAD",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300B8BGP6YLHH0K80-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-09",
+          "available": "2026-04-09"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900BIDQN2AOKV6N08",
+      "listingIds": [
+        "registry:XOSL:BBG011C7K335"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900BIDQN2AOKV6N08-2025-12-31-ESEF-NO-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "254900D1PHII0FANVY07",
+      "listingIds": [
+        "registry:XOSL:BBG01N74YYH2"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900D1PHII0FANVY07-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-28",
+          "available": "2026-04-28"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900BPSFZS6O3A9R04",
+      "listingIds": [
+        "registry:XSTO:BBG000BCNP81"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900BPSFZS6O3A9R04-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-04",
+          "available": "2026-03-04"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800UEV5ZAFFVQ4J85",
+      "listingIds": [
+        "registry:XSTO:BBG000BDSFG7"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800UEV5ZAFFVQ4J85-2025-12-31-ESEF-SE-0",
+          "published": "2026-02-16",
+          "available": "2026-02-16"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "2138008KECUUB9VR4798",
+      "listingIds": [
+        "registry:XSTO:BBG000BF20X4",
+        "registry:XSTO:BBG000BHRPV0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/2138008KECUUB9VR4798-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-04",
+          "available": "2026-03-04"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800WNI4X4LCFHV831",
+      "listingIds": [
+        "registry:XSTO:BBG000BHPFZ0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800WNI4X4LCFHV831-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800FDUNKI9PVKJ456",
+      "listingIds": [
+        "registry:XSTO:BBG000BHRWB7"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800FDUNKI9PVKJ456-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-20",
+          "available": "2026-03-20"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300HJX9BNG5055Z38",
+      "listingIds": [
+        "registry:XSTO:BBG000BK7GN4"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HJX9BNG5055Z38-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800CQXEA3W1YWXZ31",
+      "listingIds": [
+        "registry:XSTO:BBG000BM0LT0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800CQXEA3W1YWXZ31-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493003RPM8YGS44WV97",
+      "listingIds": [
+        "registry:XSTO:BBG000BQG7Y9"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493003RPM8YGS44WV97-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-22",
+          "available": "2026-04-22"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800X1259MBEKD5H24",
+      "listingIds": [
+        "registry:XSTO:BBG000BRTH80"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800X1259MBEKD5H24-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-13",
+          "available": "2026-04-13"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300GU5OHTR1T5IY68",
+      "listingIds": [
+        "registry:XSTO:BBG000BRX5Y2"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300GU5OHTR1T5IY68-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "54930085MH6IRQ1JP227",
+      "listingIds": [
+        "registry:XSTO:BBG000BV5823"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/54930085MH6IRQ1JP227-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-10",
+          "available": "2026-04-10"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493008I42W5RB05GU19",
+      "listingIds": [
+        "registry:XSTO:BBG000BY26C3"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493008I42W5RB05GU19-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-09",
+          "available": "2026-04-09"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300MH8OETHBBKJU80",
+      "listingIds": [
+        "registry:XSTO:BBG000C2P138"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300MH8OETHBBKJU80-2026-04-30-ESEF-SE-0",
+          "published": "2026-07-03",
+          "available": "2026-07-03"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900R809HC1RFRQA91",
+      "listingIds": [
+        "registry:XSTO:BBG000CLKT12"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900R809HC1RFRQA91-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-15",
+          "available": "2026-04-15"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300HBZGNQOTYZPJ54",
+      "listingIds": [
+        "registry:XSTO:BBG000CQN8Q7"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HBZGNQOTYZPJ54-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-30",
+          "available": "2026-03-30"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900RK1R6HF8KKOI20",
+      "listingIds": [
+        "registry:XSTO:BBG000CT59T6"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900RK1R6HF8KKOI20-2026-04-30-ESEF-SE-0",
+          "published": "2026-08-06",
+          "available": "2026-08-06"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300CN568MD1JD3E40",
+      "listingIds": [
+        "registry:XSTO:BBG000FF9BP8"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300CN568MD1JD3E40-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300EMLM7AH5LDLY65",
+      "listingIds": [
+        "registry:XSTO:BBG000GMMB77"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300EMLM7AH5LDLY65-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-24",
+          "available": "2026-03-24"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300GK4LGIDDWJWL07",
+      "listingIds": [
+        "registry:XSTO:BBG000HL0165"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300GK4LGIDDWJWL07-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-13",
+          "available": "2026-04-13"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493003PZ4F570G3W735",
+      "listingIds": [
+        "registry:XSTO:BBG000LCKCM6"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493003PZ4F570G3W735-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900IUBZBZ0HXFJ114",
+      "listingIds": [
+        "registry:XSTO:BBG000LKHWQ4"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900IUBZBZ0HXFJ114-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800FSR9RNDUOTXO25",
+      "listingIds": [
+        "registry:XSTO:BBG000M3HZX6"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800FSR9RNDUOTXO25-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-18",
+          "available": "2026-03-18"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300G3VF7LZQ9IW435",
+      "listingIds": [
+        "registry:XSTO:BBG000PKP8L9"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300G3VF7LZQ9IW435-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-09",
+          "available": "2026-03-09"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300K5464VN6QLVB64",
+      "listingIds": [
+        "registry:XSTO:BBG000PL0745"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300K5464VN6QLVB64-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-07",
+          "available": "2026-04-07"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300FISLQ6CEFP1867",
+      "listingIds": [
+        "registry:XSTO:BBG000QB05C1"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300FISLQ6CEFP1867-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-10",
+          "available": "2026-03-10"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493003YS3NSPZJ5WU39",
+      "listingIds": [
+        "registry:XSTO:BBG00193BR09"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493003YS3NSPZJ5WU39-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-29",
+          "available": "2026-04-29"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300HUR75YN61F4108",
+      "listingIds": [
+        "registry:XSTO:BBG001PJBHW3"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HUR75YN61F4108-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300F7ULEE3V59UW34",
+      "listingIds": [
+        "registry:XSTO:BBG0035ZSQZ4"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300F7ULEE3V59UW34-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-08",
+          "available": "2026-04-08"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493006UG44TYSIXOB13",
+      "listingIds": [
+        "registry:XSTO:BBG0077PSKF0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493006UG44TYSIXOB13-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-17",
+          "available": "2026-03-17"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300MGVITW8GYJHZ50",
+      "listingIds": [
+        "registry:XSTO:BBG007NFV689"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300MGVITW8GYJHZ50-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-10",
+          "available": "2026-04-10"
+        }
+      ],
+      "metricCount": 6,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300LC2ER06GDV6565",
+      "listingIds": [
+        "registry:XSTO:BBG009CB8V14"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300LC2ER06GDV6565-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-17",
+          "available": "2026-03-17"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300H88IJGPNNL3T61",
+      "listingIds": [
+        "registry:XSTO:BBG00B2GTWX9"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300H88IJGPNNL3T61-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493005T3M7CD7XWE013",
+      "listingIds": [
+        "registry:XSTO:BBG00CDXJ7Y3"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493005T3M7CD7XWE013-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300H47PGHY4JNKO68",
+      "listingIds": [
+        "registry:XSTO:BBG00D0Q4DZ2"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300H47PGHY4JNKO68-2026-06-30-ESEF-SE-0",
+          "published": "2026-10-22",
+          "available": "2026-10-22"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800USNX47LQFQQN20",
+      "listingIds": [
+        "registry:XSTO:BBG00D1P2JY3"
+      ],
+      "currency": "USD",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800USNX47LQFQQN20-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-16",
+          "available": "2026-04-16"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300E15VI0MB7LXV19",
+      "listingIds": [
+        "registry:XSTO:BBG00F5R5G37"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300E15VI0MB7LXV19-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300LJX28T6OM8DT95",
+      "listingIds": [
+        "registry:XSTO:BBG00F6NXGJ7"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300LJX28T6OM8DT95-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-16",
+          "available": "2026-04-16"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300LZSA4S0L54VQ25",
+      "listingIds": [
+        "registry:XSTO:BBG00G6Q7WG5"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300LZSA4S0L54VQ25-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-19",
+          "available": "2026-03-19"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300AEVNZRHYI5HV24",
+      "listingIds": [
+        "registry:XSTO:BBG00G90FCF5"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300AEVNZRHYI5HV24-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300HI1JEY110HXM08",
+      "listingIds": [
+        "registry:XSTO:BBG00GBNWL72"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HI1JEY110HXM08-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-15",
+          "available": "2026-04-15"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300DZ9ONT2AXY4029",
+      "listingIds": [
+        "registry:XSTO:BBG00GM92TM0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300DZ9ONT2AXY4029-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-18",
+          "available": "2026-03-18"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300HOEUKTVLRKQQ57",
+      "listingIds": [
+        "registry:XSTO:BBG00GNN0V81"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HOEUKTVLRKQQ57-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-23",
+          "available": "2026-03-23"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300G8E6YUVJ1DA153",
+      "listingIds": [
+        "registry:XSTO:BBG00GV10D71",
+        "registry:XSTO:BBG00GV10DH0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300G8E6YUVJ1DA153-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-02",
+          "available": "2026-03-02"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "213800SWOEKEF29R3C35",
+      "listingIds": [
+        "registry:XSTO:BBG00GVM2L02"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800SWOEKEF29R3C35-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300BXVB4XRM8WSC73",
+      "listingIds": [
+        "registry:XSTO:BBG00MJLWLZ4"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300BXVB4XRM8WSC73-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-24",
+          "available": "2026-04-24"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493006E0IJD0DHJSR89",
+      "listingIds": [
+        "registry:XSTO:BBG00NKG5HL5"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493006E0IJD0DHJSR89-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "254900KI62Q46ZWD8084",
+      "listingIds": [
+        "registry:XSTO:BBG00S8Y04V2"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900KI62Q46ZWD8084-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493001IZXU12M8NYV95",
+      "listingIds": [
+        "registry:XSTO:BBG00YCNW1R4"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493001IZXU12M8NYV95-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300I9RBIU9DW59H39",
+      "listingIds": [
+        "registry:XSTO:BBG00ZL78BL7"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300I9RBIU9DW59H39-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-07",
+          "available": "2026-04-07"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493008VIU67J3HUAR07",
+      "listingIds": [
+        "registry:XSTO:BBG00ZYVMKP0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493008VIU67J3HUAR07-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "metricCount": 6,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300I6C77EO26G2U47",
+      "listingIds": [
+        "registry:XSTO:BBG0118K5KK1"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300I6C77EO26G2U47-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-12",
+          "available": "2026-03-12"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "5493004UROJFQSP6RC85",
+      "listingIds": [
+        "registry:XSTO:BBG011BZQT95"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493004UROJFQSP6RC85-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-17",
+          "available": "2026-04-17"
+        }
+      ],
+      "metricCount": 7,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300AVDXS5RAHMDK92",
+      "listingIds": [
+        "registry:XSTO:BBG012Q9GH92"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300AVDXS5RAHMDK92-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "metricCount": 8,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "549300EMZ2B768S85S50",
+      "listingIds": [
+        "registry:XSTO:BBG01836R8F1"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300EMZ2B768S85S50-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "metricCount": 10,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "issuerLei": "529900EBHTYGLA6PGP77",
+      "listingIds": [
+        "registry:XSTO:BBG019CG5BR1"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900EBHTYGLA6PGP77-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-23",
+          "available": "2026-03-23"
+        }
+      ],
+      "metricCount": 9,
+      "status": "unit_scope_primary_review_pending",
+      "absoluteFinancialUseAuthorized": false,
+      "valuationAuthorized": false,
+      "publicationAuthorized": false
+    }
+  ],
+  "counts": {
+    "issuers": 96,
+    "listings": 98,
+    "confirmedDiscrepancy": 1,
+    "pendingIssuerReview": 95,
+    "comparedMetrics": 9,
+    "discrepantMetrics": 9
+  },
+  "productionAuthorized": false,
+  "publicationAuthorized": false,
+  "limitations": [
+    "Quarantine is research-only; does not change existing site or production data. No automatic divide-by-1000 correction. No independent source-byte hash or XBRL fact-level root cause. All other issuer units and scope pending primary checks."
+  ],
+  "sourcePins": {
+    "stage": "0c88057b604086e90361027256cc36366e0a1926",
+    "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+    "mainAtReview": "809a6a02d18b175569fdb70bb828fba7b06eb437",
+    "mainBlob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+    "collectorBlob": "d3921ef44f048ff6c0e9f07058210882249c4462",
+    "agentEvidenceCommit": "15ab9fbec3dbf1650a4250fc84eb51c1eec67e78",
+    "agentEvidenceBlob": "7b3c500db9963a4ad9a3c5e2b7d365a7ab61ec52"
+  },
+  "collectorReview": {
+    "finding": "extract() uses numeric(fact.get('value')) after checking ISO currency dimension; no fact-level scale, decimals, original fact identifier, original lexical representation or primary statement reconciliation retained in projection. XBRL-JSON value may already be scaled; no scale multiplier added without original evidence.",
+    "rootCause": "unresolved",
+    "mainContainsSameBlob": true
+  }
+}
