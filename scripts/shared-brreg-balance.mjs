@@ -1,3 +1,4 @@
+import {validateBrregAccount} from "./shared-brreg-account-validation.mjs";
 // Offline, source-labelled BRREG balance arithmetic. Not a canonical balance sheet or ratio adapter.
 const fields={totalAssets:"eiendeler.sumEiendeler",totalEquity:"egenkapitalGjeld.egenkapital.sumEgenkapital",totalLiabilities:"egenkapitalGjeld.gjeldOversikt.sumGjeld"};
 const scale=1000000000000n;
@@ -11,16 +12,10 @@ function print(n){
  const a=n<0n?-n:n,frac=String(a%scale).padStart(12,"0").replace(/0+$/,"");
  return (n<0n?"-":"")+String(a/scale)+(frac?"."+frac:"");
 }
-function day(v){return typeof v==="string"&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v)&&Number.isFinite(Date.parse(v+"T00:00:00Z"))&&new Date(v+"T00:00:00Z").toISOString().slice(0,10)===v;}
-function validAccount(a){
- if(!a||typeof a.orgnr!=="string"||! /^[0-9]{9}$/.test(a.orgnr)||a.orgnr==="000000000")throw Error("invalid_account_identity");
- const check=(11-[3,2,7,6,5,4,3,2].reduce((n,w,i)=>n+w*Number(a.orgnr[i]),0)%11)%11;
- if(check!==Number(a.orgnr[8])||typeof a.accountId!=="string"||! /^[1-9][0-9]{0,19}$/.test(a.accountId)||typeof a.journalNumber!=="string"||! /^[0-9]{6,20}$/.test(a.journalNumber)||!["AS","ASA"].includes(a.legalForm)||!["SELSKAP","KONSERN"].includes(a.scope)||!day(a.start)||!day(a.end)||a.start>a.end||typeof a.currency!=="string"||! /^[A-Z]{3}$/.test(a.currency)||typeof a.accountingStandard!=="string"||! /^[A-Z0-9_]{1,80}$/.test(a.accountingStandard)||a.sourceUrl!=="https://data.brreg.no/regnskapsregisteret/regnskap/"+a.orgnr+"/"+a.accountId||!Array.isArray(a.observations))throw Error("invalid_account_identity");
-}
 // Quanta are optional explicit externally documented nearest-rounding units.
 // Compatibility is necessary, not proof of rounding or source equivalence.
 function balanceDiagnostic(a,{roundingQuanta=null}={}){
- validAccount(a);
+ validateBrregAccount(a);
  const values={},raw={};
  for(const [k,field] of Object.entries(fields)){
   const rows=a.observations.filter(o=>o?.metric===k);
