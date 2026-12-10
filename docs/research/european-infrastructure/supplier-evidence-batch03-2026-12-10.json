@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "kind": "supplier_evidence_batch03",
+  "asOf": "2026-12-10",
+  "pins": [
+    {
+      "path": "docs/research/european-infrastructure/procurement-history-2026-12-10.json",
+      "commit": "06b28b04da2c77230b152542598105a264f5b867",
+      "blob": "f05b501229fb60e9e49571a2ed684e1c353264a1"
+    },
+    {
+      "path": "docs/research/european-infrastructure/contract-evidence-2026-12-10.json",
+      "commit": "06b28b04da2c77230b152542598105a264f5b867",
+      "blob": "e64448e0517edb94ef98f13ea4786c8688716c7d"
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-border-supplier-evidence-batch02.json",
+      "commit": "06b28b04da2c77230b152542598105a264f5b867",
+      "blob": "b7e9b3fefe57147e603c11e998111375bcefca22"
+    }
+  ],
+  "benchmarkPins": {
+    "commit": "0c88057b604086e90361027256cc36366e0a1926",
+    "baseBlob": "a5de7d0d6513ffed101432a2a4b2f1f8673329c4",
+    "expansionBlob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+  },
+  "sources": {
+    "cenergySigned": {
+      "url": "https://cenergyholdings.com/new/hellenic-cables-signs-turnkey-contract-with-ipto-for-the-corinth-kos-hvdc-electrical-interconnection/",
+      "kind": "issuer_primary_html",
+      "date": "2026-11-09"
+    },
+    "cenergyAward": {
+      "url": "https://cenergyholdings.com/new/hellenic-cables-is-awarded-the-turnkey-contract-by-ipto-for-the-corinth-kos-hvdc-electrical-interconnection/",
+      "kind": "issuer_primary_html",
+      "date": "2026-08-13"
+    },
+    "cenergyQ3": {
+      "url": "https://cenergyholdings.com/new/trading-update-q3-2026/",
+      "kind": "issuer_primary_html",
+      "date": "2026-11-19"
+    },
+    "greekMirror": {
+      "url": "https://nutcracker-business.com/notice/a60ebddb-f04f-5044-936f-6e26fe5e4f58",
+      "kind": "secondary_notice"
+    },
+    "greekMirror2": {
+      "url": "https://gr.grantender.com/en/tender/dea-42565-meleti-promitheia-kai-egkatastasi-kalodiakoy-systimatos-gia-tin-t2gz9bekhsjtx",
+      "kind": "secondary_notice"
+    },
+    "finMirror": {
+      "url": "https://nutcracker-business.com/fi/notice/a87a3815-6705-5f9d-806f-834722123eaa",
+      "kind": "secondary_notice"
+    },
+    "finMirror2": {
+      "url": "https://julkisettiedot.com/julkiset-hankinnat/849483-2026",
+      "kind": "secondary_notice"
+    },
+    "finTrade": {
+      "url": "https://transformer-technology.com/power-transformers/news/hitachi-energy-to-supply-three-25-mva-transformers-in-finland/",
+      "kind": "secondary_trade",
+      "date": "2026-12-08"
+    },
+    "italy1": {
+      "url": "https://www.adjudera.com/en/award/853206-2026-res-0001",
+      "kind": "secondary_notice"
+    },
+    "italy2": {
+      "url": "https://adjudera.com/en/award/853206-2026-res-0002",
+      "kind": "secondary_notice"
+    },
+    "italy3": {
+      "url": "https://adjudera.com/en/award/853206-2026-res-0003",
+      "kind": "secondary_notice"
+    }
+  },
+  "records": [
+    {
+      "noticeId": "844749-2026",
+      "buyer": "IPTO (ADMIE)",
+      "supplier": "Fulgor S.A.",
+      "group": "Cenergy Holdings S.A. / Hellenic Cables",
+      "groupIdentity": "issuer confirmed wholly owned subsidiary of Hellenic Cables",
+      "benchmarkListingId": null,
+      "benchmarkDisposition": "No name match in pinned 500+21 listing records; candidate only, no new listing",
+      "state": "issuer_signed_contract_confirmed",
+      "currency": "EUR",
+      "issuerApproxContractValue": 1500000000,
+      "secondaryReportedExactValue": 1483000000,
+      "authenticatedExactValue": null,
+      "eligibleCommercialValue": null,
+      "projectKey": "research:corinth-kos-hvdc:dea-42565",
+      "awardAnnouncementDate": "2026-08-13",
+      "signingAnnouncementDate": "2026-11-09",
+      "reportedAwardDate": "2026-08-12",
+      "project": {
+        "submarineCableKmApprox": 1260,
+        "undergroundCableKmApprox": 30,
+        "voltageKV": 320,
+        "transmissionMW": 1000,
+        "plannedStart": "2026-Q4",
+        "plannedCompletion": "2030",
+        "manufacturingLocations": [
+          "Corinth, Greece",
+          "Thiva, Greece"
+        ],
+        "firstGroupHVDCProject": true,
+        "qualificationKV": 525,
+        "qualificationMonth": "2026-07"
+      },
+      "backlog": {
+        "scope": "group",
+        "currency": "EUR",
+        "observations": [
+          {
+            "date": "2025-12-31",
+            "value": 3400000000,
+            "approx": true
+          },
+          {
+            "date": "2026-06-30",
+            "value": 3900000000,
+            "approx": true
+          },
+          {
+            "date": "2026-09-30",
+            "value": 5200000000,
+            "approx": true
+          }
+        ],
+        "awardAlreadyIncludedInSeptemberBacklog": true,
+        "incrementalBacklogFromDecemberNotice": null
+      },
+      "sourceIds": [
+        "cenergySigned",
+        "cenergyAward",
+        "cenergyQ3",
+        "greekMirror",
+        "greekMirror2"
+      ],
+      "lots": [
+        {
+          "id": "LOT-0001",
+          "reportedValue": 1483000000,
+          "bidsReported": 1,
+          "valueStatus": "secondary_exact_unverified"
+        }
+      ],
+      "country": "GRC",
+      "publicationDate": "2026-12-04",
+      "primaryUrl": "https://ted.europa.eu/en/notice/-/detail/844749-2026",
+      "primaryAccess": "TED original unavailable via web",
+      "originalBytesArchived": false
+    },
+    {
+      "noticeId": "849483-2026",
+      "buyer": "TLS Verkko Oy / Rovakaira Oy / Muonion Sähköosuuskunta",
+      "supplier": "Hitachi Energy Finland Oy",
+      "benchmarkCandidateListingId": "grid:XTKS:6501",
+      "benchmarkJoinStatus": "parent relationship not independently verified in this batch; no commercial attribution",
+      "state": "secondary_reported_winners",
+      "currency": "EUR",
+      "reportedAggregate": 2100000,
+      "eligibleCommercialValue": null,
+      "contractMonthReported": "2026-10",
+      "project": {
+        "unitMVA": 25,
+        "voltageKV": [
+          110,
+          20
+        ],
+        "optionAdditionalRatingMVA": 31.5,
+        "optionExerciseVerified": false
+      },
+      "lots": [
+        {
+          "id": "LOT-0001",
+          "buyer": "TLS Verkko Oy",
+          "reportedValue": 700000,
+          "requestedUnits": 1,
+          "bidsReported": 3,
+          "valueStatus": "secondary_reported"
+        },
+        {
+          "id": "LOT-0002",
+          "buyer": "Rovakaira Oy",
+          "reportedValue": 700000,
+          "requestedUnits": 1,
+          "bidsReported": 3,
+          "valueStatus": "secondary_reported"
+        },
+        {
+          "id": "LOT-0003",
+          "buyer": "Muonion Sähköosuuskunta",
+          "reportedValue": 700000,
+          "requestedUnits": 1,
+          "bidsReported": 3,
+          "valueStatus": "secondary_reported"
+        }
+      ],
+      "sourceIds": [
+        "finMirror",
+        "finMirror2",
+        "finTrade"
+      ],
+      "country": "FIN",
+      "publicationDate": "2026-12-07",
+      "primaryUrl": "https://ted.europa.eu/en/notice/-/detail/849483-2026",
+      "primaryAccess": "TED original unavailable via web",
+      "originalBytesArchived": false
+    },
+    {
+      "noticeId": "853206-2026",
+      "buyer": "e-distribuzione S.p.A.",
+      "state": "secondary_reported_result_entries",
+      "currency": "EUR",
+      "eligibleCommercialValue": null,
+      "procedureReference": "prj_130576",
+      "secondaryPublicationDate": "2026-12-07",
+      "dateConflict": "Retained TED projection date 2026-12-08, secondary site displays 2026-12-07; preserve both.",
+      "lots": [
+        {
+          "id": "RES-0001",
+          "supplier": "Elettromeccanica Tironi S.R.L. RTI Protecta Elektronikai Kft",
+          "reportedValue": 13728514,
+          "awardDateReported": "2026-09-14",
+          "bidsReported": 1,
+          "sourceId": "italy1",
+          "valueStatus": "secondary_reported_consortium"
+        },
+        {
+          "id": "RES-0002",
+          "supplier": "S.E.A. S.P.A. RTI A.Eberle GmbH & Co. KG",
+          "reportedValue": 3061311,
+          "awardDateReported": "2026-10-26",
+          "bidsReported": 1,
+          "sourceId": "italy2",
+          "valueStatus": "secondary_reported_consortium"
+        },
+        {
+          "id": "RES-0003",
+          "supplier": "Newton Trasformatori S.P.A.",
+          "reportedValue": 1124755,
+          "awardDateReported": "2026-09-15",
+          "bidsReported": 1,
+          "sourceId": "italy3",
+          "valueStatus": "secondary_reported"
+        }
+      ],
+      "sourceIds": [
+        "italy1",
+        "italy2",
+        "italy3"
+      ],
+      "notes": "Result references from secondary URLs, not authenticated official lot IDs. Exact equipment, signed amounts, member allocations and delivery dates not verified. Secondary estimated end dates excluded.",
+      "country": "ITA",
+      "publicationDate": "2026-12-08",
+      "primaryUrl": "https://ted.europa.eu/en/notice/-/detail/853206-2026",
+      "primaryAccess": "TED original unavailable via web",
+      "originalBytesArchived": false
+    }
+  ],
+  "summary": {
+    "newReviewed": 3,
+    "cumulativeAttempted": 14,
+    "unreviewed": 62,
+    "reportedResultEntries": 7,
+    "newIssuerConfirmedProject": 1,
+    "newExactPrimaryAwardValues": 0,
+    "finlandRequestedUnits": 3,
+    "finlandNameplateMVA": 75,
+    "italyReportedSampleSumEUR": 17914580,
+    "cenergyCableKmApprox": 1290
+  },
+  "unresolvedSearchLeads": [
+    {
+      "noticeId": "842491-2026",
+      "status": "search_no_reliable_exact_match_this_batch_not_counted_reviewed"
+    },
+    {
+      "noticeId": "839950-2026",
+      "status": "search_no_reliable_exact_match_this_batch_not_counted_reviewed"
+    },
+    {
+      "noticeId": "837546-2026",
+      "status": "search_no_reliable_exact_match_this_batch_not_counted_reviewed"
+    }
+  ],
+  "limitations": [
+    "Public issuer announcements verify approximate signed contract scope, not exact TED award amount or recognized revenue. The EUR1.483bn secondary value remains unauthenticated. No addition to previously reported backlog.",
+    "Secondary Finland and Italy reports are not independent primary verification; no delivery, final value, consortium member allocation or source rights assumed. No combined cross-project valuation.",
+    "Three original TED pages inaccessible. Source links and factual observations only; zero original document bytes archived. No redistribution approval. No new listing membership; no investment recommendation or originality claim."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}
