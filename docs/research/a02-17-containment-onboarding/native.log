@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: five selected pilot entities, 65 slots, 57 unique held tasks
+ok 1 - five selected pilot entities, 65 slots, 57 unique held tasks
+  ---
+  duration_ms: 9.38465
+  type: 'test'
+  ...
+# Subtest: same tool taxonomy for every entity
+ok 2 - same tool taxonomy for every entity
+  ---
+  duration_ms: 1.381546
+  type: 'test'
+  ...
+# Subtest: deterministic ordering
+ok 3 - deterministic ordering
+  ---
+  duration_ms: 2.055764
+  type: 'test'
+  ...
+# Subtest: replay has no incremental tasks
+ok 4 - replay has no incremental tasks
+  ---
+  duration_ms: 1.718054
+  type: 'test'
+  ...
+# Subtest: new daily window reuses 20 static identity tasks
+ok 5 - new daily window reuses 20 static identity tasks
+  ---
+  duration_ms: 2.19844
+  type: 'test'
+  ...
+# Subtest: policy and adapter revision changes invalidate keys
+ok 6 - policy and adapter revision changes invalidate keys
+  ---
+  duration_ms: 2.454856
+  type: 'test'
+  ...
+# Subtest: baseline pin mismatch rejected
+ok 7 - baseline pin mismatch rejected
+  ---
+  duration_ms: 0.389568
+  type: 'test'
+  ...
+# Subtest: duplicate baseline rejected
+ok 8 - duplicate baseline rejected
+  ---
+  duration_ms: 0.215796
+  type: 'test'
+  ...
+# Subtest: duplicate candidate rejected
+ok 9 - duplicate candidate rejected
+  ---
+  duration_ms: 0.429708
+  type: 'test'
+  ...
+# Subtest: bad ISIN and organization checksums rejected
+ok 10 - bad ISIN and organization checksums rejected
+  ---
+  duration_ms: 1.313563
+  type: 'test'
+  ...
+# Subtest: existing identity mismatch rejected
+ok 11 - existing identity mismatch rejected
+  ---
+  duration_ms: 0.514276
+  type: 'test'
+  ...
+# Subtest: unlisted fabricated ticker rejected
+ok 12 - unlisted fabricated ticker rejected
+  ---
+  duration_ms: 0.580025
+  type: 'test'
+  ...
+# Subtest: unknown authorization and source credentials denied
+ok 13 - unknown authorization and source credentials denied
+  ---
+  duration_ms: 0.295957
+  type: 'test'
+  ...
+# Subtest: alias shares entity and security work, three extra listing tasks
+ok 14 - alias shares entity and security work, three extra listing tasks
+  ---
+  duration_ms: 0.680717
+  type: 'test'
+  ...
+# Subtest: alias with unrelated owner rejected
+ok 15 - alias with unrelated owner rejected
+  ---
+  duration_ms: 0.388327
+  type: 'test'
+  ...
+# Subtest: case insensitive venue collision rejected
+ok 16 - case insensitive venue collision rejected
+  ---
+  duration_ms: 0.440915
+  type: 'test'
+  ...
+# Subtest: share class separate security tasks, shared issuer tasks
+ok 17 - share class separate security tasks, shared issuer tasks
+  ---
+  duration_ms: 0.520285
+  type: 'test'
+  ...
+# Subtest: existing unlisted enrichment retains same ID
+ok 18 - existing unlisted enrichment retains same ID
+  ---
+  duration_ms: 0.44336
+  type: 'test'
+  ...
+# Subtest: same ISIN cannot be admitted as another company
+ok 19 - same ISIN cannot be admitted as another company
+  ---
+  duration_ms: 0.246673
+  type: 'test'
+  ...
+# Subtest: delta conflict rejected
+ok 20 - delta conflict rejected
+  ---
+  duration_ms: 1.395137
+  type: 'test'
+  ...
+# Subtest: SEC exact pinned row preserved
+ok 21 - SEC exact pinned row preserved
+  ---
+  duration_ms: 0.497451
+  type: 'test'
+  ...
+# Subtest: stale ESEF and missing SEC fail closed
+ok 22 - stale ESEF and missing SEC fail closed
+  ---
+  duration_ms: 0.097587
+  type: 'test'
+  ...
+# Subtest: wrong CIK or forged financial values fail pin
+ok 23 - wrong CIK or forged financial values fail pin
+  ---
+  duration_ms: 0.229136
+  type: 'test'
+  ...
+# Subtest: strict calendar, concepts, decimal and filing URL even with newly pinned row
+ok 24 - strict calendar, concepts, decimal and filing URL even with newly pinned row
+  ---
+  duration_ms: 0.368266
+  type: 'test'
+  ...
+# Subtest: malformed duplicate poisons otherwise valid listing
+ok 25 - malformed duplicate poisons otherwise valid listing
+  ---
+  duration_ms: 0.132189
+  type: 'test'
+  ...
+# Subtest: policy replacement cannot use original pin
+ok 26 - policy replacement cannot use original pin
+  ---
+  duration_ms: 0.088233
+  type: 'test'
+  ...
+# Subtest: exact retained annual SEC blob and 58 values
+ok 27 - exact retained annual SEC blob and 58 values
+  ---
+  duration_ms: 0.082554
+  type: 'test'
+  ...
+# Subtest: six exact index joins retained, unresolved GEV alias withheld
+ok 28 - six exact index joins retained, unresolved GEV alias withheld
+  ---
+  duration_ms: 0.553025
+  type: 'test'
+  ...
+# Subtest: changed evidence for existing task holds conflicting revision
+ok 29 - changed evidence for existing task holds conflicting revision
+  ---
+  duration_ms: 1.131168
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 96.64152
