@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: signed exact fixture links task receipt and next witnessed checkpoint without granting rights
+ok 1 - signed exact fixture links task receipt and next witnessed checkpoint without granting rights
+  ---
+  duration_ms: 2.020726
+  type: 'test'
+  ...
+# Subtest: tampered object and mismatched task rejected
+ok 2 - tampered object and mismatched task rejected
+  ---
+  duration_ms: 1.939023
+  type: 'test'
+  ...
+# Subtest: policy modification and expiry rejected
+ok 3 - policy modification and expiry rejected
+  ---
+  duration_ms: 0.217207
+  type: 'test'
+  ...
+# Subtest: stale checkpoint rejected by independent newer witness
+ok 4 - stale checkpoint rejected by independent newer witness
+  ---
+  duration_ms: 0.206261
+  type: 'test'
+  ...
+# Subtest: forged signature or altered checkpoint receipt rejected
+ok 5 - forged signature or altered checkpoint receipt rejected
+  ---
+  duration_ms: 0.415056
+  type: 'test'
+  ...
+# Subtest: negative control: rollback of caller witness and signed record still accepted
+ok 6 - negative control: rollback of caller witness and signed record still accepted
+  ---
+  duration_ms: 0.776611
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156.232056
