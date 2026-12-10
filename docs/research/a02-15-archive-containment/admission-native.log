@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: Cenergy receipt fields: all 13 tasks held
+ok 1 - Cenergy receipt fields: all 13 tasks held
+  ---
+  duration_ms: 14.949431
+  type: 'test'
+  ...
+# Subtest: four task permission escalations rejected
+ok 2 - four task permission escalations rejected
+  ---
+  duration_ms: 0.889362
+  type: 'test'
+  ...
+# Subtest: four forged evidence approvals rejected
+ok 3 - four forged evidence approvals rejected
+  ---
+  duration_ms: 2.043534
+  type: 'test'
+  ...
+# Subtest: duplicate task rejected
+ok 4 - duplicate task rejected
+  ---
+  duration_ms: 0.538453
+  type: 'test'
+  ...
+# Subtest: replay deterministic, not execution deduplication
+ok 5 - replay deterministic, not execution deduplication
+  ---
+  duration_ms: 2.012447
+  type: 'test'
+  ...
+# Subtest: negative control: checksum-invalid ISIN accepted as held
+ok 6 - negative control: checksum-invalid ISIN accepted as held
+  ---
+  duration_ms: 0.33128
+  type: 'test'
+  ...
+# Subtest: negative control: changed adapter and alias accepted but no grant
+ok 7 - negative control: changed adapter and alias accepted but no grant
+  ---
+  duration_ms: 1.409758
+  type: 'test'
+  ...
+# Subtest: unrecognized commercial rights flag cannot grant permission
+ok 8 - unrecognized commercial rights flag cannot grant permission
+  ---
+  duration_ms: 0.305271
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125.704906
