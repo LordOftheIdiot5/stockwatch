@@ -14,7 +14,7 @@ test('equal aliases not accepted as a ratio',()=>{const r=run([...base(),row('Sa
 test('different alias values separate',()=>assert.equal(run([...base(),row('SalesRevenueNet',99)]).counts.revenue['multiple-concepts-different-value'],1));
 test('earlier filing candidate not filled',()=>{const r=run([...base(),row('NetIncomeLoss',5,{filed:'2026-02-01',accession:'0000000001-26-000002'})]);assert.equal(r.counts.netIncome['other-retained-annual-filing'],1);assert.equal(r.unavailableRatioReasons.netMargin['missing-concept'],1)});
 test('later filing not leaked through cutoff',()=>{const r=run([...base(),row('NetIncomeLoss',5,{filed:'2026-04-01',accession:'0000000001-26-000002'})],'2026-03-01');assert.equal(r.counts.netIncome['not-retained-for-exact-period'],1)});
-test('quarterly fact not counted as annual candidate',()=>assert.equal(run([...base(),row('NetIncomeLoss',5,{form:'10-Q',start:'2025-10-01'})]).counts.netIncome['not-retained-for-exact-period'],1));
+test('quarterly fact not counted as annual candidate',()=>assert.equal(run([...base(),row('NetIncomeLoss',5,{form:'10-Q',start:'2025-10-01',accession:'0000000001-26-000002'})]).counts.netIncome['not-retained-for-exact-period'],1));
 test('other annual-form duration not treated as matching period',()=>assert.equal(run([...base(),row('NetIncomeLoss',5,{start:'2025-10-01'})]).counts.netIncome['incompatible-period'],1));
 test('ambiguous annual filing blocks period diagnosis',()=>{const r=run([...base(),row('Revenues',100,{accession:'0000000001-26-000002'})]);assert.equal(r.periodBlocked,1);assert.equal(Object.keys(r.counts).length,0)});
 test('unsupported precision not silently rounded',()=>assert.equal(run([...base(),row('NetIncomeLoss',0.5)]).counts.netIncome['selected-unsupported-precision'],1));
