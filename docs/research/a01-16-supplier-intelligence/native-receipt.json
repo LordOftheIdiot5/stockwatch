@@ -1,0 +1,17 @@
+{
+  "command": "python -B -m unittest -v",
+  "runtime": "CPython 3.13.5",
+  "passed": 16,
+  "failed": 0,
+  "scope": "native fixture tests only; actual retained corpus compared using JS connector",
+  "sha256": {
+    "guard.py": "15b1239e6da7e8dc442be3b93721b14aaf73277d706f5982cfacaba17eda8faf",
+    "test_guard.py": "f9a4a84d17821e51455398bf0b096804415ec404a5e6cce0c5f8286607d56873",
+    "native.log": "b412ee39c3bea3186327bc48770e1ccaaaddeb46bc75d330d2479268e71df05c"
+  },
+  "gitBlobs": {
+    "guard.py": "1e5979319770093c3330cb8f788c0063b7923762",
+    "test_guard.py": "316f8703e39abdb811808f7632b1fccdab4a1bf4",
+    "native.log": "e0f53402a57e4013f3572d75eed15b18f8c7e4cf"
+  }
+}

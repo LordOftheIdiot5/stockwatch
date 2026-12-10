@@ -1,0 +1,434 @@
+{
+  "kind": "industrial_supplier_evidence_overlay",
+  "asOf": "2026-12-10",
+  "priorRegisterBlob": "00ba2dd185c03ddd063c52808072d44c45930f7b",
+  "records": [
+    {
+      "id": "supplier:zrew",
+      "name": "ZREW Transformatory S.A.",
+      "KRS": "0000524158",
+      "NIP": "5272683903",
+      "identityStatus": "secondary registry-derived; original KRS not retrieved",
+      "parent": "R&S Group; direct ownership register not retrieved",
+      "source": "https://sprawozdaniaonline.pl/SprawozdaniaFinansowe/0000524158/ZREW-TRANSFORMATORY-SPOLKA-AKCYJNA",
+      "financials": {
+        "currency": "PLN",
+        "scope": "standalone registry-derived secondary; annual year labels",
+        "rows": [
+          [
+            2025,
+            403762619.14,
+            449396247.76,
+            180897842.84
+          ],
+          [
+            2024,
+            325022656.09,
+            351571969.64,
+            150823217.55
+          ],
+          [
+            2023,
+            232172225.96,
+            203031325.52,
+            68910329.97
+          ],
+          [
+            2022,
+            149395222.06,
+            98392602.25,
+            2976415.85
+          ],
+          [
+            2021,
+            98925613.66,
+            88604378.94,
+            -9060292.78
+          ],
+          [
+            2020,
+            98980100.28,
+            74209074.03,
+            -4523228.81
+          ],
+          [
+            2019,
+            106926959.57,
+            79521346.54,
+            -11862245.83
+          ],
+          [
+            2018,
+            99673812.37,
+            88135368.98,
+            -9023971.18
+          ],
+          [
+            2017,
+            85378913.58,
+            77604958.21,
+            -610660.53
+          ]
+        ],
+        "columns": [
+          "year",
+          "netSales",
+          "assets",
+          "sourceLabelZyskB_definitionPending"
+        ]
+      },
+      "capacity": {
+        "newPlantAreaM2": 20000,
+        "targetOutputMultiplier": 2,
+        "targetYear": 2028,
+        "actualUtilization": null,
+        "source": "https://the-rsgroup.com/pl/rs-group-opens-new-power-transformer-plant-in-lodz-expanding-capacity-for-europes-energy-infrastructure/"
+      },
+      "awardVerified": false,
+      "sourceBytesArchived": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "supplier:ethos-poland",
+      "name": "EthosEnergy Poland S.A.",
+      "KRS": "0000056279",
+      "NIP": "5750008008",
+      "identityStatus": "secondary registry-derived",
+      "financials": {
+        "source": "https://spolkoskop.pl/firma/0000056279",
+        "currency": "PLN",
+        "multiplier": 1000000,
+        "definition": "secondary rounded revenue; standalone",
+        "years": [
+          2025,
+          2024,
+          2023,
+          2022,
+          2021,
+          2020,
+          2019,
+          2018
+        ],
+        "revenue": [
+          304.9,
+          334.8,
+          258.5,
+          203.9,
+          182.8,
+          184.4,
+          174.3,
+          190.1
+        ]
+      },
+      "ownership": {
+        "group": "One Equity Partners acquisition of EthosEnergy group; direct local chain not verified",
+        "source": "https://www.oneequity.com/news/one-equity-partners-completes-acquisition-of-ethos-energy/"
+      },
+      "facility": {
+        "location": "Lubliniec",
+        "source": "https://ethosenergy.com/our-locations/lubliniec"
+      },
+      "contracts": [
+        {
+          "customer": "Enea Połaniec",
+          "date": "2024-04-10",
+          "description": "block transformer",
+          "source": "https://ethosenergy.com/pl/aktualnosci-i-wydarzenia/blok-transformatorowy-dla-enei-polaniec",
+          "value": null
+        }
+      ],
+      "awardVerified": false,
+      "sourceBytesArchived": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "supplier:elektrotim",
+      "name": "ELEKTROTIM S.A.",
+      "isin": "PLELEKT00016",
+      "identityStatus": "issuer regulatory report",
+      "financials": {
+        "scope": "consolidated",
+        "currency": "PLN",
+        "multiplier": 1000,
+        "years": [
+          2025,
+          2024
+        ],
+        "revenue": [
+          579715,
+          524766
+        ],
+        "operatingIncome": [
+          40192,
+          54237
+        ],
+        "parentNetIncome": [
+          28964,
+          54071
+        ],
+        "operatingCashFlow": [
+          -775,
+          45822
+        ],
+        "assets": [
+          319909,
+          263671
+        ],
+        "liabilities": [
+          181576,
+          129300
+        ],
+        "equity": [
+          138333,
+          134371
+        ],
+        "investingCashFlow": [
+          -2568,
+          146
+        ],
+        "published": "2026-04-14",
+        "source": "https://pap-mediaroom.pl/biznes-i-finanse/elektrotim-sa-raport-okresowy-roczny-skonsolidowany-srr-3"
+      },
+      "interim": {
+        "periodEnds": [
+          "2026-09-30",
+          "2025-09-30"
+        ],
+        "currency": "PLN",
+        "multiplier": 1000,
+        "scope": "9M consolidated",
+        "revenue": [
+          314310,
+          342413
+        ],
+        "operatingIncome": [
+          9743,
+          19728
+        ],
+        "parentNetIncome": [
+          6223,
+          13766
+        ],
+        "operatingCashFlow": [
+          1381,
+          -59185
+        ],
+        "source": "https://pap-mediaroom.pl/biznes-i-finanse/elektrotim-sa-raport-okresowy-kwartalny-skonsolidowany-32026-qsr"
+      },
+      "priorCoverage": "https://www.bdm.pl/?file=files%2Fbdm%2Fanalizy_i_informacje%2Fpwpa-gpw%2Felektrotim%2F20261209_0965_ELT_EN_RA.pdf#page=1",
+      "awardVerified": false,
+      "sourceBytesArchived": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "supplier:hitachi-finland",
+      "name": "Hitachi Energy Finland Oy",
+      "businessId": "2996683-7",
+      "identityStatus": "secondary business-information source",
+      "financials": {
+        "currency": "EUR",
+        "multiplier": 1000,
+        "periodEnds": [
+          "2026-03-31",
+          "2025-03-31",
+          "2024-03-31",
+          "2023-03-31",
+          "2022-03-31"
+        ],
+        "scope": "standalone secondary; original filing pending",
+        "revenue": [
+          377956,
+          289522,
+          220346,
+          249920,
+          214530
+        ],
+        "operatingIncome": [
+          34621,
+          55110,
+          12469,
+          5484,
+          9168
+        ],
+        "headcount": [
+          687,
+          650,
+          582,
+          552,
+          510
+        ],
+        "source": "https://www.asiakastieto.fi/yritykset/fi/hitachi-energy-finland-oy/29966837/taloustiedot"
+      },
+      "contracts": [
+        {
+          "customer": "Fingrid",
+          "date": "2026-12-08",
+          "valueEUR": 100000000,
+          "scope": "Hitachi Energy group two synchronous condenser systems, transformers from new factory under construction; no local revenue attribution",
+          "source": "https://www.hitachienergy.com/me/en/news-and-events/press-releases/2026/12/hitachi-energy-to-deliver-100-million-grid-upgrade-for-fingrid-to-strengthen-finland-s-power-grid"
+        },
+        {
+          "customer": "Fingrid",
+          "date": "2026-06",
+          "transformers": 7,
+          "source": "https://www.hitachienergy.com/us/en/news-and-events/press-releases/2026/06/fi-hitachi-energy-ja-fingrid-sopimukseen-seitseman-suurmuuntajaa-uudelta-muuntajatehtaalta-tukemaan-suomen-kantaverkon-miljardiluokan-investointeja"
+        }
+      ],
+      "awardVerified": false,
+      "sourceBytesArchived": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "supplier:tironi",
+      "name": "Elettromeccanica Tironi S.r.l.",
+      "vat": "IT02024950368",
+      "source": "https://www.tironi.com/tecnologia/produzione/",
+      "capacity": {
+        "powerTransformersPerMonthRange": [
+          6,
+          9
+        ],
+        "annualMVA": 7000,
+        "asOf": null,
+        "actualOutput": null
+      },
+      "financials": null,
+      "ownership": null,
+      "awardVerified": false,
+      "sourceBytesArchived": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "supplier:newton",
+      "name": "Newton Trasformatori S.p.A.",
+      "vat": "IT00898060520",
+      "source": "https://www.newtontrasformatori.it/en/company-profile/",
+      "capacity": {
+        "reportedTransformersPerYear": 4500,
+        "areaM2": 18000,
+        "asOf": null,
+        "currentOutputVerified": false
+      },
+      "financials": null,
+      "ownership": null,
+      "awardVerified": false,
+      "sourceBytesArchived": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "supplier:sea",
+      "name": "Società Elettromeccanica Arzignanese S.p.A.",
+      "vat": "IT01619830241",
+      "REA": "173291/VI",
+      "source": "https://www.seatrasformatori.it/en/facts.html",
+      "facilities": 3,
+      "areaM2": 22000,
+      "shareCapitalEUR": 10000000,
+      "qualification": "dry transformer factory nuclear safety classes 2/3/4 as disclosed",
+      "financials": null,
+      "ownership": null,
+      "awardVerified": false,
+      "sourceBytesArchived": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "supplier:elprom",
+      "name": "Elprom Heavy Industries AD",
+      "EIK": "831169006",
+      "source": "https://www.elpromgroup.com/en/about-us/",
+      "ownershipHistory": "joined BEZ Transformatory 2020; name change 2021; current direct chain unverified",
+      "financials": null,
+      "awardVerified": false,
+      "sourceBytesArchived": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "supplier:protecta",
+      "name": "Protecta Elektronikai Kft.",
+      "companyNumber": "01-09-064382",
+      "taxId": "HU10305337",
+      "source": "https://www.protecta.hu/about_us/ceginformacio",
+      "founded": "1989-12-01",
+      "location": "Budapest",
+      "financials": null,
+      "ownership": null,
+      "awardVerified": false,
+      "sourceBytesArchived": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "supplier:a-eberle",
+      "name": "A. Eberle GmbH & Co. KG",
+      "source": "https://www.a-eberle.de/en/aeberle-and-bu-enter-into-a-growth-partnership/",
+      "ownership": "majority acquisition by funds advised by BU Bregal Unternehmerkapital; advisor reports closing 2026-05-29",
+      "closingSource": "https://hl.com/about-us/transactions/bu-bregal-unternehmerkapital-a-eberle-bfa/",
+      "financials": null,
+      "directRegistryIdentity": null,
+      "awardVerified": false,
+      "sourceBytesArchived": false,
+      "publicationAuthorized": false
+    }
+  ],
+  "rsGroup": {
+    "scope": "consolidated group not subsidiary",
+    "currency": "CHF",
+    "multiplier": 1000000,
+    "periods": [
+      "H1 2026",
+      "H1 2025"
+    ],
+    "sales": [
+      179.2,
+      206.3
+    ],
+    "ebitda": [
+      34,
+      43.9
+    ],
+    "ebitdaMarginPct": [
+      19,
+      21.3
+    ],
+    "backlog": [
+      357.9,
+      305.7
+    ],
+    "fcf": [
+      11.5,
+      5.2
+    ],
+    "orderIntake": [
+      216.8,
+      244.8
+    ],
+    "priorAdjustedOrderIntake": 240.6,
+    "organicSalesGrowthPct": -8.8,
+    "plantFTE202606": 101,
+    "source": "https://live.deutsche-boerse.com/news/R-S-Group-publishes-Semi-annual-Report-2026-98c342ed-b66e-4056-9c35-a3e771c8a42e",
+    "later": {
+      "source": "https://live.deutsche-boerse.com/news/R-S-Groups-Capital-Markets-Day-demonstrates-how-the-Group-is-Stepping-up-in-Power-3ac23a2f-d75e-4acc-9876-577662f2338d",
+      "published": "2026-11-04",
+      "backlog": 380,
+      "investment": 29,
+      "paybackTargetMonths": 18,
+      "operationsStarted": "2026-10",
+      "opening": "2026-11-03",
+      "actualOutput": null
+    }
+  },
+  "registryAttempts": [
+    {
+      "url": "https://prs.ms.gov.pl/krs",
+      "status": "no readable filings returned"
+    },
+    {
+      "url": "https://ekrs.ms.gov.pl/rdf/pd/search_df",
+      "status": "inaccessible"
+    }
+  ],
+  "limitations": [
+    "No purchase, no original signed local filings, no independently established direct shareholder chain beyond explicit disclosures.",
+    "Do not allocate group contracts or figures to local subsidiaries; do not add supplier records to benchmark.",
+    "No inherited TED award independently authenticated. Capacity claims may be undated, not utilization."
+  ]
+}

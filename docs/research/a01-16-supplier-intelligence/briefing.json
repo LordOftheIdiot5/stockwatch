@@ -1,0 +1,81 @@
+{
+  "asOf": "2026-12-10",
+  "refs": {
+    "main": "d6346554314197d7f6760c264ed75a73f7c50611",
+    "parent": "506f5e982216ff27b1091eca73141c2e58490956",
+    "supplier": "86484d1e6045c0a89b5b2b311be2d143ec72235b",
+    "admission": "4c85dbc85625dd7a5414e6631be43066a5e97276",
+    "containment": "949199c526d50ad2d1e8facf0ed347ee55d60227"
+  },
+  "findings": [
+    {
+      "name": "ZREW",
+      "finding": "2025 standalone net sales 403.763m PLN vs 325.023m in 2024; 9-year mirror series",
+      "counterEvidence": "Pre-opening growth; group H1 2026 revenue down; October plant output not measured",
+      "next": "Original KRS and post-opening operating data pending",
+      "novelty": "public issuer/registry evidence or independent arithmetic; no exclusivity claim"
+    },
+    {
+      "name": "Hitachi Energy Finland",
+      "finding": "Dec 8 group EUR100m Fingrid agreement for two synchronous condenser systems explicitly includes new-factory transformers",
+      "counterEvidence": "Plant under construction; no local subsidiary contract revenue allocation; mirror EBIT lower despite revenue growth",
+      "next": "Commissioning, shipment and local financials pending",
+      "novelty": "public issuer/registry evidence or independent arithmetic; no exclusivity claim"
+    },
+    {
+      "name": "ELEKTROTIM",
+      "finding": "FY25 sales +10.47%, EBIT -25.89%, OCF -0.775m vs +45.822m PLN",
+      "counterEvidence": "9M26 OCF positive 1.381m vs -59.185m, but EBIT and sales lower",
+      "next": "Existing BDM Dec9 analyst coverage; working-capital bridge and backlog execution",
+      "novelty": "public issuer/registry evidence or independent arithmetic; no exclusivity claim"
+    },
+    {
+      "name": "Novotek",
+      "finding": "Annual OCF 44.685m SEK matches retained, prior 44.8m; cash-based FCF 41.801m vs79.401m",
+      "counterEvidence": "2024 disposal gain affects EBIT; exact preliminary-to-annual adjustment unresolved",
+      "next": "Original iXBRL context and revision bridge",
+      "novelty": "public issuer/registry evidence or independent arithmetic; no exclusivity claim"
+    },
+    {
+      "name": "Cenergy",
+      "finding": "2025 statutory EBIT 297.413m EUR vs issuer EBIT300.350m; annual cash purchases273.999m vs issuer capex263m",
+      "counterEvidence": "FCF definition adjusts investments financed by capital increase; secondary cash flow exact only",
+      "next": "Primary cash flow statement and debt maturity",
+      "novelty": "public issuer/registry evidence or independent arithmetic; no exclusivity claim"
+    },
+    {
+      "name": "Essity",
+      "finding": "10-year key figures recovered; issuer APM OCF 14998m SEK not same as retained IFRS OCF",
+      "counterEvidence": "Divestments, recasts and associate-result reclassification undermine homogeneous series",
+      "next": "Direct consolidated statement and revision review",
+      "novelty": "public issuer/registry evidence or independent arithmetic; no exclusivity claim"
+    },
+    {
+      "name": "EthosEnergy Poland",
+      "finding": "secondary standalone revenues 304.9m PLN vs334.8m; group ownership changed",
+      "counterEvidence": "No transformer-only split; no attribution of consolidated revenue",
+      "next": "Original KRS and operational segment data",
+      "novelty": "public issuer/registry evidence or independent arithmetic; no exclusivity claim"
+    }
+  ],
+  "archive": {
+    "documentBytesArchived": 0,
+    "storageReceipts": 0,
+    "rightsApproved": false,
+    "sourceReferencesPrepared": true
+  },
+  "counts": {
+    "newIssuers": 16,
+    "newComparisons": 54,
+    "cumulative": 179,
+    "historyRows": 340,
+    "supplierProfiles": 10,
+    "findings": 7
+  },
+  "limitations": [
+    "Twenty-five issuer / 100 comparison target not achieved; only actual unique comparisons counted.",
+    "No original KRS files or machine fact context; no paid records.",
+    "Cenergy primary FY25 cash-flow gap remains three. NewCap root cause unresolved.",
+    "No production authorization or new benchmark membership."
+  ]
+}

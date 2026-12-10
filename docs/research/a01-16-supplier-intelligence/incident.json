@@ -1,0 +1,55 @@
+{
+  "newcap": {
+    "status": "HOLD; original ZIP and normalized XBRL-JSON not retrieved",
+    "urls": [
+      "https://filings.xbrl.org/filing/213800SJHIABLO5U1413-2025-12-31-ESEF-DK-0",
+      "https://attachment.news.eu.nasdaq.com/a25ea6163858cbe2e77ec0d4016bec570"
+    ],
+    "rawFact": null,
+    "normalizedFact": null,
+    "rootCause": null,
+    "priorQuarantineCount": 9,
+    "correctionAuthorized": false
+  },
+  "novotek": {
+    "issuerLei": "5493008I42W5RB05GU19",
+    "metric": "operatingCashFlow",
+    "periodEnd": "2025-12-31",
+    "currency": "SEK",
+    "scope": "consolidated",
+    "originalRetained": "44685000",
+    "revisions": [
+      {
+        "published": "2026-02-13",
+        "display": "44.8",
+        "multiplier": 1000000,
+        "url": "https://view.news.eu.nasdaq.com/view?id=bbbdd2c4bec427009a5d9ab6b8bd13701&lang=sv&src=micro"
+      },
+      {
+        "published": "2026-04-09",
+        "display": "44685",
+        "multiplier": 1000,
+        "url": "https://storage.mfn.se/a/novotek/52cf1739-3212-4243-80b2-b070783f976a/2025-novotek-arsredovisning-web.pdf",
+        "locator": "printed p44, visual"
+      }
+    ],
+    "difference": 115000,
+    "disposition": "annual report matches retained; exact underlying adjustment unresolved",
+    "correctionAuthorized": false,
+    "unadjustedFcfThousands": {
+      "2024": 79401,
+      "2025": 41801
+    }
+  },
+  "carlsberg": {
+    "status": "conflicting extracted summary vs consolidated statement; no visual confirmation",
+    "currency": "DKK",
+    "multiplier": 1000000,
+    "summaryOCF": 12231,
+    "statementOCF": 12431,
+    "statementUrl": "https://carlsberggroup.com/media/1tgf0wsy/carlsberg-group_2025-annual-report.pdf#page=105",
+    "summaryUrl": "https://carlsberggroup.com/media/1tgf0wsy/carlsberg-group_2025-annual-report.pdf#page=15",
+    "quarterlyStatementUrl": "https://www.carlsberggroup.com/media/5jxbz05h/01_04022026_financial-statement-as-at-31-december-2025.pdf#page=25",
+    "correctionAuthorized": false
+  }
+}
