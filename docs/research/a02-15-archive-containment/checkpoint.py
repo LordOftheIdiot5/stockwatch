@@ -11,11 +11,12 @@ def need(ok, message):
     if not ok: raise ValueError(message)
 def hex64(x): return isinstance(x,str) and re.fullmatch('[a-f0-9]{64}',x) is not None
 
-def checked_snapshot(archive):
+def checked_snapshot(archive, *, include_rows=False):
     """Read the entire index and verify every indexed receipt, object and lineage."""
     c=archive.connect()
     try:
         c.execute('BEGIN')
+        need([x[1] for x in c.execute('PRAGMA table_info(events)')]==['event','source','receipt','revision','previous','observed'],'index schema')
         rows=c.execute('SELECT event,source,receipt,revision,previous,observed FROM events ORDER BY source,observed,event').fetchall()
         need(c.execute('PRAGMA quick_check').fetchall()==[('ok',)],'index integrity')
     finally: c.close()
@@ -33,7 +34,8 @@ def checked_snapshot(archive):
         prior=last.get(source)
         need(prev==(prior[0] if prior else None) and (not prior or prior[1]<observed),'revision lineage')
         archive._verify(r);last[source]=(rev,observed)
-    return digest(canonical(rows)),len(rows)
+    state=(digest(canonical(rows)),len(rows))
+    return (state,rows) if include_rows else state
 
 class MemoryAnchor:
     """Simulated trusted external CAS; lifetime separate from local DB restore only."""
@@ -68,9 +70,13 @@ class Guard:
         return head,state
     def admit(self, *, interrupt=None, **kwargs):
         with self.locked():
-            head,before=self.checked();rid=self.archive.admit(**kwargs);after=checked_snapshot(self.archive)
+            head,before=self.checked();old,old_rows=checked_snapshot(self.archive,include_rows=True)
+            need(old==before,'index changed before admission')
+            rid=self.archive.admit(**kwargs);after,new_rows=checked_snapshot(self.archive,include_rows=True)
             if after==before:
                 need(self.anchor.read()==head,'anchor changed');return rid
+            by_event={r[0]:r for r in new_rows}
+            need(len(new_rows)==len(old_rows)+1 and all(by_event.get(r[0])==r for r in old_rows),'non-append mutation: quarantine')
             if interrupt=='before_anchor': raise RuntimeError('local ahead: quarantine')
             new=self.anchor.advance(head,after)
             need(self.anchor.read()==new and checked_snapshot(self.archive)==after,'checkpoint readback')
