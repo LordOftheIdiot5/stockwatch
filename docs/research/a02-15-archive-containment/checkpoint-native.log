@@ -1,0 +1,18 @@
+test_conflicting_event (test_checkpoint.GuardTests.test_conflicting_event) ... ok
+test_index_metadata_tamper (test_checkpoint.GuardTests.test_index_metadata_tamper) ... ok
+test_index_rollback (test_checkpoint.GuardTests.test_index_rollback) ... ok
+test_local_ahead_quarantined_then_restore (test_checkpoint.GuardTests.test_local_ahead_quarantined_then_restore) ... ok
+test_lost_response_after_checkpoint (test_checkpoint.GuardTests.test_lost_response_after_checkpoint) ... ok
+test_missing_anchor_blocks (test_checkpoint.GuardTests.test_missing_anchor_blocks) ... ok
+test_no_rebootstrap (test_checkpoint.GuardTests.test_no_rebootstrap) ... ok
+test_object_tamper (test_checkpoint.GuardTests.test_object_tamper) ... ok
+test_precommit_interrupt (test_checkpoint.GuardTests.test_precommit_interrupt) ... ok
+test_receipt_tamper (test_checkpoint.GuardTests.test_receipt_tamper) ... ok
+test_replay_idempotent (test_checkpoint.GuardTests.test_replay_idempotent) ... ok
+test_revision_append (test_checkpoint.GuardTests.test_revision_append) ... ok
+test_stale_cas (test_checkpoint.GuardTests.test_stale_cas) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.116s
+
+OK
