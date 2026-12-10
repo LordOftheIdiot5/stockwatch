@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-10",
+  "kind": "primary_statement_text_review_batch_01",
+  "sourcePins": {
+    "dataset": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+    "queue": "6fa2f898f7a8d106edacd07486cee6599701f54a"
+  },
+  "counts": {
+    "issuersReviewed": 3,
+    "metricsReviewed": 18,
+    "exactDisplayed": 15,
+    "roundingConsistent": 3,
+    "discrepancies": 0,
+    "fullyApproved": 0,
+    "newMetricFields": 1,
+    "newComparativeFacts": 10
+  },
+  "rows": [
+    {
+      "name": "bravida",
+      "lei": "549300H88IJGPNNL3T61",
+      "listingIds": [
+        "registry:XSTO:BBG00B2GTWX9"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "source": "https://investors.bravida.com/~/media/Files/B/Bravida-IR-V3/reports-and-presentations/Bravida%20Annual%20and%20Sustainability%20Report%202025.pdf",
+      "method": "issuer_pdf_extracted_text_screenshot_blocked",
+      "sourceBytesArchived": false,
+      "sourceDigest": null,
+      "sourceRightsReviewed": false,
+      "metrics": [
+        {
+          "metric": "revenue",
+          "display": 28208,
+          "displayMultiplier": 1000000,
+          "normalized": 28208000000,
+          "retained": 28208000000,
+          "delta": 0,
+          "location": "consolidated income statement",
+          "page": 112,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "operatingIncome",
+          "display": 1668,
+          "displayMultiplier": 1000000,
+          "normalized": 1668000000,
+          "retained": 1668000000,
+          "delta": 0,
+          "location": "consolidated income statement",
+          "page": 112,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "netIncome",
+          "display": 1234,
+          "displayMultiplier": 1000000,
+          "normalized": 1234000000,
+          "retained": 1234000000,
+          "delta": 0,
+          "location": "consolidated income statement",
+          "page": 112,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "parentNetIncome",
+          "display": 1231,
+          "displayMultiplier": 1000000,
+          "normalized": 1231000000,
+          "retained": 1231000000,
+          "delta": 0,
+          "location": "consolidated income statement attributable to owners",
+          "page": 112,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "assets",
+          "display": 23460,
+          "displayMultiplier": 1000000,
+          "normalized": 23460000000,
+          "retained": 23460000000,
+          "delta": 0,
+          "location": "consolidated balance sheet",
+          "page": 113,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "cash",
+          "display": 956,
+          "displayMultiplier": 1000000,
+          "normalized": 956000000,
+          "retained": 956000000,
+          "delta": 0,
+          "location": "consolidated balance sheet",
+          "page": 113,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "equity",
+          "display": 9127,
+          "displayMultiplier": 1000000,
+          "normalized": 9127000000,
+          "retained": 9127000000,
+          "delta": 0,
+          "location": "consolidated balance sheet",
+          "page": 113,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "parentEquity",
+          "display": 9115,
+          "displayMultiplier": 1000000,
+          "normalized": 9115000000,
+          "retained": 9115000000,
+          "delta": 0,
+          "location": "consolidated balance sheet attributable to owners",
+          "page": 113,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "liabilities",
+          "display": 14332,
+          "displayMultiplier": 1000000,
+          "normalized": 14332000000,
+          "retained": 14332000000,
+          "delta": 0,
+          "location": "consolidated balance sheet",
+          "page": 113,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "operatingCashFlow",
+          "display": 1453,
+          "displayMultiplier": 1000000,
+          "normalized": 1453000000,
+          "retained": 1453000000,
+          "delta": 0,
+          "location": "consolidated cash flow statement",
+          "page": null,
+          "status": "matches_displayed_amount"
+        }
+      ],
+      "unreviewedMetrics": [],
+      "additional": [
+        {
+          "metric": "ppeCashPayments",
+          "current": 156000000,
+          "prior": 54000000,
+          "location": "consolidated cash flow statement; cash outflow magnitude",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "priorPeriodStart": "2024-01-01",
+          "priorPeriodEnd": "2024-12-31",
+          "status": "source_text_research_only"
+        },
+        {
+          "metric": "operatingCashFlow",
+          "current": 1453000000,
+          "prior": 1896000000,
+          "location": "consolidated cash flow statement",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "priorPeriodStart": "2024-01-01",
+          "priorPeriodEnd": "2024-12-31",
+          "status": "source_text_research_only"
+        },
+        {
+          "metric": "revenue",
+          "current": 28208000000,
+          "prior": 29653000000,
+          "location": "consolidated income statement",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "priorPeriodStart": "2024-01-01",
+          "priorPeriodEnd": "2024-12-31",
+          "status": "source_text_research_only"
+        },
+        {
+          "metric": "operatingIncome",
+          "current": 1668000000,
+          "prior": 1534000000,
+          "location": "consolidated income statement",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "priorPeriodStart": "2024-01-01",
+          "priorPeriodEnd": "2024-12-31",
+          "status": "source_text_research_only"
+        },
+        {
+          "metric": "netIncome",
+          "current": 1234000000,
+          "prior": 1065000000,
+          "location": "consolidated income statement",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "priorPeriodStart": "2024-01-01",
+          "priorPeriodEnd": "2024-12-31",
+          "status": "source_text_research_only"
+        }
+      ],
+      "commercialUseAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "name": "systemair",
+      "lei": "529900RK1R6HF8KKOI20",
+      "listingIds": [
+        "registry:XSTO:BBG000CT59T6"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "source": "https://group.systemair.com/news/press-releases/2026/systemair-ab-year-end-report-1-may-2025-30-april-2026/",
+      "method": "issuer_html_rounded_year_end_release",
+      "sourceBytesArchived": false,
+      "sourceDigest": null,
+      "sourceRightsReviewed": false,
+      "metrics": [
+        {
+          "metric": "revenue",
+          "display": 12503,
+          "displayMultiplier": 1000000,
+          "normalized": 12503000000,
+          "retained": 12502700000,
+          "delta": -300000,
+          "location": "twelve month net sales",
+          "page": null,
+          "status": "consistent_with_display_rounding"
+        },
+        {
+          "metric": "operatingIncome",
+          "display": 1134,
+          "displayMultiplier": 1000000,
+          "normalized": 1134000000,
+          "retained": 1133800000,
+          "delta": -200000,
+          "location": "twelve month reported EBIT",
+          "page": null,
+          "status": "consistent_with_display_rounding"
+        },
+        {
+          "metric": "operatingCashFlow",
+          "display": 1163,
+          "displayMultiplier": 1000000,
+          "normalized": 1163000000,
+          "retained": 1163400000,
+          "delta": 400000,
+          "location": "twelve month operating cash flow",
+          "page": null,
+          "status": "consistent_with_display_rounding"
+        }
+      ],
+      "unreviewedMetrics": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "additional": [],
+      "commercialUseAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "name": "outokumpu",
+      "lei": "5493009YRUJJDCFF0R80",
+      "listingIds": [
+        "registry:XHEL:BBG000BQ5Z60"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "source": "https://www.outokumpu.com/-/media/files/investors/annual-reports/annual-report-2025/outokumpu_annual_report_2025_a4.pdf?hash=A9F7D1F6309A51EC70DC676A8907E46B&modified=20260227103807&revision=549bc02d-644c-4edb-b7bc-20b85245380b",
+      "method": "issuer_pdf_extracted_text_screenshot_blocked",
+      "sourceBytesArchived": false,
+      "sourceDigest": null,
+      "sourceRightsReviewed": false,
+      "metrics": [
+        {
+          "metric": "operatingIncome",
+          "display": -134,
+          "displayMultiplier": 1000000,
+          "normalized": -134000000,
+          "retained": -134000000,
+          "delta": 0,
+          "location": "financial key figures: consolidated EBIT",
+          "page": 152,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "netIncome",
+          "display": -137,
+          "displayMultiplier": 1000000,
+          "normalized": -137000000,
+          "retained": -137000000,
+          "delta": 0,
+          "location": "financial key figures: consolidated net result",
+          "page": 152,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "cash",
+          "display": 362,
+          "displayMultiplier": 1000000,
+          "normalized": 362000000,
+          "retained": 362000000,
+          "delta": 0,
+          "location": "financial key figures: cash and cash equivalents",
+          "page": 153,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "equity",
+          "display": 3405,
+          "displayMultiplier": 1000000,
+          "normalized": 3405000000,
+          "retained": 3405000000,
+          "delta": 0,
+          "location": "financial key figures: total equity",
+          "page": 153,
+          "status": "matches_displayed_amount"
+        },
+        {
+          "metric": "assets",
+          "display": 5705,
+          "displayMultiplier": 1000000,
+          "normalized": 5705000000,
+          "retained": 5705000000,
+          "delta": 0,
+          "location": "financial key figures: total assets",
+          "page": 153,
+          "status": "matches_displayed_amount"
+        }
+      ],
+      "unreviewedMetrics": [
+        "operatingCashFlow",
+        "revenueFromContracts"
+      ],
+      "additional": [],
+      "commercialUseAuthorized": false,
+      "publicationAuthorized": false
+    }
+  ],
+  "bravidaResearch": {
+    "simpleFcfCurrent": 1297000000,
+    "simpleFcfPrior": 1842000000,
+    "simpleFcfGrowthPct": -29.58740499457112,
+    "ocfGrowthPct": -23.36497890295358,
+    "ppeCashPaymentGrowthPct": 188.88888888888889,
+    "definition": "operating cash flow less cash acquisition of property plant equipment, not issuer-defined FCF"
+  },
+  "limitations": [
+    "PDF text extracted from issuer sources; screenshot attempts blocked. Systemair issuer HTML rounded to million. No original bytes, exact iXBRL tags or independent rights clearance; no commercial authorization.",
+    "Exact displayed match does not prove underlying machine-readable fact identity, scale or scope.",
+    "Outokumpu selected key figures only; revenue and OCF not compared in this batch.",
+    "Original dataset and queue unchanged; research overlay only."
+  ],
+  "productionAuthorized": false
+}

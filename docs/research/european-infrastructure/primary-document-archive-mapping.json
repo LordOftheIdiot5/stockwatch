@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "proposed_primary_document_archive_mapping",
+  "status": "design_only",
+  "existingContracts": [
+    {
+      "path": "docs/NORDL-N04-ARCHIVE-CONTRACT.md",
+      "blob": "6810e71fd74ca18116e3912ccc11e027888cd42a"
+    },
+    {
+      "path": "scripts/private_r2_archive.py",
+      "blob": "eb8490f518ef6877ad645a8a754c954a3df8877b"
+    },
+    {
+      "path": "scripts/private_observation_archive.py",
+      "blob": "0941b2c8609082ece05dc0e342cdc368511accf9"
+    }
+  ],
+  "objectKey": "research-primary/v1/{provider}/objects/{sha256}",
+  "receiptKey": "research-primary/v1/{provider}/receipts/{sha256_of_canonical_receipt}.json",
+  "indexAdmission": "after verified byte read-back and separately hashed receipt; use approved existing D1 index, no schema activation",
+  "receiptFields": [
+    "sourceId",
+    "resolvedUrl",
+    "retrievedAtUTC",
+    "mediaType",
+    "byteLength",
+    "sha256",
+    "policyId",
+    "policyRevision",
+    "accessScope",
+    "objectKey"
+  ],
+  "gates": [
+    "operator-reviewed rights registry, including acquisition and private retention",
+    "no source-provided permission flag",
+    "permitted source URL and redirect allowlist",
+    "size and MIME validation",
+    "conditional immutable write, verify remote actual bytes",
+    "append-only revision lineage and replay/idempotency checks",
+    "retention/deletion obligations and independent restore validation",
+    "no public artifact or third-party raw document redistribution without rights"
+  ],
+  "actualOriginalBytesArchived": 0,
+  "productionAuthorized": false
+}
