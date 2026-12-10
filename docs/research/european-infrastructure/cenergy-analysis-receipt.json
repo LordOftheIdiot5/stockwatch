@@ -1,0 +1,20 @@
+{
+  "kind": "direct_javascript_checks",
+  "native": false,
+  "passed": 13,
+  "tests": [
+    "annual unadjusted FCF exact",
+    "interim FCF exact",
+    "FCF delta exact",
+    "net debt including leases",
+    "inventory balance delta",
+    "deterministic",
+    "unchanged benchmark",
+    "duplicate",
+    "unit mismatch",
+    "approval flag",
+    "missing cash flow",
+    "cash outflow sign",
+    "balance mismatch"
+  ]
+}

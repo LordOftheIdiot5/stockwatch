@@ -1,0 +1,3 @@
+# Cenergy company research
+
+158 source-linked amount observations, 6 annual periods and 2 H1 periods; FY2024/25 cash flow from secondary report reproduction, H1 2025/26 exact primary PDF visual p5/6/20. Unadjusted H1 FCF EUR-157.895m -> -192.537m; net profit 95.256m ->137.811m; net debt including leases 203.853m ->432.715m Dec25-Jun26. Distinct projects, facilities and 3 guidance revisions retained. 13 direct JS checks, no new native acceptance. ISIN BE0974303357 not matched to frozen 521; expansion candidate only. No original document bytes or commercial rights approval. No production changes.
