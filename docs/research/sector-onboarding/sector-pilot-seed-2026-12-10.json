@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-10",
+  "candidates": [
+    {
+      "kind": "existing_enrichment",
+      "id": "EUZ.DE",
+      "name": "Eckert & Ziegler SE",
+      "mic": "XETR",
+      "symbol": "EUZ",
+      "isin": "DE0005659700",
+      "venue": "XETRA",
+      "sector": "Medicine",
+      "source": "https://www.ezag.com/investors/share/",
+      "admissionAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "kind": "new_research_candidate",
+      "id": "grid:XSWX:SRAIL",
+      "name": "Stadler Rail AG",
+      "mic": "XSWX",
+      "symbol": "SRAIL",
+      "isin": "CH0002178181",
+      "venue": "SIX Swiss",
+      "sector": "Road & Railroads",
+      "source": "https://www.stadlerrail.com/en/investor-relations",
+      "admissionAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "kind": "new_research_candidate",
+      "id": "grid:XETR:PTP",
+      "name": "Pentixapharm Holding AG",
+      "mic": "XETR",
+      "symbol": "PTP",
+      "isin": "DE000A40AEG0",
+      "venue": "XETRA",
+      "sector": "Medicine",
+      "source": "https://live.deutsche-boerse.com/equity/pentixapharm-holding-ag",
+      "issuerSource": "https://www.pentixapharm.com/investors/stock-information",
+      "lei": "3912005VBOVXNDXEQZ36",
+      "admissionAuthorized": false,
+      "executionAuthorized": false
+    }
+  ],
+  "observations": [
+    {
+      "id": "grid:XSWX:SRAIL",
+      "source": "https://www.stadlerrail.com/en/investor-relations",
+      "metric": "backlog",
+      "date": "2026-11-27",
+      "value": 36,
+      "unit": "CHFbn",
+      "qualifier": "greater than; issuer reported",
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "grid:XSWX:SRAIL",
+      "source": "https://www.stadlerrail.com/en/investor-relations",
+      "metric": "FY2026 revenue guidance",
+      "date": "2026-11-27",
+      "value": 5,
+      "unit": "CHFbn",
+      "qualifier": "well above; guidance, not realized",
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "grid:XSWX:SRAIL",
+      "source": "https://www.stadlerrail.com/en/media/media-releases/stadler-increases-profitability-and-sales",
+      "metric": "order backlog",
+      "date": "2025-12-31",
+      "value": 32,
+      "unit": "CHFbn",
+      "qualifier": "greater than; issuer reported",
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "grid:XETR:PTP",
+      "source": "https://live.deutsche-boerse.com/news/EQS-News-Pentixapharm-Reports-Third-Quarter-and-Nine-Months-2026-Results-Confirms-Revised-2026-Outlook-a3b19004-0118-4a2c-9d94-3e0a2013366c",
+      "metric": "cash",
+      "date": "2026-09-30",
+      "value": 21.9,
+      "unit": "EURm",
+      "qualifier": "issuer interim unaudited",
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "grid:XETR:PTP",
+      "metric": "cash",
+      "date": "2025-12-31",
+      "value": 4.6,
+      "unit": "EURm",
+      "qualifier": "issuer comparative",
+      "source": "https://live.deutsche-boerse.com/news/EQS-News-Pentixapharm-Reports-Third-Quarter-and-Nine-Months-2026-Results-Confirms-Revised-2026-Outlook-a3b19004-0118-4a2c-9d94-3e0a2013366c",
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "grid:XETR:PTP",
+      "metric": "operating cash flow",
+      "period": "9M2026",
+      "value": -7.3,
+      "unit": "EURm",
+      "qualifier": "issuer interim unaudited",
+      "source": "https://live.deutsche-boerse.com/news/EQS-News-Pentixapharm-Reports-Third-Quarter-and-Nine-Months-2026-Results-Confirms-Revised-2026-Outlook-a3b19004-0118-4a2c-9d94-3e0a2013366c",
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "grid:XETR:PTP",
+      "metric": "operating cash flow",
+      "period": "9M2025",
+      "value": -15.6,
+      "unit": "EURm",
+      "qualifier": "restated comparative",
+      "source": "https://live.deutsche-boerse.com/news/EQS-News-Pentixapharm-Reports-Third-Quarter-and-Nine-Months-2026-Results-Confirms-Revised-2026-Outlook-a3b19004-0118-4a2c-9d94-3e0a2013366c",
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "grid:XETR:PTP",
+      "metric": "gross equity raised",
+      "period": "Q3 2026",
+      "value": 20.4,
+      "unit": "EURm",
+      "qualifier": "approximate, not operating income",
+      "source": "https://live.deutsche-boerse.com/news/EQS-News-Pentixapharm-Reports-Third-Quarter-and-Nine-Months-2026-Results-Confirms-Revised-2026-Outlook-a3b19004-0118-4a2c-9d94-3e0a2013366c",
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "grid:XETR:PTP",
+      "metric": "intangible assets overstatement",
+      "date": "2024-12-31",
+      "value": 34.7,
+      "unit": "EURm",
+      "qualifier": "BaFin finding reported by issuer; noncash correction",
+      "source": "https://live.deutsche-boerse.com/news/EQS-News-Pentixapharm-Reports-Third-Quarter-and-Nine-Months-2026-Results-Confirms-Revised-2026-Outlook-a3b19004-0118-4a2c-9d94-3e0a2013366c",
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "notes": [
+    "Pentixapharm issuer disclosed separate spin-off from Eckert & Ziegler and revised FY26 net loss guidance; original 2024 accounting errors require revision tracking.",
+    "No verified current price or rights admission for the two candidates. Directory search includes exact names/ISIN/ticker but incomplete registry cannot prove global absence."
+  ]
+}
