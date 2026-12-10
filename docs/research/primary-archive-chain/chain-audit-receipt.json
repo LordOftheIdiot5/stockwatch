@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-10",
+  "kind": "native_local_python_chain_audit",
+  "parent": "5a081183ab216b1fdf1d35a84702b6e6597c4853",
+  "priorArchiveBlob": "8c92161d1c0e4bf1777c2b29429205b9d2387fd6",
+  "python": "3.13.5",
+  "command": "python -B -W error::ResourceWarning -m unittest -v test_chain_audit",
+  "tests": 16,
+  "passed": 16,
+  "failed": 0,
+  "negativeControls": 2,
+  "files": {
+    "chain_audit.py": {
+      "blob": "e691f87b6da50749f1cc525d6a54439e1be2f1d8",
+      "sha256": "d5ad7ffa3241406e76d22e4944d9ff1e8ef3ada2449ea657a25ac975da1b19bf"
+    },
+    "test_chain_audit.py": {
+      "blob": "880f17e84b5d8ca150482bc90837dbf3bfd175de",
+      "sha256": "3610f2116ddfd306b5f78ed1c411c21e87b94e1de2df90c0278c15f5fb05190f"
+    },
+    "native.log": {
+      "blob": "d8a7f848a813c7edcf00259e95258dcf2e4abe9a",
+      "sha256": "cdbb28b20e1a1f283e525fd38435e7296523fa5132fbaed9f9b6da336c5a82ee"
+    }
+  },
+  "newDistinctConservativeCases": 8,
+  "previousRecordedComponentCases": 922,
+  "recordedComponentCases": 930,
+  "newCases": [
+    "old_revision_corrupt",
+    "old_time_reordered",
+    "interior_deleted",
+    "source_reassigned",
+    "old_document_corrupt",
+    "old_receipt_corrupt",
+    "tail_deleted_external_pin",
+    "same_revision_interior_deleted_external_pin"
+  ],
+  "scope": "Native synthetic fixtures match v1 schema and receipt layout; not actual archived documents, not integration with admission path. First run surfaced resource warnings; closed connections and reran. No independent checkpoint authority implemented.",
+  "limitations": [
+    "Complete index scan of present rows, not proof of complete history. Missing tail or same-content repeat may pass without independently retained expected digest.",
+    "Expected pin assumed trusted by caller, not authenticated by module. No signed monotonic checkpoint, external CAS, authority isolation, archive identity binding or replay integration.",
+    "Read-only snapshot requires quiescent trusted local objects; no concurrency/hostile filesystem protection or R2/D1 acceptance. No rights validation. No original source acquisition."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}
