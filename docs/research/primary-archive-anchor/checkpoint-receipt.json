@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "native_offline_checkpoint_protocol",
+  "asOf": "2026-12-10",
+  "parent": "c03f584b225008a67a2252612691052cf11a390c",
+  "chainAuditorBlob": "e691f87b6da50749f1cc525d6a54439e1be2f1d8",
+  "python": "3.13.5",
+  "command": "python -B -m unittest -v test_checkpoint",
+  "tests": 18,
+  "passed": 18,
+  "failed": 0,
+  "negativeControls": 1,
+  "files": {
+    "checkpoint.py": {
+      "blob": "36109498d3507ee35b2fb1c91ac7b2e3e6ab1f44",
+      "sha256": "304f82df9100809e2c001856c6bf29e83514ff15356b4793237b4e4d2a45728f"
+    },
+    "test_checkpoint.py": {
+      "blob": "9b5fb159392659e2b8ae6fff0eabe63f9517a98d",
+      "sha256": "e6c2dfd2fef71e670ebeb98f0687e26492831394baceff308fbd7006cd7dfffb"
+    },
+    "native.log": {
+      "blob": "5f270d05c5b3fc3c249aaf12461347556fb87bbf",
+      "sha256": "f7b5f6900ce74f3a02b2a7a36608e75efc6dc24df1d714578094727e6c0e17a7"
+    }
+  },
+  "recordedPrevious": 930,
+  "newConservativeCases": 8,
+  "recordedCurrent": 938,
+  "newCaseNames": [
+    "stale_cas",
+    "lost_response",
+    "historical_insertion",
+    "cross_archive",
+    "wrong_key",
+    "bad_mac",
+    "rewrite",
+    "interrupted_local_commit"
+  ],
+  "notes": [
+    "The historical insertion test was strengthened to prove the altered history is valid under snapshot() before rejecting it at advance().",
+    "No tests of real independent storage; synthetic metadata and fixture HMAC key. The prior auditor and archive suites were not rerun. Count excludes overlapping and negative controls."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}

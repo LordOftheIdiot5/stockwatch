@@ -1,0 +1,23 @@
+test_authority_restore_negative_control (test_checkpoint.CheckpointTests.test_authority_restore_negative_control) ... ok
+test_bad_mac (test_checkpoint.CheckpointTests.test_bad_mac) ... ok
+test_before_mismatch (test_checkpoint.CheckpointTests.test_before_mismatch) ... ok
+test_cross_archive (test_checkpoint.CheckpointTests.test_cross_archive) ... ok
+test_current_match (test_checkpoint.CheckpointTests.test_current_match) ... ok
+test_determinism (test_checkpoint.CheckpointTests.test_determinism) ... ok
+test_duplicate_event (test_checkpoint.CheckpointTests.test_duplicate_event) ... ok
+test_historical_insertion (test_checkpoint.CheckpointTests.test_historical_insertion) ... ok
+test_interrupted_local_commit (test_checkpoint.CheckpointTests.test_interrupted_local_commit) ... ok
+test_local_restore (test_checkpoint.CheckpointTests.test_local_restore) ... ok
+test_lost_response (test_checkpoint.CheckpointTests.test_lost_response) ... ok
+test_missing_tail (test_checkpoint.CheckpointTests.test_missing_tail) ... ok
+test_multiple_sources (test_checkpoint.CheckpointTests.test_multiple_sources) ... ok
+test_noop (test_checkpoint.CheckpointTests.test_noop) ... ok
+test_payload_tamper (test_checkpoint.CheckpointTests.test_payload_tamper) ... ok
+test_rewrite (test_checkpoint.CheckpointTests.test_rewrite) ... ok
+test_stale_cas (test_checkpoint.CheckpointTests.test_stale_cas) ... ok
+test_wrong_key (test_checkpoint.CheckpointTests.test_wrong_key) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.005s
+
+OK

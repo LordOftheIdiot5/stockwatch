@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "status": "research_only",
+  "protocol": [
+    "Audit quiescent source receipts and bytes with the v1 auditor; confirm current separately authenticated checkpoint against local index.",
+    "Persist a durable pending update containing prior authenticated checkpoint and exact append-only candidate identity, with access controls.",
+    "Write immutable source objects and receipts and commit the local index; prohibit serving unanchored local state.",
+    "Submit compare-and-swap with prior checkpoint identity; independently verify actual before and after evidence and return new authenticated monotonic checkpoint.",
+    "Read back authority state. Retry identical pending update if response lost; quarantine conflicts. Never silently reset authority or recreate a missing anchor.",
+    "Test crashes at each boundary and independent authority restore domain before deployment."
+  ],
+  "open": [
+    "In-memory authority not persistent or remotely authenticated; no independent restore boundary.",
+    "HMAC is symmetric; real key separation, authenticated transport, access control and rotation unresolved. Fixture key is synthetic only.",
+    "Authority accepts caller-supplied metadata; real receipt and byte attestation must be bound to the commit and protected against TOCTOU.",
+    "No durable pending journal or atomic cross-system transaction; no admission or read-path integration.",
+    "Full snapshot metadata transfer and validation O(n); optimize with authenticated append proofs or bounded batch checkpointing before scale.",
+    "Actual R2/D1 semantics, account budget, permissions, rights and operational acceptance unresolved."
+  ],
+  "productionAuthorized": false
+}
