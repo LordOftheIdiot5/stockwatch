@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "scope": "candidate_supplement_review_only",
+  "parentHead": "2ef98dfe6239eddb95749ed13d13378684240dd5",
+  "reviewedDate": "2026-12-10",
+  "agentReport": "https://github.com/LordOfTheIdiot5/stockwatch/pull/534#issuecomment-7571713281",
+  "authorization": {
+    "collection": false,
+    "priceAdjustment": false,
+    "production": false
+  },
+  "sources": {
+    "akva_acquisition": "https://newsweb.oslobors.no/message/688318",
+    "akva_egm": "https://newsweb.oslobors.no/message/688319",
+    "akva_receipt": "https://newsweb.oslobors.no/message/688360",
+    "akva_index": "https://live.euronext.com/en/listview/company-press-release/132073",
+    "oma": "https://view.news.eu.nasdaq.com/view?id=b5420a555eb9c4c93aca447f13c363b99&lang=en&src=listed",
+    "martela": "https://www.globenewswire.com/news-release/2026/10/12/3378666/0/en/combination-of-martela-corporation-s-share-series-and-new-shares-registered-with-the-trade-register.html",
+    "lumi_register": "https://virksomhet.brreg.no/nb/oppslag/enheter/919871237",
+    "lumi_issuer": "https://www.mfn.se/ob/a/lumi-education-group/lumi-new-company-name-and-amendment-to-articles-of-association-registered-0c3bed89",
+    "ls": "https://kind.krx.co.kr/external/2026/04/10/000814/20260410001941/68155.htm",
+    "qlinea": "https://qlinea.com/mfn_news/correction-last-trading-day-before-reverse-share-split/",
+    "energeia": "https://www.mfn.se/ob/a/energeia/korreksjon-energeia-as-nokkelinformasjon-ved-spleis-av-aksjer-og-isin-endring-a47cadc2.iframe",
+    "koei": "https://koncar.hr/hr/glavna-skupstina",
+    "kodt": "https://www.koncar.hr/hr/dist/dst-glavna-skupstina"
+  },
+  "events": [
+    {
+      "eventId": "akva-suspension-20261208",
+      "listingId": "registry:XOSL:BBG000QBN055",
+      "mic": "XOSL",
+      "isin": "NO0003097503",
+      "milestones": [
+        {
+          "kind": "compulsory_acquisition",
+          "date": "2026-12-07",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "akva_acquisition"
+          ]
+        },
+        {
+          "kind": "delisting_application_decision",
+          "date": "2026-12-07",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "akva_egm"
+          ]
+        },
+        {
+          "kind": "application_receipt_announcement",
+          "date": "2026-12-08",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "akva_receipt",
+            "akva_index"
+          ]
+        },
+        {
+          "kind": "final_delisting",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        },
+        {
+          "kind": "resumption",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        }
+      ],
+      "facts": {
+        "receiptTimestamp": null,
+        "receiptTimeDiscrepancy": "A01-05 08:28:06 CET versus A01-06 exchange index display 09:28 CET; occurrence/publication/timezone unresolved"
+      }
+    },
+    {
+      "eventId": "energeia-split-20251202",
+      "listingId": "registry:XOSL:BBG01BYCXZY9",
+      "mic": "MERK",
+      "isin": "NO0013698431",
+      "milestones": [
+        {
+          "kind": "original_disclosure_referenced",
+          "date": "2025-11-10",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "energeia"
+          ]
+        },
+        {
+          "kind": "split_decision",
+          "date": "2025-11-25",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "energeia"
+          ]
+        },
+        {
+          "kind": "correction_publication",
+          "date": "2025-11-27",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "energeia"
+          ]
+        }
+      ],
+      "facts": {
+        "correctedLastTradingDate": "2025-12-01",
+        "firstAdjustedSession": "2025-12-02",
+        "rounding": "round-down-no-compensation",
+        "sourceTimestamp": null
+      }
+    },
+    {
+      "eventId": "kodt-proposal-20261029",
+      "listingId": "grid:XZAG:KODT",
+      "mic": "XZAG",
+      "isin": "HRKODTRA0007",
+      "milestones": [
+        {
+          "kind": "scheduled_meeting",
+          "date": "2026-12-10",
+          "precision": "date",
+          "status": "scheduled",
+          "sources": [
+            "kodt"
+          ]
+        },
+        {
+          "kind": "shareholder_decision",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        },
+        {
+          "kind": "legal_effective",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        },
+        {
+          "kind": "trading_effective",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        }
+      ],
+      "facts": {
+        "proposedUnitsOld": 1,
+        "proposedUnitsNew": 40,
+        "postActionIsin": null
+      }
+    },
+    {
+      "eventId": "kodt2-proposal-20261029",
+      "listingId": "grid:XZAG:KODT2",
+      "mic": "XZAG",
+      "isin": "HRKODTPA0009",
+      "milestones": [
+        {
+          "kind": "scheduled_meeting",
+          "date": "2026-12-10",
+          "precision": "date",
+          "status": "scheduled",
+          "sources": [
+            "kodt"
+          ]
+        },
+        {
+          "kind": "shareholder_decision",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        },
+        {
+          "kind": "legal_effective",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        },
+        {
+          "kind": "trading_effective",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        }
+      ],
+      "facts": {
+        "proposedUnitsOld": 1,
+        "proposedUnitsNew": 40,
+        "postActionIsin": null
+      }
+    },
+    {
+      "eventId": "koei-proposal-20261029",
+      "listingId": "grid:XZAG:KOEI",
+      "mic": "XZAG",
+      "isin": "HRKOEIRA0009",
+      "milestones": [
+        {
+          "kind": "scheduled_meeting",
+          "date": "2026-12-10",
+          "precision": "date",
+          "status": "scheduled",
+          "sources": [
+            "koei"
+          ]
+        },
+        {
+          "kind": "shareholder_decision",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        },
+        {
+          "kind": "legal_effective",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        },
+        {
+          "kind": "trading_effective",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        }
+      ],
+      "facts": {
+        "proposedUnitsOld": 1,
+        "proposedUnitsNew": 10,
+        "postActionIsin": null
+      }
+    },
+    {
+      "eventId": "ls-electric-split-20260413",
+      "listingId": "grid:XKRX:010120",
+      "mic": "XKRX",
+      "isin": "KR7010120004",
+      "milestones": [
+        {
+          "kind": "historical_suspension_lifted",
+          "date": "2026-04-13",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "ls"
+          ]
+        },
+        {
+          "kind": "initial_suspension",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        }
+      ],
+      "facts": {
+        "currentTradingStatus": null
+      }
+    },
+    {
+      "eventId": "lumi-rename-20260518",
+      "listingId": "registry:XOSL:BBG00Z5NB325",
+      "mic": "MERK",
+      "isin": "NO0010927288",
+      "milestones": [
+        {
+          "kind": "name_change_decision",
+          "date": "2026-05-12",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "lumi_issuer"
+          ]
+        },
+        {
+          "kind": "legal_name_registration",
+          "date": "2026-05-18",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "lumi_register",
+            "lumi_issuer"
+          ]
+        },
+        {
+          "kind": "segment_transfer",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        }
+      ],
+      "facts": {
+        "organisationNumber": "919871237",
+        "tickerUnchanged": "LUMI",
+        "priorEvidenceLimitationRetained": true
+      }
+    },
+    {
+      "eventId": "martela-class-combination-20261012",
+      "listingId": "registry:XHEL:BBG000LXHPB7",
+      "mic": "XHEL",
+      "isin": "FI0009900385",
+      "milestones": [
+        {
+          "kind": "legal_registration",
+          "date": "2026-10-12",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "martela"
+          ]
+        },
+        {
+          "kind": "expected_new_share_trading",
+          "date": "2026-10-13",
+          "precision": "date",
+          "status": "conditional_expected",
+          "sources": [
+            "martela"
+          ]
+        },
+        {
+          "kind": "actual_new_share_admission",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        }
+      ],
+      "facts": {
+        "convertedKShares": 604800,
+        "preexistingSharesIncludingK": 4639212,
+        "compensationNewShares": 151195,
+        "paidIssueNewShares": 15907707,
+        "registeredTotalShares": 20698114,
+        "derivedSharesSubjectToApplication": 16663702,
+        "actualAdmittedShares": null,
+        "unlistedKPredecessorIsin": null,
+        "compensationRatio": null
+      }
+    },
+    {
+      "eventId": "oma-redemption-20261009",
+      "listingId": "registry:XHEL:BBG00MNZLFQ3",
+      "mic": "XHEL",
+      "isin": "FI4000306733",
+      "milestones": [
+        {
+          "kind": "redemption_application",
+          "date": "2026-10-09",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "oma"
+          ]
+        },
+        {
+          "kind": "trustee_decision",
+          "date": "2026-11-06",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "oma"
+          ]
+        },
+        {
+          "kind": "title_transfer",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        },
+        {
+          "kind": "final_delisting",
+          "date": null,
+          "precision": null,
+          "status": "unverified",
+          "sources": []
+        }
+      ],
+      "facts": {}
+    },
+    {
+      "eventId": "qlinea-split-20250714",
+      "listingId": "registry:XSTO:BBG00MJLWLZ4",
+      "mic": "XSTO",
+      "isin": "SE0025420714",
+      "milestones": [
+        {
+          "kind": "original_notice_referenced",
+          "date": "2025-07-08",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "qlinea"
+          ]
+        },
+        {
+          "kind": "correction_publication",
+          "date": "2025-07-09",
+          "precision": "date",
+          "status": "verified",
+          "sources": [
+            "qlinea"
+          ]
+        }
+      ],
+      "facts": {
+        "supersededLastTradingDate": "2025-07-13",
+        "correctedLastTradingDate": "2025-07-11",
+        "sourceTimestamp": null
+      }
+    }
+  ]
+}
