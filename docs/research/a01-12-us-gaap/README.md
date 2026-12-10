@@ -1,0 +1,27 @@
+# A01-12 — Actual US GAAP retained-source research
+
+Parent 4e63d618bc45bc3c7cfc133a6f28d5abccbe465b. Lead aabf690868791f5e12e0346d55029a26020af88f. Source stage 0c88057b604086e90361027256cc36366e0a1926. Research only, no consumer wiring. A01-11 is unchanged.
+
+## Results
+
+Three issuer files, 2,120 historical facts; all 105 selected observations matched against original retained files (34 NVDA, 32 DELL, 39 WMT). GitHub blob IDs are preserved in evidence.json. Independent JavaScript selection and arithmetic on retained source records, not a native Python run over the original complete files or independent SEC document authentication. No selected-key value conflicts found against older retained versions; absence is not evidence of no restatement. Native CPython 3.13.5: 18/18 new tests on reduced constructed fixtures; no older suite rerun. Local tested guard.py Git blob 7d1d66614f5edf5d75ed1fc4b54ed58f31c6b39f SHA256 13490e0b5fada18fc2d9012d2480a9fbb1dfe056298e9b2a80a5f420755fa840; test_guard.py Git blob 6eb3815cd93cf5ef0a73ff5ab6f1d7c50111084b SHA256 390f21f48086ff8d72326888c88370cd86354d822c147c539e274e50c2cb5997. Run python -B -m unittest -v from this directory.
+
+## Definitions and acceptance
+
+Revenue: exact selected Revenues tag, USD, accession, duration, positive denominator for ratios. WMT alternate contract revenue differs (186.757 vs 188.835bn latest quarter), never silently substitute. Operating margin: same accession, exact period and currency, operating income / revenue, not normalized EBIT margin. OCF: exact cash-flow interval; current Q3 rows contain nine-month OCF, not direct quarterly OCF. PPE: positive outflow convention, exact interval; no inferred zero. Simple FCF = reported OCF minus cash payments for PPE, not issuer-defined FCF, FCFF or FCFE. Debt: instant current and noncurrent long-term debt components only; does not imply all debt/leases; no combining dates or overlapping tags. Exact zero differs from missing. Net income not automatically attributed continuing income or EPS numerator.
+
+Retained facts lack full XBRL contexts, dimensions, precision, actual/pro-forma attestation, accounting perimeter, audited exact fiscal calendar and point-in-time publication timestamp. Source lastSuccess is dataset-level acquisition clock, not filing availability clock. All metrics remain retained_reported_only; no normalized comparison or release. Need independently authenticated full statement, taxonomy/context IDs, dimensional scope, issuer/CIK/security intervals, GAAP and actual-vs-pro-forma evidence, restatement lineage/bridges and event evidence before promotion. No historical intraday replay. Python load checks Git blob integrity against caller pin, not independent trusted source or authorization. Do not invoke flow/pick on arbitrary unvalidated dictionaries; mutable object interface is not hardened. No exact-quarter classification from duration heuristics alone.
+
+## Coverage recovery
+
+P0 NVDA: missing PPE payments throughout retained tag history; fetch cash flow statement and extension/alternate tags, exact current/prior YTD intervals, check combined PPE/intangibles separately; no FCF until mapped. P0 DELL: current long-term debt missing throughout retained history; review current maturities, short-term borrowings and debt note, financial services perimeter; no debt total. P0 WMT: reconcile Revenues vs contract revenue to statement, including other revenue; no implicit synonym. All three: recover actual direct quarter OCF or compatible cumulative source bridge; exact fiscal calendars (NVDA/Dell week-based, WMT period boundaries); weighted basic/diluted shares and attributable continuing profit, primary filing notes for acquisitions, restatements and operations scope. Separate issued/outstanding from weighted shares. Missing context = HOLD. Confirm dates and sign/scale against original source; no alternate tags accepted automatically.
+
+## TTM
+
+Four direct quarters only shape screening; requires exact date list, contiguous intervals, same accession and filing metadata, no values aggregated. Calendar supplied by caller is not certified; even perfect shape returns HOLD. A future vetted cross-filing bridge, FY+YTD-prior YTD or YTD subtraction requires separate exact fiscal-calendar, scope, unit, concept, version, restatement and coverage evidence; no diluted EPS or TTM ratios computed. Same-filing limitation is deliberate and may prevent real direct-quarter readiness.
+
+## Corporate-action evidence
+
+521 listing IDs remain unchanged. Prior register contains no exact name/ticker matches for NVDA, DELL, WMT; do not add them or equate issuer with listing. Proposed CLF overlay supplies one previously unmatched listing with partial event evidence. CLF 75m issuance completed; 10-K contains October 30/31 date difference; exact effective date HOLD. Older Stelco acquisition is outside requested 2025–26 window; Walmart/VIZIO issuer-level context also outside window. Proposed 35 partial / 486 unmatched / 0 complete; prior base remains 34/487/0 until overlay independently accepted. Source links, not downloaded legal-document bytes; no price or share adjustment. No change to prior lifecycle statuses. No full universe recheck or exhaustive coverage claimed.
+
+No merges, deploys, workflow dispatch, new schedules, database exports, additional spending or live Cloudflare source attempts. All production, adjustment, TTM and valuation authorization false.

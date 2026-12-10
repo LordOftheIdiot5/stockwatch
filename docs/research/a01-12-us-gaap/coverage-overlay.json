@@ -1,0 +1,62 @@
+{
+  "baseCommit": "4e63d618bc45bc3c7cfc133a6f28d5abccbe465b",
+  "baseBlob": "4eb4e833ef1ae3ab190f1fe53c0d4a925c3f79f2",
+  "prior": {
+    "listings": 521,
+    "partial": 34,
+    "unmatched": 487,
+    "certified": 0
+  },
+  "proposed": {
+    "listings": 521,
+    "partial": 35,
+    "unmatched": 486,
+    "certified": 0
+  },
+  "overlay": [
+    {
+      "listingId": "grid:XNYS:CLF",
+      "eventId": "clf-2025-common-offering",
+      "type": "common_share_issuance",
+      "status": "completed_event_date_conflict",
+      "date": null,
+      "reportedDates": [
+        "2025-10-30",
+        "2025-10-31"
+      ],
+      "shares": 75000000,
+      "pricePerShareUSD": 12.69,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/764065/000076406526000025/clf-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/764065/000076406525000158/a10302025finalprospectusco.htm",
+        "https://www.sec.gov/Archives/edgar/data/764065/000076406525000160/clf-20251031.htm"
+      ],
+      "reason": "10-K note says sale Oct 31; MD&A describes issuance Oct 30. Exact weighted-share effective date HOLD. No factors."
+    },
+    {
+      "listingId": "grid:XNYS:CLF",
+      "eventId": "clf-stelco-20241101",
+      "type": "acquisition",
+      "date": "2024-11-01",
+      "status": "completed_outside_window",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/764065/000076406526000025/clf-20251231.htm"
+      ],
+      "reason": "Historical perimeter context only."
+    }
+  ],
+  "issuerOnly": [
+    {
+      "cik": "0000104169",
+      "ticker": "WMT",
+      "event": "VIZIO acquisition",
+      "date": "2024-12-03",
+      "source": "https://www.sec.gov/Archives/edgar/data/1835591/000119312524269483/d909505d8k.htm",
+      "status": "completed_outside_window_unmatched_listing"
+    }
+  ],
+  "completeInterval": null,
+  "sourceBytesArchived": false,
+  "productionAuthorized": false,
+  "adjustmentAuthorized": false
+}
