@@ -1,0 +1,244 @@
+{
+  "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+  "batch": 2,
+  "rows": [
+    {
+      "path": ".github/workflows/gleif-identity-preflight.yml",
+      "sha": "568155b60b0513e9263044f56cf62112bdf2d831",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'scripts/gleif_isin_lei.py'\n      - 'tests/test_gleif_isin_lei.py'\n      - '.github/workflows/gleif-identity-preflight.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 9,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/global-index-preflight.yml",
+      "sha": "563dcc9b8437a9028cb4627c4f7cfc437b440190",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/global_indices.py'\n      - 'tests/test_global_indices.py'\n      - '.github/workflows/global-index-preflight.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/grid-company-updates-n57d.yml",
+      "sha": "46dd6e5861f466d71b9edce844a28f0594e35a25",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'grid-company-updates-n57d.js'\n      - 'grid-news-init-n57d.js'\n      - 'data/grid-company-updates-n57d.json'\n      - 'scripts/sec_filings.py'\n      - 'scripts/sec_companyfacts.py'\n      - 'tests/*grid_company_updates_n57d*'\n      - '.github/workflows/grid-company-updates-n57d.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 12,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/grid-evidence-registry-n56b.yml",
+      "sha": "9da84cf086d34dc2b4f2b6a97544e4129014625d",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'data/grid-evidence-registry-v1.json'\n      - 'docs/research/grid-equipment-companies-n50.json'\n      - 'docs/research/grid-supply-expansion-n52.json'\n      - 'data/grid-financial-evidence-n55c.json'\n      - 'investment-themes-n55.js'\n      - 'tests/test_grid_evidence_registry_n56b.py'\n      - '.github/workflows/grid-evidence-registry-n56b.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 12,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/grid-financial-evidence-n55c.yml",
+      "sha": "a373ee75d0ebd5f6dd6783e7e5a2e61f7eb16113",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'data/grid-financial-evidence-n55c.json'\n      - 'investment-themes.html'\n      - 'investment-themes-n55.css'\n      - 'tests/test_grid_financial_evidence_n55c.py'\n      - '.github/workflows/grid-financial-evidence-n55c.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/grid-financials-n55b.yml",
+      "sha": "34034bed862dc56dca3ae391bc36d5915498e14b",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'investment-financials-n55b.js'\n      - 'investment-themes.html'\n      - 'investment-themes-n55.css'\n      - 'tests/test_grid_financials_n55b.cjs'\n      - '.github/workflows/grid-financials-n55b.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/grid-listing-expansion-n56g.yml",
+      "sha": "047fea9ae9d38f0771e451c8c7e80b628d4eea55",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'data/grid-listing-expansion-v1.json'\n      - 'v4.js'\n      - 'brand/global-search.js'\n      - 'tests/test_grid_listing_expansion_n56g.cjs'\n      - 'tests/browser_check_grid_listing_expansion_n56g.py'\n      - '.github/workflows/grid-listing-expansion-n56g.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 11,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h110-finland-housing.yml",
+      "sha": "e89a0cb155d0e1876612f40d508603ac6239a424",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_finland_h110.py'\n      - '.github/workflows/h110-finland-housing.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 7,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h112-affordability.yml",
+      "sha": "59319d49aeb609130b46e0ebe09e3ab2e7929b87",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_affordability_h112.py'\n      - '.github/workflows/h112-affordability.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 7,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h113-mortgage.yml",
+      "sha": "6b528145a580341a3a9736df0ed624ad2734bf69",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_mortgage_h113.py'\n      - '.github/workflows/h113-mortgage.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 7,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h114-norway-mortgage.yml",
+      "sha": "e0df852a2ce118445d8a3dba63dfa2f3bbd01a32",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_mortgage_h114.py'\n      - '.github/workflows/h114-norway-mortgage.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 7,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h117-housing-supply.yml",
+      "sha": "c4c322a1da4f335b01b9e6e79fcccd12dd185539",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_supply_h117.py'\n      - 'tests/test_housing_supply_h117.py'\n      - '.github/workflows/h117-housing-supply.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h118-housing-supply-archive.yml",
+      "sha": "1ede38d9d9ca024799a9fff680fdd18bd44312d2",
+      "events": [
+        "pull_request",
+        "push"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_supply_archive_h118.py'\n      - '.github/workflows/h118-housing-supply-archive.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/housing_supply_archive_h118.py'\n      - '.github/workflows/h118-housing-supply-archive.yml'",
+      "signals": [
+        {
+          "line": 43,
+          "text": "if: github.event_name == 'push' && github.ref == 'refs/heads/main'"
+        },
+        {
+          "line": 46,
+          "text": "if: github.event_name == 'push' && github.ref == 'refs/heads/main'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h119-housing-supply-projection.yml",
+      "sha": "d1b787199ff126d108f60979a2181023f0d603ba",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_supply_projection_h119.py'\n      - '.github/workflows/h119-housing-supply-projection.yml'\n      - 'data/housing-rents-h119.json'\n      - 'data/housing-permits-h119.json'\n      - 'housing-supply-h119.js'\n      - 'housing-financing-h116.css'\n      - 'real-estate.html'\n      - 'tests/browser_check_research_n77.py'\n      - 'scripts/public-pages-manifest-v122.json'\n      - 'scripts/verify_pages_release.py'",
+      "signals": []
+    },
+    {
+      "path": ".github/workflows/h120-affordability-archive.yml",
+      "sha": "de1dd209a54332728580498c2e371097e74e8f8a",
+      "events": [
+        "pull_request",
+        "push"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_affordability_archive_h120.py'\n      - '.github/workflows/h120-affordability-archive.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/housing_affordability_archive_h120.py'\n      - '.github/workflows/h120-affordability-archive.yml'",
+      "signals": [
+        {
+          "line": 36,
+          "text": "if: github.event_name == 'push' && github.ref == 'refs/heads/main'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h120-income.yml",
+      "sha": "60ef5f17e8095eea57b3b1265fa844f0e3a7cf8f",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_income_h120.py'\n      - '.github/workflows/h120-income.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 7,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    }
+  ]
+}

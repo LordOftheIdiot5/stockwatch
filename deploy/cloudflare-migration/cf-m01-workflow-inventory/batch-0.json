@@ -1,0 +1,346 @@
+{
+  "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+  "batch": 0,
+  "rows": [
+    {
+      "path": ".github/workflows/aquis-free-current.yml",
+      "sha": "71eff32a71cf12db55cdf048956859aa2c6806c8",
+      "events": [
+        "pull_request",
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'scripts/aquis*.py'\n      - 'scripts/nasdaq_official_csv_targets.json'\n      - 'tests/test_nordic_missing_identities_n63.py'\n      - 'tests/test_aquis*.py'\n      - 'scripts/market_source_health_n56d.py'\n      - 'tests/test_market_source_health_n56d.py'\n      - 'deploy/nasdaq-current/aquis*'\n      - '.github/workflows/aquis-free-current.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/aquis*.py'\n      - 'scripts/nasdaq_official_csv_targets.json'\n      - 'tests/test_nordic_missing_identities_n63.py'\n      - '.github/workflows/aquis-free-current.yml'\n  schedule:\n    - cron: '20 6 * * 1-5'\n    - cron: '10 13 * * 1-5'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 24,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 48,
+          "text": "if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository"
+        },
+        {
+          "line": 64,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.STOCKWATCH_AQUIS_FREE_DISPLAY_DISABLED != 'true'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/archive-d1-check.yml",
+      "sha": "3c43a081c97ee561607d924a1d7c8c028b83c13f",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 3,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/archive-index-rehearsal-cf01.yml",
+      "sha": "891e41ff05af2cfd85cedc244f605208bdc95bd7",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/archive_index_rehearsal_cf01.py'\n      - 'scripts/nordl-archive-index-rehearsal-cf01.mjs'\n      - 'scripts/nordl-archive-index-cf01.mjs'\n      - 'docs/nordl-schema/0004_archive_verification.sql'\n      - 'tests/test_archive_index_rehearsal_cf01.py'\n      - '.github/workflows/archive-index-rehearsal-cf01.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/archive_index_rehearsal_cf01.py'\n      - 'scripts/nordl-archive-index-rehearsal-cf01.mjs'\n      - 'scripts/nordl-archive-index-cf01.mjs'\n      - 'docs/nordl-schema/0004_archive_verification.sql'\n      - 'tests/test_archive_index_rehearsal_cf01.py'\n      - '.github/workflows/archive-index-rehearsal-cf01.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 20,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 39,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/cboe-daily-recovery.yml",
+      "sha": "6431d7892fbc7d10fbb5e45332d781add0fca879",
+      "events": [
+        "pull_request",
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'scripts/cboe_daily*'\n      - 'scripts/nasdaq_official_csv_targets.json'\n      - 'tests/test_nordic_missing_identities_n63.py'\n      - 'scripts/cboe_eod.py'\n      - 'tests/test_cboe_daily_recovery.py'\n      - '.github/workflows/cboe-daily-recovery.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/cboe_daily*'\n      - 'scripts/nasdaq_official_csv_targets.json'\n      - 'tests/test_nordic_missing_identities_n63.py'\n      - 'scripts/cboe_eod.py'\n      - '.github/workflows/cboe-daily-recovery.yml'\n  schedule:\n    - cron: '25 6 * * 1-5'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 22,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 57,
+          "text": "if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository"
+        },
+        {
+          "line": 74,
+          "text": "if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/cboe-nordic-coverage.yml",
+      "sha": "dfccdaea5ade8c2c4ba19912f5c0106233032657",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/cboe_nordic_coverage.py'\n      - 'tests/test_cboe_nordic_coverage.py'\n      - '.github/workflows/cboe-nordic-coverage.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 23,
+          "text": "if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/cboe-reference-preflight.yml",
+      "sha": "6a9bab0196222bbe9ad5607a04a9d9548216261d",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'scripts/cboe_reference_probe.py'\n      - 'tests/test_cboe_reference_probe.py'\n      - '.github/workflows/cboe-reference-preflight.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 9,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/cf-m03-m04-consolidated.yml",
+      "sha": "a5ac6449475b6f79c7dd4a1f53d6a5e8fe7df84e",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'deploy/cloudflare-migration/**'\n      - '.github/workflows/cf-m03-m04-consolidated.yml'",
+      "signals": [
+        {
+          "line": 15,
+          "text": "if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/cf-m03-m04-consolidated-release' || github.head_ref == 'research/cf-m04-port-year-rollover' || github.head_ref == 'research/cf-m04-port-canary-preflight' || github.head_ref == 'research/cf-m04-port-storage-executor' || github.head_ref == 'research/cf-m04-private-archive-worker' || github.head_ref == 'research/cf-m04-port-one-shot' || github.head_ref == 'research/cf-m05-port-dashboard-projection' || github.head_ref == 'research/cf-m05-first-private-pointer' || github.head_ref == 'research/cf-m05-private-read-entrypoint' || github.head_ref == 'research/cf-m05-port-source-receipt' || github.head_ref == 'research/cf-m05-guarded-source-check' || github.head_ref == 'research/cf-m05-source-schema-gate' || github.head_ref == 'research/cf-m05-preflight-diagnostics' || github.head_ref == 'research/cf-m05-readonly-incident-probe')"
+        },
+        {
+          "line": 21,
+          "text": "ref: ${{ github.event.pull_request.head.sha }}"
+        },
+        {
+          "line": 44,
+          "text": "npx --no-install wrangler deploy --config deploy/cloudflare-migration/wrangler.official-archive.toml --dry-run --outdir \"$NORDL_ARCHIVE_DRY_RUN_DIR\""
+        },
+        {
+          "line": 47,
+          "text": "if: github.head_ref == 'research/cf-m05-port-dashboard-projection'"
+        },
+        {
+          "line": 54,
+          "text": "if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/cf-m04-port-independent-recovery'"
+        },
+        {
+          "line": 60,
+          "text": "ref: ${{ github.event.pull_request.head.sha }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/company-photos.yml",
+      "sha": "57031a1bb54ff8795c7868d0412c7041026c7244",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'data/company-image-catalog.json'\n      - 'scripts/import_company_photos.py'\n      - '.github/workflows/company-photos.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/import_company_photos.py'\n      - '.github/workflows/company-photos.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 13,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 31,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        },
+        {
+          "line": 36,
+          "text": "contents: write"
+        },
+        {
+          "line": 40,
+          "text": "ref: main"
+        },
+        {
+          "line": 54,
+          "text": "git push origin HEAD:main"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/cross-site-functional-n58c.yml",
+      "sha": "2c0b8720f828820cdce7ed1c8e4359914b190d8a",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/browser_health_n58.py'\n      - '.github/workflows/production-health.yml'\n      - '.github/workflows/cross-site-functional-n58c.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/cross-site-visual-audit-n57.yml",
+      "sha": "b9fa83de19a37ad716b16266810b776ac4a1d8e2",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/cross_site_visual_audit_n57.py'\n      - '.github/workflows/cross-site-visual-audit-n57.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 7,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/d1-archive-canary-cf01.yml",
+      "sha": "7ba1b22563c5b33bc2e019d76d2eb52fc539ef1d",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/d1_archive_canary_cf01.py'\n      - 'tests/test_d1_archive_canary_cf01.py'\n      - 'scripts/nordl-archive-index-rehearsal-cf01.mjs'\n      - '.github/workflows/d1-archive-canary-cf01.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 9,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 32,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/d1-archive-health-cf01.yml",
+      "sha": "f604e28acdc1767b666ad2fedec1ee367b3fffc2",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_run",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/d1_archive_health_cf01.py'\n      - 'tests/test_d1_archive_health_cf01.py'\n      - '.github/workflows/d1-archive-health-cf01.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/d1_archive_health_cf01.py'\n      - 'tests/test_d1_archive_health_cf01.py'\n      - '.github/workflows/d1-archive-health-cf01.yml'\n  workflow_run:\n    workflows: ['Private daily observation archive']\n    types: [completed]\n    branches: [main]\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 18,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 23,
+          "text": "if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request')"
+        },
+        {
+          "line": 32,
+          "text": "ref: ${{ github.event_name == 'workflow_run' && 'refs/heads/main' || github.sha }}"
+        },
+        {
+          "line": 42,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/d1-placement-preflight-cf01.yml",
+      "sha": "73bdb0e8e4800ee96837fbcc1a678d6f76cda4bb",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/d1_placement_preflight_cf01.py'\n      - 'tests/test_d1_placement_preflight_cf01.py'\n      - '.github/workflows/d1-placement-preflight-cf01.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/d1_placement_preflight_cf01.py'\n      - 'tests/test_d1_placement_preflight_cf01.py'\n      - '.github/workflows/d1-placement-preflight-cf01.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 14,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 30,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/delayed-exchange.yml",
+      "sha": "03e23c925bb758b6ea514aa7254680da74abe0fb",
+      "events": [
+        "schedule",
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  schedule:\n    - cron: '20 18 * * 1-5'\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - 'scripts/delayed_exchange.py'\n      - 'scripts/exchange_capacity.py'\n      - 'scripts/exchange_profile_audit.py'\n      - 'tests/test_exchange_profile_audit.py'\n      - 'tests/test_exchange_capacity.py'\n      - 'tests/test_delayed_exchange.py'\n      - 'scripts/exchange_identity.py'\n      - 'tests/test_exchange_identity.py'\n      - '.github/workflows/delayed-exchange.yml'",
+      "signals": [
+        {
+          "line": 5,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 39,
+          "text": "if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository"
+        },
+        {
+          "line": 45,
+          "text": "if: github.event_name != 'schedule'"
+        },
+        {
+          "line": 59,
+          "text": "if: github.event_name != 'schedule'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/display-health-n58.yml",
+      "sha": "a2a6200aedc6d1870a3846a48387829cad163cd3",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/browser_health_n58.py'\n      - 'screener-v51.js'\n      - 'research-lab.js'\n      - 'overview-layout-v116f.css'\n      - 'terminal.html'\n      - 'workspaces-v59.css'\n      - 'tests/browser_check_delayed_prices_n58b.py'\n      - 'v4.js'\n      - 'company.html'\n      - 'company-v50.css'\n      - 'tests/browser_check_company_prices_n60.py'\n      - 'index.html'\n      - 'workspace.html'\n      - 'tests/test_screener_v51.mjs'\n      - '.github/workflows/display-health-n58.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 20,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/ecosystem-audit-n75.yml",
+      "sha": "2ebee98f6a65c16f434d44e292e07582520f5a27",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/ecosystem_audit_n75.py'\n      - '.github/workflows/ecosystem-audit-n75.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 7,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    }
+  ]
+}

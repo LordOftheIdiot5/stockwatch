@@ -1,0 +1,180 @@
+{
+  "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+  "batch": 8,
+  "rows": [
+    {
+      "path": ".github/workflows/shipping-mapfirst-v119.yml",
+      "sha": "1980386402cc97e592cf8fe4366b937c8672b065",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'shipping.html'\n      - 'shipping-mapfirst-v119.css'\n      - 'shipping-mapfirst-v119.js'\n      - 'data/shipping-world-borders-v119.json'\n      - 'tests/test_shipping_mapfirst_v119.mjs'\n      - 'tests/browser_check_shipping_mapfirst_v119.py'\n      - '.github/workflows/shipping-mapfirst-v119.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 12,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/shipping-market-pulse-v121.yml",
+      "sha": "adb92e56eee6f5ea39e969b12dad3812aa85e3dd",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/maritime-pulse-v121.mjs'\n      - 'shipping-market-pulse-v121.mjs'\n      - 'shipping-market-pulse-v121.css'\n      - 'shipping.html'\n      - 'tests/test_maritime_pulse_v121.mjs'\n      - 'tests/browser_check_maritime_pulse_v121.py'\n      - '.github/workflows/shipping-market-pulse-v121.yml'\n      - 'docs/NORDL-MARKET-INTELLIGENCE-V121.md'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 13,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/shipping-nordic-navprofit.yml",
+      "sha": "f6078905c43beac1a600a26c41db6f05cca46e71",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'shipping-regional-v117t.js'\n      - 'shipping-regional-v117t.css'\n      - 'shipping-offshore-econ-v117t.js'\n      - 'shipping.html'\n      - 'secondary-markets-v114.js'\n      - 'tests/test_shipping_region_navprofit_v117t.mjs'\n      - 'tests/browser_check_shipping_region_v117t.py'\n      - '.github/workflows/shipping-nordic-navprofit.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 13,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/shipping-source-rates.yml",
+      "sha": "31d728ecf17f1e820749b8fcd0c98dad90dd4e24",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'shipping.html'\n      - 'shipping-offshore-s1.js'\n      - 'shipping-offshore-s1.css'\n      - 'data/offshore-rate-evidence-v117s.json'\n      - 'data/shipping-usda-ocean-rates-s1.json'\n      - 'shipping-usda-s1.js'\n      - 'tests/test_shipping_rate_evidence_s1.mjs'\n      - 'tests/browser_check_shipping_rates_s1.py'\n      - '.github/workflows/shipping-source-rates.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 14,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/telegram-alert-test.yml",
+      "sha": "f1e29927c8ddb6804f2bf03cd5d6da3ff948d70f",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 3,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/twse-daily-equities.yml",
+      "sha": "4aee639f0041d4746765b577384fbaa9515404c6",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/twse_daily_equities.py'\n      - 'tests/test_twse_daily_equities.py'\n      - '.github/workflows/twse-daily-equities.yml'\n  workflow_dispatch:\n    inputs:\n      retain_private:\n        description: 'Store attributed official daily securities observations in private R2'\n        type: boolean\n        default: false",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 27,
+          "text": "if: github.event_name != 'workflow_dispatch' || inputs.retain_private != true || github.ref != 'refs/heads/main'"
+        },
+        {
+          "line": 30,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.retain_private == true"
+        },
+        {
+          "line": 33,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.retain_private == true"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/us-figi-bridge.yml",
+      "sha": "70e1ed10c1f89d1d61173764c67804164eb192af",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/us_figi_bridge.py'\n      - 'tests/test_us_figi_bridge.py'\n      - '.github/workflows/us-figi-bridge.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/v116-focused.yml",
+      "sha": "505e15c2018aaa4a82995d23748498fcf617c3b6",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - '.github/workflows/v116-focused.yml'\n      - 'tests/browser_check_news_320_v116.py'\n      - 'tests/browser_check_firstfold_v116.py'\n      - 'news-compact-v116.css'\n      - 'overview-firstfold-v116.css'\n      - 'overview-density-v116b.css'\n      - 'overview-unified-v116c.css'\n      - 'overview-unified-v116c.js'\n      - 'overview-compact-v116e.css'\n      - 'overview-layout-v116f.css'\n      - 'source-precision-v116g.css'\n      - 'tests/browser_check_source_precision_v116g.py'\n      - 'v4.js'\n      - 'tests/browser_check_layout_v116f.py'\n      - 'overview-geo-v110e.js'\n      - 'overview-structure-v110d.js'\n      - 'tests/browser_check_v116e_coverage.py'\n      - 'tests/browser_check_issuer_news_v116c.py'\n      - 'tests/browser_check_zoom_equivalent_v116b.py'\n      - 'news.html'\n      - 'index.html'\n      - 'workspace.html'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 27,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/visual-audit.yml",
+      "sha": "59e5281d12d4faee2611a419a818ef74a9244f8a",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/visual_audit.py'\n      - 'materials-n76.css'\n      - 'research-explorers-n77.*'\n      - 'data/materials-n77.json'\n      - 'data/housing-n77.json'\n      - 'tests/browser_check_research_n77.py'\n      - 'materials-n76.js'\n      - 'shell-v47.js'\n      - 'tests/browser_check_materials_n76.py'\n      - 'sitewide-polish-v111.css'\n      - 'overview-firstfold-v116.css'\n      - 'overview-density-v116b.css'\n      - 'overview-unified-v116c.css'\n      - 'overview-unified-v116c.js'\n      - 'overview-compact-v116e.css'\n      - 'overview-layout-v116f.css'\n      - 'source-precision-v116g.css'\n      - 'tests/browser_check_source_precision_v116g.py'\n      - 'tests/browser_check_layout_v116f.py'\n      - 'overview-geo-v110e.js'\n      - 'overview-structure-v110d.js'\n      - 'tests/browser_check_v116e_coverage.py'\n      - 'tests/browser_check_issuer_news_v116c.py'\n      - 'tests/browser_check_zoom_equivalent_v116b.py'\n      - 'news-compact-v116.css'\n      - 'tests/browser_check_news_320_v116.py'\n      - 'tests/browser_check_firstfold_v116.py'\n      - 'scripts/visual_acceptance_v116.py'\n      - 'brand/workspace-navigation-v112.css'\n      - 'brand/workspace-navigation-v112.js'\n      - 'tests/browser_check_brand_navigation_v112.py'\n      - 'tests/browser_check_sitewide_v111.py'\n      - '*.html'\n      - 'index.html'\n      - 'workspace.html'\n      - 'news.html'\n      - 'nasdaq-notices-v100.js'\n      - 'nasdaq-notices-v100.css'\n      - 'tests/browser_check_nasdaq_notices_v100.py'\n      - 'v4.js'\n      - 'overview-parity-v98.css'\n      - 'overview-target-v110.css'\n      - 'workspace-density-v110b.css'\n      - 'workspace-density-v110b.js'\n      - 'overview-structure-v110d.css'\n      - 'overview-structure-v110d.js'\n      - 'overview-geo-v110e.css'\n      - 'overview-geo-v110e.js'\n      - 'brand/world-land-ne110.svg'\n      - 'company-cockpit-v110c.css'\n      - 'company-cockpit-v110c.js'\n      - 'company-workflow-v113.js'\n      - 'secondary-markets-v114.js'\n      - 'brand/data-portal.js'\n      - 'brand/data-portal.css'\n      - 'tests/browser_check_data_products_v115.py'\n      - 'tests/test_data_portal_v115.mjs'\n      - 'secondary-markets-v114.css'\n      - 'tests/browser_check_secondary_v114.py'\n      - 'core-research-v113.css'\n      - 'tests/browser_check_core_research_v113.py'\n      - 'research.js'\n      - 'terminal.js'\n      - 'compare.html'\n      - 'spreads.html'\n      - 'tests/browser_check_company_cockpit_v110c.py'\n      - 'tests/browser_check_density_v110b.py'\n      - 'company.html'\n      - 'stocks.html'\n      - 'shipping.html'\n      - 'tests/browser_check_overview_v110.py'\n      - 'tests/browser_check_overview_v98.py'\n      - '.github/workflows/visual-audit.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 78,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/workflow-alert.yml",
+      "sha": "032c81756a8a98f1a1ac347f0e13485c0388b952",
+      "events": [
+        "workflow_run",
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  workflow_run:\n    workflows: [\"Scan\", \"Deploy dashboard\", \"Refresh official open data\", \"Stockwatch production health\", \"Private exchange archive\", \"Private daily observation archive\", \"Official delayed exchange availability\"]\n    types: [completed]\n    branches: [main]\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - 'scripts/workflow_alert.py'\n      - 'tests/test_workflow_alert.py'\n      - '.github/workflows/workflow-alert.yml'",
+      "signals": [
+        {
+          "line": 7,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 17,
+          "text": "if: github.event_name == 'pull_request'"
+        },
+        {
+          "line": 26,
+          "text": "if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.conclusion != 'skipped'"
+        },
+        {
+          "line": 33,
+          "text": "ref: main"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+  "reviewBoundary": "385cbeb679fcb1237290b1e4b31942623d8f1279",
+  "stage": "0c88057b604086e90361027256cc36366e0a1926",
+  "method": "exact source blob match; lexical trigger and selected operation-signal extraction; bounded model of the actual push-filter subset",
+  "workflowCount": 138,
+  "counts": {
+    "pull_request": 131,
+    "push": 28,
+    "schedule": 17,
+    "workflow_dispatch": 123,
+    "workflow_run": 5,
+    "workflow_call": 1
+  },
+  "batchBlobs": [
+    "f184967420f6e75a2d8fcddec463d2a6fb79e6fb",
+    "2d385f5d52052fa9869f4967b792cf48eec720f9",
+    "1ca3dbe3f6568eba1667d2d389046c9c1e9fdd8a",
+    "0a4347458c6d44830b4cde1f9faaba0376bd1f21",
+    "0705178b29cd001661d81af8d9f90bf7d2a4e965",
+    "92b5669fd50dee659929670c3b847e9195611912",
+    "695e36820b92a149724c29e010cf86f7fa0173f9",
+    "e8f2e56bad563be33bb631c43167f37c34c42f2a",
+    "78ed71b52f65e03ab3145c5a1559e932640eafbe"
+  ],
+  "mainPushMatches": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "count": 84
+    },
+    {
+      "path": ".github/workflows/scan.yml",
+      "count": 20
+    }
+  ],
+  "mainPushNonmatches": [
+    ".github/workflows/aquis-free-current.yml",
+    ".github/workflows/archive-index-rehearsal-cf01.yml",
+    ".github/workflows/cboe-daily-recovery.yml",
+    ".github/workflows/company-photos.yml",
+    ".github/workflows/d1-archive-health-cf01.yml",
+    ".github/workflows/d1-placement-preflight-cf01.yml",
+    ".github/workflows/esef-bulk-fundamentals.yml",
+    ".github/workflows/euronext-price-stage.yml",
+    ".github/workflows/euronext-reference-renewal.yml",
+    ".github/workflows/h118-housing-supply-archive.yml",
+    ".github/workflows/h120-affordability-archive.yml",
+    ".github/workflows/h121-income-archive.yml",
+    ".github/workflows/h124-completions-archive.yml",
+    ".github/workflows/h95-yearbook-archive.yml",
+    ".github/workflows/issuer-ir-discovery.yml",
+    ".github/workflows/live-price-coverage-n56a.yml",
+    ".github/workflows/marketstack-current.yml",
+    ".github/workflows/n75-lseg-eligible-trade.yml",
+    ".github/workflows/nasdaq-operational-diagnostic.yml",
+    ".github/workflows/nasdaq-pause-diagnosis-n56e.yml",
+    ".github/workflows/nasdaq-worker-deploy.yml",
+    ".github/workflows/news-archive-recovery.yml",
+    ".github/workflows/nordl-briefing.yml",
+    ".github/workflows/nordl-history-coverage-cf01.yml",
+    ".github/workflows/open-data.yml",
+    ".github/workflows/private-observation-archive.yml"
+  ],
+  "researchBranchPushMatches": [],
+  "chains": [
+    {
+      "path": ".github/workflows/d1-archive-health-cf01.yml",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_run",
+        "workflow_dispatch"
+      ],
+      "header": "on:\n  pull_request:\n    paths:\n      - 'scripts/d1_archive_health_cf01.py'\n      - 'tests/test_d1_archive_health_cf01.py'\n      - '.github/workflows/d1-archive-health-cf01.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/d1_archive_health_cf01.py'\n      - 'tests/test_d1_archive_health_cf01.py'\n      - '.github/workflows/d1-archive-health-cf01.yml'\n  workflow_run:\n    workflows: ['Private daily observation archive']\n    types: [completed]\n    branches: [main]\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/esef-bulk-fundamentals.yml",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_run",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "header": "on:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'scripts/esef_bulk_fundamentals.py'\n      - 'tests/test_esef_bulk_fundamentals.py'\n      - '.github/workflows/esef-bulk-fundamentals.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/esef_bulk_fundamentals.py'\n      - '.github/workflows/esef-bulk-fundamentals.yml'\n  workflow_run:\n    workflows: ['Scan']\n    types: [completed]\n    branches: [main]\n  schedule:\n    - cron: '17 4 * * 1-5'\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/esef-public-fundamentals.yml",
+      "events": [
+        "workflow_run",
+        "schedule",
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "header": "on:\n  workflow_run:\n    workflows: ['ESEF annual fundamentals pilot']\n    types: [completed]\n    branches: [main]\n  schedule:\n    - cron: '40 5 * * *'\n  workflow_dispatch:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'scripts/esef_public_fundamentals.py'\n      - 'tests/test_esef_public_fundamentals.py'\n      - '.github/workflows/esef-public-fundamentals.yml'"
+    },
+    {
+      "path": ".github/workflows/n75-lseg-eligible-trade.yml",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "header": "on:\n  pull_request:\n    paths:\n      - 'scripts/lseg_*n75.py'\n      - 'deploy/nasdaq-current/lseg-nordic-targets.json'\n      - 'tests/test_lseg_*n75.py'\n      - '.github/workflows/n75-lseg-eligible-trade.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/lseg_*n75.py'\n      - 'deploy/nasdaq-current/lseg-nordic-targets.json'\n      - 'tests/test_lseg_*n75.py'\n      - '.github/workflows/n75-lseg-eligible-trade.yml'\n  workflow_dispatch:\n  workflow_call:"
+    },
+    {
+      "path": ".github/workflows/production-health.yml",
+      "events": [
+        "schedule",
+        "workflow_dispatch",
+        "workflow_run",
+        "pull_request"
+      ],
+      "header": "on:\n  schedule:\n    - cron: '17 * * * *'\n  workflow_dispatch:\n  workflow_run:\n    workflows: ['Deploy dashboard']\n    types: [completed]\n    branches: [main]\n  pull_request:\n    paths:\n      - 'scripts/browser_health_n58.py'\n      - 'scripts/production_health.py'\n      - 'scripts/nordl_intelligence_health.py'\n      - 'scripts/nordl_catalogue_health_cf01.py'\n      - 'tests/test_nordl_catalogue_health_cf01.py'\n      - 'tests/test_nordl_intelligence_health.py'\n      - 'scripts/production_health_notify.py'\n      - 'scripts/workflow_alert.py'\n      - 'tests/test_production_health.py'\n      - '.github/workflows/cross-site-functional-n58c.yml'\n      - '.github/workflows/production-health.yml'"
+    },
+    {
+      "path": ".github/workflows/workflow-alert.yml",
+      "events": [
+        "workflow_run",
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "header": "on:\n  workflow_run:\n    workflows: [\"Scan\", \"Deploy dashboard\", \"Refresh official open data\", \"Stockwatch production health\", \"Private exchange archive\", \"Private daily observation archive\", \"Official delayed exchange availability\"]\n    types: [completed]\n    branches: [main]\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - 'scripts/workflow_alert.py'\n      - 'tests/test_workflow_alert.py'\n      - '.github/workflows/workflow-alert.yml'"
+    }
+  ],
+  "unitCases": [
+    {
+      "name": "literal and wildcard",
+      "pass": true
+    },
+    {
+      "name": "negation order",
+      "pass": true
+    },
+    {
+      "name": "negative rule",
+      "pass": true
+    },
+    {
+      "name": "branch mismatch",
+      "pass": true
+    },
+    {
+      "name": "no paths",
+      "pass": true
+    },
+    {
+      "name": "no push",
+      "pass": true
+    },
+    {
+      "name": "unsupported patterns held",
+      "pass": true
+    },
+    {
+      "name": "unsupported filter held",
+      "pass": true
+    },
+    {
+      "name": "empty diff held",
+      "pass": true
+    }
+  ],
+  "fullTriggerEngineVerified": false,
+  "operationalAuthorization": false
+}

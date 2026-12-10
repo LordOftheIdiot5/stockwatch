@@ -1,0 +1,290 @@
+{
+  "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+  "batch": 6,
+  "rows": [
+    {
+      "path": ".github/workflows/nasdaq-official-csv.yml",
+      "sha": "5b1918573450412f59b83611129e55767c4fe7cc",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nasdaq_official_csv*'\n      - 'scripts/nasdaq_csv_connect.py'\n      - 'deploy/nasdaq-current/**'\n      - 'deploy/nasdaq-cloud/**'\n      - 'tests/test_nasdaq_csv_connect.py'\n      - 'tests/test_nasdaq_official_csv.py'\n      - '.github/workflows/nasdaq-official-csv.yml'",
+      "signals": []
+    },
+    {
+      "path": ".github/workflows/nasdaq-operational-diagnostic.yml",
+      "sha": "5c8f72a343e1e92e11b41b0b0b6175a469da4006",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'scripts/nasdaq_operational_diagnostic.py'\n      - 'tests/test_nasdaq_operational_diagnostic.py'\n      - '.github/workflows/nasdaq-operational-diagnostic.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/nasdaq_operational_diagnostic.py'\n      - 'tests/test_nasdaq_operational_diagnostic.py'\n      - '.github/workflows/nasdaq-operational-diagnostic.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 15,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 28,
+          "text": "if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nasdaq-pause-diagnosis-n56e.yml",
+      "sha": "6d9f4bf90b9d468358d34d87b8bb9782bcbcef06",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nasdaq_pause_diagnosis_n56e.py'\n      - 'tests/test_nasdaq_pause_diagnosis_n56e.py'\n      - '.github/workflows/nasdaq-pause-diagnosis-n56e.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/nasdaq_pause_diagnosis_n56e.py'\n      - '.github/workflows/nasdaq-pause-diagnosis-n56e.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 13,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 32,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nasdaq-reference-review.yml",
+      "sha": "a1e2c703ec02eb3ae8dff86b6385ca43a2d542b7",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    types: [opened]\n    branches: [main]\n    paths:\n      - 'scripts/nasdaq_reference_review.py'\n      - '.github/workflows/nasdaq-reference-review.yml'",
+      "signals": [
+        {
+          "line": 16,
+          "text": "if: github.event.pull_request.head.repo.full_name == github.repository"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nasdaq-worker-deploy.yml",
+      "sha": "5b0543a87c2f59c14783b10cfc2a04dcf9ad8858",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'deploy/nasdaq-*/**'\n      - 'scripts/nasdaq_official_csv_targets.json'\n      - 'data/grid-listing-expansion-v1.json'\n      - '.github/workflows/nasdaq-worker-deploy.yml'\n      - 'scripts/check_nasdaq_deploy.py'\n      - 'tests/test_nasdaq_deploy.py'\n  push:\n    branches: [main]\n    paths:\n      - 'deploy/nasdaq-*/**'\n      - 'scripts/nasdaq_official_csv_targets.json'\n      - 'data/grid-listing-expansion-v1.json'\n      - '.github/workflows/nasdaq-worker-deploy.yml'\n      - 'scripts/check_nasdaq_deploy.py'\n      - 'tests/test_nasdaq_deploy.py'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 21,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 36,
+          "text": "ref: ${{ github.event_name == 'pull_request' && github.sha || 'refs/heads/main' }}"
+        },
+        {
+          "line": 54,
+          "text": "npx --yes wrangler@4.164.0 deploy --dry-run --config deploy/nasdaq-cloud/wrangler.toml --outdir \"$RUNNER_TEMP/collector\""
+        },
+        {
+          "line": 55,
+          "text": "npx --yes wrangler@4.164.0 deploy --dry-run --config deploy/nasdaq-current/wrangler.toml --outdir \"$RUNNER_TEMP/display\""
+        },
+        {
+          "line": 57,
+          "text": "if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'"
+        },
+        {
+          "line": 64,
+          "text": "ref: ${{ needs.verify.outputs.sha }}"
+        },
+        {
+          "line": 87,
+          "text": "npx --yes wrangler@4.164.0 deploy --config deploy/nasdaq-cloud/wrangler.toml"
+        },
+        {
+          "line": 88,
+          "text": "npx --yes wrangler@4.164.0 deploy --config deploy/nasdaq-current/wrangler.toml"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/news-archive-recovery.yml",
+      "sha": "0da53711836ad110f7f95778f8d5fb4dbd76757b",
+      "events": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  push:\n    branches: [main]\n    paths:\n      - '.github/workflows/news-archive-recovery.yml'\n  schedule:\n    - cron: '45 3 * * 0'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nordl-briefing.yml",
+      "sha": "45567a4e939f399982f841baedefa43e88e4377f",
+      "events": [
+        "pull_request",
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nordl_briefing_n48.py'\n      - 'scripts/nordl_briefing_coverage.py'\n      - 'tests/test_nordl_briefing_coverage.py'\n      - 'tests/test_nordl_briefing_n48.py'\n      - 'scripts/nordl_evidence_graph_n75.py'\n      - 'scripts/test_n75_graph_preview_browser.py'\n      - 'scripts/test_n75_public_paths_browser.py'\n      - 'tests/test_nordl_evidence_graph_n75.py'\n      - 'scripts/intelligence*n46.py'\n      - '.github/workflows/nordl-briefing.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/nordl_briefing_n48.py'\n      - 'scripts/nordl_briefing_coverage.py'\n      - 'tests/test_nordl_briefing_coverage.py'\n      - '.github/workflows/nordl-briefing.yml'\n  schedule:\n    - cron: '45 6 * * *'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 24,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 46,
+          "text": "ref: main"
+        },
+        {
+          "line": 105,
+          "text": "if: github.event_name == 'pull_request'"
+        },
+        {
+          "line": 111,
+          "text": "if: github.event_name == 'pull_request'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nordl-catalogue-cf01.yml",
+      "sha": "0f817250f785483cf3ea7c7fc313fec6e32c68ac",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'docs/nordl-catalogue-v1.json'\n      - 'scripts/nordl_catalogue_cf01.py'\n      - 'tests/test_nordl_catalogue_cf01.py'\n      - '.github/workflows/nordl-catalogue-cf01.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 9,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nordl-commodity-history-cf01.yml",
+      "sha": "fba753f0e146ce81ab0a765e5994035f413947f8",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nordl_commodity_history_cf01.py'\n      - 'scripts/nordl_commodity_metadata_cf01.py'\n      - 'tests/test_nordl_commodity_metadata_cf01.py'\n      - 'tests/test_nordl_commodity_history_cf01.py'\n      - '.github/workflows/nordl-commodity-history-cf01.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nordl-eia-monthly-cf02.yml",
+      "sha": "72f0c220dccc5f2d7941331b0668b25877ffad6f",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nordl_eia_monthly_cf02.py'\n      - 'tests/test_nordl_eia_monthly_cf02.py'\n      - '.github/workflows/nordl-eia-monthly-cf02.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nordl-history-coverage-cf01.yml",
+      "sha": "3ed7951d27b1f84e8853993b10059406d81abe87",
+      "events": [
+        "pull_request",
+        "workflow_dispatch",
+        "push"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nordl_history_coverage_cf01.py'\n      - 'scripts/nordl_history_archive_cf01.py'\n      - 'tests/test_nordl_history_archive_cf01.py'\n      - 'scripts/archive_index_rehearsal_cf01.py'\n      - 'scripts/d1_archive_canary_cf01.py'\n      - 'scripts/archive_run_receipt_cf01.py'\n      - 'scripts/nordl-archive-index-cf01.mjs'\n      - 'scripts/nordl-archive-index-rehearsal-cf01.mjs'\n      - 'scripts/statistical_archive_n85.py'\n      - 'tests/test_nordl_history_coverage_cf01.py'\n      - '.github/workflows/nordl-history-coverage-cf01.yml'\n  workflow_dispatch:\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/nordl_history_coverage_cf01.py'\n      - 'scripts/nordl_history_archive_cf01.py'\n      - 'tests/test_nordl_history_archive_cf01.py'\n      - 'scripts/archive_index_rehearsal_cf01.py'\n      - 'scripts/d1_archive_canary_cf01.py'\n      - 'scripts/archive_run_receipt_cf01.py'\n      - 'scripts/nordl-archive-index-cf01.mjs'\n      - 'scripts/nordl-archive-index-rehearsal-cf01.mjs'\n      - 'scripts/statistical_archive_n85.py'\n      - 'tests/test_nordl_history_coverage_cf01.py'\n      - '.github/workflows/nordl-history-coverage-cf01.yml'",
+      "signals": [
+        {
+          "line": 16,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 49,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        },
+        {
+          "line": 53,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nordl-history-gap-cf01.yml",
+      "sha": "3545f76ad92294e451a1795f4b03ca6bd1c444a9",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nordl_history_gap_cf01.py'\n      - 'tests/test_nordl_history_gap_cf01.py'\n      - '.github/workflows/nordl-history-gap-cf01.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nordl-observation-v122.yml",
+      "sha": "6abc5d86b083680d1937b0b3161702eb87caa77f",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nordl-*-v122.mjs'\n      - 'tests/test_nordl_observation_v122.mjs'\n      - 'tests/test_nordl_energy_v122.mjs'\n      - 'tests/test_nordl_leivro_v122.mjs'\n      - 'tests/test_nordl_archive_v122.mjs'\n      - 'tests/test_nordl_policy_v122.mjs'\n      - 'tests/test_nordl_storage_v122.mjs'\n      - 'tests/test_nordl_d1_v122.mjs'\n      - 'tests/test_nordl_runtime_v122.mjs'\n      - 'docs/nordl-schema/**'\n      - 'tests/test_nordl_schema_v122.py'\n      - 'scripts/nordl-archive-index-cf01.mjs'\n      - 'tests/test_nordl_archive_index_cf01.mjs'\n      - '.github/workflows/nordl-observation-v122.yml'\n      - 'data/shipping-open.json'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 20,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nordl-sec-coverage-b03.yml",
+      "sha": "63bd971f1775458b00720584eec57610d07d98fd",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nordl_sec_coverage_b03.py'\n      - 'scripts/nordl_expenditure_review_b03.py'\n      - 'tests/test_nordl_expenditure_review_b03.py'\n      - 'docs/research/b03-expenditure-review.json'\n      - 'tests/test_nordl_sec_coverage_b03.py'\n      - '.github/workflows/nordl-sec-coverage-b03.yml'",
+      "signals": []
+    },
+    {
+      "path": ".github/workflows/nordl-usage-guard-cf02.yml",
+      "sha": "20a03a54d8cdc3fab15629a398c3114711317ccf",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nordl_usage_guard_cf02.py'\n      - 'tests/test_nordl_usage_guard_cf02.py'\n      - 'docs/CF02-PAID-USAGE-POLICY.md'\n      - '.github/workflows/nordl-usage-guard-cf02.yml'",
+      "signals": []
+    },
+    {
+      "path": ".github/workflows/nordl-usgs-history-cf02.yml",
+      "sha": "e531cde68de29058cc21fb3a1808c0c3f96b05a0",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nordl_usgs_history_cf02.py'\n      - 'tests/test_nordl_usgs_history_cf02.py'\n      - 'scripts/nordl_usgs_normalize_cf02.py'\n      - 'tests/test_nordl_usgs_normalize_cf02.py'\n      - 'scripts/nordl_usgs_vintage_cf02.py'\n      - 'tests/test_nordl_usgs_vintage_cf02.py'\n      - '.github/workflows/nordl-usgs-history-cf02.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 12,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    }
+  ]
+}

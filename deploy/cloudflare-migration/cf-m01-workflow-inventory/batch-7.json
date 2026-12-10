@@ -1,0 +1,427 @@
+{
+  "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+  "batch": 7,
+  "rows": [
+    {
+      "path": ".github/workflows/open-data.yml",
+      "sha": "648aab99c3b736e184eca9b04ec0ad5beb05988d",
+      "events": [
+        "schedule",
+        "workflow_dispatch",
+        "push"
+      ],
+      "triggerHeader": "on:\n  schedule:\n    - cron: \"40 4 * * 1-5\"\n  workflow_dispatch:\n  push:\n    branches:\n      - main\n      - feature/stockwatch-open-official-data-20261113\n      - feature/stockwatch-worldbank-port-traffic-20261113\n      - feature/stockwatch-maritime-intelligence-v5-20261113\n      - feature/entsoe-open-energy-20261116\n      - feature/stockwatch-free-research-data-20261117\n      - feature/stockwatch-nordic-sources-20261117\n      - feature/stockwatch-dataset-storage-20261117\n    paths:\n      - scripts/open_data.py\n      - scripts/collect_roro_traffic.py\n      - scripts/recover_official_archive.py\n      - tests/test_recover_official_archive.py\n      - scripts/free_research.py\n      - scripts/dataset_store.py\n      - tests/test_dataset_store.py\n      - scripts/nordic_sources.py\n      - tests/test_nordic_sources.py\n      - tests/test_free_research.py\n      - scripts/registered_sources.py\n      - scripts/instrument_directory.py\n      - scripts/research_coverage.py\n      - scripts/history_coverage.py\n      - data/research-targets.json\n      - tests/test_instrument_directory.py\n      - scripts/entsoe_open.py\n      - tests/test_entsoe_open.py\n      - scripts/economic_feeds.py\n      - scripts/shipping_open.py\n      - scripts/shipping_ports.py\n      - scripts/shipping_unctad.py\n      - scripts/publish_data.py\n      - tests/test_open_data.py\n      - tests/test_registered_sources.py\n      - tests/test_economic_feeds.py\n      - tests/test_shipping_open.py\n      - tests/test_shipping_ports.py\n      - tests/test_shipping_unctad.py\n      - tests/test_publish_data.py\n      - .github/workflows/open-data.yml",
+      "signals": [
+        {
+          "line": 5,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 39,
+          "text": "- scripts/publish_data.py"
+        },
+        {
+          "line": 46,
+          "text": "- tests/test_publish_data.py"
+        },
+        {
+          "line": 50,
+          "text": "contents: write"
+        },
+        {
+          "line": 51,
+          "text": "pages: write"
+        },
+        {
+          "line": 52,
+          "text": "id-token: write"
+        },
+        {
+          "line": 76,
+          "text": "if: github.ref == 'refs/heads/feature/stockwatch-open-official-data-20261113'"
+        },
+        {
+          "line": 79,
+          "text": "if: github.ref == 'refs/heads/feature/stockwatch-worldbank-port-traffic-20261113'"
+        },
+        {
+          "line": 93,
+          "text": "if: github.ref == 'refs/heads/feature/stockwatch-maritime-intelligence-v5-20261113'"
+        },
+        {
+          "line": 105,
+          "text": "if: github.ref == 'refs/heads/feature/stockwatch-free-research-data-20261117' || github.ref == 'refs/heads/feature/stockwatch-nordic-sources-20261117'"
+        },
+        {
+          "line": 110,
+          "text": "if: github.ref == 'refs/heads/main'"
+        },
+        {
+          "line": 130,
+          "text": "if: github.ref == 'refs/heads/main'"
+        },
+        {
+          "line": 134,
+          "text": "if: github.ref == 'refs/heads/main'"
+        },
+        {
+          "line": 145,
+          "text": "if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/stockwatch-dataset-storage-20261117'"
+        },
+        {
+          "line": 148,
+          "text": "if: github.ref == 'refs/heads/main'"
+        },
+        {
+          "line": 149,
+          "text": "run: python scripts/publish_data.py --mode official"
+        },
+        {
+          "line": 151,
+          "text": "if: github.ref == 'refs/heads/main' && vars.STOCKWATCH_OPEN_DATA_ARCHIVE_ENABLED == 'true'"
+        },
+        {
+          "line": 162,
+          "text": "if: github.ref == 'refs/heads/main'"
+        },
+        {
+          "line": 174,
+          "text": "ref: main"
+        },
+        {
+          "line": 203,
+          "text": "uses: actions/deploy-pages@v5"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/oslo-identities-n59c.yml",
+      "sha": "a86db18b75b782d384bdb99fab0a9b88b0c2817c",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/oslo_source_identities_n59c.py'\n      - 'scripts/euronext_price_coverage.py'\n      - 'scripts/euronext_free_display.py'\n      - 'scripts/euronext_daily_receipt.py'\n      - 'scripts/private_trade_bars.py'\n      - 'deploy/nasdaq-current/euronext*'\n      - 'data/oslo-source-identities-n59c.json'\n      - 'tests/test_oslo_source_identities_n59c.py'\n      - 'deploy/nasdaq-current/oslo-identities*'\n      - '.github/workflows/oslo-identities-n59c.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 15,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "sha": "e476ba6029d8865536d6d433d209f81e3184186d",
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  push:\n    branches: [main]\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 6,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 11,
+          "text": "pages: write"
+        },
+        {
+          "line": 12,
+          "text": "id-token: write"
+        },
+        {
+          "line": 54,
+          "text": "uses: actions/deploy-pages@v5"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/private-exchange-archive.yml",
+      "sha": "191b9a46b567a4351e1f3a06a97e27706fa75a01",
+      "events": [
+        "schedule",
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  schedule:\n    - cron: '30 20 * * 1-5'\n    - cron: '30 6 * * 2-6'\n  workflow_dispatch:\n    inputs:\n      smoke_only:\n        description: 'Write synthetic storage marker only'\n        type: boolean\n        default: true\n  pull_request:\n    paths:\n      - 'scripts/private_r2_archive.py'\n      - 'scripts/delayed_exchange.py'\n      - 'tests/test_private_r2_archive.py'\n      - 'tests/test_delayed_exchange.py'\n      - '.github/workflows/private-exchange-archive.yml'",
+      "signals": [
+        {
+          "line": 6,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 38,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && ((github.event_name == 'workflow_dispatch' && inputs.smoke_only == true) || vars.STOCKWATCH_R2_RETENTION_APPROVED == 'true')"
+        },
+        {
+          "line": 56,
+          "text": "SMOKE_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.smoke_only }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/private-observation-archive.yml",
+      "sha": "4e50d351c975b2a4bb9cba82f4dc8de10a5cd62f",
+      "events": [
+        "push",
+        "schedule",
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/private_observation_archive.py'\n      - 'scripts/statistical_archive_n85.py'\n      - 'scripts/archive_run_receipt_cf01.py'\n      - 'scripts/d1_archive_canary_cf01.py'\n      - 'tests/test_d1_archive_canary_cf01.py'\n      - 'tests/test_archive_run_receipt_cf01.py'\n      - 'tests/test_statistical_archive_n85.py'\n      - '.github/workflows/private-observation-archive.yml'\n  schedule:\n    - cron: '45 23 * * *'\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - 'scripts/d1_archive_canary_cf01.py'\n      - 'tests/test_d1_archive_canary_cf01.py'\n      - 'scripts/private_observation_archive.py'\n      - 'scripts/statistical_archive_n85.py'\n      - 'scripts/archive_run_receipt_cf01.py'\n      - 'tests/test_archive_run_receipt_cf01.py'\n      - 'tests/test_statistical_archive_n85.py'\n      - 'tests/test_private_observation_archive.py'\n      - '.github/workflows/private-observation-archive.yml'",
+      "signals": [
+        {
+          "line": 16,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 52,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        },
+        {
+          "line": 62,
+          "text": "ref: ${{ github.sha }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/production-health.yml",
+      "sha": "ea23b27cbec7346e866b848334413acf49c31a29",
+      "events": [
+        "schedule",
+        "workflow_dispatch",
+        "workflow_run",
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  schedule:\n    - cron: '17 * * * *'\n  workflow_dispatch:\n  workflow_run:\n    workflows: ['Deploy dashboard']\n    types: [completed]\n    branches: [main]\n  pull_request:\n    paths:\n      - 'scripts/browser_health_n58.py'\n      - 'scripts/production_health.py'\n      - 'scripts/nordl_intelligence_health.py'\n      - 'scripts/nordl_catalogue_health_cf01.py'\n      - 'tests/test_nordl_catalogue_health_cf01.py'\n      - 'tests/test_nordl_intelligence_health.py'\n      - 'scripts/production_health_notify.py'\n      - 'scripts/workflow_alert.py'\n      - 'tests/test_production_health.py'\n      - '.github/workflows/cross-site-functional-n58c.yml'\n      - '.github/workflows/production-health.yml'",
+      "signals": [
+        {
+          "line": 5,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 31,
+          "text": "if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)"
+        },
+        {
+          "line": 38,
+          "text": "ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}"
+        },
+        {
+          "line": 50,
+          "text": "if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'"
+        },
+        {
+          "line": 53,
+          "text": "if: github.event_name != 'pull_request'"
+        },
+        {
+          "line": 58,
+          "text": "if: github.event_name != 'pull_request'"
+        },
+        {
+          "line": 61,
+          "text": "if: always() && github.event_name != 'pull_request'"
+        },
+        {
+          "line": 75,
+          "text": "if: always() && github.event_name != 'pull_request' && hashFiles('production-health.json') != ''"
+        },
+        {
+          "line": 82,
+          "text": "if: github.event_name != 'pull_request'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/public-pages-v122.yml",
+      "sha": "9470ff07b7206f991b55ba301746f2924762fd2b",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/public-pages-manifest-v122.json'\n      - 'scripts/build_public_pages_v122.py'\n      - 'scripts/visual_audit.py'\n      - 'tests/test_public_pages_v122.py'\n      - 'scripts/verify_pages_release.py'\n      - 'tests/test_verify_pages_release.py'\n      - '.github/workflows/public-pages-v122.yml'\n      - '.github/workflows/pages.yml'\n      - '.github/workflows/scan.yml'\n      - '.github/workflows/open-data.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 15,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/q03-first-paint.yml",
+      "sha": "cd2bfe1dec489dd1875c420320b6757d0783bdfc",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'index.html'\n      - 'workspace.html'\n      - 'global-market-pulse.js'\n      - 'brand/nordl-foundation-v1.css'\n      - 'tests/browser_check_q03_first_paint.py'\n      - '.github/workflows/q03-first-paint.yml'",
+      "signals": []
+    },
+    {
+      "path": ".github/workflows/research-workspace-n57b.yml",
+      "sha": "cc043caf2ce4f6270d85420e122083a2c2912d70",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'investment-themes*'\n      - 'stocks.html'\n      - 'tests/browser_check_research_workspace_n57b.py'\n      - '.github/workflows/research-workspace-n57b.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 9,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/scan.yml",
+      "sha": "55d6e7d56063da8b3ddd319a8b076f790fffa67a",
+      "events": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  push:\n    branches: [main]\n    paths:\n      - 'watchlist.json'\n      - 'scripts/**'\n      - '!scripts/nordl_eia_monthly_cf02.py'\n      - '!scripts/nordl_usgs_history_cf02.py'\n      - '!scripts/nordl_usgs_normalize_cf02.py'\n      - '!scripts/nordl_usgs_vintage_cf02.py'\n      - '.github/workflows/scan.yml'\n  schedule:\n    - cron: \"5 6-17 * * 1-5\"\n    - cron: \"20 22 * * 1-5\"\n    - cron: \"5 9,15 * * 0,6\"\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 29,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 32,
+          "text": "contents: write"
+        },
+        {
+          "line": 34,
+          "text": "pages: write"
+        },
+        {
+          "line": 35,
+          "text": "id-token: write"
+        },
+        {
+          "line": 187,
+          "text": "run: python scripts/publish_data.py --mode scan"
+        },
+        {
+          "line": 216,
+          "text": "ref: main"
+        },
+        {
+          "line": 244,
+          "text": "uses: actions/deploy-pages@v5"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/sec-insider-evidence.yml",
+      "sha": "e22ce271cdce141242fa8faf13216f63ff55f120",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/sec_insider_evidence.py'\n      - 'tests/test_sec_insider_evidence.py'\n      - 'scripts/sec_insider_r2.py'\n      - 'tests/test_sec_insider_r2.py'\n      - '.github/workflows/sec-insider-evidence.yml'\n  workflow_dispatch:\n    inputs:\n      retain_private:\n        description: 'Retain scoped SEC evidence in private R2 and verify readback'\n        type: boolean\n        default: false",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 40,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.retain_private == true"
+        },
+        {
+          "line": 43,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.retain_private == true"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/sec-insider-source.yml",
+      "sha": "b30c7e2fcd0d6f787c3c20d51a4b601c2202778f",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/sec_insider_source.py'\n      - 'tests/test_sec_insider_source.py'\n      - '.github/workflows/sec-insider-source.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/sec13f-figi-match.yml",
+      "sha": "d3d0b0aa6952aa54ae93e68c57ec8f11629c00f0",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/sec13f_figi_match.py'\n      - 'tests/test_sec13f_figi_match.py'\n      - 'scripts/sec13f_candidate_r2.py'\n      - 'tests/test_sec13f_candidate_r2.py'\n      - '.github/workflows/sec13f-figi-match.yml'\n  workflow_dispatch:\n    inputs:\n      retain_private:\n        description: 'Approve private retention of SEC 13F candidate evidence in R2'\n        type: boolean\n        default: false",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 30,
+          "text": "if: github.event_name != 'workflow_dispatch' || inputs.retain_private != true || github.ref != 'refs/heads/main'"
+        },
+        {
+          "line": 36,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.retain_private == true"
+        },
+        {
+          "line": 39,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.retain_private == true"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/sec13f-source.yml",
+      "sha": "8f4f5dbffa3480ec571bf4088ffc677ff85c7b12",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/sec13f_source.py'\n      - 'tests/test_sec13f_source.py'\n      - '.github/workflows/sec13f-source.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/shipping-atlas-v118.yml",
+      "sha": "ed7a97d46aa4b25ee3c2bf9ab9b6f645a2d599ba",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'shipping-atlas-v118.js'\n      - 'shipping-atlas-v118.css'\n      - 'data/shipping-world-atlas-v118.json'\n      - 'shipping.html'\n      - 'shipping-regional-v117t.js'\n      - 'secondary-markets-v114.js'\n      - 'secondary-markets-v114.css'\n      - 'tests/test_shipping_atlas_v118.mjs'\n      - 'tests/browser_check_shipping_atlas_v118.py'\n      - '.github/workflows/shipping-atlas-v118.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 15,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/shipping-map-polish-v119b.yml",
+      "sha": "5e5e54eb0e2894ae1cba2d26319052b210bfb25d",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'shipping-atlas-v118.js'\n      - 'shipping-mapfirst-v119.js'\n      - 'shipping-map-polish-v119b.css'\n      - 'shipping.html'\n      - 'tests/browser_check_shipping_map_polish_v119b.py'\n      - '.github/workflows/shipping-map-polish-v119b.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 11,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    }
+  ]
+}

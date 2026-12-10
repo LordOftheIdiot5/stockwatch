@@ -1,0 +1,255 @@
+{
+  "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+  "batch": 3,
+  "rows": [
+    {
+      "path": ".github/workflows/h121-income-archive.yml",
+      "sha": "dd813b42f55af0a4e84fdd000ec678cd45f9c952",
+      "events": [
+        "pull_request",
+        "push"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_income_archive_h121.py'\n      - '.github/workflows/h121-income-archive.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/housing_income_archive_h121.py'\n      - '.github/workflows/h121-income-archive.yml'",
+      "signals": [
+        {
+          "line": 42,
+          "text": "if: github.event_name == 'push' && github.ref == 'refs/heads/main'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h122-affordability-projection.yml",
+      "sha": "1e0ec5b418a8da82969e1818651fb98a56f72aa4",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_income_projection_h122.py'\n      - '.github/workflows/h122-affordability-projection.yml'\n      - 'data/housing-income-h122.json'\n      - 'data/housing-overburden-h122.json'\n      - 'housing-affordability-h122.js'\n      - 'real-estate.html'\n      - 'tests/browser_check_research_n77.py'\n      - 'housing-financing-h116.css'\n      - 'scripts/public-pages-manifest-v122.json'\n      - 'scripts/verify_pages_release.py'",
+      "signals": []
+    },
+    {
+      "path": ".github/workflows/h123-completions.yml",
+      "sha": "7ea470e81bfe06501508fcf84f9459f5211be902",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_completions_h123.py'\n      - '.github/workflows/h123-completions.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 7,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h124-completions-archive.yml",
+      "sha": "511da8c3f88d31074ca4c59faf0849b7a381a1bd",
+      "events": [
+        "pull_request",
+        "push"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_completions_archive_h124.py'\n      - '.github/workflows/h124-completions-archive.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/housing_completions_archive_h124.py'\n      - '.github/workflows/h124-completions-archive.yml'",
+      "signals": [
+        {
+          "line": 48,
+          "text": "if: github.event_name == 'push' && github.ref == 'refs/heads/main'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h125-completions-projection.yml",
+      "sha": "4e15a9c2f5a88e6ce896c58bbfe6ad55db3d3121",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_completions_projection_h125.py'\n      - '.github/workflows/h125-completions-projection.yml'\n      - 'data/housing-completions-*-h125.json'\n      - 'housing-completions-h125.js'\n      - 'real-estate.html'\n      - 'housing-financing-h116.css'\n      - 'tests/browser_check_research_n77.py'\n      - 'scripts/public-pages-manifest-v122.json'\n      - 'scripts/verify_pages_release.py'",
+      "signals": []
+    },
+    {
+      "path": ".github/workflows/h93-affordability.yml",
+      "sha": "da72d602cc7fe03d25de01eb7033de34b7273bfe",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_affordability_h93.py'\n      - 'tests/test_housing_affordability_h93.py'\n      - '.github/workflows/h93-affordability.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h93-uk-compact.yml",
+      "sha": "045f77fef6b6f75f6da113c2b26b90eceb8f9560",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_uk_compact_h93.py'\n      - 'tests/test_housing_uk_compact_h93.py'\n      - '.github/workflows/h93-uk-compact.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h93-uk-history.yml",
+      "sha": "11915a602cdb41a1a6825acbeb0003445b677a6b",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_uk_n78.py'\n      - 'scripts/housing_uk_history_h93.py'\n      - 'tests/test_housing_uk_history_h93.py'\n      - '.github/workflows/h93-uk-history.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 9,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h94-mineral-yearbooks.yml",
+      "sha": "45e2dd6d7d7096b58127a17ad9f9a8589192f7a9",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/mineral_yearbooks_h94.py'\n      - 'scripts/mineral_yearbook_tables_h94.py'\n      - 'tests/test_mineral_yearbook_tables_h94.py'\n      - 'tests/test_mineral_yearbooks_h94.py'\n      - '.github/workflows/h94-mineral-yearbooks.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h94-production-normalization.yml",
+      "sha": "f0de705a2a7361da75c75b79e0c3fb6bc460138e",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/mineral_production_h94.py'\n      - 'tests/test_mineral_production_h94.py'\n      - '.github/workflows/h94-production-normalization.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h95-facility-projection.yml",
+      "sha": "3fd21a7d61056fc0b0cbd1047555cfae3a9edffd",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/facility_projection_h95.py'\n      - 'tests/test_facility_projection_h95.py'\n      - '.github/workflows/h95-facility-projection.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h95-facility-registry.yml",
+      "sha": "f5c510bc1f053d5ebb1db2edd987b45e04ecb762",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/global_facility_registry_h95.py'\n      - 'tests/test_global_facility_registry_h95.py'\n      - '.github/workflows/h95-facility-registry.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/h95-yearbook-archive.yml",
+      "sha": "98b6102ff3c8cf89e968c83e7243c2110b1f5ca9",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/yearbook_archive_h95.py'\n      - 'tests/test_yearbook_archive_h95.py'\n      - '.github/workflows/h95-yearbook-archive.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/yearbook_archive_h95.py'\n      - 'tests/test_yearbook_archive_h95.py'\n      - '.github/workflows/h95-yearbook-archive.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 14,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 28,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/intelligence-n46.yml",
+      "sha": "2d05d2b2bc0a2b0a36dc3edd0673ae951a076bfe",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/intelligence*n46.py'\n      - 'tests/test_intelligence*n46.py'\n      - 'docs/research/n46-issuer-evidence-2026q3.json'\n      - '.github/workflows/intelligence-n46.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 9,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 32,
+          "text": "ref: 2a083dee1e5cdaa652adb118ace7307e4e62d43f"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/investment-themes-n55.yml",
+      "sha": "3e468856d282db959c32cedec224adf107a3662e",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'investment-themes*'\n      - 'stocks.html'\n      - 'shell-v47.js'\n      - 'scripts/public-pages-manifest-v122.json'\n      - 'tests/browser_check_investment_themes_n55.py'\n      - '.github/workflows/investment-themes-n55.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 11,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/issuer-ir-discovery.yml",
+      "sha": "8090c90bee341fdc6d7f5b4911fa83719f41e4bb",
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  push:\n    branches: [main]\n    paths:\n      - '.github/workflows/issuer-ir-discovery.yml'\n      - 'scripts/issuer_ir_sources_v101.json'\n  workflow_dispatch:\n    inputs:\n      execute_live:\n        description: 'Request up to four curated issuer IR landing pages (robots respected); candidate metadata only'\n        required: true\n        default: false\n        type: boolean",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 31,
+          "text": "if: ${{ github.event_name == 'push' || inputs.execute_live == true }}"
+        },
+        {
+          "line": 34,
+          "text": "if: ${{ github.event_name == 'push' || inputs.execute_live == true }}"
+        },
+        {
+          "line": 37,
+          "text": "if: ${{ github.event_name == 'push' || inputs.execute_live == true }}"
+        }
+      ]
+    }
+  ]
+}

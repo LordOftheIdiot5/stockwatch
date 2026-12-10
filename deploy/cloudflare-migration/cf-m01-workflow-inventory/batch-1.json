@@ -1,0 +1,627 @@
+{
+  "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+  "batch": 1,
+  "rows": [
+    {
+      "path": ".github/workflows/eia-history-n58d.yml",
+      "sha": "f83211744a541f51eacb71b001055f61a78ea73c",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/economic_feeds.py'\n      - 'tests/test_economic_feeds.py'\n      - '.github/workflows/eia-history-n58d.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/esef-bulk-fundamentals.yml",
+      "sha": "ab3a77fd57a1e9a1ece36febf1b0238ea7f88b4e",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_run",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'scripts/esef_bulk_fundamentals.py'\n      - 'tests/test_esef_bulk_fundamentals.py'\n      - '.github/workflows/esef-bulk-fundamentals.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/esef_bulk_fundamentals.py'\n      - '.github/workflows/esef-bulk-fundamentals.yml'\n  workflow_run:\n    workflows: ['Scan']\n    types: [completed]\n    branches: [main]\n  schedule:\n    - cron: '17 4 * * 1-5'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 20,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 28,
+          "text": "if: (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))"
+        },
+        {
+          "line": 41,
+          "text": "if: github.event_name == 'pull_request'"
+        },
+        {
+          "line": 52,
+          "text": "if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/esef-filing-index.yml",
+      "sha": "0dd343f95dd7c5c5a51ab43805b1de46db0c0c7b",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/esef_filing_index.py'\n      - 'tests/test_esef_filing_index.py'\n      - '.github/workflows/esef-filing-index.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/esef-ifrs-pilot.yml",
+      "sha": "f591813d94d35c3b69b39b37b11aeb34ec80bb4a",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/esef_ifrs_pilot.py'\n      - 'scripts/esef_filing_index.py'\n      - 'tests/test_esef_ifrs_pilot.py'\n      - '.github/workflows/esef-ifrs-pilot.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 9,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/esef-public-fundamentals.yml",
+      "sha": "e047a05ecca31d91c4e4c06d4685752998e6f5ba",
+      "events": [
+        "workflow_run",
+        "schedule",
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  workflow_run:\n    workflows: ['ESEF annual fundamentals pilot']\n    types: [completed]\n    branches: [main]\n  schedule:\n    - cron: '40 5 * * *'\n  workflow_dispatch:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'scripts/esef_public_fundamentals.py'\n      - 'tests/test_esef_public_fundamentals.py'\n      - '.github/workflows/esef-public-fundamentals.yml'",
+      "signals": [
+        {
+          "line": 12,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 37,
+          "text": "if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')"
+        },
+        {
+          "line": 41,
+          "text": "contents: write"
+        },
+        {
+          "line": 42,
+          "text": "actions: write"
+        },
+        {
+          "line": 46,
+          "text": "ref: main"
+        },
+        {
+          "line": 68,
+          "text": "if git push origin HEAD:main; then break; fi"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/esma-delta-preflight.yml",
+      "sha": "16150cc2090530c9f64ff411da32f2af8e72f276",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/esma_delta_preflight.py'\n      - 'tests/test_esma_delta_preflight.py'\n      - '.github/workflows/esma-delta-preflight.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/esma-equity-extraction.yml",
+      "sha": "19f850c29a9519c41eaf135fac00c3ae7c591c5c",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/esma_equity_extract.py'\n      - 'scripts/esma_identity_history.py'\n      - 'tests/test_esma_identity_history.py'\n      - 'tests/test_esma_equity_extract.py'\n      - '.github/workflows/esma-equity-extraction.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/esma-firds-preflight.yml",
+      "sha": "17d40446dfbb106a571f085f3257b7049f80bb4f",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/esma_firds_preflight.py'\n      - 'tests/test_esma_firds_preflight.py'\n      - '.github/workflows/esma-firds-preflight.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/esma-revision-evidence.yml",
+      "sha": "37c11f221cb04df858ec9e6d2bc23124718aa20c",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/esma_revision_evidence.py'\n      - 'tests/test_esma_revision_evidence.py'\n      - 'scripts/esma_revision_r2.py'\n      - 'tests/test_esma_revision_r2.py'\n      - '.github/workflows/esma-revision-evidence.yml'\n  workflow_dispatch:\n    inputs:\n      retain_private:\n        description: 'Retain exact scoped ESMA revision evidence and verify private R2 readback'\n        type: boolean\n        default: false",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 38,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.retain_private == true"
+        },
+        {
+          "line": 41,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.retain_private == true"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/euronext-condition-evidence.yml",
+      "sha": "9bf721cac3799b06112291375727941f72815cce",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/euronext_condition_evidence.py'\n      - 'tests/test_euronext_condition_evidence.py'\n      - '.github/workflows/euronext-condition-evidence.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/euronext-price-coverage.yml",
+      "sha": "140f2e8c0f51aeeefc6e4d6858f685648e8d6b5e",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/euronext_price_coverage.py'\n      - 'tests/test_euronext_price_coverage.py'\n      - '.github/workflows/euronext-price-coverage.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/euronext-price-stage.yml",
+      "sha": "c35a7a18f9a90386c0833e226deee8c7d47018cd",
+      "events": [
+        "schedule",
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  schedule:\n    - cron: '35 6 * * 2-6'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/euronext_price_stage.py'\n      - 'tests/test_euronext_daily_receipt.py'\n      - 'scripts/euronext-internal-daily-policy.json'\n      - 'scripts/euronext-free-display-policy.json'\n      - 'scripts/euronext_free_display.py'\n      - 'tests/test_euronext_free_display.py'\n      - 'scripts/euronext_daily_receipt.py'\n      - 'scripts/euronext_price_coverage.py'\n      - 'scripts/oslo_source_identities_n59c.py'\n      - 'data/oslo-source-identities-n59c.json'\n      - 'scripts/private_trade_bars.py'\n      - '.github/workflows/euronext-price-stage.yml'\n  pull_request:\n    paths:\n      - 'scripts/euronext_price_stage.py'\n      - 'scripts/euronext_daily_receipt.py'\n      - 'scripts/euronext_price_coverage.py'\n      - 'scripts/oslo_source_identities_n59c.py'\n      - 'data/oslo-source-identities-n59c.json'\n      - 'scripts/private_trade_bars.py'\n      - 'scripts/euronext-internal-daily-policy.json'\n      - 'scripts/euronext-free-display-policy.json'\n      - 'scripts/euronext_free_display.py'\n      - 'tests/test_euronext_free_display.py'\n      - 'scripts/private_r2_archive.py'\n      - 'tests/test_euronext_daily_receipt.py'\n      - 'scripts/euronext_last_trade_r2.py'\n      - 'scripts/euronext_archive_preflight.py'\n      - 'tests/test_euronext_price_stage.py'\n      - 'tests/test_euronext_last_trade_r2.py'\n      - 'tests/test_euronext_archive_preflight.py'\n      - '.github/workflows/euronext-price-stage.yml'\n  workflow_dispatch:\n    inputs:\n      retain_private:\n        description: 'Retain dated Euronext trade observations in private R2; requires prior legal review'\n        type: boolean\n        default: false",
+      "signals": [
+        {
+          "line": 40,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 53,
+          "text": "if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || vars.STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED != 'true'"
+        },
+        {
+          "line": 71,
+          "text": "if: github.event_name == 'workflow_dispatch' && inputs.retain_private"
+        },
+        {
+          "line": 78,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        },
+        {
+          "line": 81,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        },
+        {
+          "line": 89,
+          "text": "RETAIN: ${{ github.event_name == 'workflow_dispatch' && inputs.retain_private }}"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/euronext-reference-renewal.yml",
+      "sha": "e09bdc19d9ebc9414f1499986c17817eb3596d0a",
+      "events": [
+        "pull_request",
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/euronext_reference_refresh.py'\n      - 'tests/test_euronext_reference_refresh.py'\n      - '.github/workflows/euronext-reference-renewal.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/euronext_reference_refresh.py'\n      - '.github/workflows/euronext-reference-renewal.yml'\n  schedule:\n    - cron: '40 3 * * 1'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 15,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 37,
+          "text": "if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository"
+        },
+        {
+          "line": 47,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED != 'true'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/expanded-euronext-coverage.yml",
+      "sha": "41bc1bd18a74512fce1a469b48cb8374732b120c",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/expanded_euronext_coverage.py'\n      - 'tests/test_expanded_euronext_coverage.py'\n      - '.github/workflows/expanded-euronext-coverage.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 23,
+          "text": "if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/extra-global-indices.yml",
+      "sha": "332cb58d6010de405e839cdbc6f8b27483506475",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/extra_global_indices.py'\n      - 'tests/test_extra_global_indices.py'\n      - '.github/workflows/extra-global-indices.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/final-release-check.yml",
+      "sha": "26ecd0e28e815da637bf28f35cb0493b9659df58",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'v4.js'\n      - 'company-network-v84.js'\n      - 'company-network-v84.css'\n      - 'intelligence.html'\n      - 'data/company-relationships.json'\n      - 'data/company-image-catalog.json'\n      - 'data/us-equity-seed.json'\n      - 'terminal.js'\n      - 'research-analytics.js'\n      - 'research-lab.js'\n      - 'worker/**'\n      - 'data/research-product-catalog.json'\n      - 'data/fundamentals.json'\n      - 'terminal.html'\n      - 'v4.css'\n      - 'sitewide-polish-v111.css'\n      - 'tests/browser_check_sitewide_v111.py'\n      - 'index.html'\n      - 'sw2/**'\n      - '*-v2.html'\n      - 'workspace.html'\n      - 'welcome.html'\n      - 'directory.html'\n      - 'brand/**'\n      - 'stocks.html'\n      - 'company.html'\n      - 'research.html'\n      - 'data/research-targets.json'\n      - 'data/research-expansion.json'\n      - 'data/licensed-price-coverage.json'\n      - 'price-history.html'\n      - 'data/research-onboarding.json'\n      - 'research.js'\n      - 'scripts/**'\n      - 'tests/**'\n      - 'watchlist.json'\n      - 'data/source-registry.json'\n      - '.github/workflows/final-release-check.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 44,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 62,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v89d-')"
+        },
+        {
+          "line": 73,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v93-')"
+        },
+        {
+          "line": 78,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v94-')"
+        },
+        {
+          "line": 83,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v95-')"
+        },
+        {
+          "line": 88,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v96-')"
+        },
+        {
+          "line": 125,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v54-') || startsWith(github.head_ref, 'feature/stockwatch-v60-')"
+        },
+        {
+          "line": 184,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v89e-')"
+        },
+        {
+          "line": 200,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v105-')"
+        },
+        {
+          "line": 210,
+          "text": "if: startsWith(github.head_ref, 'feat/rebuild-real-economy-batch2')"
+        },
+        {
+          "line": 216,
+          "text": "if: always() && startsWith(github.head_ref, 'feat/rebuild-real-economy-batch2')"
+        },
+        {
+          "line": 229,
+          "text": "if: startsWith(github.head_ref, 'feat/rebuild-companies-batch3')"
+        },
+        {
+          "line": 271,
+          "text": "if: always() && startsWith(github.head_ref, 'feat/rebuild-companies-batch3')"
+        },
+        {
+          "line": 278,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/n41-')"
+        },
+        {
+          "line": 286,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v105-')"
+        },
+        {
+          "line": 289,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v105-')"
+        },
+        {
+          "line": 298,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v93-')"
+        },
+        {
+          "line": 303,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v93-')"
+        },
+        {
+          "line": 313,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v94-')"
+        },
+        {
+          "line": 318,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v94-')"
+        },
+        {
+          "line": 328,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v95-')"
+        },
+        {
+          "line": 333,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v95-')"
+        },
+        {
+          "line": 343,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v96-')"
+        },
+        {
+          "line": 351,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v96-')"
+        },
+        {
+          "line": 363,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v84-') && hashFiles('company-network-v84.js') != ''"
+        },
+        {
+          "line": 368,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v84-') && hashFiles('company-network-v84.js') != ''"
+        },
+        {
+          "line": 371,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v84-')"
+        },
+        {
+          "line": 380,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v50-') || startsWith(github.head_ref, 'feature/stockwatch-v60-')"
+        },
+        {
+          "line": 385,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v49-') || startsWith(github.head_ref, 'feature/stockwatch-v60-')"
+        },
+        {
+          "line": 390,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v49-') || startsWith(github.head_ref, 'feature/stockwatch-v60-')"
+        },
+        {
+          "line": 393,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v49-')"
+        },
+        {
+          "line": 400,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v50-') || startsWith(github.head_ref, 'feature/stockwatch-v60-')"
+        },
+        {
+          "line": 403,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v50-')"
+        },
+        {
+          "line": 410,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v51-') || startsWith(github.head_ref, 'feature/stockwatch-v60-') || startsWith(github.head_ref, 'feature/stockwatch-v52-') || startsWith(github.head_ref, 'feature/stockwatch-v68-')"
+        },
+        {
+          "line": 413,
+          "text": "if: always() && (startsWith(github.head_ref, 'feature/stockwatch-v51-') || startsWith(github.head_ref, 'feature/stockwatch-v68-'))"
+        },
+        {
+          "line": 422,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v52-') || startsWith(github.head_ref, 'feature/stockwatch-v60-')"
+        },
+        {
+          "line": 425,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v52-')"
+        },
+        {
+          "line": 432,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v47-') || startsWith(github.head_ref, 'feature/stockwatch-v60-')"
+        },
+        {
+          "line": 435,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v47-')"
+        },
+        {
+          "line": 443,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v48-') || startsWith(github.head_ref, 'feature/stockwatch-v60-')"
+        },
+        {
+          "line": 446,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v48-')"
+        },
+        {
+          "line": 454,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v21-')"
+        },
+        {
+          "line": 457,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v21-')"
+        },
+        {
+          "line": 465,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v22-') && github.event.pull_request.head.repo.full_name == github.repository"
+        },
+        {
+          "line": 479,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v22-')"
+        },
+        {
+          "line": 485,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v22-')"
+        },
+        {
+          "line": 488,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v22-')"
+        },
+        {
+          "line": 495,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v23-')"
+        },
+        {
+          "line": 498,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v23-')"
+        },
+        {
+          "line": 506,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v24-') && github.event.pull_request.head.repo.full_name == github.repository"
+        },
+        {
+          "line": 520,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v24-')"
+        },
+        {
+          "line": 524,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v25-')"
+        },
+        {
+          "line": 527,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v25-')"
+        },
+        {
+          "line": 535,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v25b-')"
+        },
+        {
+          "line": 539,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v26-')"
+        },
+        {
+          "line": 542,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v26-')"
+        },
+        {
+          "line": 550,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v28-')"
+        },
+        {
+          "line": 554,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v29-')"
+        },
+        {
+          "line": 558,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v29b-')"
+        },
+        {
+          "line": 562,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v29f-')"
+        },
+        {
+          "line": 566,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v60-')"
+        },
+        {
+          "line": 569,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v60-')"
+        },
+        {
+          "line": 589,
+          "text": "if: (startsWith(github.head_ref, 'feature/stockwatch-modern-overview-') || startsWith(github.head_ref, 'feature/stockwatch-frontpage-price-integrity-') || startsWith(github.head_ref, 'feature/stockwatch-historical-session-fallback-') || startsWith(github.head_ref, 'feature/stockwatch-session-screener-') || startsWith(github.head_ref, 'feature/stockwatch-data-first-dashboard-'))"
+        },
+        {
+          "line": 592,
+          "text": "if: always() && (startsWith(github.head_ref, 'feature/stockwatch-modern-overview-') || startsWith(github.head_ref, 'feature/stockwatch-frontpage-price-integrity-') || startsWith(github.head_ref, 'feature/stockwatch-historical-session-fallback-') || startsWith(github.head_ref, 'feature/stockwatch-session-screener-') || startsWith(github.head_ref, 'feature/stockwatch-data-first-dashboard-'))"
+        },
+        {
+          "line": 599,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v87c-')"
+        },
+        {
+          "line": 605,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v87e-')"
+        },
+        {
+          "line": 609,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v87f-')"
+        },
+        {
+          "line": 613,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v88-')"
+        },
+        {
+          "line": 619,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v88-')"
+        },
+        {
+          "line": 627,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v88b-')"
+        },
+        {
+          "line": 632,
+          "text": "if: always() && startsWith(github.head_ref, 'feature/stockwatch-v88b-')"
+        },
+        {
+          "line": 649,
+          "text": "if: startsWith(github.head_ref, 'feature/stockwatch-v88e-')"
+        },
+        {
+          "line": 688,
+          "text": "if: always() && startsWith(github.head_ref, 'v98-')"
+        },
+        {
+          "line": 701,
+          "text": "if: always() && startsWith(github.head_ref, 'v99-')"
+        },
+        {
+          "line": 714,
+          "text": "if: always() && startsWith(github.head_ref, 'v100-')"
+        },
+        {
+          "line": 725,
+          "text": "if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'feature/stockwatch-ab-expansion-') || startsWith(github.head_ref, 'feature/stockwatch-freshness-operations-') || startsWith(github.head_ref, 'feature/stockwatch-exact-day-validation-')"
+        }
+      ]
+    }
+  ]
+}

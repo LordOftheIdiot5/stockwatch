@@ -1,0 +1,253 @@
+{
+  "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+  "batch": 5,
+  "rows": [
+    {
+      "path": ".github/workflows/n77-housing-finland-review.yml",
+      "sha": "34075ab470245cb5055bdf82c14e5155bd8128ec",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_finland_review_n77.py'\n      - 'tests/test_housing_finland_review_n77.py'\n      - '.github/workflows/n77-housing-finland-review.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n77-housing-norway.yml",
+      "sha": "bf644048f922356dd62168f83fb5d9bafd061509",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_norway_n77.py'\n      - 'tests/test_housing_norway_n77.py'\n      - '.github/workflows/n77-housing-norway.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n77-housing-source-review.yml",
+      "sha": "a240383ca427d1a86ec02ac58ea68d4b10ecbbae",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_source_review_n77.py'\n      - 'tests/test_housing_source_review_n77.py'\n      - '.github/workflows/n77-housing-source-review.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n77-research-browser.yml",
+      "sha": "ab87dbf1c8fcef6c13e38507541ca34f0246e731",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'materials.html'\n      - 'real-estate.html'\n      - 'research-explorers-n77.*'\n      - 'data/materials-n77.json'\n      - 'data/housing-n77.json'\n      - 'tests/browser_check_research_n77.py'\n      - '.github/workflows/n77-research-browser.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 12,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n77-research-city-geography.yml",
+      "sha": "e429e084b74d67c86bc2e2a27d58bf459d0e1ee2",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/research_city_geography_n77.py'\n      - 'tests/test_research_city_geography_n77.py'\n      - '.github/workflows/n77-research-city-geography.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n77-research-snapshot.yml",
+      "sha": "7f5ae39ef44beaf5e3c0e8c48d57f79bb38b2529",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/research_snapshot_n77.py'\n      - 'tests/test_research_snapshot_n77.py'\n      - '.github/workflows/n77-research-snapshot.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n78-facility-browser.yml",
+      "sha": "24501997ff005bfa837a0dd076fced5849c8a85e",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'materials.html'\n      - 'mineral-facilities-n78.js'\n      - 'data/mineral-facility-summary-n78.json'\n      - 'tests/browser_check_facilities_n78.py'\n      - '.github/workflows/n78-facility-browser.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n78-housing-uk.yml",
+      "sha": "fec2b94818528ba22606facd19fdfad2bea34c49",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_uk_n78.py'\n      - 'tests/test_housing_uk_n78.py'\n      - '.github/workflows/n78-housing-uk.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n78-mining-facilities.yml",
+      "sha": "850b2ebe4c2159b21cbf14e170712b2da01817d9",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/mining_facilities_review_n78.py'\n      - 'tests/test_mining_facilities_review_n78.py'\n      - 'scripts/mining_facilities_normalize_n78.py'\n      - 'tests/test_mining_facilities_normalize_n78.py'\n      - '.github/workflows/n78-mining-facilities.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 10,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n79-housing-sweden.yml",
+      "sha": "000c0468dd61871c2f2f39bb47228b15756c63e7",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_sweden_n79.py'\n      - 'tests/test_housing_sweden_n79.py'\n      - '.github/workflows/n79-housing-sweden.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n80-housing-denmark.yml",
+      "sha": "a441c4bda0d69114808dc4a9ce80014c998d791d",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_denmark_n80.py'\n      - 'tests/test_housing_denmark_n80.py'\n      - '.github/workflows/n80-housing-denmark.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n81-global-mineral-source.yml",
+      "sha": "fccdad0202ec1261c3a87947699b43f97806a433",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/global_mineral_source_n81.py'\n      - 'tests/test_global_mineral_source_n81.py'\n      - '.github/workflows/n81-global-mineral-source.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n82-mineral-geography.yml",
+      "sha": "32866b55cbc54a694df7c89e7947314e9fb20b4c",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/mineral_geography_n82.py'\n      - 'tests/test_mineral_geography_n82.py'\n      - '.github/workflows/n82-mineral-geography.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n84-housing-netherlands.yml",
+      "sha": "4ca951ff3ffab09cdb9fb07b8e01a4634bb7a6d4",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/housing_netherlands_n84.py'\n      - 'tests/test_housing_netherlands_n84.py'\n      - '.github/workflows/n84-housing-netherlands.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n87-financial-review.yml",
+      "sha": "2293a68d77a4b11a28e9d0895551dd02e7a725ab",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/opportunity_financial_n87.py'\n      - 'tests/test_opportunity_financial_n87.py'\n      - 'data/opportunity-financial-inputs-n87.json'\n      - '.github/workflows/n87-financial-review.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 9,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/nasdaq-coverage-rollout.yml",
+      "sha": "0b4e4eebc0641ed98d736b63f29c41b1a6e4d30a",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    branches: [main]\n    paths:\n      - 'deploy/nasdaq-common/**'\n      - 'scripts/nasdaq_official_csv_targets.json'\n      - 'tests/test_nordic_missing_identities_n63.py'\n      - 'deploy/nasdaq-cloud/**'\n      - 'deploy/nasdaq-current/**'\n      - 'scripts/nasdaq_reference_rollout.py'\n      - 'scripts/nasdaq_reference_refresh.py'\n      - 'tests/test_nasdaq_reference_refresh.py'\n      - '.github/workflows/listing-identity-batch.yml'\n      - '.github/workflows/nasdaq-coverage-rollout.yml'",
+      "signals": [
+        {
+          "line": 23,
+          "text": "if: github.event.pull_request.head.repo.full_name == github.repository"
+        },
+        {
+          "line": 48,
+          "text": "npx --yes wrangler@4.164.0 deploy --dry-run --config deploy/nasdaq-cloud/wrangler.toml --outdir \"$RUNNER_TEMP/nasdaq-collector\""
+        },
+        {
+          "line": 49,
+          "text": "npx --yes wrangler@4.164.0 deploy --dry-run --config deploy/nasdaq-current/wrangler.toml --outdir \"$RUNNER_TEMP/nasdaq-display\""
+        }
+      ]
+    }
+  ]
+}

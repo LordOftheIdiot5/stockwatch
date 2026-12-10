@@ -1,0 +1,331 @@
+{
+  "base": "aced81779b028d26ec842e3eaa6b1d37a1b309a7",
+  "batch": 4,
+  "rows": [
+    {
+      "path": ".github/workflows/listing-identity-batch.yml",
+      "sha": "4ebb1d742f62c3fbffa36219a74ad0265c865ecd",
+      "events": [
+        "schedule",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  schedule:\n    - cron: '17 3 * * 1'\n  pull_request:\n    paths:\n      - 'scripts/listing_identity_batch.py'\n      - 'tests/test_listing_identity_batch.py'\n      - 'scripts/listing_identity_r2.py'\n      - 'tests/test_listing_identity_r2.py'\n      - '.github/workflows/listing-identity-batch.yml'\n  workflow_dispatch:\n    inputs:\n      group:\n        type: choice\n        options: [nordic, euronext, other]\n        default: nordic\n      retain_private:\n        description: 'Retain scoped identity candidates privately in R2'\n        type: boolean\n        default: false",
+      "signals": [
+        {
+          "line": 12,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 29,
+          "text": "if: github.event_name != 'schedule'"
+        },
+        {
+          "line": 41,
+          "text": "if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.retain_private != true) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)"
+        },
+        {
+          "line": 47,
+          "text": "if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.retain_private == true"
+        },
+        {
+          "line": 50,
+          "text": "if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.retain_private == true"
+        },
+        {
+          "line": 61,
+          "text": "if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/live-coverage-summary-n57i.yml",
+      "sha": "63f9af85219c6858f9181a63ba2e59baa89baa4c",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/verify_live_coverage_summary_n57i.py'\n      - 'tests/browser_live_coverage_n57i.py'\n      - '.github/workflows/live-coverage-summary-n57i.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/live-price-coverage-n56a.yml",
+      "sha": "5e97996e51391c68c31f58a169e12757d3a3b346",
+      "events": [
+        "pull_request",
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - '.github/workflows/live-price-coverage-n56a.yml'\n      - 'scripts/live_coverage_readback_n51.py'\n      - 'scripts/expanded_price_recovery_n75.py'\n      - 'tests/test_expanded_price_recovery_n75.py'\n      - 'scripts/euronext_private_recovery_audit.py'\n      - 'tests/test_euronext_private_recovery_audit.py'\n  push:\n    branches: [main]\n    paths:\n      - '.github/workflows/live-price-coverage-n56a.yml'\n      - 'scripts/live_coverage_readback_n51.py'\n      - 'scripts/expanded_price_recovery_n75.py'\n      - 'tests/test_expanded_price_recovery_n75.py'\n      - 'scripts/euronext_private_recovery_audit.py'\n      - 'tests/test_euronext_private_recovery_audit.py'\n  schedule:\n    - cron: '45 16 * * 1-5'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 22,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 46,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/marketstack-current.yml",
+      "sha": "019ac57ab0a93104a0d529e00356647469c114a4",
+      "events": [
+        "pull_request",
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/marketstack_current.py'\n      - 'tests/test_marketstack_current.py'\n      - 'scripts/marketstack_public.py'\n      - 'tests/test_marketstack_public.py'\n      - 'data/marketstack-targets-v1.json'\n      - '.github/workflows/marketstack-current.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/marketstack_current.py'\n      - 'tests/test_marketstack_current.py'\n      - '.github/workflows/marketstack-current.yml'\n  schedule:\n    - cron: '40 22 * * 1-5'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 20,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 38,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name == 'push'"
+        },
+        {
+          "line": 60,
+          "text": "if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')"
+        },
+        {
+          "line": 66,
+          "text": "ref: main"
+        },
+        {
+          "line": 84,
+          "text": "if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')"
+        },
+        {
+          "line": 88,
+          "text": "contents: write"
+        },
+        {
+          "line": 89,
+          "text": "actions: write"
+        },
+        {
+          "line": 93,
+          "text": "ref: main"
+        },
+        {
+          "line": 115,
+          "text": "if git push origin HEAD:main; then break; fi"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n100-radar-identity.yml",
+      "sha": "eebcd257bb32f6fbd11fde3172e313fd6b5ac66b",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/radar_identity_n100.py'\n      - 'tests/test_radar_identity_n100.py'\n      - '.github/workflows/n100-radar-identity.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n101-financial-history.yml",
+      "sha": "71f4ab2e5ff5f211f5111c35a36e9d70f0dfa78c",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/financial_history_n101.py'\n      - 'tests/test_financial_history_n101.py'\n      - '.github/workflows/n101-financial-history.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n101-radar-financial.yml",
+      "sha": "7eb4e72357e63c1d54112ab30bd145501de92b05",
+      "events": [
+        "pull_request"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'radar-financial-history-n101.js'\n      - 'tests/test_radar_financial_history_n101.cjs'\n      - '.github/workflows/n101-radar-financial.yml'",
+      "signals": []
+    },
+    {
+      "path": ".github/workflows/n75-evidence-graph.yml",
+      "sha": "0962d30f5220fa169876dafb9aef7958349e782f",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/nordl_evidence_graph_n75.py'\n      - 'scripts/nordl_briefing_n48.py'\n      - 'tests/test_nordl_evidence_graph_n75.py'\n      - 'data/grid-evidence-registry-v1.json'\n      - 'data/grid-listing-expansion-v1.json'\n      - '.github/workflows/n75-evidence-graph.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 11,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n75-lseg-eligible-trade.yml",
+      "sha": "d0deb120781cee0b6431d5d650f8484a83b9f811",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/lseg_*n75.py'\n      - 'deploy/nasdaq-current/lseg-nordic-targets.json'\n      - 'tests/test_lseg_*n75.py'\n      - '.github/workflows/n75-lseg-eligible-trade.yml'\n  push:\n    branches: [main]\n    paths:\n      - 'scripts/lseg_*n75.py'\n      - 'deploy/nasdaq-current/lseg-nordic-targets.json'\n      - 'tests/test_lseg_*n75.py'\n      - '.github/workflows/n75-lseg-eligible-trade.yml'\n  workflow_dispatch:\n  workflow_call:",
+      "signals": [
+        {
+          "line": 16,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 34,
+          "text": "if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'"
+        },
+        {
+          "line": 37,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'"
+        },
+        {
+          "line": 49,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.STOCKWATCH_LSEG_DISABLED != 'true'"
+        },
+        {
+          "line": 62,
+          "text": "if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository"
+        },
+        {
+          "line": 77,
+          "text": "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.STOCKWATCH_LSEG_DISABLED != 'true'"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n75-lseg-nordic-eligible.yml",
+      "sha": "a6b2cd3af4b3897e689f1c6d04b3e945716c6d40",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/lseg_nordic_eligible_n75.py'\n      - 'tests/test_lseg_nordic_eligible_n75.py'\n      - '.github/workflows/n75-lseg-nordic-eligible.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 22,
+          "text": "if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n75-lseg-nordic-review.yml",
+      "sha": "48bfafe78c5f3bdc479350162c0d22c397b6d66c",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/lseg_nordic_daily_review_n75.py'\n      - 'tests/test_lseg_nordic_daily_review_n75.py'\n      - '.github/workflows/n75-lseg-nordic-review.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        },
+        {
+          "line": 22,
+          "text": "if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n75-lseg-source-review.yml",
+      "sha": "ae83b6ed12ac1843f82ee8bc1ce511bfe38f3b5a",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/lseg_source_review_n75.py'\n      - 'tests/test_lseg_source_review_n75.py'\n      - '.github/workflows/n75-lseg-source-review.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n75-regional-live.yml",
+      "sha": "f92f47c5dcbe9ad9b5e03fa8db997cc801405cb0",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/test_n75_regional_live.py'\n      - '.github/workflows/n75-regional-live.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 7,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n76-materials-acceptance.yml",
+      "sha": "1d0c508e6bae4894ef1cf8392aa2927828548d98",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'materials.html'\n      - 'materials-n76.*'\n      - 'shell-v47.js'\n      - 'tests/browser_check_materials_n76.py'\n      - 'scripts/public-pages-manifest-v122.json'\n      - '.github/workflows/n76-materials-acceptance.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 11,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n76-mining-normalize.yml",
+      "sha": "70edf5b945587774120cf7f1fe2a9b125267beea",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/mining_normalize_n76.py'\n      - 'tests/test_mining_normalize_n76.py'\n      - '.github/workflows/n76-mining-normalize.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 8,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/n76-mining-source-review.yml",
+      "sha": "0f12f4923f66d34fb72817323bf388b4fd4349e2",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "triggerHeader": "on:\n  pull_request:\n    paths:\n      - 'scripts/mining_*n76.py'\n      - 'scripts/mining_sources_n76.json'\n      - 'tests/test_mining_source_review_n76.py'\n      - '.github/workflows/n76-mining-source-review.yml'\n  workflow_dispatch:",
+      "signals": [
+        {
+          "line": 9,
+          "text": "workflow_dispatch:"
+        }
+      ]
+    }
+  ]
+}
