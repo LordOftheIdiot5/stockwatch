@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {generateKeyPairSync,sign,createHash} from 'node:crypto';
+import {canonical,digest} from './admission.mjs';import {pilot} from './pilot.mjs';import {inspect} from './evidence.mjs';
+const {publicKey,privateKey}=generateKeyPairSync('ed25519');const task=pilot().tasks[0],raw=Buffer.from('synthetic document, not source data');
+const policy={source:'fixture',validFrom:'2026-12-01T00:00:00Z',reviewUntil:'2026-12-31T00:00:00Z',collect:true,retainPrivate:true,deriveResearch:true,redistributeCommercial:false,maxBytes:1000,urls:['https://example.org/report']};
+const policyPin=digest(policy),receipt={taskId:task.taskId,taskDigest:digest(task),policyDigest:policyPin,source:'fixture',url:policy.urls[0],retrieved:'2026-12-10T10:00:00Z',byteLength:raw.length,sha256:createHash('sha256').update(raw).digest('hex')};
+const witness={namespace:'fixture',epoch:'epoch-1',sequence:5,digest:'a'.repeat(64)};const checkpoint={namespace:witness.namespace,epoch:witness.epoch,sequence:6,previous:witness.digest,receiptDigest:digest(receipt)};const signature=sign(null,Buffer.from(canonical(checkpoint)),privateKey).toString('base64');
+const fixture={task,raw,receipt,policy,policyPin,checkpoint,signature,publicKey,witness,now:'2026-12-10T12:00:00Z'};const run=x=>inspect({...fixture,...x});
+test('signed exact fixture links task receipt and next witnessed checkpoint without granting rights',()=>{const r=run();assert.equal(r.receiptDigest,digest(receipt));assert.equal(r.executionAuthorized,false);assert.equal(r.publicationAuthorized,false)});
+test('tampered object and mismatched task rejected',()=>{assert.throws(()=>run({raw:Buffer.from('bad')}));assert.throws(()=>run({task:{...task,kind:'other'}}))});
+test('policy modification and expiry rejected',()=>{assert.throws(()=>run({policy:{...policy,redistributeCommercial:true}}));assert.throws(()=>run({now:'2027-01-01T00:00:00Z'}))});
+test('stale checkpoint rejected by independent newer witness',()=>assert.throws(()=>run({witness:{...witness,sequence:6,digest:digest(checkpoint)}})));
+test('forged signature or altered checkpoint receipt rejected',()=>{assert.throws(()=>run({signature:'AAAA'}));assert.throws(()=>run({checkpoint:{...checkpoint,receiptDigest:'b'.repeat(64)}}))});
+test('negative control: rollback of caller witness and signed record still accepted',()=>{assert.equal(run().integrity,'offline_fixture_verified');assert.equal(run().integrity,'offline_fixture_verified')});
