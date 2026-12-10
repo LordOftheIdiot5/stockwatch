@@ -1,0 +1,135 @@
+{
+  "scope": "A01-07 bounded research intake; not approved lifecycle records or operational factors",
+  "report": "https://github.com/LordOfTheIdiot5/stockwatch/pull/534#issuecomment-7572701112",
+  "reviewedDate": "2026-12-10",
+  "authorization": {
+    "collection": false,
+    "priceAdjustment": false,
+    "production": false
+  },
+  "records": [
+    {
+      "listingId": "registry:XSTO:BBG000DQ7TV2",
+      "symbol": "NOBI",
+      "mic": "XSTO",
+      "priority": "P1",
+      "event": "reverse_split_and_separate_rights_issue",
+      "predecessorIsin": "SE0000949331",
+      "successorIsin": "SE0028900134",
+      "unitsOld": 10,
+      "unitsNew": 1,
+      "firstAdjustedSession": "2026-05-12",
+      "lastOldSession": "2026-05-11",
+      "recordDate": "2026-05-13",
+      "priorShares": 1516316026,
+      "reportedPostShares": 151631602,
+      "rightsIssue": {
+        "priorShares": 675051921,
+        "newShares": 841264105,
+        "postShares": 1516316026,
+        "subscriptionPrice": {
+          "amount": "1.78",
+          "currency": "SEK"
+        },
+        "unitsNew": 5,
+        "unitsOld": 4,
+        "actualAdmission": null
+      },
+      "sources": [
+        "https://view.news.eu.nasdaq.com/view?id=bf90db4168fd75d23704e0668bf0143bb&lang=en&src=notices",
+        "https://view.news.eu.nasdaq.com/view?id=b7feb3cc6e8c4af7b66194befcee4b4b5&lang=en&src=micro",
+        "https://view.news.eu.nasdaq.com/view?id=b79a6395d36f003eb2d3518a3a4357266&lang=en&src=micro",
+        "https://view.news.eu.nasdaq.com/view?id=b432e23db2b9caff1fd2a0cf8e98c05e1&lang=en&src=micro",
+        "https://view.news.eu.nasdaq.com/view?id=b68edbe2eae11ee2235c8d3748b275cfb&lang=en&src=micro"
+      ],
+      "priceBasis": null,
+      "priceAdjustmentAuthorized": false
+    },
+    {
+      "listingId": "registry:XSTO:BBG0118K5KK1",
+      "symbol": "SLEEP",
+      "mic": "XSTO",
+      "priority": "P1",
+      "event": "noncash_acquisition_share_issue",
+      "isin": "SE0015961404",
+      "previousShares": 20277563,
+      "issuedShares": 92042212,
+      "reportedShares": 112319775,
+      "shareCountDisclosureDate": "2026-11-30",
+      "actualAdmission": null,
+      "accountingAcquirer": null,
+      "acquisitionClosingDate": null,
+      "sources": [
+        "https://investors.sleepcycle.com/pressreleases/resolutions-at-sleep-cycles-extraordinary-general-meeting-on-11-november-2026",
+        "https://view.news.eu.nasdaq.com/view?id=bd4db0dc43387ef43ffeb242a50f49825&lang=en&src=listed",
+        "https://view.news.eu.nasdaq.com/view?id=bb2ed667a990db9ca4a565f596631f63b&lang=en&src=listed"
+      ],
+      "priceAdjustmentAuthorized": false
+    },
+    {
+      "listingId": "registry:XSTO:BBG000BQG7Y9",
+      "symbol": "BONG",
+      "mic": "XSTO",
+      "priority": "P1_P2",
+      "event": "rights_issue_and_guarantor_compensation",
+      "candidateIsin": "SE0000396061",
+      "previousShares": 211205058,
+      "rightsShares": 211205058,
+      "compensationShares": 7710397,
+      "reportedTotalShares": 430120513,
+      "resultDate": "2026-07-22",
+      "actualAdmission": null,
+      "subscriptionPrice": {
+        "amount": "0.30",
+        "currency": "SEK"
+      },
+      "sources": [
+        "https://view.news.eu.nasdaq.com/view?id=b7aadc338985826920f57e7e8c00e77a6&lang=en&src=micro",
+        "https://view.news.eu.nasdaq.com/view?id=bed283d00c87f5033218f286712a96e8d&lang=en&src=listed"
+      ],
+      "priceAdjustmentAuthorized": false
+    },
+    {
+      "listingId": "registry:XOSL:BBG01N74YYH2",
+      "symbol": "CAVEN",
+      "mic": "XOSL",
+      "priority": "P2",
+      "event": "private_placement",
+      "isin": "NO0013219535",
+      "derivedPreviousShares": 33618145,
+      "issuedShares": 5940749,
+      "reportedTotalShares": 39558894,
+      "registrationDate": "2026-07-10",
+      "actualAdmission": null,
+      "laterIssueUnresolved": true,
+      "sources": [
+        "https://live.euronext.com/en/product/equities/NO0013219535-XOSL",
+        "https://www.mfn.se/a/cavendish-hydrogen/cavendish-hydrogen-asa-share-capital-increase-registered",
+        "https://live.euronext.com/en/listview/company-press-release/601100"
+      ],
+      "priceAdjustmentAuthorized": false
+    }
+  ],
+  "pendingCorrections": [
+    {
+      "event": "akva-suspension-20261208",
+      "publicationDisplay": "2026-12-08T09:28:06+01:00",
+      "equivalentUtc": "2026-12-08T08:28:06Z",
+      "actualApplicationReceivedAt": null,
+      "finalDelisting": null,
+      "scope": "syndication seconds; official exchange index corroborates minute; exact receipt occurrence unverified",
+      "source": "https://live.euronext.com/en/listview/company-press-release/132073"
+    },
+    {
+      "event": "lumi-rename-20260518",
+      "initialGrowthAdmission": "2021-02-17",
+      "priorSymbol": "SOHO",
+      "isin": "NO0010927288",
+      "segmentTransfer": null,
+      "sources": [
+        "https://www.euronext.com/en/about/media/euronext-press-releases/sonans-lists-euronext-growth",
+        "https://live.euronext.com/en/ipo-showcase/sonans-holding"
+      ]
+    }
+  ]
+}
