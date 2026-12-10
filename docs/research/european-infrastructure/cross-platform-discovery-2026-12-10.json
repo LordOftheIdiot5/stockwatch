@@ -1,0 +1,2447 @@
+{
+  "schemaVersion": 1,
+  "kind": "cross_platform_industrial_discovery_research",
+  "asOf": "2026-12-10",
+  "inputs": {
+    "energy": {
+      "repository": "LordOfTheIdiot5/energy",
+      "commit": "f5635acc726c353635ae3777309d3d09a7564e65",
+      "files": [
+        {
+          "path": "data/grid-procurement-v1.json",
+          "blob": "772f391f589aff455372ddfbf09db5e15766ea3c"
+        },
+        {
+          "path": "data/grid-manufacturing-projects-v1.json",
+          "blob": "66f83c6a878115ac2d389a97501636a89b751797"
+        },
+        {
+          "path": "data/grid-supply-v1.json",
+          "blob": "dd579090d67a554a67e5d9f6fa7eb06ce36608fb"
+        },
+        {
+          "path": "data/energy-projects-v1.json",
+          "blob": "52e2c78ad4c85be99e0e8c196685213adedc2f32"
+        }
+      ]
+    },
+    "stockwatch": {
+      "repository": "LordOfTheIdiot5/stockwatch",
+      "commit": "0c6c53efa01890cfec974047c96e03984286d0f6",
+      "blob": "e7e8073dd1f46f76e2f87a6e0e4c9c9946ef971b"
+    }
+  },
+  "procurement": {
+    "windowStart": "2026-11-10",
+    "windowEnd": "2026-12-09",
+    "reviewed": 153,
+    "type": {
+      "cn-standard": 95,
+      "can-standard": 58
+    },
+    "country": {
+      "POL": 32,
+      "DEU": 22,
+      "ROU": 4,
+      "HUN": 2,
+      "EST": 3,
+      "ITA": 7,
+      "AUT": 13,
+      "ISL": 3,
+      "BGR": 4,
+      "SVK": 8,
+      "SVN": 9,
+      "CZE": 7,
+      "ESP": 2,
+      "LVA": 3,
+      "CHE": 12,
+      "NOR": 1,
+      "CYP": 2,
+      "FRA": 2,
+      "SWE": 4,
+      "LTU": 2,
+      "DNK": 1,
+      "NLD": 2,
+      "MLT": 2,
+      "BEL": 1,
+      "FIN": 2,
+      "GRC": 2,
+      "PRT": 1
+    },
+    "families": {
+      "transformers": {
+        "count": 104,
+        "types": {
+          "cn-standard": 64,
+          "can-standard": 40
+        },
+        "countries": {
+          "POL": 30,
+          "HUN": 2,
+          "DEU": 8,
+          "ITA": 6,
+          "ROU": 2,
+          "AUT": 7,
+          "BGR": 4,
+          "SVK": 6,
+          "SVN": 9,
+          "LVA": 3,
+          "CZE": 5,
+          "EST": 1,
+          "CHE": 4,
+          "CYP": 2,
+          "FRA": 2,
+          "LTU": 2,
+          "DNK": 1,
+          "BEL": 1,
+          "FIN": 2,
+          "NLD": 1,
+          "GRC": 1,
+          "ESP": 1,
+          "ISL": 1,
+          "PRT": 1,
+          "SWE": 2
+        }
+      },
+      "cables": {
+        "count": 14,
+        "types": {
+          "cn-standard": 9,
+          "can-standard": 5
+        },
+        "countries": {
+          "DEU": 1,
+          "ROU": 1,
+          "CZE": 1,
+          "ESP": 1,
+          "CHE": 2,
+          "NOR": 1,
+          "POL": 2,
+          "SVK": 1,
+          "MLT": 2,
+          "ITA": 1,
+          "GRC": 1
+        }
+      },
+      "switchgear": {
+        "count": 38,
+        "types": {
+          "can-standard": 13,
+          "cn-standard": 25
+        },
+        "countries": {
+          "EST": 2,
+          "DEU": 15,
+          "ISL": 2,
+          "AUT": 6,
+          "CHE": 7,
+          "SVK": 3,
+          "SWE": 2,
+          "ESP": 1
+        }
+      },
+      "converters": {
+        "count": 6,
+        "types": {
+          "cn-standard": 4,
+          "can-standard": 2
+        },
+        "countries": {
+          "POL": 2,
+          "DEU": 1,
+          "ROU": 1,
+          "NLD": 1,
+          "CZE": 1
+        }
+      }
+    },
+    "multiFamily": 9,
+    "notices": [
+      {
+        "id": "781303-2026",
+        "date": "2026-11-10",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/781303-2026"
+      },
+      {
+        "id": "781819-2026",
+        "date": "2026-11-10",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31321300"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/781819-2026"
+      },
+      {
+        "id": "782001-2026",
+        "date": "2026-11-10",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/782001-2026"
+      },
+      {
+        "id": "782455-2026",
+        "date": "2026-11-10",
+        "type": "can-standard",
+        "country": "ROU",
+        "cpv": [
+          "31321300"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/782455-2026"
+      },
+      {
+        "id": "782474-2026",
+        "date": "2026-11-10",
+        "type": "cn-standard",
+        "country": "HUN",
+        "cpv": [
+          "31172000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/782474-2026"
+      },
+      {
+        "id": "782594-2026",
+        "date": "2026-11-10",
+        "type": "can-standard",
+        "country": "EST",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/782594-2026"
+      },
+      {
+        "id": "782645-2026",
+        "date": "2026-11-10",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31170000",
+          "31214000"
+        ],
+        "families": [
+          "switchgear",
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/782645-2026"
+      },
+      {
+        "id": "783162-2026",
+        "date": "2026-11-11",
+        "type": "can-standard",
+        "country": "DEU",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/783162-2026"
+      },
+      {
+        "id": "783832-2026",
+        "date": "2026-11-11",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/783832-2026"
+      },
+      {
+        "id": "784484-2026",
+        "date": "2026-11-11",
+        "type": "can-standard",
+        "country": "ITA",
+        "cpv": [
+          "31213200"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/784484-2026"
+      },
+      {
+        "id": "785656-2026",
+        "date": "2026-11-11",
+        "type": "cn-standard",
+        "country": "ROU",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/785656-2026"
+      },
+      {
+        "id": "786449-2026",
+        "date": "2026-11-12",
+        "type": "can-standard",
+        "country": "AUT",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/786449-2026"
+      },
+      {
+        "id": "786977-2026",
+        "date": "2026-11-12",
+        "type": "cn-standard",
+        "country": "ISL",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/786977-2026"
+      },
+      {
+        "id": "787204-2026",
+        "date": "2026-11-12",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000",
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/787204-2026"
+      },
+      {
+        "id": "787700-2026",
+        "date": "2026-11-12",
+        "type": "cn-standard",
+        "country": "BGR",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/787700-2026"
+      },
+      {
+        "id": "788154-2026",
+        "date": "2026-11-12",
+        "type": "can-standard",
+        "country": "SVK",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/788154-2026"
+      },
+      {
+        "id": "788360-2026",
+        "date": "2026-11-12",
+        "type": "cn-standard",
+        "country": "BGR",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/788360-2026"
+      },
+      {
+        "id": "789591-2026",
+        "date": "2026-11-13",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31151000",
+          "31170000"
+        ],
+        "families": [
+          "converters",
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/789591-2026"
+      },
+      {
+        "id": "789804-2026",
+        "date": "2026-11-13",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/789804-2026"
+      },
+      {
+        "id": "789909-2026",
+        "date": "2026-11-13",
+        "type": "can-standard",
+        "country": "AUT",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/789909-2026"
+      },
+      {
+        "id": "790015-2026",
+        "date": "2026-11-13",
+        "type": "can-standard",
+        "country": "SVN",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/790015-2026"
+      },
+      {
+        "id": "790050-2026",
+        "date": "2026-11-13",
+        "type": "can-standard",
+        "country": "CZE",
+        "cpv": [
+          "31321300"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/790050-2026"
+      },
+      {
+        "id": "790314-2026",
+        "date": "2026-11-13",
+        "type": "can-standard",
+        "country": "AUT",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/790314-2026"
+      },
+      {
+        "id": "790639-2026",
+        "date": "2026-11-13",
+        "type": "cn-standard",
+        "country": "ESP",
+        "cpv": [
+          "31321500"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/790639-2026"
+      },
+      {
+        "id": "790722-2026",
+        "date": "2026-11-13",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/790722-2026"
+      },
+      {
+        "id": "790852-2026",
+        "date": "2026-11-13",
+        "type": "cn-standard",
+        "country": "LVA",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/790852-2026"
+      },
+      {
+        "id": "790856-2026",
+        "date": "2026-11-13",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/790856-2026"
+      },
+      {
+        "id": "791226-2026",
+        "date": "2026-11-13",
+        "type": "can-standard",
+        "country": "SVN",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/791226-2026"
+      },
+      {
+        "id": "791905-2026",
+        "date": "2026-11-13",
+        "type": "can-standard",
+        "country": "POL",
+        "cpv": [
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/791905-2026"
+      },
+      {
+        "id": "791985-2026",
+        "date": "2026-11-13",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/791985-2026"
+      },
+      {
+        "id": "792523-2026",
+        "date": "2026-11-13",
+        "type": "can-standard",
+        "country": "AUT",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/792523-2026"
+      },
+      {
+        "id": "793047-2026",
+        "date": "2026-11-16",
+        "type": "can-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/793047-2026"
+      },
+      {
+        "id": "793224-2026",
+        "date": "2026-11-16",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/793224-2026"
+      },
+      {
+        "id": "793495-2026",
+        "date": "2026-11-16",
+        "type": "can-standard",
+        "country": "SVK",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/793495-2026"
+      },
+      {
+        "id": "793668-2026",
+        "date": "2026-11-16",
+        "type": "can-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/793668-2026"
+      },
+      {
+        "id": "793955-2026",
+        "date": "2026-11-16",
+        "type": "can-standard",
+        "country": "CZE",
+        "cpv": [
+          "31213200"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/793955-2026"
+      },
+      {
+        "id": "794716-2026",
+        "date": "2026-11-16",
+        "type": "can-standard",
+        "country": "LVA",
+        "cpv": [
+          "31170000",
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/794716-2026"
+      },
+      {
+        "id": "794916-2026",
+        "date": "2026-11-16",
+        "type": "can-standard",
+        "country": "AUT",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/794916-2026"
+      },
+      {
+        "id": "795436-2026",
+        "date": "2026-11-16",
+        "type": "can-standard",
+        "country": "CHE",
+        "cpv": [
+          "31321300"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/795436-2026"
+      },
+      {
+        "id": "795779-2026",
+        "date": "2026-11-16",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/795779-2026"
+      },
+      {
+        "id": "796011-2026",
+        "date": "2026-11-16",
+        "type": "can-standard",
+        "country": "AUT",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/796011-2026"
+      },
+      {
+        "id": "797281-2026",
+        "date": "2026-11-17",
+        "type": "cn-standard",
+        "country": "NOR",
+        "cpv": [
+          "31321500"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/797281-2026"
+      },
+      {
+        "id": "797452-2026",
+        "date": "2026-11-17",
+        "type": "can-standard",
+        "country": "AUT",
+        "cpv": [
+          "31171000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/797452-2026"
+      },
+      {
+        "id": "798344-2026",
+        "date": "2026-11-17",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/798344-2026"
+      },
+      {
+        "id": "799162-2026",
+        "date": "2026-11-17",
+        "type": "can-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/799162-2026"
+      },
+      {
+        "id": "799216-2026",
+        "date": "2026-11-17",
+        "type": "cn-standard",
+        "country": "CHE",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/799216-2026"
+      },
+      {
+        "id": "799613-2026",
+        "date": "2026-11-17",
+        "type": "can-standard",
+        "country": "DEU",
+        "cpv": [
+          "31151000"
+        ],
+        "families": [
+          "converters"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/799613-2026"
+      },
+      {
+        "id": "800825-2026",
+        "date": "2026-11-18",
+        "type": "can-standard",
+        "country": "ITA",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/800825-2026"
+      },
+      {
+        "id": "801131-2026",
+        "date": "2026-11-18",
+        "type": "can-standard",
+        "country": "DEU",
+        "cpv": [
+          "31171000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/801131-2026"
+      },
+      {
+        "id": "802658-2026",
+        "date": "2026-11-18",
+        "type": "cn-standard",
+        "country": "EST",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/802658-2026"
+      },
+      {
+        "id": "804083-2026",
+        "date": "2026-11-19",
+        "type": "cn-standard",
+        "country": "ROU",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/804083-2026"
+      },
+      {
+        "id": "804586-2026",
+        "date": "2026-11-19",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31151000",
+          "31170000"
+        ],
+        "families": [
+          "converters",
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/804586-2026"
+      },
+      {
+        "id": "804635-2026",
+        "date": "2026-11-19",
+        "type": "cn-standard",
+        "country": "SVN",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/804635-2026"
+      },
+      {
+        "id": "804658-2026",
+        "date": "2026-11-19",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/804658-2026"
+      },
+      {
+        "id": "805270-2026",
+        "date": "2026-11-19",
+        "type": "cn-standard",
+        "country": "CHE",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/805270-2026"
+      },
+      {
+        "id": "805799-2026",
+        "date": "2026-11-19",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31321300"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/805799-2026"
+      },
+      {
+        "id": "806028-2026",
+        "date": "2026-11-19",
+        "type": "cn-standard",
+        "country": "CHE",
+        "cpv": [
+          "31172000",
+          "31173000",
+          "31214000"
+        ],
+        "families": [
+          "switchgear",
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/806028-2026"
+      },
+      {
+        "id": "806229-2026",
+        "date": "2026-11-19",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000",
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/806229-2026"
+      },
+      {
+        "id": "808554-2026",
+        "date": "2026-11-20",
+        "type": "cn-standard",
+        "country": "CYP",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/808554-2026"
+      },
+      {
+        "id": "808714-2026",
+        "date": "2026-11-20",
+        "type": "cn-standard",
+        "country": "SVK",
+        "cpv": [
+          "31170000",
+          "31214000"
+        ],
+        "families": [
+          "switchgear",
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/808714-2026"
+      },
+      {
+        "id": "809625-2026",
+        "date": "2026-11-20",
+        "type": "cn-standard",
+        "country": "SVN",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/809625-2026"
+      },
+      {
+        "id": "809675-2026",
+        "date": "2026-11-20",
+        "type": "cn-standard",
+        "country": "ISL",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/809675-2026"
+      },
+      {
+        "id": "810115-2026",
+        "date": "2026-11-20",
+        "type": "cn-standard",
+        "country": "FRA",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/810115-2026"
+      },
+      {
+        "id": "811438-2026",
+        "date": "2026-11-23",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/811438-2026"
+      },
+      {
+        "id": "811631-2026",
+        "date": "2026-11-23",
+        "type": "cn-standard",
+        "country": "CHE",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/811631-2026"
+      },
+      {
+        "id": "811851-2026",
+        "date": "2026-11-23",
+        "type": "can-standard",
+        "country": "BGR",
+        "cpv": [
+          "31171000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/811851-2026"
+      },
+      {
+        "id": "812317-2026",
+        "date": "2026-11-23",
+        "type": "can-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/812317-2026"
+      },
+      {
+        "id": "812609-2026",
+        "date": "2026-11-23",
+        "type": "cn-standard",
+        "country": "ROU",
+        "cpv": [
+          "31151000"
+        ],
+        "families": [
+          "converters"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/812609-2026"
+      },
+      {
+        "id": "813139-2026",
+        "date": "2026-11-23",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31172000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/813139-2026"
+      },
+      {
+        "id": "816159-2026",
+        "date": "2026-11-24",
+        "type": "can-standard",
+        "country": "POL",
+        "cpv": [
+          "31172000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/816159-2026"
+      },
+      {
+        "id": "816666-2026",
+        "date": "2026-11-24",
+        "type": "cn-standard",
+        "country": "SWE",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/816666-2026"
+      },
+      {
+        "id": "817888-2026",
+        "date": "2026-11-25",
+        "type": "cn-standard",
+        "country": "SVN",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/817888-2026"
+      },
+      {
+        "id": "817985-2026",
+        "date": "2026-11-25",
+        "type": "cn-standard",
+        "country": "CHE",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/817985-2026"
+      },
+      {
+        "id": "819090-2026",
+        "date": "2026-11-25",
+        "type": "cn-standard",
+        "country": "SVK",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/819090-2026"
+      },
+      {
+        "id": "819172-2026",
+        "date": "2026-11-25",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/819172-2026"
+      },
+      {
+        "id": "821305-2026",
+        "date": "2026-11-26",
+        "type": "cn-standard",
+        "country": "SVN",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/821305-2026"
+      },
+      {
+        "id": "821306-2026",
+        "date": "2026-11-26",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/821306-2026"
+      },
+      {
+        "id": "821489-2026",
+        "date": "2026-11-26",
+        "type": "cn-standard",
+        "country": "LTU",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/821489-2026"
+      },
+      {
+        "id": "821499-2026",
+        "date": "2026-11-26",
+        "type": "can-standard",
+        "country": "ITA",
+        "cpv": [
+          "31172000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/821499-2026"
+      },
+      {
+        "id": "822398-2026",
+        "date": "2026-11-26",
+        "type": "can-standard",
+        "country": "DNK",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/822398-2026"
+      },
+      {
+        "id": "823197-2026",
+        "date": "2026-11-26",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/823197-2026"
+      },
+      {
+        "id": "824048-2026",
+        "date": "2026-11-26",
+        "type": "can-standard",
+        "country": "EST",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/824048-2026"
+      },
+      {
+        "id": "824101-2026",
+        "date": "2026-11-26",
+        "type": "cn-standard",
+        "country": "CHE",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/824101-2026"
+      },
+      {
+        "id": "824853-2026",
+        "date": "2026-11-27",
+        "type": "cn-standard",
+        "country": "CYP",
+        "cpv": [
+          "31170000",
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/824853-2026"
+      },
+      {
+        "id": "825122-2026",
+        "date": "2026-11-27",
+        "type": "can-standard",
+        "country": "SVK",
+        "cpv": [
+          "31214000",
+          "31321300"
+        ],
+        "families": [
+          "cables",
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/825122-2026"
+      },
+      {
+        "id": "825455-2026",
+        "date": "2026-11-27",
+        "type": "can-standard",
+        "country": "CZE",
+        "cpv": [
+          "31213200"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/825455-2026"
+      },
+      {
+        "id": "826730-2026",
+        "date": "2026-11-27",
+        "type": "cn-standard",
+        "country": "LTU",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/826730-2026"
+      },
+      {
+        "id": "826814-2026",
+        "date": "2026-11-27",
+        "type": "cn-standard",
+        "country": "AUT",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/826814-2026"
+      },
+      {
+        "id": "827748-2026",
+        "date": "2026-11-27",
+        "type": "cn-standard",
+        "country": "NLD",
+        "cpv": [
+          "31151000"
+        ],
+        "families": [
+          "converters"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/827748-2026"
+      },
+      {
+        "id": "827947-2026",
+        "date": "2026-11-27",
+        "type": "can-standard",
+        "country": "CZE",
+        "cpv": [
+          "31151000"
+        ],
+        "families": [
+          "converters"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/827947-2026"
+      },
+      {
+        "id": "828399-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "AUT",
+        "cpv": [
+          "31172000",
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/828399-2026"
+      },
+      {
+        "id": "828604-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/828604-2026"
+      },
+      {
+        "id": "828654-2026",
+        "date": "2026-11-30",
+        "type": "can-standard",
+        "country": "HUN",
+        "cpv": [
+          "31172000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/828654-2026"
+      },
+      {
+        "id": "828659-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "MLT",
+        "cpv": [
+          "31321300"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/828659-2026"
+      },
+      {
+        "id": "828759-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "BGR",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/828759-2026"
+      },
+      {
+        "id": "828764-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/828764-2026"
+      },
+      {
+        "id": "829636-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "ITA",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/829636-2026"
+      },
+      {
+        "id": "829761-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/829761-2026"
+      },
+      {
+        "id": "830475-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "CHE",
+        "cpv": [
+          "31171000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/830475-2026"
+      },
+      {
+        "id": "830770-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31170000",
+          "31214000"
+        ],
+        "families": [
+          "switchgear",
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/830770-2026"
+      },
+      {
+        "id": "831277-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/831277-2026"
+      },
+      {
+        "id": "831572-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "MLT",
+        "cpv": [
+          "31321300"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/831572-2026"
+      },
+      {
+        "id": "831734-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "ITA",
+        "cpv": [
+          "31321500"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/831734-2026"
+      },
+      {
+        "id": "831810-2026",
+        "date": "2026-11-30",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/831810-2026"
+      },
+      {
+        "id": "832016-2026",
+        "date": "2026-12-01",
+        "type": "can-standard",
+        "country": "DEU",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/832016-2026"
+      },
+      {
+        "id": "832475-2026",
+        "date": "2026-12-01",
+        "type": "can-standard",
+        "country": "BEL",
+        "cpv": [
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/832475-2026"
+      },
+      {
+        "id": "833170-2026",
+        "date": "2026-12-01",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/833170-2026"
+      },
+      {
+        "id": "833754-2026",
+        "date": "2026-12-01",
+        "type": "cn-standard",
+        "country": "FIN",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/833754-2026"
+      },
+      {
+        "id": "833806-2026",
+        "date": "2026-12-01",
+        "type": "cn-standard",
+        "country": "NLD",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/833806-2026"
+      },
+      {
+        "id": "833840-2026",
+        "date": "2026-12-01",
+        "type": "cn-standard",
+        "country": "GRC",
+        "cpv": [
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/833840-2026"
+      },
+      {
+        "id": "834002-2026",
+        "date": "2026-12-01",
+        "type": "can-standard",
+        "country": "CHE",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/834002-2026"
+      },
+      {
+        "id": "834337-2026",
+        "date": "2026-12-01",
+        "type": "can-standard",
+        "country": "AUT",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/834337-2026"
+      },
+      {
+        "id": "834458-2026",
+        "date": "2026-12-01",
+        "type": "can-standard",
+        "country": "CZE",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/834458-2026"
+      },
+      {
+        "id": "835467-2026",
+        "date": "2026-12-02",
+        "type": "cn-standard",
+        "country": "SVK",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/835467-2026"
+      },
+      {
+        "id": "836996-2026",
+        "date": "2026-12-02",
+        "type": "cn-standard",
+        "country": "SVN",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/836996-2026"
+      },
+      {
+        "id": "837358-2026",
+        "date": "2026-12-02",
+        "type": "can-standard",
+        "country": "DEU",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/837358-2026"
+      },
+      {
+        "id": "837546-2026",
+        "date": "2026-12-02",
+        "type": "can-standard",
+        "country": "CZE",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/837546-2026"
+      },
+      {
+        "id": "837780-2026",
+        "date": "2026-12-02",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31321300"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/837780-2026"
+      },
+      {
+        "id": "839661-2026",
+        "date": "2026-12-03",
+        "type": "cn-standard",
+        "country": "SVN",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/839661-2026"
+      },
+      {
+        "id": "839950-2026",
+        "date": "2026-12-03",
+        "type": "can-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/839950-2026"
+      },
+      {
+        "id": "840694-2026",
+        "date": "2026-12-03",
+        "type": "cn-standard",
+        "country": "CHE",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/840694-2026"
+      },
+      {
+        "id": "840924-2026",
+        "date": "2026-12-03",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/840924-2026"
+      },
+      {
+        "id": "840930-2026",
+        "date": "2026-12-03",
+        "type": "can-standard",
+        "country": "ESP",
+        "cpv": [
+          "31170000",
+          "31214000"
+        ],
+        "families": [
+          "switchgear",
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/840930-2026"
+      },
+      {
+        "id": "841131-2026",
+        "date": "2026-12-03",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31172000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/841131-2026"
+      },
+      {
+        "id": "841351-2026",
+        "date": "2026-12-03",
+        "type": "cn-standard",
+        "country": "CHE",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/841351-2026"
+      },
+      {
+        "id": "842131-2026",
+        "date": "2026-12-03",
+        "type": "cn-standard",
+        "country": "AUT",
+        "cpv": [
+          "31170000",
+          "31171000",
+          "31174000",
+          "31213200"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/842131-2026"
+      },
+      {
+        "id": "842491-2026",
+        "date": "2026-12-03",
+        "type": "can-standard",
+        "country": "AUT",
+        "cpv": [
+          "31170000",
+          "31171000",
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/842491-2026"
+      },
+      {
+        "id": "843192-2026",
+        "date": "2026-12-04",
+        "type": "cn-standard",
+        "country": "CHE",
+        "cpv": [
+          "31321300"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/843192-2026"
+      },
+      {
+        "id": "843216-2026",
+        "date": "2026-12-04",
+        "type": "cn-standard",
+        "country": "SVN",
+        "cpv": [
+          "31173000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/843216-2026"
+      },
+      {
+        "id": "844556-2026",
+        "date": "2026-12-04",
+        "type": "cn-standard",
+        "country": "SWE",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/844556-2026"
+      },
+      {
+        "id": "844749-2026",
+        "date": "2026-12-04",
+        "type": "can-standard",
+        "country": "GRC",
+        "cpv": [
+          "31321300"
+        ],
+        "families": [
+          "cables"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/844749-2026"
+      },
+      {
+        "id": "845058-2026",
+        "date": "2026-12-04",
+        "type": "cn-standard",
+        "country": "ITA",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/845058-2026"
+      },
+      {
+        "id": "845926-2026",
+        "date": "2026-12-04",
+        "type": "cn-standard",
+        "country": "AUT",
+        "cpv": [
+          "31170000",
+          "31171000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/845926-2026"
+      },
+      {
+        "id": "848063-2026",
+        "date": "2026-12-07",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/848063-2026"
+      },
+      {
+        "id": "848172-2026",
+        "date": "2026-12-07",
+        "type": "can-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/848172-2026"
+      },
+      {
+        "id": "849163-2026",
+        "date": "2026-12-07",
+        "type": "cn-standard",
+        "country": "ISL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/849163-2026"
+      },
+      {
+        "id": "849401-2026",
+        "date": "2026-12-07",
+        "type": "cn-standard",
+        "country": "PRT",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/849401-2026"
+      },
+      {
+        "id": "849483-2026",
+        "date": "2026-12-07",
+        "type": "can-standard",
+        "country": "FIN",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/849483-2026"
+      },
+      {
+        "id": "849811-2026",
+        "date": "2026-12-07",
+        "type": "can-standard",
+        "country": "SVK",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/849811-2026"
+      },
+      {
+        "id": "849934-2026",
+        "date": "2026-12-07",
+        "type": "can-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/849934-2026"
+      },
+      {
+        "id": "850584-2026",
+        "date": "2026-12-08",
+        "type": "cn-standard",
+        "country": "SWE",
+        "cpv": [
+          "31170000",
+          "31172000",
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/850584-2026"
+      },
+      {
+        "id": "850925-2026",
+        "date": "2026-12-08",
+        "type": "cn-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/850925-2026"
+      },
+      {
+        "id": "851513-2026",
+        "date": "2026-12-08",
+        "type": "can-standard",
+        "country": "POL",
+        "cpv": [
+          "31172000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/851513-2026"
+      },
+      {
+        "id": "851526-2026",
+        "date": "2026-12-08",
+        "type": "cn-standard",
+        "country": "SVK",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/851526-2026"
+      },
+      {
+        "id": "851925-2026",
+        "date": "2026-12-08",
+        "type": "can-standard",
+        "country": "LVA",
+        "cpv": [
+          "31170000",
+          "31174000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/851925-2026"
+      },
+      {
+        "id": "852524-2026",
+        "date": "2026-12-08",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31170000",
+          "31214000"
+        ],
+        "families": [
+          "switchgear",
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/852524-2026"
+      },
+      {
+        "id": "852540-2026",
+        "date": "2026-12-08",
+        "type": "can-standard",
+        "country": "CZE",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/852540-2026"
+      },
+      {
+        "id": "852911-2026",
+        "date": "2026-12-08",
+        "type": "cn-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/852911-2026"
+      },
+      {
+        "id": "853206-2026",
+        "date": "2026-12-08",
+        "type": "can-standard",
+        "country": "ITA",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/853206-2026"
+      },
+      {
+        "id": "854054-2026",
+        "date": "2026-12-09",
+        "type": "can-standard",
+        "country": "POL",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/854054-2026"
+      },
+      {
+        "id": "854448-2026",
+        "date": "2026-12-09",
+        "type": "can-standard",
+        "country": "DEU",
+        "cpv": [
+          "31214000"
+        ],
+        "families": [
+          "switchgear"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/854448-2026"
+      },
+      {
+        "id": "854713-2026",
+        "date": "2026-12-09",
+        "type": "can-standard",
+        "country": "SWE",
+        "cpv": [
+          "31170000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/854713-2026"
+      },
+      {
+        "id": "855179-2026",
+        "date": "2026-12-09",
+        "type": "cn-standard",
+        "country": "FRA",
+        "cpv": [
+          "31172000"
+        ],
+        "families": [
+          "transformers"
+        ],
+        "source": "https://ted.europa.eu/en/notice/-/detail/855179-2026"
+      }
+    ]
+  },
+  "manufacturing": {
+    "retainedCount": 8,
+    "exactPriorityListingMatches": [
+      {
+        "projectId": "karlskrona-nkt",
+        "listingId": "NKT.CO",
+        "company": "NKT",
+        "country": "SE",
+        "location": "Karlskrona",
+        "stage": "expansion_in_progress",
+        "target": "2027-Q2",
+        "equipment": "High-voltage offshore cables",
+        "source": "https://investors.nkt.com/financial-reports/nkt-as-interim-report-q1-q3-2026-continued-solid-financial-and-operational-execution/",
+        "metrics": [],
+        "relationship": "exact_listing_id_only",
+        "notes": "Commercial ramp-up expected Q2 2027, earlier than previously planned; no site-specific physical output disclosed here."
+      },
+      {
+        "projectId": "cologne-nkt",
+        "listingId": "NKT.CO",
+        "company": "NKT",
+        "country": "DE",
+        "location": "Cologne",
+        "stage": "expansion_in_progress",
+        "target": "2027",
+        "equipment": "High-voltage cables",
+        "source": "https://investors.nkt.com/financial-reports/nkt-as-interim-report-q1-q3-2026-continued-solid-financial-and-operational-execution/",
+        "metrics": [],
+        "relationship": "exact_listing_id_only",
+        "notes": "Additional factory capacity expected operational during 2027; no physical volume stated."
+      },
+      {
+        "projectId": "mississippi-enr",
+        "listingId": "grid:XETR:ENR",
+        "company": "Siemens Energy",
+        "country": "US",
+        "location": "Mississippi",
+        "stage": "groundbreaking_reported",
+        "target": null,
+        "equipment": "Switchgear",
+        "source": "https://www.siemens-energy.com/us/en/home.html",
+        "metrics": [],
+        "relationship": "exact_listing_id_only",
+        "notes": "Issuer media hub reports groundbreaking. State-level location only; USD 1bn US program also includes other sites and gas turbines, not a site-specific value."
+      }
+    ]
+  },
+  "europeanPlannedDemand": [
+    {
+      "id": "eu-transformers",
+      "region": "Europe",
+      "equipment": "Power transformers",
+      "value": 2820,
+      "unit": "units",
+      "period": "2026–2035",
+      "kind": "planned_additions",
+      "baseline": 5649,
+      "baselineUnit": "units",
+      "source": "entsoe",
+      "published": "2026-11-03",
+      "note": "TSO planned new units; existing fleet is context, not a shortage estimate.",
+      "sourceUrl": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/"
+    },
+    {
+      "id": "eu-hvdc",
+      "region": "Europe",
+      "equipment": "Bipolar HVDC converter stations",
+      "value": 119,
+      "unit": "stations",
+      "period": "2026–2035",
+      "kind": "planned_additions",
+      "baseline": 38,
+      "baselineUnit": "stations",
+      "source": "entsoe",
+      "published": "2026-11-03",
+      "note": "Planned stations compared with existing fleet.",
+      "sourceUrl": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/"
+    },
+    {
+      "id": "eu-cables",
+      "region": "Europe",
+      "equipment": "HVDC cables",
+      "value": 34000,
+      "unit": "km",
+      "period": "2026–2035",
+      "kind": "approximate_planned_additions",
+      "source": "entsoe",
+      "published": "2026-11-03",
+      "note": "Underground and submarine cable combined; approximate.",
+      "sourceUrl": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/"
+    },
+    {
+      "id": "eu-gis",
+      "region": "Europe",
+      "equipment": "SF6-free GIS switchgear",
+      "value": 4238,
+      "unit": "bays",
+      "period": "2026–2035",
+      "kind": "planned_additions",
+      "source": "entsoe",
+      "published": "2026-11-03",
+      "note": "Technology transition is an additional demand driver.",
+      "sourceUrl": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/"
+    },
+    {
+      "id": "eu-htls",
+      "region": "Europe",
+      "equipment": "HTLS overhead conductors",
+      "value": 64000,
+      "unit": "km",
+      "period": "2026–2035",
+      "kind": "lower_bound_planned_additions",
+      "source": "entsoe",
+      "published": "2026-11-03",
+      "note": "More than this distance; separate from underground cable.",
+      "sourceUrl": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/"
+    },
+    {
+      "id": "eu-statcom",
+      "region": "Europe",
+      "equipment": "STATCOMs above 150 MVA",
+      "value": 482,
+      "unit": "% growth",
+      "period": "2026–2035",
+      "kind": "projected_growth",
+      "source": "entsoe",
+      "published": "2026-11-03",
+      "note": "Relative projected growth; no equipment-unit count inferred.",
+      "sourceUrl": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/"
+    }
+  ],
+  "selectedEnergyProjects": [
+    {
+      "id": "skaidi-hammerfest",
+      "name": "Skaidi–Hammerfest",
+      "type": "Grid",
+      "country": "Norway",
+      "status": "Construction",
+      "source": "https://www.statnett.no/vare-prosjekter/region-nord/skaidi-hammerfest/",
+      "developer": "Statnett",
+      "voltage_kv": 420,
+      "target": "Construction planned through 2028"
+    },
+    {
+      "id": "skaidi-lebesby",
+      "name": "Skaidi–Lebesby",
+      "type": "Grid",
+      "country": "Norway",
+      "status": "Licensing",
+      "source": "https://www.statnett.no/vare-prosjekter/region-nord/skaidi-varangerbotn/skaidi-lebesby/",
+      "developer": "Statnett",
+      "voltage_kv": 420,
+      "target": null
+    },
+    {
+      "id": "namsos-afjord",
+      "name": "Namsos–Åfjord",
+      "type": "Grid",
+      "country": "Norway",
+      "status": "Operational",
+      "source": "https://www.statnett.no/vare-prosjekter/region-midt/namsos-afjord/",
+      "developer": "Statnett",
+      "voltage_kv": 420,
+      "target": "First stage completed September 2019"
+    },
+    {
+      "id": "lyse-fagrafjell",
+      "name": "Lyse–Fagrafjell",
+      "type": "Grid",
+      "country": "Norway",
+      "status": "Operational",
+      "source": "https://www.statnett.no/vare-prosjekter/region-sor/lyse-fagrafjell/",
+      "developer": "Statnett",
+      "voltage_kv": 420,
+      "target": "In operation June 2023"
+    },
+    {
+      "id": "hywind-tampen",
+      "name": "Hywind Tampen",
+      "type": "Offshore wind",
+      "country": "Norway",
+      "status": "Operational",
+      "source": "https://www.equinor.com/energy/hywind-tampen",
+      "developer": "Equinor and partners",
+      "voltage_kv": null,
+      "target": "Full operation summer 2023"
+    },
+    {
+      "id": "nordlink",
+      "name": "NordLink",
+      "type": "Interconnector",
+      "country": "Norway / Germany",
+      "status": "Operational",
+      "source": "https://www.statnett.no/om-statnett/nyheter-og-pressemeldinger/nyhetsarkiv-2021/solberg-og-merkel-apnet-nordlink/",
+      "developer": "Statnett, TenneT and KfW",
+      "voltage_kv": null,
+      "target": "Official opening May 2021"
+    }
+  ],
+  "researchLeads": [
+    {
+      "id": "poland-transformer-factory-procurement",
+      "listingId": "grid:XSWX:RSGN",
+      "milestoneEvidence": "rs-h1-2026",
+      "country": "POL",
+      "equipmentFamily": "transformers",
+      "noticeIds": [
+        "781303-2026",
+        "782001-2026",
+        "787204-2026",
+        "789591-2026",
+        "789804-2026",
+        "790856-2026",
+        "791905-2026",
+        "791985-2026",
+        "793047-2026",
+        "793224-2026",
+        "793668-2026",
+        "799162-2026",
+        "804586-2026",
+        "804658-2026",
+        "806229-2026",
+        "813139-2026",
+        "816159-2026",
+        "819172-2026",
+        "823197-2026",
+        "831277-2026",
+        "831810-2026",
+        "839950-2026",
+        "840924-2026",
+        "841131-2026",
+        "848063-2026",
+        "848172-2026",
+        "849934-2026",
+        "850925-2026",
+        "851513-2026",
+        "854054-2026"
+      ],
+      "relationship": "geography_and_equipment_overlap_only",
+      "commercialRelationshipVerified": false
+    },
+    {
+      "id": "germany-cable-procurement",
+      "listingId": "NKT.CO",
+      "manufacturingProjectId": "cologne-nkt",
+      "country": "DEU",
+      "equipmentFamily": "cables",
+      "noticeIds": [
+        "781819-2026"
+      ],
+      "relationship": "geography_and_equipment_overlap_only",
+      "commercialRelationshipVerified": false
+    }
+  ],
+  "limitations": [
+    "Selected CPVs and one retained 30-day window; no change-over-time or shortage inference.",
+    "Notice counts are not contracts, lots, quantities, spending or awards to a specific supplier.",
+    "Company linkage is exact listing ID or geographic and equipment overlap only; no customer relationship inferred.",
+    "Announced future milestones not verified as completed; no physical supply capacity estimate.",
+    "Different planned equipment units cannot be summed. Source metadata matched retained pins, not primary document bytes authenticated. No novelty claim."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}

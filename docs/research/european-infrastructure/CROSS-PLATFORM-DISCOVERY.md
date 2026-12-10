@@ -1,0 +1,3 @@
+# Cross-platform industrial discovery pilot
+
+Retained Energy commit f5635acc726c353635ae3777309d3d09a7564e65 and Stockwatch 0c6c53efa01890cfec974047c96e03984286d0f6. 153 unique reviewed TED notices, 104 transformer, 38 switchgear, 14 cables, 6 converters. Nine overlap categories. Poland 30 transformer notices; geographic/equipment overlap with announced R&S factory, not a supplier award. Exact listing joins to manufacturing project records: 3. Planned equipment demand retained separately from procurement and production. No new source calls, no production authority. 16 direct JS checks, not native acceptance.
