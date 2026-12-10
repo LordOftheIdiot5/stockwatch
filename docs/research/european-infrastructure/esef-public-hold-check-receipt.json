@@ -1,0 +1,22 @@
+{
+  "kind": "direct_javascript_checks",
+  "native": false,
+  "passed": 15,
+  "tests": [
+    "all actual issuers held",
+    "all listings held",
+    "no financial rows in output",
+    "input unchanged",
+    "idempotent preview for same input",
+    "unknown top-level data not copied",
+    "caller approval ignored",
+    "bad schema",
+    "bad date",
+    "duplicate issuer",
+    "duplicate listing",
+    "coverage mismatch",
+    "missing coverage",
+    "invalid stored count",
+    "future changed amounts remain held"
+  ]
+}

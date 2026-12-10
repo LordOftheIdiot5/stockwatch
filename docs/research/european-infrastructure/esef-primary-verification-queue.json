@@ -1,0 +1,3108 @@
+{
+  "schemaVersion": 1,
+  "kind": "esef_primary_verification_queue",
+  "asOf": "2026-12-10",
+  "sourcePins": {
+    "repository": "LordOfTheIdiot5/stockwatch",
+    "commit": "809a6a02d18b175569fdb70bb828fba7b06eb437",
+    "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+    "auditCommit": "0515abc5bd049d59117dc13cd3e092d18d2a1a8a",
+    "auditBlob": "a552782298eced76dd71405fb6530b8961fbb306"
+  },
+  "counts": {
+    "issuers": 96,
+    "listings": 98,
+    "metricObservations": 825,
+    "confirmed": 1,
+    "pending": 95,
+    "approved": 0
+  },
+  "requiredEvidencePerFact": [
+    "original source bytes SHA256 and byte length, rights basis and retrieval timestamp",
+    "issuer LEI and reporting entity scope, period and fiscal calendar",
+    "original fact ID, concept namespace, context and dimensions, currency unit",
+    "original lexical amount, iXBRL scale, sign and decimals (or explicit not applicable)",
+    "normalized amount and documented transformation, avoid double scaling",
+    "independent published statement page, display unit and value, reviewer disposition"
+  ],
+  "reviewRule": "No amount admitted until independently reconciled; disagreement or missing proof stays held. No automatic divide by 1000. Retain original and corrected revisions with separate lineage.",
+  "rows": [
+    {
+      "issuerLei": "5493009GY1X8GQ66AM14",
+      "listingIds": [
+        "ref:XHEL:NESTE"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493009GY1X8GQ66AM14-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-03",
+          "available": "2026-03-03"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/5493009GY1X8GQ66AM14-2025-12-31-ESEF-FI-1",
+          "published": "2026-03-03",
+          "available": "2026-03-03"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300A0JPRWG1KI7U06",
+      "listingIds": [
+        "ref:XHEL:NOKIA"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300A0JPRWG1KI7U06-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-05",
+          "available": "2026-03-05"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800EC6PW5VU4J9U64",
+      "listingIds": [
+        "ref:XHEL:UPM"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800EC6PW5VU4J9U64-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-04",
+          "available": "2026-03-04"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300E9PC51EN656011",
+      "listingIds": [
+        "ref:XPAR:SAN"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300E9PC51EN656011-2025-12-31-ESEF-FR-0",
+          "published": "2026-02-17",
+          "available": "2026-02-17"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800U7P9GOIRKCTB34",
+      "listingIds": [
+        "ref:XSTO:EQT"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800U7P9GOIRKCTB34-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-23",
+          "available": "2026-03-23"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300JZVW1Y1UZ5UK38",
+      "listingIds": [
+        "registry:XCSE:BBG000BCZ3D1"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300JZVW1Y1UZ5UK38-2026-06-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-02"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493008AHEOXL9ETQO38",
+      "listingIds": [
+        "registry:XCSE:BBG000BF7FM8"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493008AHEOXL9ETQO38-2026-04-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-02"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5299001O0WJQYB5GYZ19",
+      "listingIds": [
+        "registry:XCSE:BBG000BLV7S0"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5299001O0WJQYB5GYZ19-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-03-24"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900YDWLU9NTC23Q52",
+      "listingIds": [
+        "registry:XCSE:BBG000BML0M0"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900YDWLU9NTC23Q52-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-27"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5299008W2A69WX355710",
+      "listingIds": [
+        "registry:XCSE:BBG000BP3TK2"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-10-01",
+      "periodEnd": "2026-09-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5299008W2A69WX355710-2026-09-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-11-11"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800VGJC18MRKMZC33",
+      "listingIds": [
+        "registry:XCSE:BBG000BPKNV4"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800VGJC18MRKMZC33-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-29"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900HHQ61RRUM90490",
+      "listingIds": [
+        "registry:XCSE:BBG000BPT4R2"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900HHQ61RRUM90490-2026-04-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-08"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5299004B6ZEGVCR9ZR75",
+      "listingIds": [
+        "registry:XCSE:BBG000BPXMP9"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5299004B6ZEGVCR9ZR75-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-07"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "52990018KGR3ILFDNJ20",
+      "listingIds": [
+        "registry:XCSE:BBG000BSFT05"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-06-01",
+      "periodEnd": "2026-05-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/52990018KGR3ILFDNJ20-2026-05-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-09-02"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300JUGBT2EH17X827",
+      "listingIds": [
+        "registry:XCSE:BBG000BTV3M8"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300JUGBT2EH17X827-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800899MWAZT9KQZ78",
+      "listingIds": [
+        "registry:XCSE:BBG000BVCGV5"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800899MWAZT9KQZ78-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-07"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800RM6L9LN78BVA56",
+      "listingIds": [
+        "registry:XCSE:BBG000J940M0"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800RM6L9LN78BVA56-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-03-10"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493005TQSCPQXY1NP67",
+      "listingIds": [
+        "registry:XCSE:BBG000JLF3C6"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493005TQSCPQXY1NP67-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-15"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800SJHIABLO5U1413",
+      "listingIds": [
+        "registry:XCSE:BBG000MPYVS3"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800SJHIABLO5U1413-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-04-29"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P0_confirmed",
+      "reviewStatus": "confirmed_scale_discrepancy_quarantined",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900E1K2W6SBYF8W02",
+      "listingIds": [
+        "registry:XCSE:BBG000MR2JK9"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900E1K2W6SBYF8W02-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "2138007DFVFLUCCSX925",
+      "listingIds": [
+        "registry:XCSE:BBG000QGTYF3"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/2138007DFVFLUCCSX925-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800533NBKECGONO68",
+      "listingIds": [
+        "registry:XCSE:BBG000R59D46"
+      ],
+      "currency": "DKK",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800533NBKECGONO68-2026-06-30-ESEF-DK-0",
+          "published": null,
+          "available": "2026-10-15"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900BT3M81VV58P678",
+      "listingIds": [
+        "registry:XCSE:BBG000RWJ6F9"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900BT3M81VV58P678-2025-12-31-ESEF-DK-0",
+          "published": null,
+          "available": "2026-05-12"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493009YRUJJDCFF0R80",
+      "listingIds": [
+        "registry:XHEL:BBG000BQ5Z60"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493009YRUJJDCFF0R80-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-27",
+          "available": "2026-02-27"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/5493009YRUJJDCFF0R80-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-27",
+          "available": "2026-02-27"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800SB6EOB8SSK9W63",
+      "listingIds": [
+        "registry:XHEL:BBG000BRP820"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800SB6EOB8SSK9W63-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-26",
+          "available": "2026-02-26"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/213800SB6EOB8SSK9W63-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-26",
+          "available": "2026-02-26"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300EW2KM4KROKQV31",
+      "listingIds": [
+        "registry:XHEL:BBG000BS1PK6"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300EW2KM4KROKQV31-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-12",
+          "available": "2026-02-12"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/549300EW2KM4KROKQV31-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-12",
+          "available": "2026-02-12"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/549300EW2KM4KROKQV31-2025-12-31-ESEF-NO-0",
+          "published": "2026-02-12",
+          "available": "2026-02-12"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493007050SJVMXN6L29",
+      "listingIds": [
+        "registry:XHEL:BBG000BVF0D7"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493007050SJVMXN6L29-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-03",
+          "available": "2026-03-03"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493002B0GOVF42KWX33",
+      "listingIds": [
+        "registry:XHEL:BBG000C3VXP5"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493002B0GOVF42KWX33-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-19",
+          "available": "2026-02-19"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "2138001CNF45JP5XZK38",
+      "listingIds": [
+        "registry:XHEL:BBG000C3VY91"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/2138001CNF45JP5XZK38-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-06",
+          "available": "2026-02-06"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/2138001CNF45JP5XZK38-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-06",
+          "available": "2026-02-06"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800R2TQW1OZGYDX93",
+      "listingIds": [
+        "registry:XHEL:BBG003569DH8"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800R2TQW1OZGYDX93-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/213800R2TQW1OZGYDX93-2025-12-31-ESEF-SE-1",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800D9O7FUQDH83V62",
+      "listingIds": [
+        "registry:XHEL:BBG005PTLS84"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800D9O7FUQDH83V62-2025-12-31-ESEF-FI-0",
+          "published": "2026-02-24",
+          "available": "2026-02-24"
+        },
+        {
+          "url": "https://filings.xbrl.org/filing/213800D9O7FUQDH83V62-2025-12-31-ESEF-FI-1",
+          "published": "2026-02-24",
+          "available": "2026-02-24"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900329VS14ZIML164",
+      "listingIds": [
+        "registry:XHEL:BBG006X0TY67"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900329VS14ZIML164-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-17",
+          "available": "2026-03-17"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "52990007AXNSS4PNX352",
+      "listingIds": [
+        "registry:XHEL:BBG00K60SBR4"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/52990007AXNSS4PNX352-2025-12-31-ESEF-FI-0",
+          "published": "2026-03-18",
+          "available": "2026-03-18"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300G6XN5IXMRKEG37",
+      "listingIds": [
+        "registry:XOSL:BBG000C33229"
+      ],
+      "currency": "NOK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300G6XN5IXMRKEG37-2025-12-31-ESEF-NO-0",
+          "published": "2026-02-26",
+          "available": "2026-02-26"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800IQHG9H6OHKI983",
+      "listingIds": [
+        "registry:XOSL:BBG00HJ3SKM6"
+      ],
+      "currency": "NOK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800IQHG9H6OHKI983-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-23",
+          "available": "2026-04-23"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "254900C08RCMXVZYFY97",
+      "listingIds": [
+        "registry:XOSL:BBG00P35HCT3"
+      ],
+      "currency": "NOK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900C08RCMXVZYFY97-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-23",
+          "available": "2026-04-23"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "254900N95EUYYZZA5F19",
+      "listingIds": [
+        "registry:XOSL:BBG00WYWVWB4"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900N95EUYYZZA5F19-2025-12-31-ESEF-NO-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493000E25PBC2PXV881",
+      "listingIds": [
+        "registry:XOSL:BBG00XNPBYR0"
+      ],
+      "currency": "USD",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493000E25PBC2PXV881-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-28",
+          "available": "2026-04-28"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300B8BGP6YLHH0K80",
+      "listingIds": [
+        "registry:XOSL:BBG00ZRYSWB5"
+      ],
+      "currency": "CAD",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300B8BGP6YLHH0K80-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-09",
+          "available": "2026-04-09"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900BIDQN2AOKV6N08",
+      "listingIds": [
+        "registry:XOSL:BBG011C7K335"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900BIDQN2AOKV6N08-2025-12-31-ESEF-NO-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "254900D1PHII0FANVY07",
+      "listingIds": [
+        "registry:XOSL:BBG01N74YYH2"
+      ],
+      "currency": "EUR",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900D1PHII0FANVY07-2025-12-31-ESEF-NO-0",
+          "published": "2026-04-28",
+          "available": "2026-04-28"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900BPSFZS6O3A9R04",
+      "listingIds": [
+        "registry:XSTO:BBG000BCNP81"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900BPSFZS6O3A9R04-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-04",
+          "available": "2026-03-04"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800UEV5ZAFFVQ4J85",
+      "listingIds": [
+        "registry:XSTO:BBG000BDSFG7"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800UEV5ZAFFVQ4J85-2025-12-31-ESEF-SE-0",
+          "published": "2026-02-16",
+          "available": "2026-02-16"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "2138008KECUUB9VR4798",
+      "listingIds": [
+        "registry:XSTO:BBG000BF20X4",
+        "registry:XSTO:BBG000BHRPV0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/2138008KECUUB9VR4798-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-04",
+          "available": "2026-03-04"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800WNI4X4LCFHV831",
+      "listingIds": [
+        "registry:XSTO:BBG000BHPFZ0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800WNI4X4LCFHV831-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800FDUNKI9PVKJ456",
+      "listingIds": [
+        "registry:XSTO:BBG000BHRWB7"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800FDUNKI9PVKJ456-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-20",
+          "available": "2026-03-20"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300HJX9BNG5055Z38",
+      "listingIds": [
+        "registry:XSTO:BBG000BK7GN4"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HJX9BNG5055Z38-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800CQXEA3W1YWXZ31",
+      "listingIds": [
+        "registry:XSTO:BBG000BM0LT0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800CQXEA3W1YWXZ31-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493003RPM8YGS44WV97",
+      "listingIds": [
+        "registry:XSTO:BBG000BQG7Y9"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493003RPM8YGS44WV97-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-22",
+          "available": "2026-04-22"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800X1259MBEKD5H24",
+      "listingIds": [
+        "registry:XSTO:BBG000BRTH80"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800X1259MBEKD5H24-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-13",
+          "available": "2026-04-13"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300GU5OHTR1T5IY68",
+      "listingIds": [
+        "registry:XSTO:BBG000BRX5Y2"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300GU5OHTR1T5IY68-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "54930085MH6IRQ1JP227",
+      "listingIds": [
+        "registry:XSTO:BBG000BV5823"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/54930085MH6IRQ1JP227-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-10",
+          "available": "2026-04-10"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493008I42W5RB05GU19",
+      "listingIds": [
+        "registry:XSTO:BBG000BY26C3"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493008I42W5RB05GU19-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-09",
+          "available": "2026-04-09"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300MH8OETHBBKJU80",
+      "listingIds": [
+        "registry:XSTO:BBG000C2P138"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300MH8OETHBBKJU80-2026-04-30-ESEF-SE-0",
+          "published": "2026-07-03",
+          "available": "2026-07-03"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900R809HC1RFRQA91",
+      "listingIds": [
+        "registry:XSTO:BBG000CLKT12"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900R809HC1RFRQA91-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-15",
+          "available": "2026-04-15"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300HBZGNQOTYZPJ54",
+      "listingIds": [
+        "registry:XSTO:BBG000CQN8Q7"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HBZGNQOTYZPJ54-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-30",
+          "available": "2026-03-30"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900RK1R6HF8KKOI20",
+      "listingIds": [
+        "registry:XSTO:BBG000CT59T6"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-05-01",
+      "periodEnd": "2026-04-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900RK1R6HF8KKOI20-2026-04-30-ESEF-SE-0",
+          "published": "2026-08-06",
+          "available": "2026-08-06"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300CN568MD1JD3E40",
+      "listingIds": [
+        "registry:XSTO:BBG000FF9BP8"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300CN568MD1JD3E40-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300EMLM7AH5LDLY65",
+      "listingIds": [
+        "registry:XSTO:BBG000GMMB77"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300EMLM7AH5LDLY65-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-24",
+          "available": "2026-03-24"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300GK4LGIDDWJWL07",
+      "listingIds": [
+        "registry:XSTO:BBG000HL0165"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300GK4LGIDDWJWL07-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-13",
+          "available": "2026-04-13"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493003PZ4F570G3W735",
+      "listingIds": [
+        "registry:XSTO:BBG000LCKCM6"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493003PZ4F570G3W735-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900IUBZBZ0HXFJ114",
+      "listingIds": [
+        "registry:XSTO:BBG000LKHWQ4"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900IUBZBZ0HXFJ114-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800FSR9RNDUOTXO25",
+      "listingIds": [
+        "registry:XSTO:BBG000M3HZX6"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800FSR9RNDUOTXO25-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-18",
+          "available": "2026-03-18"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300G3VF7LZQ9IW435",
+      "listingIds": [
+        "registry:XSTO:BBG000PKP8L9"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300G3VF7LZQ9IW435-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-09",
+          "available": "2026-03-09"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300K5464VN6QLVB64",
+      "listingIds": [
+        "registry:XSTO:BBG000PL0745"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300K5464VN6QLVB64-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-07",
+          "available": "2026-04-07"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300FISLQ6CEFP1867",
+      "listingIds": [
+        "registry:XSTO:BBG000QB05C1"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300FISLQ6CEFP1867-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-10",
+          "available": "2026-03-10"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493003YS3NSPZJ5WU39",
+      "listingIds": [
+        "registry:XSTO:BBG00193BR09"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493003YS3NSPZJ5WU39-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-29",
+          "available": "2026-04-29"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "parentEquity",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300HUR75YN61F4108",
+      "listingIds": [
+        "registry:XSTO:BBG001PJBHW3"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HUR75YN61F4108-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300F7ULEE3V59UW34",
+      "listingIds": [
+        "registry:XSTO:BBG0035ZSQZ4"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300F7ULEE3V59UW34-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-08",
+          "available": "2026-04-08"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493006UG44TYSIXOB13",
+      "listingIds": [
+        "registry:XSTO:BBG0077PSKF0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493006UG44TYSIXOB13-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-17",
+          "available": "2026-03-17"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300MGVITW8GYJHZ50",
+      "listingIds": [
+        "registry:XSTO:BBG007NFV689"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300MGVITW8GYJHZ50-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-10",
+          "available": "2026-04-10"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "parentEquity"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300LC2ER06GDV6565",
+      "listingIds": [
+        "registry:XSTO:BBG009CB8V14"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300LC2ER06GDV6565-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-17",
+          "available": "2026-03-17"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300H88IJGPNNL3T61",
+      "listingIds": [
+        "registry:XSTO:BBG00B2GTWX9"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300H88IJGPNNL3T61-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493005T3M7CD7XWE013",
+      "listingIds": [
+        "registry:XSTO:BBG00CDXJ7Y3"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493005T3M7CD7XWE013-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300H47PGHY4JNKO68",
+      "listingIds": [
+        "registry:XSTO:BBG00D0Q4DZ2"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300H47PGHY4JNKO68-2026-06-30-ESEF-SE-0",
+          "published": "2026-10-22",
+          "available": "2026-10-22"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800USNX47LQFQQN20",
+      "listingIds": [
+        "registry:XSTO:BBG00D1P2JY3"
+      ],
+      "currency": "USD",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800USNX47LQFQQN20-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-16",
+          "available": "2026-04-16"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300E15VI0MB7LXV19",
+      "listingIds": [
+        "registry:XSTO:BBG00F5R5G37"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300E15VI0MB7LXV19-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300LJX28T6OM8DT95",
+      "listingIds": [
+        "registry:XSTO:BBG00F6NXGJ7"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300LJX28T6OM8DT95-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-16",
+          "available": "2026-04-16"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300LZSA4S0L54VQ25",
+      "listingIds": [
+        "registry:XSTO:BBG00G6Q7WG5"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300LZSA4S0L54VQ25-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-19",
+          "available": "2026-03-19"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300AEVNZRHYI5HV24",
+      "listingIds": [
+        "registry:XSTO:BBG00G90FCF5"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300AEVNZRHYI5HV24-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300HI1JEY110HXM08",
+      "listingIds": [
+        "registry:XSTO:BBG00GBNWL72"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HI1JEY110HXM08-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-15",
+          "available": "2026-04-15"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300DZ9ONT2AXY4029",
+      "listingIds": [
+        "registry:XSTO:BBG00GM92TM0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300DZ9ONT2AXY4029-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-18",
+          "available": "2026-03-18"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300HOEUKTVLRKQQ57",
+      "listingIds": [
+        "registry:XSTO:BBG00GNN0V81"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300HOEUKTVLRKQQ57-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-23",
+          "available": "2026-03-23"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300G8E6YUVJ1DA153",
+      "listingIds": [
+        "registry:XSTO:BBG00GV10D71",
+        "registry:XSTO:BBG00GV10DH0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300G8E6YUVJ1DA153-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-02",
+          "available": "2026-03-02"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "213800SWOEKEF29R3C35",
+      "listingIds": [
+        "registry:XSTO:BBG00GVM2L02"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/213800SWOEKEF29R3C35-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300BXVB4XRM8WSC73",
+      "listingIds": [
+        "registry:XSTO:BBG00MJLWLZ4"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300BXVB4XRM8WSC73-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-24",
+          "available": "2026-04-24"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493006E0IJD0DHJSR89",
+      "listingIds": [
+        "registry:XSTO:BBG00NKG5HL5"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493006E0IJD0DHJSR89-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-31",
+          "available": "2026-03-31"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingIncome",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "254900KI62Q46ZWD8084",
+      "listingIds": [
+        "registry:XSTO:BBG00S8Y04V2"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/254900KI62Q46ZWD8084-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493001IZXU12M8NYV95",
+      "listingIds": [
+        "registry:XSTO:BBG00YCNW1R4"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493001IZXU12M8NYV95-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300I9RBIU9DW59H39",
+      "listingIds": [
+        "registry:XSTO:BBG00ZL78BL7"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300I9RBIU9DW59H39-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-07",
+          "available": "2026-04-07"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493008VIU67J3HUAR07",
+      "listingIds": [
+        "registry:XSTO:BBG00ZYVMKP0"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493008VIU67J3HUAR07-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-01",
+          "available": "2026-04-01"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300I6C77EO26G2U47",
+      "listingIds": [
+        "registry:XSTO:BBG0118K5KK1"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300I6C77EO26G2U47-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-12",
+          "available": "2026-03-12"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "revenue"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "5493004UROJFQSP6RC85",
+      "listingIds": [
+        "registry:XSTO:BBG011BZQT95"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/5493004UROJFQSP6RC85-2025-12-31-ESEF-SE-0",
+          "published": "2026-04-17",
+          "available": "2026-04-17"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300AVDXS5RAHMDK92",
+      "listingIds": [
+        "registry:XSTO:BBG012Q9GH92"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300AVDXS5RAHMDK92-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-26",
+          "available": "2026-03-26"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "549300EMZ2B768S85S50",
+      "listingIds": [
+        "registry:XSTO:BBG01836R8F1"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/549300EMZ2B768S85S50-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-27",
+          "available": "2026-03-27"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "liabilities",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    },
+    {
+      "issuerLei": "529900EBHTYGLA6PGP77",
+      "listingIds": [
+        "registry:XSTO:BBG019CG5BR1"
+      ],
+      "currency": "SEK",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "filings": [
+        {
+          "url": "https://filings.xbrl.org/filing/529900EBHTYGLA6PGP77-2025-12-31-ESEF-SE-0",
+          "published": "2026-03-23",
+          "available": "2026-03-23"
+        }
+      ],
+      "requiredMetricKeys": [
+        "assets",
+        "cash",
+        "equity",
+        "netIncome",
+        "operatingCashFlow",
+        "operatingIncome",
+        "parentEquity",
+        "parentNetIncome",
+        "revenueFromContracts"
+      ],
+      "priority": "P1_pending",
+      "reviewStatus": "unit_scope_primary_review_pending",
+      "approval": false,
+      "sourceDocumentDigest": null,
+      "factEvidence": []
+    }
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}

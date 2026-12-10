@@ -1,0 +1,3 @@
+# ESEF emergency publication containment — research candidate
+
+Exact current main and retained unit audit pins. Applied global deny to actual 96 issuers / 98 listings in direct JS, zero financial records emitted. All source rows preserved. Two publication boundaries identified: scheduled projector and public artifact builder. The preview is NOT deployed or wired. Need approved Python integration, native build/UI tests, actual artifact and cache verification before claiming containment. 15 direct JS checks, no native cases. Primary verification queue contains 825 metric observations; evidence and approval requirements explicit. No new collection schedules or archive writes.

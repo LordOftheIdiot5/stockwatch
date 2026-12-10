@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "kind": "proposed_esef_publication_containment",
+  "sourceCommit": "809a6a02d18b175569fdb70bb828fba7b06eb437",
+  "sourceBlob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+  "decision": "global temporary ESEF amount hold pending primary verification",
+  "status": "isolated research candidate not wired",
+  "boundaries": [
+    {
+      "path": "scripts/esef_public_fundamentals.py",
+      "action": "apply deny gate after project(), before write_if_changed(); prevent automatic reintroduction from private archive"
+    },
+    {
+      "path": "scripts/build_public_pages_v122.py",
+      "action": "apply same deny policy to public artifact copy of ESEF file even if checkout contains old raw values; validate resulting artifact and UI empty state"
+    },
+    {
+      "path": ".github/workflows/esef-public-fundamentals.yml",
+      "action": "existing 05:40 UTC publisher may regenerate data; no workflow edits now; require approved deployment and post-deployment verification"
+    }
+  ],
+  "preservation": "Do not overwrite private R2 archive, pointer, historical Git objects or original research observations. Public preview is separate derived artifact.",
+  "knownLimitations": [
+    "No public website or current deployed artifact check; manifest inclusion proves intended exposure only.",
+    "JS prototype does not integrate with current Python scripts; proposed integration and native end-to-end tests remain open.",
+    "Global hold is intentionally conservative; 95 other issuers not proven incorrect. No approval registry or automatic re-admission.",
+    "Existing direct data URLs, caches, historical artifacts and any alternate consumers require review before claiming containment."
+  ],
+  "productionAuthorized": false
+}
