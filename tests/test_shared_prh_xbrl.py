@@ -78,6 +78,23 @@ class TestSyntheticXbrl(unittest.TestCase):
     def test_extra_attributes(self):
         self.reject(XML.replace(b'decimals="0"', b'decimals="0" scale="3"'))
 
+    def test_encoding_contract(self):
+        valid = b'<?xml version="1.0" encoding="UTF-8"?>' + XML
+        self.assertEqual(parse_synthetic_instance(valid)["sha256"], sha256(valid).hexdigest())
+        for raw in (XML.decode().encode("utf-16le"), XML.decode().encode("utf-16be"),
+                    b'\xef\xbb\xbf' + XML, b'<?xml version="1.0" encoding="ISO-8859-1"?>' + XML,
+                    b'<?xml version="1.0" encoding="UTF-16"?>' + XML,
+                    XML.replace(b"synthetic:company", b"synthetic:\xff"), XML[:-10]):
+            with self.subTest(raw=raw[:60]), self.assertRaises(ValueError):
+                parse_synthetic_instance(raw)
+
+    def test_ascii_numeric_lexical_contract(self):
+        for value in ("1٢", "1.٢", "1２"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                parse_synthetic_instance(XML.replace(b"9007199254740993.00", value.encode("utf-8")))
+        with self.assertRaises(ValueError):
+            parse_synthetic_instance(XML.replace(b"2025-12-31", "202５-12-31".encode("utf-8")))
+
     def test_no_facts(self):
         self.reject(XML.split(b"<n:Assets")[0] + b"</xbrl>")
 

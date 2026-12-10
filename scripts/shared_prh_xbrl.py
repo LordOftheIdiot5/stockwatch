@@ -27,8 +27,20 @@ def _tree(raw):
     if not isinstance(raw, bytes) or not 0 < len(raw) <= LIMIT:
         raise ValueError("invalid byte size")
     # Restrict to UTF-8; no alternate encodings or DTD processing.
-    raw.decode("utf-8", errors="strict")
+    # Synthetic contract: UTF-8 without BOM, no NUL or alternate declaration.
+    # Both passes consume the same decoded text; the digest remains raw bytes.
+    if raw.startswith(b"\xef\xbb\xbf") or b"\x00" in raw:
+        raise ValueError("unsupported XML encoding")
+    try:
+        text = raw.decode("utf-8", errors="strict")
+    except UnicodeError as exc:
+        raise ValueError("unsupported XML encoding") from exc
     parser = expat.ParserCreate(encoding="UTF-8", namespace_separator="}")
+    def declaration(version, encoding, standalone):
+        if version != "1.0" or (encoding is not None and encoding.lower() != "utf-8"):
+            raise ValueError("unsupported XML declaration")
+
+    parser.XmlDeclHandler = declaration
     parser.StartDoctypeDeclHandler = _fail
     parser.EntityDeclHandler = _fail
     parser.ExternalEntityRefHandler = _fail
@@ -49,8 +61,11 @@ def _tree(raw):
 
     parser.StartElementHandler = start
     parser.EndElementHandler = end
-    parser.Parse(raw, True)
-    return ET.fromstring(raw)
+    try:
+        parser.Parse(text, True)
+        return ET.fromstring(text)
+    except (expat.ExpatError, ET.ParseError) as exc:
+        raise ValueError("invalid XML") from exc
 
 
 def _one(parent, tag):
@@ -68,7 +83,7 @@ def _leaf(node):
 
 def _date(node):
     value = _leaf(node)
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
         raise ValueError("invalid date")
     date.fromisoformat(value)
     return value
@@ -138,7 +153,7 @@ def parse_synthetic_instance(raw):
         if not re.fullmatch(r"INF|-?[0-9]{1,2}", decimals or ""):
             raise ValueError("invalid decimals")
         value = _leaf(node)
-        if not re.fullmatch(r"-?(?:0|[1-9]\d{0,29})(?:\.\d{1,12})?", value):
+        if not re.fullmatch(r"-?(?:0|[1-9][0-9]{0,29})(?:\.[0-9]{1,12})?", value):
             raise ValueError("invalid decimal")
         key = (node.tag, start, end)
         if key in seen:
