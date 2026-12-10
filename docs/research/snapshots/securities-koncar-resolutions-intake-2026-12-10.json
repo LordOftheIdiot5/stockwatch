@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "scope": "post-meeting documentary evidence only; original frozen proposal packet unchanged",
+  "reviewedDate": "2026-12-10",
+  "reviewedAfter": "2026-12-10T13:30:00+01:00",
+  "sourcePublicationTimes": {
+    "parent": {
+      "notice": "https://eho.zse.hr/obavijesti-izdavatelja/view/69930",
+      "pdf": "https://eho.zse.hr/fileadmin/issuers/KOEI/GS-KOEI-22f327f62951a2d4491f23c8c75c37d0.pdf",
+      "publishedAt": "2026-12-10T13:30:00+01:00",
+      "publicationPrecision": "minute",
+      "pages": [
+        1,
+        2
+      ]
+    },
+    "dst": {
+      "notice": "https://eho.zse.hr/obavijesti-izdavatelja/view/69929",
+      "pdf": "https://eho.zse.hr/fileadmin/issuers/KODT/GS-KODT-7d4c15107ab7f4ca96f0f26709e87b7b.pdf",
+      "publishedAt": "2026-12-10T12:06:00+01:00",
+      "publicationPrecision": "minute",
+      "pages": [
+        1,
+        2
+      ]
+    }
+  },
+  "events": [
+    {
+      "eventId": "koei-proposal-20261029",
+      "listingId": "grid:XZAG:KOEI",
+      "mic": "XZAG",
+      "isin": "HRKOEIRA0009",
+      "shareClass": "ordinary",
+      "decisionStatus": "approved_implementation_pending",
+      "decisionDate": "2026-12-10",
+      "resolutionEffectiveDate": "2026-12-10",
+      "approvedUnitsOld": 1,
+      "approvedUnitsNew": 10,
+      "oldShares": 2572119,
+      "approvedPostShares": 25721190,
+      "actualPostSharesRegistered": null,
+      "statuteRegistrationDate": null,
+      "depositaryImplementationDate": null,
+      "firstAdjustedTradingSession": null,
+      "postActionIsin": null,
+      "priceAdjustmentAuthorized": false,
+      "source": "parent"
+    },
+    {
+      "eventId": "kodt-proposal-20261029",
+      "listingId": "grid:XZAG:KODT",
+      "mic": "XZAG",
+      "isin": "HRKODTRA0007",
+      "shareClass": "ordinary",
+      "decisionStatus": "approved_implementation_pending",
+      "decisionDate": "2026-12-10",
+      "resolutionEffectiveDate": "2026-12-10",
+      "approvedUnitsOld": 1,
+      "approvedUnitsNew": 40,
+      "oldShares": 388376,
+      "approvedPostShares": 15535040,
+      "actualPostSharesRegistered": null,
+      "statuteRegistrationDate": null,
+      "depositaryImplementationDate": null,
+      "firstAdjustedTradingSession": null,
+      "postActionIsin": null,
+      "priceAdjustmentAuthorized": false,
+      "source": "dst"
+    },
+    {
+      "eventId": "kodt2-proposal-20261029",
+      "listingId": "grid:XZAG:KODT2",
+      "mic": "XZAG",
+      "isin": "HRKODTPA0009",
+      "shareClass": "nonvoting_preferred",
+      "decisionStatus": "approved_implementation_pending",
+      "decisionDate": "2026-12-10",
+      "resolutionEffectiveDate": "2026-12-10",
+      "approvedUnitsOld": 1,
+      "approvedUnitsNew": 40,
+      "oldShares": 122856,
+      "approvedPostShares": 4914240,
+      "actualPostSharesRegistered": null,
+      "statuteRegistrationDate": null,
+      "depositaryImplementationDate": null,
+      "firstAdjustedTradingSession": null,
+      "postActionIsin": null,
+      "priceAdjustmentAuthorized": false,
+      "source": "dst"
+    }
+  ],
+  "issuerCapitalUnchangedEUR": {
+    "KOEI": 159471378,
+    "KODT": 20449280
+  },
+  "authorization": {
+    "collection": false,
+    "priceAdjustment": false,
+    "production": false
+  }
+}
