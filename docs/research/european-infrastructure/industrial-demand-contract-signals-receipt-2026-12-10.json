@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "baseline": "aa089067be6d016d9a24c5c0ec6cf9d8ad77c22c",
+  "pins": [
+    {
+      "commit": "aa089067be6d016d9a24c5c0ec6cf9d8ad77c22c",
+      "path": "docs/research/european-infrastructure/procurement-history-2026-12-10.json",
+      "blob": "f05b501229fb60e9e49571a2ed684e1c353264a1"
+    },
+    {
+      "commit": "aa089067be6d016d9a24c5c0ec6cf9d8ad77c22c",
+      "path": "docs/research/european-infrastructure/contract-evidence-2026-12-10.json",
+      "blob": "e64448e0517edb94ef98f13ea4786c8688716c7d"
+    },
+    {
+      "commit": "6ae7d8eef5f5cf79fec3d1b99ed80c1c25b6b92e",
+      "path": "docs/research/european-infrastructure/cenergy-company-intelligence-2026-12-10.json",
+      "blob": "2b5190c6d1a47a3a37262c02883154523e5b52db"
+    }
+  ],
+  "validation": {
+    "method": "Direct JavaScript execution of exact module and test functions against connector-fetched actual retained data; not native Node",
+    "passed": 19,
+    "tests": [
+      "205 unique notices",
+      "76 award queue",
+      "Poland transformer concentration",
+      "Germany switchgear concentration",
+      "contract net amount",
+      "contract notice lag",
+      "secondary amounts excluded",
+      "Cenergy linked notice",
+      "no incremental backlog or revenue",
+      "framework kept separate",
+      "order independent cells",
+      "duplicate notice rejected",
+      "unknown CPV rejected",
+      "unknown contract rejected",
+      "duplicate issuer report rejected",
+      "incorrect contract sum rejected",
+      "incorrect notice link rejected",
+      "publication escalation rejected",
+      "input preserved"
+    ]
+  },
+  "report": {
+    "kind": "industrial_demand_contract_review",
+    "asOf": "2026-12-10",
+    "history": {
+      "start": "2026-11-03",
+      "end": "2026-12-09",
+      "uniqueNotices": 205,
+      "awardNotices": 76,
+      "reviewed": 6,
+      "unreviewed": 70,
+      "noticeCountsAreNotOrders": true
+    },
+    "cells": [
+      {
+        "country": "POL",
+        "family": "transformers",
+        "tenders": 25,
+        "awardNotices": 13,
+        "noticeIds": [
+          "765042-2026",
+          "765389-2026",
+          "766729-2026",
+          "767027-2026",
+          "767096-2026",
+          "769181-2026",
+          "773053-2026",
+          "773702-2026",
+          "781303-2026",
+          "782001-2026",
+          "787204-2026",
+          "789591-2026",
+          "789804-2026",
+          "790856-2026",
+          "791905-2026",
+          "791985-2026",
+          "793047-2026",
+          "793224-2026",
+          "793668-2026",
+          "799162-2026",
+          "804586-2026",
+          "804658-2026",
+          "806229-2026",
+          "813139-2026",
+          "816159-2026",
+          "819172-2026",
+          "823197-2026",
+          "831277-2026",
+          "831810-2026",
+          "839950-2026",
+          "840924-2026",
+          "841131-2026",
+          "848063-2026",
+          "848172-2026",
+          "849934-2026",
+          "850925-2026",
+          "851513-2026",
+          "854054-2026"
+        ],
+        "total": 38
+      },
+      {
+        "country": "DEU",
+        "family": "switchgear",
+        "tenders": 17,
+        "awardNotices": 2,
+        "noticeIds": [
+          "768582-2026",
+          "769110-2026",
+          "775070-2026",
+          "775200-2026",
+          "782645-2026",
+          "783832-2026",
+          "790722-2026",
+          "795779-2026",
+          "798344-2026",
+          "812317-2026",
+          "821306-2026",
+          "828604-2026",
+          "828764-2026",
+          "829761-2026",
+          "830770-2026",
+          "833170-2026",
+          "852524-2026",
+          "852911-2026",
+          "854448-2026"
+        ],
+        "total": 19
+      },
+      {
+        "country": "DEU",
+        "family": "transformers",
+        "tenders": 7,
+        "awardNotices": 6,
+        "noticeIds": [
+          "760485-2026",
+          "762059-2026",
+          "766490-2026",
+          "769110-2026",
+          "769430-2026",
+          "782645-2026",
+          "783162-2026",
+          "801131-2026",
+          "811438-2026",
+          "830770-2026",
+          "832016-2026",
+          "837358-2026",
+          "852524-2026"
+        ],
+        "total": 13
+      },
+      {
+        "country": "SVN",
+        "family": "transformers",
+        "tenders": 7,
+        "awardNotices": 4,
+        "noticeIds": [
+          "761171-2026",
+          "778594-2026",
+          "790015-2026",
+          "791226-2026",
+          "804635-2026",
+          "809625-2026",
+          "817888-2026",
+          "821305-2026",
+          "836996-2026",
+          "839661-2026",
+          "843216-2026"
+        ],
+        "total": 11
+      },
+      {
+        "country": "AUT",
+        "family": "transformers",
+        "tenders": 6,
+        "awardNotices": 4,
+        "noticeIds": [
+          "772312-2026",
+          "773977-2026",
+          "774562-2026",
+          "786449-2026",
+          "797452-2026",
+          "826814-2026",
+          "828399-2026",
+          "842131-2026",
+          "842491-2026",
+          "845926-2026"
+        ],
+        "total": 10
+      },
+      {
+        "country": "CHE",
+        "family": "switchgear",
+        "tenders": 8,
+        "awardNotices": 2,
+        "noticeIds": [
+          "769729-2026",
+          "771549-2026",
+          "776541-2026",
+          "799216-2026",
+          "805270-2026",
+          "806028-2026",
+          "824101-2026",
+          "834002-2026",
+          "840694-2026",
+          "841351-2026"
+        ],
+        "total": 10
+      },
+      {
+        "country": "SVK",
+        "family": "transformers",
+        "tenders": 4,
+        "awardNotices": 3,
+        "noticeIds": [
+          "778906-2026",
+          "788154-2026",
+          "793495-2026",
+          "808714-2026",
+          "819090-2026",
+          "849811-2026",
+          "851526-2026"
+        ],
+        "total": 7
+      },
+      {
+        "country": "AUT",
+        "family": "switchgear",
+        "tenders": 0,
+        "awardNotices": 6,
+        "noticeIds": [
+          "789909-2026",
+          "790314-2026",
+          "792523-2026",
+          "794916-2026",
+          "796011-2026",
+          "834337-2026"
+        ],
+        "total": 6
+      },
+      {
+        "country": "CZE",
+        "family": "transformers",
+        "tenders": 1,
+        "awardNotices": 5,
+        "noticeIds": [
+          "760462-2026",
+          "793955-2026",
+          "825455-2026",
+          "834458-2026",
+          "837546-2026",
+          "852540-2026"
+        ],
+        "total": 6
+      },
+      {
+        "country": "ITA",
+        "family": "transformers",
+        "tenders": 2,
+        "awardNotices": 4,
+        "noticeIds": [
+          "784484-2026",
+          "800825-2026",
+          "821499-2026",
+          "829636-2026",
+          "845058-2026",
+          "853206-2026"
+        ],
+        "total": 6
+      },
+      {
+        "country": "SVK",
+        "family": "switchgear",
+        "tenders": 5,
+        "awardNotices": 1,
+        "noticeIds": [
+          "764086-2026",
+          "766871-2026",
+          "778906-2026",
+          "808714-2026",
+          "825122-2026",
+          "835467-2026"
+        ],
+        "total": 6
+      },
+      {
+        "country": "CHE",
+        "family": "transformers",
+        "tenders": 4,
+        "awardNotices": 1,
+        "noticeIds": [
+          "775087-2026",
+          "806028-2026",
+          "811631-2026",
+          "817985-2026",
+          "830475-2026"
+        ],
+        "total": 5
+      },
+      {
+        "country": "EST",
+        "family": "switchgear",
+        "tenders": 0,
+        "awardNotices": 5,
+        "noticeIds": [
+          "770874-2026",
+          "773798-2026",
+          "776666-2026",
+          "782594-2026",
+          "824048-2026"
+        ],
+        "total": 5
+      },
+      {
+        "country": "BGR",
+        "family": "transformers",
+        "tenders": 3,
+        "awardNotices": 1,
+        "noticeIds": [
+          "787700-2026",
+          "788360-2026",
+          "811851-2026",
+          "828759-2026"
+        ],
+        "total": 4
+      },
+      {
+        "country": "LTU",
+        "family": "transformers",
+        "tenders": 4,
+        "awardNotices": 0,
+        "noticeIds": [
+          "767985-2026",
+          "778059-2026",
+          "821489-2026",
+          "826730-2026"
+        ],
+        "total": 4
+      },
+      {
+        "country": "LVA",
+        "family": "transformers",
+        "tenders": 2,
+        "awardNotices": 2,
+        "noticeIds": [
+          "761124-2026",
+          "790852-2026",
+          "794716-2026",
+          "851925-2026"
+        ],
+        "total": 4
+      },
+      {
+        "country": "MLT",
+        "family": "cables",
+        "tenders": 4,
+        "awardNotices": 0,
+        "noticeIds": [
+          "761170-2026",
+          "762189-2026",
+          "828659-2026",
+          "831572-2026"
+        ],
+        "total": 4
+      },
+      {
+        "country": "SWE",
+        "family": "transformers",
+        "tenders": 3,
+        "awardNotices": 1,
+        "noticeIds": [
+          "762314-2026",
+          "773251-2026",
+          "850584-2026",
+          "854713-2026"
+        ],
+        "total": 4
+      },
+      {
+        "country": "CHE",
+        "family": "cables",
+        "tenders": 2,
+        "awardNotices": 1,
+        "noticeIds": [
+          "766202-2026",
+          "795436-2026",
+          "843192-2026"
+        ],
+        "total": 3
+      },
+      {
+        "country": "DNK",
+        "family": "transformers",
+        "tenders": 0,
+        "awardNotices": 3,
+        "noticeIds": [
+          "771500-2026",
+          "773940-2026",
+          "822398-2026"
+        ],
+        "total": 3
+      },
+      {
+        "country": "FRA",
+        "family": "transformers",
+        "tenders": 3,
+        "awardNotices": 0,
+        "noticeIds": [
+          "763171-2026",
+          "810115-2026",
+          "855179-2026"
+        ],
+        "total": 3
+      },
+      {
+        "country": "NLD",
+        "family": "transformers",
+        "tenders": 2,
+        "awardNotices": 1,
+        "noticeIds": [
+          "769523-2026",
+          "771645-2026",
+          "833806-2026"
+        ],
+        "total": 3
+      },
+      {
+        "country": "POL",
+        "family": "cables",
+        "tenders": 3,
+        "awardNotices": 0,
+        "noticeIds": [
+          "768855-2026",
+          "805799-2026",
+          "837780-2026"
+        ],
+        "total": 3
+      },
+      {
+        "country": "POL",
+        "family": "converters",
+        "tenders": 3,
+        "awardNotices": 0,
+        "noticeIds": [
+          "773053-2026",
+          "789591-2026",
+          "804586-2026"
+        ],
+        "total": 3
+      },
+      {
+        "country": "BEL",
+        "family": "transformers",
+        "tenders": 1,
+        "awardNotices": 1,
+        "noticeIds": [
+          "760429-2026",
+          "832475-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "CYP",
+        "family": "transformers",
+        "tenders": 2,
+        "awardNotices": 0,
+        "noticeIds": [
+          "808554-2026",
+          "824853-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "CZE",
+        "family": "cables",
+        "tenders": 0,
+        "awardNotices": 2,
+        "noticeIds": [
+          "768741-2026",
+          "790050-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "DEU",
+        "family": "converters",
+        "tenders": 1,
+        "awardNotices": 1,
+        "noticeIds": [
+          "769110-2026",
+          "799613-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "ESP",
+        "family": "switchgear",
+        "tenders": 1,
+        "awardNotices": 1,
+        "noticeIds": [
+          "775849-2026",
+          "840930-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "EST",
+        "family": "transformers",
+        "tenders": 1,
+        "awardNotices": 1,
+        "noticeIds": [
+          "776160-2026",
+          "802658-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "FIN",
+        "family": "transformers",
+        "tenders": 1,
+        "awardNotices": 1,
+        "noticeIds": [
+          "833754-2026",
+          "849483-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "GRC",
+        "family": "transformers",
+        "tenders": 2,
+        "awardNotices": 0,
+        "noticeIds": [
+          "765641-2026",
+          "833840-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "HUN",
+        "family": "transformers",
+        "tenders": 1,
+        "awardNotices": 1,
+        "noticeIds": [
+          "782474-2026",
+          "828654-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "ISL",
+        "family": "switchgear",
+        "tenders": 2,
+        "awardNotices": 0,
+        "noticeIds": [
+          "786977-2026",
+          "809675-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "ROU",
+        "family": "transformers",
+        "tenders": 2,
+        "awardNotices": 0,
+        "noticeIds": [
+          "785656-2026",
+          "804083-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "SVK",
+        "family": "cables",
+        "tenders": 1,
+        "awardNotices": 1,
+        "noticeIds": [
+          "764086-2026",
+          "825122-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "SWE",
+        "family": "switchgear",
+        "tenders": 2,
+        "awardNotices": 0,
+        "noticeIds": [
+          "816666-2026",
+          "844556-2026"
+        ],
+        "total": 2
+      },
+      {
+        "country": "CZE",
+        "family": "converters",
+        "tenders": 0,
+        "awardNotices": 1,
+        "noticeIds": [
+          "827947-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "DEU",
+        "family": "cables",
+        "tenders": 1,
+        "awardNotices": 0,
+        "noticeIds": [
+          "781819-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "ESP",
+        "family": "cables",
+        "tenders": 1,
+        "awardNotices": 0,
+        "noticeIds": [
+          "790639-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "ESP",
+        "family": "transformers",
+        "tenders": 0,
+        "awardNotices": 1,
+        "noticeIds": [
+          "840930-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "FRA",
+        "family": "cables",
+        "tenders": 1,
+        "awardNotices": 0,
+        "noticeIds": [
+          "776588-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "GRC",
+        "family": "cables",
+        "tenders": 0,
+        "awardNotices": 1,
+        "noticeIds": [
+          "844749-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "ISL",
+        "family": "transformers",
+        "tenders": 1,
+        "awardNotices": 0,
+        "noticeIds": [
+          "849163-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "ITA",
+        "family": "cables",
+        "tenders": 1,
+        "awardNotices": 0,
+        "noticeIds": [
+          "831734-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "NLD",
+        "family": "converters",
+        "tenders": 1,
+        "awardNotices": 0,
+        "noticeIds": [
+          "827748-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "NOR",
+        "family": "cables",
+        "tenders": 1,
+        "awardNotices": 0,
+        "noticeIds": [
+          "797281-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "PRT",
+        "family": "transformers",
+        "tenders": 1,
+        "awardNotices": 0,
+        "noticeIds": [
+          "849401-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "ROU",
+        "family": "cables",
+        "tenders": 0,
+        "awardNotices": 1,
+        "noticeIds": [
+          "782455-2026"
+        ],
+        "total": 1
+      },
+      {
+        "country": "ROU",
+        "family": "converters",
+        "tenders": 1,
+        "awardNotices": 0,
+        "noticeIds": [
+          "812609-2026"
+        ],
+        "total": 1
+      }
+    ],
+    "signedContracts": [
+      {
+        "noticeId": "848172-2026",
+        "issuerReport": "54/2026",
+        "supplier": "ELEKTROTIM S.A.",
+        "buyer": "PGE Energia Odnawialna S.A.",
+        "netPLN": 77230000,
+        "contractDate": "2026-11-06",
+        "noticeDate": "2026-12-07",
+        "publicationLagDays": 31,
+        "projects": [
+          "Lotnisko",
+          "Ścieki",
+          "Wojciechowo",
+          "Pelplin"
+        ]
+      },
+      {
+        "noticeId": "849934-2026",
+        "issuerReport": "53/2026",
+        "supplier": "ELEKTROTIM S.A.",
+        "buyer": "PGE Energia Odnawialna S.A.",
+        "netPLN": 254448000,
+        "contractDate": "2026-11-06",
+        "noticeDate": "2026-12-07",
+        "publicationLagDays": 31,
+        "projects": [
+          "Lotnisko",
+          "Ścieki",
+          "Wojciechowo",
+          "Pelplin"
+        ]
+      }
+    ],
+    "confirmedNetPLN": 331678000,
+    "other": [
+      {
+        "noticeId": "851513-2026",
+        "state": "secondary_award_reported",
+        "valueEligible": false
+      },
+      {
+        "noticeId": "854054-2026",
+        "state": "primary_access_blocked",
+        "valueEligible": false
+      },
+      {
+        "noticeId": "854448-2026",
+        "state": "primary_access_blocked",
+        "valueEligible": false
+      },
+      {
+        "noticeId": "854713-2026",
+        "state": "secondary_cancellation_reported",
+        "valueEligible": false
+      }
+    ],
+    "cenergyPortfolio": [
+      {
+        "id": "aegean-framework-lot-a",
+        "noticeId": null,
+        "stage": "framework_award",
+        "approximateValueEUR": 1150000000,
+        "announcement": "2026-06-25",
+        "noticeDate": null,
+        "announcementToNoticeDays": null,
+        "backlogAlreadyIncludes": "2026-06-30",
+        "incrementalBacklogClaimAuthorized": false,
+        "revenueClaimAuthorized": false
+      },
+      {
+        "id": "corinth-kos",
+        "noticeId": "844749-2026",
+        "stage": "issuer_signed_turnkey",
+        "approximateValueEUR": 1500000000,
+        "announcement": "2026-11-09",
+        "noticeDate": "2026-12-04",
+        "announcementToNoticeDays": 25,
+        "backlogAlreadyIncludes": "2026-09-30",
+        "incrementalBacklogClaimAuthorized": false,
+        "revenueClaimAuthorized": false
+      }
+    ],
+    "limitations": [
+      "Publication lag is calendar days between documented contract or announcement and notice, not collection latency.",
+      "Country/equipment overlap is not supplier attribution.",
+      "Contract sums exclude secondary awards; Cenergy framework and signed values are not summed and are already included in reported backlog.",
+      "No verified original TED bytes or commercial rights."
+    ],
+    "productionAuthorized": false,
+    "publicationAuthorized": false
+  },
+  "publicationAuthorized": false
+}
