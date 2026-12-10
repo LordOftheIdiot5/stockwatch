@@ -4,20 +4,12 @@
 import {archiveIndexPlan} from "../../scripts/nordl-archive-index-cf01.mjs";
 import {preparePortCanary,validateCanaryApproval,TARGET} from "./port-throughput-canary-preflight.mjs";
 import {retrievePortVersion} from "./port-throughput-current.mjs";
-import {EXPECTED_SCHEMA} from "./port-throughput-storage-schema.mjs";
+import {verifyPortArchiveSchema as schema} from "./port-throughput-storage-schema.mjs";
 const RUN="receipt_sha,run_id,attempt,revision,checked_at,object_key,verified_objects,verified_bytes,created_objects,reused_objects";
 const DATA="receipt_sha,dataset,partition_day,status,verified_bytes,records,observations,series,source_date,object_sha";
 const COLS="content_sha,object_key,dataset,byte_count,observations,series,through_date,first_indexed_check,response_sha,source_url,license";
 const TABLE="nordl_port_archive_versions_v2";
-const TOKEN=/'(?:''|[^'])*'|"(?:""|[^"])*"|[A-Za-z_][A-Za-z_0-9]*|\d+|\s+|[^\s]/g;
-function tokens(s){if(typeof s!=="string"||s.length>32768)throw Error("schema-sql");const t=s.match(TOKEN).filter(x=>!/^\s+$/.test(x)).map(x=>/^[\x27"]/.test(x)?x:x.toLowerCase());if(t.slice(2,5).join(" ")==="if not exists")t.splice(2,3);return JSON.stringify(t);}
 async function all(db,sql,args=[]){const r=await db.prepare(sql).bind(...args).all();if(r?.success!==true||!Array.isArray(r.results))throw Error("d1-query");return r.results;}
-async function schema(db){
- const actual=await all(db,"SELECT type,name,tbl_name,sql FROM sqlite_master WHERE substr(name,1,7)!='sqlite_' AND substr(name,1,4)!='_cf_' ORDER BY name");
- const want=EXPECTED_SCHEMA.map(sql=>{const m=/^CREATE (TABLE|INDEX) (\w+)(?: ON (\w+))?/.exec(sql);return [m[1].toLowerCase(),m[2],m[3]||m[2],tokens(sql)];}).sort((a,b)=>a[1].localeCompare(b[1]));
- const got=actual.map(r=>[r.type,r.name,r.tbl_name,tokens(r.sql)]).sort((a,b)=>a[1].localeCompare(b[1]));
- if(JSON.stringify(got)!==JSON.stringify(want))throw Error("expanded-schema-required");
-}
 async function bounded(bucket,key,max){
  const obj=await bucket.get(key);
  if(obj===null)return null;
@@ -42,7 +34,7 @@ async function verifyReceipt(bucket,db,approval){
  if(JSON.stringify(tuples(run,RUN))!==JSON.stringify([plan.run])||JSON.stringify(order(tuples(rows,DATA)))!==JSON.stringify(order(plan.rows)))throw Error("archive-receipt-index-mismatch");
  return plan.rows.length;
 }
-function writeGate(approval,write,at){
+export function writeGate(approval,write,at){
  validateCanaryApproval(approval,at);
  if(!write||write.scope!=="single-port-version-storage-write"||write.contentSha256!==approval.contentSha256||write.archiveReceiptSha!==approval.archiveReceiptSha||write.expiresAt!==approval.expiresAt||write.bucket!==TARGET.bucket||write.databaseId!==TARGET.databaseId||write.bindingInventoryVerified!==true)throw Error("storage-write-not-approved");
 }
@@ -91,4 +83,20 @@ export async function executePortStorageCanary({bucket,db,snapshot,fetcher,appro
  if(repeat.putAttempts||repeat.insertAttempts)throw Error("duplicate-write-attempt");
  await schema(db);
  return {scope:"single-port-version-storage-canary",contentSha256:receipt.contentSha256,responseSha256:receipt.responseSha256,observations:receipt.observations,series:receipt.series,bytes:receipt.bytes,expandedSchemaVerified:true,ordinaryArchiveReceiptVerified:true,ordinaryArchiveReceiptRows:receiptRows,first,repeat,productionWrites: first.objectsCreated+first.versionsCreated,publicPublication:false,pointerWrites:0};
+}
+
+// Read-only readiness RPC helper. Binding identity is still verified by deployed configuration.
+// No provider acquisition, writes, pointer mutation or receipt payload returned.
+export async function inspectPortStorageReadiness(bucket,db,at=new Date().toISOString()){
+ await schema(db);
+ const rows=await all(db,"SELECT receipt_sha,checked_at FROM nordl_archive_verification_runs ORDER BY checked_at DESC LIMIT 1");
+ if(rows.length===0)return {status:"ordinary-receipt-missing",expandedSchemaVerified:true,storageWrites:0};
+ const row=rows[0], t=Date.parse(row.checked_at), now=Date.parse(at);
+ if(!Number.isFinite(t)||!Number.isFinite(now)||!/^[a-f0-9]{64}$/.test(row.receipt_sha))throw Error("invalid-latest-receipt");
+ const receiptCheckedAt=new Date(t).toISOString();
+ const base={expandedSchemaVerified:true,receiptSha:row.receipt_sha,receiptCheckedAt,storageWrites:0};
+ if(t<=Date.parse("2026-12-08T19:42:00.000Z"))return {...base,status:"pre-expansion-receipt"};
+ if(t>now||now-t>86400000)return {...base,status:"receipt-outside-window"};
+ const receiptRows=await verifyReceipt(bucket,db,{archiveReceiptSha:row.receipt_sha,archiveReceiptCheckedAt:receiptCheckedAt});
+ return {...base,status:"readiness-verified",ordinaryArchiveReceiptRows:receiptRows};
 }

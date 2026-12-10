@@ -2,16 +2,21 @@
 import {inspectPortArchive} from "./port-throughput-r2.mjs";
 import {acceptPortIndexFixture} from "./port-throughput-d1.mjs";
 import {retrievePortVersion,retrieveCurrentPort,promotePortFixture,POINTER_KEY} from "./port-throughput-current.mjs";
+import {readPortDashboard} from "./port-throughput-dashboard-reader.mjs";
 export default {async fetch(request,env){
   try{
-    const {snapshot,operation="stage",variant="base",sha,expectedCurrent=null,approvedAt="2026-12-08T15:10:00.000Z"}=await request.json();
+    const {snapshot,operation="stage",variant="base",sha,expectedCurrent=null,approvedAt="2026-12-08T15:10:00.000Z",checkedAt="2026-12-08T15:09:24.000Z",enabled=false}=await request.json();
     const bucket=env.FIXTURE,db=env.INDEX;
     const rows=snapshot.series.flatMap(s=>s.history.map(p=>({indicator:{id:"IS.SHP.GOOD.TU"},countryiso3code:s.countryCode,date:p.date.slice(0,4),value:p.value})));
     if(variant==="revision")rows[0].value+=1;
     if(variant==="addition"){const p=rows.find(p=>p.countryiso3code==="WLD"&&p.date==="2024");rows.push({...p,date:"2025"});}
     if(variant==="revision2")rows[0].value+=2;
     const raw=new TextEncoder().encode(JSON.stringify([{pages:1},rows]));
-    const checkedAt="2026-12-08T15:09:24.000Z";
+    if(operation==="dashboard"){
+      let r2Reads=0,d1Queries=0;
+      const r=await readPortDashboard({enabled,now:Date.parse("2026-12-09T02:00:00.000Z"),fallback:snapshot,bucket:{get:k=>{r2Reads++;return bucket.get(k);}},db:{prepare:q=>{d1Queries++;return db.prepare(q);}}});
+      return Response.json({...r,r2Reads,d1Queries});
+    }
     if(operation==="stage"){
       const c=await inspectPortArchive(snapshot,raw,checkedAt);
       const r=await acceptPortIndexFixture(bucket,db,snapshot,raw,{checkedAt,approvedFixtureDigest:c.contentSha256});

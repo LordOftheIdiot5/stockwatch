@@ -3,7 +3,7 @@ Read the public coverage metadata only; never request or persist quote rows.
 """
 import argparse,json,re
 from collections import Counter
-from datetime import datetime,timezone,timedelta
+from datetime import date,datetime,timezone,timedelta
 from pathlib import Path
 from urllib.request import Request,urlopen
 from live_coverage_readback_n51 import Audit,URL
@@ -24,8 +24,10 @@ def reviewed_mics(path=None):
 def count(s):
     if not re.fullmatch(r"[0-9]+",s):raise ValueError("invalid count")
     return int(s)
-def parse(body,base,expansion,reviewed=None):
+def parse(body,base,expansion,reviewed=None,*,as_of=None):
     reviewed=reviewed_mics() if reviewed is None else reviewed
+    as_of=as_of if as_of is not None else datetime.now(timezone.utc).date()
+    if type(as_of) is not date:raise ValueError("coverage date")
     if base.get("schemaVersion")!=1 or expansion.get("schemaVersion")!=1 or expansion["baselineCount"]!=len(base["records"]):raise ValueError("inventory contract")
     inventory={r["id"]:("original",r) for r in base["records"]}
     if len(inventory)!=len(base["records"]):raise ValueError("duplicate baseline")
@@ -33,9 +35,18 @@ def parse(body,base,expansion,reviewed=None):
         if r["id"] in inventory or r["baselineMember"] is not False:raise ValueError("duplicate or invalid expansion")
         inventory[r["id"]]=("expansion",r)
     p=Audit();p.feed(body);p.close()
-    if not p.total or len(p.tables)!=3:raise ValueError("coverage page contract")
+    if not p.total or len(p.tables)!=3 or not all(p.tables):raise ValueError("coverage page contract")
     covered,universe,added,baseline=p.total
     if universe!=len(inventory) or covered!=baseline+added or not 0<=baseline<=covered<=universe:raise ValueError("coverage count")
+    # Match the display Worker: original valid dated IDs at or before UTC day;
+    # reference-only expansion contributes no baseline. Reviewed Oslo MIC overrides original MIC.
+    def eligible_date(value):
+        if not isinstance(value,str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}",value):return False
+        try:return date.fromisoformat(value)<=as_of
+        except ValueError:return False
+    baseline_ids={ident for ident,(cohort,ref) in inventory.items() if cohort=="original" and eligible_date(ref.get("priceDate"))}
+    if len(baseline_ids)!=baseline:raise ValueError("baseline identity count")
+    effective={ident:(reviewed.get(ident,ref.get("mic")) if cohort=="original" else ref.get("mic")) or "Unknown" for ident,(cohort,ref) in inventory.items()}
     if p.tables[0][0]!=["Market","Listings","Covered","Remaining","ISIN mapping available","Mapping needed"] or p.tables[1][0]!=["Source","Eligible listings","Additional to baseline","Exclusive"] or p.tables[2][0]!=["Listing","Primary MIC","Inventory ID","Next identity step"]:raise ValueError("table schema")
     venues={}
     for row in p.tables[0][1:]:
@@ -44,6 +55,7 @@ def parse(body,base,expansion,reviewed=None):
         if total!=n+missing or missing!=mapped+unmapped:raise ValueError("venue arithmetic")
         venues[mic]={"mic":mic,"listings":total,"covered":n,"remaining":missing,"mapped":mapped,"unmapped":unmapped}
     if sum(x["listings"] for x in venues.values())!=universe or sum(x["covered"] for x in venues.values())!=covered:raise ValueError("venue totals")
+    if {mic:v["listings"] for mic,v in venues.items()}!=dict(Counter(effective.values())):raise ValueError("venue inventory mismatch")
     src={}
     for row in p.tables[1][1:]:
         if len(row)!=4 or row[0] in src or row[0] not in SOURCES|OPTIONAL_SOURCES:raise ValueError("source row")
@@ -57,7 +69,8 @@ def parse(body,base,expansion,reviewed=None):
         name,mic,ident,state=row
         if ident not in inventory or ident in missing or mic not in venues or state not in (MAPPED,UNMAPPED):raise ValueError("missing identity")
         cohort,ref=inventory[ident]
-        if ref.get("mic") and ref["mic"]!=mic and reviewed.get(ident)!=mic:raise ValueError("MIC changed")
+        if effective[ident]!=mic:raise ValueError("MIC changed")
+        if ident in baseline_ids:raise ValueError("dated baseline listing marked missing")
         if cohort=="expansion" and ref["name"]!=name:raise ValueError("expanded name changed")
         mapped=state==MAPPED
         missing[ident]={"id":ident,"name":name,"mic":mic,"cohort":cohort,"identityMappingAvailable":mapped,"next":"review_permitted_source_and_observation" if mapped else "review_exact_listing_identity"}

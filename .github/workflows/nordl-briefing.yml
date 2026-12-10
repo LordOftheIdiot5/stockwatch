@@ -81,6 +81,15 @@ jobs:
           assert d['daily']['stockwatch'] is not None
           live=d["daily"].get("currentPriceCoverage")
           if live: assert live["combined"]==live["baseline"]+live["additional"] and live["universe"]==d["daily"]["stockwatch"]["listings"]
+          recovery=d["daily"].get("priceRecovery")
+          if recovery is not None:
+              assert recovery["scope"]=="review_only_price_recovery_aggregates"
+              assert live and recovery["remaining"]==live["universe"]-live["combined"]
+              assert recovery["mappingAvailable"]+recovery["mappingNeeded"]==recovery["remaining"]
+              assert sum(v["remaining"] for v in recovery["byVenue"])==recovery["remaining"]
+              assert sum(v["remaining"] for v in recovery["byCohort"].values())==recovery["remaining"]
+              assert all(set(v)=={"mic","remaining","mapped","unmapped"} for v in recovery["byVenue"])
+          else: assert "priceRecovery" in d["unavailable"]
           assert d['weekly']['start']<=d['weekly']['end']<d['asOf']
           coverage=d['daily'].get('sentinelCryptoCoverage')
           if coverage:
@@ -109,6 +118,8 @@ jobs:
           p=Path(os.environ['RUNNER_TEMP'])/'briefing/public'
           assert 'sentinelCryptoCoverage' not in json.loads((p/'briefing.json').read_text())['daily']
           assert 'id="sentinel-crypto-coverage"' not in (p/'briefing.html').read_text()
+          assert "priceRecovery" not in json.loads((p/'briefing.json').read_text())['daily']
+          assert 'id="price-recovery"' not in (p/'briefing.html').read_text()
           PY
       - uses: actions/upload-artifact@v4
         with:

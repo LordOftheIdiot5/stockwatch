@@ -113,6 +113,39 @@ class BriefingTests(unittest.TestCase):
         self.assertIn("original inventory only",b.render(r))
         extra["records"][0]["id"]="a"
         with self.assertRaises(ValueError):b.coverage(self.stock,self.as_of,extra)
+    def test_price_recovery_review_aggregates(self):
+        from test_expanded_price_recovery_n75 import fixture
+        html,stock,extra=fixture()
+        stock.update(generated=self.stock["generated"],summary=self.stock["summary"])
+        stock["records"][0]["priceDate"]="2026-12-01"
+        extra["reviewed"]="2026-12-02"
+        extra["records"][0].update(priceDate=None,priceStatus="not_connected")
+        def build(body,public=False):
+            return b.build(stock,self.freight,self.energy,self.leivro,self.as_of,live_html=body,observed_at="2026-12-02T13:00:00+00:00",expansion=extra,public_aggregate=public)
+        report=build(html);g=report["daily"]["priceRecovery"]
+        self.assertEqual((g["remaining"],g["mappingAvailable"],g["mappingNeeded"]),(1,1,0))
+        self.assertEqual(g["byVenue"],[{"mic":"XETR","remaining":1,"mapped":1,"unmapped":0}])
+        self.assertNotIn("missing",g)
+        self.assertNotIn("grid:XETR:C",str(g))
+        self.assertIn('id="price-recovery"',b.render(report))
+        bad=build(html.replace("grid:XETR:C","unknown"))
+        self.assertIsNone(bad["daily"]["priceRecovery"])
+        self.assertEqual(bad["daily"]["currentPriceCoverage"]["combined"],2)
+        self.assertIn("priceRecovery",bad["unavailable"])
+        import re
+        from unittest.mock import patch
+        for match in re.finditer(r"<table>.*?</table>",html):
+            broken=build(html[:match.start()]+"<table></table>"+html[match.end():])
+            self.assertIsNone(broken["daily"]["priceRecovery"])
+            self.assertEqual(broken["daily"]["currentPriceCoverage"]["combined"],2)
+        with patch("expanded_price_recovery_n75.reviewed_mics",side_effect=OSError("fixture")):
+            broken=build(html)
+            self.assertIsNone(broken["daily"]["priceRecovery"])
+            self.assertEqual(broken["daily"]["currentPriceCoverage"]["combined"],2)
+        self.assertIsNotNone(build(html.replace("/Cboe snapshots","/Cboe/LSEG/TRADEcho/Marketstack snapshots"))["daily"]["priceRecovery"])
+        public=build(html,True)
+        self.assertNotIn("priceRecovery",public["daily"])
+        self.assertNotIn('id="price-recovery"',b.render(public))
     def test_graph_review_only_render(self):
         from nordl_evidence_graph_n75 import graph
         root=Path(__file__).resolve().parents[1]/"data"

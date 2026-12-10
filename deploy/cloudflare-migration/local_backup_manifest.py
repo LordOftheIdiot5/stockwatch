@@ -73,7 +73,17 @@ def create(root, names):
         handle.write(raw)
     return {"files": len(doc["files"]), "bytes": sum(r["bytes"] for r in doc["files"]), "manifestSha256": hashlib.sha256(raw).hexdigest(), "scope": doc["scope"]}
 
-def verify(root):
+def unique_object(pairs):
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError("duplicate manifest key")
+        out[key] = value
+    return out
+
+def verify(root, expected_sha256=None):
+    if expected_sha256 is not None and (not isinstance(expected_sha256, str) or not HEX.fullmatch(expected_sha256)):
+        raise ValueError("invalid expected manifest digest")
     root = root_path(root)
     path = root / NAME
     s = checked(path)
@@ -83,8 +93,11 @@ def verify(root):
         raw = f.read(MAX_MANIFEST+1)
     if len(raw) != s.st_size:
         raise ValueError("manifest changed")
-    doc = json.loads(raw)
-    if not isinstance(doc, dict) or set(doc) != {"schemaVersion", "scope", "files"} or doc["schemaVersion"] != 1 or doc["scope"] != "local-explicit-files-only" or not isinstance(doc["files"], list):
+    manifest_sha = hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and manifest_sha != expected_sha256:
+        raise ValueError("manifest digest mismatch")
+    doc = json.loads(raw, object_pairs_hook=unique_object)
+    if not isinstance(doc, dict) or set(doc) != {"schemaVersion", "scope", "files"} or type(doc["schemaVersion"]) is not int or doc["schemaVersion"] != 1 or doc["scope"] != "local-explicit-files-only" or not isinstance(doc["files"], list):
         raise ValueError("manifest contract")
     rows = doc["files"]
     if any(not isinstance(r, dict) or set(r) != {"path","bytes","sha256"} or type(r["bytes"]) is not int or r["bytes"] < 1 or not isinstance(r["sha256"], str) or not HEX.fullmatch(r["sha256"]) for r in rows):
@@ -93,18 +106,21 @@ def verify(root):
     expected = {r["path"]:r for r in rows}
     if any(digest(root, n) != expected[n] for n in names):
         raise ValueError("checksum mismatch")
-    return {"files": len(rows), "bytes": sum(r["bytes"] for r in rows), "manifestSha256": hashlib.sha256(raw).hexdigest(), "scope": doc["scope"], "verified": True}
+    return {"files": len(rows), "bytes": sum(r["bytes"] for r in rows), "manifestSha256": manifest_sha, "scope": doc["scope"], "verified": True, "expectedManifestMatched": expected_sha256 is not None}
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode", choices=["create","verify"])
     p.add_argument("--root", required=True)
     p.add_argument("--file", action="append")
+    p.add_argument("--expected-manifest-sha256", help="Separately retained trusted manifest digest (verify only)")
     a = p.parse_args()
+    if a.mode == "create" and a.expected_manifest_sha256 is not None:
+        p.error("--expected-manifest-sha256 is only for verify")
     if a.mode == "verify" and a.file:
         p.error("--file is only for create")
     try:
-        out = create(a.root, a.file) if a.mode == "create" else verify(a.root)
+        out = create(a.root, a.file) if a.mode == "create" else verify(a.root, a.expected_manifest_sha256)
     except (OSError, ValueError, TypeError) as e:
         print(json.dumps({"status":"failed","errorType":type(e).__name__}))
         return 1

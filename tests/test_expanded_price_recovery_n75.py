@@ -6,7 +6,7 @@ from expanded_price_recovery_n75 import parse,reconcile_summary,recovery_actions
 def table(headers,rows):
     return "<table><tr>"+"".join("<th>"+x+"</th>" for x in headers)+"</tr>"+"".join("<tr>"+"".join("<td>"+str(x)+"</td>" for x in row)+"</tr>" for row in rows)+"</table>"
 def fixture():
-    base={"schemaVersion":1,"records":[{"id":"a","name":"A","mic":"XOSL"},{"id":"b","name":"B","mic":"XOSL"}]}
+    base={"schemaVersion":1,"records":[{"id":"a","name":"A","mic":"XOSL","priceDate":"2026-12-01"},{"id":"b","name":"B","mic":"XOSL"}]}
     extra={"schemaVersion":1,"baselineCount":2,"records":[{"id":"grid:XETR:C","name":"C","mic":"XETR","baselineMember":False}]}
     html="<p>Combined dated coverage: 2 / 3 · 1 unique additional listings from current Nasdaq/Euronext/Aquis/Cboe snapshots beyond 1 existing dated listings. Not a completed-session freshness count.</p>"
     html+=table(["Market","Listings","Covered","Remaining","ISIN mapping available","Mapping needed"],[["XOSL",2,2,0,0,0],["XETR",1,0,1,1,0]])
@@ -26,6 +26,40 @@ class ExpandedQueueTests(unittest.TestCase):
             with self.subTest(a=a),self.assertRaises(ValueError):parse(html.replace(a,b),base,extra)
         extra["records"][0]["id"]="a"
         with self.assertRaises(ValueError):parse(html,base,extra)
+    def test_empty_tables_fail_with_validation_error(self):
+        import re
+        html,base,extra=fixture()
+        tables=list(re.finditer(r"<table>.*?</table>",html))
+        self.assertEqual(len(tables),3)
+        for match in tables:
+            malformed=html[:match.start()]+"<table></table>"+html[match.end():]
+            with self.subTest(table=match.start()),self.assertRaisesRegex(ValueError,"coverage page contract"):
+                parse(malformed,base,extra,reviewed={})
+    def test_duplicate_headline_fails_closed(self):
+        html,base,extra=fixture()
+        headline=html[:html.index("</p>")+4]
+        for duplicate in (headline,headline.replace("2 / 3","1 / 3")):
+            with self.subTest(duplicate=duplicate),self.assertRaisesRegex(ValueError,"duplicate coverage headline"):
+                parse(duplicate+html,base,extra,reviewed={})
+    def test_baseline_identity_and_venue_distribution(self):
+        html,base,extra=fixture()
+        shifted=html.replace("<td>XOSL</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td>","<td>XOSL</td><td>2</td><td>1</td><td>1</td><td>1</td><td>0</td>").replace("<td>XETR</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td>","<td>XETR</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td>").replace("<td>C</td><td>XETR</td><td>grid:XETR:C</td>","<td>A</td><td>XOSL</td><td>a</td>")
+        with self.assertRaisesRegex(ValueError,"dated baseline listing marked missing"):
+            parse(shifted,base,extra,reviewed={})
+        wrong=html.replace("<td>XOSL</td><td>2</td><td>2</td>","<td>XOSL</td><td>1</td><td>1</td>").replace("<td>XETR</td><td>1</td><td>0</td>","<td>XETR</td><td>2</td><td>1</td>")
+        with self.assertRaisesRegex(ValueError,"venue inventory mismatch"):
+            parse(wrong,base,extra,reviewed={})
+        for value in ("2026-02-30","2026-12-03",None):
+            candidate=copy.deepcopy(base);candidate["records"][0]["priceDate"]=value
+            with self.subTest(value=value),self.assertRaisesRegex(ValueError,"baseline identity count"):
+                parse(html,candidate,extra,reviewed={},as_of=datetime(2026,12,2).date())
+        # Valid review override of a covered original listing.
+        override=html.replace("<td>XOSL</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>","<td>XOSL</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>MERK</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>")
+        self.assertEqual(parse(override,base,extra,reviewed={"a":"MERK"})["covered"],2)
+    def test_marketstack_headline(self):
+        html,base,extra=fixture()
+        html=html.replace("/Cboe snapshots","/Cboe/LSEG/TRADEcho/Marketstack snapshots")
+        self.assertEqual(parse(html,base,extra,reviewed={})["remaining"],1)
 class ExpandedSummaryTests(unittest.TestCase):
     def setUp(self):
         self.report=parse(*fixture(),reviewed={})

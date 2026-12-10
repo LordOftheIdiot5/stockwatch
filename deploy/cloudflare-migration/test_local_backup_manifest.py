@@ -46,6 +46,34 @@ class ManifestTests(unittest.TestCase):
         p.write_text(json.dumps(d))
         with self.assertRaises(ValueError):
             verify(self.root)
+    def test_independent_expected_digest(self):
+        original = create(self.root, ["database.sql"])
+        self.assertTrue(verify(self.root, original["manifestSha256"])["expectedManifestMatched"])
+        self.assertFalse(verify(self.root)["expectedManifestMatched"])
+        # Replacing both data and manifest can pass a self-consistency check.
+        (self.root / "manifest.json").unlink()
+        (self.root / "database.sql").write_bytes(b"CREATE TABLE y(a);\\n")
+        create(self.root, ["database.sql"])
+        self.assertTrue(verify(self.root)["verified"])
+        with self.assertRaisesRegex(ValueError, "manifest digest mismatch"):
+            verify(self.root, original["manifestSha256"])
+        with self.assertRaisesRegex(ValueError, "invalid expected"):
+            verify(self.root, "bad")
+    def test_duplicate_json_key_rejected(self):
+        create(self.root, ["database.sql"])
+        p = self.root / "manifest.json"
+        raw = p.read_text()
+        p.write_text(raw.replace('"schemaVersion": 1', '"schemaVersion": 2, "schemaVersion": 1'))
+        with self.assertRaisesRegex(ValueError, "duplicate manifest key"):
+            verify(self.root)
+    def test_boolean_schema_version_rejected(self):
+        create(self.root, ["database.sql"])
+        p = self.root / "manifest.json"
+        d = json.loads(p.read_text())
+        d["schemaVersion"] = True
+        p.write_text(json.dumps(d))
+        with self.assertRaisesRegex(ValueError, "manifest contract"):
+            verify(self.root)
     def test_empty(self):
         (self.root / "empty").touch()
         with self.assertRaises(ValueError):

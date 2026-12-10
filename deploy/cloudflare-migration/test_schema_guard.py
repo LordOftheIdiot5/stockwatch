@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[2]
 LEGACY = (ROOT / 'docs/nordl-schema/0004_archive_verification.sql').read_text(encoding='utf-8')
 EXPANSION = (ROOT / 'deploy/cloudflare-migration/port-throughput-d1-fixture.sql').read_text(encoding='utf-8')
 
+SOURCE = (ROOT / 'deploy/cloudflare-migration/port-source-schema-migration.review.sql').read_text(encoding='utf-8')
+
 class GuardTests(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(':memory:')
@@ -26,6 +28,23 @@ class GuardTests(unittest.TestCase):
     def test_expanded(self):
         self.db.executescript(LEGACY + EXPANSION)
         self.assertEqual(self.state(), 'expanded')
+
+    def test_source_checked_and_fixture_parity(self):
+        self.db.executescript(LEGACY + EXPANSION + SOURCE)
+        self.assertEqual(self.state(), 'source-checked')
+        with sqlite3.connect(':memory:') as other:
+            other.row_factory = sqlite3.Row
+            other.executescript(LEGACY + EXPANSION)
+            for name in ('port-throughput-source-receipt-fixture.sql', 'port-throughput-source-check-fixture.sql'):
+                other.executescript((ROOT / 'deploy/cloudflare-migration' / name).read_text(encoding='utf-8'))
+            self.assertEqual(fingerprint(other.execute(QUERY)), fingerprint(self.db.execute(QUERY)))
+
+    def test_source_partial_or_tampered(self):
+        self.db.executescript(LEGACY + EXPANSION + SOURCE)
+        self.db.execute('DROP TABLE nordl_port_check_attempts_v1')
+        with self.assertRaises(ValueError): self.state()
+        self.db.execute('CREATE TABLE nordl_port_check_attempts_v1(scheduled_at TEXT PRIMARY KEY)')
+        with self.assertRaises(ValueError): self.state()
 
     def test_partial(self):
         self.db.executescript(LEGACY + EXPANSION)
@@ -57,10 +76,10 @@ class GuardTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.state()
 
     def test_transitions(self):
-        for state in ('legacy', 'expanded'):
+        for state in ('legacy', 'expanded', 'source-checked'):
             self.assertEqual(require_stable(state, state), state)
         self.assertEqual(require_stable('empty', 'legacy', initial_creation=True), 'legacy')
-        for before, after in [('legacy','expanded'), ('expanded','legacy'), ('empty','legacy'), ('empty','empty')]:
+        for before, after in [('legacy','expanded'), ('expanded','source-checked'), ('source-checked','expanded'), ('expanded','legacy'), ('empty','legacy'), ('empty','empty')]:
             with self.assertRaises(ValueError): require_stable(before, after)
         with self.assertRaises(ValueError): require_stable('empty','expanded',initial_creation=True)
 
