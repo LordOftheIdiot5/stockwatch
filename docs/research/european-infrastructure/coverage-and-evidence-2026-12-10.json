@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "kind": "european_infrastructure_discovery_research",
+  "asOf": "2026-12-10",
+  "retainedStage": "0c88057b604086e90361027256cc36366e0a1926",
+  "pins": {
+    "listingCoverage": "a5de7d0d6513ffed101432a2a4b2f1f8673329c4",
+    "gridExpansion": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad",
+    "esef": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462"
+  },
+  "counts": {
+    "benchmarkListings": 521,
+    "esefIssuerRows": 96,
+    "esefListingIds": 98,
+    "esefExactAllListings": 96,
+    "esefOperatingCashFlow": 92,
+    "esefRevenueOrContractRevenue": 74,
+    "esefOperatingIncome": 90,
+    "esefPpePayments": 0,
+    "targetListings": 21,
+    "targetExactEsef": 2,
+    "targetPublicEvidence": 4,
+    "milestones": 5
+  },
+  "records": [
+    {
+      "listingId": "grid:XETR:ENR",
+      "name": "Siemens Energy",
+      "lane": "grid equipment",
+      "mic": "XETR",
+      "isin": "DE000ENER6Y0",
+      "figi": null,
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "grid:XSWX:RSGN",
+      "name": "R&S Group Holding",
+      "lane": "transformers",
+      "mic": "XSWX",
+      "isin": "CH1107979838",
+      "figi": null,
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [
+        "rs-h1-2026"
+      ],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "grid:XZAG:KOEI",
+      "name": "KONČAR",
+      "lane": "grid equipment",
+      "mic": "XZAG",
+      "isin": "HRKOEIRA0009",
+      "figi": null,
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [
+        "koncar-9m-2026"
+      ],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "grid:XZAG:KODT",
+      "name": "KONČAR Distribution and Special Transformers",
+      "lane": "transformers",
+      "mic": "XZAG",
+      "isin": "HRKODTRA0007",
+      "figi": null,
+      "relatedGroupId": "grid:XZAG:KOEI",
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "grid:XZAG:KODT2",
+      "name": "KONČAR Distribution and Special Transformers — preferred",
+      "lane": "transformers",
+      "mic": "XZAG",
+      "isin": "HRKODTPA0009",
+      "figi": null,
+      "relatedGroupId": "grid:XZAG:KOEI",
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "NKT.CO",
+      "name": "NKT A/S",
+      "lane": "cables",
+      "mic": "XCSE",
+      "isin": null,
+      "figi": "BBG000BSCYF1",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [
+        "nkt-q3-2026"
+      ],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "NEX.PA",
+      "name": "Nexans",
+      "lane": "cables",
+      "mic": "XPAR",
+      "isin": null,
+      "figi": "BBG000BVCKZ2",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "PRY.MI",
+      "name": "Prysmian",
+      "lane": "cables",
+      "mic": "XMIL",
+      "isin": null,
+      "figi": null,
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "KCR.HE",
+      "name": "Konecranes",
+      "lane": "industrial equipment",
+      "mic": "XHEL",
+      "isin": null,
+      "figi": "BBG000GFPW64",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "MTRS.ST",
+      "name": "Munters",
+      "lane": "cooling",
+      "mic": "XSTO",
+      "isin": null,
+      "figi": "BBG00GLM1NH2",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [
+        "munters-q2-order-2026"
+      ],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "AFG.OL",
+      "name": "AF Gruppen",
+      "lane": "construction",
+      "mic": "XOSL",
+      "isin": null,
+      "figi": "BBG000BZ6QM1",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "VEI.OL",
+      "name": "Veidekke",
+      "lane": "construction",
+      "mic": "XOSL",
+      "isin": null,
+      "figi": "BBG000BCR2Q8",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "ref:XSTO:ABB",
+      "name": "ABB",
+      "lane": "electrification",
+      "mic": "XSTO",
+      "isin": null,
+      "figi": "BBG000BXRMY9",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "ref:XSTO:ALFA",
+      "name": "Alfa Laval",
+      "lane": "heat transfer",
+      "mic": "XSTO",
+      "isin": null,
+      "figi": "BBG000BGXV15",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "ref:XHEL:WRT1V",
+      "name": "Wärtsilä",
+      "lane": "energy equipment",
+      "mic": "XHEL",
+      "isin": null,
+      "figi": "BBG000BS65Q9",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "ref:XPAR:SU",
+      "name": "Schneider Electric",
+      "lane": "electrification",
+      "mic": "XPAR",
+      "isin": "FR0000121972",
+      "figi": "BBG000BBWCH2",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "registry:XOSL:BBG008NN03P2",
+      "name": "MULTICONSULT ASA",
+      "lane": "engineering",
+      "mic": "XOSL",
+      "isin": null,
+      "figi": "BBG008NN03P2",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "registry:XSTO:BBG000BHRR37",
+      "name": "AFRY AB",
+      "lane": "engineering",
+      "mic": "XSTO",
+      "isin": null,
+      "figi": "BBG000BHRR37",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "registry:XSTO:BBG000BJ94K5",
+      "name": "BEIJER REF AB",
+      "lane": "cooling distribution",
+      "mic": "XSTO",
+      "isin": null,
+      "figi": "BBG000BJ94K5",
+      "relatedGroupId": null,
+      "annualEsef": null,
+      "publicEvidenceIds": [],
+      "status": "no_exact_esef_match",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "registry:XSTO:BBG00B2GTWX9",
+      "name": "BRAVIDA HOLDING AB",
+      "lane": "installation",
+      "mic": "XSTO",
+      "isin": null,
+      "figi": "BBG00B2GTWX9",
+      "relatedGroupId": null,
+      "annualEsef": {
+        "listingIds": [
+          "registry:XSTO:BBG00B2GTWX9"
+        ],
+        "issuerLei": "549300H88IJGPNNL3T61",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-12-31",
+        "currency": "SEK",
+        "metrics": {
+          "assets": "23460000000.0",
+          "cash": "956000000.0",
+          "equity": "9127000000.0",
+          "liabilities": "14332000000.0",
+          "netIncome": "1234000000.0",
+          "operatingCashFlow": "1453000000.0",
+          "operatingIncome": "1668000000.0",
+          "parentEquity": "9115000000.0",
+          "parentNetIncome": "1231000000.0",
+          "revenue": "28208000000.0"
+        },
+        "filings": [
+          {
+            "url": "https://filings.xbrl.org/filing/549300H88IJGPNNL3T61-2025-12-31-ESEF-SE-0",
+            "published": "2026-04-01",
+            "available": "2026-04-01"
+          }
+        ],
+        "consolidationVerified": false,
+        "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+      },
+      "publicEvidenceIds": [],
+      "status": "retained_annual_candidate",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    },
+    {
+      "listingId": "registry:XSTO:BBG000CT59T6",
+      "name": "SYSTEMAIR AB",
+      "lane": "ventilation",
+      "mic": "XSTO",
+      "isin": null,
+      "figi": "BBG000CT59T6",
+      "relatedGroupId": null,
+      "annualEsef": {
+        "listingIds": [
+          "registry:XSTO:BBG000CT59T6"
+        ],
+        "issuerLei": "529900RK1R6HF8KKOI20",
+        "periodStart": "2025-05-01",
+        "periodEnd": "2026-04-30",
+        "currency": "SEK",
+        "metrics": {
+          "assets": "9886500000.0",
+          "cash": "426800000.0",
+          "equity": "6113100000.0",
+          "liabilities": "3773400000.0",
+          "netIncome": "763500000.0",
+          "operatingCashFlow": "1163400000.0",
+          "operatingIncome": "1133800000.0",
+          "parentEquity": "6107700000.0",
+          "parentNetIncome": "760800000.0",
+          "revenue": "12502700000.0"
+        },
+        "filings": [
+          {
+            "url": "https://filings.xbrl.org/filing/529900RK1R6HF8KKOI20-2026-04-30-ESEF-SE-0",
+            "published": "2026-08-06",
+            "available": "2026-08-06"
+          }
+        ],
+        "consolidationVerified": false,
+        "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+      },
+      "publicEvidenceIds": [],
+      "status": "retained_annual_candidate",
+      "groupScopeVerified": false,
+      "priceOrTradingAuthorized": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "koncar-9m-2026",
+      "listingId": "grid:XZAG:KOEI",
+      "source": "https://koncar.hr/en/news/revenue-exceeds-eur-1-billion-first-nine-months-eur-175-billion-new-orders-secured",
+      "periodEnd": "2026-09-30",
+      "scope": "group issuer disclosure",
+      "currency": "EUR",
+      "metrics": {
+        "orderIntake": 1750000000,
+        "backlog": 3300000000,
+        "dalekovodContractsLowerBound": 435000000
+      },
+      "notes": "Rounded disclosed amounts; contracts exceed lower bound, not additive to backlog. No inference of AI-only demand."
+    },
+    {
+      "id": "rs-h1-2026",
+      "listingId": "grid:XSWX:RSGN",
+      "source": "https://live.deutsche-boerse.com/news/R-S-Group-publishes-Semi-annual-Report-2026-98c342ed-b66e-4056-9c35-a3e771c8a42e",
+      "published": "2026-09-16",
+      "periodEnd": "2026-06-30",
+      "scope": "group issuer release distributed by exchange",
+      "currency": "CHF",
+      "metrics": {
+        "orderBacklog": 357900000,
+        "priorBacklog": 305700000,
+        "orderIntake": 216800000,
+        "priorAdjustedOrderIntake": 240600000,
+        "netSales": 179200000,
+        "priorReportedNetSales": 206300000,
+        "priorAdjustedNetSales": 201400000,
+        "issuerFreeCashFlow": 11500000
+      },
+      "notes": "Reported and adjusted bases kept separate; factory milestone not verified complete."
+    },
+    {
+      "id": "nkt-q3-2026",
+      "listingId": "NKT.CO",
+      "source": "https://investors.nkt.com/financial-reports/nkt-as-interim-report-q1-q3-2026-continued-solid-financial-and-operational-execution/",
+      "published": "2026-11-19",
+      "periodEnd": "2026-09-30",
+      "scope": "group FCF and transmission segment backlog, separately labelled",
+      "currency": "EUR",
+      "metrics": {
+        "transmissionBacklog": 12400000000,
+        "priorQuarterTransmissionBacklog": 13000000000,
+        "transmissionBacklogStandardMetal": 11000000000,
+        "excludedTennetAwardsLowerBound": 2500000000,
+        "quarterIssuerFreeCashFlow": -127000000
+      },
+      "notes": "Awards excluded from backlog; estimates exceed lower bound; no sum or revenue forecast."
+    },
+    {
+      "id": "munters-q2-order-2026",
+      "listingId": "MTRS.ST",
+      "source": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-order-of-bsek-2.0-for-a-modular-ai-cooling-solution",
+      "periodLabel": "2026 Q2 order intake",
+      "scope": "announced order DCT US colocation customer",
+      "currency": "SEK",
+      "metrics": {
+        "announcedOrder": 2000000000
+      },
+      "notes": "Order announcement not recognized revenue; no customer identity inferred."
+    }
+  ],
+  "milestones": [
+    {
+      "listingId": "grid:XSWX:RSGN",
+      "location": "Lodz, Poland",
+      "window": "2026 Q4",
+      "event": "power transformer factory operations start",
+      "evidenceId": "rs-h1-2026",
+      "status": "announced_not_verified"
+    },
+    {
+      "listingId": "NKT.CO",
+      "location": "Portugal",
+      "window": "2026 Q4",
+      "event": "additional medium voltage capacity begins becoming operational",
+      "evidenceId": "nkt-q3-2026",
+      "status": "announced_not_verified"
+    },
+    {
+      "listingId": "NKT.CO",
+      "location": "Karlskrona, Sweden",
+      "window": "2027 Q2",
+      "event": "commercial operation ramp-up",
+      "evidenceId": "nkt-q3-2026",
+      "status": "announced_not_verified"
+    },
+    {
+      "listingId": "NKT.CO",
+      "location": "Cologne, Germany",
+      "window": "2027",
+      "event": "additional high voltage factory capacity",
+      "evidenceId": "nkt-q3-2026",
+      "status": "announced_not_verified"
+    },
+    {
+      "listingId": "NKT.CO",
+      "location": null,
+      "window": "2027",
+      "event": "second cable laying vessel operational",
+      "evidenceId": "nkt-q3-2026",
+      "status": "announced_not_verified"
+    }
+  ],
+  "additionalResearchQueue": [
+    "SGB-SMIT",
+    "Hitachi Energy",
+    "SPIE",
+    "Bilfinger",
+    "Sweco",
+    "Norconsult"
+  ],
+  "limitations": [
+    "Target selection is editorial, not exhaustive; share classes separately listed, not unique issuers.",
+    "ESEF row group scope and issuer identity are not independently verified; exact listing joins only, no fuzzy matches.",
+    "Single annual periods cannot establish annual growth; no retained PPE payment fields in ESEF.",
+    "Public issuer release observations are manually transcribed; original bytes not archived; no claim of novelty or causation.",
+    "No production, publication, valuation, automatic alert or trading authority."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}
