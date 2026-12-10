@@ -1,0 +1,18 @@
+# CF-M01b — exact research release boundary (offline proposal)
+Base aced81779b028d26ec842e3eaa6b1d37a1b309a7; staging 0c88057b604086e90361027256cc36366e0a1926. This implements a pure decision contract for the 84 exact additions (82 research files plus two staging receipts), derived from complete Git trees. No pre-existing file modified/deleted; all 84 regular nonexecutables excluded from the public manifest. A normal production release is not authorized by this module. It does not execute shell commands, acquire data, access Cloudflare, modify workflows or deploy.
+
+## Verified current workflow facts
+- Scan main push: watchlist.json, scripts/** (four existing exclusions), scan.yml. Schedule and manual dispatch also exist. It invokes sec_companyfacts.py, archive ingestion, commits, and has its own Pages deploy.
+- Deploy dashboard: any main push; manual dispatch; actual Pages publication.
+- Stockwatch production health: scheduled/manual plus successful Deploy dashboard workflow_run on main; a successful skipped/no-op deployment workflow can still trigger the downstream listener. Workflow alert listens to Scan/Deploy and other main workflow failures. Do not claim skipping a deploy job prevents all downstream activity.
+- Final release: broad scripts/** and tests/** pull-request filters. No new CI run requested.
+- Existing public manifest excludes all 84 projected paths; pre-existing data/sec-companyfacts is already allowlisted. This is not repository confidentiality or a rights grant.
+- Only selected workflows reviewed; full workflow inventory and dependency/import audit remain pending.
+
+## Proposal
+Keep research branch unmerged until independent review. Use complete trusted Git tree/diff evidence, not event changed-file hints, prefix alone, commit messages, skip-CI or the candidate's own manifest. Pin before SHA, path, Git blob identity, regular mode and addition status; exact set only. Unknown, partial, renamed, deleted, mixed runtime/public/workflow changes, base drift, invalid diff and unknown events all HOLD. A research branch or pull request is review-only, and schedules/main manual dispatch retain the existing operational policy. No classifier output authorizes an operational execution. The contract must be stored on a separately trusted baseline before being used; accepting a user-controlled contract is not safe. This candidate is not wired into GitHub Actions.
+
+Before any owner-approved implementation: verify actual checkout and diff completeness (including mode changes, merge commits, multi-commit pushes and zero/missing before), cross-workflow dependency graph and schedule/manual/main identity, use no production credentials in a gate, fail safe for unverified inputs, preserve normal maintenance. If introducing job-level skips, production-health workflow_run must additionally require verified actual deployment, not a successful no-op; evaluate workflow-alert implications and keep normal health cron. Alternatively exact path-trigger exclusions must be tested against GitHub's diff limits and mixed runtime paths. Do not change production schedules or approve a main merge from branch isolation. Record native tests, artifact parity and rollback before approval.
+
+## Evidence
+Pure evaluator 34/34 cases passed in isolated JavaScript tool execution using exact staging tree projection; native node:test file authored, not executed on GitHub. Cases include full batch, reordering, main/non-main manual/schedule, workflow_run, incomplete diffs, base drift, duplicates, runtime/data/workflow mixing, altered blobs, symlink/executable mode, rename/delete, traversal and missing rows. No production behavior tested or changed.
