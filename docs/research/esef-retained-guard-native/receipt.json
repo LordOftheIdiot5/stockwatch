@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "exactCandidate": "fab984cfa7bfaf55301674b2ded7c3f555d61d6d",
+  "mainObserved": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+  "source": {
+    "path": "scripts/esef_retained_guard.py",
+    "gitBlob": "4461cbfac3e9c5cbc511fe5675c7f9501f6c0dec",
+    "sha256": "fca9990f464d940084a12ae5f76d79ffe4c2ce20867d19efe59d0a7cbb6f70e3"
+  },
+  "environment": "CPython 3.13.5",
+  "command": "python -B - (test source supplied via stdin)",
+  "reproduction": "Copy exact candidate scripts/esef_retained_guard.py and native-test.py into isolated scratch, verify Git blob and run python -B native-test.py",
+  "nativeMethodsPassed": 4,
+  "nativeMethodsFailed": 0,
+  "limitations": [
+    "Exact new helper reconstructed locally and verified against Git blob; local fixture bytes only.",
+    "Test source retained as reproduction of stdin harness, not the full repository test suite.",
+    "Actual retained corpus SHA256 pin, whole publisher, artifact, workflow, browser, SEC identity and independent acceptance remain outstanding.",
+    "No remote invocation, archive write, production change or authorization."
+  ],
+  "productionAuthorized": false
+}
