@@ -1,0 +1,116 @@
+{
+  "scope": "design and local synthetic fixture pilot; no production authorization",
+  "existingPins": [
+    {
+      "path": "docs/NORDL-N04-ARCHIVE-CONTRACT.md",
+      "blob": "6810e71fd74ca18116e3912ccc11e027888cd42a"
+    },
+    {
+      "path": "docs/PRIVATE_R2_ARCHIVE.md",
+      "blob": "26813491a14fa96d1d16643cdc2de0d03a964ef1"
+    },
+    {
+      "path": "scripts/private_r2_archive.py",
+      "blob": "eb8490f518ef6877ad645a8a754c954a3df8877b"
+    },
+    {
+      "path": "scripts/private_observation_archive.py",
+      "blob": "0941b2c8609082ece05dc0e342cdc368511accf9"
+    },
+    {
+      "path": "docs/nordl-schema/0004_archive_verification.sql",
+      "blob": "71e5b39cca2d6aedeb0831d866aa2724e14f6764"
+    },
+    {
+      "path": "deploy/cloudflare-migration/official-archive-worker.mjs",
+      "blob": "f0e10929bc140ee7bea15c8fc08b507a2fc9edcd"
+    },
+    {
+      "path": "scripts/nordl_usage_guard_cf02.py",
+      "blob": "d0e03b49d4abedc4d99378214994fd448d54f850"
+    }
+  ],
+  "reuse": "Existing private R2 object and receipt storage plus D1 index technically compatible in design; no actual namespace, credentials, capacity, costs or restore authority verified. Do not mix source policies or use public buckets.",
+  "objectKey": "research-primary/v1/{source}/objects/{sha256}",
+  "receiptKey": "research-primary/v1/{source}/receipts/{canonical_receipt_sha256}.json",
+  "rightsFields": [
+    "collection",
+    "privateRetention",
+    "derivedResearch",
+    "commercialRedistribution",
+    "source URL allowlist and redirect validation",
+    "media type and maximum bytes",
+    "policy revision and expiry",
+    "deletion and retention obligations",
+    "operator identity and approval signature"
+  ],
+  "sourcePolicies": [
+    {
+      "source": "SEC EDGAR company facts and original filings",
+      "status": "review_required",
+      "notes": "Public-sector data and fair-access rules; individual issuer exhibits or third-party material require independent document-level rights review."
+    },
+    {
+      "source": "ESEF filings.xbrl.org",
+      "status": "review_required",
+      "notes": "Source repository usage statement not automatically rights to every embedded third-party work; archive exact package and normalization revision only after clearance."
+    },
+    {
+      "source": "issuer IR PDFs/exchange filings incl Cenergy",
+      "status": "hold",
+      "notes": "Public access does not grant unlimited private retention or redistribution. Review provider and issuer terms."
+    },
+    {
+      "source": "Polish and European business registries",
+      "status": "hold",
+      "notes": "No paid records; verify official access, retention and permitted derived uses separately."
+    },
+    {
+      "source": "Euronext historical price/raw market files",
+      "status": "hold",
+      "notes": "Existing policy distinguishes internal derived retention from raw retention, display and commercial export. No extension by implication."
+    },
+    {
+      "source": "unknown or expired policy",
+      "status": "deny"
+    }
+  ],
+  "checkpoint": {
+    "recordFields": [
+      "namespace",
+      "account",
+      "epoch",
+      "sequence",
+      "previous checkpoint digest",
+      "canonical event or segment root",
+      "source revision and object/receipt hashes",
+      "operation id",
+      "policy revision",
+      "signer identity",
+      "issued time"
+    ],
+    "authority": "Independently administered signing service and append-only CAS witness outside R2/D1 backup, delete and restore authority; existing protected owner machine/ref is acceptable only after proof. Pin public key and genesis/epoch in independent configuration; no automatic reset; rotate by signed handover, revoke via separate authority; prevent untrusted caller choosing keys or starting an empty namespace.",
+    "transactions": [
+      "Reserve authenticated account-wide budget atomically with operation id; bind current source policy and retrieval authorization.",
+      "Write immutable content-addressed object with create-only conditional write; verify actual readback SHA256 and byte length; store canonical retrieval receipt with URL, timestamp, HTTP status, media and policy.",
+      "Write pending D1 index/manifest entry, never publish pending.",
+      "CAS independent signed checkpoint from exact previous digest; recover lost response by op id and exact digest.",
+      "Finalize only after checkpoint readback; reconcile pending when authority ahead or behind; quarantine mismatch, never decrement checkpoint.",
+      "Restore isolated snapshot and verify signed sequence, roots, receipts, objects and index; no resume until independent witness agrees and owner reauthorizes."
+    ],
+    "incremental": "Pilot uses indexed source head, operation and tip with signed hash chain; O(log N) index lookup and new object verification, not a full scan per admission. Old row loss found by scrub/retrieval, not tip check. Proposed signed append-only segment Merkle roots, per-source head commitments and inclusion/consistency proofs; verify changed leaf/segment and bounded periodic scrub, full restore verification, independent witness root and count. No Merkle implementation or scale benchmark in pilot."
+  },
+  "usage": "Existing CF02 included-usage assumptions reused, not live billing confirmation. Independently signed current whole-account telemetry, exact account/cycle/meters, active reservation totals and worst-case projected costs; 15-minute freshness; reject >=60% forecast until review. Atomic durable account-wide reservation and execution enforcement, redirects, per-task idempotency, budget release only after actual usage receipt; current code is a non-authorizing local evaluator and trusts caller active/proposal inputs.",
+  "ownerApprovals": [
+    "Source rights registry and retention/deletion policy per source",
+    "Existing private namespace and no public routes; scope-limited credentials by separate approved process",
+    "Independent checkpoint admin and signing/witness protection, genesis and recovery",
+    "Current whole-account usage and concurrency reservation contract",
+    "Disposable permitted fixture end-to-end remote acceptance and restore test under separate authorization",
+    "Separate exact containment release approval after all full artifact/browser/consumer checks"
+  ],
+  "actualRemoteObjectsArchived": 0,
+  "actualRemoteReceipts": 0,
+  "liveTelemetryVerified": false,
+  "productionAuthorized": false
+}

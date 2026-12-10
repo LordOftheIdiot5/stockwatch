@@ -1,0 +1,3383 @@
+{
+  "scope": "connector actual-input structural inspection and exact extracted JS function execution; no browser or full native artifact",
+  "combinedCommit": "ffccea9b817ce801e12fc9dd02ade0ca0312aa5f",
+  "combinedTree": "ec8339229570a074dc0378405e6028121efd9541",
+  "main": "d6346554314197d7f6760c264ed75a73f7c50611",
+  "head": "949199c526d50ad2d1e8facf0ed347ee55d60227",
+  "manifestBlob": "d76211bee94ce40fae616e587ddaddb1cdb95227",
+  "explicit": 336,
+  "dynamic": 70,
+  "publicFiles": 406,
+  "generated": [
+    ".nojekyll"
+  ],
+  "expectedPaths": [
+    {
+      "path": "CNAME",
+      "sourceBlob": "b381788dae4884e3a1382e87829c1d0cd3bbf3c9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "about-v2.html",
+      "sourceBlob": "f20906501fc3747d6ddea7e1554511c94829b39d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "app.js",
+      "sourceBlob": "3d3c38a90e424756109da408ed7fe8738d7980fd",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "assets/company/aapl-apple-park.webp",
+      "sourceBlob": "682cefa4277a03cd48f595192d9e5012fbc37533",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "assets/company/hauto-sunlight.webp",
+      "sourceBlob": "138040a9d5277eefddca020dfd1c6002ba4ca8a9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "assets/company/nvda-headquarters.webp",
+      "sourceBlob": "75133bec4eb918b6593bcf27a1e269c97875ab8e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "assets/company/wawi-torrens.webp",
+      "sourceBlob": "21da33b5be1dee3d4d1b0e75554bcf73801191b2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "brand/brand.css",
+      "sourceBlob": "b29a3c1802005c54d8449d2efadd8f265a5d05aa",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "brand/brand.js",
+      "sourceBlob": "0040a9a2dc65dfb3f662985901b529aa0f716f8e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "brand/data-portal.css",
+      "sourceBlob": "4b01e52bc921b0e9a53a561947156e8b8403b509",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "brand/data-portal.js",
+      "sourceBlob": "69133f632708a5c7751fd76a93378b3709ace434",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "brand/global-search.css",
+      "sourceBlob": "4f101405c0f51f9d980bb833240f4491c79456cf",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "brand/global-search.js",
+      "sourceBlob": "65276e01602a8c9b753fc3d4f6a3c80fe7eb8b16",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "brand/nordl-foundation-v1.css",
+      "sourceBlob": "965e11cbba0f073a01898d8c2b07dc0eb9e25404",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "brand/nordl-stockwatch-dark.svg",
+      "sourceBlob": "4f110afd208cde59d8741d9b5e9016f939a2fe9e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "brand/nordl-stockwatch.svg",
+      "sourceBlob": "4c66af069df4f50a1d8789ec37556562a90bc47f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "brand/research-coverage.js",
+      "sourceBlob": "b2ac354aed3cb3c0d27cc68ab452d41ee97c9684",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "brand/stockwatch.svg",
+      "sourceBlob": "766e420d189b96c93fba03ad4ad5ad8f70337a31",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "brand/workspace-navigation-v112.css",
+      "sourceBlob": "41715412118c5159fd75546b2c56bdf5e2653ba8",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "brand/workspace-navigation-v112.js",
+      "sourceBlob": "24b25c5ac03bd7d8e9bb90c63f809ea2e743e2f0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "brand/world-borders-ne50-v119c.svg",
+      "sourceBlob": "2617adc6233afc39a0e186c0c46da595c9f548ef",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "brand/world-equalearth-sw2.svg",
+      "sourceBlob": "b84edb06d4adfc24cec82b640d12ce07f4fda1e4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "brand/world-land-ne110.svg",
+      "sourceBlob": "500799cfd63a1c371ca1790dd03da835cf0a760e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "brand/world-land-ne50-v119c.svg",
+      "sourceBlob": "c8bfced1a3bdd986cafe343d60b27aa3de5067a9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "calendar-v2.html",
+      "sourceBlob": "fd38ec416421ce651bc30469ad027b981e769ae2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "calendar.html",
+      "sourceBlob": "4dbb8ff15964b14692e4db0b709420b8d9aa568c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "catalyst-evidence-v1.js",
+      "sourceBlob": "89839258b215598ce5a598db812ea23ee1640e40",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "category-design-v92.css",
+      "sourceBlob": "362dbbbdca0d2f12ab8cc1a1c79e06c2c94306ef",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "category-graphics-v93.css",
+      "sourceBlob": "56e35ef37d4f621918a800f95e3ad26bd2550b68",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "commodities-v2.html",
+      "sourceBlob": "fd648101255bbe2a293b64ad6430277cee7dd89f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "commodities.html",
+      "sourceBlob": "9c91a1401ffb5b0df2d3a2e500ccf7c0b60f7c44",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "company-cockpit-v110c.css",
+      "sourceBlob": "f008128ec87306deac82733189f8f3491da47151",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "company-cockpit-v110c.js",
+      "sourceBlob": "ead485f88fdb45c0f67693e1b1c3df21e8d28661",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "company-driver-map-v88.css",
+      "sourceBlob": "ad9e3248cab95f07a9a793eb6698b7ae0eb8bae8",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "company-driver-map-v88.js",
+      "sourceBlob": "c27bc56800af6001e61a0c188abcf17b83788eef",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "company-events-v87c.js",
+      "sourceBlob": "64c008c0a2589ee067ca8e92a483ea1719c1608c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "company-experience-v94.css",
+      "sourceBlob": "47225df90fabb19dbe442e2dd8124f9a234bbb28",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "company-experience-v94.js",
+      "sourceBlob": "43aa777f32f81e9b6a2a923eb1c306f136a6ad28",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "company-network-v84.css",
+      "sourceBlob": "58c39ce412d396b17f01856a7268d876d905f145",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "company-network-v84.js",
+      "sourceBlob": "623935b918bafafa261e39c68d98fa372db7e2ae",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "company-preview.html",
+      "sourceBlob": "4981ceeb5b235d48789c35bae0c2b63f80efd330",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "company-research.js",
+      "sourceBlob": "3d2b69d87ffe949c533249c78f3010fc0661542d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "company-v50.css",
+      "sourceBlob": "633b259617191c16116d54dc5c4ede4e47d21ca2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "company-workflow-v113.js",
+      "sourceBlob": "2b52d25a25819e7534d3045348526da7258be349",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "company.html",
+      "sourceBlob": "4f031c17a9cd26be41437a918b59f2c968215beb",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "compare.html",
+      "sourceBlob": "9087e9486052b02a69ba5571f20d9216ac987eca",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "core-research-v113.css",
+      "sourceBlob": "8eaa200a25e19b3913baea3494e0c8524f6a7b78",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "daily-price-coverage-v105.css",
+      "sourceBlob": "bccacb4e15c390a6b539435f92cd41f6d05bcd06",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "daily-price-coverage-v105.js",
+      "sourceBlob": "fa0e88bded7be95b33774b390e00395c7c3dbe8c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data-products-v2.html",
+      "sourceBlob": "1fb69ace0953ae83c57b6133cd86ef46d3d96df5",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data-products.html",
+      "sourceBlob": "ebc0bbb6fca5b934d03cb4798ad0033374b46126",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/ab-research-candidates.json",
+      "sourceBlob": "e15aa7bbcc907a58223007801a7b1fdde26ba5ac",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/backtest.json",
+      "sourceBlob": "89b2bcd8f68c4a4d589672b38f7e888b8aee2acb",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/catalyst-evidence-v1.json",
+      "sourceBlob": "af7a85d2ac6ae3da86b155ba17a9b3f18256f33b",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/chart-display-symbols.json",
+      "sourceBlob": "3bac67644711dbe629c6870fdb1edcd64636e0e0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/company-driver-profiles-v1.json",
+      "sourceBlob": "d5f0d7a37727305b8f3d67bcce9d99f9bf0fb645",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/company-image-catalog.json",
+      "sourceBlob": "aea14b970c68252a2cc828abfabb620742842d34",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/company-operating-metrics.json",
+      "sourceBlob": "372994724caa17c88e3fce6c743e837ec6bbe615",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/company-relationships.json",
+      "sourceBlob": "94df56300223c8d5e6f948d5085dbe929d6b7432",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/context.json",
+      "sourceBlob": "6f96ac74531fd939ec84bd2fd4dd7ac1934cb81a",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/daily-price-coverage-v105.json",
+      "sourceBlob": "82d22130a393ea54fa06246d070e514dfdc84a08",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/dataset-catalog.json",
+      "sourceBlob": "e09800a4ca4ef682bdb2aade67a3b601cb40d7d2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/delayed-exchange-sources.json",
+      "sourceBlob": "7843c81b7348a629f7589ce75312b5d912609fd1",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/driver-attention-v1.json",
+      "sourceBlob": "1c3acfc0dc09e194ee946d97200432b347d24239",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/economic-feeds.json",
+      "sourceBlob": "8c26d88d1c2fdcbcfa42fd299bd9c14a95a4c4eb",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/entsoe-open.json",
+      "sourceBlob": "873d42e6cc2704c3ef718c9134b18dc6ea767a82",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/events.json",
+      "sourceBlob": "738a4911773cfe79654c751ceb1775ee296e6794",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/free-research.json",
+      "sourceBlob": "fcd6bfd4ad7b764cbed290e4fd6849844fb4b9ca",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/freight-routes.json",
+      "sourceBlob": "55c1b3803bfa90b57f165e4238d6ada7af2cc0ad",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/fundamentals-esef-v1.json",
+      "sourceBlob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "held",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/fundamentals-sec-v1.json",
+      "sourceBlob": "dbef2492ddb3af0c70609661d8217cd8b908e0e2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/fundamentals.json",
+      "sourceBlob": "50f50e989a23cf026cc896247dfd9822371445f7",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/global-facilities-h95-pilot.json",
+      "sourceBlob": "02e27522f30ab4517427ecddeedb01d609235006",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/global-index-formosa.json",
+      "sourceBlob": "6411ae616c1ac6f20b3f085f6682147694ce0d04",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/global-index-tpex.json",
+      "sourceBlob": "d5f25fa3fe7223234571b6d221d7780b05f4fb22",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/global-indices-v1.json",
+      "sourceBlob": "b1dc82224d26c580b5c163f1206f37bc34f53526",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/grid-company-updates-n57d.json",
+      "sourceBlob": "64bcc946b8250db91669c5e7cb9b7e24c7872923",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/grid-evidence-registry-v1.json",
+      "sourceBlob": "6be5bf9896c6df740a6e5b82d99e8f9bbdfda422",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/grid-financial-evidence-n55c.json",
+      "sourceBlob": "699eb6c257967f9ff1cb33228fd6d9fbe20d6a10",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/grid-listing-expansion-v1.json",
+      "sourceBlob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/history-coverage.json",
+      "sourceBlob": "84040774b919d08acbb329288dba21303b96710e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/housing-completions-fi-h125.json",
+      "sourceBlob": "8be7abecd63d4404776648cba3b0d6474de9bd51",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-completions-no-h125.json",
+      "sourceBlob": "7f7f268224ac2e2de77abf4b65102a0336df5a85",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-completions-se-h125.json",
+      "sourceBlob": "7507a2e266ba5c6682f28b1824a5bc29c2fc93fa",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-denmark-n80.json",
+      "sourceBlob": "67c9756a785664104a97cf28cc4738bd9ba1fc53",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-finland-h110.json",
+      "sourceBlob": "b9876a0fdcc0d1918ddd15157d5327cb66a57919",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-geography-n77.json",
+      "sourceBlob": "57cf8a293c24a5a4bacf11aa5680440bdfb3ac48",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-history-h109.json",
+      "sourceBlob": "98d3acd004fa10dd32a958ca5d8c53d2ecabed06",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-income-h122.json",
+      "sourceBlob": "61c6312f512c409f50f166bc2fb94d58149f7d8f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-mortgage-h113.json",
+      "sourceBlob": "4664bc1856583fdfa439363f0efcfbd0718ccb7f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-mortgage-h114.json",
+      "sourceBlob": "4fa71e880a9f61152d89183fdb7afe0d95020574",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-n77.json",
+      "sourceBlob": "3bb99760d39160d402bbcad5522dc4b37f84d7b4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-netherlands-n85.json",
+      "sourceBlob": "474cc95340d383d02e93749dc6cfbf6feedefcce",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-norway-n77.json",
+      "sourceBlob": "54dada1c3a33797caf664da840675f99df876dbd",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-overburden-h122.json",
+      "sourceBlob": "2c2ca91e354051c55759198ab85066c4dcffa396",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-permits-h119.json",
+      "sourceBlob": "39aec1dd2cb4a4cd63691afa81ff04de23abee3f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-rents-h119.json",
+      "sourceBlob": "bba95c8b4ae1c2a41e1e16b376f63d48c38b4cdd",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-sweden-n79.json",
+      "sourceBlob": "d83f4e59b684998f93c1c2724751ea8449ed4441",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-uk-h93-compact.json",
+      "sourceBlob": "d949823c458547db6257c844ed80231409d2543e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/housing-uk-n78.json",
+      "sourceBlob": "0f957f71242899cd1d643ac037cadf9c7241881d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/instrument-directory.json",
+      "sourceBlob": "54c1c9632005a5bcd15525265c1aa48f80439425",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/intelligence-context.json",
+      "sourceBlob": "216669cb8120944be447eedae4c8b50dd00a1a41",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/issuer-identities.json",
+      "sourceBlob": "cb355c80a0ff89934472206e4c213e97f7a6496d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/issuer-investments.json",
+      "sourceBlob": "3861c5e5c24c5405f7c177de583d8e6b56aae2d0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/licensed-price-coverage.json",
+      "sourceBlob": "bd6939c7e86b7323a2a0163866c64b949cb2705a",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/listing-coverage-v1.json",
+      "sourceBlob": "ad316c0ee94094ec19ebbac21070d4a46cd874ae",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/marketstack-closes-v1.json",
+      "sourceBlob": "f030b627fe854c0d267e1a27c256b3aa2a7b5e7d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/materials-n77.json",
+      "sourceBlob": "d877e0ff18b1579553df13a78e4530f85a4c2243",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/mineral-facility-summary-n78.json",
+      "sourceBlob": "218700a6ae2a768473f8b7389af94ba706e7cfd1",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/mineral-geography-n82.json",
+      "sourceBlob": "cbbd197204d29ceeb6ab049a7629d9ddfeb1396e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/nasdaq-nordic-notices.json",
+      "sourceBlob": "1649448fcc7576c85306ab364cb07ea3c4e08007",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-archive.json",
+      "sourceBlob": "11dc677a7baeee08f29bcdf6919f36bfcc40f184",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-latest.json",
+      "sourceBlob": "8e0ac1cbf70f6d9cec910c39cdeeb8a9a937d7bf",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-quality.json",
+      "sourceBlob": "1fe9226c9747501e1d7bb67e709422106e1a7cfb",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-store/2026-05.json",
+      "sourceBlob": "0aff7842cba9e45c6dcbe02a4ffaa821ca271b14",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-store/2026-06.json",
+      "sourceBlob": "bc39e054dfbb555814e6a04c3ed79877a22b2547",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-store/2026-07.json",
+      "sourceBlob": "06a0b01ea052b4c721f8bfdfec3d11c3338aa6b7",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-store/2026-08.json",
+      "sourceBlob": "2db391fc90cdf5935f345a32dabe72eff2448c82",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-store/2026-09.json",
+      "sourceBlob": "3c4211eb6ede65019828bf423839e7fb0c03bdf6",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-store/2026-10.json",
+      "sourceBlob": "120fbe57f858c68edb542c3486a72f5f577ad8a6",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-store/2026-11.json",
+      "sourceBlob": "e7f14224a044a63c5917ac30a8afadfafa493ce8",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-store/2026-12.json",
+      "sourceBlob": "cf1fc79cc4ea0a07cea0ea804b2bf7b27c1684d8",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-store/index.json",
+      "sourceBlob": "8d0563dc6588c02b3b4a165dbe98bb472e6d059f",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-universe/2026-11.json",
+      "sourceBlob": "686eb9f44e177de4ece21b825868bca7953a056b",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-universe/2026-12.json",
+      "sourceBlob": "94811030a679abda34c6bdf72d60d8c543af8ed5",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-universe/index.json",
+      "sourceBlob": "721a0a6b970fdf33300552947de62c6fcbb0a636",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/news-universe/latest.json",
+      "sourceBlob": "602b3d72e725aa250cd1b646e308a661719d3ea7",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/offshore-rate-evidence-v117s.json",
+      "sourceBlob": "b1920ca2c40887a4d31d4cafcefef93454e99e46",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/open-data.json",
+      "sourceBlob": "c4cd1ab8700ba8870536d0708f32412e6c34f890",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/opportunity-radar-n86.json",
+      "sourceBlob": "118639899c77cd6bb45c79c4e6e0b39044d46f34",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/ownership-pilot-v1.json",
+      "sourceBlob": "d9cc4a9ee029da0727b2a275354a7f6c734a8b68",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/registered-source-status.json",
+      "sourceBlob": "246c3735a10abcbf115c074d830f9640dc253371",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/relationship-review.json",
+      "sourceBlob": "6da62d64c219dec65550b4659172d4bd3bee17e9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/request-health.json",
+      "sourceBlob": "b902a8c22148e891c98268484ff55117808ae55b",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/research-coverage.json",
+      "sourceBlob": "a5cf576062a00c9ff2351bd6270f69af2f93a8f2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/research-expansion.json",
+      "sourceBlob": "21155de4a8cc607a88e58f3718b84bdf16ce3caa",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/research-index.json",
+      "sourceBlob": "4c9fcdc274fc13cdba7dda9208e814b93ceeaa39",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/research-onboarding.json",
+      "sourceBlob": "4d88c22b279a94c3965b80bf3bb3d4d4200e9b5c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/research-product-catalog.json",
+      "sourceBlob": "94e6f6b20620460dc261c317183a2dfd68ccf77f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/research-targets.json",
+      "sourceBlob": "3d24c8b0524d64c03c91427542bab7ebed75021d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/resolved.json",
+      "sourceBlob": "cfe0d99f3124b423b2d27a1fdba57005891ff73f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000002488.json",
+      "sourceBlob": "81ea56e36b088ae5a7b809854ef2c4d0877be901",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000003570.json",
+      "sourceBlob": "75934f0fb6ef1926ad92c72dad7ef21ca45a8188",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000018230.json",
+      "sourceBlob": "5bc4468e1b52f41f31efe7530d5fe54cc8f4e066",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000019617.json",
+      "sourceBlob": "094b5ec52dc88fa212d0dfa1101bb4bc555647f5",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000040545.json",
+      "sourceBlob": "a98f2c24f6458f9898d59c221e14e2e215e12d84",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000048898.json",
+      "sourceBlob": "c1c6cc2387701d392f80f3621251f9689a6bfd42",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000050863.json",
+      "sourceBlob": "2ed88e0e9159260598b9875bc3aca8ab7cfde713",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000059478.json",
+      "sourceBlob": "df219814c170bcad8ca5f1603cfbfe406a9fb156",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000070858.json",
+      "sourceBlob": "b05e6b2d0aed518c3bf0339575d5386c3c5b75d4",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000080420.json",
+      "sourceBlob": "b0aa6acc0d74f10f64b3d08c2cf97b27c1bae11c",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000080424.json",
+      "sourceBlob": "9582c184f47fc8c5a232b78da52ec48c54b2a329",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000087347.json",
+      "sourceBlob": "9494581739b9ecb5f8e4b0d04d57d3a50fe789b7",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000093410.json",
+      "sourceBlob": "72a3d26ec80ebdf7021ef49927cbcbe9be758c9c",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000100885.json",
+      "sourceBlob": "a724f2e402a0d80a90bacae457a88340de2f2c37",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000101829.json",
+      "sourceBlob": "8defa4a912a062b03087f1e29ca333df2a233024",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000104169.json",
+      "sourceBlob": "ca76b8a770a25d3548b301cf8ad4459ee4bb6fe3",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000200406.json",
+      "sourceBlob": "1eb4e557a4d74ae19e1859781126f74052ee68cc",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000315189.json",
+      "sourceBlob": "9b7672684f4e481c906a85c038670c33a9a8f4ae",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000320193.json",
+      "sourceBlob": "c33df9f104bc6d7eb26dbb94c3dcf62c687ec23b",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000354950.json",
+      "sourceBlob": "a100e329a607c385aeb5b8c05d2d58f50250a9da",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000723125.json",
+      "sourceBlob": "2cd71cb18c6373c7d6b105024f60f57560748236",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000731766.json",
+      "sourceBlob": "1cc83e17a7a58afe4fc52d82e08839fc2ec4a528",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000753308.json",
+      "sourceBlob": "a4410537373e2321a2193ef8d5312de58d5d87ce",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000764065.json",
+      "sourceBlob": "7c3ca9582b63f4a5d1dc475e5aab6d69ccfb2733",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000773840.json",
+      "sourceBlob": "8586434e9e692717a08b971109d3011c57ed18cb",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000789019.json",
+      "sourceBlob": "f362893c27aa91c59ebddc1bac8bdc0053992fee",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000886982.json",
+      "sourceBlob": "9a933040ae0eeaad81e17eb65c130baed3e829f5",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000895421.json",
+      "sourceBlob": "6f8286e1590d05afec5371e6d1cb53b998e3e7f2",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000909832.json",
+      "sourceBlob": "d7a9521ce4e690f58352d4529daef66733d17a19",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0000936468.json",
+      "sourceBlob": "baa72f3983f0a4dc36873d61ba63fc728503496e",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001018724.json",
+      "sourceBlob": "b97ffa7ab28c4d36ff385863764d9277b65909ec",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001045810.json",
+      "sourceBlob": "78bcdf2153a5672d33fdce460ec1d00108fdf8f4",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001048911.json",
+      "sourceBlob": "f87e140f8ff2c13cae6e77852fcd621dfcd21bd6",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001050915.json",
+      "sourceBlob": "573cf1c4bd7a90048d30d6613c75851b02e4bbb3",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001090727.json",
+      "sourceBlob": "d6b6d338af4f01af02920cc6cf82fa21b0b212c8",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001133421.json",
+      "sourceBlob": "e550d90d9a91ab2317b7fe1616b1dc0d0ca3dd73",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001141391.json",
+      "sourceBlob": "9f5102d8d166a69947df599ef220316f7e330a02",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001163165.json",
+      "sourceBlob": "c1fd69cba19c7056ea86645d317aa85e41babbf4",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001318605.json",
+      "sourceBlob": "9cfb71396cbc1d16d530c50902bb7856f5ccf6f3",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001321655.json",
+      "sourceBlob": "0ed5a08fba7767aa6e78ab9a9a884575a444c5ae",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001326801.json",
+      "sourceBlob": "3e1e292a3aa734aac791675531078bd810cfedbf",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001341439.json",
+      "sourceBlob": "e729e8e5bc5b4e2cdef3fc35f5501a3c74b492f0",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001375365.json",
+      "sourceBlob": "931fd828361b9c010dde99c3a717986b7fc94f66",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001403161.json",
+      "sourceBlob": "52f0d230501282f3c2b6f123d84a3f0213af6a0d",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001551152.json",
+      "sourceBlob": "d76fafc00b11931802b8084370dd466d0e742191",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001551182.json",
+      "sourceBlob": "3a15f687dec8b5e6b0534aa40605c516e20c70c9",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001571996.json",
+      "sourceBlob": "6ad5db577a414892ad15e00732d8b3cd6f292213",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001596532.json",
+      "sourceBlob": "9e0d50f9ac795df7d29d48933dbf670a8be004b1",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001652044.json",
+      "sourceBlob": "98daa19366dd8b722583ec8f2935296f02d3349f",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001674101.json",
+      "sourceBlob": "a175ce5d15215ad64aca475b2aede1f079d0314c",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001692819.json",
+      "sourceBlob": "98c72a5033df07bc95bed2cbe7377614075f0212",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001730168.json",
+      "sourceBlob": "cf795071ebff6458a202dea06a9b3f4ec7501036",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001868275.json",
+      "sourceBlob": "31753ea1f05bada976116a70b744824d2240b20a",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0001996810.json",
+      "sourceBlob": "70fe24dbaec2e4fc87439f5909bf4417c1995189",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0002012383.json",
+      "sourceBlob": "fef9962473e33d6f26ea1bad118ba67478d7633c",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/0002115436.json",
+      "sourceBlob": "5fe68c1faddc1bb1ad9431ba4b3eef78aac30723",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-companyfacts/index.json",
+      "sourceBlob": "4fda98b6d96ab429b87adb07990ee85722035c3d",
+      "mode": "100644",
+      "dynamic": true,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sec-filings.json",
+      "sourceBlob": "50d1fe6cc62d38ed2e69071effda2fcec2ccfcf6",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/sensitivity-inputs-v1.json",
+      "sourceBlob": "9ad0ad47283d82f3d55e28783e95263fc86e11f8",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/shared-energy-context.json",
+      "sourceBlob": "c3b205233ca3dc90eae1da2912d539001a8c21f4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/shipping-connectivity.json",
+      "sourceBlob": "8eb1cbc5f640507572fbfb00eb75991396286f02",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/shipping-open.json",
+      "sourceBlob": "f5bbb0e07a0687c4c0a6cded49e70ec523d98e83",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/shipping-ports.json",
+      "sourceBlob": "678d2971df79f79231d0ef5497e120efa8f072a9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/shipping-roro-traffic.json",
+      "sourceBlob": "04bbe38379f3f7ad32325a20a7c533820691e2ef",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/shipping-usda-ocean-rates-s1.json",
+      "sourceBlob": "b5bef66e8359d2190a6d5d3f3fc1484eff8b488a",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/shipping-world-atlas-v118.json",
+      "sourceBlob": "ce5fa81bd375df2853cf0c133a4abb267c5529f9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/shipping-world-borders-v119.json",
+      "sourceBlob": "44e7a81d8fe19421ebe07d005e51ebdd5108daf8",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/signals.json",
+      "sourceBlob": "60638ba4889d6213c3bcab1d3a9351fd6f9af525",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/source-health.json",
+      "sourceBlob": "c765f306ad129b56feb022187f3888d13261aeb9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/source-registry.json",
+      "sourceBlob": "5521730411100bc51d366fb7c7cff5d9f3567a54",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/spread-observations.json",
+      "sourceBlob": "c0574093cbb96df78adc5a9b656d13732710dbe2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/translations.json",
+      "sourceBlob": "f0207150468fe4b0b9882d6f82b88f863fac767f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/unlisted-news-latest-n41.json",
+      "sourceBlob": "fb475bb5fe1078ef880e08eead5595d5f929f58b",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "data/unlisted-news-reviewed-n41.json",
+      "sourceBlob": "5b7ff38f9c06c4a410984ccafe2b214cf39dd3f4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "data/us-equity-seed.json",
+      "sourceBlob": "178337a7f92821f27bffd2a1092c8ef74bfcfe01",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "directory-v2.html",
+      "sourceBlob": "0d7a110d973cd85bd3435e271de94bb1a69117c0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "directory.html",
+      "sourceBlob": "059f5b99a95b10527ccb139a45befbd97703c5a9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "driver-attention-v88e.js",
+      "sourceBlob": "09bf63f875d49841a63e60564a19de41575a5a41",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "driver-sensitivity-v88d.js",
+      "sourceBlob": "0fbd4a2017205774e7966ffc599d97a5a73c8000",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "feed.xml",
+      "sourceBlob": "87e94a00cd90002c04f818ab888d5094888d5731",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "freshness-v96.css",
+      "sourceBlob": "6bc83682e6ba6d28ad886bc350a684c339a72cb4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "global-facilities-h95.css",
+      "sourceBlob": "533caa741107975544e9bb100f1524476835d552",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "global-facilities-h95.js",
+      "sourceBlob": "37204ae0f23421ccdad27e3ac269d92db934f44c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "global-market-pulse.js",
+      "sourceBlob": "6d077882756a5cb89e319c3d9a9b7547105d262a",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "grid-company-updates-n57d.js",
+      "sourceBlob": "d7dbc221fea9f9adb6a57592eebbaf0157b7d8ca",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "grid-news-init-n57d.js",
+      "sourceBlob": "c653bec65f3e7ecafe1c9bf3eefa99cdf0fbede5",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "health-v2.html",
+      "sourceBlob": "8d8aa191455015493276e0e474bf12aefe7d36cd",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "health.html",
+      "sourceBlob": "bd11a394791b9516d46c5bbf7d2b36145965f8c6",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "heatmap-experience-v93.css",
+      "sourceBlob": "3c95410e24127e8e384890ec1c5d94425dbcace8",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "heatmap-experience-v93.js",
+      "sourceBlob": "7f497c77ef325eab49a560ed2efdda3f4bad99f3",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "housing-affordability-h122.js",
+      "sourceBlob": "dc2acc9d5ebdb3144795fb8af4035080d859e5d2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "housing-completions-h125.js",
+      "sourceBlob": "45189e13652d2c3889ad884e06d8338bd177ea6b",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "housing-financing-h116.css",
+      "sourceBlob": "4d70afd831580d1c120b11d890815c9af2a1a07e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "housing-financing-h116.js",
+      "sourceBlob": "f17285e9759afe161a390c7470507929c47ebb41",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "housing-supply-h119.js",
+      "sourceBlob": "f31d6ab26b1b773a8b6d22d7aeb0aaad2e8c22a4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "housing-v2.html",
+      "sourceBlob": "7865333dc13619dd6664019ebecaa67948bc91a6",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "index.html",
+      "sourceBlob": "e6e4566fc73a83f2e091bbd47feefbfd5aed4228",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "industry-v55.css",
+      "sourceBlob": "554b9eb78601c6ca121e17748cadefdf2e907ea0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "industry-v55.js",
+      "sourceBlob": "4f27682db77051facebf799c3ed834fa57f1c372",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "intelligence-experience-v95.js",
+      "sourceBlob": "dddf358a996a1601d13c04b43e6687599fb08bba",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "intelligence-v2.html",
+      "sourceBlob": "2ed5d0bff0f34671b9c280730b2ff032dbd6b143",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "intelligence.html",
+      "sourceBlob": "d1b441736834f3c26d1f8d8ec7f929b24f3f2e99",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "investment-financials-n55b.js",
+      "sourceBlob": "bbac2349e0a7e3e8ec37d07b95b3d7087939a36e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "investment-opportunity-n86.js",
+      "sourceBlob": "e7d0b3b7c8677b2d06ae4c7718f141cda5562a0e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "investment-opportunity-n99.js",
+      "sourceBlob": "8c310710731b8f629d5e1bf2a7c9987a0087caf9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "investment-themes-n55.css",
+      "sourceBlob": "2224dd6bd75063118482b0fae466f26704fec364",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "investment-themes-n55.js",
+      "sourceBlob": "243b4403c2e2a5337b4b4b66ee3189891f8ec5b4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "investment-themes.html",
+      "sourceBlob": "102e261cbed994da73279ebc081808104736c730",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "kit/v1/nordl-kit.css",
+      "sourceBlob": "2e7afbb22551e046acd1bbd72081370ff32c0aae",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "materials-n76.css",
+      "sourceBlob": "7687285aeb411df653ae2e8322d1e0b1dc8744e0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "materials-n76.js",
+      "sourceBlob": "d449ef3dab58627212ccd1e59d4470da37127040",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "materials-v2.html",
+      "sourceBlob": "8e4c791bb94e33f42e1868fc34998fd743adf6be",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "materials.html",
+      "sourceBlob": "cbab2242ee61a9f591655df24b43347119536e4c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "mineral-atlas-n83.css",
+      "sourceBlob": "adb623bbde851f65f9ee3f711b5767045b2f2bf2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "mineral-atlas-n83.js",
+      "sourceBlob": "a00b55e479256b39b51c10dd48a3b8ada995f935",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "mineral-facilities-n78.js",
+      "sourceBlob": "2f8b141b7b10644616c7a1c59e77aea652e65217",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "nasdaq-notices-v100.css",
+      "sourceBlob": "15ac6c6655046f697c7f07143b3daece38afa394",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "nasdaq-notices-v100.js",
+      "sourceBlob": "1bcfe15b9eb11b288944ff6d154003a9c6324442",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "native-chart-ux-v91.css",
+      "sourceBlob": "eff0d73fb95cef4e62c568f720eaad6ff65c3400",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "native-chart.css",
+      "sourceBlob": "9b8f357d53649c60d255bd107ef1aac37f207771",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "native-chart.js",
+      "sourceBlob": "5b80120cca50ed4f44c5f72edec8a703548407ce",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "news-compact-v116.css",
+      "sourceBlob": "76e3fd6031aa8ef55938f7ec7e7669eeb12b9d32",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "news-desk-v2.html",
+      "sourceBlob": "b7e11bb9cf94debbbbd464221696284d4505a627",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "news-preview.html",
+      "sourceBlob": "c3bbdfd9eeb8feda34779046a76e6cbcb8346b99",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "news.html",
+      "sourceBlob": "96cd93991022c69118b209cb9b5c4cf6368cf70f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-compact-v116e.css",
+      "sourceBlob": "74338d9ef011cf6b10e3730dc05893605b0feb1c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "overview-density-v116b.css",
+      "sourceBlob": "c948694f7880b46e744796bbeb46f1ecbb4579d2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-design-v92.css",
+      "sourceBlob": "ff33fda46dfa780b89496649519b95a0d4f2c73c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "overview-firstfold-v116.css",
+      "sourceBlob": "a8e289be667a253720eebe86cf98df4e318b003f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-geo-v110e.css",
+      "sourceBlob": "622e4e628ee81845fb0af586c8514467f2d20737",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-geo-v110e.js",
+      "sourceBlob": "d6b6a5b83ac4e0669d7f3e123e133cb38fe0522e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-header-v116b.js",
+      "sourceBlob": "4f938ae509e6c445e0c38a37f939299d80120ba1",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-layout-v116f.css",
+      "sourceBlob": "f5b3667ff5c58d911751fd6461ac914840476c78",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "overview-parity-v98.css",
+      "sourceBlob": "00c3ba419c6f0ea545423806a090667d251ade5b",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-preview.html",
+      "sourceBlob": "a95e274eaf8d59fe3df32bd9b77328e4740cde43",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-structure-v110d.css",
+      "sourceBlob": "59d74416aeca2296ac4106add36d6a17641a98db",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-structure-v110d.js",
+      "sourceBlob": "65c1be27f74866edcbfdaa73b557496137e379d3",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-target-v110.css",
+      "sourceBlob": "c14063688fbb12d4eb96c362bb910b4288febf60",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-unified-v116c.css",
+      "sourceBlob": "7e7b49dd7d2dced2a1f4a5b87cfc7dcff5bf8c6d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-unified-v116c.js",
+      "sourceBlob": "35dfcad87e924ba95bfd25025abf96131888f8e4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-ux-v90.css",
+      "sourceBlob": "27c8c4dd4be5e081496dd23a72389a709e6f2bda",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "overview-v89j.css",
+      "sourceBlob": "f9f65bf4e81d5e165e1ca1f1d5c50727b3cc5682",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "overview-watchlist-v99.css",
+      "sourceBlob": "6244cce696f0f39e54b0713c0ca266598b8363ef",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "overview-watchlist-v99.js",
+      "sourceBlob": "28c18b321f58c1c498d2b54ad216988055047e54",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "ownership-v87e.js",
+      "sourceBlob": "538152e542b38452cc81cc932844925c20b089c2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "price-evidence-v97.css",
+      "sourceBlob": "a6ae63064e0f359e909875c529c30a9163778014",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "price-evidence-v97.js",
+      "sourceBlob": "ac10d52c775d52caf71547d524b884a6446592b3",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "price-history.html",
+      "sourceBlob": "81170cbf2a2fdc9063ad519f72d2c2a6fe0d0e8d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "quant-v53.js",
+      "sourceBlob": "9515143cba87e17536d50adc8042c30992704499",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "radar-financial-history-n101.js",
+      "sourceBlob": "c254e5f05550477cdba1bbd4be7e1df7908bcc4c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "real-estate.html",
+      "sourceBlob": "e7ffb42e036146808699fe1353008286056b7e47",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "reference-design-v95.css",
+      "sourceBlob": "5d1936a526475057f2d062f77fa7777234464728",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "release.json",
+      "sourceBlob": "a4d0abc2219e2f7ac168dafae87c5c18b760710c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "research-analytics.js",
+      "sourceBlob": "8168e92b506e2b25f5821f319074585eabd75272",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "research-explorers-n77.css",
+      "sourceBlob": "6bf58ed0ad7dcbb23dc046181d04f2841e323a43",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "research-explorers-n77.js",
+      "sourceBlob": "738d1318d5e6559abb2c772cffddca9b88f95df9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "research-lab.js",
+      "sourceBlob": "13695af8aa4b300d0a4e64ab13ba5580688a303a",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "research-v2.html",
+      "sourceBlob": "5a19912273a47b148c73be6bb21b1f0847ef3281",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "research.css",
+      "sourceBlob": "13463220dad8f0b50fa6b3a41ca549137dd0a627",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "research.html",
+      "sourceBlob": "e316bfb67ccd660c26b075abf9288e9eb6927f0f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "research.js",
+      "sourceBlob": "db2c475396587b507898886710441e8ddc4cff72",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "robots.txt",
+      "sourceBlob": "de94880396c941fcc26091d0d5779dab4111ab39",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "screener-v51.css",
+      "sourceBlob": "119885a943cb0ddf5db5f1154e5cd4cf4cfc1e2a",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "screener-v51.js",
+      "sourceBlob": "f8a31cf067e6056f4eb5f38eaeefc5010e4a0dba",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "scripts/maritime-pulse-v121.mjs",
+      "sourceBlob": "056238f05836cf06ca1ee0a422f9fe4feec79be2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "search-v2.html",
+      "sourceBlob": "c703defe1a49cff4ab1e0c76271ad795bf8ae513",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "search.html",
+      "sourceBlob": "30dde733b1b90a31c1f693814fc8f36abcfb60e2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sec-financials-v89g.js",
+      "sourceBlob": "035c5f5b73df5415d07062e859e6137e141c1771",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "secondary-markets-v114.css",
+      "sourceBlob": "5d9f7cf583d6dcfa9f489b6bd063f4e179a52d24",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "secondary-markets-v114.js",
+      "sourceBlob": "88eb2e6b310c018844d7f8cecbd994edb5b4d750",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shared-energy-v87d.js",
+      "sourceBlob": "0cfb56d432917de0a6a6250474145f89711e0fc5",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "shell-v47.css",
+      "sourceBlob": "20357b10d3833ae9e4d288ecefd583a0d28594e4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "shell-v47.js",
+      "sourceBlob": "c27c371a07067d06ee2136275c9e1a33f36dbe21",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shipping-atlas-v118.css",
+      "sourceBlob": "8920477f2907eeb20b49b9f1fdb254bb4a24e845",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "shipping-atlas-v118.js",
+      "sourceBlob": "26dabafe0bea9ef03a1961959f8bb3712405dd60",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shipping-map-polish-v119b.css",
+      "sourceBlob": "a02c4c4e73d6b9a11b54a3d110978119cb330cf4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shipping-mapfirst-v119.css",
+      "sourceBlob": "9bc6c0eb7ec4d4ed5f788d59094d5913a6229669",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shipping-mapfirst-v119.js",
+      "sourceBlob": "f3aad6dcfa5d9163f69de134c53268b484453767",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shipping-market-pulse-v121.css",
+      "sourceBlob": "aa195ae9cd43bcf2057730270d04bd77ba805077",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shipping-market-pulse-v121.mjs",
+      "sourceBlob": "5a5e5cd323dbdee89f4b69b614d223839c084e6b",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shipping-offshore-econ-v117t.js",
+      "sourceBlob": "d6e2cde34c2e108b94627e7028782ed5d43cc42d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "shipping-offshore-s1.css",
+      "sourceBlob": "33d7b0084b3c66d674d0cdb64ac0ab5e94cb7514",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "shipping-offshore-s1.js",
+      "sourceBlob": "0905c88268203c69402236f34ad5cf5678250f0b",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "shipping-regional-v117t.css",
+      "sourceBlob": "e6602797ed47e39a5957c22410cf9c967a876aa4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "shipping-regional-v117t.js",
+      "sourceBlob": "a1377985c437d6843fd32a1eb90a35dc491f8419",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "shipping-usda-s1.js",
+      "sourceBlob": "954c80a37b9f754eff64f2718ff9b8a95f69f6f9",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "shipping-v2.html",
+      "sourceBlob": "40a10d916bfe7cb4860f328c846a07851e4a9f83",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shipping.html",
+      "sourceBlob": "29c19599f3d0f96359adacf22f4282773313166a",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shorts-v2.html",
+      "sourceBlob": "910e1eb0f5da166847d9464a211442a8d48da5f7",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "shorts.html",
+      "sourceBlob": "826f475fa59543c6cc98bed98cc5018762b3f58b",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sitemap.xml",
+      "sourceBlob": "f0ab62ffeace2fcd1a5ef37478de4709e756b937",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "sitewide-polish-v111.css",
+      "sourceBlob": "973e380b9d2136f6a2ed3aaba3bdd9831d09ca58",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "source-precision-v116g.css",
+      "sourceBlob": "e503b5035e568262fc3e5ac51f29bc2cb7bd5841",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "spreads-v2.html",
+      "sourceBlob": "46d3606ef3d14977694cd3822289bebe03503a15",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "spreads.html",
+      "sourceBlob": "431040aca535637cac672d0696dbc05f524ee4d1",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "stocks-v2.html",
+      "sourceBlob": "8bfecbf052b213aa46d5eb366461584097e36c33",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "stocks.html",
+      "sourceBlob": "7c04edac6c41deb13f6eec776e09307a3f56a624",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "style.css",
+      "sourceBlob": "16d2bc701c79e4b1946833053ca4347aba804ed6",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "sw2/about-v2.css",
+      "sourceBlob": "b67b6850de61eef12a505fb41141c097e670cf27",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/about-v2.js",
+      "sourceBlob": "fb10e6ee90ffd11a358c2f322e23d024f0aa7e2e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/calendar-v2.css",
+      "sourceBlob": "78f8a815293bc1f4bd27d72d54fb6a5bec6d6162",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/calendar-v2.js",
+      "sourceBlob": "505a1e6dc2aa9b7ed19ccf5c387e224de71ee7ca",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/classic-theme-v2.css",
+      "sourceBlob": "884aa8b4480b278661a89c7135db65a736af0627",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "sw2/common-v2.js",
+      "sourceBlob": "668c1f68bcc4623900ef01217646f5c7bf3bc32e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/company-v2.css",
+      "sourceBlob": "59083168c5b68d3860fe8e7a2608426b408c26e0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/company-v2.js",
+      "sourceBlob": "879324a3c4f859ca862122c3d9babb32bb153698",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/data-products-v2.css",
+      "sourceBlob": "3e7dbfe5433c5a7239278f5d0243c159c1a62856",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/data-products-v2.js",
+      "sourceBlob": "d32c55d588e3e5a76cafca3d81b821e4c510c0bf",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/directory-v2.css",
+      "sourceBlob": "cf5831b745085d69505d8ba1a53f9dc1472c5ab4",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/directory-v2.js",
+      "sourceBlob": "88f8e1bb5a7fe93b6af717abb52b3c678cf9f224",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/health-v2.css",
+      "sourceBlob": "8cea6e000ff8c63a7aee6e990de9944134257f69",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/health-v2.js",
+      "sourceBlob": "8e4ab6f6d58906a9f1ad5cf638a3622dd1e7a3a3",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/intelligence-v2.css",
+      "sourceBlob": "17a215371e08ce2a8aa1fccc34f374348197994d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/intelligence-v2.js",
+      "sourceBlob": "4d87248d8f9ae8fa9a6115881731eeac7c2dbcc0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/menu-v2.css",
+      "sourceBlob": "cee57da04c20d6fbd6db6349c633ec2e0e041d1c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/menu-v2.js",
+      "sourceBlob": "21090fdab7079431bc601af0c8ce20f9ef1113bd",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/news-desk-v2.css",
+      "sourceBlob": "754f74352c0b865be666275044f5e3a579bc0242",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/news-desk-v2.js",
+      "sourceBlob": "c71e3d8d8b663b70917e7b97f72f234c16c1b2af",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/news-v2.css",
+      "sourceBlob": "9ba40fd15c5b7c4a8489da14ab11de0b1211d585",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/news-v2.js",
+      "sourceBlob": "2b3957389db13f20bd974275f575a9f54e2364b5",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/re-calendar-v2.mjs",
+      "sourceBlob": "a8b09f1aa40ae236a1288d10146f55c902009d21",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/real-economy-v2.css",
+      "sourceBlob": "6ad1c63cc8a69d824d38603f1ded4baeeba2f1fd",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/real-economy-v2.js",
+      "sourceBlob": "f5dffecb1295a997992bad52d20958f095dc9a93",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/research-v2.css",
+      "sourceBlob": "ed49fd7f10d99f6dc8d554e0278d5e29d1560d54",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/research-v2.js",
+      "sourceBlob": "bec7570eec99586d3e34996fc75e961e53f02aac",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/search-v2.css",
+      "sourceBlob": "364f5e194be0462855b7b830a7f68a16aa166a58",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/search-v2.js",
+      "sourceBlob": "3991fe2efed32f81d9368e5235d453747a8a20ce",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/shorts-v2.css",
+      "sourceBlob": "30bd2b58b6e8c34a027a0e6f3b5c17408b661ab5",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/shorts-v2.js",
+      "sourceBlob": "eaec7afcff246e706d5cac3b6a4a286eb55f82af",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/spreads-v2.css",
+      "sourceBlob": "1e6c59effaa3d68ae1a110d3a3b732dbe3f68206",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/spreads-v2.js",
+      "sourceBlob": "ef7feb68b07ab4496f9f55b81a8e0535418cb34b",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/stocks-v2.css",
+      "sourceBlob": "dcde6c0e6eb1d3f0b319e3b7e66613ce28a90a71",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/stocks-v2.js",
+      "sourceBlob": "640212b452aee78646ab748bb3eb11e437c90cb2",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/stockwatch-v2.css",
+      "sourceBlob": "82c0a7372c95658db605e9ce015aa7671e13e90e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/stockwatch-v2.js",
+      "sourceBlob": "c91fd8e9d3ab54d1ff573b35c94c3101ed87f51f",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/terminal-v2.css",
+      "sourceBlob": "03785c1ea69cee44ac8f04856f7c305e8bf88f3d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/terminal-v2.js",
+      "sourceBlob": "519325d009e5a690f2dce72816122911bb2ff6ff",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/themes-directory-v2.js",
+      "sourceBlob": "e593d0193c35924ea538cd2f2e9aa3864e95cd4e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/themes-v2.css",
+      "sourceBlob": "51cc196ddf9bd034b74271ab1c64e4720e85094e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/themes-v2.js",
+      "sourceBlob": "410c129a3517c95cd09aeef3e419760454c718f0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/unlisted-v2.css",
+      "sourceBlob": "ef02b11f4f574c60f4dc2e55c1173cb537bfcdb0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/unlisted-v2.js",
+      "sourceBlob": "5a1621e5f241a6549b38a622e0fb2e5b294e162e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/workspace-v2.css",
+      "sourceBlob": "7acc7015ffffb739a2fe702fe74ad5fb8ff1602e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "sw2/workspace-v2.js",
+      "sourceBlob": "33e03c5baf9e2f7881001031c74ac2d01473e06d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "terminal-v2.html",
+      "sourceBlob": "e8ec800ccd5f9552fce62a8bd3425ca73f970cf0",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "terminal-v52.css",
+      "sourceBlob": "b3a1b7147414d47da41dda477bd8c0eae89eed19",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "terminal.html",
+      "sourceBlob": "3d09de96db8e90efba512bc6fdd4e67719733201",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "terminal.js",
+      "sourceBlob": "eb8fe1672f26fdd96b4a17ebeb60f243c4d65a6d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "themes-v2.html",
+      "sourceBlob": "7c90622fe73e2ff7579d677591b56904b389af6d",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "unlisted-n41.css",
+      "sourceBlob": "e31d2b107c5f6bc57fc3b8ec4691f0443c3d832e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "unlisted-n41.js",
+      "sourceBlob": "2ece6452dce4cd998d51ba70b47c2dd8be4ef783",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "unlisted-v2.html",
+      "sourceBlob": "7238d3acb1b19ec38ca2b2efd24d6e9d83ab0367",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "unlisted.html",
+      "sourceBlob": "f517594f485269cd9578d1b60eed21bf81b0186e",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "v4.css",
+      "sourceBlob": "1b70b9428a7699d5d2c41eaf66fef55e32fef812",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "v4.js",
+      "sourceBlob": "8cfcda30f36412761cd674dc8ac70dc4fd0b7846",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "voyage-v56.css",
+      "sourceBlob": "3facafe448decb7e37fdfdff5986fa99be017582",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "voyage-v56.js",
+      "sourceBlob": "d00b868c8c6e9dd2cb6bb5782cb2663bdc677595",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "watchlist.json",
+      "sourceBlob": "45ec475fdb4720dddfc41277bd17692b7beb919c",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "welcome.html",
+      "sourceBlob": "f64078f1751c501db147e57305df79c4a7b8dfbe",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "workspace-density-v110b.css",
+      "sourceBlob": "d5d1c0e0354b5b9741192dc092a62a1a51e9f6f8",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "workspace-density-v110b.js",
+      "sourceBlob": "c64569e0e41571839a27a9b1b62e3ade02a16c51",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "workspace-v2.html",
+      "sourceBlob": "ec0d1601cc81fb310264132c59949d6bb08278aa",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "workspace.html",
+      "sourceBlob": "17f6694438e7b7bc3640c509ec9ccda617713540",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": true
+    },
+    {
+      "path": "workspaces-v59.css",
+      "sourceBlob": "2f999aaa9c8ee6235e37b8594f7d824f05016a20",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    },
+    {
+      "path": "workspaces-v59.js",
+      "sourceBlob": "5eda4684dabaeb2b7c15ed3173a98763a5df70fd",
+      "mode": "100644",
+      "dynamic": false,
+      "projection": "byte_copy",
+      "liveVerifierIncludes": false
+    }
+  ],
+  "liveVerifierCount": 191,
+  "notInVerifier": 215,
+  "liveVerifierMissingSec": true,
+  "refresh": [
+    {
+      "path": "data/dataset-catalog.json",
+      "blob": "e09800a4ca4ef682bdb2aade67a3b601cb40d7d2",
+      "unchanged": true
+    },
+    {
+      "path": "data/economic-feeds.json",
+      "blob": "8c26d88d1c2fdcbcfa42fd299bd9c14a95a4c4eb",
+      "unchanged": true
+    },
+    {
+      "path": "data/entsoe-open.json",
+      "blob": "873d42e6cc2704c3ef718c9134b18dc6ea767a82",
+      "unchanged": true
+    },
+    {
+      "path": "data/free-research.json",
+      "blob": "fcd6bfd4ad7b764cbed290e4fd6849844fb4b9ca",
+      "unchanged": true
+    },
+    {
+      "path": "data/history-coverage.json",
+      "blob": "84040774b919d08acbb329288dba21303b96710e",
+      "unchanged": true
+    },
+    {
+      "path": "data/instrument-directory.json",
+      "blob": "54c1c9632005a5bcd15525265c1aa48f80439425",
+      "unchanged": true
+    },
+    {
+      "path": "data/open-data.json",
+      "blob": "c4cd1ab8700ba8870536d0708f32412e6c34f890",
+      "unchanged": true
+    },
+    {
+      "path": "data/registered-source-status.json",
+      "blob": "246c3735a10abcbf115c074d830f9640dc253371",
+      "unchanged": true
+    },
+    {
+      "path": "data/research-coverage.json",
+      "blob": "a5cf576062a00c9ff2351bd6270f69af2f93a8f2",
+      "unchanged": true
+    },
+    {
+      "path": "data/research-index.json",
+      "blob": "4c9fcdc274fc13cdba7dda9208e814b93ceeaa39",
+      "unchanged": true
+    },
+    {
+      "path": "data/shipping-connectivity.json",
+      "blob": "8eb1cbc5f640507572fbfb00eb75991396286f02",
+      "unchanged": true
+    },
+    {
+      "path": "data/shipping-open.json",
+      "blob": "f5bbb0e07a0687c4c0a6cded49e70ec523d98e83",
+      "unchanged": true
+    },
+    {
+      "path": "data/shipping-ports.json",
+      "blob": "678d2971df79f79231d0ef5497e120efa8f072a9",
+      "unchanged": true
+    }
+  ],
+  "retainedEsef": {
+    "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+    "issuers": 96,
+    "listings": 98,
+    "metricCount": 825,
+    "heldProjectionExpectedCount": 0
+  },
+  "sec": {
+    "blob": "dbef2492ddb3af0c70609661d8217cd8b908e0e2",
+    "companies": 7,
+    "expected": [
+      "grid:XNAS:POWL",
+      "grid:XNYS:CLF",
+      "grid:XNYS:ETN",
+      "grid:XNYS:GEV",
+      "grid:XNYS:HUBB",
+      "grid:XNYS:PWR",
+      "grid:XNYS:VRT"
+    ],
+    "actual": [
+      "grid:XNAS:POWL",
+      "grid:XNYS:CLF",
+      "grid:XNYS:ETN",
+      "grid:XNYS:GEV",
+      "grid:XNYS:HUBB",
+      "grid:XNYS:PWR",
+      "grid:XNYS:VRT"
+    ],
+    "exactMetricsPreserved": true,
+    "staleEsefRejected": true,
+    "missingClears": true
+  },
+  "sourcePins": {
+    "common": "668c1f68bcc4623900ef01217646f5c7bf3bc32e",
+    "publisherWorkflow": "769633e72445e065292c6d84e69db0c5900d8e36",
+    "localConsumerExcerpt": "c43f20dc85d07d77273e5bf17fffb478d0c78bb8",
+    "localPublisherExcerpt": "48dbde362dee219e527524a47b75dc9b4a356e1a",
+    "exactExcerptMatches": true,
+    "listing": "ad316c0ee94094ec19ebbac21070d4a46cd874ae",
+    "grid": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad",
+    "verifier": "a2e926bd130d2cdbb01be91b4ed0b7a690ac2b2e"
+  },
+  "admission": {
+    "blob": "504e80cecaa9a7120c96dc06a1b2629a1c734bf2",
+    "ready": 0,
+    "held": 13
+  },
+  "fullArtifactBuilt": false,
+  "productionAuthorized": false
+}

@@ -1,0 +1,157 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "node": "22.16.0",
+    "cryptography": "46.0.4"
+  },
+  "combinedHead": "ffccea9b817ce801e12fc9dd02ade0ca0312aa5f",
+  "candidate": "949199c526d50ad2d1e8facf0ed347ee55d60227",
+  "native": {
+    "executed": 50,
+    "passedAssertions": 50,
+    "explicitNegativeControls": 8,
+    "additionalDelayedDetectionControl": 1,
+    "productionAcceptanceCount": 0,
+    "commands": [
+      {
+        "command": "python -B -m unittest -v test_builder",
+        "cases": 4,
+        "log": "builder-native.log",
+        "failed": 0
+      },
+      {
+        "command": "python -B -m unittest -v test_publisher",
+        "cases": 7,
+        "log": "publisher-native.log",
+        "failed": 0
+      },
+      {
+        "command": "node --test test_consumer.mjs",
+        "cases": 8,
+        "log": "consumer-native.log",
+        "failed": 0
+      },
+      {
+        "command": "python -B -m unittest -v test_pilot",
+        "cases": 15,
+        "log": "archive-native.log",
+        "failed": 0
+      },
+      {
+        "command": "python -B -m unittest -v test_preflight",
+        "cases": 10,
+        "log": "preflight-native.log",
+        "failed": 0
+      },
+      {
+        "command": "python -B -m unittest -v test_artifact_receipt",
+        "cases": 6,
+        "log": "artifact-native.log",
+        "failed": 0
+      }
+    ],
+    "scope": "reconstructed exact builder/hold, extracted exact publisher and consumer; synthetic local inputs and stubs only. No whole checkout."
+  },
+  "inputs": [
+    {
+      "path": "scripts/build_public_pages_v122.py",
+      "gitBlob": "da8a52862020e739578b1550f49fa52a8c94f001",
+      "sha256": "38d0bee7707262185c3ec4b4315ebfa1427cf1c277c58297777cbdd809012242"
+    },
+    {
+      "path": "scripts/esef_publication_hold.py",
+      "gitBlob": "30cb6b156c8d66ec8d6adada6dced27be02b1b24",
+      "sha256": "94f44423014ce5129fe59ca9b90f65d3720202613363d07cba1f4cb03b459180"
+    }
+  ],
+  "localFiles": [
+    {
+      "path": "pilot.py",
+      "gitBlob": "ff7cdf9dc2a6603b47c86d8f40ebb48f9f5c2184",
+      "sha256": "ed91318e65e420669a33d0181d33ff8ec0d90fc14d44c7f7b5dc41bb6e553536"
+    },
+    {
+      "path": "test_pilot.py",
+      "gitBlob": "6044ec32bd3578ba12388bc0900985de244c76bd",
+      "sha256": "76f24d7f85edc4257115eca7e9c9bbeaff2e79188c81a3bd255b56f3984933b3"
+    },
+    {
+      "path": "archive-native.log",
+      "gitBlob": "9062995f8424f403e32414c47f3a5831c37a6aec",
+      "sha256": "97a701c66294bae0d2958a61acc13b55e27bf22820d71011314b8885518d1752"
+    },
+    {
+      "path": "preflight.py",
+      "gitBlob": "8cfb07b0dc6b5fb15d824113576e7fdd1a867460",
+      "sha256": "5b5174d48770e67d67ca91a2da22d0fc8ce963b1a310a6185570e5e3108b38ef"
+    },
+    {
+      "path": "test_preflight.py",
+      "gitBlob": "250664a72c027e72ca8951075f74e4364c3b02bd",
+      "sha256": "87f61837558850efab486be2a90c4cdd9d39f9135ff60f2b0e686844574c7a29"
+    },
+    {
+      "path": "preflight-native.log",
+      "gitBlob": "a8dc3ccb3c6a7eafe2a974eddf40e39bbd096ea9",
+      "sha256": "e9956985ee7638b9e4f3097f98c6536dd7f706e14da4084cb454e63692227ba6"
+    },
+    {
+      "path": "publisher-body.sh",
+      "gitBlob": "48dbde362dee219e527524a47b75dc9b4a356e1a",
+      "sha256": "c47d680f2f5b32c4455893e915e66c0e92e071e05a137581737f7238a531a022"
+    },
+    {
+      "path": "test_publisher.py",
+      "gitBlob": "c14ac3c66ca322e910769ac5d9726fb1c3ed2386",
+      "sha256": "7b794788badb2c69b1da590211d6f7f60521e4724db55d46d7e64d10e327e359"
+    },
+    {
+      "path": "publisher-native.log",
+      "gitBlob": "32a43443f26608292a432c713ef96f129eae04cf",
+      "sha256": "ecdd65f520d4fefbc9508455230ebe72a2b4a3c7e3697a6fd2cdc22c3c6ce311"
+    },
+    {
+      "path": "consumer.mjs",
+      "gitBlob": "c43f20dc85d07d77273e5bf17fffb478d0c78bb8",
+      "sha256": "6b83f42d18102a0e3b0c95d624213f90cd01f969db8855ec1e1f92de8f6c7a15"
+    },
+    {
+      "path": "test_consumer.mjs",
+      "gitBlob": "fddacf4b4544adbe05e7943ea535185601eccdc6",
+      "sha256": "a17ebb2dbf6774f39cf07e625672fd611cfa7ae4ca4109de3d64e3b7f0846f12"
+    },
+    {
+      "path": "consumer-native.log",
+      "gitBlob": "a200c9134b4728a5a08f7d43b4e071c7c728431a",
+      "sha256": "4a2903525422effbbec5f7dcf42c37f7907fbbc5d154c77ae4dc40cb6a9d9f7e"
+    },
+    {
+      "path": "test_builder.py",
+      "gitBlob": "040b3e4808df84eade2b09bdb7046fa903a2bbda",
+      "sha256": "ede78fd3767968d8c5d9bc2d846db948e6799efcafe60aa0e21b4ef4bdb5c833"
+    },
+    {
+      "path": "builder-native.log",
+      "gitBlob": "2a982d746f527e5e1e8c3cc8fa2759313663182e",
+      "sha256": "c61b87adc523a110dbde9cfdc1a5f39e1b497d89d3818b6c868307d7e8bd48ad"
+    },
+    {
+      "path": "artifact_receipt.py",
+      "gitBlob": "b7b6e977b23b6c72a4546227aad152b12b172be5",
+      "sha256": "63256a5d7903fd4a19bb037118f5e2df87a9e08a6d4de6b67a7d06e01a2eb31c"
+    },
+    {
+      "path": "test_artifact_receipt.py",
+      "gitBlob": "78d5017b267147e6d26350b2c2015cb00fcd467d",
+      "sha256": "9962bc745d456da4995852a380e5c01dd19b14c543c82cc5470c6df6acc49"
+    },
+    {
+      "path": "artifact-native.log",
+      "gitBlob": "55b86153f8094eb32dc3f186747c4017854a2677",
+      "sha256": "761553cde5a0598f656838a7bb649f6c952a933d8ee57efb498078c2ef120cce"
+    }
+  ],
+  "heldFixtureOutputSHA256": "74e58e6ded9af0180f41e07c1e8146b39b325391239ac701f4091fe8f01bf53b",
+  "fullNativeSuite": false,
+  "productionAuthorized": false
+}

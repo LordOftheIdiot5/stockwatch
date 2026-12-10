@@ -1,0 +1,195 @@
+{
+  "refs": {
+    "main": "d6346554314197d7f6760c264ed75a73f7c50611",
+    "prior": "cff39966b5a0b36420030302efb41faf798af3a8",
+    "containment": "949199c526d50ad2d1e8facf0ed347ee55d60227",
+    "shared": "45d76281606fad8000f0b815d00ff3140dae2e13",
+    "admission": "4c85dbc85625dd7a5414e6631be43066a5e97276",
+    "checkpointComment": "7600516972",
+    "combined": "ffccea9b817ce801e12fc9dd02ade0ca0312aa5f"
+  },
+  "acceptance": [
+    {
+      "gate": "Exact tree reconciliation and 13 refresh pins",
+      "status": "PASS_tree_only"
+    },
+    {
+      "gate": "ESEF 825 retained and expected withheld projection",
+      "status": "PASS_structural_and_reduced_fixture_only"
+    },
+    {
+      "gate": "Actual annual SEC 58/58 source-matched",
+      "status": "PASS_retained_data_only"
+    },
+    {
+      "gate": "All 56 SEC histories,33341 records",
+      "status": "PASS_structural_only"
+    },
+    {
+      "gate": "Full public artifact 406+1 emitted byte parity",
+      "status": "HOLD_no_checkout"
+    },
+    {
+      "gate": "Complete native repository suite",
+      "status": "HOLD_no_checkout"
+    },
+    {
+      "gate": "Desktop/mobile browser and mixed cache",
+      "status": "HOLD_not_run"
+    },
+    {
+      "gate": "All alternative consumers/derived lineage/APIs",
+      "status": "HOLD_partial_inventory"
+    },
+    {
+      "gate": "Publisher failed pushes/rebase",
+      "status": "PASS_native_stubs_only"
+    },
+    {
+      "gate": "Publisher interruption/idempotency",
+      "status": "HOLD_negative_controls"
+    },
+    {
+      "gate": "Live verifier completeness",
+      "status": "HOLD_191_of_406"
+    },
+    {
+      "gate": "Actual storage and retrieval",
+      "status": "HOLD_local_fixtures_only"
+    },
+    {
+      "gate": "Independent anchor authority",
+      "status": "HOLD_joint_rollback_demonstrated"
+    },
+    {
+      "gate": "Source rights and account-wide usage",
+      "status": "HOLD_signed_fixture_only"
+    },
+    {
+      "gate": "Cenergy admission",
+      "status": "HOLD_13_of_13_tasks"
+    },
+    {
+      "gate": "Production acceptance",
+      "status": "HOLD_no_authorization"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "sw2/common-v2.js",
+      "blob": "668c1f68bcc4623900ef01217646f5c7bf3bc32e",
+      "disposition": "shared SEC-only mapping; adversarial failures reproduced"
+    },
+    {
+      "path": "sw2/company-v2.js",
+      "blob": "879324a3c4f859ca862122c3d9babb32bb153698",
+      "disposition": "SEC only; explicit unavailable message"
+    },
+    {
+      "path": "sw2/stocks-v2.js",
+      "blob": "640212b452aee78646ab748bb3eb11e437c90cb2",
+      "disposition": "SEC via shared universe"
+    },
+    {
+      "path": "sw2/terminal-v2.js",
+      "blob": "519325d009e5a690f2dce72816122911bb2ff6ff",
+      "disposition": "SEC via shared universe; fundRevenue display"
+    },
+    {
+      "path": "company.html",
+      "blob": "4f031c17a9cd26be41437a918b59f2c968215beb",
+      "disposition": "no direct literal hit; indirect JS open"
+    },
+    {
+      "path": "compare.html",
+      "blob": "9087e9486052b02a69ba5571f20d9216ac987eca",
+      "disposition": "no direct literal hit; indirect JS open"
+    },
+    {
+      "path": "app.js",
+      "blob": "3d3c38a90e424756109da408ed7fe8738d7980fd",
+      "disposition": "curated fundamentals.json"
+    },
+    {
+      "path": "v4.js",
+      "blob": "8cfcda30f36412761cd674dc8ac70dc4fd0b7846",
+      "disposition": "curated fundamentals.json and operating scenarios"
+    },
+    {
+      "path": "research.js",
+      "blob": "db2c475396587b507898886710441e8ddc4cff72",
+      "disposition": "no direct literal hit; transitive open"
+    },
+    {
+      "path": "research-analytics.js",
+      "blob": "8168e92b506e2b25f5821f319074585eabd75272",
+      "disposition": "valuation calculator accepts numeric arguments; upstream input provenance open"
+    },
+    {
+      "path": "investment-financials-n55b.js",
+      "blob": "bbac2349e0a7e3e8ec37d07b95b3d7087939a36e",
+      "disposition": "SEC historical index and issuer files"
+    },
+    {
+      "path": "investment-opportunity-n99.js",
+      "blob": "8c310710731b8f629d5e1bf2a7c9987a0087caf9",
+      "disposition": "SEC index, curated fundamentals and grid evidence, no verified valuation"
+    },
+    {
+      "path": "radar-financial-history-n101.js",
+      "blob": "c254e5f05550477cdba1bbd4be7e1df7908bcc4c",
+      "disposition": "SEC histories, explicit conflicting revenue concept hold"
+    },
+    {
+      "path": "sec-financials-v89g.js",
+      "blob": "035c5f5b73df5415d07062e859e6137e141c1771",
+      "disposition": "SEC index and exact listing membership; alias handling open"
+    },
+    {
+      "path": "sw2/research-v2.js",
+      "blob": "bec7570eec99586d3e34996fc75e961e53f02aac",
+      "disposition": "no direct literal hit"
+    },
+    {
+      "path": "sw2/data-products-v2.js",
+      "blob": "d32c55d588e3e5a76cafca3d81b821e4c510c0bf",
+      "disposition": "curated fundamentals"
+    },
+    {
+      "path": "brand/data-portal.js",
+      "blob": "69133f632708a5c7751fd76a93378b3709ace434",
+      "disposition": "curated fundamentals"
+    },
+    {
+      "path": "scripts/nordl_briefing_n48.py",
+      "blob": "18b63696d095bd1c02209bd40f78f696aa3a52d7",
+      "disposition": "no direct literal hit"
+    },
+    {
+      "path": "scripts/nordl_briefing_coverage.py",
+      "blob": "d00ca359fd633afbaa31cbc19cd795acc4dc6735",
+      "disposition": "aggregate coverage, not financial join"
+    },
+    {
+      "path": "data/fundamentals.json",
+      "blob": "50f50e989a23cf026cc896247dfd9822371445f7",
+      "disposition": "sampled editorial issuer disclosures; entire lineage not independently accepted"
+    },
+    {
+      "path": "data/grid-financial-evidence-n55c.json",
+      "blob": "699eb6c257967f9ff1cb33228fd6d9fbe20d6a10",
+      "disposition": "editorial source-linked observations; full lineage open"
+    }
+  ],
+  "unresolved": [
+    "Original retained ESEF source path overwritten by publisher during hold; preserve exact corpus under independently authorized retention or prohibit source overwrite before any release.",
+    "Live verify_paths covers 191/406; 215 missing incl SEC annual; full manifest hashes must bind approved artifact and run/attempt.",
+    "SEC shape guard accepts wrong issuer CIK, invalid date, hex amount, malformed duplicate. Strict trusted listing/CIK mapping, accession/source, unit, calendar, allowed concepts, decimal precision and no silent fallback.",
+    "Publisher can push then interrupt prior to dispatch; no durable idempotency or exact commit/run binding. No change branch must reconcile pending deployment rather than silently exit.",
+    "Old JS and stale ESEF data may still combine; full browser matrix and old cache invalidation needed. Do not claim live exposure.",
+    "Complete code/manifest/API/cache/worker/derived dataset transitive lineage audit outstanding; inspect classic compare and valuation inputs before promotion.",
+    "Archive pilot same local restore domain; both store rollback accepted, older deletion detected only on scrub. Missing independent genesis and witness, signer auth/client validation, multiprocess and actual R2/D1 behavior.",
+    "Signed preflight uses fixture telemetry and caller-supplied active/proposal reservations; no authenticated real policy registry, durable reservations, redirects or revocation history. No live account usage."
+  ],
+  "productionAuthorized": false
+}

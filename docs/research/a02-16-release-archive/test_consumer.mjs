@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {applyHeldAnnualFigures as apply} from './consumer.mjs';
+const make=()=>({identityMatch:'sec_issuer_listing',issuerCik:'0000080420',listingIds:['grid:XNAS:POWL'],metrics:{revenue:'100'},currency:'USD',periodEnd:'2025-12-31',filings:[{url:'https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/0000080420-26-000143-index.htm'}]});
+const run=(companies, dataset='sec-annual-fundamentals')=>apply([{id:'grid:XNAS:POWL',fund:{metrics:{revenue:'999'}},fundamentalsAvailable:true}],{schemaVersion:1,dataset,companies})[0];
+test('stale ESEF envelope and inherited values rejected',()=>assert.equal(run([make()],'esef-annual-fundamentals').fund,undefined));
+test('null clears inherited values',()=>assert.deepEqual(apply([{id:'x',fund:{},fundamentalsAvailable:true}],null),[{id:'x',fundamentalsAvailable:false}]));
+test('valid shape accepted',()=>assert.equal(run([make()]).fund.metrics.revenue,'100'));
+test('duplicate valid claim denied',()=>assert.equal(run([make(),make()]).fund,undefined));
+test('negative control: wrong CIK and filing path accepted',()=>assert.equal(run([{...make(),issuerCik:'0000000001'}]).fund.issuerCik,'0000000001'));
+test('negative control: calendar-invalid date accepted',()=>assert.equal(run([{...make(),periodEnd:'2025-99-99'}]).fund.periodEnd,'2025-99-99'));
+test('negative control: unknown metric and hex amount accepted',()=>assert.equal(run([{...make(),metrics:{unknown:'0x100'}}]).fund.metrics.unknown,'0x100'));
+test('negative control: invalid duplicate row does not quarantine valid claim',()=>assert.ok(run([make(),{...make(),currency:'BAD!',metrics:null}]).fund));

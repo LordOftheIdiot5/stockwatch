@@ -1,0 +1,20 @@
+test_admit_retrieve (test_pilot.Archive.test_admit_retrieve) ... ok
+test_anchor_cas (test_pilot.Archive.test_anchor_cas) ... ok
+test_anchor_recovery (test_pilot.Archive.test_anchor_recovery) ... ok
+test_bad_signature (test_pilot.Archive.test_bad_signature) ... ok
+test_changed_content_revision (test_pilot.Archive.test_changed_content_revision) ... ok
+test_corrupt_object (test_pilot.Archive.test_corrupt_object) ... ok
+test_index_rollback (test_pilot.Archive.test_index_rollback) ... ok
+test_negative_control_both_stores_rollback (test_pilot.Archive.test_negative_control_both_stores_rollback) ... ok
+test_old_row_deletion_detected_on_scrub (test_pilot.Archive.test_old_row_deletion_detected_on_scrub) ... ok
+test_pending_recovery (test_pilot.Archive.test_pending_recovery) ... ok
+test_repeat_operation (test_pilot.Archive.test_repeat_operation) ... ok
+test_replay_conflict (test_pilot.Archive.test_replay_conflict) ... ok
+test_revoke (test_pilot.Archive.test_revoke) ... ok
+test_rights_hold (test_pilot.Archive.test_rights_hold) ... ok
+test_same_content_new_receipt (test_pilot.Archive.test_same_content_new_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.264s
+
+OK
