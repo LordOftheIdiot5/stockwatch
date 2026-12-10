@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "a01_16_independent_register_reconciliation",
+  "asOf": "2026-12-10",
+  "pins": [
+    {
+      "commit": "26a24988382968f3de3f2cdb96c6477780cbcddd",
+      "path": "docs/research/a01-14-financial-integrity/verification-register.json",
+      "blob": "5f98292ab4ea905bd90cdd9b754b7f96e9b63a83"
+    },
+    {
+      "commit": "506f5e982216ff27b1091eca73141c2e58490956",
+      "path": "docs/research/a01-15-cenergy-recovery/verification-overlay.json",
+      "blob": "5c5ee47697ea3d2e074314ce50abc1d5d52db6f8"
+    },
+    {
+      "commit": "4451690d578d385ce1d57ffae75354c13035aeb6",
+      "path": "docs/research/a01-16-supplier-intelligence/financial-overlay.json",
+      "blob": "be288b8d73abf7546fab006a14981473807d5936"
+    },
+    {
+      "commit": "4451690d578d385ce1d57ffae75354c13035aeb6",
+      "path": "docs/research/a01-16-supplier-intelligence/incident.json",
+      "blob": "74632562a9b36a8e5e0b1ecbe3253136c8cff19d"
+    },
+    {
+      "commit": "4451690d578d385ce1d57ffae75354c13035aeb6",
+      "path": "docs/research/a01-16-supplier-intelligence/native.log",
+      "blob": "e0f53402a57e4013f3572d75eed15b18f8c7e4cf"
+    }
+  ],
+  "checks": {
+    "method": "direct JS reconciliation of connector-fetched JSON, not native execution",
+    "passed": 14,
+    "checks": [
+      "825 original distinct facts",
+      "75 baseline reviewed",
+      "A01-15 count",
+      "A01-15 unique new fact identities",
+      "A01-15 exact retained numeric equivalence",
+      "A01-16 count",
+      "A01-16 unique new fact identities",
+      "A01-16 exact retained numeric equivalence",
+      "179 reviewed 646 pending",
+      "52 issuers touched",
+      "North Media discrepancy remains held",
+      "Novotek annual value matches retained without new coverage",
+      "NewCap no correction",
+      "zero full approvals"
+    ]
+  },
+  "coverage": {
+    "original": 825,
+    "reviewed": 179,
+    "pending": 646,
+    "issuersTouched": 52,
+    "approved": 0
+  },
+  "incidents": {
+    "novotek": "annual amount matched; earlier version discrepancy preserved; no increment to coverage",
+    "northMedia": "hold; retained DKK79.6m vs release DKK84m",
+    "newcap": "nine held observations; root cause unresolved"
+  },
+  "a02_16": {
+    "status": "report_not_located",
+    "lastVerifiedReport": "cff39966b5a0b36420030302efb41faf798af3a8",
+    "notAccepted": true
+  },
+  "limitations": [
+    "Agent reports 16 native fixture methods; log inspected, not independently rerun.",
+    "Numeric equivalence checks only, no original source verification or rights admission.",
+    "No publication or production authorization."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}
