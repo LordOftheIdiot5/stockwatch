@@ -1,0 +1,56 @@
+test_actual_head (test_git_integrity.GitIntegrity.test_actual_head) ... ok
+test_alternates (test_git_integrity.GitIntegrity.test_alternates) ... ok
+test_complete (test_git_integrity.GitIntegrity.test_complete) ... ok
+test_corrupt_object (test_git_integrity.GitIntegrity.test_corrupt_object) ... ok
+test_environment_override_ignored (test_git_integrity.GitIntegrity.test_environment_override_ignored) ... ok
+test_git_config_include (test_git_integrity.GitIntegrity.test_git_config_include) ... ok
+test_git_metadata_symlink (test_git_integrity.GitIntegrity.test_git_metadata_symlink) ... ok
+test_graft (test_git_integrity.GitIntegrity.test_graft) ... ok
+test_http_alternates (test_git_integrity.GitIntegrity.test_http_alternates) ... ok
+test_index_tree_mismatch (test_git_integrity.GitIntegrity.test_index_tree_mismatch) ... ok
+test_invalid_root (test_git_integrity.GitIntegrity.test_invalid_root) ... ok
+test_missing_ancestor_blob (test_git_integrity.GitIntegrity.test_missing_ancestor_blob) ... ok
+test_missing_checkout (test_git_integrity.GitIntegrity.test_missing_checkout) ... ok
+test_missing_head_blob (test_git_integrity.GitIntegrity.test_missing_head_blob) ... ok
+test_missing_parent_commit (test_git_integrity.GitIntegrity.test_missing_parent_commit) ... ok
+test_missing_tree (test_git_integrity.GitIntegrity.test_missing_tree) ... ok
+test_mode (test_git_integrity.GitIntegrity.test_mode) ... ok
+test_nested_git (test_git_integrity.GitIntegrity.test_nested_git) ... ok
+test_packed_complete (test_git_integrity.GitIntegrity.test_packed_complete) ... ok
+test_packed_replacement_ref (test_git_integrity.GitIntegrity.test_packed_replacement_ref) ... ok
+test_promisor_config (test_git_integrity.GitIntegrity.test_promisor_config) ... ok
+test_promisor_marker (test_git_integrity.GitIntegrity.test_promisor_marker) ... ok
+test_replacement_ref (test_git_integrity.GitIntegrity.test_replacement_ref) ... ok
+test_shallow (test_git_integrity.GitIntegrity.test_shallow) ... ok
+test_shared_metadata_inode (test_git_integrity.GitIntegrity.test_shared_metadata_inode) ... ok
+test_symlink (test_git_integrity.GitIntegrity.test_symlink) ... ok
+test_untracked (test_git_integrity.GitIntegrity.test_untracked) ... ok
+test_worktree_tamper_even_assume_unchanged (test_git_integrity.GitIntegrity.test_worktree_tamper_even_assume_unchanged) ... ok
+test_wrong_tree_pin (test_git_integrity.GitIntegrity.test_wrong_tree_pin) ... ok
+test_alternate_store (test_ledger_model.Ledger.test_alternate_store) ... ok
+test_ambiguous_simulated_effect (test_ledger_model.Ledger.test_ambiguous_simulated_effect) ... ok
+test_anchor_rollback_alone (test_ledger_model.Ledger.test_anchor_rollback_alone) ... ok
+test_both_rollback_demonstrates_external_anchor_requirement (test_ledger_model.Ledger.test_both_rollback_demonstrates_external_anchor_requirement) ... ok
+test_concurrent_begin (test_ledger_model.Ledger.test_concurrent_begin) ... ok
+test_concurrent_claims (test_ledger_model.Ledger.test_concurrent_claims) ... ok
+test_conflicting_receipt_poison (test_ledger_model.Ledger.test_conflicting_receipt_poison) ... ok
+test_cross_run_dedup (test_ledger_model.Ledger.test_cross_run_dedup) ... ok
+test_invalid_request (test_ledger_model.Ledger.test_invalid_request) ... ok
+test_lost_response_after_anchored_commit (test_ledger_model.Ledger.test_lost_response_after_anchored_commit) ... ok
+test_missing_store_not_recreated (test_ledger_model.Ledger.test_missing_store_not_recreated) ... ok
+test_new_effect_allowed (test_ledger_model.Ledger.test_new_effect_allowed) ... ok
+test_normal_and_replay (test_ledger_model.Ledger.test_normal_and_replay) ... ok
+test_process_exit_after_store_commit_before_anchor (test_ledger_model.Ledger.test_process_exit_after_store_commit_before_anchor) ... ok
+test_process_exit_before_commit (test_ledger_model.Ledger.test_process_exit_before_commit) ... ok
+test_replaced_store_inode (test_ledger_model.Ledger.test_replaced_store_inode) ... ok
+test_rollback_same_inode (test_ledger_model.Ledger.test_rollback_same_inode) ... ok
+test_stale_observation (test_ledger_model.Ledger.test_stale_observation) ... ok
+test_supersession_inflight (test_ledger_model.Ledger.test_supersession_inflight) ... ok
+test_supersession_pending (test_ledger_model.Ledger.test_supersession_pending) ... ok
+test_wrong_epoch (test_ledger_model.Ledger.test_wrong_epoch) ... ok
+test_wrong_fence (test_ledger_model.Ledger.test_wrong_fence) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 1.407s
+
+OK

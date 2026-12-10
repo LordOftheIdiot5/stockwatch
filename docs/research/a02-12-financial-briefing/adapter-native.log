@@ -1,0 +1,37 @@
+test_actual_composition (test_adapter.Adapter.test_actual_composition) ... ok
+test_already_composed (test_adapter.Adapter.test_already_composed) ... ok
+test_authority (test_adapter.Adapter.test_authority) ... ok
+test_bad_margin (test_adapter.Adapter.test_bad_margin) ... ok
+test_bad_period (test_adapter.Adapter.test_bad_period) ... ok
+test_bad_value (test_adapter.Adapter.test_bad_value) ... ok
+test_concurrent (test_adapter.Adapter.test_concurrent) ... ok
+test_conflicting_edition (test_adapter.Adapter.test_conflicting_edition) ... ok
+test_conflicting_payload (test_adapter.Adapter.test_conflicting_payload) ... ok
+test_crash_before_commit (test_adapter.Adapter.test_crash_before_commit) ... ok
+test_deterministic (test_adapter.Adapter.test_deterministic) ... /usr/lib/python3.13/re/__init__.py:172: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f1bbefc3970>
+  return _compile(pattern, flags).fullmatch(string)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_duplicate_company (test_adapter.Adapter.test_duplicate_company) ... ok
+test_duplicate_json_key (test_adapter.Adapter.test_duplicate_json_key) ... ok
+test_fact_mutation (test_adapter.Adapter.test_fact_mutation) ... ok
+test_lost_response (test_adapter.Adapter.test_lost_response) ... ok
+test_missing_company (test_adapter.Adapter.test_missing_company) ... ok
+test_missing_db (test_adapter.Adapter.test_missing_db) ... ok
+test_missing_fabricated_zero (test_adapter.Adapter.test_missing_fabricated_zero) ... ok
+test_missing_packet (test_adapter.Adapter.test_missing_packet) ... ok
+test_missing_values_stay_null (test_adapter.Adapter.test_missing_values_stay_null) ... ok
+test_nonfinite_json (test_adapter.Adapter.test_nonfinite_json) ... ok
+test_public_n48 (test_adapter.Adapter.test_public_n48) ... ok
+test_replay (test_adapter.Adapter.test_replay) ... ok
+test_restore_negative_control (test_adapter.Adapter.test_restore_negative_control) ... ok
+test_source_missing (test_adapter.Adapter.test_source_missing) ... ok
+test_source_mutation (test_adapter.Adapter.test_source_mutation) ... ok
+test_stale (test_adapter.Adapter.test_stale) ... ok
+test_wrong_pin (test_adapter.Adapter.test_wrong_pin) ... ok
+test_wrong_week (test_adapter.Adapter.test_wrong_week) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 2.164s
+
+OK
