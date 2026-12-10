@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-10T11:07:14.652261+00:00",
+  "attemptedAt": "2026-12-10T12:06:38.102132+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -751,6 +751,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-1a441e699759e3077d3cad49c56fc043eab8645ec9ef0ea0d00e675d15880d48",
+      "company": "quantum-systems",
+      "date": "2026-12-10T10:38:01+00:00",
+      "category": "General",
+      "title": "Synchronization Boundary Scales With Kerr Nonlinearity In Quantum Systems",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMHNGV2JuZFVmMGRJRzljeE1YaW9pYlhpTXVmc0xfYVQ0SDgwcllrSlIzSXF2ci01ajdyQXpBcU81NUh1NmZOOUdrZEhQakdHNGw2UUxrUzZLZnJIdGdIdjlwbXdQbHBlNU1ZVTBIU29lTUJzS0d2WEJPa28wZ1dTdnZhTjZVWEVTZk1XYTJGdw?oc=5",
+      "publisher": "Quantum Zeitgeist",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-24b248402b9a460870aefe93b120ea2fd081ab55913350ed366986543a246efa",
       "company": "quantum-systems",
       "date": "2026-12-10T09:53:09+00:00",
@@ -900,17 +911,6 @@
       "category": "General",
       "title": "Long-range Quantum Systems Show Surprising Stability Under Weak Errors",
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9yTklVeGl6LVU3M1FYT2Nia245QU15T1JKN3lWMTVES2tEQ0plTjFPdkZGYUM5dTdteXllTjVSYTllRDE2VGFfM1I1akRoall2dEk1cHdJR3BoWVBUbnd2UTZoS2ZNUkZpbWZ2UWdBLTBuQ3oyOGJsMklQeTE?oc=5",
-      "publisher": "Quantum Zeitgeist",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-1f5e1039e759ca64fd1bdfc288439d98e33069b51a3c32f58f56469b52bbab4f",
-      "company": "quantum-systems",
-      "date": "2026-12-04T11:06:25+00:00",
-      "category": "General",
-      "title": "Atomic Gases Simulate Complex Quantum Systems In Parallel",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA5MDNLejU4TjM3aGJmdzlEaGE5RWtRWERpV2h4c09JN3diTE9Vc2hVUUZwTng4RG5rN1BRa3ctQlFtQWxvMG5tcTBrb29KMmJSSjdQZWM1TlFHMWd2dGF4Y0wyS2FoVGpaMjIwSzYzNUZMMWJQNHZiaHFFOA?oc=5",
       "publisher": "Quantum Zeitgeist",
       "tier": "named reference",
       "dateType": "reported publication time"
@@ -1287,69 +1287,59 @@
       "retainedReferences": 1
     },
     "lovable": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 2
     },
     "mistral": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 15
     },
     "helsing": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 2
     },
     "monumental": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "iceye": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 14,
+      "retainedReferences": 15
     },
     "quantum-systems": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 6,
+      "retainedReferences": 15
     },
     "rocsys": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 14,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
+      "retainedReferences": 14
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
