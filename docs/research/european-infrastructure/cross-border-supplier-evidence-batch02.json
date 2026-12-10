@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "kind": "cross_border_supplier_evidence_batch_02",
+  "asOf": "2026-12-10",
+  "pins": {
+    "history": "f05b501229fb60e9e49571a2ed684e1c353264a1",
+    "priorOverlay": "e64448e0517edb94ef98f13ea4786c8688716c7d"
+  },
+  "sources": {
+    "pgeA": "https://przetarghub.pl/przetarg/1256695-dostawa-transformatorow-rozdzielczych-sn-nn-z-podobciazeniowymi-przelacznikami-z/",
+    "pgeB": "https://przetarghub.pl/przetarg/1256789-dostawa-transformatorow-rozdzielczych-sn-nn-z-podobciazeniowymi-przelacznikami-z/",
+    "adjA": "https://www.adjudera.com/en/award/793047-2026-res-0001",
+    "adjB": "https://www.adjudera.com/en/award/793047-2026-res-0002",
+    "manufacturer": "https://mefta.pl/en/about-us",
+    "group": "https://green-transfo.com/company-overview/",
+    "registry": "https://rejestr.io/krs/698357/mefta-green-transfo-energy-poland",
+    "industry": "https://transformerpath.com/intel.html",
+    "czMirror": "https://www.dataprehledne.cz/verejne-zakazky/852540-2026",
+    "czQuantityLead": "https://www.hlidacstatu.cz/verejnezakazky/hledat?oblast=Stroje&order=1"
+  },
+  "records": [
+    {
+      "buyer": "PGE Dystrybucja S.A.",
+      "procedureId": "82fa1952-a63d-4502-aa2e-966e5b581445",
+      "supplierId": "PL-KRS:0000698357",
+      "status": "secondary_winner_reported_value_held",
+      "currency": "PLN",
+      "eligibleContractValue": null,
+      "valueBasis": "unresolved_repeated_or_lot_specific",
+      "durationMonthsReported": 36,
+      "noticeId": "793047-2026",
+      "sourceIds": [
+        "pgeA",
+        "adjA",
+        "adjB"
+      ],
+      "lots": [
+        {
+          "lot": 3,
+          "quantity": 70,
+          "unitKVA": 250,
+          "primaryKV": 15.75,
+          "secondaryKV": 0.42,
+          "branch": "Lublin",
+          "reportedDisplayValue": 3763900,
+          "bids": 6
+        },
+        {
+          "lot": 6,
+          "quantity": 70,
+          "unitKVA": 250,
+          "primaryKV": 15.75,
+          "secondaryKV": 0.42,
+          "branch": "Skarżysko-Kamienna",
+          "reportedDisplayValue": 3763900,
+          "bids": 8
+        }
+      ],
+      "sourceReportedTotal": 7527800,
+      "conflict": "Second source labels identical per-lot values repeated framework value; first sums them. Hold all monetary aggregation; source publication date also differs.",
+      "country": "POL",
+      "publicationDate": "2026-11-16",
+      "primaryUrl": "https://ted.europa.eu/en/notice/-/detail/793047-2026",
+      "primaryAccess": "blocked_javascript_challenge",
+      "sourceBytesArchived": false,
+      "reviewDate": "2026-12-10"
+    },
+    {
+      "buyer": "PGE Dystrybucja S.A.",
+      "procedureId": "82fa1952-a63d-4502-aa2e-966e5b581445",
+      "supplierId": "PL-KRS:0000698357",
+      "status": "secondary_winner_reported_value_held",
+      "currency": "PLN",
+      "eligibleContractValue": null,
+      "valueBasis": "unresolved_repeated_or_lot_specific",
+      "durationMonthsReported": 36,
+      "noticeId": "793668-2026",
+      "sourceIds": [
+        "pgeB"
+      ],
+      "lots": [
+        {
+          "lot": 1,
+          "quantity": 60,
+          "unitKVA": 250,
+          "primaryKV": 15.75,
+          "secondaryKV": 0.42,
+          "branch": "Białystok",
+          "reportedDisplayValue": 3226200,
+          "bids": 7
+        },
+        {
+          "lot": 2,
+          "quantity": 10,
+          "unitKVA": 250,
+          "primaryKV": 21,
+          "secondaryKV": 0.42,
+          "branch": "Białystok",
+          "reportedDisplayValue": 564500,
+          "bids": 5
+        }
+      ],
+      "sourceReportedTotal": 3790700,
+      "conflict": "Same procedure as 793047-2026. Monetary basis requires primary contract/result reconciliation; no addition to other notices.",
+      "country": "POL",
+      "publicationDate": "2026-11-16",
+      "primaryUrl": "https://ted.europa.eu/en/notice/-/detail/793668-2026",
+      "primaryAccess": "blocked_javascript_challenge",
+      "sourceBytesArchived": false,
+      "reviewDate": "2026-12-10"
+    },
+    {
+      "noticeId": "852540-2026",
+      "buyer": "ČEZ Distribuce, a. s.",
+      "supplierId": "PL-NIP:5272683903",
+      "parentListingId": "grid:XSWX:RSGN",
+      "parentOwnershipAsOf": "2025-12-31",
+      "status": "secondary_result_corroborated",
+      "currency": "CZK",
+      "reportedResultValue": 63986000,
+      "eligibleContractValue": null,
+      "valueBasis": "reported_result_not_authenticated",
+      "contractDateReported": "2026-12-01",
+      "deliveryDeadlineReported": "2030-12",
+      "equipment": {
+        "unitMVA": 40,
+        "voltageDescription": "110±8x2%/23/(6.3) kV",
+        "quantity": null,
+        "quantityLead": 2,
+        "quantityLeadStatus": "separate index search result, exact notice/contract join pending"
+      },
+      "sourceIds": [
+        "industry",
+        "czMirror",
+        "czQuantityLead"
+      ],
+      "country": "CZE",
+      "publicationDate": "2026-12-08",
+      "primaryUrl": "https://ted.europa.eu/en/notice/-/detail/852540-2026",
+      "primaryAccess": "blocked_javascript_challenge",
+      "sourceBytesArchived": false,
+      "reviewDate": "2026-12-10"
+    },
+    {
+      "noticeId": "851925-2026",
+      "buyer": "Augstsprieguma tīkls",
+      "supplierId": "research:elprom-heavy-industries-ad",
+      "status": "secondary_result_reported",
+      "currency": "EUR",
+      "reportedResultValue": 8339812,
+      "eligibleContractValue": null,
+      "valueBasis": "reported_result_not_authenticated",
+      "contractDateReported": "2026-12-02",
+      "equipment": {
+        "voltageKV": 330,
+        "autotransformerRatingsMVA": [
+          200,
+          125
+        ],
+        "transformerRatingMVA": 100,
+        "quantity": null
+      },
+      "sourceIds": [
+        "industry"
+      ],
+      "country": "LVA",
+      "publicationDate": "2026-12-08",
+      "primaryUrl": "https://ted.europa.eu/en/notice/-/detail/851925-2026",
+      "primaryAccess": "blocked_javascript_challenge",
+      "sourceBytesArchived": false,
+      "reviewDate": "2026-12-10"
+    },
+    {
+      "noticeId": "849811-2026",
+      "buyer": "SE Integrátor",
+      "supplierId": null,
+      "status": "secondary_no_winner_reported",
+      "currency": "EUR",
+      "reportedStatedValue": 4000000,
+      "eligibleContractValue": null,
+      "valueBasis": "not_a_signed_award",
+      "equipment": {
+        "quantity": 1,
+        "unitMVA": 160,
+        "kind": "oil-filled three-phase block transformer"
+      },
+      "sourceIds": [
+        "industry"
+      ],
+      "country": "SVK",
+      "publicationDate": "2026-12-07",
+      "primaryUrl": "https://ted.europa.eu/en/notice/-/detail/849811-2026",
+      "primaryAccess": "blocked_javascript_challenge",
+      "sourceBytesArchived": false,
+      "reviewDate": "2026-12-10"
+    }
+  ],
+  "summary": {
+    "queue": 76,
+    "newReviewed": 5,
+    "cumulativeAttempted": 11,
+    "unreviewed": 65,
+    "newNoticesWithReportedSupplier": 4,
+    "newNoWinnerReports": 1,
+    "newPrimaryVerified": 0,
+    "pgeDistinctProcedures": 1,
+    "pgeDistinctLots": 4,
+    "pgeRequestedUnits": 210,
+    "pgeAggregateNameplateKVA": 52500,
+    "newEligibleContractValueCount": 0
+  },
+  "entities": [
+    {
+      "id": "PL-KRS:0000698357",
+      "name": "Mefta Green Transfo Energy Poland Sp. z o.o.",
+      "country": "POL",
+      "identityEvidence": "secondary company registry",
+      "groupAffiliation": "Green Transfo / Cahors",
+      "formerOwner": "Schneider Electric",
+      "transferDateReported": "2023-01-05",
+      "ownershipPercentage": null,
+      "sourceIds": [
+        "registry",
+        "manufacturer",
+        "group"
+      ],
+      "facility": {
+        "locality": "Mikołów",
+        "areaSquareMetres": 15000,
+        "oilSpecializationMaxMVA": 7,
+        "drySpecializationMaxMVA": 6,
+        "specializationVoltageKV": 36,
+        "groupReportedAnnualDeliveryCapabilityUnits": 32000,
+        "facilityAnnualOutput": null,
+        "sourceId": "manufacturer"
+      }
+    },
+    {
+      "id": "PL-NIP:5272683903",
+      "name": "ZREW Transformatory S.A.",
+      "parentListingId": "grid:XSWX:RSGN",
+      "parentEvidenceCommit": "01bd8d65ef8385aba3b9cd2d45f53c0c9de9eb31"
+    },
+    {
+      "id": "research:elprom-heavy-industries-ad",
+      "name": "Elprom Heavy Industries AD",
+      "country": "BGR",
+      "legalIdentityVerified": false,
+      "sourceIds": [
+        "industry"
+      ]
+    }
+  ],
+  "limitations": [
+    "Five original TED HTML pages blocked; secondary factual notes and URLs only, no source bytes archived.",
+    "Two PGE notices share a procedure. Four distinct lot specifications total 210 requested units, 52.5 MVA combined nameplate, not actual deliveries or manufacturing output. Do not sum reported monetary values with unresolved basis.",
+    "No value admitted as authenticated signed contract, no realized revenue, no market-share or originality claim. No automatic currency conversion. No benchmark membership changes.",
+    "Third-party reuse and original document retention rights pending; research only."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}
