@@ -32,7 +32,8 @@ try:
             page.wait_for_function("document.querySelector('#venuePriceEvidence .sw-v97-scroll').tabIndex===0")
             assert page.locator("#dailyPriceCoverage .sw105-table-wrap").get_attribute("tabindex")=="0"
             page.wait_for_function("!document.querySelector('#officialStatusBody').textContent.includes('Loading')")
-            assert page.locator(".sw2-nav a").count()==29
+            assert page.locator(".sw2-nav a").count()==30
+            assert page.locator(".sw2-nav a[href='aviation-v2.html']").count()==1
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")=="health-v2.html"
             if width==375:
                 page.locator(".sw2-menu").click()
