@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "baseline": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+  "plan": "584518678606a6e5c6cb88b6be298f26f46cff78",
+  "summary": {
+    "observations": 145,
+    "sourceCount": 6,
+    "observed": 110,
+    "planMaintenancePct": 22.285714285714285,
+    "planMajorPct": -21.363636363636363,
+    "nationalLorryFreight2025Pct": -1.4534740537418323,
+    "nationalLorryFreightQ2Pct": 2.8876512114654584,
+    "railMainlandShare2024": 6.890844805536749,
+    "railMainlandShare2025": 7.231863007415336,
+    "roadMainlandShare2025": 86.0025991896644
+  },
+  "checks": {
+    "method": "direct JavaScript execution of exact analyzer against manually transcribed official tables, not native Node",
+    "passed": 11,
+    "cases": [
+      "all source rows unique",
+      "observed count",
+      "maintenance increases",
+      "major investment falls",
+      "annual national lorry falls",
+      "quarterly recovery",
+      "rail modal share increases",
+      "duplicate rejected",
+      "publication escalation rejected",
+      "missing denominator rejected",
+      "mixed units rejected"
+    ]
+  },
+  "limitations": [
+    "2027 figures remain October government proposals; final appropriations not verified.",
+    "National Transport Plan prior and current figures are annual averages in 2024 NOK; budget proposal in nominal NOK; do not compare as identical scope.",
+    "SSB domestic modal scope excludes cabotage; rail-bound passenger includes other rail modes. Rail transport statistics and Norwegian lorry statistics have different scopes and must not be combined into modal shares.",
+    "SSB lorry table 2 differs slightly from commodity table 3 and international table 4; use table 2 only for consistent series. 2025 international table has footnote 3; retain source and review methodological change before broader comparisons.",
+    "No original bytes archived, no automated collection or approved production publication."
+  ],
+  "productionAuthorized": false
+}
