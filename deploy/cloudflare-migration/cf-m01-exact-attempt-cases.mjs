@@ -1,0 +1,28 @@
+import {readExactAttempt,reviewExactAttempt} from './cf-m01-exact-attempt.mjs';
+export async function runCases(f){
+ const clone=()=>JSON.parse(JSON.stringify(f)),results=[];
+ const path='/repos/LordOfTheIdiot5/stockwatch/actions/runs/'+f.event.runId+'/attempts/'+f.event.attempt;
+ const transport=(x,mut)=>async u=>{
+  if(u===path)return x.run;
+  const m=/\/jobs\?per_page=100&page=(\d+)$/.exec(u);
+  if(!m)throw Error('unexpected endpoint');
+  const n=Number(m[1]),d={total_count:x.jobs.length,jobs:x.jobs.slice((n-1)*100,n*100)};
+  return mut?mut(d,n):d;
+ };
+ async function check(name,fn,expected=true){let got=false;try{got=await fn()===true}catch{}results.push({name,pass:got===expected})}
+ async function positiveGate(x){const y=await reviewExactAttempt('production-health',x.event,transport(x));return y.decision==='executed_step_review_candidate'&&y.authorizesExecution===false}
+ await check('historical exact attempt gate',()=>positiveGate(clone()));
+ await check('repository capitalization',()=>{const x=clone();x.event.repository=x.event.repository.toUpperCase();x.run.repository.full_name=x.run.repository.full_name.toLowerCase();return positiveGate(x)});
+ const more=(x,n)=>{const j=x.jobs[0];x.jobs=Array.from({length:n},(_,i)=>({...j,id:j.id+i,name:i===0?j.name:'extra-'+i}));return x};
+ for(const n of [101,1000])await check(n+' jobs complete',async()=>{const x=more(clone(),n);return (await readExactAttempt(x.event,transport(x))).jobs.length===n});
+ const mutations=[
+ ['wrong event repo id',x=>x.event.repositoryId++],['wrong run repo id',x=>x.run.repository.id++],['wrong head repo id',x=>x.run.head_repository.id++],['wrong workflow id',x=>x.run.workflow_id++],['wrong event workflow id',x=>x.event.workflowId++],['unknown path',x=>x.event.workflowPath='other.yml'],['wrong attempt',x=>x.run.run_attempt++],['wrong job attempt',x=>x.jobs[0].run_attempt++],['wrong job SHA',x=>x.jobs[0].head_sha='a'.repeat(40)],['duplicate job',x=>x.jobs.push(x.jobs[0])],['zero SHA',x=>x.event.headSha='0'.repeat(40)],['non-main run',x=>x.run.head_branch='research/x'],['1001 jobs exceeds bound',x=>more(x,1001)]
+ ];
+ for(const [name,mut] of mutations)await check(name,async()=>{const x=clone();mut(x);await readExactAttempt(x.event,transport(x));return true},false);
+ await check('short page',async()=>{const x=clone();await readExactAttempt(x.event,transport(x,d=>({...d,total_count:d.total_count+1})));return true},false);
+ await check('second page count drift',async()=>{const x=more(clone(),101);await readExactAttempt(x.event,transport(x,(d,n)=>n===2?{...d,total_count:102}:d));return true},false);
+ await check('attempt changes during read',async()=>{const x=clone(),get=transport(x);let reads=0;await readExactAttempt(x.event,async u=>{const d=await get(u);return u===path&&++reads===2?{...d,conclusion:'failure'}:d});return true},false);
+ await check('transport failure held',async()=>{const y=await reviewExactAttempt('production-health',clone().event,async()=>{throw Error('offline')});return y.decision==='hold'&&!y.authorizesExecution});
+ await check('skipped job held',async()=>{const x=clone();x.jobs[0].conclusion='skipped';const y=await reviewExactAttempt('production-health',x.event,transport(x));return y.decision==='hold'});
+ return results;
+}

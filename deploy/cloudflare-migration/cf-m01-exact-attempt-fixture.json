@@ -1,0 +1,107 @@
+{
+  "run": {
+    "id": 48440393304,
+    "workflow_id": 341638522,
+    "path": ".github/workflows/pages.yml",
+    "run_attempt": 1,
+    "head_sha": "4c8fe77e93e4ffeb36ceef99c9109f4dea423434",
+    "head_branch": "main",
+    "status": "completed",
+    "conclusion": "success",
+    "repository": {
+      "id": 1345480681,
+      "full_name": "LordOftheIdiot5/stockwatch"
+    },
+    "head_repository": {
+      "id": 1345480681,
+      "full_name": "LordOftheIdiot5/stockwatch"
+    },
+    "name": "Deploy dashboard",
+    "event": "push"
+  },
+  "jobs": [
+    {
+      "id": 148790205224,
+      "run_id": 48440393304,
+      "run_attempt": 1,
+      "head_sha": "4c8fe77e93e4ffeb36ceef99c9109f4dea423434",
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/configure-pages@v6",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate and build isolated public artifact",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-pages-artifact@v5",
+          "number": 5,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Confirm Pages artifact is visible before deployment",
+          "number": 6,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/deploy-pages@v5",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify actual published files match this release",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "number": 16,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "number": 17,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "event": {
+    "type": "workflow_run",
+    "action": "completed",
+    "repository": "LordOfTheIdiot5/stockwatch",
+    "repositoryId": 1345480681,
+    "workflowId": 341638522,
+    "workflowPath": ".github/workflows/pages.yml",
+    "runId": 48440393304,
+    "attempt": 1,
+    "headSha": "4c8fe77e93e4ffeb36ceef99c9109f4dea423434"
+  },
+  "scope": "Historical API metadata with reconstructed event; no authenticated webhook or live transport"
+}
