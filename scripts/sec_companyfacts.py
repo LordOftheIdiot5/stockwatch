@@ -26,6 +26,24 @@ def get(cik,agent):
         raw=res.read(MAX_BYTES+1)
     if len(raw)>MAX_BYTES:raise ValueError("response_too_large")
     return json.loads(raw)
+def validate_accessions(records):
+    """Per issuer, reject conflicting document metadata, never choose a preferred row."""
+    seen={}
+    for r in records.values():
+        acc=r["accession"]
+        metadata=(r["filed"],r["form"],r["sourceUrl"])
+        if acc in seen and seen[acc]!=metadata:
+            raise ValueError("accession_metadata_conflict")
+        seen[acc]=metadata
+    return len(seen)
+
+def merge_records(prior,new):
+    if any(k in prior and prior[k]!=v for k,v in new.items()):
+        raise ValueError("prior_fact_conflict")
+    combined={**prior,**new}
+    validate_accessions(combined)
+    return combined
+
 def parse(cik,payload,today):
     if str(payload.get("cik","")).zfill(10)!=cik:raise ValueError("cik_mismatch")
     taxonomy=payload.get("facts",{}).get("us-gaap",{})
@@ -48,6 +66,7 @@ def parse(cik,payload,today):
             row={"tag":tag,"unit":unit,"start":str(start) if start else None,"end":str(end),"filed":str(filed),"accession":acc,"form":x["form"],"value":value,"sourceUrl":f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-','')}/{acc}-index.htm"}
             if key in records and records[key]!=row:raise ValueError("conflicting_fact")
             records[key]=row
+    validate_accessions(records)
     return records
 def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
     now=now or datetime.now(timezone.utc);out=root/"data/sec-companyfacts";out.mkdir(parents=True,exist_ok=True)
@@ -72,9 +91,10 @@ def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
             try:
                 new=parse(cik,fetch(cik,agent),now.date())
                 if not new:raise ValueError("no_selected_facts")
-                if any(k in records and records[k]!=v for k,v in new.items()):raise ValueError("prior_fact_conflict")
-                records={**records,**new};last=iso(now)
-                write(dest,{"cik":cik,"taxonomy":"us-gaap","lastSuccess":last,"records":records,"notice":"As-filed facts; multiple fiscal periods and filing revisions retained. Not normalized standalone quarterly results."})
+                combined=merge_records(records,new)
+                collected_at=iso(now)
+                write(dest,{"cik":cik,"taxonomy":"us-gaap","lastSuccess":collected_at,"records":combined,"notice":"As-filed facts; multiple fiscal periods and filing revisions retained. Not normalized standalone quarterly results."})
+                records,last=combined,collected_at
                 state="ok"
             except Exception as e:
                 state="error:"+type(e).__name__

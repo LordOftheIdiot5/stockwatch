@@ -23,7 +23,7 @@ test('negative stockholders equity preserved',()=>assert.equal(run(base().map(r=
 test('negative liabilities withheld',()=>assert.equal(run(base().map(r=>r.tag==='Liabilities'?{...r,value:-1}:r))[0].latest.ratios[l].reason,'negative-liabilities-review'));
 test('zero assets withheld',()=>assert.equal(run(base().map(r=>r.tag==='Assets'?{...r,value:0}:r))[0].latest.ratios[l].reason,'nonpositive-assets'));
 test('fractional value not rounded',()=>assert.equal(run(base().map(r=>r.tag==='Liabilities'?{...r,value:0.5}:r))[0].latest.ratios[l].reason,'unsupported-integer-precision'));
-test('same accession inconsistent forms blocked',()=>assert.equal(run(base().map(r=>r.tag==='Liabilities'?{...r,form:'10-K/A'}:r))[0].latest.ratios[l].reason,'inconsistent-filing-form'));
+test('same accession inconsistent forms rejected at snapshot boundary',()=>assert.throws(()=>run(base().map(r=>r.tag==='Liabilities'?{...r,form:'10-K/A'}:r)),/invalid_accession_metadata_conflict/));
 test('forged or duplicate fact fails before selection',()=>assert.throws(()=>run([...base(),base()[0]]),/duplicate/));
 test('no annual flow anchor no balance result',()=>assert.equal(run(base().slice(1)).length,0));
 test('no retained balance filing explicit',()=>assert.equal(run(base().slice(0,1))[0].latest.ratios[l].reason,'no-retained-balance-filing'));

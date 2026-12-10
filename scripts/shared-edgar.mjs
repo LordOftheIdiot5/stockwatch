@@ -28,6 +28,12 @@ function factKey(r,cik,lastSuccess){
   if(r.sourceUrl!==expectedUrl)throw Error("observation_provenance_mismatch");
   return key;
 }
+// An accession denotes a single filing for this reporting issuer.
+function checkAccession(map,r){
+  const metadata=JSON.stringify([r.filed,r.form,r.sourceUrl]);
+  if(map.has(r.accession)&&map.get(r.accession)!==metadata)throw Error("invalid_accession_metadata_conflict");
+  map.set(r.accession,metadata);
+}
 function projectFact(r){
   const {id,cik,taxonomy,tag,unit,start,end,filed,accession,form,value,sourceUrl}=r;
   return {id,cik,taxonomy,tag,unit,start,end,filed,accession,form,value,sourceUrl};
@@ -36,11 +42,12 @@ function projectFact(r){
 // This validates structural provenance, not original filing authenticity.
 function validateSnapshot(snapshot){
   if(!plainRecord(snapshot)||snapshot.schemaVersion!==1||typeof snapshot.cik!=="string"||!/^\d{10}$/.test(snapshot.cik)||snapshot.cik==="0000000000"||snapshot.taxonomy!=="us-gaap"||!validTimestamp(snapshot.lastSuccess)||!validTimestamp(snapshot.lastAttempt)||snapshot.lastSuccess>snapshot.lastAttempt||typeof snapshot.collectionStatus!=="string"||!snapshot.collectionStatus||snapshot.sourceUrl!==sourceUrl||!Array.isArray(snapshot.observations)||snapshot.observations.length>100000)throw Error("invalid_snapshot");
-  const ids=new Set();
+  const ids=new Set(),accessions=new Map();
   for(const r of snapshot.observations){
     const key=factKey(r,snapshot.cik,snapshot.lastSuccess);
     if(r.cik!==snapshot.cik||r.taxonomy!==snapshot.taxonomy||r.id!==`sec:${snapshot.cik}:us-gaap:${key}`||ids.has(r.id))throw Error("invalid_observation_identity_or_duplicate");
     ids.add(r.id);
+    checkAccession(accessions,r);
   }
 }
 function normalizeIssuer(index,document,cik) {
@@ -54,10 +61,11 @@ function normalizeIssuer(index,document,cik) {
   if(!Array.isArray(meta.listingIds)||!meta.listingIds.length||meta.listingIds.some(x=>typeof x!=="string"||!x||x.length>150)||new Set(meta.listingIds).size!==meta.listingIds.length)throw new Error("invalid_listing_ids");
   const entries=Object.entries(document.records);
   if(entries.length!==meta.records)throw new Error("record_count_mismatch");
-  const observations=[];
+  const observations=[],accessions=new Map();
   for(const [key,r] of entries){
     const expected=factKey(r,cik,meta.lastSuccess);
     if(key!==expected)throw new Error("observation_provenance_mismatch");
+    checkAccession(accessions,r);
     observations.push({id:`sec:${cik}:us-gaap:${expected}`,cik,taxonomy:"us-gaap",tag:r.tag,unit:r.unit,start:r.start,end:r.end,filed:r.filed,accession:r.accession,form:r.form,value:r.value,sourceUrl:r.sourceUrl});
   }
   observations.sort((a,b)=>compareAscii(a.id,b.id));
