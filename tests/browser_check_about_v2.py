@@ -18,7 +18,8 @@ try:
             page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
             response=page.goto(base+"about-v2.html")
             assert response.status==200
-            assert page.locator(".sw2-nav a").count()==29
+            assert page.locator(".sw2-nav a").count()==30
+            assert page.locator(".sw2-nav a[href='aviation-v2.html']").count()==1
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")=="about-v2.html"
             assert page.locator(".sw2-main h1").count()==1
             assert page.locator("main .tile[href]").count()==12
