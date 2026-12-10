@@ -2,8 +2,9 @@ import {readExactAttempt,reviewExactAttempt} from './cf-m01-exact-attempt.mjs';
 export async function runCases(f){
  const clone=()=>JSON.parse(JSON.stringify(f)),results=[];
  const path='/repos/LordOfTheIdiot5/stockwatch/actions/runs/'+f.event.runId+'/attempts/'+f.event.attempt;
+ const currentPath=path.split('/attempts/')[0];
  const transport=(x,mut)=>async u=>{
-  if(u===path)return x.run;
+  if(u===path||u===currentPath)return x.run;
   const m=/\/jobs\?per_page=100&page=(\d+)$/.exec(u);
   if(!m)throw Error('unexpected endpoint');
   const n=Number(m[1]),d={total_count:x.jobs.length,jobs:x.jobs.slice((n-1)*100,n*100)};
@@ -24,5 +25,34 @@ export async function runCases(f){
  await check('attempt changes during read',async()=>{const x=clone(),get=transport(x);let reads=0;await readExactAttempt(x.event,async u=>{const d=await get(u);return u===path&&++reads===2?{...d,conclusion:'failure'}:d});return true},false);
  await check('transport failure held',async()=>{const y=await reviewExactAttempt('production-health',clone().event,async()=>{throw Error('offline')});return y.decision==='hold'&&!y.authorizesExecution});
  await check('skipped job held',async()=>{const x=clone();x.jobs[0].conclusion='skipped';const y=await reviewExactAttempt('production-health',x.event,transport(x));return y.decision==='hold'});
+ await check('older exact attempt allowed for historical read only',async()=>{
+  const x=clone(),get=transport(x);
+  const historical=await readExactAttempt(x.event,get);
+  const current=await reviewExactAttempt('production-health',x.event,async u=>u===currentPath?{...x.run,run_attempt:x.run.run_attempt+1}:get(u));
+  return historical.run.run_attempt===x.event.attempt&&current.decision==='hold';
+ });
+ await check('latest run changes during collection',async()=>{
+  const x=clone(),get=transport(x);let reads=0;
+  const current=await reviewExactAttempt('production-health',x.event,async u=>u===currentPath&&++reads===2?{...x.run,run_attempt:x.run.run_attempt+1}:get(u));
+  return current.decision==='hold';
+ });
+ await check('latest run pending',async()=>{
+  const x=clone(),get=transport(x);
+  const current=await reviewExactAttempt('production-health',x.event,async u=>u===currentPath?{...x.run,status:'in_progress',conclusion:null}:get(u));
+  return current.decision==='hold';
+ });
+ await check('latest run outcome mismatch',async()=>{
+  const x=clone(),get=transport(x);
+  const current=await reviewExactAttempt('production-health',x.event,async u=>u===currentPath?{...x.run,conclusion:'failure'}:get(u));
+  return current.decision==='hold';
+ });
+ await check('unrecognized origin failure alert held',async()=>{
+  const x=clone();x.run.event='repository_dispatch';x.run.conclusion='failure';
+  return (await reviewExactAttempt('workflow-alert',x.event,transport(x))).decision==='hold';
+ });
+ await check('recognized origin failure alert preserved',async()=>{
+  const x=clone();x.run.conclusion='failure';
+  return (await reviewExactAttempt('workflow-alert',x.event,transport(x))).decision==='failure_review_candidate';
+ });
  return results;
 }

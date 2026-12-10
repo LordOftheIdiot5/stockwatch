@@ -38,7 +38,15 @@ export async function readExactAttempt(event,get){
 }
 export async function reviewExactAttempt(consumer,event,get){
  try{
-  const x=await readExactAttempt(event,get);
+  const e=copy(event);checkEvent(e);
+  const currentPath='/repos/'+REPO+'/actions/runs/'+e.runId;
+  const first=copy(await get(currentPath));checkRun(e,first);
+  const x=await readExactAttempt(e,get);
+  const last=copy(await get(currentPath));checkRun(e,last);
+  for(const current of [first,last]){
+   ensure(current.conclusion===x.run.conclusion&&current.event===x.run.event&&current.name===x.run.name,'latest run changed');
+  }
+  ensure(['push','schedule','workflow_dispatch','workflow_run'].includes(x.run.event),'unsupported origin event');
   // Normalize only after numeric identity checks. Never relax the old gate's other checks.
   x.event.repository=REPO;
   x.run.repository.full_name=REPO;x.run.head_repository.full_name=REPO;
