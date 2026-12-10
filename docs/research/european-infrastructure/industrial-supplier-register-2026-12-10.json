@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "kind": "industrial_supplier_research_register",
+  "asOf": "2026-12-10",
+  "sources": {
+    "zrew": "https://the-rsgroup.com/rs-zrew/",
+    "zrewPlant": "https://the-rsgroup.com/pl/rs-group-opens-new-power-transformer-plant-in-lodz-expanding-capacity-for-europes-energy-infrastructure/",
+    "zrewRegistry": "https://rejestr.io/krs/524158/zrew-transformatory",
+    "hitachi": "https://www.hitachienergy.com/company/company-profile/country-and-regional-information/finland/yhtiotietoja/our-company-in-finland",
+    "hitachiGroup": "https://www.hitachienergy.com/company/company-profile/our-story",
+    "abb": "https://new.abb.com/news/detail/98507/abb-completes-sale-of-remaining-stake-in-hitachi-energy-to-hitachi",
+    "ethos": "https://ethosenergy.com/pl/o/nasza-polska-dzialalnosc/kontakt",
+    "ethosRegistry": "https://rejestr.io/krs/56279/ethosenergy-poland",
+    "ethosInvestor": "https://www.oneequity.com/news/one-equity-partners-completes-acquisition-of-ethos-energy/",
+    "elprom": "https://www.elpromgroup.com/en/about-us/",
+    "elpromRegistry": "https://magistrat.bg/registries/tr/831169006",
+    "tironi": "https://www.tironi.com/en/technology/production/",
+    "protecta": "https://www.protecta.hu/about_us/ceginformacio",
+    "sea": "https://www.seatrasformatori.it/en/company-profile.html",
+    "seaLegal": "https://www.seatrasformatori.it/en/contact.html",
+    "eberle": "https://www.a-eberle.de/en/about-us/company/",
+    "eberlePE": "https://www.a-eberle.de/en/aeberle-and-bu-enter-into-a-growth-partnership/",
+    "eberleClose": "https://hl.com/about-us/transactions/bu-bregal-unternehmerkapital-a-eberle-bfa/",
+    "newton": "https://www.newtontrasformatori.it/en/company-profile/"
+  },
+  "records": [
+    {
+      "id": "supplier:zrew",
+      "name": "ZREW Transformatory S.A.",
+      "country": "PL",
+      "noticeId": "852540-2026",
+      "resultIndex": 0,
+      "sector": "power transformers",
+      "parentListingId": "grid:XSWX:RSGN",
+      "parentName": "R&S Group Holding AG",
+      "ownershipStatus": "issuer_confirmed_group_brand",
+      "sourceIds": [
+        "zrew",
+        "zrewPlant",
+        "zrewRegistry"
+      ],
+      "businessId": {
+        "scheme": "PL-KRS",
+        "value": "0000524158",
+        "verification": "registry_mirror"
+      },
+      "operatingMetrics": [
+        {
+          "metric": "facility_area",
+          "value": 20000,
+          "unit": "m2",
+          "basis": "new plant area",
+          "sourceId": "zrewPlant"
+        },
+        {
+          "metric": "target_output_multiplier",
+          "value": 2,
+          "unit": "multiple",
+          "basis": "target by 2028; not realized",
+          "sourceId": "zrewPlant"
+        },
+        {
+          "metric": "max_product_rating",
+          "value": 160,
+          "unit": "MVA",
+          "basis": "product rating",
+          "sourceId": "zrewPlant"
+        },
+        {
+          "metric": "max_voltage",
+          "value": 220,
+          "unit": "kV",
+          "basis": "product rating",
+          "sourceId": "zrewPlant"
+        }
+      ],
+      "financials": null,
+      "awardVerified": false,
+      "listingAdmissionAuthorized": false,
+      "commercialUseAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "supplier:hitachi-finland",
+      "name": "Hitachi Energy Finland Oy",
+      "country": "FI",
+      "noticeId": "849483-2026",
+      "resultIndex": 0,
+      "sector": "transformers and grid technology",
+      "parentListingId": "grid:XTKS:6501",
+      "parentName": "Hitachi Ltd.",
+      "ownershipStatus": "issuer_confirmed_group_chain_not_direct_share_register",
+      "sourceIds": [
+        "hitachi",
+        "hitachiGroup",
+        "abb"
+      ],
+      "businessId": null,
+      "operatingMetrics": [],
+      "financials": null,
+      "awardVerified": false,
+      "listingAdmissionAuthorized": false,
+      "commercialUseAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "supplier:ethos-poland",
+      "name": "EthosEnergy Poland S.A.",
+      "country": "PL",
+      "noticeId": "839950-2026",
+      "resultIndex": 0,
+      "sector": "transformer and power equipment services",
+      "parentListingId": null,
+      "parentName": "One Equity Partners / EthosEnergy group",
+      "ownershipStatus": "acquisition_announced_completed_local_chain_unverified",
+      "sourceIds": [
+        "ethos",
+        "ethosRegistry",
+        "ethosInvestor"
+      ],
+      "businessId": {
+        "scheme": "PL-KRS",
+        "value": "0000056279",
+        "verification": "registry_mirror"
+      },
+      "operatingMetrics": [],
+      "financials": null,
+      "awardVerified": false,
+      "listingAdmissionAuthorized": false,
+      "commercialUseAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "supplier:elprom",
+      "name": "Elprom Heavy Industries AD",
+      "country": "BG",
+      "noticeId": "851925-2026",
+      "resultIndex": 0,
+      "sector": "power transformers",
+      "parentListingId": null,
+      "parentName": "BEZ Transformatory",
+      "ownershipStatus": "historical_group_membership_reported_2020_current_chain_unverified",
+      "sourceIds": [
+        "elprom",
+        "elpromRegistry"
+      ],
+      "businessId": {
+        "scheme": "BG-EIK",
+        "value": "831169006",
+        "verification": "registry_mirror"
+      },
+      "operatingMetrics": [],
+      "financials": null,
+      "awardVerified": false,
+      "listingAdmissionAuthorized": false,
+      "commercialUseAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "supplier:tironi",
+      "name": "Elettromeccanica Tironi S.r.l.",
+      "country": "IT",
+      "noticeId": "853206-2026",
+      "resultIndex": 0,
+      "sector": "power and distribution transformers",
+      "parentListingId": null,
+      "parentName": null,
+      "ownershipStatus": "ownership_unresolved",
+      "sourceIds": [
+        "tironi"
+      ],
+      "businessId": {
+        "scheme": "IT-VAT",
+        "value": "02024950368",
+        "verification": "company_disclosed"
+      },
+      "operatingMetrics": [
+        {
+          "metric": "annual_production_capacity",
+          "value": 7000,
+          "unit": "MVA/year",
+          "basis": "approximate undated company capacity statement",
+          "sourceId": "tironi"
+        },
+        {
+          "metric": "max_product_rating",
+          "value": 400,
+          "unit": "MVA",
+          "basis": "product rating",
+          "sourceId": "tironi"
+        },
+        {
+          "metric": "max_voltage",
+          "value": 420,
+          "unit": "kV",
+          "basis": "product rating",
+          "sourceId": "tironi"
+        }
+      ],
+      "financials": null,
+      "awardVerified": false,
+      "listingAdmissionAuthorized": false,
+      "commercialUseAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "supplier:protecta",
+      "name": "Protecta Elektronikai Kft.",
+      "country": "HU",
+      "noticeId": "853206-2026",
+      "resultIndex": 0,
+      "sector": "protection and control devices",
+      "parentListingId": null,
+      "parentName": null,
+      "ownershipStatus": "ownership_unresolved",
+      "sourceIds": [
+        "protecta"
+      ],
+      "businessId": null,
+      "operatingMetrics": [],
+      "financials": null,
+      "awardVerified": false,
+      "listingAdmissionAuthorized": false,
+      "commercialUseAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "supplier:sea",
+      "name": "Società Elettromeccanica Arzignanese S.p.A.",
+      "country": "IT",
+      "noticeId": "853206-2026",
+      "resultIndex": 1,
+      "sector": "transformers",
+      "parentListingId": null,
+      "parentName": null,
+      "ownershipStatus": "ownership_unresolved",
+      "sourceIds": [
+        "sea",
+        "seaLegal"
+      ],
+      "businessId": null,
+      "operatingMetrics": [],
+      "financials": null,
+      "awardVerified": false,
+      "listingAdmissionAuthorized": false,
+      "commercialUseAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "supplier:a-eberle",
+      "name": "A. Eberle GmbH & Co. KG",
+      "country": "DE",
+      "noticeId": "853206-2026",
+      "resultIndex": 1,
+      "sector": "measurement and grid regulation",
+      "parentListingId": null,
+      "parentName": "Funds advised by BU Bregal Unternehmerkapital",
+      "ownershipStatus": "majority_acquisition_closed_2026_05_29_advisor_reported",
+      "sourceIds": [
+        "eberle",
+        "eberlePE",
+        "eberleClose"
+      ],
+      "businessId": null,
+      "operatingMetrics": [],
+      "financials": null,
+      "awardVerified": false,
+      "listingAdmissionAuthorized": false,
+      "commercialUseAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "supplier:newton",
+      "name": "Newton Trasformatori S.p.A.",
+      "country": "IT",
+      "noticeId": "853206-2026",
+      "resultIndex": 2,
+      "sector": "distribution transformers",
+      "parentListingId": null,
+      "parentName": null,
+      "ownershipStatus": "ownership_unresolved",
+      "sourceIds": [
+        "newton"
+      ],
+      "businessId": {
+        "scheme": "IT-VAT",
+        "value": "00898060520",
+        "verification": "company_disclosed"
+      },
+      "operatingMetrics": [
+        {
+          "metric": "annual_reported_production",
+          "value": 4500,
+          "unit": "transformers/year",
+          "basis": "approximate undated company profile; current output not confirmed",
+          "sourceId": "newton"
+        },
+        {
+          "metric": "production_area",
+          "value": 18000,
+          "unit": "m2",
+          "basis": "approximate undated company profile",
+          "sourceId": "newton"
+        }
+      ],
+      "financials": null,
+      "awardVerified": false,
+      "listingAdmissionAuthorized": false,
+      "commercialUseAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "milestones": [
+    {
+      "id": "zrew-lodz-opening",
+      "supplierId": "supplier:zrew",
+      "parentListingId": "grid:XSWX:RSGN",
+      "eventDate": "2026-11-03",
+      "disclosedDate": "2026-11-05",
+      "stage": "issuer_reported_opening",
+      "sourceId": "zrewPlant",
+      "targetOutputYear": 2028,
+      "targetOutputMultiplier": 2,
+      "realizedOutput": null
+    }
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false,
+  "limitations": [
+    "Original award documents remain unverified; corporate identity does not verify award.",
+    "Group membership is not direct registered ownership; no group financial allocation.",
+    "Consortium participants split into research entities, not individual award allocations.",
+    "Undated capacity disclosures are not current production measurements.",
+    "No new financial statements or original source bytes archived; source rights require separate review."
+  ]
+}

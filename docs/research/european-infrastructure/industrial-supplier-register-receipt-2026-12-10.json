@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "baseline": "606bcf22c8cfbbda2a6cc2372c9abaaf34cf79e8",
+  "pins": [
+    {
+      "path": "docs/research/european-infrastructure/award-candidate-batch02-2026-12-10.json",
+      "blob": "b75ad565fe58cde88bd0fbd6e8907f40b9ece494"
+    },
+    {
+      "path": "data/listing-coverage-v1.json",
+      "blob": "a5de7d0d6513ffed101432a2a4b2f1f8673329c4"
+    },
+    {
+      "path": "data/grid-listing-expansion-v1.json",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+    },
+    {
+      "path": "docs/research/european-infrastructure/coverage-and-evidence-2026-12-10.json",
+      "blob": "e7e8073dd1f46f76e2f87a6e0e4c9c9946ef971b"
+    }
+  ],
+  "summary": {
+    "companies": 9,
+    "existingListedParentLinks": 2,
+    "distinctNoticeResultGroups": 7,
+    "multiParticipantGroups": 2,
+    "operatingMetrics": 9,
+    "milestones": 1,
+    "newListingAdmissions": 0,
+    "newVerifiedAwards": 0,
+    "newFinancialStatements": 0
+  },
+  "priorMilestones": [
+    {
+      "listingId": "grid:XSWX:RSGN",
+      "location": "Lodz, Poland",
+      "window": "2026 Q4",
+      "event": "power transformer factory operations start",
+      "evidenceId": "rs-h1-2026",
+      "status": "announced_not_verified"
+    }
+  ],
+  "validation": {
+    "method": "direct JS execution of exact validator on retained inputs plus malformed cases, not native Node",
+    "passed": 15,
+    "checks": [
+      "nine entities",
+      "two parent links",
+      "seven notice result groups",
+      "two consortium groups",
+      "nine metrics",
+      "one milestone",
+      "no admission or award",
+      "duplicate",
+      "fakeParent",
+      "awardEscalation",
+      "admissionEscalation",
+      "badSource",
+      "badIndex",
+      "realizedOutput",
+      "unknownNotice"
+    ]
+  },
+  "limits": [
+    "Original award documents remain unverified; corporate identity does not verify award.",
+    "Group membership is not direct registered ownership; no group financial allocation.",
+    "Consortium participants split into research entities, not individual award allocations.",
+    "Undated capacity disclosures are not current production measurements.",
+    "No new financial statements or original source bytes archived; source rights require separate review."
+  ],
+  "productionAuthorized": false
+}
