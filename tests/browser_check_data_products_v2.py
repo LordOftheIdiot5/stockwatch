@@ -34,7 +34,8 @@ def main():
        rows=index['datasets']
        assert page.locator('#dpi-datasets').inner_text()==f"{len(rows):,}"
        assert page.locator('#dpi-records').inner_text()==f"{sum(r['records'] for r in rows if isinstance(r.get('records'),int) and r['records']>=0):,}"
-       assert page.locator('.sw2-nav a').count()==29
+       assert page.locator(".sw2-nav a").count()==30
+       assert page.locator(".sw2-nav a[href='aviation-v2.html']").count()==1
        assert page.locator('.sw2-nav a[aria-current=page]').get_attribute('href')=='data-products-v2.html'
        if width==375:
         page.locator('.sw2-menu').click()
