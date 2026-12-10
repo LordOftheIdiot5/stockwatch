@@ -1,17 +1,17 @@
-"""Batch 4 shared navigation: 29 exact destinations, all six new pages, classic access."""
+"""Batch 4 shared navigation: 30 exact destinations, all six new pages, classic access."""
 import functools,http.server,threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"workspace-previews";OUT.mkdir(exist_ok=True)
 routes={"news-desk-v2.html":("news.html","#newsGroups"),"calendar-v2.html":("calendar.html","#ca-events tr"),"data-products-v2.html":("data-products.html","#dpGrid .dp-product"),"research-v2.html":("research.html","#historyMetrics .tile"),"health-v2.html":("health.html","#dailyPriceCoverage .sw105-stat"),"about-v2.html":("welcome.html","#ab-title")}
-expected={"index.html","workspace-v2.html","terminal-v2.html","index.html#heatmap","stocks-v2.html","unlisted-v2.html","spreads-v2.html","shorts-v2.html","company-preview.html","directory-v2.html","terminal-v2.html?tab=co","intelligence-v2.html","themes-v2.html#theme-sectors","themes-v2.html#theme-opportunity-radar","index.html#news","news-preview.html","index.html#economy","commodities-v2.html","materials-v2.html","housing-v2.html","shipping-v2.html","index.html#data","search-v2.html"}|set(routes)
+expected={"index.html","workspace-v2.html","terminal-v2.html","index.html#heatmap","stocks-v2.html","unlisted-v2.html","spreads-v2.html","shorts-v2.html","company-preview.html","directory-v2.html","terminal-v2.html?tab=co","intelligence-v2.html","themes-v2.html#theme-sectors","themes-v2.html#theme-opportunity-radar","index.html#news","news-preview.html","index.html#economy","commodities-v2.html","materials-v2.html","housing-v2.html","shipping-v2.html","aviation-v2.html","index.html#data","search-v2.html"}|set(routes)
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}/"
 def menu(page,selector):
     links=page.locator(selector+" a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
-    assert len(links)==29 and set(links)==expected,(selector,links)
+    assert len(links)==30 and set(links)==expected,(selector,links)
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch()
@@ -44,6 +44,18 @@ try:
                     page.locator("#sw2-drawer a[href='index.html']").click()
                 else:page.locator(".sw2-nav a[href='index.html']").click()
                 page.wait_for_url(base+"index.html")
+            if width==375:
+                if page.locator("#sw2-drawer").is_hidden():page.locator(".sw2-menu").click()
+                nav="#sw2-drawer"
+            else:nav=".sw2-nav"
+            page.locator(nav+" a[href='aviation-v2.html']").click()
+            page.wait_for_url(base+"aviation-v2.html")
+            menu(page,".sw2-nav")
+            assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")=="aviation-v2.html"
+            assert page.locator("#fuel tbody tr").count()==23
+            assert page.locator("#cargo").is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            page.screenshot(path=str(OUT/f"batch4-aviation-{width}.png"))
             assert not errors,errors
             for dest,(classic,_) in routes.items():
                 response=page.goto(base+classic,wait_until="load")
