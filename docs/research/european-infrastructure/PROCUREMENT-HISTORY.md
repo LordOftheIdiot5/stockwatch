@@ -1,0 +1,3 @@
+# Historical procurement recovery — research only
+
+Six exact Energy revisions, 941 reviewed row occurrences, 205 unique notices, 736 repeated occurrences deduplicated. 37 days of query-window coverage; 27 days with notices. No conflicts or overlapping additions/disappearances observed. 76 award notices queued for primary evidence; supplier and value remain null. 18 direct JS checks, not native acceptance. To reproduce, construct input array of {commit,blob,packet} from the six pinned Energy files in the result, then run `node procurement-history-checks.mjs input.json`. No raw provider requests. Do not infer unique contracts, order value or shortage.

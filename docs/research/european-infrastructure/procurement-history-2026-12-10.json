@@ -1,0 +1,4749 @@
+{
+  "schemaVersion": 1,
+  "kind": "retained_procurement_history_research",
+  "start": "2026-11-03",
+  "end": "2026-12-09",
+  "calendarDays": 37,
+  "daysWithNotices": 27,
+  "snapshotOccurrences": 941,
+  "duplicatesRemoved": 736,
+  "snapshots": [
+    {
+      "commit": "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+      "blob": "10e44b2dc84f46d1538f24c73785d391db1d5334",
+      "retrievedAt": "2026-12-03T16:54:11.587648+00:00",
+      "start": "2026-11-03",
+      "end": "2026-12-02",
+      "reviewed": 170,
+      "returned": 212,
+      "excluded": 42
+    },
+    {
+      "commit": "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+      "blob": "224431517efa43d0fd87b3214223aa7ba5f8c3d3",
+      "retrievedAt": "2026-12-04T14:51:54.403354+00:00",
+      "start": "2026-11-04",
+      "end": "2026-12-03",
+      "reviewed": 169,
+      "returned": 208,
+      "excluded": 39
+    },
+    {
+      "commit": "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+      "blob": "80b5b96b5e9f28400f9a8d98a374b1731a99b559",
+      "retrievedAt": "2026-12-07T12:46:28.403499+00:00",
+      "start": "2026-11-07",
+      "end": "2026-12-06",
+      "reviewed": 142,
+      "returned": 175,
+      "excluded": 33
+    },
+    {
+      "commit": "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+      "blob": "570e157e7a67c94ef1d473c5d9634c36087ca968",
+      "retrievedAt": "2026-12-08T06:26:13.415841+00:00",
+      "start": "2026-11-08",
+      "end": "2026-12-07",
+      "reviewed": 149,
+      "returned": 182,
+      "excluded": 33
+    },
+    {
+      "commit": "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+      "blob": "cbf14311f0b316762607582653b14bbe213ccacb",
+      "retrievedAt": "2026-12-09T06:26:14.542378+00:00",
+      "start": "2026-11-09",
+      "end": "2026-12-08",
+      "reviewed": 158,
+      "returned": 191,
+      "excluded": 33
+    },
+    {
+      "commit": "94305b27de78e5861cd2619470d23085d91ba756",
+      "blob": "772f391f589aff455372ddfbf09db5e15766ea3c",
+      "retrievedAt": "2026-12-10T06:26:07.759613+00:00",
+      "start": "2026-11-10",
+      "end": "2026-12-09",
+      "reviewed": 153,
+      "returned": 190,
+      "excluded": 37
+    }
+  ],
+  "total": {
+    "start": "2026-11-03",
+    "end": "2026-12-09",
+    "notices": 205,
+    "types": {
+      "cn-standard": 129,
+      "can-standard": 76
+    },
+    "families": {
+      "transformers": 138,
+      "cables": 21,
+      "switchgear": 52,
+      "converters": 8
+    },
+    "countries": {
+      "BEL": 2,
+      "CZE": 9,
+      "DEU": 30,
+      "LVA": 4,
+      "MLT": 4,
+      "SVN": 11,
+      "SWE": 6,
+      "FRA": 4,
+      "SVK": 11,
+      "POL": 41,
+      "GRC": 3,
+      "CHE": 17,
+      "LTU": 4,
+      "NLD": 4,
+      "EST": 7,
+      "DNK": 3,
+      "AUT": 16,
+      "ESP": 3,
+      "ROU": 4,
+      "HUN": 2,
+      "ITA": 7,
+      "ISL": 3,
+      "BGR": 4,
+      "NOR": 1,
+      "CYP": 2,
+      "FIN": 2,
+      "PRT": 1
+    },
+    "completeCalendarWindow": true
+  },
+  "weeks": [
+    {
+      "start": "2026-11-03",
+      "end": "2026-11-09",
+      "notices": 52,
+      "types": {
+        "cn-standard": 34,
+        "can-standard": 18
+      },
+      "families": {
+        "transformers": 34,
+        "cables": 7,
+        "switchgear": 14,
+        "converters": 2
+      },
+      "countries": {
+        "BEL": 1,
+        "CZE": 2,
+        "DEU": 8,
+        "LVA": 1,
+        "MLT": 2,
+        "SVN": 2,
+        "SWE": 2,
+        "FRA": 2,
+        "SVK": 3,
+        "POL": 9,
+        "GRC": 1,
+        "CHE": 5,
+        "LTU": 2,
+        "NLD": 2,
+        "EST": 4,
+        "DNK": 2,
+        "AUT": 3,
+        "ESP": 1
+      },
+      "completeCalendarWindow": true,
+      "fullSevenDays": true
+    },
+    {
+      "start": "2026-11-10",
+      "end": "2026-11-16",
+      "notices": 41,
+      "types": {
+        "cn-standard": 20,
+        "can-standard": 21
+      },
+      "families": {
+        "transformers": 26,
+        "cables": 5,
+        "switchgear": 11,
+        "converters": 1
+      },
+      "countries": {
+        "POL": 11,
+        "DEU": 6,
+        "ROU": 2,
+        "HUN": 1,
+        "EST": 1,
+        "ITA": 1,
+        "AUT": 6,
+        "ISL": 1,
+        "BGR": 2,
+        "SVK": 2,
+        "SVN": 2,
+        "CZE": 2,
+        "ESP": 1,
+        "LVA": 2,
+        "CHE": 1
+      },
+      "completeCalendarWindow": true,
+      "fullSevenDays": true
+    },
+    {
+      "start": "2026-11-17",
+      "end": "2026-11-23",
+      "notices": 28,
+      "types": {
+        "cn-standard": 21,
+        "can-standard": 7
+      },
+      "families": {
+        "cables": 2,
+        "transformers": 19,
+        "switchgear": 7,
+        "converters": 3
+      },
+      "countries": {
+        "NOR": 1,
+        "AUT": 1,
+        "DEU": 5,
+        "POL": 6,
+        "CHE": 4,
+        "ITA": 1,
+        "EST": 1,
+        "ROU": 2,
+        "SVN": 2,
+        "CYP": 1,
+        "SVK": 1,
+        "ISL": 1,
+        "FRA": 1,
+        "BGR": 1
+      },
+      "completeCalendarWindow": true,
+      "fullSevenDays": true
+    },
+    {
+      "start": "2026-11-24",
+      "end": "2026-11-30",
+      "notices": 35,
+      "types": {
+        "can-standard": 8,
+        "cn-standard": 27
+      },
+      "families": {
+        "transformers": 22,
+        "switchgear": 9,
+        "cables": 4,
+        "converters": 2
+      },
+      "countries": {
+        "POL": 5,
+        "SWE": 1,
+        "SVN": 2,
+        "CHE": 3,
+        "SVK": 2,
+        "DEU": 5,
+        "LTU": 2,
+        "ITA": 3,
+        "DNK": 1,
+        "EST": 1,
+        "CYP": 1,
+        "CZE": 2,
+        "AUT": 2,
+        "NLD": 1,
+        "HUN": 1,
+        "MLT": 2,
+        "BGR": 1
+      },
+      "completeCalendarWindow": true,
+      "fullSevenDays": true
+    },
+    {
+      "start": "2026-12-01",
+      "end": "2026-12-07",
+      "notices": 36,
+      "types": {
+        "can-standard": 15,
+        "cn-standard": 21
+      },
+      "families": {
+        "transformers": 26,
+        "switchgear": 8,
+        "cables": 3
+      },
+      "countries": {
+        "DEU": 3,
+        "BEL": 1,
+        "FIN": 2,
+        "NLD": 1,
+        "GRC": 2,
+        "CHE": 4,
+        "AUT": 4,
+        "CZE": 2,
+        "SVK": 2,
+        "SVN": 3,
+        "POL": 7,
+        "ESP": 1,
+        "SWE": 1,
+        "ITA": 1,
+        "ISL": 1,
+        "PRT": 1
+      },
+      "completeCalendarWindow": true,
+      "fullSevenDays": true
+    },
+    {
+      "start": "2026-12-08",
+      "end": "2026-12-09",
+      "notices": 13,
+      "types": {
+        "cn-standard": 6,
+        "can-standard": 7
+      },
+      "families": {
+        "transformers": 11,
+        "switchgear": 3
+      },
+      "countries": {
+        "SWE": 2,
+        "POL": 3,
+        "SVK": 1,
+        "LVA": 1,
+        "DEU": 3,
+        "CZE": 1,
+        "ITA": 1,
+        "FRA": 1
+      },
+      "completeCalendarWindow": true,
+      "fullSevenDays": false
+    }
+  ],
+  "firstSevenDays": {
+    "start": "2026-11-03",
+    "end": "2026-11-09",
+    "notices": 52,
+    "types": {
+      "cn-standard": 34,
+      "can-standard": 18
+    },
+    "families": {
+      "transformers": 34,
+      "cables": 7,
+      "switchgear": 14,
+      "converters": 2
+    },
+    "countries": {
+      "BEL": 1,
+      "CZE": 2,
+      "DEU": 8,
+      "LVA": 1,
+      "MLT": 2,
+      "SVN": 2,
+      "SWE": 2,
+      "FRA": 2,
+      "SVK": 3,
+      "POL": 9,
+      "GRC": 1,
+      "CHE": 5,
+      "LTU": 2,
+      "NLD": 2,
+      "EST": 4,
+      "DNK": 2,
+      "AUT": 3,
+      "ESP": 1
+    },
+    "completeCalendarWindow": true
+  },
+  "latestSevenDays": {
+    "start": "2026-12-03",
+    "end": "2026-12-09",
+    "notices": 35,
+    "types": {
+      "cn-standard": 20,
+      "can-standard": 15
+    },
+    "families": {
+      "transformers": 28,
+      "switchgear": 7,
+      "cables": 2
+    },
+    "countries": {
+      "SVN": 2,
+      "POL": 9,
+      "CHE": 3,
+      "ESP": 1,
+      "AUT": 3,
+      "SWE": 3,
+      "GRC": 1,
+      "ITA": 2,
+      "ISL": 1,
+      "PRT": 1,
+      "FIN": 1,
+      "SVK": 2,
+      "LVA": 1,
+      "DEU": 3,
+      "CZE": 1,
+      "FRA": 1
+    },
+    "completeCalendarWindow": true
+  },
+  "rows": [
+    {
+      "id": "760429-2026",
+      "date": "2026-11-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31174000"
+      ],
+      "country": "BEL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/760429-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba"
+      ]
+    },
+    {
+      "id": "760462-2026",
+      "date": "2026-11-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "CZE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/760462-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba"
+      ]
+    },
+    {
+      "id": "760485-2026",
+      "date": "2026-11-03",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/760485-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba"
+      ]
+    },
+    {
+      "id": "761124-2026",
+      "date": "2026-11-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "LVA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/761124-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba"
+      ]
+    },
+    {
+      "id": "761170-2026",
+      "date": "2026-11-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "MLT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/761170-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba"
+      ]
+    },
+    {
+      "id": "761171-2026",
+      "date": "2026-11-03",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/761171-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba"
+      ]
+    },
+    {
+      "id": "762059-2026",
+      "date": "2026-11-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/762059-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba"
+      ]
+    },
+    {
+      "id": "762189-2026",
+      "date": "2026-11-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "MLT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/762189-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba"
+      ]
+    },
+    {
+      "id": "762314-2026",
+      "date": "2026-11-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31174000",
+        "31213200"
+      ],
+      "country": "SWE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/762314-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba"
+      ]
+    },
+    {
+      "id": "763171-2026",
+      "date": "2026-11-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31172000"
+      ],
+      "country": "FRA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/763171-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba"
+      ]
+    },
+    {
+      "id": "764086-2026",
+      "date": "2026-11-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000",
+        "31321300"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/764086-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "765042-2026",
+      "date": "2026-11-04",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/765042-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "765389-2026",
+      "date": "2026-11-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/765389-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "765641-2026",
+      "date": "2026-11-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31171000"
+      ],
+      "country": "GRC",
+      "source": "https://ted.europa.eu/en/notice/-/detail/765641-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "766202-2026",
+      "date": "2026-11-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/766202-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "766490-2026",
+      "date": "2026-11-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31174000",
+        "31213200"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/766490-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "766729-2026",
+      "date": "2026-11-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/766729-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "766871-2026",
+      "date": "2026-11-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/766871-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "767027-2026",
+      "date": "2026-11-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/767027-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "767096-2026",
+      "date": "2026-11-04",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/767096-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "767985-2026",
+      "date": "2026-11-05",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "LTU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/767985-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "768582-2026",
+      "date": "2026-11-05",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/768582-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "768741-2026",
+      "date": "2026-11-05",
+      "type": "can-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "CZE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/768741-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "768855-2026",
+      "date": "2026-11-05",
+      "type": "cn-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/768855-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "769110-2026",
+      "date": "2026-11-05",
+      "type": "cn-standard",
+      "cpv": [
+        "31151000",
+        "31170000",
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769110-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "769181-2026",
+      "date": "2026-11-05",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769181-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "769430-2026",
+      "date": "2026-11-05",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769430-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "769523-2026",
+      "date": "2026-11-05",
+      "type": "can-standard",
+      "cpv": [
+        "31174000"
+      ],
+      "country": "NLD",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769523-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "769729-2026",
+      "date": "2026-11-05",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769729-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "770874-2026",
+      "date": "2026-11-05",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "EST",
+      "source": "https://ted.europa.eu/en/notice/-/detail/770874-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "771500-2026",
+      "date": "2026-11-06",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "DNK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/771500-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "771549-2026",
+      "date": "2026-11-06",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/771549-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "771645-2026",
+      "date": "2026-11-06",
+      "type": "cn-standard",
+      "cpv": [
+        "31213200"
+      ],
+      "country": "NLD",
+      "source": "https://ted.europa.eu/en/notice/-/detail/771645-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "772312-2026",
+      "date": "2026-11-06",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/772312-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "773053-2026",
+      "date": "2026-11-06",
+      "type": "cn-standard",
+      "cpv": [
+        "31151000",
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/773053-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "773251-2026",
+      "date": "2026-11-06",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SWE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/773251-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "773702-2026",
+      "date": "2026-11-06",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31174000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/773702-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "773798-2026",
+      "date": "2026-11-06",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "EST",
+      "source": "https://ted.europa.eu/en/notice/-/detail/773798-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "773940-2026",
+      "date": "2026-11-06",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "DNK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/773940-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "773977-2026",
+      "date": "2026-11-06",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/773977-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "774562-2026",
+      "date": "2026-11-06",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/774562-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "775070-2026",
+      "date": "2026-11-06",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/775070-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "775087-2026",
+      "date": "2026-11-06",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/775087-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2"
+      ]
+    },
+    {
+      "id": "775200-2026",
+      "date": "2026-11-09",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/775200-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9"
+      ]
+    },
+    {
+      "id": "775849-2026",
+      "date": "2026-11-09",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "ESP",
+      "source": "https://ted.europa.eu/en/notice/-/detail/775849-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9"
+      ]
+    },
+    {
+      "id": "776160-2026",
+      "date": "2026-11-09",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "EST",
+      "source": "https://ted.europa.eu/en/notice/-/detail/776160-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9"
+      ]
+    },
+    {
+      "id": "776541-2026",
+      "date": "2026-11-09",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/776541-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9"
+      ]
+    },
+    {
+      "id": "776588-2026",
+      "date": "2026-11-09",
+      "type": "cn-standard",
+      "cpv": [
+        "31321500"
+      ],
+      "country": "FRA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/776588-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9"
+      ]
+    },
+    {
+      "id": "776666-2026",
+      "date": "2026-11-09",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "EST",
+      "source": "https://ted.europa.eu/en/notice/-/detail/776666-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9"
+      ]
+    },
+    {
+      "id": "778059-2026",
+      "date": "2026-11-09",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "LTU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/778059-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9"
+      ]
+    },
+    {
+      "id": "778594-2026",
+      "date": "2026-11-09",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/778594-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9"
+      ]
+    },
+    {
+      "id": "778906-2026",
+      "date": "2026-11-09",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31214000"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/778906-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9"
+      ]
+    },
+    {
+      "id": "781303-2026",
+      "date": "2026-11-10",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/781303-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "781819-2026",
+      "date": "2026-11-10",
+      "type": "cn-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/781819-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "782001-2026",
+      "date": "2026-11-10",
+      "type": "cn-standard",
+      "cpv": [
+        "31174000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/782001-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "782455-2026",
+      "date": "2026-11-10",
+      "type": "can-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "ROU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/782455-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "782474-2026",
+      "date": "2026-11-10",
+      "type": "cn-standard",
+      "cpv": [
+        "31172000"
+      ],
+      "country": "HUN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/782474-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "782594-2026",
+      "date": "2026-11-10",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "EST",
+      "source": "https://ted.europa.eu/en/notice/-/detail/782594-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "782645-2026",
+      "date": "2026-11-10",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/782645-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "783162-2026",
+      "date": "2026-11-11",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/783162-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "783832-2026",
+      "date": "2026-11-11",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/783832-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "784484-2026",
+      "date": "2026-11-11",
+      "type": "can-standard",
+      "cpv": [
+        "31213200"
+      ],
+      "country": "ITA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/784484-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "785656-2026",
+      "date": "2026-11-11",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "ROU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/785656-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "786449-2026",
+      "date": "2026-11-12",
+      "type": "can-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/786449-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "786977-2026",
+      "date": "2026-11-12",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "ISL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/786977-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "787204-2026",
+      "date": "2026-11-12",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31174000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/787204-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "787700-2026",
+      "date": "2026-11-12",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "BGR",
+      "source": "https://ted.europa.eu/en/notice/-/detail/787700-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "788154-2026",
+      "date": "2026-11-12",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/788154-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "788360-2026",
+      "date": "2026-11-12",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "BGR",
+      "source": "https://ted.europa.eu/en/notice/-/detail/788360-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "789591-2026",
+      "date": "2026-11-13",
+      "type": "cn-standard",
+      "cpv": [
+        "31151000",
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/789591-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "789804-2026",
+      "date": "2026-11-13",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/789804-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "789909-2026",
+      "date": "2026-11-13",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/789909-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "790015-2026",
+      "date": "2026-11-13",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790015-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "790050-2026",
+      "date": "2026-11-13",
+      "type": "can-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "CZE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790050-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "790314-2026",
+      "date": "2026-11-13",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790314-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "790639-2026",
+      "date": "2026-11-13",
+      "type": "cn-standard",
+      "cpv": [
+        "31321500"
+      ],
+      "country": "ESP",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790639-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "790722-2026",
+      "date": "2026-11-13",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790722-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "790852-2026",
+      "date": "2026-11-13",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "LVA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790852-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "790856-2026",
+      "date": "2026-11-13",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790856-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "791226-2026",
+      "date": "2026-11-13",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/791226-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "791905-2026",
+      "date": "2026-11-13",
+      "type": "can-standard",
+      "cpv": [
+        "31174000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/791905-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "791985-2026",
+      "date": "2026-11-13",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/791985-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "792523-2026",
+      "date": "2026-11-13",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/792523-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "793047-2026",
+      "date": "2026-11-16",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793047-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "793224-2026",
+      "date": "2026-11-16",
+      "type": "cn-standard",
+      "cpv": [
+        "31174000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793224-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "793495-2026",
+      "date": "2026-11-16",
+      "type": "can-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793495-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "793668-2026",
+      "date": "2026-11-16",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793668-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "793955-2026",
+      "date": "2026-11-16",
+      "type": "can-standard",
+      "cpv": [
+        "31213200"
+      ],
+      "country": "CZE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793955-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "794716-2026",
+      "date": "2026-11-16",
+      "type": "can-standard",
+      "cpv": [
+        "31170000",
+        "31174000"
+      ],
+      "country": "LVA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/794716-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "794916-2026",
+      "date": "2026-11-16",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/794916-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "795436-2026",
+      "date": "2026-11-16",
+      "type": "can-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/795436-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "795779-2026",
+      "date": "2026-11-16",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/795779-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "796011-2026",
+      "date": "2026-11-16",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/796011-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "797281-2026",
+      "date": "2026-11-17",
+      "type": "cn-standard",
+      "cpv": [
+        "31321500"
+      ],
+      "country": "NOR",
+      "source": "https://ted.europa.eu/en/notice/-/detail/797281-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "797452-2026",
+      "date": "2026-11-17",
+      "type": "can-standard",
+      "cpv": [
+        "31171000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/797452-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "798344-2026",
+      "date": "2026-11-17",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/798344-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "799162-2026",
+      "date": "2026-11-17",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/799162-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "799216-2026",
+      "date": "2026-11-17",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/799216-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "799613-2026",
+      "date": "2026-11-17",
+      "type": "can-standard",
+      "cpv": [
+        "31151000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/799613-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "800825-2026",
+      "date": "2026-11-18",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "ITA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/800825-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "801131-2026",
+      "date": "2026-11-18",
+      "type": "can-standard",
+      "cpv": [
+        "31171000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/801131-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "802658-2026",
+      "date": "2026-11-18",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "EST",
+      "source": "https://ted.europa.eu/en/notice/-/detail/802658-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "804083-2026",
+      "date": "2026-11-19",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "ROU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/804083-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "804586-2026",
+      "date": "2026-11-19",
+      "type": "cn-standard",
+      "cpv": [
+        "31151000",
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/804586-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "804635-2026",
+      "date": "2026-11-19",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/804635-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "804658-2026",
+      "date": "2026-11-19",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/804658-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "805270-2026",
+      "date": "2026-11-19",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/805270-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "805799-2026",
+      "date": "2026-11-19",
+      "type": "cn-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/805799-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "806028-2026",
+      "date": "2026-11-19",
+      "type": "cn-standard",
+      "cpv": [
+        "31172000",
+        "31173000",
+        "31214000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/806028-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "806229-2026",
+      "date": "2026-11-19",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31174000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/806229-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "808554-2026",
+      "date": "2026-11-20",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "CYP",
+      "source": "https://ted.europa.eu/en/notice/-/detail/808554-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "808714-2026",
+      "date": "2026-11-20",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31214000"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/808714-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "809625-2026",
+      "date": "2026-11-20",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/809625-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "809675-2026",
+      "date": "2026-11-20",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "ISL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/809675-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "810115-2026",
+      "date": "2026-11-20",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "FRA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/810115-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "811438-2026",
+      "date": "2026-11-23",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/811438-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "811631-2026",
+      "date": "2026-11-23",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/811631-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "811851-2026",
+      "date": "2026-11-23",
+      "type": "can-standard",
+      "cpv": [
+        "31171000"
+      ],
+      "country": "BGR",
+      "source": "https://ted.europa.eu/en/notice/-/detail/811851-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "812317-2026",
+      "date": "2026-11-23",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/812317-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "812609-2026",
+      "date": "2026-11-23",
+      "type": "cn-standard",
+      "cpv": [
+        "31151000"
+      ],
+      "country": "ROU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/812609-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "813139-2026",
+      "date": "2026-11-23",
+      "type": "cn-standard",
+      "cpv": [
+        "31172000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/813139-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "816159-2026",
+      "date": "2026-11-24",
+      "type": "can-standard",
+      "cpv": [
+        "31172000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/816159-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "816666-2026",
+      "date": "2026-11-24",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "SWE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/816666-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "817888-2026",
+      "date": "2026-11-25",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/817888-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "817985-2026",
+      "date": "2026-11-25",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/817985-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "819090-2026",
+      "date": "2026-11-25",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/819090-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "819172-2026",
+      "date": "2026-11-25",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/819172-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "821305-2026",
+      "date": "2026-11-26",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/821305-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "821306-2026",
+      "date": "2026-11-26",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/821306-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "821489-2026",
+      "date": "2026-11-26",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "LTU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/821489-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "821499-2026",
+      "date": "2026-11-26",
+      "type": "can-standard",
+      "cpv": [
+        "31172000"
+      ],
+      "country": "ITA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/821499-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "822398-2026",
+      "date": "2026-11-26",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "DNK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/822398-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "823197-2026",
+      "date": "2026-11-26",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/823197-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "824048-2026",
+      "date": "2026-11-26",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "EST",
+      "source": "https://ted.europa.eu/en/notice/-/detail/824048-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "824101-2026",
+      "date": "2026-11-26",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/824101-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "824853-2026",
+      "date": "2026-11-27",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31174000"
+      ],
+      "country": "CYP",
+      "source": "https://ted.europa.eu/en/notice/-/detail/824853-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "825122-2026",
+      "date": "2026-11-27",
+      "type": "can-standard",
+      "cpv": [
+        "31214000",
+        "31321300"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/825122-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "825455-2026",
+      "date": "2026-11-27",
+      "type": "can-standard",
+      "cpv": [
+        "31213200"
+      ],
+      "country": "CZE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/825455-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "826730-2026",
+      "date": "2026-11-27",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "LTU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/826730-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "826814-2026",
+      "date": "2026-11-27",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/826814-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "827748-2026",
+      "date": "2026-11-27",
+      "type": "cn-standard",
+      "cpv": [
+        "31151000"
+      ],
+      "country": "NLD",
+      "source": "https://ted.europa.eu/en/notice/-/detail/827748-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "827947-2026",
+      "date": "2026-11-27",
+      "type": "can-standard",
+      "cpv": [
+        "31151000"
+      ],
+      "country": "CZE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/827947-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "828399-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31172000",
+        "31173000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/828399-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "828604-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/828604-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "828654-2026",
+      "date": "2026-11-30",
+      "type": "can-standard",
+      "cpv": [
+        "31172000"
+      ],
+      "country": "HUN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/828654-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "828659-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "MLT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/828659-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "828759-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "BGR",
+      "source": "https://ted.europa.eu/en/notice/-/detail/828759-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "828764-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/828764-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "829636-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "ITA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/829636-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "829761-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/829761-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "830475-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31171000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/830475-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "830770-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/830770-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "831277-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/831277-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "831572-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "MLT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/831572-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "831734-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31321500"
+      ],
+      "country": "ITA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/831734-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "831810-2026",
+      "date": "2026-11-30",
+      "type": "cn-standard",
+      "cpv": [
+        "31174000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/831810-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "832016-2026",
+      "date": "2026-12-01",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/832016-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "832475-2026",
+      "date": "2026-12-01",
+      "type": "can-standard",
+      "cpv": [
+        "31174000"
+      ],
+      "country": "BEL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/832475-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "833170-2026",
+      "date": "2026-12-01",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/833170-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "833754-2026",
+      "date": "2026-12-01",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "FIN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/833754-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "833806-2026",
+      "date": "2026-12-01",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "NLD",
+      "source": "https://ted.europa.eu/en/notice/-/detail/833806-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "833840-2026",
+      "date": "2026-12-01",
+      "type": "cn-standard",
+      "cpv": [
+        "31174000"
+      ],
+      "country": "GRC",
+      "source": "https://ted.europa.eu/en/notice/-/detail/833840-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "834002-2026",
+      "date": "2026-12-01",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/834002-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "834337-2026",
+      "date": "2026-12-01",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/834337-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "834458-2026",
+      "date": "2026-12-01",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "CZE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/834458-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "835467-2026",
+      "date": "2026-12-02",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/835467-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "836996-2026",
+      "date": "2026-12-02",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/836996-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "837358-2026",
+      "date": "2026-12-02",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/837358-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "837546-2026",
+      "date": "2026-12-02",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "CZE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/837546-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "837780-2026",
+      "date": "2026-12-02",
+      "type": "cn-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/837780-2026",
+      "seenIn": [
+        "2d4a3a44671dacb07e3b55204a326f9012fde3ba",
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "839661-2026",
+      "date": "2026-12-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/839661-2026",
+      "seenIn": [
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "839950-2026",
+      "date": "2026-12-03",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/839950-2026",
+      "seenIn": [
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "840694-2026",
+      "date": "2026-12-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/840694-2026",
+      "seenIn": [
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "840924-2026",
+      "date": "2026-12-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/840924-2026",
+      "seenIn": [
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "840930-2026",
+      "date": "2026-12-03",
+      "type": "can-standard",
+      "cpv": [
+        "31170000",
+        "31214000"
+      ],
+      "country": "ESP",
+      "source": "https://ted.europa.eu/en/notice/-/detail/840930-2026",
+      "seenIn": [
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "841131-2026",
+      "date": "2026-12-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31172000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/841131-2026",
+      "seenIn": [
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "841351-2026",
+      "date": "2026-12-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/841351-2026",
+      "seenIn": [
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "842131-2026",
+      "date": "2026-12-03",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31171000",
+        "31174000",
+        "31213200"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/842131-2026",
+      "seenIn": [
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "842491-2026",
+      "date": "2026-12-03",
+      "type": "can-standard",
+      "cpv": [
+        "31170000",
+        "31171000",
+        "31174000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/842491-2026",
+      "seenIn": [
+        "e307175fbd338e292bac8c84b484a3fe95b9c2a2",
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "843192-2026",
+      "date": "2026-12-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "CHE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/843192-2026",
+      "seenIn": [
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "843216-2026",
+      "date": "2026-12-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31173000"
+      ],
+      "country": "SVN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/843216-2026",
+      "seenIn": [
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "844556-2026",
+      "date": "2026-12-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "SWE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/844556-2026",
+      "seenIn": [
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "844749-2026",
+      "date": "2026-12-04",
+      "type": "can-standard",
+      "cpv": [
+        "31321300"
+      ],
+      "country": "GRC",
+      "source": "https://ted.europa.eu/en/notice/-/detail/844749-2026",
+      "seenIn": [
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "845058-2026",
+      "date": "2026-12-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "ITA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/845058-2026",
+      "seenIn": [
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "845926-2026",
+      "date": "2026-12-04",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31171000"
+      ],
+      "country": "AUT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/845926-2026",
+      "seenIn": [
+        "5d751437163b0b9b833d0857cbacf7d1a08526c6",
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "848063-2026",
+      "date": "2026-12-07",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/848063-2026",
+      "seenIn": [
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "848172-2026",
+      "date": "2026-12-07",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/848172-2026",
+      "seenIn": [
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "849163-2026",
+      "date": "2026-12-07",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "ISL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/849163-2026",
+      "seenIn": [
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "849401-2026",
+      "date": "2026-12-07",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "PRT",
+      "source": "https://ted.europa.eu/en/notice/-/detail/849401-2026",
+      "seenIn": [
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "849483-2026",
+      "date": "2026-12-07",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "FIN",
+      "source": "https://ted.europa.eu/en/notice/-/detail/849483-2026",
+      "seenIn": [
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "849811-2026",
+      "date": "2026-12-07",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/849811-2026",
+      "seenIn": [
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "849934-2026",
+      "date": "2026-12-07",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/849934-2026",
+      "seenIn": [
+        "3b01ca9e9e2b943d96efcecf3dfdd68678c91d88",
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "850584-2026",
+      "date": "2026-12-08",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31172000",
+        "31174000"
+      ],
+      "country": "SWE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/850584-2026",
+      "seenIn": [
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "850925-2026",
+      "date": "2026-12-08",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/850925-2026",
+      "seenIn": [
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "851513-2026",
+      "date": "2026-12-08",
+      "type": "can-standard",
+      "cpv": [
+        "31172000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/851513-2026",
+      "seenIn": [
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "851526-2026",
+      "date": "2026-12-08",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SVK",
+      "source": "https://ted.europa.eu/en/notice/-/detail/851526-2026",
+      "seenIn": [
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "851925-2026",
+      "date": "2026-12-08",
+      "type": "can-standard",
+      "cpv": [
+        "31170000",
+        "31174000"
+      ],
+      "country": "LVA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/851925-2026",
+      "seenIn": [
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "852524-2026",
+      "date": "2026-12-08",
+      "type": "cn-standard",
+      "cpv": [
+        "31170000",
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/852524-2026",
+      "seenIn": [
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "852540-2026",
+      "date": "2026-12-08",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "CZE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/852540-2026",
+      "seenIn": [
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "852911-2026",
+      "date": "2026-12-08",
+      "type": "cn-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/852911-2026",
+      "seenIn": [
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "853206-2026",
+      "date": "2026-12-08",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "ITA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/853206-2026",
+      "seenIn": [
+        "761cbc6cb3ddf875f1b5fcbd1e25832c11e57de9",
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "854054-2026",
+      "date": "2026-12-09",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "POL",
+      "source": "https://ted.europa.eu/en/notice/-/detail/854054-2026",
+      "seenIn": [
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "854448-2026",
+      "date": "2026-12-09",
+      "type": "can-standard",
+      "cpv": [
+        "31214000"
+      ],
+      "country": "DEU",
+      "source": "https://ted.europa.eu/en/notice/-/detail/854448-2026",
+      "seenIn": [
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "854713-2026",
+      "date": "2026-12-09",
+      "type": "can-standard",
+      "cpv": [
+        "31170000"
+      ],
+      "country": "SWE",
+      "source": "https://ted.europa.eu/en/notice/-/detail/854713-2026",
+      "seenIn": [
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    },
+    {
+      "id": "855179-2026",
+      "date": "2026-12-09",
+      "type": "cn-standard",
+      "cpv": [
+        "31172000"
+      ],
+      "country": "FRA",
+      "source": "https://ted.europa.eu/en/notice/-/detail/855179-2026",
+      "seenIn": [
+        "94305b27de78e5861cd2619470d23085d91ba756"
+      ]
+    }
+  ],
+  "awardReviewQueue": [
+    {
+      "noticeId": "760485-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/760485-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "761171-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/761171-2026",
+      "country": "SVN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "765042-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/765042-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "767096-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/767096-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "768741-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/768741-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "cables"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "769181-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769181-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "769430-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769430-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "769523-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769523-2026",
+      "country": "NLD",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "770874-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/770874-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "771500-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/771500-2026",
+      "country": "DNK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "771549-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/771549-2026",
+      "country": "CHE",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "772312-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/772312-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "773798-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/773798-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "773940-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/773940-2026",
+      "country": "DNK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "775087-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/775087-2026",
+      "country": "CHE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "776160-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/776160-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "776666-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/776666-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "778594-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/778594-2026",
+      "country": "SVN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "782455-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/782455-2026",
+      "country": "ROU",
+      "equipmentFamilies": [
+        "cables"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "782594-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/782594-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "783162-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/783162-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "784484-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/784484-2026",
+      "country": "ITA",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "786449-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/786449-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "788154-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/788154-2026",
+      "country": "SVK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "789909-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/789909-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "790015-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790015-2026",
+      "country": "SVN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "790050-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790050-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "cables"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "790314-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790314-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "791226-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/791226-2026",
+      "country": "SVN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "791905-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/791905-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "792523-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/792523-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "793047-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793047-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "793495-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793495-2026",
+      "country": "SVK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "793668-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793668-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "793955-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793955-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "794716-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/794716-2026",
+      "country": "LVA",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "794916-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/794916-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "795436-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/795436-2026",
+      "country": "CHE",
+      "equipmentFamilies": [
+        "cables"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "796011-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/796011-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "797452-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/797452-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "799162-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/799162-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "799613-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/799613-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "converters"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "800825-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/800825-2026",
+      "country": "ITA",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "801131-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/801131-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "811851-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/811851-2026",
+      "country": "BGR",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "812317-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/812317-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "816159-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/816159-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "821499-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/821499-2026",
+      "country": "ITA",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "822398-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/822398-2026",
+      "country": "DNK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "824048-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/824048-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "825122-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/825122-2026",
+      "country": "SVK",
+      "equipmentFamilies": [
+        "cables",
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "825455-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/825455-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "827947-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/827947-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "converters"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "828654-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/828654-2026",
+      "country": "HUN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "832016-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/832016-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "832475-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/832475-2026",
+      "country": "BEL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "834002-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/834002-2026",
+      "country": "CHE",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "834337-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/834337-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "834458-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/834458-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "837358-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/837358-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "837546-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/837546-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "839950-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/839950-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "840930-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/840930-2026",
+      "country": "ESP",
+      "equipmentFamilies": [
+        "switchgear",
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "842491-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/842491-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "844749-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/844749-2026",
+      "country": "GRC",
+      "equipmentFamilies": [
+        "cables"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "848172-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/848172-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "849483-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/849483-2026",
+      "country": "FIN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "849811-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/849811-2026",
+      "country": "SVK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "849934-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/849934-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "851513-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/851513-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "851925-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/851925-2026",
+      "country": "LVA",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "852540-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/852540-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "853206-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/853206-2026",
+      "country": "ITA",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "854054-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/854054-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "854448-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/854448-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    },
+    {
+      "noticeId": "854713-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/854713-2026",
+      "country": "SWE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required"
+    }
+  ],
+  "limitations": [
+    "Retained reviewed notices only; calendar coverage is union of query windows, not proof of exhaustive official procurement coverage.",
+    "Source blobs matched connector metadata on retrieval, not independent byte hashing.",
+    "Overlapping windows are not independent; counts are publications, not unique contracts or quantities.",
+    "No supplier names or values in retained projection; award queue is unverified, not a commercial relationship.",
+    "No 90-day or annual coverage; no novelty, causality, shortage index or production authorization."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}
