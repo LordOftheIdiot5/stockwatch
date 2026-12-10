@@ -1,0 +1,47 @@
+TAP version 13
+# {"node":"v22.16.0","inputBytes":47475,"inputBlob":"772f391f589aff455372ddfbf09db5e15766ea3c","inputSha256":"ef791f1eb907c261c57065c199f5e629850382489faee1422254f762cb7a2ebe","moduleBlob":"19435c2c52d03d8b99132ca3390f020f7085095f","moduleSha256":"8c95da59a98f2f26ee80c23336dc588dd18c0aa1f23c1e4c3cf2ad826e2f6fc2","reviewed":153,"type":{"cn-standard":95,"can-standard":58},"families":{"transformers":104,"cables":14,"switchgear":38,"converters":6},"multiFamily":9}
+# Subtest: exact latest 153 notices, 190 returned and 37 excluded
+ok 1 - exact latest 153 notices, 190 returned and 37 excluded
+  ---
+  duration_ms: 0.928982
+  type: 'test'
+  ...
+# Subtest: independent CPV family counts and country counts
+ok 2 - independent CPV family counts and country counts
+  ---
+  duration_ms: 2.912162
+  type: 'test'
+  ...
+# Subtest: order independent and bytes unchanged
+ok 3 - order independent and bytes unchanged
+  ---
+  duration_ms: 3.386582
+  type: 'test'
+  ...
+# Subtest: duplicate notice held
+ok 4 - duplicate notice held
+  ---
+  duration_ms: 3.981672
+  type: 'test'
+  ...
+# Subtest: truncation held
+ok 5 - truncation held
+  ---
+  duration_ms: 0.158821
+  type: 'test'
+  ...
+# Subtest: unknown CPV held
+ok 6 - unknown CPV held
+  ---
+  duration_ms: 1.402685
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.251525
