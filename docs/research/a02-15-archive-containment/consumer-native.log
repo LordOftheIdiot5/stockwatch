@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: negative control: exact old mapping admits cached ESEF
+ok 1 - negative control: exact old mapping admits cached ESEF
+  ---
+  duration_ms: 1.574546
+  type: 'test'
+  ...
+# Subtest: proposed mapping denies cached ESEF and preserves SEC
+ok 2 - proposed mapping denies cached ESEF and preserves SEC
+  ---
+  duration_ms: 0.447385
+  type: 'test'
+  ...
+# Subtest: held or missing dataset keeps SEC intact
+ok 3 - held or missing dataset keeps SEC intact
+  ---
+  duration_ms: 0.136075
+  type: 'test'
+  ...
+# Subtest: embedded stale fund and stale coverage are cleared
+ok 4 - embedded stale fund and stale coverage are cleared
+  ---
+  duration_ms: 0.288506
+  type: 'test'
+  ...
+# Subtest: malformed SEC packet fails closed for coverage
+ok 5 - malformed SEC packet fails closed for coverage
+  ---
+  duration_ms: 0.138639
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.372344
