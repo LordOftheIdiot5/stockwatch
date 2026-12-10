@@ -16,3 +16,5 @@ Before any owner-approved implementation: verify actual checkout and diff comple
 
 ## Evidence
 Pure evaluator 34/34 cases passed in isolated JavaScript tool execution using exact staging tree projection; native node:test file authored, not executed on GitHub. Cases include full batch, reordering, main/non-main manual/schedule, workflow_run, incomplete diffs, base drift, duplicates, runtime/data/workflow mixing, altered blobs, symlink/executable mode, rename/delete, traversal and missing rows. No production behavior tested or changed.
+
+Fixture storage compacted without changing any of the 34 executed case inputs (exact reconstruction verified); five additional malformed-contract native regressions authored. Native test execution remains outstanding. The contract shape check is not authentication; independently trusted storage and exact deployment receipt remain necessary.

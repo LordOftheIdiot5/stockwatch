@@ -16,6 +16,7 @@ export function classify(event,contract){
     return hold("unrecognized_push_ref");
   }
   if(event.complete!==true||!sha(event.before)||!sha(event.after)||event.before===event.after||!Array.isArray(event.changes)||event.changes.length===0)return hold("incomplete_or_invalid_diff");
+  if(!contract||contract.schemaVersion!==1||!sha(contract.baseCommit)||!sha(contract.stagingCommit)||!Array.isArray(contract.entries)||contract.entries.length!==84||contract.entries.some(x=>!x||typeof x.path!=="string"||!sha(x.sha)||x.mode!=="100644"))return hold("invalid_trusted_contract");
   if(event.before!==contract.baseCommit)return hold("base_requires_reacceptance");
   const pins=new Map(contract.entries.map(x=>[x.path,x]));
   if(pins.size!==contract.entries.length||pins.size===0)return hold("invalid_trusted_contract");
