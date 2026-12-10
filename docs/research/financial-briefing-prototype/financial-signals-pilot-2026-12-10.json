@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "kind": "financial_signal_research",
+  "ruleVersion": "b04-signal-research-v1",
+  "asOf": "2026-12-10",
+  "inputBlobIdentifier": "57868ce03757b018b22b20b4f227030d8433f5d4",
+  "results": [
+    {
+      "ticker": "DELL",
+      "cik": "0001571996",
+      "accession": "0001571996-26-000054",
+      "source": {
+        "path": "data/sec-companyfacts/0001571996.json",
+        "blob": "6ad5db577a414892ad15e00732d8b3cd6f292213",
+        "sourceClock": "2026-12-10T00:15:49Z",
+        "filed": "2026-12-08",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/0001571996-26-000054-index.htm"
+      },
+      "periods": {
+        "q": [
+          "2026-08-01",
+          "2026-10-30"
+        ],
+        "pq": [
+          "2025-08-02",
+          "2025-10-31"
+        ],
+        "y": [
+          "2026-01-31",
+          "2026-10-30"
+        ],
+        "py": [
+          "2025-02-01",
+          "2025-10-31"
+        ],
+        "balance": [
+          "2026-01-30",
+          "2026-10-30"
+        ]
+      },
+      "metrics": {
+        "quarterRevenueGrowthPct": 103.43,
+        "quarterOperatingMarginChangePp": 5.7,
+        "quarterOperatingIncomeGrowthPct": 251.2,
+        "quarterNetIncomeGrowthPct": 266.47,
+        "nineMonthOcfGrowthPct": 65.34,
+        "nineMonthSimpleFcfGrowthPct": 64.77,
+        "nineMonthOcfNetIncomeRatioPct": 81.28,
+        "priorNineMonthOcfNetIncomeRatioPct": 177.07,
+        "nineMonthCashConversionChangePp": -95.79,
+        "longTermDebtComponentGrowthPct": null,
+        "noncurrentLongTermDebtGrowthPct": 32.71
+      },
+      "signals": [
+        {
+          "id": "revenue_growth",
+          "status": "triggered",
+          "values": [
+            103.43
+          ],
+          "unit": "percent",
+          "period": "quarter_year_on_year",
+          "rule": "reported revenue change >= 20%",
+          "reason": null
+        },
+        {
+          "id": "margin_expansion",
+          "status": "triggered",
+          "values": [
+            5.7
+          ],
+          "unit": "percentage_points",
+          "period": "quarter_year_on_year",
+          "rule": "operating margin change >= 1 pp",
+          "reason": null
+        },
+        {
+          "id": "margin_contraction",
+          "status": "not_triggered",
+          "values": [
+            5.7
+          ],
+          "unit": "percentage_points",
+          "period": "quarter_year_on_year",
+          "rule": "operating margin change <= -1 pp",
+          "reason": null
+        },
+        {
+          "id": "operating_profit_net_income_divergence",
+          "status": "not_triggered",
+          "values": [
+            251.2,
+            266.47
+          ],
+          "unit": "percent",
+          "period": "quarter_year_on_year",
+          "rule": "operating profit rises and net income falls",
+          "reason": null
+        },
+        {
+          "id": "cash_conversion_deterioration",
+          "status": "triggered",
+          "values": [
+            -95.79
+          ],
+          "unit": "percentage_points",
+          "period": "nine_month_year_on_year",
+          "rule": "OCF/net income ratio falls >= 10 pp",
+          "reason": null
+        },
+        {
+          "id": "cash_flow_earnings_divergence",
+          "status": "not_triggered",
+          "values": [
+            65.34,
+            260.18
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "OCF falls while net income rises, or reverse",
+          "reason": null
+        },
+        {
+          "id": "free_cash_flow_decline",
+          "status": "not_triggered",
+          "values": [
+            64.77
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "simple FCF change <= -15%",
+          "reason": null
+        },
+        {
+          "id": "free_cash_flow_growth",
+          "status": "triggered",
+          "values": [
+            64.77
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "simple FCF change >= 20%",
+          "reason": null
+        },
+        {
+          "id": "capital_expenditure_pressure",
+          "status": "not_triggered",
+          "values": [
+            66.68,
+            64.77
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "PPE payments rise >= 15% while simple FCF falls",
+          "reason": null
+        },
+        {
+          "id": "long_term_debt_component_growth",
+          "status": "unavailable",
+          "values": [
+            null
+          ],
+          "unit": "percent",
+          "period": "fiscal_year_start_to_period_end",
+          "rule": "sum of current and noncurrent long-term debt rises >= 15%",
+          "reason": "one or more debt components missing or prior sum nonpositive"
+        },
+        {
+          "id": "noncurrent_long_term_debt_growth",
+          "status": "triggered",
+          "values": [
+            32.71
+          ],
+          "unit": "percent",
+          "period": "fiscal_year_start_to_period_end",
+          "rule": "noncurrent long-term debt rises >= 15%",
+          "reason": null
+        },
+        {
+          "id": "negative_book_equity",
+          "status": "triggered",
+          "values": [
+            -456000000
+          ],
+          "unit": "USD",
+          "period": "period_end",
+          "rule": "reported stockholders equity below zero",
+          "reason": null
+        },
+        {
+          "id": "revenue_acceleration",
+          "status": "unavailable",
+          "values": [
+            null
+          ],
+          "unit": "percentage_points",
+          "period": "sequential_year_on_year_growth",
+          "rule": "requires earlier quarterly year-on-year growth observation",
+          "reason": "earlier quarter pair not supplied"
+        }
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "cik": "0001045810",
+      "accession": "0001045810-26-000101",
+      "source": {
+        "path": "data/sec-companyfacts/0001045810.json",
+        "blob": "78bcdf2153a5672d33fdce460ec1d00108fdf8f4",
+        "sourceClock": "2026-12-10T00:15:49Z",
+        "filed": "2026-12-09",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.htm"
+      },
+      "periods": {
+        "q": [
+          "2026-07-27",
+          "2026-10-25"
+        ],
+        "pq": [
+          "2025-07-28",
+          "2025-10-26"
+        ],
+        "y": [
+          "2026-01-26",
+          "2026-10-25"
+        ],
+        "py": [
+          "2025-01-27",
+          "2025-10-26"
+        ],
+        "balance": [
+          "2026-01-25",
+          "2026-10-25"
+        ]
+      },
+      "metrics": {
+        "quarterRevenueGrowthPct": 103.21,
+        "quarterOperatingMarginChangePp": 3.75,
+        "quarterOperatingIncomeGrowthPct": 115.27,
+        "quarterNetIncomeGrowthPct": 104.6,
+        "nineMonthOcfGrowthPct": 84.39,
+        "nineMonthSimpleFcfGrowthPct": null,
+        "nineMonthOcfNetIncomeRatioPct": 66.93,
+        "priorNineMonthOcfNetIncomeRatioPct": 86.28,
+        "nineMonthCashConversionChangePp": -19.36,
+        "longTermDebtComponentGrowthPct": 282.27,
+        "noncurrentLongTermDebtGrowthPct": 333.4
+      },
+      "signals": [
+        {
+          "id": "revenue_growth",
+          "status": "triggered",
+          "values": [
+            103.21
+          ],
+          "unit": "percent",
+          "period": "quarter_year_on_year",
+          "rule": "reported revenue change >= 20%",
+          "reason": null
+        },
+        {
+          "id": "margin_expansion",
+          "status": "triggered",
+          "values": [
+            3.75
+          ],
+          "unit": "percentage_points",
+          "period": "quarter_year_on_year",
+          "rule": "operating margin change >= 1 pp",
+          "reason": null
+        },
+        {
+          "id": "margin_contraction",
+          "status": "not_triggered",
+          "values": [
+            3.75
+          ],
+          "unit": "percentage_points",
+          "period": "quarter_year_on_year",
+          "rule": "operating margin change <= -1 pp",
+          "reason": null
+        },
+        {
+          "id": "operating_profit_net_income_divergence",
+          "status": "not_triggered",
+          "values": [
+            115.27,
+            104.6
+          ],
+          "unit": "percent",
+          "period": "quarter_year_on_year",
+          "rule": "operating profit rises and net income falls",
+          "reason": null
+        },
+        {
+          "id": "cash_conversion_deterioration",
+          "status": "triggered",
+          "values": [
+            -19.36
+          ],
+          "unit": "percentage_points",
+          "period": "nine_month_year_on_year",
+          "rule": "OCF/net income ratio falls >= 10 pp",
+          "reason": null
+        },
+        {
+          "id": "cash_flow_earnings_divergence",
+          "status": "not_triggered",
+          "values": [
+            84.39,
+            137.72
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "OCF falls while net income rises, or reverse",
+          "reason": null
+        },
+        {
+          "id": "free_cash_flow_decline",
+          "status": "unavailable",
+          "values": [
+            null
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "simple FCF change <= -15%",
+          "reason": "required value or positive comparison base unavailable"
+        },
+        {
+          "id": "free_cash_flow_growth",
+          "status": "unavailable",
+          "values": [
+            null
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "simple FCF change >= 20%",
+          "reason": "required value or positive comparison base unavailable"
+        },
+        {
+          "id": "capital_expenditure_pressure",
+          "status": "unavailable",
+          "values": [
+            null,
+            null
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "PPE payments rise >= 15% while simple FCF falls",
+          "reason": "required value or positive comparison base unavailable"
+        },
+        {
+          "id": "long_term_debt_component_growth",
+          "status": "triggered",
+          "values": [
+            282.27
+          ],
+          "unit": "percent",
+          "period": "fiscal_year_start_to_period_end",
+          "rule": "sum of current and noncurrent long-term debt rises >= 15%",
+          "reason": null
+        },
+        {
+          "id": "noncurrent_long_term_debt_growth",
+          "status": "triggered",
+          "values": [
+            333.4
+          ],
+          "unit": "percent",
+          "period": "fiscal_year_start_to_period_end",
+          "rule": "noncurrent long-term debt rises >= 15%",
+          "reason": null
+        },
+        {
+          "id": "negative_book_equity",
+          "status": "not_triggered",
+          "values": [
+            266666000000
+          ],
+          "unit": "USD",
+          "period": "period_end",
+          "rule": "reported stockholders equity below zero",
+          "reason": null
+        },
+        {
+          "id": "revenue_acceleration",
+          "status": "unavailable",
+          "values": [
+            null
+          ],
+          "unit": "percentage_points",
+          "period": "sequential_year_on_year_growth",
+          "rule": "requires earlier quarterly year-on-year growth observation",
+          "reason": "earlier quarter pair not supplied"
+        }
+      ]
+    },
+    {
+      "ticker": "WMT",
+      "cik": "0000104169",
+      "accession": "0000104169-26-000174",
+      "source": {
+        "path": "data/sec-companyfacts/0000104169.json",
+        "blob": "ca76b8a770a25d3548b301cf8ad4459ee4bb6fe3",
+        "sourceClock": "2026-12-10T00:15:49Z",
+        "filed": "2026-11-30",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/0000104169-26-000174-index.htm"
+      },
+      "periods": {
+        "q": [
+          "2026-08-01",
+          "2026-10-31"
+        ],
+        "pq": [
+          "2025-08-01",
+          "2025-10-31"
+        ],
+        "y": [
+          "2026-02-01",
+          "2026-10-31"
+        ],
+        "py": [
+          "2025-02-01",
+          "2025-10-31"
+        ],
+        "balance": [
+          "2026-01-31",
+          "2026-10-31"
+        ]
+      },
+      "metrics": {
+        "quarterRevenueGrowthPct": 5.2,
+        "quarterOperatingMarginChangePp": 0.38,
+        "quarterOperatingIncomeGrowthPct": 16.04,
+        "quarterNetIncomeGrowthPct": -19.5,
+        "nineMonthOcfGrowthPct": 7.23,
+        "nineMonthSimpleFcfGrowthPct": -22.78,
+        "nineMonthOcfNetIncomeRatioPct": 176.89,
+        "priorNineMonthOcfNetIncomeRatioPct": 155.48,
+        "nineMonthCashConversionChangePp": 21.41,
+        "longTermDebtComponentGrowthPct": 18.39,
+        "noncurrentLongTermDebtGrowthPct": 21.19
+      },
+      "signals": [
+        {
+          "id": "revenue_growth",
+          "status": "not_triggered",
+          "values": [
+            5.2
+          ],
+          "unit": "percent",
+          "period": "quarter_year_on_year",
+          "rule": "reported revenue change >= 20%",
+          "reason": null
+        },
+        {
+          "id": "margin_expansion",
+          "status": "not_triggered",
+          "values": [
+            0.38
+          ],
+          "unit": "percentage_points",
+          "period": "quarter_year_on_year",
+          "rule": "operating margin change >= 1 pp",
+          "reason": null
+        },
+        {
+          "id": "margin_contraction",
+          "status": "not_triggered",
+          "values": [
+            0.38
+          ],
+          "unit": "percentage_points",
+          "period": "quarter_year_on_year",
+          "rule": "operating margin change <= -1 pp",
+          "reason": null
+        },
+        {
+          "id": "operating_profit_net_income_divergence",
+          "status": "triggered",
+          "values": [
+            16.04,
+            -19.5
+          ],
+          "unit": "percent",
+          "period": "quarter_year_on_year",
+          "rule": "operating profit rises and net income falls",
+          "reason": null
+        },
+        {
+          "id": "cash_conversion_deterioration",
+          "status": "not_triggered",
+          "values": [
+            21.41
+          ],
+          "unit": "percentage_points",
+          "period": "nine_month_year_on_year",
+          "rule": "OCF/net income ratio falls >= 10 pp",
+          "reason": null
+        },
+        {
+          "id": "cash_flow_earnings_divergence",
+          "status": "triggered",
+          "values": [
+            7.23,
+            -5.75
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "OCF falls while net income rises, or reverse",
+          "reason": null
+        },
+        {
+          "id": "free_cash_flow_decline",
+          "status": "triggered",
+          "values": [
+            -22.78
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "simple FCF change <= -15%",
+          "reason": null
+        },
+        {
+          "id": "free_cash_flow_growth",
+          "status": "not_triggered",
+          "values": [
+            -22.78
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "simple FCF change >= 20%",
+          "reason": null
+        },
+        {
+          "id": "capital_expenditure_pressure",
+          "status": "triggered",
+          "values": [
+            21.44,
+            -22.78
+          ],
+          "unit": "percent",
+          "period": "nine_month_year_on_year",
+          "rule": "PPE payments rise >= 15% while simple FCF falls",
+          "reason": null
+        },
+        {
+          "id": "long_term_debt_component_growth",
+          "status": "triggered",
+          "values": [
+            18.39
+          ],
+          "unit": "percent",
+          "period": "fiscal_year_start_to_period_end",
+          "rule": "sum of current and noncurrent long-term debt rises >= 15%",
+          "reason": null
+        },
+        {
+          "id": "noncurrent_long_term_debt_growth",
+          "status": "triggered",
+          "values": [
+            21.19
+          ],
+          "unit": "percent",
+          "period": "fiscal_year_start_to_period_end",
+          "rule": "noncurrent long-term debt rises >= 15%",
+          "reason": null
+        },
+        {
+          "id": "negative_book_equity",
+          "status": "not_triggered",
+          "values": [
+            100223000000
+          ],
+          "unit": "USD",
+          "period": "period_end",
+          "rule": "reported stockholders equity below zero",
+          "reason": null
+        },
+        {
+          "id": "revenue_acceleration",
+          "status": "unavailable",
+          "values": [
+            null
+          ],
+          "unit": "percentage_points",
+          "period": "sequential_year_on_year_growth",
+          "rule": "requires earlier quarterly year-on-year growth observation",
+          "reason": "earlier quarter pair not supplied"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "issuers": 3,
+    "evaluations": 39,
+    "triggered": 17,
+    "notTriggered": 15,
+    "unavailable": 7
+  },
+  "limitations": [
+    "Fixed three-issuer pilot and heuristic thresholds selected for research, not calibrated or recommendations.",
+    "Only same-filing reported-period arithmetic; no accounting-certified comparable growth or causal inference.",
+    "No independent proof of the source byte digest, completeness, actual reporting scope or US GAAP readiness.",
+    "OCF/net income is a descriptive cash conversion proxy, only positive net income base; simple FCF subtracts tagged PPE payments only.",
+    "Debt components are not total indebtedness; missing inputs unavailable, not zero; noncurrent and combined debt signals overlap.",
+    "No valuation, EPS adjustment, market timing, organic growth or publication authorization."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false,
+  "valuationAuthorized": false
+}
