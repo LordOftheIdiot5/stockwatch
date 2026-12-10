@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {old,proposed} from './mapping-fixture.mjs';
+const eu={listingIds:['EU'],metrics:{revenue:'999999'}},us={listingIds:['US'],metrics:{revenue:'100'}};
+const stale={fund:{companies:[eu]},sec:{companies:[us]}};
+const listings=()=>new Map([['EU',{id:'EU',fundamentalsAvailable:true}],['US',{id:'US'}]]);
+test('negative control: exact old mapping admits cached ESEF',()=>assert.equal(old(stale,listings()).get('EU').fund.metrics.revenue,'999999'));
+test('proposed mapping denies cached ESEF and preserves SEC',()=>{const o=proposed(stale,listings());assert.equal(o.get('EU').fund,undefined);assert.equal(o.get('EU').fundamentalsAvailable,false);assert.deepEqual(o.get('US').fund,us);assert.equal(o.get('US').fundamentalsAvailable,true)});
+test('held or missing dataset keeps SEC intact',()=>{for(const fund of [null,undefined,{companies:[],publicationStatus:'held_pending_primary_verification'}]){const o=proposed({fund,sec:stale.sec},listings());assert.equal(o.get('EU').fund,undefined);assert.deepEqual(o.get('US').fund,us)}});
+test('embedded stale fund and stale coverage are cleared',()=>{const o=listings();o.get('EU').fund=eu;proposed({},o);assert.equal(o.get('EU').fund,undefined);assert.equal(o.get('EU').fundamentalsAvailable,false)});
+test('malformed SEC packet fails closed for coverage',()=>{const o=proposed({sec:{companies:[null,{listingIds:['EU']}]},fund:{companies:[eu]}},listings());assert.equal(o.get('EU').fund,undefined)});
