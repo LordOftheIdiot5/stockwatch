@@ -1,0 +1,275 @@
+{
+  "parent": "aa7842064778d144b71dbdacd9b3b7a6c5096cf9",
+  "results": [
+    {
+      "name": "pages execution",
+      "decision": "executed_step_review_candidate",
+      "pass": true
+    },
+    {
+      "name": "scan execution",
+      "decision": "executed_step_review_candidate",
+      "pass": true
+    },
+    {
+      "name": "esef execution",
+      "decision": "executed_step_review_candidate",
+      "pass": true
+    },
+    {
+      "name": "main schedule",
+      "decision": "existing_operational_policy",
+      "pass": true
+    },
+    {
+      "name": "main manual",
+      "decision": "existing_operational_policy",
+      "pass": true
+    },
+    {
+      "name": "research manual",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "missing event",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong repo",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong event repo",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong branch",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong attempt",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong event SHA",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong path",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong run ID",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "zero SHA",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "PR upstream",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong upstream",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "failed run",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "partial API inventory",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong count",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "stale inventory",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "stale job",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong job SHA",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "duplicate job",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "ambiguous job",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "successful no-op",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "skipped deployment",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "missing readback",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "failed readback",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "duplicate step name",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "duplicate step number",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "wrong step order",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "skipped scan",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "skipped ESEF acquisition",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "failed archive remains reviewable",
+      "decision": "archive_health_review_candidate",
+      "pass": true
+    },
+    {
+      "name": "failure alert preserved",
+      "decision": "failure_review_candidate",
+      "pass": true
+    },
+    {
+      "name": "skipped not failure alert",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "success not failure alert",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "unknown alert source",
+      "decision": "hold",
+      "pass": true
+    },
+    {
+      "name": "unknown consumer",
+      "decision": "hold",
+      "pass": true
+    }
+  ],
+  "historicalJob": {
+    "id": 148790205224,
+    "run_id": 48440393304,
+    "name": "deploy",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "number": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v7",
+        "number": 2,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/configure-pages@v6",
+        "number": 3,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Validate and build isolated public artifact",
+        "number": 4,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/upload-pages-artifact@v5",
+        "number": 5,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Confirm Pages artifact is visible before deployment",
+        "number": 6,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/deploy-pages@v5",
+        "number": 7,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify actual published files match this release",
+        "number": 8,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v7",
+        "number": 16,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "number": 17,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "scope": "direct JS execution; historical job metadata lacks attempt and head SHA; not complete gate evidence"
+}
