@@ -1,0 +1,2799 @@
+{
+  "schemaVersion": 1,
+  "kind": "post_recovery_agent_reconciliation",
+  "asOf": "2026-12-10",
+  "parent": "2f9c7aac0214511f9f767b26cd13028c5b69b2ac",
+  "sourcePins": [
+    {
+      "commit": "0c88057b604086e90361027256cc36366e0a1926",
+      "path": "data/fundamentals-esef-v1.json",
+      "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462"
+    },
+    {
+      "commit": "26a24988382968f3de3f2cdb96c6477780cbcddd",
+      "path": "docs/research/a01-14-financial-integrity/verification-register.json",
+      "blob": "5f98292ab4ea905bd90cdd9b754b7f96e9b63a83"
+    },
+    {
+      "commit": "2f9c7aac0214511f9f767b26cd13028c5b69b2ac",
+      "path": "docs/research/european-infrastructure/coverage-and-evidence-2026-12-10.json",
+      "blob": "e7e8073dd1f46f76e2f87a6e0e4c9c9946ef971b"
+    },
+    {
+      "commit": "2f9c7aac0214511f9f767b26cd13028c5b69b2ac",
+      "path": "docs/research/european-infrastructure/primary-statement-review-batch01.json",
+      "blob": "b59aac82e220ffc987f39b5df8fdb1485f4d85fa"
+    }
+  ],
+  "financial": {
+    "counts": {
+      "primary_review_pending": 750,
+      "confirmed_1000x_discrepancy": 9,
+      "matches_displayed_amount": 59,
+      "consistent_with_display_rounding": 7
+    },
+    "issuerCount": 96,
+    "listingCount": 98,
+    "checked": 75,
+    "inheritedVerified": 18,
+    "issuersTouched": 20,
+    "fullyComparedAtStatementLevel": 1,
+    "industrialMatches": 2,
+    "industrialPending": 7,
+    "approved": 0,
+    "rows": [
+      {
+        "issuerLei": "213800SJHIABLO5U1413",
+        "name": "NEWCAP HOLDING A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000MPYVS3"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 9,
+        "total": 9,
+        "pendingMetrics": [],
+        "discrepancies": 9,
+        "priority": 0,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300H88IJGPNNL3T61",
+        "name": "BRAVIDA HOLDING AB",
+        "listingIds": [
+          "registry:XSTO:BBG00B2GTWX9"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": true,
+        "checked": 10,
+        "total": 10,
+        "pendingMetrics": [],
+        "discrepancies": 0,
+        "priority": 1,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900RK1R6HF8KKOI20",
+        "name": "SYSTEMAIR AB",
+        "listingIds": [
+          "registry:XSTO:BBG000CT59T6"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2026-04-30",
+        "industrialPriority": true,
+        "checked": 3,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 1,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493009YRUJJDCFF0R80",
+        "name": "OUTOKUMPU OYJ",
+        "listingIds": [
+          "registry:XHEL:BBG000BQ5Z60"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 5,
+        "total": 7,
+        "pendingMetrics": [
+          "operatingCashFlow",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300HJX9BNG5055Z38",
+        "name": "BEIJER ALMA AB",
+        "listingIds": [
+          "registry:XSTO:BBG000BK7GN4"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 5,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "netIncome",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "254900C08RCMXVZYFY97",
+        "name": "NORBIT ASA",
+        "listingIds": [
+          "registry:XOSL:BBG00P35HCT3"
+        ],
+        "currency": "NOK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 3,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "liabilities",
+          "netIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493003RPM8YGS44WV97",
+        "name": "BONG AB",
+        "listingIds": [
+          "registry:XSTO:BBG000BQG7Y9"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 4,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "54930085MH6IRQ1JP227",
+        "name": "LINDAB INTERNATIONAL AB",
+        "listingIds": [
+          "registry:XSTO:BBG000BV5823"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 2,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300LC2ER06GDV6565",
+        "name": "ALIMAK GROUP AB",
+        "listingIds": [
+          "registry:XSTO:BBG009CB8V14"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 3,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "2138001CNF45JP5XZK38",
+        "name": "KONE OYJ-B",
+        "listingIds": [
+          "registry:XHEL:BBG000C3VY91"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 3,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "operatingCashFlow",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900EBHTYGLA6PGP77",
+        "name": "ALLEIMA AB",
+        "listingIds": [
+          "registry:XSTO:BBG019CG5BR1"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 3,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "parentEquity",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493006UG44TYSIXOB13",
+        "name": "GRANGES AB",
+        "listingIds": [
+          "registry:XSTO:BBG0077PSKF0"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 3,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "equity",
+          "netIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300CN568MD1JD3E40",
+        "name": "AQ GROUP AB",
+        "listingIds": [
+          "registry:XSTO:BBG000FF9BP8"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 4,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300EMZ2B768S85S50",
+        "name": "ENGCON AB",
+        "listingIds": [
+          "registry:XSTO:BBG01836R8F1"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 4,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "equity",
+          "liabilities",
+          "parentEquity",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300GK4LGIDDWJWL07",
+        "name": "AAK AB",
+        "listingIds": [
+          "registry:XSTO:BBG000HL0165"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 3,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300K5464VN6QLVB64",
+        "name": "REJLERS AB",
+        "listingIds": [
+          "registry:XSTO:BBG000PL0745"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 2,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800D9O7FUQDH83V62",
+        "name": "VALMET OYJ",
+        "listingIds": [
+          "registry:XHEL:BBG005PTLS84"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 3,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300DZ9ONT2AXY4029",
+        "name": "INSTALCO AB",
+        "listingIds": [
+          "registry:XSTO:BBG00GM92TM0"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 3,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "2138008KECUUB9VR4798",
+        "name": "RATOS AB-B SHS",
+        "listingIds": [
+          "registry:XSTO:BBG000BF20X4",
+          "registry:XSTO:BBG000BHRPV0"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 2,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493002B0GOVF42KWX33",
+        "name": "HIAB OYJ",
+        "listingIds": [
+          "registry:XHEL:BBG000C3VXP5"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 1,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "parentEquity",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 2,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493008VIU67J3HUAR07",
+        "name": "HEMNET GROUP AB",
+        "listingIds": [
+          "registry:XSTO:BBG00ZYVMKP0"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 6,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300MGVITW8GYJHZ50",
+        "name": "NP3 FASTIGHETER AB",
+        "listingIds": [
+          "registry:XSTO:BBG007NFV689"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 6,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "parentEquity"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800USNX47LQFQQN20",
+        "name": "KEO CAPITAL AB",
+        "listingIds": [
+          "registry:XSTO:BBG00D1P2JY3"
+        ],
+        "currency": "USD",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "254900KI62Q46ZWD8084",
+        "name": "ELECTROLUX PROFESSIONAL AB-B",
+        "listingIds": [
+          "registry:XSTO:BBG00S8Y04V2"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900E1K2W6SBYF8W02",
+        "name": "CBRAIN A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000MR2JK9"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493003YS3NSPZJ5WU39",
+        "name": "STENDORREN FASTIGHETER AB",
+        "listingIds": [
+          "registry:XSTO:BBG00193BR09"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "parentEquity",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493004UROJFQSP6RC85",
+        "name": "ACAST AB",
+        "listingIds": [
+          "registry:XSTO:BBG011BZQT95"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300AEVNZRHYI5HV24",
+        "name": "AMBEA AB",
+        "listingIds": [
+          "registry:XSTO:BBG00G90FCF5"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300E15VI0MB7LXV19",
+        "name": "ALLIGATOR BIOSCIENCE AB",
+        "listingIds": [
+          "registry:XSTO:BBG00F5R5G37"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300EMLM7AH5LDLY65",
+        "name": "CATENA AB",
+        "listingIds": [
+          "registry:XSTO:BBG000GMMB77"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300G6XN5IXMRKEG37",
+        "name": "NEL ASA",
+        "listingIds": [
+          "registry:XOSL:BBG000C33229"
+        ],
+        "currency": "NOK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300HOEUKTVLRKQQ57",
+        "name": "BOOZT AB",
+        "listingIds": [
+          "registry:XSTO:BBG00GNN0V81"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300I9RBIU9DW59H39",
+        "name": "YUBICO AB",
+        "listingIds": [
+          "registry:XSTO:BBG00ZL78BL7"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300LZSA4S0L54VQ25",
+        "name": "MIPS AB",
+        "listingIds": [
+          "registry:XSTO:BBG00G6Q7WG5"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300MH8OETHBBKJU80",
+        "name": "CLAS OHLSON AB-B SHS",
+        "listingIds": [
+          "registry:XSTO:BBG000C2P138"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2026-04-30",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 7,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800533NBKECGONO68",
+        "name": "CHEMOMETEC A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000R59D46"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2026-06-30",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800CQXEA3W1YWXZ31",
+        "name": "ADDNODE GROUP AB",
+        "listingIds": [
+          "registry:XSTO:BBG000BM0LT0"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800SWOEKEF29R3C35",
+        "name": "FASTIGHETS AB TRIANON",
+        "listingIds": [
+          "registry:XSTO:BBG00GVM2L02"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800UEV5ZAFFVQ4J85",
+        "name": "HUFVUDSTADEN AB-A SHS",
+        "listingIds": [
+          "registry:XSTO:BBG000BDSFG7"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800VGJC18MRKMZC33",
+        "name": "PARK STREET A/S - A",
+        "listingIds": [
+          "registry:XCSE:BBG000BPKNV4"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800X1259MBEKD5H24",
+        "name": "STOCKWIK AB",
+        "listingIds": [
+          "registry:XSTO:BBG000BRTH80"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "254900D1PHII0FANVY07",
+        "name": "CAVENDISH HYDROGEN ASA",
+        "listingIds": [
+          "registry:XOSL:BBG01N74YYH2"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "254900N95EUYYZZA5F19",
+        "name": "BEWI AS",
+        "listingIds": [
+          "registry:XOSL:BBG00WYWVWB4"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "52990018KGR3ILFDNJ20",
+        "name": "BANG & OLUFSEN A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000BSFT05"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2026-05-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5299004B6ZEGVCR9ZR75",
+        "name": "BRDR A & O JOHANSEN AS-B",
+        "listingIds": [
+          "registry:XCSE:BBG000BPXMP9"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5299008W2A69WX355710",
+        "name": "AMBU A/S-B",
+        "listingIds": [
+          "registry:XCSE:BBG000BP3TK2"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2026-09-30",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900IUBZBZ0HXFJ114",
+        "name": "CELLAVISION AB",
+        "listingIds": [
+          "registry:XSTO:BBG000LKHWQ4"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493000E25PBC2PXV881",
+        "name": "AGILYX ASA",
+        "listingIds": [
+          "registry:XOSL:BBG00XNPBYR0"
+        ],
+        "currency": "USD",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingIncome",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493001IZXU12M8NYV95",
+        "name": "ANNEHEM FASTIGHETER AB-B",
+        "listingIds": [
+          "registry:XSTO:BBG00YCNW1R4"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493006E0IJD0DHJSR89",
+        "name": "VIAPLAY GROUP AB-A",
+        "listingIds": [
+          "registry:XSTO:BBG00NKG5HL5"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingIncome",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300AVDXS5RAHMDK92",
+        "name": "NORDISK BERGTEKNIK AB-B",
+        "listingIds": [
+          "registry:XSTO:BBG012Q9GH92"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300E9PC51EN656011",
+        "name": "Sanofi",
+        "listingIds": [
+          "ref:XPAR:SAN"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300EW2KM4KROKQV31",
+        "name": "TIETO OYJ",
+        "listingIds": [
+          "registry:XHEL:BBG000BS1PK6"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300F7ULEE3V59UW34",
+        "name": "MANGOLD AB",
+        "listingIds": [
+          "registry:XSTO:BBG0035ZSQZ4"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300G3VF7LZQ9IW435",
+        "name": "DIOS FASTIGHETER AB",
+        "listingIds": [
+          "registry:XSTO:BBG000PKP8L9"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300H47PGHY4JNKO68",
+        "name": "ACADEMEDIA AB",
+        "listingIds": [
+          "registry:XSTO:BBG00D0Q4DZ2"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2026-06-30",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300HUR75YN61F4108",
+        "name": "BULTEN AB",
+        "listingIds": [
+          "registry:XSTO:BBG001PJBHW3"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300I6C77EO26G2U47",
+        "name": "SLEEP CYCLE AB",
+        "listingIds": [
+          "registry:XSTO:BBG0118K5KK1"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300JUGBT2EH17X827",
+        "name": "ENNOGIE SOLAR GROUP A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000BTV3M8"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300LJX28T6OM8DT95",
+        "name": "SAGAX AB-D",
+        "listingIds": [
+          "registry:XSTO:BBG00F6NXGJ7"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 8,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "2138007DFVFLUCCSX925",
+        "name": "FIRSTFARMS A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000QGTYF3"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800FDUNKI9PVKJ456",
+        "name": "HAKI SAFETY AB",
+        "listingIds": [
+          "registry:XSTO:BBG000BHRWB7"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800FSR9RNDUOTXO25",
+        "name": "TELIA CO AB",
+        "listingIds": [
+          "registry:XSTO:BBG000M3HZX6"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800IQHG9H6OHKI983",
+        "name": "WEBSTEP ASA",
+        "listingIds": [
+          "registry:XOSL:BBG00HJ3SKM6"
+        ],
+        "currency": "NOK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800R2TQW1OZGYDX93",
+        "name": "SOTKAMO SILVER AB",
+        "listingIds": [
+          "registry:XHEL:BBG003569DH8"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800SB6EOB8SSK9W63",
+        "name": "FINNAIR OYJ",
+        "listingIds": [
+          "registry:XHEL:BBG000BRP820"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5299001O0WJQYB5GYZ19",
+        "name": "CARLSBERG-A",
+        "listingIds": [
+          "registry:XCSE:BBG000BLV7S0"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900329VS14ZIML164",
+        "name": "SSAB AB-A SHARES",
+        "listingIds": [
+          "registry:XHEL:BBG006X0TY67"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900BT3M81VV58P678",
+        "name": "GERMAN HIGH STREET PROPERTIE",
+        "listingIds": [
+          "registry:XCSE:BBG000RWJ6F9"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900HHQ61RRUM90490",
+        "name": "HARBOES BRYGGERI AS-B",
+        "listingIds": [
+          "registry:XCSE:BBG000BPT4R2"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2026-04-30",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900R809HC1RFRQA91",
+        "name": "MEKO AB",
+        "listingIds": [
+          "registry:XSTO:BBG000CLKT12"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900YDWLU9NTC23Q52",
+        "name": "OSTASIATISKE KOMPAGNI A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000BML0M0"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493003PZ4F570G3W735",
+        "name": "GETINGE AB-B SHS",
+        "listingIds": [
+          "registry:XSTO:BBG000LCKCM6"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493005TQSCPQXY1NP67",
+        "name": "NORTH MEDIA AS",
+        "listingIds": [
+          "registry:XCSE:BBG000JLF3C6"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493008AHEOXL9ETQO38",
+        "name": "FLUEGGER GROUP A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000BF7FM8"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2026-04-30",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493008I42W5RB05GU19",
+        "name": "NOVOTEK AB-B SHS",
+        "listingIds": [
+          "registry:XSTO:BBG000BY26C3"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300B8BGP6YLHH0K80",
+        "name": "TEKNA HOLDING ASA",
+        "listingIds": [
+          "registry:XOSL:BBG00ZRYSWB5"
+        ],
+        "currency": "CAD",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300G8E6YUVJ1DA153",
+        "name": "ESSITY AKTIEBOLAG-A",
+        "listingIds": [
+          "registry:XSTO:BBG00GV10D71",
+          "registry:XSTO:BBG00GV10DH0"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 9,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800899MWAZT9KQZ78",
+        "name": "CEMAT A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000BVCGV5"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800EC6PW5VU4J9U64",
+        "name": "UPM-Kymmene",
+        "listingIds": [
+          "ref:XHEL:UPM"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800RM6L9LN78BVA56",
+        "name": "DEMANT A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000J940M0"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800U7P9GOIRKCTB34",
+        "name": "EQT",
+        "listingIds": [
+          "ref:XSTO:EQT"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "213800WNI4X4LCFHV831",
+        "name": "CATELLA AB",
+        "listingIds": [
+          "registry:XSTO:BBG000BHPFZ0"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "52990007AXNSS4PNX352",
+        "name": "ANORA GROUP OYJ",
+        "listingIds": [
+          "registry:XHEL:BBG00K60SBR4"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900BIDQN2AOKV6N08",
+        "name": "ELOPAK ASA",
+        "listingIds": [
+          "registry:XOSL:BBG011C7K335"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "529900BPSFZS6O3A9R04",
+        "name": "LUNDBERGS AB-B SHS",
+        "listingIds": [
+          "registry:XSTO:BBG000BCNP81"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493005T3M7CD7XWE013",
+        "name": "ADDLIFE AB-B",
+        "listingIds": [
+          "registry:XSTO:BBG00CDXJ7Y3"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493007050SJVMXN6L29",
+        "name": "HUHTAMAKI OYJ",
+        "listingIds": [
+          "registry:XHEL:BBG000BVF0D7"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "5493009GY1X8GQ66AM14",
+        "name": "Neste",
+        "listingIds": [
+          "ref:XHEL:NESTE"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300A0JPRWG1KI7U06",
+        "name": "Nokia",
+        "listingIds": [
+          "ref:XHEL:NOKIA"
+        ],
+        "currency": "EUR",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenueFromContracts"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300BXVB4XRM8WSC73",
+        "name": "Q-LINEA AB",
+        "listingIds": [
+          "registry:XSTO:BBG00MJLWLZ4"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300FISLQ6CEFP1867",
+        "name": "INDUTRADE AB",
+        "listingIds": [
+          "registry:XSTO:BBG000QB05C1"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300GU5OHTR1T5IY68",
+        "name": "CASTELLUM AB",
+        "listingIds": [
+          "registry:XSTO:BBG000BRX5Y2"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300HBZGNQOTYZPJ54",
+        "name": "EPENDION AB",
+        "listingIds": [
+          "registry:XSTO:BBG000CQN8Q7"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300HI1JEY110HXM08",
+        "name": "ACTIC GROUP AB",
+        "listingIds": [
+          "registry:XSTO:BBG00GBNWL72"
+        ],
+        "currency": "SEK",
+        "periodEnd": "2025-12-31",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "issuerLei": "549300JZVW1Y1UZ5UK38",
+        "name": "DFDS A/S",
+        "listingIds": [
+          "registry:XCSE:BBG000BCZ3D1"
+        ],
+        "currency": "DKK",
+        "periodEnd": "2026-06-30",
+        "industrialPriority": false,
+        "checked": 0,
+        "total": 10,
+        "pendingMetrics": [
+          "assets",
+          "cash",
+          "equity",
+          "liabilities",
+          "netIncome",
+          "operatingCashFlow",
+          "operatingIncome",
+          "parentEquity",
+          "parentNetIncome",
+          "revenue"
+        ],
+        "discrepancies": 0,
+        "priority": 3,
+        "unitScopeVerificationRequired": true,
+        "originalBytesRequired": true,
+        "commercialUseAuthorized": false,
+        "publicationAuthorized": false
+      }
+    ]
+  },
+  "agentReceipts": {
+    "A01_14": {
+      "comment": 7595654947,
+      "commit": "26a24988382968f3de3f2cdb96c6477780cbcddd",
+      "reportedNativeFixtureTests": 20,
+      "alreadyCounted": true
+    },
+    "A02_14": {
+      "comment": 7596029852,
+      "commit": "e58fc73fe703b9a9c43621b4f62daf54b2950f2a",
+      "reportedNewNativeMethods": 44,
+      "existingAssertionsRerun": 48,
+      "nativeLogBlobs": [
+        "e4d44078020a007c2e97d2e693c816c1e27b9885",
+        "c6dc95ecbb9094055992e5b3074260d9b05ae8e0",
+        "e953d4aac91974e25e1491cd97c79f82f2a9f057"
+      ],
+      "reportBlob": "7dc7ab1f76328a5f6fd359f4a6df02f9d2df5537",
+      "disposition": "research pass in reported scope; real storage, full artifact, browser and rollback held"
+    }
+  },
+  "recordedComponentCases": 914,
+  "previousRecordedCases": 870,
+  "newAgentReportedNativeCases": 44,
+  "newLeadNativeCases": 0,
+  "releaseGates": [
+    {
+      "id": "P0-1",
+      "title": "ESEF containment",
+      "state": "research_native_reduced_scope_pass",
+      "next": "Exact main publisher and builder patch under separately authorized integration; full manifest, browser stale metadata, SEC unaffected, verifier ESEF path and cache validation."
+    },
+    {
+      "id": "P0-2",
+      "title": "ESEF unit and scope",
+      "state": "open",
+      "next": "750 unreviewed comparisons plus all machine-fact authentication; prioritize NewCap primary ZIP, then industrial rows. No automatic scaling."
+    },
+    {
+      "id": "P1-1",
+      "title": "Archive replay integrity",
+      "state": "open",
+      "next": "Archive.admit replay selects receipt only; compare source, revision, previous and observed columns against receipt before accepting. Native corruption tests required."
+    },
+    {
+      "id": "P1-2",
+      "title": "Independent rollback anchor",
+      "state": "open",
+      "next": "Local restore negative control permits replay; separately protected monotonic checkpoint, CAS and keys required."
+    },
+    {
+      "id": "P1-3",
+      "title": "Rights and real archive",
+      "state": "open",
+      "next": "Operator-authenticated rights, permitted original bytes, actual R2 readback and D1 semantics, account quota acceptance."
+    },
+    {
+      "id": "P1-4",
+      "title": "Native historical trends",
+      "state": "open",
+      "next": "Reconstruct exact input e8231857adebbc1ac2f4cb5d4b8326d2e2663b35 and module/test bytes offline."
+    },
+    {
+      "id": "P1-5",
+      "title": "Procurement",
+      "state": "open",
+      "next": "65 of 76 result notices unreviewed; seven TAURON values held; primary evidence and retention pending."
+    },
+    {
+      "id": "P1-6",
+      "title": "Unified release",
+      "state": "hold",
+      "next": "Public independent native 10/11, real N48 Discovery wiring, composed main/candidate and deployment approval."
+    }
+  ],
+  "limitations": [
+    "Direct JS verifies retained identities and selected evidence linkage, not primary accounting truth. Inherited 18 comparison records omit currency and use numeric string formatting different from retained data; reconciled against pinned original batch rather than silently filled.",
+    "Agent logs inspected, not rerun here; 914 recorded component cases not unified acceptance. No original bytes acquired.",
+    "Production/publication/commercial eligibility held."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}
