@@ -29,5 +29,5 @@ test('negative liabilities withheld',()=>assert.equal(get(base().map(r=>r.tag===
 test('basis-point rounding signed and exact',()=>{const r=get(base().map(r=>r.tag==='Revenues'?{...r,value:32}:r.tag==='NetIncomeLoss'?{...r,value:-1}:r),'netMargin');assert.equal(r.basisPoints,'-313')});
 test('foreign identity and duplicate IDs rejected',()=>{assert.throws(()=>run([...base(),base()[0]]),/duplicate/);assert.throws(()=>run(base().map(r=>({...r,cik:'0000000002'}))),/identity/)});
 test('forged source rejected even outside historical cutoff',()=>{assert.throws(()=>run(base().map(r=>({...r,sourceUrl:'https://example.invalid/'})),'2024-01-01'),/provenance/)});
-test('incompatible period for balance sheet rejected',()=>assert.equal(get(base().filter(r=>r.tag!=='Assets').concat(makeRow('Assets',200,{start})),'reportedLiabilitiesToAssets').reason,'incompatible-period'));
+test('reviewed balance-sheet period type rejected at snapshot boundary',()=>assert.throws(()=>run(base().filter(r=>r.tag!=='Assets').concat(makeRow('Assets',200,{start}))),/invalid_observation_period_type/));
 test('invalid cutoff rejected',()=>assert.throws(()=>run(base(),'2026-12-10'),/invalid_cutoff/));
