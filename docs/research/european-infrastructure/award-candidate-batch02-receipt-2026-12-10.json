@@ -1,0 +1,880 @@
+{
+  "schemaVersion": 1,
+  "baseline": "30a03b2f5e90d2630f030489ee15fc589b30c678",
+  "pins": [
+    {
+      "path": "docs/research/european-infrastructure/procurement-history-2026-12-10.json",
+      "blob": "f05b501229fb60e9e49571a2ed684e1c353264a1"
+    },
+    {
+      "path": "docs/research/european-infrastructure/contract-evidence-2026-12-10.json",
+      "blob": "e64448e0517edb94ef98f13ea4786c8688716c7d"
+    },
+    {
+      "path": "docs/research/european-infrastructure/industrial-demand-contract-signals-receipt-2026-12-10.json",
+      "blob": "9f7a055aa225e3d2ff8cd1b736af066d9b89ce5f"
+    }
+  ],
+  "validation": {
+    "method": "direct JS execution, not native Node",
+    "cases": 12,
+    "passed": [
+      "queue reconciled",
+      "prior values unchanged",
+      "zero new verified awards",
+      "candidate classification",
+      "prior duplicate rejected",
+      "new duplicate rejected",
+      "unknown notice rejected",
+      "publication bypass rejected",
+      "archive bypass rejected",
+      "all remaining unique",
+      "order independent remaining",
+      "Cenergy not duplicated"
+    ]
+  },
+  "queue": 76,
+  "priorReviewed": 6,
+  "newReviewDispositions": 7,
+  "reviewed": 13,
+  "remaining": 63,
+  "counts": {
+    "secondary_supplier_candidate": 4,
+    "secondary_conflict": 1,
+    "secondary_buyer_only": 1,
+    "existing_issuer_evidence_link": 1
+  },
+  "confirmedNetContractValuePLN": 331678000,
+  "newVerifiedAwards": 0,
+  "remainingQueue": [
+    {
+      "noticeId": "765042-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/765042-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P1_regional_concentration"
+    },
+    {
+      "noticeId": "767096-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/767096-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P1_regional_concentration"
+    },
+    {
+      "noticeId": "769181-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769181-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P1_regional_concentration"
+    },
+    {
+      "noticeId": "791905-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/791905-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P1_regional_concentration"
+    },
+    {
+      "noticeId": "793047-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793047-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P1_regional_concentration"
+    },
+    {
+      "noticeId": "793668-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793668-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P1_regional_concentration"
+    },
+    {
+      "noticeId": "799162-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/799162-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P1_regional_concentration"
+    },
+    {
+      "noticeId": "812317-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/812317-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P1_regional_concentration"
+    },
+    {
+      "noticeId": "816159-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/816159-2026",
+      "country": "POL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P1_regional_concentration"
+    },
+    {
+      "noticeId": "760485-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/760485-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "761171-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/761171-2026",
+      "country": "SVN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "768741-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/768741-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "cables"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "769430-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769430-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "769523-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/769523-2026",
+      "country": "NLD",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "770874-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/770874-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "771500-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/771500-2026",
+      "country": "DNK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "771549-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/771549-2026",
+      "country": "CHE",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "772312-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/772312-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "773798-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/773798-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "773940-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/773940-2026",
+      "country": "DNK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "775087-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/775087-2026",
+      "country": "CHE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "776160-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/776160-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "776666-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/776666-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "778594-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/778594-2026",
+      "country": "SVN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "782455-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/782455-2026",
+      "country": "ROU",
+      "equipmentFamilies": [
+        "cables"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "782594-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/782594-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "783162-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/783162-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "784484-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/784484-2026",
+      "country": "ITA",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "786449-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/786449-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "788154-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/788154-2026",
+      "country": "SVK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "789909-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/789909-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "790015-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790015-2026",
+      "country": "SVN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "790050-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790050-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "cables"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "790314-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/790314-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "791226-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/791226-2026",
+      "country": "SVN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "792523-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/792523-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "793495-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793495-2026",
+      "country": "SVK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "793955-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/793955-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "794716-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/794716-2026",
+      "country": "LVA",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "794916-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/794916-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "795436-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/795436-2026",
+      "country": "CHE",
+      "equipmentFamilies": [
+        "cables"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "796011-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/796011-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "797452-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/797452-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "799613-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/799613-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "converters"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "800825-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/800825-2026",
+      "country": "ITA",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "801131-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/801131-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "811851-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/811851-2026",
+      "country": "BGR",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "821499-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/821499-2026",
+      "country": "ITA",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "822398-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/822398-2026",
+      "country": "DNK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "824048-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/824048-2026",
+      "country": "EST",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "825122-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/825122-2026",
+      "country": "SVK",
+      "equipmentFamilies": [
+        "cables",
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "825455-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/825455-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "827947-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/827947-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "converters"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "828654-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/828654-2026",
+      "country": "HUN",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "832016-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/832016-2026",
+      "country": "DEU",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "832475-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/832475-2026",
+      "country": "BEL",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "834002-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/834002-2026",
+      "country": "CHE",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "834337-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/834337-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "switchgear"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "834458-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/834458-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "837546-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/837546-2026",
+      "country": "CZE",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "840930-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/840930-2026",
+      "country": "ESP",
+      "equipmentFamilies": [
+        "switchgear",
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "842491-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/842491-2026",
+      "country": "AUT",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    },
+    {
+      "noticeId": "849811-2026",
+      "source": "https://ted.europa.eu/en/notice/-/detail/849811-2026",
+      "country": "SVK",
+      "equipmentFamilies": [
+        "transformers"
+      ],
+      "supplier": null,
+      "contractValue": null,
+      "currency": null,
+      "reviewStatus": "primary_notice_review_required",
+      "priority": "P2_standard_review"
+    }
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false,
+  "limitations": [
+    "Secondary sites may share one upstream source; agreement does not prove independent confirmation.",
+    "Five exact official TED pages inaccessible; German primary not attempted.",
+    "No new original source bytes archived; dates and amounts not verified; rights not assessed.",
+    "Cenergy review status reconciled from existing issuer evidence, not counted as new acquisition."
+  ]
+}

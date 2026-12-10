@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "kind": "secondary_award_candidate_overlay",
+  "asOf": "2026-12-10",
+  "records": [
+    {
+      "noticeId": "839950-2026",
+      "state": "secondary_supplier_candidate",
+      "buyer": "Enea Elektrownia Połaniec sp. z o.o.",
+      "supplierCandidates": [
+        "EthosEnergy Poland S.A."
+      ],
+      "reportedAmounts": [
+        {
+          "currency": "PLN",
+          "value": 24500000,
+          "basis": "reported award amount; tax basis unresolved"
+        }
+      ],
+      "sourceUrls": [
+        "https://atlasprzetargow.pl/przetarg/TED-839950-2026",
+        "https://www.adjudera.com/en/award/839950-2026-res-0001"
+      ],
+      "conflicts": [
+        "Mirrors disagree on award date (November 3 vs November 27) and publication date (December 3 vs December 2); do not use for lag."
+      ],
+      "context": "240/120/120 MVA battery-storage transformer. Earlier buyer announcement of a separate 2024 contract does not verify this award.",
+      "relatedButNotVerifyingSource": "https://media.enea.pl/pr/830434/nowy-transformator-blokowy-dla-enei-polaniec",
+      "primaryTedAccess": "unavailable",
+      "reviewDate": "2026-12-10",
+      "sourceBytesArchived": false,
+      "commercialUseAuthorized": false,
+      "verifiedAward": false
+    },
+    {
+      "noticeId": "849483-2026",
+      "state": "secondary_supplier_candidate",
+      "buyer": "TLS Verkko Oy, Rovakaira Oy, Muonion Sähköosuuskunta",
+      "supplierCandidates": [
+        "Hitachi Energy Finland Oy"
+      ],
+      "reportedAmounts": [
+        {
+          "currency": "EUR",
+          "value": 2100000,
+          "basis": "secondary notice aggregate, not individual lot allocation"
+        }
+      ],
+      "sourceUrls": [
+        "https://julkisettiedot.com/julkiset-hankinnat/849483-2026",
+        "https://transformer-technology.com/power-transformers/news/hitachi-energy-to-supply-three-25-mva-transformers-in-finland/"
+      ],
+      "conflicts": [],
+      "context": "Three 25 MVA transformers reported; no allocation of aggregate.",
+      "primaryTedAccess": "unavailable",
+      "reviewDate": "2026-12-10",
+      "sourceBytesArchived": false,
+      "commercialUseAuthorized": false,
+      "verifiedAward": false
+    },
+    {
+      "noticeId": "852540-2026",
+      "state": "secondary_supplier_candidate",
+      "buyer": "ČEZ Distribuce",
+      "supplierCandidates": [
+        "ZREW Transformatory S.A."
+      ],
+      "reportedAmounts": [],
+      "sourceUrls": [
+        "https://transformerpath.com/intel.html"
+      ],
+      "conflicts": [],
+      "context": "40 MVA transformer procurement for Plzeň Papírna; one secondary source only.",
+      "primaryTedAccess": "unavailable",
+      "reviewDate": "2026-12-10",
+      "sourceBytesArchived": false,
+      "commercialUseAuthorized": false,
+      "verifiedAward": false
+    },
+    {
+      "noticeId": "851925-2026",
+      "state": "secondary_conflict",
+      "buyer": "Augstsprieguma tīkls",
+      "supplierCandidates": [
+        "Elprom Heavy Industries AD"
+      ],
+      "reportedAmounts": [],
+      "sourceUrls": [
+        "https://transformerpath.com/intel.html",
+        "https://cresques.com/markets/lv/this-week"
+      ],
+      "conflicts": [
+        "TransformerPath names Elprom; Cresques labels winner as sole trader. Identity remains unresolved."
+      ],
+      "context": "330 kV transformers reported.",
+      "primaryTedAccess": "unavailable",
+      "reviewDate": "2026-12-10",
+      "sourceBytesArchived": false,
+      "commercialUseAuthorized": false,
+      "verifiedAward": false
+    },
+    {
+      "noticeId": "853206-2026",
+      "state": "secondary_supplier_candidate",
+      "buyer": "e-distribuzione S.p.A.",
+      "supplierCandidates": [
+        "ELETTROMECCANICA TIRONI S.R.L. RTI PROTECTA Elektronikai kft",
+        "S.E.A. S.P.A. RTI A.Eberle Gmbh & Co. KG",
+        "NEWTON TRASFORMATORI S.P.A."
+      ],
+      "reportedAmounts": [
+        {
+          "currency": "EUR",
+          "value": 13728514,
+          "basis": "res-0001 reported consortium result"
+        },
+        {
+          "currency": "EUR",
+          "value": 3061311,
+          "basis": "res-0002 reported consortium result"
+        },
+        {
+          "currency": "EUR",
+          "value": 1124755,
+          "basis": "res-0003 reported result"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.adjudera.com/en/award/853206-2026-res-0001",
+        "https://www.adjudera.com/en/award/853206-2026-res-0002",
+        "https://www.adjudera.com/en/award/853206-2026-res-0003"
+      ],
+      "conflicts": [
+        "Secondary source publication December 7 differs from retained December 8 notice date."
+      ],
+      "context": "Three reported result groups, not independently reconciled; do not split consortium values or sum as verified totals.",
+      "primaryTedAccess": "unavailable",
+      "reviewDate": "2026-12-10",
+      "sourceBytesArchived": false,
+      "commercialUseAuthorized": false,
+      "verifiedAward": false
+    },
+    {
+      "noticeId": "837358-2026",
+      "state": "secondary_buyer_only",
+      "buyer": "Mainzer Verkehrsgesellschaft mbH",
+      "supplierCandidates": [],
+      "reportedAmounts": [],
+      "sourceUrls": [
+        "https://de.grantender.com/en/tender/austausch-der-fahrstromtransformatoren-in-guw-104-106-111-neu-30027918-t5is7r2bxk4rk"
+      ],
+      "conflicts": [],
+      "context": "Traction transformer replacement; winner not located.",
+      "primaryTedAccess": "not_attempted",
+      "reviewDate": "2026-12-10",
+      "sourceBytesArchived": false,
+      "commercialUseAuthorized": false,
+      "verifiedAward": false
+    },
+    {
+      "noticeId": "844749-2026",
+      "state": "existing_issuer_evidence_link",
+      "buyer": null,
+      "supplierCandidates": [
+        "Cenergy Holdings S.A. (group disclosure; contracting subsidiary not verified)"
+      ],
+      "reportedAmounts": [],
+      "sourceUrls": [
+        "https://github.com/LordOfTheIdiot5/stockwatch/blob/30a03b2f5e90d2630f030489ee15fc589b30c678/docs/research/european-infrastructure/industrial-demand-contract-signals-receipt-2026-12-10.json"
+      ],
+      "conflicts": [],
+      "context": "Previously linked Corinth–Kos project; reconcile queue status only. Contract value already included in backlog; no new acquisition or supplier identity grant.",
+      "primaryTedAccess": "not_attempted",
+      "reviewDate": "2026-12-10",
+      "sourceBytesArchived": false,
+      "commercialUseAuthorized": false,
+      "verifiedAward": false
+    }
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}
