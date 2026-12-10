@@ -39,6 +39,31 @@ export function sessionDate(s) {
 }
 
 const MIC_VENUE = { XETR: "XETRA", XSWX: "SIX Swiss", XZAG: "Zagreb", XIST: "Istanbul", XNYS: "New York", XNAS: "New York", XKRX: "Seoul", XTKS: "Tokyo", XSHG: "Shanghai", XNSE: "Mumbai", XTSE: "Toronto" };
+export function applyHeldAnnualFigures(rows, sec) {
+  // Global ESEF hold: only the separately sourced SEC projection is eligible.
+  // Display guard only; not authentication or valuation approval.
+  const byId = new Map(rows.map(u => [u.id, u]));
+  for (const u of rows) { delete u.fund; u.fundamentalsAvailable = false; }
+  if (sec?.schemaVersion !== 1 || sec?.dataset !== "sec-annual-fundamentals" || !Array.isArray(sec.companies)) return rows;
+  const claims = new Map(), ambiguous = new Set();
+  for (const f of sec.companies) {
+    if (f?.identityMatch !== "sec_issuer_listing" || !/^[0-9]{10}$/.test(f.issuerCik || "") ||
+        !Array.isArray(f.listingIds) || !f.listingIds.length || !f.metrics || typeof f.metrics !== "object" || Array.isArray(f.metrics) ||
+        !/^[A-Z]{3}$/.test(f.currency || "") || !/^\d{4}-\d{2}-\d{2}$/.test(f.periodEnd || "") ||
+        !Array.isArray(f.filings) || !f.filings.length || !f.filings.every(x => typeof x?.url === "string" && x.url.startsWith("https://www.sec.gov/Archives/edgar/data/")) ||
+        !Object.keys(f.metrics).length || !Object.values(f.metrics).every(v => (typeof v === "string" && v.trim() !== "" || typeof v === "number") && Number.isFinite(Number(v)))) continue;
+    for (const id of f.listingIds) {
+      if (!byId.has(id)) continue;
+      if (claims.has(id)) ambiguous.add(id);
+      else claims.set(id, f);
+    }
+  }
+  for (const [id, f] of claims) if (!ambiguous.has(id)) {
+    const u = byId.get(id); u.fund = { ...f, kind: "sec" }; u.fundamentalsAvailable = true;
+  }
+  return rows;
+}
+
 /** Every tracked listing with whatever we may show for it: scan price (c), Marketstack close (ms), annual figures (fund). */
 export function universe(d) {
   const sig = new Map((d.signals?.companies || []).map((c) => [c.ticker, c]));
@@ -47,8 +72,7 @@ export function universe(d) {
   for (const r of d.grid?.records || []) if (!out.has(r.id)) out.set(r.id, { ...r, name: titleCase(r.name), venue: MIC_VENUE[r.mic] || r.market, group: "expansion", c: null });
   for (const [t, c] of sig) if (!out.has(t)) out.set(t, { id: t, name: c.name, venue: c.exchange, sector: c.sector, group: "monitored", c });
   for (const r of d.ms?.rows || []) { const u = out.get(r.listingId); if (u && !u.c) u.ms = r; }
-  for (const f of [...(d.sec?.companies || []), ...(d.fund?.companies || [])]) for (const id of f.listingIds) { const u = out.get(id); if (u && !u.fund) u.fund = f; }
-  return [...out.values()];
+  return applyHeldAnnualFigures([...out.values()], d.sec);
 }
 
 /** Watchlist: the same browser storage the classic pages use, so saved companies carry over. */

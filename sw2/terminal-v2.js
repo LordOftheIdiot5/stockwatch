@@ -20,7 +20,7 @@ const chips = (host, items, onRemove) => {
 
 function fundRevenue(f) {
   const m = f?.metrics || {}, v = Number(m.revenue ?? m.revenueFromContracts ?? m.revenues);
-  return Number.isFinite(v) && v ? { v, cur: f.currency, year: String(f.periodEnd || "").slice(0, 4) } : null;
+  return Number.isFinite(v) ? { v, cur: f.currency, year: String(f.periodEnd || "").slice(0, 4) } : null;
 }
 const big = (v) => (Math.abs(v) >= 1e9 ? nf(v / 1e9, 1) + " bn" : Math.abs(v) >= 1e6 ? nf(v / 1e6, 0) + " m" : nf(v, 0));
 
@@ -75,7 +75,7 @@ function setupCompanies(all, news, date) {
         + `<td class="n">${nf(c.close, 2)}<small>${esc(c.currency || "")}</small></td><td class="n">${live ? esc(pct(c.changePct, 2)) : `<span class="muted">${esc(day(c.date))}</span>`}</td><td class="n">${esc(pct(ch30, 1))}</td>`
         + `<td class="n hide-s">${s.length ? `${nf(Math.min(...s), 2)} – ${nf(Math.max(...s), 2)}` : "–"}</td><td class="n hide-s">${swing === null ? "–" : "±" + swing.toFixed(1) + "%"}</td>`
         + `<td class="n hide-m">${live && num(sig) !== null ? Math.abs(sig).toFixed(1) : "–"}</td><td class="n hide-m">${live && num(c.rvol) !== null ? c.rvol.toFixed(1) + "×" : "–"}</td><td class="n hide-m">${nf(news.get(u.id) || 0)}</td>`
-        + `<td class="n hide-s">${rev ? `${big(rev.v)}<small>${esc(rev.cur)} · ${esc(rev.year)}</small>` : '<span class="muted">not filed</span>'}</td></tr>`;
+        + `<td class="n hide-s">${rev ? `${big(rev.v)}<small>${esc(rev.cur)} · ${esc(rev.year)}</small>` : '<span class="muted">unavailable</span>'}</td></tr>`;
     }).join("");
     saveUrl();
   }
@@ -139,7 +139,7 @@ function setupTabs() {
 async function main() {
   drawer();
   const d = await loadAll({ signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
-    news: "data/news-latest.json", newsU: "data/news-universe/latest.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json",
+    news: "data/news-latest.json", newsU: "data/news-universe/latest.json", sec: "data/fundamentals-sec-v1.json",
     econ: "data/economic-feeds.json", open: "data/open-data.json" });
   fresh($("pg-fresh"), d.signals?.generated);
   const date = sessionDate(d.signals), all = universe(d);

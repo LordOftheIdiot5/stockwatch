@@ -23,7 +23,7 @@ async function main() {
   drawer();
   const d = await loadAll({ signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
     ms: "data/marketstack-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json",
-    fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json" });
+    sec: "data/fundamentals-sec-v1.json" });
   fresh($("pg-fresh"), d.signals?.generated);
   const all = universe(d), date = sessionDate(d.signals);
   const news = new Map(), cut = Date.now() - 7 * 864e5;

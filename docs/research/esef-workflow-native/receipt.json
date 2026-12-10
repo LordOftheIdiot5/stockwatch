@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "candidate": "e85d5f4bd61a7cbc954a21f2a39d7eff12a9cc93",
+  "environment": {
+    "python": "3.13.5",
+    "bash": "5.2.37(1)-release"
+  },
+  "command": "python -B tests/test_esef_publish_push_gate.py -v",
+  "nativeMethodsPassed": 1,
+  "subcasesPassed": 3,
+  "inputs": [
+    {
+      "path": ".github/workflows/esef-public-fundamentals.yml",
+      "gitBlob": "769633e72445e065292c6d84e69db0c5900d8e36",
+      "sha256": "457b2bfadcae127c4148d079531e900f22691b1bf1bff58378034c484f88fe9a"
+    },
+    {
+      "path": "tests/test_esef_publish_push_gate.py",
+      "gitBlob": "275fb4d9b5fbf7deb7f030fd6ca51600ea0b2341",
+      "sha256": "692e25893a7819b2e43a11aacc293af34c7736defd67728665672a35e638e80b"
+    }
+  ],
+  "cases": [
+    {
+      "successAttempt": 1,
+      "pushes": 1,
+      "pulls": 0,
+      "dispatch": true
+    },
+    {
+      "successAttempt": 3,
+      "pushes": 3,
+      "pulls": 2,
+      "dispatch": true
+    },
+    {
+      "successAttempt": null,
+      "pushes": 5,
+      "pulls": 4,
+      "dispatch": false
+    }
+  ],
+  "limitations": [
+    "Exact Git blob-matched local reconstructed files; native bash with stub git and gh functions, no authenticated remote push or dispatch.",
+    "Complete workflow execution, full manifest, browser and live release remain untested."
+  ],
+  "productionAuthorized": false
+}

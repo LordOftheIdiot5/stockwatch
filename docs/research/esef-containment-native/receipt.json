@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "focused_native_esef_containment_acceptance",
+  "candidate": "00d7550007f8ca22d1e9acabe673907ddfdf22e2",
+  "environment": "CPython 3.13.5; local reconstructed exact source files, Git blob hashes matched before execution; no repository checkout",
+  "command": "python -B -m unittest -v test_local_hold",
+  "passed": 6,
+  "failed": 0,
+  "inputs": [
+    {
+      "path": "scripts/esef_publication_hold.py",
+      "gitBlob": "30cb6b156c8d66ec8d6adada6dced27be02b1b24",
+      "sha256": "94f44423014ce5129fe59ca9b90f65d3720202613363d07cba1f4cb03b459180"
+    },
+    {
+      "path": "scripts/build_public_pages_v122.py",
+      "gitBlob": "da8a52862020e739578b1550f49fa52a8c94f001",
+      "sha256": "38d0bee7707262185c3ec4b4315ebfa1427cf1c277c58297777cbdd809012242"
+    },
+    {
+      "path": "test_local_hold.py",
+      "gitBlob": "e6276c9a4388b0cd51b1836aa83126fb377f85e3",
+      "sha256": "bb85b15c5aa9f41aab909f10c9710300167fad4e491333c410cb1be48c370cd1"
+    },
+    {
+      "path": "native.log",
+      "sha256": "4a3432c17b0cfdcb3ab82a80565b4bccfb00b2cecefd1f6abffa4202d23732c5"
+    }
+  ],
+  "limitations": [
+    "Synthetic fixtures, reduced one/two-file manifests; actual 825-observation corpus inspected via connector but not used in local native run.",
+    "Full public manifest, scheduled publisher, release verifier, browser UI and alternate consumers not natively tested by lead.",
+    "No production change or approval."
+  ],
+  "productionAuthorized": false
+}

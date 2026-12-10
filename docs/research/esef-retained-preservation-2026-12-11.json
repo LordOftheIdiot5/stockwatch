@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "main": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+  "combined": "ffccea9b817ce801e12fc9dd02ade0ca0312aa5f",
+  "agent": "8466d5dd384fd8fa0b7885cd661acbf443075672",
+  "refreshPins": [
+    {
+      "path": "data/catalyst-evidence-v1.json",
+      "blob": "dcad3e31ee1e7a7ed6bf3fdb9388850c1118b912"
+    },
+    {
+      "path": "data/context.json",
+      "blob": "c77eb8c410f9b7dd7760e8ff20973bd0dc4b6812"
+    },
+    {
+      "path": "data/daily-price-coverage-v105.json",
+      "blob": "90a0d3787392a07d071169eeef7a1eb95e0886e6"
+    },
+    {
+      "path": "data/daily-price-recovery-v105.json",
+      "blob": "8f44f3a796bb4148407e53303533d82ed5e6f771"
+    },
+    {
+      "path": "data/dataset-catalog.json",
+      "blob": "9b7fbbdbf09ef7b4e013bd14ea29e242c0717d3d"
+    },
+    {
+      "path": "data/driver-attention-v1.json",
+      "blob": "5eb620a685acb942e1f499f3ece59ee87785b3cf"
+    },
+    {
+      "path": "data/events.json",
+      "blob": "c881c97397d72f7603699e3d02087c4f7564afb9"
+    },
+    {
+      "path": "data/global-index-formosa.json",
+      "blob": "465d80874cbbd8ce9fb6b4332934d11f85a85511"
+    },
+    {
+      "path": "data/global-indices-v1.json",
+      "blob": "b13b96a7debd4e448ea1b9c4011d85f458ba3875"
+    },
+    {
+      "path": "data/issuer-identities.json",
+      "blob": "1fec78093be94789bcc813b22f9e3b3aaa417ac2"
+    },
+    {
+      "path": "data/listing-coverage-v1.json",
+      "blob": "a5da83c0865c087ce484bcf92798161a1422b106"
+    },
+    {
+      "path": "data/listing-enrichment-queue-v1.json",
+      "blob": "b07c878191e4d55aa3ca33e8b0de094e60b76e2b"
+    },
+    {
+      "path": "data/nasdaq-nordic-notices.json",
+      "blob": "7d2715742809f1e1a78f7ca4eb6b44c3213a13f9"
+    },
+    {
+      "path": "data/news-archive.json",
+      "blob": "d10a684e49fedea622b6f1a48b924b09372bae19"
+    },
+    {
+      "path": "data/news-latest.json",
+      "blob": "2f46d9e459300ed4679e9499e267c97f28d32264"
+    },
+    {
+      "path": "data/news-quality.json",
+      "blob": "3013caa13a42a740704f34236e4c573f409f582d"
+    },
+    {
+      "path": "data/news-store/2026-12.json",
+      "blob": "a18eb5eed9c71dbc626ee356561658c7bb33c0f8"
+    },
+    {
+      "path": "data/news-store/index.json",
+      "blob": "8e8b3e20e7fa6eb87f4905d22425b3e8688b55d5"
+    },
+    {
+      "path": "data/news-universe/2026-11.json",
+      "blob": "304447a9feaed19caf73d85c6c456e15f0ead732"
+    },
+    {
+      "path": "data/news-universe/2026-12.json",
+      "blob": "904c5689f26335210bf167b35f83c9a765872fde"
+    },
+    {
+      "path": "data/news-universe/index.json",
+      "blob": "581e97401e3f0b91a6d17c69a854c59fdac209e8"
+    },
+    {
+      "path": "data/news-universe/latest.json",
+      "blob": "97164a06b74ebdc4fa9d79cbc83569df739c12fd"
+    },
+    {
+      "path": "data/price-source-queue-v1.json",
+      "blob": "df48153b7323c4284d4f8dd5feaffa25cae628ab"
+    },
+    {
+      "path": "data/relationship-review.json",
+      "blob": "3f55e103a3ac52f5c4f5482c05f3400574dc0979"
+    },
+    {
+      "path": "data/request-health.json",
+      "blob": "21487fe17a9db49465f30a703967edcbbd04de96"
+    },
+    {
+      "path": "data/seen.json",
+      "blob": "df58d64f27715905fab9673e6f0db735ee0e309d"
+    },
+    {
+      "path": "data/signals.json",
+      "blob": "f723aaf6fe73824d681a5167a3beed4eab2a9222"
+    },
+    {
+      "path": "data/source-health.json",
+      "blob": "825d0558acc0ac39f7806985322153fe551ed697"
+    },
+    {
+      "path": "data/spread-observations.json",
+      "blob": "2bec6eef26892c4aecde4a429aa2ebbebe13a760"
+    },
+    {
+      "path": "data/translations.json",
+      "blob": "5b492f5038aba42b9a5bb856e2d3474b1f6b6b4b"
+    },
+    {
+      "path": "data/unlisted-news-latest-n41.json",
+      "blob": "ffac1469765a4d7340c0e2b954e17020b3e5672c"
+    }
+  ],
+  "priorContainmentPaths": [
+    ".github/workflows/esef-public-fundamentals.yml",
+    ".github/workflows/public-pages-v122.yml",
+    "docs/research/esef-containment-native/native.log",
+    "docs/research/esef-containment-native/receipt.json",
+    "docs/research/esef-containment-native/test_local_hold.py",
+    "docs/research/esef-containment-release-2026-12-10.json",
+    "docs/research/esef-shared-consumer-reconciliation-2026-12-10.json",
+    "docs/research/esef-workflow-acceptance-candidate-2026-12-10.json",
+    "docs/research/esef-workflow-native/native.log",
+    "docs/research/esef-workflow-native/receipt.json",
+    "scripts/build_public_pages_v122.py",
+    "scripts/esef_public_fundamentals.py",
+    "scripts/esef_publication_hold.py",
+    "scripts/verify_pages_release.py",
+    "sw2/common-v2.js",
+    "sw2/company-v2.js",
+    "sw2/stocks-v2.js",
+    "sw2/terminal-v2.js",
+    "tests/test_esef_publication_hold.py",
+    "tests/test_esef_publish_push_gate.py",
+    "tests/test_public_pages_v122.py",
+    "tests/test_sw2_esef_hold.mjs",
+    "tests/test_verify_pages_release.py"
+  ],
+  "raw": {
+    "path": "data/fundamentals-esef-v1.json",
+    "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+    "issuers": 96,
+    "observations": 825,
+    "expectedSha256": "466f881f5927300612cce17b6f9e4733e16f0967dca3c7831fb7a3e8cc2c6436",
+    "digestIndependentlyRecomputed": false
+  },
+  "checks": {
+    "method": "Git tree and connector JSON/static source checks",
+    "passed": 9,
+    "cases": [
+      "31 refresh paths disjoint from 23 prior containment paths",
+      "raw ESEF blob unchanged across main and combined",
+      "96 issuers 825 facts retained",
+      "publisher entry point no providers or writes",
+      "raw path writer refuses default",
+      "read-only workflow no secret or dispatch",
+      "existing schedule unchanged",
+      "actual retained corpus test wired",
+      "no new data paths"
+    ]
+  },
+  "limitations": [
+    "Actual full native suite, publisher execution against exact raw bytes, artifact build and browser acceptance not yet run.",
+    "Digest pin from earlier independently reported receipt, not recomputed here.",
+    "This only blocks the publisher and public builder's existing hold projection; does not remove raw corpus from Git history or authenticate SEC context.",
+    "Historical push retry tests remain in prior commit; current hold workflow has no push/dispatch path.",
+    "No merge, deployment, workflow dispatch, new schedule or spending."
+  ],
+  "productionAuthorized": false
+}

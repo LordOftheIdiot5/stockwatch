@@ -1,4 +1,4 @@
-"""Publish the annual-report figures the ESEF job already keeps privately.
+"""Historical ESEF projection helpers; entry point is read-only during the publication hold.
 
 scripts/esef_bulk_fundamentals.py collects undimensioned IFRS facts from each
 tracked issuer's latest ESEF annual report (filings.xbrl.org; its About page
@@ -106,7 +106,9 @@ def project(state: dict, tracked: set[str], *, valid_lei, report_url, numeric) -
 
 
 def write_if_changed(doc: dict, path: Path = OUT) -> bool:
-    """Rewrite only when the figures change, so the daily run does not churn the repository."""
+    """Historical projection helper for scratch paths only during the hold."""
+    if path.resolve() == OUT.resolve():
+        raise ValueError("retained ESEF evidence is read-only during publication hold")
     try:
         old = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -119,21 +121,10 @@ def write_if_changed(doc: dict, path: Path = OUT) -> bool:
 
 
 def main() -> None:
-    import boto3
-    from botocore.config import Config
-    from esef_bulk_fundamentals import load_prior, numeric, report_url
-    from gleif_isin_lei import valid_lei
-    from private_r2_archive import configuration
-
-    account = configuration(os.environ, smoke_only=True)
-    client = boto3.client("s3", endpoint_url=f"https://{account}.r2.cloudflarestorage.com", region_name="auto",
-                          aws_access_key_id=os.environ["STOCKWATCH_R2_ACCESS_KEY_ID"],
-                          aws_secret_access_key=os.environ["STOCKWATCH_R2_SECRET_ACCESS_KEY"],
-                          config=Config(signature_version="s3v4", connect_timeout=15, read_timeout=45, retries={"max_attempts": 2}))
-    state = load_prior(client)  # read-only: verifies the pointer, digest and shape
-    doc = project(state, inventory_ids(), valid_lei=valid_lei, report_url=report_url, numeric=numeric)
-    changed = write_if_changed(doc)
-    print("ESEF_PUBLIC " + json.dumps({**doc["coverage"], "asOf": doc["asOf"], "changed": changed}), flush=True)
+    # During the global hold, do not load providers or mutate retained evidence.
+    from esef_retained_guard import verify_retained
+    verify_retained(OUT)
+    print("ESEF_PUBLIC_HELD " + json.dumps({"changed": False, "publicationStatus": "held_pending_primary_verification"}), flush=True)
 
 
 if __name__ == "__main__":

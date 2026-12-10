@@ -1,7 +1,6 @@
 name: ESEF public fundamentals
-# Publishes a source-linked summary of the annual-report figures the private
-# ESEF job keeps (data/fundamentals-esef-v1.json). Reads the private archive
-# only; never writes to it. Commits only when the figures change.
+# During the financial hold, verify retained evidence locally. No provider access,
+# write credentials, commit, or deployment dispatch. Public builder projects hold.
 on:
   workflow_run:
     workflows: ['ESEF annual fundamentals pilot']
@@ -15,6 +14,12 @@ on:
     paths:
       - 'scripts/esef_public_fundamentals.py'
       - 'tests/test_esef_public_fundamentals.py'
+      - 'scripts/esef_publication_hold.py'
+      - 'scripts/esef_retained_guard.py'
+      - 'tests/test_esef_retained_guard.py'
+      - 'tests/test_esef_publication_hold.py'
+      - 'tests/test_esef_publish_push_gate.py'
+      - 'scripts/build_public_pages_v122.py'
       - '.github/workflows/esef-public-fundamentals.yml'
 permissions:
   contents: read
@@ -32,41 +37,23 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_esef_public_fundamentals.py' -v
+      - run: python tests/test_esef_publication_hold.py
+      - run: python tests/test_esef_publish_push_gate.py
+      - run: python tests/test_esef_retained_guard.py
   publish:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
-      actions: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install defusedxml==0.7.1 'boto3>=1.40,<2'
-      - name: Write the public summary from the private archive (read-only)
-        env:
-          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
-          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
-          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
-          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+      - name: Verify retained ESEF evidence during publication hold
         run: python scripts/esef_public_fundamentals.py
-      - name: Commit when the figures changed
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git add data/fundamentals-esef-v1.json
-          if git diff --cached --quiet; then echo "No change in published figures"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Publish ESEF annual fundamentals summary"
-          for attempt in 1 2 3 4 5; do
-            if git push origin HEAD:main; then break; fi
-            git pull --rebase origin main
-          done
-          # A push made with GITHUB_TOKEN does not start other workflows; deploy the site explicitly.
-          gh workflow run pages.yml --ref main
