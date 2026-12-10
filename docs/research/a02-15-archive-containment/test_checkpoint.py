@@ -70,4 +70,16 @@ class GuardTests(unittest.TestCase):
         old=self.anchor.read();self.add();self.assertRaises(ValueError,self.anchor.advance,old,('a'*64,1))
     def test_missing_anchor_blocks(self):
         self.assertRaises(ValueError,Guard(self.a,MemoryAnchor('new')).admit,event='e1',raw=b'a',retrieved='2026-12-10T12:00:00Z')
+    def test_valid_rewrite_with_append_quarantined(self):
+        self.add();real=self.a.admit
+        def rewrite(**kw):
+            with self.a.connect() as c:c.execute('DELETE FROM events')
+            real(event='replacement',raw=b'rewritten',retrieved='2026-12-10T12:00:00Z')
+            return real(**kw)
+        self.a.admit=rewrite
+        self.assertRaisesRegex(ValueError,'non-append mutation',self.add,event='e2',retrieved='2026-12-10T13:00:00Z')
+        self.assertEqual(self.anchor.read()[1],1);self.assertRaises(ValueError,self.g.verify_restore)
+    def test_schema_tamper(self):
+        with self.a.connect() as c:c.execute('ALTER TABLE events ADD COLUMN extra TEXT')
+        self.assertRaisesRegex(ValueError,'index schema',self.add)
 if __name__=='__main__':unittest.main()
