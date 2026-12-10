@@ -101,4 +101,4 @@ function selectFilingVintages(snapshot,{mode="latest",asOf=null,tag=null,unit=nu
     notice:"First/latest retained reported fact per exact concept, unit and period. Filing-date cutoff is not historical snapshot availability or proof of restatement. Scope differences may remain.",periods};
 }
 
-export {normalizeIssuer,pageObservations,selectFilingVintages};
+export {normalizeIssuer,pageObservations,selectFilingVintages,validateSnapshot};
