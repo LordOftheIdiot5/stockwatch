@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "kind": "admission_readiness_review_receipt",
+  "baseline": "6e952e2007100765e0b8a37b903f3ecb226c9af7",
+  "pins": [
+    {
+      "commit": "6e952e2007100765e0b8a37b903f3ecb226c9af7",
+      "path": "docs/research/company-admission/cenergy-plan-receipt-2026-12-10.json",
+      "blob": "93fbccbf67a12b902c513ef18b48027493719bbe"
+    },
+    {
+      "commit": "6e952e2007100765e0b8a37b903f3ecb226c9af7",
+      "path": "scripts/euronext-free-display-policy.json",
+      "blob": "f7502018df31444337acf4d3c13b47647eb7d62f"
+    },
+    {
+      "commit": "6e952e2007100765e0b8a37b903f3ecb226c9af7",
+      "path": "scripts/euronext-internal-daily-policy.json",
+      "blob": "c068a645880618cf368f898cdea946a6b3580171"
+    },
+    {
+      "commit": "6e952e2007100765e0b8a37b903f3ecb226c9af7",
+      "path": "scripts/nordl_usage_guard_cf02.py",
+      "blob": "d0e03b49d4abedc4d99378214994fd448d54f850"
+    },
+    {
+      "commit": "26a24988382968f3de3f2cdb96c6477780cbcddd",
+      "path": "docs/research/a01-14-financial-integrity/verification-register.json",
+      "blob": "5f98292ab4ea905bd90cdd9b754b7f96e9b63a83"
+    },
+    {
+      "commit": "e58fc73fe703b9a9c43621b4f62daf54b2950f2a",
+      "path": "docs/research/a02-14-primary-archive/README.md",
+      "blob": "7dc7ab1f76328a5f6fd359f4a6df02f9d2df5537"
+    },
+    {
+      "commit": "6ae7d8eef5f5cf79fec3d1b99ed80c1c25b6b92e",
+      "path": "docs/research/european-infrastructure/cenergy-company-intelligence-2026-12-10.json",
+      "blob": "2b5190c6d1a47a3a37262c02883154523e5b52db"
+    }
+  ],
+  "evidence": {
+    "scope": "offline_review_only",
+    "liveAccountBudgetVerified": false,
+    "archiveProductionAccepted": false,
+    "financialPublicationApproved": false,
+    "commercialPriceRightsApproved": false
+  },
+  "agentReconciliation": {
+    "financial": {
+      "issuers": 96,
+      "listingIds": 98,
+      "retainedObservations": 825,
+      "newIssuers": 16,
+      "newComparisons": 48,
+      "newExact": 44,
+      "newRounding": 4,
+      "newUnresolved": 0,
+      "priorBatchComparisons": 18,
+      "confirmedDiscrepancy": 9,
+      "totalComparisons": 75,
+      "remaining": 750,
+      "issuersTouched": 20,
+      "fullyApproved": 0,
+      "historicalAndAdditionalSourceObservations": 221,
+      "priorYearAndOlderObservations": 127,
+      "sourceDocumentsArchived": 0
+    },
+    "archive": {
+      "reportedNewNativeTests": 44,
+      "actualRemoteArchiveAccepted": false,
+      "rollbackProtectionAccepted": false
+    },
+    "cenergy": {
+      "financialObservations": 158,
+      "sourceDocumentsArchived": 0,
+      "publicationAuthorized": false
+    },
+    "pricePolicy": {
+      "currentDisplayCommercialBenefit": false,
+      "historicalPublication": false,
+      "privateDerivedRetention": true,
+      "rawFileRetention": false,
+      "commercialExport": false
+    }
+  },
+  "validation": {
+    "method": "Direct JavaScript execution of exact test body with injected CommonJS and assertions; not native Node",
+    "cases": 24,
+    "assertions": 26,
+    "passed": [
+      "actual plan held",
+      "all rights denied",
+      "commercial price distinction",
+      "financial hold",
+      "all budget held",
+      "deterministic order",
+      "immutable inputs",
+      "task escalation executionAuthorized",
+      "task escalation collectionAuthorized",
+      "task escalation retentionAuthorized",
+      "task escalation publicationAuthorized",
+      "untrusted override liveAccountBudgetVerified",
+      "untrusted override archiveProductionAccepted",
+      "untrusted override financialPublicationApproved",
+      "untrusted override commercialPriceRightsApproved",
+      "missing task",
+      "duplicate task",
+      "wrong task id",
+      "unknown kind",
+      "rejected input",
+      "wrong denominator",
+      "duplicate listing",
+      "top-level escalation",
+      "unverified issuer substitution"
+    ]
+  },
+  "projection": {
+    "schemaVersion": 1,
+    "kind": "offline_admission_readiness_projection",
+    "benchmark": 521,
+    "researchUniverse": 522,
+    "plannedTasks": 13,
+    "readyForExecution": 0,
+    "heldTasks": 13,
+    "rows": [
+      {
+        "taskId": "grid:XBRU:CENER|briefing",
+        "kind": "briefing",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "financial_publication_hold",
+          "edition_input_and_rights_review"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|contracts_capacity",
+        "kind": "contracts_capacity",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "verify_contract_stage_and_capacity_scope",
+          "primary_archive_acceptance_pending"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|corporate_actions",
+        "kind": "corporate_actions",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "verify_event_dates_and_share_basis"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|description",
+        "kind": "description",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "source_linked_profile_review"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|earnings_dividends",
+        "kind": "earnings_dividends",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "verify_disclosures_and_entitlement_dates"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|financials",
+        "kind": "financials",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "issuer_identity_pending",
+          "primary_financial_verification_pending",
+          "financial_publication_hold"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|historical_prices",
+        "kind": "historical_prices",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "exact_listing_provider_admission_missing",
+          "historical_commercial_rights_missing"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|identity",
+        "kind": "identity",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "verify_issuer_identity_separately"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|issuer_identity",
+        "kind": "issuer_identity",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "verify_lei_and_issuer_scope"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|news",
+        "kind": "news",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "issuer_match_and_source_rights_review"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|operating",
+        "kind": "operating",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "metric_scope_and_source_review",
+          "primary_archive_acceptance_pending"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|price",
+        "kind": "price",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "exact_listing_provider_admission_missing",
+          "commercial_display_agreement_missing"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      {
+        "taskId": "grid:XBRU:CENER|sector",
+        "kind": "sector",
+        "listingId": "grid:XBRU:CENER",
+        "disposition": "hold_for_review",
+        "reasons": [
+          "live_account_budget_unverified",
+          "operational_admission_pending",
+          "source_classification_review"
+        ],
+        "executionAuthorized": false,
+        "collectionAuthorized": false,
+        "retentionAuthorized": false,
+        "publicationAuthorized": false
+      }
+    ],
+    "productionAuthorized": false,
+    "notice": "All tasks remain held. No affirmative authorization can be generated by this projection. Resolve holds via authenticated operator/source policy, independently verified budget, and existing operational acceptance."
+  },
+  "limitations": [
+    "Readiness projection is deliberately non-authorizing and only accepts the current held review evidence state.",
+    "No authenticated operator policy registry, live usage telemetry, task reservation, collector execution or archive integration.",
+    "Agent receipts inspected but tests not independently rerun.",
+    "No source document bytes recovered by this work; financial publication remains held."
+  ],
+  "productionAuthorized": false
+}
