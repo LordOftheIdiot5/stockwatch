@@ -1,12 +1,13 @@
 {
-  "generated": "2026-12-09T04:54:01Z",
+  "generated": "2026-12-10T04:51:43Z",
   "notice": "UNCTAD monthly liner-network connectivity index; NOT spot freight prices, container costs, or daily vessel movements.",
   "source": {
-    "status": "ok",
+    "status": "error",
     "sourceUrl": "https://unctadstat.unctad.org/datacentre/dataviewer/US.LSCI_M",
     "lastSuccessAt": "2026-12-09T04:54:01Z",
-    "series": 14,
-    "observations": 1582
+    "errorType": "HTTPError",
+    "note": "Earlier dated observations preserved; source did not refresh.",
+    "httpStatus": 502
   },
   "series": [
     {

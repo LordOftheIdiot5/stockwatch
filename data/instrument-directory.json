@@ -1,55 +1,53 @@
 {
-  "generated": "2026-12-09T04:49:52Z",
+  "generated": "2026-12-10T04:49:03Z",
   "sourceUrl": "https://www.openfigi.com/api/documentation",
   "notice": "Reference records only; not independently verified primary listings or monitored prices. Per-venue results may overlap at issuer or share-class level.",
   "venues": {
     "XOSL": {
       "status": "ok",
-      "records": 1322,
+      "records": 1321,
       "complete": true,
-      "checkedAt": "2026-12-09T04:47:32Z"
+      "checkedAt": "2026-12-10T04:47:20Z"
     },
     "XSTO": {
       "status": "ok",
-      "records": 420,
+      "records": 421,
       "complete": true,
-      "checkedAt": "2026-12-09T04:47:50Z"
+      "checkedAt": "2026-12-10T04:47:38Z"
     },
     "XCSE": {
       "status": "ok",
       "records": 116,
       "complete": true,
-      "checkedAt": "2026-12-09T04:47:58Z"
+      "checkedAt": "2026-12-10T04:47:46Z"
     },
     "XHEL": {
-      "status": "ok",
+      "status": "error",
       "records": 156,
-      "complete": true,
-      "checkedAt": "2026-12-09T04:48:05Z"
+      "errorType": "ValueError"
     },
     "XETR": {
       "status": "partial",
       "records": 105,
       "complete": false,
-      "checkedAt": "2026-12-09T04:48:37Z"
+      "checkedAt": "2026-12-10T04:48:20Z"
     },
     "XPAR": {
       "status": "ok",
       "records": 742,
       "complete": true,
-      "checkedAt": "2026-12-09T04:49:06Z"
+      "checkedAt": "2026-12-10T04:48:49Z"
     },
     "XAMS": {
       "status": "ok",
       "records": 124,
       "complete": true,
-      "checkedAt": "2026-12-09T04:49:13Z"
+      "checkedAt": "2026-12-10T04:48:56Z"
     },
     "XLON": {
-      "status": "partial",
+      "status": "error",
       "records": 474,
-      "complete": false,
-      "checkedAt": "2026-12-09T04:49:49Z"
+      "errorType": "ValueError"
     }
   },
   "records": [
@@ -18390,18 +18388,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG00XPQ1Z03",
-      "name": "HYDROGENPRO ASA",
-      "ticker": "HYPRO",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG00XPQ1Z21",
-      "compositeFIGI": "BBG00XPQ1YZ8",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG00PQ24WG9",
       "name": "HYENERGY SA",
       "ticker": "IGNPLN",
@@ -29358,6 +29344,18 @@
       "quoteStatus": "not_connected"
     },
     {
+      "figi": "BBG0278W14L0",
+      "name": "CIE DE SAINT-GOBAIN SA-NV27",
+      "ticker": "SGONV",
+      "mic": "XPAR",
+      "venue": "Paris",
+      "shareClassFIGI": "BBG0278W14Z5",
+      "compositeFIGI": "BBG0278W14H5",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
       "figi": "BBG000C0NP77",
       "name": "CIE FIN DE L'OUEST AFRICAIN",
       "ticker": "FOAF",
@@ -34386,18 +34384,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG005P8LG22",
-      "name": "QUANTUM GENOMICS SAS-REGR",
-      "ticker": "ALQGC",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG005P8LG40",
-      "compositeFIGI": "BBG005P8LG13",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG000QWK454",
       "name": "QWAMPLIFY SA",
       "ticker": "ALQWA",
@@ -37328,7 +37314,7 @@
     {
       "figi": "BBG026HB09V7",
       "name": "BOULE DIAGNOSTICS AB-BTA",
-      "ticker": "2694648D",
+      "ticker": "BOULBTA",
       "mic": "XSTO",
       "venue": "Stockholm",
       "shareClassFIGI": "BBG026HB0B06",
@@ -39289,6 +39275,18 @@
       "venue": "Stockholm",
       "shareClassFIGI": "BBG013CYBKV3",
       "compositeFIGI": "BBG013CYBKN2",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG01TZGMJ50",
+      "name": "LOGISTRI FASTIGHETS AB-B SHS",
+      "ticker": "LOGISTB",
+      "mic": "XSTO",
+      "venue": "Stockholm",
+      "shareClassFIGI": "BBG01TZGMJH7",
+      "compositeFIGI": "BBG01TZGMJ41",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
