@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "kind": "offline_admission_plan_receipt",
+  "baseline": "41bb97a4202122c4a847d5bf9e546f4e7dd45e9c",
+  "pins": [
+    {
+      "path": "data/listing-coverage-v1.json",
+      "blob": "ad316c0ee94094ec19ebbac21070d4a46cd874ae"
+    },
+    {
+      "path": "data/grid-listing-expansion-v1.json",
+      "blob": "77184d1f0d5a36f5d76e906e1dafbf6b43578e4c"
+    },
+    {
+      "path": "scripts/listing_enrichment_queue.cjs",
+      "blob": "d8c995d237655ff126291306b180d697c5702977"
+    },
+    {
+      "path": "data/source-registry.json",
+      "blob": "5521730411100bc51d366fb7c7cff5d9f3567a54"
+    },
+    {
+      "path": "data/delayed-exchange-sources.json",
+      "blob": "7843c81b7348a629f7589ce75312b5d912609fd1"
+    }
+  ],
+  "validation": {
+    "method": "Direct JavaScript execution of exact module and test bodies with injected CommonJS dependencies and assertion adapter; not native Node",
+    "cases": 21,
+    "assertions": 37,
+    "passed": [
+      "frozen benchmark",
+      "thirteen work categories",
+      "no authority",
+      "issuer not fabricated",
+      "Brussels route and Athens alias",
+      "deterministic replay",
+      "duplicate replay",
+      "wrongISIN",
+      "wrongAlias",
+      "duplicateAlias",
+      "prematurePrice",
+      "prematureFinancials",
+      "benchmarkOverride",
+      "identityOverride",
+      "idMismatch",
+      "missingAliasArray",
+      "frozenSecurity",
+      "invalid inventory count",
+      "duplicate frozen ID",
+      "bounded batch",
+      "empty admission batch"
+    ]
+  },
+  "plan": {
+    "schemaVersion": 1,
+    "kind": "post_benchmark_enrichment_review_plan",
+    "frozenBenchmark": 521,
+    "plannedListings": 1,
+    "researchUniverse": 522,
+    "records": [
+      {
+        "id": "grid:XBRU:CENER",
+        "isin": "BE0974303357",
+        "mic": "XBRU",
+        "name": "Cenergy Holdings S.A.",
+        "issuerId": null,
+        "secondaryListings": [
+          {
+            "mic": "XATH",
+            "symbol": "CENER",
+            "isin": "BE0974303357"
+          }
+        ],
+        "priceRoute": "euronext",
+        "benchmarkMember": false,
+        "tasks": [
+          {
+            "id": "grid:XBRU:CENER|identity",
+            "kind": "identity",
+            "reviewStep": "evidence_present",
+            "existingAdapter": "scripts/gleif_isin_lei.py",
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|price",
+            "kind": "price",
+            "reviewStep": "review_authorized_price_route",
+            "existingAdapter": "scripts/euronext_free_display.py",
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|historical_prices",
+            "kind": "historical_prices",
+            "reviewStep": "review_retention_and_collect",
+            "existingAdapter": "scripts/euronext_archive_preflight.py",
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|news",
+            "kind": "news",
+            "reviewStep": "match_issuer_and_collect",
+            "existingAdapter": "scripts/news_universe.py",
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|financials",
+            "kind": "financials",
+            "reviewStep": "resolve_issuer_then_collect_filings",
+            "existingAdapter": "scripts/esef_filing_index.py",
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|sector",
+            "kind": "sector",
+            "reviewStep": "classification_present",
+            "existingAdapter": null,
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|description",
+            "kind": "description",
+            "reviewStep": "build_source_linked_profile",
+            "existingAdapter": null,
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|operating",
+            "kind": "operating",
+            "reviewStep": "review_sector_metrics",
+            "existingAdapter": null,
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|issuer_identity",
+            "kind": "issuer_identity",
+            "reviewStep": "verify_lei_and_issuer_scope",
+            "existingAdapter": null,
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|corporate_actions",
+            "kind": "corporate_actions",
+            "reviewStep": "verify_effective_dates_and_share_basis",
+            "existingAdapter": null,
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|earnings_dividends",
+            "kind": "earnings_dividends",
+            "reviewStep": "verify_issuer_disclosure_and_ex_dates",
+            "existingAdapter": null,
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|contracts_capacity",
+            "kind": "contracts_capacity",
+            "reviewStep": "verify_orders_backlog_and_facility_events",
+            "existingAdapter": null,
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "id": "grid:XBRU:CENER|briefing",
+            "kind": "briefing",
+            "reviewStep": "verify_financial_inputs_rights_and_edition_gate",
+            "existingAdapter": "scripts/nordl_briefing_n48.py",
+            "state": "review_only",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "executionAuthorized": false,
+    "notice": "Review proposals only. No collector activation, verified issuer ID, price observation, financial publication or rights grant."
+  },
+  "limitations": [
+    "Only one actual post-benchmark admission in supplied registry",
+    "No authenticated endpoint, concurrent admission ledger, source eligibility evaluation or queue execution implemented",
+    "Existing adapter paths are review candidates, not verified source-specific capability or permission",
+    "Historical price rights, issuer LEI, permanent original archive and financial publication remain unresolved",
+    "Native and browser acceptance outstanding"
+  ],
+  "productionAuthorized": false
+}
