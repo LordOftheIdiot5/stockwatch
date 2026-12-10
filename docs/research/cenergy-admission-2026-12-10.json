@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "cenergy_admission_checkpoint",
+  "baseline": "809a6a02d18b175569fdb70bb828fba7b06eb437",
+  "priorResearch": "6ae7d8eef5f5cf79fec3d1b99ed80c1c25b6b92e",
+  "researchDataset": {
+    "path": "docs/research/european-infrastructure/cenergy-company-intelligence-2026-12-10.json",
+    "blob": "2b5190c6d1a47a3a37262c02883154523e5b52db",
+    "publicationAuthorized": false
+  },
+  "admission": "owner_requested_research_listing",
+  "legacyBenchmark": 521,
+  "proposedResearchCoverage": 522,
+  "primaryListing": "grid:XBRU:CENER",
+  "secondaryListingAlias": "XATH:CENER",
+  "changedPaths": [
+    "data/grid-listing-expansion-v1.json",
+    "v4.js",
+    "brand/global-search.js",
+    "tests/test_grid_listing_expansion_n56g.cjs",
+    "tests/browser_check_grid_listing_expansion_n56g.py"
+  ],
+  "directJavaScriptChecks": {
+    "passed": 10,
+    "total": 10
+  },
+  "nativeNodeTests": "not run",
+  "browserTests": "not run",
+  "productionAuthorized": false,
+  "publicationOfFinancialValuesAuthorized": false,
+  "limitations": [
+    "No price or historical price rights established",
+    "Primary annual cash-flow verification outstanding",
+    "No original document archive receipt",
+    "Existing active cohort and coverage denominator remain 521 until accepted successor rollout",
+    "No new provider requests, schedules, merges or deployments authorized"
+  ]
+}

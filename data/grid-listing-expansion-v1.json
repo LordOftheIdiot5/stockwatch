@@ -470,5 +470,43 @@
       "isinEvidence": "filed_fund_security_reference",
       "isinReviewed": "2026-12-04"
     }
-  ]
+  ],
+  "postBenchmarkRecords": [
+    {
+      "id": "grid:XBRU:CENER",
+      "name": "Cenergy Holdings S.A.",
+      "mic": "XBRU",
+      "symbol": "CENER",
+      "market": "Belgium",
+      "isin": "BE0974303357",
+      "currency": "EUR",
+      "identityStatus": "exchange_reference_isin_confirmed",
+      "sector": "Energy & grid infrastructure",
+      "description": "Power cables and steel pipes through operating businesses.",
+      "research": "Track manufacturing investment, order backlog, contract execution and cash conversion. Financial research remains separate pending primary-source and rights review.",
+      "listingSource": "https://live.euronext.com/en/product/equities/BE0974303357-XBRU",
+      "exposureSource": "https://cenergyholdings.com/new/financial-results-for-the-year-ended-31-december-2025/",
+      "isinSource": "https://cenergyholdings.com/investors/holding-s-share/",
+      "isinEvidence": "exchange_reference",
+      "isinReviewed": "2026-12-10",
+      "sameIssuerAs": null,
+      "relatedGroupId": null,
+      "financialEvidence": null,
+      "priceStatus": "not_connected",
+      "priceDate": null,
+      "baselineMember": false,
+      "benchmarkMember": false,
+      "admissionStatus": "owner_requested_research_listing",
+      "secondaryListings": [
+        {
+          "mic": "XATH",
+          "symbol": "CENER",
+          "isin": "BE0974303357",
+          "market": "Greece",
+          "source": "https://athens.euronext.com/en/market-data/instruments/stocks/CENER"
+        }
+      ]
+    }
+  ],
+  "postBenchmarkNotice": "Owner-requested research listings added after the frozen original 500 + 21 benchmark. Count separately; no new quote, financial publication or provider entitlement. Secondary listings of the same security are aliases, not additional research targets."
 }

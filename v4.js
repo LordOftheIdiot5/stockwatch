@@ -627,10 +627,15 @@ function gridListingRows(data){
  if(data?.schemaVersion!==1||!Array.isArray(data.records)||data.records.length>1000)return out;
  for(const r of data.records){if(!r||!/^grid:[A-Z0-9]{4}:[A-Za-z0-9.]+$/.test(r.id)||seen.has(r.id)||r.id!=='grid:'+r.mic+':'+r.symbol||!r.name||!r.market||r.priceStatus!=='not_connected'||r.priceDate!==null)continue;seen.add(r.id);out.push({ticker:r.id,name:r.name,symbol:r.symbol,exchange:r.market,mic:r.mic,isin:r.isin,sector:r.sector,referenceOnly:true,gridListing:true,unavailable:true});}return out;
 }
+function gridResearchRecords(data){
+ const records=Array.isArray(data?.records)?data.records:[], additions=Array.isArray(data?.postBenchmarkRecords)?data.postBenchmarkRecords:[], seen=new Set(records.map(r=>r.id)), securities=new Set(records.map(r=>r.isin).filter(Boolean)), out=[...records];
+ for(const r of additions){if(!r||r.benchmarkMember!==false||r.admissionStatus!=='owner_requested_research_listing'||!r.isin||seen.has(r.id)||securities.has(r.isin))continue;seen.add(r.id);securities.add(r.isin);out.push(r);}return out;
+}
+function gridResearchRows(data){return gridListingRows({...data,records:gridResearchRecords(data)});}
 function directoryRows(){
  const base=researchUniverse(companies(),state.researchTargets,state.researchCoverage);
  const old=[...base,...referenceCatalogRows(state.expansion).map(x=>({...x,expandedReference:true}))];const ids=new Set(old.map(x=>x.ticker));
- return [...old,...gridListingRows(state.gridListings).filter(x=>!ids.has(x.ticker))].map(r=>{const pairQuote=window.StockwatchScreener?.pairQuote(r,state.context?.shareClasses);return pairQuote?{...r,pairQuote,currency:pairQuote.currency}:r});
+ return [...old,...gridResearchRows(state.gridListings).filter(x=>!ids.has(x.ticker))].map(r=>{const pairQuote=window.StockwatchScreener?.pairQuote(r,state.context?.shareClasses);return pairQuote?{...r,pairQuote,currency:pairQuote.currency}:r});
 }
 function quickMatches(rows,query){
  const q=query.trim().toLowerCase();if(!q)return [];
@@ -777,14 +782,14 @@ function companyPage(){
  const exact=target?companies().filter(x=>x.mic===target.mic&&x.isin===target.isin):[];
  const ticker=exact.length===1?exact[0].ticker:requested;
  const root=$('v4app'),c=companies().find(x=>x.ticker===ticker);
- if(!c&&requested&&gridListingRows(state.gridListings).some(r=>r.ticker===requested)){
- const item=state.gridListings.records.find(r=>r.id===requested);
+ if(!c&&requested&&gridResearchRows(state.gridListings).some(r=>r.ticker===requested)){
+ const item=gridResearchRecords(state.gridListings).find(r=>r.id===requested);
  const safe=u=>{try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password?x.href:''}catch{return ''}};
  document.title=item.name+' — Company research | Stockwatch';const heading=document.querySelector('.sw-page-head h1');if(heading)heading.textContent=item.name;
  const financial=item.financialEvidence==='international'?'theme-international-financials':item.financialEvidence==='sec_annual'?'theme-financials':null;
  const links=[['Official listing evidence',item.listingSource],['Business exposure source',item.exposureSource]].map(([label,url])=>safe(url)?'<a class="sw-soft-btn" href="'+E(safe(url))+'">'+E(label)+' ↗</a>':'').join('');
- const related=[item.sameIssuerAs,item.relatedGroupId].filter(Boolean).map(id=>{const other=state.gridListings.records.find(r=>r.id===id);return other?'<a class="sw-soft-btn" href="company.html?ticker='+encodeURIComponent(id)+'">'+E(other.name)+' ↗</a>':''}).join('');
- root.innerHTML='<section class="sw-panel sw-panel-pad" id="grid-company-profile"><div class="sw-company-banner"><div class="sw-company-heading"><div class="sw-ws-eyebrow">'+E(item.mic)+' / '+E(item.symbol)+'</div><h2>'+E(item.name)+'</h2><p>'+E(item.sector)+'</p></div><div class="sw-company-last"><small>Price source</small><strong>Not connected</strong><small>Research listing · no market observation</small></div></div><div class="sw-identity-grid">'+[['Market',item.market],['Exchange MIC',item.mic],['Ticker',item.symbol],['ISIN',item.isin||'Not yet confirmed']].map(([k,x])=>'<div><small>'+E(k)+'</small><b>'+E(x)+'</b></div>').join('')+'</div><h3>Business exposure</h3><p>'+E(item.description)+'</p><h3>Research focus</h3><p>'+E(item.research)+'</p><div class="sw-company-links">'+links+(financial?'<a class="sw-soft-btn" href="investment-themes.html#'+financial+'">Financial evidence ↗</a>':'')+related+'<a class="sw-soft-btn" href="https://energy.nordl.dev/grid-supply.html">Grid requirements ↗</a><a class="sw-soft-btn" href="stocks.html?coverage=all">All research listings ↗</a></div><p class="sw-meta">Source-linked listing research; no connected quotes, fabricated financials or inferred supplier contracts.</p></section>';mountCompanyDelayedPrices(root,item.id);window.StockwatchGridUpdates?.mountCompany(root,item,get);mountReferenceResearchLinks(root,item.id);return;
+ const related=[item.sameIssuerAs,item.relatedGroupId].filter(Boolean).map(id=>{const other=gridResearchRecords(state.gridListings).find(r=>r.id===id);return other?'<a class="sw-soft-btn" href="company.html?ticker='+encodeURIComponent(id)+'">'+E(other.name)+' ↗</a>':''}).join('');
+ root.innerHTML='<section class="sw-panel sw-panel-pad" id="grid-company-profile"><div class="sw-company-banner"><div class="sw-company-heading"><div class="sw-ws-eyebrow">'+E(item.mic)+' / '+E(item.symbol)+'</div><h2>'+E(item.name)+'</h2><p>'+E(item.sector)+'</p></div><div class="sw-company-last"><small>Price source</small><strong>Not connected</strong><small>Research listing · no market observation</small></div></div><div class="sw-identity-grid">'+[['Market',item.market],['Exchange MIC',item.mic],['Ticker',item.symbol],['ISIN',item.isin||'Not yet confirmed'],...(item.secondaryListings||[]).map(s=>['Secondary listing',s.mic+' / '+s.symbol])].map(([k,x])=>'<div><small>'+E(k)+'</small><b>'+E(x)+'</b></div>').join('')+'</div><h3>Business exposure</h3><p>'+E(item.description)+'</p><h3>Research focus</h3><p>'+E(item.research)+'</p><div class="sw-company-links">'+links+(financial?'<a class="sw-soft-btn" href="investment-themes.html#'+financial+'">Financial evidence ↗</a>':'')+related+'<a class="sw-soft-btn" href="https://energy.nordl.dev/grid-supply.html">Grid requirements ↗</a><a class="sw-soft-btn" href="stocks.html?coverage=all">All research listings ↗</a></div><p class="sw-meta">Source-linked listing research; no connected quotes, fabricated financials or inferred supplier contracts.</p></section>';mountCompanyDelayedPrices(root,item.id);window.StockwatchGridUpdates?.mountCompany(root,item,get);mountReferenceResearchLinks(root,item.id);return;
  }
  if(!c&&renderUSReference(root,ticker))return;
  if(!c&&target){const evidence=(state.researchCoverage?.records||[]).find(x=>x.id===target.id&&x.mic===target.mic&&x.symbol===target.symbol&&x.isin===target.isin);
