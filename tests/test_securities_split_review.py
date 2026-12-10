@@ -61,3 +61,10 @@ class SplitReview(unittest.TestCase):
         self.assertEqual(self.run_review(),result)
         self.original[0]=self.original[1]
         with self.assertRaises(ValueError):self.run_review()
+
+    def test_direct_boundary_rejects_extra_evidence(self):
+        self.packet["events"][0]["extra"]="unreviewed"
+        with self.assertRaisesRegex(ValueError,"unreviewed evidence revision"):self.run_review()
+    def test_direct_cohort_swap(self):
+        self.original[0],self.expansion[0]=self.expansion[0],self.original[0]
+        with self.assertRaisesRegex(ValueError,"frozen benchmark"):self.run_review()

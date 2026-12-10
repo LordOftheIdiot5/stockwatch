@@ -49,3 +49,11 @@ class LifecyclePilot(unittest.TestCase):
     def test_duplicate_benchmark_rejected(self):
         self.original[0]=self.original[1]
         with self.assertRaises(ValueError):self.run_pilot()
+
+    def test_exact_evidence_even_at_direct_boundary(self):
+        for patch in ({"source":"https://markets.euronext.com/invalid"},{"id":"unreviewed-id"},{"extra":"unreviewed"}):
+            p=copy.deepcopy(self.packet);p["events"][0].update(patch)
+            with self.assertRaisesRegex(ValueError,"unreviewed evidence revision"):self.run_pilot(packet=p)
+    def test_direct_cohort_swap(self):
+        self.original[0],self.expansion[0]=self.expansion[0],self.original[0]
+        with self.assertRaisesRegex(ValueError,"frozen benchmark"):self.run_pilot()

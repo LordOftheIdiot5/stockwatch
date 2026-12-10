@@ -2,6 +2,7 @@
 from datetime import date
 import re
 from urllib.parse import urlsplit
+from securities_lifecycle_pins import PACKET_HASHES, validate_cohorts, validate_packet
 
 SCOPE={
     "registry:XOSL:BBG000QBN055":("suspension","XOSL","NO0003097503"),
@@ -20,8 +21,8 @@ def project(original,expansion,packet,*,valuation_day,knowledge_day):
     Research reviewedDate gates availability; publication date is not first acquisition.
     """
     v,k=day(valuation_day),day(knowledge_day)
-    if len(original)!=500 or len(expansion)!=21:
-        raise ValueError("benchmark size")
+    validate_cohorts(original,expansion)
+    validate_packet(packet,PACKET_HASHES[0])
     inventory=original+expansion
     by_id={r["id"]:r for r in inventory}
     if len(by_id)!=521 or not set(SCOPE)<=by_id.keys() or "ref:XSWX:ROG" in by_id:

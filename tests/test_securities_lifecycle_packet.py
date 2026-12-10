@@ -70,3 +70,14 @@ class FullLifecyclePacket(unittest.TestCase):
         for x in self.overlay["records"]:
             if x["listingId"]=="registry:XOSL:BBG00Z5NB325":x["mic"]="XOSL"
         with self.assertRaisesRegex(ValueError,"Lumi overlay"):self.run_review()
+
+    def test_cohort_swap_rejected(self):
+        self.original[0],self.expansion[0]=self.expansion[0],self.original[0]
+        with self.assertRaisesRegex(ValueError,"frozen benchmark"):self.run_review()
+    def test_overlay_currency_and_source_rejected(self):
+        for key in ("registry:XOSL:BBG00Z5NB325","registry:XOSL:BBG01BYCXZY9"):
+            for field,value in (("currency","USD"),("source","https://live.euronext.com/invalid"),("symbol","WRONG")):
+                saved=copy.deepcopy(self.overlay)
+                next(x for x in self.overlay["records"] if x["listingId"]==key)[field]=value
+                with self.assertRaisesRegex(ValueError,"overlay identity"):self.run_review()
+                self.overlay=saved

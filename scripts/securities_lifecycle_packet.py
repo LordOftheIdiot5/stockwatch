@@ -1,40 +1,17 @@
 """Pinned 12-case lifecycle review, not an operational lifecycle or quote service."""
-import hashlib
-import json
 from securities_lifecycle_review import day, project
 from securities_split_review import review_splits
+from securities_lifecycle_pins import PACKET_HASHES, validate_cohorts, validate_packet, validate_overlay
 
-PACKET_HASHES=["6f41a61a69a5aabc502ba4f2a3be53fbe73cca4b68d0c6b91967bbea9639127e","915ce10765256e60b39e579fcbcd665c0cadba21c2aca5dc9f74003f0a74305b","109c0d62b6853d60a7a19b706a66af88165b11cfded50fd4d02320e12b32bbc5"]
-COHORT_HASH="b294430caecc395eca28869ad95eb459730d733757d514b98a392b87e09704c6"
 LUMI="registry:XOSL:BBG00Z5NB325"
-
-def digest(value):
-    raw=json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False)
-    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
-
-def validate_packet(packet,expected):
-    if not isinstance(packet,dict) or not isinstance(packet.get("events"),list):
-        raise ValueError("invalid reviewed packet")
-    try:
-        ordered=sorted(packet["events"],key=lambda e:e["id"])
-        actual=digest({**packet,"events":ordered})
-    except (TypeError,KeyError,ValueError) as exc:
-        raise ValueError("invalid reviewed packet") from exc
-    if actual!=expected:
-        raise ValueError("unreviewed evidence revision")
 
 def review_other(original,expansion,overlay,packet,*,valuation_day,knowledge_day):
     validate_packet(packet,PACKET_HASHES[2])
     v,k=day(valuation_day),day(knowledge_day)
     reviewed=day(packet["reviewedDate"])
     by_id={r["id"]:r for r in original+expansion}
-    if len(original)!=500 or len(expansion)!=21 or digest(sorted(by_id))!=COHORT_HASH:
-        raise ValueError("frozen benchmark identity")
-    if overlay.get("schemaVersion")!=1:
-        raise ValueError("overlay schema")
-    matches=[r for r in overlay["records"] if r.get("listingId")==LUMI]
-    if len(matches)!=1 or tuple(matches[0].get(f) for f in ("registryMic","mic","isin","identityStatus"))!=("XOSL","MERK","NO0010927288","reviewed_exchange_issuer_match"):
-        raise ValueError("Lumi overlay conflict")
+    validate_cohorts(original,expansion)
+    validate_overlay(overlay,LUMI,"Lumi")
     rows=[]
     for e in packet["events"]:
         key=e["listingId"]
@@ -69,8 +46,7 @@ def review_other(original,expansion,overlay,packet,*,valuation_day,knowledge_day
     return sorted(rows,key=lambda r:r["listingId"])
 
 def review_all(original,expansion,overlay,lifecycle,splits,other,*,valuation_day,knowledge_day):
-    if len(original)!=500 or len(expansion)!=21 or digest(sorted(r["id"] for r in original+expansion))!=COHORT_HASH:
-        raise ValueError("frozen benchmark identity")
+    validate_cohorts(original,expansion)
     for packet,expected in zip((lifecycle,splits,other),PACKET_HASHES):
         validate_packet(packet,expected)
     cutoffs={"valuation_day":valuation_day,"knowledge_day":knowledge_day}

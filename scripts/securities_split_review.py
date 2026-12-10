@@ -1,6 +1,7 @@
 """Bounded review-only pure split factors. No quote transformations or acquisition."""
 from fractions import Fraction
 from securities_lifecycle_review import day
+from securities_lifecycle_pins import PACKET_HASHES, validate_cohorts, validate_packet, validate_overlay
 
 # Frozen four-case reviewed contract; changing evidence requires a new review.
 EXPECTED={"registry:XOSL:BBG01BYCXZY9":["energeia-split-20251202","MERK","NO0012697715","NO0013698431",250,1,"2025-12-02","2025-12-01",None,"2025-12-03",None,"round-down-no-compensation","https://www.mfn.se/ob/a/energeia/korreksjon-energeia-as-nokkelinformasjon-ved-spleis-av-aksjer-og-isin-endring-a47cadc2.iframe","issuer-notice-syndication"],"registry:XSTO:BBG00MJLWLZ4":["qlinea-split-20250714","XSTO","SE0011527845","SE0025420714",1000,1,"2025-07-14","2025-07-11",None,"2025-07-15",None,"extra-shares-for-divisibility","https://view.news.eu.nasdaq.com/view?id=b2e6580dcc88d7a5b20d4feed068422c5&lang=en&src=notices","exchange-notice"],"grid:XNAS:POWL":["powell-split-20260406","XNAS","US7391281067","US7391281067",1,3,"2026-04-06","2026-04-02","2026-04-02","2026-03-20",None,None,"https://www.sec.gov/Archives/edgar/data/80420/000008042026000107/powl-20260630.htm","issuer-filing"],"grid:XKRX:010120":["ls-electric-split-20260413","XKRX","KR7010120004","KR7010120004",1,5,"2026-04-13",None,None,None,"2026-04-10",None,"https://kind.krx.co.kr/external/2026/04/10/000814/20260410001941/68155.htm","exchange-notice"]}
@@ -11,8 +12,8 @@ ENERG="registry:XOSL:BBG01BYCXZY9"
 
 def review_splits(original,expansion,overlay,packet,*,valuation_day,knowledge_day):
     v,k=day(valuation_day),day(knowledge_day)
-    if len(original)!=500 or len(expansion)!=21:
-        raise ValueError("benchmark size")
+    validate_cohorts(original,expansion)
+    validate_packet(packet,PACKET_HASHES[1])
     inventory={r["id"]:r for r in original+expansion}
     if len(inventory)!=521 or not set(EXPECTED)<=inventory.keys():
         raise ValueError("benchmark identity")
@@ -21,14 +22,7 @@ def review_splits(original,expansion,overlay,packet,*,valuation_day,knowledge_da
     reviewed=day(packet["reviewedDate"])
     if len(packet["events"])!=len(EXPECTED):
         raise ValueError("event count")
-    if overlay.get("schemaVersion")!=1:
-        raise ValueError("overlay schema")
-    matches=[r for r in overlay["records"] if r.get("listingId")==ENERG]
-    if len(matches)!=1:
-        raise ValueError("Energeia overlay count")
-    o=matches[0]
-    if (o.get("registryMic"),o.get("mic"),o.get("isin"),o.get("identityStatus"))!=("XOSL","MERK","NO0013698431","reviewed_exchange_issuer_match"):
-        raise ValueError("Energeia overlay identity")
+    validate_overlay(overlay,ENERG,"Energeia")
     seen=set()
     rows=[]
     for e in packet["events"]:
