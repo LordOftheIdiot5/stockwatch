@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-10",
+  "unlisted": [
+    {
+      "kind": "unlisted_research_candidate",
+      "id": "org:NO:917082308",
+      "name": "Bane NOR SF",
+      "country": "NO",
+      "registrationNumber": "917082308",
+      "sector": "Road & Railroads",
+      "legalForm": "statsforetak",
+      "source": "https://virksomhet.brreg.no/en/oppslag/enheter/917082308",
+      "roleSource": "https://www.banenor.no/om-bane-nor/eierskap-og-styring/",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "kind": "unlisted_research_candidate",
+      "id": "org:NO:814630722",
+      "name": "Sykehusbygg HF",
+      "country": "NO",
+      "registrationNumber": "814630722",
+      "sector": "Medicine",
+      "legalForm": "health enterprise",
+      "source": "https://virksomhet.brreg.no/nb/oppslag/enheter/814630722",
+      "roleSource": "https://www.sykehusbygg.no/om-oss/",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false
+    }
+  ],
+  "projects": [
+    {
+      "id": "project:NO:skien-radiotherapy",
+      "entityId": "org:NO:814630722",
+      "role": "project delivery involvement; no supplier award inferred",
+      "stage": "approved",
+      "disclosed": "2026-06-22",
+      "source": "https://www.sykehusbygg.no/nyheter/gront-lys-for-nytt-stralesenter-i-skien/",
+      "observations": [
+        {
+          "metric": "project_control_budget",
+          "value": 709000000,
+          "unit": "NOK",
+          "basis": "styringsramme"
+        },
+        {
+          "metric": "planned_treatment_rooms",
+          "value": 3,
+          "unit": "rooms",
+          "basis": "planned total"
+        },
+        {
+          "metric": "initial_treatment_rooms",
+          "value": 2,
+          "unit": "rooms",
+          "basis": "planned at opening"
+        }
+      ],
+      "targets": {
+        "completion": "2028-Q4",
+        "operations": "early 2029"
+      },
+      "buyer": "Helse Sør-Øst RHF",
+      "suppliers": [],
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "project:NO:nye-rikshospitalet",
+      "entityId": "org:NO:814630722",
+      "role": "project management resources",
+      "stage": "project_record",
+      "disclosed": null,
+      "sourceUpdated": "2026-05-07",
+      "source": "https://www.sykehusbygg.no/byggeprosjekt/prosjekter-i-helse-sor-ost-rhf/nye-rikshospitalet/",
+      "observations": [
+        {
+          "metric": "project_cost_ceiling",
+          "value": 17300000000,
+          "unit": "NOK",
+          "basis": "kostnadsramme"
+        },
+        {
+          "metric": "gross_floor_area",
+          "value": 150769,
+          "unit": "m2",
+          "basis": "planned gross area"
+        }
+      ],
+      "buyer": "Helse Sør-Øst RHF",
+      "suppliers": [],
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "project:NO:nykirke-barkaker",
+      "entityId": "org:NO:917082308",
+      "role": "infrastructure project operator",
+      "stage": "full_traffic_confirmed",
+      "eventDate": "2026-12-07",
+      "disclosed": "2026-12-08",
+      "source": "https://www.banenor.no/prosjekter/alle-prosjekter/nytt-dobbeltspor-nykirke-barkaker/2026/na-er-dobbeltsporet-mellom-nykirke-og-barkaker-fullt-apnet/",
+      "observations": [
+        {
+          "metric": "double_track_route_length",
+          "value": 13.6,
+          "unit": "km",
+          "basis": "route length, not track-km"
+        }
+      ],
+      "suppliers": [],
+      "publicationAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "limitations": [
+    "No proof of exhaustive company identity registry coverage; Norway-specific org checksum only.",
+    "Public enterprises are not listed share issuers; no quote or public-share actions assumed. Corporate action/dividend slot not applicable to public-market workflow, other legal events still researchable.",
+    "Project status as of source date, not inferred present progress. No supplier identities or actual expenditures inferred.",
+    "No original bytes archived or commercial rights granted."
+  ]
+}

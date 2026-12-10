@@ -1,0 +1,807 @@
+{
+  "schemaVersion": 1,
+  "baseline": "7988e01f8f68de2b0193dd08bbd412d692870c86",
+  "pins": [
+    {
+      "path": "docs/research/sector-onboarding/sector-pilot.cjs",
+      "blob": "54a900a52096c914c0104702fbf602b100c0d5c9"
+    },
+    {
+      "path": "docs/research/sector-onboarding/sector-pilot-seed-2026-12-10.json",
+      "blob": "d75dfd4d09b2363d108b122a94c4f31dbad33218"
+    },
+    {
+      "path": "scripts/listing_enrichment_queue.cjs",
+      "blob": "d8c995d237655ff126291306b180d697c5702977"
+    },
+    {
+      "path": "data/listing-coverage-v1.json",
+      "blob": "a5da83c0865c087ce484bcf92798161a1422b106"
+    },
+    {
+      "path": "data/grid-listing-expansion-v1.json",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+    },
+    {
+      "path": "data/issuer-identities.json",
+      "blob": "1fec78093be94789bcc813b22f9e3b3aaa417ac2"
+    },
+    {
+      "path": "data/instrument-directory.json",
+      "blob": "54c1c9632005a5bcd15525265c1aa48f80439425"
+    }
+  ],
+  "result": {
+    "frozenBenchmark": 521,
+    "existingEnrichments": 1,
+    "newResearchCandidates": 2,
+    "proposals": [
+      {
+        "id": "EUZ.DE",
+        "kind": "existing_enrichment",
+        "isin": "DE0005659700",
+        "priceRoute": "venue_specific",
+        "priceDate": "2026-12-10",
+        "tasks": [
+          {
+            "kind": "identity",
+            "step": "evidence_present",
+            "id": "EUZ.DE|identity",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "price",
+            "step": "dated_observation_present",
+            "id": "EUZ.DE|price",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "historical_prices",
+            "step": "review_retention_and_collect",
+            "id": "EUZ.DE|historical_prices",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "news",
+            "step": "archive_matches_present",
+            "id": "EUZ.DE|news",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "financials",
+            "step": "resolve_issuer_then_collect_filings",
+            "id": "EUZ.DE|financials",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "sector",
+            "step": "classification_present",
+            "id": "EUZ.DE|sector",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "description",
+            "step": "build_source_linked_profile",
+            "id": "EUZ.DE|description",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "operating",
+            "step": "review_sector_metrics",
+            "id": "EUZ.DE|operating",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "issuer_identity",
+            "step": "review_evidence_and_eligibility",
+            "id": "EUZ.DE|issuer_identity",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "corporate_actions",
+            "step": "review_evidence_and_eligibility",
+            "id": "EUZ.DE|corporate_actions",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "earnings_dividends",
+            "step": "review_evidence_and_eligibility",
+            "id": "EUZ.DE|earnings_dividends",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "contracts_capacity",
+            "step": "review_evidence_and_eligibility",
+            "id": "EUZ.DE|contracts_capacity",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "briefing",
+            "step": "review_evidence_and_eligibility",
+            "id": "EUZ.DE|briefing",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          }
+        ],
+        "benchmarkMember": true,
+        "admissionAuthorized": false
+      },
+      {
+        "id": "grid:XETR:PTP",
+        "kind": "new_research_candidate",
+        "isin": "DE000A40AEG0",
+        "priceRoute": "venue_specific",
+        "priceDate": null,
+        "tasks": [
+          {
+            "kind": "identity",
+            "step": "evidence_present",
+            "id": "grid:XETR:PTP|identity",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "price",
+            "step": "review_authorized_price_route",
+            "id": "grid:XETR:PTP|price",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "historical_prices",
+            "step": "review_retention_and_collect",
+            "id": "grid:XETR:PTP|historical_prices",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "news",
+            "step": "match_issuer_and_collect",
+            "id": "grid:XETR:PTP|news",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "financials",
+            "step": "resolve_issuer_then_collect_filings",
+            "id": "grid:XETR:PTP|financials",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "sector",
+            "step": "classification_present",
+            "id": "grid:XETR:PTP|sector",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "description",
+            "step": "build_source_linked_profile",
+            "id": "grid:XETR:PTP|description",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "operating",
+            "step": "review_sector_metrics",
+            "id": "grid:XETR:PTP|operating",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "issuer_identity",
+            "step": "review_evidence_and_eligibility",
+            "id": "grid:XETR:PTP|issuer_identity",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "corporate_actions",
+            "step": "review_evidence_and_eligibility",
+            "id": "grid:XETR:PTP|corporate_actions",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "earnings_dividends",
+            "step": "review_evidence_and_eligibility",
+            "id": "grid:XETR:PTP|earnings_dividends",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "contracts_capacity",
+            "step": "review_evidence_and_eligibility",
+            "id": "grid:XETR:PTP|contracts_capacity",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "briefing",
+            "step": "review_evidence_and_eligibility",
+            "id": "grid:XETR:PTP|briefing",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          }
+        ],
+        "benchmarkMember": false,
+        "admissionAuthorized": false
+      },
+      {
+        "id": "grid:XSWX:SRAIL",
+        "kind": "new_research_candidate",
+        "isin": "CH0002178181",
+        "priceRoute": "venue_specific",
+        "priceDate": null,
+        "tasks": [
+          {
+            "kind": "identity",
+            "step": "evidence_present",
+            "id": "grid:XSWX:SRAIL|identity",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "price",
+            "step": "review_authorized_price_route",
+            "id": "grid:XSWX:SRAIL|price",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "historical_prices",
+            "step": "review_retention_and_collect",
+            "id": "grid:XSWX:SRAIL|historical_prices",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "news",
+            "step": "match_issuer_and_collect",
+            "id": "grid:XSWX:SRAIL|news",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "financials",
+            "step": "resolve_issuer_then_collect_filings",
+            "id": "grid:XSWX:SRAIL|financials",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "sector",
+            "step": "classification_present",
+            "id": "grid:XSWX:SRAIL|sector",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "description",
+            "step": "build_source_linked_profile",
+            "id": "grid:XSWX:SRAIL|description",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "operating",
+            "step": "review_sector_metrics",
+            "id": "grid:XSWX:SRAIL|operating",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "issuer_identity",
+            "step": "review_evidence_and_eligibility",
+            "id": "grid:XSWX:SRAIL|issuer_identity",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "corporate_actions",
+            "step": "review_evidence_and_eligibility",
+            "id": "grid:XSWX:SRAIL|corporate_actions",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "earnings_dividends",
+            "step": "review_evidence_and_eligibility",
+            "id": "grid:XSWX:SRAIL|earnings_dividends",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "contracts_capacity",
+            "step": "review_evidence_and_eligibility",
+            "id": "grid:XSWX:SRAIL|contracts_capacity",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          },
+          {
+            "kind": "briefing",
+            "step": "review_evidence_and_eligibility",
+            "id": "grid:XSWX:SRAIL|briefing",
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false,
+            "state": "hold_for_review"
+          }
+        ],
+        "benchmarkMember": false,
+        "admissionAuthorized": false
+      },
+      {
+        "id": "org:NO:814630722",
+        "kind": "unlisted_research_candidate",
+        "registrationNumber": "814630722",
+        "isin": null,
+        "priceRoute": null,
+        "priceDate": null,
+        "tasks": [
+          {
+            "kind": "identity",
+            "step": "review_legal_registry_reference",
+            "id": "org:NO:814630722|identity",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "price",
+            "step": "not_applicable_no_public_listing",
+            "id": "org:NO:814630722|price",
+            "state": "not_applicable",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "historical_prices",
+            "step": "not_applicable_no_public_listing",
+            "id": "org:NO:814630722|historical_prices",
+            "state": "not_applicable",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "news",
+            "step": "match_issuer_and_collect",
+            "id": "org:NO:814630722|news",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "financials",
+            "step": "resolve_issuer_then_collect_filings",
+            "id": "org:NO:814630722|financials",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "sector",
+            "step": "classification_present",
+            "id": "org:NO:814630722|sector",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "description",
+            "step": "build_source_linked_profile",
+            "id": "org:NO:814630722|description",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "operating",
+            "step": "review_sector_metrics",
+            "id": "org:NO:814630722|operating",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "issuer_identity",
+            "step": "review_evidence_and_eligibility",
+            "id": "org:NO:814630722|issuer_identity",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "corporate_actions",
+            "step": "not_applicable_no_public_listing",
+            "id": "org:NO:814630722|corporate_actions",
+            "state": "not_applicable",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "earnings_dividends",
+            "step": "not_applicable_no_public_listing",
+            "id": "org:NO:814630722|earnings_dividends",
+            "state": "not_applicable",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "contracts_capacity",
+            "step": "review_evidence_and_eligibility",
+            "id": "org:NO:814630722|contracts_capacity",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "briefing",
+            "step": "review_evidence_and_eligibility",
+            "id": "org:NO:814630722|briefing",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          }
+        ],
+        "benchmarkMember": false,
+        "admissionAuthorized": false
+      },
+      {
+        "id": "org:NO:917082308",
+        "kind": "unlisted_research_candidate",
+        "registrationNumber": "917082308",
+        "isin": null,
+        "priceRoute": null,
+        "priceDate": null,
+        "tasks": [
+          {
+            "kind": "identity",
+            "step": "review_legal_registry_reference",
+            "id": "org:NO:917082308|identity",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "price",
+            "step": "not_applicable_no_public_listing",
+            "id": "org:NO:917082308|price",
+            "state": "not_applicable",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "historical_prices",
+            "step": "not_applicable_no_public_listing",
+            "id": "org:NO:917082308|historical_prices",
+            "state": "not_applicable",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "news",
+            "step": "match_issuer_and_collect",
+            "id": "org:NO:917082308|news",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "financials",
+            "step": "resolve_issuer_then_collect_filings",
+            "id": "org:NO:917082308|financials",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "sector",
+            "step": "classification_present",
+            "id": "org:NO:917082308|sector",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "description",
+            "step": "build_source_linked_profile",
+            "id": "org:NO:917082308|description",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "operating",
+            "step": "review_sector_metrics",
+            "id": "org:NO:917082308|operating",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "issuer_identity",
+            "step": "review_evidence_and_eligibility",
+            "id": "org:NO:917082308|issuer_identity",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "corporate_actions",
+            "step": "not_applicable_no_public_listing",
+            "id": "org:NO:917082308|corporate_actions",
+            "state": "not_applicable",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "earnings_dividends",
+            "step": "not_applicable_no_public_listing",
+            "id": "org:NO:917082308|earnings_dividends",
+            "state": "not_applicable",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "contracts_capacity",
+            "step": "review_evidence_and_eligibility",
+            "id": "org:NO:917082308|contracts_capacity",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          },
+          {
+            "kind": "briefing",
+            "step": "review_evidence_and_eligibility",
+            "id": "org:NO:917082308|briefing",
+            "state": "hold_for_review",
+            "admissionAuthorized": false,
+            "executionAuthorized": false,
+            "collectionAuthorized": false,
+            "retentionAuthorized": false,
+            "publicationAuthorized": false
+          }
+        ],
+        "benchmarkMember": false,
+        "admissionAuthorized": false
+      }
+    ],
+    "productionAuthorized": false,
+    "unlistedResearchCandidates": 2,
+    "taskSlots": 65,
+    "heldTasks": 57,
+    "notApplicableTasks": 8
+  },
+  "checks": {
+    "method": "direct JS execution of exact queue, listed planner and extension against retained inputs; not native or browser",
+    "passed": 15,
+    "cases": [
+      "five candidates",
+      "521 unchanged",
+      "65 common slots",
+      "57 held 8 not applicable",
+      "same task kinds",
+      "unlisted no quote routes",
+      "unlisted registry checksums",
+      "duplicate unlisted rejected",
+      "bad checksum rejected",
+      "fabricated ticker rejected",
+      "authority escalation rejected",
+      "duplicate venue symbol rejected",
+      "all authorities false",
+      "actual projects link to unlisted",
+      "no tracked registry name or number match"
+    ]
+  },
+  "limitations": [
+    "No proof of exhaustive company identity registry coverage; Norway-specific org checksum only.",
+    "Public enterprises are not listed share issuers; no quote or public-share actions assumed. Corporate action/dividend slot not applicable to public-market workflow, other legal events still researchable.",
+    "Project status as of source date, not inferred present progress. No supplier identities or actual expenditures inferred.",
+    "No original bytes archived or commercial rights granted."
+  ],
+  "productionAuthorized": false
+}
