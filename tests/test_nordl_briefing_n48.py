@@ -132,6 +132,17 @@ class BriefingTests(unittest.TestCase):
         self.assertIsNone(bad["daily"]["priceRecovery"])
         self.assertEqual(bad["daily"]["currentPriceCoverage"]["combined"],2)
         self.assertIn("priceRecovery",bad["unavailable"])
+        import re
+        from unittest.mock import patch
+        for match in re.finditer(r"<table>.*?</table>",html):
+            broken=build(html[:match.start()]+"<table></table>"+html[match.end():])
+            self.assertIsNone(broken["daily"]["priceRecovery"])
+            self.assertEqual(broken["daily"]["currentPriceCoverage"]["combined"],2)
+        with patch("expanded_price_recovery_n75.reviewed_mics",side_effect=OSError("fixture")):
+            broken=build(html)
+            self.assertIsNone(broken["daily"]["priceRecovery"])
+            self.assertEqual(broken["daily"]["currentPriceCoverage"]["combined"],2)
+        self.assertIsNotNone(build(html.replace("/Cboe snapshots","/Cboe/LSEG/TRADEcho/Marketstack snapshots"))["daily"]["priceRecovery"])
         public=build(html,True)
         self.assertNotIn("priceRecovery",public["daily"])
         self.assertNotIn('id="price-recovery"',b.render(public))
