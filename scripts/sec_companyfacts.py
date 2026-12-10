@@ -9,6 +9,9 @@ from sec_filings import CIK, EXCHANGES, ACCESSION, iso, load_seeds
 ROOT=Path(__file__).resolve().parents[1]
 DOCS="https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
 TAGS={"RevenueFromContractWithCustomerExcludingAssessedTax":"USD","Revenues":"USD","SalesRevenueNet":"USD","NetIncomeLoss":"USD","OperatingIncomeLoss":"USD","Assets":"USD","Liabilities":"USD","StockholdersEquity":"USD","CashAndCashEquivalentsAtCarryingValue":"USD","NetCashProvidedByUsedInOperatingActivities":"USD","PaymentsToAcquirePropertyPlantAndEquipment":"USD","EarningsPerShareDiluted":"USD/shares","CommonStockSharesOutstanding":"shares","LongTermDebtCurrent":"USD","LongTermDebtNoncurrent":"USD"}
+# A02-04: structural period contract for the existing supported subset.
+# Full taxonomy-version and semantic provenance remain separate.
+PERIOD_TYPES={"RevenueFromContractWithCustomerExcludingAssessedTax":"duration","Revenues":"duration","SalesRevenueNet":"duration","NetIncomeLoss":"duration","OperatingIncomeLoss":"duration","Assets":"instant","Liabilities":"instant","StockholdersEquity":"instant","CashAndCashEquivalentsAtCarryingValue":"instant","NetCashProvidedByUsedInOperatingActivities":"duration","PaymentsToAcquirePropertyPlantAndEquipment":"duration","EarningsPerShareDiluted":"duration","CommonStockSharesOutstanding":"instant","LongTermDebtCurrent":"instant","LongTermDebtNoncurrent":"instant"}
 FORMS={"10-K","10-Q","20-F","40-F","10-K/A","10-Q/A","20-F/A","40-F/A"}
 MAX_BYTES=32*1024*1024
 def day(s):
@@ -30,12 +33,17 @@ def parse(cik,payload,today):
     for tag,unit in TAGS.items():
         for x in taxonomy.get(tag,{}).get("units",{}).get(unit,[]):
             end, filed=day(x.get("end")),day(x.get("filed"))
-            start=day(x.get("start")) if x.get("start") else None
+            raw_start=x.get("start")
+            start=day(raw_start) if raw_start is not None else None
             acc=x.get("accn","");value=x.get("val")
             if not end or not filed or not end<=filed<=today or end<today-timedelta(days=365*6):continue
-            if x.get("start") and (not start or start>end):continue
+            if PERIOD_TYPES[tag]=="instant":
+                if raw_start is not None:continue
+            elif not start or start>end:continue
             if x.get("form") not in FORMS or not isinstance(acc,str) or not ACCESSION.fullmatch(acc):continue
-            if type(value) not in (int,float) or not math.isfinite(value):continue
+            if type(value) not in (int,float):continue
+            if type(value) is int and abs(value)>9007199254740991:continue
+            if not math.isfinite(value) or (type(value) is float and value.is_integer() and abs(value)>9007199254740991):continue
             key="|".join([tag,unit,str(start or ""),str(end),acc])
             row={"tag":tag,"unit":unit,"start":str(start) if start else None,"end":str(end),"filed":str(filed),"accession":acc,"form":x["form"],"value":value,"sourceUrl":f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-','')}/{acc}-index.htm"}
             if key in records and records[key]!=row:raise ValueError("conflicting_fact")

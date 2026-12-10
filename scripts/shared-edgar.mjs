@@ -18,9 +18,8 @@ function compareAscii(a,b){return a<b?-1:a>b?1:0;}
 const units={RevenueFromContractWithCustomerExcludingAssessedTax:"USD",Revenues:"USD",SalesRevenueNet:"USD",NetIncomeLoss:"USD",OperatingIncomeLoss:"USD",Assets:"USD",Liabilities:"USD",StockholdersEquity:"USD",CashAndCashEquivalentsAtCarryingValue:"USD",NetCashProvidedByUsedInOperatingActivities:"USD",PaymentsToAcquirePropertyPlantAndEquipment:"USD",EarningsPerShareDiluted:"USD/shares",CommonStockSharesOutstanding:"shares",LongTermDebtCurrent:"USD",LongTermDebtNoncurrent:"USD"};
 const forms=new Set(["10-K","10-Q","20-F","40-F","10-K/A","10-Q/A","20-F/A","40-F/A"]);
 const sourceUrl="https://www.sec.gov/search-filings/edgar-application-programming-interfaces";
-// Narrow period-type rules independently checked against SEC-rendered taxonomy definitions.
- // Full vintage-specific taxonomy review remains a distinct acceptance gate.
-const reviewedPeriodTypes={Assets:"instant",Revenues:"duration"};
+// A02-04: exact supported structural period contract, not a universal taxonomy-vintage mapping.
+const reviewedPeriodTypes=Object.freeze({"RevenueFromContractWithCustomerExcludingAssessedTax":"duration","Revenues":"duration","SalesRevenueNet":"duration","NetIncomeLoss":"duration","OperatingIncomeLoss":"duration","Assets":"instant","Liabilities":"instant","StockholdersEquity":"instant","CashAndCashEquivalentsAtCarryingValue":"instant","NetCashProvidedByUsedInOperatingActivities":"duration","PaymentsToAcquirePropertyPlantAndEquipment":"duration","EarningsPerShareDiluted":"duration","CommonStockSharesOutstanding":"instant","LongTermDebtCurrent":"instant","LongTermDebtNoncurrent":"instant"});
 function factKey(r,cik,lastSuccess){
   if(!plainRecord(r)||!Object.hasOwn(units,r.tag)||units[r.tag]!==r.unit||!forms.has(r.form)||!validDay(r.end)||!validDay(r.filed)||r.end>r.filed||r.filed>lastSuccess.slice(0,10)||!(r.start===null||validDay(r.start)&&r.start<=r.end)||typeof r.accession!=="string"||!/^\d{10}-\d{2}-\d{6}$/.test(r.accession)||typeof r.value!=="number"||!Number.isFinite(r.value)||Number.isInteger(r.value)&&!Number.isSafeInteger(r.value))throw Error("invalid_observation");
   if(Object.hasOwn(reviewedPeriodTypes,r.tag)&&(r.start===null)!==(reviewedPeriodTypes[r.tag]==="instant"))throw Error("invalid_observation_period_type");
