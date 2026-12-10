@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "baseline": "0fc9962c63f97a6639aa5385ea8d8a06643c55f7",
+  "agentHeads": {
+    "a01": "506f5e982216ff27b1091eca73141c2e58490956",
+    "a02": "cff39966b5a0b36420030302efb41faf798af3a8"
+  },
+  "sourcePins": [
+    {
+      "path": "sw2/common-v2.js",
+      "blob": "1c2b0c510fb6860c7334b7b785b1d5dd4244645d"
+    },
+    {
+      "path": "sw2/company-v2.js",
+      "blob": "486aeb102eb06ef09f8c47a61f09359203d9f446"
+    },
+    {
+      "path": "sw2/terminal-v2.js",
+      "blob": "93523d8ded911fd8e66e1dc38cba15d39557838b"
+    },
+    {
+      "path": "sw2/stocks-v2.js",
+      "blob": "26d4bb8c31a75fdf07ad9c37596e7d1b0a42a9dd"
+    },
+    {
+      "path": "data/fundamentals-sec-v1.json",
+      "blob": "dbef2492ddb3af0c70609661d8217cd8b908e0e2"
+    },
+    {
+      "path": "data/fundamentals-esef-v1.json",
+      "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462"
+    },
+    {
+      "path": "data/listing-coverage-v1.json",
+      "blob": "ad316c0ee94094ec19ebbac21070d4a46cd874ae"
+    },
+    {
+      "path": "data/grid-listing-expansion-v1.json",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+    }
+  ],
+  "checks": {
+    "method": "Direct JS execution of extracted exact shared mapping and test function against connector-fetched retained data, not native Node or browser",
+    "cases": [
+      "exact SEC listing coverage retained",
+      "ESEF stale payload ignored",
+      "ESEF only no figures",
+      "missing datasets clear inherited coverage",
+      "actual SEC values preserved",
+      "wrong envelope rejected",
+      "duplicate SEC listing quarantined",
+      "invalid metric rejected",
+      "wrong filing source rejected",
+      "original inputs preserved"
+    ],
+    "assertions": 23,
+    "secCompanies": 7,
+    "esefCompanies": 96,
+    "esefAmounts": 825
+  },
+  "limitations": [
+    "Full module execution, full manifest, browser, cache combinations, alternate-consumer inventory and live release parity outstanding.",
+    "Old cached JS cannot be secured by this candidate alone.",
+    "SEC display validation is not authentication or valuation eligibility.",
+    "Native test runner candidate added, not executed; initial direct harness failed on missing clone helper and was corrected."
+  ],
+  "productionAuthorized": false
+}
