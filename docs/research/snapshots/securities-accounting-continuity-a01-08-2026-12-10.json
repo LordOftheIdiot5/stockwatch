@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "scope": "research_only_accounting_continuity_and_corporate_action_evidence",
+  "reviewedDate": "2026-12-10",
+  "sourceReport": "https://github.com/LordOfTheIdiot5/stockwatch/pull/534#issuecomment-7589653298",
+  "parentCommit": "16b0f654c53a93e7607a3a7d098e2cf79e2379e4",
+  "authorization": {
+    "collection": false,
+    "priceAdjustment": false,
+    "financialRestatement": false,
+    "production": false
+  },
+  "records": [
+    {
+      "listingId": "registry:XSTO:BBG000DQ7TV2",
+      "symbol": "NOBI",
+      "mic": "XSTO",
+      "ordinaryPredecessorIsin": "SE0000949331",
+      "ordinarySuccessorIsin": "SE0028900134",
+      "listingCurrencyExpected": "SEK",
+      "events": [
+        {
+          "id": "nobia-rights-20260219",
+          "type": "rights_issue",
+          "boardDate": "2026-01-14",
+          "approvalDate": "2026-02-18",
+          "lastCumRights": "2026-02-18",
+          "exRights": "2026-02-19",
+          "recordDate": "2026-02-20",
+          "subscriptionStart": "2026-02-24",
+          "subscriptionEnd": "2026-03-11",
+          "resultDate": "2026-03-17",
+          "priorIssued": 675051921,
+          "ineligibleTreasury": 2040637,
+          "eligible": 673011284,
+          "oldUnits": 4,
+          "newUnits": 5,
+          "subscriptionPrice": {
+            "amount": "1.78",
+            "currency": "SEK"
+          },
+          "withRights": 828834300,
+          "withoutRights": 12429805,
+          "newIssued": 841264105,
+          "postIssued": 1516316026,
+          "shareCountConfirmedAsOf": "2026-03-31",
+          "actualRegistrationDate": null,
+          "actualOrdinaryAdmission": null,
+          "expectedRegistrationDate": "2026-03-26",
+          "expectedOrdinaryAdmission": "2026-03-31",
+          "rightsInstrument": {
+            "symbol": "NOBI TR",
+            "isin": "SE0027998675",
+            "orderBook": 484908,
+            "firstSession": "2026-02-24",
+            "lastSession": "2026-03-06"
+          },
+          "temporaryPaidInstrument": {
+            "symbol": "NOBI BTA",
+            "isin": "SE0027998683",
+            "orderBook": 484909,
+            "firstSession": "2026-02-24",
+            "lastSession": "2026-03-20"
+          },
+          "cumRightsFairValue": null,
+          "conditionalTerpExpression": "(4*P+5*1.78)/9",
+          "conditionalRightsPriceFactorExpression": "TERP/P",
+          "appliedPriceFactor": null,
+          "sources": [
+            "https://view.news.eu.nasdaq.com/view?id=b48d6fc48fe2a2aad1768eed102b01d22&lang=en&src=micro",
+            "https://view.news.eu.nasdaq.com/view?id=b5aae7aa0093e1f540b6ba38f23eff7ea&lang=en&src=micro",
+            "https://view.news.eu.nasdaq.com/view?id=b5b2e7fb4f7d8b64ce78154880fb8cc1c&lang=en&src=rss",
+            "https://view.news.eu.nasdaq.com/view?id=b432e23db2b9caff1fd2a0cf8e98c05e1&lang=en&src=micro",
+            "https://news.cision.com/nobia-ab/r/change-in-number-of-shares-and-votes-in-nobia,c4328892"
+          ]
+        },
+        {
+          "id": "nobia-reverse-split-20260512",
+          "type": "reverse_split",
+          "approvalDate": "2026-04-29",
+          "boardRecordDateDecision": "2026-05-06",
+          "exchangeNoticeDate": "2026-05-08",
+          "lastOldSession": "2026-05-11",
+          "firstAdjustedSession": "2026-05-12",
+          "recordDate": "2026-05-13",
+          "oldUnits": 10,
+          "newUnits": 1,
+          "priorIssued": 1516316026,
+          "postIssued": 151631602,
+          "postTreasury": 204063,
+          "derivedOutstanding": 151427539,
+          "aggregateOldShareResidue": 6,
+          "fractionalTreatment": "issuer-arranged sale of excess shares; proportional proceeds; issuer pays expense",
+          "rawPriceFactorConditional": {
+            "numerator": 10,
+            "denominator": 1
+          },
+          "rawQuantityFactorConditional": {
+            "numerator": 1,
+            "denominator": 10
+          },
+          "appliedPriceFactor": null,
+          "appliedQuantityFactor": null,
+          "sourceSeriesBasis": null,
+          "sources": [
+            "https://view.news.eu.nasdaq.com/view?id=b7feb3cc6e8c4af7b66194befcee4b4b5&lang=en&src=micro",
+            "https://view.news.eu.nasdaq.com/view?id=bf90db4168fd75d23704e0668bf0143bb&lang=en&src=notices",
+            "https://www.mfn.se/cis/a/nobia/nobia-ab-change-in-number-of-shares-and-votes-in-nobia-52c0db7c.iframe"
+          ]
+        }
+      ],
+      "accounting": {
+        "reportedRetrospectiveEpsAdjustment": true,
+        "standard": "IAS 33",
+        "basis": "issuer Q3 reported comparative restatement; exact numerator/denominator reconciliation pending",
+        "source": "https://mb.cision.com/Public/5927/4419464/a41444c99e7e861f.pdf#page=11",
+        "sourceLimitation": "A01 extracted PDF text; screenshot unavailable",
+        "allowReapplication": false
+      }
+    },
+    {
+      "listingId": "registry:XSTO:BBG0118K5KK1",
+      "symbol": "SLEEP",
+      "mic": "XSTO",
+      "isin": "SE0015961404",
+      "listingCurrencyExpected": "SEK",
+      "events": [
+        {
+          "id": "sleepcycle-audiowell-20261120",
+          "type": "noncash_reverse_acquisition",
+          "approvalDate": "2026-11-11",
+          "closingDate": "2026-11-20",
+          "priorIssued": 20277563,
+          "newIssued": 92042212,
+          "postIssued": 112319775,
+          "shareCountAsOf": "2026-11-30",
+          "actualRegistrationDate": null,
+          "actualOrdinaryAdmission": null,
+          "expectedAdmissionDate": "2026-12-01",
+          "appliedPriceFactor": null,
+          "sources": [
+            "https://investors.sleepcycle.com/pressreleases/resolutions-at-sleep-cycles-extraordinary-general-meeting-on-11-november-2026",
+            "https://www.fi.se/en/our-registers/fis-marknadsregister/prospekt/prospektregistret/GetFile?id=26-33097",
+            "https://investors.sleepcycle.com/pressreleases/change-in-the-total-number-of-shares-and-votes-in-sleep-cycle"
+          ]
+        }
+      ],
+      "accounting": {
+        "legalAcquirer": "Sleep Cycle AB",
+        "accountingAcquirer": "Audiowell AB",
+        "accountingAcquiree": "Sleep Cycle AB",
+        "classification": "IFRS 3 reverse acquisition",
+        "continuityBoundary": "2026-11-20",
+        "proFormaIsActual": false,
+        "finalPurchasePriceAllocationVerified": false,
+        "actualWeightedDenominatorVerified": false,
+        "naiveCrossBoundaryGrowthAllowed": false,
+        "naiveTtmStitchingAllowed": false,
+        "renameProposalDate": "2026-12-22",
+        "renameEffectiveDate": null,
+        "source": "https://www.fi.se/en/our-registers/fis-marknadsregister/prospekt/prospektregistret/GetFile?id=26-33097"
+      }
+    },
+    {
+      "listingId": "registry:XSTO:BBG000BQG7Y9",
+      "symbol": "BONG",
+      "mic": "XSTO",
+      "ordinaryCandidateIsin": "SE0000396061",
+      "primaryCurrentIdentityConfirmed": false,
+      "events": [
+        {
+          "id": "bong-rights-20260630",
+          "type": "rights_issue_and_separate_guarantor_compensation",
+          "lastCumRights": "2026-06-29",
+          "exRights": "2026-06-30",
+          "recordDate": "2026-07-01",
+          "subscriptionStart": "2026-07-03",
+          "subscriptionEnd": "2026-07-17",
+          "resultDate": "2026-07-22",
+          "oldUnits": 1,
+          "newUnits": 1,
+          "subscriptionPrice": {
+            "amount": "0.30",
+            "currency": "SEK"
+          },
+          "priorIssued": 211205058,
+          "newRightsShares": 211205058,
+          "separateCompensationShares": 7710397,
+          "postIssued": 430120513,
+          "shareCountAsOf": "2026-07-31",
+          "actualRegistrationDate": null,
+          "actualOrdinaryAdmission": null,
+          "expectedBtaConversionDate": "2026-08-11",
+          "rightsInstrument": {
+            "symbol": "BONG TR",
+            "isin": "SE0029503994",
+            "orderBook": 523378,
+            "firstSession": "2026-07-03",
+            "lastSession": "2026-07-14"
+          },
+          "temporaryPaidInstrument": {
+            "symbol": "BONG BTA",
+            "isin": "SE0029504000",
+            "orderBook": 523379,
+            "firstSession": "2026-07-03",
+            "lastSession": "2026-08-05"
+          },
+          "cumRightsFairValue": null,
+          "conditionalTerpExpression": "(P+0.30)/2",
+          "appliedPriceFactor": null,
+          "sources": [
+            "https://view.news.eu.nasdaq.com/view?id=b7aadc338985826920f57e7e8c00e77a6&lang=en&src=micro",
+            "https://view.news.eu.nasdaq.com/view?id=b63a87aadec98530565a8feec5def98c3&lang=en&src=rss",
+            "https://view.news.eu.nasdaq.com/view?id=bed283d00c87f5033218f286712a96e8d&lang=en&src=listed",
+            "https://news.cision.com/bong-ab/r/change-in-the-number-of-shares-and-votes-in-bong-ab,c4379097",
+            "https://news.cision.com/bong-ab/r/last-day-of-trading-in-paid-subscribed-shares-in-bong-ab,c4379580"
+          ]
+        }
+      ],
+      "accounting": {
+        "reportedRetrospectiveEpsAdjustment": true,
+        "standard": "IAS 33",
+        "allowReapplication": false,
+        "source": "https://financialfilings.com/filings/bong/interim-quarterly-report/2026/75577914/",
+        "sourceLimitation": "report reproduction; primary issuer PDF not independently visually verified"
+      }
+    },
+    {
+      "listingId": "registry:XOSL:BBG01N74YYH2",
+      "symbol": "CAVEN",
+      "mic": "XOSL",
+      "isin": "NO0013219535",
+      "listingCurrencyExpected": "NOK",
+      "events": [
+        {
+          "id": "caven-placement-20260710",
+          "type": "private_placement",
+          "decisionDate": "2026-06-02",
+          "registrationDate": "2026-07-10",
+          "derivedPriorIssued": 33618145,
+          "newIssued": 5940749,
+          "postIssued": 39558894,
+          "subscriptionPrice": {
+            "amount": "8.73",
+            "currency": "NOK"
+          },
+          "actualOrdinaryAdmission": null,
+          "appliedPriceFactor": null,
+          "sources": [
+            "https://cavendishh2.com/press-release/cavendish-hydrogen-asa-share-capital-increase-registered/"
+          ]
+        },
+        {
+          "id": "caven-incentives-20260720",
+          "type": "management_incentive_issue_and_treasury_release",
+          "issueDate": "2026-07-20",
+          "registrationConfirmedBy": "2026-07-22",
+          "actualRegistrationDate": null,
+          "priorIssued": 39558894,
+          "newIssued": 142419,
+          "treasurySharesReleased": 200180,
+          "postTreasury": 0,
+          "postIssued": 39701313,
+          "derivedOutstandingIncrease": 342599,
+          "actualOrdinaryAdmission": null,
+          "appliedPriceFactor": null,
+          "sources": [
+            "https://cavendishh2.com/press-release/cavendish-hydrogen-asa-issuance-of-new-shares/"
+          ]
+        }
+      ],
+      "accounting": {
+        "epsReportingCurrency": "EUR",
+        "listingCurrencyExpected": "NOK",
+        "reportedQ3WeightedAverageSharesMillion": "39.1",
+        "reportedYtdWeightedAverageSharesMillion": "35.5",
+        "roundedDenominator": true,
+        "allowReapplication": false,
+        "source": "https://cavendishh2.com/wp-content/uploads/2026/11/Cavendish-Hydrogen-ASA-Q3-2026-Report.pdf#page=12",
+        "sourceLimitation": "PDF text extracted; screenshot unavailable"
+      }
+    }
+  ],
+  "pendingMilestones": {
+    "croatianSplitImplementation": "unchanged from separately retained approval intake; registration, settlement, successor and trading dates unresolved",
+    "AKVA": "publication not application receipt; final delisting null",
+    "Oma": "redemption right registration 2026-10-13 is not title transfer",
+    "Martela": "actual admission remains null",
+    "Lumi": "initial Growth admission 2021-02-17; later segment transfer not established"
+  }
+}
