@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-10T06:07:30.594558+00:00",
+  "attemptedAt": "2026-12-10T07:07:55.980276+00:00",
   "items": [
     {
       "id": "web-c3a298b41d12c9722c8fda01904ade527bf9390f13eba8f5146b564846ab5e29",
@@ -751,6 +751,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-dc01498c81c2f2bd33912f8b984e282c76468e134cbc1316a2e2912f2283cc59",
+      "company": "quantum-systems",
+      "date": "2026-12-10T06:46:09+00:00",
+      "category": "General",
+      "title": "Quantum Systems eyes S. Korean drone market with battlefield-proven technology",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZUJ6M2sxd01MQjBTYmhDZWlLMGNscWZMM2FiQUxMempFemRYMTVzd0FydVoteVZNRnlIMGlzYndnQUNWZk83MS00ZHdBQTdIY1BZc0Q2X0Y0ZFpqNjg3Tzl3MWVWcFNWc3pNQUV3M0ljTDIwcHN2MnBKVlBGSkFDeFBITExLaUlYSHVoVHNtOXphWkVWNEJ6VDZVNUJLVGJ3WjVsNmZScmxQVUJ3YTdYR1VLdFJ6NGlnblVCQ3IybEJjeVhfTEVlVHVSRmJvaDQ?oc=5",
+      "publisher": "The Korea Times",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-757ee9f97ae3c4b1a657cee0ce6421c35b91b33af7c4ae6f010d3371503ec03d",
       "company": "quantum-systems",
       "date": "2026-12-09T16:51:35+00:00",
@@ -901,17 +912,6 @@
       "title": "Binance Says Bitcoin Cryptography Remains Secure Against Quantum Systems",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vZUQ1WmNuZmZ6Ny0xSlJRalZkcW1UeUQxZDU4N1dqdlNNcDBIS0lCaFJXUU1DaEtfcGxiUkgxVlVQcVk3X0ZoZk8wTXE4TkpoTmpjTi13WDNZaE0?oc=5",
       "publisher": "www.tokenpost.com",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-739fb85600e393f3caef43df8579ee22375c86d977aa12c867ccc0ec520d6de1",
-      "company": "quantum-systems",
-      "date": "2026-12-03T14:13:30+00:00",
-      "category": "General",
-      "title": "Tampere University develops semiconductor technologies for scalable quantum systems",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUxPMUlxenlrZmdoWVdpdTAwNk5fOEU4clNVZmlQM0FVd0tBeFppVmV0U01zZHFxZWN1WUdjeHRhaEk5UGJ4ZWs4RC0yaUpUbnBMdDlCdUx2bW5yVmxiMGkwN1NrM2htNkU4eDc4ckJncHZKTl9jcjRxNmJHaVd1WXNJd2dNbi1Vc3pqYjhJdHNETXRLVHhvcGtic254cjAtQ054MWtQZDg0a2J6Sm80eUt0VndWeFpHQnBXMDF1NVg3dHo5SWdjcEhGY09odnVNdXc?oc=5",
-      "publisher": "Innovation News Network",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1283,8 +1283,8 @@
       "retainedReferences": 2
     },
     "wandercraft": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "status": "no_usable_results_or_unconfirmed",
+      "freshNamedReferences": 0,
       "retainedReferences": 1
     },
     "1x": {
@@ -1328,29 +1328,34 @@
       "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 6,
-      "retainedReferences": 15
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 6,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
