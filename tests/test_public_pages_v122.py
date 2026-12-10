@@ -16,6 +16,15 @@ class PublicPagesTest(unittest.TestCase):
             build(ROOT,out,json.loads(MANIFEST.read_text()))
             for p in PATHS:
                 self.assertEqual((out/p).read_bytes(),expected_public_bytes(p,(ROOT/p).read_bytes()),p)
+            # Compare every emitted file, not just the release-verifier subset.
+            for artifact in out.rglob("*"):
+                if not artifact.is_file():
+                    continue
+                rel=artifact.relative_to(out).as_posix()
+                if rel==".nojekyll":
+                    self.assertEqual(artifact.read_bytes(),b"")
+                    continue
+                self.assertEqual(artifact.read_bytes(),expected_public_bytes(rel,(ROOT/rel).read_bytes()),rel)
             held=json.loads((out/ESEF_PATH).read_bytes())
             self.assertEqual(held['publicationStatus'],STATUS)
             self.assertEqual(held['companies'],[])
