@@ -1,0 +1,1036 @@
+{
+  "schemaVersion": 1,
+  "kind": "nordl_stockwatch_consolidated_recovery_checkpoint",
+  "asOf": "2026-12-10",
+  "scope": "Stockwatch financial and European industrial discovery research in this development sequence; related Energy snapshots by exact reference. Not a complete backup of every Nordl repository or external archive.",
+  "repository": "LordOfTheIdiot5/stockwatch",
+  "leadResumeCommit": "887e0aff0be4af8b94d4cbeb8ab88530b07bc181",
+  "leadResumeBranch": "research/cross-border-supplier-batch02",
+  "leadResumeTree": "e2029cd2cff4f3a1d56f78bed226442186774f7a",
+  "frozenFinancialStage": "0c88057b604086e90361027256cc36366e0a1926",
+  "observedMain": "809a6a02d18b175569fdb70bb828fba7b06eb437",
+  "acceptedOpenPrs": [
+    {
+      "number": 529,
+      "head": "354d32c84d4646990f453725ff6465f483fab8b2"
+    },
+    {
+      "number": 536,
+      "head": "2ef98dfe6239eddb95749ed13d13378684240dd5"
+    },
+    {
+      "number": 518,
+      "head": "b4c4df9359e00da6c08b76eaa7683be5f18bb2ef"
+    }
+  ],
+  "masterPlanPr": 534,
+  "lead": [
+    {
+      "name": "SEC full filing cohort",
+      "commit": "5aa9ead35814243e643019b9630e3b5b7a6e4671",
+      "comment": 7593173451
+    },
+    {
+      "name": "Company performance",
+      "commit": "aabf690868791f5e12e0346d55029a26020af88f",
+      "comment": 7593263526
+    },
+    {
+      "name": "Financial signals",
+      "commit": "0f986a56132579f1c49d4fc8dc811d7cb8a60c2a",
+      "comment": 7593435767
+    },
+    {
+      "name": "Historical trends",
+      "commit": "92287e9853f47d4f0b54ae0d222f6ae49ace927a",
+      "comment": 7593530617
+    },
+    {
+      "name": "European intake",
+      "commit": "0c6c53efa01890cfec974047c96e03984286d0f6",
+      "comment": 7594638531
+    },
+    {
+      "name": "Cross-platform discovery",
+      "commit": "57fc2503d04a98b249544e02e29f10da3be7fe8e",
+      "comment": 7594875265
+    },
+    {
+      "name": "Historical procurement",
+      "commit": "b0d7281b749440a1bde86b2601de75c37645ba12",
+      "comment": 7594968607
+    },
+    {
+      "name": "Contract retention",
+      "commit": "aa089067be6d016d9a24c5c0ec6cf9d8ad77c22c",
+      "comment": 7595053905
+    },
+    {
+      "name": "ESEF incident",
+      "commit": "0515abc5bd049d59117dc13cd3e092d18d2a1a8a",
+      "comment": 7595152335
+    },
+    {
+      "name": "ESEF containment",
+      "commit": "05f55b830306fe85ebd0cd7e65a1b67f7c59e480",
+      "comment": 7595256624
+    },
+    {
+      "name": "Statement verification batch 01",
+      "commit": "05d6db2ac1b7c1d12884340439fac71240ee7e46",
+      "comment": 7595347840
+    },
+    {
+      "name": "TAURON pilot",
+      "commit": "01bd8d65ef8385aba3b9cd2d45f53c0c9de9eb31",
+      "comment": 7595444204
+    },
+    {
+      "name": "TAURON reconciliation",
+      "commit": "6243c4583fd4c7981b0aa1aed93b0e432df2ed66",
+      "comment": 7595626635
+    },
+    {
+      "name": "Cross-border supplier batch 02",
+      "commit": "887e0aff0be4af8b94d4cbeb8ab88530b07bc181",
+      "comment": 7595720852
+    }
+  ],
+  "agents": [
+    {
+      "id": "A01-11",
+      "commit": "4e63d618bc45bc3c7cfc133a6f28d5abccbe465b",
+      "comment": 7592831759,
+      "branch": "research/a01-11-accounting-remediation",
+      "branchVerifiedThisTurn": false
+    },
+    {
+      "id": "A02-11",
+      "commit": "bb55594717d588b3d426548fd3ba51709e897892",
+      "comment": 7592767096,
+      "branch": "research/a02-11-operational-integrity",
+      "branchVerifiedThisTurn": false
+    },
+    {
+      "id": "A01-12",
+      "commit": "d4a4397d2422a6c577a4430b5bf10d69366aa8fd",
+      "comment": 7593527038,
+      "branch": "research/a01-12-us-gaap",
+      "branchVerifiedThisTurn": true
+    },
+    {
+      "id": "A02-12",
+      "commit": "aad2c44e1f8a0c1ddb80e4982825ee14a583f732",
+      "comment": 7593724910,
+      "branch": "research/a02-12-financial-briefing",
+      "branchVerifiedThisTurn": true
+    },
+    {
+      "id": "A01-13",
+      "commit": "15ab9fbec3dbf1650a4250fc84eb51c1eec67e78",
+      "comment": 7594942554,
+      "branch": "research/a01-13-european-industrial",
+      "branchVerifiedThisTurn": true
+    },
+    {
+      "id": "A02-13",
+      "commit": "156db95fd3732f05bd4fe7286bb04aad1c40b4f6",
+      "comment": 7594978408,
+      "branch": "research/a02-13-discovery-engine-20261210",
+      "branchVerifiedThisTurn": true
+    },
+    {
+      "id": "A01-14",
+      "commit": "26a24988382968f3de3f2cdb96c6477780cbcddd",
+      "comment": 7595654947,
+      "branch": "research/a01-14-financial-integrity",
+      "branchVerifiedThisTurn": true
+    }
+  ],
+  "agentA01_14": {
+    "receiptBlob": "5337102bc4bffb475cf1bd7214bdcbc0ceffdeaf",
+    "receiptInspected": true,
+    "reportedNewNativeFixtureCases": 20,
+    "registerBlob": "5f98292ab4ea905bd90cdd9b754b7f96e9b63a83",
+    "evidenceBlob": "01aec68af5dc2a8234958a1149ac6d03123379fb",
+    "disposition": "reported research acceptance only; not merged or independently rerun"
+  },
+  "agentA02_14": {
+    "status": "assignment_prepared_no_completion_report_found_in_reviewed_comments",
+    "assignment": "Permanent source archive adapter, rights registry, immutable byte readback, dual publication containment, native exact-input tests, N48 integration and cost model. Not dispatched by lead."
+  },
+  "originalBasePathsPreserved": 1561,
+  "addedPaths": [
+    {
+      "path": "docs/research/european-infrastructure/CONTRACT-EVIDENCE-AND-RETENTION.md",
+      "blob": "3e7b141b446a4f2dbe4d54ed4c1d2de8ee0cb6f0",
+      "bytes": 670
+    },
+    {
+      "path": "docs/research/european-infrastructure/CROSS-BORDER-SUPPLIER-BATCH02.md",
+      "blob": "32883e0aaf350458f8c0c15da057006aed0e1533",
+      "bytes": 539
+    },
+    {
+      "path": "docs/research/european-infrastructure/CROSS-PLATFORM-DISCOVERY.md",
+      "blob": "60fa24f5aeca237b8646dcabba5c9403506bb8ae",
+      "bytes": 616
+    },
+    {
+      "path": "docs/research/european-infrastructure/ESEF-PUBLIC-CONTAINMENT.md",
+      "blob": "c07ac8ea5d4ff3753e9cfdb9fa97b89d302e6f12",
+      "bytes": 684
+    },
+    {
+      "path": "docs/research/european-infrastructure/ESEF-UNIT-INCIDENT.md",
+      "blob": "dca9fc872dfc0a98915feabe1955af1368bdb933",
+      "bytes": 919
+    },
+    {
+      "path": "docs/research/european-infrastructure/PRIMARY-STATEMENT-BATCH01.md",
+      "blob": "af1cb875a88b6c66a9ae85041220b0288321ac63",
+      "bytes": 445
+    },
+    {
+      "path": "docs/research/european-infrastructure/PROCUREMENT-HISTORY.md",
+      "blob": "8a651d340a6ccb9c54eb293c2157b8fc03f21d7d",
+      "bytes": 660
+    },
+    {
+      "path": "docs/research/european-infrastructure/README.md",
+      "blob": "9e691824c8576b84c1bd476950f389a659d4881d",
+      "bytes": 865
+    },
+    {
+      "path": "docs/research/european-infrastructure/TAURON-LOT-RECONCILIATION.md",
+      "blob": "bf246a07bfa41c56cc3e0c08ec4a74b68d777fb4",
+      "bytes": 258
+    },
+    {
+      "path": "docs/research/european-infrastructure/TAURON-SUPPLIER-LINK.md",
+      "blob": "a7d627af5c08aa6be22fb4584f01d9a13df238f0",
+      "bytes": 465
+    },
+    {
+      "path": "docs/research/european-infrastructure/agent-reconciliation-2026-12-10.json",
+      "blob": "a07f6f7f5e9e0a9482b282c8b030911cf3ccded0",
+      "bytes": 1344
+    },
+    {
+      "path": "docs/research/european-infrastructure/contract-evidence-2026-12-10.json",
+      "blob": "e64448e0517edb94ef98f13ea4786c8688716c7d",
+      "bytes": 6442
+    },
+    {
+      "path": "docs/research/european-infrastructure/coverage-and-evidence-2026-12-10.json",
+      "blob": "e7e8073dd1f46f76e2f87a6e0e4c9c9946ef971b",
+      "bytes": 15673
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-border-supplier-check-receipt.json",
+      "blob": "d103b0cbf426be30a8fee67ff0affeed1f3b5e25",
+      "bytes": 399
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-border-supplier-evidence-batch02.json",
+      "blob": "b7e9b3fefe57147e603c11e998111375bcefca22",
+      "bytes": 9115
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-border-supplier-validation.mjs",
+      "blob": "77c3bf3a4ede02d216d7b1ee966970eaefbe9cb7",
+      "bytes": 1480
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-platform-check-receipt-2026-12-10.json",
+      "blob": "b52e9a317256eba5b58839da9b4a3f55e2453dae",
+      "bytes": 452
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-platform-discovery-2026-12-10.json",
+      "blob": "1581f9ae12ac55b690cd7363987acbf4ed4d1bab",
+      "bytes": 61216
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-containment-integration-plan.json",
+      "blob": "1eecbfe9726af2755ae940a98e2532dd876a9b81",
+      "bytes": 1756
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-primary-verification-queue.json",
+      "blob": "6fa2f898f7a8d106edacd07486cee6599701f54a",
+      "bytes": 83219
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-public-hold-check-receipt.json",
+      "blob": "f275a8bbb2ba39c8f519842b86ea4de22bb62c81",
+      "bytes": 522
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-public-hold-checks.mjs",
+      "blob": "da550e5b1c83d1e9b44fc4e7aae2315a391f67bc",
+      "bytes": 1741
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-public-hold-preview.json",
+      "blob": "000d3d386545154ff55de31d7b5891a92135b993",
+      "bytes": 622
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-public-hold.mjs",
+      "blob": "ad742bb3aea1dc728caad2f91c193d9219f464f8",
+      "bytes": 1628
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-unit-audit-2026-12-10.json",
+      "blob": "a552782298eced76dd71405fb6530b8961fbb306",
+      "bytes": 67184
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-unit-audit-check-receipt.json",
+      "blob": "923fe6d5da44ae0a6d5c1a16cb3a8bb3a4cb5e01",
+      "bytes": 372
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-unit-audit.mjs",
+      "blob": "34b3a8691e0dd510cb90a192e41d53b4a94edf2e",
+      "bytes": 2427
+    },
+    {
+      "path": "docs/research/european-infrastructure/primary-document-archive-mapping.json",
+      "blob": "7289f7e6ba9312ad970e8e2f6a99c9a97f0232c8",
+      "bytes": 1586
+    },
+    {
+      "path": "docs/research/european-infrastructure/primary-statement-compare.mjs",
+      "blob": "3ad25529895af52b147bf147b28f1d12152bf5aa",
+      "bytes": 1760
+    },
+    {
+      "path": "docs/research/european-infrastructure/primary-statement-review-batch01.json",
+      "blob": "b59aac82e220ffc987f39b5df8fdb1485f4d85fa",
+      "bytes": 12009
+    },
+    {
+      "path": "docs/research/european-infrastructure/primary-statement-review-checks.json",
+      "blob": "e69da7b29a8932ff00163494e767b86700ad19d5",
+      "bytes": 379
+    },
+    {
+      "path": "docs/research/european-infrastructure/procurement-analysis.mjs",
+      "blob": "19435c2c52d03d8b99132ca3390f020f7085095f",
+      "bytes": 2123
+    },
+    {
+      "path": "docs/research/european-infrastructure/procurement-history-2026-12-10.json",
+      "blob": "f05b501229fb60e9e49571a2ed684e1c353264a1",
+      "bytes": 137311
+    },
+    {
+      "path": "docs/research/european-infrastructure/procurement-history-check-receipt-2026-12-10.json",
+      "blob": "6bed49f6c3869baff0b2d9a0d23d419236c1d9fc",
+      "bytes": 501
+    },
+    {
+      "path": "docs/research/european-infrastructure/procurement-history-checks.mjs",
+      "blob": "5bea3178c935d3c75dce5ddfee55b73e7ca2d1d5",
+      "bytes": 2246
+    },
+    {
+      "path": "docs/research/european-infrastructure/procurement-history.mjs",
+      "blob": "7a2bd0fbc231aa2b06691f05ce6c20e47bf2ca11",
+      "bytes": 5526
+    },
+    {
+      "path": "docs/research/european-infrastructure/research-retention-contract-v1.json",
+      "blob": "bba13c22084ed441e00027b778c8fea14736689e",
+      "bytes": 2268
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-lot-check-receipt.json",
+      "blob": "5bbb7ccc675ef248e3aa4335ebfff74e71f21841",
+      "bytes": 258
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-lot-reconciliation-2026-12-10.json",
+      "blob": "70a32bdb723428ee7d7f3d19dbe072f2c6d16103",
+      "bytes": 18962
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-lot-reconciliation.mjs",
+      "blob": "3c00fe62d5de13b6f09c02ad95bf617f68f0cd24",
+      "bytes": 1512
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-lot-validation.mjs",
+      "blob": "65283aad1e6469fc4255fa3b43f4d15277ece161",
+      "bytes": 786
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-reconciliation-check-receipt.json",
+      "blob": "a34988d4f6a4c7c8764a12bf8a2157b93b7d4802",
+      "bytes": 386
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-supplier-lot-pilot-2026-12-10.json",
+      "blob": "c25a88637e4d5fd33611b2bdb18ad85d9ca0499b",
+      "bytes": 8075
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/COMPANY-PERFORMANCE-2026-12-10.md",
+      "blob": "ddbb13a012a89a7880ad9df498e857e849303b3f",
+      "bytes": 1333
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/EDITION-ARCHIVE.md",
+      "blob": "0d53c8ca5bbef07ebec48066ebf8ab130a4940c8",
+      "bytes": 2360
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/EDITION-MANIFEST.md",
+      "blob": "781eca54ab856bc93eb6daabdde136f299d0e0ec",
+      "bytes": 2738
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/FILING-REVIEW.md",
+      "blob": "bce79cd10230dae4a6ec9d5b8d988c5943f1be43",
+      "bytes": 2155
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/FINANCIAL-FILING-REVIEW-2026-12-10.md",
+      "blob": "35155d9e906c72732e831fd2fa3ba3c1b8422c52",
+      "bytes": 2855
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/FINANCIAL-SIGNALS-2026-12-10.md",
+      "blob": "5b5f326fc229bd267f62180331b0bc17f6e829f3",
+      "bytes": 1639
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/HISTORICAL-TRENDS-2026-12-10.md",
+      "blob": "5d064f9b0dd006f72a0e9611d30519f2f896150f",
+      "bytes": 1458
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/README.md",
+      "blob": "c2f67afd1e246b33d1745812148cefb93b356fca",
+      "bytes": 2761
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/WEEKLY-REVIEW.md",
+      "blob": "226f2b41e23db14a9df420a33559fed9758f1a6e",
+      "bytes": 2315
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/company-performance-2026-12-10.json",
+      "blob": "57868ce03757b018b22b20b4f227030d8433f5d4",
+      "bytes": 52148
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/edition-2026-12-10.json",
+      "blob": "408eee1500364b37cf328222a0d569ad29f06107",
+      "bytes": 806
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/edition_archive.py",
+      "blob": "5786764bded4e6cc6408428f010dc901c424302c",
+      "bytes": 3110
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/edition_manifest.py",
+      "blob": "0e8d3fa0ac0f4fccfa3e714f9572295d54261784",
+      "bytes": 4937
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/filing-inventory-2026-12-10.json",
+      "blob": "42a162bd961439399e680b6ceabfdd7a0d5c206b",
+      "bytes": 6439
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/filing-inventory-full-2026-12-10.json",
+      "blob": "217177b6cdfdd8f8604f7e45fee33787b1fecee7",
+      "bytes": 41406
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/filing_review.py",
+      "blob": "f7f5bb0f39106f0eef3f0842136f710cb922234e",
+      "bytes": 3195
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial-review-2026-12-10.json",
+      "blob": "819faf3faa5a610fae0fddffabfe1d81a7672917",
+      "bytes": 2115
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial-signals-check-receipt-2026-12-10.json",
+      "blob": "08fa8664bcbd261fe1e53185ceffba1499fd99c0",
+      "bytes": 1005
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial-signals-checks.mjs",
+      "blob": "452a2300844514f2a4752146aced9fc50648a15d",
+      "bytes": 3960
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial-signals-pilot-2026-12-10.json",
+      "blob": "251161c4f4a195aba8b0cd56c1218a2207db1318",
+      "bytes": 18334
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial-signals.mjs",
+      "blob": "22155c8397453d1ea62815dc30e9dbe947a85d28",
+      "bytes": 10042
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial_briefing.py",
+      "blob": "f3f49735ab09f825fa217eeb50de1cb0691a27e1",
+      "bytes": 4508
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/historical-trends-check-receipt-2026-12-10.json",
+      "blob": "8e04a40cf9da79f0250d712145b408daf1681133",
+      "bytes": 657
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/historical-trends-checks.mjs",
+      "blob": "e86781bf044322905381a95d71dd5b2c06f845d4",
+      "bytes": 2685
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/historical-trends-input-2026-12-10.json",
+      "blob": "e8231857adebbc1ac2f4cb5d4b8326d2e2663b35",
+      "bytes": 222105
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/historical-trends-pilot-2026-12-10.json",
+      "blob": "43334bf3038c40f3d49f15b1d314956e16406a9d",
+      "bytes": 58409
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/historical-trends.mjs",
+      "blob": "5218b341a931bc0e612ecff47101e952d45e526e",
+      "bytes": 7384
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/test_edition_archive.py",
+      "blob": "1f560f9bb211b337f836670667c60e8772da78e5",
+      "bytes": 4288
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/test_edition_manifest.py",
+      "blob": "25fdb4d493e3c6bc781e05787d28b48b2edad6fc",
+      "bytes": 4838
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/test_filing_review.py",
+      "blob": "6b5c8d8a7ae0c6be75bf34cfe321e4cdb9f11df4",
+      "bytes": 2726
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/test_financial_briefing.py",
+      "blob": "299afe3347cc06145dda1ca1153279ec18a2079e",
+      "bytes": 3466
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/test_weekly_review.py",
+      "blob": "d86e9f26cf1278d71e0bf4be5d68431f5dbee0e5",
+      "bytes": 5252
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/weekly_review.py",
+      "blob": "9df45ebdf4bd0cfc3b15dc7287ac1ac89a54ac22",
+      "bytes": 3877
+    }
+  ],
+  "researchFileInventory": [
+    {
+      "path": "docs/research/european-infrastructure/CONTRACT-EVIDENCE-AND-RETENTION.md",
+      "blob": "3e7b141b446a4f2dbe4d54ed4c1d2de8ee0cb6f0",
+      "bytes": 670
+    },
+    {
+      "path": "docs/research/european-infrastructure/CROSS-BORDER-SUPPLIER-BATCH02.md",
+      "blob": "32883e0aaf350458f8c0c15da057006aed0e1533",
+      "bytes": 539
+    },
+    {
+      "path": "docs/research/european-infrastructure/CROSS-PLATFORM-DISCOVERY.md",
+      "blob": "60fa24f5aeca237b8646dcabba5c9403506bb8ae",
+      "bytes": 616
+    },
+    {
+      "path": "docs/research/european-infrastructure/ESEF-PUBLIC-CONTAINMENT.md",
+      "blob": "c07ac8ea5d4ff3753e9cfdb9fa97b89d302e6f12",
+      "bytes": 684
+    },
+    {
+      "path": "docs/research/european-infrastructure/ESEF-UNIT-INCIDENT.md",
+      "blob": "dca9fc872dfc0a98915feabe1955af1368bdb933",
+      "bytes": 919
+    },
+    {
+      "path": "docs/research/european-infrastructure/PRIMARY-STATEMENT-BATCH01.md",
+      "blob": "af1cb875a88b6c66a9ae85041220b0288321ac63",
+      "bytes": 445
+    },
+    {
+      "path": "docs/research/european-infrastructure/PROCUREMENT-HISTORY.md",
+      "blob": "8a651d340a6ccb9c54eb293c2157b8fc03f21d7d",
+      "bytes": 660
+    },
+    {
+      "path": "docs/research/european-infrastructure/README.md",
+      "blob": "9e691824c8576b84c1bd476950f389a659d4881d",
+      "bytes": 865
+    },
+    {
+      "path": "docs/research/european-infrastructure/TAURON-LOT-RECONCILIATION.md",
+      "blob": "bf246a07bfa41c56cc3e0c08ec4a74b68d777fb4",
+      "bytes": 258
+    },
+    {
+      "path": "docs/research/european-infrastructure/TAURON-SUPPLIER-LINK.md",
+      "blob": "a7d627af5c08aa6be22fb4584f01d9a13df238f0",
+      "bytes": 465
+    },
+    {
+      "path": "docs/research/european-infrastructure/agent-reconciliation-2026-12-10.json",
+      "blob": "a07f6f7f5e9e0a9482b282c8b030911cf3ccded0",
+      "bytes": 1344
+    },
+    {
+      "path": "docs/research/european-infrastructure/contract-evidence-2026-12-10.json",
+      "blob": "e64448e0517edb94ef98f13ea4786c8688716c7d",
+      "bytes": 6442
+    },
+    {
+      "path": "docs/research/european-infrastructure/coverage-and-evidence-2026-12-10.json",
+      "blob": "e7e8073dd1f46f76e2f87a6e0e4c9c9946ef971b",
+      "bytes": 15673
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-border-supplier-check-receipt.json",
+      "blob": "d103b0cbf426be30a8fee67ff0affeed1f3b5e25",
+      "bytes": 399
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-border-supplier-evidence-batch02.json",
+      "blob": "b7e9b3fefe57147e603c11e998111375bcefca22",
+      "bytes": 9115
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-border-supplier-validation.mjs",
+      "blob": "77c3bf3a4ede02d216d7b1ee966970eaefbe9cb7",
+      "bytes": 1480
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-platform-check-receipt-2026-12-10.json",
+      "blob": "b52e9a317256eba5b58839da9b4a3f55e2453dae",
+      "bytes": 452
+    },
+    {
+      "path": "docs/research/european-infrastructure/cross-platform-discovery-2026-12-10.json",
+      "blob": "1581f9ae12ac55b690cd7363987acbf4ed4d1bab",
+      "bytes": 61216
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-containment-integration-plan.json",
+      "blob": "1eecbfe9726af2755ae940a98e2532dd876a9b81",
+      "bytes": 1756
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-primary-verification-queue.json",
+      "blob": "6fa2f898f7a8d106edacd07486cee6599701f54a",
+      "bytes": 83219
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-public-hold-check-receipt.json",
+      "blob": "f275a8bbb2ba39c8f519842b86ea4de22bb62c81",
+      "bytes": 522
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-public-hold-checks.mjs",
+      "blob": "da550e5b1c83d1e9b44fc4e7aae2315a391f67bc",
+      "bytes": 1741
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-public-hold-preview.json",
+      "blob": "000d3d386545154ff55de31d7b5891a92135b993",
+      "bytes": 622
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-public-hold.mjs",
+      "blob": "ad742bb3aea1dc728caad2f91c193d9219f464f8",
+      "bytes": 1628
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-unit-audit-2026-12-10.json",
+      "blob": "a552782298eced76dd71405fb6530b8961fbb306",
+      "bytes": 67184
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-unit-audit-check-receipt.json",
+      "blob": "923fe6d5da44ae0a6d5c1a16cb3a8bb3a4cb5e01",
+      "bytes": 372
+    },
+    {
+      "path": "docs/research/european-infrastructure/esef-unit-audit.mjs",
+      "blob": "34b3a8691e0dd510cb90a192e41d53b4a94edf2e",
+      "bytes": 2427
+    },
+    {
+      "path": "docs/research/european-infrastructure/primary-document-archive-mapping.json",
+      "blob": "7289f7e6ba9312ad970e8e2f6a99c9a97f0232c8",
+      "bytes": 1586
+    },
+    {
+      "path": "docs/research/european-infrastructure/primary-statement-compare.mjs",
+      "blob": "3ad25529895af52b147bf147b28f1d12152bf5aa",
+      "bytes": 1760
+    },
+    {
+      "path": "docs/research/european-infrastructure/primary-statement-review-batch01.json",
+      "blob": "b59aac82e220ffc987f39b5df8fdb1485f4d85fa",
+      "bytes": 12009
+    },
+    {
+      "path": "docs/research/european-infrastructure/primary-statement-review-checks.json",
+      "blob": "e69da7b29a8932ff00163494e767b86700ad19d5",
+      "bytes": 379
+    },
+    {
+      "path": "docs/research/european-infrastructure/procurement-analysis.mjs",
+      "blob": "19435c2c52d03d8b99132ca3390f020f7085095f",
+      "bytes": 2123
+    },
+    {
+      "path": "docs/research/european-infrastructure/procurement-history-2026-12-10.json",
+      "blob": "f05b501229fb60e9e49571a2ed684e1c353264a1",
+      "bytes": 137311
+    },
+    {
+      "path": "docs/research/european-infrastructure/procurement-history-check-receipt-2026-12-10.json",
+      "blob": "6bed49f6c3869baff0b2d9a0d23d419236c1d9fc",
+      "bytes": 501
+    },
+    {
+      "path": "docs/research/european-infrastructure/procurement-history-checks.mjs",
+      "blob": "5bea3178c935d3c75dce5ddfee55b73e7ca2d1d5",
+      "bytes": 2246
+    },
+    {
+      "path": "docs/research/european-infrastructure/procurement-history.mjs",
+      "blob": "7a2bd0fbc231aa2b06691f05ce6c20e47bf2ca11",
+      "bytes": 5526
+    },
+    {
+      "path": "docs/research/european-infrastructure/research-retention-contract-v1.json",
+      "blob": "bba13c22084ed441e00027b778c8fea14736689e",
+      "bytes": 2268
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-lot-check-receipt.json",
+      "blob": "5bbb7ccc675ef248e3aa4335ebfff74e71f21841",
+      "bytes": 258
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-lot-reconciliation-2026-12-10.json",
+      "blob": "70a32bdb723428ee7d7f3d19dbe072f2c6d16103",
+      "bytes": 18962
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-lot-reconciliation.mjs",
+      "blob": "3c00fe62d5de13b6f09c02ad95bf617f68f0cd24",
+      "bytes": 1512
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-lot-validation.mjs",
+      "blob": "65283aad1e6469fc4255fa3b43f4d15277ece161",
+      "bytes": 786
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-reconciliation-check-receipt.json",
+      "blob": "a34988d4f6a4c7c8764a12bf8a2157b93b7d4802",
+      "bytes": 386
+    },
+    {
+      "path": "docs/research/european-infrastructure/tauron-supplier-lot-pilot-2026-12-10.json",
+      "blob": "c25a88637e4d5fd33611b2bdb18ad85d9ca0499b",
+      "bytes": 8075
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/COMPANY-PERFORMANCE-2026-12-10.md",
+      "blob": "ddbb13a012a89a7880ad9df498e857e849303b3f",
+      "bytes": 1333
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/EDITION-ARCHIVE.md",
+      "blob": "0d53c8ca5bbef07ebec48066ebf8ab130a4940c8",
+      "bytes": 2360
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/EDITION-MANIFEST.md",
+      "blob": "781eca54ab856bc93eb6daabdde136f299d0e0ec",
+      "bytes": 2738
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/FILING-REVIEW.md",
+      "blob": "bce79cd10230dae4a6ec9d5b8d988c5943f1be43",
+      "bytes": 2155
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/FINANCIAL-FILING-REVIEW-2026-12-10.md",
+      "blob": "35155d9e906c72732e831fd2fa3ba3c1b8422c52",
+      "bytes": 2855
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/FINANCIAL-SIGNALS-2026-12-10.md",
+      "blob": "5b5f326fc229bd267f62180331b0bc17f6e829f3",
+      "bytes": 1639
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/HISTORICAL-TRENDS-2026-12-10.md",
+      "blob": "5d064f9b0dd006f72a0e9611d30519f2f896150f",
+      "bytes": 1458
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/README.md",
+      "blob": "c2f67afd1e246b33d1745812148cefb93b356fca",
+      "bytes": 2761
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/WEEKLY-REVIEW.md",
+      "blob": "226f2b41e23db14a9df420a33559fed9758f1a6e",
+      "bytes": 2315
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/company-performance-2026-12-10.json",
+      "blob": "57868ce03757b018b22b20b4f227030d8433f5d4",
+      "bytes": 52148
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/edition-2026-12-10.json",
+      "blob": "408eee1500364b37cf328222a0d569ad29f06107",
+      "bytes": 806
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/edition_archive.py",
+      "blob": "5786764bded4e6cc6408428f010dc901c424302c",
+      "bytes": 3110
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/edition_manifest.py",
+      "blob": "0e8d3fa0ac0f4fccfa3e714f9572295d54261784",
+      "bytes": 4937
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/filing-inventory-2026-12-10.json",
+      "blob": "42a162bd961439399e680b6ceabfdd7a0d5c206b",
+      "bytes": 6439
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/filing-inventory-full-2026-12-10.json",
+      "blob": "217177b6cdfdd8f8604f7e45fee33787b1fecee7",
+      "bytes": 41406
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/filing_review.py",
+      "blob": "f7f5bb0f39106f0eef3f0842136f710cb922234e",
+      "bytes": 3195
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial-review-2026-12-10.json",
+      "blob": "819faf3faa5a610fae0fddffabfe1d81a7672917",
+      "bytes": 2115
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial-signals-check-receipt-2026-12-10.json",
+      "blob": "08fa8664bcbd261fe1e53185ceffba1499fd99c0",
+      "bytes": 1005
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial-signals-checks.mjs",
+      "blob": "452a2300844514f2a4752146aced9fc50648a15d",
+      "bytes": 3960
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial-signals-pilot-2026-12-10.json",
+      "blob": "251161c4f4a195aba8b0cd56c1218a2207db1318",
+      "bytes": 18334
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial-signals.mjs",
+      "blob": "22155c8397453d1ea62815dc30e9dbe947a85d28",
+      "bytes": 10042
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/financial_briefing.py",
+      "blob": "f3f49735ab09f825fa217eeb50de1cb0691a27e1",
+      "bytes": 4508
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/historical-trends-check-receipt-2026-12-10.json",
+      "blob": "8e04a40cf9da79f0250d712145b408daf1681133",
+      "bytes": 657
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/historical-trends-checks.mjs",
+      "blob": "e86781bf044322905381a95d71dd5b2c06f845d4",
+      "bytes": 2685
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/historical-trends-input-2026-12-10.json",
+      "blob": "e8231857adebbc1ac2f4cb5d4b8326d2e2663b35",
+      "bytes": 222105
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/historical-trends-pilot-2026-12-10.json",
+      "blob": "43334bf3038c40f3d49f15b1d314956e16406a9d",
+      "bytes": 58409
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/historical-trends.mjs",
+      "blob": "5218b341a931bc0e612ecff47101e952d45e526e",
+      "bytes": 7384
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/test_edition_archive.py",
+      "blob": "1f560f9bb211b337f836670667c60e8772da78e5",
+      "bytes": 4288
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/test_edition_manifest.py",
+      "blob": "25fdb4d493e3c6bc781e05787d28b48b2edad6fc",
+      "bytes": 4838
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/test_filing_review.py",
+      "blob": "6b5c8d8a7ae0c6be75bf34cfe321e4cdb9f11df4",
+      "bytes": 2726
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/test_financial_briefing.py",
+      "blob": "299afe3347cc06145dda1ca1153279ec18a2079e",
+      "bytes": 3466
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/test_weekly_review.py",
+      "blob": "d86e9f26cf1278d71e0bf4be5d68431f5dbee0e5",
+      "bytes": 5252
+    },
+    {
+      "path": "docs/research/financial-briefing-prototype/weekly_review.py",
+      "blob": "9df45ebdf4bd0cfc3b15dc7287ac1ac89a54ac22",
+      "bytes": 3877
+    }
+  ],
+  "sourcePins": {
+    "secInventory": {
+      "commit": "0c88057b604086e90361027256cc36366e0a1926",
+      "blob": "4fda98b6d96ab429b87adb07990ee85722035c3d"
+    },
+    "esef": {
+      "commit": "0c88057b604086e90361027256cc36366e0a1926",
+      "path": "data/fundamentals-esef-v1.json",
+      "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462"
+    },
+    "norway": {
+      "commit": "0c88057b604086e90361027256cc36366e0a1926",
+      "path": "docs/research/snapshots/brreg-2026-12-09-index.json",
+      "blob": "f1a931d231ca3c450257ee48255d56d2fb74e910"
+    },
+    "energy": {
+      "repository": "LordOfTheIdiot5/energy",
+      "commit": "f5635acc726c353635ae3777309d3d09a7564e65",
+      "procurementBlob": "772f391f589aff455372ddfbf09db5e15766ea3c",
+      "manufacturingBlob": "66f83c6a878115ac2d389a97501636a89b751797",
+      "gridSupplyBlob": "dd579090d67a554a67e5d9f6fa7eb06ce36608fb",
+      "energyProjectsBlob": "52e2c78ad4c85be99e0e8c196685213adedc2f32"
+    }
+  },
+  "coverage": {
+    "benchmarkListings": 521,
+    "secIssuers": 56,
+    "secFacts": 33341,
+    "secAccessionGroups": 1286,
+    "norwegianIssuers": 25,
+    "norwegianAccounts": 150,
+    "norwegianObservations": 1041,
+    "esefIssuers": 96,
+    "esefListingIds": 98,
+    "esefMetrics": 825,
+    "esefCompared": 75,
+    "esefConfirmedDiscrepancies": 9,
+    "esefDisplayExact": 59,
+    "esefRoundingConsistent": 7,
+    "esefPendingComparisons": 750,
+    "esefIssuersTouched": 20,
+    "esefApproved": 0,
+    "agentNewObservationRows": 221,
+    "agentPriorOrOlderObservations": 127,
+    "procurementNotices": 205,
+    "procurementHistoryDays": 37,
+    "procurementResultNotices": 76,
+    "procurementAttempted": 11,
+    "procurementUnreviewed": 65,
+    "tauronLots": 30,
+    "tauronWinnerAmountsReviewed": 23,
+    "tauronReviewedPLN": 197337000,
+    "tauronPrimaryVerified": 0,
+    "pgeRequestedUnits": 210,
+    "pgeRequestedNameplateMVA": 52.5,
+    "manufacturingProjects": 8,
+    "agentIndustrialEvidenceRecords": 33,
+    "recordedComponentCases": 870,
+    "previousRecordedComponentCases": 850,
+    "newAgentReportedNativeCases": 20,
+    "leadNewNativeCases": 0
+  },
+  "criticalIssues": [
+    {
+      "id": "P0-ESEF-UNITS",
+      "details": "NewCap nine amounts 1000x source statement. Same main blob; actual deployed exposure unchecked. No automated scaling; root cause open. Global hold research preview not wired or deployed; protect scheduled publisher and Pages artifact builder."
+    },
+    {
+      "id": "P0-ESEF-CONTEXT",
+      "details": "Ratos continuing EBIT vs total OCF is incompatible. Group EBIT alternative descriptive only. Exact machine facts unresolved."
+    },
+    {
+      "id": "P1-ARCHIVE",
+      "details": "Original primary source bytes not archived by these batches. Source-linked facts retained; N04/R2/D1 reuse conditional on rights, verified readback, approved integration and independent rollback protection."
+    },
+    {
+      "id": "P1-PROCUREMENT",
+      "details": "Primary TED access blocked; seven TAURON amounts held; 65 result notices unreviewed. No authenticated new signed values from secondary reports."
+    },
+    {
+      "id": "P1-RELEASE",
+      "details": "Native exact-input reruns, independent monotonic anchor, public native 10/11, composed baseline and browser verification, publication, TTM and valuation remain held."
+    }
+  ],
+  "resumeOrder": [
+    "Review A01-14 exact evidence and reconcile A02-14 when report appears.",
+    "P0 prepare separately authorized publication containment; preserve private collection and original history.",
+    "Continue financial verification and permitted original source retention; no commercial release before rights and integrity gates.",
+    "Expand procurement notice coverage, legal identities, quantity, voltage, MVA, delivery terms and true contract basis.",
+    "Normalize evidence into existing N48 research briefings and run native tests on exact inputs.",
+    "Develop premium historical intelligence and APIs after commercial rights and production acceptance."
+  ],
+  "constraints": [
+    "No extra spending",
+    "No merges or deployments",
+    "No new schedules or workflow dispatches",
+    "No database exports",
+    "No live Cloudflare source attempts",
+    "No automatic commercial publication or trading",
+    "Preserve original and corrected revisions separately"
+  ],
+  "limitations": [
+    "Git references are not an independent immutable backup.",
+    "Unavailable original source bytes cannot be saved by recording links.",
+    "Case count combines agent reports and is not unified acceptance; no native suite rerun here.",
+    "Scope excludes unreviewed repositories and external storage."
+  ],
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}
