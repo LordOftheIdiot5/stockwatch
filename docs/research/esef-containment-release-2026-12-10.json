@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "esef_containment_release_candidate",
+  "baseline": "809a6a02d18b175569fdb70bb828fba7b06eb437",
+  "agentCandidate": "e58fc73fe703b9a9c43621b4f62daf54b2950f2a",
+  "sourcePins": [
+    {
+      "path": "scripts/esef_public_fundamentals.py",
+      "blob": "6cffa7374c1ba8ce075c9f018d6b92cb00ad272f"
+    },
+    {
+      "path": "scripts/build_public_pages_v122.py",
+      "blob": "e7abf8222c49ca7417c471358fd22d620baf0ee0"
+    },
+    {
+      "path": "scripts/verify_pages_release.py",
+      "blob": "7f906ab74da908d169528ecec6ca7dd13db0af32"
+    },
+    {
+      "path": "tests/test_public_pages_v122.py",
+      "blob": "f3cbc394d55c22e7d601c28ac1e85ff3b7a2a09e"
+    },
+    {
+      "path": "tests/test_verify_pages_release.py",
+      "blob": "0d0061c72419c80d5d910fe8d3d2b000a3734b33"
+    },
+    {
+      "path": "sw2/company-v2.js",
+      "blob": "bf9deddd86e81747953728f06c3a7df52beda270"
+    },
+    {
+      "path": "data/fundamentals-esef-v1.json",
+      "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462"
+    },
+    {
+      "path": "scripts/public-pages-manifest-v122.json",
+      "blob": "d76211bee94ce40fae616e587ddaddb1cdb95227"
+    }
+  ],
+  "retainedCorpus": {
+    "issuers": 96,
+    "listings": 98,
+    "observations": 825
+  },
+  "checks": {
+    "sourcePatchAnchors": "all exact unique anchors matched",
+    "manifestContainsEsef": true,
+    "nativeTests": "not run",
+    "browser": "not run",
+    "production": "not run"
+  },
+  "scope": [
+    "scheduled publisher main output hold",
+    "artifact projection before output creation",
+    "post-deploy parity expected held bytes",
+    "company preview ignores cached ESEF amounts and distinguishes SEC",
+    "native test candidates"
+  ],
+  "limitations": [
+    "No change to current main or existing deployed/cached bytes; historic Git objects remain.",
+    "Not full alternate-consumer inventory or authenticated release acceptance.",
+    "No source data recovery or permission grant; full existing regression and independent review needed.",
+    "Rollback must keep public hold until reviewed replacement, not simply re-expose old figures."
+  ],
+  "productionAuthorized": false
+}

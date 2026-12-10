@@ -1,6 +1,14 @@
-import importlib.util,tempfile,unittest
+import importlib.util,tempfile,unittest,sys,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+from esef_publication_hold import PATH as ESEF_PATH, expected_public_bytes
+
+def fixture(path,raw):
+    if path==ESEF_PATH:
+        return json.dumps({"schemaVersion":1,"dataset":"esef-annual-fundamentals","asOf":"2026-12-10","companies":[{"metrics":{"assets":"1000"}}]}).encode()
+    return raw
+
 sp=importlib.util.spec_from_file_location("verify_pages_release",ROOT/"scripts/verify_pages_release.py")
 m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
 class Tests(unittest.TestCase):
@@ -11,11 +19,11 @@ class Tests(unittest.TestCase):
                 m.ROOT=Path(d)
                 for p in m.PATHS:
                     (m.ROOT/p).parent.mkdir(parents=True, exist_ok=True)
-                    (m.ROOT/p).write_bytes(("<html>"+p+"</html>").encode())
+                    (m.ROOT/p).write_bytes(fixture(p,("<html>"+p+"</html>").encode()))
                 attempts=[]
                 def fetch(p,n):
                     attempts.append((p,n))
-                    return b"stale" if n==1 else (m.ROOT/p).read_bytes()
+                    return b"stale" if n==1 else expected_public_bytes(p,(m.ROOT/p).read_bytes())
                 result=m.check(attempts=2,interval=0,fetch=fetch,probe=lambda p,n:404)
                 self.assertTrue(all(x["match"] for x in result.values()))
                 self.assertEqual(len(attempts),2*len(m.PATHS))
@@ -27,7 +35,7 @@ class Tests(unittest.TestCase):
                 m.ROOT=Path(d)
                 for p in m.PATHS:
                     (m.ROOT/p).parent.mkdir(parents=True, exist_ok=True)
-                    (m.ROOT/p).write_text(p)
+                    (m.ROOT/p).write_bytes(fixture(p,p.encode()))
                 with self.assertRaisesRegex(RuntimeError,"do not match"):
                     m.check(attempts=1,interval=0,fetch=lambda p,n:b"wrong",probe=lambda p,n:404)
             finally:m.ROOT=prior
@@ -67,11 +75,11 @@ class Tests(unittest.TestCase):
                 m.ROOT=Path(d)
                 for p in m.PATHS:
                     (m.ROOT/p).parent.mkdir(parents=True,exist_ok=True)
-                    (m.ROOT/p).write_bytes(b"public")
+                    (m.ROOT/p).write_bytes(fixture(p,b"public"))
                 for code in (200,301,302,403,429,500,522,None):
                     with self.subTest(code=code),self.assertRaises(RuntimeError):
-                        m.check(attempts=1,interval=0,fetch=lambda p,n:b"public",probe=lambda p,n:code)
-                result=m.check(attempts=1,interval=0,fetch=lambda p,n:b"public",probe=lambda p,n:410)
+                        m.check(attempts=1,interval=0,fetch=lambda p,n:expected_public_bytes(p,(m.ROOT/p).read_bytes()),probe=lambda p,n:code)
+                result=m.check(attempts=1,interval=0,fetch=lambda p,n:expected_public_bytes(p,(m.ROOT/p).read_bytes()),probe=lambda p,n:410)
                 self.assertEqual({p for p,v in result.items() if v.get("excluded")},set(m.EXCLUDED_PATHS))
             finally:m.ROOT=prior
     def test_actual_http_probe_uses_get_without_reading_body(self):

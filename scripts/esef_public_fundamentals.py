@@ -132,6 +132,8 @@ def main() -> None:
                           config=Config(signature_version="s3v4", connect_timeout=15, read_timeout=45, retries={"max_attempts": 2}))
     state = load_prior(client)  # read-only: verifies the pointer, digest and shape
     doc = project(state, inventory_ids(), valid_lei=valid_lei, report_url=report_url, numeric=numeric)
+    from esef_publication_hold import hold
+    doc = hold(doc)
     changed = write_if_changed(doc)
     print("ESEF_PUBLIC " + json.dumps({**doc["coverage"], "asOf": doc["asOf"], "changed": changed}), flush=True)
 

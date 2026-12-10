@@ -122,12 +122,13 @@ function renderCompany(u, all, news) {
        <a class="nk-button nk-button--ghost" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a>
        ${safeUrl(u.listingSource) ? `<a class="cp-out" href="${esc(u.listingSource)}" target="_blank" rel="noopener noreferrer">Listing on the exchange website ↗</a>` : ""}</div>`;
   const holds = [["Identity (exchange, ISIN, FIGI)", !!(u.isin || u.figi || u.mic)], ["Sector", !!u.sector], ["Daily price and signals", !!c], ["End-of-day close (Marketstack)", !!u.ms],
-    ["News archive", mine.length > 0 || (u.newsRecords || 0) > 0], ["Annual report figures (ESEF or SEC)", !!(u.fund || u.fundamentalsAvailable)], ["Operating metrics", !!u.operatingMetricsAvailable]];
+    ["News archive", mine.length > 0 || (u.newsRecords || 0) > 0], ["Annual report figures (ESEF or SEC)", !!u.fund], ["Operating metrics", !!u.operatingMetricsAvailable]];
   const peers = all.filter((x) => x.id !== u.id && x.sector && x.sector === u.sector).sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || a.name.localeCompare(b.name)).slice(0, 12);
   $("cp-view").innerHTML = `<div class="cp-grid">
       <div class="cp-main">
         ${priceCard}
         ${fundCard(u.fund)}
+        ${!u.fund && u.esefHeld ? '<div class="nk-card cp-fund"><p class="nk-label">European annual report figures</p><p class="nk-meaning">Temporarily withheld pending primary-statement and accounting-unit verification. Unavailable does not mean zero.</p></div>' : ""}
         <section class="cp-news" aria-labelledby="cp-news-h"><div class="sw2-head"><h2 id="cp-news-h">News and filings</h2><a class="sw2-more" href="news-preview.html?company=${encodeURIComponent(u.id)}">All news for ${esc(u.name)} →</a></div>
           <ul class="sw2-news cp-newslist">${mine.slice(0, 15).map((x) => {
             const link = safeUrl(x.url), text = x.english || x.headline, lang = x.english || !x.lang || x.lang === "en" ? "" : x.lang.toUpperCase();
@@ -154,7 +155,8 @@ async function main() {
   const all = universe(d), news = newsRows(d);
   for (const r of d.ms?.rows || []) { const u = all.find((x) => x.id === r.listingId && !x.c); if (u) u.ms = r; }
   for (const f of d.sec?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = { ...f, kind: "sec" }; }
-  for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u && !u.fund) u.fund = f; }
+  // Global hold: ignore cached/pre-containment ESEF values. SEC stays independent.
+  for (const u of all) u.esefHeld = !u.fund && !!(d.fund?.publicationStatus === "held_pending_primary_verification" || d.fund?.companies?.length);
   const f = $("cp-fresh"); if (d.signals?.generated) { f.dataset.fresh = "fresh"; f.lastElementChild.textContent = "Updated " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
   const u = id && all.find((x) => x.id === id || x.c?.ticker === id);
   if (id && !u) { $("cp-title").textContent = "Company not found"; $("cp-lede").innerHTML = `We do not track “${esc(id)}”. <a href="company-preview.html">See all companies</a>.`; return; }
