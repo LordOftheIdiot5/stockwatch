@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T04:49:03Z",
+  "generated": "2026-12-10T20:14:30Z",
   "sourceUrl": "https://www.openfigi.com/api/documentation",
   "notice": "Reference records only; not independently verified primary listings or monitored prices. Per-venue results may overlap at issuer or share-class level.",
   "venues": {
@@ -7,47 +7,49 @@
       "status": "ok",
       "records": 1321,
       "complete": true,
-      "checkedAt": "2026-12-10T04:47:20Z"
+      "checkedAt": "2026-12-10T20:12:05Z"
     },
     "XSTO": {
       "status": "ok",
       "records": 421,
       "complete": true,
-      "checkedAt": "2026-12-10T04:47:38Z"
+      "checkedAt": "2026-12-10T20:12:24Z"
     },
     "XCSE": {
       "status": "ok",
       "records": 116,
       "complete": true,
-      "checkedAt": "2026-12-10T04:47:46Z"
+      "checkedAt": "2026-12-10T20:12:32Z"
     },
     "XHEL": {
-      "status": "error",
-      "records": 156,
-      "errorType": "ValueError"
+      "status": "ok",
+      "records": 155,
+      "complete": true,
+      "checkedAt": "2026-12-10T20:12:39Z"
     },
     "XETR": {
       "status": "partial",
       "records": 105,
       "complete": false,
-      "checkedAt": "2026-12-10T04:48:20Z"
+      "checkedAt": "2026-12-10T20:13:12Z"
     },
     "XPAR": {
       "status": "ok",
-      "records": 742,
+      "records": 741,
       "complete": true,
-      "checkedAt": "2026-12-10T04:48:49Z"
+      "checkedAt": "2026-12-10T20:13:43Z"
     },
     "XAMS": {
       "status": "ok",
       "records": 124,
       "complete": true,
-      "checkedAt": "2026-12-10T04:48:56Z"
+      "checkedAt": "2026-12-10T20:13:50Z"
     },
     "XLON": {
-      "status": "error",
+      "status": "partial",
       "records": 474,
-      "errorType": "ValueError"
+      "complete": false,
+      "checkedAt": "2026-12-10T20:14:26Z"
     }
   },
   "records": [
@@ -5771,18 +5773,6 @@
       "venue": "Helsinki",
       "shareClassFIGI": "BBG001SFQ0R5",
       "compositeFIGI": "BBG000KGTC03",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG026SD72N8",
-      "name": "T-DRILL OYJ",
-      "ticker": "TDRILL",
-      "mic": "XHEL",
-      "venue": "Helsinki",
-      "shareClassFIGI": "BBG001TS2GS6",
-      "compositeFIGI": "BBG001BQ24W1",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -11752,30 +11742,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG00JDY7NN6",
-      "name": "2020 BULKERS LTD",
-      "ticker": "2020",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG00JDY7NQ3",
-      "compositeFIGI": "BBG00JDY7NM7",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG00PQ158S0",
-      "name": "2020 BULKERS LTD",
-      "ticker": "2020NOK",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG00JDY7NQ3",
-      "compositeFIGI": "BBG00PQ158D6",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG00PQ0CB70",
       "name": "24 IANUARIE SA PLOIESTI",
       "ticker": "IANYRON",
@@ -12215,6 +12181,30 @@
       "venue": "Oslo",
       "shareClassFIGI": "BBG001S9HPY6",
       "compositeFIGI": "BBG00PQ2VY93",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG00JDY7NN6",
+      "name": "AHTS GROUP LTD",
+      "ticker": "AHTS",
+      "mic": "XOSL",
+      "venue": "Oslo",
+      "shareClassFIGI": "BBG00JDY7NQ3",
+      "compositeFIGI": "BBG00JDY7NM7",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG00PQ158S0",
+      "name": "AHTS GROUP LTD",
+      "ticker": "2020NOK",
+      "mic": "XOSL",
+      "venue": "Oslo",
+      "shareClassFIGI": "BBG00JDY7NQ3",
+      "compositeFIGI": "BBG00PQ158D6",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -35123,18 +35113,6 @@
       "venue": "Paris",
       "shareClassFIGI": "BBG001SDX029",
       "compositeFIGI": "BBG000BQGN92",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG000LBJ279",
-      "name": "SOCIETE FERMIERE DU CASINO",
-      "ticker": "FCMC",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG001SDJ267",
-      "compositeFIGI": "BBG000LBJ1J8",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
