@@ -1,0 +1,18 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {project}=require('./admission-readiness.cjs');
+const id='grid:XBRU:CENER';
+const flags={executionAuthorized:false,collectionAuthorized:false,retentionAuthorized:false,publicationAuthorized:false};
+const taskRows=[['identity','evidence_present','scripts/gleif_isin_lei.py'],['price','review_authorized_price_route','scripts/euronext_free_display.py'],['historical_prices','review_retention_and_collect','scripts/euronext_archive_preflight.py'],['news','match_issuer_and_collect','scripts/news_universe.py'],['financials','resolve_issuer_then_collect_filings','scripts/esef_filing_index.py'],['sector','classification_present',null],['description','build_source_linked_profile',null],['operating','review_sector_metrics',null],['issuer_identity','verify_lei_and_issuer_scope',null],['corporate_actions','verify_effective_dates_and_share_basis',null],['earnings_dividends','verify_disclosures_and_entitlement_dates',null],['contracts_capacity','verify_orders_backlog_and_facility_events',null],['briefing','verify_financial_inputs_rights_and_edition_gate','scripts/nordl_briefing_n48.py']];
+const plan={schemaVersion:1,kind:'post_benchmark_enrichment_review_plan',frozenBenchmark:521,plannedListings:1,researchUniverse:522,records:[{id,isin:'BE0974303357',mic:'XBRU',name:'Cenergy Holdings S.A.',issuerId:null,secondaryListings:[{mic:'XATH',symbol:'CENER',isin:'BE0974303357'}],priceRoute:'euronext',benchmarkMember:false,tasks:taskRows.map(([kind,reviewStep,existingAdapter])=>({id:id+'|'+kind,kind,reviewStep,existingAdapter,state:'review_only',...flags}))}],rejected:[],executionAuthorized:false,notice:'Review proposals only. No collector activation, verified issuer ID, price observation, financial publication or rights grant.'};
+const evidence={scope:'offline_review_only',liveAccountBudgetVerified:false,archiveProductionAccepted:false,financialPublicationApproved:false,commercialPriceRightsApproved:false};
+const run=(f=()=>{},e=evidence)=>{const p=structuredClone(plan);f(p);return project(p,e)};
+const held=r=>assert.ok(r.readyForExecution===0&&r.heldTasks===13&&r.productionAuthorized===false&&r.rows.every(x=>Object.keys(flags).every(k=>x[k]===false)));
+test('Cenergy receipt fields: all 13 tasks held',()=>held(run()));
+test('four task permission escalations rejected',()=>{for(const k of Object.keys(flags))assert.throws(()=>run(p=>p.records[0].tasks[0][k]=true))});
+test('four forged evidence approvals rejected',()=>{for(const k of Object.keys(evidence).filter(k=>k!=='scope'))assert.throws(()=>run(undefined,{...evidence,[k]:true}))});
+test('duplicate task rejected',()=>assert.throws(()=>run(p=>p.records[0].tasks[1]=p.records[0].tasks[0])));
+test('replay deterministic, not execution deduplication',()=>assert.deepEqual(run(),run()));
+test('negative control: checksum-invalid ISIN accepted as held',()=>held(run(p=>p.records[0].isin='BE0974303358')));
+test('negative control: changed adapter and alias accepted but no grant',()=>held(run(p=>{p.records[0].tasks[0].existingAdapter='arbitrary';p.records[0].secondaryListings=[{mic:'XATH',isin:'WRONG'}]})));
+test('unrecognized commercial rights flag cannot grant permission',()=>held(run(p=>p.records[0].tasks[0].commercialRedistributionAuthorized=true)));
