@@ -4,12 +4,17 @@ const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const norm=x=>String(x??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/ß/g,'ss').trim();
 const safe=x=>{try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const local=(p,k,v)=>p+'?'+k+'='+encodeURIComponent(v);
+function validPostBenchmarkListing(r){
+ if(!r||r.benchmarkMember!==false||r.baselineMember!==false||r.admissionStatus!=='owner_requested_research_listing'||r.priceStatus!=='not_connected'||r.priceDate!==null||r.financialEvidence!==null||typeof r.name!=='string'||!r.name.trim()||typeof r.market!=='string'||!r.market.trim()||!/^grid:[A-Z0-9]{4}:[A-Za-z0-9.]+$/.test(r.id)||r.id!=='grid:'+r.mic+':'+r.symbol||!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(r.isin||''))return false;
+ const digits=r.isin.replace(/[A-Z]/g,c=>String(c.charCodeAt(0)-55));if([...digits].reverse().reduce((s,c,i)=>{const n=Number(c)*(i%2?2:1);return s+(n>9?n-9:n)},0)%10!==0)return false;
+ return Array.isArray(r.secondaryListings)&&r.secondaryListings.every(x=>x&&x.isin===r.isin&&/^[A-Z0-9]{4}$/.test(x.mic||'')&&x.mic!==r.mic&&typeof x.symbol==='string'&&/^[A-Za-z0-9.]+$/.test(x.symbol)&&typeof x.market==='string'&&x.market.trim())&&new Set(r.secondaryListings.map(x=>x.mic+':'+x.symbol)).size===r.secondaryListings.length;
+}
 function build(i={}){
  const m=new Map(),add=(kind,id,title,detail,href,terms=[])=>{if(id&&title&&href)m.set(kind+':'+id,{kind,id,title,detail,href,terms:terms.filter(Boolean).join(' ')})};
  const ids=new Map((i.issuers?.entities||[]).map(r=>[r.ticker,r])),figis=new Map((i.candidates?.figiCandidates||[]).map(r=>[r.ticker,r]));
  for(const r of i.watchlist?.tickers||[]){const a=ids.get(r.ticker),f=figis.get(r.ticker);add('Company',r.ticker,r.name,[r.ticker,r.exchange,r.sector].join(' · '),local('company.html','ticker',r.ticker),[a?.isin,a?.previousTicker,f?.figi,f?.shareClassFIGI,f?.compositeFIGI])}
  const gridBase=Array.isArray(i.gridListings?.records)?i.gridListings.records:[],gridExtra=Array.isArray(i.gridListings?.postBenchmarkRecords)?i.gridListings.postBenchmarkRecords:[],gridIds=new Set(gridBase.map(r=>r.id)),gridIsins=new Set(gridBase.map(r=>r.isin).filter(Boolean)),gridAll=[...gridBase];
- for(const r of gridExtra){if(!r||r.benchmarkMember!==false||r.admissionStatus!=='owner_requested_research_listing'||!r.isin||gridIds.has(r.id)||gridIsins.has(r.isin))continue;gridIds.add(r.id);gridIsins.add(r.isin);gridAll.push(r);}
+ for(const r of gridExtra){if(!validPostBenchmarkListing(r)||gridIds.has(r.id)||gridIsins.has(r.isin))continue;gridIds.add(r.id);gridIsins.add(r.isin);gridAll.push(r);}
  for(const r of gridAll){if(!r.id||!r.name||r.priceStatus!=='not_connected')continue;add('Company',r.id,r.name,[r.symbol,r.mic,r.market,'Research listing · quote not connected'].join(' · '),local('company.html','ticker',r.id),[r.isin,r.description,r.sector,...(r.secondaryListings||[]).flatMap(s=>[s.mic,s.symbol,s.market])])}
  for(const r of i.directory?.records||[]){if(!r.figi||!r.mic)continue;add('Instrument',r.mic+':'+r.figi,r.name,[r.ticker,r.mic,'Reference only · not verified active listing'].join(' · '),local('directory.html','q',r.figi),[r.figi,r.shareClassFIGI,r.compositeFIGI,r.securityType,r.venue])}
  for(const r of i.news?.items||[])add('News',r.id,r.headline||r.english,[r.ticker,r.publisher,r.published,r.match].filter(Boolean).join(' · '),safe(r.url),[r.name,r.english,r.type,r.category]);

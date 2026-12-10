@@ -37,7 +37,16 @@ with sync_playwright() as p:
   assert profile.get_by_text("BE0974303357",exact=True).count()==1
   assert profile.get_by_text("XATH / CENER",exact=True).count()==1
   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+  assert profile.get_by_text("Secondary exchange evidence",exact=False).count()==1
+  assert page.locator(".sw-company-delayed").count()==0
   page.screenshot(path=str(OUT/f"cenergy-{width}.png"))
+  page.goto(URL+"stocks.html?coverage=all&q=Cenergy",wait_until="domcontentloaded")
+  page.wait_for_function("document.getElementById('stockCount')?.textContent.includes('1 of 522 research listings')")
+  assert page.get_by_text("frozen 521-listing price recovery benchmarks",exact=False).count()==1
+  assert page.locator("#stocksRows a[href*='grid%3AXBRU%3ACENER']").count()==1
+  assert page.locator("#stocksRows a[href*='BE0974303357-XBRU']").count()==1
+  page.locator("#stocksRows a[href*='grid%3AXBRU%3ACENER']").click()
+  page.locator("#grid-company-profile").wait_for()
   assert not errors,errors
   page.close()
  browser.close()
