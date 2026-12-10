@@ -54,5 +54,58 @@ export async function runCases(f){
   const x=clone();x.run.conclusion='failure';
   return (await reviewExactAttempt('workflow-alert',x.event,transport(x))).decision==='failure_review_candidate';
  });
+ const archive=x=>{
+  x.event.workflowPath=x.run.path='.github/workflows/private-observation-archive.yml';
+  x.event.workflowId=x.run.workflow_id=421820942;
+  x.run.name='Private daily observation archive';x.run.event='schedule';
+  return x;
+ };
+ const failed=(x,conclusion='cancelled')=>{x.run.conclusion=conclusion;x.jobs=[];return x};
+ const diagnostic=(y,expected)=>y.decision===expected&&y.authorizesExecution===false&&y.operationalEffectVerified===false&&y.jobEvidence==='not_requested_failure_diagnostic';
+ for(const conclusion of ['cancelled','startup_failure','timed_out']){
+  await check('zero-job '+conclusion+' incident preserved',async()=>{
+   const x=failed(clone(),conclusion);return diagnostic(await reviewExactAttempt('workflow-alert',x.event,transport(x)),'failure_review_candidate');
+  });
+  await check('zero-job '+conclusion+' archive diagnostic preserved',async()=>{
+   const x=failed(archive(clone()),conclusion);return diagnostic(await reviewExactAttempt('d1-archive-health',x.event,transport(x)),'archive_health_review_candidate');
+  });
+ }
+ await check('failure diagnostics do not depend on jobs endpoint',async()=>{
+  const x=failed(clone()),get=transport(x);let calls=0;
+  const y=await reviewExactAttempt('workflow-alert',x.event,async u=>{if(u.includes('/jobs?')){calls++;throw Error('jobs API unavailable')}return get(u)});
+  return calls===0&&diagnostic(y,'failure_review_candidate');
+ });
+ await check('success cannot bypass job inventory',async()=>{
+  const x=clone();x.jobs=[];
+  return (await reviewExactAttempt('production-health',x.event,transport(x))).decision==='hold';
+ });
+ await check('cancelled operational consumer held',async()=>{
+  const x=failed(clone());
+  return (await reviewExactAttempt('production-health',x.event,transport(x))).decision==='hold';
+ });
+ await check('diagnostic latest rerun race held',async()=>{
+  const x=failed(clone()),get=transport(x);let reads=0;
+  return (await reviewExactAttempt('workflow-alert',x.event,async u=>u===currentPath&&++reads===2?{...x.run,run_attempt:x.run.run_attempt+1}:get(u))).decision==='hold';
+ });
+ await check('failure attempt metadata unavailable held',async()=>{
+  const x=failed(clone()),get=transport(x);
+  return (await reviewExactAttempt('workflow-alert',x.event,async u=>{if(u===path)throw Error('metadata unavailable');return get(u)})).decision==='hold';
+ });
+ await check('unknown archive conclusion held',async()=>{
+  const x=failed(archive(clone()),'unrecognized');
+  return (await reviewExactAttempt('d1-archive-health',x.event,transport(x))).decision==='hold';
+ });
+ await check('diagnostic wrong workflow name held',async()=>{
+  const x=failed(clone());x.run.name='Not Pages';
+  return (await reviewExactAttempt('workflow-alert',x.event,transport(x))).decision==='hold';
+ });
+ await check('diagnostic wrong numeric identity held',async()=>{
+  const x=failed(clone());x.run.repository.id++;
+  return (await reviewExactAttempt('workflow-alert',x.event,transport(x))).decision==='hold';
+ });
+ await check('intentional no-op not an incident',async()=>{
+  const x=clone();x.run.conclusion='success';
+  return (await reviewExactAttempt('workflow-alert',x.event,transport(x))).decision==='hold';
+ });
  return results;
 }

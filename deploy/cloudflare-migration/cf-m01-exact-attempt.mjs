@@ -36,11 +36,38 @@ export async function readExactAttempt(event,get){
  ensure(last.conclusion===run.conclusion&&last.event===run.event&&last.name===run.name,'attempt changed');
  return {event:e,run,jobs,inventory:{complete:true,runId:run.id,attempt:run.run_attempt,totalCount:total}};
 }
+const failureConclusions=new Set(['failure','timed_out','cancelled','action_required','startup_failure','stale']);
+const recognizedOrigins=new Set(['push','schedule','workflow_dispatch','workflow_run']);
+const diagnosticConsumer=c=>c==='workflow-alert'||c==='d1-archive-health';
+function consistentRun(e,r,expected){
+ checkRun(e,r);
+ ensure(r.conclusion===expected.conclusion&&r.event===expected.event&&r.name===expected.name,'latest run changed');
+}
+function normalizeIdentity(x){
+ x.event.repository=REPO;
+ x.run.repository.full_name=REPO;x.run.head_repository.full_name=REPO;
+ return x;
+}
+// A failed or cancelled run can legitimately finish before any job starts.
+// Diagnostic metadata is not proof of an executed job, acquisition or write.
+// Avoid consulting jobs at all in this narrowly scoped failure branch.
+async function reviewFailureDiagnostic(consumer,e,first,currentPath,get){
+ const attemptPath=currentPath+'/attempts/'+e.attempt;
+ const run=copy(await get(attemptPath));consistentRun(e,run,first);
+ const last=copy(await get(currentPath));consistentRun(e,last,run);
+ ensure(recognizedOrigins.has(run.event)&&failureConclusions.has(run.conclusion),'unsupported failure context');
+ const decision=reviewCompletion({consumer,...normalizeIdentity({event:e,run})});
+ return {...decision,jobEvidence:'not_requested_failure_diagnostic',operationalEffectVerified:false};
+}
 export async function reviewExactAttempt(consumer,event,get){
  try{
   const e=copy(event);checkEvent(e);
   const currentPath='/repos/'+REPO+'/actions/runs/'+e.runId;
   const first=copy(await get(currentPath));checkRun(e,first);
+  if(diagnosticConsumer(consumer)){
+   if(failureConclusions.has(first.conclusion))return await reviewFailureDiagnostic(consumer,e,first,currentPath,get);
+   ensure(first.conclusion==='success'||first.conclusion==='skipped'||first.conclusion==='neutral','unknown diagnostic conclusion');
+  }
   const x=await readExactAttempt(e,get);
   const last=copy(await get(currentPath));checkRun(e,last);
   for(const current of [first,last]){
@@ -48,8 +75,6 @@ export async function reviewExactAttempt(consumer,event,get){
   }
   ensure(['push','schedule','workflow_dispatch','workflow_run'].includes(x.run.event),'unsupported origin event');
   // Normalize only after numeric identity checks. Never relax the old gate's other checks.
-  x.event.repository=REPO;
-  x.run.repository.full_name=REPO;x.run.head_repository.full_name=REPO;
-  return reviewCompletion({consumer,...x});
+  return reviewCompletion({consumer,...normalizeIdentity(x)});
  }catch{return {decision:'hold',reason:'attempt_evidence_unavailable_or_invalid',authorizesExecution:false};}
 }
