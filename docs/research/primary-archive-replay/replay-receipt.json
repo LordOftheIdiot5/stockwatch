@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "native_local_python_regression",
+  "asOf": "2026-12-10",
+  "python": "3.13.5",
+  "command": "python -B -m unittest -v test_replay",
+  "source": {
+    "commit": "e58fc73fe703b9a9c43621b4f62daf54b2950f2a",
+    "blob": "9bd4429b881a32a3c1b913ffdde2925d53fb1abc",
+    "sha256": "db056eca62832b8c7e88c572692ae2a3302d52a52e102872f033c3bc2880590a",
+    "bytes": 8116
+  },
+  "candidate": {
+    "blob": "8c92161d1c0e4bf1777c2b29429205b9d2387fd6",
+    "sha256": "7630e8ece482548a055e018634555ae712542db5c16700bf7d33c11f8cd3d1c3"
+  },
+  "test": {
+    "blob": "a076ccac5475e049f8473f556e7228b6c2d5ca19",
+    "sha256": "0d17bf27ddabceca2813720fa3f12357613718a782db12b3c6a2d954399cc7c7"
+  },
+  "baseline": {
+    "exitCode": 1,
+    "tests": 15,
+    "passed": 7,
+    "failed": 8,
+    "failedNames": [
+      "test_append_head_observed_corrupt",
+      "test_append_head_previous_corrupt",
+      "test_append_head_revision_corrupt",
+      "test_replay_noninitial_previous_missing",
+      "test_replay_observed_corrupt",
+      "test_replay_previous_corrupt",
+      "test_replay_revision_corrupt",
+      "test_replay_source_corrupt"
+    ],
+    "logSha256": "5f082646c333f292e989fea6b05d5162116eafe200469fe97fdeb3eab799a3d5",
+    "fullLogCommitted": false
+  },
+  "patched": {
+    "exitCode": 0,
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "logBlob": "525ecda2122a2e6259ffb3b113671bd2eea1c4fa",
+    "logSha256": "e1a2c594ccf5351d4962d44f99e881b0fb1f51982806edabda60a1e5b21950c6"
+  },
+  "negativeControl": "Whole local SQLite restore still permits replay; test passes to document known failure mode, not protection.",
+  "newDistinctMethodsConservative": 8,
+  "otherSeven": "Overlap/related coverage or negative control, not added to aggregate. Prior agent suite not rerun.",
+  "previousRecordedComponentCases": 914,
+  "recordedComponentCases": 922,
+  "scope": "Synthetic local storage and SQLite, exact reconstructed agent archive bytes. Indexed row and latest selected head match receipt; no global chain verification or external rollback protection.",
+  "productionAuthorized": false,
+  "publicationAuthorized": false
+}
