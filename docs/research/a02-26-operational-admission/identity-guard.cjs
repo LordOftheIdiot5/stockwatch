@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {blob}=require('../a02-22-real-economy/retained-runner.cjs');
 const raw=fs.readFileSync(path.join(__dirname,'identity-policy.json'));
-if(blob(raw)!=='d4acb5ecf688f7c417bef8cf4e4ea89b31f9ff71')throw Error('identity policy pin');
+if(blob(raw)!=='eee25aa313cd83b0d80e5f2fbd7677f2d4913d84')throw Error('identity policy pin');
 const policy=JSON.parse(raw);
 const norm=x=>String(x??'').normalize('NFKD').replace(/\p{M}/gu,'').toUpperCase().replace(/[^\p{L}\p{N}]/gu,'');
 function guard(request,review){
@@ -12,7 +12,7 @@ function guard(request,review){
   const names=[name,...aliases].map(norm);
   return [c.name,v.legalName].some(n=>names.includes(norm(n)))||
    Boolean(entity&&(entity===v.entityId||entity===`entity:${c.country}:${c.registrationNumber}`))||
-   Boolean(mic&&symbol&&norm(mic)===norm(c.mic)&&norm(symbol)===norm(c.symbol))||
+   Boolean(mic&&symbol&&[mic,...(policy.additionalVenueMatches[key]??[])].map(norm).includes(norm(c.mic))&&norm(symbol)===norm(c.symbol))||
    Boolean(isin&&(isin===c.isin||isin===v.security?.isin))||
    (Array.isArray(request?.possibleExistingListingIds)&&existing.some(id=>request.possibleExistingListingIds.includes(id)));
  });
