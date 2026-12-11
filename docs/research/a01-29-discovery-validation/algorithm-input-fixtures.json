@@ -1,0 +1,943 @@
+{
+  "schemaVersion": 1,
+  "kind": "A02 review-only deterministic expected-output contract",
+  "synthetic": true,
+  "productionEligible": false,
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "notes": "Expected statuses are contract proposals, not production outputs. Direct checks validate fixture arithmetic, uniqueness and negative expected-null shape only; no A02 implementation or native tests executed. No actual issuer values in fixtures.",
+  "cases": [
+    {
+      "family": "cash_bridge",
+      "id": "synthetic:cash-ok",
+      "input": {
+        "entity": "TEST-A",
+        "period": "2025",
+        "currency": "EUR",
+        "unit": "million",
+        "cfo": 120,
+        "ppeOutflow": -30,
+        "intangibleOutflow": -10,
+        "acquisitionsOutflow": -20
+      },
+      "expected": {
+        "status": "ok",
+        "continuousInvestmentOutflow": -40,
+        "postInvestmentCash": 80,
+        "acquisitionOutflowSeparate": -20
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "cash_bridge",
+      "id": "synthetic:cash-negative",
+      "input": {
+        "entity": "TEST-A",
+        "period": "2025",
+        "currency": "EUR",
+        "unit": "million",
+        "cfo": -10,
+        "ppeOutflow": -30,
+        "intangibleOutflow": -10,
+        "acquisitionsOutflow": -20
+      },
+      "expected": {
+        "status": "ok",
+        "continuousInvestmentOutflow": -40,
+        "postInvestmentCash": -50,
+        "acquisitionOutflowSeparate": -20
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "cash_bridge",
+      "id": "synthetic:cash-null",
+      "input": {
+        "entity": "TEST-A",
+        "period": "2025",
+        "currency": "EUR",
+        "unit": "million",
+        "cfo": 120,
+        "ppeOutflow": null,
+        "intangibleOutflow": -10,
+        "acquisitionsOutflow": -20
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "missing_component",
+        "postInvestmentCash": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "cash_bridge",
+      "id": "synthetic:cash-currency",
+      "input": {
+        "entity": "TEST-A",
+        "period": "2025",
+        "currency": "EUR",
+        "unit": "million",
+        "cfo": 120,
+        "ppeOutflow": -30,
+        "intangibleOutflow": -10,
+        "acquisitionsOutflow": -20,
+        "ppeCurrency": "USD"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "currency_mismatch",
+        "postInvestmentCash": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "cash_bridge",
+      "id": "synthetic:cash-period",
+      "input": {
+        "entity": "TEST-A",
+        "period": "2025",
+        "currency": "EUR",
+        "unit": "million",
+        "cfo": 120,
+        "ppeOutflow": -30,
+        "intangibleOutflow": -10,
+        "acquisitionsOutflow": -20,
+        "ppePeriod": "2024"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "period_mismatch",
+        "postInvestmentCash": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "cash_bridge",
+      "id": "synthetic:cash-overlap",
+      "input": {
+        "entity": "TEST-A",
+        "period": "2025",
+        "currency": "EUR",
+        "unit": "million",
+        "cfo": 120,
+        "ppeOutflow": -30,
+        "intangibleOutflow": -10,
+        "acquisitionsOutflow": -20,
+        "combinedInvestmentOutflow": -40,
+        "componentOverlap": true
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "overlapping_components",
+        "postInvestmentCash": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "cash_bridge",
+      "id": "synthetic:cash-revision",
+      "input": {
+        "entity": "TEST-A",
+        "period": "2025",
+        "currency": "EUR",
+        "unit": "million",
+        "cfo": 120,
+        "ppeOutflow": -30,
+        "intangibleOutflow": -10,
+        "acquisitionsOutflow": -20,
+        "cfoRevisions": [
+          {
+            "id": "v1",
+            "value": 120,
+            "authorized": true,
+            "superseded": true
+          },
+          {
+            "id": "v2",
+            "value": 110,
+            "authorized": true,
+            "supersedes": "v1"
+          },
+          {
+            "id": "v3",
+            "value": 140,
+            "authorized": false,
+            "supersedes": "v2"
+          }
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "selectedRevision": "v2",
+        "postInvestmentCash": 70,
+        "continuousInvestmentOutflow": -40,
+        "acquisitionOutflowSeparate": -20
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "utilization",
+      "id": "synthetic:util-ok",
+      "input": {
+        "site": "TEST-S",
+        "product": "TEST-P",
+        "period": "2025",
+        "production": 80,
+        "availableCapacity": 100,
+        "unit": "kt",
+        "numeratorKind": "actual_production",
+        "denominatorKind": "period_matched_available_capacity"
+      },
+      "expected": {
+        "status": "ok",
+        "ratio": 0.8
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "utilization",
+      "id": "synthetic:util-null",
+      "input": {
+        "site": "TEST-S",
+        "product": "TEST-P",
+        "period": "2025",
+        "production": 80,
+        "availableCapacity": null,
+        "unit": "kt",
+        "numeratorKind": "actual_production",
+        "denominatorKind": "period_matched_available_capacity"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "missing_denominator",
+        "ratio": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "utilization",
+      "id": "synthetic:util-zero",
+      "input": {
+        "site": "TEST-S",
+        "product": "TEST-P",
+        "period": "2025",
+        "production": 80,
+        "availableCapacity": 0,
+        "unit": "kt",
+        "numeratorKind": "actual_production",
+        "denominatorKind": "period_matched_available_capacity"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "zero_denominator",
+        "ratio": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "utilization",
+      "id": "synthetic:util-product",
+      "input": {
+        "site": "TEST-S",
+        "product": "TEST-P",
+        "period": "2025",
+        "production": 80,
+        "availableCapacity": 100,
+        "unit": "kt",
+        "numeratorKind": "actual_production",
+        "denominatorKind": "period_matched_available_capacity",
+        "capacityProduct": "TEST-Q"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "product_mismatch",
+        "ratio": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "utilization",
+      "id": "synthetic:util-sales",
+      "input": {
+        "site": "TEST-S",
+        "product": "TEST-P",
+        "period": "2025",
+        "production": 80,
+        "availableCapacity": 100,
+        "unit": "kt",
+        "numeratorKind": "sales",
+        "denominatorKind": "period_matched_available_capacity"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "not_production",
+        "ratio": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "utilization",
+      "id": "synthetic:util-period",
+      "input": {
+        "site": "TEST-S",
+        "product": "TEST-P",
+        "period": "2025",
+        "production": 80,
+        "availableCapacity": 100,
+        "unit": "kt",
+        "numeratorKind": "actual_production",
+        "denominatorKind": "period_matched_available_capacity",
+        "capacityPeriod": "2026"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "period_mismatch",
+        "ratio": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "utilization",
+      "id": "synthetic:util-overlap",
+      "input": {
+        "site": "TEST-S",
+        "product": "TEST-P",
+        "period": "2025",
+        "production": 80,
+        "availableCapacity": 100,
+        "unit": "kt",
+        "numeratorKind": "actual_production",
+        "denominatorKind": "period_matched_available_capacity",
+        "capacityIncludesJointVenture": true,
+        "productionScope": "own_only"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "scope_mismatch",
+        "ratio": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "utilization",
+      "id": "synthetic:util-nameplate",
+      "input": {
+        "site": "TEST-S",
+        "product": "TEST-P",
+        "period": "2025",
+        "production": 80,
+        "availableCapacity": 100,
+        "unit": "kt",
+        "numeratorKind": "actual_production",
+        "denominatorKind": "year_end_nameplate"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "capacity_period_not_matched",
+        "ratio": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "service_cohort",
+      "id": "synthetic:cohort-ok",
+      "input": {
+        "asOf": "2026-12-11",
+        "equipment": [
+          {
+            "id": "E1",
+            "status": "active",
+            "installed": "2015-01-01"
+          },
+          {
+            "id": "E2",
+            "status": "active",
+            "installed": null
+          },
+          {
+            "id": "E3",
+            "status": "retired",
+            "installed": "2012-01-01"
+          },
+          {
+            "id": "E4",
+            "status": "active",
+            "installed": "2020-01-01"
+          }
+        ],
+        "contracts": [
+          {
+            "id": "C1",
+            "equipmentId": "E1",
+            "active": true
+          },
+          {
+            "id": "C2",
+            "equipmentId": "E1",
+            "active": true
+          },
+          {
+            "id": "C3",
+            "equipmentId": "E2",
+            "active": false
+          }
+        ],
+        "confirmedReplacementPlans": [
+          {
+            "equipmentId": "E1",
+            "date": "2028",
+            "stage": "planned"
+          }
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "activeCount": 3,
+        "coveredActiveCount": 1,
+        "coverageRatio": 0.3333333333333333,
+        "unknownInstallationCount": 1,
+        "confirmedPlannedReplacementCount": 1,
+        "forecastReplacementCount": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "service_cohort",
+      "id": "synthetic:cohort-duplicate",
+      "input": {
+        "asOf": "2026-12-11",
+        "equipment": [
+          {
+            "id": "E1",
+            "status": "active",
+            "installed": "2015-01-01"
+          },
+          {
+            "id": "E2",
+            "status": "active",
+            "installed": null
+          },
+          {
+            "id": "E3",
+            "status": "retired",
+            "installed": "2012-01-01"
+          },
+          {
+            "id": "E4",
+            "status": "active",
+            "installed": "2020-01-01"
+          },
+          {
+            "id": "E1",
+            "status": "active",
+            "installed": "2015-01-01"
+          }
+        ],
+        "contracts": [
+          {
+            "id": "C1",
+            "equipmentId": "E1",
+            "active": true
+          },
+          {
+            "id": "C2",
+            "equipmentId": "E1",
+            "active": true
+          },
+          {
+            "id": "C3",
+            "equipmentId": "E2",
+            "active": false
+          }
+        ],
+        "confirmedReplacementPlans": [
+          {
+            "equipmentId": "E1",
+            "date": "2028",
+            "stage": "planned"
+          }
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "activeCount": 3,
+        "coveredActiveCount": 1,
+        "coverageRatio": 0.3333333333333333,
+        "unknownInstallationCount": 1,
+        "confirmedPlannedReplacementCount": 1,
+        "forecastReplacementCount": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "service_cohort",
+      "id": "synthetic:cohort-conflict",
+      "input": {
+        "asOf": "2026-12-11",
+        "equipment": [
+          {
+            "id": "E1",
+            "status": "active",
+            "installed": "2015-01-01"
+          },
+          {
+            "id": "E2",
+            "status": "active",
+            "installed": null
+          },
+          {
+            "id": "E3",
+            "status": "retired",
+            "installed": "2012-01-01"
+          },
+          {
+            "id": "E4",
+            "status": "active",
+            "installed": "2020-01-01"
+          },
+          {
+            "id": "E1",
+            "status": "retired",
+            "installed": "2015-01-01"
+          }
+        ],
+        "contracts": [
+          {
+            "id": "C1",
+            "equipmentId": "E1",
+            "active": true
+          },
+          {
+            "id": "C2",
+            "equipmentId": "E1",
+            "active": true
+          },
+          {
+            "id": "C3",
+            "equipmentId": "E2",
+            "active": false
+          }
+        ],
+        "confirmedReplacementPlans": [
+          {
+            "equipmentId": "E1",
+            "date": "2028",
+            "stage": "planned"
+          }
+        ]
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "conflicting_equipment_state",
+        "coverageRatio": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "service_cohort",
+      "id": "synthetic:cohort-missing",
+      "input": {
+        "asOf": "2026-12-11",
+        "equipment": null,
+        "contracts": [
+          {
+            "id": "C1",
+            "equipmentId": "E1",
+            "active": true
+          },
+          {
+            "id": "C2",
+            "equipmentId": "E1",
+            "active": true
+          },
+          {
+            "id": "C3",
+            "equipmentId": "E2",
+            "active": false
+          }
+        ],
+        "confirmedReplacementPlans": [
+          {
+            "equipmentId": "E1",
+            "date": "2028",
+            "stage": "planned"
+          }
+        ]
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "missing_cohort",
+        "coverageRatio": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "service_cohort",
+      "id": "synthetic:cohort-empty",
+      "input": {
+        "asOf": "2026-12-11",
+        "equipment": [],
+        "contracts": [],
+        "confirmedReplacementPlans": []
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "empty_denominator",
+        "coverageRatio": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-ok",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": 100,
+        "unexercisedOption": 40,
+        "receipts": [
+          {
+            "id": "R1",
+            "project": "TEST-PROJECT",
+            "quantity": 2,
+            "confirmed": true
+          }
+        ],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "signed"
+      },
+      "expected": {
+        "status": "ok",
+        "bindingValue": 100,
+        "optionalValueSeparate": 40,
+        "confirmedDeliveredQuantity": 2,
+        "recognizedRevenue": null,
+        "contractCount": 1
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-duplicate",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": 100,
+        "unexercisedOption": 40,
+        "receipts": [
+          {
+            "id": "R1",
+            "project": "TEST-PROJECT",
+            "quantity": 2,
+            "confirmed": true
+          },
+          {
+            "id": "R1",
+            "project": "TEST-PROJECT",
+            "quantity": 2,
+            "confirmed": true
+          }
+        ],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "signed"
+      },
+      "expected": {
+        "status": "ok",
+        "bindingValue": 100,
+        "optionalValueSeparate": 40,
+        "confirmedDeliveredQuantity": 2,
+        "recognizedRevenue": null,
+        "contractCount": 1
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-no-delivery",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": 100,
+        "unexercisedOption": 40,
+        "receipts": [
+          {
+            "id": "R1",
+            "project": "TEST-PROJECT",
+            "quantity": 5,
+            "confirmed": false
+          }
+        ],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "signed"
+      },
+      "expected": {
+        "status": "ok",
+        "bindingValue": 100,
+        "optionalValueSeparate": 40,
+        "confirmedDeliveredQuantity": null,
+        "recognizedRevenue": null,
+        "contractCount": 1
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-wrong-project",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": 100,
+        "unexercisedOption": 40,
+        "receipts": [
+          {
+            "id": "R1",
+            "project": "TEST-OTHER",
+            "quantity": 5,
+            "confirmed": true
+          }
+        ],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "signed"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "project_mismatch",
+        "confirmedDeliveredQuantity": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-revision",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": 100,
+        "unexercisedOption": 40,
+        "receipts": [
+          {
+            "id": "R1",
+            "project": "TEST-PROJECT",
+            "quantity": 2,
+            "confirmed": true
+          }
+        ],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "signed",
+        "amendment": {
+          "signed": true,
+          "baseReduction": 20
+        }
+      },
+      "expected": {
+        "status": "ok",
+        "bindingValue": 80,
+        "optionalValueSeparate": 40,
+        "confirmedDeliveredQuantity": 2,
+        "recognizedRevenue": null,
+        "contractCount": 1
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-plan",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": null,
+        "unexercisedOption": 40,
+        "receipts": [],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "award_decision"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "binding_signature_unconfirmed",
+        "bindingValue": null,
+        "confirmedDeliveredQuantity": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    }
+  ],
+  "receipt": {
+    "checks": [
+      {
+        "id": "unique_case_ids",
+        "status": "pass"
+      },
+      {
+        "id": "four_families",
+        "status": "pass"
+      },
+      {
+        "id": "all_synthetic_no_publication",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cash-ok:arithmetic",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cash-negative:arithmetic",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cash-null:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cash-currency:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cash-period:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cash-overlap:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cash-revision:arithmetic",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:util-ok:ratio",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:util-null:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:util-zero:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:util-product:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:util-sales:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:util-period:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:util-overlap:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:util-nameplate:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cohort-ok:unique_cohort_arithmetic",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cohort-duplicate:unique_cohort_arithmetic",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cohort-conflict:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cohort-missing:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:cohort-empty:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:life-ok:receipt_and_value_arithmetic",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:life-duplicate:receipt_and_value_arithmetic",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:life-no-delivery:receipt_and_value_arithmetic",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:life-wrong-project:expected_null",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:life-revision:receipt_and_value_arithmetic",
+        "status": "pass"
+      },
+      {
+        "id": "synthetic:life-plan:expected_null",
+        "status": "pass"
+      }
+    ],
+    "passed": 29,
+    "failed": 0
+  }
+}
