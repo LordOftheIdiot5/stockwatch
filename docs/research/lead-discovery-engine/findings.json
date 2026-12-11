@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "version": "D01-v1",
+  "asOf": "2026-12-11",
+  "policy": {
+    "backlogGapPP": 15,
+    "profitGrowthPct": 10,
+    "cashDeclinePct": 30,
+    "ordersSalesMultiple": 1.2,
+    "transportChangePct": 10,
+    "tariffChangePct": 20
+  },
+  "findings": [
+    {
+      "id": "D01-v1|backlog_divergence|grk|2026-09-30",
+      "rule": "backlog_divergence",
+      "subject": "grk",
+      "period": "2026-09-30",
+      "metrics": {
+        "revenueGrowthPct": -8.15004519433563,
+        "backlogGrowthPct": 56.118266978922705,
+        "gapPP": 64.26831217325834
+      },
+      "threshold": 15,
+      "evidence": [
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2026|9|issuer_group_reported|revenue"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2025|9|issuer_group_reported|revenue"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2026|9|issuer_group_reported|backlog"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2025|9|issuer_group_reported|backlog"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+      ],
+      "limitations": [
+        "Backlog is a stock; revenue is a flow. Acquisition effects and backlog conversion may explain divergence."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|cash_conversion_deterioration|grk|2026-09-30",
+      "rule": "cash_conversion_deterioration",
+      "subject": "grk",
+      "period": "2026-09-30",
+      "metrics": {
+        "profitGrowthPct": 34.84536082474228,
+        "cashChangePct": -142.75782155272304,
+        "cashDeltaMillions": -123.19999999999999,
+        "profitMetric": "adjusted_ebit",
+        "cashMetric": "operating_free_cash_flow",
+        "currency": "EUR"
+      },
+      "threshold": [
+        10,
+        -30
+      ],
+      "evidence": [
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2026|9|issuer_group_reported|adjusted_ebit"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2025|9|issuer_group_reported|adjusted_ebit"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2026|9|issuer_group_reported|operating_free_cash_flow"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2025|9|issuer_group_reported|operating_free_cash_flow"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+      ],
+      "limitations": [
+        "Issuer-specific cash measure; not standardized free cash flow. Working capital timing may explain change."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|cash_conversion_deterioration|peab|2026-09-30",
+      "rule": "cash_conversion_deterioration",
+      "subject": "peab",
+      "period": "2026-09-30",
+      "metrics": {
+        "profitGrowthPct": 26.68711656441718,
+        "cashChangePct": -66.34563937934725,
+        "cashDeltaMillions": -1240,
+        "profitMetric": "ebit",
+        "cashMetric": "cash_flow_before_financing",
+        "currency": "SEK"
+      },
+      "threshold": [
+        10,
+        -30
+      ],
+      "evidence": [
+        {
+          "dataset": "financial",
+          "id": "peab|peab9m|2026|9|segment_reporting|ebit"
+        },
+        {
+          "dataset": "financial",
+          "id": "peab|peab9m|2025|9|segment_reporting|ebit"
+        },
+        {
+          "dataset": "financial",
+          "id": "peab|peab9m|2026|9|segment_reporting|cash_flow_before_financing"
+        },
+        {
+          "dataset": "financial",
+          "id": "peab|peab9m|2025|9|segment_reporting|cash_flow_before_financing"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.peab.com/press/pressreleases/2026/october/peab-interim-reportpeab-grows-with-greater-profitability/"
+      ],
+      "limitations": [
+        "Issuer-specific cash measure; not standardized free cash flow. Working capital timing may explain change."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "rule": "historical_tariff_shock",
+      "subject": "GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metrics": {
+        "changePct": 138.3177570093458,
+        "before": 107,
+        "after": 255,
+        "currency": "GBP",
+        "strength": "10 mg/0.6 ml"
+      },
+      "threshold": 20,
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:10:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:10:after"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|12.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "rule": "historical_tariff_shock",
+      "subject": "GB|Mounjaro KwikPen|12.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metrics": {
+        "changePct": 170.49180327868854,
+        "before": 122,
+        "after": 330,
+        "currency": "GBP",
+        "strength": "12.5 mg/0.6 ml"
+      },
+      "threshold": 20,
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:12.5:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:12.5:after"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|15 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "rule": "historical_tariff_shock",
+      "subject": "GB|Mounjaro KwikPen|15 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metrics": {
+        "changePct": 170.49180327868854,
+        "before": 122,
+        "after": 330,
+        "currency": "GBP",
+        "strength": "15 mg/0.6 ml"
+      },
+      "threshold": 20,
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:15:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:15:after"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|2.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "rule": "historical_tariff_shock",
+      "subject": "GB|Mounjaro KwikPen|2.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metrics": {
+        "changePct": 44.565217391304344,
+        "before": 92,
+        "after": 133,
+        "currency": "GBP",
+        "strength": "2.5 mg/0.6 ml"
+      },
+      "threshold": 20,
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:2.5:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:2.5:after"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "rule": "historical_tariff_shock",
+      "subject": "GB|Mounjaro KwikPen|5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metrics": {
+        "changePct": 95.65217391304348,
+        "before": 92,
+        "after": 180,
+        "currency": "GBP",
+        "strength": "5 mg/0.6 ml"
+      },
+      "threshold": 20,
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:5:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:5:after"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|7.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "rule": "historical_tariff_shock",
+      "subject": "GB|Mounjaro KwikPen|7.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metrics": {
+        "changePct": 138.3177570093458,
+        "before": 107,
+        "after": 255,
+        "currency": "GBP",
+        "strength": "7.5 mg/0.6 ml"
+      },
+      "threshold": 20,
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:7.5:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:7.5:after"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|orders_sales_imbalance|ht|2026-09-30",
+      "rule": "orders_sales_imbalance",
+      "subject": "ht",
+      "period": "2026-09-30",
+      "metrics": {
+        "multiple": 1.5165844541996998
+      },
+      "threshold": 1.2,
+      "evidence": [
+        {
+          "dataset": "financial",
+          "id": "ht|ht9m|2026|9|issuer_group_reported|orders_received"
+        },
+        {
+          "dataset": "financial",
+          "id": "ht|ht9m|2026|9|issuer_group_reported|revenue"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.hochtief.com/news-media/press-releases/press-release/hochtief-9m-2026-operational-net-profit-up-40-strong-cash-conversion-record-order-backlog-of-eur-90bn"
+      ],
+      "limitations": [
+        "Orders/sales is not guaranteed future revenue or the issuer's work-done ratio."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025",
+      "rule": "transport_yoy",
+      "subject": "lorry|NO_lorries_international|freight_work|million_tonne_km|year",
+      "period": "2025",
+      "metrics": {
+        "growthPct": -11.712078080520527,
+        "current": 1519.7,
+        "prior": 1721.3,
+        "unit": "million_tonne_km"
+      },
+      "threshold": 10,
+      "evidence": [
+        {
+          "dataset": "transport",
+          "id": "lorry|NO_lorries_international|freight_work|2025|observed"
+        },
+        {
+          "dataset": "transport",
+          "id": "lorry|NO_lorries_international|freight_work|2024|observed"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil"
+      ],
+      "limitations": [
+        "Descriptive threshold crossing, not a statistical anomaly; sampling and methodology can affect readings."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025",
+      "rule": "transport_yoy",
+      "subject": "lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year",
+      "period": "2025",
+      "metrics": {
+        "growthPct": -13.379204892966367,
+        "current": 113.3,
+        "prior": 130.8,
+        "unit": "million_vehicle_km"
+      },
+      "threshold": 10,
+      "evidence": [
+        {
+          "dataset": "transport",
+          "id": "lorry|NO_lorries_international|vehicle_distance|2025|observed"
+        },
+        {
+          "dataset": "transport",
+          "id": "lorry|NO_lorries_international|vehicle_distance|2024|observed"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil"
+      ],
+      "limitations": [
+        "Descriptive threshold crossing, not a statistical anomaly; sampling and methodology can affect readings."
+      ],
+      "knownFrom": "2026-12-11",
+      "reviewAsOf": "2026-12-11",
+      "classification": "research_lead_not_forecast",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    }
+  ],
+  "skips": [
+    {
+      "rule": "orders_sales_imbalance",
+      "subject": "grk",
+      "reason": "missing or incompatible orders/sales"
+    },
+    {
+      "rule": "backlog_divergence",
+      "subject": "peab",
+      "reason": "missing or incompatible revenue/backlog pair"
+    },
+    {
+      "rule": "orders_sales_imbalance",
+      "subject": "peab",
+      "reason": "missing or incompatible orders/sales"
+    },
+    {
+      "rule": "transport_yoy",
+      "subject": "rail|rail_all_routes|boardings|persons|year",
+      "reason": "no unique same-season prior period"
+    },
+    {
+      "rule": "transport_yoy",
+      "subject": "rail|rail_all_routes|boardings|persons|quarter",
+      "reason": "no unique same-season prior period"
+    },
+    {
+      "rule": "transport_yoy",
+      "subject": "rail|rail_all_routes|passenger_work|passenger_km|year",
+      "reason": "no unique same-season prior period"
+    },
+    {
+      "rule": "transport_yoy",
+      "subject": "rail|rail_all_routes|passenger_work|passenger_km|quarter",
+      "reason": "no unique same-season prior period"
+    },
+    {
+      "rule": "transport_yoy",
+      "subject": "rail|rail_all_routes|freight_mass|tonnes|year",
+      "reason": "no unique same-season prior period"
+    },
+    {
+      "rule": "transport_yoy",
+      "subject": "rail|rail_all_routes|freight_mass|tonnes|quarter",
+      "reason": "no unique same-season prior period"
+    },
+    {
+      "rule": "transport_yoy",
+      "subject": "rail|rail_all_routes|freight_work|tonne_km|year",
+      "reason": "no unique same-season prior period"
+    },
+    {
+      "rule": "transport_yoy",
+      "subject": "rail|rail_all_routes|freight_work|tonne_km|quarter",
+      "reason": "no unique same-season prior period"
+    }
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

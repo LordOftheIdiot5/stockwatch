@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pins": [
+    {
+      "key": "financial",
+      "commit": "72eeec4236dabd03eceb84563a647b6d0851015c",
+      "path": "docs/research/road-rail/infrastructure-issuer-financials-2026-12-11.json",
+      "blob": "d1d510c7ad1ea20d3efe35c2e4855f80276ebecb"
+    },
+    {
+      "key": "transport",
+      "commit": "72eeec4236dabd03eceb84563a647b6d0851015c",
+      "path": "docs/research/lead-release-projection-2026-12-11/ssb-transport-candidate.json",
+      "blob": "1f1c87962c1f4405f6127e6caa3c980827f0a4c2"
+    },
+    {
+      "key": "medicine",
+      "commit": "db971046c9567a6e2304fd050a1aa4fb8f3920f6",
+      "path": "docs/research/a01-18-historical-medicine-prices/dataset.json",
+      "blob": "2ed50740de4e55295ce20d4370a2aff7d59b4547"
+    }
+  ],
+  "asOf": "2026-12-11",
+  "counts": {
+    "backlog_divergence": 1,
+    "cash_conversion_deterioration": 2,
+    "historical_tariff_shock": 6,
+    "orders_sales_imbalance": 1,
+    "transport_yoy": 2
+  },
+  "findings": 12,
+  "skips": 11,
+  "checks": {
+    "method": "direct V8 JS execution against connector-fetched exact pinned retained inputs, including mutated copies; no native Node or backtest",
+    "passed": 17,
+    "cases": [
+      "deterministic replay",
+      "unique stable finding IDs",
+      "GRK backlog divergence",
+      "GRK cash deterioration",
+      "Peab cash deterioration",
+      "HOCHTIEF order sales",
+      "tariff references not current prices",
+      "input availability prevents retro backtest",
+      "duplicate evidence rejected",
+      "authority escalation rejected",
+      "incompatible adjusted pair not used",
+      "mixed currency order ratio rejected",
+      "zero denominator cannot trigger",
+      "tariff currency mismatch blocked",
+      "price promotion not consumed",
+      "every finding evidence resolves",
+      "output authority false"
+    ]
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
