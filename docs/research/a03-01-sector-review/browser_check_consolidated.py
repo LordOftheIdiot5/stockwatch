@@ -20,7 +20,7 @@ INDEX_PATH="docs/research/lead-agent-integration-2026-12-11/review-index.json"
 INDEX_BLOB="8b05044ec02be758b90c0173898253c7097bf05c"
 KEYS={"prior","rr03","rr04","rr05","med","transport"}
 # Fixed independently reviewed Git commit IDs, not arbitrary refs from uploaded data.
-PIN_REFS={INDEX_REF,"0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e","db971046c9567a6e2304fd050a1aa4fb8f3920f6","72eeec4236dabd03eceb84563a647b6d0851015c","ed4a200dad034a1a5afa8f940023640519c48902"}
+PIN_REFS={INDEX_REF,"a0ec89592ec4959ab1581ede5036181a9f81f905","f907cc77ef8b7c0911d14f5b20208f78a8abacee","0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e","db971046c9567a6e2304fd050a1aa4fb8f3920f6","72eeec4236dabd03eceb84563a647b6d0851015c","ed4a200dad034a1a5afa8f940023640519c48902"}
 STAGE="startup"
 def hydrate_pins():
     global STAGE
@@ -34,7 +34,7 @@ def hydrate_pins():
         subprocess.run(["git","fetch","--no-tags","--depth=1","--no-recurse-submodules","origin",*missing],cwd=ROOT,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=90)
     for ref in PIN_REFS:
         subprocess.run(["git","cat-file","-e",ref+"^{commit}"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=10)
-    print("A03 fixed Git commits available: 5/5",flush=True)
+    print(f"A03 fixed Git commits available: {len(PIN_REFS)}/{len(PIN_REFS)}",flush=True)
 SUPPLEMENTS=[
     {"key":"ssb","ref":"72eeec4236dabd03eceb84563a647b6d0851015c","path":"docs/research/lead-release-projection-2026-12-11/ssb-transport-candidate.json","blob":"1f1c87962c1f4405f6127e6caa3c980827f0a4c2"},
     {"key":"geo","ref":"72eeec4236dabd03eceb84563a647b6d0851015c","path":"docs/research/lead-release-projection-2026-12-11/road-rail-coordinates.json","blob":"0c13e656f62a85ee3f3bb9841cfb9df9bda65f01"},
@@ -97,6 +97,26 @@ def main():
     assert len(projection["observations"])==150
     assert "data/ssb-transport-public-v1.json" in Handler.manifest["files"]
     print("A03 approved SSB public projection: 150/150 row parity, 3/3 source metadata parity",flush=True)
+    STAGE="approved-medicine-projection-parity"
+    approval=json.loads(git_bytes("a0ec89592ec4959ab1581ede5036181a9f81f905","docs/research/lead-medicine-commercial-2026-12-11/medicine-approval.json","1b0a23d95dd4c2650ea147248b005640339a3ba6"))
+    candidate=json.loads(git_bytes("f907cc77ef8b7c0911d14f5b20208f78a8abacee","docs/research/a01-21-public-medicine-commercial/public-medicine-candidate.json","6ce1a79c4b7e5c967e86f63bdb99e9a42eac4cec"))
+    med=json.loads((ROOT/"data/medicine-public-v1.json").read_text())
+    assert approval["publicationAuthorized"] is True
+    assert set(med)=={"schemaVersion","kind","asOf","candidateCommit","candidateBlob","approvalCommit","approvalBlob","historicalPriceReferences","regulatoryEvents","currentPrices","sources"}
+    assert med["candidateCommit"]==approval["candidate"]["commit"] and med["candidateBlob"]==approval["candidate"]["blob"]
+    assert med["approvalCommit"]=="a0ec89592ec4959ab1581ede5036181a9f81f905" and med["approvalBlob"]=="1b0a23d95dd4c2650ea147248b005640339a3ba6"
+    assert med["asOf"]==candidate["asOf"] and med["currentPrices"]==[]
+    for k,n in (("historicalPriceReferences",19),("regulatoryEvents",2)):
+        expected=[{f:r[f] for f in approval["approvedFieldsBySource"][r["sourceId"]]} for r in candidate[k] if r["id"] in approval["approvedRowIds"]]
+        assert med[k]==expected and len(expected)==n
+    assert {r["id"] for r in med["historicalPriceReferences"]+med["regulatoryEvents"]}==set(approval["approvedRowIds"])
+    assert all(r["currentPriceEligible"] is False for r in med["historicalPriceReferences"])
+    fields=("id","url","title","sourceDate","dateBasis","licence","attribution","locator","limitations","observedOn","policyUrl","licenceUrl")
+    assert med["sources"]==[{f:r[f] for f in fields} for r in candidate["sources"] if r["id"] in approval["approvedFieldsBySource"]]
+    assert len(med["sources"])==4
+    assert "data/medicine-public-v1.json" in Handler.manifest["files"]
+    print("A03 approved Medicine public projection: 21/21 row parity, 4/4 source metadata parity, zero current prices",flush=True)
+
 
     STAGE="isolated-loopback-browser"
     server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=str(ROOT)))
