@@ -1,0 +1,53 @@
+{
+  "method": "direct V8 execution of exact extracted MIC_VENUE/applyHeldAnnualFigures/universe; titleCase injected identity stub; no browser, no full module or authenticated alias policy",
+  "inputs": {
+    "baseline": {
+      "path": "data/listing-coverage-v1.json",
+      "blob": "a5da83c0865c087ce484bcf92798161a1422b106",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b"
+    },
+    "grid": {
+      "path": "data/grid-listing-expansion-v1.json",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b"
+    },
+    "annual": {
+      "path": "data/fundamentals-sec-v1.json",
+      "blob": "dbef2492ddb3af0c70609661d8217cd8b908e0e2",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b"
+    },
+    "esef": {
+      "path": "data/fundamentals-esef-v1.json",
+      "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b"
+    },
+    "consumer": {
+      "path": "sw2/common-v2.js",
+      "blob": "668c1f68bcc4623900ef01217646f5c7bf3bc32e",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b"
+    }
+  },
+  "checks": [
+    "521 actual rows, exact 7 SEC rows 58 metrics",
+    "all 58 values unchanged",
+    "GEV canonical annual direct mapping 7 metrics",
+    "ESEF only clears all annual data",
+    "stale ESEF has no effect",
+    "duplicate GEV quarantined",
+    "bare history alias not silently resolved",
+    "negative control: syntactically valid false CIK accepted by display guard",
+    "negative control: invalid calendar date accepted by display guard",
+    "retained inputs unmodified"
+  ],
+  "counts": {
+    "rows": 521,
+    "secRows": 7,
+    "secMetrics": 58,
+    "gevMetrics": 7,
+    "esefDisplayed": 0,
+    "negativeControls": 2
+  },
+  "finding": "Canonical annual SEC display path already maps GEV directly; historical alias XNYS:GEV is a separate unresolved authorization problem. Existing consumer is display guard, not identity authentication; false CIK and invalid date pass syntactic validation. Do not authorize financial history or valuation from this result.",
+  "executionAuthorized": false,
+  "publicationAuthorized": false
+}
