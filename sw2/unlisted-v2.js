@@ -9,6 +9,8 @@ for(const a of document.querySelectorAll('.sw2-nav a')){const h=a.getAttribute("
 const spreads=document.querySelector('.sw2-nav a[href="spreads.html"]');if(spreads)spreads.href="spreads-v2.html";
 const shorts=document.querySelector('.sw2-nav a[href="shorts.html"]');if(shorts)shorts.href="shorts-v2.html";
 drawer();
+// Canonical unlisted projection is optional until separately authorized. Never invent a record on outage.
+try{const res=await fetch("data/company-registry-unlisted-v1.json",{cache:"no-cache"});if(res.ok){const d=await res.json();if(Array.isArray(d.records))for(const r of d.records){if(r.kind!=="unlisted"||typeof r.id!=="string"||!r.id||!r.name||document.getElementById(r.id))continue;const c=document.createElement("article");c.className="ul-company";c.id=r.id;c.dataset.kind="Canonical unlisted";const h=document.createElement("h3");h.textContent=r.name;const p=document.createElement("p");p.textContent=(r.sector||"Unclassified")+" · no standalone share price";const a=document.createElement("a");a.href="company-preview.html?id="+encodeURIComponent(r.id);a.textContent="Company research ↗";c.append(h,p,a);document.getElementById("ul-company-grid").append(c);}}}catch{/* retain existing reviewed cards */}
 const cards=[...document.querySelectorAll(".ul-company")],names=new Map(cards.map(c=>[c.id,c.querySelector("h3").textContent]));
 const node=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e;};
 const options=(el,rows)=>{for(const [v,label] of rows){const o=node("option",label);o.value=v;el.append(o);}};
@@ -23,6 +25,7 @@ function companyView(){const terms=query.value.normalize("NFKC").toLowerCase().t
 for(const el of [query,kind])el.addEventListener(el===query?"input":"change",()=>{companyPage=0;companyView();});
 $("ul-company-prev").onclick=()=>{companyPage--;companyView()};$("ul-company-next").onclick=()=>{companyPage++;companyView()};
 for(const card of cards){const a=node("a","Read company news","ul-news-link");a.href="#company-news";a.onclick=()=>{company.value=card.id;company.dispatchEvent(new Event("change"));};card.append(a);}
+query.value=(new URLSearchParams(location.search).get("q")||"").slice(0,120);
 companyView();
 const today=new Date().toISOString().slice(0,10);let passed=0;
 for(const event of document.querySelectorAll(".ul-event")){const time=event.querySelector("time"),past=time&&time.dateTime<=today;if(past)passed++;event.append(node("span",past?"Scheduled date reached · recheck source":time?"Reported future date · not admission confirmation":"Reported target only · exact date unverified","ul-date-state"));}
