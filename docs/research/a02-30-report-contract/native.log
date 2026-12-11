@@ -1,0 +1,13 @@
+(node:3900) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS daily and completed weekly typed projection, independent signatures and artifact bytes
+PASS held/private input and untyped fields denied
+PASS invalid cutoff, incorrect completed week and future coverage rejected
+PASS exact artifact MIME/path/hash/length and independently pinned approval
+PASS unapproved public pointer absent and forged event denied
+PASS partial object upload leaves no pointer and exact retry succeeds
+PASS duplicate and lost response recover without duplicate pointer
+PASS edition revision supersession and stale rollback denied
+PASS revocation requires exact target and never falls back
+PASS expired approval and witness rollback fail closed
+{"node":"v22.16.0","checks":10,"mode":"native SQLite/local conditional object storage","editions":2,"selectionEvents":4,"publicationAuthorized":false}
