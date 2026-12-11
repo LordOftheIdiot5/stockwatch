@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": "30397b96631abf68fec1381f3467dc6ca39fb832",
+  "priorBlob": "eabffccc880a64b8549152592c9f5606677bcc1a",
+  "counts": {
+    "companies": 3,
+    "financialObservationVersions": 137,
+    "guidanceRanges": 7,
+    "contractEvidenceEvents": 4,
+    "newIssuerContractEvents": 3,
+    "existingContractEnrichment": 1,
+    "derivedMetrics": 6,
+    "sourcePages": 13
+  },
+  "checks": {
+    "method": "direct JavaScript assertions on authored dataset and exact fetched RR04",
+    "passed": 14,
+    "cases": [
+      "unique observation IDs",
+      "all observation source and company references resolve",
+      "all amounts finite and currency qualified",
+      "periods and stock semantics",
+      "no future actual periods",
+      "guidance separate and ranges ordered",
+      "GRK revised FY adjusted EBIT preserved",
+      "Peab IFRS and segment rows separate",
+      "HOCHTIEF LTM and 9M cash flow distinct",
+      "contract enrichment matches prior ID",
+      "only one existing contract update",
+      "derived inputs resolve",
+      "all authorization flags false",
+      "GRK new award recognition not assumed"
+    ]
+  },
+  "publicationAuthorized": false,
+  "retentionAuthorized": false,
+  "executionAuthorized": false,
+  "admissionAuthorized": false
+}
