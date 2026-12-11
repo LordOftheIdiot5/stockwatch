@@ -39,7 +39,8 @@ def main():
        assert page.locator('.sw2-nav a[aria-current=page]').get_attribute('href')=='data-products-v2.html'
        if width==375:
         page.locator('.sw2-menu').click()
-        assert page.locator('#sw2-drawer a').count()==29
+        assert page.locator("#sw2-drawer a").count()==30
+        assert page.locator("#sw2-drawer a[href='aviation-v2.html']").count()==1
         page.locator('.sw2-menu').click()
        states=sorted({r['status'] for r in rows if r.get('status')})
        assert states
