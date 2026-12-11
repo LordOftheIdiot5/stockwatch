@@ -1,0 +1,302 @@
+{
+  "source": {
+    "commit": "bd6cd1d4a50aadce70bb2640c03e779fc3085e5b",
+    "blob": "8630ea9dc15114696a45e5e360aad01541d06f26"
+  },
+  "inventory": {
+    "commit": "92d3ebf133aa1b78e643cb8d3ca602a94200b99a",
+    "blob": "09079f37136c6933f711eea3ac809480fff0dc8b",
+    "gridBlob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+  },
+  "method": "exact normalized name or supplied alias, ISIN, MIC + symbol/legacy ID; no global absence or source rights claim",
+  "rows": [
+    {
+      "key": "ez",
+      "name": "Eckert & Ziegler SE",
+      "isin": "DE0005659700",
+      "mic": "XETR",
+      "symbol": "EUZ",
+      "kind": "listed",
+      "registration": "HRB 262034 B",
+      "reported": [
+        "EUZ.DE"
+      ],
+      "actual": [
+        "EUZ.DE"
+      ],
+      "action": "enrich_existing_only",
+      "evidence": [
+        "ez:legal_entity:1",
+        "ez:listing_security:2",
+        "ez:sector_classification:3"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "iba",
+      "name": "Ion Beam Applications SA",
+      "isin": "BE0003766806",
+      "mic": "XBRU",
+      "symbol": "IBAB",
+      "kind": "listed",
+      "registration": "0428.750.985",
+      "reported": [
+        "IBAB.BR"
+      ],
+      "actual": [
+        "IBAB.BR"
+      ],
+      "action": "enrich_existing_only",
+      "evidence": [
+        "iba:legal_entity:4",
+        "iba:listing_security:5",
+        "iba:sector_classification:6"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "neste",
+      "name": "Neste Oyj",
+      "isin": "FI0009013296",
+      "mic": "XHEL",
+      "symbol": "NESTE",
+      "kind": "listed",
+      "registration": "1852302-9",
+      "reported": [
+        "ref:XHEL:NESTE"
+      ],
+      "actual": [
+        "ref:XHEL:NESTE"
+      ],
+      "action": "enrich_existing_only",
+      "evidence": [
+        "neste:legal_entity:7",
+        "neste:listing_security:8",
+        "neste:sector_classification:9"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "enilive",
+      "name": "Enilive S.p.A.",
+      "isin": null,
+      "mic": null,
+      "symbol": null,
+      "kind": "unlisted",
+      "registration": "11403240960",
+      "reported": [],
+      "actual": [],
+      "action": "new_unlisted_review",
+      "evidence": [
+        "enilive:legal_entity:10",
+        "enilive:sector_classification:11"
+      ],
+      "applicable": 9,
+      "authorized": 0
+    },
+    {
+      "key": "eni",
+      "name": "Eni S.p.A.",
+      "isin": "IT0003132476",
+      "mic": "XMIL",
+      "symbol": "ENI",
+      "kind": "listed",
+      "registration": "00484960588",
+      "reported": [],
+      "actual": [],
+      "action": "new_listed_review",
+      "evidence": [
+        "eni:legal_entity:12",
+        "eni:listing_security:13",
+        "eni:sector_classification:14"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "afkl",
+      "name": "AIR FRANCE - KLM",
+      "isin": "FR001400J770",
+      "mic": "XPAR",
+      "symbol": "AF",
+      "kind": "listed",
+      "registration": "552043002",
+      "reported": [],
+      "actual": [],
+      "action": "new_listed_review",
+      "evidence": [
+        "afkl:legal_entity:15",
+        "afkl:listing_security:16",
+        "afkl:sector_classification:17"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "wkc",
+      "name": "World Kinect Corporation",
+      "isin": "US9814751064",
+      "mic": "XNYS",
+      "symbol": "WKC",
+      "kind": "listed",
+      "registration": "H13929",
+      "reported": [],
+      "actual": [],
+      "action": "new_listed_review",
+      "evidence": [
+        "wkc:legal_entity:18",
+        "wkc:listing_security:19",
+        "wkc:sector_classification:20"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "dar",
+      "name": "Darling Ingredients Inc.",
+      "isin": "US2372661015",
+      "mic": "XNYS",
+      "symbol": "DAR",
+      "kind": "listed",
+      "registration": "591718",
+      "reported": [],
+      "actual": [],
+      "action": "new_listed_review",
+      "evidence": [
+        "dar:legal_entity:21",
+        "dar:listing_security:22",
+        "dar:sector_classification:23"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "vlo",
+      "name": "Valero Energy Corporation",
+      "isin": "US91913Y1001",
+      "mic": "XNYS",
+      "symbol": "VLO",
+      "kind": "listed",
+      "registration": "915958",
+      "reported": [],
+      "actual": [],
+      "action": "new_listed_review",
+      "evidence": [
+        "vlo:legal_entity:24",
+        "vlo:listing_security:25",
+        "vlo:sector_classification:26"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "jblu",
+      "name": "JetBlue Airways Corporation",
+      "isin": "US4771431016",
+      "mic": "XNAS",
+      "symbol": "JBLU",
+      "kind": "listed",
+      "registration": "2936994",
+      "reported": [],
+      "actual": [],
+      "action": "new_listed_review",
+      "evidence": [
+        "jblu:legal_entity:27",
+        "jblu:listing_security:28",
+        "jblu:sector_classification:29"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "lnza",
+      "name": "LanzaTech Global, Inc.",
+      "isin": "US5128073062",
+      "mic": "XNAS",
+      "symbol": "LNZA",
+      "kind": "listed",
+      "registration": null,
+      "reported": [],
+      "actual": [],
+      "action": "new_listed_review",
+      "evidence": [
+        "lnza:legal_entity:30",
+        "lnza:listing_security:31",
+        "lnza:sector_classification:32"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "euglena",
+      "name": "Euglena Co., Ltd.",
+      "isin": "JP3944370000",
+      "mic": "XTKS",
+      "symbol": "2931",
+      "kind": "listed",
+      "registration": "8010001112570",
+      "reported": [],
+      "actual": [],
+      "action": "new_listed_review",
+      "evidence": [
+        "euglena:legal_entity:33",
+        "euglena:listing_security:34",
+        "euglena:sector_classification:35"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "elekta",
+      "name": "Elekta AB (publ)",
+      "isin": "SE0000163628",
+      "mic": "XSTO",
+      "symbol": "EKTA B",
+      "kind": "listed",
+      "registration": "556170-4015",
+      "reported": [
+        "EKTA-B.ST"
+      ],
+      "actual": [
+        "EKTA-B.ST"
+      ],
+      "action": "enrich_existing_only",
+      "evidence": [
+        "elekta:legal_entity:36",
+        "elekta:listing_security:37",
+        "elekta:sector_classification:38"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    },
+    {
+      "key": "tte",
+      "name": "TotalEnergies SE",
+      "isin": "FR0000120271",
+      "mic": "XPAR",
+      "symbol": "TTE",
+      "kind": "listed",
+      "registration": "542051180",
+      "reported": [
+        "ref:XPAR:TTE"
+      ],
+      "actual": [
+        "ref:XPAR:TTE"
+      ],
+      "action": "enrich_existing_only",
+      "evidence": [
+        "tte:legal_entity:39",
+        "tte:listing_security:40",
+        "tte:sector_classification:41"
+      ],
+      "applicable": 13,
+      "authorized": 0
+    }
+  ],
+  "executionAuthorized": false,
+  "admissionAuthorized": false,
+  "publicationAuthorized": false
+}
