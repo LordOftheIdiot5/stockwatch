@@ -1,0 +1,165 @@
+{
+  "method": "direct V8 exact connector source execution, not native",
+  "source": {
+    "commit": "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+    "path": "docs/research/lead-discovery-engine/d03/anomalies.cjs",
+    "blob": "743b48c31926317c516bc258c81c926a1b972b7e"
+  },
+  "registerSourceBlob": "7c25e08a369bd7c6e364ae9e0fe1a83cf1d03ab9",
+  "expectedBlob": "868eaa9ae087dd851601385c943a38d30e2fcedd",
+  "expectedRegisterBlob": "305d778f8c41624cac7101558fa35b3048edbe4f",
+  "pins": [
+    {
+      "key": "permits",
+      "commit": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+      "path": "data/housing-permits-h119.json",
+      "blob": "39aec1dd2cb4a4cd63691afa81ff04de23abee3f"
+    },
+    {
+      "key": "transport",
+      "commit": "8aae15f3eb53a792d4cd1de11afaa5e646b8bca1",
+      "path": "docs/research/lead-release-projection-2026-12-11/ssb-transport-candidate.json",
+      "blob": "1f1c87962c1f4405f6127e6caa3c980827f0a4c2"
+    },
+    {
+      "key": "d01",
+      "commit": "8aae15f3eb53a792d4cd1de11afaa5e646b8bca1",
+      "path": "docs/research/lead-discovery-engine/findings.json",
+      "blob": "7ee19322a4e3ddf64445d3d8e68aad15a206bb3c"
+    },
+    {
+      "key": "d02",
+      "commit": "8aae15f3eb53a792d4cd1de11afaa5e646b8bca1",
+      "path": "docs/research/lead-discovery-engine/d02/findings.json",
+      "blob": "1c06a3ba5f5c83aa94a20bd8f357bb8a30fc82dd"
+    }
+  ],
+  "checks": {
+    "exact": true,
+    "registerExact": true,
+    "replay": true,
+    "early": true,
+    "unchanged": true,
+    "duplicate": true,
+    "revision": true,
+    "missing": true
+  },
+  "negativeControls": {
+    "unrecognizedSeriesUnitAccepted": true,
+    "findingAfterPacketAsOfAccepted": true,
+    "priorContentKeyNotVerified": true
+  },
+  "counts": {
+    "screened": 28,
+    "eligible": 19,
+    "findings": 2,
+    "transportHeld": 34,
+    "records": 16,
+    "eventGroups": 11
+  },
+  "findings": [
+    {
+      "id": "D03-v1|housing_permits|CZ|2026-Q2",
+      "metrics": {
+        "index": 116.3,
+        "yoyPct": 67.33812949640287,
+        "baselineMedianYoYPct": 2.1376881497670586,
+        "madPP": 6.1435016846572825,
+        "deviationPP": 65.20044134663581,
+        "robustZ": 7.158300207454949,
+        "baselineN": 8
+      }
+    },
+    {
+      "id": "D03-v1|housing_permits|HR|2026-Q3",
+      "metrics": {
+        "index": 110.2,
+        "yoyPct": -29.040566645202837,
+        "baselineMedianYoYPct": 13.702534867148518,
+        "madPP": 6.854888433401662,
+        "deviationPP": -42.74310151235136,
+        "robustZ": -4.2057261957484595,
+        "baselineN": 8
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "z": 2.5,
+      "delta": 10,
+      "count": 3
+    },
+    {
+      "z": 2.5,
+      "delta": 20,
+      "count": 3
+    },
+    {
+      "z": 2.5,
+      "delta": 30,
+      "count": 3
+    },
+    {
+      "z": 3,
+      "delta": 10,
+      "count": 3
+    },
+    {
+      "z": 3,
+      "delta": 20,
+      "count": 3
+    },
+    {
+      "z": 3,
+      "delta": 30,
+      "count": 3
+    },
+    {
+      "z": 3.5,
+      "delta": 10,
+      "count": 2
+    },
+    {
+      "z": 3.5,
+      "delta": 20,
+      "count": 2
+    },
+    {
+      "z": 3.5,
+      "delta": 30,
+      "count": 2
+    },
+    {
+      "z": 4,
+      "delta": 10,
+      "count": 2
+    },
+    {
+      "z": 4,
+      "delta": 20,
+      "count": 2
+    },
+    {
+      "z": 4,
+      "delta": 30,
+      "count": 2
+    },
+    {
+      "z": 5,
+      "delta": 10,
+      "count": 1
+    },
+    {
+      "z": 5,
+      "delta": 20,
+      "count": 1
+    },
+    {
+      "z": 5,
+      "delta": 30,
+      "count": 1
+    }
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
