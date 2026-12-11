@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "publicationAuthorized": true,
+  "executionAuthorized": false,
+  "collectionAuthorized": false,
+  "retentionAuthorized": false,
+  "admissionAuthorized": false,
+  "scope": "67 exact factual records in distinct 49 and 18 batches; not production approval",
+  "groups": [
+    {
+      "kind": "observations",
+      "pin": {
+        "commit": "dac51c8dc5b34eda0fed7b6f0047fb52338aed49",
+        "path": "docs/research/a01-25-identity-verification/commercial-history-overlay.json",
+        "blob": "10df68ad4aea060e589d9aa5e16e043e716d0b89"
+      },
+      "fields": [
+        "id",
+        "sourceId",
+        "sector",
+        "geo",
+        "metric",
+        "period",
+        "unit",
+        "value",
+        "scope",
+        "observedOn",
+        "comparisonEligible",
+        "frequency",
+        "vintage",
+        "precision",
+        "sourceFlag"
+      ],
+      "ids": [
+        "dst:sdg912:rail_passenger_distance:2016",
+        "dst:sdg912:rail_passenger_distance:2017",
+        "dst:sdg912:rail_passenger_distance:2018",
+        "dst:sdg912:rail_passenger_distance:2019",
+        "dst:sdg912:rail_passenger_distance:2020",
+        "dst:sdg912:rail_passenger_distance:2021",
+        "dst:sdg912:rail_passenger_distance:2022",
+        "dst:sdg912:rail_passenger_distance:2023",
+        "dst:sdg912:rail_passenger_distance:2024",
+        "dst:sdg912:rail_passenger_distance:2025",
+        "dst:sdg912:rail_freight_mass:2016",
+        "dst:sdg912:rail_freight_mass:2017",
+        "dst:sdg912:rail_freight_mass:2018",
+        "dst:sdg912:rail_freight_mass:2019",
+        "dst:sdg912:rail_freight_mass:2020",
+        "dst:sdg912:rail_freight_mass:2021",
+        "dst:sdg912:rail_freight_mass:2022",
+        "dst:sdg912:rail_freight_mass:2023",
+        "dst:sdg912:rail_freight_mass:2024",
+        "dst:sdg912:rail_freight_mass:2025",
+        "dst:sdg912:aviation_freight_mass:2016",
+        "dst:sdg912:aviation_freight_mass:2017",
+        "dst:sdg912:aviation_freight_mass:2018",
+        "dst:sdg912:aviation_freight_mass:2019",
+        "dst:sdg912:aviation_freight_mass:2020",
+        "dst:sdg912:aviation_freight_mass:2021",
+        "dst:sdg912:aviation_freight_mass:2022",
+        "dst:sdg912:aviation_freight_mass:2023",
+        "dst:sdg912:aviation_freight_mass:2024",
+        "dst:sdg912:aviation_freight_mass:2025",
+        "statfi:rail:rail_passenger_journeys:2024",
+        "statfi:rail:rail_freight_mass:2024",
+        "statfi:rail:rail_freight_distance:2024",
+        "statfi:rail:electric_tractive_stock_share_train_km:2024",
+        "statfi:rail:rail_passenger_journeys:2025",
+        "statfi:rail:rail_freight_mass:2025",
+        "statfi:rail:rail_freight_distance:2025",
+        "statfi:rail:electric_tractive_stock_share_train_km:2025"
+      ]
+    },
+    {
+      "kind": "partnerships",
+      "pin": {
+        "commit": "dac51c8dc5b34eda0fed7b6f0047fb52338aed49",
+        "path": "docs/research/a01-25-identity-verification/commercial-history-overlay.json",
+        "blob": "10df68ad4aea060e589d9aa5e16e043e716d0b89"
+      },
+      "fields": [
+        "id",
+        "kind",
+        "buyer",
+        "supplier",
+        "reportedDate",
+        "sourceId",
+        "contractValue",
+        "currency",
+        "actualDelivery",
+        "observedOn",
+        "limitation"
+      ],
+      "ids": [
+        "GB:NHP:H2A:airedale:2026-07-30",
+        "GB:NHP:H2A:frimley:2026-07-30",
+        "GB:NHP:H2A:hillingdon:2026-07-30",
+        "GB:NHP:H2A:james-paget:2026-07-30",
+        "GB:NHP:H2A:manchester:2026-07-30",
+        "GB:NHP:H2A:leighton:2026-07-30",
+        "GB:NHP:H2A:milton-keynes:2026-07-30",
+        "GB:NHP:H2A:hinchingbrooke:2026-07-30",
+        "GB:NHP:H2A:kings-lynn:2026-07-30",
+        "GB:NHP:H2A:cornwall:2026-07-30",
+        "GB:NHP:H2A:west-suffolk:2026-07-30"
+      ]
+    },
+    {
+      "kind": "observations",
+      "pin": {
+        "commit": "66387b5c221ce9dc3ef6ff4a2b5b1d817970970a",
+        "path": "docs/research/a01-26-commercial-identity/commercial-history.json",
+        "blob": "02c84ed404f243266e7270f1510f96353c6db006"
+      },
+      "fields": [
+        "id",
+        "sourceId",
+        "sector",
+        "geo",
+        "metric",
+        "period",
+        "frequency",
+        "value",
+        "unit",
+        "scope",
+        "observedOn",
+        "comparisonEligible",
+        "vintage",
+        "precision",
+        "sourceFlag"
+      ],
+      "ids": [
+        "dst:sdg912:rail_passenger_distance:2010",
+        "dst:sdg912:rail_passenger_distance:2011",
+        "dst:sdg912:rail_passenger_distance:2012",
+        "dst:sdg912:rail_passenger_distance:2013",
+        "dst:sdg912:rail_passenger_distance:2014",
+        "dst:sdg912:rail_passenger_distance:2015",
+        "dst:sdg912:rail_freight_mass:2010",
+        "dst:sdg912:rail_freight_mass:2011",
+        "dst:sdg912:rail_freight_mass:2012",
+        "dst:sdg912:rail_freight_mass:2013",
+        "dst:sdg912:rail_freight_mass:2014",
+        "dst:sdg912:rail_freight_mass:2015",
+        "dst:sdg912:aviation_freight_mass:2010",
+        "dst:sdg912:aviation_freight_mass:2011",
+        "dst:sdg912:aviation_freight_mass:2012",
+        "dst:sdg912:aviation_freight_mass:2013",
+        "dst:sdg912:aviation_freight_mass:2014",
+        "dst:sdg912:aviation_freight_mass:2015"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "dk-sdg",
+      "url": "https://www.dst.dk/en/Statistik/temaer/SDG/globale-verdensmaal/09-industri-innovation-og-infrastruktur/delmaal-01/indikator-2",
+      "policy": "https://www.dst.dk/en/presse/kildeangivelse",
+      "licence": "Statistics Denmark attribution terms equivalent to CC BY 4.0",
+      "attribution": "Statistics Denmark, SDG 9.1.2, updated 13 November 2026",
+      "locator": "HTML lines 94–112: rail passenger distance, rail and aviation freight mass 2010–2025",
+      "notes": "Definition assigns aviation passenger distance (not freight) to external authority. No logos/photos; mark own calculations; link source."
+    },
+    {
+      "id": "fi24",
+      "url": "https://stat.fi/en/publication/cm0owdwv05uvv06umq4l01pvz",
+      "policy": "https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use",
+      "attribution": "Official Statistics of Finland, Railway statistics 2024, Statistics Finland, 27 August 2025",
+      "licence": "CC BY 4.0",
+      "locator": "annual headline and key selections",
+      "notes": "5 Nov 2026 correction explicitly annual data unaffected; 2024 deficiencies concern axle-km, crossings and employment. Preserve release vintages.",
+      "correction": "https://stat.fi/en/documentation/changes-in-statistics/cmvf7o7gbuc2w06w5cej9irj6",
+      "deficiency": "https://stat.fi/en/documentation/changes-in-statistics/cmei1nw4smgmw07w9lmk2k2z3"
+    },
+    {
+      "id": "fi25",
+      "url": "https://stat.fi/en/publication/cmfdrq2242oii07w6omp7tz92",
+      "policy": "https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use",
+      "attribution": "Official Statistics of Finland, Railway statistics 2025, Statistics Finland, 28 August 2026",
+      "licence": "CC BY 4.0",
+      "locator": "annual headline and key selections",
+      "notes": "5 Nov 2026 correction explicitly annual data unaffected; 2024 deficiencies concern axle-km, crossings and employment. Preserve release vintages.",
+      "correction": "https://stat.fi/en/documentation/changes-in-statistics/cmvf7o7gbuc2w06w5cej9irj6",
+      "deficiency": "https://stat.fi/en/documentation/changes-in-statistics/cmei1nw4smgmw07w9lmk2k2z3"
+    },
+    {
+      "id": "nhp-partners",
+      "url": "https://www.gov.uk/government/news/nhs-and-industry-join-forces-on-next-generation-of-hospitals",
+      "policy": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "licence": "OGL v3.0 except stated exclusions",
+      "attribution": "Department of Health and Social Care, 30 July 2026, Crown copyright",
+      "locator": "lines 56–70, 89–100, 173",
+      "notes": "Government-reported signed partnerships, not independently inspected agreements, priced awards, delivery or new project counts."
+    }
+  ],
+  "conditions": [
+    "Separate subsequent 49 and 18 increments; preserve prior 160 and current #544 and 60-row release scopes.",
+    "All comparisons held; preserve exact units, scope, dates, source precision, attribution and source notes.",
+    "No contract value, medical award, delivery or new project count inferred; no unapproved raw source archive, collection or live mutation.",
+    "Three February Rybelsus prices held because original PDF inaccessible in independent review; aviation passenger distance and hospital aggregate, commercial issuer and admissions held."
+  ],
+  "receipt": {
+    "method": "Manual primary HTML table and party/source-terms review; 12 direct connector data checks. Initial source-ID assertion used shorthand nhp; corrected to exact retained nhp-partners and reran. No raw hashes or native CI.",
+    "checks": [
+      {
+        "name": "pins",
+        "pass": true
+      },
+      {
+        "name": "56 cells",
+        "pass": true
+      },
+      {
+        "name": "11 partners",
+        "pass": true
+      },
+      {
+        "name": "unique 67",
+        "pass": true
+      },
+      {
+        "name": "source IDs",
+        "pass": true
+      },
+      {
+        "name": "comparison held",
+        "pass": true
+      },
+      {
+        "name": "null award and delivery",
+        "pass": true
+      },
+      {
+        "name": "all original authority held",
+        "pass": true
+      },
+      {
+        "name": "fields present",
+        "pass": true
+      },
+      {
+        "name": "prior batch overlap",
+        "pass": true
+      },
+      {
+        "name": "160 prior IDs disjoint",
+        "pass": true
+      },
+      {
+        "name": "correct group counts",
+        "pass": true
+      }
+    ],
+    "passed": 12
+  }
+}
