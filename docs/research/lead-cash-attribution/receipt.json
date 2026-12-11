@@ -1,0 +1,412 @@
+{
+  "input": {
+    "commit": "8ef99099b825385f1d54f2889cae690fe4343422",
+    "path": "docs/research/lead-a01-23-approval/ez-cash-bridge-research.json",
+    "blob": "7417134f9698d4b5bdd0373798b41a259929d782"
+  },
+  "method": "Direct V8 execution on connector-returned retained authored data; no native CI, raw source-byte verification or production integration.",
+  "checks": [
+    {
+      "name": "retained reported totals",
+      "pass": true
+    },
+    {
+      "name": "rounded residual preserved",
+      "pass": true
+    },
+    {
+      "name": "gross contributions reconcile",
+      "pass": true
+    },
+    {
+      "name": "all groups reconcile",
+      "pass": true
+    },
+    {
+      "name": "profit cash divergence",
+      "pass": true
+    },
+    {
+      "name": "largest adverse component",
+      "pass": true
+    },
+    {
+      "name": "cash after capex",
+      "pass": true
+    },
+    {
+      "name": "no authority",
+      "pass": true
+    },
+    {
+      "name": "deterministic",
+      "pass": true
+    },
+    {
+      "name": "missing line",
+      "pass": true
+    },
+    {
+      "name": "duplicate metric",
+      "pass": true
+    },
+    {
+      "name": "unknown metric",
+      "pass": true
+    },
+    {
+      "name": "stale delta",
+      "pass": true
+    },
+    {
+      "name": "null amount",
+      "pass": true
+    },
+    {
+      "name": "non-integer amount",
+      "pass": true
+    },
+    {
+      "name": "unsafe amount",
+      "pass": true
+    },
+    {
+      "name": "unreconciled total",
+      "pass": true
+    },
+    {
+      "name": "tolerance inflation",
+      "pass": true
+    },
+    {
+      "name": "impossible date",
+      "pass": true
+    },
+    {
+      "name": "incompatible reporting window",
+      "pass": true
+    },
+    {
+      "name": "reverse windows",
+      "pass": true
+    },
+    {
+      "name": "future cutoff",
+      "pass": true
+    },
+    {
+      "name": "currency mismatch",
+      "pass": true
+    },
+    {
+      "name": "source URL mismatch",
+      "pass": true
+    },
+    {
+      "name": "unauthorized mapping",
+      "pass": true
+    },
+    {
+      "name": "duplicate reviewed mapping",
+      "pass": true
+    },
+    {
+      "name": "missing profit anchor",
+      "pass": true
+    },
+    {
+      "name": "negative capex",
+      "pass": true
+    },
+    {
+      "name": "missing capex permitted",
+      "pass": true
+    },
+    {
+      "name": "nonpositive prior cash percentage withheld",
+      "pass": true
+    }
+  ],
+  "passed": 30,
+  "total": 30,
+  "review": {
+    "reviewed": true,
+    "classification": "descriptive_research_only",
+    "publicationAuthorized": false,
+    "executionAuthorized": false,
+    "entity": "Eckert & Ziegler",
+    "scope": "Consolidated continuing operations; retained indirect cash-flow bridge as authored",
+    "basis": "indirect_operating_cash_flow",
+    "currency": "EUR",
+    "scale": 1000,
+    "sourceUnit": "EUR thousand",
+    "sourceUrl": "https://www.ezag.com/wp-content/uploads/2026/11/euz326_e_offen.pdf",
+    "knownFrom": "2026-12-11",
+    "cutoff": "2026-12-11",
+    "maxResidual": 1,
+    "lineMap": [
+      {
+        "metric": "continuing profit",
+        "group": "profit"
+      },
+      {
+        "metric": "depreciation",
+        "group": "noncash_adjustments"
+      },
+      {
+        "metric": "net interest",
+        "group": "noncash_adjustments"
+      },
+      {
+        "metric": "tax expense",
+        "group": "noncash_adjustments"
+      },
+      {
+        "metric": "tax payments",
+        "group": "tax_payments"
+      },
+      {
+        "metric": "deferred grants",
+        "group": "noncash_adjustments"
+      },
+      {
+        "metric": "disposals",
+        "group": "noncash_adjustments"
+      },
+      {
+        "metric": "at-equity and other",
+        "group": "noncash_adjustments"
+      },
+      {
+        "metric": "noncurrent provisions and liabilities",
+        "group": "noncurrent_balance_changes"
+      },
+      {
+        "metric": "other noncurrent assets and receivables",
+        "group": "noncurrent_balance_changes"
+      },
+      {
+        "metric": "other noncash items",
+        "group": "noncash_adjustments"
+      },
+      {
+        "metric": "receivables",
+        "group": "receivables"
+      },
+      {
+        "metric": "inventories",
+        "group": "inventory"
+      },
+      {
+        "metric": "other current assets",
+        "group": "other_current_assets"
+      },
+      {
+        "metric": "current liabilities and provisions",
+        "group": "current_liabilities"
+      }
+    ]
+  },
+  "result": {
+    "schemaVersion": 1,
+    "entity": "Eckert & Ziegler",
+    "scope": "Consolidated continuing operations; retained indirect cash-flow bridge as authored",
+    "source": {
+      "url": "https://www.ezag.com/wp-content/uploads/2026/11/euz326_e_offen.pdf",
+      "locator": "printed pp2,3,4 and 10; p2,3,10 visually inspected",
+      "knownFrom": "2026-12-11",
+      "periods": [
+        "2025-01-01/2025-09-30",
+        "2026-01-01/2026-09-30"
+      ]
+    },
+    "currency": "EUR",
+    "scale": 1000,
+    "prior": 39661,
+    "current": 30823,
+    "delta": -8838,
+    "changePct": -22.2838556768614,
+    "profitDelta": 5391,
+    "profitCashDivergence": true,
+    "groups": [
+      {
+        "group": "current_liabilities",
+        "prior": 9364,
+        "current": 12976,
+        "delta": 3612
+      },
+      {
+        "group": "inventory",
+        "prior": -2645,
+        "current": -4133,
+        "delta": -1488
+      },
+      {
+        "group": "noncash_adjustments",
+        "prior": 27399,
+        "current": 29810,
+        "delta": 2411
+      },
+      {
+        "group": "noncurrent_balance_changes",
+        "prior": 6085,
+        "current": 2983,
+        "delta": -3102
+      },
+      {
+        "group": "other_current_assets",
+        "prior": -8288,
+        "current": -21605,
+        "delta": -13317
+      },
+      {
+        "group": "profit",
+        "prior": 30294,
+        "current": 35685,
+        "delta": 5391
+      },
+      {
+        "group": "receivables",
+        "prior": -7000,
+        "current": -6290,
+        "delta": 710
+      },
+      {
+        "group": "tax_payments",
+        "prior": -15547,
+        "current": -18603,
+        "delta": -3056
+      }
+    ],
+    "adverse": [
+      {
+        "metric": "other current assets",
+        "group": "other_current_assets",
+        "prior": -8288,
+        "current": -21605,
+        "delta": -13317
+      },
+      {
+        "metric": "other noncurrent assets and receivables",
+        "group": "noncurrent_balance_changes",
+        "prior": 5366,
+        "current": 72,
+        "delta": -5294
+      },
+      {
+        "metric": "tax payments",
+        "group": "tax_payments",
+        "prior": -15547,
+        "current": -18603,
+        "delta": -3056
+      },
+      {
+        "metric": "inventories",
+        "group": "inventory",
+        "prior": -2645,
+        "current": -4133,
+        "delta": -1488
+      },
+      {
+        "metric": "tax expense",
+        "group": "noncash_adjustments",
+        "prior": 16265,
+        "current": 15556,
+        "delta": -709
+      },
+      {
+        "metric": "at-equity and other",
+        "group": "noncash_adjustments",
+        "prior": -67,
+        "current": -465,
+        "delta": -398
+      },
+      {
+        "metric": "disposals",
+        "group": "noncash_adjustments",
+        "prior": 43,
+        "current": 29,
+        "delta": -14
+      }
+    ],
+    "favorable": [
+      {
+        "metric": "continuing profit",
+        "group": "profit",
+        "prior": 30294,
+        "current": 35685,
+        "delta": 5391
+      },
+      {
+        "metric": "current liabilities and provisions",
+        "group": "current_liabilities",
+        "prior": 9364,
+        "current": 12976,
+        "delta": 3612
+      },
+      {
+        "metric": "other noncash items",
+        "group": "noncash_adjustments",
+        "prior": -1864,
+        "current": 1042,
+        "delta": 2906
+      },
+      {
+        "metric": "noncurrent provisions and liabilities",
+        "group": "noncurrent_balance_changes",
+        "prior": 719,
+        "current": 2911,
+        "delta": 2192
+      },
+      {
+        "metric": "receivables",
+        "group": "receivables",
+        "prior": -7000,
+        "current": -6290,
+        "delta": 710
+      },
+      {
+        "metric": "deferred grants",
+        "group": "noncash_adjustments",
+        "prior": -214,
+        "current": 156,
+        "delta": 370
+      },
+      {
+        "metric": "net interest",
+        "group": "noncash_adjustments",
+        "prior": 1089,
+        "current": 1333,
+        "delta": 244
+      },
+      {
+        "metric": "depreciation",
+        "group": "noncash_adjustments",
+        "prior": 12147,
+        "current": 12159,
+        "delta": 12
+      }
+    ],
+    "grossAdverse": -24276,
+    "grossFavorable": 15438,
+    "residual": [
+      -1,
+      0
+    ],
+    "residualDelta": 1,
+    "largestAdverseShareOfGrossAdverse": 54.85664854176965,
+    "cashAfterCapex": [
+      22339,
+      16693
+    ],
+    "cashAfterCapexDefinition": "Operating cash flow less separately reported intangible/PPE cash payments; not issuer-defined free cash flow.",
+    "classification": "descriptive_research_only",
+    "publicationAuthorized": false,
+    "executionAuthorized": false,
+    "limitations": [
+      "Caller must independently authenticate statement bytes, entity, scope, period, reviewed line mapping and rights. This pure function is not a trust boundary.",
+      "Accounting changes are not causal explanations or forecasts. No inference of tax timing, inventory intent or recurring cash flows from category labels.",
+      "Residual is preserved separately; tolerance is reviewed per statement and limited to two reported units. Percent change suppressed when prior cash flow is nonpositive."
+    ]
+  }
+}
