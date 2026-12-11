@@ -1,0 +1,21 @@
+{
+  "node": "v22.16.0",
+  "scope": "local existing runtime preflight",
+  "miniflareRequire": "MODULE_NOT_FOUND",
+  "workerdExecutable": "not found in searched local paths",
+  "npmCache": "no miniflare/workerd entries",
+  "registry": "curl exit 6: Could not resolve host registry.npmjs.org",
+  "inheritedMiniflare": "failed before bindings",
+  "expandedMiniflare": {
+    "exit": 1,
+    "error": "Cannot find module 'miniflare'"
+  },
+  "reviewRunner": {
+    "syntax": "bash -n PASS",
+    "exit": 78,
+    "message": "BLOCKED: existing pinned Miniflare dependency unavailable; no SQLite fallback"
+  },
+  "cloudBindingsOpened": 0,
+  "workflowDispatches": 0,
+  "productionWrites": 0
+}
