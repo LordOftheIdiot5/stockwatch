@@ -1,0 +1,53 @@
+{
+  "method": "Direct V8 execution of exact existing D07 implementation with authenticated connector blob identities; not Node native, no independent source-document byte hashes, no N48 invocation",
+  "pins": [
+    {
+      "key": "editorial",
+      "commit": "a0ec89592ec4959ab1581ede5036181a9f81f905",
+      "path": "docs/research/lead-discovery-engine/d06/editorial-review.json",
+      "blob": "ed2ae15de4bc454a48fd928809af4d35b88b10a7"
+    },
+    {
+      "key": "revision",
+      "commit": "a0ec89592ec4959ab1581ede5036181a9f81f905",
+      "path": "docs/research/lead-medicine-commercial-2026-12-11/commercial-revision.json",
+      "blob": "4699e4e45d02d1bc62e1e13d16c16fd6626026e7"
+    },
+    {
+      "key": "overlay",
+      "commit": "f907cc77ef8b7c0911d14f5b20208f78a8abacee",
+      "path": "docs/research/a01-21-public-medicine-commercial/commercial-overlay.json",
+      "blob": "f4522f3c72a517d3ea67e043d2ac92d059b982a8"
+    }
+  ],
+  "executable": {
+    "commit": "2cab4bbca0839050ba5dbe8f55784fc2d8fa72cf",
+    "path": "docs/research/lead-discovery-engine/d07/apply-review.cjs",
+    "blob": "e6242d78154ac824d65006e8170a920335547a4a"
+  },
+  "expected": {
+    "commit": "2cab4bbca0839050ba5dbe8f55784fc2d8fa72cf",
+    "path": "docs/research/lead-discovery-engine/d07/effective-review.json",
+    "blob": "3cf008b9136d578eff6bd7944794daf63d2eefd5"
+  },
+  "checks": [
+    "exact D07 executable and expected output blobs",
+    "native algorithm logic direct V8 full output equals exact effective review",
+    "deterministic repeat",
+    "13 active cases, 2 revisions, 8 outcomes",
+    "0 approved daily, 0 approved weekly",
+    "wrong editorial pin",
+    "earlier cutoff rejected",
+    "mutated option amount held"
+  ],
+  "counts": {
+    "activeCases": 13,
+    "history": 2,
+    "outcomes": 8,
+    "approvedDaily": 0,
+    "approvedWeekly": 0
+  },
+  "disposition": "No approved finding to transfer; N48 review-only gate; no publication or cross-site transfer.",
+  "executionAuthorized": false,
+  "publicationAuthorized": false
+}
