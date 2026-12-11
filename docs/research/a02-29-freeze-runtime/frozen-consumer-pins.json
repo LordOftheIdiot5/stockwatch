@@ -1,0 +1,168 @@
+{
+  "kind": "A02-29 frozen scratch producer/consumer contract",
+  "producerCommit": "e4e573327dac40323277a0448c8ec4b8490eadb8",
+  "pins": [
+    {
+      "path": "docs/research/a02-28-archive-runtime/a03-revision-snapshots.json",
+      "blob": "eed7750b9c4cd5d02f8bb4e6c5936824a4dd52b5"
+    },
+    {
+      "path": "docs/research/a02-28-archive-runtime/collector-native.cjs",
+      "blob": "f2badf89b15da4bedd9bb0e4143657de4d1772a3"
+    },
+    {
+      "path": "docs/research/a02-28-archive-runtime/full-index-native.cjs",
+      "blob": "f087e637ac39770ff62fc0f5728fff22ab39888e"
+    },
+    {
+      "path": "docs/research/a02-28-archive-runtime/run-existing-runtime.sh",
+      "blob": "757d061449d71e9d2813217043d43fecc9f5b29a"
+    },
+    {
+      "path": "docs/research/a02-27-durable-archive/http-native.cjs",
+      "blob": "6799a676ea88e024d6c356bb077317304da2d231"
+    },
+    {
+      "path": "docs/research/a02-27-durable-archive/storage-native.cjs",
+      "blob": "93fc1cede7873c8672ca362b02478142617688b6"
+    },
+    {
+      "path": "docs/research/a02-27-durable-archive/n04-migration.cjs",
+      "blob": "7f513bd2ab1ade82e261f6ef9f2bf8821c58e365"
+    },
+    {
+      "path": "docs/research/a02-27-durable-archive/n04-store-adapter.cjs",
+      "blob": "c877ec26000ba5bf89084cbe8d4f1ff0b7eb1d73"
+    },
+    {
+      "path": "docs/research/a02-24-admission-lifecycle/lifecycle.cjs",
+      "blob": "9bc29b721168742f105a99844170a3d95b5f3bfd"
+    },
+    {
+      "path": "docs/research/a02-24-admission-lifecycle/lifecycle.test.cjs",
+      "blob": "32f3bcee986711a9b99e0935574cc5d844c562c3"
+    },
+    {
+      "path": "docs/research/a02-24-admission-lifecycle/retained-cycle.cjs",
+      "blob": "ced0a426acc7e6bfde890f2c05e17e36bd19fda9"
+    },
+    {
+      "path": "docs/research/a02-25-operational-lifecycle/scoped-work.cjs",
+      "blob": "0b234d66d5a99937b222ee690f2cce3aec550da2"
+    },
+    {
+      "path": "docs/research/a02-25-operational-lifecycle/archive-contract.cjs",
+      "blob": "7a039256a0cc96c09d82767865cc1c3bd62558df"
+    },
+    {
+      "path": "docs/research/a02-26-operational-admission/operator-endpoint.cjs",
+      "blob": "0f33997d0fa638eefc7c46ac073ad11ab4b81696"
+    },
+    {
+      "path": "docs/research/a02-26-operational-admission/identity-guard.cjs",
+      "blob": "110d4b6f81b030b2913ee9062083e3ebbd998175"
+    },
+    {
+      "path": "docs/research/a02-26-operational-admission/identity-policy.json",
+      "blob": "09325a6d625bd3baaf03443936cec88ca788512c"
+    },
+    {
+      "path": "docs/research/a02-26-operational-admission/existing-caller.cjs",
+      "blob": "25866e2fbb2828303dc8139f6a67e478f156ac7c"
+    },
+    {
+      "path": "docs/research/a02-26-operational-admission/history-adapter.cjs",
+      "blob": "21dd1e60cd2841e3211d54efd42bc206ec5b4d62"
+    },
+    {
+      "path": "docs/research/a02-26-operational-admission/history-integrated-native.cjs",
+      "blob": "28935e88fc1207c91ae878fecacaaee719290fe4"
+    },
+    {
+      "path": "docs/research/a02-26-operational-admission/retained-revisions.cjs",
+      "blob": "f1bb5c53304493ab44efd9dca5a0c0b69d95f68f"
+    },
+    {
+      "path": "docs/research/a02-23-platform-acceptance/scratch-store.cjs",
+      "blob": "211616c921fb93cbb3e0aa268bdb94a4dbddd88f"
+    },
+    {
+      "path": "docs/research/a02-23-platform-acceptance/admission-trust.cjs",
+      "blob": "fbc10104a80e113c5b2672c2c25bd6d92ae10964"
+    },
+    {
+      "path": "docs/research/a02-22-real-economy/retained-runner.cjs",
+      "blob": "c2e2ac29db8ad135f5f7703ca1bd8e69d1c2c838"
+    },
+    {
+      "path": "docs/research/a02-22-real-economy/admission.cjs",
+      "blob": "14cdaac70e1530aaa9bf49991876ae40eac22aee"
+    },
+    {
+      "path": "docs/research/a02-22-real-economy/canonical-routes.cjs",
+      "blob": "9422c5be6d3fb5c77b275caef7f914d584643470"
+    },
+    {
+      "path": "scripts/listing_enrichment_queue.cjs",
+      "blob": "d8c995d237655ff126291306b180d697c5702977"
+    },
+    {
+      "path": "scripts/import_licensed_history.py",
+      "blob": "22cc054c0cd3813269bce69a98141fb3c3bd0a49"
+    },
+    {
+      "path": "docs/nordl-schema/0001_private_observations.sql",
+      "blob": "c00ccb0fc4bd25f537bba9d0b82d7f271f8d2c1a"
+    },
+    {
+      "path": "docs/nordl-schema/0002_raw_lineage.sql",
+      "blob": "b0ff6b3f699f9d93d90a026d3b6b8c3228d96408"
+    },
+    {
+      "path": "docs/nordl-schema/0003_immutable_guards.sql",
+      "blob": "b297fbffc4354766c00705ba9c09fc7a25366116"
+    }
+  ],
+  "fixture": {
+    "path": "docs/research/a02-28-archive-runtime/a03-revision-snapshots.json",
+    "blob": "eed7750b9c4cd5d02f8bb4e6c5936824a4dd52b5",
+    "sha256": "3bd445b9ea38f8ca043ba65ecb3309cedbed329f8034aba30abbb4feb9adec2f",
+    "publicKey": "MCowBQYDK2VwAyEAn6wPRipet8svsm+UC+aw9jah2Pv7vEU93XS1srYOji8=",
+    "benchmarkDigest": "4e06734211830f7f3ac182f4b1dd926da79f64a086cafeb67dd1b340c52a7e0c",
+    "generations": [
+      3,
+      4,
+      5
+    ],
+    "revisions": [
+      0,
+      0,
+      184
+    ],
+    "benchmark": 521,
+    "capabilities": 13,
+    "slots": 39,
+    "workGroups": 26
+  },
+  "inputs": [
+    {
+      "commit": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "path": "data/listing-coverage-v1.json",
+      "blob": "a5da83c0865c087ce484bcf92798161a1422b106"
+    },
+    {
+      "commit": "92d3ebf133aa1b78e643cb8d3ca602a94200b99a",
+      "path": "data/listing-coverage-v1.json",
+      "blob": "09079f37136c6933f711eea3ac809480fff0dc8b"
+    },
+    {
+      "commit": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "path": "data/grid-listing-expansion-v1.json",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+    }
+  ],
+  "consumerWindow": "A03-11 one exact-head browser acceptance window using this manifest; no new repins until agreed defect/review",
+  "executionAuthorized": false,
+  "publicationAuthorized": false,
+  "productionAdmissionAuthorized": false
+}
