@@ -1,0 +1,10 @@
+PASS exact retained SEC and ESEF corpus sizes
+PASS signed comparison policy retains 7 SEC rows and 58 metrics
+PASS wrong CIK rejected even if matching row digest re-signed
+PASS impossible period rejected even if digest and policy re-signed
+PASS duplicate exact listing quarantined
+PASS unsigned policy no figures
+PASS ESEF input held from SEC review adapter
+PASS bare historical GEV alias not joined
+PASS actual baseline consumer contains unguarded annual joins
+{"node":"v22.16.0","checks":9,"pins":{"listing-coverage-v1.json":"a5da83c0865c087ce484bcf92798161a1422b106","grid-listing-expansion-v1.json":"ac6eb3431c4f3bdd53e288329204232ee34bb6ad","fundamentals-sec-v1.json":"dbef2492ddb3af0c70609661d8217cd8b908e0e2","fundamentals-esef-v1.json":"b61eb1b4bd265d5d39d4290ae38c65f36cdba462","common-v2.js":"1c2b0c510fb6860c7334b7b785b1d5dd4244645d","company-v2.js":"bf9deddd86e81747953728f06c3a7df52beda270"},"scope":"actual retained corpus, ephemeral comparison-only policy derived from SEC rows, no independent CIK or ESEF publisher authorization"}
