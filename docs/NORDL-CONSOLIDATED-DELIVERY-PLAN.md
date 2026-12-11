@@ -1,5 +1,5 @@
 # Nordl — consolidated delivery master plan
-Revision 5 | 2026-12-10 | Owner-directed agent-assisted delivery and continuous improvement; existing program scope retained
+Revision 6 | 2026-12-11 | Owner-directed agent-assisted delivery and continuous improvement; existing program scope retained
 Status: approved direction; implementation resumes on owner's instruction. No application changes authorized by this planning checkpoint.
 Canonical entry: [NORDL-MASTER-PLAN.md](NORDL-MASTER-PLAN.md). Latest execution checkpoint: [NORDL-EXECUTION-LOG.md](NORDL-EXECUTION-LOG.md). Audit: [NORDL-AUDIT-RUNBOOK.md](NORDL-AUDIT-RUNBOOK.md).
 
@@ -144,3 +144,7 @@ Follow [Stockwatch new-design rebuild handoff](STOCKWATCH-NEW-DESIGN-REBUILD.md)
 
 ### Owner-approved 2026-12-08 — daily/weekly intelligence and one-click company onboarding
 Owner requests all findings and proposed improvements from the 2026-12-08 dataset review be incorporated in their best existing phases, then continue. This refines M00–M12, not an additional project or replacement sequence. Authoritative detailed acceptance and work packages: [Nordl briefing and company onboarding](NORDL-BRIEFING-COMPANY-ONBOARDING.md). Use existing N48 briefing workflow (configured 06:45 UTC daily) and existing source/identity/financial adapters; do not activate another schedule, new domain, paid external API or unbounded acquisition. Owner's Workers Paid $5 minimum subscription decision: use included account-wide capacity only, 60% review / 75% restrict / 80% suspend optional expansion, pending verified telemetry. #504 is the local preflight candidate, not operational billing enforcement. Preserve explicit owner approval for production merges, rights review and private/public boundaries. Finish/reconcile pending gates first; implementation order in linked specification. No new application capability deployed by this documentation change.
+
+
+### Owner-approved 2026-12-11 — commercial platform and dedicated Leivro agent
+Owner approves adding shared Nordl customer accounts, personalized workspaces, protected operator admission, proposed commercial packaging and a dedicated Leivro data/website workstream. See [Nordl commercial platform](NORDL-COMMERCIAL-PLATFORM.md) for authoritative phase placement and acceptance. Refines M00–M12; M12 commercial activation remains separately gated. Canonical operator console retains proposed /control/ under existing hub; customer workspace and future billing are distinct, tenant-scoped; no per-user site/database or per-user collector. Leivro remains independent customer brand with permitted versioned exports, premium tools and authorized affiliate/referral hypotheses. L01 is a bounded parallel specialist lane, reconcile active leivro-release before implementation; A01/A02/A03 current assignments preserved. No new domain, spending, schedule, source activation, production write, billing or release authorized. Restricted Sentinel investigations remain separate.
