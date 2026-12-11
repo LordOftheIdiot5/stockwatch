@@ -1,0 +1,68 @@
+{
+  "head": "774d636b4c32fafea53579fda416266709cf4d5c",
+  "base": "92d3ebf133aa1b78e643cb8d3ca602a94200b99a",
+  "mergeCandidate": "cd1eff3ef82a7ce3f4ab8d91c49edda8bf2c8361",
+  "visualRun": 48810486129,
+  "visualJob": 150072233505,
+  "artifactId": 16536647283,
+  "artifactSha256": "00c83341033722eb5bd8738093b2fc5ffa4dd1d7dac793ff3e6921d31ef55ee2",
+  "artifactBytes": 68683967,
+  "verifiedZipDigest": true,
+  "verifiedScreenshotHashes": 36,
+  "manualReview": {
+    "screenshots": 36,
+    "method": "Nine contact sheets, three routes x firstfold/expansion/projects, each 1440 and 390 light/dark; all reviewed. Search label visible in all first folds, no blocking overlap. Mobile observations table horizontally scrolls and narrow headings wrap; follow-up usability improvement, not hidden or fabricated evidence.",
+    "status": "PASS"
+  },
+  "browserCases": 12,
+  "contrast": {
+    "light": 6.954,
+    "dark": 13.701,
+    "threshold": 4.5
+  },
+  "runs": [
+    {
+      "id": 48810486084,
+      "name": "H119 exact housing supply projection",
+      "conclusion": "success"
+    },
+    {
+      "id": 48810485812,
+      "name": "H122 exact household affordability projection",
+      "conclusion": "success"
+    },
+    {
+      "id": 48810485876,
+      "name": "H125 exact dwelling completion projection",
+      "conclusion": "success"
+    },
+    {
+      "id": 48810486075,
+      "name": "N76 Materials focused browser acceptance",
+      "conclusion": "success"
+    },
+    {
+      "id": 48810486003,
+      "name": "V122 public artifact boundary",
+      "conclusion": "success"
+    },
+    {
+      "id": 48810485878,
+      "name": "N55 Investment Themes acceptance",
+      "conclusion": "success"
+    },
+    {
+      "id": 48810486129,
+      "name": "Stockwatch visual audit",
+      "conclusion": "success"
+    },
+    {
+      "id": 48810485901,
+      "name": "Final research release checks",
+      "conclusion": "success"
+    }
+  ],
+  "finalNativeJob": 150072232016,
+  "releaseApproval": "Requested; not granted",
+  "notes": "Actual isolated public artifact, not private preview or deployed production. PNGs retained as GitHub Actions artifact (14-day configured retention); receipt and artifact identity durable in Git. No merge or deployment."
+}
