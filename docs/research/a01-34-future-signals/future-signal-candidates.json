@@ -1,0 +1,1864 @@
+{
+  "schemaVersion": 1,
+  "scope": "A01-34 internal review candidates only; not a public Future Engine manifest",
+  "asOf": "2026-12-11",
+  "parent": "07c2775ad952f3c623b5b65af0377f7d48d97aca",
+  "pins": [
+    {
+      "path": "docs/research/a01-33-datacentre-power/release-preparation-67.json",
+      "blob": "26d072b0ff5be54dc96857bb2b21417ca5d8cb2c"
+    },
+    {
+      "path": "docs/research/a01-33-datacentre-power/datacentre-power-evidence.json",
+      "blob": "30ce2dd7033c8e10f1539b3efec0772abb79c0e1"
+    },
+    {
+      "path": "docs/research/a01-32-industrial-procurement/rail-procurement-pilot.json",
+      "blob": "a1abb836e02f90b394fb67061e34b86f3739b9e4"
+    },
+    {
+      "ref": "b8f1fc8b01bc488b66971e61d6dd32d61d31887e",
+      "path": "docs/NORDL-COMMERCIAL-PLATFORM.md",
+      "locator": "Lead BI-10"
+    }
+  ],
+  "themes": [
+    {
+      "id": "grid-demand",
+      "label": "Grid interconnection and future demand",
+      "focus": "ERCOT eligibility versus requested load; IEA model remains separate",
+      "confidence": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "transformers",
+      "label": "Transformer manufacturing",
+      "focus": "HPS announced capacity versus commissioned factory and shipment evidence",
+      "confidence": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "onsite-generation",
+      "label": "Onsite generation and deliveries",
+      "focus": "Wärtsilä booked and signed equipment orders, delivery windows not energization",
+      "confidence": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "distribution-cash",
+      "label": "Electrical distribution and cash conversion",
+      "focus": "Powell awarded/booked/recognized/paid distinction and capacity footprint",
+      "confidence": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "rail-industrial",
+      "label": "Rail and industrial procurement",
+      "focus": "Observed historical statistics, procurement milestones and missing award",
+      "confidence": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "ercot-impact",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+      "knownAt": "2026-12-10",
+      "locator": "Lead BI-10 pp4–5, figure B.1.1; exact pinned lead report b8f1fc8b01bc488b66971e61d6dd32d61d31887e",
+      "verification": "inherited independently reviewed lead visual/text evidence; not fresh PDF read",
+      "rights": "ERCOT terms §5 candidate public-data use; protected/third-party fields and internal approval held",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "ercot-audit",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+      "knownAt": "2026-12-10",
+      "locator": "Lead BI-10 pp4,5,15 Table 1",
+      "verification": "inherited lead visual/text; separate cohort from impact survey",
+      "rights": "Public aggregate only; ERCOT terms and specific rights gate held",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "ercot-letter",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/Cover-Letter-for-PUC-Filing-of-Batch-Zero-Eligibility-Verification-and-Audit-Report.pdf",
+      "knownAt": "2026-12-10",
+      "locator": "p3 table and notification/presentation/meeting paragraphs",
+      "verification": "fresh extracted official PDF text lines54–74; page screenshot attempted unavailable; prior lead visual",
+      "rights": "Public aggregate only; no protected project information",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "ercot-disclosure",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/Cover-Letter-for-PUC-Filing-of-Data-Center-State-and-Community-Impact-Report.pdf",
+      "knownAt": "2026-12-10",
+      "locator": "Lead BI-10 p2, 55 opt-in and January anticipated release",
+      "verification": "inherited lead visual evidence; no new project rows",
+      "rights": "Opt-in disclosed public dataset only after release and approval",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "iea",
+      "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+      "knownAt": "2026",
+      "locator": "Executive summary lines94–97, 109–120",
+      "verification": "fresh primary HTML text; publication year precision only",
+      "rights": "CC BY 4.0 per lead source review, attribution and internal approval still required",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "powl-10k",
+      "url": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm",
+      "knownAt": "2026-11-17",
+      "locator": "Business pp4–5 lines169–193, MD&A lines691–696,748,793, cash flow 1163–1178, Note E lines1453–1464 and leases1915",
+      "verification": "fresh SEC original filing text; original bytes not archived",
+      "rights": "Internal source review required; no commercial redistribution or retention authority established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "powl-q3",
+      "url": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000103/ex991-powlq3xfy2026earning.htm",
+      "knownAt": "2026-08-03",
+      "locator": "A01-33 retained Q3 mega order, previously disclosed Q2 subsequent event",
+      "verification": "inherited source review; 10-K independently corroborates Q3 >400",
+      "rights": "Internal source review required; no commercial redistribution or retention authority established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "powl-q4",
+      "url": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000139/ex991-powlq4xfy2026earning.htm",
+      "knownAt": "2026-11-16",
+      "locator": "A01-33 retained Q4 order disclosure",
+      "verification": "inherited; not independently reopened",
+      "rights": "Internal source review required; no commercial redistribution or retention authority established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "hps-fort-worth",
+      "url": "https://americas.hammondpowersolutions.com/news/2026/september/hps-increases-north-american-capacity",
+      "knownAt": "2026-09-22",
+      "locator": "issuer indexed excerpt: lease, staged Q4 2027, full Q1 2028, 250m initial and conditional 400m CAD",
+      "verification": "fresh original-source indexed text; direct page open unavailable; retained A01-33 source review",
+      "rights": "Internal source review required; no commercial redistribution or retention authority established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "hps-q3",
+      "url": "https://americas.hammondpowersolutions.com/news/2026/october/Quarter-3-2026-Financial-Results",
+      "knownAt": "2026-10-29",
+      "locator": "reported Q3 sales and A01-33 retained segment/acquisition caveats",
+      "verification": "fresh indexed issuer release; retained report figures, not independently re-extracted PDF this cycle",
+      "rights": "Internal source review required; no commercial redistribution or retention authority established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "wartsila-liberty",
+      "url": "https://www.wartsila.com/aze/media/news/29-06-2026-wartsila-secures-new-order-to-power-next-wave-of-ai-driven-data-center-growth-in-the-u-s--3767555",
+      "knownAt": "2026-06-29",
+      "locator": "issuer announcement EUR292m, intended Q3 booking, 2029–2030 delivery",
+      "verification": "fresh issuer indexed excerpt; direct page open unavailable",
+      "rights": "Internal source review required; no commercial redistribution or retention authority established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "liberty-contract",
+      "url": "https://www.sec.gov/Archives/edgar/data/1694028/000169402826000039/exhibit103-wartsila.htm",
+      "knownAt": "2026-Q2-filing",
+      "locator": "Liberty Q2 10-Q Exhibit10.3, filed Q2 report vintage; contract effective/signature date 2026-06-22, Article3.1–3.3 and lines889–906",
+      "verification": "fresh original signed public redacted SEC exhibit; filing date day from parent filing context requires exact EDGAR accession timestamp review; use Q2 filing vintage, not signing date as publication",
+      "rights": "Publicly filed redacted exhibit; facts only, no confidential annex copying, no guessing redactions; rights gate held",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "wartsila-dec",
+      "url": "https://www.wartsila.com/docs/default-source/about-us/roadshow-presentation-decembera2577956d5e44a9d977a3962b7f8cb94.pdf#page=32",
+      "knownAt": "2026-12",
+      "locator": "printed p32, booked table row Q3/2026 EUR292m delivery 2029–30; lines1528–1540",
+      "verification": "fresh extracted official PDF text; screenshot attempted and unavailable; date month precision only",
+      "rights": "Internal source review required; no commercial redistribution or retention authority established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "wartsila-282",
+      "url": "https://www.wartsila.com/png/media/news/05-10-2026-wartsila-to-supply-282-mw-onsite-power-solution-for-a-u-s-data-center-as-ai-growth-intensifies-demand-for-reliable-power-3797450",
+      "knownAt": "2026-10-05",
+      "locator": "issuer indexed disclosure Q3 booking and 2028 delivery/2029 operation",
+      "verification": "fresh issuer indexed excerpt; prior A01-33 original review",
+      "rights": "Internal source review required; no commercial redistribution or retention authority established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "wartsila-9m",
+      "url": "https://www.wartsila.com/png/media/news/27-10-2026-wartsila-s-interim-report-january-september-2026-3806530",
+      "knownAt": "2026-10-27",
+      "locator": "issuer indexed interim report, 282MW order and lead-time impact",
+      "verification": "fresh issuer indexed excerpt",
+      "rights": "Internal source review required; no commercial redistribution or retention authority established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "rail-db",
+      "url": "https://ted.europa.eu/en/notice/-/detail/755074-2026",
+      "knownAt": "2026-10-30",
+      "locator": "A01-32 exact notice 755074-2026 v01 LOT-0001, pp1–3,5",
+      "verification": "retained original notice review only; no current version chain or award verified",
+      "rights": "TED source scope review pending; no commercial publication authority",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "rail-stat",
+      "url": "https://www.dst.dk/en/Statistik/temaer/SDG/globale-verdensmaal/09-industri-innovation-og-infrastruktur/delmaal-01/indikator-2",
+      "knownAt": "2026-11-13",
+      "locator": "BI-06 source parity and preserved 67 release packet",
+      "verification": "inherited approved-for-release-preparation only; no admission",
+      "rights": "Statistics Denmark attribution/derived calculation notice; internal approval pending",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    }
+  ],
+  "timeline": [
+    {
+      "id": "ercot-survey-observed",
+      "themeId": "grid-demand",
+      "evidenceType": "observation",
+      "stage": "survey_response",
+      "knownAt": "2026-12-10",
+      "horizon": {
+        "start": "2026-10",
+        "end": "2026-10",
+        "precision": "month"
+      },
+      "sourceIds": [
+        "ercot-impact"
+      ],
+      "subject": "ERCOT impact survey",
+      "metrics": [
+        {
+          "metric": "analyzed_facilities",
+          "value": 429,
+          "unit": "count",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "requested_grid_demand",
+          "value": 177.4,
+          "unit": "GW",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "Reported developer survey, not realized demand.",
+      "counterEvidence": "Different population from Batch Zero audit; includes qualifying data centres and crypto mining; requested connection capacity is not coincident load.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "ercot-2032-plan",
+      "themeId": "grid-demand",
+      "evidenceType": "plan",
+      "stage": "developer_planned_load",
+      "knownAt": "2026-12-10",
+      "horizon": {
+        "start": "2032",
+        "end": "2032",
+        "precision": "year"
+      },
+      "sourceIds": [
+        "ercot-impact"
+      ],
+      "subject": "ERCOT impact survey valid figure subset",
+      "metrics": [
+        {
+          "metric": "valid_figure_responses",
+          "value": 425,
+          "unit": "count",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "planned_gross_peak",
+          "value": 184.3,
+          "unit": "GW",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "Developer-reported gross peak includes onsite supply.",
+      "counterEvidence": "Not a forecast or delivered demand, not 429-response grid request; no sum or conversion across populations.",
+      "parentId": "ercot-survey-observed",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "ercot-audit-qualify",
+      "themeId": "grid-demand",
+      "evidenceType": "observation",
+      "stage": "eligibility_qualified",
+      "knownAt": "2026-12-10",
+      "horizon": {
+        "start": "2026-12-10",
+        "end": "2026-12-10",
+        "precision": "day"
+      },
+      "sourceIds": [
+        "ercot-audit",
+        "ercot-letter"
+      ],
+      "subject": "Batch Zero non-energized at cutoff",
+      "metrics": [
+        {
+          "metric": "reviewed",
+          "value": 252,
+          "unit": "count",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "qualified",
+          "value": 234,
+          "unit": "count",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "qualified_capacity",
+          "value": 155.554,
+          "unit": "GW",
+          "qualifier": "lead calculated from table"
+        },
+        {
+          "metric": "studied_pending",
+          "value": 136,
+          "unit": "count",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "studied_capacity",
+          "value": 107.296,
+          "unit": "GW",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "Eligibility only; reliability study and allocation for 136 studied cases.",
+      "counterEvidence": "Exclude 110 pre-energized 24.518 GW from 344 total qualified /180.072 GW; no approval of full load or equipment supplier inference.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "ercot-audit-disqualified",
+      "themeId": "grid-demand",
+      "evidenceType": "counter_signal",
+      "stage": "disqualification_determined",
+      "knownAt": "2026-12-10",
+      "horizon": {
+        "start": "2026-12-10",
+        "end": "2026-12-10",
+        "precision": "day"
+      },
+      "sourceIds": [
+        "ercot-audit",
+        "ercot-letter"
+      ],
+      "subject": "Batch Zero non-energized at cutoff",
+      "metrics": [
+        {
+          "metric": "disqualified",
+          "value": 18,
+          "unit": "count",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "disqualified_capacity",
+          "value": 11.237,
+          "unit": "GW",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "Verification result as of Dec10.",
+      "counterEvidence": "Effective on written notice, not proof all notices delivered; later revisions possible.",
+      "parentId": "ercot-audit-qualify",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "ercot-notify",
+      "themeId": "grid-demand",
+      "evidenceType": "plan",
+      "stage": "notification_expected",
+      "knownAt": "2026-12-10",
+      "horizon": {
+        "start": "2026-12-14",
+        "end": "2026-12-14",
+        "precision": "day"
+      },
+      "sourceIds": [
+        "ercot-letter"
+      ],
+      "subject": "ERCOT verification notices",
+      "metrics": [],
+      "detail": "Expected notification by Dec14 5pm per official letter.",
+      "counterEvidence": "No actual delivery of notice observed.",
+      "parentId": "ercot-audit-disqualified",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "ercot-presentation",
+      "themeId": "grid-demand",
+      "evidenceType": "plan",
+      "stage": "presentation_due",
+      "knownAt": "2026-12-10",
+      "horizon": {
+        "start": "2026-12-15",
+        "end": "2026-12-15",
+        "precision": "day"
+      },
+      "sourceIds": [
+        "ercot-letter"
+      ],
+      "subject": "ERCOT proposed study schedule",
+      "metrics": [],
+      "detail": "Presentation submission planned by Dec15.",
+      "counterEvidence": "Study schedule not adopted or completed.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "ercot-meeting",
+      "themeId": "grid-demand",
+      "evidenceType": "plan",
+      "stage": "regulatory_meeting",
+      "knownAt": "2026-12-10",
+      "horizon": {
+        "start": "2026-12-17",
+        "end": "2026-12-17",
+        "precision": "day"
+      },
+      "sourceIds": [
+        "ercot-letter"
+      ],
+      "subject": "PUCT open meeting",
+      "metrics": [],
+      "detail": "Review audit and next steps.",
+      "counterEvidence": "No regulatory outcome or allocation predicted.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "ercot-jan-disclosure",
+      "themeId": "grid-demand",
+      "evidenceType": "plan",
+      "stage": "public_dataset_expected",
+      "knownAt": "2026-12-10",
+      "horizon": {
+        "start": "2027-01",
+        "end": "2027-01",
+        "precision": "month"
+      },
+      "sourceIds": [
+        "ercot-disclosure"
+      ],
+      "subject": "Opt-in public project release",
+      "metrics": [
+        {
+          "metric": "opt_in_at_disclosure_cutoff",
+          "value": 55,
+          "unit": "count",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "Lead-reviewed filing expects January public dataset.",
+      "counterEvidence": "No project-level rows acquired; county only, no GPS reconstruction; count may change.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "iea-2030",
+      "themeId": "grid-demand",
+      "evidenceType": "forecast",
+      "stage": "published_central_projection",
+      "knownAt": "2026",
+      "horizon": {
+        "start": "2030",
+        "end": "2030",
+        "precision": "year"
+      },
+      "sourceIds": [
+        "iea"
+      ],
+      "subject": "Global data-centre electricity consumption",
+      "metrics": [
+        {
+          "metric": "2025_reference",
+          "value": 485,
+          "unit": "TWh",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "2030_central_projection",
+          "value": 950,
+          "unit": "TWh",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "Third-party IEA central projection, not Nordl forecast.",
+      "counterEvidence": "Energy consumption worldwide, not Texas peak GW; bottlenecks and finance affect actual trajectory.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "hps-lease",
+      "themeId": "transformers",
+      "evidenceType": "observation",
+      "stage": "lease_signed_reported",
+      "knownAt": "2026-09-22",
+      "horizon": {
+        "start": "2026-09-22",
+        "end": "2026-09-22",
+        "precision": "day"
+      },
+      "sourceIds": [
+        "hps-fort-worth"
+      ],
+      "subject": "grid:XTSE:HPS.A Fort Worth",
+      "metrics": [
+        {
+          "metric": "initial_capex_estimate",
+          "value": 50,
+          "unit": "CAD million",
+          "qualifier": "issuer plan"
+        }
+      ],
+      "detail": "Lease announced; planned expansion, not actual capex spend.",
+      "counterEvidence": "No commissioned output or customer/order link.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "hps-ramp",
+      "themeId": "transformers",
+      "evidenceType": "plan",
+      "stage": "production_start_target",
+      "knownAt": "2026-09-22",
+      "horizon": {
+        "start": "2027-Q4",
+        "end": "2027-Q4",
+        "precision": "quarter"
+      },
+      "sourceIds": [
+        "hps-fort-worth"
+      ],
+      "subject": "Fort Worth transformer facility",
+      "metrics": [],
+      "detail": "Staged production target.",
+      "counterEvidence": "No evidence commissioning already achieved.",
+      "parentId": "hps-lease",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "hps-full",
+      "themeId": "transformers",
+      "evidenceType": "plan",
+      "stage": "full_production_target",
+      "knownAt": "2026-09-22",
+      "horizon": {
+        "start": "2028-Q1",
+        "end": "2028-Q1",
+        "precision": "quarter"
+      },
+      "sourceIds": [
+        "hps-fort-worth"
+      ],
+      "subject": "Fort Worth transformer facility",
+      "metrics": [
+        {
+          "metric": "initial_manufacturing_capacity",
+          "value": 250,
+          "unit": "CAD million/year",
+          "qualifier": "estimate subject to demand and operating assumptions"
+        },
+        {
+          "metric": "potential_manufacturing_capacity",
+          "value": 400,
+          "unit": "CAD million/year",
+          "qualifier": "conditional further investment"
+        }
+      ],
+      "detail": "Issuer targets; capacity expressed in monetary terms.",
+      "counterEvidence": "Not units, sales, realized capacity or revenue forecasts; 250 and 400 are alternatives, not additive.",
+      "parentId": "hps-lease",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "hps-acquisition-counter",
+      "themeId": "transformers",
+      "evidenceType": "counter_signal",
+      "stage": "reported_growth_scope_change",
+      "knownAt": "2026-10-29",
+      "horizon": {
+        "start": "2026-Q3",
+        "end": "2026-Q3",
+        "precision": "quarter"
+      },
+      "sourceIds": [
+        "hps-q3"
+      ],
+      "subject": "HPS group",
+      "metrics": [
+        {
+          "metric": "quarter_sales",
+          "value": 446,
+          "unit": "CAD million",
+          "qualifier": "rounded"
+        },
+        {
+          "metric": "reported_yoy_growth",
+          "value": 104.4,
+          "unit": "percent",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "Reported group growth includes first full AEG quarter.",
+      "counterEvidence": "Do not label organic or attribute all sales to Fort Worth or DC.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "liberty-sign",
+      "themeId": "onsite-generation",
+      "evidenceType": "observation",
+      "stage": "signed_supply_contract",
+      "knownAt": "2026-Q2-filing",
+      "horizon": {
+        "start": "2026-06-22",
+        "end": "2026-06-22",
+        "precision": "day"
+      },
+      "sourceIds": [
+        "liberty-contract",
+        "wartsila-liberty"
+      ],
+      "subject": "Liberty Advanced Equipment Technologies LLC / Wärtsilä North America Inc.",
+      "metrics": [
+        {
+          "metric": "initial_contract_price",
+          "value": 332581549,
+          "unit": "USD",
+          "qualifier": "subject to adjustments; excludes specified customs/taxes"
+        },
+        {
+          "metric": "issuer_announced_order_amount",
+          "value": 292,
+          "unit": "EUR million",
+          "qualifier": "reported rounded"
+        }
+      ],
+      "detail": "Same named contract relationship, independently confirmed by executed exhibit.",
+      "counterEvidence": "Do not add the USD and EUR amounts, treat as exact FX parity or infer ultimate operator; no delivery or payments verified.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "liberty-booking",
+      "themeId": "onsite-generation",
+      "evidenceType": "observation",
+      "stage": "issuer_reported_booked_order",
+      "knownAt": "2026-12",
+      "horizon": {
+        "start": "2026-Q3",
+        "end": "2026-Q3",
+        "precision": "quarter"
+      },
+      "sourceIds": [
+        "wartsila-dec",
+        "wartsila-liberty",
+        "liberty-contract"
+      ],
+      "subject": "EUR292m Liberty order",
+      "metrics": [
+        {
+          "metric": "reported_order_amount",
+          "value": 292,
+          "unit": "EUR million",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "December investor deck table classifies matching amount and window as booked Q3.",
+      "counterEvidence": "Text extraction only; screenshot unavailable; exact booking ledger not independently audited; no new order count.",
+      "parentId": "liberty-sign",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "liberty-delivery",
+      "themeId": "onsite-generation",
+      "evidenceType": "plan",
+      "stage": "equipment_delivery_scheduled",
+      "knownAt": "2026-06-29",
+      "horizon": {
+        "start": "2029",
+        "end": "2030",
+        "precision": "year_range"
+      },
+      "sourceIds": [
+        "wartsila-liberty",
+        "wartsila-dec"
+      ],
+      "subject": "Liberty equipment deliveries",
+      "metrics": [],
+      "detail": "Delivery scheduled across 2029–30.",
+      "counterEvidence": "Delivery, installation, performance tests, takeover and revenue are separate stages; no exact milestones verified.",
+      "parentId": "liberty-sign",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "w282-book",
+      "themeId": "onsite-generation",
+      "evidenceType": "observation",
+      "stage": "booked_order",
+      "knownAt": "2026-10-05",
+      "horizon": {
+        "start": "2026-Q3",
+        "end": "2026-Q3",
+        "precision": "quarter"
+      },
+      "sourceIds": [
+        "wartsila-282",
+        "wartsila-9m",
+        "wartsila-dec"
+      ],
+      "subject": "Unnamed US independent power producer",
+      "metrics": [
+        {
+          "metric": "ordered_equipment_power",
+          "value": 282,
+          "unit": "MW",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "Booked order disclosed; separate order from Liberty.",
+      "counterEvidence": "No named buyer or ultimate hyperscaler, no project location inferred.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "w282-delivery",
+      "themeId": "onsite-generation",
+      "evidenceType": "plan",
+      "stage": "equipment_delivery_scheduled",
+      "knownAt": "2026-10-05",
+      "horizon": {
+        "start": "2028",
+        "end": "2028",
+        "precision": "year"
+      },
+      "sourceIds": [
+        "wartsila-282",
+        "wartsila-dec"
+      ],
+      "subject": "282 MW equipment order",
+      "metrics": [],
+      "detail": "Scheduled equipment delivery.",
+      "counterEvidence": "Not actual shipment or revenue.",
+      "parentId": "w282-book",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "w282-operation",
+      "themeId": "onsite-generation",
+      "evidenceType": "plan",
+      "stage": "commercial_operation_target",
+      "knownAt": "2026-10-05",
+      "horizon": {
+        "start": "2029",
+        "end": "2029",
+        "precision": "year"
+      },
+      "sourceIds": [
+        "wartsila-282"
+      ],
+      "subject": "282 MW project",
+      "metrics": [],
+      "detail": "Expected full operation.",
+      "counterEvidence": "Not grid energization or installed power today.",
+      "parentId": "w282-book",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "powl-awards",
+      "themeId": "distribution-cash",
+      "evidenceType": "observation",
+      "stage": "issuer_reported_aggregate_awards",
+      "knownAt": "2026-11-17",
+      "horizon": {
+        "start": "2025-10-01",
+        "end": "2026-09-30",
+        "precision": "fiscal_year"
+      },
+      "sourceIds": [
+        "powl-10k",
+        "powl-q3",
+        "powl-q4"
+      ],
+      "subject": "grid:XNAS:POWL data-centre FY26 awards",
+      "metrics": [
+        {
+          "metric": "aggregate_awards",
+          "value": 900,
+          "unit": "USD million",
+          "qualifier": "greater_than"
+        },
+        {
+          "metric": "q3_component",
+          "value": 400,
+          "unit": "USD million",
+          "qualifier": "greater_than"
+        },
+        {
+          "metric": "q4_component",
+          "value": 85,
+          "unit": "USD million",
+          "qualifier": "approximate; retained review only"
+        }
+      ],
+      "detail": "Fiscal aggregate and component orders; Q3 repeated disclosure counts once.",
+      "counterEvidence": "No sum of aggregate plus components, no named customer or realized DC revenue.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "powl-cash",
+      "themeId": "distribution-cash",
+      "evidenceType": "counter_signal",
+      "stage": "working_capital_timing",
+      "knownAt": "2026-11-17",
+      "horizon": {
+        "start": "2025-10-01",
+        "end": "2026-09-30",
+        "precision": "fiscal_year"
+      },
+      "sourceIds": [
+        "powl-10k"
+      ],
+      "subject": "Powell consolidated FY26",
+      "metrics": [
+        {
+          "metric": "operating_cash_flow",
+          "value": 433690,
+          "unit": "USD thousand",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "contract_assets_liabilities_cashflow",
+          "value": 284199,
+          "unit": "USD thousand",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "receivables_cashflow",
+          "value": -135387,
+          "unit": "USD thousand",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "contract_liabilities",
+          "value": 578717,
+          "unit": "USD thousand",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "prior_contract_liabilities",
+          "value": 297949,
+          "unit": "USD thousand",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "Milestone billing/advance timing affects cash flow; contract balance is not revenue.",
+      "counterEvidence": "Net cashflow line is not pure DC advances; consolidated all-sector scope. No extrapolated future FCF.",
+      "parentId": "powl-awards",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "powl-jacintoport",
+      "themeId": "distribution-cash",
+      "evidenceType": "observation",
+      "stage": "substantially_completed_reported",
+      "knownAt": "2026-11-17",
+      "horizon": {
+        "start": "2026-10",
+        "end": "2026-11",
+        "precision": "month_range"
+      },
+      "sourceIds": [
+        "powl-10k"
+      ],
+      "subject": "Jacintoport expansion",
+      "metrics": [
+        {
+          "metric": "incremental_laydown_area",
+          "value": 335000,
+          "unit": "square feet",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "prior_yard_capacity_increase",
+          "value": 62,
+          "unit": "percent",
+          "qualifier": "reported"
+        }
+      ],
+      "detail": "Issuer reports substantial completion after FY2026 close.",
+      "counterEvidence": "Not certified commissioning, production volumes or utilization.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "powl-lease",
+      "themeId": "distribution-cash",
+      "evidenceType": "observation",
+      "stage": "lease_executed_reported",
+      "knownAt": "2026-11-17",
+      "horizon": {
+        "start": "2026-10",
+        "end": "2026-10",
+        "precision": "month"
+      },
+      "sourceIds": [
+        "powl-10k"
+      ],
+      "subject": "Separate Houston manufacturing facility",
+      "metrics": [
+        {
+          "metric": "facility_area",
+          "value": 275000,
+          "unit": "square feet",
+          "qualifier": "approximate"
+        }
+      ],
+      "detail": "Executed October lease per lease note.",
+      "counterEvidence": "Separate from Jacintoport expansion; lease not operation.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "powl-lease-start",
+      "themeId": "distribution-cash",
+      "evidenceType": "plan",
+      "stage": "lease_commencement_expected",
+      "knownAt": "2026-11-17",
+      "horizon": {
+        "start": "FY2027",
+        "end": "FY2027",
+        "precision": "fiscal_year"
+      },
+      "sourceIds": [
+        "powl-10k"
+      ],
+      "subject": "Separate Houston facility",
+      "metrics": [],
+      "detail": "Expected lease commencement in FY2027.",
+      "counterEvidence": "Not expected commissioning or plant output date.",
+      "parentId": "powl-lease",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "rail-comp",
+      "themeId": "rail-industrial",
+      "evidenceType": "observation",
+      "stage": "competition_notice",
+      "knownAt": "2026-10-30",
+      "horizon": {
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "precision": "day"
+      },
+      "sourceIds": [
+        "rail-db"
+      ],
+      "subject": "DB rail rolling-stock fire protection LOT-0001",
+      "metrics": [],
+      "detail": "Original notice competition, deadline Dec1 now past.",
+      "counterEvidence": "No latest version, award or open status verified, no issuer/supplier edge.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "rail-est-start",
+      "themeId": "rail-industrial",
+      "evidenceType": "plan",
+      "stage": "tender_estimated_start",
+      "knownAt": "2026-10-30",
+      "horizon": {
+        "start": "2027-02-01",
+        "end": "2027-02-01",
+        "precision": "day"
+      },
+      "sourceIds": [
+        "rail-db"
+      ],
+      "subject": "DB LOT-0001",
+      "metrics": [],
+      "detail": "Estimated contract start from competition notice.",
+      "counterEvidence": "Not signed or actual start; verify updated notice before promotion.",
+      "parentId": "rail-comp",
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "rail-observed",
+      "themeId": "rail-industrial",
+      "evidenceType": "observation",
+      "stage": "historical_statistics_release",
+      "knownAt": "2026-11-13",
+      "horizon": {
+        "start": "2025",
+        "end": "2025",
+        "precision": "year"
+      },
+      "sourceIds": [
+        "rail-stat"
+      ],
+      "subject": "Denmark rail historical context",
+      "metrics": [],
+      "detail": "Exact source-backed historical rows retained separately in 67 release pack.",
+      "counterEvidence": "No forecast or company demand inference; Finland two conflicts remain held.",
+      "parentId": null,
+      "confidence": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "aggregationEligible": false,
+      "prototypeDisplayAuthorized": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "ercot-survey-observed",
+      "to": "ercot-2032-plan",
+      "relationshipType": "same_survey_context_not_identical_population",
+      "sourceIds": [
+        "ercot-impact"
+      ],
+      "meaning": "Requested-load survey context to narrower future-plan figure",
+      "counterEvidence": "425 vs429; no arithmetic joining.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e2",
+      "from": "ercot-audit-qualify",
+      "to": "ercot-audit-disqualified",
+      "relationshipType": "separate_outcomes_same_review_cohort",
+      "sourceIds": [
+        "ercot-audit",
+        "ercot-letter"
+      ],
+      "meaning": "Two disjoint non-energized-at-cutoff outcomes",
+      "counterEvidence": "No cross-population attrition estimate.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e3",
+      "from": "ercot-audit-qualify",
+      "to": "hps-lease",
+      "relationshipType": "sector_relevance_only",
+      "sourceIds": [
+        "ercot-audit",
+        "hps-fort-worth"
+      ],
+      "meaning": "Power interconnection may require transformers; manufacturer capacity plan relevant",
+      "counterEvidence": "No ERCOT named customer/supplier/order.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e4",
+      "from": "ercot-survey-observed",
+      "to": "w282-book",
+      "relationshipType": "sector_relevance_only",
+      "sourceIds": [
+        "ercot-impact",
+        "wartsila-282"
+      ],
+      "meaning": "Grid demand context and onsite equipment market",
+      "counterEvidence": "No project or customer match.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e5",
+      "from": "liberty-sign",
+      "to": "liberty-booking",
+      "relationshipType": "same_contract_booking_update",
+      "sourceIds": [
+        "liberty-contract",
+        "wartsila-liberty",
+        "wartsila-dec"
+      ],
+      "meaning": "Executed named supply relationship corroborated by matching booked disclosure",
+      "counterEvidence": "No independent exact booking ledger; no duplicate order.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e6",
+      "from": "liberty-sign",
+      "to": "liberty-delivery",
+      "relationshipType": "planned_lifecycle_transition",
+      "sourceIds": [
+        "wartsila-liberty",
+        "wartsila-dec"
+      ],
+      "meaning": "Same contract scheduled delivery",
+      "counterEvidence": "No observed delivery.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e7",
+      "from": "w282-book",
+      "to": "w282-delivery",
+      "relationshipType": "planned_lifecycle_transition",
+      "sourceIds": [
+        "wartsila-282"
+      ],
+      "meaning": "Same order scheduled delivery",
+      "counterEvidence": "No realized delivery.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e8",
+      "from": "w282-delivery",
+      "to": "w282-operation",
+      "relationshipType": "planned_lifecycle_transition",
+      "sourceIds": [
+        "wartsila-282"
+      ],
+      "meaning": "Expected operation after delivery",
+      "counterEvidence": "No actual energization.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e9",
+      "from": "hps-lease",
+      "to": "hps-full",
+      "relationshipType": "planned_lifecycle_transition",
+      "sourceIds": [
+        "hps-fort-worth"
+      ],
+      "meaning": "Lease to conditional manufacturing capacity",
+      "counterEvidence": "No actual commissioning.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e10",
+      "from": "powl-awards",
+      "to": "powl-cash",
+      "relationshipType": "financial_context_not_project_attribution",
+      "sourceIds": [
+        "powl-10k"
+      ],
+      "meaning": "Consolidated cashflow timing contextualizes awards",
+      "counterEvidence": "Cannot attribute net contract cash to specific awards.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e11",
+      "from": "powl-lease",
+      "to": "powl-lease-start",
+      "relationshipType": "planned_lifecycle_transition",
+      "sourceIds": [
+        "powl-10k"
+      ],
+      "meaning": "Separate lease commencement",
+      "counterEvidence": "Not plant production.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e12",
+      "from": "rail-comp",
+      "to": "rail-est-start",
+      "relationshipType": "planned_lifecycle_transition",
+      "sourceIds": [
+        "rail-db"
+      ],
+      "meaning": "Tender estimate only",
+      "counterEvidence": "No award/contract confirmed.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "id": "e13",
+      "from": "rail-observed",
+      "to": "rail-comp",
+      "relationshipType": "sector_relevance_only",
+      "sourceIds": [
+        "rail-stat",
+        "rail-db"
+      ],
+      "meaning": "Historical sector context and procurement evidence",
+      "counterEvidence": "No causal link between Danish statistics and German tender.",
+      "confidence": null,
+      "prototypeDisplayAuthorized": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    }
+  ],
+  "scenario": {
+    "id": "synthetic-illustrative-progression",
+    "evidenceType": "scenario",
+    "synthetic": true,
+    "inputMW": 1000,
+    "sliderFraction": {
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    "formula": "illustrative input MW * user-selected fraction",
+    "unit": "MW",
+    "interpretation": "synthetic progressed amount only, not predicted load, price, probability or issuer revenue",
+    "actualDataUsed": false,
+    "confidence": null,
+    "prototypeDisplayAuthorized": false,
+    "admissionAuthorized": false,
+    "executionAuthorized": false,
+    "collectionAuthorized": false,
+    "retentionAuthorized": false,
+    "derivedResearchAuthorized": false,
+    "publicationAuthorized": false,
+    "commercialRedistributionAuthorized": false,
+    "comparisonEligible": false
+  },
+  "consumerRules": [
+    "Link-only context or clearly synthetic fixture until lead approval; do not mount this review packet publicly or copy held values into prototype.",
+    "Preserve stage and date precision; never convert quarter/year/fiscal-year labels to invented exact days.",
+    "Missing is null. No confidence score, extrapolation, investment ranking or false supplier relation.",
+    "Observe known-at separately from horizon, preserve corrections and originals; source vintage may be month/year precision.",
+    "A02 approved-only projection is independent; no real new approval inferred."
+  ],
+  "admissionAuthorized": false,
+  "executionAuthorized": false,
+  "collectionAuthorized": false,
+  "retentionAuthorized": false,
+  "derivedResearchAuthorized": false,
+  "publicationAuthorized": false,
+  "commercialRedistributionAuthorized": false,
+  "comparisonEligible": false
+}
