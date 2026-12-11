@@ -1,0 +1,7 @@
+PASS life-ok signed base only, no option or delivery inference
+PASS life-duplicate duplicate event-row ID rejected; receipt dedup remains unsupported
+PASS life-no-delivery unconfirmed receipt does not create a delivered event
+PASS life-wrong-project conflicting project version rejected
+PASS life-revision separate hypothetical disclosed version retained, no aggregation
+PASS life-plan unsigned award remains award with missing amount
+{"node":"v22.16.0","checks":6,"scope":"partial synthetic existing procurement stage/scope/version tests only","fullMethodAcceptances":0,"productionEligible":false}
