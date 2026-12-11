@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "19 numeric tariff values match re-read HTML and December PDF page 101",
+    "all 19 remain non-current",
+    "two FDA trial IDs and counts match FDA notifications",
+    "23 unique rows, 21 approved and two held",
+    "source field allowlist",
+    "option-inclusive gross and arithmetic floor distinct",
+    "prior D06 exact case retained",
+    "prior case corrected rather than replaced in original",
+    "all 12 D05 candidates remain held"
+  ],
+  "passed": 9,
+  "method": "direct JS exact retained input checks plus primary source reread of NHS HTML and PDF screenshot and FDA notifications; no native release testing",
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "prior": {
+    "commit": "58a799f7caf4ccf75562b291c9735be3be671fc7",
+    "blob": "ed2ae15de4bc454a48fd928809af4d35b88b10a7",
+    "caseId": "contract|contract:svk:uppsala:dlkv"
+  },
+  "overlay": {
+    "commit": "f907cc77ef8b7c0911d14f5b20208f78a8abacee",
+    "blob": "f4522f3c72a517d3ea67e043d2ac92d059b982a8"
+  },
+  "caseId": "contract|contract:svk:uppsala:dlkv",
+  "status": "revision_required_before_editorial_use",
+  "revision": {
+    "id": "contract:svk:uppsala:dlkv",
+    "priorVersionPin": {
+      "commit": "747a67515f1a9bfcd03879149c136aafff783268",
+      "blob": "be0554582d89e0375bb9e3a8ed99af905f4dc180"
+    },
+    "revisionObservedOn": "2026-12-11",
+    "supersession": "revise gross contract meaning and earliest value disclosure; preserve all earlier versions",
+    "sourceIds": [
+      "uppbid",
+      "uppdetail",
+      "uppbuyer",
+      "uppscope",
+      "eho"
+    ],
+    "stages": [
+      {
+        "kind": "bid_selected",
+        "date": "2026-09-25",
+        "amountLowerBoundEUR": 300000000,
+        "disclosedLocal": "2026-09-25 15:22",
+        "source": "eho",
+        "timezoneUnverified": true
+      },
+      {
+        "kind": "buyer_signed_announcement",
+        "date": "2026-10-07",
+        "publishedLocal": "2026-10-07 14:03",
+        "signingDateCandidates": [
+          "2026-10-06",
+          "2026-10-07"
+        ],
+        "approximateSEK": 3380000000,
+        "source": "uppbuyer"
+      },
+      {
+        "kind": "supplier_scope_detail",
+        "date": "2026-10-20",
+        "source": "uppdetail",
+        "grossLowerBoundEUR": 300000000,
+        "optionEUR": 180000000
+      },
+      {
+        "kind": "parent_report",
+        "date": "2026-10-29",
+        "source": "prior A01-20 issuer reference, retained"
+      }
+    ],
+    "allocation": {
+      "contractCounterparty": "Dalekovod d.d.",
+      "grossValueLowerBoundEUR": 300000000,
+      "optionalScopeEUR": 180000000,
+      "nonOptionArithmeticFloorEUR": 120000000,
+      "firmContractAmountEUR": null,
+      "optionExercised": null,
+      "subcontractingShare": null,
+      "attributableRevenueEUR": null,
+      "taxBasis": null
+    },
+    "materiality": {
+      "denominatorId": "dlkv|sales_revenue|2025-FY|consolidated|dlkvFY",
+      "denominatorValueEUR": 278221000,
+      "denominatorKnownFrom": "2026-04-15",
+      "grossLowerBoundRatio": 1.0782794972342131,
+      "nonOptionArithmeticLowerBoundRatio": 0.43131179889368526,
+      "nonOptionKnownFrom": "2026-10-20",
+      "grossBidKnownFrom": "2026-09-25",
+      "interpretation": "gross reported bid/project lower bound; option disclosed later; no firm allocated amount or realized revenue"
+    },
+    "physical": {
+      "south": {
+        "foundations": 168,
+        "steelTonnesApprox": 3000,
+        "conductorKm": 60.7
+      },
+      "northOption": {
+        "foundations": 365,
+        "steelTonnesApprox": 5400,
+        "conductorKm": 128
+      },
+      "constructionStartTarget": "2027",
+      "supplierCompletionTarget": "2032",
+      "buyerPhaseTarget": "2029–2031",
+      "actualDelivery": null
+    },
+    "limitations": [
+      "Buyer 10 projects vs supplier 2 sections; do not add scopes or amounts.",
+      "Gross includes option; arithmetic floor not separately reported firm price; option exercise unknown.",
+      "Buyer signing date contradictory; supplier target 2032 versus earlier phase targets not same milestone."
+    ],
+    "publicationAuthorized": false,
+    "executionAuthorized": false,
+    "retentionAuthorized": false,
+    "collectionAuthorized": false,
+    "admissionAuthorized": false,
+    "sourceBytesArchived": false
+  },
+  "correctedMetrics": {
+    "grossLowerBoundEUR": 300000000,
+    "optionalScopeEUR": 180000000,
+    "nonOptionArithmeticFloorEUR": 120000000,
+    "fySalesEUR": 278221000,
+    "grossStrictLowerBoundPct": 107.82794972342131,
+    "nonOptionStrictArithmeticLowerBoundPct": 43.131179889368525,
+    "firmContractAmountEUR": null,
+    "attributableRevenue": null,
+    "grossBidKnownFrom": "2026-09-25",
+    "optionScopeKnownFrom": "2026-10-20"
+  },
+  "capacityRefs": [
+    {
+      "id": "capacity:kpt:jankomir:2026",
+      "sourceIds": [
+        "kpt",
+        "kptmilestone"
+      ]
+    },
+    {
+      "id": "contract:kodt:steinhofel:2024",
+      "sourceIds": [
+        "kodtproject"
+      ]
+    },
+    {
+      "id": "contract:skoda:arriva:2025",
+      "sourceIds": [
+        "arriva",
+        "arrivaprod"
+      ]
+    },
+    {
+      "id": "contract:skoda:bulgaria:handover:2026",
+      "sourceIds": [
+        "bulgaria"
+      ]
+    }
+  ],
+  "marketEligibility": [
+    {
+      "id": "contract:koei:gracac:2026",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "contract:koei:munga:2026",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "contract:koei:promina:2025",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "contract:svk:uppsala:dlkv",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "contract:tennet:dlkv:2026",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "event:GRK:fi-electric-maintenance",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "event:GRK:merus-keminmaa",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "event:GRK:ssab-lulea-additional",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "proc:SE:rison",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "report:grk:2026-10-27",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "report:ht:2026-11-05",
+      "eligible": false,
+      "returns": null
+    },
+    {
+      "id": "report:peab:2026-10-28",
+      "eligible": false,
+      "returns": null
+    }
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

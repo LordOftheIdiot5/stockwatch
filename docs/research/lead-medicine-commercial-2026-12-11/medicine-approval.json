@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "scope": "owner-authorized public website factual projection; no blanket rights or source activation",
+  "candidate": {
+    "commit": "f907cc77ef8b7c0911d14f5b20208f78a8abacee",
+    "path": "docs/research/a01-21-public-medicine-commercial/public-medicine-candidate.json",
+    "blob": "6ce1a79c4b7e5c967e86f63bdb99e9a42eac4cec"
+  },
+  "approvedRowIds": [
+    "GB:kwikpen:2.5:before",
+    "GB:kwikpen:2.5:after",
+    "GB:kwikpen:5:before",
+    "GB:kwikpen:5:after",
+    "GB:kwikpen:7.5:before",
+    "GB:kwikpen:7.5:after",
+    "GB:kwikpen:10:before",
+    "GB:kwikpen:10:after",
+    "GB:kwikpen:12.5:before",
+    "GB:kwikpen:12.5:after",
+    "GB:kwikpen:15:before",
+    "GB:kwikpen:15:after",
+    "GB:semaglutide:0.5:2026-12-tariff",
+    "GB:semaglutide:1.7:2026-12-tariff",
+    "GB:semaglutide:1:2026-12-tariff",
+    "GB:semaglutide:2.4:2026-12-tariff",
+    "GB:wegovy:7.2:2026-12-tariff",
+    "GB:semaglutide:oz1:2026-12-tariff",
+    "GB:semaglutide:oz2:2026-12-tariff",
+    "NVS:pluvicto:2025-03-28",
+    "NVS:pluvicto:2026-07-31"
+  ],
+  "approvedFieldsBySource": {
+    "nhs-mounjaro": [
+      "id",
+      "market",
+      "product",
+      "ingredient",
+      "strength",
+      "pack",
+      "currency",
+      "amount",
+      "priceType",
+      "effectiveFrom",
+      "effectiveTo",
+      "dateBasis",
+      "currentPriceEligible",
+      "sourceId",
+      "observedOn"
+    ],
+    "nhs-dec": [
+      "id",
+      "market",
+      "product",
+      "ingredient",
+      "strength",
+      "pack",
+      "currency",
+      "amount",
+      "priceType",
+      "effectiveFrom",
+      "effectiveTo",
+      "dateBasis",
+      "currentPriceEligible",
+      "sourceId",
+      "observedOn"
+    ],
+    "fda-25": [
+      "id",
+      "product",
+      "ingredient",
+      "company",
+      "jurisdiction",
+      "eventDate",
+      "kind",
+      "summary",
+      "trialId",
+      "trialName",
+      "participants",
+      "sourceId",
+      "observedOn"
+    ],
+    "fda-26": [
+      "id",
+      "product",
+      "ingredient",
+      "company",
+      "jurisdiction",
+      "eventDate",
+      "kind",
+      "summary",
+      "trialId",
+      "trialName",
+      "participants",
+      "sourceId",
+      "observedOn"
+    ]
+  },
+  "heldRowIds": [
+    "GB:ocds-h6vhtk-03c244",
+    "GB:ocds-h6vhtk-0552a5"
+  ],
+  "publicationAuthorized": true,
+  "executionAuthorized": false,
+  "conditions": [
+    "Retain source metadata and required title/copyright attribution and OGL v3 link; FDA attribution and public-domain exceptions; no logos or raw documents. Exact narrow projection only.",
+    "19 tariff records: dated reimbursement reference, not retail price or certified current price; preserve package and effective month; no daily date invention; empty current price collection.",
+    "FDA regulatory summaries and study IDs/counts only; no clinical advice or efficacy inference.",
+    "Two procurement rows remain held pending independent notice access/verification. Agent reviewed primary extracted text; lead could not reopen notices. Hospital and separate clinical milestone rows remain empty.",
+    "Native public artifact, exact-row parity, browser and private exclusion tests and coordinated release required; no merge/deployment by this authorization."
+  ],
+  "sourceEvidence": [
+    {
+      "id": "nhs-mounjaro",
+      "url": "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+      "policyUrl": "https://www.nhsbsa.nhs.uk/our-policies/terms-and-conditions",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": "Mounjaro (Tirzepatide) Price Increase - Drug Tariff Redetermination, NHSBSA Copyright 2026"
+    },
+    {
+      "id": "nhs-dec",
+      "url": "https://www.nhsbsa.nhs.uk/sites/default/files/2026-11/Drug%20Tariff%20Part%20VIIIA%20December%202026.pdf#page=101",
+      "policyUrl": "https://www.nhsbsa.nhs.uk/our-policies/terms-and-conditions",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": "Drug Tariff Part VIIIA December 2026, NHSBSA Copyright 2026"
+    },
+    {
+      "id": "fda-25",
+      "url": "https://www.fda.gov/drugs/cancer-approvals/fda-expands-pluvictos-metastatic-castration-resistant-prostate-cancer-indication",
+      "policyUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "licenceUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "attribution": "U.S. Food and Drug Administration, 28 March 2025"
+    },
+    {
+      "id": "fda-26",
+      "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-lutetium-lu-177-vipivotide-tetraxetan-androgen-receptor-pathway-inhibitor-therapy",
+      "policyUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "licenceUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "attribution": "U.S. Food and Drug Administration, 31 July 2026"
+    }
+  ]
+}
