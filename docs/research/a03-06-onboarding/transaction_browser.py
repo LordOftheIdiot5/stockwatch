@@ -1,8 +1,9 @@
 """Actual Chromium clicks against the exact A02 mounted loopback handler."""
-import sys,json,hashlib,subprocess
+import sys,os,json,hashlib,subprocess
 from pathlib import Path
-from playwright.sync_api import sync_playwright
-base,session=sys.argv[1:]
+from playwright.sync_api import sync_playwright, expect
+base=sys.argv[1]
+session=os.environ["A03_SCRATCH_SESSION"]
 auth={'Authorization':'Bearer '+session}
 checks=[]
 out=Path("visual-audit/a0309-transaction");out.mkdir(parents=True,exist_ok=True)
@@ -35,11 +36,11 @@ with sync_playwright() as p:
     assert page.request.get(base+"/private/scratch-state").json()["body"]["witness"]["generation"]==0
     checks.append("denied requests leave journal unchanged")
     page.locator("#tx-add").wait_for()
-    page.wait_for_function("!document.getElementById('tx-add').disabled")
+    expect(page.locator("#tx-add")).to_be_enabled()
     def step(name,selector,expected):
         page.locator(selector).click()
-        page.get_by_text(expected,exact=False).first.wait_for()
-        page.wait_for_function("!document.getElementById('tx-next').disabled")
+        expect(page.locator("#tx-result")).to_contain_text(expected)
+        expect(page.locator("#tx-next")).to_be_enabled()
         shot=out/(name+".png");page.screenshot(path=str(shot),animations="disabled")
         cases.append({"name":name,"status":page.locator("#tx-result").inner_text(),"state":page.locator("#tx-state").inner_text(),"sha256":hashlib.sha256(shot.read_bytes()).hexdigest(),"screenshot":shot.name})
     step("01-response-loss","#tx-add","HTTP 409")
@@ -75,5 +76,5 @@ with sync_playwright() as p:
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
     shot=out/"mobile.png";page.screenshot(path=str(shot));cases.append({"name":"mobile","screenshot":shot.name,"sha256":hashlib.sha256(shot.read_bytes()).hexdigest()})
     browser.close()
-(out/"receipt.json").write_text(json.dumps({"checkout":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"cases":cases,"negativeChecks":checks,"sourceCommit":"787f21c64988f88e7c00c881601e974ba0abc06f","scope":"actual loopback A02 HTTP handler, fictional approvals, actual retained metadata replay, synthetic history importer; no provider execution"},indent=2)+"\n")
+(out/"receipt.json").write_text(json.dumps({"checkout":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"cases":cases,"negativeChecks":checks,"sourceCommit":"0eb4a984ab0f04f35e638fae7fc1463755f286f1","scope":"actual loopback A02 HTTP handler, fictional approvals, actual retained metadata replay, synthetic history importer; no provider execution"},indent=2)+"\n")
 print("A03-09 authenticated scratch transaction browser: "+str(len(cases))+" evidence captures")

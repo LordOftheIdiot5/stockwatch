@@ -134,6 +134,7 @@ jobs:
         run: |
           node docs/research/a02-27-durable-archive/identity-native.cjs
           node docs/research/a02-27-durable-archive/http-native.cjs docs/research/a03-06-onboarding/a0309-retained/frozen
+          node docs/research/a02-28-archive-runtime/collector-native.cjs docs/research/a03-06-onboarding/a0309-retained/frozen /tmp/a0311-native-fixture.json docs/research/a03-06-onboarding/a0309-retained/refreshed.json
           node docs/research/a03-06-onboarding/transaction-harness.cjs
       - name: Save screenshots and diagnostics
         if: always()

@@ -1,12 +1,12 @@
 'use strict';
 const fs=require('node:fs'),crypto=require('node:crypto'),zlib=require('node:zlib'),assert=require('node:assert/strict');
-const KEY='MCowBQYDK2VwAyEAku009K4taK+8+mXpa1yp4NpSowmCPVDvNGy8v+Wwtz4=';
+const KEY='MCowBQYDK2VwAyEAn6wPRipet8svsm+UC+aw9jah2Pv7vEU93XS1srYOji8=';
 const canon=x=>x===null||typeof x==='string'||typeof x==='boolean'||Number.isFinite(x)?x:Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):(()=>{throw Error('canonical')})();
 const bytes=x=>Buffer.from(JSON.stringify(canon(x)));
 const caps=['identity','price','historical_prices','news','financials','sector','description','operating','issuer_identity','corporate_actions','earnings_dividends','contracts_capacity','briefing'];
 const digest=x=>crypto.createHash('sha256').update(bytes(x)).digest('hex');
 function read(file){
- const raw=fs.readFileSync(file);assert(raw.length<20000);assert.equal(crypto.createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'3c05fc00bf729e9031491038273cb96f9075e461');assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'506a68666226a55f16a0da1f937940abc041ed2dc3d52e6ee1d052be2cd2116b');
+ const raw=fs.readFileSync(file);assert(raw.length<20000);assert.equal(crypto.createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'eed7750b9c4cd5d02f8bb4e6c5936824a4dd52b5');assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'3bd445b9ea38f8ca043ba65ecb3309cedbed329f8034aba30abbb4feb9adec2f');
  const f=JSON.parse(raw);assert.equal(f.encoding,'gzip+base64');assert.equal(f.publicKey,KEY);
  const e=JSON.parse(zlib.gunzipSync(Buffer.from(f.payload,'base64'),{maxOutputLength:1000000})),b=e.body;
  assert(crypto.verify(null,bytes(b),crypto.createPublicKey({key:Buffer.from(KEY,'base64'),type:'spki',format:'der'}),Buffer.from(e.signature,'base64')));

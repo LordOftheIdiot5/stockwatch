@@ -17,6 +17,8 @@ const key=(id,cap)=>digest([id,cap]);
 const retainedSummary=x=>{const {rows,...summary}=x;return {...summary,rowsDigest:digest(rows)}};
 function retainedInput(p,raw){
  if(!p.retained||!raw||!Buffer.isBuffer(raw.inventory)||!Buffer.isBuffer(raw.grid)||raw.inventory.length>1000000||raw.grid.length>1000000||! /^[a-f0-9]{40}$/.test(p.retained.inventoryCommit)||! /^[a-f0-9]{40}$/.test(p.retained.inventoryBlob)||p.retained.gridBlob!==trust.fixed.grid||blob(raw.inventory)!==p.retained.inventoryBlob||blob(raw.grid)!==p.retained.gridBlob)fail('signed retained input bytes');
+ const allowed=Object.freeze({'502546d31b41d8328e43271d6721ca61c3d8cb76':'a5da83c0865c087ce484bcf92798161a1422b106','92d3ebf133aa1b78e643cb8d3ca602a94200b99a':'09079f37136c6933f711eea3ac809480fff0dc8b'});
+ if(!Object.hasOwn(allowed,p.retained.inventoryCommit)||allowed[p.retained.inventoryCommit]!==p.retained.inventoryBlob)fail('retained source pin not reviewed');
  return {inventory:JSON.parse(raw.inventory.toString('utf8')),grid:JSON.parse(raw.grid.toString('utf8'))};
 }
 function attestation(registry,signer){return signed({scope:'scratch_admission_state',generation:registry.generation,stateDigest:digest(registry)},signer)}
@@ -52,6 +54,7 @@ function lifecycle(root,signer,trustedKey){
   const {h,s}=read(w);if(h.generation!==w.generation||h.digest!==w.digest)fail('stale transaction witness');
   const adapter=require('../a02-26-operational-admission/history-adapter.cjs'),plan=adapter.prepare(s,input,cfg),runs=s.historyRuns??[];
   const prior=runs.find(r=>r.id===plan.id);if(prior){if(prior.evidenceDigest!==plan.evidenceDigest)fail('history correction review required');if(prior.status!=='scratch_import_completed')fail('history claim recovery review required');return {witness:w,replayed:true,receipt:signed(prior,signer)};}
+  if(runs.some(r=>r.groupId===plan.groupId&&r.status==='claimed'))fail('history group recovery review required');
   const claim={...plan,status:'claimed',executionAuthorized:false,publicationAuthorized:false};const claimed=commit(h,{...s,historyRuns:[...runs,claim]},w);
   cfg.scratchAfterClaim?.();const output=adapter.execute(root,plan,input);const next=read(claimed);const receipt={...claim,...output};const done=commit(next.h,{...next.s,historyRuns:next.s.historyRuns.map(r=>r.id===claim.id?receipt:r)},claimed);
   return {witness:done,replayed:false,receipt:signed(receipt,signer)};

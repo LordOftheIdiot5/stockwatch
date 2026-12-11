@@ -90,5 +90,5 @@ try:
         browser.close()
 finally:
     server.shutdown();server.server_close()
-(OUT/"receipt.json").write_text(json.dumps({"checkout":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"fixture":"4d809369d417eb29e48b5a1e63492b6e306f7bc5","scopedFixture":"3c05fc00bf729e9031491038273cb96f9075e461","signedStages":3,"cases":cases,"limitations":"Two retained cycles viewed, not run from UI; no real approval or provider, no instrument inferred."},indent=2)+"\n")
+(OUT/"receipt.json").write_text(json.dumps({"checkout":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"fixture":"4d809369d417eb29e48b5a1e63492b6e306f7bc5","scopedFixture":"eed7750b9c4cd5d02f8bb4e6c5936824a4dd52b5","signedStages":3,"cases":cases,"limitations":"Two retained cycles viewed, not run from UI; no real approval or provider, no instrument inferred."},indent=2)+"\n")
 print("A03-06 scratch consumer browser: 4 theme/width cases, signed missing-price/cross-venue/unlisted fixture",flush=True)
