@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "scope": "direct GitHub exact readback and structural/arithmetic checks; not native CI, raw source archive or new publication approval",
+  "sourceCommit": "07c2775ad952f3c623b5b65af0377f7d48d97aca",
+  "sourceReleaseBlob": "26d072b0ff5be54dc96857bb2b21417ca5d8cb2c",
+  "candidateBlob": "bd334605384bd037f4166d4973ad79ce38a6491a",
+  "checks": {
+    "releaseExact": true,
+    "releaseRows": true,
+    "releaseSources": true,
+    "twoHolds": true,
+    "priorDossier": true,
+    "candidateBlob": true,
+    "uniqueThemeSourceEventEdges": true,
+    "authority": true,
+    "noDisplay": true,
+    "sourceReferences": true,
+    "graphEndpoints": true,
+    "parentReferences": true,
+    "noInventedConfidence": true,
+    "noRealizedDelivery": true,
+    "planForecastSeparation": true,
+    "ercotCohort": true,
+    "libertySameContract": true,
+    "hpsAlternative": true,
+    "noSupplierClaims": true,
+    "scenarioSynthetic": true,
+    "allSourcesUnarchived": true
+  },
+  "passed": 21,
+  "failed": 0,
+  "counts": {
+    "releaseRows": 67,
+    "held": 2,
+    "releaseSources": 7,
+    "themes": 5,
+    "sourceReferences": 17,
+    "timeline": 27,
+    "relationships": 13,
+    "syntheticScenarios": 1
+  },
+  "sourceLimitations": [
+    "No new independent raw-byte source archive; no source hash invented.",
+    "ERCOT impact/audit aggregates inherited from lead BI-10; new cover letter text rechecked; screenshot unavailable.",
+    "HPS and issuer releases indexed snippets where direct opens failed. Wärtsilä December deck text extracted; screenshot unavailable. Contract effective date verified in SEC exhibit; exact filing-publication day not asserted.",
+    "Rail current notice version and two Finnish original cells still not verified."
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
