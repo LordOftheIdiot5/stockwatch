@@ -1,0 +1,75 @@
+{
+  "kind": "review-only existing workflow timing receipt",
+  "workflow": ".github/workflows/cf-m03-m04-consolidated.yml",
+  "samples": [
+    {
+      "run": 48433597515,
+      "job": 148766405667,
+      "head": "d2144a6ae8e471537043eff214fac125fd3b2b81",
+      "firstLog": "2026-12-09T23:46:20.8713107Z",
+      "lastLog": "2026-12-09T23:46:40.7835279Z",
+      "logSpanSeconds": 19.912,
+      "installStart": "2026-12-09T23:46:27.5690804Z",
+      "runtimeCommandStart": "2026-12-09T23:46:32.2861861Z",
+      "installToRuntimeSeconds": 4.717,
+      "existingRuntimeNodeTestSeconds": 6.652137314
+    },
+    {
+      "run": 48426963354,
+      "job": 148743040292,
+      "head": "9c7ec924887fd6b3b09177e888884debbb8fb081",
+      "firstLog": "2026-12-09T23:05:26.1520299Z",
+      "lastLog": "2026-12-09T23:05:51.4096651Z",
+      "logSpanSeconds": 25.257,
+      "installStart": "2026-12-09T23:05:33.2464841Z",
+      "runtimeCommandStart": "2026-12-09T23:05:38.2250297Z",
+      "installToRuntimeSeconds": 4.979,
+      "existingRuntimeNodeTestSeconds": 9.95800836
+    },
+    {
+      "run": 48335460077,
+      "job": 148415156700,
+      "head": "5583b2583477098a12b3d50fcf4549d8e8493cf3",
+      "firstLog": "2026-12-09T15:22:30.2812303Z",
+      "lastLog": "2026-12-09T15:22:56.8727895Z",
+      "logSpanSeconds": 26.591,
+      "installStart": "2026-12-09T15:22:44.8314020Z",
+      "runtimeCommandStart": "2026-12-09T15:22:49.3884026Z",
+      "installToRuntimeSeconds": 4.557,
+      "existingRuntimeNodeTestSeconds": 5.595033859999999
+    },
+    {
+      "run": 48330985693,
+      "job": 148399085575,
+      "head": "116222d233bfc035401eb64fddc8d0637648dc88",
+      "firstLog": "2026-12-09T15:01:12.9281335Z",
+      "lastLog": "2026-12-09T15:01:36.8460944Z",
+      "logSpanSeconds": 23.918,
+      "installStart": "2026-12-09T15:01:23.0197069Z",
+      "runtimeCommandStart": "2026-12-09T15:01:28.7407446Z",
+      "installToRuntimeSeconds": 5.721,
+      "existingRuntimeNodeTestSeconds": 6.162303128
+    }
+  ],
+  "method": "First to last timestamp in actual successful job logs; not billable time, excludes queue, connector job summaries omit timestamps. Existing runtime test duration from final node:test duration_ms. All sampled verify jobs successful, browser parity skipped.",
+  "localMeasuredSQLite": {
+    "storageSeconds": 0.31,
+    "fullIndexSeconds": 15.34,
+    "scope": "Node v22.16.0, frozen exact A02-28 native file-backed SQLite and filesystem stand-in, no Miniflare"
+  },
+  "estimate": {
+    "bindingCallsApprox": 20840,
+    "assumedAverageMillisecondsPerCall": [
+      3,
+      10
+    ],
+    "estimatedIncrementalWallSeconds": [
+      90,
+      250
+    ],
+    "status": "planning assumption only; no actual D1/R2 throughput, no guaranteed duration",
+    "proposedStepTimeoutMinutes": 8,
+    "existingJobTimeoutMinutes": 12
+  },
+  "billingEvidence": "Unavailable: no runner billing, minutes quota, plan entitlement or owner-approved incremental budget verified. No workflow action taken."
+}
