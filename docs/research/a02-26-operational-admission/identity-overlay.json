@@ -1,0 +1,365 @@
+{
+  "source": {
+    "commit": "dac51c8dc5b34eda0fed7b6f0047fb52338aed49",
+    "blob": "a04f2c2da6e5a65454c7aadf98f9b3ed8033cb62"
+  },
+  "prior": {
+    "commit": "bd6cd1d4a50aadce70bb2640c03e779fc3085e5b",
+    "blob": "8630ea9dc15114696a45e5e360aad01541d06f26"
+  },
+  "rows": [
+    {
+      "key": "ez",
+      "legalName": "Eckert & Ziegler SE",
+      "aliases": [
+        "Eckert & Ziegler",
+        "Eckert & Ziegler Strahlen- und Medizintechnik AG"
+      ],
+      "entityId": "entity:DE:HRB 262034 B",
+      "registrationNumber": "HRB 262034 B",
+      "kind": "listed",
+      "mic": "XETR",
+      "symbol": "EUZ",
+      "oldIsin": "DE0005659700",
+      "proposedIsin": "DE0005659700",
+      "existingListingIds": [
+        "EUZ.DE"
+      ],
+      "action": "enrichment_candidate",
+      "blocker": "legal/venue corroborated; direct registry and ordinary share class re-review",
+      "sourceRecordIds": [
+        "ez:legal",
+        "ez:listing",
+        "venue:classification"
+      ]
+    },
+    {
+      "key": "iba",
+      "legalName": "Ion Beam Applications SA",
+      "aliases": [
+        "IBA",
+        "IBA SA",
+        "Ion Beam Applications",
+        "IBABB"
+      ],
+      "entityId": "entity:BE:0428.750.985",
+      "registrationNumber": "0428.750.985",
+      "kind": "listed",
+      "mic": "XBRU",
+      "symbol": "IBAB",
+      "oldIsin": "BE0003766806",
+      "proposedIsin": "BE0003766806",
+      "existingListingIds": [
+        "IBAB.BR"
+      ],
+      "action": "enrichment_candidate",
+      "blocker": "prior direct KBO record pinned; exact Brussels row refreshed",
+      "sourceRecordIds": [
+        "iba:legal",
+        "iba:listing",
+        "venue:classification"
+      ]
+    },
+    {
+      "key": "neste",
+      "legalName": "Neste Oyj",
+      "aliases": [
+        "Neste",
+        "Neste Corporation",
+        "Neste Oil"
+      ],
+      "entityId": "entity:FI:1852302-9",
+      "registrationNumber": "1852302-9",
+      "kind": "listed",
+      "mic": "XHEL",
+      "symbol": "NESTE",
+      "oldIsin": "FI0009013296",
+      "proposedIsin": "FI0009013296",
+      "existingListingIds": [
+        "ref:XHEL:NESTE"
+      ],
+      "action": "enrichment_candidate",
+      "blocker": "issuer/registry composite; no FIGI promotion or price invented",
+      "sourceRecordIds": [
+        "neste:legal",
+        "neste:listing",
+        "venue:classification"
+      ]
+    },
+    {
+      "key": "enilive",
+      "legalName": "Enilive S.p.A.",
+      "aliases": [
+        "Enilive"
+      ],
+      "entityId": "entity:IT:11403240960",
+      "registrationNumber": "11403240960",
+      "kind": "unlisted",
+      "mic": null,
+      "symbol": null,
+      "oldIsin": null,
+      "proposedIsin": null,
+      "existingListingIds": [],
+      "action": "priority_unlisted_review",
+      "blocker": "no standalone market security; independent register extract and current ownership review pending",
+      "sourceRecordIds": [
+        "enilive:legal",
+        "enilive:ownership"
+      ]
+    },
+    {
+      "key": "eni",
+      "legalName": "Eni S.p.A.",
+      "aliases": [
+        "Eni",
+        "ENI SPA"
+      ],
+      "entityId": "entity:IT:00484960588",
+      "registrationNumber": "00484960588",
+      "kind": "listed",
+      "mic": "XMIL",
+      "symbol": "ENI",
+      "oldIsin": "IT0003132476",
+      "proposedIsin": "IT0003132476",
+      "existingListingIds": [],
+      "action": "held_mapping",
+      "blocker": "MTAA confirmed; canonical operating/segment MIC and legal register recheck needed",
+      "sourceRecordIds": [
+        "eni:listing",
+        "venue:classification"
+      ]
+    },
+    {
+      "key": "afkl",
+      "legalName": "AIR FRANCE - KLM",
+      "aliases": [
+        "Air France-KLM",
+        "Air France KLM",
+        "Air France - KLM",
+        "AIR FRANCE - KLM GROUP"
+      ],
+      "entityId": "entity:FR:552043002",
+      "registrationNumber": "552043002",
+      "kind": "listed",
+      "mic": "XPAR",
+      "symbol": "AF",
+      "oldIsin": "FR001400J770",
+      "proposedIsin": "FR001400J770",
+      "existingListingIds": [],
+      "action": "priority_new_review",
+      "blocker": "same ISIN XPAR/XAMS; Paris only pilot; rights review and signed admission pending",
+      "sourceRecordIds": [
+        "afkl:legal",
+        "afkl:listing",
+        "venue:classification"
+      ]
+    },
+    {
+      "key": "wkc",
+      "legalName": "World Kinect Corporation",
+      "aliases": [
+        "World Kinect",
+        "World Fuel Services",
+        "World Fuel Services Corporation"
+      ],
+      "entityId": "entity:US:H13929",
+      "registrationNumber": "H13929",
+      "kind": "listed",
+      "mic": "XNYS",
+      "symbol": "WKC",
+      "oldIsin": "US9814751064",
+      "proposedIsin": "US9814751064",
+      "existingListingIds": [],
+      "action": "priority_new_review",
+      "blocker": "active Florida entity; SEC issuer and separate ISIN; native source record and MIC review pending",
+      "sourceRecordIds": [
+        "wkc:legal",
+        "wkc:listing",
+        "wkc:isin"
+      ]
+    },
+    {
+      "key": "dar",
+      "legalName": "Darling Ingredients Inc.",
+      "aliases": [
+        "Darling Ingredients",
+        "Darling International",
+        "Darling International Inc.",
+        "Darling"
+      ],
+      "entityId": "entity:US:591718",
+      "registrationNumber": "591718",
+      "kind": "listed",
+      "mic": "XNYS",
+      "symbol": "DAR",
+      "oldIsin": "US2372661015",
+      "proposedIsin": "US2372661015",
+      "existingListingIds": [],
+      "action": "held_legal",
+      "blocker": "LOU number 591718 retained, not verified against direct state register; SEC identity/NYSE prior evidence",
+      "sourceRecordIds": [
+        "dar:isin"
+      ]
+    },
+    {
+      "key": "vlo",
+      "legalName": "Valero Energy Corporation",
+      "aliases": [
+        "Valero Energy",
+        "Valero"
+      ],
+      "entityId": "entity:US:915958",
+      "registrationNumber": "915958",
+      "kind": "listed",
+      "mic": "XNYS",
+      "symbol": "VLO",
+      "oldIsin": "US91913Y1001",
+      "proposedIsin": "US91913Y1001",
+      "existingListingIds": [],
+      "action": "held_legal",
+      "blocker": "LOU number 915958 retained, not verified against direct state register",
+      "sourceRecordIds": [
+        "vlo:isin"
+      ]
+    },
+    {
+      "key": "jblu",
+      "legalName": "JetBlue Airways Corporation",
+      "aliases": [
+        "JetBlue",
+        "JetBlue Airways"
+      ],
+      "entityId": "entity:US:2936994",
+      "registrationNumber": "2936994",
+      "kind": "listed",
+      "mic": "XNAS",
+      "symbol": "JBLU",
+      "oldIsin": "US4771431016",
+      "proposedIsin": "US4771431016",
+      "existingListingIds": [],
+      "action": "new_review",
+      "blocker": "filed agreement corroborates Delaware ID; live status and Nasdaq segment pending",
+      "sourceRecordIds": [
+        "jblu:legal",
+        "jblu:isin",
+        "jblu:venue"
+      ]
+    },
+    {
+      "key": "lnza",
+      "legalName": "LanzaTech Global, Inc.",
+      "aliases": [
+        "LanzaTech",
+        "LanzaTech Global",
+        "AMCI Acquisition Corp. II"
+      ],
+      "entityId": null,
+      "registrationNumber": null,
+      "kind": "listed",
+      "mic": "XNAS",
+      "symbol": "LNZA",
+      "oldIsin": "US5128073062",
+      "proposedIsin": "US51655R2004",
+      "existingListingIds": [],
+      "action": "reject_prior_hold_corrected",
+      "blocker": "reject previous security; corrected common ISIN candidate; state file number missing; no actual admission",
+      "sourceRecordIds": [
+        "lnza:action",
+        "lnza:isin",
+        "lnza:reject",
+        "lnza:legal"
+      ]
+    },
+    {
+      "key": "euglena",
+      "legalName": "Euglena Co., Ltd.",
+      "aliases": [
+        "Euglena",
+        "株式会社ユーグレナ"
+      ],
+      "entityId": "entity:JP:8010001112570",
+      "registrationNumber": "8010001112570",
+      "kind": "listed",
+      "mic": "XTKS",
+      "symbol": "2931",
+      "oldIsin": "JP3944370000",
+      "proposedIsin": "JP3944370000",
+      "existingListingIds": [],
+      "action": "new_review",
+      "blocker": "government and exchange records corroborate; PDF visual/MIC and terms review pending",
+      "sourceRecordIds": [
+        "euglena:legal",
+        "euglena:listing",
+        "venue:classification"
+      ]
+    },
+    {
+      "key": "elekta",
+      "legalName": "Elekta AB (publ)",
+      "aliases": [
+        "Elekta",
+        "Elekta AB",
+        "EKTA-B"
+      ],
+      "entityId": "entity:SE:556170-4015",
+      "registrationNumber": "556170-4015",
+      "kind": "listed",
+      "mic": "XSTO",
+      "symbol": "EKTA B",
+      "oldIsin": "SE0000163628",
+      "proposedIsin": "SE0000163628",
+      "existingListingIds": [
+        "EKTA-B.ST"
+      ],
+      "action": "enrichment_candidate",
+      "blocker": "B shares only; regulator identity; current exchange symbol source pending",
+      "sourceRecordIds": [
+        "elekta:legal",
+        "elekta:listing",
+        "venue:classification"
+      ]
+    },
+    {
+      "key": "tte",
+      "legalName": "TotalEnergies SE",
+      "aliases": [
+        "TotalEnergies",
+        "TOTAL SE",
+        "Total"
+      ],
+      "entityId": "entity:FR:542051180",
+      "registrationNumber": "542051180",
+      "kind": "listed",
+      "mic": "XPAR",
+      "symbol": "TTE",
+      "oldIsin": "FR0000120271",
+      "proposedIsin": "FR0000120271",
+      "existingListingIds": [
+        "ref:XPAR:TTE"
+      ],
+      "action": "enrichment_candidate",
+      "blocker": "existing Paris identity; current legal and share class source pending",
+      "sourceRecordIds": [
+        "tte:legal",
+        "tte:listing",
+        "venue:classification"
+      ]
+    }
+  ],
+  "rejectedIdentifiers": [
+    {
+      "key": "lnza",
+      "isin": "US5128073062",
+      "reason": "Lam Research common stock, incorrect adjacent row extraction",
+      "replacementCandidate": "US51655R2004",
+      "admissionBlocked": true,
+      "sourceRecordIds": [
+        "lnza:reject",
+        "lnza:action",
+        "lnza:isin"
+      ]
+    }
+  ],
+  "admissionAuthorized": false,
+  "executionAuthorized": false
+}
