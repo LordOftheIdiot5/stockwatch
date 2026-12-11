@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "scope": "60 exact factual rail freight observations only; content approval, not production release",
+  "publicationAuthorized": true,
+  "collectionAuthorized": false,
+  "retentionAuthorized": false,
+  "executionAuthorized": false,
+  "admissionAuthorized": false,
+  "pin": {
+    "commit": "bd6cd1d4a50aadce70bb2640c03e779fc3085e5b",
+    "path": "docs/research/a01-24-company-dossiers/commercial-history.json",
+    "blob": "a15c1329dd18e9c298432d6ef22b145162b0a48f"
+  },
+  "groups": [
+    {
+      "kind": "observations",
+      "ids": [
+        "destatis:rail-freight-mass:total:2016",
+        "destatis:rail-freight-mass:domestic:2016",
+        "destatis:rail-freight-mass:cross_border_total:2016",
+        "destatis:rail-freight-mass:cross_border_dispatch:2016",
+        "destatis:rail-freight-mass:cross_border_receipt:2016",
+        "destatis:rail-freight-mass:transit:2016",
+        "destatis:rail-freight-mass:total:2017",
+        "destatis:rail-freight-mass:domestic:2017",
+        "destatis:rail-freight-mass:cross_border_total:2017",
+        "destatis:rail-freight-mass:cross_border_dispatch:2017",
+        "destatis:rail-freight-mass:cross_border_receipt:2017",
+        "destatis:rail-freight-mass:transit:2017",
+        "destatis:rail-freight-mass:total:2018",
+        "destatis:rail-freight-mass:domestic:2018",
+        "destatis:rail-freight-mass:cross_border_total:2018",
+        "destatis:rail-freight-mass:cross_border_dispatch:2018",
+        "destatis:rail-freight-mass:cross_border_receipt:2018",
+        "destatis:rail-freight-mass:transit:2018",
+        "destatis:rail-freight-mass:total:2019",
+        "destatis:rail-freight-mass:domestic:2019",
+        "destatis:rail-freight-mass:cross_border_total:2019",
+        "destatis:rail-freight-mass:cross_border_dispatch:2019",
+        "destatis:rail-freight-mass:cross_border_receipt:2019",
+        "destatis:rail-freight-mass:transit:2019",
+        "destatis:rail-freight-mass:total:2020",
+        "destatis:rail-freight-mass:domestic:2020",
+        "destatis:rail-freight-mass:cross_border_total:2020",
+        "destatis:rail-freight-mass:cross_border_dispatch:2020",
+        "destatis:rail-freight-mass:cross_border_receipt:2020",
+        "destatis:rail-freight-mass:transit:2020",
+        "destatis:rail-freight-mass:total:2021",
+        "destatis:rail-freight-mass:domestic:2021",
+        "destatis:rail-freight-mass:cross_border_total:2021",
+        "destatis:rail-freight-mass:cross_border_dispatch:2021",
+        "destatis:rail-freight-mass:cross_border_receipt:2021",
+        "destatis:rail-freight-mass:transit:2021",
+        "destatis:rail-freight-mass:total:2022",
+        "destatis:rail-freight-mass:domestic:2022",
+        "destatis:rail-freight-mass:cross_border_total:2022",
+        "destatis:rail-freight-mass:cross_border_dispatch:2022",
+        "destatis:rail-freight-mass:cross_border_receipt:2022",
+        "destatis:rail-freight-mass:transit:2022",
+        "destatis:rail-freight-mass:total:2023",
+        "destatis:rail-freight-mass:domestic:2023",
+        "destatis:rail-freight-mass:cross_border_total:2023",
+        "destatis:rail-freight-mass:cross_border_dispatch:2023",
+        "destatis:rail-freight-mass:cross_border_receipt:2023",
+        "destatis:rail-freight-mass:transit:2023",
+        "destatis:rail-freight-mass:total:2024",
+        "destatis:rail-freight-mass:domestic:2024",
+        "destatis:rail-freight-mass:cross_border_total:2024",
+        "destatis:rail-freight-mass:cross_border_dispatch:2024",
+        "destatis:rail-freight-mass:cross_border_receipt:2024",
+        "destatis:rail-freight-mass:transit:2024",
+        "destatis:rail-freight-mass:total:2025",
+        "destatis:rail-freight-mass:domestic:2025",
+        "destatis:rail-freight-mass:cross_border_total:2025",
+        "destatis:rail-freight-mass:cross_border_dispatch:2025",
+        "destatis:rail-freight-mass:cross_border_receipt:2025",
+        "destatis:rail-freight-mass:transit:2025"
+      ],
+      "fields": [
+        "id",
+        "dataset",
+        "seriesId",
+        "sector",
+        "geo",
+        "metric",
+        "period",
+        "frequency",
+        "value",
+        "unit",
+        "scope",
+        "precision",
+        "sourceId",
+        "observedOn",
+        "vintage",
+        "sourceFlag",
+        "comparisonEligible",
+        "limitation"
+      ]
+    }
+  ],
+  "sourceReview": [
+    {
+      "id": "de-rail",
+      "url": "https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Transport-Verkehr/Gueterverkehr/Tabellen/eisenbahn-grundzahlen.html?view=main%5BPrint%5D",
+      "policy": "https://www.destatis.de/EN/Service/OpenData/opendata-einleitung.html",
+      "licence": "Data Licence Germany 2.0",
+      "attribution": "Statistisches Bundesamt (Destatis), Eisenbahn, Beförderungsmenge nach Hauptverkehrsrelation, as at 9 April 2026",
+      "locator": "2016–2025 annual rows, six columns; source lines 16–25, notes 11–13; source as-at 9 April 2026, not independently confirmed publication timestamp"
+    }
+  ],
+  "conditions": [
+    "Separate subsequent release after #544; no modification of current acceptance scope without explicit reconciliation.",
+    "Preserve exact 60 reported numbers, original month vintage and source notes; source as-at 9 April 2026 is not asserted publication day.",
+    "Keep comparisonEligible false and source survey cutoff, container-weight definition, rounding and mass units. No cross-country or tonne-km comparison.",
+    "No commercial issuer observations, collector activation or original source byte retention approved."
+  ],
+  "receipt": {
+    "method": "Independent primary HTML table and licensing reread; direct JS checks on pinned authored data. No native CI or source byte hash.",
+    "checks": [
+      {
+        "name": "source packet exact pin",
+        "pass": true
+      },
+      {
+        "name": "60 independently read primary cells exact",
+        "pass": true
+      },
+      {
+        "name": "unique identifiers",
+        "pass": true
+      },
+      {
+        "name": "exact periods and measures",
+        "pass": true
+      },
+      {
+        "name": "same source and unit",
+        "pass": true
+      },
+      {
+        "name": "comparison held",
+        "pass": true
+      },
+      {
+        "name": "source flags and rights retained",
+        "pass": true
+      },
+      {
+        "name": "all projection fields present",
+        "pass": true
+      },
+      {
+        "name": "no overlap exact approved IDs",
+        "pass": true
+      },
+      {
+        "name": "rounded aggregate reconciliations",
+        "pass": true
+      },
+      {
+        "name": "first outbound crossover in 10-year panel",
+        "pass": true
+      }
+    ],
+    "passed": 11
+  }
+}
