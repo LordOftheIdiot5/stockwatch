@@ -1,0 +1,21 @@
+'use strict';
+// Offline pure research pilot. Caller must authenticate exact source bytes and approval before invocation.
+function freightIntensity(data,scope,prior,current,cutoff){
+ const fail=m=>{throw Error(m)};
+ const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+ const interval=p=>{if(typeof p!=="string")fail("period");const m=/^(\d{4})(?:-Q([1-4]))?$/.exec(p);if(!m||+m[1]<1900)fail("period");return {year:+m[1],quarter:m[2]?+m[2]:null,frequency:m[2]?"quarter":"year",end:m[1]+"-"+(m[2]?["03-31","06-30","09-30","12-31"][+m[2]-1]:"12-31")}};
+ const a=interval(prior),b=interval(current);if(a.year>=b.year||a.frequency!==b.frequency||a.quarter!==b.quarter)fail("incompatible seasons");
+ if(!date(cutoff)||!date(data.asOf)||data.asOf>cutoff||b.end>cutoff)fail("cutoff");
+ if(!["NO_lorries_national","NO_lorries_international"].includes(scope)||data.kind!=="ssb_transport_public_projection"||!Array.isArray(data.observations))fail("dataset/scope");
+ const src=data.sources?.lorry;if(src?.publisher!=="Statistics Norway"||src.license!=="CC BY 4.0"||typeof src.attribution!=="string"||!src.attribution||typeof src.url!=="string"||!src.url.startsWith("https://www.ssb.no/")||!date(src.published)||!date(src.retrievedOn)||src.published>src.retrievedOn||src.retrievedOn>cutoff||b.end>src.published)fail("source");
+ const metrics={vehicle_distance:"million_vehicle_km",freight_work:"million_tonne_km",freight_mass:"million_tonnes",empty_distance_share:"percent",average_haul:"km_per_tonne"};
+ const allIds=new Set();for(const row of data.observations){if(typeof row.id!=="string"||allIds.has(row.id))fail("duplicate row ID");allIds.add(row.id)}
+ function read(p,i){const out={},ids=[];for(const [metric,unit] of Object.entries(metrics)){const rows=data.observations.filter(x=>x.source==="lorry"&&x.scope===scope&&x.metric===metric&&x.period===p);if(rows.length!==1)fail("missing or duplicate cell");const x=rows[0];if(x.id!==["lorry",scope,metric,p,"observed"].join("|")||x.unit!==unit||x.periodFrequency!==i.frequency||x.priceBasis!==null||x.status!=="observed"||x.comparisonEligible===false||!Number.isFinite(x.value)||x.value<0||(metric==="empty_distance_share"?x.value>=100:x.value<=0))fail("invalid cell");out[metric]=x.value;ids.push(x.id)}const effective=out.freight_work/out.vehicle_distance,loaded=effective/(1-out.empty_distance_share/100);return {...out,effectiveLoadTonnes:effective,loadedLoadTonnes:loaded,impliedHaulKm:out.freight_work/out.freight_mass,ids}}
+ const x=read(prior,a),y=read(current,b),pct=(u,v)=>100*(v/u-1),log=(u,v)=>100*Math.log(v/u);const keys=["vehicle_distance","freight_work","freight_mass","average_haul","effectiveLoadTonnes","loadedLoadTonnes","impliedHaulKm"];
+ const changes=Object.fromEntries(keys.map(k=>[k,pct(x[k],y[k])]));changes.emptySharePP=y.empty_distance_share-x.empty_distance_share;
+ const decomposition={workLogChange:log(x.freight_work,y.freight_work),distanceLogChange:log(x.vehicle_distance,y.vehicle_distance),nonEmptyFractionLogChange:log(1-x.empty_distance_share/100,1-y.empty_distance_share/100),loadedIntensityLogChange:log(x.loadedLoadTonnes,y.loadedLoadTonnes)};
+ decomposition.residual=decomposition.workLogChange-decomposition.distanceLogChange-decomposition.nonEmptyFractionLogChange-decomposition.loadedIntensityLogChange;
+ if(!Object.values(changes).every(Number.isFinite)||!Object.values(decomposition).every(Number.isFinite)||Math.abs(decomposition.residual)>1e-8)fail("arithmetic");
+ return {id:["transport_intensity_v1",scope,prior,current].join("|"),scope,prior,current,frequency:a.frequency,knownFrom:src.retrievedOn,sourceUrl:src.url,attribution:src.attribution,priorValues:x,currentValues:y,changes,decomposition,reviewFlags:{opposingEmptyAndLoadedIntensity:changes.emptySharePP<=-5&&changes.loadedLoadTonnes<=-5},classification:"descriptive_research_only",publicationAuthorized:false,executionAuthorized:false,limitations:["Rounded aggregate observations; not vehicle-level measurements, load factor, capacity utilization or profitability.","Same-season fixed source table and scope; no causal interpretation. Log contributions sum exactly by construction. Five-point screen is exploratory, not calibrated."]};
+}
+module.exports={freightIntensity};
