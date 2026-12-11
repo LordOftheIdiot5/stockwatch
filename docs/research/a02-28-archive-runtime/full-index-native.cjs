@@ -1,0 +1,38 @@
+'use strict';
+// Extend exact A02-27 storage harness; no production connection or new archive.
+const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+const {blob}=require('../a02-22-real-economy/retained-runner.cjs');
+const file=path.join(__dirname,'../a02-27-durable-archive/storage-native.cjs'),raw=fs.readFileSync(file);
+if(blob(raw)!=='93fc1cede7873c8672ca362b02478142617688b6')throw Error('storage harness pin');
+const parts=raw.toString().split('let failAt=null;');if(parts.length!==2)throw Error('harness anchor');
+const body=String.raw`
+const g=fs.readFileSync(process.argv[5]);assert.equal(blob(g),'ac6eb3431c4f3bdd53e288329204232ee34bb6ad');const G=JSON.parse(g);
+const frozen=[...A.records,...G.records],fresh=[...B.records,...G.records];assert.equal(frozen.length,521);assert.equal(new Set(frozen.map(x=>x.id)).size,521);assert.deepEqual(frozen.map(x=>x.id),fresh.map(x=>x.id));
+const witnessKey=crypto.generateKeyPairSync('ed25519');
+const fields={ [m.R]:m.columns[m.R].split(',').slice(0,12),[m.T]:m.columns[m.T].split(','),[m.L]:m.columns[m.L].split(',')};
+const all=async(db,q)=>(await db.prepare(q).all()).results.map(x=>({...x}));
+const baseRows=async(db)=>Object.fromEntries(await Promise.all(Object.entries(fields).map(async([t,cols])=>[t,await all(db,'SELECT '+cols.join(',')+' FROM '+t+' ORDER BY '+cols[0])])));
+async function seed(db){await db.batch(legacy.map(s=>db.prepare(s)));for(let i=0;i<A.records.length;i+=20){const stmts=[];for(const r of A.records.slice(i,i+20)){assert.ok(Number.isInteger(r.newsRecords));const id=digest(['legacy-revision',r.id]),receipt=digest(['legacy-receipt',r.id]),values=[[m.R,[id,digest(['legacy-logical',r.id]),'legacy-coverage','legacy-news',r.id,'newsRecords','count',A.generated.slice(0,10),r.newsRecords,null,digest(['legacy-object',r.id]),'legacy/rev/'+id]],[m.T,[receipt,id,A.generated,'legacy-fixture','legacy/receipt/'+receipt]],[m.L,[receipt,receipt,sha(a),'legacy/raw/'+sha(a)]]];for(const [t,v] of values)stmts.push(db.prepare('INSERT INTO '+t+' VALUES ('+v.map(()=>'?').join(',')+')').bind(...v));}await db.batch(stmts);}}
+const migrate=db=>db.batch(m.statements.map(s=>db.prepare(s)));
+const full=async(db)=>Object.fromEntries(await Promise.all([m.R,m.T,m.L,m.S,'nordl_current_revisions'].map(async(t)=>[t,await all(db,'SELECT * FROM '+t+' ORDER BY '+(t===m.R?'revision_id':t==='nordl_current_revisions'?'logical_id':'receipt_id'))])));
+const old=await (async()=>{await seed(db);return baseRows(db)})();const legacyDigest=digest(old);
+await test('500 retained numeric metadata rows and complete receipt lineage seeded in existing schema',async()=>{for(const t of Object.keys(fields))assert.equal(old[t].length,500)});
+await test('failed migration rolls back all schema changes and exact retained legacy rows',async()=>{await assert.rejects(db.batch([...m.statements.slice(0,5),'SELECT * FROM nonexistent_a0228'].map(s=>db.prepare(s))));assert.equal(digest(await baseRows(db)),legacyDigest)});
+await test('full legacy migration preserves all three old-reader projections',async()=>{await migrate(db);assert.equal(digest(await baseRows(db)),legacyDigest);assert.equal(await count(db,m.S),0)});
+const store=adapter({db,bucket,scopes,mode:'scratch_only'}),receipts=[],plans=new Map();
+function rowInput(r,cycle){const isGrid=r.id.startsWith('grid:'),v=Number.isInteger(r.newsRecords)?r.newsRecords:null,stamp=cycle===1?A.generated:B.generated,p=plans.get(r.id);const x=input(0,v,isGrid?g:cycle===1?a:b,stamp,cycle-1,p?.revisionId??null);return {...x,record:{...x.record,subjectId:r.id,locator:stamp+' '+r.id}}}
+async function runCycle(rows,cycle){for(const r of rows){const x=rowInput(r,cycle),p=archive.prepare(x),receipt=await archive.ingest(x,store,keys.privateKey);assert.ok(verify(receipt,keys.publicKey));receipts.push(receipt);plans.set(r.id,p);}}
+await test('first exact retained metadata cycle covers 521 identities without fabricating missing values',async()=>{await runCycle(frozen,1);assert.equal(await count(db,m.S),521);const x=await all(db,'SELECT * FROM nordl_current_revisions ORDER BY entity_id');assert.equal(x.length,521);assert.equal(x.filter(r=>r.value_state==='missing').length,21);assert.equal(x.filter(r=>r.value_state==='present'&&r.value===0).length,375)});
+await test('second exact retained metadata cycle appends 521 receipts and 35 changed values',async()=>{await runCycle(fresh,2);assert.equal(await count(db,m.S),1042);assert.equal(await count(db,m.R),1056);assert.equal(await count(db,m.T),1542);assert.equal(await count(db,m.L),1542);const x=await all(db,'SELECT * FROM nordl_current_revisions ORDER BY entity_id');for(const r of x){const expected=fresh.find(x=>x.id===r.entity_id);assert.equal(r.value,expected.newsRecords??null);assert.equal(r.generation,2);assert.equal(r.revision_id,plans.get(r.entity_id).revisionId)}});
+await test('exact receipt replay of first cycle preserves latest pointer and all index bytes',async()=>{const before=digest(await full(db));for(const receipt of receipts.slice(0,521)){assert.ok(verify(receipt,keys.publicKey));const r=await store.commitIndex(receipt.body);assert.equal(r.status,'already_present')}assert.equal(digest(await full(db)),before)});
+// Quiesced isolated writer: independent signing key outside the archive database.
+const snapshot=await full(db),witness=signed({scope:'scratch_n04_quiesced_witness',generation:2,legacyDigest,tableDigest:digest(snapshot),receiptDigest:digest(receipts),inputs:[blob(a),blob(b),blob(g)],counts:Object.fromEntries(Object.entries(snapshot).map(([k,v])=>[k,v.length])),publicationAuthorized:false,executionAuthorized:false},witnessKey.privateKey);
+const witnessPath=path.join(root,'independent-witness.json');fs.writeFileSync(witnessPath,JSON.stringify(witness),{flag:'wx',mode:0o600});const expectedWitness=digest(witness);
+async function checkWitness(db,packet){if(!verify(packet,witnessKey.publicKey)||digest(packet)!==expectedWitness||packet.body.tableDigest!==digest(await full(db))||packet.body.receiptDigest!==digest(receipts))throw Error('independent witness mismatch');}
+await test('independent signed witness detects tampering and binds exact full index',async()=>{const p=JSON.parse(fs.readFileSync(witnessPath));await checkWitness(db,p);const wrong=structuredClone(p);wrong.body.generation=1;await assert.rejects(checkWitness(db,wrong),/witness mismatch/)});
+await test('restore complete 1042-selection chain and legacy reader rows from verified objects',async()=>{await seed(restore);await migrate(restore);const rest=adapter({db:restore,bucket,scopes,mode:'scratch_only'});for(const receipt of receipts){assert.ok(verify(receipt,keys.publicKey));await rest.commitIndex(receipt.body)}await checkWitness(restore,witness);assert.equal(digest(await full(restore)),digest(snapshot));});
+await test('stale restore missing final selection fails independent witness',async()=>{await restore.prepare('DROP TRIGGER '+m.S+'_delete_guard').run();await restore.prepare('DELETE FROM '+m.S+' WHERE receipt_id=?').bind(receipts.at(-1).body.receiptId).run();await assert.rejects(checkWitness(restore,witness),/witness mismatch/)});
+console.log(JSON.stringify({node:process.version,checks:n,mode:native?'native SQLite plus local filesystem object stand-in':'actual isolated Miniflare D1/R2',benchmark:521,legacyRows:500,selections:1042,distinctMetadataRevisions:556,changedNewsCounts:35,missing:21,providerRequests:0,productionWrites:0}));
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{for(const c of connections)c.close();if(mf)await mf.dispose();fs.rmSync(root,{recursive:true,force:true})});
+`;
+const m=new Module(file,module);m.filename=file;m.paths=module.paths;m._compile(parts[0]+body,file);
