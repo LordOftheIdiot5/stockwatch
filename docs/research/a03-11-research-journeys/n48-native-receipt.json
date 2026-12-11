@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "f49b8ab98fd615976fd65ecb716068a91fc837ca",
+  "sourceBlob": "3b4a5bb9451a5ea6096839c2a5d65f97b4725e72",
+  "renderSHA1": "38237c04e3a4327ea1f004da798e826fd69af33a",
+  "renderBytes": 7569,
+  "python": "3.13.5",
+  "checks": [
+    "daily_empty",
+    "week_dates",
+    "missing_baseline",
+    "escape",
+    "accessible_nav",
+    "focusable_tables",
+    "review_private_helpers",
+    "public_helper_denials",
+    "public_noindex",
+    "real_zero_distinct"
+  ],
+  "passed": 10,
+  "method": "Exact extracted renderer copied from connector, SHA1 independently matched in native container; executed against synthetic input and stub helper functions. Reproduction script below extracts directly from repository. Full native N48 suite, actual source inputs, browser and publication not accepted."
+}
