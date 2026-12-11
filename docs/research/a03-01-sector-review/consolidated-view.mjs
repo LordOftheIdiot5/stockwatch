@@ -1,5 +1,7 @@
 import {INDEX_BLOB,REQUIRED,referenceRows,financialGroups,financialView} from "./consolidated-model.mjs";
-import {lineChart} from "../../../sw2/common-v2.js";
+import {lineChart,companyUrl} from "../../../sw2/common-v2.js";
+import {groupTransport,selectTransport} from "./review-model.mjs";
+import {existingListing} from "./commercial-evidence.mjs";
 const txt=x=>x==null||x===""?"Unavailable":typeof x==="object"?JSON.stringify(x):String(x);
 const el=(p,t,v,c)=>{const n=document.createElement(t);if(v!==undefined)n.textContent=txt(v);if(c)n.className=c;p?.append(n);return n;};
 function source(p,u,label="Evidence"){try{const a=new URL(u);if(a.protocol!=="https:"||a.username||a.password)throw Error();const n=el(p,"a",label);n.href=a.href;n.target="_blank";n.rel="noopener noreferrer";}catch{el(p,"span","Source unavailable");}}
@@ -8,14 +10,25 @@ function section(p,title,detail){const s=el(p,"section",undefined,"nk-card sr-pa
 function select(p,name,options,fn){const l=el(p,"label");el(l,"span",name);const s=el(l,"select");for(const [k,v] of options){const o=el(s,"option",v);o.value=k;}s.addEventListener("change",fn);return s;}
 function opts(rows){return [["all","All"],...[...new Set(rows.filter(v=>v!=null&&v!==""))].sort().map(v=>[v,v])];}
 function sourcesFor(v,docs){const r=v.record, box=el(null,"div");if(r.source&&typeof r.source==="string"&&r.source.startsWith("https://"))source(box,r.source);const ids=[...(Array.isArray(r.sourceIds)?r.sourceIds:[]),r.sourceId,typeof r.source==="string"?r.source:null].filter(Boolean);const ss=Array.isArray(docs[v.key]?.sources)?docs[v.key].sources:[];for(const id of new Set(ids)){const s=ss.find(x=>x.id===id);if(s)source(box,s.url,id);}if(!box.childNodes.length)el(box,"span","Unavailable");return box;}
+function companyEvidence(name){const d=el(null,"span");const id=existingListing(name);if(id){const a=el(d,"a",name+" ("+id+")");a.href=companyUrl(id);}else el(d,"span",txt(name));return d;}
+function transportPanel(p,docs){
+ const s=section(p,"Consolidated transport statistics and investment","Preserve source-defined scope, units, period frequency, price basis and reported status. Plans and proposals are not actual spending.");
+ const g=groupTransport(docs.transport),controls=el(s,"div",undefined,"sr-controls"),out=el(s,"div");let series,range;const keys=[...g.keys()].sort((a,b)=>g.get(b).length-g.get(a).length||a.localeCompare(b));
+ function draw(){out.replaceChildren();const rows=g.get(series.value)||[],v=selectTransport(rows,range.value),r=rows[0];if(!r){el(out,"p","No compatible series","sr-empty");return;}
+ if(v.chartable){const h=el(out,"div",undefined,"sr-chart");lineChart(h,v.selected.map(x=>({date:x.period,value:x.value})),{unit:r.unit,label:r.metric});}else el(out,"p","Chart unavailable for this selection: plan, gap, duplicate or insufficient observed history.","sr-empty");
+ if(v.comparison)el(out,"p","Comparable year-on-year change: "+v.comparison.percent.toFixed(1)+"% ("+v.comparison.period+" → "+v.comparison.latest+")","nk-source");
+ table(out,["Period","Reported value","Unit","Status","Price basis","Source"],v.selected.map(x=>{const box=el(null,"div"),ref=docs.transport.sources[x.source];source(box,ref.url,ref.locator||x.source);return [x.period,x.value,x.unit,x.status,x.priceBasis,box];}));
+ }
+ series=select(controls,"Consolidated transport series",keys.map(k=>[k,JSON.parse(k).join(" · ")]),draw);range=select(controls,"Transport period",[["all","All retained"],["1","1 year"],["3","3 years"],["5","5 years"],["10","10 years"]],draw);draw();
+}
 function projectPanel(p,model,docs,sector){
  const s=section(p,"Consolidated project and programme register","Exact scope IDs; source versions are not overwritten or added together. No verified coordinates supplied; map unavailable.");
  const entries=model.projects.filter(x=>x.sector===sector),controls=el(s,"div",undefined,"sr-controls"),out=el(s,"div");
  const l=el(controls,"label");el(l,"span","Search consolidated projects");const q=el(l,"input");q.type="search";
  function draw(){out.replaceChildren();const matched=entries.filter(e=>(e.id+" "+JSON.stringify(e.versions)).toLowerCase().includes(q.value.toLowerCase()));el(out,"p",matched.length+" of "+entries.length+" exact project/programme scope IDs","nk-source");
- table(out,["Scope ID","Project / source version","Buyer / geography","Reported stage","Capital evidence","Source"],matched.flatMap(e=>e.versions.flatMap(v=>{
+ table(out,["Scope ID","Project / source version","Buyer / geography","Reported stage","Capital evidence","Reported contractor / equipment","Source"],matched.flatMap(e=>e.versions.flatMap(v=>{
  const versions=v.key==="prior"?v.record.versions.map(x=>({key:v.key,record:x.record,origin:x.origin})):[v];
- return versions.map(x=>{const r=x.record,b=[r.budget!=null?[r.budget,r.currency,r.budgetBasis].map(txt).join(" · "):null,...(r.observations||[]).filter(o=>/budget|cost_ceiling/.test(o.metric)).map(o=>[o.metric,o.value,o.unit,o.basis].map(txt).join(" · "))].filter(Boolean);return [e.id,txt(r.name||e.id)+" · "+(x.origin||x.key),r.buyer||r.region||r.country,r.stage||r.status||"Unavailable",b.join("; ")||"Unavailable",sourcesFor(x,docs)];});
+ return versions.map(x=>{const r=x.record,b=[r.budget!=null?[r.budget,r.currency,r.budgetBasis].map(txt).join(" · "):null,...(r.observations||[]).filter(o=>/budget|cost_ceiling/.test(o.metric)).map(o=>[o.metric,o.value,o.unit,o.basis].map(txt).join(" · "))].filter(Boolean);const roles=el(null,"div");for(const c of [...(Array.isArray(r.contractors)?r.contractors:[]),...(Array.isArray(r.equipmentSuppliers)?r.equipmentSuppliers:[]),...(Array.isArray(r.suppliers)?r.suppliers:[])]){if(!c||typeof c!=="object")continue;const line=el(roles,"p");line.append(companyEvidence(c.name||c.supplier),document.createTextNode(" · "+txt(c.role)+" "));if(c.source)source(line,c.source);}if(!roles.childNodes.length)el(roles,"span","Unavailable");return [e.id,txt(r.name||e.id)+" · "+(x.origin||x.key),r.buyer||r.region||r.country,r.stage||r.status||"Unavailable",b.join("; ")||"Unavailable",roles,sourcesFor(x,docs)];});
  })));}q.addEventListener("input",draw);draw();
 }
 function procurementPanel(p,model,docs,sector){
@@ -51,6 +64,6 @@ export function mountConsolidated(before,mode,local){
  let generation=0;
  clear.addEventListener("click",()=>{generation++;input.value="";view.replaceChildren();status.textContent="Consolidated bundle cleared.";});
  input.addEventListener("change",async()=>{if(!local)return;const current=++generation;view.replaceChildren();try{const byHash=new Map();for(const file of input.files){if(file.size>10_000_000)throw Error("Oversize");const bytes=new Uint8Array(await file.arrayBuffer()),hash=await blobId(bytes);if(byHash.has(hash))throw Error("Duplicate file");byHash.set(hash,JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)));}if(current!==generation)return;if(byHash.size!==7||!byHash.has(INDEX_BLOB))throw Error("Expected exact index and six inputs");const docs=Object.fromEntries(Object.entries(REQUIRED).map(([key,hash])=>[key,byHash.get(hash)]));const model=referenceRows(byHash.get(INDEX_BLOB),docs);
- const sector=mode==="road"?"road_rail":"medicine";status.textContent="Seven exact Git blobs accepted. Held research only.";const overview=section(view,"Consolidated review coverage","Exact-ID coverage, not semantic deduplication or permission to publish.");el(overview,"p",model.projects.length+" scopes · "+model.procurement.length+" procurement/issuer IDs · "+model.prices.length+" price references · "+model.transport.length+" transport observations · "+model.financial.length+" financial versions","nk-source");projectPanel(view,model,docs,sector);procurementPanel(view,model,docs,sector);if(mode==="road")financePanel(view,docs);else pricesPanel(view,model,docs);
+ const sector=mode==="road"?"road_rail":"medicine";status.textContent="Seven exact Git blobs accepted. Held research only.";const overview=section(view,"Consolidated review coverage","Exact-ID coverage, not semantic deduplication or permission to publish.");el(overview,"p",model.projects.length+" scopes · "+model.procurement.length+" procurement/issuer IDs · "+model.prices.length+" price references · "+model.transport.length+" transport observations · "+model.financial.length+" financial versions","nk-source");projectPanel(view,model,docs,sector);procurementPanel(view,model,docs,sector);if(mode==="road"){transportPanel(view,docs);financePanel(view,docs);}else pricesPanel(view,model,docs);
  }catch{if(current!==generation)return;view.replaceChildren();status.textContent="Pinned bundle rejected. Check the original seven Git files; no consolidated data retained.";input.value="";}});
 }
