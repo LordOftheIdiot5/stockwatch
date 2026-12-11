@@ -1061,5 +1061,72 @@
   "followup": {
     "pr544": "700390038bdb351b5fb464c6e5380d14aa35625f",
     "pr543": "8297851b0da2e375ef70d50c6f621a02856293ad"
-  }
+  },
+  "independentArtifactVerification": [
+    {
+      "path": "aviation-v2.html",
+      "gitBlob": "4ad86c2ffcea234895e969f1828c312e401a74bb",
+      "artifactSha256Prefix": "f6ce0df15ae2",
+      "githubBlobMatch": true,
+      "loggedPrefix": "7472b8edcfed",
+      "prefixConsistent": false
+    },
+    {
+      "path": "road-rail-v2.html",
+      "gitBlob": "207ee6bc4698b7519baf6408b71ee9497447eda8",
+      "artifactSha256Prefix": "83a8f7d9a21c",
+      "githubBlobMatch": true,
+      "loggedPrefix": "3c9dcd414804",
+      "prefixConsistent": false
+    },
+    {
+      "path": "medicine-v2.html",
+      "gitBlob": "891e68cf9d32c7dc4df82848db255cfb4800df00",
+      "artifactSha256Prefix": "090ed3689428",
+      "githubBlobMatch": true,
+      "loggedPrefix": "a2e2a1f9853e",
+      "prefixConsistent": false
+    },
+    {
+      "path": "data/aviation-av01.json",
+      "gitBlob": "60e3230e98be6b74e462cf944148ccb0c43dd560",
+      "artifactSha256Prefix": "13acdccbce40",
+      "githubBlobMatch": true,
+      "loggedPrefix": "94f1ce894fce",
+      "prefixConsistent": false
+    },
+    {
+      "path": "data/ssb-transport-public-v1.json",
+      "gitBlob": "ad1d9befc794fd1f77445ed7877f16e26f0bc3e2",
+      "artifactSha256Prefix": "69ccfad76420",
+      "githubBlobMatch": true,
+      "loggedPrefix": "bb29caed9218",
+      "prefixConsistent": false
+    },
+    {
+      "path": "data/medicine-public-v1.json",
+      "gitBlob": "c536c37445ce3044fd10136bae6700c16e0ba2b3",
+      "artifactSha256Prefix": "a43b9e9bedca",
+      "githubBlobMatch": true,
+      "loggedPrefix": "8192238cdf80",
+      "prefixConsistent": false
+    },
+    {
+      "path": "data/sector-expansion-a0305.json",
+      "gitBlob": "27bae9f35dff66d7e746d45cff1e40f04cbf832d",
+      "artifactSha256Prefix": "9e7faed68ff8",
+      "githubBlobMatch": true,
+      "loggedPrefix": "a7417edbd9d6",
+      "prefixConsistent": false
+    },
+    {
+      "path": "sw2/sector-public-v1.css",
+      "gitBlob": "a831bc5dc37c6f0badfdc5b880995ac0ea4a81b8",
+      "artifactSha256Prefix": "6ea07456720f",
+      "githubBlobMatch": true,
+      "loggedPrefix": "ceaaecb3e99b",
+      "prefixConsistent": false
+    }
+  ],
+  "evidenceLimitation": "8/8 selected downloaded artifact file Git blobs match exact merged commit. However each independently computed SHA256 prefix differs from deployment job printed expected/actual prefix. Workflow reports success and live byte equality, independently verified artifact matches Git, but these two receipts cannot be reconciled by their reported hashes. Do not claim independent live-byte reproduction. Obtain fresh exact-origin receipt before independent end-to-end certification. Direct DNS unavailable in local container."
 }
