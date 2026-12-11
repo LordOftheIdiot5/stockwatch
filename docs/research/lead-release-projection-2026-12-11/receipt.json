@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "baseline": "225bf5286c4dc21f4104aeb7fcb666933691a38a",
+  "baselineBlob": "2c4b36df9ab023653b1a4a7a400c7f5afd5b29fc",
+  "counts": {
+    "matchedOriginal": 110,
+    "additionalObserved": 40,
+    "projectionCandidate": 150,
+    "excludedBudgetAndPlan": 35,
+    "coordinateReferences": 1,
+    "unresolvedGeoLeads": 3
+  },
+  "checks": {
+    "method": "direct JS equality checks against independently transcribed SSB public HTML table cells; coordinate link checked from official station page, not surveyed geometry or native browser acceptance",
+    "passed": 11,
+    "cases": [
+      "150 distinct source cell IDs",
+      "110 retained observed rows match independently transcribed source cells exactly",
+      "40 additional quarterly international observations",
+      "35 budget and planning rows excluded",
+      "source counts 130 lorry 8 rail 12 domestic",
+      "all rows measured and finite",
+      "every source attribution and license link present",
+      "annual and quarter keys remain disjoint",
+      "no internal publication authorization escalation",
+      "coordinate packet uses A03 schema and explicit route reference",
+      "no unverified coordinates generated"
+    ]
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "retentionAuthorized": false,
+  "admissionAuthorized": false,
+  "collectionAuthorized": false
+}

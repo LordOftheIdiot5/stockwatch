@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "a03_project_coordinates_review",
+  "asOf": "2026-12-11",
+  "points": [
+    {
+      "projectId": "project:NO:nykirke-barkaker",
+      "label": "Horten station (route reference, not project centroid)",
+      "lat": 59.3759,
+      "lon": 10.39511,
+      "precision": "route_reference",
+      "source": "https://www.banenor.no/reise-og-trafikk/stasjoner/-h-/horten-stasjon/",
+      "observedOn": "2026-12-11",
+      "coordinateEvidence": "https://www.google.com/maps/dir/?api=1&destination=59.37590%2C10.39511&travelmode=walking",
+      "coordinateMethod": "Bane NOR station page outbound navigation destination; not surveyed corridor geometry",
+      "address": "Stasjonssløyfa 6, 3185 Skoppum, Norway",
+      "projectEvidence": "https://www.banenor.no/prosjekter/alle-prosjekter/nytt-dobbeltspor-nykirke-barkaker/",
+      "rightsStatus": "coordinate publication review pending",
+      "dateConflict": "Bane NOR station page states opening October 12 2026 and elsewhere passenger opening November 29 2026; no commissioning date adjudicated.",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    }
+  ],
+  "unresolved": [
+    {
+      "projectId": "project:NO:e134-oslofjord-2",
+      "source": "https://www.vegvesen.no/nn/vegprosjekt/europaveg/oslofjordforbindelsen/",
+      "locationDescription": "Måna–Verpen and Måna–Vassum; official project map available",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "projectId": "project:SE:pilekrogen",
+      "source": "https://www.trafikverket.se/vara-projekt/projekt-i-vastra-gotalands-lan/uppstallningsspar-pilekrogen/",
+      "locationDescription": "Pilekrogen, near southern Västlänken portal; nine sidings",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "projectId": "project:GB:portishead",
+      "source": "https://www.networkrail.co.uk/our-work/our-routes/western/the-portishead-line/",
+      "locationDescription": "Portishead–Pill–Parson Street corridor; new station at Quays Avenue",
+      "lat": null,
+      "lon": null
+    }
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "retentionAuthorized": false,
+  "admissionAuthorized": false,
+  "collectionAuthorized": false
+}
