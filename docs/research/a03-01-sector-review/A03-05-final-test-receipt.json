@@ -1,0 +1,139 @@
+{
+  "assignment": "A03-05",
+  "implementation": {
+    "branch": "feature/a03-04-real-economy",
+    "head": "25238e13f03ec2f8f29345cbb2d276937134e047",
+    "base": "67ba9b61ed96c4d57214c798184329703d25c244",
+    "pr": 542,
+    "originalA0304": "da8b1a37db31b24b29b9cdf173ce0fc950eba12f",
+    "releaseAuthorized": false
+  },
+  "research": {
+    "branch": "research/a03-05-consumer-review",
+    "priorHead": "9d0b19a7d67c4eada08630fe3ea3187bdb1879d4"
+  },
+  "checks": {
+    "nativeResearchUnits": 949,
+    "newDashboardBrowserCases": 24,
+    "isolatedArtifactCases": 6,
+    "privateHttpDenials": 20,
+    "scratchRegistryBrowserCases": 12,
+    "ssbRows": 150,
+    "ssbSeries": 34,
+    "ssbSourceMetadata": 3,
+    "medicineRows": 21,
+    "medicineSourceMetadata": 4,
+    "aviationRowsPreserved": 133,
+    "newApprovedRows": 53,
+    "referencedSources": 15,
+    "fixedCommits": 7,
+    "exactInputBlobs": 10,
+    "syntheticDomChecks": 24,
+    "directScratchSearchChecks": 7
+  },
+  "scopeNote": "Counts overlap or cover distinct scopes; do not sum. Native job checkout merge candidate abbreviated 6a0265a. 24 synthetic DOM checks and 7 direct search checks are prior recorded direct execution, not native tests. 15-source parity independently confirmed by lead.",
+  "runs": [
+    {
+      "id": 48800331082,
+      "name": "Stockwatch visual audit",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LordOfTheIdiot5/stockwatch/actions/runs/48800331082"
+    },
+    {
+      "id": 48800331181,
+      "name": "N76 Materials focused browser acceptance",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LordOfTheIdiot5/stockwatch/actions/runs/48800331181"
+    },
+    {
+      "id": 48800331573,
+      "name": "V122 public artifact boundary",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LordOfTheIdiot5/stockwatch/actions/runs/48800331573"
+    },
+    {
+      "id": 48800331098,
+      "name": "Final research release checks",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LordOfTheIdiot5/stockwatch/actions/runs/48800331098"
+    },
+    {
+      "id": 48800331089,
+      "name": "H125 exact dwelling completion projection",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LordOfTheIdiot5/stockwatch/actions/runs/48800331089"
+    },
+    {
+      "id": 48800331126,
+      "name": "H122 exact household affordability projection",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LordOfTheIdiot5/stockwatch/actions/runs/48800331126"
+    },
+    {
+      "id": 48800331137,
+      "name": "H119 exact housing supply projection",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LordOfTheIdiot5/stockwatch/actions/runs/48800331137"
+    },
+    {
+      "id": 48800331202,
+      "name": "N55 Investment Themes acceptance",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LordOfTheIdiot5/stockwatch/actions/runs/48800331202"
+    }
+  ],
+  "nativeJob": 150036327277,
+  "visualJob": 150036326959,
+  "artifactJob": 150036332245,
+  "artifacts": [
+    {
+      "id": 16530072330,
+      "name": "stockwatch-visual-audit",
+      "sha256": "c193eb1e913ce3160b8cf4981271c7e196487b2819132cdd9fd0fab3d1c79774"
+    },
+    {
+      "id": 16529534151,
+      "name": "stockwatch-batch4-previews",
+      "sha256": "3dc236c14ca3181891ec866e0b5c1ab930e083dd5bfee634601d4ea18d54e328"
+    },
+    {
+      "id": 16530076513,
+      "name": "stockwatch-isolated-public-audit",
+      "sha256": "a1cacdeb0cfd9ea70ac109b02f342763279bf0d6956f4fb754a379083ec8a86d"
+    }
+  ],
+  "blobs": {
+    "data/sector-expansion-a0305.json": "27bae9f35dff66d7e746d45cff1e40f04cbf832d",
+    "data/medicine-public-v1.json": "c536c37445ce3044fd10136bae6700c16e0ba2b3",
+    "data/ssb-transport-public-v1.json": "ad1d9befc794fd1f77445ed7877f16e26f0bc3e2",
+    "data/aviation-av01.json": "60e3230e98be6b74e462cf944148ccb0c43dd560",
+    "scripts/public-pages-manifest-v122.json": "50bfc254be54c0d46c7459e22406fad826450129",
+    "sw2/sector-expansion-a0305.js": "471d035b875d50291c2dfaee19412da02159ebe2"
+  },
+  "lead": {
+    "technicalAcceptanceComment": 7623638153,
+    "a02CoordinationComment": 7623635174,
+    "followupAssignmentComment": 7624456444,
+    "releaseBlockers": [
+      "Targeted actual public Medicine/Road/Aviation expansion and first-fold desktop/mobile light/dark screenshots not retained in existing generic audit; private review screenshots do not count.",
+      "Aviation desktop light theme search button label appears invisible in lead screenshot; reproduce and correct if confirmed; rerun exact-head acceptance after any code changes.",
+      "Fresh main reconciliation and final lead release GO."
+    ],
+    "integrationBlockers": [
+      "A02 signed adapter and 521->522 scratch admission 16/16 native checks reported by A02, not A03 browser integration.",
+      "Canonical one-step intake, all applicable real website consumers, listed/unlisted/cross-venue and two refresh cycles outstanding; A03-06/A02-24.",
+      "Signed financial consumer containment, GEV/ESEF separate gates."
+    ],
+    "notRequiredForNarrowRelease": "Lead confirms no need to wait for separate A01-23 expansion or operational admission; #541 remains unmerged."
+  },
+  "refreshScope": "46 changed data paths counted from e0e518c8; lead counted 45 paths from c30bd66; baseline scope differs; all tested refreshed main blob identities preserved. No discrepancy in contents.",
+  "artifactNote": "Artifact digest metadata preserved here; lead independently downloaded and checked visual and batch4 artifacts. A03 final handoff did not independently download or manually review screenshots."
+}
