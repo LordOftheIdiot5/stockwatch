@@ -1,0 +1,35 @@
+{
+  "scope": "research-only staged frontend input; no public manifest entry",
+  "approvalBlob": "2416a87eb3860c3bdb6512c223121f7765646d58",
+  "sourceBlob": "ffe1066478b95e7ba1b53b304a0e19b36e7f41ac",
+  "fixtureBlob": "000110a7ab6488da6fb910259394cfddeb2a4bf8",
+  "baseline": "774d636b4c32fafea53579fda416266709cf4d5c",
+  "counts": {
+    "medicineObservations": 35,
+    "medicineTariffs": 3,
+    "medicineEvents": 2,
+    "roadRailObservations": 7,
+    "aviation": 0
+  },
+  "checks": {
+    "approvalPin": true,
+    "fixturePin": true,
+    "sourcePin": true,
+    "exactFixture": true,
+    "count": true,
+    "groups": true,
+    "priorNotDuplicated": true,
+    "comparisonHeld": true,
+    "noCurrentPrice": true,
+    "availabilityUnknown": true,
+    "sourceParity": true,
+    "noExecution": true
+  },
+  "passed": 12,
+  "releaseBlockedUntil": "#542 narrow release accepted; rebase current main, native browser and artifact parity, lead GO",
+  "uiMapping": {
+    "observations": "reuse existing factual observation table, country, metric and year filters; distinguish national German scope from Eurostat and Swedish track/route measures",
+    "historical_tariffs": "separate August 2026 historical reimbursement table; exact product/strength/pack/month; never current retail",
+    "regulatory_events": "dated generic approval cards with application number and source, no availability inference"
+  }
+}
