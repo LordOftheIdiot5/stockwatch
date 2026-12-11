@@ -78,6 +78,10 @@ try:
                 for selector in (".sw-nav",".sw-mobile-drawer",".sw-brand-drawer"):
                     if page.locator(selector).count():menu(page,selector)
             page.close()
+        # A03 local-only review pages: actual frontend, synthetic fixtures, no held source data.
+        import runpy
+        review=runpy.run_path(str(ROOT/"docs/research/a03-01-sector-review/browser_check_release_review.py"))
+        review["run_review"](browser,base,OUT)
         browser.close()
 finally:
     server.shutdown();server.server_close()
