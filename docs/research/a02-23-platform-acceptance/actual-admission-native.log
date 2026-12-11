@@ -1,0 +1,17 @@
+PASS actual 521 exact bytes verified
+PASS actual benchmark preserved and 522nd scratch listing
+PASS 13 routes and actual queue, missing price not fabricated
+PASS search sector registry projection
+PASS exact baseline tamper rejected
+PASS untrusted state clone rejected
+PASS wrong Ed25519 signature rejected
+PASS signed evidence bytes tamper rejected
+PASS unresolved evidence reference rejected even if review signed
+PASS stale approval rejected on successor
+PASS duplicate scratch listing rejected
+PASS same security cross venue reuses entity and security
+PASS different share class reuses entity only
+PASS legacy ISIN alias blocked without canonical resolution
+PASS unlisted count distinct and four market routes inapplicable
+PASS signed state restore uses external digest
+{"node":"v22.16.0","checks":16,"baseline":{"blob":"a5da83c0865c087ce484bcf92798161a1422b106","sha256":"4b9544b4d994a0b8fb391ebfba36210d40eb05cb8f8eae0495787cd8eea9c844"},"grid":{"blob":"ac6eb3431c4f3bdd53e288329204232ee34bb6ad","sha256":"3b5556148b43a73c05224760714b43aa6bbef00e36960466530d977d8c5c7753"},"before":521,"after":522,"datedPriceCount":152,"missingBefore":369,"missingAfter":370,"scope":"actual frozen benchmark, synthetic evidence and ephemeral Ed25519 keys; no real admission"}
