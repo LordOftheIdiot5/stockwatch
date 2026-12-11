@@ -37,6 +37,7 @@ function resolve(review,req,manifest,signature,key,raw,asOf){
 }
 function plan({state,request,review,approval,signature,trustedApprovalKey,evidenceManifest,evidenceSignature,trustedEvidenceKey,evidenceBytes,asOf}){
  if(states.get(state)!==digest(state))fail('unauthenticated state');
+ require('../a02-26-operational-admission/identity-guard.cjs').guard(request,review);
  resolve(review,request,evidenceManifest,evidenceSignature,trustedEvidenceKey,evidenceBytes,asOf);
  const result=ad.plan(state,request,review,approval,signature,trustedApprovalKey,asOf);
  states.set(result.next,digest(result.next));return result;
