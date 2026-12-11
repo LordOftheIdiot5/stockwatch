@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "publicationAuthorized": true,
+  "executionAuthorized": false,
+  "scope": "53 exact factual rows from A01-22, no other source or collection authorization",
+  "pins": [
+    {
+      "commit": "ba856f12a1c35c907078b3bb94b5ed05d0db6f3c",
+      "path": "docs/research/a01-22-real-economy-expansion/medicine-batch.json",
+      "blob": "e1de14e00dd94e8dff52e7284bb68eeda7e9d31a"
+    },
+    {
+      "commit": "ba856f12a1c35c907078b3bb94b5ed05d0db6f3c",
+      "path": "docs/research/a01-22-real-economy-expansion/transport-aviation-batch.json",
+      "blob": "8e84168b71acea17d197dadc190388acded16a3c"
+    },
+    {
+      "commit": "ba856f12a1c35c907078b3bb94b5ed05d0db6f3c",
+      "path": "docs/research/a01-22-real-economy-expansion/incremental-handoff.json",
+      "blob": "a41a401d972e1836c3ff3cb5ec8a0b7f3eff9ae5"
+    }
+  ],
+  "groups": [
+    {
+      "kind": "medicine_observations",
+      "ids": [
+        "eurostat:hlth_rs_bds1:DE:2022:reported",
+        "eurostat:hlth_rs_bds1:SE:2022:reported",
+        "eurostat:hlth_rs_bds1:DK:2022:reported",
+        "eurostat:hlth_rs_bds1:FI:2022:reported",
+        "eurostat:hlth_rs_bds1:DE:2023:reported",
+        "eurostat:hlth_rs_bds1:SE:2023:reported",
+        "eurostat:hlth_rs_bds1:DK:2023:reported",
+        "eurostat:hlth_rs_bds1:FI:2023:reported",
+        "eurostat:hlth_rs_bds1:DE:2024:reported",
+        "eurostat:hlth_rs_bds1:SE:2024:reported",
+        "eurostat:hlth_rs_bds1:DK:2024:reported",
+        "eurostat:hlth_rs_bds1:FI:2024:reported"
+      ],
+      "fields": [
+        "id",
+        "dataset",
+        "seriesId",
+        "geo",
+        "metric",
+        "period",
+        "frequency",
+        "unit",
+        "value",
+        "precision",
+        "scope",
+        "sourceId",
+        "observedOn",
+        "vintage",
+        "sourceFlag",
+        "comparisonEligible",
+        "limitation"
+      ]
+    },
+    {
+      "kind": "medicine_projects",
+      "ids": [
+        "project:GB:cambridge-cancer",
+        "project:GB:derriford-emergency",
+        "project:GB:dorset-county",
+        "project:GB:airedale",
+        "project:GB:hillingdon",
+        "project:GB:north-manchester"
+      ],
+      "fields": [
+        "id",
+        "name",
+        "city",
+        "country",
+        "sector",
+        "stage",
+        "stageAsOf",
+        "costEstimateLow",
+        "costEstimateHigh",
+        "currency",
+        "costBasis",
+        "plannedConstructionStart",
+        "sourceIds",
+        "observedOn"
+      ]
+    },
+    {
+      "kind": "transport_aviation_observations",
+      "ids": [
+        "railpass|EU|rail passenger transport|2024|main undertakings; Belgium excluded",
+        "railfreight|EU|rail freight transport|2024|main undertakings; Belgium confidentiality limitation",
+        "railpass|EU|rail passenger transport|2025|main undertakings; Belgium excluded",
+        "railfreight|EU|rail freight transport|2025|main undertakings; Belgium confidentiality limitation",
+        "railfreight|DE|rail freight transport|2025|main undertakings",
+        "railfreight|PL|rail freight transport|2025|main undertakings",
+        "railfreight|FR|rail freight transport|2025|main undertakings",
+        "railpassdetail|DK|rail passengers per inhabitant|2025|residents and non-residents travel divided by resident population",
+        "railpassdetail|DE|rail passengers per inhabitant|2025|residents and non-residents travel divided by resident population",
+        "air-eu|EU|air passengers carried|2024|passengers counted once per flight; direct transit excluded",
+        "air-eu|EU|air passengers carried|2025|passengers counted once per flight; direct transit excluded",
+        "air-eu|DK|air freight and mail YoY|2025|national air freight and mail",
+        "air-eu|HR|air freight and mail YoY|2025|national air freight and mail",
+        "air-eu|CDG|airport passengers carried|2025|named airport total; direct transit excluded",
+        "air-eu|AMS|airport passengers carried|2025|named airport total; direct transit excluded",
+        "air-eu|MAD|airport passengers carried|2025|named airport total; direct transit excluded",
+        "air-eu|FRA|airport passengers carried|2025|named airport total; direct transit excluded",
+        "air-eu|BCN|airport passengers carried|2025|named airport total; direct transit excluded",
+        "air-eu24|CDG|airport passengers carried|2024|named airport total; separate earlier publication vintage",
+        "air-eu24|AMS|airport passengers carried|2024|named airport total; separate earlier publication vintage",
+        "air-eu24|MAD|airport passengers carried|2024|named airport total; separate earlier publication vintage",
+        "air-eu24|FRA|airport passengers carried|2024|named airport total; separate earlier publication vintage",
+        "air-eu24|BCN|airport passengers carried|2024|named airport total; separate earlier publication vintage",
+        "saf|GB|reported SAF|2025|UK SAF mandate final; data as of 2026-09-30",
+        "saf|GB|certified SAF|2025|UK SAF mandate final; data as of 2026-09-30",
+        "saf|GB|certified share of aviation fuel|2025|UK SAF mandate final; data as of 2026-09-30",
+        "saf|GB|SAF certificates issued|2025|UK SAF mandate final; data as of 2026-09-30",
+        "saf|GB|certified used cooking oil share|2025|UK SAF mandate final; data as of 2026-09-30",
+        "saf|GB|feedstock China origin share|2025|UK SAF mandate final; data as of 2026-09-30"
+      ],
+      "fields": [
+        "id",
+        "sector",
+        "sourceId",
+        "seriesId",
+        "geo",
+        "metric",
+        "period",
+        "value",
+        "unit",
+        "scope",
+        "frequency",
+        "precision",
+        "observedOn",
+        "vintage",
+        "comparisonEligible",
+        "sourceFlag"
+      ]
+    },
+    {
+      "kind": "transport_aviation_projects",
+      "ids": [
+        "project:GB:transpennine-upgrade",
+        "project:GB:east-west-rail",
+        "project:GB:hs2",
+        "project:GB:lower-thames-crossing",
+        "project:GB:luton-airport-expansion",
+        "project:GB:gatwick-northern-runway"
+      ],
+      "fields": [
+        "id",
+        "sector",
+        "name",
+        "country",
+        "sourceId",
+        "status",
+        "amount",
+        "currency",
+        "amountBasis",
+        "routeMiles",
+        "routeElectrifiedPct",
+        "estimateLow",
+        "estimateHigh",
+        "spentNominalAsOf20260331",
+        "firstServiceTarget",
+        "capacityBaseline",
+        "capacityTarget",
+        "capacityUnit",
+        "observedOn"
+      ]
+    }
+  ],
+  "conditions": [
+    "Public factual projection only, preserve prior 21 Medicine, 150 SSB/34 series and AV01. Source IDs, date, attribution, units, precision, scope and licence must remain visible. Eurostat adaptation disclaimer and Crown copyright/OGL v3 attribution; no third-party content, raw docs, logos or contact details.",
+    "Hospital beds are inpatient capacity, separate rounded vintages, not harmonized time series. Finland estimated 2023/2024; Denmark 2023 break; preserve sourceFlag null if unavailable and add explicit methodological notes; no automatic growth/anomaly scores.",
+    "Rail passenger Belgium excluded, freight confidentiality limitation; published +2.6%/-1.8% not recomputed from rounded values. Aviation 2024 EU 1.04bn from Dec 2026 release, earlier Dec 2025 article rounded 1.1bn; airport 2024 separate vintage. No automatic cross-vintage comparisons. SAF final published Nov 19 2026; reported vs certified distinct; 68% feedstock origin not finished fuel import share.",
+    "Hospital scheme cost bands January 2025, stages March 2026; Dorset County Dorchester distinct from Poole, cost band confirmed annual report; plans not awards. HS2 2025-price cost estimate and nominal spend not subtracted; EWR funding commitment not contract. Airport consents not delivered capacity. No inferred suppliers or coordinates.",
+    "No procurement, issuer/CAA/ORR/Kela rows, current medicine price, raw held records or market data. Release requires exact-head native artifact/browser/visual acceptance and current-main reconciliation; no new spending, schedules, provider activation or real admissions."
+  ],
+  "sourcePolicyUrls": [
+    "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "https://www.gov.uk/help/terms-conditions",
+    "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  ],
+  "sourceReview": [
+    {
+      "id": "nhp-plan",
+      "url": "https://www.gov.uk/government/publications/new-hospital-programme-review-outcome/new-hospital-programme-plan-for-implementation",
+      "attribution": "Department of Health and Social Care, New Hospital Programme: plan for implementation, January 2025",
+      "policy": "https://www.gov.uk/help/copyright"
+    },
+    {
+      "id": "nhp-annual",
+      "url": "https://www.gov.uk/government/publications/new-hospital-programme-annual-report-financial-year-2025-to-2026/new-hospital-programme-annual-report-2025-to-2026",
+      "attribution": "Department of Health and Social Care, New Hospital Programme annual report 2025 to 2026",
+      "policy": "https://www.gov.uk/help/copyright"
+    },
+    {
+      "id": "beds22",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20240711-2",
+      "attribution": "Source: Eurostat, EU counted 2.3 million hospital beds in 2022, accessed 2026-12-11",
+      "policy": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    {
+      "id": "beds23",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250715-2",
+      "attribution": "Source: Eurostat, How many hospital beds does the EU have?, accessed 2026-12-11",
+      "policy": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    {
+      "id": "beds24",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260713-1",
+      "attribution": "Source: Eurostat, EU hospital bed count at 507 per 100 000 people, accessed 2026-12-11",
+      "policy": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    {
+      "id": "railpass",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261030-1",
+      "attribution": "Eurostat, Rail passenger transport increased by 2.6% in 2025",
+      "policy": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    {
+      "id": "railfreight",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260914-2",
+      "attribution": "Eurostat, Rail freight transport dropped by 1.8% in 2025",
+      "policy": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    {
+      "id": "railpassdetail",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Railway_passenger_transport_statistics_-_quarterly_and_annual_data",
+      "attribution": "Eurostat, Railway passenger transport statistics",
+      "policy": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    {
+      "id": "dftannual",
+      "url": "https://www.gov.uk/government/publications/dft-annual-report-and-accounts-2025-to-2026/department-for-transport-annual-report-and-accounts-2025-to-2026-html-version",
+      "attribution": "Department for Transport annual report and accounts 2025 to 2026, Crown copyright 2026",
+      "policy": "https://www.gov.uk/help/terms-conditions"
+    },
+    {
+      "id": "ltc",
+      "url": "https://www.gov.uk/government/news/lower-thames-crossing-development-consent-decision-announced",
+      "attribution": "Planning Inspectorate, Lower Thames Crossing development consent decision",
+      "policy": "https://www.gov.uk/help/terms-conditions"
+    },
+    {
+      "id": "air-eu",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261207-1",
+      "attribution": "Eurostat, Air passengers up 5% in 2025",
+      "policy": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    {
+      "id": "air-eu24",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251208-1",
+      "attribution": "Eurostat, Number of air passengers up 8% in 2024",
+      "policy": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    {
+      "id": "saf",
+      "url": "https://www.gov.uk/government/statistics/sustainable-aviation-fuel-saf-mandate-statistics-2025-final-report/sustainable-aviation-fuel-saf-mandate-statistics-2025-final-report",
+      "attribution": "Department for Transport, SAF Mandate statistics 2025: Final report, Crown copyright 2026",
+      "policy": "https://www.gov.uk/help/terms-conditions"
+    },
+    {
+      "id": "luton",
+      "url": "https://www.gov.uk/government/news/london-luton-airport-expansion-development-consent-decision-announced",
+      "attribution": "Planning Inspectorate, London Luton Airport Expansion development consent decision",
+      "policy": "https://www.gov.uk/help/terms-conditions"
+    },
+    {
+      "id": "gatwick",
+      "url": "https://www.gov.uk/government/news/gatwick-airport-northern-runway-development-consent-decision-announced",
+      "attribution": "Planning Inspectorate, Gatwick Northern Runway development consent decision",
+      "policy": "https://www.gov.uk/help/terms-conditions"
+    },
+    {
+      "id": "nhp-rights",
+      "url": "https://assets.publishing.service.gov.uk/media/6a4cb74f7abea59ac13fd29c/dhsc-new-hospital-programme-annual-report-2025-2026.pdf#page=4",
+      "attribution": "Department of Health and Social Care, New Hospital Programme annual report 2025 to 2026, Crown copyright 2026",
+      "policy": "https://www.gov.uk/help/terms-conditions"
+    }
+  ],
+  "receipt": {
+    "method": "direct connector readback and independent primary HTML source checks; no native release test",
+    "checks": [
+      "pinned packet blobs",
+      "12 hospital-bed values independently matched",
+      "29 transport and aviation values independently matched",
+      "12 exact project IDs and no geometry",
+      "53 unique approved IDs",
+      "known AV01 overlap excluded",
+      "hospital cost bounds verified",
+      "all statistical rows non-comparison eligible",
+      "original rows remain held"
+    ],
+    "passed": 9
+  }
+}
