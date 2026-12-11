@@ -85,3 +85,10 @@ try:
         browser.close()
 finally:
     server.shutdown();server.server_close()
+
+# Existing PR job only. Run exact held-input checks in a separate restrictive server
+# AFTER the broad public/synthetic test server and browser have been closed.
+# Child reports counts and fixed-stage outcomes only; no data-bearing screenshots.
+import os,subprocess,sys
+safe_env={k:v for k,v in os.environ.items() if k not in {"DEBUG","PWDEBUG","DEBUG_FILE","PLAYWRIGHT_DEBUG","NODE_DEBUG"}}
+subprocess.run([sys.executable,str(ROOT/"docs/research/a03-01-sector-review/browser_check_consolidated.py"),"--hydrate-pins"],cwd=ROOT,env=safe_env,check=True,timeout=300)
