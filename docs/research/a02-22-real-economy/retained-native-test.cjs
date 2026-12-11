@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto');
+const r=require('./retained-runner.cjs'),p=require('./platform.cjs');
+const root=process.argv[2];if(!root)throw Error('provide exact retained input directory');
+const {publicKey,privateKey}=crypto.generateKeyPairSync('ed25519'),sign=x=>crypto.sign(null,r.bytes(x),privateKey);
+const keys=['ssb','aviation','candidate','approval'];const entries=keys.map(key=>{const b=fs.readFileSync(path.join(root,key+'.json'));const [commit,file,blob]=r.PINS[key];assert.equal(r.blob(b),blob);return {key,commit,path:file,blob,size:b.length,sha256:r.sha(b)}});const executable=fs.readFileSync(path.join(__dirname,'platform.cjs'));assert.equal(r.blob(executable),r.PLATFORM);
+const manifest={scope:'retained_research_only',asOf:'2026-12-11',entries,executableBlob:r.PLATFORM,executableSha256:r.sha(executable),publicationAuthorized:false,executionAuthorized:false};const args={root,manifest,signature:sign(manifest),trustedKey:publicKey};const o=r.run(args),check=[];function test(n,f){f();check.push(n);console.log('PASS '+n)}
+test('SSB exact 150 observations and 34 series',()=>{assert.equal(o.rows.filter(x=>x.dataset==='ssb').length,150);assert.equal(o.series.filter(x=>x.rows[0].dataset==='ssb').length,34)});
+test('aviation exact 133 observations and 3 distinct definitions',()=>{assert.equal(o.rows.filter(x=>x.dataset==='aviation').length,133);assert.equal(o.series.filter(x=>x.rows[0].dataset==='aviation').length,3)});
+test('approved medicine exact 19 dated tariffs and 2 events',()=>{assert.equal(o.rows.filter(x=>x.dataset==='medicine'&&x.status==='historical_reference').length,19);assert.equal(o.rows.filter(x=>x.dataset==='medicine'&&x.status==='regulatory_event').length,2)});
+test('no held procurement or current price in projection',()=>{assert.equal(o.publicReviewRows.length,304);assert.ok(o.rows.filter(x=>x.dataset==='medicine').every(x=>x.approved.currentPriceEligible!==true&&!x.sourceRowId.includes('ocds')))});
+test('December tariff precision is month, not certified current',()=>{const x=o.rows.find(x=>x.sourceRowId==='GB:semaglutide:0.5:2026-12-tariff');assert.equal(x.period.precision,'month');assert.equal(x.approved.effectiveFrom,'2026-12');assert.equal(x.approved.currentPriceEligible,false)});
+test('country and period filtering',()=>{assert.equal(p.filter(o.rows,{country:'NO',dataset:'ssb'}).length,150);assert.equal(p.filter(o.rows,{dataset:'aviation',from:'2026-11-01',to:'2026-11-30'}).length,1)});
+test('no guessed entity join',()=>assert.equal(p.filter(o.rows,{companyId:'Novartis'}).length,0));
+test('missing period holds chart',()=>{const rs=o.rows.filter(x=>x.dataset==='aviation'&&x.currency==='USD');rs.splice(1,1);assert.equal(p.series(rs)[0].chartEligible,false)});
+test('conflicting revision holds chart',()=>{const rs=o.rows.filter(x=>x.dataset==='aviation'&&x.currency==='USD');rs.push({...rs[0],id:'revision',value:1});assert.equal(p.series(rs)[0].chartEligible,false)});
+test('signed manifest tamper rejected',()=>assert.throws(()=>r.run({...args,manifest:{...manifest,publicationAuthorized:true}})));
+test('wrong signing key rejected',()=>assert.throws(()=>r.run({...args,trustedKey:crypto.generateKeyPairSync('ed25519').publicKey})));
+test('missing dependency rejected despite valid signature',()=>{const m={...manifest,entries:entries.slice(1)};assert.throws(()=>r.run({...args,manifest:m,signature:sign(m)}))});
+test('wrong executable rejected despite valid signature',()=>{const m={...manifest,executableSha256:'0'.repeat(64)};assert.throws(()=>r.run({...args,manifest:m,signature:sign(m)}))});
+test('raw-byte tamper rejected',()=>{const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'a0222-'));try{for(const k of keys)fs.copyFileSync(path.join(root,k+'.json'),path.join(tmp,k+'.json'));const f=path.join(tmp,'ssb.json'),b=fs.readFileSync(f);b[20]^=1;fs.writeFileSync(f,b);assert.throws(()=>r.run({...args,root:tmp}))}finally{fs.rmSync(tmp,{recursive:true,force:true})}});
+const prior=o.checkpoint,priorArgs={...args,prior,priorSignature:sign(prior),expectedPriorDigest:o.checkpointDigest};
+test('same exact inputs skip all three adapters',()=>{const n=r.run(priorArgs);assert.ok(n.runs.every(x=>x.status==='unchanged'));assert.deepEqual(n.rows,o.rows);assert.deepEqual(n.checkpoint.history,prior.history)});
+test('prior state tamper rejected',()=>{const changed=structuredClone(prior);changed.state.ssb.packet.rows[0].value=0;assert.throws(()=>r.run({...priorArgs,prior:changed}))});
+test('prior rollback witness mismatch rejected',()=>assert.throws(()=>r.run({...priorArgs,expectedPriorDigest:'0'.repeat(64)})));
+test('all execution and release output held',()=>{assert.equal(o.publicationAuthorized,false);assert.equal(o.executionAuthorized,false);assert.ok(o.rows.every(x=>x.executionAuthorized===false))});
+console.log(JSON.stringify({node:process.version,method:'native exact retained Git blobs + ephemeral Ed25519 fixture trust; not operational signer',inputs:entries,executable:{blob:r.PLATFORM,sha256:r.sha(executable)},counts:{rows:o.rows.length,series:o.series.length,tests:check.length},checks:check}));
