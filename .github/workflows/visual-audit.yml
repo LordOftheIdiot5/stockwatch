@@ -129,6 +129,9 @@ jobs:
         run: python scripts/visual_sector_a0306.py
       - name: A03-06 signed scratch consumer browser acceptance
         run: python docs/research/a03-06-onboarding/browser_acceptance.py
+      - name: A03-09 actual loopback A02 transaction browser
+        if: startsWith(github.head_ref, 'research/a03-06-onboarding')
+        run: node docs/research/a03-06-onboarding/transaction-harness.cjs
       - name: Save screenshots and diagnostics
         if: always()
         uses: actions/upload-artifact@v5
