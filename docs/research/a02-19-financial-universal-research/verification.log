@@ -1,0 +1,11 @@
+PASS signed exact generation and complete manifest
+PASS tampered identity rejected
+PASS untrusted signature rejected
+PASS changed manifest rejected
+PASS mixed generation rejected
+PASS only transient retry; completed path never retried
+PASS two transient attempts maximum
+PASS permanent hash mismatch holds
+PASS oversize and excluded body rejected
+PASS deadline and pending recovery fail closed
+10/10 native offline verifier fixture tests passed
