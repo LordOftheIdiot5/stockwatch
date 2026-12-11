@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "parent": "287e0f0e657caf22d4eaf8b12b8f0c7b78d2aeeb",
+  "asOf": "2026-12-11",
+  "kind": "manual rail equipment notice research pilot and existing N53 integration review; no live acquisition",
+  "statPin": {
+    "commit": "026c020ab4f0c109e8be4e0d461f43e7df65ab14",
+    "blob": "0324e3b59b7f081c5ecbf8efb085d95c49becceb"
+  },
+  "energyPins": {
+    "repository": "LordOfTheIdiot5/energy",
+    "commit": "e0452205f161c29d453ed6c3fecf9e20ae34d53e",
+    "collectorBlob": "133b5ce7b15cfd2db22321b8e687579d7d3e9fff",
+    "publicDatasetBlob": "9b7674e692e37c2ee3c97026ffd393b7d7d6f47f",
+    "workflowBlob": "8a7e33b3609ace7d00003b1d017c6beffe094b3c",
+    "retainedGridRows": 153,
+    "retainedWindow": [
+      "2026-11-11",
+      "2026-12-10"
+    ],
+    "collector": "scripts/ted_grid_procurement_n53.py",
+    "workflow": ".github/workflows/ted-grid-procurement-n53.yml",
+    "existingAPI": "https://api.ted.europa.eu/v3/notices/search",
+    "existingTypes": [
+      "can-standard",
+      "cn-standard"
+    ],
+    "existingScope": "exact reviewed grid CPVs only, up to 500 notices in 30 day window, no value/buyer/winner public projection",
+    "reusePlan": "A02/energy owner review narrowly parameterized rail CPV allowlist and retained typed contract overlay; reuse exact normalize/string/pagination/public validator, no duplicate job, no changes to grid CPV set, schedule or schema without approval. VEAT and PSO planning outside existing standard-type guard; hold review-only as separately typed records. Notice pages/manual sample Feb–Oct 2026 not live 30 day collector response. No collector execution."
+  },
+  "rights": {
+    "source": "https://ted.europa.eu/en/legal-notice",
+    "locator": "lines146–155",
+    "noticeReuse": "published OJ S procurement notices freely reusable commercially and noncommercially unless otherwise noted; system metadata CC0; editorial content CC BY4.0; do not apply CC0 to whole notice",
+    "rawRetention": "source terms support scoped copying subject to exclusions; internal retention not granted; no raw PDFs stored",
+    "derivation": "source terms permit scoped notice reuse; internal review required",
+    "publicDisplay": "source metadata only under current N53 projection; names/values not promoted",
+    "commercialRedistribution": "source licence permits scoped notice reuse except noted restrictions; internal permission not granted",
+    "exclusions": "personal contacts, logos, industrial property, third-party documents; no buyer attachment rights assumed",
+    "attribution": "European Union, TED, OJ S notice number/date/version; source links and indicate normalization; no personal contact data saved",
+    "admissionAuthorized": false,
+    "executionAuthorized": false,
+    "collectionAuthorized": false,
+    "retentionAuthorized": false,
+    "derivedResearchAuthorized": false,
+    "publicationAuthorized": false,
+    "commercialRedistributionAuthorized": false,
+    "comparisonEligible": false
+  },
+  "rows": [
+    {
+      "publicationNumber": "755074-2026",
+      "publicationDate": "2026-10-30",
+      "noticeUUID": "0b5ca57b-1825-4de5-a85c-9f7b74f3ddec",
+      "version": "01",
+      "procedureId": "b98e281b-3e08-489f-adc3-6d4c82562c2a",
+      "internalId": "26FEF89256",
+      "noticeType": "cn-standard",
+      "stage": "competition",
+      "buyerNames": [
+        "DB Fahrzeuginstandhaltung GmbH (Bukr 49)"
+      ],
+      "buyerCountries": [
+        "DEU"
+      ],
+      "reportedWinnerNames": [],
+      "title": "Rail rolling-stock fire detection and suppression original parts/refurbishment",
+      "matchedCpv": [
+        "34600000"
+      ],
+      "lot": "LOT-0001",
+      "reportedAmount": null,
+      "currency": null,
+      "valueBasis": "not disclosed in inspected notice",
+      "vatBasis": "not established",
+      "contractDate": null,
+      "estimatedStart": "2027-02-01",
+      "estimatedEnd": "2031-01-31",
+      "option": "3-year minimum + 1-year extension",
+      "participationDeadline": "2026-12-01T10:00:00+01:00",
+      "counterEvidence": "Notice deadline passed; no award or current open status verified; do not multiply lot title 1–94 into 94 contracts.",
+      "pdf": "https://ted.europa.eu/en/notice/755074-2026/pdf",
+      "locator": "pp1–3,5; visuals pp1,2,5",
+      "id": "ted:755074-2026:01",
+      "source": "https://ted.europa.eu/en/notice/-/detail/755074-2026",
+      "observedOn": "2026-12-11",
+      "originalSha256": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "canonicalIssuerId": null,
+      "latestVersionConfirmed": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "publicationNumber": "314634-2026",
+      "publicationDate": "2026-05-07",
+      "noticeUUID": "42cc963f-7985-450d-94b9-d990812b90c1",
+      "version": "01",
+      "procedureId": "b18ff729-22ff-4ecc-947a-c7d56c574c9f",
+      "internalId": null,
+      "noticeType": "can-standard",
+      "stage": "contract_concluded_reported",
+      "buyerNames": [
+        "BLS AG - Finance & SCM - Strategische Beschaffung"
+      ],
+      "buyerCountries": [
+        "CHE"
+      ],
+      "reportedWinnerNames": [
+        "DE_Walter Mäder AG"
+      ],
+      "title": "Exterior coating materials for RABe 515 Mutz fleet refit",
+      "matchedCpv": [
+        "34600000"
+      ],
+      "additionalCpv": [
+        "44800000"
+      ],
+      "lot": "LOT-0000",
+      "reportedAmount": 401667.15,
+      "currency": "CHF",
+      "valueBasis": "notice total and winning tender same amount; count once",
+      "vatBasis": "not explicitly established in inspected rendered notice",
+      "contractDate": "2026-05-06",
+      "contractIdentifier": null,
+      "counterEvidence": "No delivery quantity, invoicing or revenue confirmed; supplier name as notice label, not verified parent entity.",
+      "pdf": "https://ted.europa.eu/en/notice/314634-2026/pdf",
+      "locator": "pp1,3–5; visuals pp1,3,4",
+      "id": "ted:314634-2026:01",
+      "source": "https://ted.europa.eu/en/notice/-/detail/314634-2026",
+      "observedOn": "2026-12-11",
+      "originalSha256": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "canonicalIssuerId": null,
+      "latestVersionConfirmed": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "publicationNumber": "90535-2026",
+      "publicationDate": "2026-02-09",
+      "noticeUUID": "97df188b-2c44-413d-bc4f-d39fabe3c362",
+      "version": "01",
+      "procedureId": "1b790549-4210-4e38-a817-4b0124bc0b11",
+      "internalId": "BPM000480",
+      "noticeType": "can-standard",
+      "stage": "cancelled_no_award",
+      "buyerNames": [
+        "Vygruppen AS"
+      ],
+      "buyerCountries": [
+        "NOR"
+      ],
+      "reportedWinnerNames": [],
+      "title": "Full-service passenger locomotive rental across Norway, Sweden, Denmark and Germany",
+      "matchedCpv": [
+        "34600000",
+        "50221000",
+        "50222000"
+      ],
+      "lot": "LOT-0001",
+      "reportedAmount": null,
+      "currency": null,
+      "valueBasis": "no award, no contract",
+      "vatBasis": "not applicable",
+      "contractDate": null,
+      "plannedInitialUnits": 7,
+      "optionalAdditionalUnits": 8,
+      "maximumPlannedUnits": 15,
+      "confirmedAwardedUnits": 0,
+      "counterEvidence": "Cancellation before participation deadline due to changed rolling-stock operating setup; no winner and zero tenders. Zero awarded units not zero forecast market demand.",
+      "pdf": "https://ted.europa.eu/en/notice/90535-2026/pdfs#page=2",
+      "locator": "pp1–3, visual pp1–3",
+      "id": "ted:90535-2026:01",
+      "source": "https://ted.europa.eu/en/notice/-/detail/90535-2026",
+      "observedOn": "2026-12-11",
+      "originalSha256": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "canonicalIssuerId": null,
+      "latestVersionConfirmed": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "publicationNumber": "83498-2026",
+      "publicationDate": "2026-02-05",
+      "noticeUUID": "065e2339-54b4-43ca-8080-5e813bce09d9",
+      "version": "01",
+      "procedureId": "aa3b3bfd-fd16-4050-a183-fa0156ad757c",
+      "internalId": "23/11",
+      "noticeType": "veat",
+      "stage": "direct_award_preannouncement_not_signed",
+      "buyerNames": [
+        "Raab-Oedenburg-Ebenfurter Eisenbahn AG"
+      ],
+      "buyerCountries": [
+        "AUT"
+      ],
+      "reportedWinnerNames": [
+        "Hitachi Rail GTS Austria GmbH",
+        "Dr. techn. Josef ZELISKO Fabrik für Elektrotechnik und Maschinenbau GmbH"
+      ],
+      "title": "Wulkaprodersdorf electronic interlocking protective signal extension",
+      "matchedCpv": [
+        "34632000"
+      ],
+      "additionalCpv": [
+        "45000000"
+      ],
+      "lot": "LOT-6121",
+      "reportedAmount": 158982.68,
+      "currency": "EUR",
+      "valueBasis": "reported notice total in voluntary ex-ante transparency notice; intended award only, consortium allocation unknown",
+      "vatBasis": "not explicitly established in inspected rendered notice",
+      "winnerSelectionDate": "2026-01-30",
+      "contractDate": null,
+      "estimatedStart": "2026-09-04",
+      "estimatedEnd": "2026-09-05",
+      "counterEvidence": "Buyer cites technical compatibility and exclusive rights. No independent legal conclusion, signature, execution or delivery verified; not parent-company revenue. N53 standard-type filter excludes this form; hold separate lifecycle evidence.",
+      "pdf": "https://ted.europa.eu/en/notice/83498-2026/pdf#page=2",
+      "locator": "pp1–5, visual pp1–5",
+      "id": "ted:83498-2026:01",
+      "source": "https://ted.europa.eu/en/notice/-/detail/83498-2026",
+      "observedOn": "2026-12-11",
+      "originalSha256": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "canonicalIssuerId": null,
+      "latestVersionConfirmed": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "publicationNumber": "298893-2026",
+      "publicationDate": "2026-04-30",
+      "noticeUUID": "fae0e626-223d-4e42-a37e-242165976314",
+      "version": "01",
+      "procedureId": "3acdd43a-5871-4d8b-a40a-2666dafa746a",
+      "internalId": "26FEI85490",
+      "noticeType": "can-standard",
+      "stage": "contract_concluded_reported_value_held",
+      "buyerNames": [
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)"
+      ],
+      "buyerCountries": [
+        "DEU"
+      ],
+      "reportedWinnerNames": [
+        "Siemens Mobility GmbH"
+      ],
+      "title": "Neckarsulm SpDrS60 signalling conversion design and construction",
+      "matchedCpv": [
+        "34632100",
+        "34632200",
+        "34632300"
+      ],
+      "lot": "LOT-0001",
+      "reportedAmount": 0,
+      "currency": "EUR",
+      "valueBasis": "reported notice and tender values exactly zero; economic value unknown, block valuation and aggregation",
+      "vatBasis": "not explicitly established",
+      "contractDate": "2026-04-20",
+      "contractIdentifier": "CON-0001 - Siemens Mobility GmbH",
+      "winnerSelectionDate": "2026-04-20",
+      "estimatedStart": "2026-05-11",
+      "estimatedEnd": "2027-01-17",
+      "counterEvidence": "Zero value conflicts with inference of meaningful contract economics; not proof free work or hidden price. No delivery. Source text result pages verified; visual winner/version and first page, result page visual access blocked; hold amount.",
+      "pdf": "https://ted.europa.eu/en/notice/298893-2026/pdf#page=1",
+      "locator": "extracted pp1–5 lines82–108 and170–182; rendered p1 and p4 (pagination differs), result page screenshot blocked",
+      "id": "ted:298893-2026:01",
+      "source": "https://ted.europa.eu/en/notice/-/detail/298893-2026",
+      "observedOn": "2026-12-11",
+      "originalSha256": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "canonicalIssuerId": null,
+      "latestVersionConfirmed": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    },
+    {
+      "publicationNumber": "83991-2026",
+      "publicationDate": "2026-02-05",
+      "noticeUUID": "17b2073d-5be4-4f43-8143-7b8c06aeae04",
+      "version": "01",
+      "procedureId": "ae10c3fe-e76a-4e2c-8bd8-14aeb8f55b7d",
+      "internalId": "25FEF83805",
+      "noticeType": "can-standard",
+      "stage": "framework_concluded_reported",
+      "buyerNames": [
+        "Deutsche Bahn AG Konzernleitung (Bukr 10)"
+      ],
+      "buyerCountries": [
+        "DEU"
+      ],
+      "reportedWinnerNames": [
+        "Technischer Handel - Industriebedar - MROSE GmbH",
+        "Cato-Tech A/S"
+      ],
+      "title": "Original spare parts for rolling-stock sanding systems",
+      "matchedCpv": [
+        "34631000"
+      ],
+      "lot": "LOT-0001",
+      "reportedAmount": 370213,
+      "currency": "EUR",
+      "valueBasis": "approximate/re-estimated framework value, not committed call-off; distinct tender amounts retained below",
+      "vatBasis": "not explicitly established",
+      "contractDate": "2026-02-04",
+      "contracts": [
+        {
+          "identifier": "CON-0001 - Technischer Handel - Industriebedar - MROSE GmbH",
+          "tenderValue": 68750
+        },
+        {
+          "identifier": "CON-0002 - Cato-Tech A/S",
+          "tenderValue": 370223
+        }
+      ],
+      "counterEvidence": "Framework re-estimate 370213 vs Cato tender370223 (10 difference). Never sum bids and framework estimate. 58 material description vs one published lot; duration wording vs stated estimated dates not reconciled. No committed call-off or revenue.",
+      "pdf": "https://ted.europa.eu/en/notice/83991-2026/pdf#page=1",
+      "locator": "pp1–3,5; visual pp1,3,5",
+      "id": "ted:83991-2026:01",
+      "source": "https://ted.europa.eu/en/notice/-/detail/83991-2026",
+      "observedOn": "2026-12-11",
+      "originalSha256": null,
+      "actualDelivery": null,
+      "recognizedRevenue": null,
+      "canonicalIssuerId": null,
+      "latestVersionConfirmed": false,
+      "aggregationEligible": false,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false,
+      "comparisonEligible": false
+    }
+  ],
+  "context": {
+    "id": "ted:323905-2026:01",
+    "publicationNumber": "323905-2026",
+    "publicationDate": "2026-05-12",
+    "noticeUUID": "db6116c4-320e-41b5-a751-e05e7cf2fac7",
+    "version": "01",
+    "noticeType": "T01",
+    "stage": "prior_information_planning_not_competition",
+    "buyerNames": [
+      "Liikenne- ja viestintävirasto (Traficom)"
+    ],
+    "buyerCountries": [
+      "FIN"
+    ],
+    "reportedWinnerNames": [],
+    "cpv": "60210000",
+    "plannedTrainKmPerYear": [
+      13000000,
+      21000000
+    ],
+    "plannedContractYears": [
+      7,
+      10
+    ],
+    "targetProcedureYear": 2027,
+    "targetOperations": "end 2030 or later",
+    "scope": "passenger rail services, operator receives public rolling stock; not equipment order or budget",
+    "reportedAmount": null,
+    "currency": null,
+    "vatBasis": "not applicable",
+    "source": "https://ted.europa.eu/en/notice/-/detail/323905-2026",
+    "pdf": "https://ted.europa.eu/ga/notice/323905-2026/pdf#page=1",
+    "locator": "pp1–2,6 visually checked; English substantive text in Irish interface",
+    "actualDelivery": null,
+    "recognizedRevenue": null,
+    "admissionAuthorized": false,
+    "executionAuthorized": false,
+    "collectionAuthorized": false,
+    "retentionAuthorized": false,
+    "derivedResearchAuthorized": false,
+    "publicationAuthorized": false,
+    "commercialRedistributionAuthorized": false,
+    "comparisonEligible": false
+  },
+  "partialExcluded": [
+    {
+      "publicationNumber": "756186-2026",
+      "reason": "RSS title only; exact PDF/notice blocked"
+    },
+    {
+      "publicationNumber": "772122-2026",
+      "reason": "RSS title only; PDF inaccessible"
+    },
+    {
+      "publicationNumber": "752207-2026",
+      "reason": "RSS title only; PDF inaccessible"
+    },
+    {
+      "publicationNumber": "736430-2026",
+      "reason": "RSS title only; PDF inaccessible"
+    },
+    {
+      "publicationNumber": "278632-2026",
+      "reason": "search fragment; PDF challenge"
+    }
+  ],
+  "scopeNotes": "6 distinct equipment/maintenance-related publication numbers across 6 procedures; one separate PSO planning context; not a comprehensive recent market sample; newest verified 30 Oct, five earlier 2026 notices. Source dates, values and versions preserved; latest versions/changes not checked exhaustively. No counting a notice as multiple awards, no summing monetary values or mapping corporate parents; not revenue. Bounded up to ten, stop rather than promote inaccessible candidates.",
+  "dedup": {
+    "retainedGridExactIdMatches": [],
+    "earlierTransportExactIdMatches": [],
+    "earlierTransportBlob": "8e84168b71acea17d197dadc190388acded16a3c",
+    "limitations": "publication number exact screen only against Energy grid and earlier transport packet; procedure/lot revision chain and full archives not cleared"
+  },
+  "handoff": {
+    "A02": "freeze reviewed stage-specific cases for existing procurement evidence method; use only synthetic or explicitly approved data for executable algorithms; no separate collector or scheduler. 0 reported value not usable value, VEAT vs signed, cancelled result, framework estimate not commitments.",
+    "A03": "approved-only UI projection using existing rail page and N53 source-safe fields; display stages, notice count, unknown VAT and values only after exact approval; no publication now.",
+    "lead": "review 67 rows separately, confirm exact 12m6 cells, resolve current notice versions/rights and stage caveats; editorial interpretation remains with lead."
+  },
+  "admissionAuthorized": false,
+  "executionAuthorized": false,
+  "collectionAuthorized": false,
+  "retentionAuthorized": false,
+  "derivedResearchAuthorized": false,
+  "publicationAuthorized": false,
+  "commercialRedistributionAuthorized": false,
+  "comparisonEligible": false,
+  "receipt": {
+    "checks": [
+      [
+        "6 unique notices",
+        true
+      ],
+      [
+        "distinct procedures",
+        true
+      ],
+      [
+        "all versions pinned",
+        true
+      ],
+      [
+        "source links exact",
+        true
+      ],
+      [
+        "no dates in future",
+        true
+      ],
+      [
+        "cancellation no award",
+        true
+      ],
+      [
+        "zero value held",
+        true
+      ],
+      [
+        "framework distinct reported values",
+        true
+      ],
+      [
+        "preannouncement not signed",
+        true
+      ],
+      [
+        "all flags held",
+        true
+      ],
+      [
+        "no existing grid ID overlap",
+        true
+      ],
+      [
+        "no earlier transport ID overlap",
+        true
+      ],
+      [
+        "existing exact CPV guard compatible candidate codes",
+        true
+      ],
+      [
+        "existing 153 row grid unchanged",
+        true
+      ],
+      [
+        "67 stat exact",
+        true
+      ],
+      [
+        "context not counted",
+        true
+      ]
+    ],
+    "passed": 16,
+    "failed": 0,
+    "method": "direct JS structural, stage and exact retained ID checks; manual original notice page/visual review; not native N53 execution or archived PDF hashes"
+  }
+}
