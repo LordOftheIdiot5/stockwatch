@@ -17,12 +17,12 @@ def run_public_sector(browser,base):
         k=json.dumps([r["source"],r["scope"],r["metric"],r["unit"],r["periodFrequency"],r["priceBasis"]],separators=(",",":"))
         groups.setdefault(k,[]).append(r)
     assert len(groups)==34
-    for width in (1440,375):
-        page=browser.new_page(viewport={"width":width,"height":1000},reduced_motion="reduce")
+    for width,theme in ((w,t) for w in (1440,390,375,320) for t in ("dark","light")):
+        page=browser.new_page(viewport={"width":width,"height":1000},reduced_motion="reduce",color_scheme=theme)
         page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
         for path,sectors in (("road-rail-v2.html",{"Construction"}),("medicine-v2.html",{"Pharma & medtech","Healthcare services"})):
             page.goto(base+"index.html")
-            if width==375:
+            if width!=1440:
                 page.locator(".sw2-menu").click()
                 nav="#sw2-drawer"
             else:nav=".sw2-nav"
@@ -35,10 +35,23 @@ def run_public_sector(browser,base):
             assert page.locator(".sw2-nav a").count()==32
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")==path
             assert page.locator("input[type=file]").count()==0
+            assert page.evaluate("getComputedStyle(document.body).backgroundColor")==("rgb(245, 247, 251)" if theme=="light" else "rgb(10, 16, 27)")
             assert page.locator("#sp-list a").first.get_attribute("href").startswith("company-preview.html?id=")
             if path=="road-rail-v2.html":
                 page.locator("#ssb-controls").wait_for(state="visible")
                 assert page.locator("#ssb-total").inner_text()=="150"
+                assert page.locator("#ssb-series option").count()==34
+                assert page.locator("#ssb-road-kpi").inner_text()=="252.4 million tonnes"
+                assert page.locator("#ssb-rail-kpi").inner_text()=="33,494,656 tonnes"
+                assert page.locator("#ssb-passenger-kpi").inner_text()=="84,144,474 persons"
+                for category in ("road","rail","freight","passenger"):
+                    page.locator(f"[data-ssb-topic={category}]").click()
+                    assert page.locator("#ssb-category").input_value()==category
+                    assert 0<page.locator("#ssb-series option").count()<34
+                page.locator("#ssb-category").select_option("all")
+                page.locator("#ssb-frequency").select_option("quarter")
+                assert page.locator("#ssb-series option").count()==14
+                page.locator("#ssb-frequency").select_option("all")
                 assert page.locator("#ssb-series option").count()==34
                 for key,series in groups.items():
                     page.locator("#ssb-series").select_option(key)
@@ -87,6 +100,20 @@ def run_public_sector(browser,base):
         assert page.locator("#med-price-content").is_hidden()
         assert page.locator("#med-events").is_hidden()
         page.unroute("**/data/medicine-public-v1.json")
+        page.goto(base+"aviation-v2.html")
+        page.locator("#av-fuel-insights").wait_for(state="visible")
+        assert page.locator("#av-latest").inner_text()=="$3.799"
+        assert page.locator("#av-yoy").inner_text()=="+68.2%"
+        assert page.locator("#av-mom").inner_text()=="-15.3%"
+        av=json.loads((ROOT/"data/aviation-av01.json").read_text())
+        fuel=next(x["observations"] for x in av["series"] if x["id"]=="EER_EPJK_PF4_RGC_DPG")
+        for n in ("12","all"):
+            page.locator(f"#av-range button[data-months='{n}']").click()
+            values=fuel if n=="all" else fuel[-int(n):]
+            expected="$"+format(sum(r["value"] for r in values)/len(values),".3f")
+            assert page.locator("#av-average").inner_text()==expected
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        assert page.evaluate("getComputedStyle(document.body).backgroundColor")==("rgb(245, 247, 251)" if theme=="light" else "rgb(10, 16, 27)")
         page.goto(base+REVIEW+"company-intake.html")
         page.locator("#prepare").wait_for()
         page.wait_for_function("!document.getElementById('prepare').disabled")
@@ -103,4 +130,4 @@ def run_public_sector(browser,base):
         assert page.locator("#save-request").is_disabled()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         page.close()
-    print("A03 public sector checks: 34 SSB series; 19 Medicine tariff rows, six exact-package pairs, two FDA events; filters/outages and held intake at two widths",flush=True)
+    print("A03-04 public dashboard acceptance: 3 routes × 4 widths × 2 themes; 34 SSB series, 21 Medicine records, aviation fuel comparisons; filters/outages and held intake",flush=True)
