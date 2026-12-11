@@ -1,0 +1,13 @@
+PASS real Ed25519 signed plan 521 to 522, original immutable
+PASS 13 inherited routes, exact existing queue
+PASS invalid signature
+PASS untrusted public key
+PASS tampered request
+PASS stale generation
+PASS duplicate listing with fresh approval rejected
+PASS same security different venue requires explicit identity resolution
+PASS distinct ISIN share class preserves issuer
+PASS unlisted entity does not increase listed count
+PASS invalid calendar approval date rejected
+PASS authority escalation rejected
+{"node":"v22.16.0","method":"native synthetic scratch cohort and actual Ed25519; no real identity or operational approval","checks":12}
