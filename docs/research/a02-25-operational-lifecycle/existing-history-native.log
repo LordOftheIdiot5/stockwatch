@@ -1,0 +1,7 @@
+PASS existing licensed importer performs initial scratch backfill
+PASS existing importer extends history on subsequent refresh
+PASS signed receipt prevents duplicate importer call
+PASS existing importer rejects conflicting correction
+PASS existing importer rejects insufficient redistribution grant
+PASS failed imports preserve accepted four dated observations
+{"node":"v22.16.0","checks":6,"scope":"existing exact Python importer; synthetic licensed CSV and manifest; scratch only; no live collector or provider permission"}
