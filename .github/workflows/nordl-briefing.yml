@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/nordl_briefing_n48.py'
+      - 'scripts/nordl_briefing_preview_a0312.py'
+      - 'tests/check_briefing_preview_a0312.py'
       - 'scripts/nordl_briefing_coverage.py'
       - 'tests/test_nordl_briefing_coverage.py'
       - 'tests/test_nordl_briefing_n48.py'
@@ -121,6 +123,11 @@ jobs:
           assert "priceRecovery" not in json.loads((p/'briefing.json').read_text())['daily']
           assert 'id="price-recovery"' not in (p/'briefing.html').read_text()
           PY
+      - name: A03-12 bounded review-only PDF preview
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'research/a03-12-briefing-preview')
+        run: |
+          python scripts/nordl_briefing_preview_a0312.py --input "$RUNNER_TEMP/briefing/public/briefing.json" --out "$RUNNER_TEMP/briefing/pdf-preview"
+          python tests/check_briefing_preview_a0312.py "$RUNNER_TEMP/briefing/pdf-preview"
       - uses: actions/upload-artifact@v4
         with:
           name: nordl-briefing-review

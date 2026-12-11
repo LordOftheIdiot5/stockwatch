@@ -14,7 +14,7 @@
   var MENU = [
     ["Overview", [["Today", "index.html"], ["Market workspace", "workspace-v2.html"], ["Research terminal", "terminal-v2.html"]]],
     ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks-v2.html"], ["Unlisted companies", "unlisted.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
-    ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare companies", "terminal-v2.html?tab=co"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
+    ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare companies", "terminal-v2.html?tab=co"], ["Intelligence graph", "intelligence.html"], ["Daily Brief", "briefings-v2.html#daily"], ["Weekly Brief", "briefings-v2.html#weekly"], ["Briefing Archive", "briefings-v2.html#archive"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
     ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["News & filings desk", "news.html"], ["Earnings calendar", "calendar.html"]]],
     ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities-v2.html"], ["Materials", "materials-v2.html"], ["Housing", "housing-v2.html"], ["Shipping & freight", "shipping-v2.html"], ["Aviation & air freight", "aviation-v2.html"], ["Road & Railroads", "road-rail-v2.html"], ["Medicine", "medicine-v2.html"]]],
     ["Data", [["Coverage & datasets", "index.html#data"], ["Search", "search.html"], ["Data products", "data-products.html"], ["Research methodology", "research.html"], ["Data health", "health.html"], ["About Stockwatch", "welcome.html"]]],
@@ -83,6 +83,7 @@
   if(fresh.length){
     canonicalizeMenu();
     if(successors[page])current=successors[page];
+    else if(page==="briefings-v2.html")current="briefings-v2.html"+(["#daily","#weekly","#archive"].includes(location.hash)?location.hash:"#daily");
     else if(page==="themes-v2.html")current=location.hash==="#theme-sectors"?"themes-v2.html#theme-sectors":"themes-v2.html#theme-opportunity-radar";
     else if(MENU.some(function(g){return g[1].some(function(l){return l[1]===page;});}))current=page;
     globalSearch();
