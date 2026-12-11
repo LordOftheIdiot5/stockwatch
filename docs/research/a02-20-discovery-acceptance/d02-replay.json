@@ -1,0 +1,211 @@
+{
+  "method": "direct V8 exact connector source execution, not native",
+  "source": {
+    "commit": "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+    "path": "docs/research/lead-discovery-engine/d02/materiality.cjs",
+    "blob": "62596a0b8620d6316e8dead3b8b9e133860e19d0"
+  },
+  "linksBlob": "5d050ce8660ff61b57438cdfc2f7f1e62bdbc406",
+  "expectedBlob": "1c06a3ba5f5c83aa94a20bd8f357bb8a30fc82dd",
+  "pins": [
+    {
+      "key": "finance",
+      "commit": "e0c4ec22d28183ca07379d9c94c74920b7443094",
+      "path": "docs/research/road-rail/infrastructure-issuer-financials-2026-12-11.json",
+      "blob": "d1d510c7ad1ea20d3efe35c2e4855f80276ebecb"
+    },
+    {
+      "key": "europe",
+      "commit": "e0c4ec22d28183ca07379d9c94c74920b7443094",
+      "path": "docs/research/road-rail/european-procurement-2026-12-11.json",
+      "blob": "eabffccc880a64b8549152592c9f5606677bcc1a"
+    },
+    {
+      "key": "norway",
+      "commit": "e0c4ec22d28183ca07379d9c94c74920b7443094",
+      "path": "docs/research/road-rail/norway-procurement-2026-12-11.json",
+      "blob": "5017d41f38b66d7d4e9c1ef93a715075257a376c"
+    }
+  ],
+  "checks": {
+    "exact": true,
+    "replay": true,
+    "early": true,
+    "duplicate": true,
+    "currencyMismatchChangesOutput": true,
+    "definitionMismatchChangesOutput": true
+  },
+  "negativeControls": {
+    "futureObservedOnIgnored": true,
+    "unvalidatedBacklogState": true
+  },
+  "counts": {
+    "catalogue": 23,
+    "findings": 2,
+    "context": 2
+  },
+  "findings": [
+    {
+      "id": "D02-v1|event:GRK:ssab-lulea-additional",
+      "eventId": "event:GRK:ssab-lulea-additional",
+      "company": "grk",
+      "amountEURm": 25,
+      "precision": "approximate_preliminary",
+      "amountScope": "issuer_order",
+      "signature": "2026-11-10",
+      "announced": "2026-11-16",
+      "backlogState": "issuer_reports_recorded_Q4",
+      "ltmRevenueEURm": 818.2,
+      "backlogEURm": 1066.6,
+      "denominatorPeriodEnd": "2026-09-30",
+      "denominatorPublished": "2026-10-27",
+      "revenueScalePct": 3.0554876558298703,
+      "backlogScalePct": 2.343896493530846,
+      "evidence": {
+        "issuerEvent": "event:GRK:ssab-lulea-additional",
+        "financialRows": [
+          "grk|grk9m|2025|12|issuer_group_reported|revenue",
+          "grk|grk9m|2025|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|backlog"
+        ],
+        "buyerVersions": [],
+        "urls": [
+          "https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/",
+          "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+        ]
+      },
+      "knownFrom": "2026-12-11",
+      "limitation": "Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years.",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "classification": "materiality_research_lead"
+    },
+    {
+      "id": "D02-v1|proc:SE:rison",
+      "eventId": "proc:SE:rison",
+      "company": "grk",
+      "amountEURm": 60,
+      "precision": "approximate",
+      "amountScope": "issuer_order",
+      "signature": "2026-12-01",
+      "announced": "2026-12-01",
+      "backlogState": "expected_Q4_not_verified_recorded",
+      "ltmRevenueEURm": 818.2,
+      "backlogEURm": 1066.6,
+      "denominatorPeriodEnd": "2026-09-30",
+      "denominatorPublished": "2026-10-27",
+      "revenueScalePct": 7.333170373991688,
+      "backlogScalePct": 5.62535158447403,
+      "evidence": {
+        "issuerEvent": "proc:SE:rison",
+        "financialRows": [
+          "grk|grk9m|2025|12|issuer_group_reported|revenue",
+          "grk|grk9m|2025|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|backlog"
+        ],
+        "buyerVersions": [
+          {
+            "dataset": "europe",
+            "id": "proc:SE:rison",
+            "status": "signed"
+          }
+        ],
+        "urls": [
+          "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+          "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+        ]
+      },
+      "knownFrom": "2026-12-11",
+      "limitation": "Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years.",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "classification": "materiality_research_lead"
+    }
+  ],
+  "sensitivity": [
+    {
+      "revenue": 2,
+      "backlog": 1,
+      "count": 2
+    },
+    {
+      "revenue": 2,
+      "backlog": 2,
+      "count": 2
+    },
+    {
+      "revenue": 2,
+      "backlog": 5,
+      "count": 2
+    },
+    {
+      "revenue": 2,
+      "backlog": 10,
+      "count": 2
+    },
+    {
+      "revenue": 3,
+      "backlog": 1,
+      "count": 2
+    },
+    {
+      "revenue": 3,
+      "backlog": 2,
+      "count": 2
+    },
+    {
+      "revenue": 3,
+      "backlog": 5,
+      "count": 2
+    },
+    {
+      "revenue": 3,
+      "backlog": 10,
+      "count": 2
+    },
+    {
+      "revenue": 5,
+      "backlog": 1,
+      "count": 2
+    },
+    {
+      "revenue": 5,
+      "backlog": 2,
+      "count": 2
+    },
+    {
+      "revenue": 5,
+      "backlog": 5,
+      "count": 1
+    },
+    {
+      "revenue": 5,
+      "backlog": 10,
+      "count": 1
+    },
+    {
+      "revenue": 10,
+      "backlog": 1,
+      "count": 2
+    },
+    {
+      "revenue": 10,
+      "backlog": 2,
+      "count": 2
+    },
+    {
+      "revenue": 10,
+      "backlog": 5,
+      "count": 1
+    },
+    {
+      "revenue": 10,
+      "backlog": 10,
+      "count": 0
+    }
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
