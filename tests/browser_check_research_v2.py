@@ -30,7 +30,8 @@ try:
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")=="research-v2.html"
             if width==375:
                 page.locator(".sw2-menu").click()
-                assert page.locator("#sw2-drawer a").count()==29
+                assert page.locator("#sw2-drawer a").count()==30
+                assert page.locator("#sw2-drawer a[href='aviation-v2.html']").count()==1
                 page.locator(".sw2-menu").click()
             page.screenshot(path=str(OUT/f"batch4-research-firstfold-{width}.png"))
             r=next(x for x in coverage["records"] if x.get("currentCandidate"))
