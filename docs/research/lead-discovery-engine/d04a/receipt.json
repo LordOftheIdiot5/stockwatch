@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "pins": [
+    {
+      "key": "supply",
+      "repository": "LordOfTheIdiot5/energy",
+      "commit": "25ff8c3e8b9238815478506825df60700c1b318c",
+      "path": "data/grid-supply-v1.json",
+      "blob": "dd579090d67a554a67e5d9f6fa7eb06ce36608fb"
+    },
+    {
+      "key": "factory",
+      "repository": "LordOfTheIdiot5/energy",
+      "commit": "25ff8c3e8b9238815478506825df60700c1b318c",
+      "path": "data/grid-manufacturing-projects-v1.json",
+      "blob": "66f83c6a878115ac2d389a97501636a89b751797"
+    },
+    {
+      "key": "procurement",
+      "repository": "LordOfTheIdiot5/energy",
+      "commit": "25ff8c3e8b9238815478506825df60700c1b318c",
+      "path": "data/grid-procurement-v1.json",
+      "blob": "772f391f589aff455372ddfbf09db5e15766ea3c"
+    },
+    {
+      "key": "ppi",
+      "repository": "LordOfTheIdiot5/energy",
+      "commit": "25ff8c3e8b9238815478506825df60700c1b318c",
+      "path": "data/transformer-ppi-v1.json",
+      "blob": "d3b01f3153aec64aaee544347b034db02b87f979"
+    },
+    {
+      "key": "graph",
+      "repository": "LordOfTheIdiot5/stockwatch",
+      "commit": "a9db0550a23151540ccc8877b30341c8f13ac45e",
+      "path": "docs/research/lead-discovery-engine/d04/graph.json",
+      "blob": "b4a229cc5a4daf96007fdbede02e8f8545712bf2"
+    }
+  ],
+  "counts": {
+    "planIndicators": 19,
+    "factoryProjects": 8,
+    "reviewedNotices": 153,
+    "ppiObservations": 188,
+    "planningScaleContexts": 3,
+    "refinedTasks": 4,
+    "compatibleShortagePairs": 0
+  },
+  "checks": {
+    "method": "direct V8 JS on exact connector-fetched retained inputs and mutated copies, not native",
+    "passed": 20,
+    "cases": [
+      "19 plan indicators retained",
+      "eight factory rows retained",
+      "153 unique reviewed notice numbers",
+      "95 tender and 58 award notices",
+      "category counts deduplicate overlapping CPV within category",
+      "188 price observations with distinct series identities",
+      "both latest PPI preliminary",
+      "power transformer planned additions relative to fleet",
+      "HVDC station ratio not shortage",
+      "India planned transformation increment 867 GVA",
+      "no money or capacity multipliers treated as physical output",
+      "no shortage quantified",
+      "four tasks refine existing graph queue IDs",
+      "deterministic replay",
+      "future snapshot blocked",
+      "duplicate notice rejected",
+      "truncated notice snapshot rejected",
+      "invalid price index rejected",
+      "inferred manufacturer rejected",
+      "all generated findings held"
+    ]
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

@@ -1,0 +1,962 @@
+{
+  "schemaVersion": 1,
+  "version": "D04a-v1",
+  "asOf": "2026-12-11",
+  "plan": [
+    {
+      "id": "au-lines",
+      "region": "Australia · NEM",
+      "equipment": "New transmission",
+      "value": 6000,
+      "unit": "km",
+      "period": "To 2050",
+      "kind": "approximate_planned_additions",
+      "derived": null,
+      "source": "https://www.aemo.com.au/-/media/files/major-publications/isp/2026/2026-integrated-system-plan-isp.pdf#page=18",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "ca-on-dc",
+      "region": "Canada · Ontario",
+      "equipment": "Data-centre share of electricity demand",
+      "value": 8.6,
+      "unit": "%",
+      "period": "2050",
+      "kind": "projected_total",
+      "derived": null,
+      "source": "https://www.ieso.ca/Sector-Participants/Planning-and-Forecasting/Annual-Planning-Outlook/2026-APO-Summary",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "ca-on-demand",
+      "region": "Canada · Ontario",
+      "equipment": "Electricity demand",
+      "value": 65,
+      "unit": "% growth",
+      "period": "To 2050",
+      "kind": "projected_growth",
+      "derived": null,
+      "source": "https://www.ieso.ca/Sector-Participants/Planning-and-Forecasting/Annual-Planning-Outlook/2026-APO-Summary",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "ca-on-lines",
+      "region": "Canada · Ontario",
+      "equipment": "Transmission projects",
+      "value": 1800,
+      "unit": "km",
+      "period": "2026 Annual Planning Outlook",
+      "kind": "lower_bound_planned_additions",
+      "derived": null,
+      "source": "https://www.ieso.ca/Sector-Participants/Planning-and-Forecasting/Annual-Planning-Outlook/2026-APO-Summary",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "eu-cables",
+      "region": "Europe",
+      "equipment": "HVDC cables",
+      "value": 34000,
+      "unit": "km",
+      "period": "2026–2035",
+      "kind": "approximate_planned_additions",
+      "derived": null,
+      "source": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "eu-gis",
+      "region": "Europe",
+      "equipment": "SF6-free GIS switchgear",
+      "value": 4238,
+      "unit": "bays",
+      "period": "2026–2035",
+      "kind": "planned_additions",
+      "derived": null,
+      "source": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "eu-htls",
+      "region": "Europe",
+      "equipment": "HTLS overhead conductors",
+      "value": 64000,
+      "unit": "km",
+      "period": "2026–2035",
+      "kind": "lower_bound_planned_additions",
+      "derived": null,
+      "source": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "eu-hvdc",
+      "region": "Europe",
+      "equipment": "Bipolar HVDC converter stations",
+      "value": 119,
+      "unit": "stations",
+      "period": "2026–2035",
+      "kind": "planned_additions",
+      "derived": {
+        "kind": "planned_additions_relative_to_installed_base",
+        "percent": 313.1578947368421,
+        "notShortage": true
+      },
+      "source": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "eu-statcom",
+      "region": "Europe",
+      "equipment": "STATCOMs above 150 MVA",
+      "value": 482,
+      "unit": "% growth",
+      "period": "2026–2035",
+      "kind": "projected_growth",
+      "derived": null,
+      "source": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "eu-transformers",
+      "region": "Europe",
+      "equipment": "Power transformers",
+      "value": 2820,
+      "unit": "units",
+      "period": "2026–2035",
+      "kind": "planned_additions",
+      "derived": {
+        "kind": "planned_additions_relative_to_installed_base",
+        "percent": 49.92033988316516,
+        "notShortage": true
+      },
+      "source": "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "india-grid-length",
+      "region": "India",
+      "equipment": "Transmission network",
+      "value": 648000,
+      "unit": "circuit km",
+      "period": "June 2026 → 2032",
+      "kind": "planned_total",
+      "derived": {
+        "kind": "planned_endpoint_minus_baseline",
+        "increment": 139000,
+        "percent": 27.308447937131632,
+        "notShortage": true
+      },
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291650&lang=1&reg=48",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "india-peak",
+      "region": "India",
+      "equipment": "Peak electricity demand",
+      "value": 388,
+      "unit": "GW",
+      "period": "2032",
+      "kind": "projected_total",
+      "derived": null,
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291650&lang=1&reg=48",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "india-transform-capacity",
+      "region": "India",
+      "equipment": "Transformation capacity",
+      "value": 2345,
+      "unit": "GVA",
+      "period": "June 2026 → 2032",
+      "kind": "planned_total",
+      "derived": {
+        "kind": "planned_endpoint_minus_baseline",
+        "increment": 867,
+        "percent": 58.66035182679297,
+        "notShortage": true
+      },
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291650&lang=1&reg=48",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "no-investment",
+      "region": "Norway",
+      "equipment": "Statnett investment portfolio",
+      "value": 150,
+      "unit": "NOK bn",
+      "period": "2025–2034",
+      "kind": "planned_investment_range",
+      "derived": null,
+      "source": "https://www.statnett.no/om-statnett/nyheter-og-pressemeldinger/nyhetsarkiv-2026/geopolitisk-uro-og-krevende-leverandormarkeder-gir-dyrere-nettprosjekter/",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "us-lead",
+      "region": "United States",
+      "equipment": "Distribution transformers",
+      "value": 12,
+      "unit": "months",
+      "period": "2023 vs 2019",
+      "kind": "historical_lead_time",
+      "derived": null,
+      "source": "https://www.energy.gov/oe/supply-chain-and-market-analysis",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "us-miso-investment",
+      "region": "United States · MISO Midwest",
+      "equipment": "Tranche 2.1 transmission portfolio",
+      "value": 21.8,
+      "unit": "USD bn",
+      "period": "Approved Dec 2024",
+      "kind": "approved_portfolio_estimate",
+      "derived": null,
+      "source": "https://www.misoenergy.org/planning/long-range-transmission-planning/",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "us-miso-lines",
+      "region": "United States · MISO Midwest",
+      "equipment": "Tranche 2.1 backbone",
+      "value": 3631,
+      "unit": "miles",
+      "period": "Approved Dec 2024",
+      "kind": "approved_portfolio_estimate",
+      "derived": null,
+      "source": "https://www.misoenergy.org/planning/long-range-transmission-planning/",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "world-invest",
+      "region": "Global",
+      "equipment": "Electricity grids",
+      "value": 600,
+      "unit": "USD bn/year",
+      "period": "2030",
+      "kind": "approximate_investment_requirement",
+      "derived": null,
+      "source": "https://www.iea.org/reports/electricity-2026/grids",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "world-price",
+      "region": "Global",
+      "equipment": "Power transformers",
+      "value": 75,
+      "unit": "% real price increase",
+      "period": "2019–2024",
+      "kind": "historical_approximate_change",
+      "derived": null,
+      "source": "https://www.iea.org/reports/building-the-future-transmission-grid/executive-summary",
+      "shortageQuantity": null,
+      "reason": "Comparable period-specific deliverable supply not established",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "factory": [
+    {
+      "id": "butler-clf",
+      "company": "Cleveland-Cliffs",
+      "location": "Butler, Pennsylvania",
+      "equipment": "Grain-oriented electrical steel",
+      "status": "expansion_in_progress",
+      "target": "2028-early",
+      "metrics": [
+        [
+          "Project investment",
+          200,
+          "USDm"
+        ],
+        [
+          "Maximum projected production volume increase",
+          25,
+          "percent_upper_bound"
+        ]
+      ],
+      "source": "https://www.clevelandcliffs.com/news/news-releases/detail/704/cleveland-cliffs-to-host-u-s-secretary-of-energy-chris",
+      "note": "Project supported by USD 75m DOE award, not extra project investment. Completion anticipated early 2028; steel capacity is not transformer capacity.",
+      "realizedAnnualPhysicalOutput": null,
+      "incrementalPhysicalCapacity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "cologne-nkt",
+      "company": "NKT",
+      "location": "Cologne",
+      "equipment": "High-voltage cables",
+      "status": "expansion_in_progress",
+      "target": "2027",
+      "metrics": [],
+      "source": "https://investors.nkt.com/financial-reports/nkt-as-interim-report-q1-q3-2026-continued-solid-financial-and-operational-execution/",
+      "note": "Additional factory capacity expected operational during 2027; no physical volume stated.",
+      "realizedAnnualPhysicalOutput": null,
+      "incrementalPhysicalCapacity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "fort-worth-hps",
+      "company": "Hammond Power Solutions",
+      "location": "Fort Worth, Texas",
+      "equipment": "Large and custom transformers",
+      "status": "lease_signed",
+      "target": "2028-Q1",
+      "metrics": [
+        [
+          "Initial annual manufacturing capacity",
+          250,
+          "CADm_per_year"
+        ],
+        [
+          "Initial equipment and commissioning investment",
+          50,
+          "CADm"
+        ],
+        [
+          "Conditional potential annual capacity",
+          400,
+          "CADm_per_year"
+        ]
+      ],
+      "source": "https://americas.hammondpowersolutions.com/news/2026/september/hps-increases-north-american-capacity",
+      "note": "Staged production expected Q4 2027; full production Q1 2028. Capacity expressed in money, not MVA or confirmed sales; conditional potential is not additive.",
+      "realizedAnnualPhysicalOutput": null,
+      "incrementalPhysicalCapacity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "gallman-he",
+      "company": "Hitachi Energy",
+      "location": "Gallman, Mississippi",
+      "equipment": "Power transformers",
+      "status": "announced",
+      "target": "2029",
+      "metrics": [
+        [
+          "Announced investment",
+          528,
+          "USDm"
+        ],
+        [
+          "Expected capacity relative to existing plant",
+          2,
+          "multiple_lower_bound"
+        ]
+      ],
+      "source": "https://www.hitachienergy.com/news-and-events/press-releases/2026/09/hitachi-deepens-commitment-to-u-s-manufacturing-with-528-million-mississippi-transformer-factory",
+      "note": "Company expects more than twice existing capacity. Production transfers from Crystal Springs; do not count both sites as incremental output.",
+      "realizedAnnualPhysicalOutput": null,
+      "incrementalPhysicalCapacity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "karlskrona-nkt",
+      "company": "NKT",
+      "location": "Karlskrona",
+      "equipment": "High-voltage offshore cables",
+      "status": "expansion_in_progress",
+      "target": "2027-Q2",
+      "metrics": [],
+      "source": "https://investors.nkt.com/financial-reports/nkt-as-interim-report-q1-q3-2026-continued-solid-financial-and-operational-execution/",
+      "note": "Commercial ramp-up expected Q2 2027, earlier than previously planned; no site-specific physical output disclosed here.",
+      "realizedAnnualPhysicalOutput": null,
+      "incrementalPhysicalCapacity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "mississippi-enr",
+      "company": "Siemens Energy",
+      "location": "Mississippi",
+      "equipment": "Switchgear",
+      "status": "groundbreaking_reported",
+      "target": null,
+      "metrics": [],
+      "source": "https://www.siemens-energy.com/us/en/home.html",
+      "note": "Issuer media hub reports groundbreaking. State-level location only; USD 1bn US program also includes other sites and gas turbines, not a site-specific value.",
+      "realizedAnnualPhysicalOutput": null,
+      "incrementalPhysicalCapacity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "south-boston-he",
+      "company": "Hitachi Energy",
+      "location": "South Boston, Virginia",
+      "equipment": "Large power transformers",
+      "status": "groundbreaking_reported",
+      "target": null,
+      "metrics": [
+        [
+          "Expansion investment",
+          457,
+          "USDm"
+        ]
+      ],
+      "source": "https://www.hitachienergy.com/news-and-events/press-releases/2026/09/hitachi-deepens-commitment-to-u-s-manufacturing-with-528-million-mississippi-transformer-factory",
+      "note": "September disclosure confirms June groundbreaking. Commissioning date not established here.",
+      "realizedAnnualPhysicalOutput": null,
+      "incrementalPhysicalCapacity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "utah-ls",
+      "company": "LS ELECTRIC",
+      "location": "Iron County, Utah",
+      "equipment": "Switchgear",
+      "status": "expansion_in_progress",
+      "target": "2030",
+      "metrics": [
+        [
+          "Planned investment",
+          168,
+          "USDm"
+        ],
+        [
+          "Planned switchgear capacity relative to baseline",
+          3,
+          "multiple"
+        ]
+      ],
+      "source": "https://nahp.ls-electric.com/company/press/3427/ls-electric-accelerates-north-american-growth-with-ls-electric-utah-expansion",
+      "note": "Issuer target by 2030, not current output. Location is the county, not an exact factory coordinate.",
+      "realizedAnnualPhysicalOutput": null,
+      "incrementalPhysicalCapacity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "procurement": {
+    "windowStart": "2026-11-10",
+    "windowEnd": "2026-12-09",
+    "total": 153,
+    "noticeCounts": {
+      "cn-standard": 95,
+      "can-standard": 58
+    },
+    "categories": [
+      {
+        "category": "transformers",
+        "noticeCount": 104,
+        "tenderNotices": 64,
+        "awardNotices": 40,
+        "noticeIds": [
+          "781303-2026",
+          "782001-2026",
+          "782474-2026",
+          "782645-2026",
+          "783162-2026",
+          "784484-2026",
+          "785656-2026",
+          "786449-2026",
+          "787204-2026",
+          "787700-2026",
+          "788154-2026",
+          "788360-2026",
+          "789591-2026",
+          "789804-2026",
+          "790015-2026",
+          "790852-2026",
+          "790856-2026",
+          "791226-2026",
+          "791905-2026",
+          "791985-2026",
+          "793047-2026",
+          "793224-2026",
+          "793495-2026",
+          "793668-2026",
+          "793955-2026",
+          "794716-2026",
+          "797452-2026",
+          "799162-2026",
+          "800825-2026",
+          "801131-2026",
+          "802658-2026",
+          "804083-2026",
+          "804586-2026",
+          "804635-2026",
+          "804658-2026",
+          "806028-2026",
+          "806229-2026",
+          "808554-2026",
+          "808714-2026",
+          "809625-2026",
+          "810115-2026",
+          "811438-2026",
+          "811631-2026",
+          "811851-2026",
+          "813139-2026",
+          "816159-2026",
+          "817888-2026",
+          "817985-2026",
+          "819090-2026",
+          "819172-2026",
+          "821305-2026",
+          "821489-2026",
+          "821499-2026",
+          "822398-2026",
+          "823197-2026",
+          "824853-2026",
+          "825455-2026",
+          "826730-2026",
+          "826814-2026",
+          "828399-2026",
+          "828654-2026",
+          "828759-2026",
+          "829636-2026",
+          "830475-2026",
+          "830770-2026",
+          "831277-2026",
+          "831810-2026",
+          "832016-2026",
+          "832475-2026",
+          "833754-2026",
+          "833806-2026",
+          "833840-2026",
+          "834458-2026",
+          "836996-2026",
+          "837358-2026",
+          "837546-2026",
+          "839661-2026",
+          "839950-2026",
+          "840924-2026",
+          "840930-2026",
+          "841131-2026",
+          "842131-2026",
+          "842491-2026",
+          "843216-2026",
+          "845058-2026",
+          "845926-2026",
+          "848063-2026",
+          "848172-2026",
+          "849163-2026",
+          "849401-2026",
+          "849483-2026",
+          "849811-2026",
+          "849934-2026",
+          "850584-2026",
+          "850925-2026",
+          "851513-2026",
+          "851526-2026",
+          "851925-2026",
+          "852524-2026",
+          "852540-2026",
+          "853206-2026",
+          "854054-2026",
+          "854713-2026",
+          "855179-2026"
+        ],
+        "publicationAuthorized": false,
+        "executionAuthorized": false,
+        "admissionAuthorized": false
+      },
+      {
+        "category": "switchgear",
+        "noticeCount": 38,
+        "tenderNotices": 25,
+        "awardNotices": 13,
+        "noticeIds": [
+          "782594-2026",
+          "782645-2026",
+          "783832-2026",
+          "786977-2026",
+          "789909-2026",
+          "790314-2026",
+          "790722-2026",
+          "792523-2026",
+          "794916-2026",
+          "795779-2026",
+          "796011-2026",
+          "798344-2026",
+          "799216-2026",
+          "805270-2026",
+          "806028-2026",
+          "808714-2026",
+          "809675-2026",
+          "812317-2026",
+          "816666-2026",
+          "821306-2026",
+          "824048-2026",
+          "824101-2026",
+          "825122-2026",
+          "828604-2026",
+          "828764-2026",
+          "829761-2026",
+          "830770-2026",
+          "833170-2026",
+          "834002-2026",
+          "834337-2026",
+          "835467-2026",
+          "840694-2026",
+          "840930-2026",
+          "841351-2026",
+          "844556-2026",
+          "852524-2026",
+          "852911-2026",
+          "854448-2026"
+        ],
+        "publicationAuthorized": false,
+        "executionAuthorized": false,
+        "admissionAuthorized": false
+      },
+      {
+        "category": "cables",
+        "noticeCount": 14,
+        "tenderNotices": 9,
+        "awardNotices": 5,
+        "noticeIds": [
+          "781819-2026",
+          "782455-2026",
+          "790050-2026",
+          "790639-2026",
+          "795436-2026",
+          "797281-2026",
+          "805799-2026",
+          "825122-2026",
+          "828659-2026",
+          "831572-2026",
+          "831734-2026",
+          "837780-2026",
+          "843192-2026",
+          "844749-2026"
+        ],
+        "publicationAuthorized": false,
+        "executionAuthorized": false,
+        "admissionAuthorized": false
+      },
+      {
+        "category": "static_converters",
+        "noticeCount": 6,
+        "tenderNotices": 4,
+        "awardNotices": 2,
+        "noticeIds": [
+          "789591-2026",
+          "799613-2026",
+          "804586-2026",
+          "812609-2026",
+          "827748-2026",
+          "827947-2026"
+        ],
+        "publicationAuthorized": false,
+        "executionAuthorized": false,
+        "admissionAuthorized": false
+      }
+    ],
+    "limitations": [
+      "Unique publication numbers, not unique contracts; categories overlap; award notices not necessarily distinct supplier awards; no quantity or value inferred."
+    ],
+    "publicationAuthorized": false,
+    "executionAuthorized": false,
+    "admissionAuthorized": false
+  },
+  "prices": [
+    {
+      "id": "PCU335311335311",
+      "label": "Electric power and specialty transformer manufacturing",
+      "indexBase": "Jun 1981=100",
+      "observations": 94,
+      "latest": {
+        "period": "2026-10-01",
+        "value": 483.91,
+        "preliminary": true
+      },
+      "prior": {
+        "period": "2025-10-01",
+        "value": 458.356,
+        "preliminary": false
+      },
+      "start": {
+        "period": "2019-01-01",
+        "value": 249.9,
+        "preliminary": false
+      },
+      "lastNonPreliminary": {
+        "period": "2026-06-01",
+        "value": 456.602,
+        "preliminary": false
+      },
+      "yoyPct": 5.575142465681715,
+      "changeSinceStartPct": 93.64145658263305,
+      "comparisonPreliminary": true,
+      "source": "https://fred.stlouisfed.org/series/PCU335311335311",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "WPU117409",
+      "label": "Power and distribution transformers, except parts",
+      "indexBase": "Dec 1999=100",
+      "observations": 94,
+      "latest": {
+        "period": "2026-10-01",
+        "value": 390.436,
+        "preliminary": true
+      },
+      "prior": {
+        "period": "2025-10-01",
+        "value": 365.135,
+        "preliminary": false
+      },
+      "start": {
+        "period": "2019-01-01",
+        "value": 193.7,
+        "preliminary": false
+      },
+      "lastNonPreliminary": {
+        "period": "2026-06-01",
+        "value": 364.861,
+        "preliminary": false
+      },
+      "yoyPct": 6.9292179604803605,
+      "changeSinceStartPct": 101.56737222509035,
+      "comparisonPreliminary": true,
+      "source": "https://fred.stlouisfed.org/series/WPU117409",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "D04a|plan|eu-hvdc",
+      "kind": "planning_scale_context",
+      "subject": "Bipolar HVDC converter stations",
+      "region": "Europe",
+      "metrics": {
+        "kind": "planned_additions_relative_to_installed_base",
+        "percent": 313.1578947368421,
+        "notShortage": true
+      },
+      "evidence": [
+        {
+          "dataset": "supply",
+          "id": "eu-hvdc"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/"
+      ],
+      "limitations": [
+        "Plan versus installed base, not orders or manufacturing capacity."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "D04a|plan|eu-transformers",
+      "kind": "planning_scale_context",
+      "subject": "Power transformers",
+      "region": "Europe",
+      "metrics": {
+        "kind": "planned_additions_relative_to_installed_base",
+        "percent": 49.92033988316516,
+        "notShortage": true
+      },
+      "evidence": [
+        {
+          "dataset": "supply",
+          "id": "eu-transformers"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.entsoe.eu/news/2026/11/03/entso-e-report-sets-out-europe-s-transmission-investment-needs-to-2035/"
+      ],
+      "limitations": [
+        "Plan versus installed base, not orders or manufacturing capacity."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "D04a|plan|india-transform-capacity",
+      "kind": "planning_scale_context",
+      "subject": "Transformation capacity",
+      "region": "India",
+      "metrics": {
+        "kind": "planned_endpoint_minus_baseline",
+        "increment": 867,
+        "percent": 58.66035182679297,
+        "notShortage": true
+      },
+      "evidence": [
+        {
+          "dataset": "supply",
+          "id": "india-transform-capacity"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291650&lang=1&reg=48"
+      ],
+      "limitations": [
+        "Plan versus installed base, not orders or manufacturing capacity."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "W02|scope|theme:transformer_substation",
+      "existingQueueId": "W02|scope|theme:transformer_substation",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "kind": "refine_existing_task_not_new_dispatch",
+      "scopeEvidence": [
+        "[\"event:event:GRK:merus-keminmaa\",\"theme:transformer_substation\",\"documented_scope_category_not_manufacturer\"]",
+        "[\"event:proc:DK:femern-transformer\",\"theme:transformer_substation\",\"documented_scope_category_not_manufacturer\"]"
+      ],
+      "noticeCategory": "transformers",
+      "question": "Obtain power-class-specific annual MVA or unit throughput, existing order commitments, delivery slots and actual commissioning; separate distribution units from power transformers.",
+      "shortageQuantity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:digital_signalling",
+      "existingQueueId": "W02|scope|theme:digital_signalling",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "kind": "refine_existing_task_not_new_dispatch",
+      "scopeEvidence": [
+        "[\"event:proc:DE:ratingen-alstom\",\"theme:digital_signalling\",\"documented_scope_category_not_manufacturer\"]",
+        "[\"event:proc:DE:ries-hitachi\",\"theme:digital_signalling\",\"documented_scope_category_not_manufacturer\"]"
+      ],
+      "noticeCategory": null,
+      "question": "Obtain equipment quantities, contracted delivery years and manufacturer-specific capacity, not framework ceiling.",
+      "shortageQuantity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:heavy_vehicle_charging",
+      "existingQueueId": "W02|scope|theme:heavy_vehicle_charging",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "kind": "refine_existing_task_not_new_dispatch",
+      "scopeEvidence": [
+        "[\"event:proc:NO:aasland-20261203\",\"theme:heavy_vehicle_charging\",\"documented_scope_category_not_manufacturer\"]"
+      ],
+      "noticeCategory": null,
+      "question": "Obtain confirmed charger counts, power rating, grid connection capacity and equipment supplier awards.",
+      "shortageQuantity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:traction_power",
+      "existingQueueId": "W02|scope|theme:traction_power",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "kind": "refine_existing_task_not_new_dispatch",
+      "scopeEvidence": [
+        "[\"event:proc:NO:jessnes-kl-at\",\"theme:traction_power\",\"documented_scope_category_not_manufacturer\"]"
+      ],
+      "noticeCategory": null,
+      "question": "Obtain autotransformer specifications, quantity, procurement award and installation schedule.",
+      "shortageQuantity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "shortageAssessment": {
+    "compatibleDemandSupplyPairs": 0,
+    "quantifiedShortage": null,
+    "reason": "No retained physical annual production and deliverable demand pair with matched geography, equipment specifications and period."
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "admissionAuthorized": false
+}
