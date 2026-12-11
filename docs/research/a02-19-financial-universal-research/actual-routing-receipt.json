@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "method": "direct V8 execution of exact saved module, connector-fetched datasets; not native full-corpus run",
+  "sourceBlob": "9422c5be6d3fb5c77b275caef7f914d584643470",
+  "inputs": {
+    "benchmark": {
+      "path": "docs/research/a02-18-manifest-company-integration/benchmark-review.json",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "blob": "96d69bd0d7020f3c1aa4978f1f88a753e0672a01"
+    },
+    "baseline": {
+      "path": "data/listing-coverage-v1.json",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "blob": "a5da83c0865c087ce484bcf92798161a1422b106"
+    },
+    "grid": {
+      "path": "data/grid-listing-expansion-v1.json",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+    },
+    "issuers": {
+      "path": "data/issuer-identities.json",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "blob": "1fec78093be94789bcc813b22f9e3b3aaa417ac2"
+    },
+    "calendar": {
+      "path": "data/events.json",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "blob": "c881c97397d72f7603699e3d02087c4f7564afb9"
+    },
+    "rr04": {
+      "path": "docs/research/road-rail/european-procurement-2026-12-11.json",
+      "commit": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "blob": "eabffccc880a64b8549152592c9f5606677bcc1a"
+    },
+    "rr05": {
+      "path": "docs/research/road-rail/infrastructure-issuer-financials-2026-12-11.json",
+      "commit": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "blob": "d1d510c7ad1ea20d3efe35c2e4855f80276ebecb"
+    },
+    "medicine": {
+      "path": "docs/research/a01-18-historical-medicine-prices/dataset.json",
+      "commit": "db971046c9567a6e2304fd050a1aa4fb8f3920f6",
+      "blob": "2ed50740de4e55295ce20d4370a2aff7d59b4547"
+    },
+    "gev": {
+      "path": "docs/research/a02-18-manifest-company-integration/gev-primary-evidence.json",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "blob": "ddeb3920a0f40c4164312350880fb066566ceef7"
+    },
+    "annual": {
+      "path": "data/fundamentals-sec-v1.json",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "blob": "dbef2492ddb3af0c70609661d8217cd8b908e0e2"
+    },
+    "esef": {
+      "path": "data/fundamentals-esef-v1.json",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462"
+    },
+    "manifest": {
+      "path": "docs/research/lead-p0-manifest-parity/inventory.json",
+      "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "blob": "fc31899eb8fd9ff12fcd1ab635a25435e12b5da3"
+    }
+  },
+  "checks": [
+    "exact original and grid membership",
+    "five held review routes for every actual listing",
+    "existing eight untouched",
+    "no membership mutation",
+    "all 18 candidate records held",
+    "four existing candidate references resolve",
+    "Curium unknown rather than unlisted",
+    "GRK ISIN no exact benchmark match",
+    "GEV retained exact CIK, period and accession",
+    "GEV seven actual annual amounts match prior evidence",
+    "seven annual rows 58 metric entries",
+    "actual retained ESEF 96 issuers 825 metrics",
+    "source inventory no noncanonical paths",
+    "source inventory no duplicate or case aliases"
+  ],
+  "counts": {
+    "baseline": 521,
+    "existingRouteSlots": 4168,
+    "newReviewSlots": 2605,
+    "total": 6773,
+    "issuerReferenceSlots": 139,
+    "awaitEvidence": 2466,
+    "calendarItems": 0,
+    "candidates": 18,
+    "existingCandidateReferences": 4,
+    "rr05Observations": 137,
+    "annualCompanies": 7,
+    "annualMetrics": 58,
+    "gevMetricsMatched": 7,
+    "esefCompanies": 96,
+    "esefMetrics": 825,
+    "sourceInventoryPaths": 406,
+    "sourceBytes": 56506092
+  },
+  "financialAcceptance": "GEV proposed alias not independently authorized; no consumer or publication acceptance",
+  "manifestAcceptance": "source inventory paths only; output SHA256 unavailable, no transport or deployment test",
+  "admissionAuthorized": false,
+  "executionAuthorized": false,
+  "collectionAuthorized": false,
+  "retentionAuthorized": false,
+  "derivedResearchAuthorized": false,
+  "publicationAuthorized": false,
+  "commercialRedistributionAuthorized": false
+}
