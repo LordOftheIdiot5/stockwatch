@@ -23,6 +23,7 @@ function drawStage(){
  if(!scoped)return;
  const s=scoped.snapshots[Number(stageSel.value)];
  text("on-stage-status","Generation "+s.generation+" · "+s.counts.listed+" listed · "+s.counts.unlisted+" unlisted · "+s.counts.cycles+" offline cycles · "+(s.retained?.changedRows??0)+" changed coverage records");
+ text("on-revisions",s.revisionCount+" retained metadata revisions · price-date and news-count metadata, not live provider results");
  text("on-group-status",s.work.groups.length+" canonical work groups · "+s.work.groups.reduce((n,g)=>n+g.memberTaskIds.length,0)+" applicable slots · 9 duplicate subscriber jobs removed · no provider execution");
  const subj=selected?.id??s.subjects[0].id;
  // Signed group membership is tied to subject and capability by the server-side verifier.

@@ -7,7 +7,7 @@ DIR=Path(__file__).resolve().parent
 OUT=ROOT/"visual-audit"/"a0306-onboarding"
 OUT.mkdir(parents=True,exist_ok=True)
 b=json.loads(subprocess.check_output(["node",str(DIR/"verify-fixture.cjs"),str(DIR/"scratch-fixture.json")],text=True))
-scoped=json.loads(subprocess.check_output(["node",str(DIR/"verify-scoped.cjs"),str(DIR/"a03-scoped-snapshots.json")],text=True))
+scoped=json.loads(subprocess.check_output(["node",str(DIR/"verify-scoped.cjs"),str(DIR/"a03-revision-snapshots.json")],text=True))
 listing=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())
 grid=json.loads((ROOT/"data/grid-listing-expansion-v1.json").read_text())
 assert len({r["id"] for r in listing["records"]+grid["records"]})==521
@@ -80,6 +80,7 @@ try:
                     assert f"Generation {i+3}" in page.locator("#on-stage-status").inner_text()
                     assert page.locator("#on-stage-rows tr").count()==13
                     assert "26 canonical work groups" in page.locator("#on-group-status").inner_text()
+                    assert f"{184 if i==2 else 0} retained metadata revisions" in page.locator("#on-revisions").inner_text()
                 assert "151 changed coverage records" in page.locator("#on-stage-status").inner_text()
                 assert "rights revoked" in page.locator("#on-stage-rows").inner_text()
                 shot=OUT/f"operator-{width}-{theme}.png";page.screenshot(path=str(shot),full_page=True,animations="disabled")
@@ -89,5 +90,5 @@ try:
         browser.close()
 finally:
     server.shutdown();server.server_close()
-(OUT/"receipt.json").write_text(json.dumps({"checkout":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"fixture":"4d809369d417eb29e48b5a1e63492b6e306f7bc5","scopedFixture":"d9c89c463b09ed15c5edd58291b36301424bcb15","signedStages":3,"cases":cases,"limitations":"Two retained cycles viewed, not run from UI; no real approval or provider, no instrument inferred."},indent=2)+"\n")
+(OUT/"receipt.json").write_text(json.dumps({"checkout":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"fixture":"4d809369d417eb29e48b5a1e63492b6e306f7bc5","scopedFixture":"3c05fc00bf729e9031491038273cb96f9075e461","signedStages":3,"cases":cases,"limitations":"Two retained cycles viewed, not run from UI; no real approval or provider, no instrument inferred."},indent=2)+"\n")
 print("A03-06 scratch consumer browser: 4 theme/width cases, signed missing-price/cross-venue/unlisted fixture",flush=True)
