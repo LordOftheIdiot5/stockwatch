@@ -1,0 +1,223 @@
+{
+  "source": {
+    "commit": "66387b5c221ce9dc3ef6ff4a2b5b1d817970970a",
+    "blob": "fc88f17ecb57ae67ea44592e17e0f423be7159bd"
+  },
+  "prior": {
+    "commit": "dac51c8dc5b34eda0fed7b6f0047fb52338aed49",
+    "blob": "a04f2c2da6e5a65454c7aadf98f9b3ed8033cb62"
+  },
+  "benchmark": "92d3ebf133aa1b78e643cb8d3ca602a94200b99a",
+  "checks": [
+    "exact 521 unique retained identities",
+    "exact prior overlay pin",
+    "14 prior keys and identifiers unchanged",
+    "all 14 hold flags and 182 capability slots",
+    "22 unique evidence sources held",
+    "supplemental references resolve",
+    "all five exact enrichment preconditions",
+    "LNZA corrected issuer/CUSIP/ISIN same authored record",
+    "Eni distinct listing/operating MIC",
+    "Air France KLM one issuer/security two venue histories",
+    "TTE existing listing only",
+    "178 applicable and four nonapplicable"
+  ],
+  "rows": [
+    {
+      "key": "ez",
+      "listingIds": [
+        "EUZ.DE"
+      ],
+      "proposedIsin": "DE0005659700",
+      "remaining": "issuer confirms existing ISIN; independent legal extract/share class pending",
+      "newSourceIds": [
+        "ez-share"
+      ],
+      "admissionReady": false
+    },
+    {
+      "key": "iba",
+      "listingIds": [
+        "IBAB.BR"
+      ],
+      "proposedIsin": "BE0003766806",
+      "remaining": "issuer ISIN confirms earlier Brussels match; legal evidence carried from A01-24",
+      "newSourceIds": [
+        "iba-share"
+      ],
+      "admissionReady": false
+    },
+    {
+      "key": "neste",
+      "listingIds": [
+        "ref:XHEL:NESTE"
+      ],
+      "proposedIsin": "FI0009013296",
+      "remaining": "regulated issuer notice corroborates symbol/ISIN; current registry and entitlement pending",
+      "newSourceIds": [
+        "neste-share"
+      ],
+      "admissionReady": false
+    },
+    {
+      "key": "enilive",
+      "listingIds": [],
+      "proposedIsin": null,
+      "remaining": "parent confirms 30% KKR and issuer registration; independent Italian register/cap table pending",
+      "newSourceIds": [
+        "enilive-legal",
+        "enilive-ownership"
+      ],
+      "admissionReady": false
+    },
+    {
+      "key": "eni",
+      "listingIds": [],
+      "proposedIsin": "IT0003132476",
+      "remaining": "exchange confirms MTAA segment/XMIL operator; legal register and canonical adapter convention approval pending",
+      "newSourceIds": [
+        "eni-product",
+        "eni-mic"
+      ],
+      "admissionReady": false
+    },
+    {
+      "key": "afkl",
+      "listingIds": [],
+      "proposedIsin": "FR001400J770",
+      "remaining": "ordinary share XPAR and XAMS, one issuer/security; separate listing IDs only when approved, no double collection; legal/rights review pending",
+      "newSourceIds": [
+        "af-dual",
+        "af-class"
+      ],
+      "admissionReady": false
+    },
+    {
+      "key": "wkc",
+      "listingIds": [],
+      "proposedIsin": "US9814751064",
+      "remaining": "additional SEC holding corroboration; native parse and current NYSE exact record pending",
+      "newSourceIds": [
+        "wkc-nport"
+      ],
+      "admissionReady": false
+    },
+    {
+      "key": "dar",
+      "listingIds": [],
+      "proposedIsin": "US2372661015",
+      "remaining": "LOU number 591718 retained, not verified against direct state register; SEC identity/NYSE prior evidence",
+      "newSourceIds": [],
+      "admissionReady": false
+    },
+    {
+      "key": "vlo",
+      "listingIds": [],
+      "proposedIsin": "US91913Y1001",
+      "remaining": "LOU number 915958 retained, not verified against direct state register",
+      "newSourceIds": [],
+      "admissionReady": false
+    },
+    {
+      "key": "jblu",
+      "listingIds": [],
+      "proposedIsin": "US4771431016",
+      "remaining": "filed agreement corroborates Delaware ID; live status and Nasdaq segment pending",
+      "newSourceIds": [],
+      "admissionReady": false
+    },
+    {
+      "key": "lnza",
+      "listingIds": [],
+      "proposedIsin": "US51655R2004",
+      "remaining": "same-record CUSIP and ISIN independently corroborated; state file number and exact Nasdaq segment unresolved; no legal admission",
+      "newSourceIds": [
+        "lnza-proxy",
+        "lnza-13d",
+        "lnza-10k"
+      ],
+      "admissionReady": false
+    },
+    {
+      "key": "euglena",
+      "listingIds": [],
+      "proposedIsin": "JP3944370000",
+      "remaining": "government and exchange records corroborate; PDF visual/MIC and terms review pending",
+      "newSourceIds": [],
+      "admissionReady": false
+    },
+    {
+      "key": "elekta",
+      "listingIds": [
+        "EKTA-B.ST"
+      ],
+      "proposedIsin": "SE0000163628",
+      "remaining": "issuer ticker plus regulator B-share and LEI; legal register carried from prior",
+      "newSourceIds": [
+        "elekta-share",
+        "elekta-regulator"
+      ],
+      "admissionReady": false
+    },
+    {
+      "key": "tte",
+      "listingIds": [
+        "ref:XPAR:TTE"
+      ],
+      "proposedIsin": "FR0000120271",
+      "remaining": "issuer confirms fungible ordinary class after ADR conversion; legal extract and venue-specific rights pending",
+      "newSourceIds": [
+        "tte-global"
+      ],
+      "admissionReady": false
+    }
+  ],
+  "venueRules": {
+    "eni": {
+      "isin": "IT0003132476",
+      "listingMIC": "MTAA",
+      "operatingMIC": "XMIL",
+      "sourceIds": [
+        "eni-product",
+        "eni-mic"
+      ],
+      "canonicalAdapterApprovalRequired": true
+    },
+    "afkl": {
+      "isin": "FR001400J770",
+      "listingMICs": [
+        "XPAR",
+        "XAMS"
+      ],
+      "issuerCount": 1,
+      "securityCount": 1,
+      "priceHistoryPerListing": true,
+      "sharedIssuerResearch": true,
+      "sourceIds": [
+        "af-dual",
+        "af-class"
+      ]
+    },
+    "tte": {
+      "existingListingId": "ref:XPAR:TTE",
+      "europeISIN": "FR0000120271",
+      "usCUSIP": "F92124100",
+      "adrTerminated": "2025-12-08",
+      "oneFungibleClass": true,
+      "sourceIds": [
+        "tte-global"
+      ],
+      "noNewListing": true
+    }
+  },
+  "identitySupersession": {
+    "rejectedIsin": "US5128073062",
+    "correctedIsin": "US51655R2004",
+    "cusip": "51655R200",
+    "sameRecordSource": "lnza-proxy",
+    "priorRejectedIdentifierRemainsBlocked": true,
+    "listingAdmissionHeld": true,
+    "legalStateNumber": null
+  },
+  "limitation": "Direct connector checks of authored A01 review, not original XML source bytes or signed identity approval. All 14 held."
+}
