@@ -1,5 +1,6 @@
 import {drawer,lineChart,companyUrl} from "../../../sw2/common-v2.js";
 import {groupTransport,selectTransport,projectVersions,priceReferences} from "./review-model.mjs";
+import {geoPoints,coordinateLayout,budgetVersions} from "./project-geo.mjs";
 const $=id=>document.getElementById(id), mode=document.body.dataset.sector, host=$("content");
 const localReview=location.protocol==="http:"&&["127.0.0.1","localhost","[::1]"].includes(location.hostname);
 const reviewRoot="docs/research/a03-01-sector-review/";
@@ -18,7 +19,7 @@ if(localReview){
 }
 drawer();
 if(!localReview){$("input").disabled=true;$("clear").disabled=true;$("status").textContent="Review disabled outside a loopback HTTP server. No held data can be loaded.";}
-const state={road:null,medicine:null,index:null};
+const state={road:null,medicine:null,index:null,geo:null};
 const label=s=>String(s??"Unavailable").replaceAll("_"," ");
 const text=v=>v===null||v===undefined||v===""?"Unavailable":String(v);
 function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=text(value);if(cls)n.className=cls;return n;}
@@ -30,6 +31,7 @@ function table(parent,headers,rows){if(!rows.length){empty(parent,"No eligible r
 const held=o=>o&&typeof o==="object"&&o.publicationAuthorized===false;
 const array=(o,k)=>Array.isArray(o?.[k])?o[k].filter(held):[];
 function parseInput(d){
+ if(d?.kind==="a03_project_coordinates_review"&&d.schemaVersion===1&&held(d)&&Array.isArray(d.points)&&d.points.every(held))return "geo";
  if(d?.kind==="norway_road_rail_research_pilot"&&d.schemaVersion===1&&Array.isArray(d.observations)&&d.sources&&d.observations.every(held))return "road";
  if(d?.kind==="cross_sector_research_review_index"&&held(d)&&Array.isArray(d.projects)&&Array.isArray(d.priceRows)&&d.projects.every(p=>held(p)&&Array.isArray(p.versions)&&p.versions.every(v=>held(v.record)))&&d.priceRows.every(held))return "index";
  if(held(d)&&Array.isArray(d.projects)&&Array.isArray(d.prices)&&Array.isArray(d.milestones)&&Array.isArray(d.companies)&&Array.isArray(d.trials)&&[d.projects,d.prices,d.milestones,d.companies,d.trials].every(a=>a.every(held)))return "medicine";
@@ -60,11 +62,12 @@ function transport(){
  range=select(controls,"Historical period (calendar years)",[["all","All retained"],["1","1 year"],["3","3 years"],["5","5 years"],["10","10 years"]],render);render();
 }
 function projects(versions,kind){
- const s=panel(kind==="road"?"Infrastructure projects and geography":"Hospital, radiotherapy and medical infrastructure","Stage, dates, cost basis and earlier source versions are preserved. Map unavailable: no independently verified coordinates. No totals across overlapping budgets.");
+ const s=panel(kind==="road"?"Infrastructure projects and geography":"Hospital, radiotherapy and medical infrastructure","Stage, dates, cost basis and earlier source versions are preserved. Geography is shown only for eligible source-linked coordinates. No totals across overlapping budgets.");
  const ids=new Set(versions.map(v=>v.record.id));add(s,"p",ids.size+" distinct projects · "+versions.length+" retained source versions · research only.","nk-source");
  const filters=add(s,"div",undefined,"sr-controls");let pick,query;const output=add(s,"div");const stages=[...new Set(versions.map(v=>text(v.record.stage)))].sort();
  function draw(){
   output.replaceChildren();const term=query.value.trim().toLowerCase();const chosen=versions.filter(({record:r})=>(pick.value==="all"||text(r.stage)===pick.value)&&(!term||[r.name,r.id,r.buyer,r.stage].some(v=>String(v??"").toLowerCase().includes(term))));
+  geography(output,chosen);investment(output,chosen);
   table(output,["Project / source version","Buyer / operator","Reported stage","Event / disclosed / target","Budget and other observations","Documented contractors / suppliers","Evidence"],chosen.map(({record:r,origin})=>{
    const details=node("div");if(r.budget!=null)add(details,"p",[r.budget,r.currency??"Currency unavailable",r.budgetBasis??"Basis unavailable"].join(" · "));
    for(const o of Array.isArray(r.observations)?r.observations:[])if(Number.isFinite(o.value))add(details,"p",[label(o.metric),o.value,o.unit,o.basis].map(text).join(" · "));
@@ -78,6 +81,26 @@ function projects(versions,kind){
  }
  pick=select(filters,"Reported stage",[["all","All stages"],...stages.map(v=>[v,v])],draw);
  const field=add(filters,"label");add(field,"span","Search projects");query=add(field,"input");query.type="search";query.addEventListener("input",draw);draw();
+}
+function geography(parent,versions){
+ const section=add(parent,"section",undefined,"sr-geo");
+ add(section,"h3","Geographic project overview");
+ const points=geoPoints(state.geo,versions),layout=coordinateLayout(points);
+ const count=new Set(versions.map(v=>v.record.id)).size;
+ add(section,"p",points.length+" / "+count+" project IDs with eligible coordinate records in this review selection.","nk-source");
+ if(!layout.length){empty(section,"Coordinate plot unavailable. No eligible, plottable source-linked coordinates in this selection. Use the project register below.");return;}
+ add(section,"p","Relative geographic coordinate plot, north up. No basemap or route geometry; municipality and route references are not exact facility locations.","sr-meta");
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 720 400");svg.setAttribute("role","img");svg.setAttribute("aria-label","Relative project coordinate positions; full coordinates and sources follow in a table");svg.classList.add("sr-coordinate-plot");
+ const grid=document.createElementNS(ns,"path");grid.setAttribute("d","M40 200H680 M360 40V360");grid.setAttribute("class","sr-geo-grid");svg.append(grid);
+ layout.forEach((p,i)=>{const g=document.createElementNS(ns,"g"),circle=document.createElementNS(ns,"circle"),title=document.createElementNS(ns,"title"),number=document.createElementNS(ns,"text");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","13");circle.setAttribute("class","sr-geo-dot");title.textContent=p.label+" — "+p.precision;number.setAttribute("x",p.x);number.setAttribute("y",p.y+4);number.setAttribute("text-anchor","middle");number.setAttribute("class","sr-geo-number");number.textContent=String(i+1);g.append(title,circle,number);svg.append(g);});
+ section.append(svg);
+ table(section,["Project","Precision","Latitude","Longitude","Observed","Evidence"],layout.map((p,i)=>[(i+1)+". "+p.label,label(p.precision),p.lat,p.lon,p.observedOn,link(p.source,"Coordinate evidence")]));
+}
+function investment(parent,versions){
+ const section=add(parent,"section",undefined,"sr-investment");add(section,"h3","Capital investment evidence");
+ const rows=budgetVersions(versions);
+ add(section,"p","Individual reported budget observations only. Different cost bases and source versions are not added together or interpreted as actual spending.","sr-meta");
+ table(section,["Project / version","Reported amount","Currency / unit","Cost basis","Disclosed","Evidence"],rows.map(r=>[r.name+" · "+r.origin,r.value.toLocaleString("en-GB",{maximumFractionDigits:3}),r.unit,r.basis,r.date,link(r.source,"Original evidence")]));
 }
 const existing=Object.freeze({"Eckert & Ziegler SE":"EUZ.DE","Elekta AB":"EKTA-B.ST","Ion Beam Applications SA":"IBAB.BR","Thor Medical ASA":"TRMED.OL"});
 function companies(rows,kind){const s=panel("Company research","Only exact existing listing IDs link to the common company workspace. Candidate admissions remain held. No issuer-specific page or implied supplier relationship.");
@@ -104,5 +127,5 @@ function medicine(){
 function road(){transport();projects(projectVersions(state.index,null,"road"),"road");const s=panel("Maintenance, procurement and equipment","Separate maintenance budgets from capital investment and awarded contracts from candidate suppliers. Rolling stock, signaling, bridges and tunnels require source-qualified project and procurement records.");empty(s,"Detailed awards, equipment orders and verified facility coordinates are not yet available in this review input.");companies([],"road");}
 function render(){host.replaceChildren();if(mode==="road")road();else medicine();const s=panel("Coverage and limitations","No held dataset is included in a public manifest. Source rights, effective dates, independently retained bytes and row-level projection approval remain release gates.");add(s,"p","Inputs loaded: "+(Object.keys(state).filter(k=>state[k]).join(", ")||"none")+". No automatic source activation.","nk-source");}
 let request=0;
-$("input").addEventListener("change",async e=>{if(!localReview)return;const id=++request,files=[...e.target.files];try{const next={road:null,medicine:null,index:null};for(const file of files){if(file.size>10_000_000)throw Error("Review file exceeds size limit");const d=JSON.parse(await file.text());const kind=parseInput(d);if(next[kind])throw Error("Duplicate dataset type");next[kind]=d;}if(id!==request)return;Object.assign(state,next);$("status").textContent="Local review inputs loaded. Values remain held from publication.";render();}catch(err){if(id!==request)return;Object.assign(state,{road:null,medicine:null,index:null});$("status").textContent="Input rejected: invalid or incompatible research file. No data retained.";render();}});
-$("clear").addEventListener("click",()=>{++request;Object.assign(state,{road:null,medicine:null,index:null});$("input").value="";$("status").textContent="Review data cleared. All held observations unavailable.";render();});render();
+$("input").addEventListener("change",async e=>{if(!localReview)return;const id=++request,files=[...e.target.files];try{const next={road:null,medicine:null,index:null,geo:null};for(const file of files){if(file.size>10_000_000)throw Error("Review file exceeds size limit");const d=JSON.parse(await file.text());const kind=parseInput(d);if(next[kind])throw Error("Duplicate dataset type");next[kind]=d;}if(id!==request)return;Object.assign(state,next);$("status").textContent="Local review inputs loaded. Values remain held from publication.";render();}catch(err){if(id!==request)return;Object.assign(state,{road:null,medicine:null,index:null,geo:null});$("status").textContent="Input rejected: invalid or incompatible research file. No data retained.";render();}});
+$("clear").addEventListener("click",()=>{++request;Object.assign(state,{road:null,medicine:null,index:null,geo:null});$("input").value="";$("status").textContent="Review data cleared. All held observations unavailable.";render();});render();
