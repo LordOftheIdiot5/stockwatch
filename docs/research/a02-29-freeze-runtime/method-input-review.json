@@ -1,0 +1,316 @@
+{
+  "source": {
+    "commit": "a62e31f4705aad7e563882984c0400b4c3024234",
+    "path": "docs/research/a01-29-discovery-validation/algorithm-input-fixtures.json",
+    "blob": "32a00ce0646d39fcc7ac5e72bfb1e6cde7e9847d"
+  },
+  "scope": "direct V8 review of immutable synthetic case input and expected-output consistency only; no production algorithm or predictive validation",
+  "counts": {
+    "cash_bridge": 7,
+    "utilization": 8,
+    "service_cohort": 5,
+    "contract_lifecycle": 6
+  },
+  "caseReview": [
+    {
+      "id": "synthetic:cash-ok",
+      "family": "cash_bridge",
+      "expectedStatus": "ok",
+      "reason": null,
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cash-negative",
+      "family": "cash_bridge",
+      "expectedStatus": "ok",
+      "reason": null,
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cash-null",
+      "family": "cash_bridge",
+      "expectedStatus": "hold",
+      "reason": "missing_component",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cash-currency",
+      "family": "cash_bridge",
+      "expectedStatus": "hold",
+      "reason": "currency_mismatch",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cash-period",
+      "family": "cash_bridge",
+      "expectedStatus": "hold",
+      "reason": "period_mismatch",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cash-overlap",
+      "family": "cash_bridge",
+      "expectedStatus": "hold",
+      "reason": "overlapping_components",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cash-revision",
+      "family": "cash_bridge",
+      "expectedStatus": "ok",
+      "reason": null,
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:util-ok",
+      "family": "utilization",
+      "expectedStatus": "ok",
+      "reason": null,
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:util-null",
+      "family": "utilization",
+      "expectedStatus": "hold",
+      "reason": "missing_denominator",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:util-zero",
+      "family": "utilization",
+      "expectedStatus": "hold",
+      "reason": "zero_denominator",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:util-product",
+      "family": "utilization",
+      "expectedStatus": "hold",
+      "reason": "product_mismatch",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:util-sales",
+      "family": "utilization",
+      "expectedStatus": "hold",
+      "reason": "not_production",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:util-period",
+      "family": "utilization",
+      "expectedStatus": "hold",
+      "reason": "period_mismatch",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:util-overlap",
+      "family": "utilization",
+      "expectedStatus": "hold",
+      "reason": "scope_mismatch",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:util-nameplate",
+      "family": "utilization",
+      "expectedStatus": "hold",
+      "reason": "capacity_period_not_matched",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cohort-ok",
+      "family": "service_cohort",
+      "expectedStatus": "ok",
+      "reason": null,
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cohort-duplicate",
+      "family": "service_cohort",
+      "expectedStatus": "ok",
+      "reason": null,
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cohort-conflict",
+      "family": "service_cohort",
+      "expectedStatus": "hold",
+      "reason": "conflicting_equipment_state",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cohort-missing",
+      "family": "service_cohort",
+      "expectedStatus": "hold",
+      "reason": "missing_cohort",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:cohort-empty",
+      "family": "service_cohort",
+      "expectedStatus": "hold",
+      "reason": "empty_denominator",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": null
+    },
+    {
+      "id": "synthetic:life-ok",
+      "family": "contract_lifecycle",
+      "expectedStatus": "ok",
+      "reason": null,
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": "procurement stage/scope/version only"
+    },
+    {
+      "id": "synthetic:life-duplicate",
+      "family": "contract_lifecycle",
+      "expectedStatus": "ok",
+      "reason": null,
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": "procurement stage/scope/version only"
+    },
+    {
+      "id": "synthetic:life-no-delivery",
+      "family": "contract_lifecycle",
+      "expectedStatus": "ok",
+      "reason": null,
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": "procurement stage/scope/version only"
+    },
+    {
+      "id": "synthetic:life-wrong-project",
+      "family": "contract_lifecycle",
+      "expectedStatus": "hold",
+      "reason": "project_mismatch",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": "procurement stage/scope/version only"
+    },
+    {
+      "id": "synthetic:life-revision",
+      "family": "contract_lifecycle",
+      "expectedStatus": "ok",
+      "reason": null,
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": "procurement stage/scope/version only"
+    },
+    {
+      "id": "synthetic:life-plan",
+      "family": "contract_lifecycle",
+      "expectedStatus": "hold",
+      "reason": "binding_signature_unconfirmed",
+      "review": "input condition and expected arithmetic/null consistent",
+      "fullExistingMethodCompatible": false,
+      "partialNativeTarget": "procurement stage/scope/version only"
+    }
+  ],
+  "mapping": {
+    "cash_bridge": {
+      "existing": [
+        "D01 cash conversion comparison",
+        "financial-review.join",
+        "D03 revision register",
+        "D07 editorial revision"
+      ],
+      "missing": [
+        "typed CFO/PPE/intangible/acquisition metric identities and sign policy",
+        "exact consolidated basis, unit, full reporting periods and authenticated source revisions",
+        "no existing cash bridge output contract"
+      ],
+      "decision": "no full adapter; D01 comparative cash detector is not a cash bridge"
+    },
+    "utilization": {
+      "existing": [
+        "D04a capacity pressure",
+        "D04 scoped evidence graph",
+        "D03 comparable observations"
+      ],
+      "missing": [
+        "actual product/site and available-capacity period coverage",
+        "compatible physical unit and ownership/operating scope",
+        "authenticated evidence and availability-vintage",
+        "no existing utilization output contract"
+      ],
+      "decision": "no adapter; existing pressure planning ratio is not utilization"
+    },
+    "service_cohort": {
+      "existing": [
+        "D04 evidence graph",
+        "A02 scope identity/dedup",
+        "D06/D07 review gates"
+      ],
+      "missing": [
+        "canonical equipment and contract IDs, dated active state, explicit links and evidence",
+        "cohort completeness and plan date versus forecast",
+        "no existing installed-base cohort ratio implementation"
+      ],
+      "decision": "no adapter; graph links are not equipment cohorts or replacement predictions"
+    },
+    "contract_lifecycle": {
+      "existing": [
+        "A02 evidence-algorithms.procurement",
+        "D02 contract materiality",
+        "D04 event scope and chronology",
+        "D07 revision register"
+      ],
+      "missing": [
+        "buyer/supplier scope, event/evidence IDs, actual effective dates",
+        "contract/option/receipt quantitative units and revision authority",
+        "no delivery quantity aggregation or binding signature authority in procurement output"
+      ],
+      "decision": "partial synthetic stage/scope/version test only; full fixture result not compatible"
+    }
+  },
+  "globalGates": [
+    "D05 needs actual licensed return series and disclosures; none of these synthetic cases qualifies",
+    "D06/D07 editorial and revision workflow only; no new approved finding or N48 input",
+    "All real A01 evidence remains held"
+  ],
+  "checksPassed": 26,
+  "fullMethodAcceptances": 0,
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
