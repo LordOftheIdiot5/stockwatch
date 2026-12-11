@@ -1,0 +1,3 @@
+# A03-06 initial draft regression
+
+PR #543 initial candidate 8e0c1e4 native final research run 48811567817 failed Batch 4 browser gate (job 150075997653) with three null textContent errors during Aviation registry load. Cause identified: copied registry company section omitted count and coverage DOM anchors required by existing sector module. Restored both anchors; add browser assertion and exact A02 SHA256/generation/digest pins. No changes to PR #542. New exact-head acceptance pending. A02 latest contract 8b577caec4dca7c2c96bb6b3a643e520bc7bd965 confirms only final two-cycle signed state, no first-cycle snapshot or real authenticated approval endpoint. Scratch view remains explicitly read-only. No claim of real provider execution or live refresh.
