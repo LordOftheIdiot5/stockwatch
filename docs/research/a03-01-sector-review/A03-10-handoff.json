@@ -1,0 +1,228 @@
+{
+  "assignment": "A03-10",
+  "main": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+  "release": {
+    "pr": 544,
+    "head": "96e68603877848cec0155581954254adb458f513",
+    "base": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+    "merge": "3215c9ab188715504ce846f67fc4533f01e6f664",
+    "ci": 8,
+    "previousAcceptance": "b9e04a35b09d7fab9cbc2432df13c044de01fe64",
+    "ownerAuthorization": "Required; explicitly requested; not merged/deployed"
+  },
+  "operator": {
+    "pr": 543,
+    "previous": {
+      "head": "b062199a8783058845976f8ed7a39ed056eb24e4",
+      "testedMerge": "b6045e0ad5ab4b7749e2a4f237e59c314551750e",
+      "artifact": {
+        "id": 16545092725,
+        "sha256": "b675f96fbfc33be94742c67d331aac3ef02af5a76205bb8077043bf589b4ae29",
+        "bytes": 71253461,
+        "hashMatch": true,
+        "screenshotHashes": [
+          {
+            "file": "a0309-transaction/01-response-loss.png",
+            "sha256": "315c12fa56fb87d7533f610c9844fe8568816df08eaed0854d6938019cada32d"
+          },
+          {
+            "file": "a0309-transaction/02-bound-retry.png",
+            "sha256": "b481c4404e0a9f30e2abac19a94b074ddca36dba6f4340c68dcdb7d0268545e8"
+          },
+          {
+            "file": "a0309-transaction/03-duplicate.png",
+            "sha256": "bdf0484d3f3c388d8ee69dff872751d4aaf7f089e254c9f38b5409c18cde17a0"
+          },
+          {
+            "file": "a0309-transaction/04-unlisted-review.png",
+            "sha256": "2c2a9f1b84dfe79e8bbc6a050e5da4c4c2bcf3f940e1b85a5b394254a1ca3bb6"
+          },
+          {
+            "file": "a0309-transaction/05-unlisted-admission.png",
+            "sha256": "a63b2a3ae9764bd67f6d3d8d89b4e7853f288e0854266a8de9c526bd27ddc5c7"
+          },
+          {
+            "file": "a0309-transaction/06-cross-review.png",
+            "sha256": "b8bac73878a2cdcc5724e41221df0cff3abfd17680887e119b13cc9403e6a4cc"
+          },
+          {
+            "file": "a0309-transaction/07-cross-admission.png",
+            "sha256": "89014aec94134e455a0104366c0c822080d7c7879ea0651ffd9c624b82c73565"
+          },
+          {
+            "file": "a0309-transaction/08-cycle1.png",
+            "sha256": "42eb77742485777693b1bc521f5f196b2cc7d2ed96822887cbbfbc80e77ff86f"
+          },
+          {
+            "file": "a0309-transaction/08-cycle2.png",
+            "sha256": "34af3ca89d1e19374bfba4bc8383222adeaf5a0a78179436c18ba42ad78eaac0"
+          },
+          {
+            "file": "a0309-transaction/08-replay2.png",
+            "sha256": "036d2da24906474a7035735d894d4c4fd4b46f045b269b7a9b27e150afbac2e2"
+          },
+          {
+            "file": "a0309-transaction/08-backfill.png",
+            "sha256": "97e3e3f1fcb58dbcfd32d1f1bd20c4dae8ac6b91d6067d457ff997759d01d63b"
+          },
+          {
+            "file": "a0309-transaction/08-refresh.png",
+            "sha256": "1e442cff0b61fb5c0b2716d2d26c59e2cb037e132a955779193a479d57f381be"
+          },
+          {
+            "file": "a0309-transaction/08-replayHistory.png",
+            "sha256": "ec01dd80f8875f9af8ce2d7e18bdcfad35e187e083ef7b0b0404004bfe044808"
+          },
+          {
+            "file": "a0309-transaction/mobile.png",
+            "sha256": "f75b8b5c2670189ace6e2089dfa4ecd07e95f47ac4e62b42ff92185f23fc2b84"
+          },
+          {
+            "file": "a0306-onboarding/operator-1440-dark.png",
+            "sha256": "7feefe3b094e5aafdf35977e07a11463f8d471373e3ed2c9787addbf7d31efea"
+          },
+          {
+            "file": "a0306-onboarding/operator-1440-light.png",
+            "sha256": "f53fee931cd0d4e57b7ded2b106ccdfdd6f0d750446d7a38c81850f1ed68d3cc"
+          },
+          {
+            "file": "a0306-onboarding/operator-390-dark.png",
+            "sha256": "4ab87c6c2e66ef90c3aaf964a641d48ade3fb94018bc1e85099ebade05e79195"
+          },
+          {
+            "file": "a0306-onboarding/operator-390-light.png",
+            "sha256": "523e9857e8c3feb49437d2753416e7ad0ae31408b20fa127acd5a842b8aa2498"
+          }
+        ],
+        "verified": 18
+      },
+      "run": 48826608234,
+      "job": 150129420270,
+      "workflowPass": 3,
+      "manualReview": "Contact sheets opened for 14 transaction captures and 4 operator state captures. Desktop layout usable; mobile inspector long due to capability rows, native scratch controls require later brand polish. Not production visual acceptance.",
+      "actualJournal": {
+        "baseline": 521,
+        "listed": 523,
+        "unlisted": 1,
+        "tasks": 39,
+        "admissionReceipts": 3,
+        "retainedCycles": 2,
+        "metadataRevisions": 184,
+        "syntheticBars": 4,
+        "finalGeneration": 9,
+        "duplicateTransactionGeneration": 1,
+        "duplicateCycleGeneration": 5,
+        "duplicateHistoryGeneration": 9
+      }
+    },
+    "candidate": {
+      "head": "f36b8803bb0e28d0213f84173a682d6ceb338e72",
+      "base": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+      "merge": "c9640d7f97786b66cbdc86c41e0d25dac2d9c04b",
+      "branch": "research/a03-06-onboarding",
+      "pins": {
+        "sourceCommit": "787f21c64988f88e7c00c881601e974ba0abc06f",
+        "modules": {
+          "docs/research/a02-22-real-economy/admission.cjs": "14cdaac70e1530aaa9bf49991876ae40eac22aee",
+          "docs/research/a02-22-real-economy/canonical-routes.cjs": "9422c5be6d3fb5c77b275caef7f914d584643470",
+          "docs/research/a02-22-real-economy/retained-runner.cjs": "c2e2ac29db8ad135f5f7703ca1bd8e69d1c2c838",
+          "docs/research/a02-22-real-economy/platform.cjs": "c8ca906b61f1242623f862f89b8411d620d4e2d3",
+          "docs/research/a02-23-platform-acceptance/admission-trust.cjs": "fbc10104a80e113c5b2672c2c25bd6d92ae10964",
+          "docs/research/a02-23-platform-acceptance/scratch-store.cjs": "211616c921fb93cbb3e0aa268bdb94a4dbddd88f",
+          "docs/research/a02-24-admission-lifecycle/lifecycle.cjs": "b6b1f2f00e4da90736ab3aa106e9e18dc5eda612",
+          "docs/research/a02-24-admission-lifecycle/lifecycle.test.cjs": "32f3bcee986711a9b99e0935574cc5d844c562c3",
+          "docs/research/a02-24-admission-lifecycle/retained-cycle.cjs": "ced0a426acc7e6bfde890f2c05e17e36bd19fda9",
+          "docs/research/a02-25-operational-lifecycle/scoped-work.cjs": "0b234d66d5a99937b222ee690f2cce3aec550da2",
+          "docs/research/a02-26-operational-admission/operator-endpoint.cjs": "0f33997d0fa638eefc7c46ac073ad11ab4b81696",
+          "docs/research/a02-26-operational-admission/existing-caller.cjs": "25866e2fbb2828303dc8139f6a67e478f156ac7c",
+          "docs/research/a02-26-operational-admission/history-adapter.cjs": "21dd1e60cd2841e3211d54efd42bc206ec5b4d62",
+          "docs/research/a02-26-operational-admission/retained-revisions.cjs": "f1bb5c53304493ab44efd9dca5a0c0b69d95f68f",
+          "docs/research/a02-26-operational-admission/identity-guard.cjs": "1f95e2f2fcf6a428c560183ada231f28e9765717",
+          "docs/research/a02-26-operational-admission/identity-policy.json": "eee25aa313cd83b0d80e5f2fbd7677f2d4913d84"
+        },
+        "baseline": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+        "refresh": "92d3ebf133aa1b78e643cb8d3ca602a94200b99a",
+        "scope": "Research-only scratch harness imports exact A02 source modules; no production endpoint or alternate backend.",
+        "previousSourceCommit": "f28dcde09b893f6ae19392306fac74eb84959a5e"
+      },
+      "run": [
+        {
+          "id": 48830716137,
+          "name": "Stockwatch visual audit",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 48830716130,
+          "name": "N56g expanded curated listing universe",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48830716153,
+          "name": "Final research release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "status": "Existing exact A02-27 repin + scratch control route; new native/browser acceptance pending. No real activation."
+    }
+  },
+  "rail": {
+    "head": "73037c6ea273623b776c231d0a0712b30d2d8063",
+    "branch": "research/a03-08-german-rail-followup",
+    "scope": "Subsequent candidate only; not merged or deployed; no PR until #544 released and fresh main reconciled",
+    "parent": "3768a63d3832793146143ef5f095c4fa4d7ffa68",
+    "approvedBlob": "124fc6b42d592bd1ab45856cdbac5f50e2c6e654",
+    "previous47Blob": "000110a7ab6488da6fb910259394cfddeb2a4bf8",
+    "directChecks": {
+      "valid": true,
+      "rows": true,
+      "unique": true,
+      "disjoint": true,
+      "source": true,
+      "reject_comparisonEligible": true,
+      "reject_unit": true,
+      "reject_frequency": true,
+      "reject_sourceId": true,
+      "reject_period": true
+    },
+    "passed": 10,
+    "browser": "Prepared six cases, not executed",
+    "conditions": "No automatic comparisons, no source activation, no other evidence batches."
+  },
+  "workspace": {
+    "head": "2cd70a770c78c6190ddc30e52507511ae0e701b3",
+    "scope": "Unmounted, presentation-only work. Not accepted tenant contract; no account, endpoint, state mutation, production, schedule or billing.",
+    "operatorCommit": "f36b8803bb0e28d0213f84173a682d6ceb338e72",
+    "existing": {
+      "workspaceHtml": "ec0d1601cc81fb310264132c59949d6bb08278aa",
+      "namedWorkspace": "5eda4684dabaeb2b7c15ed3173a98763a5df70fd",
+      "briefingGenerator": "18b63696d095bd1c02209bd40f78f696aa3a52d7"
+    },
+    "checks": {
+      "noSession": true,
+      "noActions": true,
+      "capabilityCount": true,
+      "duplicate": true,
+      "requestState": true,
+      "escape": true,
+      "restrictedFields": true,
+      "preferences": true,
+      "allButtonsDisabled": true,
+      "noPersistence": true
+    },
+    "passed": 10,
+    "blocker": "A02-28 exact authenticated tenant projection, role, permission and server-owned mutation/receipt schema not available. No customer route until compatible.",
+    "coordinationComment": 7628013751,
+    "a02Latest": "275f97001c746b2964beaf31be6cf65dcf285d14"
+  },
+  "blockers": [
+    "Owner exact #544 GO",
+    "New A02-27 exact-head CI and browser evidence",
+    "A02-28 archive/runtime and tenant contract; customer view unmounted; no real account state",
+    "Rights-cleared actual provider history, scheduler and D1/R2 operational acceptance",
+    "Rail candidate must reconcile after #544 and pass separate browser/release acceptance",
+    "No billing, production mutation, admission, collector activation or private data transfer"
+  ]
+}
