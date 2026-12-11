@@ -82,6 +82,8 @@ try:
         import runpy
         review=runpy.run_path(str(ROOT/"docs/research/a03-01-sector-review/browser_check_release_review.py"))
         review["run_review"](browser,base,OUT)
+        registry=runpy.run_path(str(ROOT/"docs/research/a03-01-sector-review/browser_check_registry_count.py"))
+        registry["run_registry"](browser,base)
         browser.close()
 finally:
     server.shutdown();server.server_close()
