@@ -25,8 +25,9 @@ STAGE="startup"
 def hydrate_pins():
     global STAGE
     STAGE="hydrate-pinned-git-objects"
-    origin=subprocess.check_output(["git","remote","get-url","origin"],cwd=ROOT,text=True,timeout=10).strip().rstrip("/")
-    assert origin in {"https://github.com/LordOfTheIdiot5/stockwatch","https://github.com/LordOfTheIdiot5/stockwatch.git"},"Unexpected origin"
+    origin=subprocess.check_output(["git","config","--local","--get","remote.origin.url"],cwd=ROOT,text=True,timeout=10).strip().rstrip("/").lower()
+    assert origin in {"https://github.com/lordoftheidiot5/stockwatch","https://github.com/lordoftheidiot5/stockwatch.git"},"Unexpected configured origin"
+    STAGE="fetch-missing-fixed-git-commits"
     env={**os.environ,"GIT_TERMINAL_PROMPT":"0","GIT_LFS_SKIP_SMUDGE":"1"}
     missing=[ref for ref in sorted(PIN_REFS) if subprocess.run(["git","cat-file","-e",ref+"^{commit}"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10).returncode]
     if missing:
