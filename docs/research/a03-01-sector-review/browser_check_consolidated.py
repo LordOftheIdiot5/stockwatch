@@ -82,6 +82,22 @@ def main():
     extended=bundle+[file(p["key"],git_bytes(p["ref"],p["path"],p["blob"])) for p in SUPPLEMENTS]
     assert all(not p.startswith(REVIEW) for p in Handler.manifest["files"])
     print("A03 exact data input blobs verified: 10/10",flush=True)
+    STAGE="approved-ssb-projection-parity"
+    ssb=json.loads(extended[len(bundle)]["buffer"])
+    projection=json.loads((ROOT/"data/ssb-transport-public-v1.json").read_text())
+    fields=("id","source","scope","metric","period","value","unit","status","priceBasis","periodFrequency")
+    source_fields=("url","locator","license","licenseUrl","attribution","publisher","licenseEvidence","retrievedOn","published","transformation")
+    assert projection["sourceBlob"]==SUPPLEMENTS[0]["blob"]
+    assert projection["sourceCommit"]==SUPPLEMENTS[0]["ref"]
+    assert projection["asOf"]==ssb["asOf"]
+    assert projection["approval"]=="https://github.com/LordOfTheIdiot5/stockwatch/pull/539#issuecomment-7606886624"
+    assert set(projection)=={"schemaVersion","kind","asOf","sourceCommit","sourceBlob","approval","sources","observations"}
+    assert projection["observations"]==[{k:r[k] for k in fields} for r in ssb["observations"]]
+    assert projection["sources"]=={k:{n:r[n] for n in source_fields} for k,r in ssb["sources"].items()}
+    assert len(projection["observations"])==150
+    assert "data/ssb-transport-public-v1.json" in Handler.manifest["files"]
+    print("A03 approved SSB public projection: 150/150 row parity, 3/3 source metadata parity",flush=True)
+
     STAGE="isolated-loopback-browser"
     server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
