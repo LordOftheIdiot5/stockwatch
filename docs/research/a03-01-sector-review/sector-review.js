@@ -1,4 +1,5 @@
 import {drawer,lineChart,companyUrl} from "../../../sw2/common-v2.js";
+import {mountConsolidated} from "./consolidated-view.mjs";
 import {groupTransport,selectTransport,projectVersions,priceReferences} from "./review-model.mjs";
 import {geoPoints,coordinateLayout,budgetVersions} from "./project-geo.mjs";
 import {inputKind,roadProcurement,medicineOverlay} from "./handoff-adapters.mjs";
@@ -169,3 +170,5 @@ function render(){host.replaceChildren();if(mode==="road")road();else medicine()
 let request=0;
 $("input").addEventListener("change",async e=>{if(!localReview)return;const id=++request,files=[...e.target.files];try{const next={road:null,medicine:null,index:null,geo:null,roadNO:null,roadEU:null,medicineOverlay:null};for(const file of files){if(file.size>10_000_000)throw Error("Review file exceeds size limit");const d=JSON.parse(await file.text());const kind=parseInput(d);if(next[kind])throw Error("Duplicate dataset type");next[kind]=d;}if(id!==request)return;Object.assign(state,next);$("status").textContent="Local review inputs loaded. Values remain held from publication.";render();}catch(err){if(id!==request)return;Object.assign(state,{road:null,medicine:null,index:null,geo:null,roadNO:null,roadEU:null,medicineOverlay:null});$("status").textContent="Input rejected: invalid or incompatible research file. No data retained.";render();}});
 $("clear").addEventListener("click",()=>{++request;Object.assign(state,{road:null,medicine:null,index:null,geo:null,roadNO:null,roadEU:null,medicineOverlay:null});$("input").value="";$("status").textContent="Review data cleared. All held observations unavailable.";render();});render();
+
+mountConsolidated(host,mode,localReview);
