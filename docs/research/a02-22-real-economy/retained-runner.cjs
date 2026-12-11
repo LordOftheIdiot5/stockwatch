@@ -1,0 +1,25 @@
+'use strict';
+// Offline, fixed-path verification of a signed manifest and exact raw Git blobs.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),Module=require('node:module');
+const PLATFORM='60c11c56a7a8d34a24c5061a3b35878d31f01d95';
+const PINS=Object.freeze({ssb:['502546d31b41d8328e43271d6721ca61c3d8cb76','data/ssb-transport-public-v1.json','ad1d9befc794fd1f77445ed7877f16e26f0bc3e2'],aviation:['502546d31b41d8328e43271d6721ca61c3d8cb76','data/aviation-av01.json','60e3230e98be6b74e462cf944148ccb0c43dd560'],candidate:['f907cc77ef8b7c0911d14f5b20208f78a8abacee','docs/research/a01-21-public-medicine-commercial/public-medicine-candidate.json','6ce1a79c4b7e5c967e86f63bdb99e9a42eac4cec'],approval:['a0ec89592ec4959ab1581ede5036181a9f81f905','docs/research/lead-medicine-commercial-2026-12-11/medicine-approval.json','1b0a23d95dd4c2650ea147248b005640339a3ba6'],rrNO:['38175a1a93e2a8dd72f92a80cf0b1502628163cb','docs/research/road-rail/norway-procurement-2026-12-11.json','5017d41f38b66d7d4e9c1ef93a715075257a376c'],rrEU:['38175a1a93e2a8dd72f92a80cf0b1502628163cb','docs/research/road-rail/european-procurement-2026-12-11.json','eabffccc880a64b8549152592c9f5606677bcc1a']});
+const fail=m=>{throw Error(m)};
+const canon=x=>x===null||typeof x==='string'||typeof x==='boolean'||Number.isFinite(x)?x:Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):fail('canonical input');
+const bytes=x=>Buffer.from(JSON.stringify(canon(x)));
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const blob=b=>crypto.createHash('sha1').update(Buffer.from('blob '+b.length+'\0')).update(b).digest('hex');
+const digest=x=>sha(bytes(x));
+const read=(root,name,limit)=>{const p=path.join(root,name),fd=fs.openSync(p,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW);try{const s=fs.fstatSync(fd);if(!s.isFile()||s.size>limit)fail('file bound');const b=Buffer.alloc(s.size+1);let n=0;while(n<b.length){const got=fs.readSync(fd,b,n,b.length-n,null);if(!got)break;n+=got}if(n!==s.size)fail('file changed');return b.subarray(0,n)}finally{fs.closeSync(fd)}};
+function run({root,manifest,signature,trustedKey,prior=null,priorSignature=null,expectedPriorDigest=null}){
+ if(!manifest||manifest.scope!=='retained_research_only'||manifest.asOf!=='2026-12-11'||manifest.publicationAuthorized!==false||manifest.executionAuthorized!==false||!Array.isArray(manifest.entries)||!crypto.verify(null,bytes(manifest),trustedKey,signature))fail('manifest authentication');
+ const executable=read(__dirname,'platform.cjs',100000);if(blob(executable)!==PLATFORM||manifest.executableBlob!==PLATFORM||manifest.executableSha256!==sha(executable))fail('executable pin');
+ const seen=new Set(),data={},blobs={};let total=0;for(const e of manifest.entries){const p=Object.hasOwn(PINS,e.key)?PINS[e.key]:null;if(!p||seen.has(e.key)||JSON.stringify([e.commit,e.path,e.blob])!==JSON.stringify(p)||!Number.isSafeInteger(e.size)||e.size<1||e.size>2000000)fail('input identity');seen.add(e.key);total+=e.size;if(total>6000000)fail('input budget');const b=read(root,e.key+'.json',e.size);if(b.length!==e.size||blob(b)!==e.blob||sha(b)!==e.sha256)fail('input bytes');data[e.key]=JSON.parse(b.toString('utf8'));blobs[e.key]=e.blob}
+ if(['ssb','aviation','candidate','approval'].some(k=>!seen.has(k)))fail('missing required input');
+ if(prior===null){if(expectedPriorDigest!==null||priorSignature!==null)fail('missing prior')}else if(!expectedPriorDigest||digest(prior)!==expectedPriorDigest||!crypto.verify(null,bytes(prior),trustedKey,priorSignature)||prior.scope!=='retained_research_only'||prior.executionAuthorized!==false||prior.publicationAuthorized!==false)fail('prior authentication');
+ const mod=new Module(path.join(__dirname,'platform.cjs'),module);mod.filename=path.join(__dirname,'platform.cjs');mod.paths=module.paths;mod._compile(executable.toString('utf8'),mod.filename);const p=mod.exports;
+ const inputs=Object.fromEntries(['ssb','aviation','rrNO','rrEU'].filter(k=>seen.has(k)).map(k=>[k,{data:data[k],blobs:[blobs[k]]}]));inputs.medicine={data:{candidate:data.candidate,approval:data.approval},blobs:[blobs.candidate,blobs.approval]};
+ const out=p.update({inputs,previous:prior?.state??{},asOf:manifest.asOf}),history=structuredClone(prior?.history??[]);for(const r of out.runs.filter(x=>x.status==='executed'))history.push({dataset:r.id,dependency:out.state[r.id].dependency,contentDigest:digest(out.state[r.id].packet),priorContentDigest:prior?.state[r.id]?digest(prior.state[r.id].packet):null});
+ const checkpoint={scope:'retained_research_only',generation:(prior?.generation??0)+1,priorDigest:expectedPriorDigest,manifestDigest:digest(manifest),state:out.state,history,publicationAuthorized:false,executionAuthorized:false};
+ return {checkpoint,checkpointDigest:digest(checkpoint),rows:out.rows,publicReviewRows:p.filter(out.rows,{publicOnly:true}),series:p.series(out.rows),runs:out.runs,publicationAuthorized:false,executionAuthorized:false};
+}
+module.exports={run,PINS,PLATFORM,bytes,sha,blob,digest};
