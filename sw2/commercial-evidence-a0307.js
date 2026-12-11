@@ -28,3 +28,37 @@ async function main(){const res=await fetch("data/commercial-evidence-a0307.json
  function draw(){const k=$("cr-kind").value,q=$("cr-search").value.trim().toLowerCase(),p=$("cr-period").value;let n=0;const sections=[];for(const g of groups){if(k!=="all"&&g.kind!==k)continue;const rows=g.rows.filter(r=>(p==="all"||period(g.kind,r)===p)&&Object.values(r).some(v=>String(v??"").toLowerCase().includes(q)));if(!rows.length)continue;n+=rows.length;const sec=el("section");sec.append(el("h3",labels[g.kind]),table(g.kind,rows,sources));sections.push(sec);} $("cr-rows").replaceChildren(...sections);if(!n)$("cr-rows").append(el("p","No matching approved records."));$("cr-count").textContent=n+" / "+total+" approved historical records";}
  for(const id of ["cr-kind","cr-period"])$(id).addEventListener("change",draw);$("cr-search").addEventListener("input",draw);draw();$("cr-status").textContent="Approved source-dated evidence · no automatic comparisons";$("cr-content").hidden=false;}
 if(root)main().catch(()=>{$("cr-content").hidden=true;$("cr-status").textContent="Approved historical evidence unavailable.";});
+
+
+const RAIL_METRICS=Object.freeze({total:"Total freight",domestic:"Domestic freight",cross_border_total:"Cross-border total",cross_border_dispatch:"Cross-border dispatch",cross_border_receipt:"Cross-border receipt",transit:"Transit"});
+function validateRail(d){
+ if(d?.schemaVersion!==1||d.approvalCommit!=="e5a2470ba09e0cb17245bfd8780e9e86823045e5"||d.groups?.length!==1||d.groups[0].kind!=="observations"||d.sourceReview?.length!==1||d.sourceReview[0].id!=="de-rail"||!Array.isArray(d.conditions))throw Error("Invalid rail approval projection");
+ const rows=d.groups[0].rows,keys=new Set(),ids=new Set();
+ if(!Array.isArray(rows)||rows.length!==60)throw Error("Invalid rail count");
+ for(const r of rows){
+  if(r.id!=="destatis:rail-freight-mass:"+r.metric+":"+r.period||r.dataset!=="destatis-rail-freight-mass"||r.seriesId!=="DE:rail-freight-mass:"+r.metric||r.geo!=="DE"||r.sector!=="road_rail"||!Object.hasOwn(RAIL_METRICS,r.metric)||!/^20(1[6-9]|2[0-5])$/.test(r.period)||r.frequency!=="annual"||r.unit!=="1000 tonnes"||r.precision!=="1000 tonnes"||r.vintage!=="2026-04"||r.sourceFlag!==null||r.comparisonEligible!==false||r.sourceId!=="de-rail"||!Number.isInteger(r.value)||r.value<0||!r.scope||!r.limitation||ids.has(r.id)||keys.has(r.metric+":"+r.period))throw Error("Unapproved rail observation");
+  ids.add(r.id);keys.add(r.metric+":"+r.period);
+ }
+ return new Map(d.sourceReview.map(s=>[s.id,s]));
+}
+
+
+async function mountRail(root){
+ const get=id=>root.querySelector("#gr-"+id);
+ try{
+  const res=await fetch("data/commercial-evidence-a0310-rail.json",{cache:"no-cache",credentials:"omit"});
+  if(!res.ok)throw Error("Unavailable");
+  const d=await res.json(),sources=validateRail(d),rows=d.groups[0].rows;
+  options(get("metric"),Object.entries(RAIL_METRICS));options(get("period"),[...new Set(rows.map(r=>r.period))].sort().map(y=>[y,y]));
+  get("conditions").replaceChildren(...d.conditions.map(c=>el("p",c)));
+  function draw(){
+   const metric=get("metric").value,period=get("period").value;
+   const filtered=rows.filter(r=>(metric==="all"||r.metric===metric)&&(period==="all"||r.period===period));
+   get("rows").replaceChildren(table("observations",filtered,sources));
+   get("count").textContent=filtered.length+" / 60 approved German rail observations";
+  }
+  for(const id of ["metric","period"])get(id).addEventListener("change",draw);
+  draw();get("status").textContent="Annual reported freight mass · not tonne-km · no automatic comparison";get("content").hidden=false;
+ }catch{get("content").hidden=true;get("status").textContent="Approved German railway evidence unavailable.";}
+}
+const railRoot=document.getElementById("german-rail-evidence");if(railRoot)mountRail(railRoot);

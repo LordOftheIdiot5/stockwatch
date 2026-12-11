@@ -1,0 +1,21 @@
+{
+  "scope": "Subsequent candidate only; not merged or deployed; no PR until #544 released and fresh main reconciled",
+  "parent": "3768a63d3832793146143ef5f095c4fa4d7ffa68",
+  "approvedBlob": "124fc6b42d592bd1ab45856cdbac5f50e2c6e654",
+  "previous47Blob": "000110a7ab6488da6fb910259394cfddeb2a4bf8",
+  "directChecks": {
+    "valid": true,
+    "rows": true,
+    "unique": true,
+    "disjoint": true,
+    "source": true,
+    "reject_comparisonEligible": true,
+    "reject_unit": true,
+    "reject_frequency": true,
+    "reject_sourceId": true,
+    "reject_period": true
+  },
+  "passed": 10,
+  "browser": "Prepared six cases, not executed",
+  "conditions": "No automatic comparisons, no source activation, no other evidence batches."
+}

@@ -26,3 +26,16 @@
 #cr-rows details{max-width:280px}
 #cr-rows details a{overflow-wrap:anywhere}
 .cr-scroll-hint{font-size:13px}
+
+/* A03-10 follow-up: same source table layout as approved historical evidence. */
+/* A03-08 historical evidence: readable headers, constrained local scrolling. */
+#german-rail-evidence,#gr-rows,#gr-rows>section{min-width:0;max-width:100%}
+#gr-rows .sp-table{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+#gr-rows table{width:max-content;min-width:100%;table-layout:auto}
+#gr-rows th{min-width:90px;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+#gr-rows td{min-width:90px;max-width:280px;white-space:normal;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+#gr-rows td:first-child{min-width:100px}
+#gr-rows td:last-child{min-width:160px}
+#gr-rows details{max-width:280px}
+#gr-rows details a{overflow-wrap:anywhere}
+.cr-scroll-hint{font-size:13px}
