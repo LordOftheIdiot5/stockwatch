@@ -1,0 +1,7 @@
+PASS exact retained input blobs and 521 stable unique listing IDs
+PASS existing eight queue routes on both retained vintages preserve identities
+PASS existing five supplemental routes produce 6773 applicable slots per retained vintage
+PASS no retained licensed history is promoted or fabricated
+PASS duplicate identity and wrong benchmark shape rejected by existing contracts
+PASS supplemental routes reject unbound or publication-authorized evidence
+{"node":"v22.16.0","checks":6,"benchmark":521,"retainedVintages":2,"applicableSlotsPerVintage":6773,"licensedHistoryListings":0,"providerCalls":0,"admissionExecuted":false,"scope":"native existing queue and supplemental route read-only compatibility; not lifecycle/runtime/provider acceptance"}
