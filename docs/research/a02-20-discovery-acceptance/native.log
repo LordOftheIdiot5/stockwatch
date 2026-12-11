@@ -1,0 +1,18 @@
+PASS both algorithms execute, one event
+PASS unchanged replay skips both and state digest identical
+PASS one changed input executes only dependent algorithm
+PASS tampered input rejected
+PASS future source pin rejected
+PASS tampered signature rejected
+PASS prior state digest mismatch rejected
+PASS duplicate algorithm rejected
+PASS missing result stays historical, no new briefing event
+PASS future finding rejected
+PASS atomic local CAS and stale writer rejection
+PASS point in time excludes revised and future snapshots
+PASS exact financial row accepted in review
+PASS wrong CIK rejected
+PASS impossible date rejected even if policy digest matches
+PASS duplicate claims quarantined
+PASS no policy or historical alias held
+17/17 native tests passed
