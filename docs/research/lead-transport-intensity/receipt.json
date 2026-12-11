@@ -1,0 +1,553 @@
+{
+  "asOf": "2026-12-11",
+  "input": {
+    "commit": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+    "path": "data/ssb-transport-public-v1.json",
+    "blob": "ad1d9befc794fd1f77445ed7877f16e26f0bc3e2"
+  },
+  "checks": [
+    {
+      "name": "six retained comparisons",
+      "pass": true
+    },
+    {
+      "name": "all evidence IDs resolve and unique per comparison",
+      "pass": true
+    },
+    {
+      "name": "exact decomposition",
+      "pass": true
+    },
+    {
+      "name": "Q2 opposing indicator",
+      "pass": true
+    },
+    {
+      "name": "Q2 change expected",
+      "pass": true
+    },
+    {
+      "name": "annual opposing indicator",
+      "pass": true
+    },
+    {
+      "name": "no publication or execution",
+      "pass": true
+    },
+    {
+      "name": "deterministic replay",
+      "pass": true
+    },
+    {
+      "name": "wrong unit",
+      "pass": true
+    },
+    {
+      "name": "duplicate ID",
+      "pass": true
+    },
+    {
+      "name": "duplicate cell different ID",
+      "pass": true
+    },
+    {
+      "name": "missing cell",
+      "pass": true
+    },
+    {
+      "name": "zero denominator",
+      "pass": true
+    },
+    {
+      "name": "negative value",
+      "pass": true
+    },
+    {
+      "name": "null value",
+      "pass": true
+    },
+    {
+      "name": "100% empty",
+      "pass": true
+    },
+    {
+      "name": "explicit comparison hold",
+      "pass": true
+    },
+    {
+      "name": "non-observed cell",
+      "pass": true
+    },
+    {
+      "name": "period frequency",
+      "pass": true
+    },
+    {
+      "name": "different season",
+      "pass": true
+    },
+    {
+      "name": "mixed frequency",
+      "pass": true
+    },
+    {
+      "name": "reverse comparison",
+      "pass": true
+    },
+    {
+      "name": "future cutoff",
+      "pass": true
+    },
+    {
+      "name": "invalid cutoff",
+      "pass": true
+    },
+    {
+      "name": "invalid scope",
+      "pass": true
+    },
+    {
+      "name": "wrong source date",
+      "pass": true
+    },
+    {
+      "name": "wrong source licence",
+      "pass": true
+    },
+    {
+      "name": "price basis mismatch",
+      "pass": true
+    }
+  ],
+  "passed": 28,
+  "total": 28,
+  "method": "Direct JS on connector-returned parsed retained input; not native Node/CI or independent raw-byte SHA verification.",
+  "results": [
+    {
+      "id": "transport_intensity_v1|NO_lorries_national|2021|2025",
+      "scope": "NO_lorries_national",
+      "prior": "2021",
+      "current": "2025",
+      "frequency": "year",
+      "knownFrom": "2026-12-11",
+      "sourceUrl": "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil",
+      "attribution": "Statistics Norway; selected values transcribed by Nordl; transformations indicated",
+      "priorValues": {
+        "vehicle_distance": 1961.3,
+        "freight_work": 20395.7,
+        "freight_mass": 261.1,
+        "empty_distance_share": 29.1,
+        "average_haul": 78.1,
+        "effectiveLoadTonnes": 10.399072044052415,
+        "loadedLoadTonnes": 14.667238426025975,
+        "impliedHaulKm": 78.11451551129835,
+        "ids": [
+          "lorry|NO_lorries_national|vehicle_distance|2021|observed",
+          "lorry|NO_lorries_national|freight_work|2021|observed",
+          "lorry|NO_lorries_national|freight_mass|2021|observed",
+          "lorry|NO_lorries_national|empty_distance_share|2021|observed",
+          "lorry|NO_lorries_national|average_haul|2021|observed"
+        ]
+      },
+      "currentValues": {
+        "vehicle_distance": 2051,
+        "freight_work": 22008.1,
+        "freight_mass": 252.4,
+        "empty_distance_share": 27.9,
+        "average_haul": 87.2,
+        "effectiveLoadTonnes": 10.730424183325207,
+        "loadedLoadTonnes": 14.882696509466305,
+        "impliedHaulKm": 87.19532488114103,
+        "ids": [
+          "lorry|NO_lorries_national|vehicle_distance|2025|observed",
+          "lorry|NO_lorries_national|freight_work|2025|observed",
+          "lorry|NO_lorries_national|freight_mass|2025|observed",
+          "lorry|NO_lorries_national|empty_distance_share|2025|observed",
+          "lorry|NO_lorries_national|average_haul|2025|observed"
+        ]
+      },
+      "changes": {
+        "vehicle_distance": 4.573497170244223,
+        "freight_work": 7.905587942556513,
+        "freight_mass": -3.3320566832631293,
+        "average_haul": 11.651728553137009,
+        "effectiveLoadTonnes": 3.1863625703247633,
+        "loadedLoadTonnes": 1.4689751211653723,
+        "impliedHaulKm": 11.624996084792016,
+        "emptySharePP": -1.2000000000000028
+      },
+      "decomposition": {
+        "workLogChange": 7.6086473095894505,
+        "distanceLogChange": 4.471996040491531,
+        "nonEmptyFractionLogChange": 1.6783610752821767,
+        "loadedIntensityLogChange": 1.4582901938157258,
+        "residual": 1.709743457922741e-14
+      },
+      "reviewFlags": {
+        "opposingEmptyAndLoadedIntensity": false
+      },
+      "classification": "descriptive_research_only",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "limitations": [
+        "Rounded aggregate observations; not vehicle-level measurements, load factor, capacity utilization or profitability.",
+        "Same-season fixed source table and scope; no causal interpretation. Log contributions sum exactly by construction. Five-point screen is exploratory, not calibrated."
+      ]
+    },
+    {
+      "id": "transport_intensity_v1|NO_lorries_national|2024|2025",
+      "scope": "NO_lorries_national",
+      "prior": "2024",
+      "current": "2025",
+      "frequency": "year",
+      "knownFrom": "2026-12-11",
+      "sourceUrl": "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil",
+      "attribution": "Statistics Norway; selected values transcribed by Nordl; transformations indicated",
+      "priorValues": {
+        "vehicle_distance": 2149.2,
+        "freight_work": 22332.7,
+        "freight_mass": 254.9,
+        "empty_distance_share": 27.7,
+        "average_haul": 87.6,
+        "effectiveLoadTonnes": 10.391168806997953,
+        "loadedLoadTonnes": 14.372294338863004,
+        "impliedHaulKm": 87.61357395056885,
+        "ids": [
+          "lorry|NO_lorries_national|vehicle_distance|2024|observed",
+          "lorry|NO_lorries_national|freight_work|2024|observed",
+          "lorry|NO_lorries_national|freight_mass|2024|observed",
+          "lorry|NO_lorries_national|empty_distance_share|2024|observed",
+          "lorry|NO_lorries_national|average_haul|2024|observed"
+        ]
+      },
+      "currentValues": {
+        "vehicle_distance": 2051,
+        "freight_work": 22008.1,
+        "freight_mass": 252.4,
+        "empty_distance_share": 27.9,
+        "average_haul": 87.2,
+        "effectiveLoadTonnes": 10.730424183325207,
+        "loadedLoadTonnes": 14.882696509466305,
+        "impliedHaulKm": 87.19532488114103,
+        "ids": [
+          "lorry|NO_lorries_national|vehicle_distance|2025|observed",
+          "lorry|NO_lorries_national|freight_work|2025|observed",
+          "lorry|NO_lorries_national|freight_mass|2025|observed",
+          "lorry|NO_lorries_national|empty_distance_share|2025|observed",
+          "lorry|NO_lorries_national|average_haul|2025|observed"
+        ]
+      },
+      "changes": {
+        "vehicle_distance": -4.569142006327931,
+        "freight_work": -1.4534740537418323,
+        "freight_mass": -0.9807767752059604,
+        "average_haul": -0.45662100456620447,
+        "effectiveLoadTonnes": 3.2648432782535597,
+        "loadedLoadTonnes": 3.5512922193860375,
+        "impliedHaulKm": -0.477379303877945,
+        "emptySharePP": 0.1999999999999993
+      },
+      "decomposition": {
+        "workLogChange": -1.4641404697595528,
+        "distanceLogChange": -4.676820078228574,
+        "nonEmptyFractionLogChange": -0.2770084873815601,
+        "loadedIntensityLogChange": 3.4896880958505987,
+        "residual": -1.7319479184152442e-14
+      },
+      "reviewFlags": {
+        "opposingEmptyAndLoadedIntensity": false
+      },
+      "classification": "descriptive_research_only",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "limitations": [
+        "Rounded aggregate observations; not vehicle-level measurements, load factor, capacity utilization or profitability.",
+        "Same-season fixed source table and scope; no causal interpretation. Log contributions sum exactly by construction. Five-point screen is exploratory, not calibrated."
+      ]
+    },
+    {
+      "id": "transport_intensity_v1|NO_lorries_national|2025-Q2|2026-Q2",
+      "scope": "NO_lorries_national",
+      "prior": "2025-Q2",
+      "current": "2026-Q2",
+      "frequency": "quarter",
+      "knownFrom": "2026-12-11",
+      "sourceUrl": "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil",
+      "attribution": "Statistics Norway; selected values transcribed by Nordl; transformations indicated",
+      "priorValues": {
+        "vehicle_distance": 512.2,
+        "freight_work": 5637.8,
+        "freight_mass": 66.8,
+        "empty_distance_share": 29.6,
+        "average_haul": 84.4,
+        "effectiveLoadTonnes": 11.007028504490433,
+        "loadedLoadTonnes": 15.634983671151184,
+        "impliedHaulKm": 84.39820359281438,
+        "ids": [
+          "lorry|NO_lorries_national|vehicle_distance|2025-Q2|observed",
+          "lorry|NO_lorries_national|freight_work|2025-Q2|observed",
+          "lorry|NO_lorries_national|freight_mass|2025-Q2|observed",
+          "lorry|NO_lorries_national|empty_distance_share|2025-Q2|observed",
+          "lorry|NO_lorries_national|average_haul|2025-Q2|observed"
+        ]
+      },
+      "currentValues": {
+        "vehicle_distance": 534,
+        "freight_work": 5800.6,
+        "freight_mass": 71.4,
+        "empty_distance_share": 29.5,
+        "average_haul": 81.3,
+        "effectiveLoadTonnes": 10.862546816479401,
+        "loadedLoadTonnes": 15.407867824793476,
+        "impliedHaulKm": 81.24089635854341,
+        "ids": [
+          "lorry|NO_lorries_national|vehicle_distance|2026-Q2|observed",
+          "lorry|NO_lorries_national|freight_work|2026-Q2|observed",
+          "lorry|NO_lorries_national|freight_mass|2026-Q2|observed",
+          "lorry|NO_lorries_national|empty_distance_share|2026-Q2|observed",
+          "lorry|NO_lorries_national|average_haul|2026-Q2|observed"
+        ]
+      },
+      "changes": {
+        "vehicle_distance": 4.25614994142911,
+        "freight_work": 2.8876512114654584,
+        "freight_mass": 6.886227544910195,
+        "average_haul": -3.6729857819905343,
+        "effectiveLoadTonnes": -1.3126311788153266,
+        "loadedLoadTonnes": -1.4526132622496468,
+        "impliedHaulKm": -3.740964973026728,
+        "emptySharePP": -0.10000000000000142
+      },
+      "decomposition": {
+        "workLogChange": 2.846744198730171,
+        "distanceLogChange": 4.168066519476979,
+        "nonEmptyFractionLogChange": 0.14194466542265144,
+        "loadedIntensityLogChange": -1.4632669861694525,
+        "residual": -7.105427357601002e-15
+      },
+      "reviewFlags": {
+        "opposingEmptyAndLoadedIntensity": false
+      },
+      "classification": "descriptive_research_only",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "limitations": [
+        "Rounded aggregate observations; not vehicle-level measurements, load factor, capacity utilization or profitability.",
+        "Same-season fixed source table and scope; no causal interpretation. Log contributions sum exactly by construction. Five-point screen is exploratory, not calibrated."
+      ]
+    },
+    {
+      "id": "transport_intensity_v1|NO_lorries_international|2021|2025",
+      "scope": "NO_lorries_international",
+      "prior": "2021",
+      "current": "2025",
+      "frequency": "year",
+      "knownFrom": "2026-12-11",
+      "sourceUrl": "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil",
+      "attribution": "Statistics Norway; selected values transcribed by Nordl; transformations indicated",
+      "priorValues": {
+        "vehicle_distance": 138.7,
+        "freight_work": 2161.7,
+        "freight_mass": 5.3,
+        "empty_distance_share": 25,
+        "average_haul": 407.8,
+        "effectiveLoadTonnes": 15.585436193222783,
+        "loadedLoadTonnes": 20.78058159096371,
+        "impliedHaulKm": 407.86792452830184,
+        "ids": [
+          "lorry|NO_lorries_international|vehicle_distance|2021|observed",
+          "lorry|NO_lorries_international|freight_work|2021|observed",
+          "lorry|NO_lorries_international|freight_mass|2021|observed",
+          "lorry|NO_lorries_international|empty_distance_share|2021|observed",
+          "lorry|NO_lorries_international|average_haul|2021|observed"
+        ]
+      },
+      "currentValues": {
+        "vehicle_distance": 113.3,
+        "freight_work": 1519.7,
+        "freight_mass": 4.5,
+        "empty_distance_share": 26.1,
+        "average_haul": 337.4,
+        "effectiveLoadTonnes": 13.41306266548985,
+        "loadedLoadTonnes": 18.1502877746818,
+        "impliedHaulKm": 337.7111111111111,
+        "ids": [
+          "lorry|NO_lorries_international|vehicle_distance|2025|observed",
+          "lorry|NO_lorries_international|freight_work|2025|observed",
+          "lorry|NO_lorries_international|freight_mass|2025|observed",
+          "lorry|NO_lorries_international|empty_distance_share|2025|observed",
+          "lorry|NO_lorries_international|average_haul|2025|observed"
+        ]
+      },
+      "changes": {
+        "vehicle_distance": -18.312905551550106,
+        "freight_work": -29.698848128787525,
+        "freight_mass": -15.094339622641506,
+        "average_haul": -17.263364394310944,
+        "effectiveLoadTonnes": -13.938483984667528,
+        "loadedLoadTonnes": -12.657460065630088,
+        "impliedHaulKm": -17.2008655739053,
+        "emptySharePP": 1.1000000000000014
+      },
+      "decomposition": {
+        "workLogChange": -35.23820022244476,
+        "distanceLogChange": -20.227415928682525,
+        "nonEmptyFractionLogChange": -1.4775285582154403,
+        "loadedIntensityLogChange": -13.533255735546792,
+        "residual": -3.552713678800501e-15
+      },
+      "reviewFlags": {
+        "opposingEmptyAndLoadedIntensity": false
+      },
+      "classification": "descriptive_research_only",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "limitations": [
+        "Rounded aggregate observations; not vehicle-level measurements, load factor, capacity utilization or profitability.",
+        "Same-season fixed source table and scope; no causal interpretation. Log contributions sum exactly by construction. Five-point screen is exploratory, not calibrated."
+      ]
+    },
+    {
+      "id": "transport_intensity_v1|NO_lorries_international|2024|2025",
+      "scope": "NO_lorries_international",
+      "prior": "2024",
+      "current": "2025",
+      "frequency": "year",
+      "knownFrom": "2026-12-11",
+      "sourceUrl": "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil",
+      "attribution": "Statistics Norway; selected values transcribed by Nordl; transformations indicated",
+      "priorValues": {
+        "vehicle_distance": 130.8,
+        "freight_work": 1721.3,
+        "freight_mass": 4.5,
+        "empty_distance_share": 33.8,
+        "average_haul": 380.9,
+        "effectiveLoadTonnes": 13.15978593272171,
+        "loadedLoadTonnes": 19.878830714081133,
+        "impliedHaulKm": 382.5111111111111,
+        "ids": [
+          "lorry|NO_lorries_international|vehicle_distance|2024|observed",
+          "lorry|NO_lorries_international|freight_work|2024|observed",
+          "lorry|NO_lorries_international|freight_mass|2024|observed",
+          "lorry|NO_lorries_international|empty_distance_share|2024|observed",
+          "lorry|NO_lorries_international|average_haul|2024|observed"
+        ]
+      },
+      "currentValues": {
+        "vehicle_distance": 113.3,
+        "freight_work": 1519.7,
+        "freight_mass": 4.5,
+        "empty_distance_share": 26.1,
+        "average_haul": 337.4,
+        "effectiveLoadTonnes": 13.41306266548985,
+        "loadedLoadTonnes": 18.1502877746818,
+        "impliedHaulKm": 337.7111111111111,
+        "ids": [
+          "lorry|NO_lorries_international|vehicle_distance|2025|observed",
+          "lorry|NO_lorries_international|freight_work|2025|observed",
+          "lorry|NO_lorries_international|freight_mass|2025|observed",
+          "lorry|NO_lorries_international|empty_distance_share|2025|observed",
+          "lorry|NO_lorries_international|average_haul|2025|observed"
+        ]
+      },
+      "changes": {
+        "vehicle_distance": -13.379204892966367,
+        "freight_work": -11.712078080520527,
+        "freight_mass": 0,
+        "average_haul": -11.420320294040431,
+        "effectiveLoadTonnes": 1.9246265407582897,
+        "loadedLoadTonnes": -8.695395439807852,
+        "impliedHaulKm": -11.712078080520538,
+        "emptySharePP": -7.699999999999996
+      },
+      "decomposition": {
+        "workLogChange": -12.456687233790062,
+        "distanceLogChange": -14.363027098913777,
+        "nonEmptyFractionLogChange": 11.003236501119353,
+        "loadedIntensityLogChange": -9.096896635995641,
+        "residual": 3.552713678800501e-15
+      },
+      "reviewFlags": {
+        "opposingEmptyAndLoadedIntensity": true
+      },
+      "classification": "descriptive_research_only",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "limitations": [
+        "Rounded aggregate observations; not vehicle-level measurements, load factor, capacity utilization or profitability.",
+        "Same-season fixed source table and scope; no causal interpretation. Log contributions sum exactly by construction. Five-point screen is exploratory, not calibrated."
+      ]
+    },
+    {
+      "id": "transport_intensity_v1|NO_lorries_international|2025-Q2|2026-Q2",
+      "scope": "NO_lorries_international",
+      "prior": "2025-Q2",
+      "current": "2026-Q2",
+      "frequency": "quarter",
+      "knownFrom": "2026-12-11",
+      "sourceUrl": "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil",
+      "attribution": "Statistics Norway; selected values transcribed by Nordl; transformations indicated",
+      "priorValues": {
+        "vehicle_distance": 27.5,
+        "freight_work": 425.2,
+        "freight_mass": 1.1,
+        "empty_distance_share": 32.5,
+        "average_haul": 375.2,
+        "effectiveLoadTonnes": 15.461818181818181,
+        "loadedLoadTonnes": 22.906397306397302,
+        "impliedHaulKm": 386.5454545454545,
+        "ids": [
+          "lorry|NO_lorries_international|vehicle_distance|2025-Q2|observed",
+          "lorry|NO_lorries_international|freight_work|2025-Q2|observed",
+          "lorry|NO_lorries_international|freight_mass|2025-Q2|observed",
+          "lorry|NO_lorries_international|empty_distance_share|2025-Q2|observed",
+          "lorry|NO_lorries_international|average_haul|2025-Q2|observed"
+        ]
+      },
+      "currentValues": {
+        "vehicle_distance": 26.8,
+        "freight_work": 406.5,
+        "freight_mass": 1.2,
+        "empty_distance_share": 22,
+        "average_haul": 351.6,
+        "effectiveLoadTonnes": 15.167910447761194,
+        "loadedLoadTonnes": 19.446039035591273,
+        "impliedHaulKm": 338.75,
+        "ids": [
+          "lorry|NO_lorries_international|vehicle_distance|2026-Q2|observed",
+          "lorry|NO_lorries_international|freight_work|2026-Q2|observed",
+          "lorry|NO_lorries_international|freight_mass|2026-Q2|observed",
+          "lorry|NO_lorries_international|empty_distance_share|2026-Q2|observed",
+          "lorry|NO_lorries_international|average_haul|2026-Q2|observed"
+        ]
+      },
+      "changes": {
+        "vehicle_distance": -2.5454545454545396,
+        "freight_work": -4.397930385700843,
+        "freight_mass": 9.090909090909083,
+        "average_haul": -6.289978678038366,
+        "effectiveLoadTonnes": -1.9008614032377968,
+        "loadedLoadTonnes": -15.106514675878868,
+        "impliedHaulKm": -12.36476952022577,
+        "emptySharePP": -10.5
+      },
+      "decomposition": {
+        "workLogChange": -4.497571747992755,
+        "distanceLogChange": -2.5784117155714554,
+        "nonEmptyFractionLogChange": 14.45812288111075,
+        "loadedIntensityLogChange": -16.377282913532053,
+        "residual": 3.552713678800501e-15
+      },
+      "reviewFlags": {
+        "opposingEmptyAndLoadedIntensity": true
+      },
+      "classification": "descriptive_research_only",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "limitations": [
+        "Rounded aggregate observations; not vehicle-level measurements, load factor, capacity utilization or profitability.",
+        "Same-season fixed source table and scope; no causal interpretation. Log contributions sum exactly by construction. Five-point screen is exploratory, not calibrated."
+      ]
+    }
+  ]
+}
