@@ -1,0 +1,20 @@
+{
+  "base": {
+    "commit": "97f411116e125ebde126f41cfc77b9e45c35d8da",
+    "path": ".github/workflows/cf-m03-m04-consolidated.yml",
+    "blob": "a5ac6449475b6f79c7dd4a1f53d6a5e8fe7df84e"
+  },
+  "changes": [
+    "one exact internal branch allowlist entry",
+    "one branch-scoped isolated step, timeout 8 minutes"
+  ],
+  "checks": [
+    "exact existing base blob",
+    "original byte parity after reversing two additions",
+    "existing install wrangler@4.164.0 unchanged",
+    "existing dry-run/test, job timeout, recovery, permissions and triggers unchanged",
+    "no workflow file edited, no dispatch"
+  ],
+  "caveat": "Review only. The proposed workflow is stored outside .github; require owner scope/cost and exact candidate approval before applying. Secret-variable check is defense in depth, not proof no secret injection; no secrets referenced. npm/workerd resolution and D1 runtime are unverified until actual approved job. No new workflow or scheduler.",
+  "executionAuthorized": false
+}
