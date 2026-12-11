@@ -1,0 +1,26 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {EXTRA,route,extend,canonicalPath,plan,checkBytes}=require('./research.cjs');
+const crypto=require('node:crypto');
+let n=0;function test(name,f){f();console.log('PASS '+name);n++;}
+const listed={id:'candidate:A',kind:'listed'},unlisted={id:'candidate:B',kind:'unlisted'};
+const ev={subjectId:listed.id,capability:'issuer_identity',blob:'a'.repeat(40),commit:'b'.repeat(40),path:'data/a.json',recordId:'a',publicationAuthorized:false,executionAuthorized:false};
+const slots=Object.fromEntries([...Object.keys(EXTRA),...Array.from({length:8},(_,i)=>'old'+i)].map(k=>[k,{}]));
+const benchmark={originalCount:500,gridCount:21,rows:Array.from({length:521},(_,i)=>({id:'listing:'+i,cohort:i<500?'original500':'grid21',benchmarkMember:true,executionAuthorized:false,publicationAuthorized:false,slots}))};
+const body=Buffer.from('abc'),entry={path:'data/a.json',size:3,sha256:crypto.createHash('sha256').update(body).digest('hex')};
+test('all listed routes applicable and held',()=>{for(const k of Object.keys(EXTRA)){const r=route(listed,k);assert.equal(r.applicable,true);assert.equal(r.executionAuthorized,false);assert.equal(r.publicationAuthorized,false);}});
+test('unlisted market-only routes unavailable',()=>assert.equal(Object.keys(EXTRA).filter(k=>route(unlisted,k).applicable).length,3));
+test('unknown listing status not presumed unlisted',()=>assert.equal(route({id:'unknown',kind:'unknown'},'corporate_actions').applicable,null));
+test('evidence pins retained',()=>assert.equal(route(listed,'issuer_identity',[ev]).refs[0].blob,ev.blob));
+test('foreign evidence rejected',()=>assert.throws(()=>route(unlisted,'issuer_identity',[ev])));
+test('authority escalation rejected',()=>assert.throws(()=>route(listed,'issuer_identity',[{...ev,publicationAuthorized:true}])));
+test('duplicate evidence rejected',()=>assert.throws(()=>route(listed,'issuer_identity',[ev,ev])));
+test('benchmark 2605 routes, no mutation',()=>{const before=JSON.stringify(benchmark);const x=extend(benchmark);assert.equal(x.rows.flatMap(r=>r.routes).length,2605);assert.equal(JSON.stringify(benchmark),before);});
+test('cohort substitution rejected',()=>{const x=structuredClone(benchmark);x.rows[0].cohort='grid21';assert.throws(()=>extend(x));});
+test('duplicate benchmark rejected',()=>{const x=structuredClone(benchmark);x.rows[1].id=x.rows[0].id;assert.throws(()=>extend(x));});
+test('unsafe manifest paths rejected',()=>{for(const p of ['../a','./a','a//b','a/%2f','a\\b','/a','a?b','a/..','a.'])assert.throws(()=>canonicalPath(p));});
+test('manifest duplicate and case collision rejected',()=>{assert.throws(()=>plan([entry,entry],[]));assert.throws(()=>plan([entry,{...entry,path:'DATA/A.json'}],[]));});
+test('excluded overlap rejected',()=>assert.throws(()=>plan([entry],[entry.path])));
+test('budget bounded before execution',()=>{assert.equal(plan([entry],['private/a']).bytes,8);assert.throws(()=>plan([entry],[],{maxBytes:7}));assert.throws(()=>plan([entry],[],{maxRequests:1}));});
+test('exact bytes only',()=>{assert(checkBytes(entry,body));assert(!checkBytes(entry,Buffer.from('abd')));assert(!checkBytes(entry,Buffer.from('abcd')));});
+console.log(`${n}/${n} native fixture tests passed`);
