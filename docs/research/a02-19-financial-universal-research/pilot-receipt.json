@@ -1,0 +1,756 @@
+{
+  "method": "direct V8 on prior retained review pilot records; not independent legal identity verification or provider execution",
+  "source": {
+    "path": "docs/research/a02-18-manifest-company-integration/secondary-queue-pilot-receipt.json",
+    "commit": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+    "blob": "e7c10c7a0ce953bdc1c930a003b9bd98c274bf81"
+  },
+  "adapterBlob": "9422c5be6d3fb5c77b275caef7f914d584643470",
+  "counts": {
+    "companies": 5,
+    "totalSlots": 65,
+    "applicableSlots": 57,
+    "newReviewSlots": 25,
+    "newApplicableSlots": 21,
+    "authorized": 0
+  },
+  "rows": [
+    {
+      "id": "EUZ.DE",
+      "name": "Eckert & Ziegler SE",
+      "kind": "listed",
+      "benchmarkMember": true,
+      "previousSlots": {
+        "identity": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_identity",
+          "executionAuthorized": false
+        },
+        "price": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "historical_prices": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "news": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "match_issuer_and_collect",
+          "executionAuthorized": false
+        },
+        "financials": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_issuer_then_collect_filings",
+          "executionAuthorized": false
+        },
+        "sector": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "classification_present",
+          "executionAuthorized": false
+        },
+        "description": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "build_source_linked_profile",
+          "executionAuthorized": false
+        },
+        "operating": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "review_sector_metrics",
+          "executionAuthorized": false
+        }
+      },
+      "newRoutes": [
+        {
+          "subjectId": "EUZ.DE",
+          "capability": "issuer_identity",
+          "scope": "issuer",
+          "queue": "legal_identity",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "EUZ.DE",
+          "capability": "corporate_actions",
+          "scope": "security",
+          "queue": "lifecycle",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "EUZ.DE",
+          "capability": "earnings_dividends",
+          "scope": "listing",
+          "queue": "calendar",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "EUZ.DE",
+          "capability": "contracts_capacity",
+          "scope": "issuer",
+          "queue": "contract_capacity",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "EUZ.DE",
+          "capability": "briefing",
+          "scope": "entity",
+          "queue": "edition_input",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        }
+      ],
+      "applicable": 13,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false
+    },
+    {
+      "id": "grid:XSWX:SRAIL",
+      "name": "Stadler Rail AG",
+      "kind": "listed",
+      "benchmarkMember": false,
+      "previousSlots": {
+        "identity": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_identity",
+          "executionAuthorized": false
+        },
+        "price": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "historical_prices": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "news": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "match_issuer_and_collect",
+          "executionAuthorized": false
+        },
+        "financials": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_issuer_then_collect_filings",
+          "executionAuthorized": false
+        },
+        "sector": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "classification_present",
+          "executionAuthorized": false
+        },
+        "description": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "build_source_linked_profile",
+          "executionAuthorized": false
+        },
+        "operating": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "review_sector_metrics",
+          "executionAuthorized": false
+        }
+      },
+      "newRoutes": [
+        {
+          "subjectId": "grid:XSWX:SRAIL",
+          "capability": "issuer_identity",
+          "scope": "issuer",
+          "queue": "legal_identity",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "grid:XSWX:SRAIL",
+          "capability": "corporate_actions",
+          "scope": "security",
+          "queue": "lifecycle",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "grid:XSWX:SRAIL",
+          "capability": "earnings_dividends",
+          "scope": "listing",
+          "queue": "calendar",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "grid:XSWX:SRAIL",
+          "capability": "contracts_capacity",
+          "scope": "issuer",
+          "queue": "contract_capacity",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "grid:XSWX:SRAIL",
+          "capability": "briefing",
+          "scope": "entity",
+          "queue": "edition_input",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        }
+      ],
+      "applicable": 13,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false
+    },
+    {
+      "id": "grid:XETR:PTP",
+      "name": "Pentixapharm Holding AG",
+      "kind": "listed",
+      "benchmarkMember": false,
+      "previousSlots": {
+        "identity": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_identity",
+          "executionAuthorized": false
+        },
+        "price": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "historical_prices": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "news": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "match_issuer_and_collect",
+          "executionAuthorized": false
+        },
+        "financials": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_issuer_then_collect_filings",
+          "executionAuthorized": false
+        },
+        "sector": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "classification_present",
+          "executionAuthorized": false
+        },
+        "description": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "build_source_linked_profile",
+          "executionAuthorized": false
+        },
+        "operating": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "review_sector_metrics",
+          "executionAuthorized": false
+        }
+      },
+      "newRoutes": [
+        {
+          "subjectId": "grid:XETR:PTP",
+          "capability": "issuer_identity",
+          "scope": "issuer",
+          "queue": "legal_identity",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "grid:XETR:PTP",
+          "capability": "corporate_actions",
+          "scope": "security",
+          "queue": "lifecycle",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "grid:XETR:PTP",
+          "capability": "earnings_dividends",
+          "scope": "listing",
+          "queue": "calendar",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "grid:XETR:PTP",
+          "capability": "contracts_capacity",
+          "scope": "issuer",
+          "queue": "contract_capacity",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "grid:XETR:PTP",
+          "capability": "briefing",
+          "scope": "entity",
+          "queue": "edition_input",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        }
+      ],
+      "applicable": 13,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false
+    },
+    {
+      "id": "org:NO:917082308",
+      "name": "Bane NOR SF",
+      "kind": "unlisted",
+      "benchmarkMember": false,
+      "previousSlots": {
+        "identity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "price": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "historical_prices": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "news": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "financials": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "sector": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "description": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "operating": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        }
+      },
+      "newRoutes": [
+        {
+          "subjectId": "org:NO:917082308",
+          "capability": "issuer_identity",
+          "scope": "issuer",
+          "queue": "legal_identity",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "org:NO:917082308",
+          "capability": "corporate_actions",
+          "scope": "security",
+          "queue": "lifecycle",
+          "applicable": false,
+          "state": "not_applicable",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "org:NO:917082308",
+          "capability": "earnings_dividends",
+          "scope": "listing",
+          "queue": "calendar",
+          "applicable": false,
+          "state": "not_applicable",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "org:NO:917082308",
+          "capability": "contracts_capacity",
+          "scope": "issuer",
+          "queue": "contract_capacity",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "org:NO:917082308",
+          "capability": "briefing",
+          "scope": "entity",
+          "queue": "edition_input",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        }
+      ],
+      "applicable": 9,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false
+    },
+    {
+      "id": "org:NO:814630722",
+      "name": "Sykehusbygg HF",
+      "kind": "unlisted",
+      "benchmarkMember": false,
+      "previousSlots": {
+        "identity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "price": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "historical_prices": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "news": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "financials": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "sector": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "description": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "operating": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        }
+      },
+      "newRoutes": [
+        {
+          "subjectId": "org:NO:814630722",
+          "capability": "issuer_identity",
+          "scope": "issuer",
+          "queue": "legal_identity",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "org:NO:814630722",
+          "capability": "corporate_actions",
+          "scope": "security",
+          "queue": "lifecycle",
+          "applicable": false,
+          "state": "not_applicable",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "org:NO:814630722",
+          "capability": "earnings_dividends",
+          "scope": "listing",
+          "queue": "calendar",
+          "applicable": false,
+          "state": "not_applicable",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "org:NO:814630722",
+          "capability": "contracts_capacity",
+          "scope": "issuer",
+          "queue": "contract_capacity",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        },
+        {
+          "subjectId": "org:NO:814630722",
+          "capability": "briefing",
+          "scope": "entity",
+          "queue": "edition_input",
+          "applicable": true,
+          "state": "await_evidence",
+          "refs": [],
+          "admissionAuthorized": false,
+          "executionAuthorized": false,
+          "collectionAuthorized": false,
+          "retentionAuthorized": false,
+          "derivedResearchAuthorized": false,
+          "publicationAuthorized": false,
+          "commercialRedistributionAuthorized": false
+        }
+      ],
+      "applicable": 9,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false
+    }
+  ],
+  "admissionAuthorized": false,
+  "executionAuthorized": false,
+  "collectionAuthorized": false,
+  "retentionAuthorized": false,
+  "derivedResearchAuthorized": false,
+  "publicationAuthorized": false,
+  "commercialRedistributionAuthorized": false
+}
