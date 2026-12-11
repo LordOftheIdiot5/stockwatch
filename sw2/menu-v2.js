@@ -16,7 +16,7 @@
     ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks-v2.html"], ["Unlisted companies", "unlisted.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
     ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare companies", "terminal-v2.html?tab=co"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
     ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["News & filings desk", "news.html"], ["Earnings calendar", "calendar.html"]]],
-    ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities-v2.html"], ["Materials", "materials-v2.html"], ["Housing", "housing-v2.html"], ["Shipping & freight", "shipping-v2.html"]]],
+    ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities-v2.html"], ["Materials", "materials-v2.html"], ["Housing", "housing-v2.html"], ["Shipping & freight", "shipping-v2.html"], ["Aviation & air freight", "aviation-v2.html"], ["Road & Railroads", "road-rail-v2.html"], ["Medicine", "medicine-v2.html"]]],
     ["Data", [["Coverage & datasets", "index.html#data"], ["Search", "search.html"], ["Data products", "data-products.html"], ["Research methodology", "research.html"], ["Data health", "health.html"], ["About Stockwatch", "welcome.html"]]],
   ];
   // The phone drawer keeps three sections, as the classic scripts expect.
@@ -27,6 +27,9 @@
     "materials-v2.html": "Mineral geography, facilities, production and reserves",
     "housing-v2.html": "European housing prices, financing, affordability and construction",
     "shipping-v2.html": "Maritime atlas, cargo, freight and charter scenarios",
+    "aviation-v2.html": "Airline economics, air cargo, aircraft manufacturing, materials and fuel",
+    "road-rail-v2.html": "Transport and construction research, existing sector listings and infrastructure evidence coverage",
+    "medicine-v2.html": "Healthcare, pharmaceuticals, medical technology and evidence coverage",
     "index.html": "Today's market: map of every tracked company, the day's headline, news and the sector heatmap",
     "workspace-v2.html": "Your watchlist, the day in numbers, biggest movers, sectors, Taiwan indices, economic charts and new filings",
     "stocks-v2.html": "Screener over every tracked listing: filter by exchange, sector and price source, sort by move, surprise or volume",

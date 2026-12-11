@@ -1,0 +1,83 @@
+"""Candidate public routes + isolated company intake. No held source inputs or provider calls."""
+import json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[3]
+REVIEW="docs/research/a03-01-sector-review/"
+def run_public_sector(browser,base):
+    manifest=json.loads((ROOT/"scripts/public-pages-manifest-v122.json").read_text())
+    required={"road-rail-v2.html","medicine-v2.html","sw2/sector-public-v1.js","sw2/sector-public-v1.css","sw2/ssb-transport-public-v1.js","data/ssb-transport-public-v1.json"}
+    assert required <= set(manifest["files"])
+    assert not any(p.startswith(REVIEW) for p in manifest["files"])
+    rows=[r for name in ("listing-coverage-v1.json","grid-listing-expansion-v1.json") for r in json.loads((ROOT/"data"/name).read_text())["records"]]
+    ssb=json.loads((ROOT/"data/ssb-transport-public-v1.json").read_text())
+    assert len(ssb["observations"])==150
+    assert len({r["id"] for r in ssb["observations"]})==150
+    groups={}
+    for r in ssb["observations"]:
+        k=json.dumps([r["source"],r["scope"],r["metric"],r["unit"],r["periodFrequency"],r["priceBasis"]],separators=(",",":"))
+        groups.setdefault(k,[]).append(r)
+    assert len(groups)==34
+    for width in (1440,375):
+        page=browser.new_page(viewport={"width":width,"height":1000},reduced_motion="reduce")
+        page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+        for path,sectors in (("road-rail-v2.html",{"Construction"}),("medicine-v2.html",{"Pharma & medtech","Healthcare services"})):
+            page.goto(base+"index.html")
+            if width==375:
+                page.locator(".sw2-menu").click()
+                nav="#sw2-drawer"
+            else:nav=".sw2-nav"
+            page.locator(nav+" a[href='"+path+"']").click()
+            page.wait_for_url(base+path)
+            page.locator("#sp-list tbody tr").first.wait_for()
+            expected=len({r["id"] for r in rows if r.get("sector") in sectors})
+            assert page.locator("#sp-count").inner_text()==str(expected)
+            assert page.locator("#sp-list tbody tr").count()==expected
+            assert page.locator(".sw2-nav a").count()==32
+            assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")==path
+            assert page.locator("input[type=file]").count()==0
+            assert page.locator("#sp-list a").first.get_attribute("href").startswith("company-preview.html?id=")
+            if path=="road-rail-v2.html":
+                page.locator("#ssb-controls").wait_for(state="visible")
+                assert page.locator("#ssb-total").inner_text()=="150"
+                assert page.locator("#ssb-series option").count()==34
+                for key,series in groups.items():
+                    page.locator("#ssb-series").select_option(key)
+                    page.locator("#ssb-range").select_option("all")
+                    assert page.locator("#ssb-rows tr").count()==len(series)
+                    assert page.locator("#ssb-source").inner_text().find("Statistics Norway")>=0
+                    assert page.locator("#ssb-source a[href='https://creativecommons.org/licenses/by/4.0/']").count()==1
+                    page.locator("#ssb-range").select_option("1")
+                    latest=max(int(r["period"][:4]) for r in series)
+                    assert page.locator("#ssb-rows tr").count()==sum(int(r["period"][:4])==latest for r in series)
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+                assert page.locator("#ssb-chart svg").count()==1 or "unavailable" in page.locator("#ssb-chart").inner_text().lower()
+            else:
+                assert page.locator("#ssb-controls").count()==0
+            page.locator("#sp-search").fill("NO_MATCH_A03_FIXTURE")
+            assert page.locator("#sp-list tbody tr").count()==0
+            page.locator("#sp-search").fill("")
+            assert page.locator("#sp-list tbody tr").count()==expected
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        page.route("**/data/ssb-transport-public-v1.json",lambda r:r.abort())
+        page.goto(base+"road-rail-v2.html")
+        page.get_by_text("Official transport statistics unavailable.",exact=True).wait_for()
+        assert page.locator("#ssb-controls").is_hidden()
+        assert page.locator("#ssb-total").inner_text()=="Unavailable"
+        page.unroute("**/data/ssb-transport-public-v1.json")
+        page.goto(base+REVIEW+"company-intake.html")
+        page.locator("#prepare").wait_for()
+        page.wait_for_function("!document.getElementById('prepare').disabled")
+        page.locator("[name=name]").fill("Synthetic intake fixture")
+        page.locator("[name=kind]").select_option("unlisted")
+        page.locator("[name=country]").fill("NO")
+        page.locator("[name=registrationNumber]").fill("fixture-only")
+        page.locator("[name=source]").fill("https://example.invalid/identity")
+        page.locator("#prepare").click()
+        assert "No admission or execution authorized" in page.locator("#intake-status").inner_text()
+        assert not page.locator("#save-request").is_disabled()
+        assert "price: not applicable" in page.locator("#intake-capabilities").inner_text()
+        page.locator("[name=name]").fill("Changed input")
+        assert page.locator("#save-request").is_disabled()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        page.close()
+    print("A03 public sector and intake checks: 34 SSB series, period filters and outage at two widths; two public routes and held intake",flush=True)

@@ -34,11 +34,17 @@ def main():
        rows=index['datasets']
        assert page.locator('#dpi-datasets').inner_text()==f"{len(rows):,}"
        assert page.locator('#dpi-records').inner_text()==f"{sum(r['records'] for r in rows if isinstance(r.get('records'),int) and r['records']>=0):,}"
-       assert page.locator('.sw2-nav a').count()==29
+       assert page.locator(".sw2-nav a").count()==32
+       assert page.locator(".sw2-nav a[href='aviation-v2.html']").count()==1
+       assert page.locator(".sw2-nav a[href='road-rail-v2.html']").count()==1
+       assert page.locator(".sw2-nav a[href='medicine-v2.html']").count()==1
        assert page.locator('.sw2-nav a[aria-current=page]').get_attribute('href')=='data-products-v2.html'
        if width==375:
         page.locator('.sw2-menu').click()
-        assert page.locator('#sw2-drawer a').count()==29
+        assert page.locator("#sw2-drawer a").count()==32
+        assert page.locator("#sw2-drawer a[href='aviation-v2.html']").count()==1
+        assert page.locator("#sw2-drawer a[href='road-rail-v2.html']").count()==1
+        assert page.locator("#sw2-drawer a[href='medicine-v2.html']").count()==1
         page.locator('.sw2-menu').click()
        states=sorted({r['status'] for r in rows if r.get('status')})
        assert states
