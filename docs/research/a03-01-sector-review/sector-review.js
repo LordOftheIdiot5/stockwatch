@@ -1,6 +1,7 @@
 import {drawer,lineChart,companyUrl} from "../../../sw2/common-v2.js";
 import {groupTransport,selectTransport,projectVersions,priceReferences} from "./review-model.mjs";
 import {geoPoints,coordinateLayout,budgetVersions} from "./project-geo.mjs";
+import {listingIds,existingListing,projectCommercialEvidence,relationshipEvidence,candidateEvidence,findingEvidence} from "./commercial-evidence.mjs";
 const $=id=>document.getElementById(id), mode=document.body.dataset.sector, host=$("content");
 const localReview=location.protocol==="http:"&&["127.0.0.1","localhost","[::1]"].includes(location.hostname);
 const reviewRoot="docs/research/a03-01-sector-review/";
@@ -67,7 +68,7 @@ function projects(versions,kind){
  const filters=add(s,"div",undefined,"sr-controls");let pick,query;const output=add(s,"div");const stages=[...new Set(versions.map(v=>text(v.record.stage)))].sort();
  function draw(){
   output.replaceChildren();const term=query.value.trim().toLowerCase();const chosen=versions.filter(({record:r})=>(pick.value==="all"||text(r.stage)===pick.value)&&(!term||[r.name,r.id,r.buyer,r.stage].some(v=>String(v??"").toLowerCase().includes(term))));
-  geography(output,chosen);investment(output,chosen);
+  geography(output,chosen);investment(output,chosen);projectContracts(output,chosen);
   table(output,["Project / source version","Buyer / operator","Reported stage","Event / disclosed / target","Budget and other observations","Documented contractors / suppliers","Evidence"],chosen.map(({record:r,origin})=>{
    const details=node("div");if(r.budget!=null)add(details,"p",[r.budget,r.currency??"Currency unavailable",r.budgetBasis??"Basis unavailable"].join(" · "));
    for(const o of Array.isArray(r.observations)?r.observations:[])if(Number.isFinite(o.value))add(details,"p",[label(o.metric),o.value,o.unit,o.basis].map(text).join(" · "));
@@ -102,10 +103,44 @@ function investment(parent,versions){
  add(section,"p","Individual reported budget observations only. Different cost bases and source versions are not added together or interpreted as actual spending.","sr-meta");
  table(section,["Project / version","Reported amount","Currency / unit","Cost basis","Disclosed","Evidence"],rows.map(r=>[r.name+" · "+r.origin,r.value.toLocaleString("en-GB",{maximumFractionDigits:3}),r.unit,r.basis,r.date,link(r.source,"Original evidence")]));
 }
-const existing=Object.freeze({"Eckert & Ziegler SE":"EUZ.DE","Elekta AB":"EKTA-B.ST","Ion Beam Applications SA":"IBAB.BR","Thor Medical ASA":"TRMED.OL"});
+function commercialCompany(name,id){
+ if(!id)return node("span",name+" · no verified listing link");
+ const a=node("a",name+" ("+id+")");a.href=companyUrl(id);return a;
+}
+function projectContracts(parent,versions){
+ const section=add(parent,"section",undefined,"sr-investment");add(section,"h3","Project contractor and equipment evidence");
+ const rows=projectCommercialEvidence(versions);
+ add(section,"p",rows.length+" distinct project-role-source records. These are reported relationships, not a total of awarded contracts. Contract amounts are unavailable in this register.","nk-source");
+ table(section,["Project","Reported category","Company / organization","Evidence role","Retained versions","Source"],rows.map(r=>[r.projectName,r.kind,commercialCompany(r.name,r.listingId),r.role,r.origins.join(", "),link(r.source,"Original evidence")]));
+}
+function commercialResearch(medicine){
+ const section=panel("Commercial relationships and research findings","Reported relationships retain the original role description. Joint ventures, installation updates, financing and supply agreements are not interchangeable with awarded contracts.");
+ const rows=relationshipEvidence(medicine),filters=add(section,"div",undefined,"sr-controls"),output=add(section,"div");
+ const field=add(filters,"label");add(field,"span","Search reported relationships");const q=add(field,"input");q.type="search";
+ function draw(){
+  output.replaceChildren();const term=q.value.trim().toLowerCase(),visible=rows.filter(r=>[r.party,r.counterparty,r.role].some(x=>x.toLowerCase().includes(term)));
+  add(output,"p",visible.length+" of "+rows.length+" reported relationship records · no disclosed contract amounts in this view.","nk-source");
+  table(output,["Reported party","Counterparty","Reported relationship","Source"],visible.map(r=>[commercialCompany(r.party,r.listingId),r.counterparty,r.role,link(r.source,"Evidence")]));
+ }
+ q.addEventListener("input",draw);draw();
+ const candidates=candidateEvidence(medicine);
+ add(section,"h3","Company admission candidates");
+ add(section,"p","Candidates remain in review. No listing admission, inferred parent-company mapping or supplier status is created here.","sr-meta");
+ table(section,["Candidate","Identity / review status","Source"],candidates.map(r=>[r.name,r.status,link(r.source,"Evidence")]));
+ add(section,"h3","Research findings and counter-evidence");
+ add(section,"p","Held research observations, not investment recommendations. Evidence links are retained; independent verification and publication approval remain outstanding.","sr-meta");
+ const findings=findingEvidence(medicine);
+ if(!findings.length)empty(section,"No eligible findings loaded.");
+ const grid=add(section,"div",undefined,"sr-grid");
+ for(const f of findings){
+  const card=add(grid,"article",undefined,"nk-card");add(card,"h4",f.name);add(card,"p",f.finding);add(card,"p","Counter-evidence: "+f.counterEvidence,"sr-meta");
+  const sources=add(card,"div",undefined,"sr-jump");f.sources.forEach((url,i)=>sources.append(link(url,"Evidence "+(i+1))));
+ }
+}
+const existing=listingIds;
 function companies(rows,kind){const s=panel("Company research","Only exact existing listing IDs link to the common company workspace. Candidate admissions remain held. No issuer-specific page or implied supplier relationship.");
  const items=kind==="medicine"?rows.length?rows.map(c=>c.name):Object.keys(existing).concat("Pentixapharm Holding AG"):["Stadler Rail","Bane NOR SF"];
- table(s,["Company","Shared research interface"],items.map(name=>{const id=Object.hasOwn(existing,name)?existing[name]:null;if(!id)return [name,"Candidate — identity/admission review required"];const a=node("a","Open common company workspace ("+id+")");a.href=companyUrl(id);return [name,a];}));
+ table(s,["Company","Shared research interface"],items.map(name=>{const id=existingListing(name);if(!id)return [name,"Candidate — identity/admission review required"];const a=node("a","Open common company workspace ("+id+")");a.href=companyUrl(id);return [name,a];}));
 }
 function medicine(){
  const d=state.medicine;projects(projectVersions(state.index,d,"medicine"),"medicine");
@@ -118,8 +153,7 @@ function medicine(){
  const timeline=panel("Clinical trials and regulatory milestones","A registration or regulatory event is not proof of clinical efficacy. Trial leads without verified status or results remain incomplete.");
  table(timeline,["Event date","Intervention / sponsor","Jurisdiction","Event","Evidence"],array(d,"milestones").sort((a,b)=>text(a.eventDate).localeCompare(text(b.eventDate))).map(r=>[r.eventDate,text(r.intervention)+" / "+text(r.sponsor),r.jurisdiction,r.event,link(r.source,"Regulator evidence")]));
  table(timeline,["Trial ID","Name","Intervention","Status","Results","Evidence"],array(d,"trials").map(r=>[r.id,r.name,r.intervention,r.status,r.results??"Not verified",link(r.source,"Registry lead")]));
- const oncology=panel("Oncology, nuclear medicine and technology","Reported suppliers and customers are not inferred from geography or product similarity.");
- table(oncology,["Supplier","Customer","Reported role","Source"],array(d,"relationships").map(r=>[r.supplier,r.customer,r.role,link(r.source,"Evidence")]));
+ commercialResearch(d);
  const shortage=panel("Manufacturing and medicine shortages","Reported potential supply problems are not verified actual shortages or facility-level inventories.");
  table(shortage,["Market","Year","Reported metric","Value","Source"],array(d,"shortages").map(r=>[r.market,r.year,r.metric,r.value,link(r.source,"Regulator evidence")]));
  companies(array(d,"companies"),"medicine");
