@@ -1,0 +1,170 @@
+{
+  "a01_27": {
+    "commit": "ac1bc2917ab6bf8511b32eead9a8b73c22529d80",
+    "blob": "e293a0126d6fbfbd86885732d3f12d7bf9618290",
+    "disposition": "prior 14 holds retained; Thor and counterparties labels pending"
+  },
+  "a01_28": {
+    "commit": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+    "blob": "2124b580371302da851e12b499aefa79b5f82082"
+  },
+  "thor": {
+    "legalName": "Thor Medical ASA",
+    "orgNumber": "994297422",
+    "ticker": "TRMED",
+    "isin": "NO0010597883",
+    "lei": "5967007LIEEXZXG6DK30",
+    "sourceIds": [
+      "thor-reg",
+      "thor-list",
+      "thor-marf"
+    ],
+    "status": "candidate only; A02 match frozen registry before proposing admission; direct GLEIF and venue/share-class record and grants pending"
+  },
+  "sources": [
+    {
+      "id": "thor-reg",
+      "sourceDate": null,
+      "url": "https://virksomhet.brreg.no/en/oppslag/enheter/994297422",
+      "locator": "official entity lookup 994297422",
+      "observedOn": "2026-12-11",
+      "rights": "public register evidence; automated use and downstream rights review held",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false
+    },
+    {
+      "id": "thor-list",
+      "sourceDate": "2026-03-27",
+      "url": "https://live.euronext.com/en/products/equities/company-news/2026-03-27-thor-medical-asa-annual-report-2025",
+      "locator": "issuer listing report; ticker TRMED",
+      "observedOn": "2026-12-11",
+      "rights": "public issuer/filing facts; retention and redistribution permission not established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false
+    },
+    {
+      "id": "thor-marf",
+      "sourceDate": "2026-03-02",
+      "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/03/02/667305_20260302%20-%20TRMED%20-%20MAR%20share%20lending%20-%20primary%20insider%20notification.pdf",
+      "locator": "indexed MAR issuer/ISIN/LEI fields only; no visual claim",
+      "observedOn": "2026-12-11",
+      "rights": "public issuer/filing facts; retention and redistribution permission not established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "admissionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "retentionAuthorized": false,
+      "derivedResearchAuthorized": false,
+      "publicationAuthorized": false,
+      "commercialRedistributionAuthorized": false
+    }
+  ],
+  "benchmarkChecks": [
+    {
+      "commit": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "inventoryBlob": "a5da83c0865c087ce484bcf92798161a1422b106",
+      "gridBlob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad",
+      "uniqueListings": 521,
+      "existing": {
+        "id": "TRMED.OL",
+        "name": "Thor Medical",
+        "venue": "Oslo",
+        "group": "monitored",
+        "mic": "XOSL",
+        "isin": null,
+        "figi": "BBG006S3S8T0",
+        "figiStatus": "directory_exact_match",
+        "identityStatus": "figi_and_mic",
+        "priceStatus": "scanner",
+        "priceDate": "2026-12-10",
+        "licensedHistory": false,
+        "sector": "Pharma & medtech",
+        "sectorStatus": "existing_editorial",
+        "descriptionAvailable": false,
+        "newsRecords": 13,
+        "newsAssociation": "exact_archive_ticker_only",
+        "fundamentalsAvailable": false,
+        "operatingMetricsAvailable": false,
+        "next": "identity_evidence"
+      },
+      "licensedHistory": 0
+    },
+    {
+      "commit": "92d3ebf133aa1b78e643cb8d3ca602a94200b99a",
+      "inventoryBlob": "09079f37136c6933f711eea3ac809480fff0dc8b",
+      "gridBlob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad",
+      "uniqueListings": 521,
+      "existing": {
+        "id": "TRMED.OL",
+        "name": "Thor Medical",
+        "venue": "Oslo",
+        "group": "monitored",
+        "mic": "XOSL",
+        "isin": null,
+        "figi": "BBG006S3S8T0",
+        "figiStatus": "directory_exact_match",
+        "identityStatus": "figi_and_mic",
+        "priceStatus": "scanner",
+        "priceDate": "2026-12-11",
+        "licensedHistory": false,
+        "sector": "Pharma & medtech",
+        "sectorStatus": "existing_editorial",
+        "descriptionAvailable": false,
+        "newsRecords": 13,
+        "newsAssociation": "exact_archive_ticker_only",
+        "fundamentalsAvailable": false,
+        "operatingMetricsAvailable": false,
+        "next": "identity_evidence"
+      },
+      "licensedHistory": 0
+    },
+    {
+      "commit": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+      "inventoryBlob": "df81a44ce8adbae0b44a190bdf1598a33c0fd917",
+      "gridBlob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad",
+      "uniqueListings": 521,
+      "existing": {
+        "id": "TRMED.OL",
+        "name": "Thor Medical",
+        "venue": "Oslo",
+        "group": "monitored",
+        "mic": "XOSL",
+        "isin": null,
+        "figi": "BBG006S3S8T0",
+        "figiStatus": "directory_exact_match",
+        "identityStatus": "figi_and_mic",
+        "priceStatus": "scanner",
+        "priceDate": "2026-12-11",
+        "licensedHistory": false,
+        "sector": "Pharma & medtech",
+        "sectorStatus": "existing_editorial",
+        "descriptionAvailable": false,
+        "newsRecords": 13,
+        "newsAssociation": "exact_archive_ticker_only",
+        "fundamentalsAvailable": false,
+        "operatingMetricsAvailable": false,
+        "next": "identity_evidence"
+      },
+      "licensedHistory": 0
+    }
+  ],
+  "decision": "existing TRMED.OL, enrichment review only; proposed organization number/ISIN/LEI not promoted; direct register and source rights approval still needed",
+  "admissionAuthorized": false,
+  "executionAuthorized": false,
+  "publicationAuthorized": false
+}
