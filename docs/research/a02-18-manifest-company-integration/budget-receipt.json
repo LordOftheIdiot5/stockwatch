@@ -1,0 +1,30 @@
+{
+  "scope": "direct JS prototype tests; no trusted metadata, signature verification, network, absolute process kill or production integration",
+  "inventoryBlob": "faaa26c41ab30b496932c36d3ac22972f460ff01",
+  "plan": {
+    "maxBody": 112859446,
+    "maxRequests": 824,
+    "attempts": 2,
+    "deadlineSeconds": 900,
+    "activationAuthorized": false
+  },
+  "checks": [
+    "exact projected budget",
+    "duplicate manifest path",
+    "noncanonical path",
+    "private exclusion overlap",
+    "body cap",
+    "request cap",
+    "transient first retry",
+    "permanent mismatch no retry",
+    "second attempt no retry",
+    "deadline enforced at planning boundary",
+    "changed generation no retry",
+    "retry-after cap",
+    "structural binding",
+    "wrong run attempt",
+    "wrong artifact digest",
+    "missing deployment",
+    "no activation"
+  ]
+}
