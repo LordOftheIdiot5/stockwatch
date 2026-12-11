@@ -1,0 +1,24 @@
+{
+  "version": "A01-18-review-only",
+  "a03Pinned": "ec6999c0c34b61a4aee468d02042ff07c2273b0d",
+  "status": "proposed to A03 via PR; not agreed or production-approved",
+  "base": "A01-17 dataset unchanged",
+  "collections": {
+    "prices": "one package/market/price type/version per id; dateBasis mandatory; effective date may be month or null; never coerce month to day; preserve prior references",
+    "annualCostReferences": "separate annual cost context, not SKU or cross-market price comparison",
+    "reimbursementEvents": "indication scope and decision vs effective date separate",
+    "projects": "stable project ids; historical stage snapshots; unknown budget/delivery null; no summing overlapping scope",
+    "procurements": "OCID/notice versions; signed vs intention, typical system price not contract value; commissioning distinct from delivery",
+    "events": "issuer reported milestone; no efficacy, eventDate may be null; supersede A01-17 c-flash-first by matching semantic event, not double count",
+    "candidates": "no routes without reviewed stockwatch identity"
+  },
+  "publicProjection": "zero rows authorized; use unavailable states; no raw held data in DOM/API/search",
+  "chartRules": [
+    "same market/currency/package/form/strength/priceType",
+    "actual effective periods only; historical indexed evidence labelled",
+    "never plot rejected proposals or annual-cost references as retail history",
+    "do not infer current price",
+    "no reimbursement amount inference from tariff or subsidy base"
+  ],
+  "review": "Lead/A02 rights and data acceptance; A03 acknowledges contract before integration"
+}
