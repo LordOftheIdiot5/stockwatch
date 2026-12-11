@@ -1,0 +1,164 @@
+{
+  "method": "direct V8 exact connector source execution, not native",
+  "source": {
+    "commit": "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+    "path": "docs/research/lead-discovery-engine/discover.cjs",
+    "blob": "42a112608e55540d3e0bdc5209e7f81f0af48a8b"
+  },
+  "expectedBlob": "7ee19322a4e3ddf64445d3d8e68aad15a206bb3c",
+  "pins": [
+    {
+      "key": "financial",
+      "commit": "72eeec4236dabd03eceb84563a647b6d0851015c",
+      "path": "docs/research/road-rail/infrastructure-issuer-financials-2026-12-11.json",
+      "blob": "d1d510c7ad1ea20d3efe35c2e4855f80276ebecb"
+    },
+    {
+      "key": "transport",
+      "commit": "72eeec4236dabd03eceb84563a647b6d0851015c",
+      "path": "docs/research/lead-release-projection-2026-12-11/ssb-transport-candidate.json",
+      "blob": "1f1c87962c1f4405f6127e6caa3c980827f0a4c2"
+    },
+    {
+      "key": "medicine",
+      "commit": "db971046c9567a6e2304fd050a1aa4fb8f3920f6",
+      "path": "docs/research/a01-18-historical-medicine-prices/dataset.json",
+      "blob": "2ed50740de4e55295ce20d4370a2aff7d59b4547"
+    }
+  ],
+  "checks": {
+    "exact": true,
+    "replay": true,
+    "early": true,
+    "duplicate": true,
+    "currencyMutationChangesResult": true,
+    "definitionMutationChangesResult": true
+  },
+  "negativeControls": {
+    "rowExecutionAuthorityIgnored": true,
+    "duplicateSourceAccepted": true,
+    "futureObservedOnIgnored": true
+  },
+  "counts": {
+    "findings": 12,
+    "skips": 11
+  },
+  "findings": [
+    {
+      "id": "D01-v1|backlog_divergence|grk|2026-09-30",
+      "metrics": {
+        "revenueGrowthPct": -8.15004519433563,
+        "backlogGrowthPct": 56.118266978922705,
+        "gapPP": 64.26831217325834
+      }
+    },
+    {
+      "id": "D01-v1|cash_conversion_deterioration|grk|2026-09-30",
+      "metrics": {
+        "profitGrowthPct": 34.84536082474228,
+        "cashChangePct": -142.75782155272304,
+        "cashDeltaMillions": -123.19999999999999,
+        "profitMetric": "adjusted_ebit",
+        "cashMetric": "operating_free_cash_flow",
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "D01-v1|cash_conversion_deterioration|peab|2026-09-30",
+      "metrics": {
+        "profitGrowthPct": 26.68711656441718,
+        "cashChangePct": -66.34563937934725,
+        "cashDeltaMillions": -1240,
+        "profitMetric": "ebit",
+        "cashMetric": "cash_flow_before_financing",
+        "currency": "SEK"
+      }
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "metrics": {
+        "changePct": 138.3177570093458,
+        "before": 107,
+        "after": 255,
+        "currency": "GBP",
+        "strength": "10 mg/0.6 ml"
+      }
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|12.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "metrics": {
+        "changePct": 170.49180327868854,
+        "before": 122,
+        "after": 330,
+        "currency": "GBP",
+        "strength": "12.5 mg/0.6 ml"
+      }
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|15 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "metrics": {
+        "changePct": 170.49180327868854,
+        "before": 122,
+        "after": 330,
+        "currency": "GBP",
+        "strength": "15 mg/0.6 ml"
+      }
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|2.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "metrics": {
+        "changePct": 44.565217391304344,
+        "before": 92,
+        "after": 133,
+        "currency": "GBP",
+        "strength": "2.5 mg/0.6 ml"
+      }
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "metrics": {
+        "changePct": 95.65217391304348,
+        "before": 92,
+        "after": 180,
+        "currency": "GBP",
+        "strength": "5 mg/0.6 ml"
+      }
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|7.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "metrics": {
+        "changePct": 138.3177570093458,
+        "before": 107,
+        "after": 255,
+        "currency": "GBP",
+        "strength": "7.5 mg/0.6 ml"
+      }
+    },
+    {
+      "id": "D01-v1|orders_sales_imbalance|ht|2026-09-30",
+      "metrics": {
+        "multiple": 1.5165844541996998
+      }
+    },
+    {
+      "id": "D01-v1|transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025",
+      "metrics": {
+        "growthPct": -11.712078080520527,
+        "current": 1519.7,
+        "prior": 1721.3,
+        "unit": "million_tonne_km"
+      }
+    },
+    {
+      "id": "D01-v1|transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025",
+      "metrics": {
+        "growthPct": -13.379204892966367,
+        "current": 113.3,
+        "prior": 130.8,
+        "unit": "million_vehicle_km"
+      }
+    }
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
