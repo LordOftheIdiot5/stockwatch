@@ -1,0 +1,23 @@
+{
+  "method": "direct V8",
+  "originals": {
+    "anomalies": "743b48c31926317c516bc258c81c926a1b972b7e",
+    "register": "7c25e08a369bd7c6e364ae9e0fe1a83cf1d03ab9"
+  },
+  "pins": {
+    "permits": "39aec1dd2cb4a4cd63691afa81ff04de23abee3f",
+    "transport": "1f1c87962c1f4405f6127e6caa3c980827f0a4c2",
+    "d01": "7ee19322a4e3ddf64445d3d8e68aad15a206bb3c",
+    "d02": "1c06a3ba5f5c83aa94a20bd8f357bb8a30fc82dd",
+    "d03": "868eaa9ae087dd851601385c943a38d30e2fcedd",
+    "register": "305d778f8c41624cac7101558fa35b3048edbe4f"
+  },
+  "checks": {
+    "exactD03": true,
+    "exactRegister": true,
+    "unit": true,
+    "futureFinding": true,
+    "priorTamper": true,
+    "validPrior": true
+  }
+}
