@@ -1,0 +1,8 @@
+PASS exact existing schema and first actual retained metadata revision
+PASS identical replay leaves all three tables unchanged
+PASS failed lineage rolls back revision and receipt atomically
+PASS second actual retained metadata revision preserves prior revision
+PASS conflicting same revision ID rejected
+BLOCKER existing insert guards do not prevent direct UPDATE; production immutability requires writer ACL or reviewed schema guard
+BLOCKER schema has NOT NULL value and no scoped current-revision CAS pointer; generic archive contract not yet compatible
+{"sqlite": "3.46.1", "passes": 5, "blockers": 2, "scope": "in-memory existing schema, actual retained coverage metadata; no D1/R2 service or live mutation"}
