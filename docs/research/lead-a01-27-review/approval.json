@@ -1,0 +1,180 @@
+{
+  "asOf": "2026-12-11",
+  "schemaVersion": 1,
+  "pin": {
+    "commit": "ac1bc2917ab6bf8511b32eead9a8b73c22529d80",
+    "path": "docs/research/a01-27-commercial-demand/commercial-demand.json",
+    "blob": "e293a0126d6fbfbd86885732d3f12d7bf9618290"
+  },
+  "scope": "16 source-vintage factual rows; content GO conditional on full semantic corpus reconciliation",
+  "publicationAuthorized": true,
+  "collectionAuthorized": false,
+  "retentionAuthorized": false,
+  "executionAuthorized": false,
+  "admissionAuthorized": false,
+  "groups": [
+    {
+      "kind": "observations",
+      "ids": [
+        "a01-27:FI:road_rail:rail_passenger_journeys:2023",
+        "a01-27:FI:road_rail:rail_freight_mass:2023",
+        "a01-27:FI:road_rail:rail_freight_distance:2023",
+        "a01-27:FI:road_rail:rail_passenger_distance:2023",
+        "a01-27:FI:aviation:airport_passengers:2023",
+        "a01-27:FI:aviation:helsinki_airport_passengers:2023",
+        "a01-27:FI:aviation:airport_freight_and_mail:2023",
+        "a01-27:FI:aviation:airport_passengers:2024",
+        "a01-27:FI:aviation:helsinki_airport_passengers:2024",
+        "a01-27:FI:aviation:airport_freight_and_mail:2024",
+        "a01-27:FI:aviation:airport_passengers:2025",
+        "a01-27:FI:aviation:helsinki_airport_passengers:2025",
+        "a01-27:FI:aviation:airport_freight_and_mail:2025",
+        "a01-27:DE:medicine:inpatient_cases:2019",
+        "a01-27:DE:medicine:average_stay:1991",
+        "a01-27:DE:medicine:bed_occupancy:2024"
+      ],
+      "fields": [
+        "id",
+        "sourceId",
+        "geo",
+        "sector",
+        "period",
+        "frequency",
+        "metric",
+        "value",
+        "unit",
+        "precision",
+        "scope",
+        "vintage",
+        "observedOn",
+        "comparisonEligible"
+      ]
+    }
+  ],
+  "duplicateAliases": [
+    {
+      "id": "a01-27:DE:medicine:hospitals:2025",
+      "existingId": "de-hospital25|DE|hospitals|2025",
+      "relationship": "corroborating source; do not create second logical observation",
+      "note": null
+    },
+    {
+      "id": "a01-27:DE:medicine:beds:2025",
+      "existingId": "de-hospital25|DE|hospital beds|2025",
+      "relationship": "corroborating source; do not create second logical observation",
+      "note": null
+    },
+    {
+      "id": "a01-27:DE:medicine:inpatient_cases:2025",
+      "existingId": "de-hospital25|DE|patients|2025",
+      "relationship": "corroborating source; do not create second logical observation",
+      "note": "rounded 17.7m corroborates exact 17,749,611; retain precise original"
+    },
+    {
+      "id": "a01-27:DE:medicine:bed_occupancy:2025",
+      "existingId": "de-hospital25|DE|mean bed occupancy|2025",
+      "relationship": "corroborating source; do not create second logical observation",
+      "note": null
+    },
+    {
+      "id": "a01-27:DE:medicine:average_stay:2025",
+      "existingId": "de-hospital25|DE|mean length of stay|2025",
+      "relationship": "corroborating source; do not create second logical observation",
+      "note": null
+    }
+  ],
+  "sourceReview": [
+    {
+      "id": "fi-rail23",
+      "url": "https://stat.fi/en/publication/cln1qviwyzayl0cutrg192twx",
+      "locator": "2023 release headline and key selections",
+      "attribution": "Official Statistics of Finland, Statistics Finland, 2024-08-28",
+      "policy": "https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "fi-air23",
+      "url": "https://stat.fi/en/publication/cln4lpwdq49hz0avxfirjs8e1",
+      "locator": "2023 annual release passenger and cargo paragraphs",
+      "attribution": "Official Statistics of Finland, Statistics Finland, 2024-03-08",
+      "policy": "https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "fi-air24",
+      "url": "https://stat.fi/en/publication/cm1izmkkacgkj07w5cjoo70r3",
+      "locator": "2024 annual release passenger and cargo paragraphs",
+      "attribution": "Official Statistics of Finland, Statistics Finland, 2025-03-07",
+      "policy": "https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "fi-air25",
+      "url": "https://stat.fi/en/publication/cmfdv0bf73s9e07uoz1bhsh0e",
+      "locator": "2025 annual release passenger and cargo paragraphs",
+      "attribution": "Official Statistics of Finland, Statistics Finland, 2026-03-06",
+      "policy": "https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "de-hosp25",
+      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/10/PD26_376_231.html",
+      "locator": "2025 release: hospital counts, beds, stays, occupancy; historical comparisons",
+      "attribution": "Statistisches Bundesamt (Destatis), press release 376, 28 October 2026",
+      "policy": "https://www.destatis.de/EN/Service/OpenData/opendata-einleitung.html",
+      "licence": "Data Licence Germany 2.0"
+    }
+  ],
+  "conditions": [
+    "Narrow factual approval for 16 exact source-vintage rows only; no actual release, collection, original source retention or commercial issuer approval.",
+    "Before publication reconcile full semantic corpus including earlier non-batch data; current review compared recent 227 approved rows, not exhaustive repository. Suppress logical duplicates rather than add count.",
+    "Five 2025 German rows corroborate already-approved facts; retain previous exact precision and attach source references only after review. Do not count as new observations.",
+    "Finnish original annual vintages; revised airport series possible, comparisonEligible false, airport throughput not unique persons. German 1991 and 2019 endpoints not continuous series. Keep original scope and units.",
+    "Three indexed DE 2024 cells, Norwegian undated price, all 37 commercial numeric and 23 event scopes held. No company admission."
+  ],
+  "receipt": {
+    "method": "Independently reread primary agency HTML and licence pages; direct connector checks; no raw hash/native CI; limited prior-batch semantic check",
+    "checks": [
+      {
+        "name": "exact input pin",
+        "pass": true
+      },
+      {
+        "name": "16 exact primary values",
+        "pass": true
+      },
+      {
+        "name": "five existing logical aliases",
+        "pass": true
+      },
+      {
+        "name": "21 exact proposed rows partition",
+        "pass": true
+      },
+      {
+        "name": "prior 227 rows",
+        "pass": true
+      },
+      {
+        "name": "no new exact ID overlaps",
+        "pass": true
+      },
+      {
+        "name": "all proposed rows held originally",
+        "pass": true
+      },
+      {
+        "name": "all projection fields present",
+        "pass": true
+      },
+      {
+        "name": "source references resolve",
+        "pass": true
+      },
+      {
+        "name": "excluded 3 indexed rows remain held",
+        "pass": true
+      }
+    ]
+  }
+}
