@@ -1,0 +1,20 @@
+PASS exact producer fixture and existing consumer blobs
+PASS daily signature, revision, cutoff, rights, independent key
+PASS daily json exact artifact through existing byte verifier
+PASS daily html exact artifact through existing byte verifier
+PASS daily pdf exact artifact through existing byte verifier
+PASS weekly signature, revision, cutoff, rights, independent key
+PASS weekly json exact artifact through existing byte verifier
+PASS weekly html exact artifact through existing byte verifier
+PASS weekly pdf exact artifact through existing byte verifier
+PASS wrong key or tampered signature denied
+PASS changed revision or source rights denied
+PASS expired approval denied
+PASS tampered bytes, wrong MIME, missing bytes and oversize denied
+PASS scratch fixture cannot become a public index
+PASS revoked and superseded pointers denied
+PASS historical correction with shifted asOf rejected by current contract (known gap)
+PASS known gap: eligible but older latest pointer is accepted (server authority required)
+PASS missing PDF remains unavailable in display contract
+PASS actual reader daily, weekly and archive remain empty; zero artifact reads
+{"node":"v22.16.0","passed":19,"fixtureSHA256":"318d154e1437c6ad9f63f980942fe6ea114d1148ee07917b072b963bdfbd35c9","readerBlob":"84c1d3d24b1172f6a1ec80bde42aa60540f2c169","scope":"native exact reader byte verifier and empty-state DOM double; no browser, HTTP, publication, live archive or signed revocation test","publicationAuthorized":false}
