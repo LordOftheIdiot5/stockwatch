@@ -20,7 +20,7 @@ try:
             page.wait_for_selector(".sw2-nav a",state="attached")
             for dest,classic in routes.items():
                 nav=page.locator(".sw2-nav")
-                assert nav.locator("a").count()==30
+                assert nav.locator("a").count()==32
                 assert nav.locator("a[href='"+dest+"']").count()==1
                 if width==375:
                     if page.locator("#sw2-drawer").is_hidden():page.locator(".sw2-menu").click()
