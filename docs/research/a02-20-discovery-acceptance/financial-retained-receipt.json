@@ -1,0 +1,102 @@
+{
+  "method": "direct V8 exact financial candidate function with injected canonical-content equality in place of SHA256; native fixture tests separately exercise SHA256. Policy derived from pinned annual input for comparison only, not independent identity or admission authorization.",
+  "inputs": {
+    "baseline": {
+      "path": "data/listing-coverage-v1.json",
+      "commit": "841a56c2892b8b5d74eae023c4bf957503853482",
+      "blob": "a5da83c0865c087ce484bcf92798161a1422b106"
+    },
+    "grid": {
+      "path": "data/grid-listing-expansion-v1.json",
+      "commit": "841a56c2892b8b5d74eae023c4bf957503853482",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+    },
+    "sec": {
+      "path": "data/fundamentals-sec-v1.json",
+      "commit": "841a56c2892b8b5d74eae023c4bf957503853482",
+      "blob": "dbef2492ddb3af0c70609661d8217cd8b908e0e2"
+    },
+    "esef": {
+      "path": "data/fundamentals-esef-v1.json",
+      "commit": "841a56c2892b8b5d74eae023c4bf957503853482",
+      "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462"
+    },
+    "gev": {
+      "path": "docs/research/a02-18-manifest-company-integration/gev-primary-evidence.json",
+      "commit": "841a56c2892b8b5d74eae023c4bf957503853482",
+      "blob": "ddeb3920a0f40c4164312350880fb066566ceef7"
+    },
+    "routes": {
+      "path": "docs/research/a02-19-financial-universal-research/review-routes.json",
+      "commit": "841a56c2892b8b5d74eae023c4bf957503853482",
+      "blob": "9cd6e19f6a8e1ef735bf1e7c488435fbc4dc6ba1"
+    }
+  },
+  "sourceBlob": "a4fa3c377c3ac60e8ae03574fd1dcfc255634ac6",
+  "engineBlob": "550e7b46967994595a4f2160aac09153faa8f562",
+  "checks": {
+    "exactBenchmark": true,
+    "frozenRoutes": true,
+    "annualRows": true,
+    "metrics": true,
+    "gev": true,
+    "wrongCikRejected": true,
+    "impossibleDateRejected": true,
+    "noPolicyNoFigures": true,
+    "esefHeld": true,
+    "esefActual": true
+  },
+  "counts": {
+    "benchmark": 521,
+    "existingSlots": 4168,
+    "reviewSlots": 2605,
+    "annualRows": 7,
+    "annualMetrics": 58,
+    "esefCompanies": 96,
+    "esefMetrics": 825
+  },
+  "retainedPolicyClaims": [
+    {
+      "id": "grid:XNAS:POWL",
+      "cik": "0000080420",
+      "periodEnd": "2026-09-30"
+    },
+    {
+      "id": "grid:XNYS:CLF",
+      "cik": "0000764065",
+      "periodEnd": "2025-12-31"
+    },
+    {
+      "id": "grid:XNYS:ETN",
+      "cik": "0001551182",
+      "periodEnd": "2025-12-31"
+    },
+    {
+      "id": "grid:XNYS:GEV",
+      "cik": "0001996810",
+      "periodEnd": "2025-12-31"
+    },
+    {
+      "id": "grid:XNYS:HUBB",
+      "cik": "0000048898",
+      "periodEnd": "2025-12-31"
+    },
+    {
+      "id": "grid:XNYS:PWR",
+      "cik": "0001050915",
+      "periodEnd": "2025-12-31"
+    },
+    {
+      "id": "grid:XNYS:VRT",
+      "cik": "0001674101",
+      "periodEnd": "2025-12-31"
+    }
+  ],
+  "limitations": [
+    "historical GEV alias not authorized",
+    "no raw SEC authentication, browser or full native ESEF publisher acceptance",
+    "comparison policy not independently approved"
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
