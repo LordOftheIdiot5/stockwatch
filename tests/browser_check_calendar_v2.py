@@ -29,7 +29,8 @@ try:
             assert page.locator(".sw2-nav a[href='news-desk-v2.html']").count()==1
             if width==375:
                 page.locator(".sw2-menu").click()
-                assert page.locator("#sw2-drawer a").count()==29
+                assert page.locator("#sw2-drawer a").count()==30
+                assert page.locator("#sw2-drawer a[href='aviation-v2.html']").count()==1
                 page.locator(".sw2-menu").click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             page.screenshot(path=str(OUT/f"batch4-calendar-firstfold-{width}.png"))
