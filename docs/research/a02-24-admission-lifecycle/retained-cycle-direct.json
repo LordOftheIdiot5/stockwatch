@@ -1,0 +1,153 @@
+{
+  "mode": "direct V8 execution of exact existing queue and candidate reconciliation module; not native Node or full journal integration",
+  "checks": [
+    "actual 521 identities both cycles",
+    "6773 capability states each cycle",
+    "151 changed actual rows",
+    "149 price date changes",
+    "35 news count changes",
+    "remaining eleven unchanged",
+    "all five additional capabilities held",
+    "historical backfill remains review-only",
+    "no execution authorization",
+    "stale snapshot rejected",
+    "future cutoff rejected",
+    "identity drift rejected",
+    "duplicate identity rejected",
+    "invalid price date rejected"
+  ],
+  "inputs": [
+    {
+      "commit": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "blob": "a5da83c0865c087ce484bcf92798161a1422b106",
+      "generated": "2026-12-10T22:26:12+00:00"
+    },
+    {
+      "commit": "92d3ebf133aa1b78e643cb8d3ca602a94200b99a",
+      "blob": "09079f37136c6933f711eea3ac809480fff0dc8b",
+      "generated": "2026-12-11T15:06:07+00:00"
+    },
+    {
+      "commit": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+    }
+  ],
+  "first": {
+    "generated": "2026-12-10T22:26:12+00:00",
+    "totals": {
+      "identity": {
+        "resolve_identity": 477,
+        "evidence_present": 44
+      },
+      "price": {
+        "dated_observation_present": 152,
+        "review_authorized_price_route": 42,
+        "await_identity": 327
+      },
+      "historical_prices": {
+        "backfill_review_required": 521
+      },
+      "news": {
+        "archive_matches_present": 125,
+        "match_issuer_and_collect": 396
+      },
+      "financials": {
+        "resolve_issuer_then_collect_filings": 518,
+        "observations_present": 3
+      },
+      "sector": {
+        "classification_present": 517,
+        "classify_from_evidence": 4
+      },
+      "description": {
+        "build_source_linked_profile": 521
+      },
+      "operating": {
+        "review_sector_metrics": 519,
+        "observations_present": 2
+      },
+      "issuer_identity": {
+        "adapter_evidence_review_required": 521
+      },
+      "corporate_actions": {
+        "adapter_evidence_review_required": 521
+      },
+      "earnings_dividends": {
+        "adapter_evidence_review_required": 521
+      },
+      "contracts_capacity": {
+        "adapter_evidence_review_required": 521
+      },
+      "briefing": {
+        "adapter_evidence_review_required": 521
+      }
+    }
+  },
+  "second": {
+    "generated": "2026-12-11T15:06:07+00:00",
+    "changedRows": 151,
+    "changes": {
+      "identity": 0,
+      "price": 149,
+      "historical_prices": 0,
+      "news": 35,
+      "financials": 0,
+      "sector": 0,
+      "description": 0,
+      "operating": 0,
+      "issuer_identity": 0,
+      "corporate_actions": 0,
+      "earnings_dividends": 0,
+      "contracts_capacity": 0,
+      "briefing": 0
+    },
+    "totals": {
+      "identity": {
+        "resolve_identity": 477,
+        "evidence_present": 44
+      },
+      "price": {
+        "dated_observation_present": 152,
+        "review_authorized_price_route": 42,
+        "await_identity": 327
+      },
+      "historical_prices": {
+        "backfill_review_required": 521
+      },
+      "news": {
+        "archive_matches_present": 125,
+        "match_issuer_and_collect": 396
+      },
+      "financials": {
+        "resolve_issuer_then_collect_filings": 518,
+        "observations_present": 3
+      },
+      "sector": {
+        "classification_present": 517,
+        "classify_from_evidence": 4
+      },
+      "description": {
+        "build_source_linked_profile": 521
+      },
+      "operating": {
+        "review_sector_metrics": 519,
+        "observations_present": 2
+      },
+      "issuer_identity": {
+        "adapter_evidence_review_required": 521
+      },
+      "corporate_actions": {
+        "adapter_evidence_review_required": 521
+      },
+      "earnings_dividends": {
+        "adapter_evidence_review_required": 521
+      },
+      "contracts_capacity": {
+        "adapter_evidence_review_required": 521
+      },
+      "briefing": {
+        "adapter_evidence_review_required": 521
+      }
+    }
+  }
+}
