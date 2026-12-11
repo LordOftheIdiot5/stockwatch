@@ -1,0 +1,30 @@
+{
+  "node": "v22.16.0",
+  "scope": "A02-29 local timing replay only; actual Miniflare not retried per lead",
+  "results": [
+    {
+      "suite": "A02-27 storage",
+      "checks": 12,
+      "wallSeconds": 0.31,
+      "stdoutBlob": "6f94eea7378b269475bd55f2ac5050dc52d2c661"
+    },
+    {
+      "suite": "A02-28 full-index",
+      "checks": 9,
+      "wallSeconds": 15.34,
+      "stdoutBlob": "5b4e37e9126c8558686d9a334e98a4ba40ae2641"
+    }
+  ],
+  "priorBlockedRunner": {
+    "sourceCommit": "e4e573327dac40323277a0448c8ec4b8490eadb8",
+    "source": "docs/research/a02-28-archive-runtime/runtime-blocker.json",
+    "blob": "e8dcd3e5ee924b920138ad89be3806acf857bc6c",
+    "exit": 78,
+    "stdoutOrStderr": "BLOCKED: existing pinned Miniflare dependency unavailable; no SQLite fallback",
+    "logBlob": "3dba1092358cf6198e04eb4a7353fa89bd6da966"
+  },
+  "newRuntimeAttempts": 0,
+  "cloudBindingsOpened": 0,
+  "workflowDispatches": 0,
+  "productionWrites": 0
+}
