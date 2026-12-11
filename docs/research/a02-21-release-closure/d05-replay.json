@@ -1,0 +1,64 @@
+{
+  "method": "direct V8 connector exact-ref replay, not native",
+  "ref": "7c0460914cd15b7240628c596019aeeed6e889d1",
+  "sourceBlob": "509391886325944dd37248512f6f7e6b87d5eb7f",
+  "expectedBlob": "faf88162d74b8d3568c7b7b72272f5d056494c28",
+  "fixtureBlob": "12e5e57386bb1e0f95cfb0ef1f4f32f8ce18e312",
+  "pins": [
+    {
+      "key": "history",
+      "commit": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+      "path": "data/history-coverage.json",
+      "blob": "84040774b919d08acbb329288dba21303b96710e"
+    },
+    {
+      "key": "coverage",
+      "commit": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+      "path": "data/daily-price-coverage-v105.json",
+      "blob": "90a0d3787392a07d071169eeef7a1eb95e0886e6"
+    },
+    {
+      "key": "financial",
+      "commit": "ca6386c728f733515fd6a4fef0b416d09db37742",
+      "path": "docs/research/road-rail/infrastructure-issuer-financials-2026-12-11.json",
+      "blob": "d1d510c7ad1ea20d3efe35c2e4855f80276ebecb"
+    },
+    {
+      "key": "a01",
+      "commit": "747a67515f1a9bfcd03879149c136aafff783268",
+      "path": "docs/research/a01-20-cross-sector-discovery/dataset.json",
+      "blob": "be0554582d89e0375bb9e3a8ed99af905f4dc180"
+    },
+    {
+      "key": "a02",
+      "commit": "b204b26aae1e594291c0afa2568943ad188661e2",
+      "path": "docs/research/a02-20-discovery-acceptance/REPORT.md",
+      "blob": "94d1aeec4a2edecac37503c1769fb9be62ed7fda"
+    }
+  ],
+  "checks": {
+    "exact": true,
+    "replay": true,
+    "future": true,
+    "changedCoverage": true,
+    "noReturns": true,
+    "fixture": true,
+    "rights": true,
+    "currency": true,
+    "futurePrice": true,
+    "duplicatePrice": true
+  },
+  "counts": {
+    "events": 22,
+    "eligible": 0,
+    "coverage": {
+      "licensedEquitySeries": 0,
+      "licensedEquityObservations": 0,
+      "legacyBenchmark": 500,
+      "legacyDatedPrices": 152,
+      "legacyLicensedHistory": 0,
+      "ABRatioObservations": 312
+    }
+  },
+  "syntheticStatus": "research_only"
+}
