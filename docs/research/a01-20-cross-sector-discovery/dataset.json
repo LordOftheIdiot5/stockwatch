@@ -3082,6 +3082,7 @@
   "derived": {
     "uppsalaMateriality": {
       "ratioLowerBound": 1.0782794972342131,
+      "knownFrom": "2026-10-29",
       "scope": "gross project value / prior FY group sales",
       "attributableRevenue": null
     },
@@ -3117,6 +3118,12 @@
             "admissionAuthorized": false,
             "sourceBytesArchived": false
           }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
+          }
         ]
       },
       {
@@ -3148,6 +3155,12 @@
             "admissionAuthorized": false,
             "sourceBytesArchived": false
           }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
+          }
         ]
       },
       {
@@ -3174,6 +3187,12 @@
             "retentionAuthorized": false,
             "admissionAuthorized": false,
             "sourceBytesArchived": false
+          }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
           }
         ]
       },
@@ -3205,6 +3224,12 @@
             "retentionAuthorized": false,
             "admissionAuthorized": false,
             "sourceBytesArchived": false
+          }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
           }
         ]
       },
@@ -3241,6 +3266,12 @@
             "admissionAuthorized": false,
             "sourceBytesArchived": false
           }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
+          }
         ]
       },
       {
@@ -3274,6 +3305,12 @@
             "retentionAuthorized": false,
             "admissionAuthorized": false,
             "sourceBytesArchived": false
+          }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
           }
         ]
       },
@@ -3309,6 +3346,12 @@
             "retentionAuthorized": false,
             "admissionAuthorized": false,
             "sourceBytesArchived": false
+          }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
           }
         ]
       },
@@ -3357,6 +3400,12 @@
             "admissionAuthorized": false,
             "sourceBytesArchived": false
           }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
+          }
         ]
       },
       {
@@ -3390,6 +3439,12 @@
             "admissionAuthorized": false,
             "sourceBytesArchived": false
           }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
+          }
         ]
       },
       {
@@ -3416,6 +3471,12 @@
             "retentionAuthorized": false,
             "admissionAuthorized": false,
             "sourceBytesArchived": false
+          }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
           }
         ]
       },
@@ -3449,6 +3510,12 @@
             "admissionAuthorized": false,
             "sourceBytesArchived": false
           }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
+          }
         ]
       },
       {
@@ -3479,6 +3546,12 @@
             "retentionAuthorized": false,
             "admissionAuthorized": false,
             "sourceBytesArchived": false
+          }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
           }
         ]
       },
@@ -3511,6 +3584,12 @@
             "admissionAuthorized": false,
             "sourceBytesArchived": false
           }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
+          }
         ]
       },
       {
@@ -3539,6 +3618,12 @@
             "admissionAuthorized": false,
             "sourceBytesArchived": false
           }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
+          }
         ]
       },
       {
@@ -3564,6 +3649,12 @@
             "retentionAuthorized": false,
             "admissionAuthorized": false,
             "sourceBytesArchived": false
+          }
+        ],
+        "observations": [
+          {
+            "observedOn": "2026-12-11",
+            "version": 1
           }
         ]
       }
@@ -3630,7 +3721,7 @@
         "status": "unchanged"
       }
     ],
-    "limitations": "in-memory canonical comparison, not cryptographic source authentication or durable ledger; same-day revisions retained, no semantic matching; explicit scope and relationship review required",
+    "limitations": "In-memory canonical comparison, not cryptographic source authentication or durable ledger. Explicit event identity; observation date separated from semantic payload, repeated observation receipts retained, same-day changes append versions. No generalized semantic matching.",
     "priority": "P0 direct materiality/blocked high-value evidence, P1 corroborated research, P2 exposure only or reject",
     "join": "lead D03 IDs referenced not duplicated; existing medicine procurement/clinical milestones carry forward by pinned blob only",
     "publicProjection": []
@@ -3663,7 +3754,28 @@
       "medicine cache never current",
       "no claimed source bytes",
       "prior baseline frozen"
-    ]
+    ],
+    "followup": {
+      "method": "direct V8 readback and authored function checks; native CI not executed",
+      "passed": 12,
+      "failed": 0,
+      "checks": [
+        "readback exact 87 observations and 15 events",
+        "no materiality before parent EUR disclosure",
+        "materiality known from parent disclosure",
+        "materiality lower bound > 107%",
+        "NaN denominator held",
+        "same-day replay no new receipt",
+        "next-day unchanged content no new version",
+        "revised same-day content version retained",
+        "stale input rejected",
+        "all six authority escalation flags rejected",
+        "invalid observation date rejected",
+        "missing event preserved"
+      ],
+      "readbackBlob": "8af5e101baec6c7d8b871f34c8ff39de6bf89308",
+      "workflowPriorBlob": "128f4caeaa45c2486f61ef449a7b9ffc86e39648"
+    }
   },
   "limitations": [
     "Full all-Nordl dataset inventory and other agent branches not exhaustively reviewed; only four exact pinned files and D03 registry recovered.",
