@@ -28,7 +28,7 @@ export function budgetVersions(versions){
   if(!hold(r)||!str(r.id)||!https(r.source))continue;
   if(Number.isFinite(r.budget)&&r.budget>=0)out.push({id:r.id,name:r.name||r.id,origin,value:r.budget,unit:r.currency??null,basis:r.budgetBasis??null,source:r.source,date:r.disclosed??null});
   for(const o of Array.isArray(r.observations)?r.observations:[]){
-   if(!o||!["cost_ceiling","control_budget","project_budget","estimated_cost","cost_ceiling_nok","control_budget_nok"].includes(o.metric)||!Number.isFinite(o.value)||o.value<0)continue;
+   if(!o||!["project_cost_ceiling","project_control_budget","cost_ceiling","control_budget","project_budget","estimated_cost","cost_ceiling_nok","control_budget_nok"].includes(o.metric)||!Number.isFinite(o.value)||o.value<0)continue;
    out.push({id:r.id,name:r.name||r.id,origin,value:o.value,unit:o.unit??null,basis:o.basis??null,source:r.source,date:r.disclosed??null});
   }
  }
