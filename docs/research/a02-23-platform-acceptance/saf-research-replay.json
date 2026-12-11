@@ -1,0 +1,39 @@
+{
+  "method": "direct V8 exact retained source record; data cutoff explicitly extracted from scope, source publication date remains null; ±0.5 percentage point assumption conditional, not source-certified",
+  "pin": {
+    "commit": "ba856f12a1c35c907078b3bb94b5ed05d0db6f3c",
+    "path": "docs/research/a01-22-real-economy-expansion/transport-aviation-batch.json",
+    "blob": "8e84168b71acea17d197dadc190388acded16a3c"
+  },
+  "algorithmBlob": "d7b7c0609b25d3b77244d4964152961b5fca94e4",
+  "result": {
+    "kind": "partial_distribution_bounds",
+    "nominalLower": 0.4624000000000001,
+    "nominalUpper": 0.5648000000000001,
+    "conservativeLower": 0.45562500000000006,
+    "conservativeUpper": 0.5748500000000001,
+    "unknownRemainder": 0.31999999999999995,
+    "exactHHI": null,
+    "scope": {
+      "denominator": "UK SAF feedstock origin share as reported",
+      "period": "2025",
+      "geography": "GB",
+      "categoryType": "country",
+      "vintage": "2026-09-30",
+      "unit": "fraction"
+    },
+    "refs": [
+      {
+        "sourceId": "saf",
+        "recordId": "saf|GB|feedstock China origin share|2025|UK SAF mandate final; data as of 2026-09-30",
+        "observedOn": "2026-12-11"
+      }
+    ],
+    "limitation": "Unknown remainder may be split among unspecified mutually exclusive categories. Bounds are conservative with rounding, not measured HHI.",
+    "publicationAuthorized": false,
+    "executionAuthorized": false
+  },
+  "limitation": "Country concentration nominal lower/upper only. No actual full distribution, no fuel import or supplier inference. Do not publish derived bounds.",
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
