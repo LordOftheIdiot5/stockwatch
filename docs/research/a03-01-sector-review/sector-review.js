@@ -1,4 +1,5 @@
 import {drawer,lineChart,companyUrl} from "../../../sw2/common-v2.js";
+import {groupTransport,selectTransport,projectVersions,priceReferences} from "./review-model.mjs";
 const $=id=>document.getElementById(id), mode=document.body.dataset.sector, host=$("content");
 const localReview=location.protocol==="http:"&&["127.0.0.1","localhost","[::1]"].includes(location.hostname);
 const reviewRoot="docs/research/a03-01-sector-review/";
@@ -35,44 +36,62 @@ function parseInput(d){
  throw Error("Unrecognized schema or missing research hold flag");
 }
 function select(parent,title,items,onChange){const l=add(parent,"label");add(l,"span",title);const s=add(l,"select");for(const [v,name] of items){const o=add(s,"option",name);o.value=v;}s.addEventListener("change",onChange);return s;}
-const validPeriod=p=>typeof p==="string"&&/^\d{4}(-Q[1-4])?$/.test(p);
-const periodIndex=p=>Number(p.slice(0,4))*(p.includes("Q")?4:1)+(p.includes("Q")?Number(p.at(-1))-1:0);
-function groupKey(o){return JSON.stringify([o.scope,o.metric,o.unit,o.status,o.priceBasis??null,o.source,validPeriod(o.period)?o.period.includes("Q")?"quarterly":"annual":"plan interval"]);}
 function transport(){
  const s=panel("Traffic, freight and investment","Each series is isolated by geography, metric, unit, status, price basis, source and frequency. Plans and proposals are not actual spending.");
- const d=state.road, rows=array(d,"observations").filter(o=>typeof o.id==="string"&&typeof o.period==="string"&&Number.isFinite(o.value)&&typeof o.unit==="string"&&typeof o.scope==="string"&&typeof o.metric==="string"&&typeof o.status==="string"&&d.sources[o.source]);if(!rows.length){empty(s,"Norwegian traffic and budget data unavailable until the local baseline is loaded.");return;}
- add(s,"p","Research snapshot: "+text(d.asOf)+" · "+rows.length+" usable observations in loaded file · no publication authorization.","nk-source");
- const g=new Map();for(const r of rows){const k=groupKey(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r);}
- const options=[...g.keys()].sort((a,b)=>g.get(b).length-g.get(a).length||a.localeCompare(b));const controls=add(s,"div",undefined,"sr-controls");let series,range;const output=add(s,"div");
- function render(){output.replaceChildren();const all=g.get(series.value)||[], ordered=[...all].sort((a,b)=>a.period.localeCompare(b.period)), chronological=ordered.every(o=>validPeriod(o.period));const last=chronological?Number(ordered.at(-1).period.slice(0,4)):null;const selected=range.value==="all"||!chronological?ordered:ordered.filter(o=>Number(o.period.slice(0,4))>=last-Number(range.value)+1);
- const first=ordered[0];add(output,"p",label(first.scope)+" · "+label(first.metric)+" · "+label(first.unit)+" · "+label(first.status)+" · "+label(first.priceBasis),"nk-source");
- const dup=new Set(selected.map(o=>o.period)).size!==selected.length;
- const contiguous=chronological&&!dup&&selected.every((o,i)=>!i||periodIndex(o.period)===periodIndex(selected[i-1].period)+1);
- if(contiguous&&selected.length>=2&&first.status==="observed"){const chart=add(output,"div",undefined,"sr-chart");lineChart(chart,selected.map(o=>({date:o.period,value:o.value})),{unit:first.unit,label:label(first.metric)});}else empty(output,"Chart withheld: this selection is a plan/proposal, has a gap or duplicate, or has fewer than two comparable observed periods.");
- table(output,["Period","Value","Unit","Status","Price basis","Source"],selected.map(o=>[o.period,o.value,o.unit,label(o.status),o.priceBasis??"Not applicable",link(d.sources[o.source].url,d.sources[o.source].locator||o.source)]));
+ const d=state.road,g=groupTransport(d),rows=[...g.values()].flat();
+ if(!rows.length){empty(s,"Norwegian traffic and budget data unavailable until the local baseline is loaded.");return;}
+ add(s,"p","Research snapshot: "+text(d.asOf)+" · "+rows.length+" usable observations in loaded file · "+g.size+" separate series · no publication authorization.","nk-source");
+ const controls=add(s,"div",undefined,"sr-controls"), output=add(s,"div");let series,range;
+ const options=[...g.keys()].sort((a,b)=>g.get(b).length-g.get(a).length||a.localeCompare(b));
+ function render(){
+  output.replaceChildren();const all=g.get(series.value)||[], result=selectTransport(all,range.value), first=all[0];
+  if(!first){empty(output,"Select an available series.");return;}
+  add(output,"p",label(first.scope)+" · "+label(first.metric)+" · "+label(first.unit)+" · "+label(first.status)+" · "+label(first.priceBasis),"nk-source");
+  if(result.chartable){const chart=add(output,"div",undefined,"sr-chart");lineChart(chart,result.selected.map(o=>({date:o.period,value:o.value})),{unit:first.unit,label:label(first.metric)});}else empty(output,"Chart withheld: this selection is a plan/proposal, has a gap or duplicate, or has fewer than two comparable observed periods.");
+  if(result.latest&&first.status==="observed"){
+   const kpis=add(output,"div",undefined,"sw2-kpis sr-kpis"),latest=add(kpis,"div",undefined,"sw2-kpi");add(latest,"span","Latest retained observation","nk-label");add(latest,"strong",result.latest.value.toLocaleString("en-GB",{maximumFractionDigits:3}),"nk-value");add(latest,"span",result.latest.period+" · "+label(first.unit),"nk-source");
+   const compare=add(kpis,"div",undefined,"sw2-kpi");add(compare,"span","Comparable year-on-year change","nk-label");add(compare,"strong",result.comparison?(result.comparison.percent>0?"+":"")+result.comparison.percent.toFixed(1)+"%":"Unavailable","nk-value");add(compare,"span",result.comparison?result.comparison.period+" → "+result.comparison.latest:"No compatible previous-year observation","nk-source");
+   add(output,"p","Why it matters: observed usage can indicate changes in transport demand. This is not a forecast or evidence of a supplier contract.","sr-meta");
+  }else add(output,"p","Budget or plan reference only: do not infer actual spending, aggregate overlapping scopes or combine different price bases.","sr-meta");
+  table(output,["Period","Value","Unit","Status","Price basis","Source"],result.selected.map(o=>[o.period,o.value,o.unit,label(o.status),o.priceBasis??"Not applicable",link(d.sources[o.source].url,d.sources[o.source].locator||o.source)]));
+  const source=d.sources[first.source];add(output,"p",[source.attribution,source.license,source.rights].filter(Boolean).join(" · ")||"Source reuse review pending.","nk-source");
  }
  series=select(controls,"Metric and definition",options.map(k=>[k,JSON.parse(k).map(label).join(" · ")]),render);
  range=select(controls,"Historical period (calendar years)",[["all","All retained"],["1","1 year"],["3","3 years"],["5","5 years"],["10","10 years"]],render);render();
 }
-function projects(rows,kind){
- const s=panel(kind==="road"?"Infrastructure projects and geography":"Hospital, radiotherapy and medical infrastructure","Stage, dates and cost basis are preserved per source version. No cost totals across overlapping scopes. Map unavailable: no independently verified coordinate layer in this input.");
- const filters=add(s,"div",undefined,"sr-controls");let pick;const output=add(s,"div");const stages=[...new Set(rows.map(r=>text(r.stage)))].sort();
- function draw(){output.replaceChildren();const chosen=rows.filter(r=>pick.value==="all"||text(r.stage)===pick.value);table(output,["Project / version","Buyer","Reported stage","Date / target","Budget / basis","Documented contractors / suppliers","Source"],chosen.map(r=>[r.name||r.id,r.buyer,label(r.stage),r.disclosed||r.commissioning||r.completionTarget||"Unavailable",r.budget==null?"Unavailable":[r.budget,r.currency??"Currency unavailable",r.budgetBasis??"Basis unavailable"].join(" · "),[...(Array.isArray(r.contractors)?r.contractors:[]),...(Array.isArray(r.equipmentSuppliers)?r.equipmentSuppliers:[])].map(c=>text(c.name)+" — "+text(c.role)).join("; ")||"Unavailable",link(r.source,"Original evidence")]));}
- pick=select(filters,"Reported stage",[["all","All stages"],...stages.map(v=>[v,v])],draw);draw();
+function projects(versions,kind){
+ const s=panel(kind==="road"?"Infrastructure projects and geography":"Hospital, radiotherapy and medical infrastructure","Stage, dates, cost basis and earlier source versions are preserved. Map unavailable: no independently verified coordinates. No totals across overlapping budgets.");
+ const ids=new Set(versions.map(v=>v.record.id));add(s,"p",ids.size+" distinct projects · "+versions.length+" retained source versions · research only.","nk-source");
+ const filters=add(s,"div",undefined,"sr-controls");let pick,query;const output=add(s,"div");const stages=[...new Set(versions.map(v=>text(v.record.stage)))].sort();
+ function draw(){
+  output.replaceChildren();const term=query.value.trim().toLowerCase();const chosen=versions.filter(({record:r})=>(pick.value==="all"||text(r.stage)===pick.value)&&(!term||[r.name,r.id,r.buyer,r.stage].some(v=>String(v??"").toLowerCase().includes(term))));
+  table(output,["Project / source version","Buyer / operator","Reported stage","Event / disclosed / target","Budget and other observations","Documented contractors / suppliers","Evidence"],chosen.map(({record:r,origin})=>{
+   const details=node("div");if(r.budget!=null)add(details,"p",[r.budget,r.currency??"Currency unavailable",r.budgetBasis??"Basis unavailable"].join(" · "));
+   for(const o of Array.isArray(r.observations)?r.observations:[])if(Number.isFinite(o.value))add(details,"p",[label(o.metric),o.value,o.unit,o.basis].map(text).join(" · "));
+   if(!details.childNodes.length)add(details,"p","Unavailable");
+   const suppliers=node("div");for(const c of [...(Array.isArray(r.contractors)?r.contractors:[]),...(Array.isArray(r.equipmentSuppliers)?r.equipmentSuppliers:[]),...(Array.isArray(r.suppliers)?r.suppliers:[])]){if(!c||typeof c!=="object")continue;const line=add(suppliers,"p",text(c.name||c.supplier)+" — "+text(c.role));if(c.source){line.append(document.createTextNode(" · "),link(c.source,"Evidence"));}}
+   if(!suppliers.childNodes.length)add(suppliers,"p","Unavailable");
+   const title=r.name||(r.id==="project:NO:nykirke-barkaker"?"Nykirke–Barkåker":r.id);
+   const dates=[r.eventDate&&"Event: "+r.eventDate,r.disclosed&&"Disclosed: "+r.disclosed,r.completionTarget&&"Completion target: "+r.completionTarget,r.commissioningTarget&&"Commissioning target: "+r.commissioningTarget].filter(Boolean);
+   return [title+" · "+origin,r.buyer||r.entityId,label(r.stage),dates.join(" · ")||"Unavailable",details,suppliers,link(r.source,"Original evidence")];
+  }));
+ }
+ pick=select(filters,"Reported stage",[["all","All stages"],...stages.map(v=>[v,v])],draw);
+ const field=add(filters,"label");add(field,"span","Search projects");query=add(field,"input");query.type="search";query.addEventListener("input",draw);draw();
 }
 const existing=Object.freeze({"Eckert & Ziegler SE":"EUZ.DE","Elekta AB":"EKTA-B.ST","Ion Beam Applications SA":"IBAB.BR","Thor Medical ASA":"TRMED.OL"});
 function companies(rows,kind){const s=panel("Company research","Only exact existing listing IDs link to the common company workspace. Candidate admissions remain held. No issuer-specific page or implied supplier relationship.");
- const items=kind==="medicine"?rows.length?rows.map(c=>c.name):Object.keys(existing).concat("Pentixapharm Holding AG"):["Stadler Rail"];
+ const items=kind==="medicine"?rows.length?rows.map(c=>c.name):Object.keys(existing).concat("Pentixapharm Holding AG"):["Stadler Rail","Bane NOR SF"];
  table(s,["Company","Shared research interface"],items.map(name=>{const id=Object.hasOwn(existing,name)?existing[name]:null;if(!id)return [name,"Candidate — identity/admission review required"];const a=node("a","Open common company workspace ("+id+")");a.href=companyUrl(id);return [name,a];}));
 }
 function medicine(){
- const d=state.medicine;const p=array(d,"projects");projects(p,"medicine");
+ const d=state.medicine;projects(projectVersions(state.index,d,"medicine"),"medicine");
  const s=panel("Medicine pricing and historical evidence","Local review of cached package references only. A retrieval date is not an effective price date. No current-price, affordability or purchasing recommendation.");
- const prices=array(d,"prices");let eligible=0;const refs=[];for(const row of prices){for(const q of Array.isArray(row.prices)?row.prices:[]){if(!Number.isFinite(q.amount))continue;refs.push({row,q});}}
+ const refs=priceReferences(d);const eligible=refs.filter(r=>r.currentPriceEligible).length;
  add(s,"p","Current prices eligible for display: "+eligible+". Historical effective-date series unavailable.","sr-warning");
- const controls=add(s,"div",undefined,"sr-controls");let prod,market,type;const output=add(s,"div");const vals=k=>[...new Set(refs.map(({row,q})=>text(k==="type"?q.type:row[k])))].sort();
- function draw(){output.replaceChildren();const filtered=refs.filter(({row,q})=>(prod.value==="all"||text(row.product)===prod.value)&&(market.value==="all"||text(row.market)===market.value)&&(type.value==="all"||text(q.type)===type.value));table(output,["Product / ingredient","Strength / form / package","Market","Price type","Cached amount / currency","Effective date","Retrieved date","Source"],filtered.map(({row,q})=>[text(row.product)+" / "+text(row.ingredient),[row.strength,row.form,row.pack].map(text).join(" · "),row.market,label(q.type),text(q.amount)+" "+text(row.currency)+" — research only",row.priceEffectiveDate||"Undated — not current",row.observedOn,link(row.source,"Regulator reference")]));}
- prod=select(controls,"Product",[["all","All products"],...vals("product").map(v=>[v,v])],draw);market=select(controls,"Market",[["all","All markets"],...vals("market").map(v=>[v,v])],draw);type=select(controls,"Price type",[["all","All types"],...vals("type").map(v=>[v,v])],draw);draw();
+ const controls=add(s,"div",undefined,"sr-controls");let prod,market,type,strength;const output=add(s,"div");const vals=k=>[...new Set(refs.map(({row,q})=>text(k==="type"?q.type:row[k])))].sort();
+ function draw(){output.replaceChildren();const filtered=refs.filter(({row,q})=>(prod.value==="all"||text(row.product)===prod.value)&&(market.value==="all"||text(row.market)===market.value)&&(type.value==="all"||text(q.type)===type.value)&&(strength.value==="all"||text(row.strength)===strength.value));table(output,["Product / ingredient","Strength / form / package","Market","Price type","Cached amount / currency","Effective date","Retrieved date","Reimbursement listing","Source"],filtered.map(({row,q})=>[text(row.product)+" / "+text(row.ingredient),[row.strength,row.form,row.pack].map(text).join(" · "),row.market,label(q.type),text(q.amount)+" "+text(row.currency)+" — research only",row.priceEffectiveDate||"Undated — not current",row.observedOn,row.reimbursementListed===true?"Listed":row.reimbursementListed===false?"Not listed in reference":"Unavailable",link(row.source,"Regulator reference")]));}
+ prod=select(controls,"Product",[["all","All products"],...vals("product").map(v=>[v,v])],draw);market=select(controls,"Market",[["all","All markets"],...vals("market").map(v=>[v,v])],draw);type=select(controls,"Price type",[["all","All types"],...vals("type").map(v=>[v,v])],draw);strength=select(controls,"Strength",[["all","All strengths"],...vals("strength").map(v=>[v,v])],draw);draw();
  const timeline=panel("Clinical trials and regulatory milestones","A registration or regulatory event is not proof of clinical efficacy. Trial leads without verified status or results remain incomplete.");
  table(timeline,["Event date","Intervention / sponsor","Jurisdiction","Event","Evidence"],array(d,"milestones").sort((a,b)=>text(a.eventDate).localeCompare(text(b.eventDate))).map(r=>[r.eventDate,text(r.intervention)+" / "+text(r.sponsor),r.jurisdiction,r.event,link(r.source,"Regulator evidence")]));
  table(timeline,["Trial ID","Name","Intervention","Status","Results","Evidence"],array(d,"trials").map(r=>[r.id,r.name,r.intervention,r.status,r.results??"Not verified",link(r.source,"Registry lead")]));
@@ -82,7 +101,7 @@ function medicine(){
  table(shortage,["Market","Year","Reported metric","Value","Source"],array(d,"shortages").map(r=>[r.market,r.year,r.metric,r.value,link(r.source,"Regulator evidence")]));
  companies(array(d,"companies"),"medicine");
 }
-function road(){transport();const records=array(state.index,"projects").flatMap(p=>p.versions.map(v=>v.record)).filter(r=>held(r)&&/nykirke-barkaker/.test(r.id));projects(records,"road");const s=panel("Maintenance, procurement and equipment","Separate maintenance budgets from capital investment and awarded contracts from candidate suppliers. Rolling stock, signaling, bridges and tunnels require source-qualified project and procurement records.");empty(s,"Detailed awards, equipment orders and verified facility coordinates are not yet available in this review input.");companies([],"road");}
+function road(){transport();projects(projectVersions(state.index,null,"road"),"road");const s=panel("Maintenance, procurement and equipment","Separate maintenance budgets from capital investment and awarded contracts from candidate suppliers. Rolling stock, signaling, bridges and tunnels require source-qualified project and procurement records.");empty(s,"Detailed awards, equipment orders and verified facility coordinates are not yet available in this review input.");companies([],"road");}
 function render(){host.replaceChildren();if(mode==="road")road();else medicine();const s=panel("Coverage and limitations","No held dataset is included in a public manifest. Source rights, effective dates, independently retained bytes and row-level projection approval remain release gates.");add(s,"p","Inputs loaded: "+(Object.keys(state).filter(k=>state[k]).join(", ")||"none")+". No automatic source activation.","nk-source");}
 let request=0;
 $("input").addEventListener("change",async e=>{if(!localReview)return;const id=++request,files=[...e.target.files];try{const next={road:null,medicine:null,index:null};for(const file of files){if(file.size>10_000_000)throw Error("Review file exceeds size limit");const d=JSON.parse(await file.text());const kind=parseInput(d);if(next[kind])throw Error("Duplicate dataset type");next[kind]=d;}if(id!==request)return;Object.assign(state,next);$("status").textContent="Local review inputs loaded. Values remain held from publication.";render();}catch(err){if(id!==request)return;Object.assign(state,{road:null,medicine:null,index:null});$("status").textContent="Input rejected: invalid or incompatible research file. No data retained.";render();}});
