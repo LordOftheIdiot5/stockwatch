@@ -1,0 +1,18 @@
+PASS same source and window work key deterministic
+PASS unapproved adapter, wrong scope and expired rights rejected
+PASS revoked shared work rejected
+PASS receipt signature and readback required for suppression
+PASS refresh separate from historical backfill
+PASS unresolved issuer not grouped by name
+PASS semantic observation stable, revision and retrieval distinct
+PASS missing value preserved separately from zero
+PASS unsigned policy, unknown source and cross-site restricted policy blocked
+PASS invalid dates, raw size and rights fail closed
+PASS readback failure never publishes index
+PASS interruption before CAS leaves invisible objects and retry works
+PASS duplicate replay has no second revision or receipt
+PASS revision CAS preserves old object and rejects stale correction
+PASS restricted reader scoped to site, dataset and revision
+PASS forged receipt and revoked policy blocked
+PASS unapproved live store adapter blocked
+{"node":"v22.16.0","checks":17,"scope":"synthetic collector planning and archive adapter; no external services or provider calls"}
