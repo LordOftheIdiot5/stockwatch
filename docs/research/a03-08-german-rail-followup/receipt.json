@@ -1,0 +1,43 @@
+{
+  "approvalBlob": "be857d098aa3cee10852c1303d7ddd4e380b0fe9",
+  "sourceBlob": "a15c1329dd18e9c298432d6ef22b145162b0a48f",
+  "fixtureBlob": "124fc6b42d592bd1ab45856cdbac5f50e2c6e654",
+  "baseline": "96e68603877848cec0155581954254adb458f513",
+  "rows": 60,
+  "years": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "measures": [
+    "total",
+    "domestic",
+    "cross_border_total",
+    "cross_border_dispatch",
+    "cross_border_receipt",
+    "transit"
+  ],
+  "checks": {
+    "approval": true,
+    "source": true,
+    "fixture": true,
+    "exactParity": true,
+    "unique60": true,
+    "completeMatrix": true,
+    "noOverlap": true,
+    "units": true,
+    "noComparisons": true,
+    "vintage": true,
+    "sourceRights": true,
+    "noExecution": true
+  },
+  "release": "Research-only stage; after #544 approval and deployment, reconcile then integrate; no public manifest change.",
+  "ui": "Use typed source-attributed historical interface; separate German national mass series; retain source notes and comparison hold; show 6 measures and 10 periods with no unsupported cross-country comparisons."
+}
