@@ -1,0 +1,804 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "records": [
+    {
+      "id": "D01-v1|backlog_divergence|grk|2026-09-30",
+      "engine": "d01",
+      "eventKey": "backlog_divergence|grk|2026-09-30",
+      "subject": "grk",
+      "period": "2026-09-30",
+      "metric": {
+        "revenueGrowthPct": -8.15004519433563,
+        "backlogGrowthPct": 56.118266978922705,
+        "gapPP": 64.26831217325834
+      },
+      "evidence": [
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2026|9|issuer_group_reported|revenue"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2025|9|issuer_group_reported|revenue"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2026|9|issuer_group_reported|backlog"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2025|9|issuer_group_reported|backlog"
+        }
+      ],
+      "urls": [
+        "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+      ],
+      "limitations": [
+        "Backlog is a stock; revenue is a flow. Acquisition effects and backlog conversion may explain divergence."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"backlog_divergence|grk|2026-09-30\",\"evidence\":[{\"dataset\":\"financial\",\"id\":\"grk|grk9m|2026|9|issuer_group_reported|revenue\"},{\"dataset\":\"financial\",\"id\":\"grk|grk9m|2025|9|issuer_group_reported|revenue\"},{\"dataset\":\"financial\",\"id\":\"grk|grk9m|2026|9|issuer_group_reported|backlog\"},{\"dataset\":\"financial\",\"id\":\"grk|grk9m|2025|9|issuer_group_reported|backlog\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Backlog is a stock; revenue is a flow. Acquisition effects and backlog conversion may explain divergence.\"],\"metric\":{\"backlogGrowthPct\":56.118266978922705,\"gapPP\":64.26831217325834,\"revenueGrowthPct\":-8.15004519433563},\"period\":\"2026-09-30\",\"subject\":\"grk\",\"urls\":[\"https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|cash_conversion_deterioration|grk|2026-09-30",
+      "engine": "d01",
+      "eventKey": "cash_conversion_deterioration|grk|2026-09-30",
+      "subject": "grk",
+      "period": "2026-09-30",
+      "metric": {
+        "profitGrowthPct": 34.84536082474228,
+        "cashChangePct": -142.75782155272304,
+        "cashDeltaMillions": -123.19999999999999,
+        "profitMetric": "adjusted_ebit",
+        "cashMetric": "operating_free_cash_flow",
+        "currency": "EUR"
+      },
+      "evidence": [
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2026|9|issuer_group_reported|adjusted_ebit"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2025|9|issuer_group_reported|adjusted_ebit"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2026|9|issuer_group_reported|operating_free_cash_flow"
+        },
+        {
+          "dataset": "financial",
+          "id": "grk|grk9m|2025|9|issuer_group_reported|operating_free_cash_flow"
+        }
+      ],
+      "urls": [
+        "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+      ],
+      "limitations": [
+        "Issuer-specific cash measure; not standardized free cash flow. Working capital timing may explain change."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"cash_conversion_deterioration|grk|2026-09-30\",\"evidence\":[{\"dataset\":\"financial\",\"id\":\"grk|grk9m|2026|9|issuer_group_reported|adjusted_ebit\"},{\"dataset\":\"financial\",\"id\":\"grk|grk9m|2025|9|issuer_group_reported|adjusted_ebit\"},{\"dataset\":\"financial\",\"id\":\"grk|grk9m|2026|9|issuer_group_reported|operating_free_cash_flow\"},{\"dataset\":\"financial\",\"id\":\"grk|grk9m|2025|9|issuer_group_reported|operating_free_cash_flow\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Issuer-specific cash measure; not standardized free cash flow. Working capital timing may explain change.\"],\"metric\":{\"cashChangePct\":-142.75782155272304,\"cashDeltaMillions\":-123.19999999999999,\"cashMetric\":\"operating_free_cash_flow\",\"currency\":\"EUR\",\"profitGrowthPct\":34.84536082474228,\"profitMetric\":\"adjusted_ebit\"},\"period\":\"2026-09-30\",\"subject\":\"grk\",\"urls\":[\"https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|cash_conversion_deterioration|peab|2026-09-30",
+      "engine": "d01",
+      "eventKey": "cash_conversion_deterioration|peab|2026-09-30",
+      "subject": "peab",
+      "period": "2026-09-30",
+      "metric": {
+        "profitGrowthPct": 26.68711656441718,
+        "cashChangePct": -66.34563937934725,
+        "cashDeltaMillions": -1240,
+        "profitMetric": "ebit",
+        "cashMetric": "cash_flow_before_financing",
+        "currency": "SEK"
+      },
+      "evidence": [
+        {
+          "dataset": "financial",
+          "id": "peab|peab9m|2026|9|segment_reporting|ebit"
+        },
+        {
+          "dataset": "financial",
+          "id": "peab|peab9m|2025|9|segment_reporting|ebit"
+        },
+        {
+          "dataset": "financial",
+          "id": "peab|peab9m|2026|9|segment_reporting|cash_flow_before_financing"
+        },
+        {
+          "dataset": "financial",
+          "id": "peab|peab9m|2025|9|segment_reporting|cash_flow_before_financing"
+        }
+      ],
+      "urls": [
+        "https://www.peab.com/press/pressreleases/2026/october/peab-interim-reportpeab-grows-with-greater-profitability/"
+      ],
+      "limitations": [
+        "Issuer-specific cash measure; not standardized free cash flow. Working capital timing may explain change."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"cash_conversion_deterioration|peab|2026-09-30\",\"evidence\":[{\"dataset\":\"financial\",\"id\":\"peab|peab9m|2026|9|segment_reporting|ebit\"},{\"dataset\":\"financial\",\"id\":\"peab|peab9m|2025|9|segment_reporting|ebit\"},{\"dataset\":\"financial\",\"id\":\"peab|peab9m|2026|9|segment_reporting|cash_flow_before_financing\"},{\"dataset\":\"financial\",\"id\":\"peab|peab9m|2025|9|segment_reporting|cash_flow_before_financing\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Issuer-specific cash measure; not standardized free cash flow. Working capital timing may explain change.\"],\"metric\":{\"cashChangePct\":-66.34563937934725,\"cashDeltaMillions\":-1240,\"cashMetric\":\"cash_flow_before_financing\",\"currency\":\"SEK\",\"profitGrowthPct\":26.68711656441718,\"profitMetric\":\"ebit\"},\"period\":\"2026-09-30\",\"subject\":\"peab\",\"urls\":[\"https://www.peab.com/press/pressreleases/2026/october/peab-interim-reportpeab-grows-with-greater-profitability/\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "engine": "d01",
+      "eventKey": "tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+      "subject": "GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metric": {
+        "changePct": 138.3177570093458,
+        "before": 107,
+        "after": 255,
+        "currency": "GBP",
+        "strength": "10 mg/0.6 ml"
+      },
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:10:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:10:after"
+        }
+      ],
+      "urls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\",\"evidence\":[{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:10:before\"},{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:10:after\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event.\"],\"metric\":{\"after\":255,\"before\":107,\"changePct\":138.3177570093458,\"currency\":\"GBP\",\"strength\":\"10 mg/0.6 ml\"},\"period\":\"2025-09\",\"subject\":\"GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09\",\"urls\":[\"https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|12.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "engine": "d01",
+      "eventKey": "tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+      "subject": "GB|Mounjaro KwikPen|12.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metric": {
+        "changePct": 170.49180327868854,
+        "before": 122,
+        "after": 330,
+        "currency": "GBP",
+        "strength": "12.5 mg/0.6 ml"
+      },
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:12.5:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:12.5:after"
+        }
+      ],
+      "urls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\",\"evidence\":[{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:12.5:before\"},{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:12.5:after\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event.\"],\"metric\":{\"after\":330,\"before\":122,\"changePct\":170.49180327868854,\"currency\":\"GBP\",\"strength\":\"12.5 mg/0.6 ml\"},\"period\":\"2025-09\",\"subject\":\"GB|Mounjaro KwikPen|12.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09\",\"urls\":[\"https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|15 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "engine": "d01",
+      "eventKey": "tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+      "subject": "GB|Mounjaro KwikPen|15 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metric": {
+        "changePct": 170.49180327868854,
+        "before": 122,
+        "after": 330,
+        "currency": "GBP",
+        "strength": "15 mg/0.6 ml"
+      },
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:15:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:15:after"
+        }
+      ],
+      "urls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\",\"evidence\":[{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:15:before\"},{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:15:after\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event.\"],\"metric\":{\"after\":330,\"before\":122,\"changePct\":170.49180327868854,\"currency\":\"GBP\",\"strength\":\"15 mg/0.6 ml\"},\"period\":\"2025-09\",\"subject\":\"GB|Mounjaro KwikPen|15 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09\",\"urls\":[\"https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|2.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "engine": "d01",
+      "eventKey": "tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+      "subject": "GB|Mounjaro KwikPen|2.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metric": {
+        "changePct": 44.565217391304344,
+        "before": 92,
+        "after": 133,
+        "currency": "GBP",
+        "strength": "2.5 mg/0.6 ml"
+      },
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:2.5:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:2.5:after"
+        }
+      ],
+      "urls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\",\"evidence\":[{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:2.5:before\"},{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:2.5:after\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event.\"],\"metric\":{\"after\":133,\"before\":92,\"changePct\":44.565217391304344,\"currency\":\"GBP\",\"strength\":\"2.5 mg/0.6 ml\"},\"period\":\"2025-09\",\"subject\":\"GB|Mounjaro KwikPen|2.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09\",\"urls\":[\"https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "engine": "d01",
+      "eventKey": "tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+      "subject": "GB|Mounjaro KwikPen|5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metric": {
+        "changePct": 95.65217391304348,
+        "before": 92,
+        "after": 180,
+        "currency": "GBP",
+        "strength": "5 mg/0.6 ml"
+      },
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:5:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:5:after"
+        }
+      ],
+      "urls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\",\"evidence\":[{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:5:before\"},{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:5:after\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event.\"],\"metric\":{\"after\":180,\"before\":92,\"changePct\":95.65217391304348,\"currency\":\"GBP\",\"strength\":\"5 mg/0.6 ml\"},\"period\":\"2025-09\",\"subject\":\"GB|Mounjaro KwikPen|5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09\",\"urls\":[\"https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|7.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+      "engine": "d01",
+      "eventKey": "tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+      "subject": "GB|Mounjaro KwikPen|7.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "period": "2025-09",
+      "metric": {
+        "changePct": 138.3177570093458,
+        "before": 107,
+        "after": 255,
+        "currency": "GBP",
+        "strength": "7.5 mg/0.6 ml"
+      },
+      "evidence": [
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:7.5:before"
+        },
+        {
+          "dataset": "medicine",
+          "id": "GB:kwikpen:7.5:after"
+        }
+      ],
+      "urls": [
+        "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\",\"evidence\":[{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:7.5:before\"},{\"dataset\":\"medicine\",\"id\":\"GB:kwikpen:7.5:after\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event.\"],\"metric\":{\"after\":255,\"before\":107,\"changePct\":138.3177570093458,\"currency\":\"GBP\",\"strength\":\"7.5 mg/0.6 ml\"},\"period\":\"2025-09\",\"subject\":\"GB|Mounjaro KwikPen|7.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09\",\"urls\":[\"https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|orders_sales_imbalance|ht|2026-09-30",
+      "engine": "d01",
+      "eventKey": "orders_sales_imbalance|ht|2026-09-30",
+      "subject": "ht",
+      "period": "2026-09-30",
+      "metric": {
+        "multiple": 1.5165844541996998
+      },
+      "evidence": [
+        {
+          "dataset": "financial",
+          "id": "ht|ht9m|2026|9|issuer_group_reported|orders_received"
+        },
+        {
+          "dataset": "financial",
+          "id": "ht|ht9m|2026|9|issuer_group_reported|revenue"
+        }
+      ],
+      "urls": [
+        "https://www.hochtief.com/news-media/press-releases/press-release/hochtief-9m-2026-operational-net-profit-up-40-strong-cash-conversion-record-order-backlog-of-eur-90bn"
+      ],
+      "limitations": [
+        "Orders/sales is not guaranteed future revenue or the issuer's work-done ratio."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"orders_sales_imbalance|ht|2026-09-30\",\"evidence\":[{\"dataset\":\"financial\",\"id\":\"ht|ht9m|2026|9|issuer_group_reported|orders_received\"},{\"dataset\":\"financial\",\"id\":\"ht|ht9m|2026|9|issuer_group_reported|revenue\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Orders/sales is not guaranteed future revenue or the issuer's work-done ratio.\"],\"metric\":{\"multiple\":1.5165844541996998},\"period\":\"2026-09-30\",\"subject\":\"ht\",\"urls\":[\"https://www.hochtief.com/news-media/press-releases/press-release/hochtief-9m-2026-operational-net-profit-up-40-strong-cash-conversion-record-order-backlog-of-eur-90bn\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025",
+      "engine": "d01",
+      "eventKey": "transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025",
+      "subject": "lorry|NO_lorries_international|freight_work|million_tonne_km|year",
+      "period": "2025",
+      "metric": {
+        "growthPct": -11.712078080520527,
+        "current": 1519.7,
+        "prior": 1721.3,
+        "unit": "million_tonne_km"
+      },
+      "evidence": [
+        {
+          "dataset": "transport",
+          "id": "lorry|NO_lorries_international|freight_work|2025|observed"
+        },
+        {
+          "dataset": "transport",
+          "id": "lorry|NO_lorries_international|freight_work|2024|observed"
+        }
+      ],
+      "urls": [
+        "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil"
+      ],
+      "limitations": [
+        "Descriptive threshold crossing, not a statistical anomaly; sampling and methodology can affect readings."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025\",\"evidence\":[{\"dataset\":\"transport\",\"id\":\"lorry|NO_lorries_international|freight_work|2025|observed\"},{\"dataset\":\"transport\",\"id\":\"lorry|NO_lorries_international|freight_work|2024|observed\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Descriptive threshold crossing, not a statistical anomaly; sampling and methodology can affect readings.\"],\"metric\":{\"current\":1519.7,\"growthPct\":-11.712078080520527,\"prior\":1721.3,\"unit\":\"million_tonne_km\"},\"period\":\"2025\",\"subject\":\"lorry|NO_lorries_international|freight_work|million_tonne_km|year\",\"urls\":[\"https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D01-v1|transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025",
+      "engine": "d01",
+      "eventKey": "transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025",
+      "subject": "lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year",
+      "period": "2025",
+      "metric": {
+        "growthPct": -13.379204892966367,
+        "current": 113.3,
+        "prior": 130.8,
+        "unit": "million_vehicle_km"
+      },
+      "evidence": [
+        {
+          "dataset": "transport",
+          "id": "lorry|NO_lorries_international|vehicle_distance|2025|observed"
+        },
+        {
+          "dataset": "transport",
+          "id": "lorry|NO_lorries_international|vehicle_distance|2024|observed"
+        }
+      ],
+      "urls": [
+        "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil"
+      ],
+      "limitations": [
+        "Descriptive threshold crossing, not a statistical anomaly; sampling and methodology can affect readings."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d01\",\"eventKey\":\"transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025\",\"evidence\":[{\"dataset\":\"transport\",\"id\":\"lorry|NO_lorries_international|vehicle_distance|2025|observed\"},{\"dataset\":\"transport\",\"id\":\"lorry|NO_lorries_international|vehicle_distance|2024|observed\"}],\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Descriptive threshold crossing, not a statistical anomaly; sampling and methodology can affect readings.\"],\"metric\":{\"current\":113.3,\"growthPct\":-13.379204892966367,\"prior\":130.8,\"unit\":\"million_vehicle_km\"},\"period\":\"2025\",\"subject\":\"lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year\",\"urls\":[\"https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D02-v1|event:GRK:ssab-lulea-additional",
+      "engine": "d02",
+      "eventKey": "contract|event:GRK:ssab-lulea-additional",
+      "subject": "grk",
+      "period": "2026-11-10",
+      "metric": {
+        "amountEURm": 25,
+        "revenueScalePct": 3.0554876558298703,
+        "backlogScalePct": 2.343896493530846,
+        "backlogState": "issuer_reports_recorded_Q4"
+      },
+      "evidence": {
+        "issuerEvent": "event:GRK:ssab-lulea-additional",
+        "financialRows": [
+          "grk|grk9m|2025|12|issuer_group_reported|revenue",
+          "grk|grk9m|2025|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|backlog"
+        ],
+        "buyerVersions": [],
+        "urls": [
+          "https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/",
+          "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+        ]
+      },
+      "urls": [
+        "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/",
+        "https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/"
+      ],
+      "limitations": [
+        "Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d02\",\"eventKey\":\"contract|event:GRK:ssab-lulea-additional\",\"evidence\":{\"buyerVersions\":[],\"financialRows\":[\"grk|grk9m|2025|12|issuer_group_reported|revenue\",\"grk|grk9m|2025|9|issuer_group_reported|revenue\",\"grk|grk9m|2026|9|issuer_group_reported|revenue\",\"grk|grk9m|2026|9|issuer_group_reported|backlog\"],\"issuerEvent\":\"event:GRK:ssab-lulea-additional\",\"urls\":[\"https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/\",\"https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/\"]},\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years.\"],\"metric\":{\"amountEURm\":25,\"backlogScalePct\":2.343896493530846,\"backlogState\":\"issuer_reports_recorded_Q4\",\"revenueScalePct\":3.0554876558298703},\"period\":\"2026-11-10\",\"subject\":\"grk\",\"urls\":[\"https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/\",\"https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D02-v1|proc:SE:rison",
+      "engine": "d02",
+      "eventKey": "contract|proc:SE:rison",
+      "subject": "grk",
+      "period": "2026-12-01",
+      "metric": {
+        "amountEURm": 60,
+        "revenueScalePct": 7.333170373991688,
+        "backlogScalePct": 5.62535158447403,
+        "backlogState": "expected_Q4_not_verified_recorded"
+      },
+      "evidence": {
+        "issuerEvent": "proc:SE:rison",
+        "financialRows": [
+          "grk|grk9m|2025|12|issuer_group_reported|revenue",
+          "grk|grk9m|2025|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|backlog"
+        ],
+        "buyerVersions": [
+          {
+            "dataset": "europe",
+            "id": "proc:SE:rison",
+            "status": "signed"
+          }
+        ],
+        "urls": [
+          "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+          "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+        ]
+      },
+      "urls": [
+        "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/",
+        "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/"
+      ],
+      "limitations": [
+        "Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years."
+      ],
+      "knownFrom": "2026-12-11",
+      "contentKey": "{\"engine\":\"d02\",\"eventKey\":\"contract|proc:SE:rison\",\"evidence\":{\"buyerVersions\":[{\"dataset\":\"europe\",\"id\":\"proc:SE:rison\",\"status\":\"signed\"}],\"financialRows\":[\"grk|grk9m|2025|12|issuer_group_reported|revenue\",\"grk|grk9m|2025|9|issuer_group_reported|revenue\",\"grk|grk9m|2026|9|issuer_group_reported|revenue\",\"grk|grk9m|2026|9|issuer_group_reported|backlog\"],\"issuerEvent\":\"proc:SE:rison\",\"urls\":[\"https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/\",\"https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/\"]},\"knownFrom\":\"2026-12-11\",\"limitations\":[\"Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years.\"],\"metric\":{\"amountEURm\":60,\"backlogScalePct\":5.62535158447403,\"backlogState\":\"expected_Q4_not_verified_recorded\",\"revenueScalePct\":7.333170373991688},\"period\":\"2026-12-01\",\"subject\":\"grk\",\"urls\":[\"https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/\",\"https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D03-v1|housing_permits|CZ|2026-Q2",
+      "engine": "d03",
+      "eventKey": "same_season_robust_deviation|CZ|2026-Q2",
+      "subject": "CZ",
+      "period": "2026-Q2",
+      "metric": {
+        "index": 116.3,
+        "yoyPct": 67.33812949640287,
+        "baselineMedianYoYPct": 2.1376881497670586,
+        "madPP": 6.1435016846572825,
+        "deviationPP": 65.20044134663581,
+        "robustZ": 7.158300207454949,
+        "baselineN": 8
+      },
+      "evidence": [
+        {
+          "dataset": "permits",
+          "id": "CZ|2026-Q2",
+          "value": 116.3,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2025-Q2",
+          "value": 69.5,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2024-Q2",
+          "value": 81,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2023-Q2",
+          "value": 74.2,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2022-Q2",
+          "value": 105.8,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2021-Q2",
+          "value": 109,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2020-Q2",
+          "value": 84.1,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2019-Q2",
+          "value": 84.2,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2018-Q2",
+          "value": 78.4,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2017-Q2",
+          "value": 75.1,
+          "flag": ""
+        }
+      ],
+      "urls": [
+        "https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_q/default/table?lang=en"
+      ],
+      "limitations": [
+        "Latest retained revised snapshot, not vintage backtest. Unadjusted permits index; same-quarter year-on-year comparison. Permits are not construction starts, completions, spending or company revenue. Eight baseline observations and exploratory threshold, not statistical significance."
+      ],
+      "knownFrom": "2026-12-05",
+      "contentKey": "{\"engine\":\"d03\",\"eventKey\":\"same_season_robust_deviation|CZ|2026-Q2\",\"evidence\":[{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"CZ|2026-Q2\",\"value\":116.3},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"CZ|2025-Q2\",\"value\":69.5},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"CZ|2024-Q2\",\"value\":81},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"CZ|2023-Q2\",\"value\":74.2},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"CZ|2022-Q2\",\"value\":105.8},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"CZ|2021-Q2\",\"value\":109},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"CZ|2020-Q2\",\"value\":84.1},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"CZ|2019-Q2\",\"value\":84.2},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"CZ|2018-Q2\",\"value\":78.4},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"CZ|2017-Q2\",\"value\":75.1}],\"knownFrom\":\"2026-12-05\",\"limitations\":[\"Latest retained revised snapshot, not vintage backtest. Unadjusted permits index; same-quarter year-on-year comparison. Permits are not construction starts, completions, spending or company revenue. Eight baseline observations and exploratory threshold, not statistical significance.\"],\"metric\":{\"baselineMedianYoYPct\":2.1376881497670586,\"baselineN\":8,\"deviationPP\":65.20044134663581,\"index\":116.3,\"madPP\":6.1435016846572825,\"robustZ\":7.158300207454949,\"yoyPct\":67.33812949640287},\"period\":\"2026-Q2\",\"subject\":\"CZ\",\"urls\":[\"https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_q/default/table?lang=en\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D03-v1|housing_permits|HR|2026-Q3",
+      "engine": "d03",
+      "eventKey": "same_season_robust_deviation|HR|2026-Q3",
+      "subject": "HR",
+      "period": "2026-Q3",
+      "metric": {
+        "index": 110.2,
+        "yoyPct": -29.040566645202837,
+        "baselineMedianYoYPct": 13.702534867148518,
+        "madPP": 6.854888433401662,
+        "deviationPP": -42.74310151235136,
+        "robustZ": -4.2057261957484595,
+        "baselineN": 8
+      },
+      "evidence": [
+        {
+          "dataset": "permits",
+          "id": "HR|2026-Q3",
+          "value": 110.2,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2025-Q3",
+          "value": 155.3,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2024-Q3",
+          "value": 109.3,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2023-Q3",
+          "value": 116.7,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2022-Q3",
+          "value": 100.1,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2021-Q3",
+          "value": 89.3,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2020-Q3",
+          "value": 83,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2019-Q3",
+          "value": 87.7,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2018-Q3",
+          "value": 72.3,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2017-Q3",
+          "value": 62.7,
+          "flag": ""
+        }
+      ],
+      "urls": [
+        "https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_q/default/table?lang=en"
+      ],
+      "limitations": [
+        "Latest retained revised snapshot, not vintage backtest. Unadjusted permits index; same-quarter year-on-year comparison. Permits are not construction starts, completions, spending or company revenue. Eight baseline observations and exploratory threshold, not statistical significance."
+      ],
+      "knownFrom": "2026-12-05",
+      "contentKey": "{\"engine\":\"d03\",\"eventKey\":\"same_season_robust_deviation|HR|2026-Q3\",\"evidence\":[{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"HR|2026-Q3\",\"value\":110.2},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"HR|2025-Q3\",\"value\":155.3},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"HR|2024-Q3\",\"value\":109.3},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"HR|2023-Q3\",\"value\":116.7},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"HR|2022-Q3\",\"value\":100.1},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"HR|2021-Q3\",\"value\":89.3},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"HR|2020-Q3\",\"value\":83},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"HR|2019-Q3\",\"value\":87.7},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"HR|2018-Q3\",\"value\":72.3},{\"dataset\":\"permits\",\"flag\":\"\",\"id\":\"HR|2017-Q3\",\"value\":62.7}],\"knownFrom\":\"2026-12-05\",\"limitations\":[\"Latest retained revised snapshot, not vintage backtest. Unadjusted permits index; same-quarter year-on-year comparison. Permits are not construction starts, completions, spending or company revenue. Eight baseline observations and exploratory threshold, not statistical significance.\"],\"metric\":{\"baselineMedianYoYPct\":13.702534867148518,\"baselineN\":8,\"deviationPP\":-42.74310151235136,\"index\":110.2,\"madPP\":6.854888433401662,\"robustZ\":-4.2057261957484595,\"yoyPct\":-29.040566645202837},\"period\":\"2026-Q3\",\"subject\":\"HR\",\"urls\":[\"https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_q/default/table?lang=en\"]}",
+      "status": "new_to_register",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    }
+  ],
+  "eventGroups": [
+    {
+      "eventKey": "backlog_divergence|grk|2026-09-30",
+      "memberIds": [
+        "D01-v1|backlog_divergence|grk|2026-09-30"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "eventKey": "cash_conversion_deterioration|grk|2026-09-30",
+      "memberIds": [
+        "D01-v1|cash_conversion_deterioration|grk|2026-09-30"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "eventKey": "cash_conversion_deterioration|peab|2026-09-30",
+      "memberIds": [
+        "D01-v1|cash_conversion_deterioration|peab|2026-09-30"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "eventKey": "contract|event:GRK:ssab-lulea-additional",
+      "memberIds": [
+        "D02-v1|event:GRK:ssab-lulea-additional"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "eventKey": "contract|proc:SE:rison",
+      "memberIds": [
+        "D02-v1|proc:SE:rison"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "eventKey": "orders_sales_imbalance|ht|2026-09-30",
+      "memberIds": [
+        "D01-v1|orders_sales_imbalance|ht|2026-09-30"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "eventKey": "same_season_robust_deviation|CZ|2026-Q2",
+      "memberIds": [
+        "D03-v1|housing_permits|CZ|2026-Q2"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "eventKey": "same_season_robust_deviation|HR|2026-Q3",
+      "memberIds": [
+        "D03-v1|housing_permits|HR|2026-Q3"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "eventKey": "tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+      "memberIds": [
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|12.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|15 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|2.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|7.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "eventKey": "transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025",
+      "memberIds": [
+        "D01-v1|transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "eventKey": "transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025",
+      "memberIds": [
+        "D01-v1|transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    }
+  ],
+  "missingFromCurrentRun": [],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

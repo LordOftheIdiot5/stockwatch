@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "version": "D03-v1",
+  "asOf": "2026-12-11",
+  "policy": {
+    "baselineYoYs": 8,
+    "minAbsoluteDeviationPP": 20,
+    "robustZThreshold": 3.5,
+    "minMADpp": 2,
+    "allowedFlag": ""
+  },
+  "screen": [
+    {
+      "geo": "AT",
+      "period": "2026-Q2",
+      "flag": "e",
+      "latestIndex": 43.5,
+      "disposition": "source_flags_held",
+      "flags": [
+        "e"
+      ]
+    },
+    {
+      "geo": "BE",
+      "period": "2026-Q2",
+      "flag": "p",
+      "latestIndex": 72.7,
+      "disposition": "source_flags_held",
+      "flags": [
+        "",
+        "p"
+      ]
+    },
+    {
+      "geo": "BG",
+      "period": "2026-Q3",
+      "flag": "",
+      "latestIndex": 86.2,
+      "disposition": "screened_no_crossing",
+      "yoyPct": -36.336779911373704,
+      "baselineMedianYoYPct": 7.795886089550185,
+      "madPP": 24.890998528014315,
+      "deviationPP": -44.13266600092389,
+      "robustZ": -1.1958954087074676,
+      "baselineN": 8
+    },
+    {
+      "geo": "CY",
+      "period": "2026-Q2",
+      "flag": "",
+      "latestIndex": 216.9,
+      "disposition": "screened_no_crossing",
+      "yoyPct": 77.78688524590164,
+      "baselineMedianYoYPct": 20.437983492939928,
+      "madPP": 30.508255582305125,
+      "deviationPP": 57.348901752961716,
+      "robustZ": 1.2678943999854564,
+      "baselineN": 8
+    },
+    {
+      "geo": "CZ",
+      "period": "2026-Q2",
+      "flag": "",
+      "latestIndex": 116.3,
+      "disposition": "threshold_crossing",
+      "yoyPct": 67.33812949640287,
+      "baselineMedianYoYPct": 2.1376881497670586,
+      "madPP": 6.1435016846572825,
+      "deviationPP": 65.20044134663581,
+      "robustZ": 7.158300207454949,
+      "baselineN": 8
+    },
+    {
+      "geo": "DE",
+      "period": "2026-Q3",
+      "flag": "",
+      "latestIndex": 61.3,
+      "disposition": "screened_no_crossing",
+      "yoyPct": -4.218750000000004,
+      "baselineMedianYoYPct": -1.228742626068402,
+      "madPP": 7.885394502238941,
+      "deviationPP": -2.9900073739316024,
+      "robustZ": -0.255755032366315,
+      "baselineN": 8
+    },
+    {
+      "geo": "DK",
+      "period": "2026-Q3",
+      "flag": "p",
+      "latestIndex": 57.5,
+      "disposition": "source_flags_held",
+      "flags": [
+        "",
+        "p"
+      ]
+    },
+    {
+      "geo": "EE",
+      "period": "2026-Q3",
+      "flag": "",
+      "latestIndex": 71.8,
+      "disposition": "screened_no_crossing",
+      "yoyPct": -28.910891089108915,
+      "baselineMedianYoYPct": -1.5398344345712633,
+      "madPP": 31.695604239934468,
+      "deviationPP": -27.371056654537654,
+      "robustZ": -0.5824623824932358,
+      "baselineN": 8
+    },
+    {
+      "geo": "EL",
+      "period": "2026-Q2",
+      "flag": "",
+      "latestIndex": 184.8,
+      "disposition": "screened_no_crossing",
+      "yoyPct": 28.690807799442908,
+      "baselineMedianYoYPct": 19.65625615517128,
+      "madPP": 13.751315414128157,
+      "deviationPP": 9.034551644271627,
+      "robustZ": 0.44313669611898754,
+      "baselineN": 8
+    },
+    {
+      "geo": "ES",
+      "period": "2026-Q2",
+      "flag": "",
+      "latestIndex": 293,
+      "disposition": "screened_no_crossing",
+      "yoyPct": 5.244252873563227,
+      "baselineMedianYoYPct": 18.51040537850809,
+      "madPP": 11.7449291801341,
+      "deviationPP": -13.266152504944863,
+      "robustZ": -0.7618508165768242,
+      "baselineN": 8
+    },
+    {
+      "geo": "FI",
+      "period": "2026-Q2",
+      "flag": "",
+      "latestIndex": 42.6,
+      "disposition": "screened_no_crossing",
+      "yoyPct": -6.578947368421051,
+      "baselineMedianYoYPct": -9.140855297167827,
+      "madPP": 5.309325381535723,
+      "deviationPP": 2.561907928746775,
+      "robustZ": 0.32546143138878625,
+      "baselineN": 8
+    },
+    {
+      "geo": "FR",
+      "period": "2026-Q3",
+      "flag": "",
+      "latestIndex": 75,
+      "disposition": "screened_no_crossing",
+      "yoyPct": -10.39426523297491,
+      "baselineMedianYoYPct": -6.211766661551837,
+      "madPP": 6.791996320147192,
+      "deviationPP": -4.182498571423072,
+      "robustZ": -0.4153495206477628,
+      "baselineN": 8
+    },
+    {
+      "geo": "HR",
+      "period": "2026-Q3",
+      "flag": "",
+      "latestIndex": 110.2,
+      "disposition": "threshold_crossing",
+      "yoyPct": -29.040566645202837,
+      "baselineMedianYoYPct": 13.702534867148518,
+      "madPP": 6.854888433401662,
+      "deviationPP": -42.74310151235136,
+      "robustZ": -4.2057261957484595,
+      "baselineN": 8
+    },
+    {
+      "geo": "HU",
+      "period": "2026-Q3",
+      "flag": "",
+      "latestIndex": 77.4,
+      "disposition": "screened_no_crossing",
+      "yoyPct": -19.875776397515523,
+      "baselineMedianYoYPct": 16.047560693378472,
+      "madPP": 22.147813251665283,
+      "deviationPP": -35.923337090893995,
+      "robustZ": -1.0940097055306794,
+      "baselineN": 8
+    },
+    {
+      "geo": "IE",
+      "period": "2026-Q2",
+      "flag": "",
+      "latestIndex": 110.8,
+      "disposition": "screened_no_crossing",
+      "yoyPct": 59.8845598845599,
+      "baselineMedianYoYPct": -0.21899093159027383,
+      "madPP": 22.940808862188725,
+      "deviationPP": 60.103550816150175,
+      "robustZ": 1.7671229121704857,
+      "baselineN": 8
+    },
+    {
+      "geo": "IT",
+      "period": "2026-Q2",
+      "flag": "p",
+      "latestIndex": 91.4,
+      "disposition": "source_flags_held",
+      "flags": [
+        "",
+        "p"
+      ]
+    },
+    {
+      "geo": "LT",
+      "period": "2026-Q3",
+      "flag": "",
+      "latestIndex": 120.3,
+      "disposition": "screened_no_crossing",
+      "yoyPct": 3.796376186367545,
+      "baselineMedianYoYPct": 15.85741656599214,
+      "madPP": 31.864759242832513,
+      "deviationPP": -12.061040379624593,
+      "robustZ": -0.2552992178098051,
+      "baselineN": 8
+    },
+    {
+      "geo": "LU",
+      "period": "2026-Q2",
+      "flag": "p",
+      "latestIndex": 55.8,
+      "disposition": "source_flags_held",
+      "flags": [
+        "",
+        "p"
+      ]
+    },
+    {
+      "geo": "LV",
+      "period": "2026-Q3",
+      "flag": "",
+      "latestIndex": 101.8,
+      "disposition": "screened_no_crossing",
+      "yoyPct": -37.160493827160494,
+      "baselineMedianYoYPct": 6.534883302441925,
+      "madPP": 16.197987130836495,
+      "deviationPP": -43.69537712960242,
+      "robustZ": -1.8194905180653307,
+      "baselineN": 8
+    },
+    {
+      "geo": "MT",
+      "period": "2026-Q2",
+      "flag": "",
+      "latestIndex": 165,
+      "disposition": "screened_no_crossing",
+      "yoyPct": 3.254067584480591,
+      "baselineMedianYoYPct": 14.349034054506914,
+      "madPP": 19.80654356903397,
+      "deviationPP": -11.094966470026323,
+      "robustZ": -0.3778267083574456,
+      "baselineN": 8
+    },
+    {
+      "geo": "NL",
+      "period": "2026-Q2",
+      "flag": "p",
+      "latestIndex": 156.5,
+      "disposition": "source_flags_held",
+      "flags": [
+        "",
+        "p"
+      ]
+    },
+    {
+      "geo": "NO",
+      "period": "2026-Q3",
+      "flag": "",
+      "latestIndex": 66.8,
+      "disposition": "screened_no_crossing",
+      "yoyPct": 16.17391304347826,
+      "baselineMedianYoYPct": -7.988725449458423,
+      "madPP": 9.609425560493667,
+      "deviationPP": 24.162638492936686,
+      "robustZ": 1.6959860809415532,
+      "baselineN": 8
+    },
+    {
+      "geo": "PL",
+      "period": "2026-Q2",
+      "flag": "",
+      "latestIndex": 90.1,
+      "disposition": "screened_no_crossing",
+      "yoyPct": 31.7251461988304,
+      "baselineMedianYoYPct": 0.36363200536938534,
+      "madPP": 17.79427987305009,
+      "deviationPP": 31.361514193461016,
+      "robustZ": 1.1887539152402442,
+      "baselineN": 8
+    },
+    {
+      "geo": "PT",
+      "period": "2026-Q3",
+      "flag": "p",
+      "latestIndex": 150.2,
+      "disposition": "source_flags_held",
+      "flags": [
+        "",
+        "p"
+      ]
+    },
+    {
+      "geo": "RO",
+      "period": "2026-Q3",
+      "flag": "",
+      "latestIndex": 70.6,
+      "disposition": "screened_no_crossing",
+      "yoyPct": -22.92576419213974,
+      "baselineMedianYoYPct": 8.72706138398378,
+      "madPP": 7.072793034739666,
+      "deviationPP": -31.652825576123522,
+      "robustZ": -3.0185396779985076,
+      "baselineN": 8
+    },
+    {
+      "geo": "SE",
+      "period": "2026-Q2",
+      "flag": "",
+      "latestIndex": 47.6,
+      "disposition": "screened_no_crossing",
+      "yoyPct": -3.054989816700615,
+      "baselineMedianYoYPct": -2.0279144132018367,
+      "madPP": 16.647908949591763,
+      "deviationPP": -1.0270754034987783,
+      "robustZ": -0.04161194263103101,
+      "baselineN": 8
+    },
+    {
+      "geo": "SI",
+      "period": "2026-Q3",
+      "flag": "p",
+      "latestIndex": 96.2,
+      "disposition": "source_flags_held",
+      "flags": [
+        "",
+        "p"
+      ]
+    },
+    {
+      "geo": "SK",
+      "period": "2026-Q3",
+      "flag": "p",
+      "latestIndex": 40.3,
+      "disposition": "source_flags_held",
+      "flags": [
+        "",
+        "p"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "D03-v1|housing_permits|CZ|2026-Q2",
+      "rule": "same_season_robust_deviation",
+      "subject": "CZ",
+      "period": "2026-Q2",
+      "metrics": {
+        "index": 116.3,
+        "yoyPct": 67.33812949640287,
+        "baselineMedianYoYPct": 2.1376881497670586,
+        "madPP": 6.1435016846572825,
+        "deviationPP": 65.20044134663581,
+        "robustZ": 7.158300207454949,
+        "baselineN": 8
+      },
+      "evidence": [
+        {
+          "dataset": "permits",
+          "id": "CZ|2026-Q2",
+          "value": 116.3,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2025-Q2",
+          "value": 69.5,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2024-Q2",
+          "value": 81,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2023-Q2",
+          "value": 74.2,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2022-Q2",
+          "value": 105.8,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2021-Q2",
+          "value": 109,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2020-Q2",
+          "value": 84.1,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2019-Q2",
+          "value": 84.2,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2018-Q2",
+          "value": 78.4,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "CZ|2017-Q2",
+          "value": 75.1,
+          "flag": ""
+        }
+      ],
+      "sourceUrls": [
+        "https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_q/default/table?lang=en"
+      ],
+      "knownFrom": "2026-12-05",
+      "classification": "historical_snapshot_research_lead",
+      "limitations": [
+        "Latest retained revised snapshot, not vintage backtest. Unadjusted permits index; same-quarter year-on-year comparison. Permits are not construction starts, completions, spending or company revenue. Eight baseline observations and exploratory threshold, not statistical significance."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "D03-v1|housing_permits|HR|2026-Q3",
+      "rule": "same_season_robust_deviation",
+      "subject": "HR",
+      "period": "2026-Q3",
+      "metrics": {
+        "index": 110.2,
+        "yoyPct": -29.040566645202837,
+        "baselineMedianYoYPct": 13.702534867148518,
+        "madPP": 6.854888433401662,
+        "deviationPP": -42.74310151235136,
+        "robustZ": -4.2057261957484595,
+        "baselineN": 8
+      },
+      "evidence": [
+        {
+          "dataset": "permits",
+          "id": "HR|2026-Q3",
+          "value": 110.2,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2025-Q3",
+          "value": 155.3,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2024-Q3",
+          "value": 109.3,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2023-Q3",
+          "value": 116.7,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2022-Q3",
+          "value": 100.1,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2021-Q3",
+          "value": 89.3,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2020-Q3",
+          "value": 83,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2019-Q3",
+          "value": 87.7,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2018-Q3",
+          "value": 72.3,
+          "flag": ""
+        },
+        {
+          "dataset": "permits",
+          "id": "HR|2017-Q3",
+          "value": 62.7,
+          "flag": ""
+        }
+      ],
+      "sourceUrls": [
+        "https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_q/default/table?lang=en"
+      ],
+      "knownFrom": "2026-12-05",
+      "classification": "historical_snapshot_research_lead",
+      "limitations": [
+        "Latest retained revised snapshot, not vintage backtest. Unadjusted permits index; same-quarter year-on-year comparison. Permits are not construction starts, completions, spending or company revenue. Eight baseline observations and exploratory threshold, not statistical significance."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    }
+  ],
+  "transportCoverage": [
+    {
+      "key": "domestic|all_passenger|passenger_work|million_passenger_km|year",
+      "latest": "2025",
+      "observations": 2,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "domestic|mainland_freight|freight_work|million_tonne_km|year",
+      "latest": "2025",
+      "observations": 2,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "domestic|rail_bound_passenger|passenger_work|million_passenger_km|year",
+      "latest": "2025",
+      "observations": 2,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "domestic|rail_freight|freight_work|million_tonne_km|year",
+      "latest": "2025",
+      "observations": 2,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "domestic|road_freight|freight_work|million_tonne_km|year",
+      "latest": "2025",
+      "observations": 2,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "domestic|road_passenger|passenger_work|million_passenger_km|year",
+      "latest": "2025",
+      "observations": 2,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_international|average_haul|km_per_tonne|quarter",
+      "latest": "2026-Q2",
+      "observations": 8,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_international|average_haul|km_per_tonne|year",
+      "latest": "2025",
+      "observations": 5,
+      "sameSeasonPoints": 5,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_international|empty_distance_share|percent|quarter",
+      "latest": "2026-Q2",
+      "observations": 8,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_international|empty_distance_share|percent|year",
+      "latest": "2025",
+      "observations": 5,
+      "sameSeasonPoints": 5,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_international|freight_mass|million_tonnes|quarter",
+      "latest": "2026-Q2",
+      "observations": 8,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_international|freight_mass|million_tonnes|year",
+      "latest": "2025",
+      "observations": 5,
+      "sameSeasonPoints": 5,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_international|freight_work|million_tonne_km|quarter",
+      "latest": "2026-Q2",
+      "observations": 8,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_international|freight_work|million_tonne_km|year",
+      "latest": "2025",
+      "observations": 5,
+      "sameSeasonPoints": 5,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|quarter",
+      "latest": "2026-Q2",
+      "observations": 8,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year",
+      "latest": "2025",
+      "observations": 5,
+      "sameSeasonPoints": 5,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_national|average_haul|km_per_tonne|quarter",
+      "latest": "2026-Q2",
+      "observations": 8,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_national|average_haul|km_per_tonne|year",
+      "latest": "2025",
+      "observations": 5,
+      "sameSeasonPoints": 5,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_national|empty_distance_share|percent|quarter",
+      "latest": "2026-Q2",
+      "observations": 8,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_national|empty_distance_share|percent|year",
+      "latest": "2025",
+      "observations": 5,
+      "sameSeasonPoints": 5,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_national|freight_mass|million_tonnes|quarter",
+      "latest": "2026-Q2",
+      "observations": 8,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_national|freight_mass|million_tonnes|year",
+      "latest": "2025",
+      "observations": 5,
+      "sameSeasonPoints": 5,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_national|freight_work|million_tonne_km|quarter",
+      "latest": "2026-Q2",
+      "observations": 8,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_national|freight_work|million_tonne_km|year",
+      "latest": "2025",
+      "observations": 5,
+      "sameSeasonPoints": 5,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_national|vehicle_distance|million_vehicle_km|quarter",
+      "latest": "2026-Q2",
+      "observations": 8,
+      "sameSeasonPoints": 2,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "lorry|NO_lorries_national|vehicle_distance|million_vehicle_km|year",
+      "latest": "2025",
+      "observations": 5,
+      "sameSeasonPoints": 5,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "rail|rail_all_routes|boardings|persons|quarter",
+      "latest": "2026-Q2",
+      "observations": 1,
+      "sameSeasonPoints": 1,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "rail|rail_all_routes|boardings|persons|year",
+      "latest": "2025",
+      "observations": 1,
+      "sameSeasonPoints": 1,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "rail|rail_all_routes|freight_mass|tonnes|quarter",
+      "latest": "2026-Q2",
+      "observations": 1,
+      "sameSeasonPoints": 1,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "rail|rail_all_routes|freight_mass|tonnes|year",
+      "latest": "2025",
+      "observations": 1,
+      "sameSeasonPoints": 1,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "rail|rail_all_routes|freight_work|tonne_km|quarter",
+      "latest": "2026-Q2",
+      "observations": 1,
+      "sameSeasonPoints": 1,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "rail|rail_all_routes|freight_work|tonne_km|year",
+      "latest": "2025",
+      "observations": 1,
+      "sameSeasonPoints": 1,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "rail|rail_all_routes|passenger_work|passenger_km|quarter",
+      "latest": "2026-Q2",
+      "observations": 1,
+      "sameSeasonPoints": 1,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    },
+    {
+      "key": "rail|rail_all_routes|passenger_work|passenger_km|year",
+      "latest": "2025",
+      "observations": 1,
+      "sameSeasonPoints": 1,
+      "required": 10,
+      "disposition": "insufficient_same_season_history"
+    }
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

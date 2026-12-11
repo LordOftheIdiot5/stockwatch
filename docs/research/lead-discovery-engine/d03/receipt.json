@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "pins": [
+    {
+      "key": "permits",
+      "commit": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+      "path": "data/housing-permits-h119.json",
+      "blob": "39aec1dd2cb4a4cd63691afa81ff04de23abee3f"
+    },
+    {
+      "key": "transport",
+      "commit": "8aae15f3eb53a792d4cd1de11afaa5e646b8bca1",
+      "path": "docs/research/lead-release-projection-2026-12-11/ssb-transport-candidate.json",
+      "blob": "1f1c87962c1f4405f6127e6caa3c980827f0a4c2"
+    },
+    {
+      "key": "d01",
+      "commit": "8aae15f3eb53a792d4cd1de11afaa5e646b8bca1",
+      "path": "docs/research/lead-discovery-engine/findings.json",
+      "blob": "7ee19322a4e3ddf64445d3d8e68aad15a206bb3c"
+    },
+    {
+      "key": "d02",
+      "commit": "8aae15f3eb53a792d4cd1de11afaa5e646b8bca1",
+      "path": "docs/research/lead-discovery-engine/d02/findings.json",
+      "blob": "1c06a3ba5f5c83aa94a20bd8f357bb8a30fc82dd"
+    }
+  ],
+  "counts": {
+    "screened": 28,
+    "flagHeld": 9,
+    "lowDispersionHeld": 0,
+    "insufficientHistory": 0,
+    "eligible": 19,
+    "findings": 2,
+    "transportHeld": 34,
+    "registerRecords": 16,
+    "eventGroups": 11,
+    "replayUnchanged": 16
+  },
+  "checks": {
+    "method": "direct V8 execution against exact connector-fetched retained datasets, synthetic mutations; not native or historical vintage backtest",
+    "passed": 16,
+    "cases": [
+      "all 28 geographies screened",
+      "retained 1862 permit observations",
+      "all findings exclude current observation from historical baseline",
+      "source-flagged latest values not silently replaced",
+      "transport short histories remain held",
+      "deterministic replay",
+      "future snapshot cannot be used",
+      "duplicate quarter rejected",
+      "invalid quarter rejected",
+      "one historical tariff group retains six members",
+      "full replay suppresses duplicate new findings",
+      "revised evidence flagged once",
+      "missing not deleted or resolved",
+      "duplicate finding rejected",
+      "authority escalation blocked",
+      "all original lead versions retained"
+    ]
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
