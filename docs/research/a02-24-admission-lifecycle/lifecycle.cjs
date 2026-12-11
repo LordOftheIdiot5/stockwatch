@@ -6,6 +6,7 @@ const trust=require('../a02-23-platform-acceptance/admission-trust.cjs');
 const {store,bytes,digest}=require('../a02-23-platform-acceptance/scratch-store.cjs');
 const queue=require('../../../scripts/listing_enrichment_queue.cjs');
 const retained=require('./retained-cycle.cjs');
+const scoped=require('../a02-25-operational-lifecycle/scoped-work.cjs');
 const {blob}=require('../a02-22-real-economy/retained-runner.cjs');
 const {FLAGS}=require('../a02-22-real-economy/canonical-routes.cjs');
 const fail=m=>{throw Error(m)};
@@ -28,7 +29,7 @@ function lifecycle(root,signer,trustedKey){
  const registry=trust.restore(s.registry,s.attestation.body,Buffer.from(s.attestation.signature,'base64'),trustedKey,s.attestation.body.stateDigest);
  const p=trust.plan({...args,state:registry});const id=args.request.candidate.kind==='listed'?p.next.listings.at(-1).id:p.next.unlisted.at(-1).id;
  const tasks={...s.tasks};for(const [cap,c] of Object.entries(p.capabilities)){const k=key(id,cap);if(Object.hasOwn(tasks,k))fail('duplicate outbox');tasks[k]={id:k,subjectId:id,capability:cap,reviewState:c.state,status:c.state==='not_applicable'?'not_applicable':'await_review',phase:c.state==='not_applicable'?'not_applicable':cap==='historical_prices'?'backfill_review':'refresh_review',attempts:0,lastSuccess:null,lastAttempt:null,nextEligible:null,watermark:null,reason:c.state==='not_applicable'?'not applicable':'source rights or executable adapter not approved',...FLAGS};}
- return commit(h,{...s,registry:p.next,attestation:attestation(p.next,signer),tasks},w,opts);
+ return commit(h,{...s,registry:p.next,attestation:attestation(p.next,signer),tasks,work:scoped.groups(p.next,tasks)},w,opts);
  }
  function cycle(w,packet,policyKey,opts){const {h,s}=read(w);if(h.generation!==w.generation||h.digest!==w.digest)fail('stale transaction witness');if(!verify(packet,policyKey))fail('cycle signature');const p=packet.body;
  if(p.scope!=='scratch_existing_queue_review'||!day(p.asOf)||p.registryDigest!==digest(s.registry)||!Array.isArray(p.revoked)||!Array.isArray(p.outage)||p.revoked.concat(p.outage).some(k=>!Object.hasOwn(s.tasks,k))||new Set(p.revoked).size!==p.revoked.length||new Set(p.outage).size!==p.outage.length)fail('cycle policy');
@@ -41,9 +42,9 @@ function lifecycle(root,signer,trustedKey){
  if(p.outage.includes(t.id)){t.status='retry_wait';t.reason='simulated local adapter failure';t.nextEligible=new Date(Date.parse(p.asOf)+86400000).toISOString().slice(0,10);continue;}
  const local=by.get(t.subjectId)?.tasks[t.capability];t.nextEligible=null;t.watermark=digest([s.registry.benchmarkDigest,t.subjectId,t.capability,local??t.reviewState]);t.reviewState=local??t.reviewState;
  if(['identity','sector'].includes(t.capability)&&['evidence_present','classification_present'].includes(local)){t.status='retained_review_ready';t.lastSuccess=p.asOf;t.reason='offline existing queue classification only';}else{t.status='await_review';t.reason='no authorized live collector or verified source execution';}}
- return commit(h,{...s,tasks,...(retainedCycle?{retainedCycle}:{}),cycles:[...s.cycles,{...(retainedCycle?{retained:retainedSummary(retainedCycle),retainedPins:p.retained}:{}),id:cycleId,asOf:p.asOf,queueDigest:digest(JSON.parse(JSON.stringify(q))),queueCount:q.listings,registryDigest:digest(s.registry),taskDigest:digest(tasks),...FLAGS}]},w,opts);
+ return commit(h,{...s,tasks,work:scoped.groups(s.registry,tasks),...(retainedCycle?{retainedCycle}:{}),cycles:[...s.cycles,{...(retainedCycle?{retained:retainedSummary(retainedCycle),retainedPins:p.retained}:{}),id:cycleId,asOf:p.asOf,queueDigest:digest(JSON.parse(JSON.stringify(q))),queueCount:q.listings,registryDigest:digest(s.registry),taskDigest:digest(tasks),...FLAGS}]},w,opts);
  }
- function projection(w){const {h,s}=read(w);const body={scope:'scratch_a03_projection',generation:h.generation,registryGeneration:s.registry.generation,registryDigest:digest(s.registry),benchmarkDigest:s.registry.benchmarkDigest,benchmarkCount:521,basePins:trust.fixed,projectionDigest:digest(ad.project(s.registry)),delta:{listings:s.registry.listings.filter(r=>!s.registry.benchmarkIds.includes(r.id)),unlisted:s.registry.unlisted},tasks:Object.values(s.tasks),cycles:s.cycles,...(s.retainedCycle?{retainedCycle:retainedSummary(s.retainedCycle)}:{}),...FLAGS};return signed(body,signer)}
+ function projection(w){const {h,s}=read(w);const body={scope:'scratch_a03_projection',generation:h.generation,registryGeneration:s.registry.generation,registryDigest:digest(s.registry),benchmarkDigest:s.registry.benchmarkDigest,benchmarkCount:521,basePins:trust.fixed,projectionDigest:digest(ad.project(s.registry)),delta:{listings:s.registry.listings.filter(r=>!s.registry.benchmarkIds.includes(r.id)),unlisted:s.registry.unlisted},tasks:Object.values(s.tasks),cycles:s.cycles,...(s.work?{work:s.work}:{}),...(s.retainedCycle?{retainedCycle:retainedSummary(s.retainedCycle)}:{}),...FLAGS};return signed(body,signer)}
  return {admit,cycle,projection,read};
 }
 module.exports={genesis,lifecycle,verify,signed,key};
