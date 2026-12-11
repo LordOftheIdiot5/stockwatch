@@ -1,5 +1,5 @@
 import {drawer,loadAll,companyUrl} from "./common-v2.js";
-drawer();
+if(document.body.dataset.publicSector!=="aviation")drawer();
 const $=id=>document.getElementById(id), mode=document.body.dataset.publicSector;
 const allowed=mode==="road"?new Set(["Construction","Road & Railroads"]):mode==="aviation"?new Set(["Aviation","Aviation & air freight"]):new Set(["Pharma & medtech","Healthcare services","Medicine"]);
 const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
