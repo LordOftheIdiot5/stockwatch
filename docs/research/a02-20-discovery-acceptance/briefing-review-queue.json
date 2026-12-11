@@ -1,0 +1,160 @@
+{
+  "method": "direct V8 exact saved staging module on retained common register; no N48 invocation",
+  "source": {
+    "path": "docs/research/lead-discovery-engine/d03/review-register.json",
+    "commit": "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+    "blob": "305d778f8c41624cac7101558fa35b3048edbe4f"
+  },
+  "adapterBlob": "11aef719a4264d8a2771f8582fba58badbeac82d",
+  "checks": {
+    "deterministic": true,
+    "uniqueEvents": true,
+    "allHeld": true
+  },
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "sourceAsOf": "2026-12-11",
+  "queue": [
+    {
+      "eventKey": "backlog_divergence|grk|2026-09-30",
+      "memberIds": [
+        "D01-v1|backlog_divergence|grk|2026-09-30"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-11",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "eventKey": "cash_conversion_deterioration|grk|2026-09-30",
+      "memberIds": [
+        "D01-v1|cash_conversion_deterioration|grk|2026-09-30"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-11",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "eventKey": "cash_conversion_deterioration|peab|2026-09-30",
+      "memberIds": [
+        "D01-v1|cash_conversion_deterioration|peab|2026-09-30"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-11",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "eventKey": "contract|event:GRK:ssab-lulea-additional",
+      "memberIds": [
+        "D02-v1|event:GRK:ssab-lulea-additional"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-11",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "eventKey": "contract|proc:SE:rison",
+      "memberIds": [
+        "D02-v1|proc:SE:rison"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-11",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "eventKey": "orders_sales_imbalance|ht|2026-09-30",
+      "memberIds": [
+        "D01-v1|orders_sales_imbalance|ht|2026-09-30"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-11",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "eventKey": "same_season_robust_deviation|CZ|2026-Q2",
+      "memberIds": [
+        "D03-v1|housing_permits|CZ|2026-Q2"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-05",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "eventKey": "same_season_robust_deviation|HR|2026-Q3",
+      "memberIds": [
+        "D03-v1|housing_permits|HR|2026-Q3"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-05",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "eventKey": "tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+      "memberIds": [
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|12.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|15 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|2.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+        "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|7.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-11",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "eventKey": "transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025",
+      "memberIds": [
+        "D01-v1|transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-11",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "eventKey": "transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025",
+      "memberIds": [
+        "D01-v1|transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025"
+      ],
+      "reviewState": "pending",
+      "classification": "research_lead_not_prediction",
+      "knownFrom": "2026-12-11",
+      "briefingEligible": false,
+      "executionAuthorized": false,
+      "publicationAuthorized": false
+    }
+  ],
+  "dailyApproved": [],
+  "weeklyApproved": [],
+  "executionAuthorized": false,
+  "publicationAuthorized": false
+}
