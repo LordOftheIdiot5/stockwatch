@@ -1,0 +1,237 @@
+{
+  "kind": "A01-29 earlier corpus scan",
+  "parent": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+  "parentBlob": "2124b580371302da851e12b499aefa79b5f82082",
+  "inventory": [
+    {
+      "path": "docs/research/a01-17-medicine-intelligence/dataset.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "72bc56efe6e2d491108b649f90539cfc11bb10a6",
+      "objects": 97
+    },
+    {
+      "path": "docs/research/a01-18-historical-medicine-prices/dataset.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "2ed50740de4e55295ce20d4370a2aff7d59b4547",
+      "objects": 160
+    },
+    {
+      "path": "docs/research/a01-19-primary-medical-evidence/dataset.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "3442568f4b1085e40c4fbfab7b3eb03c923fcc7d",
+      "objects": 108
+    },
+    {
+      "path": "docs/research/a01-20-cross-sector-discovery/dataset.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "be0554582d89e0375bb9e3a8ed99af905f4dc180",
+      "objects": 227
+    },
+    {
+      "path": "docs/research/a01-21-public-medicine-commercial/commercial-overlay.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "f4522f3c72a517d3ea67e043d2ac92d059b982a8",
+      "objects": 217
+    },
+    {
+      "path": "docs/research/a01-21-public-medicine-commercial/public-medicine-candidate.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "6ce1a79c4b7e5c967e86f63bdb99e9a42eac4cec",
+      "objects": 32
+    },
+    {
+      "path": "docs/research/a01-22-real-economy-expansion/medicine-batch.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "e1de14e00dd94e8dff52e7284bb68eeda7e9d31a",
+      "objects": 35
+    },
+    {
+      "path": "docs/research/a01-22-real-economy-expansion/transport-aviation-batch.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "8e84168b71acea17d197dadc190388acded16a3c",
+      "objects": 207
+    },
+    {
+      "path": "docs/research/a01-23-commercial-evidence/commercial-saf-isotopes.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "adbd7578c440ff76a05b9fda1167cb545fd6e9ba",
+      "objects": 152
+    },
+    {
+      "path": "docs/research/a01-23-commercial-evidence/historical-medical.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "ffe1066478b95e7ba1b53b304a0e19b36e7f41ac",
+      "objects": 168
+    }
+  ],
+  "objects": 1403,
+  "numericShapeRows": 105,
+  "normalizedMatches": [
+    {
+      "id": "a01-28:EUZ.DE:group:2024:net_sales",
+      "matches": [
+        {
+          "file": 8,
+          "path": "$.financial[0]",
+          "id": "ez:FY2024:sales",
+          "value": 295.8,
+          "unit": "EUR million",
+          "scope": null,
+          "vintage": null,
+          "disposition": "scope/definition/vintage review required"
+        }
+      ]
+    },
+    {
+      "id": "a01-28:EUZ.DE:group:2025:net_sales",
+      "matches": [
+        {
+          "file": 8,
+          "path": "$.financial[3]",
+          "id": "ez:FY2025:sales",
+          "value": 312,
+          "unit": "EUR million",
+          "scope": null,
+          "vintage": null,
+          "disposition": "scope/definition/vintage review required"
+        },
+        {
+          "file": 8,
+          "path": "$.financial[6]",
+          "id": "ez:FY2025:medicalSegmentSales",
+          "value": 171.3,
+          "unit": "EUR million",
+          "scope": "medical",
+          "vintage": null,
+          "disposition": "scope/definition/vintage review required"
+        }
+      ]
+    },
+    {
+      "id": "a01-28:EUZ.DE:group:2024:adjusted_EBIT",
+      "matches": [
+        {
+          "file": 8,
+          "path": "$.financial[1]",
+          "id": "ez:FY2024:adjustedEBIT",
+          "value": 65.9,
+          "unit": "EUR million",
+          "scope": null,
+          "vintage": null,
+          "disposition": "scope/definition/vintage review required"
+        }
+      ]
+    },
+    {
+      "id": "a01-28:EUZ.DE:group:2025:adjusted_EBIT",
+      "matches": [
+        {
+          "file": 8,
+          "path": "$.financial[4]",
+          "id": "ez:FY2025:adjustedEBIT",
+          "value": 77.7,
+          "unit": "EUR million",
+          "scope": null,
+          "vintage": null,
+          "disposition": "scope/definition/vintage review required"
+        }
+      ]
+    },
+    {
+      "id": "a01-28:EUZ.DE:medical:2024:net_sales",
+      "matches": [
+        {
+          "file": 8,
+          "path": "$.financial[0]",
+          "id": "ez:FY2024:sales",
+          "value": 295.8,
+          "unit": "EUR million",
+          "scope": null,
+          "vintage": null,
+          "disposition": "scope/definition/vintage review required"
+        }
+      ]
+    },
+    {
+      "id": "a01-28:EUZ.DE:medical:2025:net_sales",
+      "matches": [
+        {
+          "file": 8,
+          "path": "$.financial[3]",
+          "id": "ez:FY2025:sales",
+          "value": 312,
+          "unit": "EUR million",
+          "scope": null,
+          "vintage": null,
+          "disposition": "scope/definition/vintage review required"
+        },
+        {
+          "file": 8,
+          "path": "$.financial[6]",
+          "id": "ez:FY2025:medicalSegmentSales",
+          "value": 171.3,
+          "unit": "EUR million",
+          "scope": "medical",
+          "vintage": null,
+          "disposition": "scope/definition/vintage review required"
+        }
+      ]
+    }
+  ],
+  "explicitCorroborations": [
+    {
+      "id": "a01-28:EUZ.DE:group:2024:net_sales",
+      "priorId": "ez:FY2024:sales",
+      "disposition": "same issuer year and same reported FY values, earlier scope needs reconciliation, suppress incremental count"
+    },
+    {
+      "id": "a01-28:EUZ.DE:group:2025:net_sales",
+      "priorId": "ez:FY2025:sales",
+      "disposition": "same issuer year and same reported FY values, earlier scope needs reconciliation, suppress incremental count"
+    },
+    {
+      "id": "a01-28:EUZ.DE:group:2024:adjusted_EBIT",
+      "priorId": "ez:FY2024:adjustedEBIT",
+      "disposition": "same issuer year and same reported FY values, earlier scope needs reconciliation, suppress incremental count"
+    },
+    {
+      "id": "a01-28:EUZ.DE:group:2025:adjusted_EBIT",
+      "priorId": "ez:FY2025:adjustedEBIT",
+      "disposition": "same issuer year and same reported FY values, earlier scope needs reconciliation, suppress incremental count"
+    },
+    {
+      "id": "a01-28:EUZ.DE:medical:2025:net_sales",
+      "priorId": "ez:FY2025:medicalSegmentSales",
+      "disposition": "same issuer year and same reported FY values, earlier scope needs reconciliation, suppress incremental count"
+    }
+  ],
+  "lifecycleAliases": [
+    {
+      "a": "a01-28:ez:ariceum",
+      "b": "med:event:ez-ari",
+      "reason": "same supply agreement"
+    },
+    {
+      "a": "a01-27:jbl:jfk-contract",
+      "b": "saf:event:dgd-jetblue",
+      "reason": "same agreement"
+    },
+    {
+      "a": "a01-27:jbl:jfk-delivery",
+      "b": "saf:event:dgd-jetblue",
+      "reason": "distinct fulfillment stage, not new agreement"
+    },
+    {
+      "a": "a01-27:enilive:gela",
+      "b": "saf:event:gela-start",
+      "reason": "same production start"
+    },
+    {
+      "a": "a01-27:NO:DMP:187290:unknown-price-vintage",
+      "b": "medicine:NO:187290:price-snapshot",
+      "reason": "same cached package snapshot, not price-effective date"
+    }
+  ],
+  "limitations": "Parsed 10 complete datasets; searched flat metric/company/period/value shapes, normalized entity/metric/FY, compared value/unit/scope; nested metric maps/free text not exhaustively matched; no full semantic approval. Prior source rights held. No full document bytes retained.",
+  "publicationAuthorized": false
+}
