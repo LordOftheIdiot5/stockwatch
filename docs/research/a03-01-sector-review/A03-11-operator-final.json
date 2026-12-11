@@ -1,0 +1,145 @@
+{
+  "head": "d47ee6dfd7767fdeb557cc6d3a62536ad41c27c1",
+  "testedMerge": "83e04619c169332c28cac9449a186d57ab07b64b",
+  "testedBase": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+  "newMainAtReview": "97f411116e125ebde126f41cfc77b9e45c35d8da",
+  "newMainDisjointPaths": 31,
+  "upstream": "0eb4a984ab0f04f35e638fae7fc1463755f286f1",
+  "fixture": "eed7750b9c4cd5d02f8bb4e6c5936824a4dd52b5",
+  "workflows": {
+    "48832794149": "success",
+    "48832794295": "success",
+    "48832794416": "success"
+  },
+  "native": {
+    "node": "v22.23.5",
+    "identity": 6,
+    "http": 6,
+    "collector": 29
+  },
+  "artifact": {
+    "id": 16549962186,
+    "sha256": "185e752529640565f5bf92eaedd0e9cf503ae0fc1e829040ce8b29522905d354",
+    "bytes": 71435284,
+    "verified": true,
+    "receiptSHA256": {
+      "state": "e54468f2e4aea664959ef52765a773f586fdcc5fbb9cdd62d77de3a53752fdaa",
+      "transaction": "109582c0d02cc9896cc56aa6e71de7e3ee5dc14afee459ad02c583ee94398377"
+    },
+    "screenshots": [
+      {
+        "file": "a0309-transaction/01-response-loss.png",
+        "sha256": "0598a2a17e26927ea39907de0abbf7124ed5ed9a6cdcf5aa40107cc8328a81c3"
+      },
+      {
+        "file": "a0309-transaction/02-bound-retry.png",
+        "sha256": "cef559f4a117da82065eeeccf79c85133c9e51fb2914038e458ec3f61d698245"
+      },
+      {
+        "file": "a0309-transaction/03-duplicate.png",
+        "sha256": "cef559f4a117da82065eeeccf79c85133c9e51fb2914038e458ec3f61d698245"
+      },
+      {
+        "file": "a0309-transaction/04-unlisted-review.png",
+        "sha256": "329169ac1ffdb0cc37774b592294f3315c62056d57c5b19affe70b147f66cade"
+      },
+      {
+        "file": "a0309-transaction/05-unlisted-admission.png",
+        "sha256": "48bc7baf5c20da68926d772b84122f5b42ebc9d9ed11652e36ef30d0d34e73c9"
+      },
+      {
+        "file": "a0309-transaction/06-cross-review.png",
+        "sha256": "97380cf7bded4f24845e451c844c59b69e0074cb2814007dd5b9ba8abfafad6f"
+      },
+      {
+        "file": "a0309-transaction/07-cross-admission.png",
+        "sha256": "af5c07e35c6ee306b99c9433b404197f198acaaadf8c5de6bcb10f3c79cfe6ab"
+      },
+      {
+        "file": "a0309-transaction/08-cycle1.png",
+        "sha256": "e0a2e0bd4aa2575bbeb3064c05c9a50e7461f115290f3f0a5bef1b1bfad4e433"
+      },
+      {
+        "file": "a0309-transaction/08-cycle2.png",
+        "sha256": "28f0bb906b22f8c7d63080da3b58040ade9b2de23bc333977d0686f4fc14981a"
+      },
+      {
+        "file": "a0309-transaction/08-replay2.png",
+        "sha256": "c45a72f19f4e9f9c15878ea9c56b0554cefcb90663dd0cbc4a88441902b7192c"
+      },
+      {
+        "file": "a0309-transaction/08-backfill.png",
+        "sha256": "c6ecd5c58f02d6479f492293a29640a1a1d56990461089b2c139f34863110cd4"
+      },
+      {
+        "file": "a0309-transaction/08-refresh.png",
+        "sha256": "509e8b12a66843594ba9342292384bc9ebad4e06a954f9688cba3e89f6004b56"
+      },
+      {
+        "file": "a0309-transaction/08-replayHistory.png",
+        "sha256": "abc8d7ebe20a289c9d99791ae06934228f2dff5e00cae54f6c01a3f4066fcd8e"
+      },
+      {
+        "file": "a0309-transaction/mobile.png",
+        "sha256": "73bee50f2d9301e5b26498577891acd3fc5834f71259a7d4ce19147e5fd0bcd6"
+      },
+      {
+        "file": "a0306-onboarding/operator-1440-dark.png",
+        "sha256": "7feefe3b094e5aafdf35977e07a11463f8d471373e3ed2c9787addbf7d31efea"
+      },
+      {
+        "file": "a0306-onboarding/operator-1440-light.png",
+        "sha256": "f53fee931cd0d4e57b7ded2b106ccdfdd6f0d750446d7a38c81850f1ed68d3cc"
+      },
+      {
+        "file": "a0306-onboarding/operator-390-dark.png",
+        "sha256": "4ab87c6c2e66ef90c3aaf964a641d48ade3fb94018bc1e85099ebade05e79195"
+      },
+      {
+        "file": "a0306-onboarding/operator-390-light.png",
+        "sha256": "523e9857e8c3feb49437d2753416e7ad0ae31408b20fa127acd5a842b8aa2498"
+      }
+    ],
+    "all18HashesVerified": true,
+    "contactSheetsReviewed": true,
+    "visualLimitations": "Scratch interface only. Desktop usable; mobile first fold fits, full 39-row state inspector is long and lower table content not all visible in viewport capture. Not public release visual acceptance."
+  },
+  "negativeChecks": [
+    "unauthenticated /control/ denied",
+    "unauthenticated /private/scratch-bootstrap denied",
+    "unauthenticated /private/scratch-state denied",
+    "wrong method denied",
+    "research source not served",
+    "wrong session denied",
+    "wrong CSRF denied",
+    "wrong origin denied",
+    "client trust injection denied",
+    "oversize body denied",
+    "denied requests leave journal unchanged",
+    "final signed state scope and revocation",
+    "no test credential in URL or storage"
+  ],
+  "journal": {
+    "benchmark": 521,
+    "scratchListed": 523,
+    "scratchUnlisted": 1,
+    "tasks": 39,
+    "operatorReceipts": 3,
+    "cycles": 2,
+    "metadataRevisions": 184,
+    "syntheticBars": 4,
+    "generations": {
+      "responseLoss": 0,
+      "retry": 1,
+      "duplicate": 1,
+      "admissions": 3,
+      "firstCycle": 4,
+      "secondCycle": 5,
+      "duplicateCycle": 5,
+      "backfill": 7,
+      "refresh": 9,
+      "duplicateHistory": 9
+    }
+  },
+  "status": "Exact tested old base scratch acceptance PASS. Fresh base revalidation required before any operational review. No provider execution, real admission, production auth or tenant permission acceptance."
+}
