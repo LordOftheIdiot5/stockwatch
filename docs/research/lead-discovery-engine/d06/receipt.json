@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "pins": [
+    {
+      "key": "register",
+      "commit": "7c0460914cd15b7240628c596019aeeed6e889d1",
+      "path": "docs/research/lead-discovery-engine/d03/review-register.json",
+      "blob": "305d778f8c41624cac7101558fa35b3048edbe4f"
+    },
+    {
+      "key": "agent",
+      "commit": "747a67515f1a9bfcd03879149c136aafff783268",
+      "path": "docs/research/a01-20-cross-sector-discovery/dataset.json",
+      "blob": "be0554582d89e0375bb9e3a8ed99af905f4dc180"
+    },
+    {
+      "key": "pressure",
+      "commit": "7c0460914cd15b7240628c596019aeeed6e889d1",
+      "path": "docs/research/lead-discovery-engine/d04a/assessment.json",
+      "blob": "9ec43db43521b10fa2cfca942a56cee21fdd760a"
+    },
+    {
+      "key": "market",
+      "commit": "7c0460914cd15b7240628c596019aeeed6e889d1",
+      "path": "docs/research/lead-discovery-engine/d05/eligibility.json",
+      "blob": "faf88162d74b8d3568c7b7b72272f5d056494c28"
+    },
+    {
+      "key": "a02",
+      "commit": "b204b26aae1e594291c0afa2568943ad188661e2",
+      "path": "docs/research/a02-20-discovery-acceptance/briefing.cjs",
+      "blob": "11aef719a4264d8a2771f8582fba58badbeac82d"
+    }
+  ],
+  "counts": {
+    "originalRecords": 16,
+    "originalEventGroups": 11,
+    "consolidatedOriginalCases": 9,
+    "newAgentCases": 4,
+    "editorialCases": 13,
+    "agentDispositions": 11,
+    "planningContexts": 3,
+    "approvedDaily": 0,
+    "approvedWeekly": 0
+  },
+  "checks": {
+    "method": "direct V8 checks against exact connector-fetched retained inputs and adversarial copies; not native, not N48 invocation",
+    "passed": 18,
+    "cases": [
+      "16 register records preserved once",
+      "11 register groups condensed into nine editorial cases",
+      "four extra agent cases total 13",
+      "Czechia and Croatia each enriched not duplicated",
+      "GRK financial divergence and cash counterpoint combined",
+      "tariff event six strengths one case",
+      "Uppsala strictly gross >107.82 percent",
+      "KONCAR calculated from financial rows, not KPT event",
+      "all 11 agent dispositions retained",
+      "no publication approval",
+      "no shortage or actual market returns",
+      "deterministic replay",
+      "duplicate group member rejected",
+      "future evidence rejected",
+      "mixed financial unit rejected",
+      "changed supplier share requires review",
+      "incorrect anomaly join rejected",
+      "market eligibility change requires review"
+    ]
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
