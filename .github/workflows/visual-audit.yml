@@ -130,6 +130,9 @@ jobs:
       - name: A03-07 approved historical evidence browser acceptance
         if: startsWith(github.head_ref, 'feature/a03-07-historical-47')
         run: python tests/browser_check_commercial_a0307.py
+      - name: A03-08 independent narrow release live hash recheck
+        if: always() && startsWith(github.head_ref, 'feature/a03-07-historical-47')
+        run: python tests/verify_a0308_origin.py
       - name: Save screenshots and diagnostics
         if: always()
         uses: actions/upload-artifact@v5
