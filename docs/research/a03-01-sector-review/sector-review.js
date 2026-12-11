@@ -1,6 +1,22 @@
 import {drawer,lineChart,companyUrl} from "../../../sw2/common-v2.js";
-drawer();
 const $=id=>document.getElementById(id), mode=document.body.dataset.sector, host=$("content");
+const localReview=location.protocol==="http:"&&["127.0.0.1","localhost","[::1]"].includes(location.hostname);
+const reviewRoot="docs/research/a03-01-sector-review/";
+if(localReview){
+  const anchor=document.querySelector('.sw2-nav a[href="aviation-v2.html"]');
+  if(anchor){
+    const links=[["Road & Railroads","road-rail-v2.html","road"],["Medicine","medicine-v2.html","medicine"]];
+    let previous=anchor;
+    for(const [title,path,kind] of links){
+      const a=document.createElement("a");a.href=reviewRoot+path;a.textContent=title;
+      a.title="Local review only — not a public destination";
+      if(kind===mode)a.setAttribute("aria-current","page");
+      previous.after(a);previous=a;
+    }
+  }
+}
+drawer();
+if(!localReview){$("input").disabled=true;$("clear").disabled=true;$("status").textContent="Review disabled outside a loopback HTTP server. No held data can be loaded.";}
 const state={road:null,medicine:null,index:null};
 const label=s=>String(s??"Unavailable").replaceAll("_"," ");
 const text=v=>v===null||v===undefined||v===""?"Unavailable":String(v);
@@ -69,5 +85,5 @@ function medicine(){
 function road(){transport();const records=array(state.index,"projects").flatMap(p=>p.versions.map(v=>v.record)).filter(r=>held(r)&&/nykirke-barkaker/.test(r.id));projects(records,"road");const s=panel("Maintenance, procurement and equipment","Separate maintenance budgets from capital investment and awarded contracts from candidate suppliers. Rolling stock, signaling, bridges and tunnels require source-qualified project and procurement records.");empty(s,"Detailed awards, equipment orders and verified facility coordinates are not yet available in this review input.");companies([],"road");}
 function render(){host.replaceChildren();if(mode==="road")road();else medicine();const s=panel("Coverage and limitations","No held dataset is included in a public manifest. Source rights, effective dates, independently retained bytes and row-level projection approval remain release gates.");add(s,"p","Inputs loaded: "+(Object.keys(state).filter(k=>state[k]).join(", ")||"none")+". No automatic source activation.","nk-source");}
 let request=0;
-$("input").addEventListener("change",async e=>{const id=++request,files=[...e.target.files];try{const next={road:null,medicine:null,index:null};for(const file of files){if(file.size>10_000_000)throw Error("Review file exceeds size limit");const d=JSON.parse(await file.text());const kind=parseInput(d);if(next[kind])throw Error("Duplicate dataset type");next[kind]=d;}if(id!==request)return;Object.assign(state,next);$("status").textContent="Local review inputs loaded. Values remain held from publication.";render();}catch(err){if(id!==request)return;Object.assign(state,{road:null,medicine:null,index:null});$("status").textContent="Input rejected: invalid or incompatible research file. No data retained.";render();}});
+$("input").addEventListener("change",async e=>{if(!localReview)return;const id=++request,files=[...e.target.files];try{const next={road:null,medicine:null,index:null};for(const file of files){if(file.size>10_000_000)throw Error("Review file exceeds size limit");const d=JSON.parse(await file.text());const kind=parseInput(d);if(next[kind])throw Error("Duplicate dataset type");next[kind]=d;}if(id!==request)return;Object.assign(state,next);$("status").textContent="Local review inputs loaded. Values remain held from publication.";render();}catch(err){if(id!==request)return;Object.assign(state,{road:null,medicine:null,index:null});$("status").textContent="Input rejected: invalid or incompatible research file. No data retained.";render();}});
 $("clear").addEventListener("click",()=>{++request;Object.assign(state,{road:null,medicine:null,index:null});$("input").value="";$("status").textContent="Review data cleared. All held observations unavailable.";render();});render();
