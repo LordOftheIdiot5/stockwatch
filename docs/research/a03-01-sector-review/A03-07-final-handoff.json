@@ -1,0 +1,80 @@
+{
+  "release": "2f3c47f11f2cdd69401413bc82fe159a3d2b0600",
+  "productionReceipt": "1e23e30d36e28b705ad28674dba9a56655240cc8",
+  "latestMain": "4d77f99dfdab37e3df52633929ea2fe9b09e4ee1",
+  "automaticRefreshChangedPaths": 31,
+  "overlap543": 0,
+  "overlap544": 0,
+  "registryReview": {
+    "frozen": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+    "release": "2f3c47f11f2cdd69401413bc82fe159a3d2b0600",
+    "distinctIds": 521,
+    "missing": 0,
+    "added": 0,
+    "selectedIdentityFieldChanges": 0,
+    "changedRecords": 151,
+    "method": "direct connector readback; not signed native current-main replay"
+  },
+  "onboarding": {
+    "pr": 543,
+    "head": "8297851b0da2e375ef70d50c6f621a02856293ad",
+    "locator": "exact heading role, level 3",
+    "finalReleaseRun": 48814834777,
+    "finalReleaseConclusion": "success",
+    "visualRun": 48814835182,
+    "visualJobs": [
+      {
+        "id": 150087607413,
+        "status": "in_progress",
+        "conclusion": null,
+        "steps": [
+          {
+            "name": "A03-06 isolated public sector screenshots and search contrast",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "A03-06 signed scratch consumer browser acceptance",
+            "status": "pending",
+            "conclusion": null
+          }
+        ]
+      }
+    ],
+    "authorization": "A02 has no authorized operator endpoint or native authenticated current refresh fixture; Add & Enable disabled"
+  },
+  "historical": {
+    "pr": 544,
+    "head": "700390038bdb351b5fb464c6e5380d14aa35625f",
+    "approvedBlob": "000110a7ab6488da6fb910259394cfddeb2a4bf8",
+    "rows": 47,
+    "visualRun": 48815166171,
+    "visualJobs": [
+      {
+        "id": 150088797713,
+        "status": "in_progress",
+        "conclusion": null,
+        "steps": [
+          {
+            "name": "A03-06 isolated public sector screenshots and search contrast",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "A03-07 approved historical evidence browser acceptance",
+            "status": "pending",
+            "conclusion": null
+          }
+        ]
+      }
+    ],
+    "release": "HOLD pending acceptance and lead GO"
+  },
+  "blockers": [
+    "live log SHA prefixes disagree with independently matched artifact bytes; direct exact-origin recheck unavailable (DNS)",
+    "Local post-deployment artifact browser attempt blocked by administrator policy; no new live screenshots",
+    "Browser acceptance not claimed until exact-head targeted tests complete",
+    "A02 actual transaction and collector lifecycle gates remain open",
+    "Main advanced by 31 disjoint refreshed files; revalidate both draft candidates on fresh main before release"
+  ]
+}
