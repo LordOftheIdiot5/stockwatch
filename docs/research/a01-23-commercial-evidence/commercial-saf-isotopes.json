@@ -18,6 +18,17 @@
       "commit": "0063ce3691576aca6d0a473e10600c3810b989d0",
       "blob": "6bed10bd878c90fb21cc1ecd4e3fbabe55671013",
       "note": "Existing six UK headline observations not duplicated; China 68%, certified 320m litres, 99% UCO, other baseline measures remain in prior packet."
+    },
+    "med19": {
+      "commit": "ed4a200dad034a1a5afa8f940023640519c48902",
+      "path": "docs/research/a01-19-primary-medical-evidence/dataset.json",
+      "note": "Existing procurement/event IDs checked; no direct new ID collision."
+    },
+    "med22": {
+      "commit": "ba856f12a1c35c907078b3bb94b5ed05d0db6f3c",
+      "path": "docs/research/a01-22-real-economy-expansion/medicine-batch.json",
+      "blob": "e1de14e00dd94e8dff52e7284bb68eeda7e9d31a",
+      "note": "Six project IDs and Hull award checked."
     }
   },
   "observations": [
@@ -255,7 +266,7 @@
       "sector": "aviation",
       "geo": "GB",
       "period": "2025",
-      "metric": "obligated suppliers",
+      "metric": "suppliers that supplied SAF to UK market",
       "value": 15,
       "unit": "count",
       "scope": "UK mandate final statistics, certified fuel where applicable",
@@ -274,11 +285,11 @@
       "sector": "aviation",
       "geo": "GB",
       "period": "2025",
-      "metric": "certificates carried forward",
+      "metric": "certificates remaining after 2025 obligation met",
       "value": 67,
       "unit": "million certificates",
       "scope": "UK mandate final statistics, certified fuel where applicable",
-      "qualifier": "reported rounded",
+      "qualifier": "eligible for carryover subject to 25% cap; not actual carryover",
       "comparisonEligible": false,
       "publicationAuthorized": false,
       "retentionAuthorized": false,
@@ -412,6 +423,25 @@
       "unit": "million tonnes",
       "scope": "IATA forecast",
       "qualifier": "forecast, not actual",
+      "comparisonEligible": false,
+      "publicationAuthorized": false,
+      "retentionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "saf:gb:2025:compliant-solvent",
+      "sourceId": "uk-dft",
+      "sector": "aviation",
+      "geo": "GB",
+      "period": "2025",
+      "metric": "solvent suppliers meeting obligation without buyout",
+      "value": 14,
+      "unit": "count",
+      "scope": "UK mandate final statistics",
+      "qualifier": "reported",
       "comparisonEligible": false,
       "publicationAuthorized": false,
       "retentionAuthorized": false,
@@ -960,7 +990,8 @@
       "sourceIds": [
         "iba-ct",
         "buyer-ct",
-        "buyer-ct-install"
+        "buyer-ct-install",
+        "buyer-ct-approval"
       ],
       "coordinates": null,
       "publicationAuthorized": false,
@@ -968,7 +999,29 @@
       "executionAuthorized": false,
       "collectionAuthorized": false,
       "admissionAuthorized": false,
-      "sourceBytesArchived": false
+      "sourceBytesArchived": false,
+      "milestones": [
+        {
+          "stage": "state approval",
+          "reportedDate": "2022-04-12",
+          "sourceId": "buyer-ct-approval"
+        },
+        {
+          "stage": "signed contract announced",
+          "reportedDate": "2024-05-02",
+          "sourceId": "iba-ct"
+        },
+        {
+          "stage": "cyclotron arrival and installation reported",
+          "reportedDate": "2025",
+          "sourceId": "buyer-ct-install"
+        },
+        {
+          "stage": "grand opening announced",
+          "reportedDate": "2026-09-01",
+          "sourceId": "buyer-ct"
+        }
+      ]
     },
     {
       "id": "project:TW:tri-service",
@@ -1743,7 +1796,7 @@
     {
       "id": "neste-fy25",
       "url": "https://attachment.news.eu.nasdaq.com/a86d2401cb54022f6f1766d1816e8bc7d#page=8",
-      "locator": "Financial statements release; pp 8–9, production and sales tables; visual checks",
+      "locator": "PDF page 8 (printed p7) production table and feedstock cost impact; next page sales table; visually checked",
       "publicationDate": "2026",
       "observedOn": "2026-12-11",
       "rights": "held: issuer/agency reuse policy not independently established",
@@ -2139,6 +2192,22 @@
       "collectionAuthorized": false,
       "admissionAuthorized": false,
       "sourceBytesArchived": false
+    },
+    {
+      "id": "buyer-ct-approval",
+      "url": "https://www.ynhh.org/news/hartford-healthcare-and-yale-new-haven-health-receive-approval-to-build-proton-center",
+      "locator": "buyer announcement final state approval",
+      "publicationDate": "2022-04-12",
+      "observedOn": "2026-12-11",
+      "rights": "held: issuer/agency reuse policy not independently established",
+      "originalSha256": null,
+      "originalByteLength": null,
+      "publicationAuthorized": false,
+      "retentionAuthorized": false,
+      "executionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
     }
   ],
   "limitations": [
@@ -2167,5 +2236,18 @@
       "options separate",
       "scope separation"
     ]
+  },
+  "followupReceipt": {
+    "method": "direct V8 and source re-read; no native CI",
+    "checks": [
+      "corrected supplier population label",
+      "corrected certificate carryover status",
+      "14 solvent supplier result separately retained",
+      "Connecticut stages linked to buyer approval, supplier contract and buyer installation/opening",
+      "four new projects distinct from 27 A01-18 and six A01-22 project IDs",
+      "five new procurement IDs distinct from A01-18/19/22 known IDs"
+    ],
+    "passed": 6,
+    "failed": 0
   }
 }
