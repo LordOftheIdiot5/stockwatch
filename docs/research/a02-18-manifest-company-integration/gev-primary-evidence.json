@@ -1,0 +1,179 @@
+{
+  "sourceCommit": "9ca917141af04be124fa207936452a7d4442f43e",
+  "reviewed": "2026-12-11",
+  "issuer": "GE Vernova Inc.",
+  "mic": "XNYS",
+  "symbol": "GEV",
+  "cik": "0001996810",
+  "canonicalListingId": "grid:XNYS:GEV",
+  "historyListingId": "XNYS:GEV",
+  "sourceListingReference": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm",
+  "filingAccession": "0001996810-26-000015",
+  "filed": "2026-01-29",
+  "periodEnd": "2025-12-31",
+  "primarySources": [
+    "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/0001996810-26-000015-index.htm",
+    "https://www.sec.gov/edgar/browse/index.html?cik=1996810",
+    "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/R1.htm"
+  ],
+  "primarySourceReview": "SEC-hosted filing cover and financial statements read via web retrieval; filing amount comparison at reported USD millions precision, not a raw iXBRL byte or signature verification",
+  "pins": {
+    "annual": "dbef2492ddb3af0c70609661d8217cd8b908e0e2",
+    "history": "70fe24dbaec2e4fc87439f5909bf4417c1995189",
+    "index": "4fda98b6d96ab429b87adb07990ee85722035c3d",
+    "grid": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+  },
+  "facts": [
+    {
+      "metric": "revenueFromContracts",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "sourceMillionUSD": 38068,
+      "annualUSD": "38068000000",
+      "filingAmountMatch": true,
+      "historyMatches": [
+        {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "accession": "0001996810-26-000015",
+          "form": "10-K",
+          "value": 38068000000,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/0001996810-26-000015-index.htm"
+        }
+      ],
+      "historyAmountMatch": true
+    },
+    {
+      "metric": "operatingIncome",
+      "tag": "OperatingIncomeLoss",
+      "sourceMillionUSD": 1388,
+      "annualUSD": "1388000000",
+      "filingAmountMatch": true,
+      "historyMatches": [
+        {
+          "tag": "OperatingIncomeLoss",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "accession": "0001996810-26-000015",
+          "form": "10-K",
+          "value": 1388000000,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/0001996810-26-000015-index.htm"
+        }
+      ],
+      "historyAmountMatch": true
+    },
+    {
+      "metric": "parentNetIncome",
+      "tag": "NetIncomeLoss",
+      "sourceMillionUSD": 4884,
+      "annualUSD": "4884000000",
+      "filingAmountMatch": true,
+      "historyMatches": [
+        {
+          "tag": "NetIncomeLoss",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "accession": "0001996810-26-000015",
+          "form": "10-K",
+          "value": 4884000000,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/0001996810-26-000015-index.htm"
+        }
+      ],
+      "historyAmountMatch": true
+    },
+    {
+      "metric": "operatingCashFlow",
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "sourceMillionUSD": 4987,
+      "annualUSD": "4987000000",
+      "filingAmountMatch": true,
+      "historyMatches": [
+        {
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "accession": "0001996810-26-000015",
+          "form": "10-K",
+          "value": 4987000000,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/0001996810-26-000015-index.htm"
+        }
+      ],
+      "historyAmountMatch": true
+    },
+    {
+      "metric": "assets",
+      "tag": "Assets",
+      "sourceMillionUSD": 63016,
+      "annualUSD": "63016000000",
+      "filingAmountMatch": true,
+      "historyMatches": [
+        {
+          "tag": "Assets",
+          "unit": "USD",
+          "start": null,
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "accession": "0001996810-26-000015",
+          "form": "10-K",
+          "value": 63016000000,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/0001996810-26-000015-index.htm"
+        }
+      ],
+      "historyAmountMatch": true
+    },
+    {
+      "metric": "liabilities",
+      "tag": "Liabilities",
+      "sourceMillionUSD": 50720,
+      "annualUSD": "50720000000",
+      "filingAmountMatch": true,
+      "historyMatches": [
+        {
+          "tag": "Liabilities",
+          "unit": "USD",
+          "start": null,
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "accession": "0001996810-26-000015",
+          "form": "10-K",
+          "value": 50720000000,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/0001996810-26-000015-index.htm"
+        }
+      ],
+      "historyAmountMatch": true
+    },
+    {
+      "metric": "parentEquity",
+      "tag": "StockholdersEquity",
+      "sourceMillionUSD": 11178,
+      "annualUSD": "11178000000",
+      "filingAmountMatch": true,
+      "historyMatches": [
+        {
+          "tag": "StockholdersEquity",
+          "unit": "USD",
+          "start": null,
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "accession": "0001996810-26-000015",
+          "form": "10-K",
+          "value": 11178000000,
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/0001996810-26-000015-index.htm"
+        }
+      ],
+      "historyAmountMatch": true
+    }
+  ],
+  "identityEvidenceStatus": "primary_source_corrobated",
+  "aliasStatus": "proposed_requires_independent_policy_approval",
+  "productionAuthorized": false
+}
