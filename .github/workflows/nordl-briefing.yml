@@ -128,6 +128,8 @@ jobs:
         run: |
           python scripts/nordl_briefing_preview_a0312.py --input "$RUNNER_TEMP/briefing/public/briefing.json" --out "$RUNNER_TEMP/briefing/pdf-preview"
           python tests/check_briefing_preview_a0312.py "$RUNNER_TEMP/briefing/pdf-preview"
+          node tests/test_briefing_reader_a0312.mjs "$RUNNER_TEMP/briefing/pdf-preview/daily.pdf"
+          python tests/browser_check_briefing_a0312.py "$RUNNER_TEMP/briefing/pdf-preview/browser"
       - uses: actions/upload-artifact@v4
         with:
           name: nordl-briefing-review
