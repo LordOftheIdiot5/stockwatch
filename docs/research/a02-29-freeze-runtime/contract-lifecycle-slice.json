@@ -1,0 +1,200 @@
+{
+  "source": {
+    "commit": "a62e31f4705aad7e563882984c0400b4c3024234",
+    "path": "docs/research/a01-29-discovery-validation/algorithm-input-fixtures.json",
+    "blob": "32a00ce0646d39fcc7ac5e72bfb1e6cde7e9847d"
+  },
+  "scope": "synthetic exact case slice, partial existing procurement test only",
+  "cases": [
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-ok",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": 100,
+        "unexercisedOption": 40,
+        "receipts": [
+          {
+            "id": "R1",
+            "project": "TEST-PROJECT",
+            "quantity": 2,
+            "confirmed": true
+          }
+        ],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "signed"
+      },
+      "expected": {
+        "status": "ok",
+        "bindingValue": 100,
+        "optionalValueSeparate": 40,
+        "confirmedDeliveredQuantity": 2,
+        "recognizedRevenue": null,
+        "contractCount": 1
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-duplicate",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": 100,
+        "unexercisedOption": 40,
+        "receipts": [
+          {
+            "id": "R1",
+            "project": "TEST-PROJECT",
+            "quantity": 2,
+            "confirmed": true
+          },
+          {
+            "id": "R1",
+            "project": "TEST-PROJECT",
+            "quantity": 2,
+            "confirmed": true
+          }
+        ],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "signed"
+      },
+      "expected": {
+        "status": "ok",
+        "bindingValue": 100,
+        "optionalValueSeparate": 40,
+        "confirmedDeliveredQuantity": 2,
+        "recognizedRevenue": null,
+        "contractCount": 1
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-no-delivery",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": 100,
+        "unexercisedOption": 40,
+        "receipts": [
+          {
+            "id": "R1",
+            "project": "TEST-PROJECT",
+            "quantity": 5,
+            "confirmed": false
+          }
+        ],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "signed"
+      },
+      "expected": {
+        "status": "ok",
+        "bindingValue": 100,
+        "optionalValueSeparate": 40,
+        "confirmedDeliveredQuantity": null,
+        "recognizedRevenue": null,
+        "contractCount": 1
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-wrong-project",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": 100,
+        "unexercisedOption": 40,
+        "receipts": [
+          {
+            "id": "R1",
+            "project": "TEST-OTHER",
+            "quantity": 5,
+            "confirmed": true
+          }
+        ],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "signed"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "project_mismatch",
+        "confirmedDeliveredQuantity": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-revision",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": 100,
+        "unexercisedOption": 40,
+        "receipts": [
+          {
+            "id": "R1",
+            "project": "TEST-PROJECT",
+            "quantity": 2,
+            "confirmed": true
+          }
+        ],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "signed",
+        "amendment": {
+          "signed": true,
+          "baseReduction": 20
+        }
+      },
+      "expected": {
+        "status": "ok",
+        "bindingValue": 80,
+        "optionalValueSeparate": 40,
+        "confirmedDeliveredQuantity": 2,
+        "recognizedRevenue": null,
+        "contractCount": 1
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    },
+    {
+      "family": "contract_lifecycle",
+      "id": "synthetic:life-plan",
+      "input": {
+        "project": "TEST-PROJECT",
+        "currency": "EUR",
+        "signedBase": null,
+        "unexercisedOption": 40,
+        "receipts": [],
+        "plannedQuantity": 5,
+        "recognizedRevenue": null,
+        "stage": "award_decision"
+      },
+      "expected": {
+        "status": "hold",
+        "reason": "binding_signature_unconfirmed",
+        "bindingValue": null,
+        "confirmedDeliveredQuantity": null
+      },
+      "synthetic": true,
+      "productionEligible": false,
+      "publicationAuthorized": false
+    }
+  ]
+}
