@@ -54,6 +54,21 @@ try:
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")=="aviation-v2.html"
             assert page.locator("#fuel tbody tr").count()==23
             assert page.locator("#cargo").is_visible()
+            page.locator("#av-range").wait_for(state="visible")
+            for months,count in (("12",12),("36",36),("60",60),("120",120),("all",131),("23",23)):
+                page.locator(f'#av-range button[data-months="{months}"]').click()
+                assert page.locator("#fuel tbody tr").count()==count
+                assert page.locator(f'#av-range button[data-months="{months}"]').get_attribute("aria-pressed")=="true"
+                assert page.locator("#av-fuel-chart .sw2-line").count()==1
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            page.route("**/data/aviation-av01.json",lambda r:r.abort())
+            page.reload()
+            page.wait_for_function("document.getElementById('av-fuel-status').textContent.includes('unavailable or inconsistent')")
+            assert page.locator("#av-range").is_hidden()
+            assert page.locator("#fuel tbody tr").count()==23
+            page.unroute("**/data/aviation-av01.json")
+            page.reload()
+            page.locator("#av-range").wait_for(state="visible")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             page.screenshot(path=str(OUT/f"batch4-aviation-{width}.png"))
             assert not errors,errors
@@ -63,6 +78,19 @@ try:
                 for selector in (".sw-nav",".sw-mobile-drawer",".sw-brand-drawer"):
                     if page.locator(selector).count():menu(page,selector)
             page.close()
+        # A03 local-only review pages: actual frontend, synthetic fixtures, no held source data.
+        import runpy
+        review=runpy.run_path(str(ROOT/"docs/research/a03-01-sector-review/browser_check_release_review.py"))
+        review["run_review"](browser,base,OUT)
+        registry=runpy.run_path(str(ROOT/"docs/research/a03-01-sector-review/browser_check_registry_count.py"))
+        registry["run_registry"](browser,base)
         browser.close()
 finally:
     server.shutdown();server.server_close()
+
+# Existing PR job only. Run exact held-input checks in a separate restrictive server
+# AFTER the broad public/synthetic test server and browser have been closed.
+# Child reports counts and fixed-stage outcomes only; no data-bearing screenshots.
+import os,subprocess,sys
+safe_env={k:v for k,v in os.environ.items() if k not in {"DEBUG","PWDEBUG","DEBUG_FILE","PLAYWRIGHT_DEBUG","NODE_DEBUG"}}
+subprocess.run([sys.executable,str(ROOT/"docs/research/a03-01-sector-review/browser_check_consolidated.py"),"--hydrate-pins"],cwd=ROOT,env=safe_env,check=True,timeout=300)
