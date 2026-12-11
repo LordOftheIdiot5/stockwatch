@@ -1,0 +1,50 @@
+{
+  "scope": "research_only",
+  "source": {
+    "commit": "2cab4bbca0839050ba5dbe8f55784fc2d8fa72cf",
+    "path": "docs/research/lead-discovery-engine/d07/effective-review.json",
+    "blob": "3cf008b9136d578eff6bd7944794daf63d2eefd5"
+  },
+  "checks": [
+    {
+      "check": "exact D07 blob",
+      "pass": true
+    },
+    {
+      "check": "13 active cases",
+      "pass": true
+    },
+    {
+      "check": "unique active case IDs",
+      "pass": true
+    },
+    {
+      "check": "2 historical versions",
+      "pass": true
+    },
+    {
+      "check": "8 research outcomes",
+      "pass": true
+    },
+    {
+      "check": "no approved daily or weekly publication",
+      "pass": true
+    },
+    {
+      "check": "packet authority remains false",
+      "pass": true
+    }
+  ],
+  "integration": {
+    "existingEngine": "D01–D07",
+    "hardenedSource": "3d19c937122db06ed7203de5eb14f4a6eb07c257",
+    "existingBriefing": "scripts/nordl_briefing_n48.py",
+    "briefingBlob": "18b63696d095bd1c02209bd40f78f696aa3a52d7",
+    "existingScheduler": ".github/workflows/nordl-briefing.yml",
+    "schedulerBlob": "45567a4e939f399982f841baedefa43e88e4377f",
+    "approvedDaily": 0,
+    "approvedWeekly": 0,
+    "disposition": "retain effective D07 version and all outcome dispositions; require exact revision approval, provenance, permission and verified shared archive receipt before handing approved projection to existing N48; no scheduler change or publication"
+  },
+  "limitations": "Direct connector/V8 data-shape checks, not native algorithm replay or live N48 integration."
+}
