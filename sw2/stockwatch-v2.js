@@ -207,7 +207,7 @@ function buildUniverse(d) {
   }
   for (const r of d.grid?.records || []) {
     if (seen.has(r.id)) continue; seen.add(r.id);
-    out.push({ id: r.id, name: r.name || r.id, venue: MIC_VENUE[r.mic] || r.market || r.mic, sector: r.sector, news: 0, c: null, symbol: r.symbol });
+    out.push({ id: r.id, name: r.name || r.id, venue: MIC_VENUE[r.mic] || r.market || r.mic, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null, symbol: r.symbol });
   }
   const ms = new Map((d.ms?.rows || []).map((r) => [r.listingId, r]));
   for (const u of out) if (!u.c && ms.has(u.id)) u.ms = ms.get(u.id);
