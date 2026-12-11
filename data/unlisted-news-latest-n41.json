@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-11T11:07:09.752625+00:00",
+  "attemptedAt": "2026-12-11T11:39:14.228481+00:00",
   "items": [
     {
       "id": "web-67376fc264872efda1ccf28d55f572038b3faa7ed9ca8a9d84d730f719e47e07",
@@ -373,6 +373,17 @@
       "title": "Saga Robotics reflects on positive 2026",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNa0pfYjBycWgtX05raW1FZkVqYWZQTnpFMjZkX0JneUxNM1ZBY3JnOW5kUERBS05adHpDV0pQSWJPTW9lN3F4Wk1BOHVLOGk4ZUlZaFlWcFZObjR0c3I2eDM0dllMZ3Jrd0NHaU1pekswRW5BTEVKQTZRWXBnVWRtd21sMUxPeXJPUENIcTNBbi0zc0pqYjctcW5lUU56M3hUVDJr?oc=5",
       "publisher": "Fruitnet",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-3bae955481d18a2ed54b52157340629dd22cdc050952891fb34fafdc97bb05a9",
+      "company": "wandercraft",
+      "date": "2026-12-11T10:18:45+00:00",
+      "category": "General",
+      "title": "Wandercraft's Calvin humanoid moves 2,000 kg of cargo in two hours",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOa0pjLXRpY0xSMGhPc0UwUXk2cE9VeHpRb2ZzQ09NMVdtQWROYWowREtVNFgtblgyXzAwcGk2MFZfNUIyOHh1RkFta3R5V2Z2Yy1qYzI0dWg2RDk4Z25kNmcyZUNQT1pFekwwM2VqUVAtRjBua1NJVlNsc2lZX091YzZiSE9nbHlMQ1h6SkRB?oc=5",
+      "publisher": "MLQ.ai",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1289,94 +1300,79 @@
       "retainedReferences": 9
     },
     "saga": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 2
     },
     "wandercraft": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 1
     },
     "1x": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "robco": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 1,
-      "httpStatus": 429
+      "retainedReferences": 1
     },
     "lovable": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "retainedReferences": 2
     },
     "mistral": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "retainedReferences": 15
     },
     "helsing": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "retainedReferences": 2
     },
     "monumental": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "iceye": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 9,
+      "retainedReferences": 15
     },
     "quantum-systems": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
+      "retainedReferences": 15
     },
     "rocsys": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
+      "retainedReferences": 15
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
