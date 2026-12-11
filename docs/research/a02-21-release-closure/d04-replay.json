@@ -1,0 +1,72 @@
+{
+  "method": "direct V8 connector exact-ref replay, not native",
+  "ref": "7c0460914cd15b7240628c596019aeeed6e889d1",
+  "sourceBlob": "59a768ab7e636e133204dd683c4ae6e7774f1301",
+  "expectedBlob": "b4a229cc5a4daf96007fdbede02e8f8545712bf2",
+  "pins": [
+    {
+      "key": "rr03",
+      "commit": "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+      "path": "docs/research/road-rail/norway-procurement-2026-12-11.json",
+      "blob": "5017d41f38b66d7d4e9c1ef93a715075257a376c"
+    },
+    {
+      "key": "rr04",
+      "commit": "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+      "path": "docs/research/road-rail/european-procurement-2026-12-11.json",
+      "blob": "eabffccc880a64b8549152592c9f5606677bcc1a"
+    },
+    {
+      "key": "rr05",
+      "commit": "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+      "path": "docs/research/road-rail/infrastructure-issuer-financials-2026-12-11.json",
+      "blob": "d1d510c7ad1ea20d3efe35c2e4855f80276ebecb"
+    },
+    {
+      "key": "med18",
+      "commit": "db971046c9567a6e2304fd050a1aa4fb8f3920f6",
+      "path": "docs/research/a01-18-historical-medicine-prices/dataset.json",
+      "blob": "2ed50740de4e55295ce20d4370a2aff7d59b4547"
+    },
+    {
+      "key": "med19",
+      "commit": "ed4a200dad034a1a5afa8f940023640519c48902",
+      "path": "docs/research/a01-19-primary-medical-evidence/dataset.json",
+      "blob": "3442568f4b1085e40c4fbfab7b3eb03c923fcc7d"
+    },
+    {
+      "key": "d02",
+      "commit": "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+      "path": "docs/research/lead-discovery-engine/d02/issuer-links.json",
+      "blob": "5d050ce8660ff61b57438cdfc2f7f1e62bdbc406"
+    },
+    {
+      "key": "register",
+      "commit": "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+      "path": "docs/research/lead-discovery-engine/d03/review-register.json",
+      "blob": "305d778f8c41624cac7101558fa35b3048edbe4f"
+    },
+    {
+      "key": "legacy",
+      "commit": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+      "path": "data/company-relationships.json",
+      "blob": "94df56300223c8d5e6f948d5085dbe929d6b7432"
+    }
+  ],
+  "checks": {
+    "exact": true,
+    "replay": true,
+    "future": true,
+    "duplicate": true,
+    "invalidProject": true,
+    "noRevenue": true,
+    "allHeld": true,
+    "sourceFuture": true
+  },
+  "counts": {
+    "nodes": 139,
+    "edges": 101,
+    "events": 35,
+    "questions": 10
+  }
+}
