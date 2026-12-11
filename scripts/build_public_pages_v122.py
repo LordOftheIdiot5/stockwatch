@@ -10,12 +10,9 @@ from esef_publication_hold import PATH as ESEF_PATH, held_bytes
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).with_name("public-pages-manifest-v122.json")
 
-def build(root, out, manifest):
-    root, out = Path(root).resolve(), Path(out).resolve()
-    if out == root or root in out.parents or out in root.parents:
-        raise ValueError("Output must be an isolated directory outside checkout")
-    if out.exists():
-        raise ValueError("Output must not already exist")
+def public_paths(root, manifest):
+    """Resolve and validate the same explicit and dynamic inventory for every consumer."""
+    root = Path(root).resolve()
     paths = set(manifest["files"])
     patterns = [re.compile(p) for p in manifest["patterns"]]
     for folder in ("data/news-store", "data/sec-companyfacts", "data/news-universe"):
@@ -36,6 +33,16 @@ def build(root, out, manifest):
             raise ValueError("Private manifest path")
         if not p.is_file() or any(q.is_symlink() for q in [p,*p.parents] if q != root and root in q.parents):
             raise ValueError("Missing or unsafe required file: " + rel)
+    return paths
+
+
+def build(root, out, manifest):
+    root, out = Path(root).resolve(), Path(out).resolve()
+    if out == root or root in out.parents or out in root.parents:
+        raise ValueError("Output must be an isolated directory outside checkout")
+    if out.exists():
+        raise ValueError("Output must not already exist")
+    paths = public_paths(root, manifest)
     # Validate and project before creating any output; malformed ESEF fails closed.
     esef = held_bytes((root / ESEF_PATH).read_bytes()) if ESEF_PATH in paths else None
     out.mkdir(parents=True)

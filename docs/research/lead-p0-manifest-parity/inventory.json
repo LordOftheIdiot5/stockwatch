@@ -1,0 +1,2464 @@
+{
+  "schemaVersion": 1,
+  "sourceCandidate": "dae17f520c0eab25cb500e4200bdee18c5698b39",
+  "mainObserved": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+  "manifestBlob": "d76211bee94ce40fae616e587ddaddb1cdb95227",
+  "explicit": 336,
+  "dynamic": 70,
+  "sourceFiles": 406,
+  "sourceBytes": 56506092,
+  "largestSourceBytes": 7757688,
+  "previousVerifierFiles": 191,
+  "unverifiedBefore": 215,
+  "originalEsef": {
+    "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+    "sha256": "466f881f5927300612cce17b6f9e4733e16f0967dca3c7831fb7a3e8cc2c6436",
+    "bytes": 77233,
+    "companies": 96,
+    "metrics": 825,
+    "verification": "Direct JavaScript SHA-1 Git-blob and SHA-256 over exact decoded connector bytes, checked against abc known answers; native publisher positive execution not performed."
+  },
+  "inventory": [
+    {
+      "path": "about-v2.html",
+      "blob": "f20906501fc3747d6ddea7e1554511c94829b39d",
+      "bytes": 12347,
+      "mode": "100644"
+    },
+    {
+      "path": "app.js",
+      "blob": "3d3c38a90e424756109da408ed7fe8738d7980fd",
+      "bytes": 31973,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/company/aapl-apple-park.webp",
+      "blob": "682cefa4277a03cd48f595192d9e5012fbc37533",
+      "bytes": 245964,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/company/hauto-sunlight.webp",
+      "blob": "138040a9d5277eefddca020dfd1c6002ba4ca8a9",
+      "bytes": 149426,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/company/nvda-headquarters.webp",
+      "blob": "75133bec4eb918b6593bcf27a1e269c97875ab8e",
+      "bytes": 193896,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/company/wawi-torrens.webp",
+      "blob": "21da33b5be1dee3d4d1b0e75554bcf73801191b2",
+      "bytes": 123294,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/brand.css",
+      "blob": "b29a3c1802005c54d8449d2efadd8f265a5d05aa",
+      "bytes": 5464,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/brand.js",
+      "blob": "0040a9a2dc65dfb3f662985901b529aa0f716f8e",
+      "bytes": 2483,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/data-portal.css",
+      "blob": "4b01e52bc921b0e9a53a561947156e8b8403b509",
+      "bytes": 4047,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/data-portal.js",
+      "blob": "69133f632708a5c7751fd76a93378b3709ace434",
+      "bytes": 10085,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/global-search.css",
+      "blob": "4f101405c0f51f9d980bb833240f4491c79456cf",
+      "bytes": 917,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/global-search.js",
+      "blob": "65276e01602a8c9b753fc3d4f6a3c80fe7eb8b16",
+      "bytes": 6354,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/nordl-foundation-v1.css",
+      "blob": "965e11cbba0f073a01898d8c2b07dc0eb9e25404",
+      "bytes": 3635,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/nordl-stockwatch-dark.svg",
+      "blob": "4f110afd208cde59d8741d9b5e9016f939a2fe9e",
+      "bytes": 5620,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/nordl-stockwatch.svg",
+      "blob": "4c66af069df4f50a1d8789ec37556562a90bc47f",
+      "bytes": 5573,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/research-coverage.js",
+      "blob": "b2ac354aed3cb3c0d27cc68ab452d41ee97c9684",
+      "bytes": 5599,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/stockwatch.svg",
+      "blob": "766e420d189b96c93fba03ad4ad5ad8f70337a31",
+      "bytes": 5571,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/workspace-navigation-v112.css",
+      "blob": "41715412118c5159fd75546b2c56bdf5e2653ba8",
+      "bytes": 4603,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/workspace-navigation-v112.js",
+      "blob": "24b25c5ac03bd7d8e9bb90c63f809ea2e743e2f0",
+      "bytes": 4874,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/world-borders-ne50-v119c.svg",
+      "blob": "2617adc6233afc39a0e186c0c46da595c9f548ef",
+      "bytes": 111219,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/world-equalearth-sw2.svg",
+      "blob": "b84edb06d4adfc24cec82b640d12ce07f4fda1e4",
+      "bytes": 97864,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/world-land-ne110.svg",
+      "blob": "500799cfd63a1c371ca1790dd03da835cf0a760e",
+      "bytes": 34845,
+      "mode": "100644"
+    },
+    {
+      "path": "brand/world-land-ne50-v119c.svg",
+      "blob": "c8bfced1a3bdd986cafe343d60b27aa3de5067a9",
+      "bytes": 435919,
+      "mode": "100644"
+    },
+    {
+      "path": "calendar-v2.html",
+      "blob": "fd38ec416421ce651bc30469ad027b981e769ae2",
+      "bytes": 7857,
+      "mode": "100644"
+    },
+    {
+      "path": "calendar.html",
+      "blob": "4dbb8ff15964b14692e4db0b709420b8d9aa568c",
+      "bytes": 10745,
+      "mode": "100644"
+    },
+    {
+      "path": "catalyst-evidence-v1.js",
+      "blob": "89839258b215598ce5a598db812ea23ee1640e40",
+      "bytes": 3508,
+      "mode": "100644"
+    },
+    {
+      "path": "category-design-v92.css",
+      "blob": "362dbbbdca0d2f12ab8cc1a1c79e06c2c94306ef",
+      "bytes": 4983,
+      "mode": "100644"
+    },
+    {
+      "path": "category-graphics-v93.css",
+      "blob": "56e35ef37d4f621918a800f95e3ad26bd2550b68",
+      "bytes": 4073,
+      "mode": "100644"
+    },
+    {
+      "path": "CNAME",
+      "blob": "b381788dae4884e3a1382e87829c1d0cd3bbf3c9",
+      "bytes": 17,
+      "mode": "100644"
+    },
+    {
+      "path": "commodities-v2.html",
+      "blob": "fd648101255bbe2a293b64ad6430277cee7dd89f",
+      "bytes": 5049,
+      "mode": "100644"
+    },
+    {
+      "path": "commodities.html",
+      "blob": "9c91a1401ffb5b0df2d3a2e500ccf7c0b60f7c44",
+      "bytes": 10689,
+      "mode": "100644"
+    },
+    {
+      "path": "company-cockpit-v110c.css",
+      "blob": "f008128ec87306deac82733189f8f3491da47151",
+      "bytes": 2842,
+      "mode": "100644"
+    },
+    {
+      "path": "company-cockpit-v110c.js",
+      "blob": "ead485f88fdb45c0f67693e1b1c3df21e8d28661",
+      "bytes": 5427,
+      "mode": "100644"
+    },
+    {
+      "path": "company-driver-map-v88.css",
+      "blob": "ad9e3248cab95f07a9a793eb6698b7ae0eb8bae8",
+      "bytes": 3170,
+      "mode": "100644"
+    },
+    {
+      "path": "company-driver-map-v88.js",
+      "blob": "c27bc56800af6001e61a0c188abcf17b83788eef",
+      "bytes": 10031,
+      "mode": "100644"
+    },
+    {
+      "path": "company-events-v87c.js",
+      "blob": "64c008c0a2589ee067ca8e92a483ea1719c1608c",
+      "bytes": 4475,
+      "mode": "100644"
+    },
+    {
+      "path": "company-experience-v94.css",
+      "blob": "47225df90fabb19dbe442e2dd8124f9a234bbb28",
+      "bytes": 12649,
+      "mode": "100644"
+    },
+    {
+      "path": "company-experience-v94.js",
+      "blob": "43aa777f32f81e9b6a2a923eb1c306f136a6ad28",
+      "bytes": 5104,
+      "mode": "100644"
+    },
+    {
+      "path": "company-network-v84.css",
+      "blob": "58c39ce412d396b17f01856a7268d876d905f145",
+      "bytes": 1724,
+      "mode": "100644"
+    },
+    {
+      "path": "company-network-v84.js",
+      "blob": "623935b918bafafa261e39c68d98fa372db7e2ae",
+      "bytes": 9400,
+      "mode": "100644"
+    },
+    {
+      "path": "company-preview.html",
+      "blob": "4981ceeb5b235d48789c35bae0c2b63f80efd330",
+      "bytes": 4753,
+      "mode": "100644"
+    },
+    {
+      "path": "company-research.js",
+      "blob": "3d2b69d87ffe949c533249c78f3010fc0661542d",
+      "bytes": 5823,
+      "mode": "100644"
+    },
+    {
+      "path": "company-v50.css",
+      "blob": "633b259617191c16116d54dc5c4ede4e47d21ca2",
+      "bytes": 2220,
+      "mode": "100644"
+    },
+    {
+      "path": "company-workflow-v113.js",
+      "blob": "2b52d25a25819e7534d3045348526da7258be349",
+      "bytes": 2873,
+      "mode": "100644"
+    },
+    {
+      "path": "company.html",
+      "blob": "4f031c17a9cd26be41437a918b59f2c968215beb",
+      "bytes": 12074,
+      "mode": "100644"
+    },
+    {
+      "path": "compare.html",
+      "blob": "9087e9486052b02a69ba5571f20d9216ac987eca",
+      "bytes": 10678,
+      "mode": "100644"
+    },
+    {
+      "path": "core-research-v113.css",
+      "blob": "8eaa200a25e19b3913baea3494e0c8524f6a7b78",
+      "bytes": 1524,
+      "mode": "100644"
+    },
+    {
+      "path": "daily-price-coverage-v105.css",
+      "blob": "bccacb4e15c390a6b539435f92cd41f6d05bcd06",
+      "bytes": 1322,
+      "mode": "100644"
+    },
+    {
+      "path": "daily-price-coverage-v105.js",
+      "blob": "fa0e88bded7be95b33774b390e00395c7c3dbe8c",
+      "bytes": 3579,
+      "mode": "100644"
+    },
+    {
+      "path": "data-products-v2.html",
+      "blob": "1fb69ace0953ae83c57b6133cd86ef46d3d96df5",
+      "bytes": 7358,
+      "mode": "100644"
+    },
+    {
+      "path": "data-products.html",
+      "blob": "ebc0bbb6fca5b934d03cb4798ad0033374b46126",
+      "bytes": 8559,
+      "mode": "100644"
+    },
+    {
+      "path": "data/ab-research-candidates.json",
+      "blob": "e15aa7bbcc907a58223007801a7b1fdde26ba5ac",
+      "bytes": 4964,
+      "mode": "100644"
+    },
+    {
+      "path": "data/backtest.json",
+      "blob": "89b2bcd8f68c4a4d589672b38f7e888b8aee2acb",
+      "bytes": 8244,
+      "mode": "100644"
+    },
+    {
+      "path": "data/catalyst-evidence-v1.json",
+      "blob": "dcad3e31ee1e7a7ed6bf3fdb9388850c1118b912",
+      "bytes": 769972,
+      "mode": "100644"
+    },
+    {
+      "path": "data/chart-display-symbols.json",
+      "blob": "3bac67644711dbe629c6870fdb1edcd64636e0e0",
+      "bytes": 3976,
+      "mode": "100644"
+    },
+    {
+      "path": "data/company-driver-profiles-v1.json",
+      "blob": "d5f0d7a37727305b8f3d67bcce9d99f9bf0fb645",
+      "bytes": 10304,
+      "mode": "100644"
+    },
+    {
+      "path": "data/company-image-catalog.json",
+      "blob": "aea14b970c68252a2cc828abfabb620742842d34",
+      "bytes": 4730,
+      "mode": "100644"
+    },
+    {
+      "path": "data/company-operating-metrics.json",
+      "blob": "372994724caa17c88e3fce6c743e837ec6bbe615",
+      "bytes": 31544,
+      "mode": "100644"
+    },
+    {
+      "path": "data/company-relationships.json",
+      "blob": "94df56300223c8d5e6f948d5085dbe929d6b7432",
+      "bytes": 35745,
+      "mode": "100644"
+    },
+    {
+      "path": "data/context.json",
+      "blob": "c77eb8c410f9b7dd7760e8ff20973bd0dc4b6812",
+      "bytes": 29371,
+      "mode": "100644"
+    },
+    {
+      "path": "data/daily-price-coverage-v105.json",
+      "blob": "90a0d3787392a07d071169eeef7a1eb95e0886e6",
+      "bytes": 9351,
+      "mode": "100644"
+    },
+    {
+      "path": "data/dataset-catalog.json",
+      "blob": "9b7fbbdbf09ef7b4e013bd14ea29e242c0717d3d",
+      "bytes": 3843,
+      "mode": "100644"
+    },
+    {
+      "path": "data/delayed-exchange-sources.json",
+      "blob": "7843c81b7348a629f7589ce75312b5d912609fd1",
+      "bytes": 1623,
+      "mode": "100644"
+    },
+    {
+      "path": "data/driver-attention-v1.json",
+      "blob": "5eb620a685acb942e1f499f3ece59ee87785b3cf",
+      "bytes": 634132,
+      "mode": "100644"
+    },
+    {
+      "path": "data/economic-feeds.json",
+      "blob": "8c26d88d1c2fdcbcfa42fd299bd9c14a95a4c4eb",
+      "bytes": 359147,
+      "mode": "100644"
+    },
+    {
+      "path": "data/entsoe-open.json",
+      "blob": "873d42e6cc2704c3ef718c9134b18dc6ea767a82",
+      "bytes": 253577,
+      "mode": "100644"
+    },
+    {
+      "path": "data/events.json",
+      "blob": "c881c97397d72f7603699e3d02087c4f7564afb9",
+      "bytes": 57,
+      "mode": "100644"
+    },
+    {
+      "path": "data/free-research.json",
+      "blob": "fcd6bfd4ad7b764cbed290e4fd6849844fb4b9ca",
+      "bytes": 4567500,
+      "mode": "100644"
+    },
+    {
+      "path": "data/freight-routes.json",
+      "blob": "55c1b3803bfa90b57f165e4238d6ada7af2cc0ad",
+      "bytes": 10175,
+      "mode": "100644"
+    },
+    {
+      "path": "data/fundamentals-esef-v1.json",
+      "blob": "b61eb1b4bd265d5d39d4290ae38c65f36cdba462",
+      "bytes": 77233,
+      "mode": "100644"
+    },
+    {
+      "path": "data/fundamentals-sec-v1.json",
+      "blob": "dbef2492ddb3af0c70609661d8217cd8b908e0e2",
+      "bytes": 6337,
+      "mode": "100644"
+    },
+    {
+      "path": "data/fundamentals.json",
+      "blob": "50f50e989a23cf026cc896247dfd9822371445f7",
+      "bytes": 1470,
+      "mode": "100644"
+    },
+    {
+      "path": "data/global-facilities-h95-pilot.json",
+      "blob": "02e27522f30ab4517427ecddeedb01d609235006",
+      "bytes": 534194,
+      "mode": "100644"
+    },
+    {
+      "path": "data/global-index-formosa.json",
+      "blob": "465d80874cbbd8ce9fb6b4332934d11f85a85511",
+      "bytes": 4523,
+      "mode": "100644"
+    },
+    {
+      "path": "data/global-index-tpex.json",
+      "blob": "d5f25fa3fe7223234571b6d221d7780b05f4fb22",
+      "bytes": 4385,
+      "mode": "100644"
+    },
+    {
+      "path": "data/global-indices-v1.json",
+      "blob": "b13b96a7debd4e448ea1b9c4011d85f458ba3875",
+      "bytes": 4490,
+      "mode": "100644"
+    },
+    {
+      "path": "data/grid-company-updates-n57d.json",
+      "blob": "64bcc946b8250db91669c5e7cb9b7e24c7872923",
+      "bytes": 7900,
+      "mode": "100644"
+    },
+    {
+      "path": "data/grid-evidence-registry-v1.json",
+      "blob": "6be5bf9896c6df740a6e5b82d99e8f9bbdfda422",
+      "bytes": 22199,
+      "mode": "100644"
+    },
+    {
+      "path": "data/grid-financial-evidence-n55c.json",
+      "blob": "699eb6c257967f9ff1cb33228fd6d9fbe20d6a10",
+      "bytes": 6203,
+      "mode": "100644"
+    },
+    {
+      "path": "data/grid-listing-expansion-v1.json",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad",
+      "bytes": 21644,
+      "mode": "100644"
+    },
+    {
+      "path": "data/history-coverage.json",
+      "blob": "84040774b919d08acbb329288dba21303b96710e",
+      "bytes": 885,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-completions-fi-h125.json",
+      "blob": "8be7abecd63d4404776648cba3b0d6474de9bd51",
+      "bytes": 73587,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-completions-no-h125.json",
+      "blob": "7f7f268224ac2e2de77abf4b65102a0336df5a85",
+      "bytes": 9184,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-completions-se-h125.json",
+      "blob": "7507a2e266ba5c6682f28b1824a5bc29c2fc93fa",
+      "bytes": 4313,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-denmark-n80.json",
+      "blob": "67c9756a785664104a97cf28cc4738bd9ba1fc53",
+      "bytes": 75194,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-finland-h110.json",
+      "blob": "b9876a0fdcc0d1918ddd15157d5327cb66a57919",
+      "bytes": 73339,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-geography-n77.json",
+      "blob": "57cf8a293c24a5a4bacf11aa5680440bdfb3ac48",
+      "bytes": 18725,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-history-h109.json",
+      "blob": "98d3acd004fa10dd32a958ca5d8c53d2ecabed06",
+      "bytes": 203181,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-income-h122.json",
+      "blob": "61c6312f512c409f50f166bc2fb94d58149f7d8f",
+      "bytes": 10769,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-mortgage-h113.json",
+      "blob": "4664bc1856583fdfa439363f0efcfbd0718ccb7f",
+      "bytes": 84553,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-mortgage-h114.json",
+      "blob": "4fa71e880a9f61152d89183fdb7afe0d95020574",
+      "bytes": 10109,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-n77.json",
+      "blob": "3bb99760d39160d402bbcad5522dc4b37f84d7b4",
+      "bytes": 166991,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-netherlands-n85.json",
+      "blob": "474cc95340d383d02e93749dc6cfbf6feedefcce",
+      "bytes": 23262,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-norway-n77.json",
+      "blob": "54dada1c3a33797caf664da840675f99df876dbd",
+      "bytes": 73612,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-overburden-h122.json",
+      "blob": "2c2ca91e354051c55759198ab85066c4dcffa396",
+      "bytes": 10138,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-permits-h119.json",
+      "blob": "39aec1dd2cb4a4cd63691afa81ff04de23abee3f",
+      "bytes": 40083,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-rents-h119.json",
+      "blob": "bba95c8b4ae1c2a41e1e16b376f63d48c38b4cdd",
+      "bytes": 127854,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-sweden-n79.json",
+      "blob": "d83f4e59b684998f93c1c2724751ea8449ed4441",
+      "bytes": 42977,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-uk-h93-compact.json",
+      "blob": "d949823c458547db6257c844ed80231409d2543e",
+      "bytes": 354127,
+      "mode": "100644"
+    },
+    {
+      "path": "data/housing-uk-n78.json",
+      "blob": "0f957f71242899cd1d643ac037cadf9c7241881d",
+      "bytes": 360238,
+      "mode": "100644"
+    },
+    {
+      "path": "data/instrument-directory.json",
+      "blob": "54c1c9632005a5bcd15525265c1aa48f80439425",
+      "bytes": 1142422,
+      "mode": "100644"
+    },
+    {
+      "path": "data/intelligence-context.json",
+      "blob": "216669cb8120944be447eedae4c8b50dd00a1a41",
+      "bytes": 18715,
+      "mode": "100644"
+    },
+    {
+      "path": "data/issuer-identities.json",
+      "blob": "1fec78093be94789bcc813b22f9e3b3aaa417ac2",
+      "bytes": 24304,
+      "mode": "100644"
+    },
+    {
+      "path": "data/issuer-investments.json",
+      "blob": "3861c5e5c24c5405f7c177de583d8e6b56aae2d0",
+      "bytes": 8296,
+      "mode": "100644"
+    },
+    {
+      "path": "data/licensed-price-coverage.json",
+      "blob": "bd6939c7e86b7323a2a0163866c64b949cb2705a",
+      "bytes": 99,
+      "mode": "100644"
+    },
+    {
+      "path": "data/listing-coverage-v1.json",
+      "blob": "a5da83c0865c087ce484bcf92798161a1422b106",
+      "bytes": 349327,
+      "mode": "100644"
+    },
+    {
+      "path": "data/marketstack-closes-v1.json",
+      "blob": "f030b627fe854c0d267e1a27c256b3aa2a7b5e7d",
+      "bytes": 569,
+      "mode": "100644"
+    },
+    {
+      "path": "data/materials-n77.json",
+      "blob": "d877e0ff18b1579553df13a78e4530f85a4c2243",
+      "bytes": 308337,
+      "mode": "100644"
+    },
+    {
+      "path": "data/mineral-facility-summary-n78.json",
+      "blob": "218700a6ae2a768473f8b7389af94ba706e7cfd1",
+      "bytes": 3234,
+      "mode": "100644"
+    },
+    {
+      "path": "data/mineral-geography-n82.json",
+      "blob": "cbbd197204d29ceeb6ab049a7629d9ddfeb1396e",
+      "bytes": 669002,
+      "mode": "100644"
+    },
+    {
+      "path": "data/nasdaq-nordic-notices.json",
+      "blob": "7d2715742809f1e1a78f7ca4eb6b44c3213a13f9",
+      "bytes": 153886,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-archive.json",
+      "blob": "d10a684e49fedea622b6f1a48b924b09372bae19",
+      "bytes": 5712312,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-latest.json",
+      "blob": "2f46d9e459300ed4679e9499e267c97f28d32264",
+      "bytes": 118740,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-quality.json",
+      "blob": "3013caa13a42a740704f34236e4c573f409f582d",
+      "bytes": 835,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-store/2026-05.json",
+      "blob": "0aff7842cba9e45c6dcbe02a4ffaa821ca271b14",
+      "bytes": 10746,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-store/2026-06.json",
+      "blob": "bc39e054dfbb555814e6a04c3ed79877a22b2547",
+      "bytes": 53185,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-store/2026-07.json",
+      "blob": "06a0b01ea052b4c721f8bfdfec3d11c3338aa6b7",
+      "bytes": 76477,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-store/2026-08.json",
+      "blob": "2db391fc90cdf5935f345a32dabe72eff2448c82",
+      "bytes": 52883,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-store/2026-09.json",
+      "blob": "3c4211eb6ede65019828bf423839e7fb0c03bdf6",
+      "bytes": 26584,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-store/2026-10.json",
+      "blob": "120fbe57f858c68edb542c3486a72f5f577ad8a6",
+      "bytes": 78012,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-store/2026-11.json",
+      "blob": "e7f14224a044a63c5917ac30a8afadfafa493ce8",
+      "bytes": 2923782,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-store/2026-12.json",
+      "blob": "a18eb5eed9c71dbc626ee356561658c7bb33c0f8",
+      "bytes": 1545903,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-store/index.json",
+      "blob": "8e8b3e20e7fa6eb87f4905d22425b3e8688b55d5",
+      "bytes": 1237,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-universe/2026-11.json",
+      "blob": "304447a9feaed19caf73d85c6c456e15f0ead732",
+      "bytes": 3214184,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-universe/2026-12.json",
+      "blob": "904c5689f26335210bf167b35f83c9a765872fde",
+      "bytes": 7757688,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-universe/index.json",
+      "blob": "581e97401e3f0b91a6d17c69a854c59fdac209e8",
+      "bytes": 20548,
+      "mode": "100644"
+    },
+    {
+      "path": "data/news-universe/latest.json",
+      "blob": "97164a06b74ebdc4fa9d79cbc83569df739c12fd",
+      "bytes": 951246,
+      "mode": "100644"
+    },
+    {
+      "path": "data/offshore-rate-evidence-v117s.json",
+      "blob": "b1920ca2c40887a4d31d4cafcefef93454e99e46",
+      "bytes": 12775,
+      "mode": "100644"
+    },
+    {
+      "path": "data/open-data.json",
+      "blob": "c4cd1ab8700ba8870536d0708f32412e6c34f890",
+      "bytes": 126115,
+      "mode": "100644"
+    },
+    {
+      "path": "data/opportunity-radar-n86.json",
+      "blob": "118639899c77cd6bb45c79c4e6e0b39044d46f34",
+      "bytes": 3611,
+      "mode": "100644"
+    },
+    {
+      "path": "data/ownership-pilot-v1.json",
+      "blob": "d9cc4a9ee029da0727b2a275354a7f6c734a8b68",
+      "bytes": 1380,
+      "mode": "100644"
+    },
+    {
+      "path": "data/registered-source-status.json",
+      "blob": "246c3735a10abcbf115c074d830f9640dc253371",
+      "bytes": 40159,
+      "mode": "100644"
+    },
+    {
+      "path": "data/relationship-review.json",
+      "blob": "3f55e103a3ac52f5c4f5482c05f3400574dc0979",
+      "bytes": 439928,
+      "mode": "100644"
+    },
+    {
+      "path": "data/request-health.json",
+      "blob": "21487fe17a9db49465f30a703967edcbbd04de96",
+      "bytes": 1372,
+      "mode": "100644"
+    },
+    {
+      "path": "data/research-coverage.json",
+      "blob": "a5cf576062a00c9ff2351bd6270f69af2f93a8f2",
+      "bytes": 111878,
+      "mode": "100644"
+    },
+    {
+      "path": "data/research-expansion.json",
+      "blob": "21155de4a8cc607a88e58f3718b84bdf16ce3caa",
+      "bytes": 133355,
+      "mode": "100644"
+    },
+    {
+      "path": "data/research-index.json",
+      "blob": "4c9fcdc274fc13cdba7dda9208e814b93ceeaa39",
+      "bytes": 44569,
+      "mode": "100644"
+    },
+    {
+      "path": "data/research-onboarding.json",
+      "blob": "4d88c22b279a94c3965b80bf3bb3d4d4200e9b5c",
+      "bytes": 6500,
+      "mode": "100644"
+    },
+    {
+      "path": "data/research-product-catalog.json",
+      "blob": "94e6f6b20620460dc261c317183a2dfd68ccf77f",
+      "bytes": 3688,
+      "mode": "100644"
+    },
+    {
+      "path": "data/research-targets.json",
+      "blob": "3d24c8b0524d64c03c91427542bab7ebed75021d",
+      "bytes": 22717,
+      "mode": "100644"
+    },
+    {
+      "path": "data/resolved.json",
+      "blob": "cfe0d99f3124b423b2d27a1fdba57005891ff73f",
+      "bytes": 5593,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000002488.json",
+      "blob": "81ea56e36b088ae5a7b809854ef2c4d0877be901",
+      "bytes": 236453,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000003570.json",
+      "blob": "75934f0fb6ef1926ad92c72dad7ef21ca45a8188",
+      "bytes": 264139,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000018230.json",
+      "blob": "5bc4468e1b52f41f31efe7530d5fe54cc8f4e066",
+      "bytes": 178143,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000019617.json",
+      "blob": "094b5ec52dc88fa212d0dfa1101bb4bc555647f5",
+      "bytes": 136676,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000040545.json",
+      "blob": "a98f2c24f6458f9898d59c221e14e2e215e12d84",
+      "bytes": 203537,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000048898.json",
+      "blob": "c1c6cc2387701d392f80f3621251f9689a6bfd42",
+      "bytes": 212987,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000050863.json",
+      "blob": "2ed88e0e9159260598b9875bc3aca8ab7cfde713",
+      "bytes": 218433,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000059478.json",
+      "blob": "df219814c170bcad8ca5f1603cfbfe406a9fb156",
+      "bytes": 155178,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000070858.json",
+      "blob": "b05e6b2d0aed518c3bf0339575d5386c3c5b75d4",
+      "bytes": 178224,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000080420.json",
+      "blob": "b0aa6acc0d74f10f64b3d08c2cf97b27c1bae11c",
+      "bytes": 278881,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000080424.json",
+      "blob": "9582c184f47fc8c5a232b78da52ec48c54b2a329",
+      "bytes": 183292,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000087347.json",
+      "blob": "9494581739b9ecb5f8e4b0d04d57d3a50fe789b7",
+      "bytes": 198421,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000093410.json",
+      "blob": "72a3d26ec80ebdf7021ef49927cbcbe9be758c9c",
+      "bytes": 188061,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000100885.json",
+      "blob": "a724f2e402a0d80a90bacae457a88340de2f2c37",
+      "bytes": 249332,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000101829.json",
+      "blob": "8defa4a912a062b03087f1e29ca333df2a233024",
+      "bytes": 208381,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000104169.json",
+      "blob": "ca76b8a770a25d3548b301cf8ad4459ee4bb6fe3",
+      "bytes": 271191,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000200406.json",
+      "blob": "1eb4e557a4d74ae19e1859781126f74052ee68cc",
+      "bytes": 199968,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000315189.json",
+      "blob": "9b7672684f4e481c906a85c038670c33a9a8f4ae",
+      "bytes": 200020,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000320193.json",
+      "blob": "c33df9f104bc6d7eb26dbb94c3dcf62c687ec23b",
+      "bytes": 264969,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000354950.json",
+      "blob": "a100e329a607c385aeb5b8c05d2d58f50250a9da",
+      "bytes": 215291,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000723125.json",
+      "blob": "2cd71cb18c6373c7d6b105024f60f57560748236",
+      "bytes": 246981,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000731766.json",
+      "blob": "1cc83e17a7a58afe4fc52d82e08839fc2ec4a528",
+      "bytes": 219924,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000753308.json",
+      "blob": "a4410537373e2321a2193ef8d5312de58d5d87ce",
+      "bytes": 186749,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000764065.json",
+      "blob": "7c3ca9582b63f4a5d1dc475e5aab6d69ccfb2733",
+      "bytes": 230665,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000773840.json",
+      "blob": "8586434e9e692717a08b971109d3011c57ed18cb",
+      "bytes": 211946,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000789019.json",
+      "blob": "f362893c27aa91c59ebddc1bac8bdc0053992fee",
+      "bytes": 275049,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000886982.json",
+      "blob": "9a933040ae0eeaad81e17eb65c130baed3e829f5",
+      "bytes": 182444,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000895421.json",
+      "blob": "6f8286e1590d05afec5371e6d1cb53b998e3e7f2",
+      "bytes": 151447,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000909832.json",
+      "blob": "d7a9521ce4e690f58352d4529daef66733d17a19",
+      "bytes": 284153,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0000936468.json",
+      "blob": "baa72f3983f0a4dc36873d61ba63fc728503496e",
+      "bytes": 222792,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001018724.json",
+      "blob": "b97ffa7ab28c4d36ff385863764d9277b65909ec",
+      "bytes": 275622,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001045810.json",
+      "blob": "78bcdf2153a5672d33fdce460ec1d00108fdf8f4",
+      "bytes": 234863,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001048911.json",
+      "blob": "f87e140f8ff2c13cae6e77852fcd621dfcd21bd6",
+      "bytes": 184209,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001050915.json",
+      "blob": "573cf1c4bd7a90048d30d6613c75851b02e4bbb3",
+      "bytes": 245635,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001090727.json",
+      "blob": "d6b6d338af4f01af02920cc6cf82fa21b0b212c8",
+      "bytes": 208634,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001133421.json",
+      "blob": "e550d90d9a91ab2317b7fe1616b1dc0d0ca3dd73",
+      "bytes": 262701,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001141391.json",
+      "blob": "9f5102d8d166a69947df599ef220316f7e330a02",
+      "bytes": 214233,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001163165.json",
+      "blob": "c1fd69cba19c7056ea86645d317aa85e41babbf4",
+      "bytes": 203131,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001318605.json",
+      "blob": "9cfb71396cbc1d16d530c50902bb7856f5ccf6f3",
+      "bytes": 249281,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001321655.json",
+      "blob": "0ed5a08fba7767aa6e78ab9a9a884575a444c5ae",
+      "bytes": 235714,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001326801.json",
+      "blob": "3e1e292a3aa734aac791675531078bd810cfedbf",
+      "bytes": 244416,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001341439.json",
+      "blob": "e729e8e5bc5b4e2cdef3fc35f5501a3c74b492f0",
+      "bytes": 209118,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001375365.json",
+      "blob": "931fd828361b9c010dde99c3a717986b7fc94f66",
+      "bytes": 226024,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001403161.json",
+      "blob": "52f0d230501282f3c2b6f123d84a3f0213af6a0d",
+      "bytes": 170969,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001551152.json",
+      "blob": "d76fafc00b11931802b8084370dd466d0e742191",
+      "bytes": 196435,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001551182.json",
+      "blob": "3a15f687dec8b5e6b0534aa40605c516e20c70c9",
+      "bytes": 182701,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001571996.json",
+      "blob": "6ad5db577a414892ad15e00732d8b3cd6f292213",
+      "bytes": 239704,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001596532.json",
+      "blob": "9e0d50f9ac795df7d29d48933dbf670a8be004b1",
+      "bytes": 236500,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001652044.json",
+      "blob": "98daa19366dd8b722583ec8f2935296f02d3349f",
+      "bytes": 259455,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001674101.json",
+      "blob": "a175ce5d15215ad64aca475b2aede1f079d0314c",
+      "bytes": 296677,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001692819.json",
+      "blob": "98c72a5033df07bc95bed2cbe7377614075f0212",
+      "bytes": 249089,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001730168.json",
+      "blob": "cf795071ebff6458a202dea06a9b3f4ec7501036",
+      "bytes": 190964,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001868275.json",
+      "blob": "31753ea1f05bada976116a70b744824d2240b20a",
+      "bytes": 211856,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0001996810.json",
+      "blob": "70fe24dbaec2e4fc87439f5909bf4417c1995189",
+      "bytes": 92121,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0002012383.json",
+      "blob": "fef9962473e33d6f26ea1bad118ba67478d7633c",
+      "bytes": 92098,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/0002115436.json",
+      "blob": "5fe68c1faddc1bb1ad9431ba4b3eef78aac30723",
+      "bytes": 21429,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-companyfacts/index.json",
+      "blob": "4fda98b6d96ab429b87adb07990ee85722035c3d",
+      "bytes": 8927,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sec-filings.json",
+      "blob": "50d1fe6cc62d38ed2e69071effda2fcec2ccfcf6",
+      "bytes": 344442,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sensitivity-inputs-v1.json",
+      "blob": "9ad0ad47283d82f3d55e28783e95263fc86e11f8",
+      "bytes": 289,
+      "mode": "100644"
+    },
+    {
+      "path": "data/shared-energy-context.json",
+      "blob": "c3b205233ca3dc90eae1da2912d539001a8c21f4",
+      "bytes": 1180,
+      "mode": "100644"
+    },
+    {
+      "path": "data/shipping-connectivity.json",
+      "blob": "8eb1cbc5f640507572fbfb00eb75991396286f02",
+      "bytes": 140741,
+      "mode": "100644"
+    },
+    {
+      "path": "data/shipping-open.json",
+      "blob": "f5bbb0e07a0687c4c0a6cded49e70ec523d98e83",
+      "bytes": 29184,
+      "mode": "100644"
+    },
+    {
+      "path": "data/shipping-ports.json",
+      "blob": "678d2971df79f79231d0ef5497e120efa8f072a9",
+      "bytes": 30061,
+      "mode": "100644"
+    },
+    {
+      "path": "data/shipping-roro-traffic.json",
+      "blob": "04bbe38379f3f7ad32325a20a7c533820691e2ef",
+      "bytes": 21719,
+      "mode": "100644"
+    },
+    {
+      "path": "data/shipping-usda-ocean-rates-s1.json",
+      "blob": "b5bef66e8359d2190a6d5d3f3fc1484eff8b488a",
+      "bytes": 1363,
+      "mode": "100644"
+    },
+    {
+      "path": "data/shipping-world-atlas-v118.json",
+      "blob": "ce5fa81bd375df2853cf0c133a4abb267c5529f9",
+      "bytes": 14599,
+      "mode": "100644"
+    },
+    {
+      "path": "data/shipping-world-borders-v119.json",
+      "blob": "44e7a81d8fe19421ebe07d005e51ebdd5108daf8",
+      "bytes": 110511,
+      "mode": "100644"
+    },
+    {
+      "path": "data/signals.json",
+      "blob": "f723aaf6fe73824d681a5167a3beed4eab2a9222",
+      "bytes": 297477,
+      "mode": "100644"
+    },
+    {
+      "path": "data/source-health.json",
+      "blob": "825d0558acc0ac39f7806985322153fe551ed697",
+      "bytes": 36254,
+      "mode": "100644"
+    },
+    {
+      "path": "data/source-registry.json",
+      "blob": "5521730411100bc51d366fb7c7cff5d9f3567a54",
+      "bytes": 5658,
+      "mode": "100644"
+    },
+    {
+      "path": "data/spread-observations.json",
+      "blob": "2bec6eef26892c4aecde4a429aa2ebbebe13a760",
+      "bytes": 46099,
+      "mode": "100644"
+    },
+    {
+      "path": "data/translations.json",
+      "blob": "5b492f5038aba42b9a5bb856e2d3474b1f6b6b4b",
+      "bytes": 4377913,
+      "mode": "100644"
+    },
+    {
+      "path": "data/unlisted-news-latest-n41.json",
+      "blob": "ffac1469765a4d7340c0e2b954e17020b3e5672c",
+      "bytes": 85307,
+      "mode": "100644"
+    },
+    {
+      "path": "data/unlisted-news-reviewed-n41.json",
+      "blob": "5b7ff38f9c06c4a410984ccafe2b214cf39dd3f4",
+      "bytes": 13507,
+      "mode": "100644"
+    },
+    {
+      "path": "data/us-equity-seed.json",
+      "blob": "178337a7f92821f27bffd2a1092c8ef74bfcfe01",
+      "bytes": 26482,
+      "mode": "100644"
+    },
+    {
+      "path": "directory-v2.html",
+      "blob": "0d7a110d973cd85bd3435e271de94bb1a69117c0",
+      "bytes": 7929,
+      "mode": "100644"
+    },
+    {
+      "path": "directory.html",
+      "blob": "059f5b99a95b10527ccb139a45befbd97703c5a9",
+      "bytes": 10091,
+      "mode": "100644"
+    },
+    {
+      "path": "driver-attention-v88e.js",
+      "blob": "09bf63f875d49841a63e60564a19de41575a5a41",
+      "bytes": 4781,
+      "mode": "100644"
+    },
+    {
+      "path": "driver-sensitivity-v88d.js",
+      "blob": "0fbd4a2017205774e7966ffc599d97a5a73c8000",
+      "bytes": 9926,
+      "mode": "100644"
+    },
+    {
+      "path": "feed.xml",
+      "blob": "87e94a00cd90002c04f818ab888d5094888d5731",
+      "bytes": 31926,
+      "mode": "100644"
+    },
+    {
+      "path": "freshness-v96.css",
+      "blob": "6bc83682e6ba6d28ad886bc350a684c339a72cb4",
+      "bytes": 2301,
+      "mode": "100644"
+    },
+    {
+      "path": "global-facilities-h95.css",
+      "blob": "533caa741107975544e9bb100f1524476835d552",
+      "bytes": 1296,
+      "mode": "100644"
+    },
+    {
+      "path": "global-facilities-h95.js",
+      "blob": "37204ae0f23421ccdad27e3ac269d92db934f44c",
+      "bytes": 6955,
+      "mode": "100644"
+    },
+    {
+      "path": "global-market-pulse.js",
+      "blob": "6d077882756a5cb89e319c3d9a9b7547105d262a",
+      "bytes": 3948,
+      "mode": "100644"
+    },
+    {
+      "path": "grid-company-updates-n57d.js",
+      "blob": "d7dbc221fea9f9adb6a57592eebbaf0157b7d8ca",
+      "bytes": 6424,
+      "mode": "100644"
+    },
+    {
+      "path": "grid-news-init-n57d.js",
+      "blob": "c653bec65f3e7ecafe1c9bf3eefa99cdf0fbede5",
+      "bytes": 337,
+      "mode": "100644"
+    },
+    {
+      "path": "health-v2.html",
+      "blob": "8d8aa191455015493276e0e474bf12aefe7d36cd",
+      "bytes": 8298,
+      "mode": "100644"
+    },
+    {
+      "path": "health.html",
+      "blob": "bd11a394791b9516d46c5bbf7d2b36145965f8c6",
+      "bytes": 12286,
+      "mode": "100644"
+    },
+    {
+      "path": "heatmap-experience-v93.css",
+      "blob": "3c95410e24127e8e384890ec1c5d94425dbcace8",
+      "bytes": 6244,
+      "mode": "100644"
+    },
+    {
+      "path": "heatmap-experience-v93.js",
+      "blob": "7f497c77ef325eab49a560ed2efdda3f4bad99f3",
+      "bytes": 10576,
+      "mode": "100644"
+    },
+    {
+      "path": "housing-affordability-h122.js",
+      "blob": "dc2acc9d5ebdb3144795fb8af4035080d859e5d2",
+      "bytes": 8037,
+      "mode": "100644"
+    },
+    {
+      "path": "housing-completions-h125.js",
+      "blob": "45189e13652d2c3889ad884e06d8338bd177ea6b",
+      "bytes": 8136,
+      "mode": "100644"
+    },
+    {
+      "path": "housing-financing-h116.css",
+      "blob": "4d70afd831580d1c120b11d890815c9af2a1a07e",
+      "bytes": 3321,
+      "mode": "100644"
+    },
+    {
+      "path": "housing-financing-h116.js",
+      "blob": "f17285e9759afe161a390c7470507929c47ebb41",
+      "bytes": 8677,
+      "mode": "100644"
+    },
+    {
+      "path": "housing-supply-h119.js",
+      "blob": "f31d6ab26b1b773a8b6d22d7aeb0aaad2e8c22a4",
+      "bytes": 7642,
+      "mode": "100644"
+    },
+    {
+      "path": "housing-v2.html",
+      "blob": "7865333dc13619dd6664019ebecaa67948bc91a6",
+      "bytes": 5093,
+      "mode": "100644"
+    },
+    {
+      "path": "index.html",
+      "blob": "e6e4566fc73a83f2e091bbd47feefbfd5aed4228",
+      "bytes": 11352,
+      "mode": "100644"
+    },
+    {
+      "path": "industry-v55.css",
+      "blob": "554b9eb78601c6ca121e17748cadefdf2e907ea0",
+      "bytes": 999,
+      "mode": "100644"
+    },
+    {
+      "path": "industry-v55.js",
+      "blob": "4f27682db77051facebf799c3ed834fa57f1c372",
+      "bytes": 5643,
+      "mode": "100644"
+    },
+    {
+      "path": "intelligence-experience-v95.js",
+      "blob": "dddf358a996a1601d13c04b43e6687599fb08bba",
+      "bytes": 2988,
+      "mode": "100644"
+    },
+    {
+      "path": "intelligence-v2.html",
+      "blob": "2ed5d0bff0f34671b9c280730b2ff032dbd6b143",
+      "bytes": 9137,
+      "mode": "100644"
+    },
+    {
+      "path": "intelligence.html",
+      "blob": "d1b441736834f3c26d1f8d8ec7f929b24f3f2e99",
+      "bytes": 12146,
+      "mode": "100644"
+    },
+    {
+      "path": "investment-financials-n55b.js",
+      "blob": "bbac2349e0a7e3e8ec37d07b95b3d7087939a36e",
+      "bytes": 4904,
+      "mode": "100644"
+    },
+    {
+      "path": "investment-opportunity-n86.js",
+      "blob": "e7d0b3b7c8677b2d06ae4c7718f141cda5562a0e",
+      "bytes": 3909,
+      "mode": "100644"
+    },
+    {
+      "path": "investment-opportunity-n99.js",
+      "blob": "8c310710731b8f629d5e1bf2a7c9987a0087caf9",
+      "bytes": 10569,
+      "mode": "100644"
+    },
+    {
+      "path": "investment-themes-n55.css",
+      "blob": "2224dd6bd75063118482b0fae466f26704fec364",
+      "bytes": 8568,
+      "mode": "100644"
+    },
+    {
+      "path": "investment-themes-n55.js",
+      "blob": "243b4403c2e2a5337b4b4b66ee3189891f8ec5b4",
+      "bytes": 4485,
+      "mode": "100644"
+    },
+    {
+      "path": "investment-themes.html",
+      "blob": "102e261cbed994da73279ebc081808104736c730",
+      "bytes": 29565,
+      "mode": "100644"
+    },
+    {
+      "path": "kit/v1/nordl-kit.css",
+      "blob": "2e7afbb22551e046acd1bbd72081370ff32c0aae",
+      "bytes": 4203,
+      "mode": "100644"
+    },
+    {
+      "path": "materials-n76.css",
+      "blob": "7687285aeb411df653ae2e8322d1e0b1dc8744e0",
+      "bytes": 3780,
+      "mode": "100644"
+    },
+    {
+      "path": "materials-n76.js",
+      "blob": "d449ef3dab58627212ccd1e59d4470da37127040",
+      "bytes": 616,
+      "mode": "100644"
+    },
+    {
+      "path": "materials-v2.html",
+      "blob": "8e4c791bb94e33f42e1868fc34998fd743adf6be",
+      "bytes": 5027,
+      "mode": "100644"
+    },
+    {
+      "path": "materials.html",
+      "blob": "cbab2242ee61a9f591655df24b43347119536e4c",
+      "bytes": 31311,
+      "mode": "100644"
+    },
+    {
+      "path": "mineral-atlas-n83.css",
+      "blob": "adb623bbde851f65f9ee3f711b5767045b2f2bf2",
+      "bytes": 1340,
+      "mode": "100644"
+    },
+    {
+      "path": "mineral-atlas-n83.js",
+      "blob": "a00b55e479256b39b51c10dd48a3b8ada995f935",
+      "bytes": 6541,
+      "mode": "100644"
+    },
+    {
+      "path": "mineral-facilities-n78.js",
+      "blob": "2f8b141b7b10644616c7a1c59e77aea652e65217",
+      "bytes": 3239,
+      "mode": "100644"
+    },
+    {
+      "path": "nasdaq-notices-v100.css",
+      "blob": "15ac6c6655046f697c7f07143b3daece38afa394",
+      "bytes": 915,
+      "mode": "100644"
+    },
+    {
+      "path": "nasdaq-notices-v100.js",
+      "blob": "1bcfe15b9eb11b288944ff6d154003a9c6324442",
+      "bytes": 2353,
+      "mode": "100644"
+    },
+    {
+      "path": "native-chart-ux-v91.css",
+      "blob": "eff0d73fb95cef4e62c568f720eaad6ff65c3400",
+      "bytes": 4234,
+      "mode": "100644"
+    },
+    {
+      "path": "native-chart.css",
+      "blob": "9b8f357d53649c60d255bd107ef1aac37f207771",
+      "bytes": 2226,
+      "mode": "100644"
+    },
+    {
+      "path": "native-chart.js",
+      "blob": "5b80120cca50ed4f44c5f72edec8a703548407ce",
+      "bytes": 16753,
+      "mode": "100644"
+    },
+    {
+      "path": "news-compact-v116.css",
+      "blob": "76e3fd6031aa8ef55938f7ec7e7669eeb12b9d32",
+      "bytes": 3355,
+      "mode": "100644"
+    },
+    {
+      "path": "news-desk-v2.html",
+      "blob": "b7e11bb9cf94debbbbd464221696284d4505a627",
+      "bytes": 7690,
+      "mode": "100644"
+    },
+    {
+      "path": "news-preview.html",
+      "blob": "c3bbdfd9eeb8feda34779046a76e6cbcb8346b99",
+      "bytes": 6424,
+      "mode": "100644"
+    },
+    {
+      "path": "news.html",
+      "blob": "96cd93991022c69118b209cb9b5c4cf6368cf70f",
+      "bytes": 12564,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-compact-v116e.css",
+      "blob": "74338d9ef011cf6b10e3730dc05893605b0feb1c",
+      "bytes": 2529,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-density-v116b.css",
+      "blob": "c948694f7880b46e744796bbeb46f1ecbb4579d2",
+      "bytes": 5333,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-design-v92.css",
+      "blob": "ff33fda46dfa780b89496649519b95a0d4f2c73c",
+      "bytes": 7157,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-firstfold-v116.css",
+      "blob": "a8e289be667a253720eebe86cf98df4e318b003f",
+      "bytes": 3596,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-geo-v110e.css",
+      "blob": "622e4e628ee81845fb0af586c8514467f2d20737",
+      "bytes": 3357,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-geo-v110e.js",
+      "blob": "d6b6a5b83ac4e0669d7f3e123e133cb38fe0522e",
+      "bytes": 6167,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-header-v116b.js",
+      "blob": "4f938ae509e6c445e0c38a37f939299d80120ba1",
+      "bytes": 1250,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-layout-v116f.css",
+      "blob": "f5b3667ff5c58d911751fd6461ac914840476c78",
+      "bytes": 2932,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-parity-v98.css",
+      "blob": "00c3ba419c6f0ea545423806a090667d251ade5b",
+      "bytes": 6411,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-preview.html",
+      "blob": "a95e274eaf8d59fe3df32bd9b77328e4740cde43",
+      "bytes": 376,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-structure-v110d.css",
+      "blob": "59d74416aeca2296ac4106add36d6a17641a98db",
+      "bytes": 5980,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-structure-v110d.js",
+      "blob": "65c1be27f74866edcbfdaa73b557496137e379d3",
+      "bytes": 7759,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-target-v110.css",
+      "blob": "c14063688fbb12d4eb96c362bb910b4288febf60",
+      "bytes": 5124,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-unified-v116c.css",
+      "blob": "7e7b49dd7d2dced2a1f4a5b87cfc7dcff5bf8c6d",
+      "bytes": 7125,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-unified-v116c.js",
+      "blob": "35dfcad87e924ba95bfd25025abf96131888f8e4",
+      "bytes": 1646,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-ux-v90.css",
+      "blob": "27c8c4dd4be5e081496dd23a72389a709e6f2bda",
+      "bytes": 5004,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-v89j.css",
+      "blob": "f9f65bf4e81d5e165e1ca1f1d5c50727b3cc5682",
+      "bytes": 2216,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-watchlist-v99.css",
+      "blob": "6244cce696f0f39e54b0713c0ca266598b8363ef",
+      "bytes": 1954,
+      "mode": "100644"
+    },
+    {
+      "path": "overview-watchlist-v99.js",
+      "blob": "28c18b321f58c1c498d2b54ad216988055047e54",
+      "bytes": 4497,
+      "mode": "100644"
+    },
+    {
+      "path": "ownership-v87e.js",
+      "blob": "538152e542b38452cc81cc932844925c20b089c2",
+      "bytes": 2520,
+      "mode": "100644"
+    },
+    {
+      "path": "price-evidence-v97.css",
+      "blob": "a6ae63064e0f359e909875c529c30a9163778014",
+      "bytes": 1019,
+      "mode": "100644"
+    },
+    {
+      "path": "price-evidence-v97.js",
+      "blob": "ac10d52c775d52caf71547d524b884a6446592b3",
+      "bytes": 3640,
+      "mode": "100644"
+    },
+    {
+      "path": "price-history.html",
+      "blob": "81170cbf2a2fdc9063ad519f72d2c2a6fe0d0e8d",
+      "bytes": 10458,
+      "mode": "100644"
+    },
+    {
+      "path": "quant-v53.js",
+      "blob": "9515143cba87e17536d50adc8042c30992704499",
+      "bytes": 3106,
+      "mode": "100644"
+    },
+    {
+      "path": "radar-financial-history-n101.js",
+      "blob": "c254e5f05550477cdba1bbd4be7e1df7908bcc4c",
+      "bytes": 5160,
+      "mode": "100644"
+    },
+    {
+      "path": "real-estate.html",
+      "blob": "e7ffb42e036146808699fe1353008286056b7e47",
+      "bytes": 34511,
+      "mode": "100644"
+    },
+    {
+      "path": "reference-design-v95.css",
+      "blob": "5d1936a526475057f2d062f77fa7777234464728",
+      "bytes": 13159,
+      "mode": "100644"
+    },
+    {
+      "path": "release.json",
+      "blob": "a4d0abc2219e2f7ac168dafae87c5c18b760710c",
+      "bytes": 269,
+      "mode": "100644"
+    },
+    {
+      "path": "research-analytics.js",
+      "blob": "8168e92b506e2b25f5821f319074585eabd75272",
+      "bytes": 9361,
+      "mode": "100644"
+    },
+    {
+      "path": "research-explorers-n77.css",
+      "blob": "6bf58ed0ad7dcbb23dc046181d04f2841e323a43",
+      "bytes": 11537,
+      "mode": "100644"
+    },
+    {
+      "path": "research-explorers-n77.js",
+      "blob": "738d1318d5e6559abb2c772cffddca9b88f95df9",
+      "bytes": 27884,
+      "mode": "100644"
+    },
+    {
+      "path": "research-lab.js",
+      "blob": "13695af8aa4b300d0a4e64ab13ba5580688a303a",
+      "bytes": 40534,
+      "mode": "100644"
+    },
+    {
+      "path": "research-v2.html",
+      "blob": "5a19912273a47b148c73be6bb21b1f0847ef3281",
+      "bytes": 11933,
+      "mode": "100644"
+    },
+    {
+      "path": "research.css",
+      "blob": "13463220dad8f0b50fa6b3a41ca549137dd0a627",
+      "bytes": 5967,
+      "mode": "100644"
+    },
+    {
+      "path": "research.html",
+      "blob": "e316bfb67ccd660c26b075abf9288e9eb6927f0f",
+      "bytes": 14647,
+      "mode": "100644"
+    },
+    {
+      "path": "research.js",
+      "blob": "db2c475396587b507898886710441e8ddc4cff72",
+      "bytes": 39210,
+      "mode": "100644"
+    },
+    {
+      "path": "robots.txt",
+      "blob": "de94880396c941fcc26091d0d5779dab4111ab39",
+      "bytes": 70,
+      "mode": "100644"
+    },
+    {
+      "path": "screener-v51.css",
+      "blob": "119885a943cb0ddf5db5f1154e5cd4cf4cfc1e2a",
+      "bytes": 1491,
+      "mode": "100644"
+    },
+    {
+      "path": "screener-v51.js",
+      "blob": "f8a31cf067e6056f4eb5f38eaeefc5010e4a0dba",
+      "bytes": 6079,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/maritime-pulse-v121.mjs",
+      "blob": "056238f05836cf06ca1ee0a422f9fe4feec79be2",
+      "bytes": 15703,
+      "mode": "100644"
+    },
+    {
+      "path": "search-v2.html",
+      "blob": "c703defe1a49cff4ab1e0c76271ad795bf8ae513",
+      "bytes": 6446,
+      "mode": "100644"
+    },
+    {
+      "path": "search.html",
+      "blob": "30dde733b1b90a31c1f693814fc8f36abcfb60e2",
+      "bytes": 7926,
+      "mode": "100644"
+    },
+    {
+      "path": "sec-financials-v89g.js",
+      "blob": "035c5f5b73df5415d07062e859e6137e141c1771",
+      "bytes": 6067,
+      "mode": "100644"
+    },
+    {
+      "path": "secondary-markets-v114.css",
+      "blob": "5d9f7cf583d6dcfa9f489b6bd063f4e179a52d24",
+      "bytes": 2722,
+      "mode": "100644"
+    },
+    {
+      "path": "secondary-markets-v114.js",
+      "blob": "88eb2e6b310c018844d7f8cecbd994edb5b4d750",
+      "bytes": 3729,
+      "mode": "100644"
+    },
+    {
+      "path": "shared-energy-v87d.js",
+      "blob": "0cfb56d432917de0a6a6250474145f89711e0fc5",
+      "bytes": 1728,
+      "mode": "100644"
+    },
+    {
+      "path": "shell-v47.css",
+      "blob": "20357b10d3833ae9e4d288ecefd583a0d28594e4",
+      "bytes": 7859,
+      "mode": "100644"
+    },
+    {
+      "path": "shell-v47.js",
+      "blob": "c27c371a07067d06ee2136275c9e1a33f36dbe21",
+      "bytes": 6668,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-atlas-v118.css",
+      "blob": "8920477f2907eeb20b49b9f1fdb254bb4a24e845",
+      "bytes": 9888,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-atlas-v118.js",
+      "blob": "26dabafe0bea9ef03a1961959f8bb3712405dd60",
+      "bytes": 27463,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-map-polish-v119b.css",
+      "blob": "a02c4c4e73d6b9a11b54a3d110978119cb330cf4",
+      "bytes": 12912,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-mapfirst-v119.css",
+      "blob": "9bc6c0eb7ec4d4ed5f788d59094d5913a6229669",
+      "bytes": 23216,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-mapfirst-v119.js",
+      "blob": "f3aad6dcfa5d9163f69de134c53268b484453767",
+      "bytes": 16823,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-market-pulse-v121.css",
+      "blob": "aa195ae9cd43bcf2057730270d04bd77ba805077",
+      "bytes": 9399,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-market-pulse-v121.mjs",
+      "blob": "5a5e5cd323dbdee89f4b69b614d223839c084e6b",
+      "bytes": 11070,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-offshore-econ-v117t.js",
+      "blob": "d6e2cde34c2e108b94627e7028782ed5d43cc42d",
+      "bytes": 8926,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-offshore-s1.css",
+      "blob": "33d7b0084b3c66d674d0cdb64ac0ab5e94cb7514",
+      "bytes": 9971,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-offshore-s1.js",
+      "blob": "0905c88268203c69402236f34ad5cf5678250f0b",
+      "bytes": 8945,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-regional-v117t.css",
+      "blob": "e6602797ed47e39a5957c22410cf9c967a876aa4",
+      "bytes": 5473,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-regional-v117t.js",
+      "blob": "a1377985c437d6843fd32a1eb90a35dc491f8419",
+      "bytes": 6706,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-usda-s1.js",
+      "blob": "954c80a37b9f754eff64f2718ff9b8a95f69f6f9",
+      "bytes": 3579,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping-v2.html",
+      "blob": "40a10d916bfe7cb4860f328c846a07851e4a9f83",
+      "bytes": 5125,
+      "mode": "100644"
+    },
+    {
+      "path": "shipping.html",
+      "blob": "29c19599f3d0f96359adacf22f4282773313166a",
+      "bytes": 12034,
+      "mode": "100644"
+    },
+    {
+      "path": "shorts-v2.html",
+      "blob": "910e1eb0f5da166847d9464a211442a8d48da5f7",
+      "bytes": 7739,
+      "mode": "100644"
+    },
+    {
+      "path": "shorts.html",
+      "blob": "826f475fa59543c6cc98bed98cc5018762b3f58b",
+      "bytes": 10495,
+      "mode": "100644"
+    },
+    {
+      "path": "sitemap.xml",
+      "blob": "f0ab62ffeace2fcd1a5ef37478de4709e756b937",
+      "bytes": 1237,
+      "mode": "100644"
+    },
+    {
+      "path": "sitewide-polish-v111.css",
+      "blob": "973e380b9d2136f6a2ed3aaba3bdd9831d09ca58",
+      "bytes": 6580,
+      "mode": "100644"
+    },
+    {
+      "path": "source-precision-v116g.css",
+      "blob": "e503b5035e568262fc3e5ac51f29bc2cb7bd5841",
+      "bytes": 1136,
+      "mode": "100644"
+    },
+    {
+      "path": "spreads-v2.html",
+      "blob": "46d3606ef3d14977694cd3822289bebe03503a15",
+      "bytes": 9667,
+      "mode": "100644"
+    },
+    {
+      "path": "spreads.html",
+      "blob": "431040aca535637cac672d0696dbc05f524ee4d1",
+      "bytes": 10819,
+      "mode": "100644"
+    },
+    {
+      "path": "stocks-v2.html",
+      "blob": "8bfecbf052b213aa46d5eb366461584097e36c33",
+      "bytes": 7270,
+      "mode": "100644"
+    },
+    {
+      "path": "stocks.html",
+      "blob": "7c04edac6c41deb13f6eec776e09307a3f56a624",
+      "bytes": 38508,
+      "mode": "100644"
+    },
+    {
+      "path": "style.css",
+      "blob": "16d2bc701c79e4b1946833053ca4347aba804ed6",
+      "bytes": 31080,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/about-v2.css",
+      "blob": "b67b6850de61eef12a505fb41141c097e670cf27",
+      "bytes": 1929,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/about-v2.js",
+      "blob": "fb10e6ee90ffd11a358c2f322e23d024f0aa7e2e",
+      "bytes": 649,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/calendar-v2.css",
+      "blob": "78f8a815293bc1f4bd27d72d54fb6a5bec6d6162",
+      "bytes": 1489,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/calendar-v2.js",
+      "blob": "505a1e6dc2aa9b7ed19ccf5c387e224de71ee7ca",
+      "bytes": 5131,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/classic-theme-v2.css",
+      "blob": "884aa8b4480b278661a89c7135db65a736af0627",
+      "bytes": 1401,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/common-v2.js",
+      "blob": "668c1f68bcc4623900ef01217646f5c7bf3bc32e",
+      "bytes": 14673,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/company-v2.css",
+      "blob": "59083168c5b68d3860fe8e7a2608426b408c26e0",
+      "bytes": 3430,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/company-v2.js",
+      "blob": "879324a3c4f859ca862122c3d9babb32bb153698",
+      "bytes": 18277,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/data-products-v2.css",
+      "blob": "3e7dbfe5433c5a7239278f5d0243c159c1a62856",
+      "bytes": 2856,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/data-products-v2.js",
+      "blob": "d32c55d588e3e5a76cafca3d81b821e4c510c0bf",
+      "bytes": 14128,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/directory-v2.css",
+      "blob": "cf5831b745085d69505d8ba1a53f9dc1472c5ab4",
+      "bytes": 2230,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/directory-v2.js",
+      "blob": "88f8e1bb5a7fe93b6af717abb52b3c678cf9f224",
+      "bytes": 5982,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/health-v2.css",
+      "blob": "8cea6e000ff8c63a7aee6e990de9944134257f69",
+      "bytes": 3180,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/health-v2.js",
+      "blob": "8e4ab6f6d58906a9f1ad5cf638a3622dd1e7a3a3",
+      "bytes": 19286,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/intelligence-v2.css",
+      "blob": "17a215371e08ce2a8aa1fccc34f374348197994d",
+      "bytes": 3186,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/intelligence-v2.js",
+      "blob": "4d87248d8f9ae8fa9a6115881731eeac7c2dbcc0",
+      "bytes": 23876,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/menu-v2.css",
+      "blob": "cee57da04c20d6fbd6db6349c633ec2e0e041d1c",
+      "bytes": 748,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/menu-v2.js",
+      "blob": "21090fdab7079431bc601af0c8ce20f9ef1113bd",
+      "bytes": 10713,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/news-desk-v2.css",
+      "blob": "754f74352c0b865be666275044f5e3a579bc0242",
+      "bytes": 3977,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/news-desk-v2.js",
+      "blob": "c71e3d8d8b663b70917e7b97f72f234c16c1b2af",
+      "bytes": 16840,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/news-v2.css",
+      "blob": "9ba40fd15c5b7c4a8489da14ab11de0b1211d585",
+      "bytes": 3367,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/news-v2.js",
+      "blob": "2b3957389db13f20bd974275f575a9f54e2364b5",
+      "bytes": 12351,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/re-calendar-v2.mjs",
+      "blob": "a8b09f1aa40ae236a1288d10146f55c902009d21",
+      "bytes": 3822,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/real-economy-v2.css",
+      "blob": "6ad1c63cc8a69d824d38603f1ded4baeeba2f1fd",
+      "bytes": 6520,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/real-economy-v2.js",
+      "blob": "f5dffecb1295a997992bad52d20958f095dc9a93",
+      "bytes": 60950,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/research-v2.css",
+      "blob": "ed49fd7f10d99f6dc8d554e0278d5e29d1560d54",
+      "bytes": 2220,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/research-v2.js",
+      "blob": "bec7570eec99586d3e34996fc75e961e53f02aac",
+      "bytes": 6937,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/search-v2.css",
+      "blob": "364f5e194be0462855b7b830a7f68a16aa166a58",
+      "bytes": 1559,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/search-v2.js",
+      "blob": "3991fe2efed32f81d9368e5235d453747a8a20ce",
+      "bytes": 5806,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/shorts-v2.css",
+      "blob": "30bd2b58b6e8c34a027a0e6f3b5c17408b661ab5",
+      "bytes": 1950,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/shorts-v2.js",
+      "blob": "eaec7afcff246e706d5cac3b6a4a286eb55f82af",
+      "bytes": 5581,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/spreads-v2.css",
+      "blob": "1e6c59effaa3d68ae1a110d3a3b732dbe3f68206",
+      "bytes": 3213,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/spreads-v2.js",
+      "blob": "ef7feb68b07ab4496f9f55b81a8e0535418cb34b",
+      "bytes": 21326,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/stocks-v2.css",
+      "blob": "dcde6c0e6eb1d3f0b319e3b7e66613ce28a90a71",
+      "bytes": 1108,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/stocks-v2.js",
+      "blob": "640212b452aee78646ab748bb3eb11e437c90cb2",
+      "bytes": 8795,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/stockwatch-v2.css",
+      "blob": "82c0a7372c95658db605e9ce015aa7671e13e90e",
+      "bytes": 22221,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/stockwatch-v2.js",
+      "blob": "c91fd8e9d3ab54d1ff573b35c94c3101ed87f51f",
+      "bytes": 52000,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/terminal-v2.css",
+      "blob": "03785c1ea69cee44ac8f04856f7c305e8bf88f3d",
+      "bytes": 2215,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/terminal-v2.js",
+      "blob": "519325d009e5a690f2dce72816122911bb2ff6ff",
+      "bytes": 12568,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/themes-directory-v2.js",
+      "blob": "e593d0193c35924ea538cd2f2e9aa3864e95cd4e",
+      "bytes": 3259,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/themes-v2.css",
+      "blob": "51cc196ddf9bd034b74271ab1c64e4720e85094e",
+      "bytes": 2704,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/themes-v2.js",
+      "blob": "410c129a3517c95cd09aeef3e419760454c718f0",
+      "bytes": 2075,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/unlisted-v2.css",
+      "blob": "ef02b11f4f574c60f4dc2e55c1173cb537bfcdb0",
+      "bytes": 3544,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/unlisted-v2.js",
+      "blob": "5a1621e5f241a6549b38a622e0fb2e5b294e162e",
+      "bytes": 7997,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/workspace-v2.css",
+      "blob": "7acc7015ffffb739a2fe702fe74ad5fb8ff1602e",
+      "bytes": 4408,
+      "mode": "100644"
+    },
+    {
+      "path": "sw2/workspace-v2.js",
+      "blob": "33e03c5baf9e2f7881001031c74ac2d01473e06d",
+      "bytes": 11572,
+      "mode": "100644"
+    },
+    {
+      "path": "terminal-v2.html",
+      "blob": "e8ec800ccd5f9552fce62a8bd3425ca73f970cf0",
+      "bytes": 7824,
+      "mode": "100644"
+    },
+    {
+      "path": "terminal-v52.css",
+      "blob": "b3a1b7147414d47da41dda477bd8c0eae89eed19",
+      "bytes": 2886,
+      "mode": "100644"
+    },
+    {
+      "path": "terminal.html",
+      "blob": "3d09de96db8e90efba512bc6fdd4e67719733201",
+      "bytes": 10654,
+      "mode": "100644"
+    },
+    {
+      "path": "terminal.js",
+      "blob": "eb8fe1672f26fdd96b4a17ebeb60f243c4d65a6d",
+      "bytes": 22609,
+      "mode": "100644"
+    },
+    {
+      "path": "themes-v2.html",
+      "blob": "7c90622fe73e2ff7579d677591b56904b389af6d",
+      "bytes": 23980,
+      "mode": "100644"
+    },
+    {
+      "path": "unlisted-n41.css",
+      "blob": "e31d2b107c5f6bc57fc3b8ec4691f0443c3d832e",
+      "bytes": 2035,
+      "mode": "100644"
+    },
+    {
+      "path": "unlisted-n41.js",
+      "blob": "2ece6452dce4cd998d51ba70b47c2dd8be4ef783",
+      "bytes": 4955,
+      "mode": "100644"
+    },
+    {
+      "path": "unlisted-v2.html",
+      "blob": "7238d3acb1b19ec38ca2b2efd24d6e9d83ab0367",
+      "bytes": 27727,
+      "mode": "100644"
+    },
+    {
+      "path": "unlisted.html",
+      "blob": "f517594f485269cd9578d1b60eed21bf81b0186e",
+      "bytes": 28213,
+      "mode": "100644"
+    },
+    {
+      "path": "v4.css",
+      "blob": "1b70b9428a7699d5d2c41eaf66fef55e32fef812",
+      "bytes": 66867,
+      "mode": "100644"
+    },
+    {
+      "path": "v4.js",
+      "blob": "8cfcda30f36412761cd674dc8ac70dc4fd0b7846",
+      "bytes": 222228,
+      "mode": "100644"
+    },
+    {
+      "path": "voyage-v56.css",
+      "blob": "3facafe448decb7e37fdfdff5986fa99be017582",
+      "bytes": 922,
+      "mode": "100644"
+    },
+    {
+      "path": "voyage-v56.js",
+      "blob": "d00b868c8c6e9dd2cb6bb5782cb2663bdc677595",
+      "bytes": 5102,
+      "mode": "100644"
+    },
+    {
+      "path": "watchlist.json",
+      "blob": "45ec475fdb4720dddfc41277bd17692b7beb919c",
+      "bytes": 27108,
+      "mode": "100644"
+    },
+    {
+      "path": "welcome.html",
+      "blob": "f64078f1751c501db147e57305df79c4a7b8dfbe",
+      "bytes": 13127,
+      "mode": "100644"
+    },
+    {
+      "path": "workspace-density-v110b.css",
+      "blob": "d5d1c0e0354b5b9741192dc092a62a1a51e9f6f8",
+      "bytes": 13894,
+      "mode": "100644"
+    },
+    {
+      "path": "workspace-density-v110b.js",
+      "blob": "c64569e0e41571839a27a9b1b62e3ade02a16c51",
+      "bytes": 2419,
+      "mode": "100644"
+    },
+    {
+      "path": "workspace-v2.html",
+      "blob": "ec0d1601cc81fb310264132c59949d6bb08278aa",
+      "bytes": 7673,
+      "mode": "100644"
+    },
+    {
+      "path": "workspace.html",
+      "blob": "17f6694438e7b7bc3640c509ec9ccda617713540",
+      "bytes": 15882,
+      "mode": "100644"
+    },
+    {
+      "path": "workspaces-v59.css",
+      "blob": "2f999aaa9c8ee6235e37b8594f7d824f05016a20",
+      "bytes": 1082,
+      "mode": "100644"
+    },
+    {
+      "path": "workspaces-v59.js",
+      "blob": "5eda4684dabaeb2b7c15ed3173a98763a5df70fd",
+      "bytes": 4675,
+      "mode": "100644"
+    }
+  ],
+  "notes": [
+    "Inventory is Git tree metadata; not a built artifact. ESEF output projected to held bytes, .nojekyll generated locally, neither represented by a source output hash here.",
+    "Full native checkout/build and live acceptance not performed. No authority for release or remote verification."
+  ],
+  "productionAuthorized": false
+}

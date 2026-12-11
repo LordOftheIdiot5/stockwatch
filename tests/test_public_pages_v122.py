@@ -16,7 +16,8 @@ class PublicPagesTest(unittest.TestCase):
             build(ROOT,out,json.loads(MANIFEST.read_text()))
             for p in PATHS:
                 self.assertEqual((out/p).read_bytes(),expected_public_bytes(p,(ROOT/p).read_bytes()),p)
-            # Compare every emitted file, not just the release-verifier subset.
+            self.assertEqual({x.relative_to(out).as_posix() for x in out.rglob("*") if x.is_file()},set(PATHS)|{".nojekyll"})
+            # Compare every emitted file, including the local Pages marker.
             for artifact in out.rglob("*"):
                 if not artifact.is_file():
                     continue

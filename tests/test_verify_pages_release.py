@@ -65,6 +65,24 @@ class Tests(unittest.TestCase):
                      "brand/world-borders-ne50-v119c.svg"):
             self.assertIn(path,m.PATHS)
             self.assertTrue((ROOT/path).is_file(),path)
+    def test_full_manifest_and_dynamic_inventory(self):
+        self.assertEqual(set(m.PATHS),set(m.release_paths(ROOT)))
+        self.assertIn("data/fundamentals-sec-v1.json",m.PATHS)
+        self.assertIn("data/sec-companyfacts/index.json",m.PATHS)
+        self.assertTrue(any(p.startswith("data/sec-companyfacts/") and p.endswith(".json") and p!="data/sec-companyfacts/index.json" for p in m.PATHS))
+    def test_large_response_and_trailing_bytes(self):
+        from io import BytesIO
+        class Response(BytesIO):
+            status=200
+            def geturl(self):return "https://stocks.nordl.dev/asset"
+        url="https://stocks.nordl.dev/asset"
+        raw=b"x"*(3*1024*1024)
+        self.assertEqual(m.read_public_response(Response(raw),url,len(raw)),raw)
+        self.assertNotEqual(m.read_public_response(Response(raw+b"!"),url,len(raw)),raw)
+        self.assertNotEqual(m.read_public_response(Response(raw[:-1]),url,len(raw)),raw)
+        with self.assertRaises(ValueError):m.read_public_response(Response(raw),"https://example.invalid/asset",len(raw))
+        bad=Response(raw);bad.status=206
+        with self.assertRaises(ValueError):m.read_public_response(bad,url,len(raw))
     def test_requires_exact_production_origin(self):
         with self.assertRaises(ValueError):
             m.check(base="https://example.invalid/",attempts=1,interval=0,fetch=lambda p,n:b"fake")
