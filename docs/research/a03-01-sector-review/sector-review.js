@@ -13,7 +13,8 @@ if(localReview){
     const links=[["Road & Railroads","road-rail-v2.html","road"],["Medicine","medicine-v2.html","medicine"]];
     let previous=anchor;
     for(const [title,path,kind] of links){
-      const a=document.createElement("a");a.href=reviewRoot+path;a.textContent=title;
+      const existing=document.querySelector('.sw2-nav a[href="'+path+'"]');
+      const a=existing||document.createElement("a");a.setAttribute("href",reviewRoot+path);a.textContent=title;
       a.title="Local review only — not a public destination";
       if(kind===mode)a.setAttribute("aria-current","page");
       previous.after(a);previous=a;
