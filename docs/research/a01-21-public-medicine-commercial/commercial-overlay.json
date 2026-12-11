@@ -1,0 +1,2512 @@
+{
+  "schemaVersion": "A01-21-held-commercial-overlay-1",
+  "asOf": "2026-12-11",
+  "base": "747a67515f1a9bfcd03879149c136aafff783268",
+  "leadCheckpoint": "7c0460914cd15b7240628c596019aeeed6e889d1",
+  "pins": [
+    {
+      "key": "prior",
+      "commit": "747a67515f1a9bfcd03879149c136aafff783268",
+      "path": "docs/research/a01-20-cross-sector-discovery/dataset.json",
+      "blob": "be0554582d89e0375bb9e3a8ed99af905f4dc180"
+    },
+    {
+      "key": "d04",
+      "commit": "c0a029e4d6414e6684b196b794501a924a14b93d",
+      "path": "docs/research/lead-discovery-engine/d04/graph.json",
+      "blob": "b4a229cc5a4daf96007fdbede02e8f8545712bf2"
+    },
+    {
+      "key": "d04a",
+      "commit": "c0a029e4d6414e6684b196b794501a924a14b93d",
+      "path": "docs/research/lead-discovery-engine/d04a/assessment.json",
+      "blob": "9ec43db43521b10fa2cfca942a56cee21fdd760a"
+    },
+    {
+      "key": "d05",
+      "commit": "c0a029e4d6414e6684b196b794501a924a14b93d",
+      "path": "docs/research/lead-discovery-engine/d05/eligibility.json",
+      "blob": "faf88162d74b8d3568c7b7b72272f5d056494c28"
+    }
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "retentionAuthorized": false,
+  "collectionAuthorized": false,
+  "admissionAuthorized": false,
+  "sourceBytesArchived": false,
+  "financialBaseline": {
+    "reviewed": 179,
+    "total": 825,
+    "newComparisons": 0,
+    "benchmark": 521
+  },
+  "priorObservationRefs": [
+    {
+      "id": "koei|sales_revenue|2025-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|sales_revenue|2026-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|order_intake|2025-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|order_intake|2026-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|backlog|2025-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|backlog|2026-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|ebitda|2025-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|ebitda|2026-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|normalized_ebitda|2025-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|normalized_ebitda|2026-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|ebitda_margin|2025-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|ebitda_margin|2026-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|net_profit|2025-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|net_profit|2026-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|operating_cash_flow|2025-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|operating_cash_flow|2026-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|book_to_bill|2025-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "ratio",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|book_to_bill|2026-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "ratio",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|sales_revenue|2025-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|sales_revenue|2026-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|operating_income|2025-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|operating_income|2026-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|ebitda|2025-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|ebitda|2026-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|ebitda_margin|2025-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|ebitda_margin|2026-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|operating_cash_flow|2025-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|operating_cash_flow|2026-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|net_profit|2025-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|net_profit|2026-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|cash_capex|2025-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2025-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|cash_capex|2026-9M|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2026-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|backlog|2026-09-30|consolidated|dlkv",
+      "sourceId": "dlkv",
+      "period": "2026-09-30",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|sales_revenue|2024-FY|consolidated|dlkvFY",
+      "sourceId": "dlkvFY",
+      "period": "2024-FY",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|operating_profit|2024-FY|consolidated|dlkvFY",
+      "sourceId": "dlkvFY",
+      "period": "2024-FY",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|sales_revenue|2025-FY|consolidated|dlkvFY",
+      "sourceId": "dlkvFY",
+      "period": "2025-FY",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "dlkv|operating_profit|2025-FY|consolidated|dlkvFY",
+      "sourceId": "dlkvFY",
+      "period": "2025-FY",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "koei|ebitda|2019-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2019-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|operating_profit|2019-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2019-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|ebitda|2020-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2020-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|operating_profit|2020-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2020-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|ebitda|2021-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2021-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|operating_profit|2021-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2021-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|ebitda|2022-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2022-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|operating_profit|2022-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2022-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|ebitda|2023-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2023-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|operating_profit|2023-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2023-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|ebitda|2024-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2024-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "koei|operating_profit|2024-9M|consolidated|koei",
+      "sourceId": "koei",
+      "period": "2024-9M",
+      "scope": "consolidated",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": true
+    },
+    {
+      "id": "skoda|order_intake|2026-H1|group excluding Temsa results|skodaH1",
+      "sourceId": "skodaH1",
+      "period": "2026-H1",
+      "scope": "group excluding Temsa results",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "skoda|sales_revenue|2026-H1|group excluding Temsa results|skodaH1",
+      "sourceId": "skodaH1",
+      "period": "2026-H1",
+      "scope": "group excluding Temsa results",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "skoda|ebitda|2026-H1|group excluding Temsa results|skodaH1",
+      "sourceId": "skodaH1",
+      "period": "2026-H1",
+      "scope": "group excluding Temsa results",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "skoda|rail_order_intake_yoy|2026-H1|group excluding Temsa results|skodaH1",
+      "sourceId": "skodaH1",
+      "period": "2026-H1",
+      "scope": "group excluding Temsa results",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "skoda|order_intake_yoy|2026-H1|group excluding Temsa results|skodaH1",
+      "sourceId": "skodaH1",
+      "period": "2026-H1",
+      "scope": "group excluding Temsa results",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "skoda|revenue_yoy|2026-H1|group excluding Temsa results|skodaH1",
+      "sourceId": "skodaH1",
+      "period": "2026-H1",
+      "scope": "group excluding Temsa results",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "skoda|ebitda|2025-FY|group|skodaFY",
+      "sourceId": "skodaFY",
+      "period": "2025-FY",
+      "scope": "group",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "skoda|order_intake|2025-FY|group|skodaFY",
+      "sourceId": "skodaFY",
+      "period": "2025-FY",
+      "scope": "group",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "skoda|incremental_capacity|2025-FY|group|skodaFY",
+      "sourceId": "skodaFY",
+      "period": "2025-FY",
+      "scope": "group",
+      "unit": "carriages/year",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "skoda|capacity_expansion_investment|2025-FY|group|skodaFY",
+      "sourceId": "skodaFY",
+      "period": "2025-FY",
+      "scope": "group",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|permit_count_yoy|2026-06|national|czJune",
+      "sourceId": "czJune",
+      "period": "2026-06",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|new_building_floor_area_yoy|2026-06|national|czJune",
+      "sourceId": "czJune",
+      "period": "2026-06",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|dwelling_starts_yoy|2026-06|national|czJune",
+      "sourceId": "czJune",
+      "period": "2026-06",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|dwelling_completions_yoy|2026-06|national|czJune",
+      "sourceId": "czJune",
+      "period": "2026-06",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|dwelling_starts|2026-06|national|czJune",
+      "sourceId": "czJune",
+      "period": "2026-06",
+      "scope": "national",
+      "unit": "dwellings",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|dwelling_starts|2026-Q2|Prague|czPrague",
+      "sourceId": "czPrague",
+      "period": "2026-Q2",
+      "scope": "Prague",
+      "unit": "dwellings",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|dwelling_starts_yoy|2026-Q2|Prague|czPrague",
+      "sourceId": "czPrague",
+      "period": "2026-Q2",
+      "scope": "Prague",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|new_building_floor_area_yoy|2026-07|national|czJuly",
+      "sourceId": "czJuly",
+      "period": "2026-07",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|new_building_floor_area_yoy|2026-09|national|czSep",
+      "sourceId": "czSep",
+      "period": "2026-09",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|construction_output_yoy|2026-10|national|czOct",
+      "sourceId": "czOct",
+      "period": "2026-10",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "CZ|mortgage_rate|2026-autumn|national|cnb",
+      "sourceId": "cnb",
+      "period": "2026-autumn",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|permit_count|2026-07|national|hrJul",
+      "sourceId": "hrJul",
+      "period": "2026-07",
+      "scope": "national",
+      "unit": "permits",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|permitted_dwellings|2026-07|national|hrJul",
+      "sourceId": "hrJul",
+      "period": "2026-07",
+      "scope": "national",
+      "unit": "dwellings",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|permitted_dwelling_area_yoy|2026-07|national|hrJul",
+      "sourceId": "hrJul",
+      "period": "2026-07",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|permit_count|2026-08|national|hrAug",
+      "sourceId": "hrAug",
+      "period": "2026-08",
+      "scope": "national",
+      "unit": "permits",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|permitted_dwellings|2026-08|national|hrAug",
+      "sourceId": "hrAug",
+      "period": "2026-08",
+      "scope": "national",
+      "unit": "dwellings",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|permitted_dwelling_area_yoy|2026-08|national|hrAug",
+      "sourceId": "hrAug",
+      "period": "2026-08",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|permit_count|2026-09|national|hrSep",
+      "sourceId": "hrSep",
+      "period": "2026-09",
+      "scope": "national",
+      "unit": "permits",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|permitted_dwellings|2026-09|national|hrSep",
+      "sourceId": "hrSep",
+      "period": "2026-09",
+      "scope": "national",
+      "unit": "dwellings",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|permitted_dwelling_area_yoy|2026-09|national|hrSep",
+      "sourceId": "hrSep",
+      "period": "2026-09",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|building_floor_area_yoy|2026-9M|national|hrSep",
+      "sourceId": "hrSep",
+      "period": "2026-9M",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|planned_dwellings_yoy|2026-9M|national|hrSep",
+      "sourceId": "hrSep",
+      "period": "2026-9M",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|planned_building_value_yoy|2026-9M|national|hrSep",
+      "sourceId": "hrSep",
+      "period": "2026-9M",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|civil_permit_count_yoy|2026-9M|national|hrSep",
+      "sourceId": "hrSep",
+      "period": "2026-9M",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|planned_civil_value_yoy|2026-9M|national|hrSep",
+      "sourceId": "hrSep",
+      "period": "2026-9M",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|planned_civil_value|2026-9M|national|hrSep",
+      "sourceId": "hrSep",
+      "period": "2026-9M",
+      "scope": "national",
+      "unit": "EUR",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|construction_output_yoy|2026-Q3|national|hrOutput",
+      "sourceId": "hrOutput",
+      "period": "2026-Q3",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": false
+    },
+    {
+      "id": "HR|housing_dst_i_cap|2025-07-01|national|hrCredit",
+      "sourceId": "hrCredit",
+      "period": "2025-07-01",
+      "scope": "national",
+      "unit": "percent",
+      "ref": "prior",
+      "comparisonHeld": true
+    }
+  ],
+  "priorEventReconciliation": [
+    {
+      "eventId": "macro:CZ:permits:2026-Q2",
+      "priorRef": "macro:CZ:permits:2026-Q2",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "macro:CZ:permits:2026-Q2",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "macro:HR:permits:2026-Q3",
+      "priorRef": "macro:HR:permits:2026-Q3",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "macro:HR:permits:2026-Q3",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "contract:svk:uppsala:dlkv",
+      "priorRef": "contract:svk:uppsala:dlkv",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "contract:svk:uppsala:dlkv",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "contract:tennet:dlkv:2026",
+      "priorRef": "contract:tennet:dlkv:2026",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "contract:tennet:dlkv:2026",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "contract:koei:promina:2025",
+      "priorRef": "contract:koei:promina:2025",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "contract:koei:promina:2025",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "contract:koei:munga:2026",
+      "priorRef": "contract:koei:munga:2026",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "contract:koei:munga:2026",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "contract:koei:gracac:2026",
+      "priorRef": "contract:koei:gracac:2026",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "contract:koei:gracac:2026",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "capacity:kpt:jankomir:2026",
+      "priorRef": "capacity:kpt:jankomir:2026",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "capacity:kpt:jankomir:2026",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "contract:skoda:arriva:2025",
+      "priorRef": "contract:skoda:arriva:2025",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "contract:skoda:arriva:2025",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "capacity:skoda:2025",
+      "priorRef": "capacity:skoda:2025",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "capacity:skoda:2025",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "capacity:grid:iea:2025",
+      "priorRef": "capacity:grid:iea:2025",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "capacity:grid:iea:2025",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "exposure:hm:CZ-HR",
+      "priorRef": "exposure:hm:CZ-HR",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "exposure:hm:CZ-HR",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "medicine:NO:187290:price-snapshot",
+      "priorRef": "medicine:NO:187290:price-snapshot",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "medicine:NO:187290:price-snapshot",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "medicine:NO:reference-pricing",
+      "priorRef": "medicine:NO:reference-pricing",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "medicine:NO:reference-pricing",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "medicine:NO:history-retry",
+      "priorRef": "medicine:NO:history-retry",
+      "d04ExactEventId": null,
+      "d05ExactEventId": "medicine:NO:history-retry",
+      "relationshipReviewRequired": true,
+      "note": "no name-based graph edge; add/revise only after lead approval",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "priorDispositions": [
+    {
+      "id": "A01-20-F1",
+      "eventId": "contract:svk:uppsala:dlkv",
+      "disposition": "investigate",
+      "ref": "prior"
+    },
+    {
+      "id": "A01-20-F2",
+      "eventId": "capacity:kpt:jankomir:2026",
+      "disposition": "investigate",
+      "ref": "prior"
+    },
+    {
+      "id": "A01-20-F3",
+      "eventId": "macro:HR:permits:2026-Q3",
+      "disposition": "investigate",
+      "ref": "prior"
+    },
+    {
+      "id": "A01-20-F4",
+      "eventId": "macro:CZ:permits:2026-Q2",
+      "disposition": "investigate",
+      "ref": "prior"
+    },
+    {
+      "id": "A01-20-F5",
+      "eventId": "capacity:skoda:2025",
+      "disposition": "investigate",
+      "ref": "prior"
+    },
+    {
+      "id": "A01-20-F6",
+      "eventId": "medicine:NO:reference-pricing",
+      "disposition": "investigate",
+      "ref": "prior"
+    },
+    {
+      "id": "A01-20-F7",
+      "eventId": "exposure:hm:CZ-HR",
+      "disposition": "downgrade",
+      "ref": "prior"
+    },
+    {
+      "id": "A01-20-F8",
+      "eventId": "capacity:grid:iea:2025",
+      "disposition": "downgrade",
+      "ref": "prior"
+    },
+    {
+      "id": "A01-20-F9",
+      "eventId": "macro:CZ:permits:2026-Q2",
+      "disposition": "reject",
+      "ref": "prior"
+    },
+    {
+      "id": "A01-20-F10",
+      "eventId": "macro:HR:permits:2026-Q3",
+      "disposition": "reject",
+      "ref": "prior"
+    },
+    {
+      "id": "A01-20-F11",
+      "eventId": "medicine:NO:history-retry",
+      "disposition": "held",
+      "ref": "prior"
+    }
+  ],
+  "uppsalaRevision": {
+    "id": "contract:svk:uppsala:dlkv",
+    "priorVersionPin": {
+      "commit": "747a67515f1a9bfcd03879149c136aafff783268",
+      "blob": "be0554582d89e0375bb9e3a8ed99af905f4dc180"
+    },
+    "revisionObservedOn": "2026-12-11",
+    "supersession": "revise gross contract meaning and earliest value disclosure; preserve all earlier versions",
+    "sourceIds": [
+      "uppbid",
+      "uppdetail",
+      "uppbuyer",
+      "uppscope",
+      "eho"
+    ],
+    "stages": [
+      {
+        "kind": "bid_selected",
+        "date": "2026-09-25",
+        "amountLowerBoundEUR": 300000000,
+        "disclosedLocal": "2026-09-25 15:22",
+        "source": "eho",
+        "timezoneUnverified": true
+      },
+      {
+        "kind": "buyer_signed_announcement",
+        "date": "2026-10-07",
+        "publishedLocal": "2026-10-07 14:03",
+        "signingDateCandidates": [
+          "2026-10-06",
+          "2026-10-07"
+        ],
+        "approximateSEK": 3380000000,
+        "source": "uppbuyer"
+      },
+      {
+        "kind": "supplier_scope_detail",
+        "date": "2026-10-20",
+        "source": "uppdetail",
+        "grossLowerBoundEUR": 300000000,
+        "optionEUR": 180000000
+      },
+      {
+        "kind": "parent_report",
+        "date": "2026-10-29",
+        "source": "prior A01-20 issuer reference, retained"
+      }
+    ],
+    "allocation": {
+      "contractCounterparty": "Dalekovod d.d.",
+      "grossValueLowerBoundEUR": 300000000,
+      "optionalScopeEUR": 180000000,
+      "nonOptionArithmeticFloorEUR": 120000000,
+      "firmContractAmountEUR": null,
+      "optionExercised": null,
+      "subcontractingShare": null,
+      "attributableRevenueEUR": null,
+      "taxBasis": null
+    },
+    "materiality": {
+      "denominatorId": "dlkv|sales_revenue|2025-FY|consolidated|dlkvFY",
+      "denominatorValueEUR": 278221000,
+      "denominatorKnownFrom": "2026-04-15",
+      "grossLowerBoundRatio": 1.0782794972342131,
+      "nonOptionArithmeticLowerBoundRatio": 0.43131179889368526,
+      "nonOptionKnownFrom": "2026-10-20",
+      "grossBidKnownFrom": "2026-09-25",
+      "interpretation": "gross reported bid/project lower bound; option disclosed later; no firm allocated amount or realized revenue"
+    },
+    "physical": {
+      "south": {
+        "foundations": 168,
+        "steelTonnesApprox": 3000,
+        "conductorKm": 60.7
+      },
+      "northOption": {
+        "foundations": 365,
+        "steelTonnesApprox": 5400,
+        "conductorKm": 128
+      },
+      "constructionStartTarget": "2027",
+      "supplierCompletionTarget": "2032",
+      "buyerPhaseTarget": "2029–2031",
+      "actualDelivery": null
+    },
+    "limitations": [
+      "Buyer 10 projects vs supplier 2 sections; do not add scopes or amounts.",
+      "Gross includes option; arithmetic floor not separately reported firm price; option exercise unknown.",
+      "Buyer signing date contradictory; supplier target 2032 versus earlier phase targets not same milestone."
+    ],
+    "publicationAuthorized": false,
+    "executionAuthorized": false,
+    "retentionAuthorized": false,
+    "collectionAuthorized": false,
+    "admissionAuthorized": false,
+    "sourceBytesArchived": false
+  },
+  "capacityAndDelivery": [
+    {
+      "id": "capacity:kpt:jankomir:2026",
+      "revisionOf": "capacity:kpt:jankomir:2026",
+      "entity": "kpt",
+      "sourceIds": [
+        "kpt",
+        "kptmilestone"
+      ],
+      "sourceDate": "2025-08-01",
+      "milestoneDate": "2026-05-05",
+      "equipment": "large power transformers",
+      "location": "Jankomir, Zagreb",
+      "metrics": [
+        {
+          "kind": "initial_capacity_baseline",
+          "amount": 22000,
+          "unit": "MVA",
+          "period": null
+        },
+        {
+          "kind": "planned_capacity",
+          "amount": 30000,
+          "unit": "MVA",
+          "targetYear": 2027
+        },
+        {
+          "kind": "planned_capacity",
+          "amount": 45000,
+          "unit": "MVA",
+          "targetYear": 2031
+        },
+        {
+          "kind": "maximum_equipment_rating",
+          "amount": 1000,
+          "unit": "MVA",
+          "equipment": "generator step-up, network, autotransformers"
+        },
+        {
+          "kind": "maximum_voltage",
+          "amount": 550,
+          "unit": "kV"
+        }
+      ],
+      "actualAnnualOutput": null,
+      "annualCapacityPeriodUnverified": true,
+      "committedSlots": null,
+      "commissioningDate": null,
+      "ownership": [
+        {
+          "entity": "Siemens Energy",
+          "percent": 51
+        },
+        {
+          "entity": "KONČAR",
+          "percent": 49
+        }
+      ],
+      "counterEvidence": "announced capacity is not realized production; annual convention not explicit",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "contract:kodt:steinhofel:2024",
+      "entity": "kodt",
+      "sourceIds": [
+        "kodtproject"
+      ],
+      "sourceDate": "2026-06-17",
+      "contractDate": "2024-mid",
+      "equipment": "medium power transformer",
+      "project": "Klimapark Steinhöfel",
+      "quantity": 4,
+      "unitRatingMVA": 125,
+      "aggregateEquipmentRatingMVA": 500,
+      "gridConnectionVoltageKV": 110,
+      "customer": null,
+      "gridOperator": "E.DIS",
+      "actualDeliveryDate": null,
+      "contractValue": null,
+      "annualOutput": null,
+      "counterEvidence": "manufacturer named but buyer not named; rating sum is not production capacity or verified installed MW",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "contract:skoda:arriva:2025",
+      "revisionOf": "contract:skoda:arriva:2025",
+      "entity": "skoda",
+      "sourceIds": [
+        "arriva",
+        "arrivaprod"
+      ],
+      "contractDate": "2025-07",
+      "quantity": 22,
+      "threeCarUnits": 16,
+      "fourCarUnits": 6,
+      "derivedCars": 72,
+      "maxSpeedKmh": 200,
+      "threeCarSeats": 224,
+      "fourCarSeats": 315,
+      "traction": [
+        "3 kV DC",
+        "25 kV AC"
+      ],
+      "plannedService": "2028-12",
+      "additionalVehiclesOption": true,
+      "actualDeliveryDate": null,
+      "annualOutput": null,
+      "counterEvidence": "order configuration, not capacity or completed deliveries; 80% Czech suppliers expected only",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "contract:skoda:bulgaria:handover:2026",
+      "entity": "skoda",
+      "sourceIds": [
+        "bulgaria"
+      ],
+      "actualHandoverDate": "2026-08-05",
+      "quantity": 20,
+      "carsPerUnit": 4,
+      "derivedCars": 80,
+      "speedKmh": 160,
+      "traction": "25 kV AC / 50 Hz",
+      "signalling": "ETCS Level 2",
+      "maintenanceYears": 15,
+      "contractValueApproxEUR": 500000000,
+      "contractIncludesOptions": true,
+      "annualOutput": null,
+      "counterEvidence": "issuer reports delivery within 24 months; no independent buyer confirmation, combined maintenance/options value not train price",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "identityCandidates": [
+    {
+      "entityId": "koei",
+      "name": "KONČAR d.d.",
+      "symbol": "KOEI",
+      "isin": "HRKOEIRA0009",
+      "venue": "Zagreb Stock Exchange",
+      "micCandidate": "XZAG",
+      "shareClass": "ordinary",
+      "sourceIds": [
+        "koei"
+      ],
+      "identityStatus": "exchange issuer/ISIN confirmed; MIC and legal registry number pending",
+      "owner": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "entityId": "dlkv",
+      "name": "Dalekovod d.d.",
+      "symbol": "DLKV",
+      "isin": "HRDLKVRA0006",
+      "venue": "Zagreb Stock Exchange",
+      "micCandidate": "XZAG",
+      "shareClass": "ordinary",
+      "sourceIds": [
+        "dlkv",
+        "uppdetail"
+      ],
+      "identityStatus": "exchange ISIN confirmed; latest ownership percentage not reverified",
+      "owner": "KONČAR relationship retained from A01-20, exact current share null",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "entityId": "kodt",
+      "name": "KONČAR Distribution and Special Transformers d.d.",
+      "symbol": "KODT",
+      "isin": "HRKODTRA0007",
+      "venue": "Zagreb Stock Exchange",
+      "micCandidate": "XZAG",
+      "shareClass": "ordinary",
+      "sourceIds": [
+        "koei",
+        "kodtlist",
+        "kodt"
+      ],
+      "identityStatus": "exchange/issuer identity confirmed; parent stake pending",
+      "owner": null,
+      "otherClass": {
+        "symbol": "KODT2",
+        "class": "preferred non-voting",
+        "isin": null,
+        "ordinaryShares": 388376,
+        "nonVotingShares": 122856
+      },
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "entityId": "kpt",
+      "name": "KONČAR Power Transformers Ltd.",
+      "symbol": null,
+      "isin": null,
+      "venue": null,
+      "registrationNumber": null,
+      "sourceIds": [
+        "kpt"
+      ],
+      "identityStatus": "issuer confirms JV ownership, legal registry number pending; no separate listing asserted",
+      "owner": "Siemens Energy 51%; KONČAR 49%",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "entityId": "skoda",
+      "name": "Škoda Group",
+      "symbol": null,
+      "isin": null,
+      "venue": null,
+      "registrationNumber": null,
+      "sourceIds": [
+        "ppf",
+        "arriva"
+      ],
+      "identityStatus": "prior PPF relationship carried, current legal registry/ultimate ownership not independently reverified",
+      "owner": "PPF (prior source; refresh required)",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "entityId": "grk",
+      "name": "GRK Infra Oyj",
+      "symbol": "GRK",
+      "isin": "FI4000517966",
+      "venue": "Nasdaq Helsinki",
+      "micCandidate": "XHEL",
+      "shareClass": "ordinary",
+      "sourceIds": [
+        "grk"
+      ],
+      "identityStatus": "issuer share info confirms symbol and ISIN; registry/MIC review pending",
+      "owner": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "entityId": "ht",
+      "name": "HOCHTIEF Aktiengesellschaft",
+      "symbol": null,
+      "isin": "DE0006070006",
+      "venue": null,
+      "micCandidate": null,
+      "shareClass": null,
+      "sourceIds": [
+        "ht",
+        "htowner"
+      ],
+      "identityStatus": "issuer ISIN confirmed; precise listing venue/security mapping pending",
+      "owner": "ACS majority shareholder; latest percentage unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "entityId": "peab",
+      "name": "Peab AB",
+      "symbol": "PEAB B",
+      "isin": "SE0000106205",
+      "venue": "Nasdaq Stockholm",
+      "micCandidate": "XSTO",
+      "shareClass": "B",
+      "sourceIds": [
+        "peab",
+        "peabnasdaq",
+        "peabowners"
+      ],
+      "identityStatus": "issuer B venue and exchange historical ISIN confirmed; current directory and ownership reconciliation pending",
+      "owner": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "eventTimeEvidence": [
+    {
+      "eventId": "contract:svk:uppsala:dlkv",
+      "stage": "bid_selected",
+      "source": "eho",
+      "sourceDate": "2026-09-25",
+      "localTime": "15:22",
+      "zoneCandidate": "Europe/Zagreb",
+      "instantCandidate": "2026-09-25T13:22:00Z",
+      "precision": "minute",
+      "timezoneExplicit": false,
+      "instantVerified": false,
+      "sessionContext": "normal continuous 12:10–15:55 local, event minute in window conditional on zone and actual session",
+      "sessionSource": "zsesession",
+      "actualSessionVerified": false,
+      "returns": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "contract:tennet:dlkv:2026",
+      "stage": "bid_selected",
+      "source": "eho",
+      "sourceDate": "2026-07-27",
+      "localTime": "14:42",
+      "zoneCandidate": "Europe/Zagreb",
+      "instantCandidate": "2026-07-27T12:42:00Z",
+      "precision": "minute",
+      "timezoneExplicit": false,
+      "instantVerified": false,
+      "amountEUR": 135000000,
+      "amountBasis": "exchange headline bid selected; not signed award",
+      "sessionSource": "zsesession",
+      "actualSessionVerified": false,
+      "returns": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "contract:svk:uppsala:dlkv",
+      "stage": "buyer_announcement",
+      "source": "uppbuyer",
+      "sourceDate": "2026-10-07",
+      "localTime": "14:03",
+      "zoneCandidate": "Europe/Stockholm",
+      "instantCandidate": "2026-10-07T12:03:00Z",
+      "timezoneExplicit": false,
+      "instantVerified": false,
+      "actualSessionVerified": false,
+      "returns": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "eventId": "report:peab:2026-10-28",
+      "stage": "submitted_for_publication",
+      "source": "peabreport",
+      "sourceDate": "2026-10-28",
+      "localTime": "08:00",
+      "zoneExplicit": "CET",
+      "instantCandidate": "2026-10-28T07:00:00Z",
+      "timezoneExplicit": true,
+      "instantVerified": false,
+      "reason": "issuer states submission time, not exchange dissemination receipt",
+      "sessionContext": "normal Stockholm opening 09:00; pre-open submission",
+      "sessionSource": "nasdaqsession",
+      "actualSessionVerified": false,
+      "returns": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "d05Eligibility": [
+    {
+      "id": "contract:koei:gracac:2026",
+      "priorPublicationDay": "2026-10-27",
+      "additionalTimeEvidence": [],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "contract:koei:munga:2026",
+      "priorPublicationDay": "2026-04-16",
+      "additionalTimeEvidence": [],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "contract:koei:promina:2025",
+      "priorPublicationDay": "2025-07-17",
+      "additionalTimeEvidence": [],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "contract:svk:uppsala:dlkv",
+      "priorPublicationDay": "2026-10-07",
+      "additionalTimeEvidence": [
+        {
+          "stage": "bid_selected",
+          "source": "eho",
+          "localTime": "15:22",
+          "date": "2026-09-25"
+        },
+        {
+          "stage": "buyer_announcement",
+          "source": "uppbuyer",
+          "localTime": "14:03",
+          "date": "2026-10-07"
+        }
+      ],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "contract:tennet:dlkv:2026",
+      "priorPublicationDay": "2026-10-29",
+      "additionalTimeEvidence": [
+        {
+          "stage": "bid_selected",
+          "source": "eho",
+          "localTime": "14:42",
+          "date": "2026-07-27"
+        }
+      ],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "event:GRK:fi-electric-maintenance",
+      "priorPublicationDay": "2026-12-02",
+      "additionalTimeEvidence": [],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "event:GRK:merus-keminmaa",
+      "priorPublicationDay": "2026-12-09",
+      "additionalTimeEvidence": [],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "event:GRK:ssab-lulea-additional",
+      "priorPublicationDay": "2026-11-16",
+      "additionalTimeEvidence": [],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "proc:SE:rison",
+      "priorPublicationDay": "2026-12-01",
+      "additionalTimeEvidence": [],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "report:grk:2026-10-27",
+      "priorPublicationDay": "2026-10-27",
+      "additionalTimeEvidence": [],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "report:ht:2026-11-05",
+      "priorPublicationDay": "2026-11-05",
+      "additionalTimeEvidence": [],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "report:peab:2026-10-28",
+      "priorPublicationDay": "2026-10-28",
+      "additionalTimeEvidence": [
+        {
+          "stage": "submitted_for_publication",
+          "source": "peabreport",
+          "localTime": "08:00",
+          "date": "2026-10-28"
+        }
+      ],
+      "licensedSeries": 0,
+      "sessionVerified": false,
+      "returns": null,
+      "eligible": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "d04aTaskUpdates": [
+    {
+      "existingQueueId": "W02|scope|theme:transformer_substation",
+      "review": "incremental evidence only; no redispatch",
+      "newEvidenceIds": [
+        "capacity:kpt:jankomir:2026",
+        "contract:kodt:steinhofel:2024"
+      ],
+      "shortageQuantity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "existingQueueId": "W02|scope|theme:digital_signalling",
+      "review": "incremental evidence only; no redispatch",
+      "newEvidenceIds": [],
+      "shortageQuantity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "existingQueueId": "W02|scope|theme:heavy_vehicle_charging",
+      "review": "incremental evidence only; no redispatch",
+      "newEvidenceIds": [],
+      "shortageQuantity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "existingQueueId": "W02|scope|theme:traction_power",
+      "review": "incremental evidence only; no redispatch",
+      "newEvidenceIds": [],
+      "shortageQuantity": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "A01-21-F1",
+      "priority": "P0",
+      "eventId": "contract:svk:uppsala:dlkv",
+      "disposition": "revise",
+      "finding": "option scope 180m disclosed 20 Oct; gross bid value earlier 25 Sep; non-option arithmetic floor only; do not promote prior gross materiality as firm order",
+      "counterEvidence": "allocation and exercise not verified",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "A01-21-F2",
+      "priority": "P1",
+      "eventId": "capacity:kpt:jankomir:2026",
+      "disposition": "investigate",
+      "finding": "physical capacity 22000 baseline / 30000 target 2027 / 45000 target 2031",
+      "counterEvidence": "annual convention and realized output not verified",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "A01-21-F3",
+      "priority": "P1",
+      "eventId": "contract:kodt:steinhofel:2024",
+      "disposition": "investigate",
+      "finding": "4 x 125 MVA named supplier order",
+      "counterEvidence": "actual delivery and client identity not verified",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "A01-21-F4",
+      "priority": "P1",
+      "eventId": "contract:skoda:bulgaria:handover:2026",
+      "disposition": "investigate",
+      "finding": "20 trainsets handed over; 24-month commitment met per issuer",
+      "counterEvidence": "not proof of sector capacity utilization",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "A01-21-F5",
+      "priority": "P0",
+      "eventId": "D05",
+      "disposition": "held",
+      "finding": "exact displayed announcement minutes recovered for 3 D05 candidates; no executable event windows",
+      "counterEvidence": "zone, dissemination, actual session and licensed total-return series unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "A01-21-F6",
+      "priority": "P1",
+      "eventId": "report:grk:2026-10-27",
+      "disposition": "reverify_not_duplicate",
+      "finding": "GRK issuer confirms prior 9M backlog 1066.6m and revenue 609.7m; no new financial rows counted",
+      "counterEvidence": "prior D01/D04 records retained; acquisition comparability review required",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "A01-21-F7",
+      "priority": "P1",
+      "eventId": "report:peab:2026-10-28",
+      "disposition": "reverify_not_duplicate",
+      "finding": "Peab segment report cash flow before financing 629m vs 1869m SEK; distinction from operating cash flow",
+      "counterEvidence": "not duplicate financial observation; retain original reporting definition",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "A01-21-F8",
+      "priority": "P2",
+      "eventId": "report:ht:2026-11-05",
+      "disposition": "identity_only",
+      "finding": "HOCHTIEF issuer confirms ISIN and report date",
+      "counterEvidence": "exact release timestamp and updated ownership percentage not obtained",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "sourceRegister": [
+    {
+      "id": "uppbid",
+      "url": "https://www.dalekovod.hr/en/dalekovods-bid-selected-in-sweden-for-a-project-exceeding-eur-300-million",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "uppdetail",
+      "url": "https://www.dalekovod.hr/en/dalekovod-signs-record-contract-for-new-project-in-sweden",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "20.10.2026, contract value and southern/northern sections",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "uppbuyer",
+      "url": "https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/affarspaket-uppsala--en-miljardupphandling-for-att-sakra-elnatsutbyggnaden/",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "uppscope",
+      "url": "https://www.svk.se/utveckling-av-kraftsystemet/transmissionsnatet/transmissionsnatsprojekt/bredaker-jalla/aktuellt/uppsalapaketet-gar-in-i--entreprenadfas/",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "eho",
+      "url": "https://eho.zse.hr/obavijesti-izdavatelja/filter/HRDLKVO302A0",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "25.09.2026 15:22 and 27.07.2026 14:42, issuer disclosure list",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "zsesession",
+      "url": "https://zse.hr/en/trading-hours/88",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "kpt",
+      "url": "https://www.koncar.hr/en/news/koncar-siemens-energy-important-notice",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "1 August 2025, capacity and equipment specifications",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "kptmilestone",
+      "url": "https://www.koncar.hr/en/news/foundation-stone-laid-for-expansion-koncar-power-transformers-factory-zagrebs-jankomir",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "kodt",
+      "url": "https://koncar.hr/en/dist/dst-shares",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "kodtproject",
+      "url": "https://www.koncar.hr/en/news/transformers-for-europes-largest-agrivoltaic-power-plant",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "arriva",
+      "url": "https://www.skodagroup.com/press-release/from-prague-to-western-bohemia-by-rail-at-speeds-of-up-to-200-km-h-skoda-group-and-arriva-sign-contract-for-new-electric-trains",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "arrivaprod",
+      "url": "https://www.skodagroup.com/press-release/skoda-group-launches-production-of-new-trains-for-arriva-first-car-body-already-painted",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "bulgaria",
+      "url": "https://www.skodagroup.com/press-release/skoda-group-completes-delivery-of-twenty-electric-trains-for-bulgaria-first-units-enter-passenger-service",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "koei",
+      "url": "https://zse.hr/hr/indeks/365?isin=HRZB00ICBEI7",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "dlkv",
+      "url": "https://zse.hr/hr/papir/310?isin=HRDLKVRA0006&tab=stock_news",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "kodtlist",
+      "url": "https://zse.hr/en/instrument/310?isin=HRKODTRA0007",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "grk",
+      "url": "https://investors.grk.fi/share_information",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "grkreport",
+      "url": "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "ht",
+      "url": "https://www.hochtief.com/investor-relations/hochtief-share",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "htowner",
+      "url": "https://www.hochtief.com/activities/infrastructure-investment",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "htreport",
+      "url": "https://www.hochtief.com/investor-relations/financial-reports-and-presentations",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "peab",
+      "url": "https://www.peab.com/financial-info/the-peab-share/",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "peabnasdaq",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b2187468c72f1f6acf17b5b3c94c4795d&lang=en",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "peabreport",
+      "url": "https://www.peab.com/press/pressreleases/2026/october/peab-interim-reportpeab-grows-with-greater-profitability/",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "peabowners",
+      "url": "https://www.peab.com/financial-info/the-peab-share/list-of-shareholders/",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "ppf",
+      "url": "https://www.ppf.eu/en/our-companies/skoda-group",
+      "observedOn": "2026-12-11",
+      "access": "retained A01-20 source, not re-read",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "nasdaqsession",
+      "url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "zsedata",
+      "url": "https://zse.hr/en/data-vendors/78",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "vienna",
+      "url": "https://www.wienerborse.at/en/market-data/market-data-sales/partner-exchanges-products/zagreb/",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "nasdaqdata",
+      "url": "https://www.nasdaq.com/products/data/nordic-baltic/nordic-end-of-day-reports",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "fest",
+      "url": "https://www.dmp.no/om-oss/distribusjon-av-legemiddeldata/fest/ansvar-ved-bruk-av-fest",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "dmp",
+      "url": "https://www.dmp.no/offentlig-finansiering/pris-pa-legemidler/maksimalpris",
+      "observedOn": "2026-12-11",
+      "access": "bounded official website evidence",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "geo1",
+      "url": "https://api.kartverket.no/adresser/v1/sok?sok=Haukelandsbakken%2048&kommunenummer=4601",
+      "observedOn": "2026-12-11",
+      "access": "retrieval failed",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    },
+    {
+      "id": "geo2",
+      "url": "https://api.kartverket.no/adresser/v1/sok?sok=Ullernchausseen%2070&kommunenummer=0301",
+      "observedOn": "2026-12-11",
+      "access": "retrieval failed",
+      "locator": "article/table or policy",
+      "rights": "internal research only; source-specific public reuse not approved",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "collectionAuthorized": false,
+      "admissionAuthorized": false,
+      "sourceBytesArchived": false
+    }
+  ],
+  "limitations": [
+    "No actual admission, new source activation or production integration.",
+    "D04 and A01-20 have no exact event ID overlap; retain separate graph layer pending explicit reviewed entity edges; D05 cross-references by exact event IDs.",
+    "No supplier allocation, option exercise or full signed contract obtained.",
+    "No annual actual throughput, committed slots or compatible shortage quantity verified.",
+    "No historical medicine workbook or numeric hospital coordinates recovered; Kartverket alternate public lookup failed.",
+    "Source rights on commercial evidence remain held; no raw original bytes or hashes retained.",
+    "GRK, HOCHTIEF, Peab historical financials not expanded; rechecks only. Ownership and MIC candidates incomplete.",
+    "No authenticated first publication UTC, historical session or licensed equity/benchmark series; no returns."
+  ],
+  "receipt": {
+    "method": "direct V8 checks against connector-recovered inputs; no native CI",
+    "passed": 22,
+    "failed": 0,
+    "checks": [
+      "four exact pins",
+      "all 87 prior observations retained as reference",
+      "all 15 prior events referenced",
+      "prior 11 dispositions retained",
+      "D04 graph count stable",
+      "no inferred cross graph exact edge",
+      "D05 exact IDs present",
+      "four D04a task IDs preserved",
+      "gross and option distinct",
+      "gross ratio vs exact prior FY",
+      "non-option arithmetic bound not firm",
+      "earlier bid distinct from signing",
+      "no annual capacity inferred",
+      "rated unit aggregation distinct",
+      "Arriva configured cars",
+      "Bulgaria delivered units",
+      "no exact time upgraded to verified instant",
+      "all 12 D05 candidates held",
+      "all eight company candidates held",
+      "521 unchanged",
+      "all source flags false",
+      "all source joins valid"
+    ]
+  }
+}
