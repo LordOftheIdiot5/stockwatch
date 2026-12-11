@@ -1,0 +1,7 @@
+PASS independent frozen manifest and all 30 producer dependencies exact
+PASS three retained inputs match exact independently pinned blobs
+PASS exact frozen fixture hash and bounded gzip decode with pinned SPKI
+PASS exact signed stages, 521 benchmark, 13 routes, 39 slots and 26 groups
+PASS tampered generation, capability and revision count fail signature
+PASS replacement key cannot authenticate original fixture
+{"node":"v22.16.0","checks":6,"dependencies":30,"retainedInputs":3,"benchmark":521,"capabilities":13,"fixtureBlob":"eed7750b9c4cd5d02f8bb4e6c5936824a4dd52b5","scope":"frozen scratch consumer; no browser or provider execution"}
