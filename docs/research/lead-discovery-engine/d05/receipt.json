@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "pins": [
+    {
+      "key": "history",
+      "commit": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+      "path": "data/history-coverage.json",
+      "blob": "84040774b919d08acbb329288dba21303b96710e"
+    },
+    {
+      "key": "coverage",
+      "commit": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+      "path": "data/daily-price-coverage-v105.json",
+      "blob": "90a0d3787392a07d071169eeef7a1eb95e0886e6"
+    },
+    {
+      "key": "financial",
+      "commit": "ca6386c728f733515fd6a4fef0b416d09db37742",
+      "path": "docs/research/road-rail/infrastructure-issuer-financials-2026-12-11.json",
+      "blob": "d1d510c7ad1ea20d3efe35c2e4855f80276ebecb"
+    },
+    {
+      "key": "a01",
+      "commit": "747a67515f1a9bfcd03879149c136aafff783268",
+      "path": "docs/research/a01-20-cross-sector-discovery/dataset.json",
+      "blob": "be0554582d89e0375bb9e3a8ed99af905f4dc180"
+    },
+    {
+      "key": "a02",
+      "commit": "b204b26aae1e594291c0afa2568943ad188661e2",
+      "path": "docs/research/a02-20-discovery-acceptance/REPORT.md",
+      "blob": "94d1aeec4a2edecac37503c1769fb9be62ed7fda"
+    }
+  ],
+  "counts": {
+    "eventRecords": 22,
+    "marketEventCandidates": 12,
+    "nonDirectEvents": 10,
+    "eligible": 0,
+    "licensedEquitySeries": 0,
+    "licensedEquityObservations": 0
+  },
+  "checks": {
+    "method": "direct V8 execution of actual retained eligibility inventory and synthetic event-study fixtures/mutations; no native or historical return run",
+    "passed": 23,
+    "cases": [
+      "22 retained events unique",
+      "no real price series eligible",
+      "preserve actual legacy denominator 500",
+      "no A/B ratios promoted",
+      "no signature promoted to timestamp",
+      "A01 lower-bound disclosure separate from signature",
+      "inventory replay",
+      "future snapshot blocked",
+      "coverage changes require review",
+      "after-close maps to next session",
+      "synthetic one-session excess 1pp",
+      "synthetic five-session excess 5pp",
+      "20-session pending",
+      "display-only rights insufficient",
+      "unreviewed corporate actions held",
+      "benchmark currency mismatch held",
+      "missing intermediary session held",
+      "future observations rejected",
+      "exact-close ambiguity held",
+      "duplicate observation rejected",
+      "date-only event rejected",
+      "pre-close index timestamp rejected",
+      "all actual output held"
+    ]
+  },
+  "syntheticFixtureResult": {
+    "status": "research_only",
+    "eventId": "synthetic-event",
+    "firstReactionSession": "2026-11-03",
+    "windows": [
+      {
+        "sessions": 1,
+        "status": "review_only",
+        "baseDate": "2026-11-02",
+        "endDate": "2026-11-03",
+        "securityReturnPct": 2.0000000000000018,
+        "benchmarkReturnPct": 1.0000000000000009,
+        "excessReturnPP": 1.0000000000000009,
+        "evidenceDates": [
+          "2026-11-02",
+          "2026-11-03"
+        ]
+      },
+      {
+        "sessions": 5,
+        "status": "review_only",
+        "baseDate": "2026-11-02",
+        "endDate": "2026-11-09",
+        "securityReturnPct": 10.000000000000009,
+        "benchmarkReturnPct": 5.000000000000004,
+        "excessReturnPP": 5.000000000000004,
+        "evidenceDates": [
+          "2026-11-02",
+          "2026-11-03",
+          "2026-11-04",
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-09"
+        ]
+      },
+      {
+        "sessions": 20,
+        "status": "pending_window",
+        "returns": null
+      }
+    ],
+    "limitations": [
+      "Close-to-close descriptive benchmark-adjusted return, not a causal abnormal return or predictive test. Uses retained reviewed total-return indices; no trading-cost or confounder model. External grant, identity, calendar, raw bytes and executable authentication remain required."
+    ],
+    "publicationAuthorized": false,
+    "executionAuthorized": false
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

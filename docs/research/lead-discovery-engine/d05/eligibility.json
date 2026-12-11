@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "coverage": {
+    "licensedEquitySeries": 0,
+    "licensedEquityObservations": 0,
+    "legacyBenchmark": 500,
+    "legacyDatedPrices": 152,
+    "legacyLicensedHistory": 0,
+    "ABRatioObservations": 312
+  },
+  "events": [
+    {
+      "id": "capacity:grid:iea:2025",
+      "subject": "grid",
+      "kind": "sector_constraint",
+      "publicationDay": "2025-02-25",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "iea",
+          "url": "https://www.iea.org/reports/building-the-future-transmission-grid/executive-summary"
+        }
+      ],
+      "eventStudyCandidate": false,
+      "disposition": "not_direct_listed_issuer_event",
+      "returns": null,
+      "limitations": [
+        "Historical global survey; no current supplier-specific lead times.",
+        "Capacity additions may ease constraints."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "capacity:kpt:jankomir:2026",
+      "subject": "kpt",
+      "kind": "construction_milestone",
+      "publicationDay": "2026-05-05",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "kpt",
+          "url": "https://www.koncar.hr/en/news/foundation-stone-laid-for-expansion-koncar-power-transformers-factory-zagrebs-jankomir"
+        }
+      ],
+      "eventStudyCandidate": false,
+      "disposition": "not_direct_listed_issuer_event",
+      "returns": null,
+      "limitations": [
+        "Foundation stone not commissioning; no output capacity quantified.",
+        "New capacity could relieve shortages; JV accounting separate."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "capacity:skoda:2025",
+      "subject": "skoda",
+      "kind": "issuer_capacity",
+      "publicationDay": "2026-06-25",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "skodaFY",
+          "url": "https://www.skodagroup.com/press-release/a-record-year-for-skoda-group-new-orders-worth-almost-e-1-8-billion"
+        },
+        {
+          "id": "skodaH1",
+          "url": "https://www.skodagroup.com/press-release/great-times-for-skoda-group-ebitda-growth-of-more-than-140-year-on-year-in-the-first-half-of-2026"
+        }
+      ],
+      "eventStudyCandidate": false,
+      "disposition": "not_direct_listed_issuer_event",
+      "returns": null,
+      "limitations": [
+        "Upper bound not utilization, output or verified shortage.",
+        "Issuer reported ability to increase output without major additional investment."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "contract:koei:gracac:2026",
+      "subject": "koei",
+      "kind": "signed_contract",
+      "publicationDay": "2026-10-27",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": "Zagreb:KOEI",
+      "isinCandidate": "HRKOEIRA0009",
+      "sourceRefs": [
+        {
+          "id": "gracac",
+          "url": "https://www.koncar.hr/en/news/hops-and-koncar-sign-contract-for-installation-phase-shifting-transformer-gracac-substation"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "50% eligible-cost cofinance not contract value; value null.",
+        "Grid flexibility does not guarantee incremental generation."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "contract:koei:munga:2026",
+      "subject": "koei",
+      "kind": "signed_contract",
+      "publicationDay": "2026-04-16",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": "Zagreb:KOEI",
+      "isinCandidate": "HRKOEIRA0009",
+      "sourceRefs": [
+        {
+          "id": "munga",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/investitori/2026-04/16.4.%202026.%20-%20Contract%20signed%20for%20the%20first%20greenfield%20400%20kV%20substation%20in%20Sweden.pdf"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Native SEK retained; EUR equivalent issuer approximation; no comparable legal entity annual denominator.",
+        "Delivery and acceptance unknown."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "contract:koei:promina:2025",
+      "subject": "koei",
+      "kind": "signed_contract",
+      "publicationDay": "2025-07-17",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": "Zagreb:KOEI",
+      "isinCandidate": "HRKOEIRA0009",
+      "sourceRefs": [
+        {
+          "id": "promina",
+          "url": "https://koncar.hr/en/news/contract-for-new-400-kv-transformer-substation-croatia"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Project MW not supplier production; tax basis unavailable.",
+        "Planned capacity not commissioned capacity."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "contract:skoda:arriva:2025",
+      "subject": "skoda",
+      "kind": "production_milestone",
+      "publicationDay": null,
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "arriva",
+          "url": "https://www.skodagroup.com/press-release/skoda-group-launches-production-of-new-trains-for-arriva-first-car-body-already-painted"
+        },
+        {
+          "id": "ppf",
+          "url": "https://www.ppf.eu/en/our-companies/skoda-group"
+        }
+      ],
+      "eventStudyCandidate": false,
+      "disposition": "not_direct_listed_issuer_event",
+      "returns": null,
+      "limitations": [
+        "Exact contract share and CZK group annual sales comparable denominator not pinned; 80% domestic supplier share is expectation.",
+        "Planned service Dec 2028, not actual delivery."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "contract:svk:uppsala:dlkv",
+      "subject": "dlkv",
+      "kind": "signed_contract",
+      "publicationDay": "2026-10-07",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": "Zagreb:DLKV",
+      "isinCandidate": "HRDLKVRA0006",
+      "sourceRefs": [
+        {
+          "id": "svk",
+          "url": "https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/affarspaket-uppsala--en-miljardupphandling-for-att-sakra-elnatsutbyggnaden/"
+        },
+        {
+          "id": "koeiZse",
+          "url": "https://eho.zse.hr/fileadmin/issuers/KOEI/FI-KOEI-9191479f592c3e1c44e21f9e416bfd3e.pdf"
+        },
+        {
+          "id": "dlkvFY",
+          "url": "https://www.hanfa.hr/SRPI/EN/2026/2026_04_15-1220848_pdf.pdf"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Buyer tax basis unknown; actual EUR proceeds, consortium share, margin unknown. Parent nine-month report includes this award; buyer signing Oct 6 or 7 wording inconsistent; do not backdate to Sep 30.",
+        "One permit pending; phased planned operation 2029–2031; delivery not verified."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "contract:tennet:dlkv:2026",
+      "subject": "dlkv",
+      "kind": "issuer_reported_contract",
+      "publicationDay": "2026-10-29",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": "Zagreb:DLKV",
+      "isinCandidate": "HRDLKVRA0006",
+      "sourceRefs": [
+        {
+          "id": "koeiZse",
+          "url": "https://eho.zse.hr/fileadmin/issuers/KOEI/FI-KOEI-9191479f592c3e1c44e21f9e416bfd3e.pdf"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Exact project, award date, tax basis and share unavailable.",
+        "No independent buyer notice retrieved; may overlap combined reporting."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:GRK:fi-electric-maintenance",
+      "subject": "grk",
+      "kind": "three_contract_bundle",
+      "publicationDay": "2026-12-02",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": "GRK (Helsinki candidate)",
+      "isinCandidate": "FI4000517966",
+      "sourceRefs": [
+        {
+          "id": "grkmaint",
+          "url": "https://www.grk.fi/en/grk-strengthens-its-position-in-electric-track-maintenance-with-three-new-contracts/"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Issuer-disclosure research link; not authenticated listing admission. Signature date is not disclosure time."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:GRK:merus-keminmaa",
+      "subject": "grk",
+      "kind": "new_contract_reported",
+      "publicationDay": "2026-12-09",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": "GRK (Helsinki candidate)",
+      "isinCandidate": "FI4000517966",
+      "sourceRefs": [
+        {
+          "id": "grkmerus",
+          "url": "https://www.grk.fi/grk-toteuttaa-merus-powerille-energiavaraston-sahkoaseman-ja-verkkoliitynnan-keminmaalle/"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Issuer-disclosure research link; not authenticated listing admission. Signature date is not disclosure time."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:GRK:ssab-lulea-additional",
+      "subject": "grk",
+      "kind": "new_additional_contract",
+      "publicationDay": "2026-11-16",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": "GRK (Helsinki candidate)",
+      "isinCandidate": "FI4000517966",
+      "sourceRefs": [
+        {
+          "id": "grkssab",
+          "url": "https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Issuer-disclosure research link; not authenticated listing admission. Signature date is not disclosure time."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "exposure:hm:CZ-HR",
+      "subject": "heidelberg",
+      "kind": "geographic_exposure",
+      "publicationDay": null,
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "hmCZ",
+          "url": "https://www.heidelbergmaterials.com/en/company/group-areas-and-countries/europe/czechia"
+        },
+        {
+          "id": "hmHR",
+          "url": "https://www.heidelbergmaterials.com/en/company/group-areas-and-countries/europe/croatia"
+        }
+      ],
+      "eventStudyCandidate": false,
+      "disposition": "not_direct_listed_issuer_event",
+      "returns": null,
+      "limitations": [
+        "No specific awarded project supply relationship; no country financial exposure amount.",
+        "Croatian distribution is not proof of domestic cement production."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "macro:CZ:permits:2026-Q2",
+      "subject": "CZ",
+      "kind": "corroboration",
+      "publicationDay": null,
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "czJune",
+          "url": "https://csu.gov.cz/rychle-informace/construction-june-2026"
+        },
+        {
+          "id": "czPrague",
+          "url": "https://csu.gov.cz/pha/prazska-bytova-vystavba-2-ctvrtleti-2026"
+        },
+        {
+          "id": "czJuly",
+          "url": "https://csu.gov.cz/rychle-informace/construction-july-2026"
+        },
+        {
+          "id": "czSep",
+          "url": "https://csu.gov.cz/rychle-informace/construction-september-2026"
+        },
+        {
+          "id": "cnb",
+          "url": "https://www.cnb.cz/en/monetary-policy/monetary-policy-reports/boxes-and-articles/The-rise-in-the-longer-end-of-the-yield-curve/"
+        },
+        {
+          "id": "cnbSurvey",
+          "url": "https://www.cnb.cz/en/monetary-policy/bank-lending-survey/"
+        }
+      ],
+      "eventStudyCandidate": false,
+      "disposition": "not_direct_listed_issuer_event",
+      "returns": null,
+      "limitations": [
+        "Different measurement definitions; national permits count not dwelling index.",
+        "Weak 2025 baseline; July floor area down 16.9%; mortgage rates rose."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "macro:HR:permits:2026-Q3",
+      "subject": "HR",
+      "kind": "sector_divergence",
+      "publicationDay": null,
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "hrJul",
+          "url": "https://podaci.dzs.hr/2026/en/121020"
+        },
+        {
+          "id": "hrAug",
+          "url": "https://podaci.dzs.hr/2026/en/121052"
+        },
+        {
+          "id": "hrSep",
+          "url": "https://podaci.dzs.hr/2026/en/120906"
+        },
+        {
+          "id": "hrOutput",
+          "url": "https://podaci.dzs.hr/2026/en/120966"
+        },
+        {
+          "id": "hrCredit",
+          "url": "https://www.hnb.hr/documents/d/guest/e-odluka-o-kriterijima-kreditiranja_19032025"
+        }
+      ],
+      "eventStudyCandidate": false,
+      "disposition": "not_direct_listed_issuer_event",
+      "returns": null,
+      "limitations": [
+        "Nominal planned value is neither awards nor real output; credit causality unproved.",
+        "Construction output still +2.3%; high 2025 comparison."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "medicine:NO:187290:price-snapshot",
+      "subject": "Wegovy",
+      "kind": "regulator_price_reference",
+      "publicationDay": null,
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "wegovy",
+          "url": "https://www.legemiddelsok.no/sider/Legemiddelvisning.aspx?f=Han%3BMar%3Bpar%3Bgen&pakningId=a202658e-d559-4648-a4f1-722e427378b2&pane=&searchquery=Wegovy"
+        },
+        {
+          "id": "dmp",
+          "url": "https://www.dmp.no/offentlig-finansiering/pris-pa-legemidler/maksimalpris"
+        }
+      ],
+      "eventStudyCandidate": false,
+      "disposition": "not_direct_listed_issuer_event",
+      "returns": null,
+      "limitations": [
+        "Effective price date and exact cache date unknown; marketing date is not price effective date.",
+        "Maximum permitted price not actual transaction; distinct SKU from A01-18 issuer snapshot."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "medicine:NO:history-retry",
+      "subject": "NO",
+      "kind": "retrieval_failure",
+      "publicationDay": null,
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "dmp",
+          "url": "https://www.dmp.no/offentlig-finansiering/pris-pa-legemidler/maksimalpris"
+        },
+        {
+          "id": "dmpHistory",
+          "url": "https://www.dmp.no/contentassets/fed1be54a81f4ec99a2329ca0fd0964c/prishistorikk-fra-20202.xlsx"
+        }
+      ],
+      "eventStudyCandidate": false,
+      "disposition": "not_direct_listed_issuer_event",
+      "returns": null,
+      "limitations": [
+        "No historical rows or bytes recovered.",
+        "Do not substitute undated snapshot for history."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "medicine:NO:reference-pricing",
+      "subject": "NO",
+      "kind": "policy_link",
+      "publicationDay": null,
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "dmp",
+          "url": "https://www.dmp.no/offentlig-finansiering/pris-pa-legemidler/maksimalpris"
+        }
+      ],
+      "eventStudyCandidate": false,
+      "disposition": "not_direct_listed_issuer_event",
+      "returns": null,
+      "limitations": [
+        "Actual comparison uses market prices, not arbitrary tariff or retail proxies.",
+        "Confidential discounts and exceptions; no causal price prediction."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:SE:rison",
+      "subject": "grk",
+      "kind": "existing_contract_enrichment",
+      "publicationDay": "2026-12-01",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": "GRK (Helsinki candidate)",
+      "isinCandidate": "FI4000517966",
+      "sourceRefs": [
+        {
+          "id": "grkrison",
+          "url": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Issuer-disclosure research link; not authenticated listing admission. Signature date is not disclosure time."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "report:grk:2026-10-27",
+      "subject": "grk",
+      "kind": "financial_report",
+      "publicationDay": "2026-10-27",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": "GRK (Helsinki candidate)",
+      "isinCandidate": "FI4000517966",
+      "sourceRefs": [
+        {
+          "id": "grk9m",
+          "url": "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Report date only; issuer/listing linkage and market-session mapping need independent review."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "report:ht:2026-11-05",
+      "subject": "ht",
+      "kind": "financial_report",
+      "publicationDay": "2026-11-05",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "ht9m",
+          "url": "https://www.hochtief.com/news-media/press-releases/press-release/hochtief-9m-2026-operational-net-profit-up-40-strong-cash-conversion-record-order-backlog-of-eur-90bn"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Report date only; issuer/listing linkage and market-session mapping need independent review."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "report:peab:2026-10-28",
+      "subject": "peab",
+      "kind": "financial_report",
+      "publicationDay": "2026-10-28",
+      "disclosureInstant": null,
+      "observedOn": "2026-12-11",
+      "listingCandidate": null,
+      "isinCandidate": null,
+      "sourceRefs": [
+        {
+          "id": "peab9m",
+          "url": "https://www.peab.com/press/pressreleases/2026/october/peab-interim-reportpeab-grows-with-greater-profitability/"
+        }
+      ],
+      "eventStudyCandidate": true,
+      "disposition": "held_missing_licensed_history_and_exact_disclosure_session",
+      "returns": null,
+      "limitations": [
+        "Report date only; issuer/listing linkage and market-session mapping need independent review."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "eligible": 0,
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

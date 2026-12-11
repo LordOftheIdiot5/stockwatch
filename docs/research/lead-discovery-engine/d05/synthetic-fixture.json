@@ -1,0 +1,152 @@
+{
+  "asOf": "2026-11-10T00:00:00.000Z",
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "event": {
+    "id": "synthetic-event",
+    "listingId": "SYNTHETIC-A",
+    "isin": "SYNTHETIC-ISIN",
+    "mic": "TEST",
+    "currency": "EUR",
+    "identityReviewed": true,
+    "sourceId": "synthetic-disclosure",
+    "disclosureAt": "2026-11-02T17:00:00.000Z",
+    "observedAt": "2026-11-02T18:00:00.000Z"
+  },
+  "reviewGrant": {
+    "id": "synthetic-grant",
+    "sourceId": "synthetic-source",
+    "scope": "private_event_study",
+    "reviewedForRetention": true,
+    "reviewedForDerivedAnalytics": true,
+    "reviewedAt": "2026-11-01T00:00:00.000Z"
+  },
+  "calendar": {
+    "mic": "TEST",
+    "reviewed": true,
+    "sourceId": "synthetic-calendar",
+    "observedAt": "2026-11-01T00:00:00.000Z",
+    "sessions": [
+      {
+        "date": "2026-11-02",
+        "closeAt": "2026-11-02T16:00:00.000Z"
+      },
+      {
+        "date": "2026-11-03",
+        "closeAt": "2026-11-03T16:00:00.000Z"
+      },
+      {
+        "date": "2026-11-04",
+        "closeAt": "2026-11-04T16:00:00.000Z"
+      },
+      {
+        "date": "2026-11-05",
+        "closeAt": "2026-11-05T16:00:00.000Z"
+      },
+      {
+        "date": "2026-11-06",
+        "closeAt": "2026-11-06T16:00:00.000Z"
+      },
+      {
+        "date": "2026-11-09",
+        "closeAt": "2026-11-09T16:00:00.000Z"
+      }
+    ]
+  },
+  "security": {
+    "listingId": "SYNTHETIC-A",
+    "isin": "SYNTHETIC-ISIN",
+    "mic": "TEST",
+    "currency": "EUR",
+    "grantId": "synthetic-grant",
+    "sourceId": "synthetic-source",
+    "priceBasis": "reviewed_total_return_index",
+    "corporateActionReviewed": true,
+    "observations": [
+      {
+        "date": "2026-11-02",
+        "value": 100,
+        "observedAt": "2026-11-02T17:00:00.000Z",
+        "final": true
+      },
+      {
+        "date": "2026-11-03",
+        "value": 102,
+        "observedAt": "2026-11-03T17:00:00.000Z",
+        "final": true
+      },
+      {
+        "date": "2026-11-04",
+        "value": 104,
+        "observedAt": "2026-11-04T17:00:00.000Z",
+        "final": true
+      },
+      {
+        "date": "2026-11-05",
+        "value": 106,
+        "observedAt": "2026-11-05T17:00:00.000Z",
+        "final": true
+      },
+      {
+        "date": "2026-11-06",
+        "value": 108,
+        "observedAt": "2026-11-06T17:00:00.000Z",
+        "final": true
+      },
+      {
+        "date": "2026-11-09",
+        "value": 110,
+        "observedAt": "2026-11-09T17:00:00.000Z",
+        "final": true
+      }
+    ]
+  },
+  "benchmark": {
+    "listingId": "SYNTHETIC-B",
+    "mic": "TEST",
+    "currency": "EUR",
+    "benchmarkReviewed": true,
+    "grantId": "synthetic-grant",
+    "sourceId": "synthetic-source",
+    "priceBasis": "reviewed_total_return_index",
+    "corporateActionReviewed": true,
+    "observations": [
+      {
+        "date": "2026-11-02",
+        "value": 100,
+        "observedAt": "2026-11-02T17:00:00.000Z",
+        "final": true
+      },
+      {
+        "date": "2026-11-03",
+        "value": 101,
+        "observedAt": "2026-11-03T17:00:00.000Z",
+        "final": true
+      },
+      {
+        "date": "2026-11-04",
+        "value": 102,
+        "observedAt": "2026-11-04T17:00:00.000Z",
+        "final": true
+      },
+      {
+        "date": "2026-11-05",
+        "value": 103,
+        "observedAt": "2026-11-05T17:00:00.000Z",
+        "final": true
+      },
+      {
+        "date": "2026-11-06",
+        "value": 104,
+        "observedAt": "2026-11-06T17:00:00.000Z",
+        "final": true
+      },
+      {
+        "date": "2026-11-09",
+        "value": 105,
+        "observedAt": "2026-11-09T17:00:00.000Z",
+        "final": true
+      }
+    ]
+  }
+}
