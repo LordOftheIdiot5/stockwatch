@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "questions": [
+    {
+      "id": "W02|anomaly|same_season_robust_deviation|CZ|2026-Q2",
+      "kind": "anomaly_followup",
+      "subject": "same_season_robust_deviation|CZ|2026-Q2",
+      "subjectId": "same_season_robust_deviation|CZ|2026-Q2",
+      "eventIds": [],
+      "findingIds": [
+        "D03-v1|housing_permits|CZ|2026-Q2"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "already_in_assignment_do_not_dispatch_again",
+      "question": "Reconcile building permits with actual construction, financing and company-level exposure; test alternative explanations.",
+      "limitations": [
+        "Statistical threshold crossing is not causal evidence."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|anomaly|same_season_robust_deviation|HR|2026-Q3",
+      "kind": "anomaly_followup",
+      "subject": "same_season_robust_deviation|HR|2026-Q3",
+      "subjectId": "same_season_robust_deviation|HR|2026-Q3",
+      "eventIds": [],
+      "findingIds": [
+        "D03-v1|housing_permits|HR|2026-Q3"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "already_in_assignment_do_not_dispatch_again",
+      "question": "Reconcile building permits with actual construction, financing and company-level exposure; test alternative explanations.",
+      "limitations": [
+        "Statistical threshold crossing is not causal evidence."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|repeat-party|issuer:grk",
+      "kind": "repeated_commercial_exposure",
+      "subject": "GRK Infra Plc",
+      "subjectId": "issuer:grk",
+      "eventIds": [
+        "event:GRK:fi-electric-maintenance",
+        "event:GRK:merus-keminmaa",
+        "event:GRK:ssab-lulea-additional",
+        "proc:SE:rison"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Verify legal identity, distinct order scope, current delivery/backlog status and attributable financial amounts for GRK Infra Plc; investigate repeated exposure without assuming consolidated revenue.",
+      "missingAmountEvents": 0,
+      "limitations": [
+        "Exact textual labels or explicit issuer reporting links only; no legal entity consolidation. Multi-party participation is not individual order allocation."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|repeat-party|label:IBA",
+      "kind": "repeated_commercial_exposure",
+      "subject": "IBA",
+      "subjectId": "label:IBA",
+      "eventIds": [
+        "proc:IN:assam",
+        "proc:IT:rome-ifo",
+        "proc:KR:seoul-st-marys",
+        "proc:TW:mackay",
+        "proc:US:duke"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Verify legal identity, distinct order scope, current delivery/backlog status and attributable financial amounts for IBA; investigate repeated exposure without assuming consolidated revenue.",
+      "missingAmountEvents": 5,
+      "limitations": [
+        "Exact textual labels or explicit issuer reporting links only; no legal entity consolidation. Multi-party participation is not individual order allocation."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:digital_signalling",
+      "kind": "supplier_gap",
+      "subject": "digital_signalling",
+      "subjectId": "theme:digital_signalling",
+      "eventIds": [
+        "proc:DE:ratingen-alstom",
+        "proc:DE:ries-hitachi"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Find primary equipment tenders, subcontract awards, delivery schedules and capacity evidence for digital_signalling; distinguish contractor from equipment manufacturer.",
+      "limitations": [
+        "No manufacturer or quantity inferred."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:transformer_substation",
+      "kind": "supplier_gap",
+      "subject": "transformer_substation",
+      "subjectId": "theme:transformer_substation",
+      "eventIds": [
+        "event:GRK:merus-keminmaa",
+        "proc:DK:femern-transformer"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Find primary equipment tenders, subcontract awards, delivery schedules and capacity evidence for transformer_substation; distinguish contractor from equipment manufacturer.",
+      "limitations": [
+        "No manufacturer or quantity inferred."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|repeat-party|label:Skanska",
+      "kind": "repeated_commercial_exposure",
+      "subject": "Skanska",
+      "subjectId": "label:Skanska",
+      "eventIds": [
+        "proc:NO:moss-he05",
+        "proc:NO:stange-sa4"
+      ],
+      "priority": "P2",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Verify legal identity, distinct order scope, current delivery/backlog status and attributable financial amounts for Skanska; investigate repeated exposure without assuming consolidated revenue.",
+      "missingAmountEvents": 1,
+      "limitations": [
+        "Exact textual labels or explicit issuer reporting links only; no legal entity consolidation. Multi-party participation is not individual order allocation."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|repeat-party|label:Varian Medical Systems UK Ltd",
+      "kind": "repeated_commercial_exposure",
+      "subject": "Varian Medical Systems UK Ltd",
+      "subjectId": "label:Varian Medical Systems UK Ltd",
+      "eventIds": [
+        "GB:ocds-h6vhtk-03c244",
+        "GB:ocds-h6vhtk-03eff9"
+      ],
+      "priority": "P2",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Verify legal identity, distinct order scope, current delivery/backlog status and attributable financial amounts for Varian Medical Systems UK Ltd; investigate repeated exposure without assuming consolidated revenue.",
+      "missingAmountEvents": 0,
+      "limitations": [
+        "Exact textual labels or explicit issuer reporting links only; no legal entity consolidation. Multi-party participation is not individual order allocation."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:heavy_vehicle_charging",
+      "kind": "supplier_gap",
+      "subject": "heavy_vehicle_charging",
+      "subjectId": "theme:heavy_vehicle_charging",
+      "eventIds": [
+        "proc:NO:aasland-20261203"
+      ],
+      "priority": "P2",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Find primary equipment tenders, subcontract awards, delivery schedules and capacity evidence for heavy_vehicle_charging; distinguish contractor from equipment manufacturer.",
+      "limitations": [
+        "No manufacturer or quantity inferred."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:traction_power",
+      "kind": "supplier_gap",
+      "subject": "traction_power",
+      "subjectId": "theme:traction_power",
+      "eventIds": [
+        "proc:NO:jessnes-kl-at"
+      ],
+      "priority": "P2",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Find primary equipment tenders, subcontract awards, delivery schedules and capacity evidence for traction_power; distinguish contractor from equipment manufacturer.",
+      "limitations": [
+        "No manufacturer or quantity inferred."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

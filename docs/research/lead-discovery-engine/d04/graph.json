@@ -1,0 +1,4767 @@
+{
+  "schemaVersion": 1,
+  "version": "D04-v1",
+  "asOf": "2026-12-11",
+  "legacy": {
+    "entityCount": 40,
+    "relationshipCount": 34,
+    "disposition": "preserved_separate_no_implicit_joins"
+  },
+  "nodes": [
+    {
+      "id": "event:event:GRK:fi-electric-maintenance",
+      "kind": "commercial_evidence_event",
+      "label": "event:GRK:fi-electric-maintenance",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:event:GRK:merus-keminmaa",
+      "kind": "commercial_evidence_event",
+      "label": "event:GRK:merus-keminmaa",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:event:GRK:ssab-lulea-additional",
+      "kind": "commercial_evidence_event",
+      "label": "event:GRK:ssab-lulea-additional",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:GB:ocds-h6vhtk-03c244",
+      "kind": "commercial_evidence_event",
+      "label": "GB:ocds-h6vhtk-03c244",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:GB:ocds-h6vhtk-03eff9",
+      "kind": "commercial_evidence_event",
+      "label": "GB:ocds-h6vhtk-03eff9",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:GB:ocds-h6vhtk-0552a5",
+      "kind": "commercial_evidence_event",
+      "label": "GB:ocds-h6vhtk-0552a5",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:NO:skien-consto",
+      "kind": "commercial_evidence_event",
+      "label": "NO:skien-consto",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:DE:dlst-volume",
+      "kind": "commercial_evidence_event",
+      "label": "proc:DE:dlst-volume",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:DE:ratingen-alstom",
+      "kind": "commercial_evidence_event",
+      "label": "proc:DE:ratingen-alstom",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:DE:ries-hitachi",
+      "kind": "commercial_evidence_event",
+      "label": "proc:DE:ries-hitachi",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:DK:femern-civil",
+      "kind": "commercial_evidence_event",
+      "label": "proc:DK:femern-civil",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:DK:femern-em",
+      "kind": "commercial_evidence_event",
+      "label": "proc:DK:femern-em",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:DK:femern-transformer",
+      "kind": "commercial_evidence_event",
+      "label": "proc:DK:femern-transformer",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:DK:kalvebod-aarsleff",
+      "kind": "commercial_evidence_event",
+      "label": "proc:DK:kalvebod-aarsleff",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:DK:oresund-phase1",
+      "kind": "commercial_evidence_event",
+      "label": "proc:DK:oresund-phase1",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:GB:otm-bundle",
+      "kind": "commercial_evidence_event",
+      "label": "proc:GB:otm-bundle",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:GB:portishead-bundle",
+      "kind": "commercial_evidence_event",
+      "label": "proc:GB:portishead-bundle",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:GB:steel-bundle",
+      "kind": "commercial_evidence_event",
+      "label": "proc:GB:steel-bundle",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:IN:assam",
+      "kind": "commercial_evidence_event",
+      "label": "proc:IN:assam",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:IT:rome-ifo",
+      "kind": "commercial_evidence_event",
+      "label": "proc:IT:rome-ifo",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:KR:seoul-st-marys",
+      "kind": "commercial_evidence_event",
+      "label": "proc:KR:seoul-st-marys",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:NO:aasland-20261203",
+      "kind": "commercial_evidence_event",
+      "label": "proc:NO:aasland-20261203",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:NO:e134-20260408",
+      "kind": "commercial_evidence_event",
+      "label": "proc:NO:e134-20260408",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:NO:jessnes-kl-at",
+      "kind": "commercial_evidence_event",
+      "label": "proc:NO:jessnes-kl-at",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:NO:moss-he05",
+      "kind": "commercial_evidence_event",
+      "label": "proc:NO:moss-he05",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:NO:north-20261105",
+      "kind": "commercial_evidence_event",
+      "label": "proc:NO:north-20261105",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:NO:ottestad-consult",
+      "kind": "commercial_evidence_event",
+      "label": "proc:NO:ottestad-consult",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:NO:stange-sa4",
+      "kind": "commercial_evidence_event",
+      "label": "proc:NO:stange-sa4",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:SE:ol31",
+      "kind": "commercial_evidence_event",
+      "label": "proc:SE:ol31",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:SE:ol32",
+      "kind": "commercial_evidence_event",
+      "label": "proc:SE:ol32",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:SE:pilekrogen",
+      "kind": "commercial_evidence_event",
+      "label": "proc:SE:pilekrogen",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:SE:rison",
+      "kind": "commercial_evidence_event",
+      "label": "proc:SE:rison",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:TW:mackay",
+      "kind": "commercial_evidence_event",
+      "label": "proc:TW:mackay",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:proc:US:duke",
+      "kind": "commercial_evidence_event",
+      "label": "proc:US:duke",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:rr03:oslo-maint-2026",
+      "kind": "commercial_evidence_event",
+      "label": "rr03:oslo-maint-2026",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "issuer:grk",
+      "kind": "review_issuer_group",
+      "label": "GRK Infra Plc",
+      "identityStatus": "explicit_issuer_research_link_not_admission",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Aarsleff Rail A/S",
+      "kind": "reported_party_label",
+      "label": "Aarsleff Rail A/S",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Alstom",
+      "kind": "reported_party_label",
+      "label": "Alstom",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:AmcoGiffen",
+      "kind": "reported_party_label",
+      "label": "AmcoGiffen",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Anlegg Nord",
+      "kind": "reported_party_label",
+      "label": "Anlegg Nord",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:ArcelorMittal",
+      "kind": "reported_party_label",
+      "label": "ArcelorMittal",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Balfour Beatty Rail Limited",
+      "kind": "reported_party_label",
+      "label": "Balfour Beatty Rail Limited",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Bouygues Travaux Publics",
+      "kind": "reported_party_label",
+      "label": "Bouygues Travaux Publics",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:British Steel",
+      "kind": "reported_party_label",
+      "label": "British Steel",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Catholic University of Korea / Seoul St. Mary's Hospital",
+      "kind": "reported_party_label",
+      "label": "Catholic University of Korea / Seoul St. Mary's Hospital",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Colas Rail",
+      "kind": "reported_party_label",
+      "label": "Colas Rail",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Colas Rail Limited",
+      "kind": "reported_party_label",
+      "label": "Colas Rail Limited",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Consto",
+      "kind": "reported_party_label",
+      "label": "Consto",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Dokka Entreprenør AS",
+      "kind": "reported_party_label",
+      "label": "Dokka Entreprenør AS",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Duke University Health System",
+      "kind": "reported_party_label",
+      "label": "Duke University Health System",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Elecnor",
+      "kind": "reported_party_label",
+      "label": "Elecnor",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Elekta Limited",
+      "kind": "reported_party_label",
+      "label": "Elekta Limited",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Femern SICE Cobra consortium",
+      "kind": "reported_party_label",
+      "label": "Femern SICE Cobra consortium",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Finnish Transport Infrastructure Agency",
+      "kind": "reported_party_label",
+      "label": "Finnish Transport Infrastructure Agency",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:FLC consortium",
+      "kind": "reported_party_label",
+      "label": "FLC consortium",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Government of Assam",
+      "kind": "reported_party_label",
+      "label": "Government of Assam",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:GRK Sverige AB",
+      "kind": "reported_party_label",
+      "label": "GRK Sverige AB",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Helse Sør-Øst RHF",
+      "kind": "reported_party_label",
+      "label": "Helse Sør-Øst RHF",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Hitachi Rail",
+      "kind": "reported_party_label",
+      "label": "Hitachi Rail",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:HOCHTIEF Infrastructure GmbH Tyskland Sverige Filial",
+      "kind": "reported_party_label",
+      "label": "HOCHTIEF Infrastructure GmbH Tyskland Sverige Filial",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:IBA",
+      "kind": "reported_party_label",
+      "label": "IBA",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Infrakraft",
+      "kind": "reported_party_label",
+      "label": "Infrakraft",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Istituti Fisioterapici Ospitalieri",
+      "kind": "reported_party_label",
+      "label": "Istituti Fisioterapici Ospitalieri",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:MacKay Memorial Hospital",
+      "kind": "reported_party_label",
+      "label": "MacKay Memorial Hospital",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:MerMec Deutschland GmbH",
+      "kind": "reported_party_label",
+      "label": "MerMec Deutschland GmbH",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Merus Power Oyj",
+      "kind": "reported_party_label",
+      "label": "Merus Power Oyj",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Morgan Sindall Infrastructure",
+      "kind": "reported_party_label",
+      "label": "Morgan Sindall Infrastructure",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Munck Havne & Anlæg",
+      "kind": "reported_party_label",
+      "label": "Munck Havne & Anlæg",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:NHS Greater Glasgow and Clyde",
+      "kind": "reported_party_label",
+      "label": "NHS Greater Glasgow and Clyde",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:NHS Lothian",
+      "kind": "reported_party_label",
+      "label": "NHS Lothian",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Norconsult",
+      "kind": "reported_party_label",
+      "label": "Norconsult",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Peab Sverige AB",
+      "kind": "reported_party_label",
+      "label": "Peab Sverige AB",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Presis Vegdrift",
+      "kind": "reported_party_label",
+      "label": "Presis Vegdrift",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Presis Vegdrift AS",
+      "kind": "reported_party_label",
+      "label": "Presis Vegdrift AS",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Royal Berkshire NHS Foundation Trust",
+      "kind": "reported_party_label",
+      "label": "Royal Berkshire NHS Foundation Trust",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Saarstahl Rail",
+      "kind": "reported_party_label",
+      "label": "Saarstahl Rail",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Siemens Mobility and LEONHARD WEISS consortium",
+      "kind": "reported_party_label",
+      "label": "Siemens Mobility and LEONHARD WEISS consortium",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Skanska",
+      "kind": "reported_party_label",
+      "label": "Skanska",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:SSAB",
+      "kind": "reported_party_label",
+      "label": "SSAB",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:St1",
+      "kind": "reported_party_label",
+      "label": "St1",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Swietelsky Babcock Rail",
+      "kind": "reported_party_label",
+      "label": "Swietelsky Babcock Rail",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Varian Medical Systems UK Ltd",
+      "kind": "reported_party_label",
+      "label": "Varian Medical Systems UK Ltd",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Veidekke",
+      "kind": "reported_party_label",
+      "label": "Veidekke",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Veidekke Bane",
+      "kind": "reported_party_label",
+      "label": "Veidekke Bane",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Veidekke Entreprenør AS",
+      "kind": "reported_party_label",
+      "label": "Veidekke Entreprenør AS",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:Voestalpine",
+      "kind": "reported_party_label",
+      "label": "Voestalpine",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:VolkerRail Specialist Businesses Limited",
+      "kind": "reported_party_label",
+      "label": "VolkerRail Specialist Businesses Limited",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "label:VR Group",
+      "kind": "reported_party_label",
+      "label": "VR Group",
+      "identityStatus": "unresolved_exact_label_not_legal_identity",
+      "listingId": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:DE:dlst-volume",
+      "kind": "project_scope",
+      "label": "Digital signalling volume agreement",
+      "scopeId": "project:DE:dlst-volume",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:DE:ratingen-leverkusen",
+      "kind": "project_scope",
+      "label": "Ratingen–Leverkusen ETCS",
+      "scopeId": "project:DE:ratingen-leverkusen",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:DE:riesbahn",
+      "kind": "project_scope",
+      "label": "Riesbahn signalling",
+      "scopeId": "project:DE:riesbahn",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:DK:fehmarnbelt",
+      "kind": "project_scope",
+      "label": "Fehmarnbelt tunnel",
+      "scopeId": "project:DK:fehmarnbelt",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:DK:kalvebod",
+      "kind": "project_scope",
+      "label": "Kalvebod passing tracks",
+      "scopeId": "project:DK:kalvebod",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:DK:oresund-motorway",
+      "kind": "project_scope",
+      "label": "Øresund motorway expansion",
+      "scopeId": "project:DK:oresund-motorway",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:GB:otm-2025",
+      "kind": "project_scope",
+      "label": "On-track machine maintenance programme",
+      "scopeId": "project:GB:otm-2025",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:GB:portishead",
+      "kind": "project_scope",
+      "label": "Portishead railway reopening",
+      "scopeId": "project:GB:portishead",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:GB:rail-steel-2025",
+      "kind": "project_scope",
+      "label": "Rail steel supply programme",
+      "scopeId": "project:GB:rail-steel-2025",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:IN:assam",
+      "kind": "project_scope",
+      "label": "Guwahati Medical College proton centre",
+      "scopeId": "project:IN:assam",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:IT:rome-ifo",
+      "kind": "project_scope",
+      "label": "IFO Rome proton centre",
+      "scopeId": "project:IT:rome-ifo",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:KR:seoul-st-marys",
+      "kind": "project_scope",
+      "label": "Seoul St. Mary's proton centre",
+      "scopeId": "project:KR:seoul-st-marys",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:aasland-freight-rest",
+      "kind": "project_scope",
+      "label": "Åsland freight rest and charging site",
+      "scopeId": "project:NO:aasland-freight-rest",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:ahus-cancer",
+      "kind": "project_scope",
+      "label": "Ahus cancer and somatic building",
+      "scopeId": "project:NO:ahus-cancer",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:alesund-aio",
+      "kind": "project_scope",
+      "label": "Ålesund emergency, surgery and intensive care expansion",
+      "scopeId": "project:NO:alesund-aio",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:drammen",
+      "kind": "project_scope",
+      "label": "Nytt sykehus Drammen",
+      "scopeId": "project:NO:drammen",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:e134-oslofjord-2",
+      "kind": "project_scope",
+      "label": "E134 Oslofjord connection phase 2",
+      "scopeId": "project:NO:e134-oslofjord-2",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:hammerfest",
+      "kind": "project_scope",
+      "label": "Nye Hammerfest sykehus",
+      "scopeId": "project:NO:hammerfest",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:haukeland-proton",
+      "kind": "project_scope",
+      "label": "Haukeland proton building",
+      "scopeId": "project:NO:haukeland-proton",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:ila-security",
+      "kind": "project_scope",
+      "label": "Ila secure psychiatry",
+      "scopeId": "project:NO:ila-security",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:innlandet",
+      "kind": "project_scope",
+      "label": "Innlandet hospital redevelopment",
+      "scopeId": "project:NO:innlandet",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:kalnes-radiotherapy",
+      "kind": "project_scope",
+      "label": "Kalnes radiotherapy and somatic building",
+      "scopeId": "project:NO:kalnes-radiotherapy",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:kleverud-sorli-akersvika",
+      "kind": "project_scope",
+      "label": "Kleverud–Sørli–Åkersvika double track",
+      "scopeId": "project:NO:kleverud-sorli-akersvika",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:kristiansand-emergency",
+      "kind": "project_scope",
+      "label": "Kristiansand emergency building",
+      "scopeId": "project:NO:kristiansand-emergency",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:levanger-namsos-emergency",
+      "kind": "project_scope",
+      "label": "Levanger and Namsos emergency departments programme",
+      "scopeId": "project:NO:levanger-namsos-emergency",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:lofoten",
+      "kind": "project_scope",
+      "label": "Lofoten hospital redevelopment",
+      "scopeId": "project:NO:lofoten",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:narvik",
+      "kind": "project_scope",
+      "label": "Nye UNN Narvik",
+      "scopeId": "project:NO:narvik",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:nord-troms-vest-finnmark-maintenance-2027",
+      "kind": "project_scope",
+      "label": "Nord-Troms and West Finnmark road maintenance",
+      "scopeId": "project:NO:nord-troms-vest-finnmark-maintenance-2027",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:nordbyhagen-psychiatry",
+      "kind": "project_scope",
+      "label": "Nordbyhagen psychiatric hospital consolidation",
+      "scopeId": "project:NO:nordbyhagen-psychiatry",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:nye-aker",
+      "kind": "project_scope",
+      "label": "Nye Aker",
+      "scopeId": "project:NO:nye-aker",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:nye-rikshospitalet",
+      "kind": "project_scope",
+      "label": "Nye Rikshospitalet",
+      "scopeId": "project:NO:nye-rikshospitalet",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:oslo-road-maintenance-2026",
+      "kind": "project_scope",
+      "label": "Greater Oslo national road maintenance",
+      "scopeId": "project:NO:oslo-road-maintenance-2026",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:ottestad-espern",
+      "kind": "project_scope",
+      "label": "Ottestad–Espern rail planning",
+      "scopeId": "project:NO:ottestad-espern",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:oya-psychiatry",
+      "kind": "project_scope",
+      "label": "Øya mental health centre",
+      "scopeId": "project:NO:oya-psychiatry",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:radium-proton",
+      "kind": "project_scope",
+      "label": "Radiumhospitalet proton building",
+      "scopeId": "project:NO:radium-proton",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:sandbukta-moss-sastad",
+      "kind": "project_scope",
+      "label": "Sandbukta–Moss–Såstad double track",
+      "scopeId": "project:NO:sandbukta-moss-sastad",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:skien-radiotherapy",
+      "kind": "project_scope",
+      "label": "Skien radiotherapy centre",
+      "scopeId": "project:NO:skien-radiotherapy",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:snr",
+      "kind": "project_scope",
+      "label": "Sjukehuset Nordmøre og Romsdal",
+      "scopeId": "project:NO:snr",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:sunnaas-stage3",
+      "kind": "project_scope",
+      "label": "Sunnaas phase 3",
+      "scopeId": "project:NO:sunnaas-stage3",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:sus",
+      "kind": "project_scope",
+      "label": "Nye SUS Ullandhaug phase 1",
+      "scopeId": "project:NO:sus",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:NO:tromso-asgard",
+      "kind": "project_scope",
+      "label": "Nye UNN Åsgård Tromsø",
+      "scopeId": "project:NO:tromso-asgard",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:SE:ostlanken-ol31",
+      "kind": "project_scope",
+      "label": "Ostlänken OL31 Vagnhärad",
+      "scopeId": "project:SE:ostlanken-ol31",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:SE:ostlanken-ol32",
+      "kind": "project_scope",
+      "label": "Ostlänken OL32 Skavsta",
+      "scopeId": "project:SE:ostlanken-ol32",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:SE:pilekrogen",
+      "kind": "project_scope",
+      "label": "Pilekrogen sidings",
+      "scopeId": "project:SE:pilekrogen",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:SE:rison",
+      "kind": "project_scope",
+      "label": "Norrbotniabanan Risön",
+      "scopeId": "project:SE:rison",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:TW:mackay",
+      "kind": "project_scope",
+      "label": "MacKay Memorial Hospital New Taipei",
+      "scopeId": "project:TW:mackay",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:project:US:duke",
+      "kind": "project_scope",
+      "label": "Duke Proton Center",
+      "scopeId": "project:US:duke",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "theme:digital_signalling",
+      "kind": "documented_work_scope_category",
+      "label": "digital_signalling",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "theme:heavy_vehicle_charging",
+      "kind": "documented_work_scope_category",
+      "label": "heavy_vehicle_charging",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "theme:traction_power",
+      "kind": "documented_work_scope_category",
+      "label": "traction_power",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "theme:transformer_substation",
+      "kind": "documented_work_scope_category",
+      "label": "transformer_substation",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "[\"event:event:GRK:merus-keminmaa\",\"theme:transformer_substation\",\"documented_scope_category_not_manufacturer\"]",
+      "from": "event:event:GRK:merus-keminmaa",
+      "to": "theme:transformer_substation",
+      "role": "documented_scope_category_not_manufacturer",
+      "evidence": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:merus-keminmaa",
+          "sourceId": "grkmerus",
+          "url": "https://www.grk.fi/grk-toteuttaa-merus-powerille-energiavaraston-sahkoaseman-ja-verkkoliitynnan-keminmaalle/",
+          "published": "2026-12-09"
+        }
+      ],
+      "scope": "110/33 kV substation, civil works, 110 kV cable to Fingrid",
+      "manufacturer": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:NO:skien-consto\",\"project:project:NO:skien-radiotherapy\",\"documented_project_scope\"]",
+      "from": "event:NO:skien-consto",
+      "to": "project:project:NO:skien-radiotherapy",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "NO:skien-consto",
+          "url": "https://www.sykehusbygg.no/nyheter/kontrakt-inngatt-med-entreprenor-for-nytt-stralesenter/",
+          "published": null
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DE:dlst-volume\",\"project:project:DE:dlst-volume\",\"documented_project_scope\"]",
+      "from": "event:proc:DE:dlst-volume",
+      "to": "project:project:DE:dlst-volume",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ratingen",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-duesseldorf-de/presseinformationen-regional/ETCS-Ausruestung-fuer-Strecke-Ratingen-Leverkusen-beauftragt-13865492",
+          "published": "2026-05-05"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ries",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Digitalisierung-der-Strecke-DB-InfraGO-baut-neue-moderne-Stellwerke-entlang-der-Riesbahn-13771556",
+          "published": "2026-03-13"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DE:ratingen-alstom\",\"project:project:DE:ratingen-leverkusen\",\"documented_project_scope\"]",
+      "from": "event:proc:DE:ratingen-alstom",
+      "to": "project:project:DE:ratingen-leverkusen",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:ratingen-alstom",
+          "sourceId": "de-ratingen",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-duesseldorf-de/presseinformationen-regional/ETCS-Ausruestung-fuer-Strecke-Ratingen-Leverkusen-beauftragt-13865492",
+          "published": "2026-05-05"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DE:ratingen-alstom\",\"theme:digital_signalling\",\"documented_scope_category_not_manufacturer\"]",
+      "from": "event:proc:DE:ratingen-alstom",
+      "to": "theme:digital_signalling",
+      "role": "documented_scope_category_not_manufacturer",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:ratingen-alstom",
+          "sourceId": "de-ratingen",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-duesseldorf-de/presseinformationen-regional/ETCS-Ausruestung-fuer-Strecke-Ratingen-Leverkusen-beauftragt-13865492",
+          "published": "2026-05-05"
+        }
+      ],
+      "scope": "official ETCS/signalling project call-off",
+      "manufacturer": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DE:ries-hitachi\",\"project:project:DE:riesbahn\",\"documented_project_scope\"]",
+      "from": "event:proc:DE:ries-hitachi",
+      "to": "project:project:DE:riesbahn",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:ries-hitachi",
+          "sourceId": "de-ries",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Digitalisierung-der-Strecke-DB-InfraGO-baut-neue-moderne-Stellwerke-entlang-der-Riesbahn-13771556",
+          "published": "2026-03-13"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DE:ries-hitachi\",\"theme:digital_signalling\",\"documented_scope_category_not_manufacturer\"]",
+      "from": "event:proc:DE:ries-hitachi",
+      "to": "theme:digital_signalling",
+      "role": "documented_scope_category_not_manufacturer",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:ries-hitachi",
+          "sourceId": "de-ries",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Digitalisierung-der-Strecke-DB-InfraGO-baut-neue-moderne-Stellwerke-entlang-der-Riesbahn-13771556",
+          "published": "2026-03-13"
+        }
+      ],
+      "scope": "official ETCS/signalling project call-off",
+      "manufacturer": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DK:femern-civil\",\"project:project:DK:fehmarnbelt\",\"documented_project_scope\"]",
+      "from": "event:proc:DK:femern-civil",
+      "to": "project:project:DK:fehmarnbelt",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-civil",
+          "sourceId": "dk-femern",
+          "url": "https://femern.com/the-construction/the-contractors-on-the-fehmarnbelt-tunnel/",
+          "published": null
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DK:femern-em\",\"project:project:DK:fehmarnbelt\",\"documented_project_scope\"]",
+      "from": "event:proc:DK:femern-em",
+      "to": "project:project:DK:fehmarnbelt",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-em",
+          "sourceId": "dk-femern",
+          "url": "https://femern.com/the-construction/the-contractors-on-the-fehmarnbelt-tunnel/",
+          "published": null
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DK:femern-transformer\",\"project:project:DK:fehmarnbelt\",\"documented_project_scope\"]",
+      "from": "event:proc:DK:femern-transformer",
+      "to": "project:project:DK:fehmarnbelt",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-transformer",
+          "sourceId": "dk-femern",
+          "url": "https://femern.com/the-construction/the-contractors-on-the-fehmarnbelt-tunnel/",
+          "published": null
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DK:femern-transformer\",\"theme:transformer_substation\",\"documented_scope_category_not_manufacturer\"]",
+      "from": "event:proc:DK:femern-transformer",
+      "to": "theme:transformer_substation",
+      "role": "documented_scope_category_not_manufacturer",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-transformer",
+          "sourceId": "dk-femern",
+          "url": "https://femern.com/the-construction/the-contractors-on-the-fehmarnbelt-tunnel/",
+          "published": null
+        }
+      ],
+      "scope": "transformer station",
+      "manufacturer": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DK:kalvebod-aarsleff\",\"project:project:DK:kalvebod\",\"documented_project_scope\"]",
+      "from": "event:proc:DK:kalvebod-aarsleff",
+      "to": "project:project:DK:kalvebod",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:kalvebod-aarsleff",
+          "sourceId": "dk-kalvebod",
+          "url": "https://sundogbaelt.dk/forbindelser/overhalingsspor/faq/",
+          "published": null
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:DK:oresund-phase1\",\"project:project:DK:oresund-motorway\",\"documented_project_scope\"]",
+      "from": "event:proc:DK:oresund-phase1",
+      "to": "project:project:DK:oresund-motorway",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:oresund-phase1",
+          "sourceId": "dk-motorway",
+          "url": "https://sundogbaelt.dk/en/news-press/news/2025/munck-havne-anlaeg-wins-contract-for-motorway-expansion/",
+          "published": "2025-12-10"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:GB:otm-bundle\",\"project:project:GB:otm-2025\",\"documented_project_scope\"]",
+      "from": "event:proc:GB:otm-bundle",
+      "to": "project:project:GB:otm-2025",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:otm-bundle",
+          "sourceId": "gb-otm",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-gbp-1-1-billion-contract-to-four-suppliers-for-on-track-maintenance-machines",
+          "published": "2025-04-03"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:GB:portishead-bundle\",\"project:project:GB:portishead\",\"documented_project_scope\"]",
+      "from": "event:proc:GB:portishead-bundle",
+      "to": "project:project:GB:portishead",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:portishead-bundle",
+          "sourceId": "gb-port",
+          "url": "https://www.networkrailmediacentre.co.uk/news/trains-set-to-return-to-portishead-and-pill-after-60-years-as-contracts-signed-to-reopen-portishead-line",
+          "published": "2026-05-01"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:GB:steel-bundle\",\"project:project:GB:rail-steel-2025\",\"documented_project_scope\"]",
+      "from": "event:proc:GB:steel-bundle",
+      "to": "project:project:GB:rail-steel-2025",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:steel-bundle",
+          "sourceId": "gb-steel",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-award-new-five-year-rail-supply-contracts",
+          "published": "2025-06-24"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:IN:assam\",\"project:project:IN:assam\",\"documented_project_scope\"]",
+      "from": "event:proc:IN:assam",
+      "to": "project:project:IN:assam",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:IN:assam",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-government-assam-indias-first-state-run-proton-therapy-center",
+          "published": "2026-11-05"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:IT:rome-ifo\",\"project:project:IT:rome-ifo\",\"documented_project_scope\"]",
+      "from": "event:proc:IT:rome-ifo",
+      "to": "project:project:IT:rome-ifo",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:IT:rome-ifo",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-install-first-proton-therapy-center-central-italy-rome",
+          "published": "2026-09-29"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:KR:seoul-st-marys\",\"project:project:KR:seoul-st-marys\",\"documented_project_scope\"]",
+      "from": "event:proc:KR:seoul-st-marys",
+      "to": "project:project:KR:seoul-st-marys",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:KR:seoul-st-marys",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-three-room-proteusrplus-solution-be-installed-seoul-st-marys-hospital",
+          "published": "2025-12-26"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:NO:aasland-20261203\",\"project:project:NO:aasland-freight-rest\",\"documented_project_scope\"]",
+      "from": "event:proc:NO:aasland-20261203",
+      "to": "project:project:NO:aasland-freight-rest",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:aasland-20261203",
+          "sourceId": "aasland",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/12/bygger-dognhvileplass-for-52-vogntog-pa-asland-ved-e6-i-oslo/",
+          "published": "2026-12-03"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:NO:aasland-20261203\",\"theme:heavy_vehicle_charging\",\"documented_scope_category_not_manufacturer\"]",
+      "from": "event:proc:NO:aasland-20261203",
+      "to": "theme:heavy_vehicle_charging",
+      "role": "documented_scope_category_not_manufacturer",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:aasland-20261203",
+          "sourceId": "aasland",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/12/bygger-dognhvileplass-for-52-vogntog-pa-asland-ved-e6-i-oslo/",
+          "published": "2026-12-03"
+        }
+      ],
+      "scope": "rest site and charging-enabling civil infrastructure",
+      "manufacturer": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:NO:e134-20260408\",\"project:project:NO:e134-oslofjord-2\",\"documented_project_scope\"]",
+      "from": "event:proc:NO:e134-20260408",
+      "to": "project:project:NO:e134-oslofjord-2",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:e134-20260408",
+          "sourceId": "e134",
+          "url": "https://www.vegvesen.no/vegprosjekter/europaveg/oslofjordforbindelsen/nyhetsarkiv/signerte-kontrakt-for-e134-oslofjordforbindelsen/",
+          "published": "2026-04-08"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:NO:jessnes-kl-at\",\"project:project:NO:kleverud-sorli-akersvika\",\"documented_project_scope\"]",
+      "from": "event:proc:NO:jessnes-kl-at",
+      "to": "project:project:NO:kleverud-sorli-akersvika",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:jessnes-kl-at",
+          "sourceId": "power",
+          "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/signerer-veidekke-bane-til-jernbaneprosjekt-mellom-jessnes-og-hamar/",
+          "published": "2026-04-30"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:NO:jessnes-kl-at\",\"theme:traction_power\",\"documented_scope_category_not_manufacturer\"]",
+      "from": "event:proc:NO:jessnes-kl-at",
+      "to": "theme:traction_power",
+      "role": "documented_scope_category_not_manufacturer",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:jessnes-kl-at",
+          "sourceId": "power",
+          "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/signerer-veidekke-bane-til-jernbaneprosjekt-mellom-jessnes-og-hamar/",
+          "published": "2026-04-30"
+        }
+      ],
+      "scope": "overhead contact line and autotransformer system",
+      "manufacturer": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:NO:moss-he05\",\"project:project:NO:sandbukta-moss-sastad\",\"documented_project_scope\"]",
+      "from": "event:proc:NO:moss-he05",
+      "to": "project:project:NO:sandbukta-moss-sastad",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:moss-he05",
+          "sourceId": "moss",
+          "url": "https://orv-banenor-no.banenor.no/prosjekter/alle-prosjekter/nytt-dobbeltspor-sandbukta-moss-sastad/2026/skanska/",
+          "published": "2026-11-11"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:NO:north-20261105\",\"project:project:NO:nord-troms-vest-finnmark-maintenance-2027\",\"documented_project_scope\"]",
+      "from": "event:proc:NO:north-20261105",
+      "to": "project:project:NO:nord-troms-vest-finnmark-maintenance-2027",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:north-20261105",
+          "sourceId": "north",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/11/disse-konkurrerer-om-a-drifte-riksveger-i-nord-troms-og-vest-finnmark/",
+          "published": "2026-11-05"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:NO:ottestad-consult\",\"project:project:NO:ottestad-espern\",\"documented_project_scope\"]",
+      "from": "event:proc:NO:ottestad-consult",
+      "to": "project:project:NO:ottestad-espern",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:ottestad-consult",
+          "sourceId": "consult",
+          "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/norconsult-tildelt-oppdrag-pa-dovrebanen/",
+          "published": "2026-02-09"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:NO:stange-sa4\",\"project:project:NO:kleverud-sorli-akersvika\",\"documented_project_scope\"]",
+      "from": "event:proc:NO:stange-sa4",
+      "to": "project:project:NO:kleverud-sorli-akersvika",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:stange-sa4",
+          "sourceId": "stange",
+          "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/skanska-er-tildelt-kontrakt-mellom-stange-nord-og-ottestad/",
+          "published": "2026-03-27"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:SE:ol31\",\"project:project:SE:ostlanken-ol31\",\"documented_project_scope\"]",
+      "from": "event:proc:SE:ol31",
+      "to": "project:project:SE:ostlanken-ol31",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol31",
+          "sourceId": "se-east",
+          "url": "https://www.trafikverket.se/om-oss/nyheter/nationella-nyheter/2026/mars/milstolpe-for-ostlanken-nar-trafikverket-tecknar-kontrakt/",
+          "published": "2026-03-12"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol31",
+          "sourceId": "se-ht",
+          "url": "https://www.hochtief.com/news-media/press-releases/press-release/hochtief-wins-eur-900-million-rail-contract-in-sweden",
+          "published": "2026-03-10"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:SE:ol32\",\"project:project:SE:ostlanken-ol32\",\"documented_project_scope\"]",
+      "from": "event:proc:SE:ol32",
+      "to": "project:project:SE:ostlanken-ol32",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol32",
+          "sourceId": "se-east",
+          "url": "https://www.trafikverket.se/om-oss/nyheter/nationella-nyheter/2026/mars/milstolpe-for-ostlanken-nar-trafikverket-tecknar-kontrakt/",
+          "published": "2026-03-12"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol32",
+          "sourceId": "se-feronord",
+          "url": "https://www.bouygues-construction.com/en/about-us/news/the-feronord-consortium-has-won-the-ol32-skavsta-contract-part-of-the-east-link-rail-project-south-of-stockholm-sweden",
+          "published": null
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:SE:pilekrogen\",\"project:project:SE:pilekrogen\",\"documented_project_scope\"]",
+      "from": "event:proc:SE:pilekrogen",
+      "to": "project:project:SE:pilekrogen",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:pilekrogen",
+          "sourceId": "se-pile",
+          "url": "https://www.trafikverket.se/vara-projekt/projekt-i-vastra-gotalands-lan/uppstallningsspar-pilekrogen/nyheter-for-projekt-xxx/entreprenor-utsedd-for-uppstallningsspar-i-pilekrogen/",
+          "published": "2026-03-30"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:SE:rison\",\"project:project:SE:rison\",\"documented_project_scope\"]",
+      "from": "event:proc:SE:rison",
+      "to": "project:project:SE:rison",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:rison",
+          "sourceId": "se-rison",
+          "url": "https://www.trafikverket.se/vara-projekt/projekt-som-stracker-sig-over-flera-lan/norrbotniabanan/nyheter-norrbotniabanan/2026/entreprenor-klar-for-arbeten-med-norrbotniabanan-vid-rison/",
+          "published": "2026-12-01"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:rison",
+          "sourceId": "fi-grk",
+          "url": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+          "published": "2026-12-01"
+        },
+        {
+          "dataset": "rr05",
+          "id": "proc:SE:rison",
+          "sourceId": "grkrison",
+          "url": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+          "published": "2026-12-01"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:TW:mackay\",\"project:project:TW:mackay\",\"documented_project_scope\"]",
+      "from": "event:proc:TW:mackay",
+      "to": "project:project:TW:mackay",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:TW:mackay",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-proteusrone-proton-therapy-system-be-located-mackay-memorial-hospital-new-taipei",
+          "published": "2026-01-27"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:proc:US:duke\",\"project:project:US:duke\",\"documented_project_scope\"]",
+      "from": "event:proc:US:duke",
+      "to": "project:project:US:duke",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:US:duke",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-major-us-academic-medical-center-install-two-proteusrone-proton-therapy",
+          "published": "2026-06-08"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"event:rr03:oslo-maint-2026\",\"project:project:NO:oslo-road-maintenance-2026\",\"documented_project_scope\"]",
+      "from": "event:rr03:oslo-maint-2026",
+      "to": "project:project:NO:oslo-road-maintenance-2026",
+      "role": "documented_project_scope",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:oslo-20260506",
+          "sourceId": "oslo-award",
+          "url": "https://www.vegvesen.no/nn/om-oss/presse/aktuelt/2026/05/presis-vegdrift-og-driftskontrakt-oslo/",
+          "published": "2026-05-06"
+        },
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:oslo-20260901",
+          "sourceId": "oslo-active",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/09/skal-sikre-beredskap-og-framkommelighet-pa-noen-av-landets-mest-trafikkerte-veier/",
+          "published": "2026-09-01"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"issuer:grk\",\"event:event:GRK:fi-electric-maintenance\",\"issuer_reported_group_exposure\"]",
+      "from": "issuer:grk",
+      "to": "event:event:GRK:fi-electric-maintenance",
+      "role": "issuer_reported_group_exposure",
+      "evidence": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:fi-electric-maintenance",
+          "sourceId": "grkmaint",
+          "url": "https://www.grk.fi/en/grk-strengthens-its-position-in-electric-track-maintenance-with-three-new-contracts/",
+          "published": "2026-12-02"
+        }
+      ],
+      "amountScope": "issuer_bundle",
+      "backlogState": "unknown",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"issuer:grk\",\"event:event:GRK:merus-keminmaa\",\"issuer_reported_group_exposure\"]",
+      "from": "issuer:grk",
+      "to": "event:event:GRK:merus-keminmaa",
+      "role": "issuer_reported_group_exposure",
+      "evidence": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:merus-keminmaa",
+          "sourceId": "grkmerus",
+          "url": "https://www.grk.fi/grk-toteuttaa-merus-powerille-energiavaraston-sahkoaseman-ja-verkkoliitynnan-keminmaalle/",
+          "published": "2026-12-09"
+        }
+      ],
+      "amountScope": "issuer_order",
+      "backlogState": "unknown",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"issuer:grk\",\"event:event:GRK:ssab-lulea-additional\",\"issuer_reported_group_exposure\"]",
+      "from": "issuer:grk",
+      "to": "event:event:GRK:ssab-lulea-additional",
+      "role": "issuer_reported_group_exposure",
+      "evidence": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:ssab-lulea-additional",
+          "sourceId": "grkssab",
+          "url": "https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/",
+          "published": "2026-11-16"
+        }
+      ],
+      "amountScope": "issuer_order",
+      "backlogState": "issuer_reports_recorded_Q4",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"issuer:grk\",\"event:proc:SE:rison\",\"issuer_reported_group_exposure\"]",
+      "from": "issuer:grk",
+      "to": "event:proc:SE:rison",
+      "role": "issuer_reported_group_exposure",
+      "evidence": [
+        {
+          "dataset": "rr05",
+          "id": "proc:SE:rison",
+          "sourceId": "grkrison",
+          "url": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+          "published": "2026-12-01"
+        }
+      ],
+      "amountScope": "issuer_order",
+      "backlogState": "expected_Q4_not_verified_recorded",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Aarsleff Rail A/S\",\"event:proc:DK:kalvebod-aarsleff\",\"reported_contractor\"]",
+      "from": "label:Aarsleff Rail A/S",
+      "to": "event:proc:DK:kalvebod-aarsleff",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:kalvebod-aarsleff",
+          "sourceId": "dk-kalvebod",
+          "url": "https://sundogbaelt.dk/forbindelser/overhalingsspor/faq/",
+          "published": null
+        }
+      ],
+      "stageVersions": [
+        "awarded_reported"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Alstom\",\"event:proc:DE:dlst-volume\",\"framework_participant\"]",
+      "from": "label:Alstom",
+      "to": "event:proc:DE:dlst-volume",
+      "role": "framework_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ratingen",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-duesseldorf-de/presseinformationen-regional/ETCS-Ausruestung-fuer-Strecke-Ratingen-Leverkusen-beauftragt-13865492",
+          "published": "2026-05-05"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ries",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Digitalisierung-der-Strecke-DB-InfraGO-baut-neue-moderne-Stellwerke-entlang-der-Riesbahn-13771556",
+          "published": "2026-03-13"
+        }
+      ],
+      "stageVersions": [
+        "volume_agreement_reported"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Alstom\",\"event:proc:DE:ratingen-alstom\",\"reported_contractor\"]",
+      "from": "label:Alstom",
+      "to": "event:proc:DE:ratingen-alstom",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:ratingen-alstom",
+          "sourceId": "de-ratingen",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-duesseldorf-de/presseinformationen-regional/ETCS-Ausruestung-fuer-Strecke-Ratingen-Leverkusen-beauftragt-13865492",
+          "published": "2026-05-05"
+        }
+      ],
+      "stageVersions": [
+        "calloff_awarded"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:AmcoGiffen\",\"event:proc:GB:portishead-bundle\",\"multi_party_contract_participant\"]",
+      "from": "label:AmcoGiffen",
+      "to": "event:proc:GB:portishead-bundle",
+      "role": "multi_party_contract_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:portishead-bundle",
+          "sourceId": "gb-port",
+          "url": "https://www.networkrailmediacentre.co.uk/news/trains-set-to-return-to-portishead-and-pill-after-60-years-as-contracts-signed-to-reopen-portishead-line",
+          "published": "2026-05-01"
+        }
+      ],
+      "stageVersions": [
+        "signed_bundle"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Anlegg Nord\",\"event:proc:NO:north-20261105\",\"shortlisted_bidder_not_award\"]",
+      "from": "label:Anlegg Nord",
+      "to": "event:proc:NO:north-20261105",
+      "role": "shortlisted_bidder_not_award",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:north-20261105",
+          "sourceId": "north",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/11/disse-konkurrerer-om-a-drifte-riksveger-i-nord-troms-og-vest-finnmark/",
+          "published": "2026-11-05"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:ArcelorMittal\",\"event:proc:GB:steel-bundle\",\"ad_hoc_supplier_no_guarantee\"]",
+      "from": "label:ArcelorMittal",
+      "to": "event:proc:GB:steel-bundle",
+      "role": "ad_hoc_supplier_no_guarantee",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:steel-bundle",
+          "sourceId": "gb-steel",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-award-new-five-year-rail-supply-contracts",
+          "published": "2025-06-24"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Balfour Beatty Rail Limited\",\"event:proc:GB:otm-bundle\",\"multi_party_contract_participant\"]",
+      "from": "label:Balfour Beatty Rail Limited",
+      "to": "event:proc:GB:otm-bundle",
+      "role": "multi_party_contract_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:otm-bundle",
+          "sourceId": "gb-otm",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-gbp-1-1-billion-contract-to-four-suppliers-for-on-track-maintenance-machines",
+          "published": "2025-04-03"
+        }
+      ],
+      "stageVersions": [
+        "awarded_bundle"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Bouygues Travaux Publics\",\"event:proc:SE:ol32\",\"collaborative_contract_party\"]",
+      "from": "label:Bouygues Travaux Publics",
+      "to": "event:proc:SE:ol32",
+      "role": "collaborative_contract_party",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol32",
+          "sourceId": "se-east",
+          "url": "https://www.trafikverket.se/om-oss/nyheter/nationella-nyheter/2026/mars/milstolpe-for-ostlanken-nar-trafikverket-tecknar-kontrakt/",
+          "published": "2026-03-12"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol32",
+          "sourceId": "se-feronord",
+          "url": "https://www.bouygues-construction.com/en/about-us/news/the-feronord-consortium-has-won-the-ol32-skavsta-contract-part-of-the-east-link-rail-project-south-of-stockholm-sweden",
+          "published": null
+        }
+      ],
+      "stageVersions": [
+        "signed_collaborative"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Bouygues Travaux Publics\",\"event:proc:SE:ol32\",\"consortium_membership_chronology_held\"]",
+      "from": "label:Bouygues Travaux Publics",
+      "to": "event:proc:SE:ol32",
+      "role": "consortium_membership_chronology_held",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol32",
+          "sourceId": "se-feronord",
+          "url": "https://www.bouygues-construction.com/en/about-us/news/the-feronord-consortium-has-won-the-ol32-skavsta-contract-part-of-the-east-link-rail-project-south-of-stockholm-sweden",
+          "published": null
+        }
+      ],
+      "consortium": "Feronord",
+      "reportedSharePct": 41.5,
+      "shareIsRevenue": false,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:British Steel\",\"event:proc:GB:steel-bundle\",\"multi_party_contract_participant\"]",
+      "from": "label:British Steel",
+      "to": "event:proc:GB:steel-bundle",
+      "role": "multi_party_contract_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:steel-bundle",
+          "sourceId": "gb-steel",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-award-new-five-year-rail-supply-contracts",
+          "published": "2025-06-24"
+        }
+      ],
+      "stageVersions": [
+        "concluded"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Catholic University of Korea / Seoul St. Mary's Hospital\",\"event:proc:KR:seoul-st-marys\",\"reported_medical_buyer\"]",
+      "from": "label:Catholic University of Korea / Seoul St. Mary's Hospital",
+      "to": "event:proc:KR:seoul-st-marys",
+      "role": "reported_medical_buyer",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:KR:seoul-st-marys",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-three-room-proteusrplus-solution-be-installed-seoul-st-marys-hospital",
+          "published": "2025-12-26"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Colas Rail Limited\",\"event:proc:GB:otm-bundle\",\"multi_party_contract_participant\"]",
+      "from": "label:Colas Rail Limited",
+      "to": "event:proc:GB:otm-bundle",
+      "role": "multi_party_contract_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:otm-bundle",
+          "sourceId": "gb-otm",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-gbp-1-1-billion-contract-to-four-suppliers-for-on-track-maintenance-machines",
+          "published": "2025-04-03"
+        }
+      ],
+      "stageVersions": [
+        "awarded_bundle"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Colas Rail\",\"event:proc:GB:portishead-bundle\",\"multi_party_contract_participant\"]",
+      "from": "label:Colas Rail",
+      "to": "event:proc:GB:portishead-bundle",
+      "role": "multi_party_contract_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:portishead-bundle",
+          "sourceId": "gb-port",
+          "url": "https://www.networkrailmediacentre.co.uk/news/trains-set-to-return-to-portishead-and-pill-after-60-years-as-contracts-signed-to-reopen-portishead-line",
+          "published": "2026-05-01"
+        }
+      ],
+      "stageVersions": [
+        "signed_bundle"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Colas Rail\",\"event:proc:SE:ol32\",\"consortium_membership_chronology_held\"]",
+      "from": "label:Colas Rail",
+      "to": "event:proc:SE:ol32",
+      "role": "consortium_membership_chronology_held",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol32",
+          "sourceId": "se-feronord",
+          "url": "https://www.bouygues-construction.com/en/about-us/news/the-feronord-consortium-has-won-the-ol32-skavsta-contract-part-of-the-east-link-rail-project-south-of-stockholm-sweden",
+          "published": null
+        }
+      ],
+      "consortium": "Feronord",
+      "reportedSharePct": 11.5,
+      "shareIsRevenue": false,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Consto\",\"event:NO:skien-consto\",\"reported_medical_supplier\"]",
+      "from": "label:Consto",
+      "to": "event:NO:skien-consto",
+      "role": "reported_medical_supplier",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "NO:skien-consto",
+          "url": "https://www.sykehusbygg.no/nyheter/kontrakt-inngatt-med-entreprenor-for-nytt-stralesenter/",
+          "published": null
+        }
+      ],
+      "stage": "signed as reported by project owner",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Dokka Entreprenør AS\",\"event:proc:NO:aasland-20261203\",\"reported_contractor\"]",
+      "from": "label:Dokka Entreprenør AS",
+      "to": "event:proc:NO:aasland-20261203",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:aasland-20261203",
+          "sourceId": "aasland",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/12/bygger-dognhvileplass-for-52-vogntog-pa-asland-ved-e6-i-oslo/",
+          "published": "2026-12-03"
+        }
+      ],
+      "stageVersions": [
+        "contract_concluded"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Duke University Health System\",\"event:proc:US:duke\",\"reported_medical_buyer\"]",
+      "from": "label:Duke University Health System",
+      "to": "event:proc:US:duke",
+      "role": "reported_medical_buyer",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:US:duke",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-major-us-academic-medical-center-install-two-proteusrone-proton-therapy",
+          "published": "2026-06-08"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Elecnor\",\"event:proc:DK:femern-transformer\",\"reported_contractor\"]",
+      "from": "label:Elecnor",
+      "to": "event:proc:DK:femern-transformer",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-transformer",
+          "sourceId": "dk-femern",
+          "url": "https://femern.com/the-construction/the-contractors-on-the-fehmarnbelt-tunnel/",
+          "published": null
+        }
+      ],
+      "stageVersions": [
+        "signed_reported"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Elekta Limited\",\"event:GB:ocds-h6vhtk-0552a5\",\"reported_medical_supplier\"]",
+      "from": "label:Elekta Limited",
+      "to": "event:GB:ocds-h6vhtk-0552a5",
+      "role": "reported_medical_supplier",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "GB:ocds-h6vhtk-0552a5",
+          "url": "https://www.find-tender.service.gov.uk/Notice/041061-2025/PDF",
+          "published": null
+        }
+      ],
+      "stage": "signed contract details",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Femern SICE Cobra consortium\",\"event:proc:DK:femern-em\",\"reported_contractor\"]",
+      "from": "label:Femern SICE Cobra consortium",
+      "to": "event:proc:DK:femern-em",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-em",
+          "sourceId": "dk-femern",
+          "url": "https://femern.com/the-construction/the-contractors-on-the-fehmarnbelt-tunnel/",
+          "published": null
+        }
+      ],
+      "stageVersions": [
+        "signed_reported"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Finnish Transport Infrastructure Agency\",\"event:event:GRK:fi-electric-maintenance\",\"reported_issuer_customer\"]",
+      "from": "label:Finnish Transport Infrastructure Agency",
+      "to": "event:event:GRK:fi-electric-maintenance",
+      "role": "reported_issuer_customer",
+      "evidence": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:fi-electric-maintenance",
+          "sourceId": "grkmaint",
+          "url": "https://www.grk.fi/en/grk-strengthens-its-position-in-electric-track-maintenance-with-three-new-contracts/",
+          "published": "2026-12-02"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:FLC consortium\",\"event:proc:DK:femern-civil\",\"reported_contractor\"]",
+      "from": "label:FLC consortium",
+      "to": "event:proc:DK:femern-civil",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-civil",
+          "sourceId": "dk-femern",
+          "url": "https://femern.com/the-construction/the-contractors-on-the-fehmarnbelt-tunnel/",
+          "published": null
+        }
+      ],
+      "stageVersions": [
+        "effective_reported"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Government of Assam\",\"event:proc:IN:assam\",\"reported_medical_buyer\"]",
+      "from": "label:Government of Assam",
+      "to": "event:proc:IN:assam",
+      "role": "reported_medical_buyer",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:IN:assam",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-government-assam-indias-first-state-run-proton-therapy-center",
+          "published": "2026-11-05"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:GRK Sverige AB\",\"event:proc:SE:rison\",\"reported_contractor\"]",
+      "from": "label:GRK Sverige AB",
+      "to": "event:proc:SE:rison",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:rison",
+          "sourceId": "se-rison",
+          "url": "https://www.trafikverket.se/vara-projekt/projekt-som-stracker-sig-over-flera-lan/norrbotniabanan/nyheter-norrbotniabanan/2026/entreprenor-klar-for-arbeten-med-norrbotniabanan-vid-rison/",
+          "published": "2026-12-01"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:rison",
+          "sourceId": "fi-grk",
+          "url": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+          "published": "2026-12-01"
+        },
+        {
+          "dataset": "rr05",
+          "id": "proc:SE:rison",
+          "sourceId": "grkrison",
+          "url": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+          "published": "2026-12-01"
+        }
+      ],
+      "stageVersions": [
+        "signed"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Helse Sør-Øst RHF\",\"event:NO:skien-consto\",\"reported_medical_buyer\"]",
+      "from": "label:Helse Sør-Øst RHF",
+      "to": "event:NO:skien-consto",
+      "role": "reported_medical_buyer",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "NO:skien-consto",
+          "url": "https://www.sykehusbygg.no/nyheter/kontrakt-inngatt-med-entreprenor-for-nytt-stralesenter/",
+          "published": null
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Hitachi Rail\",\"event:proc:DE:dlst-volume\",\"framework_participant\"]",
+      "from": "label:Hitachi Rail",
+      "to": "event:proc:DE:dlst-volume",
+      "role": "framework_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ratingen",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-duesseldorf-de/presseinformationen-regional/ETCS-Ausruestung-fuer-Strecke-Ratingen-Leverkusen-beauftragt-13865492",
+          "published": "2026-05-05"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ries",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Digitalisierung-der-Strecke-DB-InfraGO-baut-neue-moderne-Stellwerke-entlang-der-Riesbahn-13771556",
+          "published": "2026-03-13"
+        }
+      ],
+      "stageVersions": [
+        "volume_agreement_reported"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Hitachi Rail\",\"event:proc:DE:ries-hitachi\",\"reported_contractor\"]",
+      "from": "label:Hitachi Rail",
+      "to": "event:proc:DE:ries-hitachi",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:ries-hitachi",
+          "sourceId": "de-ries",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Digitalisierung-der-Strecke-DB-InfraGO-baut-neue-moderne-Stellwerke-entlang-der-Riesbahn-13771556",
+          "published": "2026-03-13"
+        }
+      ],
+      "stageVersions": [
+        "calloff_awarded"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:HOCHTIEF Infrastructure GmbH Tyskland Sverige Filial\",\"event:proc:SE:ol31\",\"collaborative_contract_party\"]",
+      "from": "label:HOCHTIEF Infrastructure GmbH Tyskland Sverige Filial",
+      "to": "event:proc:SE:ol31",
+      "role": "collaborative_contract_party",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol31",
+          "sourceId": "se-east",
+          "url": "https://www.trafikverket.se/om-oss/nyheter/nationella-nyheter/2026/mars/milstolpe-for-ostlanken-nar-trafikverket-tecknar-kontrakt/",
+          "published": "2026-03-12"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol31",
+          "sourceId": "se-ht",
+          "url": "https://www.hochtief.com/news-media/press-releases/press-release/hochtief-wins-eur-900-million-rail-contract-in-sweden",
+          "published": "2026-03-10"
+        }
+      ],
+      "stageVersions": [
+        "signed_collaborative"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:IBA\",\"event:proc:IN:assam\",\"reported_medical_supplier\"]",
+      "from": "label:IBA",
+      "to": "event:proc:IN:assam",
+      "role": "reported_medical_supplier",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:IN:assam",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-government-assam-indias-first-state-run-proton-therapy-center",
+          "published": "2026-11-05"
+        }
+      ],
+      "stage": "supplier-reported signed agreement",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:IBA\",\"event:proc:IT:rome-ifo\",\"reported_medical_supplier\"]",
+      "from": "label:IBA",
+      "to": "event:proc:IT:rome-ifo",
+      "role": "reported_medical_supplier",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:IT:rome-ifo",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-install-first-proton-therapy-center-central-italy-rome",
+          "published": "2026-09-29"
+        }
+      ],
+      "stage": "supplier-reported signed agreement",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:IBA\",\"event:proc:KR:seoul-st-marys\",\"reported_medical_supplier\"]",
+      "from": "label:IBA",
+      "to": "event:proc:KR:seoul-st-marys",
+      "role": "reported_medical_supplier",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:KR:seoul-st-marys",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-three-room-proteusrplus-solution-be-installed-seoul-st-marys-hospital",
+          "published": "2025-12-26"
+        }
+      ],
+      "stage": "supplier-reported signed agreement",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:IBA\",\"event:proc:TW:mackay\",\"reported_medical_supplier\"]",
+      "from": "label:IBA",
+      "to": "event:proc:TW:mackay",
+      "role": "reported_medical_supplier",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:TW:mackay",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-proteusrone-proton-therapy-system-be-located-mackay-memorial-hospital-new-taipei",
+          "published": "2026-01-27"
+        }
+      ],
+      "stage": "supplier-reported signed agreement",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:IBA\",\"event:proc:US:duke\",\"reported_medical_supplier\"]",
+      "from": "label:IBA",
+      "to": "event:proc:US:duke",
+      "role": "reported_medical_supplier",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:US:duke",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-major-us-academic-medical-center-install-two-proteusrone-proton-therapy",
+          "published": "2026-06-08"
+        }
+      ],
+      "stage": "supplier-reported signed agreement",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Infrakraft\",\"event:proc:SE:ol32\",\"consortium_membership_chronology_held\"]",
+      "from": "label:Infrakraft",
+      "to": "event:proc:SE:ol32",
+      "role": "consortium_membership_chronology_held",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol32",
+          "sourceId": "se-feronord",
+          "url": "https://www.bouygues-construction.com/en/about-us/news/the-feronord-consortium-has-won-the-ol32-skavsta-contract-part-of-the-east-link-rail-project-south-of-stockholm-sweden",
+          "published": null
+        }
+      ],
+      "consortium": "Feronord",
+      "reportedSharePct": 47,
+      "shareIsRevenue": false,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Istituti Fisioterapici Ospitalieri\",\"event:proc:IT:rome-ifo\",\"reported_medical_buyer\"]",
+      "from": "label:Istituti Fisioterapici Ospitalieri",
+      "to": "event:proc:IT:rome-ifo",
+      "role": "reported_medical_buyer",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:IT:rome-ifo",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-install-first-proton-therapy-center-central-italy-rome",
+          "published": "2026-09-29"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:MacKay Memorial Hospital\",\"event:proc:TW:mackay\",\"reported_medical_buyer\"]",
+      "from": "label:MacKay Memorial Hospital",
+      "to": "event:proc:TW:mackay",
+      "role": "reported_medical_buyer",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "proc:TW:mackay",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-proteusrone-proton-therapy-system-be-located-mackay-memorial-hospital-new-taipei",
+          "published": "2026-01-27"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:MerMec Deutschland GmbH\",\"event:proc:DE:dlst-volume\",\"framework_participant\"]",
+      "from": "label:MerMec Deutschland GmbH",
+      "to": "event:proc:DE:dlst-volume",
+      "role": "framework_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ratingen",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-duesseldorf-de/presseinformationen-regional/ETCS-Ausruestung-fuer-Strecke-Ratingen-Leverkusen-beauftragt-13865492",
+          "published": "2026-05-05"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ries",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Digitalisierung-der-Strecke-DB-InfraGO-baut-neue-moderne-Stellwerke-entlang-der-Riesbahn-13771556",
+          "published": "2026-03-13"
+        }
+      ],
+      "stageVersions": [
+        "volume_agreement_reported"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Merus Power Oyj\",\"event:event:GRK:merus-keminmaa\",\"reported_issuer_customer\"]",
+      "from": "label:Merus Power Oyj",
+      "to": "event:event:GRK:merus-keminmaa",
+      "role": "reported_issuer_customer",
+      "evidence": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:merus-keminmaa",
+          "sourceId": "grkmerus",
+          "url": "https://www.grk.fi/grk-toteuttaa-merus-powerille-energiavaraston-sahkoaseman-ja-verkkoliitynnan-keminmaalle/",
+          "published": "2026-12-09"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Morgan Sindall Infrastructure\",\"event:proc:GB:portishead-bundle\",\"multi_party_contract_participant\"]",
+      "from": "label:Morgan Sindall Infrastructure",
+      "to": "event:proc:GB:portishead-bundle",
+      "role": "multi_party_contract_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:portishead-bundle",
+          "sourceId": "gb-port",
+          "url": "https://www.networkrailmediacentre.co.uk/news/trains-set-to-return-to-portishead-and-pill-after-60-years-as-contracts-signed-to-reopen-portishead-line",
+          "published": "2026-05-01"
+        }
+      ],
+      "stageVersions": [
+        "signed_bundle"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Munck Havne & Anlæg\",\"event:proc:DK:oresund-phase1\",\"reported_contractor\"]",
+      "from": "label:Munck Havne & Anlæg",
+      "to": "event:proc:DK:oresund-phase1",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:oresund-phase1",
+          "sourceId": "dk-motorway",
+          "url": "https://sundogbaelt.dk/en/news-press/news/2025/munck-havne-anlaeg-wins-contract-for-motorway-expansion/",
+          "published": "2025-12-10"
+        }
+      ],
+      "stageVersions": [
+        "awarded"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:NHS Greater Glasgow and Clyde\",\"event:GB:ocds-h6vhtk-03c244\",\"reported_medical_buyer\"]",
+      "from": "label:NHS Greater Glasgow and Clyde",
+      "to": "event:GB:ocds-h6vhtk-03c244",
+      "role": "reported_medical_buyer",
+      "evidence": [
+        {
+          "dataset": "med19",
+          "id": "GB:ocds-h6vhtk-03c244",
+          "url": "https://www.find-tender.service.gov.uk/Notice/037670-2023/PDF",
+          "published": "2023-12-21"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:NHS Lothian\",\"event:GB:ocds-h6vhtk-03eff9\",\"reported_medical_buyer\"]",
+      "from": "label:NHS Lothian",
+      "to": "event:GB:ocds-h6vhtk-03eff9",
+      "role": "reported_medical_buyer",
+      "evidence": [
+        {
+          "dataset": "med19",
+          "id": "GB:ocds-h6vhtk-03eff9",
+          "url": "https://www.find-tender.service.gov.uk/Notice/003494-2024/PDF",
+          "published": "2024-02-02"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Norconsult\",\"event:proc:NO:ottestad-consult\",\"reported_contractor\"]",
+      "from": "label:Norconsult",
+      "to": "event:proc:NO:ottestad-consult",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:ottestad-consult",
+          "sourceId": "consult",
+          "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/norconsult-tildelt-oppdrag-pa-dovrebanen/",
+          "published": "2026-02-09"
+        }
+      ],
+      "stageVersions": [
+        "awarded"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Peab Sverige AB\",\"event:proc:SE:pilekrogen\",\"reported_contractor\"]",
+      "from": "label:Peab Sverige AB",
+      "to": "event:proc:SE:pilekrogen",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:pilekrogen",
+          "sourceId": "se-pile",
+          "url": "https://www.trafikverket.se/vara-projekt/projekt-i-vastra-gotalands-lan/uppstallningsspar-pilekrogen/nyheter-for-projekt-xxx/entreprenor-utsedd-for-uppstallningsspar-i-pilekrogen/",
+          "published": "2026-03-30"
+        }
+      ],
+      "stageVersions": [
+        "signed_reported"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Presis Vegdrift AS\",\"event:rr03:oslo-maint-2026\",\"reported_contractor\"]",
+      "from": "label:Presis Vegdrift AS",
+      "to": "event:rr03:oslo-maint-2026",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:oslo-20260506",
+          "sourceId": "oslo-award",
+          "url": "https://www.vegvesen.no/nn/om-oss/presse/aktuelt/2026/05/presis-vegdrift-og-driftskontrakt-oslo/",
+          "published": "2026-05-06"
+        },
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:oslo-20260901",
+          "sourceId": "oslo-active",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/09/skal-sikre-beredskap-og-framkommelighet-pa-noen-av-landets-mest-trafikkerte-veier/",
+          "published": "2026-09-01"
+        }
+      ],
+      "stageVersions": [
+        "selected_standstill",
+        "commenced"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Presis Vegdrift\",\"event:proc:NO:north-20261105\",\"shortlisted_bidder_not_award\"]",
+      "from": "label:Presis Vegdrift",
+      "to": "event:proc:NO:north-20261105",
+      "role": "shortlisted_bidder_not_award",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:north-20261105",
+          "sourceId": "north",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/11/disse-konkurrerer-om-a-drifte-riksveger-i-nord-troms-og-vest-finnmark/",
+          "published": "2026-11-05"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Royal Berkshire NHS Foundation Trust\",\"event:GB:ocds-h6vhtk-0552a5\",\"reported_medical_buyer\"]",
+      "from": "label:Royal Berkshire NHS Foundation Trust",
+      "to": "event:GB:ocds-h6vhtk-0552a5",
+      "role": "reported_medical_buyer",
+      "evidence": [
+        {
+          "dataset": "med18",
+          "id": "GB:ocds-h6vhtk-0552a5",
+          "url": "https://www.find-tender.service.gov.uk/Notice/041061-2025/PDF",
+          "published": null
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Saarstahl Rail\",\"event:proc:GB:steel-bundle\",\"multi_party_contract_participant\"]",
+      "from": "label:Saarstahl Rail",
+      "to": "event:proc:GB:steel-bundle",
+      "role": "multi_party_contract_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:steel-bundle",
+          "sourceId": "gb-steel",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-award-new-five-year-rail-supply-contracts",
+          "published": "2025-06-24"
+        }
+      ],
+      "stageVersions": [
+        "concluded"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Siemens Mobility and LEONHARD WEISS consortium\",\"event:proc:DE:dlst-volume\",\"framework_participant\"]",
+      "from": "label:Siemens Mobility and LEONHARD WEISS consortium",
+      "to": "event:proc:DE:dlst-volume",
+      "role": "framework_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ratingen",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-duesseldorf-de/presseinformationen-regional/ETCS-Ausruestung-fuer-Strecke-Ratingen-Leverkusen-beauftragt-13865492",
+          "published": "2026-05-05"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ries",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Digitalisierung-der-Strecke-DB-InfraGO-baut-neue-moderne-Stellwerke-entlang-der-Riesbahn-13771556",
+          "published": "2026-03-13"
+        }
+      ],
+      "stageVersions": [
+        "volume_agreement_reported"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Skanska\",\"event:proc:NO:moss-he05\",\"reported_contractor\"]",
+      "from": "label:Skanska",
+      "to": "event:proc:NO:moss-he05",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:moss-he05",
+          "sourceId": "moss",
+          "url": "https://orv-banenor-no.banenor.no/prosjekter/alle-prosjekter/nytt-dobbeltspor-sandbukta-moss-sastad/2026/skanska/",
+          "published": "2026-11-11"
+        }
+      ],
+      "stageVersions": [
+        "signed"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Skanska\",\"event:proc:NO:stange-sa4\",\"reported_contractor\"]",
+      "from": "label:Skanska",
+      "to": "event:proc:NO:stange-sa4",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:stange-sa4",
+          "sourceId": "stange",
+          "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/skanska-er-tildelt-kontrakt-mellom-stange-nord-og-ottestad/",
+          "published": "2026-03-27"
+        }
+      ],
+      "stageVersions": [
+        "awarded_standstill"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:SSAB\",\"event:event:GRK:ssab-lulea-additional\",\"reported_issuer_customer\"]",
+      "from": "label:SSAB",
+      "to": "event:event:GRK:ssab-lulea-additional",
+      "role": "reported_issuer_customer",
+      "evidence": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:ssab-lulea-additional",
+          "sourceId": "grkssab",
+          "url": "https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/",
+          "published": "2026-11-16"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:St1\",\"event:proc:NO:aasland-20261203\",\"separate_reported_operator\"]",
+      "from": "label:St1",
+      "to": "event:proc:NO:aasland-20261203",
+      "role": "separate_reported_operator",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:aasland-20261203",
+          "sourceId": "aasland",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/12/bygger-dognhvileplass-for-52-vogntog-pa-asland-ved-e6-i-oslo/",
+          "published": "2026-12-03"
+        }
+      ],
+      "reportedRole": "separate charging installation and operator",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Swietelsky Babcock Rail\",\"event:proc:GB:otm-bundle\",\"multi_party_contract_participant\"]",
+      "from": "label:Swietelsky Babcock Rail",
+      "to": "event:proc:GB:otm-bundle",
+      "role": "multi_party_contract_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:otm-bundle",
+          "sourceId": "gb-otm",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-gbp-1-1-billion-contract-to-four-suppliers-for-on-track-maintenance-machines",
+          "published": "2025-04-03"
+        }
+      ],
+      "stageVersions": [
+        "awarded_bundle"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Varian Medical Systems UK Ltd\",\"event:GB:ocds-h6vhtk-03c244\",\"reported_medical_supplier\"]",
+      "from": "label:Varian Medical Systems UK Ltd",
+      "to": "event:GB:ocds-h6vhtk-03c244",
+      "role": "reported_medical_supplier",
+      "evidence": [
+        {
+          "dataset": "med19",
+          "id": "GB:ocds-h6vhtk-03c244",
+          "url": "https://www.find-tender.service.gov.uk/Notice/037670-2023/PDF",
+          "published": "2023-12-21"
+        }
+      ],
+      "stage": "official contract award",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Varian Medical Systems UK Ltd\",\"event:GB:ocds-h6vhtk-03eff9\",\"reported_medical_supplier\"]",
+      "from": "label:Varian Medical Systems UK Ltd",
+      "to": "event:GB:ocds-h6vhtk-03eff9",
+      "role": "reported_medical_supplier",
+      "evidence": [
+        {
+          "dataset": "med19",
+          "id": "GB:ocds-h6vhtk-03eff9",
+          "url": "https://www.find-tender.service.gov.uk/Notice/003494-2024/PDF",
+          "published": "2024-02-02"
+        }
+      ],
+      "stage": "official contract award",
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Veidekke Bane\",\"event:proc:NO:jessnes-kl-at\",\"reported_contractor\"]",
+      "from": "label:Veidekke Bane",
+      "to": "event:proc:NO:jessnes-kl-at",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:jessnes-kl-at",
+          "sourceId": "power",
+          "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/signerer-veidekke-bane-til-jernbaneprosjekt-mellom-jessnes-og-hamar/",
+          "published": "2026-04-30"
+        }
+      ],
+      "stageVersions": [
+        "contract_announced"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Veidekke Entreprenør AS\",\"event:proc:NO:e134-20260408\",\"reported_contractor\"]",
+      "from": "label:Veidekke Entreprenør AS",
+      "to": "event:proc:NO:e134-20260408",
+      "role": "reported_contractor",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:e134-20260408",
+          "sourceId": "e134",
+          "url": "https://www.vegvesen.no/vegprosjekter/europaveg/oslofjordforbindelsen/nyhetsarkiv/signerte-kontrakt-for-e134-oslofjordforbindelsen/",
+          "published": "2026-04-08"
+        }
+      ],
+      "stageVersions": [
+        "signed"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Veidekke\",\"event:proc:NO:north-20261105\",\"shortlisted_bidder_not_award\"]",
+      "from": "label:Veidekke",
+      "to": "event:proc:NO:north-20261105",
+      "role": "shortlisted_bidder_not_award",
+      "evidence": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:north-20261105",
+          "sourceId": "north",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/11/disse-konkurrerer-om-a-drifte-riksveger-i-nord-troms-og-vest-finnmark/",
+          "published": "2026-11-05"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:Voestalpine\",\"event:proc:GB:steel-bundle\",\"multi_party_contract_participant\"]",
+      "from": "label:Voestalpine",
+      "to": "event:proc:GB:steel-bundle",
+      "role": "multi_party_contract_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:steel-bundle",
+          "sourceId": "gb-steel",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-award-new-five-year-rail-supply-contracts",
+          "published": "2025-06-24"
+        }
+      ],
+      "stageVersions": [
+        "concluded"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:VolkerRail Specialist Businesses Limited\",\"event:proc:GB:otm-bundle\",\"multi_party_contract_participant\"]",
+      "from": "label:VolkerRail Specialist Businesses Limited",
+      "to": "event:proc:GB:otm-bundle",
+      "role": "multi_party_contract_participant",
+      "evidence": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:otm-bundle",
+          "sourceId": "gb-otm",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-gbp-1-1-billion-contract-to-four-suppliers-for-on-track-maintenance-machines",
+          "published": "2025-04-03"
+        }
+      ],
+      "stageVersions": [
+        "awarded_bundle"
+      ],
+      "individualAllocation": null,
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "[\"label:VR Group\",\"event:event:GRK:fi-electric-maintenance\",\"reported_issuer_customer\"]",
+      "from": "label:VR Group",
+      "to": "event:event:GRK:fi-electric-maintenance",
+      "role": "reported_issuer_customer",
+      "evidence": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:fi-electric-maintenance",
+          "sourceId": "grkmaint",
+          "url": "https://www.grk.fi/en/grk-strengthens-its-position-in-electric-track-maintenance-with-three-new-contracts/",
+          "published": "2026-12-02"
+        }
+      ],
+      "attributableRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "events": [
+    {
+      "id": "event:GRK:fi-electric-maintenance",
+      "node": "event:event:GRK:fi-electric-maintenance",
+      "versions": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:fi-electric-maintenance",
+          "status": "three_contract_bundle"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:fi-electric-maintenance",
+          "sourceId": "grkmaint",
+          "url": "https://www.grk.fi/en/grk-strengthens-its-position-in-electric-track-maintenance-with-three-new-contracts/",
+          "published": "2026-12-02"
+        }
+      ],
+      "projectId": null,
+      "amount": {
+        "value": 10,
+        "currency": "EUR",
+        "unit": "million",
+        "precision": "close_to",
+        "classification": "three_contract_bundle"
+      },
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:GRK:merus-keminmaa",
+      "node": "event:event:GRK:merus-keminmaa",
+      "versions": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:merus-keminmaa",
+          "status": "new_contract_reported"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:merus-keminmaa",
+          "sourceId": "grkmerus",
+          "url": "https://www.grk.fi/grk-toteuttaa-merus-powerille-energiavaraston-sahkoaseman-ja-verkkoliitynnan-keminmaalle/",
+          "published": "2026-12-09"
+        }
+      ],
+      "projectId": null,
+      "amount": {
+        "value": 5.5,
+        "currency": "EUR",
+        "unit": "million",
+        "precision": "approximate",
+        "classification": "new_contract_reported"
+      },
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "event:GRK:ssab-lulea-additional",
+      "node": "event:event:GRK:ssab-lulea-additional",
+      "versions": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:ssab-lulea-additional",
+          "status": "new_additional_contract"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr05",
+          "id": "event:GRK:ssab-lulea-additional",
+          "sourceId": "grkssab",
+          "url": "https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/",
+          "published": "2026-11-16"
+        }
+      ],
+      "projectId": null,
+      "amount": {
+        "value": 25,
+        "currency": "EUR",
+        "unit": "million",
+        "precision": "approximate_preliminary",
+        "classification": "new_additional_contract"
+      },
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "GB:ocds-h6vhtk-03c244",
+      "node": "event:GB:ocds-h6vhtk-03c244",
+      "versions": [
+        {
+          "dataset": "med19",
+          "id": "GB:ocds-h6vhtk-03c244",
+          "status": "official contract award"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "med19",
+          "id": "GB:ocds-h6vhtk-03c244",
+          "url": "https://www.find-tender.service.gov.uk/Notice/037670-2023/PDF",
+          "published": "2023-12-21"
+        }
+      ],
+      "projectId": null,
+      "amount": {
+        "value": 5820000,
+        "currency": "GBP",
+        "taxBasis": "excluding VAT",
+        "classification": "reported_contract_value"
+      },
+      "actualRevenue": null,
+      "scope": "two replacement linear accelerators at Beatson West of Scotland Cancer Centre",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "GB:ocds-h6vhtk-03eff9",
+      "node": "event:GB:ocds-h6vhtk-03eff9",
+      "versions": [
+        {
+          "dataset": "med19",
+          "id": "GB:ocds-h6vhtk-03eff9",
+          "status": "official contract award"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "med19",
+          "id": "GB:ocds-h6vhtk-03eff9",
+          "url": "https://www.find-tender.service.gov.uk/Notice/003494-2024/PDF",
+          "published": "2024-02-02"
+        }
+      ],
+      "projectId": null,
+      "amount": {
+        "value": 3397000,
+        "currency": "GBP",
+        "taxBasis": "excluding VAT",
+        "classification": "reported_contract_value"
+      },
+      "actualRevenue": null,
+      "scope": "one replacement linear accelerator and turnkey installation at Edinburgh Cancer Centre",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "GB:ocds-h6vhtk-0552a5",
+      "node": "event:GB:ocds-h6vhtk-0552a5",
+      "versions": [
+        {
+          "dataset": "med18",
+          "id": "GB:ocds-h6vhtk-0552a5",
+          "status": "signed contract details"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "med18",
+          "id": "GB:ocds-h6vhtk-0552a5",
+          "url": "https://www.find-tender.service.gov.uk/Notice/041061-2025/PDF",
+          "published": null
+        }
+      ],
+      "projectId": null,
+      "amount": {
+        "value": 3710135.75,
+        "currency": "GBP",
+        "taxBasis": "excluding VAT",
+        "classification": "reported_contract_value"
+      },
+      "actualRevenue": null,
+      "scope": "maintenance, software and training at two sites",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "NO:skien-consto",
+      "node": "event:NO:skien-consto",
+      "versions": [
+        {
+          "dataset": "med18",
+          "id": "NO:skien-consto",
+          "status": "signed as reported by project owner"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "med18",
+          "id": "NO:skien-consto",
+          "url": "https://www.sykehusbygg.no/nyheter/kontrakt-inngatt-med-entreprenor-for-nytt-stralesenter/",
+          "published": null
+        }
+      ],
+      "projectId": "project:NO:skien-radiotherapy",
+      "amount": null,
+      "actualRevenue": null,
+      "scope": "construction collaboration",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:DE:dlst-volume",
+      "node": "event:proc:DE:dlst-volume",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "status": "volume_agreement_reported"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ratingen",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-duesseldorf-de/presseinformationen-regional/ETCS-Ausruestung-fuer-Strecke-Ratingen-Leverkusen-beauftragt-13865492",
+          "published": "2026-05-05"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:dlst-volume",
+          "sourceId": "de-ries",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Digitalisierung-der-Strecke-DB-InfraGO-baut-neue-moderne-Stellwerke-entlang-der-Riesbahn-13771556",
+          "published": "2026-03-13"
+        }
+      ],
+      "projectId": "project:DE:dlst-volume",
+      "amount": {
+        "value": 6300000000,
+        "currency": "EUR",
+        "classification": "shared_volume_agreement",
+        "precision": "reported",
+        "vat": "not_stated",
+        "additiveAcrossRecords": false
+      },
+      "amountScope": "shared_volume_agreement",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:DE:ratingen-alstom",
+      "node": "event:proc:DE:ratingen-alstom",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:ratingen-alstom",
+          "status": "calloff_awarded"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:ratingen-alstom",
+          "sourceId": "de-ratingen",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-duesseldorf-de/presseinformationen-regional/ETCS-Ausruestung-fuer-Strecke-Ratingen-Leverkusen-beauftragt-13865492",
+          "published": "2026-05-05"
+        }
+      ],
+      "projectId": "project:DE:ratingen-leverkusen",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:DE:ries-hitachi",
+      "node": "event:proc:DE:ries-hitachi",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:ries-hitachi",
+          "status": "calloff_awarded"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DE:ries-hitachi",
+          "sourceId": "de-ries",
+          "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Digitalisierung-der-Strecke-DB-InfraGO-baut-neue-moderne-Stellwerke-entlang-der-Riesbahn-13771556",
+          "published": "2026-03-13"
+        }
+      ],
+      "projectId": "project:DE:riesbahn",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:DK:femern-civil",
+      "node": "event:proc:DK:femern-civil",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-civil",
+          "status": "effective_reported"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-civil",
+          "sourceId": "dk-femern",
+          "url": "https://femern.com/the-construction/the-contractors-on-the-fehmarnbelt-tunnel/",
+          "published": null
+        }
+      ],
+      "projectId": "project:DK:fehmarnbelt",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:DK:femern-em",
+      "node": "event:proc:DK:femern-em",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-em",
+          "status": "signed_reported"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-em",
+          "sourceId": "dk-femern",
+          "url": "https://femern.com/the-construction/the-contractors-on-the-fehmarnbelt-tunnel/",
+          "published": null
+        }
+      ],
+      "projectId": "project:DK:fehmarnbelt",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:DK:femern-transformer",
+      "node": "event:proc:DK:femern-transformer",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-transformer",
+          "status": "signed_reported"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:femern-transformer",
+          "sourceId": "dk-femern",
+          "url": "https://femern.com/the-construction/the-contractors-on-the-fehmarnbelt-tunnel/",
+          "published": null
+        }
+      ],
+      "projectId": "project:DK:fehmarnbelt",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:DK:kalvebod-aarsleff",
+      "node": "event:proc:DK:kalvebod-aarsleff",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:kalvebod-aarsleff",
+          "status": "awarded_reported"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:kalvebod-aarsleff",
+          "sourceId": "dk-kalvebod",
+          "url": "https://sundogbaelt.dk/forbindelser/overhalingsspor/faq/",
+          "published": null
+        }
+      ],
+      "projectId": "project:DK:kalvebod",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:DK:oresund-phase1",
+      "node": "event:proc:DK:oresund-phase1",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:oresund-phase1",
+          "status": "awarded"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:DK:oresund-phase1",
+          "sourceId": "dk-motorway",
+          "url": "https://sundogbaelt.dk/en/news-press/news/2025/munck-havne-anlaeg-wins-contract-for-motorway-expansion/",
+          "published": "2025-12-10"
+        }
+      ],
+      "projectId": "project:DK:oresund-motorway",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:GB:otm-bundle",
+      "node": "event:proc:GB:otm-bundle",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:otm-bundle",
+          "status": "awarded_bundle"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:otm-bundle",
+          "sourceId": "gb-otm",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-gbp-1-1-billion-contract-to-four-suppliers-for-on-track-maintenance-machines",
+          "published": "2025-04-03"
+        }
+      ],
+      "projectId": "project:GB:otm-2025",
+      "amount": {
+        "value": 1100000000,
+        "currency": "GBP",
+        "classification": "combined_contracts_upper_value",
+        "precision": "reported",
+        "vat": "not_stated",
+        "additiveAcrossRecords": false
+      },
+      "amountScope": "combined_contracts_upper_value",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:GB:portishead-bundle",
+      "node": "event:proc:GB:portishead-bundle",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:portishead-bundle",
+          "status": "signed_bundle"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:portishead-bundle",
+          "sourceId": "gb-port",
+          "url": "https://www.networkrailmediacentre.co.uk/news/trains-set-to-return-to-portishead-and-pill-after-60-years-as-contracts-signed-to-reopen-portishead-line",
+          "published": "2026-05-01"
+        }
+      ],
+      "projectId": "project:GB:portishead",
+      "amount": {
+        "value": 200000000,
+        "currency": "GBP",
+        "classification": "combined_three_contracts",
+        "precision": "reported",
+        "vat": "not_stated",
+        "additiveAcrossRecords": false
+      },
+      "amountScope": "combined_three_contracts",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:GB:steel-bundle",
+      "node": "event:proc:GB:steel-bundle",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:steel-bundle",
+          "status": "concluded"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:GB:steel-bundle",
+          "sourceId": "gb-steel",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-award-new-five-year-rail-supply-contracts",
+          "published": "2025-06-24"
+        }
+      ],
+      "projectId": "project:GB:rail-steel-2025",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:IN:assam",
+      "node": "event:proc:IN:assam",
+      "versions": [
+        {
+          "dataset": "med18",
+          "id": "proc:IN:assam",
+          "status": "supplier-reported signed agreement"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "med18",
+          "id": "proc:IN:assam",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-government-assam-indias-first-state-run-proton-therapy-center",
+          "published": "2026-11-05"
+        }
+      ],
+      "projectId": "project:IN:assam",
+      "amount": null,
+      "actualRevenue": null,
+      "scope": "ProteusONE",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:IT:rome-ifo",
+      "node": "event:proc:IT:rome-ifo",
+      "versions": [
+        {
+          "dataset": "med18",
+          "id": "proc:IT:rome-ifo",
+          "status": "supplier-reported signed agreement"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "med18",
+          "id": "proc:IT:rome-ifo",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-install-first-proton-therapy-center-central-italy-rome",
+          "published": "2026-09-29"
+        }
+      ],
+      "projectId": "project:IT:rome-ifo",
+      "amount": null,
+      "actualRevenue": null,
+      "scope": "ProteusONE",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:KR:seoul-st-marys",
+      "node": "event:proc:KR:seoul-st-marys",
+      "versions": [
+        {
+          "dataset": "med18",
+          "id": "proc:KR:seoul-st-marys",
+          "status": "supplier-reported signed agreement"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "med18",
+          "id": "proc:KR:seoul-st-marys",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-three-room-proteusrplus-solution-be-installed-seoul-st-marys-hospital",
+          "published": "2025-12-26"
+        }
+      ],
+      "projectId": "project:KR:seoul-st-marys",
+      "amount": null,
+      "actualRevenue": null,
+      "scope": "ProteusPLUS three gantry rooms",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:aasland-20261203",
+      "node": "event:proc:NO:aasland-20261203",
+      "versions": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:aasland-20261203",
+          "status": "contract_concluded"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:aasland-20261203",
+          "sourceId": "aasland",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/12/bygger-dognhvileplass-for-52-vogntog-pa-asland-ved-e6-i-oslo/",
+          "published": "2026-12-03"
+        }
+      ],
+      "projectId": "project:NO:aasland-freight-rest",
+      "amount": {
+        "value": 44000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "included",
+        "precision": "reported",
+        "classification": "contract_value_not_revenue"
+      },
+      "amountScope": "contract_value_not_revenue",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:e134-20260408",
+      "node": "event:proc:NO:e134-20260408",
+      "versions": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:e134-20260408",
+          "status": "signed"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:e134-20260408",
+          "sourceId": "e134",
+          "url": "https://www.vegvesen.no/vegprosjekter/europaveg/oslofjordforbindelsen/nyhetsarkiv/signerte-kontrakt-for-e134-oslofjordforbindelsen/",
+          "published": "2026-04-08"
+        }
+      ],
+      "projectId": "project:NO:e134-oslofjord-2",
+      "amount": {
+        "value": 5400000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "not_stated",
+        "precision": "reported",
+        "classification": "contract_value_not_revenue"
+      },
+      "amountScope": "contract_value_not_revenue",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:jessnes-kl-at",
+      "node": "event:proc:NO:jessnes-kl-at",
+      "versions": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:jessnes-kl-at",
+          "status": "contract_announced"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:jessnes-kl-at",
+          "sourceId": "power",
+          "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/signerer-veidekke-bane-til-jernbaneprosjekt-mellom-jessnes-og-hamar/",
+          "published": "2026-04-30"
+        }
+      ],
+      "projectId": "project:NO:kleverud-sorli-akersvika",
+      "amount": {
+        "value": 160000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "not_stated",
+        "precision": "approximate",
+        "classification": "contract_value_not_revenue"
+      },
+      "amountScope": "contract_value_not_revenue",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:moss-he05",
+      "node": "event:proc:NO:moss-he05",
+      "versions": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:moss-he05",
+          "status": "signed"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:moss-he05",
+          "sourceId": "moss",
+          "url": "https://orv-banenor-no.banenor.no/prosjekter/alle-prosjekter/nytt-dobbeltspor-sandbukta-moss-sastad/2026/skanska/",
+          "published": "2026-11-11"
+        }
+      ],
+      "projectId": "project:NO:sandbukta-moss-sastad",
+      "amount": {
+        "value": 150000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "not_stated",
+        "precision": "approximate",
+        "classification": "contract_value_not_revenue"
+      },
+      "amountScope": "contract_value_not_revenue",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:north-20261105",
+      "node": "event:proc:NO:north-20261105",
+      "versions": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:north-20261105",
+          "status": "shortlisted_negotiation"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:north-20261105",
+          "sourceId": "north",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/11/disse-konkurrerer-om-a-drifte-riksveger-i-nord-troms-og-vest-finnmark/",
+          "published": "2026-11-05"
+        }
+      ],
+      "projectId": "project:NO:nord-troms-vest-finnmark-maintenance-2027",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:ottestad-consult",
+      "node": "event:proc:NO:ottestad-consult",
+      "versions": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:ottestad-consult",
+          "status": "awarded"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:ottestad-consult",
+          "sourceId": "consult",
+          "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/norconsult-tildelt-oppdrag-pa-dovrebanen/",
+          "published": "2026-02-09"
+        }
+      ],
+      "projectId": "project:NO:ottestad-espern",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:stange-sa4",
+      "node": "event:proc:NO:stange-sa4",
+      "versions": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:stange-sa4",
+          "status": "awarded_standstill"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:stange-sa4",
+          "sourceId": "stange",
+          "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/skanska-er-tildelt-kontrakt-mellom-stange-nord-og-ottestad/",
+          "published": "2026-03-27"
+        }
+      ],
+      "projectId": "project:NO:kleverud-sorli-akersvika",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:SE:ol31",
+      "node": "event:proc:SE:ol31",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol31",
+          "status": "signed_collaborative"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol31",
+          "sourceId": "se-east",
+          "url": "https://www.trafikverket.se/om-oss/nyheter/nationella-nyheter/2026/mars/milstolpe-for-ostlanken-nar-trafikverket-tecknar-kontrakt/",
+          "published": "2026-03-12"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol31",
+          "sourceId": "se-ht",
+          "url": "https://www.hochtief.com/news-media/press-releases/press-release/hochtief-wins-eur-900-million-rail-contract-in-sweden",
+          "published": "2026-03-10"
+        }
+      ],
+      "projectId": "project:SE:ostlanken-ol31",
+      "amount": {
+        "value": 9500000000,
+        "currency": "SEK",
+        "classification": "reference_cost",
+        "precision": "reported",
+        "vat": "not_stated",
+        "additiveAcrossRecords": false
+      },
+      "amountScope": "reference_cost",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:SE:ol32",
+      "node": "event:proc:SE:ol32",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol32",
+          "status": "signed_collaborative"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol32",
+          "sourceId": "se-east",
+          "url": "https://www.trafikverket.se/om-oss/nyheter/nationella-nyheter/2026/mars/milstolpe-for-ostlanken-nar-trafikverket-tecknar-kontrakt/",
+          "published": "2026-03-12"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:ol32",
+          "sourceId": "se-feronord",
+          "url": "https://www.bouygues-construction.com/en/about-us/news/the-feronord-consortium-has-won-the-ol32-skavsta-contract-part-of-the-east-link-rail-project-south-of-stockholm-sweden",
+          "published": null
+        }
+      ],
+      "projectId": "project:SE:ostlanken-ol32",
+      "amount": {
+        "value": 12000000000,
+        "currency": "SEK",
+        "classification": "reference_cost",
+        "precision": "reported",
+        "vat": "not_stated",
+        "additiveAcrossRecords": false
+      },
+      "amountScope": "reference_cost",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:SE:pilekrogen",
+      "node": "event:proc:SE:pilekrogen",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:pilekrogen",
+          "status": "signed_reported"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:pilekrogen",
+          "sourceId": "se-pile",
+          "url": "https://www.trafikverket.se/vara-projekt/projekt-i-vastra-gotalands-lan/uppstallningsspar-pilekrogen/nyheter-for-projekt-xxx/entreprenor-utsedd-for-uppstallningsspar-i-pilekrogen/",
+          "published": "2026-03-30"
+        }
+      ],
+      "projectId": "project:SE:pilekrogen",
+      "amount": null,
+      "amountScope": "unavailable",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:SE:rison",
+      "node": "event:proc:SE:rison",
+      "versions": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:rison",
+          "status": "signed"
+        },
+        {
+          "dataset": "rr05",
+          "id": "proc:SE:rison",
+          "status": "existing_contract_enrichment"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:rison",
+          "sourceId": "se-rison",
+          "url": "https://www.trafikverket.se/vara-projekt/projekt-som-stracker-sig-over-flera-lan/norrbotniabanan/nyheter-norrbotniabanan/2026/entreprenor-klar-for-arbeten-med-norrbotniabanan-vid-rison/",
+          "published": "2026-12-01"
+        },
+        {
+          "dataset": "rr04",
+          "id": "proc:SE:rison",
+          "sourceId": "fi-grk",
+          "url": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+          "published": "2026-12-01"
+        },
+        {
+          "dataset": "rr05",
+          "id": "proc:SE:rison",
+          "sourceId": "grkrison",
+          "url": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+          "published": "2026-12-01"
+        }
+      ],
+      "projectId": "project:SE:rison",
+      "amount": {
+        "value": 669000000,
+        "currency": "SEK",
+        "classification": "contract_value",
+        "precision": "approximate",
+        "vat": "not_stated",
+        "additiveAcrossRecords": false
+      },
+      "amountScope": "contract_value",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:TW:mackay",
+      "node": "event:proc:TW:mackay",
+      "versions": [
+        {
+          "dataset": "med18",
+          "id": "proc:TW:mackay",
+          "status": "supplier-reported signed agreement"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "med18",
+          "id": "proc:TW:mackay",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-proteusrone-proton-therapy-system-be-located-mackay-memorial-hospital-new-taipei",
+          "published": "2026-01-27"
+        }
+      ],
+      "projectId": "project:TW:mackay",
+      "amount": null,
+      "actualRevenue": null,
+      "scope": "ProteusONE",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:US:duke",
+      "node": "event:proc:US:duke",
+      "versions": [
+        {
+          "dataset": "med18",
+          "id": "proc:US:duke",
+          "status": "supplier-reported signed agreement"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "med18",
+          "id": "proc:US:duke",
+          "url": "https://www.iba-worldwide.com/iba-signs-contract-major-us-academic-medical-center-install-two-proteusrone-proton-therapy",
+          "published": "2026-06-08"
+        }
+      ],
+      "projectId": "project:US:duke",
+      "amount": null,
+      "actualRevenue": null,
+      "scope": "ProteusONE",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "rr03:oslo-maint-2026",
+      "node": "event:rr03:oslo-maint-2026",
+      "versions": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:oslo-20260506",
+          "status": "selected_standstill"
+        },
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:oslo-20260901",
+          "status": "commenced"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:oslo-20260506",
+          "sourceId": "oslo-award",
+          "url": "https://www.vegvesen.no/nn/om-oss/presse/aktuelt/2026/05/presis-vegdrift-og-driftskontrakt-oslo/",
+          "published": "2026-05-06"
+        },
+        {
+          "dataset": "rr03",
+          "id": "proc:NO:oslo-20260901",
+          "sourceId": "oslo-active",
+          "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/09/skal-sikre-beredskap-og-framkommelighet-pa-noen-av-landets-mest-trafikkerte-veier/",
+          "published": "2026-09-01"
+        }
+      ],
+      "projectId": "project:NO:oslo-road-maintenance-2026",
+      "amount": {
+        "value": 964000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "excluded",
+        "precision": "reported",
+        "classification": "contract_value_not_revenue"
+      },
+      "amountScope": "contract_value_not_revenue",
+      "actualRevenue": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "W02|anomaly|same_season_robust_deviation|CZ|2026-Q2",
+      "kind": "anomaly_followup",
+      "subject": "same_season_robust_deviation|CZ|2026-Q2",
+      "subjectId": "same_season_robust_deviation|CZ|2026-Q2",
+      "eventIds": [],
+      "findingIds": [
+        "D03-v1|housing_permits|CZ|2026-Q2"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "already_in_assignment_do_not_dispatch_again",
+      "question": "Reconcile building permits with actual construction, financing and company-level exposure; test alternative explanations.",
+      "limitations": [
+        "Statistical threshold crossing is not causal evidence."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|anomaly|same_season_robust_deviation|HR|2026-Q3",
+      "kind": "anomaly_followup",
+      "subject": "same_season_robust_deviation|HR|2026-Q3",
+      "subjectId": "same_season_robust_deviation|HR|2026-Q3",
+      "eventIds": [],
+      "findingIds": [
+        "D03-v1|housing_permits|HR|2026-Q3"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "already_in_assignment_do_not_dispatch_again",
+      "question": "Reconcile building permits with actual construction, financing and company-level exposure; test alternative explanations.",
+      "limitations": [
+        "Statistical threshold crossing is not causal evidence."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|repeat-party|issuer:grk",
+      "kind": "repeated_commercial_exposure",
+      "subject": "GRK Infra Plc",
+      "subjectId": "issuer:grk",
+      "eventIds": [
+        "event:GRK:fi-electric-maintenance",
+        "event:GRK:merus-keminmaa",
+        "event:GRK:ssab-lulea-additional",
+        "proc:SE:rison"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Verify legal identity, distinct order scope, current delivery/backlog status and attributable financial amounts for GRK Infra Plc; investigate repeated exposure without assuming consolidated revenue.",
+      "missingAmountEvents": 0,
+      "limitations": [
+        "Exact textual labels or explicit issuer reporting links only; no legal entity consolidation. Multi-party participation is not individual order allocation."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|repeat-party|label:IBA",
+      "kind": "repeated_commercial_exposure",
+      "subject": "IBA",
+      "subjectId": "label:IBA",
+      "eventIds": [
+        "proc:IN:assam",
+        "proc:IT:rome-ifo",
+        "proc:KR:seoul-st-marys",
+        "proc:TW:mackay",
+        "proc:US:duke"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Verify legal identity, distinct order scope, current delivery/backlog status and attributable financial amounts for IBA; investigate repeated exposure without assuming consolidated revenue.",
+      "missingAmountEvents": 5,
+      "limitations": [
+        "Exact textual labels or explicit issuer reporting links only; no legal entity consolidation. Multi-party participation is not individual order allocation."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:digital_signalling",
+      "kind": "supplier_gap",
+      "subject": "digital_signalling",
+      "subjectId": "theme:digital_signalling",
+      "eventIds": [
+        "proc:DE:ratingen-alstom",
+        "proc:DE:ries-hitachi"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Find primary equipment tenders, subcontract awards, delivery schedules and capacity evidence for digital_signalling; distinguish contractor from equipment manufacturer.",
+      "limitations": [
+        "No manufacturer or quantity inferred."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:transformer_substation",
+      "kind": "supplier_gap",
+      "subject": "transformer_substation",
+      "subjectId": "theme:transformer_substation",
+      "eventIds": [
+        "event:GRK:merus-keminmaa",
+        "proc:DK:femern-transformer"
+      ],
+      "priority": "P1",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Find primary equipment tenders, subcontract awards, delivery schedules and capacity evidence for transformer_substation; distinguish contractor from equipment manufacturer.",
+      "limitations": [
+        "No manufacturer or quantity inferred."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|repeat-party|label:Skanska",
+      "kind": "repeated_commercial_exposure",
+      "subject": "Skanska",
+      "subjectId": "label:Skanska",
+      "eventIds": [
+        "proc:NO:moss-he05",
+        "proc:NO:stange-sa4"
+      ],
+      "priority": "P2",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Verify legal identity, distinct order scope, current delivery/backlog status and attributable financial amounts for Skanska; investigate repeated exposure without assuming consolidated revenue.",
+      "missingAmountEvents": 1,
+      "limitations": [
+        "Exact textual labels or explicit issuer reporting links only; no legal entity consolidation. Multi-party participation is not individual order allocation."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|repeat-party|label:Varian Medical Systems UK Ltd",
+      "kind": "repeated_commercial_exposure",
+      "subject": "Varian Medical Systems UK Ltd",
+      "subjectId": "label:Varian Medical Systems UK Ltd",
+      "eventIds": [
+        "GB:ocds-h6vhtk-03c244",
+        "GB:ocds-h6vhtk-03eff9"
+      ],
+      "priority": "P2",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Verify legal identity, distinct order scope, current delivery/backlog status and attributable financial amounts for Varian Medical Systems UK Ltd; investigate repeated exposure without assuming consolidated revenue.",
+      "missingAmountEvents": 0,
+      "limitations": [
+        "Exact textual labels or explicit issuer reporting links only; no legal entity consolidation. Multi-party participation is not individual order allocation."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:heavy_vehicle_charging",
+      "kind": "supplier_gap",
+      "subject": "heavy_vehicle_charging",
+      "subjectId": "theme:heavy_vehicle_charging",
+      "eventIds": [
+        "proc:NO:aasland-20261203"
+      ],
+      "priority": "P2",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Find primary equipment tenders, subcontract awards, delivery schedules and capacity evidence for heavy_vehicle_charging; distinguish contractor from equipment manufacturer.",
+      "limitations": [
+        "No manufacturer or quantity inferred."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "W02|scope|theme:traction_power",
+      "kind": "supplier_gap",
+      "subject": "traction_power",
+      "subjectId": "theme:traction_power",
+      "eventIds": [
+        "proc:NO:jessnes-kl-at"
+      ],
+      "priority": "P2",
+      "owner": "A01",
+      "assignment": "A01-20",
+      "state": "proposed_detail_existing_assignment_not_dispatched",
+      "question": "Find primary equipment tenders, subcontract awards, delivery schedules and capacity evidence for traction_power; distinguish contractor from equipment manufacturer.",
+      "limitations": [
+        "No manufacturer or quantity inferred."
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "skips": [],
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "admissionAuthorized": false
+}
