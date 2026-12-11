@@ -1,0 +1,3 @@
+# A03-08 visual correction
+
+Previous candidate 7003900 passed 8 CI workflows. Downloaded visual artifact 16540346595; exact ZIP SHA256 943a86f8ccb25c4d8768e2d1d445a87417f49b90b19c734092a8ee25632059fa; 12/12 screenshot hashes matched receipt checkout 32e138d7ad685336a9976584b9f1769b02aba18f. Manual review identified character-by-character header wrapping at all widths. Scope fix to historical evidence: minimum readable header width, natural wrapping, locally scrollable table, explicit scroll hint. New native assertions; exact-head CI and manual visual review required before final GO. No data changes. Reconciled main 039c38ff9458d3bd16fb2e395681d27c763f0c09, all 31 refreshed files preserved.

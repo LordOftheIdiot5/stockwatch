@@ -44,6 +44,8 @@ with tempfile.TemporaryDirectory() as tmp:
                         page.locator("#cr-search").fill("")
                         assert page.locator("#cr-rows tr[data-record-id]").count()==len(expected)
                         page.locator("#historical-evidence").scroll_into_view_if_needed()
+                        assert page.locator("#cr-rows th").evaluate_all("(els)=>els.every(e=>e.getBoundingClientRect().width>=90 && getComputedStyle(e).whiteSpace==='nowrap')")
+                        assert page.locator("#cr-rows .sp-table").evaluate_all("(els)=>els.every(e=>e.scrollWidth>=e.clientWidth && getComputedStyle(e).overflowX==='auto')")
                         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
                         shot=OUT/f"{route}-{width}-{theme}.png"
                         page.screenshot(path=str(shot),animations="disabled")
