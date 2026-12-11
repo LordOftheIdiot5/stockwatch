@@ -1,0 +1,32 @@
+{
+  "execution": "direct V8 JavaScript, actual connector-returned queue source; not native Node",
+  "sourceCommit": "9ca917141af04be124fa207936452a7d4442f43e",
+  "pins": {
+    "baseline": "a5da83c0865c087ce484bcf92798161a1422b106",
+    "grid": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad",
+    "queue": "d8c995d237655ff126291306b180d697c5702977"
+  },
+  "checks": [
+    "521 unique rows",
+    "cohorts separately pinned",
+    "13 slots each",
+    "8 existing adapters each",
+    "no authority",
+    "all original IDs retained",
+    "all grid IDs retained",
+    "no fabricated entity",
+    "determinism",
+    "synthetic new listed uses same 13 slots",
+    "unlisted has 9 applicable",
+    "duplicate rejected"
+  ],
+  "counts": {
+    "rows": 521,
+    "slots": 6773,
+    "existingQueueSlots": 4168,
+    "unboundSlots": 2605,
+    "authorized": 0,
+    "isinClaims": 65,
+    "sharedIsinClaims": []
+  }
+}
