@@ -1,0 +1,64 @@
+{
+  "method": "direct V8 retained exact blob inputs; digest equality stub only; not native cryptographic or operational N48 execution",
+  "pins": {
+    "ssb": [
+      "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "data/ssb-transport-public-v1.json",
+      "ad1d9befc794fd1f77445ed7877f16e26f0bc3e2"
+    ],
+    "aviation": [
+      "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "data/aviation-av01.json",
+      "60e3230e98be6b74e462cf944148ccb0c43dd560"
+    ],
+    "candidate": [
+      "f907cc77ef8b7c0911d14f5b20208f78a8abacee",
+      "docs/research/a01-21-public-medicine-commercial/public-medicine-candidate.json",
+      "6ce1a79c4b7e5c967e86f63bdb99e9a42eac4cec"
+    ],
+    "approval": [
+      "a0ec89592ec4959ab1581ede5036181a9f81f905",
+      "docs/research/lead-medicine-commercial-2026-12-11/medicine-approval.json",
+      "1b0a23d95dd4c2650ea147248b005640339a3ba6"
+    ],
+    "d07": [
+      "2cab4bbca0839050ba5dbe8f55784fc2d8fa72cf",
+      "docs/research/lead-discovery-engine/d07/effective-review.json",
+      "3cf008b9136d578eff6bd7944794daf63d2eefd5"
+    ],
+    "manifest": [
+      "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "scripts/public-pages-manifest-v122.json",
+      "4470906fb804a0b8dc85f50f9e4c346d383a322f"
+    ]
+  },
+  "sourceBlobs": [
+    "60c11c56a7a8d34a24c5061a3b35878d31f01d95",
+    "458e1d9602f4acd2817dd26785f5748ad9ae841d"
+  ],
+  "checks": {
+    "read304": true,
+    "medicine21": true,
+    "heldNoProc": true,
+    "noApproved": true,
+    "active13": true,
+    "uniqueEvents": true,
+    "replayNoNew": true,
+    "correctedUppsala": true,
+    "oldScopeRejected": true,
+    "duplicateRejected": true,
+    "publicScopeRejected": true,
+    "comparisonHeld": true,
+    "aviationComparison": true,
+    "archiveBlocked": true,
+    "baselineManifestExcludesResearch": true
+  },
+  "counts": {
+    "reviewRows": 304,
+    "comparisons": 6,
+    "activeCases": 13,
+    "approvedDaily": 0,
+    "approvedWeekly": 0,
+    "archivePlans": 0
+  }
+}
