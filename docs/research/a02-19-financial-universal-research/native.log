@@ -1,0 +1,16 @@
+PASS all listed routes applicable and held
+PASS unlisted market-only routes unavailable
+PASS unknown listing status not presumed unlisted
+PASS evidence pins retained
+PASS foreign evidence rejected
+PASS authority escalation rejected
+PASS duplicate evidence rejected
+PASS benchmark 2605 routes, no mutation
+PASS cohort substitution rejected
+PASS duplicate benchmark rejected
+PASS unsafe manifest paths rejected
+PASS manifest duplicate and case collision rejected
+PASS excluded overlap rejected
+PASS budget bounded before execution
+PASS exact bytes only
+15/15 native fixture tests passed
