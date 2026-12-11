@@ -1,0 +1,13 @@
+PASS migration preserves original observation, receipt and raw lineage
+PASS before-index interruption leaves verified objects but no visible selection
+PASS concurrent identical replay commits one actual retained revision
+PASS post-index interruption recovers second actual retained revision
+PASS old receipt replay cannot roll back current selection; stale CAS rolls back all inserts
+PASS zero and explicit NULL missing are distinct and historical values retained
+PASS two competing corrections allow exactly one CAS and no partial receipt
+PASS UPDATE, DELETE, UPSERT and REPLACE conflicts rejected for all immutable tables
+PASS different primary ID colliding with object key cannot replace historical revision
+PASS cross-scope selection and restricted consumer denied
+PASS corrupt immutable object fails readback without index visibility
+PASS restore exact signed selection chain from existing immutable objects
+{"node":"v22.16.0","checks":12,"mode":"native SQLite plus local filesystem object stand-in","selections":5,"legacyPreserved":true,"providerRequests":0,"productionWrites":0}
