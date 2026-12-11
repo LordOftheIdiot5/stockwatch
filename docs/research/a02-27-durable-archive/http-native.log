@@ -1,0 +1,7 @@
+PASS loopback HTTP route method denial
+PASS HTTP session, CSRF and origin denial
+PASS HTTP body and trust injection bounds
+PASS interrupted response after actual journal commit
+PASS three concurrent HTTP replays return signed single-admission outcome
+PASS HTTP conflicting witness rejected
+{"node":"v22.16.0","checks":6,"benchmark":521,"listed":522,"admissions":1,"providerRequests":0,"scope":"native loopback HTTP scratch; not production auth"}
