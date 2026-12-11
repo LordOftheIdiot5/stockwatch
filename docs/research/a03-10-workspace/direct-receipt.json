@@ -1,0 +1,23 @@
+{
+  "scope": "Unmounted, presentation-only work. Not accepted tenant contract; no account, endpoint, state mutation, production, schedule or billing.",
+  "operatorCommit": "f36b8803bb0e28d0213f84173a682d6ceb338e72",
+  "existing": {
+    "workspaceHtml": "ec0d1601cc81fb310264132c59949d6bb08278aa",
+    "namedWorkspace": "5eda4684dabaeb2b7c15ed3173a98763a5df70fd",
+    "briefingGenerator": "18b63696d095bd1c02209bd40f78f696aa3a52d7"
+  },
+  "checks": {
+    "noSession": true,
+    "noActions": true,
+    "capabilityCount": true,
+    "duplicate": true,
+    "requestState": true,
+    "escape": true,
+    "restrictedFields": true,
+    "preferences": true,
+    "allButtonsDisabled": true,
+    "noPersistence": true
+  },
+  "passed": 10,
+  "blocker": "A02-28 exact authenticated tenant projection, role, permission and server-owned mutation/receipt schema not available. No customer route until compatible."
+}
