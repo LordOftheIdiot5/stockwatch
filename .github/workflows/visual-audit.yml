@@ -125,6 +125,8 @@ jobs:
         if: always()
         run: python scripts/visual_audit.py --base-url https://stocks.nordl.dev/ --output visual-audit/live --pages overview stocks company terminal shipping spreads calendar health news compare commodities shorts intelligence directory history research datasets search
         continue-on-error: true
+      - name: A03-06 isolated public sector screenshots and search contrast
+        run: python scripts/visual_sector_a0306.py
       - name: Save screenshots and diagnostics
         if: always()
         uses: actions/upload-artifact@v5
