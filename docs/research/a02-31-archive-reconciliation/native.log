@@ -1,0 +1,14 @@
+(node:4237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS frozen report signatures and actual retained 521 benchmark preserved
+PASS approved manifest verifies both retained revisions, two report bundles and actual restore
+PASS signed pagination bound and wrong cursor/manifest/key rejected before reads
+PASS held git-only and revoked manifest entries cause no storage calls and unknown count stays null
+PASS not archived, partial upload, verified R2 awaiting index distinct
+PASS signed committed receipt with absent index row is not a pending success
+PASS count, source revision, receipt and current-head mismatches held
+PASS missing and corrupted immutable bytes and transport error distinct
+PASS duplicate receipt/generation and restricted or unsigned permitted scope rejected
+PASS frozen report wrong independent key fails archive integrity
+PASS restore witness forged or incomplete restored selection denied without index mutation
+{"node":"v22.16.0","checks":11,"scope":"native SQLite/local conditional object storage","benchmark":521,"capabilities":13,"archivedDatasetSelections":5,"restoredSelections":4,"exactFrozenReportBundles":2,"liveWrites":0,"publicationAuthorized":false}
