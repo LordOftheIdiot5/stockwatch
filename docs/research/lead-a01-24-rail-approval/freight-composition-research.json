@@ -1,0 +1,151 @@
+{
+  "source": {
+    "commit": "bd6cd1d4a50aadce70bb2640c03e779fc3085e5b",
+    "path": "docs/research/a01-24-company-dossiers/commercial-history.json",
+    "blob": "a15c1329dd18e9c298432d6ef22b145162b0a48f"
+  },
+  "findings": {
+    "classification": "descriptive research only; not auto comparison or publication approval",
+    "changes2022_2025": [
+      {
+        "metric": "total",
+        "prior": 359026,
+        "current": 327952,
+        "delta": -31074,
+        "changePct": -8.655083475848546
+      },
+      {
+        "metric": "domestic",
+        "prior": 232075,
+        "current": 217984,
+        "delta": -14091,
+        "changePct": -6.071744048260264
+      },
+      {
+        "metric": "cross_border_total",
+        "prior": 104860,
+        "current": 91425,
+        "delta": -13435,
+        "changePct": -12.812321190158304
+      },
+      {
+        "metric": "cross_border_dispatch",
+        "prior": 48112,
+        "current": 45775,
+        "delta": -2337,
+        "changePct": -4.85741602926505
+      },
+      {
+        "metric": "cross_border_receipt",
+        "prior": 56748,
+        "current": 45650,
+        "delta": -11098,
+        "changePct": -19.556636357228452
+      },
+      {
+        "metric": "transit",
+        "prior": 22091,
+        "current": 18543,
+        "delta": -3548,
+        "changePct": -16.060839255805536
+      }
+    ],
+    "changes2024_2025": [
+      {
+        "metric": "total",
+        "prior": 337515,
+        "current": 327952,
+        "delta": -9563,
+        "changePct": -2.83335555456794
+      },
+      {
+        "metric": "domestic",
+        "prior": 220522,
+        "current": 217984,
+        "delta": -2538,
+        "changePct": -1.150905578581729
+      },
+      {
+        "metric": "cross_border_total",
+        "prior": 96489,
+        "current": 91425,
+        "delta": -5064,
+        "changePct": -5.248266641793364
+      },
+      {
+        "metric": "cross_border_dispatch",
+        "prior": 46544,
+        "current": 45775,
+        "delta": -769,
+        "changePct": -1.652200068752152
+      },
+      {
+        "metric": "cross_border_receipt",
+        "prior": 49945,
+        "current": 45650,
+        "delta": -4295,
+        "changePct": -8.599459405345877
+      },
+      {
+        "metric": "transit",
+        "prior": 20504,
+        "current": 18543,
+        "delta": -1961,
+        "changePct": -9.56398751463129
+      }
+    ],
+    "changes2016_2025": [
+      {
+        "metric": "total",
+        "prior": 346741,
+        "current": 327952,
+        "delta": -18789,
+        "changePct": -5.418741942833416
+      },
+      {
+        "metric": "domestic",
+        "prior": 227025,
+        "current": 217984,
+        "delta": -9041,
+        "changePct": -3.98238079506662
+      },
+      {
+        "metric": "cross_border_total",
+        "prior": 99357,
+        "current": 91425,
+        "delta": -7932,
+        "changePct": -7.983332830097522
+      },
+      {
+        "metric": "cross_border_dispatch",
+        "prior": 45126,
+        "current": 45775,
+        "delta": 649,
+        "changePct": 1.4381952754509486
+      },
+      {
+        "metric": "cross_border_receipt",
+        "prior": 54232,
+        "current": 45650,
+        "delta": -8582,
+        "changePct": -15.824605399026403
+      },
+      {
+        "metric": "transit",
+        "prior": 20358,
+        "current": 18543,
+        "delta": -1815,
+        "changePct": -8.915414087827877
+      }
+    ],
+    "firstOutboundAboveInboundWithinPanel": 2025,
+    "outboundMinusInbound": 125,
+    "units": "1000 tonnes",
+    "guards": [
+      "Rounded national larger-enterprise survey, not tonne-km, modal share or company revenue. No causal or predictive interpretation.",
+      "Domestic/cross-border/transit partition total; dispatch/receipt partition cross-border. Do not sum overlapping components.",
+      "Source table exact cells and rounded residuals preserved. No inference of statistical significance for small crossover.",
+      "Comparison eligibility remains false in public adapter; further derived publication requires separate review."
+    ]
+  }
+}
