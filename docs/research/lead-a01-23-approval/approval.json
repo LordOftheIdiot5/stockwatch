@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "publicationAuthorized": true,
+  "executionAuthorized": false,
+  "collectionAuthorized": false,
+  "retentionAuthorized": false,
+  "admissionAuthorized": false,
+  "scope": "47 exact factual rows only; no production release approval",
+  "pin": {
+    "commit": "75fbbcaff568017e07679043645bb5d1ba182601",
+    "path": "docs/research/a01-23-commercial-evidence/historical-medical.json",
+    "blob": "ffe1066478b95e7ba1b53b304a0e19b36e7f41ac"
+  },
+  "groups": [
+    {
+      "kind": "observations",
+      "ids": [
+        "de-hospital25|DE|hospitals|2025",
+        "de-hospital25|DE|hospital beds|2025",
+        "de-hospital25|DE|patients|2025",
+        "de-hospital25|DE|billing or occupancy days|2025",
+        "de-hospital25|DE|mean length of stay|2025",
+        "de-hospital25|DE|mean bed occupancy|2025",
+        "de-hospital25|DE|intensive care beds|2025",
+        "de-hospital25|DE|intermediate care beds|2025",
+        "de-staff|DE|total hospital staff|2015",
+        "de-staff|DE|medical staff|2015",
+        "de-staff|DE|nonmedical staff|2015",
+        "de-staff|DE|total hospital staff|2016",
+        "de-staff|DE|medical staff|2016",
+        "de-staff|DE|nonmedical staff|2016",
+        "de-staff|DE|total hospital staff|2017",
+        "de-staff|DE|medical staff|2017",
+        "de-staff|DE|nonmedical staff|2017",
+        "de-staff|DE|total hospital staff|2018",
+        "de-staff|DE|medical staff|2018",
+        "de-staff|DE|nonmedical staff|2018",
+        "de-staff|DE|total hospital staff|2019",
+        "de-staff|DE|medical staff|2019",
+        "de-staff|DE|nonmedical staff|2019",
+        "de-staff|DE|total hospital staff|2020",
+        "de-staff|DE|medical staff|2020",
+        "de-staff|DE|nonmedical staff|2020",
+        "de-staff|DE|total hospital staff|2021",
+        "de-staff|DE|medical staff|2021",
+        "de-staff|DE|nonmedical staff|2021",
+        "de-staff|DE|total hospital staff|2022",
+        "de-staff|DE|medical staff|2022",
+        "de-staff|DE|nonmedical staff|2022",
+        "de-staff|DE|total hospital staff|2023",
+        "de-staff|DE|medical staff|2023",
+        "de-staff|DE|nonmedical staff|2023",
+        "se-rail|SE|rail passenger distance|2025",
+        "se-rail|SE|rail journeys|2025",
+        "se-rail|SE|rail freight distance|2025",
+        "se-rail|SE|rail freight mass|2025",
+        "se-rail|SE|domestic rail freight share|2025",
+        "se-rail|SE|operated rail track length|2025",
+        "se-rail|SE|operated railway route length|2025"
+      ],
+      "fields": [
+        "id",
+        "dataset",
+        "seriesId",
+        "sector",
+        "geo",
+        "metric",
+        "period",
+        "frequency",
+        "value",
+        "unit",
+        "scope",
+        "precision",
+        "sourceId",
+        "observedOn",
+        "vintage",
+        "sourceFlag",
+        "comparisonEligible",
+        "limitation"
+      ]
+    },
+    {
+      "kind": "historical_tariffs",
+      "ids": [
+        "nhs-aug|Rybelsus|1.5 mg|2026-08",
+        "nhs-aug|Rybelsus|4 mg|2026-08",
+        "nhs-aug|Rybelsus|9 mg|2026-08"
+      ],
+      "fields": [
+        "id",
+        "market",
+        "product",
+        "ingredient",
+        "strength",
+        "pack",
+        "amount",
+        "currency",
+        "priceType",
+        "effectiveFrom",
+        "effectiveTo",
+        "dateBasis",
+        "currentPriceEligible",
+        "sourceId",
+        "observedOn"
+      ]
+    },
+    {
+      "kind": "regulatory_events",
+      "ids": [
+        "FDA:ANDA:219189:2026-05-14",
+        "FDA:ANDA:217060:2026-09-21"
+      ],
+      "fields": [
+        "id",
+        "eventDate",
+        "company",
+        "product",
+        "application",
+        "kind",
+        "jurisdiction",
+        "sourceId",
+        "observedOn",
+        "summary",
+        "commercialAvailability",
+        "trialId"
+      ]
+    }
+  ],
+  "sourceReview": [
+    {
+      "id": "de-hospital25",
+      "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Krankenhauser/Tabellen/eckzahlen-krankenhaeuser.html?nn=210520",
+      "policy": "https://www.destatis.de/EN/Service/OpenData/opendata-einleitung.html",
+      "attribution": "Statistisches Bundesamt (Destatis), Krankenhäuser 2025 nach Trägern und Bundesländern, Germany total; as at 10 September 2026",
+      "licence": "Data Licence Germany 2.0",
+      "locator": "Germany total row, 8 cells"
+    },
+    {
+      "id": "de-staff",
+      "url": "https://www.destatis.de/EN/Themes/Society-Environment/Health/Hospitals/Tables/staff-hospitals-years.html",
+      "policy": "https://www.destatis.de/EN/Service/OpenData/opendata-einleitung.html",
+      "attribution": "Statistisches Bundesamt (Destatis), Medical and nonmedical staff, as at 27 September 2024",
+      "licence": "Data Licence Germany 2.0",
+      "locator": "2015–2023, staff on December 31, first three numeric columns"
+    },
+    {
+      "id": "se-rail",
+      "url": "https://prod.trafa.se/globalassets/statistik/bantrafik/bantrafik/2025/bantrafik-2025.pdf",
+      "policy": "https://www.trafa.se/om-oss/om-webbplatsen/",
+      "attribution": "Source: Transport Analysis, Bantrafik 2025, Statistik 2026:21",
+      "licence": "Free redistribution of unchanged statistics with attribution, no official attribution for derived statistics",
+      "locator": "PDF printed pages 1 and 3, visual inspection"
+    },
+    {
+      "id": "nhs-aug",
+      "url": "https://www.nhsbsa.nhs.uk/august-2026-redetermination-product-pricing",
+      "policy": "https://www.nhsbsa.nhs.uk/our-policies/terms-and-conditions",
+      "attribution": "August 2026 redetermination of product pricing, NHSBSA Copyright 2026",
+      "licence": "Open Government Licence v3",
+      "locator": "Three Rybelsus 30-tablet entries, August 2026 reimbursement"
+    },
+    {
+      "id": "fda-generic",
+      "url": "https://www.fda.gov/drugs/drug-and-biologic-approval-and-ind-activity-reports/first-generic-drug-approvals",
+      "policy": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "attribution": "U.S. FDA, First Generic Drug Approvals 2026, rows 63 and 89; accessed 2026-12-11",
+      "licence": "FDA government factual content, public domain unless noted",
+      "locator": "ANDA 219189 and 217060; latter crosschecked with Drugs@FDA",
+      "additionalEvidence": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&varApplNo=217060"
+    }
+  ],
+  "conditions": [
+    "Preserve prior 53 and 21 approved rows; keep comparisonEligible false for all 42 observations. Exact public row/field parity and new-head browser/artifact acceptance before release. No expansion of #542 before existing narrow release is accepted; coordinated follow-up.",
+    "German 2025 source as-at 10 Sep 2026, staff table as-at 27 Sep 2024, not confirmed publication dates; headcount at Dec 31, not FTE; nonmedical includes trainees with source exclusions, patients are cases; national scope not Eurostat; no auto joins.",
+    "Swedish original factual values attributed to Transport Analysis; no source graphics or official attribution of derived statistics. Rail freight series breaks 2018, 2023, 2025; track vs route length distinct.",
+    "NHSBSA historical August tariff redetermination, not retail or current price. FDA first generic approvals not actual availability; no treatment advice. ANDA 217060 first-generic list misspells Dotate; Drugs@FDA active ingredient confirms DOTATATE and 2026-09-21 approval, retain agent normalized Dotatate and cross-reference. No inferred commercial availability.",
+    "All 80 indexed-only GENESIS cells, 10 Avinor cells, six PDF price rows and entire new commercial packet held. No raw source archives, new collector, company admission, spending or schedule."
+  ],
+  "receipt": {
+    "method": "Manual primary source cell/date review and visual Swedish PDF pages 1/3; direct JS exact authored row checks, not native CI or original source-byte hashing",
+    "checks": [
+      {
+        "name": "pinned authored blob",
+        "pass": true
+      },
+      {
+        "name": "42 observed numeric values match manually read official cells",
+        "pass": true
+      },
+      {
+        "name": "staff total reconciliation",
+        "pass": true
+      },
+      {
+        "name": "47 unique IDs",
+        "pass": true
+      },
+      {
+        "name": "comparison held",
+        "pass": true
+      },
+      {
+        "name": "tariffs exact",
+        "pass": true
+      },
+      {
+        "name": "FDA dates and applicants",
+        "pass": true
+      },
+      {
+        "name": "all sources exact scope",
+        "pass": true
+      },
+      {
+        "name": "source rows remain held",
+        "pass": true
+      },
+      {
+        "name": "no duplicate prior approval",
+        "pass": true
+      }
+    ],
+    "passed": 10
+  }
+}
