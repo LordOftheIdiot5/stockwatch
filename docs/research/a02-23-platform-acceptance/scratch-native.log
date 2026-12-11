@@ -1,0 +1,10 @@
+PASS recover witnessed genesis
+PASS crash before link leaves genesis
+PASS concurrent writer conflict cannot overwrite
+PASS stale signed envelope rejected
+PASS crash after commit recovers committed generation
+PASS wrong external witness rejected
+PASS wrong signer rejected
+PASS rollback missing witnessed head rejected
+PASS generation gap rejected
+{"node":"v22.16.0","checks":9,"scope":"synthetic scratch files and ephemeral Ed25519"}
