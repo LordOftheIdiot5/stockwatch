@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "pins": [
+    {
+      "key": "finance",
+      "commit": "e0c4ec22d28183ca07379d9c94c74920b7443094",
+      "path": "docs/research/road-rail/infrastructure-issuer-financials-2026-12-11.json",
+      "blob": "d1d510c7ad1ea20d3efe35c2e4855f80276ebecb"
+    },
+    {
+      "key": "europe",
+      "commit": "e0c4ec22d28183ca07379d9c94c74920b7443094",
+      "path": "docs/research/road-rail/european-procurement-2026-12-11.json",
+      "blob": "eabffccc880a64b8549152592c9f5606677bcc1a"
+    },
+    {
+      "key": "norway",
+      "commit": "e0c4ec22d28183ca07379d9c94c74920b7443094",
+      "path": "docs/research/road-rail/norway-procurement-2026-12-11.json",
+      "blob": "5017d41f38b66d7d4e9c1ef93a715075257a376c"
+    }
+  ],
+  "counts": {
+    "procurementRecords": 24,
+    "catalogueKeys": 23,
+    "issuerEvents": 4,
+    "findings": 2,
+    "context": 2
+  },
+  "checks": {
+    "method": "direct V8 JS execution, exact retained inputs and adversarial copies; not native or backtest",
+    "passed": 17,
+    "cases": [
+      "24 records, 23 explicit keys",
+      "Oslo two versions preserved",
+      "two signed materiality leads",
+      "Risön once with buyer evidence",
+      "two context only records",
+      "818.2m LTM pre-event",
+      "1066.6m backlog",
+      "reference costs, volume agreement and multi-supplier amounts not attributed",
+      "replay",
+      "retrospective cutoff",
+      "buyer conflict",
+      "mixed currency",
+      "post-event report unavailable",
+      "duplicate issuer event",
+      "no inferred company links",
+      "conflicting duplicate stage held",
+      "all authority held"
+    ]
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

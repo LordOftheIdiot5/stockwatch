@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "version": "D02-v1",
+  "asOf": "2026-12-11",
+  "thresholds": {
+    "revenuePct": 3,
+    "backlogPct": 2
+  },
+  "catalogue": [
+    {
+      "id": "norway:oslo-maint-2026",
+      "versions": [
+        {
+          "dataset": "norway",
+          "id": "proc:NO:oslo-20260506",
+          "status": "selected_standstill"
+        },
+        {
+          "dataset": "norway",
+          "id": "proc:NO:oslo-20260901",
+          "status": "commenced"
+        }
+      ],
+      "disposition": "issuer_financial_link_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:DE:dlst-volume",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:DE:dlst-volume",
+          "status": "volume_agreement_reported"
+        }
+      ],
+      "disposition": "non_attributable_value_type",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:DE:ratingen-alstom",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:DE:ratingen-alstom",
+          "status": "calloff_awarded"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:DE:ries-hitachi",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:DE:ries-hitachi",
+          "status": "calloff_awarded"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:DK:femern-civil",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:DK:femern-civil",
+          "status": "effective_reported"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:DK:femern-em",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:DK:femern-em",
+          "status": "signed_reported"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:DK:femern-transformer",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:DK:femern-transformer",
+          "status": "signed_reported"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:DK:kalvebod-aarsleff",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:DK:kalvebod-aarsleff",
+          "status": "awarded_reported"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:DK:oresund-phase1",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:DK:oresund-phase1",
+          "status": "awarded"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:GB:otm-bundle",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:GB:otm-bundle",
+          "status": "awarded_bundle"
+        }
+      ],
+      "disposition": "non_attributable_value_type",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:GB:portishead-bundle",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:GB:portishead-bundle",
+          "status": "signed_bundle"
+        }
+      ],
+      "disposition": "non_attributable_value_type",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:GB:steel-bundle",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:GB:steel-bundle",
+          "status": "concluded"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:NO:aasland-20261203",
+      "versions": [
+        {
+          "dataset": "norway",
+          "id": "proc:NO:aasland-20261203",
+          "status": "contract_concluded"
+        }
+      ],
+      "disposition": "issuer_financial_link_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:NO:e134-20260408",
+      "versions": [
+        {
+          "dataset": "norway",
+          "id": "proc:NO:e134-20260408",
+          "status": "signed"
+        }
+      ],
+      "disposition": "issuer_financial_link_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:NO:jessnes-kl-at",
+      "versions": [
+        {
+          "dataset": "norway",
+          "id": "proc:NO:jessnes-kl-at",
+          "status": "contract_announced"
+        }
+      ],
+      "disposition": "issuer_financial_link_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:NO:moss-he05",
+      "versions": [
+        {
+          "dataset": "norway",
+          "id": "proc:NO:moss-he05",
+          "status": "signed"
+        }
+      ],
+      "disposition": "issuer_financial_link_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:NO:north-20261105",
+      "versions": [
+        {
+          "dataset": "norway",
+          "id": "proc:NO:north-20261105",
+          "status": "shortlisted_negotiation"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:NO:ottestad-consult",
+      "versions": [
+        {
+          "dataset": "norway",
+          "id": "proc:NO:ottestad-consult",
+          "status": "awarded"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:NO:stange-sa4",
+      "versions": [
+        {
+          "dataset": "norway",
+          "id": "proc:NO:stange-sa4",
+          "status": "awarded_standstill"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:SE:ol31",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:SE:ol31",
+          "status": "signed_collaborative"
+        }
+      ],
+      "disposition": "non_attributable_value_type",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:SE:ol32",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:SE:ol32",
+          "status": "signed_collaborative"
+        }
+      ],
+      "disposition": "non_attributable_value_type",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:SE:pilekrogen",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:SE:pilekrogen",
+          "status": "signed_reported"
+        }
+      ],
+      "disposition": "amount_unavailable",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "proc:SE:rison",
+      "versions": [
+        {
+          "dataset": "europe",
+          "id": "proc:SE:rison",
+          "status": "signed"
+        }
+      ],
+      "disposition": "issuer_enrichment_same_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "D02-v1|event:GRK:ssab-lulea-additional",
+      "eventId": "event:GRK:ssab-lulea-additional",
+      "company": "grk",
+      "amountEURm": 25,
+      "precision": "approximate_preliminary",
+      "amountScope": "issuer_order",
+      "signature": "2026-11-10",
+      "announced": "2026-11-16",
+      "backlogState": "issuer_reports_recorded_Q4",
+      "ltmRevenueEURm": 818.2,
+      "backlogEURm": 1066.6,
+      "denominatorPeriodEnd": "2026-09-30",
+      "denominatorPublished": "2026-10-27",
+      "revenueScalePct": 3.0554876558298703,
+      "backlogScalePct": 2.343896493530846,
+      "evidence": {
+        "issuerEvent": "event:GRK:ssab-lulea-additional",
+        "financialRows": [
+          "grk|grk9m|2025|12|issuer_group_reported|revenue",
+          "grk|grk9m|2025|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|backlog"
+        ],
+        "buyerVersions": [],
+        "urls": [
+          "https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/",
+          "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+        ]
+      },
+      "knownFrom": "2026-12-11",
+      "limitation": "Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years.",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "classification": "materiality_research_lead"
+    },
+    {
+      "id": "D02-v1|proc:SE:rison",
+      "eventId": "proc:SE:rison",
+      "company": "grk",
+      "amountEURm": 60,
+      "precision": "approximate",
+      "amountScope": "issuer_order",
+      "signature": "2026-12-01",
+      "announced": "2026-12-01",
+      "backlogState": "expected_Q4_not_verified_recorded",
+      "ltmRevenueEURm": 818.2,
+      "backlogEURm": 1066.6,
+      "denominatorPeriodEnd": "2026-09-30",
+      "denominatorPublished": "2026-10-27",
+      "revenueScalePct": 7.333170373991688,
+      "backlogScalePct": 5.62535158447403,
+      "evidence": {
+        "issuerEvent": "proc:SE:rison",
+        "financialRows": [
+          "grk|grk9m|2025|12|issuer_group_reported|revenue",
+          "grk|grk9m|2025|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|backlog"
+        ],
+        "buyerVersions": [
+          {
+            "dataset": "europe",
+            "id": "proc:SE:rison",
+            "status": "signed"
+          }
+        ],
+        "urls": [
+          "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+          "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+        ]
+      },
+      "knownFrom": "2026-12-11",
+      "limitation": "Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years.",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "classification": "materiality_research_lead"
+    }
+  ],
+  "context": [
+    {
+      "id": "D02-v1|event:GRK:fi-electric-maintenance",
+      "eventId": "event:GRK:fi-electric-maintenance",
+      "company": "grk",
+      "amountEURm": 10,
+      "precision": "close_to",
+      "amountScope": "issuer_bundle",
+      "signature": null,
+      "announced": "2026-12-02",
+      "backlogState": "unknown",
+      "ltmRevenueEURm": 818.2,
+      "backlogEURm": 1066.6,
+      "denominatorPeriodEnd": "2026-09-30",
+      "denominatorPublished": "2026-10-27",
+      "revenueScalePct": 1.2221950623319482,
+      "backlogScalePct": 0.9375585974123384,
+      "evidence": {
+        "issuerEvent": "event:GRK:fi-electric-maintenance",
+        "financialRows": [
+          "grk|grk9m|2025|12|issuer_group_reported|revenue",
+          "grk|grk9m|2025|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|backlog"
+        ],
+        "buyerVersions": [],
+        "urls": [
+          "https://www.grk.fi/en/grk-strengthens-its-position-in-electric-track-maintenance-with-three-new-contracts/",
+          "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+        ]
+      },
+      "knownFrom": "2026-12-11",
+      "limitation": "Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years.",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "classification": "context_only_signature_or_bundle"
+    },
+    {
+      "id": "D02-v1|event:GRK:merus-keminmaa",
+      "eventId": "event:GRK:merus-keminmaa",
+      "company": "grk",
+      "amountEURm": 5.5,
+      "precision": "approximate",
+      "amountScope": "issuer_order",
+      "signature": null,
+      "announced": "2026-12-09",
+      "backlogState": "unknown",
+      "ltmRevenueEURm": 818.2,
+      "backlogEURm": 1066.6,
+      "denominatorPeriodEnd": "2026-09-30",
+      "denominatorPublished": "2026-10-27",
+      "revenueScalePct": 0.6722072842825715,
+      "backlogScalePct": 0.5156572285767861,
+      "evidence": {
+        "issuerEvent": "event:GRK:merus-keminmaa",
+        "financialRows": [
+          "grk|grk9m|2025|12|issuer_group_reported|revenue",
+          "grk|grk9m|2025|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|revenue",
+          "grk|grk9m|2026|9|issuer_group_reported|backlog"
+        ],
+        "buyerVersions": [],
+        "urls": [
+          "https://www.grk.fi/grk-toteuttaa-merus-powerille-energiavaraston-sahkoaseman-ja-verkkoliitynnan-keminmaalle/",
+          "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+        ]
+      },
+      "knownFrom": "2026-12-11",
+      "limitation": "Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years.",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "classification": "context_only_signature_or_bundle"
+    }
+  ],
+  "skips": [],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
