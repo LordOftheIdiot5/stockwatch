@@ -49,7 +49,7 @@ try:
                 page.locator("#sp-list tbody tr").first.wait_for()
                 assert page.locator("#sp-list tbody tr").count()>=2
                 page.goto(base+"unlisted-v2.html?q="+quote(b["delta"]["unlisted"][0]["name"]))
-                page.get_by_text(b["delta"]["unlisted"][0]["name"],exact=True).wait_for()
+                page.get_by_role("heading", name=b["delta"]["unlisted"][0]["name"], exact=True, level=3).wait_for()
                 page.goto(base+"stocks-v2.html?q="+quote(b["delta"]["listings"][0]["id"]))
                 page.locator("#st-rows").get_by_text("Unavailable",exact=True).wait_for()
                 page.goto(base+"directory-v2.html?q="+quote(b["delta"]["listings"][0]["symbol"]))
