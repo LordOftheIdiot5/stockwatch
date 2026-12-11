@@ -1,0 +1,1651 @@
+{
+  "schemaVersion": 1,
+  "kind": "lead_cross_workstream_review_reference_index",
+  "asOf": "2026-12-11",
+  "mainObserved": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+  "pins": [
+    {
+      "key": "prior",
+      "ref": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "path": "docs/research/road-rail/cross-sector-review-index-2026-12-11.json",
+      "blob": "053024f77bc25e1fde3cea16d06dc919d18a7289"
+    },
+    {
+      "key": "rr03",
+      "ref": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "path": "docs/research/road-rail/norway-procurement-2026-12-11.json",
+      "blob": "5017d41f38b66d7d4e9c1ef93a715075257a376c"
+    },
+    {
+      "key": "rr04",
+      "ref": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "path": "docs/research/road-rail/european-procurement-2026-12-11.json",
+      "blob": "eabffccc880a64b8549152592c9f5606677bcc1a"
+    },
+    {
+      "key": "rr05",
+      "ref": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "path": "docs/research/road-rail/infrastructure-issuer-financials-2026-12-11.json",
+      "blob": "d1d510c7ad1ea20d3efe35c2e4855f80276ebecb"
+    },
+    {
+      "key": "med",
+      "ref": "db971046c9567a6e2304fd050a1aa4fb8f3920f6",
+      "path": "docs/research/a01-18-historical-medicine-prices/dataset.json",
+      "blob": "2ed50740de4e55295ce20d4370a2aff7d59b4547"
+    },
+    {
+      "key": "medContract",
+      "ref": "db971046c9567a6e2304fd050a1aa4fb8f3920f6",
+      "path": "docs/research/a01-18-historical-medicine-prices/a03-contract.json",
+      "blob": "e7f80ea98ac4f5c80ea302a78ef0072c0ec242c6"
+    },
+    {
+      "key": "transport",
+      "ref": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "path": "docs/research/road-rail/norway-transport-baseline-2026-12-10.json",
+      "blob": "2c4b36df9ab023653b1a4a7a400c7f5afd5b29fc"
+    },
+    {
+      "key": "engineering",
+      "ref": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "path": "docs/research/a02-18-manifest-company-integration/routing-receipt.json",
+      "blob": "6b3d398e58450af226c9a8304c34f103a636be49"
+    },
+    {
+      "key": "gev",
+      "ref": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "path": "docs/research/a02-18-manifest-company-integration/gev-primary-evidence.json",
+      "blob": "ddeb3920a0f40c4164312350880fb066566ceef7"
+    },
+    {
+      "key": "frontReport",
+      "ref": "2cdff7eb743d59151ef52c8e4adb819a1db78165",
+      "path": "docs/research/a03-01-sector-review/REPORT.md",
+      "blob": "7ffc804abe2d3815f313adbaddd6bf76cbc07ee1"
+    }
+  ],
+  "summary": {
+    "projectScopeIds": 48,
+    "medicineScopes": 27,
+    "roadRailScopes": 21,
+    "projectInputReferences": 58,
+    "procurementAndIssuerEvidenceIds": 34,
+    "procurementAndIssuerEvidenceReferences": 35,
+    "packagePriceReferences": 43,
+    "annualCostReferences": 6,
+    "currentPriceEligible": 0,
+    "transportObservations": 145,
+    "financialObservationVersions": 137,
+    "benchmarkListings": 521,
+    "capabilitySlots": 6773,
+    "mappedSlots": 4168,
+    "unboundSlots": 2605
+  },
+  "projectIndex": [
+    {
+      "id": "project:DE:dlst-volume",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:DE:dlst-volume"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:DE:ratingen-leverkusen",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:DE:ratingen-leverkusen"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:DE:riesbahn",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:DE:riesbahn"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:DK:fehmarnbelt",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:DK:fehmarnbelt"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:DK:kalvebod",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:DK:kalvebod"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:DK:oresund-motorway",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:DK:oresund-motorway"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:GB:otm-2025",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:GB:otm-2025"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:GB:portishead",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:GB:portishead"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:GB:rail-steel-2025",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:GB:rail-steel-2025"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:IN:assam",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:IN:assam"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:IT:rome-ifo",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:IT:rome-ifo"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:KR:seoul-st-marys",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:KR:seoul-st-marys"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:aasland-freight-rest",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "projects",
+          "id": "project:NO:aasland-freight-rest"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:ahus-cancer",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:ahus-cancer"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:alesund-aio",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:alesund-aio"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:drammen",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:drammen"
+        },
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:drammen"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:e134-oslofjord-2",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "projects",
+          "id": "project:NO:e134-oslofjord-2"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:hammerfest",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:hammerfest"
+        },
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:hammerfest"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:haukeland-proton",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:haukeland-proton"
+        },
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:haukeland-proton"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:ila-security",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:ila-security"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:innlandet",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:innlandet"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:kalnes-radiotherapy",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:kalnes-radiotherapy"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:kleverud-sorli-akersvika",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "projects",
+          "id": "project:NO:kleverud-sorli-akersvika"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:kristiansand-emergency",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:kristiansand-emergency"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:levanger-namsos-emergency",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:levanger-namsos-emergency"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:lofoten",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:lofoten"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:narvik",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:narvik"
+        },
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:narvik"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:nord-troms-vest-finnmark-maintenance-2027",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "projects",
+          "id": "project:NO:nord-troms-vest-finnmark-maintenance-2027"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:nordbyhagen-psychiatry",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:nordbyhagen-psychiatry"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:nye-aker",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:nye-aker"
+        },
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:nye-aker"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:nye-rikshospitalet",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:nye-rikshospitalet"
+        },
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:nye-rikshospitalet"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:nykirke-barkaker",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:nykirke-barkaker"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:oslo-road-maintenance-2026",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "projects",
+          "id": "project:NO:oslo-road-maintenance-2026"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:ottestad-espern",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "projects",
+          "id": "project:NO:ottestad-espern"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:oya-psychiatry",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:oya-psychiatry"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:radium-proton",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:radium-proton"
+        },
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:radium-proton"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:sandbukta-moss-sastad",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "projects",
+          "id": "project:NO:sandbukta-moss-sastad"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:skien-radiotherapy",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:skien-radiotherapy"
+        },
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:skien-radiotherapy"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:snr",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:snr"
+        },
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:snr"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:sunnaas-stage3",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:sunnaas-stage3"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:sus",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "prior",
+          "collection": "projects",
+          "id": "project:NO:sus"
+        },
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:sus"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:NO:tromso-asgard",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:NO:tromso-asgard"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:SE:ostlanken-ol31",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:SE:ostlanken-ol31"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:SE:ostlanken-ol32",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:SE:ostlanken-ol32"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:SE:pilekrogen",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:SE:pilekrogen"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:SE:rison",
+      "sector": "road_rail",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "projects",
+          "id": "project:SE:rison"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:TW:mackay",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:TW:mackay"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "project:US:duke",
+      "sector": "medicine",
+      "references": [
+        {
+          "key": "med",
+          "collection": "projects",
+          "id": "project:US:duke"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    }
+  ],
+  "procurementIndex": [
+    {
+      "id": "event:GRK:fi-electric-maintenance",
+      "references": [
+        {
+          "key": "rr05",
+          "collection": "contractEvidence",
+          "id": "event:GRK:fi-electric-maintenance"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "event:GRK:merus-keminmaa",
+      "references": [
+        {
+          "key": "rr05",
+          "collection": "contractEvidence",
+          "id": "event:GRK:merus-keminmaa"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "event:GRK:ssab-lulea-additional",
+      "references": [
+        {
+          "key": "rr05",
+          "collection": "contractEvidence",
+          "id": "event:GRK:ssab-lulea-additional"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "GB:ocds-h6vhtk-0552a5",
+      "references": [
+        {
+          "key": "med",
+          "collection": "procurements",
+          "id": "GB:ocds-h6vhtk-0552a5"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "NO:skien-consto",
+      "references": [
+        {
+          "key": "med",
+          "collection": "procurements",
+          "id": "NO:skien-consto"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:DE:dlst-volume",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:DE:dlst-volume"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:DE:ratingen-alstom",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:DE:ratingen-alstom"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:DE:ries-hitachi",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:DE:ries-hitachi"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:DK:femern-civil",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:DK:femern-civil"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:DK:femern-em",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:DK:femern-em"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:DK:femern-transformer",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:DK:femern-transformer"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:DK:kalvebod-aarsleff",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:DK:kalvebod-aarsleff"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:DK:oresund-phase1",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:DK:oresund-phase1"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:GB:otm-bundle",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:GB:otm-bundle"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:GB:portishead-bundle",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:GB:portishead-bundle"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:GB:steel-bundle",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:GB:steel-bundle"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:IN:assam",
+      "references": [
+        {
+          "key": "med",
+          "collection": "procurements",
+          "id": "proc:IN:assam"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:IT:rome-ifo",
+      "references": [
+        {
+          "key": "med",
+          "collection": "procurements",
+          "id": "proc:IT:rome-ifo"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:KR:seoul-st-marys",
+      "references": [
+        {
+          "key": "med",
+          "collection": "procurements",
+          "id": "proc:KR:seoul-st-marys"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:NO:aasland-20261203",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "procurement",
+          "id": "proc:NO:aasland-20261203"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:NO:e134-20260408",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "procurement",
+          "id": "proc:NO:e134-20260408"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:NO:jessnes-kl-at",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "procurement",
+          "id": "proc:NO:jessnes-kl-at"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:NO:moss-he05",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "procurement",
+          "id": "proc:NO:moss-he05"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:NO:north-20261105",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "procurement",
+          "id": "proc:NO:north-20261105"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:NO:oslo-20260506",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "procurement",
+          "id": "proc:NO:oslo-20260506"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:NO:oslo-20260901",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "procurement",
+          "id": "proc:NO:oslo-20260901"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:NO:ottestad-consult",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "procurement",
+          "id": "proc:NO:ottestad-consult"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:NO:stange-sa4",
+      "references": [
+        {
+          "key": "rr03",
+          "collection": "procurement",
+          "id": "proc:NO:stange-sa4"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:SE:ol31",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:SE:ol31"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:SE:ol32",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:SE:ol32"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:SE:pilekrogen",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:SE:pilekrogen"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:SE:rison",
+      "references": [
+        {
+          "key": "rr04",
+          "collection": "procurement",
+          "id": "proc:SE:rison"
+        },
+        {
+          "key": "rr05",
+          "collection": "contractEvidence",
+          "id": "proc:SE:rison"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:TW:mackay",
+      "references": [
+        {
+          "key": "med",
+          "collection": "procurements",
+          "id": "proc:TW:mackay"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    },
+    {
+      "id": "proc:US:duke",
+      "references": [
+        {
+          "key": "med",
+          "collection": "procurements",
+          "id": "proc:US:duke"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "collectionAuthorized": false
+    }
+  ],
+  "priceReferences": [
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|058815|NOK|maximum_pharmacy_retail|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|058815|NOK|maximum_pharmacy_acquisition|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|191243|NOK|maximum_pharmacy_retail|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|191243|NOK|maximum_pharmacy_acquisition|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|187290|NOK|maximum_pharmacy_retail|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|187290|NOK|maximum_pharmacy_acquisition|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|436011|NOK|maximum_pharmacy_retail|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|436011|NOK|maximum_pharmacy_acquisition|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|499441|NOK|maximum_pharmacy_retail|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|499441|NOK|maximum_pharmacy_acquisition|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|519495|NOK|maximum_pharmacy_retail|2026-12-10"
+    },
+    {
+      "key": "prior",
+      "collection": "priceRows",
+      "id": "NO|519495|NOK|maximum_pharmacy_acquisition|2026-12-10"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:2.5:before"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:2.5:after"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:5:before"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:5:after"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:7.5:before"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:7.5:after"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:10:before"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:10:after"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:12.5:before"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:12.5:after"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:15:before"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:kwikpen:15:after"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "SE:385378:application"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "SE:510584:application"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "SE:412228:application"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "SE:424885:application"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "SE:162277:application"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "DK:118504:prev"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "DK:118504:retail"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "DK:118504:aip"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "DK:508668:prev"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "DK:508668:retail"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "DK:508668:aip"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "NO:wegovy:0.25:2026-04"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "NO:wegovy:0.5:2026-04"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "NO:wegovy:1:2026-04"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "NO:wegovy:1.7:2026-04"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "NO:wegovy:2.4:2026-04"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:wegovy:0.25:2022-02-08"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:wegovy:0.5:2022-02-08"
+    },
+    {
+      "key": "med",
+      "collection": "prices",
+      "id": "GB:wegovy:1:2022-02-08"
+    }
+  ],
+  "limitations": [
+    "Exact-ID reconciliation only, not semantic dedup of all project scopes or contracts. A01 older project version references still point to nested retained source versions; not overwritten.",
+    "Procurement/issuer evidence IDs combine several granularities: programme, bundled contracts, event stages and issuer announcements. Not a count of unique signed contracts.",
+    "43 price references include old cached observations and rejected proposals; not 43 comparable effective prices. Six annual cost references are separate. No current prices eligible.",
+    "A02 counts reported in engineering report; mapped slots are review routing only. GEV alias authority, full browser and publication gates remain held.",
+    "No coordinates assigned; no new source bytes or rights authorization. No raw held data in production artifacts."
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "retentionAuthorized": false,
+  "admissionAuthorized": false,
+  "collectionAuthorized": false
+}

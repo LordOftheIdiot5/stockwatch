@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "base": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+  "inputs": [
+    {
+      "key": "prior",
+      "ref": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "path": "docs/research/road-rail/cross-sector-review-index-2026-12-11.json",
+      "blob": "053024f77bc25e1fde3cea16d06dc919d18a7289"
+    },
+    {
+      "key": "rr03",
+      "ref": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "path": "docs/research/road-rail/norway-procurement-2026-12-11.json",
+      "blob": "5017d41f38b66d7d4e9c1ef93a715075257a376c"
+    },
+    {
+      "key": "rr04",
+      "ref": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "path": "docs/research/road-rail/european-procurement-2026-12-11.json",
+      "blob": "eabffccc880a64b8549152592c9f5606677bcc1a"
+    },
+    {
+      "key": "rr05",
+      "ref": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "path": "docs/research/road-rail/infrastructure-issuer-financials-2026-12-11.json",
+      "blob": "d1d510c7ad1ea20d3efe35c2e4855f80276ebecb"
+    },
+    {
+      "key": "med",
+      "ref": "db971046c9567a6e2304fd050a1aa4fb8f3920f6",
+      "path": "docs/research/a01-18-historical-medicine-prices/dataset.json",
+      "blob": "2ed50740de4e55295ce20d4370a2aff7d59b4547"
+    },
+    {
+      "key": "medContract",
+      "ref": "db971046c9567a6e2304fd050a1aa4fb8f3920f6",
+      "path": "docs/research/a01-18-historical-medicine-prices/a03-contract.json",
+      "blob": "e7f80ea98ac4f5c80ea302a78ef0072c0ec242c6"
+    },
+    {
+      "key": "transport",
+      "ref": "0859eb4b612159ee815ca4bbe9f2bb8af1b86a8e",
+      "path": "docs/research/road-rail/norway-transport-baseline-2026-12-10.json",
+      "blob": "2c4b36df9ab023653b1a4a7a400c7f5afd5b29fc"
+    },
+    {
+      "key": "engineering",
+      "ref": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "path": "docs/research/a02-18-manifest-company-integration/routing-receipt.json",
+      "blob": "6b3d398e58450af226c9a8304c34f103a636be49"
+    },
+    {
+      "key": "gev",
+      "ref": "9341c2c1f42953442b473c07e590c6dc9c1f1c4b",
+      "path": "docs/research/a02-18-manifest-company-integration/gev-primary-evidence.json",
+      "blob": "ddeb3920a0f40c4164312350880fb066566ceef7"
+    },
+    {
+      "key": "frontReport",
+      "ref": "2cdff7eb743d59151ef52c8e4adb819a1db78165",
+      "path": "docs/research/a03-01-sector-review/REPORT.md",
+      "blob": "7ffc804abe2d3815f313adbaddd6bf76cbc07ee1"
+    }
+  ],
+  "summary": {
+    "projectScopeIds": 48,
+    "medicineScopes": 27,
+    "roadRailScopes": 21,
+    "projectInputReferences": 58,
+    "procurementAndIssuerEvidenceIds": 34,
+    "procurementAndIssuerEvidenceReferences": 35,
+    "packagePriceReferences": 43,
+    "annualCostReferences": 6,
+    "currentPriceEligible": 0,
+    "transportObservations": 145,
+    "financialObservationVersions": 137,
+    "benchmarkListings": 521,
+    "capabilitySlots": 6773,
+    "mappedSlots": 4168,
+    "unboundSlots": 2605
+  },
+  "checks": {
+    "method": "direct JavaScript exact-ID reconciliation on connector-fetched datasets, not native acceptance",
+    "passed": 14,
+    "cases": [
+      "48 distinct project scope IDs",
+      "27 medicine and 21 road rail scopes",
+      "ten overlapping medicine IDs preserve old and new references",
+      "58 project references, no versions discarded",
+      "34 exact evidence IDs, 35 references",
+      "Risön enrichment retained under same ID",
+      "Oslo contract stages retained separately",
+      "43 price references, no current price eligibility",
+      "annual cost not package price",
+      "financial versions and transport observations intact",
+      "every referenced collection and ID resolves",
+      "no admission or publication escalation",
+      "all source pins present",
+      "all original input datasets remain held"
+    ]
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "retentionAuthorized": false,
+  "admissionAuthorized": false,
+  "collectionAuthorized": false
+}
