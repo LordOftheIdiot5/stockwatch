@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "pins": [
+    {
+      "key": "editorial",
+      "commit": "a0ec89592ec4959ab1581ede5036181a9f81f905",
+      "path": "docs/research/lead-discovery-engine/d06/editorial-review.json",
+      "blob": "ed2ae15de4bc454a48fd928809af4d35b88b10a7"
+    },
+    {
+      "key": "revision",
+      "commit": "a0ec89592ec4959ab1581ede5036181a9f81f905",
+      "path": "docs/research/lead-medicine-commercial-2026-12-11/commercial-revision.json",
+      "blob": "4699e4e45d02d1bc62e1e13d16c16fd6626026e7"
+    },
+    {
+      "key": "overlay",
+      "commit": "f907cc77ef8b7c0911d14f5b20208f78a8abacee",
+      "path": "docs/research/a01-21-public-medicine-commercial/commercial-overlay.json",
+      "blob": "f4522f3c72a517d3ea67e043d2ac92d059b982a8"
+    }
+  ],
+  "counts": {
+    "activeCases": 13,
+    "revisionVersions": 2,
+    "outcomes": 8,
+    "revise": 1,
+    "investigate": 3,
+    "held": 1,
+    "reverify_not_duplicate": 2,
+    "identity_only": 1
+  },
+  "checks": {
+    "passed": 15,
+    "cases": [
+      "13 active cases retained",
+      "one revised case, both versions retained",
+      "effective case cannot show prior unqualified metrics",
+      "strict arithmetic floor not firm revenue",
+      "eight outcome records",
+      "two reverifications no extra cases",
+      "three capacity research followups",
+      "no publication or market performance",
+      "replay deterministic",
+      "wrong prior pin held",
+      "unreconciled option mutation held",
+      "arithmetic floor promotion rejected",
+      "duplicate outcomes rejected",
+      "unreviewed market eligibility rejected",
+      "earlier cutoff held"
+    ],
+    "method": "direct V8 checks on exact retained inputs and mutated copies; no native execution, no prediction validation"
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}

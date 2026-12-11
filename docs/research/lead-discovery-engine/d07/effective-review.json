@@ -1,0 +1,1142 @@
+{
+  "schemaVersion": 1,
+  "version": "D07-review-v1",
+  "asOf": "2026-12-11",
+  "editionKey": "D07-review-v1|ed2ae15de4bc454a48fd928809af4d35b88b10a7|4699e4e45d02d1bc62e1e13d16c16fd6626026e7",
+  "editionType": "research_revision_not_public_briefing",
+  "activeCases": [
+    {
+      "id": "contract|contract:svk:uppsala:dlkv",
+      "section": "Commercial contracts",
+      "subject": "Dalekovod",
+      "priority": "P0",
+      "kind": "gross_contract_scale_research",
+      "refs": [
+        {
+          "dataset": "agent",
+          "id": "contract:svk:uppsala:dlkv",
+          "sourceId": "svk",
+          "url": "https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/affarspaket-uppsala--en-miljardupphandling-for-att-sakra-elnatsutbyggnaden/",
+          "knownFrom": "2026-10-07",
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "contract:svk:uppsala:dlkv",
+          "sourceId": "koeiZse",
+          "url": "https://eho.zse.hr/fileadmin/issuers/KOEI/FI-KOEI-9191479f592c3e1c44e21f9e416bfd3e.pdf",
+          "knownFrom": "2026-10-07",
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "contract:svk:uppsala:dlkv",
+          "sourceId": "dlkvFY",
+          "url": "https://www.hanfa.hr/SRPI/EN/2026/2026_04_15-1220848_pdf.pdf",
+          "knownFrom": "2026-10-07",
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "dlkv|sales_revenue|2025-FY|consolidated|dlkvFY",
+          "sourceId": "dlkvFY",
+          "url": "https://www.hanfa.hr/SRPI/EN/2026/2026_04_15-1220848_pdf.pdf",
+          "knownFrom": "2026-04-15"
+        },
+        {
+          "dataset": "overlay",
+          "id": "contract:svk:uppsala:dlkv",
+          "sourceId": "uppbid",
+          "url": "https://www.dalekovod.hr/en/dalekovods-bid-selected-in-sweden-for-a-project-exceeding-eur-300-million",
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "overlay",
+          "id": "contract:svk:uppsala:dlkv",
+          "sourceId": "uppdetail",
+          "url": "https://www.dalekovod.hr/en/dalekovod-signs-record-contract-for-new-project-in-sweden",
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "overlay",
+          "id": "contract:svk:uppsala:dlkv",
+          "sourceId": "uppbuyer",
+          "url": "https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/affarspaket-uppsala--en-miljardupphandling-for-att-sakra-elnatsutbyggnaden/",
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "overlay",
+          "id": "contract:svk:uppsala:dlkv",
+          "sourceId": "uppscope",
+          "url": "https://www.svk.se/utveckling-av-kraftsystemet/transmissionsnatet/transmissionsnatsprojekt/bredaker-jalla/aktuellt/uppsalapaketet-gar-in-i--entreprenadfas/",
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "overlay",
+          "id": "contract:svk:uppsala:dlkv",
+          "sourceId": "eho",
+          "url": "https://eho.zse.hr/obavijesti-izdavatelja/filter/HRDLKVO302A0",
+          "observedOn": "2026-12-11"
+        }
+      ],
+      "metrics": {
+        "grossLowerBoundEUR": 300000000,
+        "optionalScopeEUR": 180000000,
+        "nonOptionArithmeticFloorEUR": 120000000,
+        "fySalesEUR": 278221000,
+        "grossStrictLowerBoundPct": 107.82794972342131,
+        "nonOptionStrictArithmeticLowerBoundPct": 43.131179889368525,
+        "firmContractAmountEUR": null,
+        "attributableRevenue": null,
+        "grossBidKnownFrom": "2026-09-25",
+        "optionScopeKnownFrom": "2026-10-20"
+      },
+      "limitations": [
+        "Buyer tax basis unknown; actual EUR proceeds, consortium share, margin unknown. Parent nine-month report includes this award; buyer signing Oct 6 or 7 wording inconsistent; do not backdate to Sep 30.",
+        "Gross value compared with consolidated revenue; not supplier share, future sales or expected return.",
+        "Buyer 10 projects vs supplier 2 sections; do not add scopes or amounts.",
+        "Gross includes option; arithmetic floor not separately reported firm price; option exercise unknown.",
+        "Buyer signing date contradictory; supplier target 2032 versus earlier phase targets not same milestone.",
+        "Original gross scope includes optional works; gross bid announcement and option detail are different disclosure stages. No firm amount established."
+      ],
+      "reviewState": "revision_applied_pending_independent_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "counterEvidence": "€180m optional scope included in gross lower bound; exercise, allocation and actual delivery remain unverified.",
+      "revisionNumber": 2,
+      "revisionObservedOn": "2026-12-11"
+    },
+    {
+      "id": "finance:koei:2026-9M",
+      "section": "Company financials",
+      "subject": "KONČAR",
+      "priority": "P0",
+      "kind": "reported_financial_comparison",
+      "refs": [
+        {
+          "dataset": "agent",
+          "id": "koei|sales_revenue|2025-9M|consolidated|koei",
+          "sourceId": "koei",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf",
+          "knownFrom": "2026-10-29"
+        },
+        {
+          "dataset": "agent",
+          "id": "koei|sales_revenue|2026-9M|consolidated|koei",
+          "sourceId": "koei",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf",
+          "knownFrom": "2026-10-29"
+        },
+        {
+          "dataset": "agent",
+          "id": "koei|order_intake|2025-9M|consolidated|koei",
+          "sourceId": "koei",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf",
+          "knownFrom": "2026-10-29"
+        },
+        {
+          "dataset": "agent",
+          "id": "koei|order_intake|2026-9M|consolidated|koei",
+          "sourceId": "koei",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf",
+          "knownFrom": "2026-10-29"
+        },
+        {
+          "dataset": "agent",
+          "id": "koei|backlog|2025-9M|consolidated|koei",
+          "sourceId": "koei",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf",
+          "knownFrom": "2026-10-29"
+        },
+        {
+          "dataset": "agent",
+          "id": "koei|backlog|2026-9M|consolidated|koei",
+          "sourceId": "koei",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf",
+          "knownFrom": "2026-10-29"
+        },
+        {
+          "dataset": "agent",
+          "id": "koei|operating_cash_flow|2025-9M|consolidated|koei",
+          "sourceId": "koei",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf",
+          "knownFrom": "2026-10-29"
+        },
+        {
+          "dataset": "agent",
+          "id": "koei|operating_cash_flow|2026-9M|consolidated|koei",
+          "sourceId": "koei",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf",
+          "knownFrom": "2026-10-29"
+        },
+        {
+          "dataset": "agent",
+          "id": "koei|net_profit|2025-9M|consolidated|koei",
+          "sourceId": "koei",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf",
+          "knownFrom": "2026-10-29"
+        },
+        {
+          "dataset": "agent",
+          "id": "koei|net_profit|2026-9M|consolidated|koei",
+          "sourceId": "koei",
+          "url": "https://www.koncar.hr/sites/default/files/dokumenti/financijski-rezultati/2026-10/KON%C4%8CAR_Group_1.-9.2026..pdf",
+          "knownFrom": "2026-10-29"
+        }
+      ],
+      "metrics": {
+        "sales_revenue": {
+          "prior": 914191000,
+          "current": 1095931000,
+          "yoyPct": 19.879871930482796
+        },
+        "order_intake": {
+          "prior": 1201940000,
+          "current": 1745035000,
+          "yoyPct": 45.184867797061415
+        },
+        "backlog": {
+          "prior": 2323321000,
+          "current": 3299872000,
+          "yoyPct": 42.03254737507214
+        },
+        "operating_cash_flow": {
+          "prior": 182701233,
+          "current": 175676610,
+          "yoyPct": -3.8448689615575793
+        },
+        "net_profit": {
+          "prior": 167574000,
+          "current": 230565000,
+          "yoyPct": 37.589960256364364
+        },
+        "orderSalesGrowthSpreadPP": 25.30499586657862
+      },
+      "limitations": [
+        "Reported consolidated comparisons; group perimeter and working capital require review. Operating cash flow locator was text-only in agent report. No claim of organic growth."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "counterEvidence": "Cash flow declined despite order intake and net profit growth."
+    },
+    {
+      "id": "agent|capacity:skoda:2025",
+      "section": "Supply chain",
+      "subject": "Škoda Group",
+      "priority": "P1",
+      "kind": "context_research",
+      "refs": [
+        {
+          "dataset": "agent",
+          "id": "capacity:skoda:2025",
+          "sourceId": "skodaFY",
+          "url": "https://www.skodagroup.com/press-release/a-record-year-for-skoda-group-new-orders-worth-almost-e-1-8-billion",
+          "knownFrom": "2026-06-25",
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "capacity:skoda:2025",
+          "sourceId": "skodaH1",
+          "url": "https://www.skodagroup.com/press-release/great-times-for-skoda-group-ebitda-growth-of-more-than-140-year-on-year-in-the-first-half-of-2026",
+          "knownFrom": "2026-06-25",
+          "observedOn": "2026-12-11"
+        }
+      ],
+      "metrics": {
+        "detail": "Recent expansion of up to 100 additional carriages/year; battery and hybrid demand strong."
+      },
+      "limitations": [
+        "Upper bound not utilization, output or verified shortage."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "counterEvidence": "Issuer reported ability to increase output without major additional investment."
+    },
+    {
+      "id": "agent|medicine:NO:reference-pricing",
+      "section": "Medicine",
+      "subject": "Norwegian reference pricing",
+      "priority": "P1",
+      "kind": "context_research",
+      "refs": [
+        {
+          "dataset": "agent",
+          "id": "medicine:NO:reference-pricing",
+          "sourceId": "dmp",
+          "url": "https://www.dmp.no/offentlig-finansiering/pris-pa-legemidler/maksimalpris",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        }
+      ],
+      "metrics": {
+        "detail": "Norwegian maximum AIP normally references three lowest market prices in nine specified countries, six-month FX average."
+      },
+      "limitations": [
+        "Actual comparison uses market prices, not arbitrary tariff or retail proxies."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "counterEvidence": "Confidential discounts and exceptions; no causal price prediction."
+    },
+    {
+      "id": "contract|event:GRK:ssab-lulea-additional",
+      "section": "Commercial contracts",
+      "subject": "grk",
+      "priority": "P1",
+      "kind": "retained_algorithm_research",
+      "refs": [
+        {
+          "dataset": "register",
+          "id": "D02-v1|event:GRK:ssab-lulea-additional",
+          "sourceUrls": [
+            "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/",
+            "https://www.grk.fi/en/grk-receives-an-additional-order-worth-approximately-eur-25-million-for-ssabs-project-in-lulea/"
+          ],
+          "knownFrom": "2026-12-11"
+        }
+      ],
+      "metrics": [
+        {
+          "findingId": "D02-v1|event:GRK:ssab-lulea-additional",
+          "metric": {
+            "amountEURm": 25,
+            "revenueScalePct": 3.0554876558298703,
+            "backlogScalePct": 2.343896493530846,
+            "backlogState": "issuer_reports_recorded_Q4"
+          }
+        }
+      ],
+      "limitations": [
+        "Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "contract|proc:SE:rison",
+      "section": "Commercial contracts",
+      "subject": "grk",
+      "priority": "P1",
+      "kind": "retained_algorithm_research",
+      "refs": [
+        {
+          "dataset": "register",
+          "id": "D02-v1|proc:SE:rison",
+          "sourceUrls": [
+            "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/",
+            "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/"
+          ],
+          "knownFrom": "2026-12-11"
+        }
+      ],
+      "metrics": [
+        {
+          "findingId": "D02-v1|proc:SE:rison",
+          "metric": {
+            "amountEURm": 60,
+            "revenueScalePct": 7.333170373991688,
+            "backlogScalePct": 5.62535158447403,
+            "backlogState": "expected_Q4_not_verified_recorded"
+          }
+        }
+      ],
+      "limitations": [
+        "Approximate gross order scale only; no revenue recognition, profit, or projected backlog. No allocation across years."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "finance:grk:2026-9M",
+      "section": "Company financials",
+      "subject": "grk",
+      "priority": "P1",
+      "kind": "retained_algorithm_research",
+      "refs": [
+        {
+          "dataset": "register",
+          "id": "D01-v1|backlog_divergence|grk|2026-09-30",
+          "sourceUrls": [
+            "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+          ],
+          "knownFrom": "2026-12-11"
+        },
+        {
+          "dataset": "register",
+          "id": "D01-v1|cash_conversion_deterioration|grk|2026-09-30",
+          "sourceUrls": [
+            "https://www.grk.fi/en/grk-interim-report-1-9-2026-excellent-profitability-and-a-strong-order-backlog-provide-a-solid-foundation-for-the-future/"
+          ],
+          "knownFrom": "2026-12-11"
+        }
+      ],
+      "metrics": [
+        {
+          "findingId": "D01-v1|backlog_divergence|grk|2026-09-30",
+          "metric": {
+            "revenueGrowthPct": -8.15004519433563,
+            "backlogGrowthPct": 56.118266978922705,
+            "gapPP": 64.26831217325834
+          }
+        },
+        {
+          "findingId": "D01-v1|cash_conversion_deterioration|grk|2026-09-30",
+          "metric": {
+            "profitGrowthPct": 34.84536082474228,
+            "cashChangePct": -142.75782155272304,
+            "cashDeltaMillions": -123.19999999999999,
+            "profitMetric": "adjusted_ebit",
+            "cashMetric": "operating_free_cash_flow",
+            "currency": "EUR"
+          }
+        }
+      ],
+      "limitations": [
+        "Backlog is a stock; revenue is a flow. Acquisition effects and backlog conversion may explain divergence.",
+        "Issuer-specific cash measure; not standardized free cash flow. Working capital timing may explain change."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "finance:ht:2026-9M",
+      "section": "Company financials",
+      "subject": "ht",
+      "priority": "P1",
+      "kind": "retained_algorithm_research",
+      "refs": [
+        {
+          "dataset": "register",
+          "id": "D01-v1|orders_sales_imbalance|ht|2026-09-30",
+          "sourceUrls": [
+            "https://www.hochtief.com/news-media/press-releases/press-release/hochtief-9m-2026-operational-net-profit-up-40-strong-cash-conversion-record-order-backlog-of-eur-90bn"
+          ],
+          "knownFrom": "2026-12-11"
+        }
+      ],
+      "metrics": [
+        {
+          "findingId": "D01-v1|orders_sales_imbalance|ht|2026-09-30",
+          "metric": {
+            "multiple": 1.5165844541996998
+          }
+        }
+      ],
+      "limitations": [
+        "Orders/sales is not guaranteed future revenue or the issuer's work-done ratio."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "finance:peab:2026-9M",
+      "section": "Company financials",
+      "subject": "peab",
+      "priority": "P1",
+      "kind": "retained_algorithm_research",
+      "refs": [
+        {
+          "dataset": "register",
+          "id": "D01-v1|cash_conversion_deterioration|peab|2026-09-30",
+          "sourceUrls": [
+            "https://www.peab.com/press/pressreleases/2026/october/peab-interim-reportpeab-grows-with-greater-profitability/"
+          ],
+          "knownFrom": "2026-12-11"
+        }
+      ],
+      "metrics": [
+        {
+          "findingId": "D01-v1|cash_conversion_deterioration|peab|2026-09-30",
+          "metric": {
+            "profitGrowthPct": 26.68711656441718,
+            "cashChangePct": -66.34563937934725,
+            "cashDeltaMillions": -1240,
+            "profitMetric": "ebit",
+            "cashMetric": "cash_flow_before_financing",
+            "currency": "SEK"
+          }
+        }
+      ],
+      "limitations": [
+        "Issuer-specific cash measure; not standardized free cash flow. Working capital timing may explain change."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "same_season_robust_deviation|CZ|2026-Q2",
+      "section": "Housing & construction",
+      "subject": "CZ",
+      "priority": "P1",
+      "kind": "retained_algorithm_research",
+      "refs": [
+        {
+          "dataset": "register",
+          "id": "D03-v1|housing_permits|CZ|2026-Q2",
+          "sourceUrls": [
+            "https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_q/default/table?lang=en"
+          ],
+          "knownFrom": "2026-12-05"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:CZ:permits:2026-Q2",
+          "sourceId": "czJune",
+          "url": "https://csu.gov.cz/rychle-informace/construction-june-2026",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:CZ:permits:2026-Q2",
+          "sourceId": "czPrague",
+          "url": "https://csu.gov.cz/pha/prazska-bytova-vystavba-2-ctvrtleti-2026",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:CZ:permits:2026-Q2",
+          "sourceId": "czJuly",
+          "url": "https://csu.gov.cz/rychle-informace/construction-july-2026",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:CZ:permits:2026-Q2",
+          "sourceId": "czSep",
+          "url": "https://csu.gov.cz/rychle-informace/construction-september-2026",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:CZ:permits:2026-Q2",
+          "sourceId": "cnb",
+          "url": "https://www.cnb.cz/en/monetary-policy/monetary-policy-reports/boxes-and-articles/The-rise-in-the-longer-end-of-the-yield-curve/",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:CZ:permits:2026-Q2",
+          "sourceId": "cnbSurvey",
+          "url": "https://www.cnb.cz/en/monetary-policy/bank-lending-survey/",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        }
+      ],
+      "metrics": [
+        {
+          "findingId": "D03-v1|housing_permits|CZ|2026-Q2",
+          "metric": {
+            "index": 116.3,
+            "yoyPct": 67.33812949640287,
+            "baselineMedianYoYPct": 2.1376881497670586,
+            "madPP": 6.1435016846572825,
+            "deviationPP": 65.20044134663581,
+            "robustZ": 7.158300207454949,
+            "baselineN": 8
+          }
+        }
+      ],
+      "limitations": [
+        "Latest retained revised snapshot, not vintage backtest. Unadjusted permits index; same-quarter year-on-year comparison. Permits are not construction starts, completions, spending or company revenue. Eight baseline observations and exploratory threshold, not statistical significance.",
+        "Different measurement definitions; national permits count not dwelling index."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "counterEvidence": "Weak 2025 baseline; July floor area down 16.9%; mortgage rates rose.",
+      "agentContext": "Prague starts and June floor area support a real but uneven pipeline recovery."
+    },
+    {
+      "id": "same_season_robust_deviation|HR|2026-Q3",
+      "section": "Housing & construction",
+      "subject": "HR",
+      "priority": "P1",
+      "kind": "retained_algorithm_research",
+      "refs": [
+        {
+          "dataset": "register",
+          "id": "D03-v1|housing_permits|HR|2026-Q3",
+          "sourceUrls": [
+            "https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_q/default/table?lang=en"
+          ],
+          "knownFrom": "2026-12-05"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:HR:permits:2026-Q3",
+          "sourceId": "hrJul",
+          "url": "https://podaci.dzs.hr/2026/en/121020",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:HR:permits:2026-Q3",
+          "sourceId": "hrAug",
+          "url": "https://podaci.dzs.hr/2026/en/121052",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:HR:permits:2026-Q3",
+          "sourceId": "hrSep",
+          "url": "https://podaci.dzs.hr/2026/en/120906",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:HR:permits:2026-Q3",
+          "sourceId": "hrOutput",
+          "url": "https://podaci.dzs.hr/2026/en/120966",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        },
+        {
+          "dataset": "agent",
+          "id": "macro:HR:permits:2026-Q3",
+          "sourceId": "hrCredit",
+          "url": "https://www.hnb.hr/documents/d/guest/e-odluka-o-kriterijima-kreditiranja_19032025",
+          "knownFrom": null,
+          "observedOn": "2026-12-11"
+        }
+      ],
+      "metrics": [
+        {
+          "findingId": "D03-v1|housing_permits|HR|2026-Q3",
+          "metric": {
+            "index": 110.2,
+            "yoyPct": -29.040566645202837,
+            "baselineMedianYoYPct": 13.702534867148518,
+            "madPP": 6.854888433401662,
+            "deviationPP": -42.74310151235136,
+            "robustZ": -4.2057261957484595,
+            "baselineN": 8
+          }
+        }
+      ],
+      "limitations": [
+        "Latest retained revised snapshot, not vintage backtest. Unadjusted permits index; same-quarter year-on-year comparison. Permits are not construction starts, completions, spending or company revenue. Eight baseline observations and exploratory threshold, not statistical significance.",
+        "Nominal planned value is neither awards nor real output; credit causality unproved."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "counterEvidence": "Construction output still +2.3%; high 2025 comparison.",
+      "agentContext": "Planned civil value rises while dwelling plans and floor area contract."
+    },
+    {
+      "id": "tariff|GB|Mounjaro KwikPen|2025-09|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+      "section": "Medicine",
+      "subject": "GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09",
+      "priority": "P2",
+      "kind": "retained_algorithm_research",
+      "refs": [
+        {
+          "dataset": "register",
+          "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "sourceUrls": [
+            "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+          ],
+          "knownFrom": "2026-12-11"
+        },
+        {
+          "dataset": "register",
+          "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|12.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "sourceUrls": [
+            "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+          ],
+          "knownFrom": "2026-12-11"
+        },
+        {
+          "dataset": "register",
+          "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|15 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "sourceUrls": [
+            "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+          ],
+          "knownFrom": "2026-12-11"
+        },
+        {
+          "dataset": "register",
+          "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|2.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "sourceUrls": [
+            "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+          ],
+          "knownFrom": "2026-12-11"
+        },
+        {
+          "dataset": "register",
+          "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "sourceUrls": [
+            "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+          ],
+          "knownFrom": "2026-12-11"
+        },
+        {
+          "dataset": "register",
+          "id": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|7.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "sourceUrls": [
+            "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination"
+          ],
+          "knownFrom": "2026-12-11"
+        }
+      ],
+      "metrics": [
+        {
+          "findingId": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|10 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "metric": {
+            "changePct": 138.3177570093458,
+            "before": 107,
+            "after": 255,
+            "currency": "GBP",
+            "strength": "10 mg/0.6 ml"
+          }
+        },
+        {
+          "findingId": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|12.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "metric": {
+            "changePct": 170.49180327868854,
+            "before": 122,
+            "after": 330,
+            "currency": "GBP",
+            "strength": "12.5 mg/0.6 ml"
+          }
+        },
+        {
+          "findingId": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|15 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "metric": {
+            "changePct": 170.49180327868854,
+            "before": 122,
+            "after": 330,
+            "currency": "GBP",
+            "strength": "15 mg/0.6 ml"
+          }
+        },
+        {
+          "findingId": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|2.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "metric": {
+            "changePct": 44.565217391304344,
+            "before": 92,
+            "after": 133,
+            "currency": "GBP",
+            "strength": "2.5 mg/0.6 ml"
+          }
+        },
+        {
+          "findingId": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "metric": {
+            "changePct": 95.65217391304348,
+            "before": 92,
+            "after": 180,
+            "currency": "GBP",
+            "strength": "5 mg/0.6 ml"
+          }
+        },
+        {
+          "findingId": "D01-v1|historical_tariff_shock|GB|Mounjaro KwikPen|7.5 mg/0.6 ml|1 prefilled pen, 2.4 ml|solution for injection|GBP|NHS Drug Tariff reimbursement Part VIIIA C|https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination|2025-09|2025-09",
+          "metric": {
+            "changePct": 138.3177570093458,
+            "before": 107,
+            "after": 255,
+            "currency": "GBP",
+            "strength": "7.5 mg/0.6 ml"
+          }
+        }
+      ],
+      "limitations": [
+        "Historical reimbursement tariff, not patient price or manufacturer revenue. Not a current price or fresh event."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "transport:NO:international_lorries:2025",
+      "section": "Transport",
+      "subject": "lorry|NO_lorries_international|freight_work|million_tonne_km|year",
+      "priority": "P2",
+      "kind": "retained_algorithm_research",
+      "refs": [
+        {
+          "dataset": "register",
+          "id": "D01-v1|transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025",
+          "sourceUrls": [
+            "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil"
+          ],
+          "knownFrom": "2026-12-11"
+        },
+        {
+          "dataset": "register",
+          "id": "D01-v1|transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025",
+          "sourceUrls": [
+            "https://www.ssb.no/en/transport-og-reiseliv/landtransport/statistikk/godstransport-med-lastebil"
+          ],
+          "knownFrom": "2026-12-11"
+        }
+      ],
+      "metrics": [
+        {
+          "findingId": "D01-v1|transport_yoy|lorry|NO_lorries_international|freight_work|million_tonne_km|year|2025",
+          "metric": {
+            "growthPct": -11.712078080520527,
+            "current": 1519.7,
+            "prior": 1721.3,
+            "unit": "million_tonne_km"
+          }
+        },
+        {
+          "findingId": "D01-v1|transport_yoy|lorry|NO_lorries_international|vehicle_distance|million_vehicle_km|year|2025",
+          "metric": {
+            "growthPct": -13.379204892966367,
+            "current": 113.3,
+            "prior": 130.8,
+            "unit": "million_vehicle_km"
+          }
+        }
+      ],
+      "limitations": [
+        "Descriptive threshold crossing, not a statistical anomaly; sampling and methodology can affect readings."
+      ],
+      "reviewState": "pending_editorial_and_source_acceptance",
+      "briefingEligible": false,
+      "novelty": "retained_research_bootstrap_not_new_real_world_event",
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    }
+  ],
+  "history": [
+    {
+      "caseId": "contract|contract:svk:uppsala:dlkv",
+      "version": 1,
+      "active": false,
+      "reason": "superseded_by_option_scope_revision",
+      "sourceBlob": "ed2ae15de4bc454a48fd928809af4d35b88b10a7",
+      "case": {
+        "id": "contract|contract:svk:uppsala:dlkv",
+        "section": "Commercial contracts",
+        "subject": "Dalekovod",
+        "priority": "P0",
+        "kind": "gross_contract_scale_research",
+        "refs": [
+          {
+            "dataset": "agent",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "svk",
+            "url": "https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/affarspaket-uppsala--en-miljardupphandling-for-att-sakra-elnatsutbyggnaden/",
+            "knownFrom": "2026-10-07",
+            "observedOn": "2026-12-11"
+          },
+          {
+            "dataset": "agent",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "koeiZse",
+            "url": "https://eho.zse.hr/fileadmin/issuers/KOEI/FI-KOEI-9191479f592c3e1c44e21f9e416bfd3e.pdf",
+            "knownFrom": "2026-10-07",
+            "observedOn": "2026-12-11"
+          },
+          {
+            "dataset": "agent",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "dlkvFY",
+            "url": "https://www.hanfa.hr/SRPI/EN/2026/2026_04_15-1220848_pdf.pdf",
+            "knownFrom": "2026-10-07",
+            "observedOn": "2026-12-11"
+          },
+          {
+            "dataset": "agent",
+            "id": "dlkv|sales_revenue|2025-FY|consolidated|dlkvFY",
+            "sourceId": "dlkvFY",
+            "url": "https://www.hanfa.hr/SRPI/EN/2026/2026_04_15-1220848_pdf.pdf",
+            "knownFrom": "2026-04-15"
+          }
+        ],
+        "metrics": {
+          "grossLowerBoundEUR": 300000000,
+          "fySalesEUR": 278221000,
+          "ratioStrictLowerBoundPct": 107.82794972342131,
+          "amountDisclosureDay": "2026-10-29",
+          "attributableRevenue": null
+        },
+        "limitations": [
+          "Buyer tax basis unknown; actual EUR proceeds, consortium share, margin unknown. Parent nine-month report includes this award; buyer signing Oct 6 or 7 wording inconsistent; do not backdate to Sep 30.",
+          "Gross value compared with consolidated revenue; not supplier share, future sales or expected return."
+        ],
+        "reviewState": "pending_editorial_and_source_acceptance",
+        "briefingEligible": false,
+        "novelty": "retained_research_bootstrap_not_new_real_world_event",
+        "publicationAuthorized": false,
+        "executionAuthorized": false,
+        "counterEvidence": "One permit pending; phased planned operation 2029–2031; delivery not verified."
+      },
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "caseId": "contract|contract:svk:uppsala:dlkv",
+      "version": 2,
+      "active": true,
+      "sourceBlob": "4699e4e45d02d1bc62e1e13d16c16fd6626026e7",
+      "case": {
+        "id": "contract|contract:svk:uppsala:dlkv",
+        "section": "Commercial contracts",
+        "subject": "Dalekovod",
+        "priority": "P0",
+        "kind": "gross_contract_scale_research",
+        "refs": [
+          {
+            "dataset": "agent",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "svk",
+            "url": "https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/affarspaket-uppsala--en-miljardupphandling-for-att-sakra-elnatsutbyggnaden/",
+            "knownFrom": "2026-10-07",
+            "observedOn": "2026-12-11"
+          },
+          {
+            "dataset": "agent",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "koeiZse",
+            "url": "https://eho.zse.hr/fileadmin/issuers/KOEI/FI-KOEI-9191479f592c3e1c44e21f9e416bfd3e.pdf",
+            "knownFrom": "2026-10-07",
+            "observedOn": "2026-12-11"
+          },
+          {
+            "dataset": "agent",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "dlkvFY",
+            "url": "https://www.hanfa.hr/SRPI/EN/2026/2026_04_15-1220848_pdf.pdf",
+            "knownFrom": "2026-10-07",
+            "observedOn": "2026-12-11"
+          },
+          {
+            "dataset": "agent",
+            "id": "dlkv|sales_revenue|2025-FY|consolidated|dlkvFY",
+            "sourceId": "dlkvFY",
+            "url": "https://www.hanfa.hr/SRPI/EN/2026/2026_04_15-1220848_pdf.pdf",
+            "knownFrom": "2026-04-15"
+          },
+          {
+            "dataset": "overlay",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "uppbid",
+            "url": "https://www.dalekovod.hr/en/dalekovods-bid-selected-in-sweden-for-a-project-exceeding-eur-300-million",
+            "observedOn": "2026-12-11"
+          },
+          {
+            "dataset": "overlay",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "uppdetail",
+            "url": "https://www.dalekovod.hr/en/dalekovod-signs-record-contract-for-new-project-in-sweden",
+            "observedOn": "2026-12-11"
+          },
+          {
+            "dataset": "overlay",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "uppbuyer",
+            "url": "https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/affarspaket-uppsala--en-miljardupphandling-for-att-sakra-elnatsutbyggnaden/",
+            "observedOn": "2026-12-11"
+          },
+          {
+            "dataset": "overlay",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "uppscope",
+            "url": "https://www.svk.se/utveckling-av-kraftsystemet/transmissionsnatet/transmissionsnatsprojekt/bredaker-jalla/aktuellt/uppsalapaketet-gar-in-i--entreprenadfas/",
+            "observedOn": "2026-12-11"
+          },
+          {
+            "dataset": "overlay",
+            "id": "contract:svk:uppsala:dlkv",
+            "sourceId": "eho",
+            "url": "https://eho.zse.hr/obavijesti-izdavatelja/filter/HRDLKVO302A0",
+            "observedOn": "2026-12-11"
+          }
+        ],
+        "metrics": {
+          "grossLowerBoundEUR": 300000000,
+          "optionalScopeEUR": 180000000,
+          "nonOptionArithmeticFloorEUR": 120000000,
+          "fySalesEUR": 278221000,
+          "grossStrictLowerBoundPct": 107.82794972342131,
+          "nonOptionStrictArithmeticLowerBoundPct": 43.131179889368525,
+          "firmContractAmountEUR": null,
+          "attributableRevenue": null,
+          "grossBidKnownFrom": "2026-09-25",
+          "optionScopeKnownFrom": "2026-10-20"
+        },
+        "limitations": [
+          "Buyer tax basis unknown; actual EUR proceeds, consortium share, margin unknown. Parent nine-month report includes this award; buyer signing Oct 6 or 7 wording inconsistent; do not backdate to Sep 30.",
+          "Gross value compared with consolidated revenue; not supplier share, future sales or expected return.",
+          "Buyer 10 projects vs supplier 2 sections; do not add scopes or amounts.",
+          "Gross includes option; arithmetic floor not separately reported firm price; option exercise unknown.",
+          "Buyer signing date contradictory; supplier target 2032 versus earlier phase targets not same milestone.",
+          "Original gross scope includes optional works; gross bid announcement and option detail are different disclosure stages. No firm amount established."
+        ],
+        "reviewState": "revision_applied_pending_independent_acceptance",
+        "briefingEligible": false,
+        "novelty": "retained_research_bootstrap_not_new_real_world_event",
+        "publicationAuthorized": false,
+        "executionAuthorized": false,
+        "counterEvidence": "€180m optional scope included in gross lower bound; exercise, allocation and actual delivery remain unverified.",
+        "revisionNumber": 2,
+        "revisionObservedOn": "2026-12-11"
+      },
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "A01-21-F1",
+      "eventId": "contract:svk:uppsala:dlkv",
+      "caseId": "contract|contract:svk:uppsala:dlkv",
+      "category": "revise",
+      "claim": "option scope 180m disclosed 20 Oct; gross bid value earlier 25 Sep; non-option arithmetic floor only; do not promote prior gross materiality as firm order",
+      "counterEvidence": "allocation and exercise not verified",
+      "reviewStatus": "agent_reported_not_independent_outcome_label",
+      "marketOutcome": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "A01-21-F2",
+      "eventId": "capacity:kpt:jankomir:2026",
+      "caseId": null,
+      "category": "investigate",
+      "claim": "physical capacity 22000 baseline / 30000 target 2027 / 45000 target 2031",
+      "counterEvidence": "annual convention and realized output not verified",
+      "reviewStatus": "agent_reported_not_independent_outcome_label",
+      "marketOutcome": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "A01-21-F3",
+      "eventId": "contract:kodt:steinhofel:2024",
+      "caseId": null,
+      "category": "investigate",
+      "claim": "4 x 125 MVA named supplier order",
+      "counterEvidence": "actual delivery and client identity not verified",
+      "reviewStatus": "agent_reported_not_independent_outcome_label",
+      "marketOutcome": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "A01-21-F4",
+      "eventId": "contract:skoda:bulgaria:handover:2026",
+      "caseId": null,
+      "category": "investigate",
+      "claim": "20 trainsets handed over; 24-month commitment met per issuer",
+      "counterEvidence": "not proof of sector capacity utilization",
+      "reviewStatus": "agent_reported_not_independent_outcome_label",
+      "marketOutcome": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "A01-21-F5",
+      "eventId": "D05",
+      "caseId": null,
+      "category": "held",
+      "claim": "exact displayed announcement minutes recovered for 3 D05 candidates; no executable event windows",
+      "counterEvidence": "zone, dissemination, actual session and licensed total-return series unavailable",
+      "reviewStatus": "agent_reported_not_independent_outcome_label",
+      "marketOutcome": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "A01-21-F6",
+      "eventId": "report:grk:2026-10-27",
+      "caseId": "finance:grk:2026-9M",
+      "category": "reverify_not_duplicate",
+      "claim": "GRK issuer confirms prior 9M backlog 1066.6m and revenue 609.7m; no new financial rows counted",
+      "counterEvidence": "prior D01/D04 records retained; acquisition comparability review required",
+      "reviewStatus": "agent_reported_not_independent_outcome_label",
+      "marketOutcome": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "A01-21-F7",
+      "eventId": "report:peab:2026-10-28",
+      "caseId": "finance:peab:2026-9M",
+      "category": "reverify_not_duplicate",
+      "claim": "Peab segment report cash flow before financing 629m vs 1869m SEK; distinction from operating cash flow",
+      "counterEvidence": "not duplicate financial observation; retain original reporting definition",
+      "reviewStatus": "agent_reported_not_independent_outcome_label",
+      "marketOutcome": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    },
+    {
+      "id": "A01-21-F8",
+      "eventId": "report:ht:2026-11-05",
+      "caseId": "finance:ht:2026-9M",
+      "category": "identity_only",
+      "claim": "HOCHTIEF issuer confirms ISIN and report date",
+      "counterEvidence": "exact release timestamp and updated ownership percentage not obtained",
+      "reviewStatus": "agent_reported_not_independent_outcome_label",
+      "marketOutcome": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false
+    }
+  ],
+  "counts": {
+    "revise": 1,
+    "investigate": 3,
+    "held": 1,
+    "reverify_not_duplicate": 2,
+    "identity_only": 1
+  },
+  "performance": {
+    "eligibleMarketOutcomes": 0,
+    "independentOutcomeLabels": 0,
+    "precision": null,
+    "falsePositiveRate": null,
+    "expectedReturn": null,
+    "reason": "Selected agent follow-ups are not a representative labeled evaluation set."
+  },
+  "approvedDaily": [],
+  "approvedWeekly": [],
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
