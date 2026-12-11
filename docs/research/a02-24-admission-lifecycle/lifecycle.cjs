@@ -48,6 +48,14 @@ function lifecycle(root,signer,trustedKey){
  return commit(h,{...s,tasks,work:scoped.groups(s.registry,tasks),revisionHistory,...(retainedCycle?{retainedCycle}:{}),cycles:[...s.cycles,{...(retainedCycle?{retained:retainedSummary(retainedCycle),retainedPins:p.retained,revisionCount:revisions.length,revisionDigest:digest(revisions)}:{}),id:cycleId,asOf:p.asOf,queueDigest:digest(JSON.parse(JSON.stringify(q))),queueCount:q.listings,registryDigest:digest(s.registry),taskDigest:digest(tasks),...FLAGS}]},w,opts);
  }
  function projection(w){const {h,s}=read(w);const body={scope:'scratch_a03_projection',generation:h.generation,registryGeneration:s.registry.generation,registryDigest:digest(s.registry),benchmarkDigest:s.registry.benchmarkDigest,benchmarkCount:521,basePins:trust.fixed,projectionDigest:digest(ad.project(s.registry)),delta:{listings:s.registry.listings.filter(r=>!s.registry.benchmarkIds.includes(r.id)),unlisted:s.registry.unlisted},tasks:Object.values(s.tasks),cycles:s.cycles,...(s.work?{work:s.work}:{}),revisionCount:(s.revisionHistory??[]).length,revisionDigest:digest(s.revisionHistory??[]),...(s.retainedCycle?{retainedCycle:retainedSummary(s.retainedCycle)}:{}),...FLAGS};return signed(body,signer)}
- return {admit,cycle,projection,read};
+ function history(w,input,cfg){
+  const {h,s}=read(w);if(h.generation!==w.generation||h.digest!==w.digest)fail('stale transaction witness');
+  const adapter=require('../a02-26-operational-admission/history-adapter.cjs'),plan=adapter.prepare(s,input,cfg),runs=s.historyRuns??[];
+  const prior=runs.find(r=>r.id===plan.id);if(prior){if(prior.evidenceDigest!==plan.evidenceDigest)fail('history correction review required');if(prior.status!=='scratch_import_completed')fail('history claim recovery review required');return {witness:w,replayed:true,receipt:signed(prior,signer)};}
+  const claim={...plan,status:'claimed',executionAuthorized:false,publicationAuthorized:false};const claimed=commit(h,{...s,historyRuns:[...runs,claim]},w);
+  cfg.scratchAfterClaim?.();const output=adapter.execute(root,plan,input);const next=read(claimed);const receipt={...claim,...output};const done=commit(next.h,{...next.s,historyRuns:next.s.historyRuns.map(r=>r.id===claim.id?receipt:r)},claimed);
+  return {witness:done,replayed:false,receipt:signed(receipt,signer)};
+ }
+ return {admit,cycle,projection,read,history};
 }
 module.exports={genesis,lifecycle,verify,signed,key};
