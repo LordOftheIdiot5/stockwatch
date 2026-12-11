@@ -1,0 +1,19 @@
+PASS SSB exact 150 observations and 34 series
+PASS aviation exact 133 observations and 3 distinct definitions
+PASS approved medicine exact 19 dated tariffs and 2 events
+PASS no held procurement or current price in projection
+PASS December tariff precision is month, not certified current
+PASS country and period filtering
+PASS no guessed entity join
+PASS missing period holds chart
+PASS conflicting revision holds chart
+PASS signed manifest tamper rejected
+PASS wrong signing key rejected
+PASS missing dependency rejected despite valid signature
+PASS wrong executable rejected despite valid signature
+PASS raw-byte tamper rejected
+PASS same exact inputs skip all three adapters
+PASS prior state tamper rejected
+PASS prior rollback witness mismatch rejected
+PASS all execution and release output held
+{"node":"v22.16.0","method":"native exact retained Git blobs + ephemeral Ed25519 fixture trust; not operational signer","inputs":[{"key":"ssb","commit":"502546d31b41d8328e43271d6721ca61c3d8cb76","path":"data/ssb-transport-public-v1.json","blob":"ad1d9befc794fd1f77445ed7877f16e26f0bc3e2","size":55167,"sha256":"69ccfad76420f2352e02f8b7ffd0a04256eded81d896475df6a95e4c945c8bc3"},{"key":"aviation","commit":"502546d31b41d8328e43271d6721ca61c3d8cb76","path":"data/aviation-av01.json","blob":"60e3230e98be6b74e462cf944148ccb0c43dd560","size":11885,"sha256":"13acdccbce40c7022e9415f93a6e63e5b38d7edf532f6824687b56053370640a"},{"key":"candidate","commit":"f907cc77ef8b7c0911d14f5b20208f78a8abacee","path":"docs/research/a01-21-public-medicine-commercial/public-medicine-candidate.json","blob":"6ce1a79c4b7e5c967e86f63bdb99e9a42eac4cec","size":23429,"sha256":"07eba0c1466c69bed1712255ed34d09c79936a219b66503aabf66851291069bc"},{"key":"approval","commit":"a0ec89592ec4959ab1581ede5036181a9f81f905","path":"docs/research/lead-medicine-commercial-2026-12-11/medicine-approval.json","blob":"1b0a23d95dd4c2650ea147248b005640339a3ba6","size":5019,"sha256":"340b355af890002ce3157309cc751f3f950ab04fde405af2e8d3581bc11274ab"}],"executable":{"blob":"60c11c56a7a8d34a24c5061a3b35878d31f01d95","sha256":"e2d5942c51494b292fa47a0929f60bb2060ef3cc05504b51a8b1e5d27654a3cd"},"counts":{"rows":304,"series":37,"tests":18},"checks":["SSB exact 150 observations and 34 series","aviation exact 133 observations and 3 distinct definitions","approved medicine exact 19 dated tariffs and 2 events","no held procurement or current price in projection","December tariff precision is month, not certified current","country and period filtering","no guessed entity join","missing period holds chart","conflicting revision holds chart","signed manifest tamper rejected","wrong signing key rejected","missing dependency rejected despite valid signature","wrong executable rejected despite valid signature","raw-byte tamper rejected","same exact inputs skip all three adapters","prior state tamper rejected","prior rollback witness mismatch rejected","all execution and release output held"]}
