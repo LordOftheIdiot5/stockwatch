@@ -1,0 +1,176 @@
+{
+  "assignment": "A03-08",
+  "main": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+  "historical": {
+    "pr": 544,
+    "head": "96e68603877848cec0155581954254adb458f513",
+    "base": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+    "branch": "feature/a03-07-historical-47",
+    "approved47Blob": "000110a7ab6488da6fb910259394cfddeb2a4bf8",
+    "refreshed31Preserved": true,
+    "priorAcceptance": {
+      "head": "700390038bdb351b5fb464c6e5380d14aa35625f",
+      "ci": 8,
+      "artifactId": 16540346595,
+      "artifactSHA256": "943a86f8ccb25c4d8768e2d1d445a87417f49b90b19c734092a8ee25632059fa",
+      "screenshotHashes": 12,
+      "manualFinding": "Character-by-character header wrapping across widths; corrected with scoped min widths and local horizontal scrolling; new manual inspection required."
+    },
+    "runs": [
+      {
+        "id": 48823206874,
+        "name": "Final research release checks",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48823206873,
+        "name": "Stockwatch visual audit",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48823206890,
+        "name": "H119 exact housing supply projection",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48823206861,
+        "name": "H125 exact dwelling completion projection",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48823206869,
+        "name": "H122 exact household affordability projection",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48823206891,
+        "name": "N55 Investment Themes acceptance",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48823206824,
+        "name": "N76 Materials focused browser acceptance",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48823206828,
+        "name": "V122 public artifact boundary",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "release": "HOLD; lead review only until exact-head CI and manual visual pass"
+  },
+  "origin": {
+    "release": "2f3c47f11f2cdd69401413bc82fe159a3d2b0600",
+    "oldReceipt": "1e23e30d36e28b705ad28674dba9a56655240cc8",
+    "probe": "tests/verify_a0308_origin.py",
+    "expectedFiles": 8,
+    "expectedDenials": 12,
+    "method": "Full SHA256 + exact length from downloaded artifact, cache-busted HTTPS exact-origin response without redirects, bounded public body, private GET/HEAD no body read",
+    "status": "Unresolved pending native fresh origin receipt; local DNS unavailable"
+  },
+  "onboarding": {
+    "pr": 543,
+    "head": "8e61ff1cae41aa59b129e5ca7a3949685ca11eba",
+    "base": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+    "branch": "research/a03-06-onboarding",
+    "prior4CaseBrowser": "48814835182",
+    "signedFixture": {
+      "upstream": "a8880f6777e75c80d36669dc53e27d91240cf7fc",
+      "source": "cdc17c59a4a5a4b6be943829700999c8f67e96ae",
+      "blob": "d9c89c463b09ed15c5edd58291b36301424bcb15",
+      "stages": 3,
+      "benchmark": 521,
+      "listed": 523,
+      "unlisted": 1,
+      "taskSlots": 39,
+      "applicable": 35,
+      "groups": 26,
+      "dedupJobs": 9,
+      "metadataChanges": 151
+    },
+    "runs": [
+      {
+        "id": 48823758377,
+        "name": "N56g expanded curated listing universe",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48823758408,
+        "name": "Stockwatch visual audit",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48823758345,
+        "name": "Final research release checks",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "companyTools": "13 evidence-derived status rows and applicable links; not all actual provider tools executed",
+    "endpoint": "A02-26 candidate handler exists; no accepted mounted authenticated session/bootstrap/outcome contract; Add & Enable remains disabled",
+    "upstreamNative": "A02-25 42 distinct native checks, not A03 browser or provider execution"
+  },
+  "rail": {
+    "branch": "research/a03-08-german-rail-followup",
+    "head": "3768a63d3832793146143ef5f095c4fa4d7ffa68",
+    "approvalBlob": "be857d098aa3cee10852c1303d7ddd4e380b0fe9",
+    "sourceBlob": "a15c1329dd18e9c298432d6ef22b145162b0a48f",
+    "fixtureBlob": "124fc6b42d592bd1ab45856cdbac5f50e2c6e654",
+    "baseline": "96e68603877848cec0155581954254adb458f513",
+    "rows": 60,
+    "years": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "measures": [
+      "total",
+      "domestic",
+      "cross_border_total",
+      "cross_border_dispatch",
+      "cross_border_receipt",
+      "transit"
+    ],
+    "checks": {
+      "approval": true,
+      "source": true,
+      "fixture": true,
+      "exactParity": true,
+      "unique60": true,
+      "completeMatrix": true,
+      "noOverlap": true,
+      "units": true,
+      "noComparisons": true,
+      "vintage": true,
+      "sourceRights": true,
+      "noExecution": true
+    },
+    "release": "Research-only stage; after #544 approval and deployment, reconcile then integrate; no public manifest change.",
+    "ui": "Use typed source-attributed historical interface; separate German national mass series; retain source notes and comparison hold; show 6 measures and 10 periods with no unsupported cross-country comparisons."
+  },
+  "blockers": [
+    "Exact-head #544 visual/manual and origin verification",
+    "Exact-head #543 signed replay and company consumer browser checks",
+    "A02 authorized isolated HTTP transport, session/CSRF and signed outcome, real backfill and recurring adapter execution",
+    "All proposed real company admissions held; LNZA wrong ISIN superseded",
+    "No production or private Sentinel data access or transfer"
+  ]
+}
