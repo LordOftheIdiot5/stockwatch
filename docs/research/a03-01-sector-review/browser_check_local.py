@@ -34,7 +34,7 @@ def main():
                     page=browser.new_page(viewport={"width":width,"height":1000},reduced_motion="reduce")
                     page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
                     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-                    for route,keys in (("road-rail-v2.html",["road","index"]),("medicine-v2.html",["medicine"])):
+                    for route,keys in (("road-rail-v2.html",["road","index"]),("medicine-v2.html",["medicine","index"])):
                         response=page.goto(base+REVIEW+route)
                         assert response and response.status==200
                         page.locator("#content h2").first.wait_for()
@@ -56,8 +56,13 @@ def main():
                             check_width(page)
                             page.get_by_label("Historical period (calendar years)").select_option("all")
                             assert "Nykirke" in page.locator("#content").inner_text()
+                            assert "13.6" in page.locator("#content").inner_text()
+                            assert "Comparable year-on-year change" in page.locator("#content").inner_text()
                         else:
                             assert "Current prices eligible for display: 0" in page.locator("#content").inner_text()
+                            assert "10 distinct projects · 12 retained source versions" in page.locator("#content").inner_text()
+                            assert page.get_by_label("Strength",exact=True).count()==1
+                            assert "Reimbursement listing" in page.locator("#content").inner_text()
                             assert page.get_by_text("Undated — not current",exact=True).count()==12
                             for listing in ("EUZ.DE","EKTA-B.ST","IBAB.BR","TRMED.OL"):
                                 assert page.locator(f"a[href='company-preview.html?id={listing}']").count()==1
