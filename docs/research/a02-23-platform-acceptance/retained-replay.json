@@ -1,0 +1,120 @@
+{
+  "method": "direct V8 against exact connector-fetched blobs; not native Node",
+  "platform": "c8ca906b61f1242623f862f89b8411d620d4e2d3",
+  "pins": {
+    "med22": [
+      "ba856f12a1c35c907078b3bb94b5ed05d0db6f3c",
+      "docs/research/a01-22-real-economy-expansion/medicine-batch.json",
+      "e1de14e00dd94e8dff52e7284bb68eeda7e9d31a"
+    ],
+    "trans22": [
+      "ba856f12a1c35c907078b3bb94b5ed05d0db6f3c",
+      "docs/research/a01-22-real-economy-expansion/transport-aviation-batch.json",
+      "8e84168b71acea17d197dadc190388acded16a3c"
+    ],
+    "handoff": [
+      "ba856f12a1c35c907078b3bb94b5ed05d0db6f3c",
+      "docs/research/a01-22-real-economy-expansion/incremental-handoff.json",
+      "a41a401d972e1836c3ff3cb5ec8a0b7f3eff9ae5"
+    ],
+    "approval22": [
+      "0063ce3691576aca6d0a473e10600c3810b989d0",
+      "docs/research/lead-sector-enhancement-2026-12-11/A01-22-public-approval.json",
+      "6bed10bd878c90fb21cc1ecd4e3fbabe55671013"
+    ],
+    "ssb": [
+      "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "data/ssb-transport-public-v1.json",
+      "ad1d9befc794fd1f77445ed7877f16e26f0bc3e2"
+    ],
+    "aviation": [
+      "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "data/aviation-av01.json",
+      "60e3230e98be6b74e462cf944148ccb0c43dd560"
+    ],
+    "candidate": [
+      "f907cc77ef8b7c0911d14f5b20208f78a8abacee",
+      "docs/research/a01-21-public-medicine-commercial/public-medicine-candidate.json",
+      "6ce1a79c4b7e5c967e86f63bdb99e9a42eac4cec"
+    ],
+    "approval": [
+      "a0ec89592ec4959ab1581ede5036181a9f81f905",
+      "docs/research/lead-medicine-commercial-2026-12-11/medicine-approval.json",
+      "1b0a23d95dd4c2650ea147248b005640339a3ba6"
+    ],
+    "rrNO": [
+      "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+      "docs/research/road-rail/norway-procurement-2026-12-11.json",
+      "5017d41f38b66d7d4e9c1ef93a715075257a376c"
+    ],
+    "rrEU": [
+      "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+      "docs/research/road-rail/european-procurement-2026-12-11.json",
+      "eabffccc880a64b8549152592c9f5606677bcc1a"
+    ]
+  },
+  "fixture": "f2b734e3e0893cca470358ccdd630bee65864cf3",
+  "checks": {
+    "total": true,
+    "prior304": true,
+    "held44": true,
+    "public357": true,
+    "exact53": true,
+    "obs41": true,
+    "projects12": true,
+    "fixture": true,
+    "noComparison": true,
+    "noGeometry": true,
+    "missing49": true,
+    "rollover": true,
+    "unchanged": true,
+    "backdate": true,
+    "tamper": true,
+    "falseEligibility": true,
+    "forgedSource": true,
+    "noOverlap": true,
+    "distinctIds": true,
+    "breakChart": true,
+    "falseChart": true
+  },
+  "counts": {
+    "total": 401,
+    "public": 357,
+    "held": 44,
+    "obs": 41,
+    "projects": 12,
+    "bySector": {
+      "medicine": 18,
+      "road_rail": 13,
+      "aviation": 22
+    },
+    "series": 37,
+    "chartEligible": 27,
+    "rollover": [
+      {
+        "id": "ssb",
+        "status": "unchanged"
+      },
+      {
+        "id": "aviation",
+        "status": "unchanged"
+      },
+      {
+        "id": "rrNO",
+        "status": "unchanged"
+      },
+      {
+        "id": "rrEU",
+        "status": "unchanged"
+      },
+      {
+        "id": "medicine",
+        "status": "unchanged"
+      },
+      {
+        "id": "expansion",
+        "status": "unchanged"
+      }
+    ]
+  }
+}
