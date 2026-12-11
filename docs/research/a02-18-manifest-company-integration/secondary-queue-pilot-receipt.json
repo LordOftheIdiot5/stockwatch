@@ -1,0 +1,481 @@
+{
+  "scope": "direct JS execution of connector-returned existing queue builds; no native Node, provider access, legal admission or identity claim",
+  "sourcePins": {
+    "price": "7d956839465cd19e2b1bdd6976a417773e2a7a4b",
+    "listing": "d8c995d237655ff126291306b180d697c5702977",
+    "pilot": "245fab108096017603ca12512fa267be6b58c7fe",
+    "normalizer": "c3c850ecbcc47bc9a407323b5cf686998df179b1"
+  },
+  "checks": [
+    "369 missing review rows",
+    "no source authorization",
+    "unique queue rows",
+    "actual five prior pilot references",
+    "one existing member",
+    "65 slots",
+    "57 applicable",
+    "no authorized tasks"
+  ],
+  "price": {
+    "missing": 369,
+    "groups": {
+      "nasdaq_nordic": {
+        "missing": 270,
+        "readiness": {
+          "isinMic": 1,
+          "figiMicWithoutISIN": 256,
+          "otherIdentity": 13
+        }
+      },
+      "euronext": {
+        "missing": 62,
+        "readiness": {
+          "isinMic": 25,
+          "figiMicWithoutISIN": 37,
+          "otherIdentity": 0
+        }
+      },
+      "other": {
+        "missing": 37,
+        "readiness": {
+          "isinMic": 37,
+          "figiMicWithoutISIN": 0,
+          "otherIdentity": 0
+        }
+      }
+    }
+  },
+  "pilot": [
+    {
+      "id": "EUZ.DE",
+      "name": "Eckert & Ziegler SE",
+      "kind": "existing",
+      "benchmarkMember": true,
+      "slots": {
+        "identity": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_identity",
+          "executionAuthorized": false
+        },
+        "price": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "historical_prices": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "news": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "match_issuer_and_collect",
+          "executionAuthorized": false
+        },
+        "financials": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_issuer_then_collect_filings",
+          "executionAuthorized": false
+        },
+        "sector": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "classification_present",
+          "executionAuthorized": false
+        },
+        "description": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "build_source_linked_profile",
+          "executionAuthorized": false
+        },
+        "operating": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "review_sector_metrics",
+          "executionAuthorized": false
+        },
+        "issuer_identity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_legal_issuer",
+          "executionAuthorized": false
+        },
+        "corporate_actions": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_security_lifecycle",
+          "executionAuthorized": false
+        },
+        "earnings_dividends": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_calendar",
+          "executionAuthorized": false
+        },
+        "contracts_capacity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_primary_contract_evidence",
+          "executionAuthorized": false
+        },
+        "briefing": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_edition_input",
+          "executionAuthorized": false
+        }
+      }
+    },
+    {
+      "id": "grid:XSWX:SRAIL",
+      "name": "Stadler Rail AG",
+      "kind": "new",
+      "benchmarkMember": false,
+      "slots": {
+        "identity": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_identity",
+          "executionAuthorized": false
+        },
+        "price": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "historical_prices": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "news": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "match_issuer_and_collect",
+          "executionAuthorized": false
+        },
+        "financials": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_issuer_then_collect_filings",
+          "executionAuthorized": false
+        },
+        "sector": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "classification_present",
+          "executionAuthorized": false
+        },
+        "description": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "build_source_linked_profile",
+          "executionAuthorized": false
+        },
+        "operating": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "review_sector_metrics",
+          "executionAuthorized": false
+        },
+        "issuer_identity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_legal_issuer",
+          "executionAuthorized": false
+        },
+        "corporate_actions": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_security_lifecycle",
+          "executionAuthorized": false
+        },
+        "earnings_dividends": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_calendar",
+          "executionAuthorized": false
+        },
+        "contracts_capacity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_primary_contract_evidence",
+          "executionAuthorized": false
+        },
+        "briefing": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_edition_input",
+          "executionAuthorized": false
+        }
+      }
+    },
+    {
+      "id": "grid:XETR:PTP",
+      "name": "Pentixapharm Holding AG",
+      "kind": "new",
+      "benchmarkMember": false,
+      "slots": {
+        "identity": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_identity",
+          "executionAuthorized": false
+        },
+        "price": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "historical_prices": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "await_identity",
+          "executionAuthorized": false
+        },
+        "news": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "match_issuer_and_collect",
+          "executionAuthorized": false
+        },
+        "financials": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "resolve_issuer_then_collect_filings",
+          "executionAuthorized": false
+        },
+        "sector": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "classification_present",
+          "executionAuthorized": false
+        },
+        "description": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "build_source_linked_profile",
+          "executionAuthorized": false
+        },
+        "operating": {
+          "state": "requires_review",
+          "adapter": "listing_enrichment_queue.cjs",
+          "route": "review_sector_metrics",
+          "executionAuthorized": false
+        },
+        "issuer_identity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_legal_issuer",
+          "executionAuthorized": false
+        },
+        "corporate_actions": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_security_lifecycle",
+          "executionAuthorized": false
+        },
+        "earnings_dividends": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_calendar",
+          "executionAuthorized": false
+        },
+        "contracts_capacity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_primary_contract_evidence",
+          "executionAuthorized": false
+        },
+        "briefing": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_edition_input",
+          "executionAuthorized": false
+        }
+      }
+    },
+    {
+      "id": "org:NO:917082308",
+      "name": "Bane NOR SF",
+      "kind": "unlisted",
+      "benchmarkMember": false,
+      "slots": {
+        "identity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "price": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "historical_prices": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "news": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "financials": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "sector": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "description": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "operating": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "issuer_identity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_legal_issuer",
+          "executionAuthorized": false
+        },
+        "corporate_actions": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "earnings_dividends": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "contracts_capacity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_primary_contract_evidence",
+          "executionAuthorized": false
+        },
+        "briefing": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_edition_input",
+          "executionAuthorized": false
+        }
+      }
+    },
+    {
+      "id": "org:NO:814630722",
+      "name": "Sykehusbygg HF",
+      "kind": "unlisted",
+      "benchmarkMember": false,
+      "slots": {
+        "identity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "price": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "historical_prices": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "news": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "financials": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "sector": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "description": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "operating": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "requires_unlisted_adapter",
+          "executionAuthorized": false
+        },
+        "issuer_identity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_legal_issuer",
+          "executionAuthorized": false
+        },
+        "corporate_actions": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "earnings_dividends": {
+          "state": "not_applicable",
+          "adapter": null,
+          "route": null,
+          "executionAuthorized": false
+        },
+        "contracts_capacity": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_primary_contract_evidence",
+          "executionAuthorized": false
+        },
+        "briefing": {
+          "state": "requires_review",
+          "adapter": null,
+          "route": "review_edition_input",
+          "executionAuthorized": false
+        }
+      }
+    }
+  ],
+  "notes": "Prior pilot file executed after removing ESM imports/exports and injecting non-cryptographic digest placeholder; only selected candidate fields used; no prior admission plan invoked. Candidate venue labels for two new records are review inputs, not official exchange mappings. No company-specific implementation."
+}
