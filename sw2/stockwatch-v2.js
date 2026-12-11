@@ -59,10 +59,45 @@ function sectorStats(rows) {
   for (const c of rows) { if (!by.has(c.sector)) by.set(c.sector, []); by.get(c.sector).push(c.changePct); }
   return [...by].map(([sector, v]) => ({ sector, n: v.length, med: median(v) })).sort((a, b) => b.med - a.med);
 }
+// Count only admitted registry listing IDs, never a coverage-service denominator or scan-only symbol.
+function registryIds(d) {
+  const parts = [d.listing?.records, d.grid?.records];
+  if (!parts.every(Array.isArray)) return null;
+  const ids = new Set();
+  for (const records of parts) for (const r of records) {
+    if (typeof r?.id !== "string" || !r.id || r.id !== r.id.trim()) return null;
+    ids.add(r.id);
+  }
+  return ids;
+}
+function overviewKpis(d, rows, s) {
+  const ids = registryIds(d);
+  const total = ids === null ? null : ids.size;
+  const c = d.coverage;
+  const cov = c && Number.isSafeInteger(c.universe) && c.universe >= 0 && Number.isSafeInteger(c.covered) && c.covered >= 0 && c.covered <= c.universe ? c : null;
+  const priceNote = cov
+    ? total === null ? `${nf(cov.covered)} priced · coverage service: ${nf(cov.universe)} listings; registry unavailable`
+      : cov.universe !== total ? `${nf(cov.covered)} priced · coverage service: ${nf(cov.universe)} listings (different registry count)`
+      : `${nf(cov.covered)} priced by exchange sources`
+    : "Exchange price coverage unavailable";
+  const h = d.health || {}, nq = h.newsQuality || {};
+  const filings = d.sec || d.nasdaq ? (d.sec?.items?.length || 0) + (d.nasdaq?.items?.length || 0) : null;
+  const series = d.econ || d.open ? (d.econ?.series?.length || 0) + (d.open?.series?.length || 0) : null;
+  const kpis = [
+    ["Companies tracked", nf(total), priceNote],
+    ["Unusual moves", nf(s ? rows.filter((c) => Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 2).length : null), "2σ or more today"],
+    ["Signals", nf(s ? s.alertsTotal ?? s.alerts?.length ?? 0 : null), "price and news alerts"],
+    ["News stored", nf(nq.total ?? d.news?.totalStored ?? null), `${nf(nq.issuerLinked ?? null)} linked to the issuer`],
+    ["Filings & notices", nf(filings), "SEC EDGAR + Nasdaq Nordic"],
+    ["Economic series", nf(series), "EIA, FRED, World Bank and more"],
+  ];
+  $("sw2-kpis").innerHTML = kpis.map(([l, v, m]) => `<div class="sw2-kpi"><p class="nk-label">${esc(l)}</p><p class="nk-value">${v}</p><p class="nk-source">${esc(m)}</p></div>`).join("");
+}
 function renderHero(d) {
-  const s = d.signals;
+  const s = Array.isArray(d.signals?.companies) ? d.signals : null;
+  const rows = s ? compared(s) : [];
+  overviewKpis(d, rows, s);
   if (!s) { $("sw2-headline").textContent = "Market data is not available right now"; return; }
-  const rows = compared(s);
   const med = median(rows.map((c) => c.changePct));
   const secs = sectorStats(rows).filter((x) => x.n >= 3);
   const top = [...rows].sort((a, b) => Math.abs(b.excessSigma ?? b.sigma ?? 0) - Math.abs(a.excessSigma ?? a.sigma ?? 0))[0];
@@ -77,24 +112,11 @@ function renderHero(d) {
       + (num(top.rvol) !== null ? ` on ${esc(top.rvol.toFixed(1))}× its usual volume.` : ".");
   }
   const up = rows.filter((c) => c.changePct > 0).length, down = rows.filter((c) => c.changePct < 0).length;
-  const h = d.health || {}, nq = h.newsQuality || {};
-  const filings = (d.sec?.items?.length || 0) + (d.nasdaq?.items?.length || 0);
-  const series = (d.econ?.series?.length || 0) + (d.open?.series?.length || 0);
-  const total = (d.listing?.records?.length || 0) + (d.grid?.records?.length || 0) || s.companies.length;
-  const cov = d.coverage && num(d.coverage.covered) !== null ? d.coverage : null;
-  const kpis = [
-    ["Companies tracked", nf(cov?.universe ?? total), cov ? `${nf(cov.covered)} priced by exchange sources` : `${nf(s.companies.length)} in the hourly scan`],
-    ["Unusual moves", nf(rows.filter((c) => Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 2).length), "2σ or more today"],
-    ["Signals", nf(s.alertsTotal ?? s.alerts?.length ?? 0), "price and news alerts"],
-    ["News stored", nf(nq.total ?? d.news?.totalStored ?? 0), `${nf(nq.issuerLinked ?? 0)} linked to the issuer`],
-    ["Filings & notices", nf(filings), "SEC EDGAR + Nasdaq Nordic"],
-    ["Economic series", nf(series), "EIA, FRED, World Bank and more"],
-  ];
   const flat = rows.length - up - down, w = (n) => (rows.length ? (n / rows.length) * 100 : 0).toFixed(2);
   $("sw2-breadth").innerHTML = `<p class="nk-label">Breadth · ${nf(rows.length)} companies in the hourly scan</p>`
     + `<div class="sw2-bar" role="img" aria-label="${up} up, ${flat} unchanged, ${down} down"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
     + `<div class="sw2-bar-l"><span><b>${up}</b> up</span><span><b>${flat}</b> unchanged</span><span><b>${down}</b> down</span></div>`;
-  $("sw2-kpis").innerHTML = kpis.map(([l, v, m]) => `<div class="sw2-kpi"><p class="nk-label">${esc(l)}</p><p class="nk-value">${v}</p><p class="nk-source">${esc(m)}</p></div>`).join("");
+
   const fresh = $("sw2-fresh");
   const age = (Date.now() - Date.parse(s.generated)) / 36e5;
   fresh.dataset.fresh = age < 26 ? "fresh" : "old";
@@ -189,8 +211,9 @@ function buildUniverse(d) {
   }
   const ms = new Map((d.ms?.rows || []).map((r) => [r.listingId, r]));
   for (const u of out) if (!u.c && ms.has(u.id)) u.ms = ms.get(u.id);
-  // Watchlist companies missing from the listing inventory are still shown.
-  for (const [t, c] of sig) if (!seen.has(t)) out.push({ id: t, name: c.name, venue: c.exchange, sector: c.sector, news: 0, c });
+  // Scan-only symbols are fallback context when the complete registry is unavailable.
+  // They must never silently increase the admitted listing count or map universe.
+  if (registryIds(d) === null) for (const [t, c] of sig) if (!seen.has(t)) out.push({ id: t, name: c.name, venue: c.exchange, sector: c.sector, news: 0, c });
   return out;
 }
 
@@ -199,6 +222,7 @@ function renderMap(d) {
   if (!uni.length) { $("sw2-map").hidden = true; return; }
   const date = sessionDate(d.signals);
   $("sw2-n-all").textContent = nf(uni.length);
+  $("sw2-n-all").parentElement.title = registryIds(d) === null ? "Partial available map records; complete registry unavailable" : "Unique admitted registry listings";
   $("sw2-n-watch").textContent = nf(uni.filter((u) => u.c).length);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let mode = "all", points = [], groups = [];
