@@ -1,0 +1,18 @@
+# Lead P0 — complete manifest parity candidate
+Exact implementation 9ca917141af04be124fa207936452a7d4442f43e; parent dae17f520c0eab25cb500e4200bdee18c5698b39. Main observed ceb13d8d72ae97acafc434c6c997d55575038c46. Research only.
+
+## Actual checks
+Recomputed exact original ESEF corpus SHA256 and Git blob over 77,233 decoded bytes; 96 companies and 825 metrics. Both hashes match pinned values; direct JS, not native publisher execution. Actual Git tree inventory 336 explicit + 70 dynamic = 406 source files, 56,506,092 source bytes, zero missing/unsafe modes. Previous live verifier 191/406, leaving 215 unchecked, including SEC annual and historical files. Largest source 7,757,688 bytes, old fixed 2 MiB read would truncate six public files. See inventory.json for exact paths, sizes and blob pins.
+
+Implementation uses shared public_paths() for build and verification, dynamically recomputes checked inventory per check, rejects intersection with exclusions, bounds each public read to expected size+1, rejects redirects and partial status. .nojekyll remains local artifact marker, not asserted remotely. Adds native suite checks for manifest parity and large responses. No workflow edits or execution. All five changed paths confirmed.
+
+## Native isolated fixture results
+CPython 3.13.5; 10/10 methods passed, actual exact candidate builder, verifier and existing hold module reconstructed locally and Git blob matched. Test source and log retained. **Run only in disposable scratch**: create a new scratch directory, copy native_test.py there, copy exact candidate scripts/build_public_pages_v122.py, scripts/verify_pages_release.py and scripts/esef_publication_hold.py into scratch/scripts, and run python -B native_test.py. The harness creates synthetic files and writes a fixture manifest; never execute against the actual checkout. No network used. The tests check stale SEC, raw ESEF, dynamic file discovery, large response exact/short/extra/status/url cases, symlink/traversal/missing paths, exclusions and local artifact parity.
+- Builder Git blob 7ca7275388d515f86796b684b6861f7f6e8b1ab3; SHA256 f94cc7ccef68427c667cb5fa4ef10a35dc829ce37db920d69e333b22395018f3.
+- Verifier Git blob 547e83904907cd447ac892279380b302424eea0d; SHA256 8b8fa24e9da7d8d041b56528a7a6facf92c6b9cada6324ba0b1c5368db77ee46.
+- Hold module Git blob 30cb6b156c8d66ec8d6adada6dced27be02b1b24; SHA256 94f44423014ce5129fe59ca9b90f65d3720202613363d07cba1f4cb03b459180.
+- Harness Git blob 05666f85987fcff4c3d3dedcc1c014d305558888; SHA256 35c3076c36d7c910412aaf63f891629fa3caa1dcaf5a8c6cf229b119699abfb3.
+- Log Git blob a74bbb1050f8b13d2c75a889fa6d50b4f91c24d1; SHA256 e88a7582d97fc7def0b993dc60bcff845d745565f034c19ed995b507b0136c5d.
+
+## Remaining gates
+Full current checkout native suite and actual corpus publisher positive test; full emitted artifact bytes and browser/cache/consumer lineage; authenticated SEC GEV alias and seven-row display; exact-head durable dispatch/recovery; independent archive witness and source rights. Candidate verifier traffic is about 56 MB of source bytes per full pass before projection and overhead; up to 12 passes by existing defaults, requiring explicit operational timeout/bandwidth/retry review before activation. Sequential checks are not atomic proof of deployment identity; require exact workflow/artifact binding. Existing path validation semantics retained, not a comprehensive adversarial filesystem audit. No production acceptance, merge, deployment, dispatch, schedule, DB mutation, live Cloudflare source or spending. Commit requests skip ci; automatic event execution not independently checked.
