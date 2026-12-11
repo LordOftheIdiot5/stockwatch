@@ -1,0 +1,25 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('node:fs');
+const ad=require('./admission.cjs'),{FLAGS}=require('./canonical-routes.cjs');
+const {publicKey,privateKey}=crypto.generateKeyPairSync('ed25519');
+const day='2026-12-11',makeIsin=n=>Array.from({length:10},(_,i)=>'ZZ'+String(n).padStart(9,'0')+i).find(ad.isin);
+// Synthetic benchmark for native cryptographic tests only; actual 521 retained replay is separate.
+const a={summary:{listings:500},records:Array.from({length:500},(_,i)=>({id:'old:'+i,name:'Synthetic old '+i,venue:'Scratch',mic:'ZZZX',priceStatus:'missing'}))},b={baselineCount:500,records:Array.from({length:21},(_,i)=>({id:'grid:'+i,name:'Synthetic grid '+i,venue:'Scratch',mic:'ZZZY',priceStatus:'missing'}))};
+const state=ad.baseline(a,b,{baseline:'a5da83c0865c087ce484bcf92798161a1422b106',grid:'ac6eb3431c4f3bdd53e288329204232ee34bb6ad'});
+function candidate({n=1,mic='ZZZZ',symbol='SCRATCH',shareClass='ordinary',kind='listed',name='Synthetic scratch entity',registrationNumber='SCRATCH-1',matches=[]}={}){const isin=kind==='listed'?makeIsin(n):'',entityId='entity:ZZ:'+registrationNumber;const req={schemaVersion:1,kind:'a03_company_admission_intake',status:'identity_review_required',candidate:{name,source:'https://example.invalid/fixture',kind,country:'ZZ',registrationNumber,mic:kind==='listed'?mic:'',symbol:kind==='listed'?symbol:'',isin},possibleExistingListingIds:matches,...FLAGS};const evidence=[1,2].map(i=>({commit:'1'.repeat(40),blob:'2'.repeat(40),path:'fixture.json',recordId:String(i),url:'https://example.invalid/fixture'}));return {req,review:{entityId,legalName:name,sector:'Construction',jurisdiction:'ZZ',registrationNumber,identityReviewed:true,sectorReviewed:true,duplicateReview:'resolved_against_exact_benchmark',resolvedExistingListingIds:matches,evidence,shareClass,security:kind==='listed'?{isin,entityId}:null,listing:kind==='listed'?{mic,symbol,isin}:null,venue:'Scratch'}}}
+const approve=(s,c,id)=>({approvedOn:day,scope:'scratch_admission_only',expectedGeneration:s.generation,expectedStateDigest:ad.hash(s),requestDigest:ad.hash(c.req),reviewDigest:ad.hash(c.review),approvalId:id});
+const sign=a=>crypto.sign(null,ad.bytes(a),privateKey),plan=(s,c,id)=>{const a=approve(s,c,id);return ad.plan(s,c.req,c.review,a,sign(a),publicKey,day)};
+const c=candidate(),grant=approve(state,c,'first'),sig=sign(grant),x=plan(state,c,'first');let checks=0;const test=(n,f)=>{f();checks++;console.log('PASS '+n)};
+test('real Ed25519 signed plan 521 to 522, original immutable',()=>{assert.equal(x.projection.listedCount,522);assert.deepEqual(x.next.listings.slice(0,521),state.listings);assert.equal(state.generation,0)});
+test('13 inherited routes, exact existing queue',()=>{assert.equal(Object.keys(x.capabilities).length,13);assert.equal(x.queue.listings,522);assert.equal(x.projection.missingPriceCount,522)});
+test('invalid signature',()=>assert.throws(()=>ad.plan(state,c.req,c.review,grant,Buffer.alloc(64),publicKey,day)));
+test('untrusted public key',()=>assert.throws(()=>ad.plan(state,c.req,c.review,grant,sig,crypto.generateKeyPairSync('ed25519').publicKey,day)));
+test('tampered request',()=>assert.throws(()=>ad.plan(state,{...c.req,candidate:{...c.req.candidate,name:'changed'}},c.review,grant,sig,publicKey,day)));
+test('stale generation',()=>assert.throws(()=>ad.plan(x.next,c.req,c.review,grant,sig,publicKey,day)));
+test('duplicate listing with fresh approval rejected',()=>assert.throws(()=>plan(x.next,c,'duplicate')));
+test('same security different venue requires explicit identity resolution',()=>{const other=candidate({mic:'ZZZX',symbol:'SCRATCH2',matches:['listing:ZZZZ:SCRATCH']});const y=plan(x.next,other,'cross');assert.equal(y.next.securities.length,1);assert.equal(y.next.entities.length,1);assert.equal(y.projection.listedCount,523)});
+test('distinct ISIN share class preserves issuer',()=>{const other=candidate({n:2,symbol:'SCRATCHB',shareClass:'class B',matches:['listing:ZZZZ:SCRATCH']});const y=plan(x.next,other,'class');assert.equal(y.next.securities.length,2);assert.equal(y.next.entities.length,1)});
+test('unlisted entity does not increase listed count',()=>{const u=candidate({kind:'unlisted',registrationNumber:'SCRATCH-U',name:'Synthetic unlisted'}),y=plan(x.next,u,'unlisted');assert.equal(y.projection.listedCount,522);assert.equal(y.projection.unlistedCount,1);for(const k of ['price','historical_prices','corporate_actions','earnings_dividends'])assert.equal(y.capabilities[k].state,'not_applicable')});
+test('invalid calendar approval date rejected',()=>{const a={...grant,approvedOn:'2026-02-30'};assert.throws(()=>ad.plan(state,c.req,c.review,a,sign(a),publicKey,day))});
+test('authority escalation rejected',()=>{const y=structuredClone(c);y.req.admissionAuthorized=true;assert.throws(()=>plan(state,y,'escalation'))});
+console.log(JSON.stringify({node:process.version,method:'native synthetic scratch cohort and actual Ed25519; no real identity or operational approval',checks}));
