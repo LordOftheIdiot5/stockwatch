@@ -1,0 +1,10 @@
+PASS 500 retained numeric metadata rows and complete receipt lineage seeded in existing schema
+PASS failed migration rolls back all schema changes and exact retained legacy rows
+PASS full legacy migration preserves all three old-reader projections
+PASS first exact retained metadata cycle covers 521 identities without fabricating missing values
+PASS second exact retained metadata cycle appends 521 receipts and 35 changed values
+PASS exact receipt replay of first cycle preserves latest pointer and all index bytes
+PASS independent signed witness detects tampering and binds exact full index
+PASS restore complete 1042-selection chain and legacy reader rows from verified objects
+PASS stale restore missing final selection fails independent witness
+{"node":"v22.16.0","checks":9,"mode":"native SQLite plus local filesystem object stand-in","benchmark":521,"legacyRows":500,"selections":1042,"distinctMetadataRevisions":556,"changedNewsCounts":35,"missing":21,"providerRequests":0,"productionWrites":0}
