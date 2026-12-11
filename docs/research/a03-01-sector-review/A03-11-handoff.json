@@ -1,0 +1,193 @@
+{
+  "assignment": "A03-11",
+  "main": "97f411116e125ebde126f41cfc77b9e45c35d8da",
+  "historical": {
+    "pr": 544,
+    "head": "52c55d7fe377d345fc30b3b1a54d809679979c7e",
+    "base": "97f411116e125ebde126f41cfc77b9e45c35d8da",
+    "merge": "1fc447d91435953b194729c084c9e9780dd1510a",
+    "prior": "96e68603877848cec0155581954254adb458f513",
+    "priorAcceptedWorkflows": 8,
+    "priorVisualReceipt": "b9e04a35b09d7fab9cbc2432df13c044de01fe64",
+    "newRefreshPaths": 31,
+    "allPreserved": true,
+    "approvedBlob": "000110a7ab6488da6fb910259394cfddeb2a4bf8",
+    "scope": 47,
+    "runs": [
+      {
+        "id": 48833787256,
+        "name": "N55 Investment Themes acceptance",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48833787420,
+        "name": "N76 Materials focused browser acceptance",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48833787702,
+        "name": "H125 exact dwelling completion projection",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48833787700,
+        "name": "Final research release checks",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48833787405,
+        "name": "Stockwatch visual audit",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48833787958,
+        "name": "H119 exact housing supply projection",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48833787309,
+        "name": "H122 exact household affordability projection",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48833787321,
+        "name": "V122 public artifact boundary",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "ownerGO": "Still required after fresh exact-head acceptance; no merge/deploy"
+  },
+  "operator": {
+    "pr": 543,
+    "head": "d47ee6dfd7767fdeb557cc6d3a62536ad41c27c1",
+    "base": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+    "merge": "83e04619c169332c28cac9449a186d57ab07b64b",
+    "failedPrior": {
+      "head": "f36b8803bb0e28d0213f84173a682d6ceb338e72",
+      "run": 48830716137,
+      "job": 150144074787,
+      "artifact": {
+        "id": 16547870983,
+        "sha256": "5213e6c66f97e16f36dbb34227eb5957f08595b70fc3a841cda3911e202c1f8a",
+        "bytes": 69954431,
+        "zipVerified": true,
+        "verifiedStatePngs": 4,
+        "transactionPartial": 1
+      },
+      "nativeIdentity": 6,
+      "nativeHTTP": 6,
+      "failure": "Playwright string eval violates strict CSP; failed test did not produce full transaction receipt"
+    },
+    "repin": {
+      "source": "0eb4a984ab0f04f35e638fae7fc1463755f286f1",
+      "fixture": "eed7750b9c4cd5d02f8bb4e6c5936824a4dd52b5",
+      "changedModules": 3,
+      "nativeHarness": "f2badf89b15da4bedd9bb0e4143657de4d1772a3",
+      "upstreamNative29": "A02 reported 29/29, new actual CI pending"
+    },
+    "runs": [
+      {
+        "id": 48832794416,
+        "name": "N56g expanded curated listing universe",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48832794295,
+        "name": "Final research release checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48832794149,
+        "name": "Stockwatch visual audit",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "visual": [
+      {
+        "id": 150151415097,
+        "status": "completed",
+        "conclusion": "success",
+        "transactionStep": {
+          "name": "A03-09 actual loopback A02 transaction browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      }
+    ],
+    "scope": "Scratch only, strict CSP unchanged; ephemeral session no argv or URL. Not real admission or authorized collector. Base advanced 31 disjoint paths; recheck after current exact-head test."
+  },
+  "journeys": {
+    "branch": "research/a03-11-research-journeys",
+    "head": "e3e0c9ba80434e022f6f3c8cc65f57df1c53ca5d",
+    "companyNative": {
+      "node": "v22.16.0",
+      "source": "4375bd240f003904c95b9e319472c920bcf78ce1",
+      "moduleBlob": "9c0b753256cd1f352419e99dc0fb30f1276935bb",
+      "testBlob": "957bc4a86bc1519e29983a1db53cbeb7514f7cf6",
+      "publicDataBlob": "94df56300223c8d5e6f948d5085dbe929d6b7432",
+      "artifact": 16536264698,
+      "localGitHashObjectMatch": 3,
+      "passed": 10,
+      "output": "A03-11 company disclosure native checks: 10/10; pinned public dataset only",
+      "limitations": "Exact standalone module and public data test; not full page browser acceptance. Four actual isolated page tests prepared; N48 existing tests extended, not yet run."
+    },
+    "n48Native": {
+      "sourceCommit": "f49b8ab98fd615976fd65ecb716068a91fc837ca",
+      "sourceBlob": "3b4a5bb9451a5ea6096839c2a5d65f97b4725e72",
+      "renderSHA1": "38237c04e3a4327ea1f004da798e826fd69af33a",
+      "renderBytes": 7569,
+      "python": "3.13.5",
+      "checks": [
+        "daily_empty",
+        "week_dates",
+        "missing_baseline",
+        "escape",
+        "accessible_nav",
+        "focusable_tables",
+        "review_private_helpers",
+        "public_helper_denials",
+        "public_noindex",
+        "real_zero_distinct"
+      ],
+      "passed": 10,
+      "method": "Exact extracted renderer copied from connector, SHA1 independently matched in native container; executed against synthetic input and stub helper functions. Reproduction script below extracts directly from repository. Full native N48 suite, actual source inputs, browser and publication not accepted."
+    },
+    "browser": "4 company cases prepared, not executed; full N48 suite not executed",
+    "newApprovedIssuerFacts": 0,
+    "localWatchlist": "Existing common-v2 favorites storage; no new account state, follow or collection request"
+  },
+  "workspace": {
+    "head": "2cd70a770c78c6190ddc30e52507511ae0e701b3",
+    "a02Final": "e4e573327dac40323277a0448c8ec4b8490eadb8",
+    "contract": "No tenant authorization delivered; principal runtime gate HOLD. A02-28 report and RUNTIME-AND-AUTHORIZATION-REVIEW.md confirm deferral. Do not mount or enable customer actions.",
+    "existingViews": "workspace-v2, named local workspaces, N48 unchanged operationally"
+  },
+  "rail": {
+    "head": "73037c6ea273623b776c231d0a0712b30d2d8063",
+    "approvedBlob": "124fc6b42d592bd1ab45856cdbac5f50e2c6e654",
+    "records": 60,
+    "browserCasesPrepared": 6,
+    "browserExecuted": 0,
+    "gate": "Only open subsequent release after #544 owner-authorized merge and fresh main reconciliation."
+  },
+  "blockers": [
+    "Fresh #544 final CI, manual visual inspection and owner exact GO",
+    "Latest #543 actual native/browser receipt, then fresh-base acceptance",
+    "A02 actual D1/R2 runtime, tenant auth, rights-cleared provider history/scheduler",
+    "Full company-page browser and N48 native integration",
+    "Rail subsequent release after #544",
+    "No private Sentinel exposure, actual admission, billing or unauthorized deployment"
+  ]
+}
