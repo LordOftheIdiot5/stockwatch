@@ -1,0 +1,104 @@
+{
+  "kind": "A01-29 recent and selected public corpus scan",
+  "parent": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+  "parentBlob": "2124b580371302da851e12b499aefa79b5f82082",
+  "inventory": [
+    {
+      "path": "docs/research/a01-24-company-dossiers/commercial-history.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "a15c1329dd18e9c298432d6ef22b145162b0a48f",
+      "objects": 165
+    },
+    {
+      "path": "docs/research/a01-25-identity-verification/commercial-history-overlay.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "10df68ad4aea060e589d9aa5e16e043e716d0b89",
+      "objects": 191
+    },
+    {
+      "path": "docs/research/a01-26-commercial-identity/commercial-history.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "02c84ed404f243266e7270f1510f96353c6db006",
+      "objects": 83
+    },
+    {
+      "path": "docs/research/a01-27-commercial-demand/commercial-demand.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "e293a0126d6fbfbd86885732d3f12d7bf9618290",
+      "objects": 124
+    },
+    {
+      "path": "docs/research/a01-28-capital-effectiveness/capital-effectiveness.json",
+      "ref": "2c7d6673cb29d3ee38a2b05fee1c178aa197c73b",
+      "blob": "2124b580371302da851e12b499aefa79b5f82082",
+      "objects": 210
+    },
+    {
+      "path": "data/medicine-public-v1.json",
+      "ref": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+      "blob": "c536c37445ce3044fd10136bae6700c16e0ba2b3",
+      "objects": 26
+    },
+    {
+      "path": "data/aviation-av01.json",
+      "ref": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+      "blob": "60e3230e98be6b74e462cf944148ccb0c43dd560",
+      "objects": 136
+    },
+    {
+      "path": "data/ssb-transport-public-v1.json",
+      "ref": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+      "blob": "ad1d9befc794fd1f77445ed7877f16e26f0bc3e2",
+      "objects": 155
+    },
+    {
+      "path": "data/sector-expansion-a0305.json",
+      "ref": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+      "blob": "27bae9f35dff66d7e746d45cff1e40f04cbf832d",
+      "objects": 74
+    },
+    {
+      "path": "data/company-operating-metrics.json",
+      "ref": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+      "blob": "372994724caa17c88e3fce6c743e837ec6bbe615",
+      "objects": 95
+    },
+    {
+      "path": "data/company-relationships.json",
+      "ref": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+      "blob": "94df56300223c8d5e6f948d5085dbe929d6b7432",
+      "objects": 94
+    },
+    {
+      "path": "data/issuer-investments.json",
+      "ref": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+      "blob": "3861c5e5c24c5405f7c177de583d8e6b56aae2d0",
+      "objects": 25
+    },
+    {
+      "path": "data/issuer-identities.json",
+      "ref": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+      "blob": "cc6eb62720f18f84710e0e606e4a826f1491f608",
+      "objects": 140
+    }
+  ],
+  "objects": 1308,
+  "numericShapeRows": 163,
+  "normalizedMatches": [],
+  "priceRowsReviewed": 8,
+  "possibleWegovyStrengthMatches": [
+    {
+      "file": 5,
+      "path": "$.historicalPriceReferences[16]",
+      "id": "GB:wegovy:7.2:2026-12-tariff",
+      "product": "Wegovy",
+      "strength": "7.2mg/0.75ml",
+      "pack": "4 prefilled devices",
+      "edition": "2026-12",
+      "amount": 330,
+      "currency": "GBP"
+    }
+  ],
+  "limitations": "Full JSON parsed for listed files, flat numeric shapes and exact product strength screen; nested structures/free text not fully normalized. Public data at pinned lead main, not necessarily live deployment. No evidence eligible for publication solely from this scan.",
+  "publicationAuthorized": false
+}
