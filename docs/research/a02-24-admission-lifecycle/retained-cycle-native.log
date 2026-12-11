@@ -1,0 +1,15 @@
+PASS 521 identities preserved
+PASS 13 per listing, 6773 routes
+PASS 151 changed rows
+PASS 149 price changes
+PASS 35 news changes
+PASS 11 other changes zero
+PASS historical backfill remains review only
+PASS five extra routes held
+PASS no execution authorized
+PASS stale snapshot rejected
+PASS future cutoff rejected
+PASS identity drift rejected
+PASS duplicate rejected
+PASS impossible price date rejected
+{"node":"v22.16.0","checks":14,"mode":"synthetic 521-listing native test","routeCount":6773,"changedRows":151,"changes":{"identity":0,"price":149,"historical_prices":0,"news":35,"financials":0,"sector":0,"description":0,"operating":0,"issuer_identity":0,"corporate_actions":0,"earnings_dividends":0,"contracts_capacity":0,"briefing":0}}
