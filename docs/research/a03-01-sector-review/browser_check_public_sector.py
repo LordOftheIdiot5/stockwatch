@@ -131,3 +131,45 @@ def run_public_sector(browser,base):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         page.close()
     print("A03-04 public dashboard acceptance: 3 routes × 4 widths × 2 themes; 34 SSB series, 21 Medicine records, aviation fuel comparisons; filters/outages and held intake",flush=True)
+
+def run_isolated_artifact():
+    """Use the actual production artifact builder, not the broad repository server."""
+    import functools,http.server,runpy,tempfile,threading
+    from playwright.sync_api import sync_playwright
+    builder=runpy.run_path(str(ROOT/"scripts/build_public_pages_v122.py"))
+    manifest=json.loads((ROOT/"scripts/public-pages-manifest-v122.json").read_text())
+    with tempfile.TemporaryDirectory(prefix="a03-public-") as directory:
+        out=Path(directory)/"artifact"
+        builder["build"](ROOT,out,manifest)
+        private=[REVIEW+"company-intake.html",REVIEW+"consolidated-view.mjs","docs/research/a01-21-public-medicine-commercial/public-medicine-candidate.json","docs/research/lead-medicine-commercial-2026-12-11/medicine-approval.json","docs/research/lead-release-projection-2026-12-11/ssb-transport-candidate.json"]
+        assert all(not (out/p).exists() for p in private)
+        server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(out)))
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        base=f"http://127.0.0.1:{server.server_port}/"
+        try:
+            with sync_playwright() as p:
+                browser=p.chromium.launch()
+                for width,theme in ((1440,"dark"),(320,"light")):
+                    page=browser.new_page(viewport={"width":width,"height":1000},color_scheme=theme,reduced_motion="reduce")
+                    page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+                    errors=[]
+                    page.on("pageerror",lambda e:errors.append(str(e)))
+                    for route,selector,value in (("aviation-v2.html","#av-latest","$3.799"),("road-rail-v2.html","#ssb-total","150"),("medicine-v2.html","#med-total","21")):
+                        response=page.goto(base+route)
+                        assert response and response.status==200
+                        page.wait_for_function("([s,v])=>document.querySelector(s)?.textContent===v",arg=[selector,value])
+                        assert page.locator(".sw2-nav a").count()==32
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+                        assert page.locator("input[type=file]").count()==0
+                    for path in private:
+                        assert page.request.get(base+path).status==404
+                        assert page.request.head(base+path).status==404
+                    assert not errors,"Public artifact browser error"
+                    page.close()
+                browser.close()
+        finally:
+            server.shutdown();server.server_close()
+    print("A03-04 isolated public artifact: 6 page/theme-width cases, 20 private GET/HEAD denials",flush=True)
+
+if __name__=="__main__":
+    run_isolated_artifact()
