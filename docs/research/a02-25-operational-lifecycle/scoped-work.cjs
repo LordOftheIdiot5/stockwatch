@@ -43,7 +43,8 @@ function operator(lifecycle,{operatorKey,approvalKey,evidenceKey,clock}){
   const now=clock(),p=intent?.body;
   if(!Number.isSafeInteger(now)||!verify(intent,operatorKey)||p.scope!=='scratch_operator_admit'||p.role!=='company_admission_operator'||!valid(p.actor)||!Number.isSafeInteger(p.issuedAt)||!Number.isSafeInteger(p.expiresAt)||p.issuedAt>now||p.expiresAt<now||p.expiresAt<p.issuedAt||p.expiresAt-p.issuedAt>300||!day(p.asOf)||p.asOf!==args.asOf||p.asOf!==new Date(now*1000).toISOString().slice(0,10)||p.generation!==w.generation||p.witnessDigest!==w.digest||p.transactionId!==args.approval.approvalId||p.requestDigest!==digest(args.request)||p.reviewDigest!==digest(args.review)||p.approvalDigest!==digest(args.approval)||p.evidenceDigest!==digest(args.evidenceManifest))fail('operator intent');
   if(args.trustedApprovalKey||args.trustedEvidenceKey||args.state)fail('client trust selection');
-  return lifecycle.admit(w,{...args,trustedApprovalKey:approvalKey,trustedEvidenceKey:evidenceKey},opts);
+  const operatorReceipt={transactionId:p.transactionId,actor:p.actor,binding:digest([p.actor,p.transactionId,w.generation,w.digest]),approvalDigest:p.approvalDigest,requestDigest:p.requestDigest,reviewDigest:p.reviewDigest,evidenceDigest:p.evidenceDigest,generation:w.generation+1};
+  return lifecycle.admit(w,{...args,trustedApprovalKey:approvalKey,trustedEvidenceKey:evidenceKey},{...opts,operatorReceipt});
  };
 }
 module.exports={SCOPES,groups,planWork,operator};
