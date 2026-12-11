@@ -1,0 +1,60 @@
+{
+  "method": "direct V8 connector exact-ref replay, not native",
+  "ref": "7c0460914cd15b7240628c596019aeeed6e889d1",
+  "sourceBlob": "304d79cd5d25a9777442ad652e06d1d583599fed",
+  "expectedBlob": "9ec43db43521b10fa2cfca942a56cee21fdd760a",
+  "pins": [
+    {
+      "key": "supply",
+      "repository": "LordOfTheIdiot5/energy",
+      "commit": "25ff8c3e8b9238815478506825df60700c1b318c",
+      "path": "data/grid-supply-v1.json",
+      "blob": "dd579090d67a554a67e5d9f6fa7eb06ce36608fb"
+    },
+    {
+      "key": "factory",
+      "repository": "LordOfTheIdiot5/energy",
+      "commit": "25ff8c3e8b9238815478506825df60700c1b318c",
+      "path": "data/grid-manufacturing-projects-v1.json",
+      "blob": "66f83c6a878115ac2d389a97501636a89b751797"
+    },
+    {
+      "key": "procurement",
+      "repository": "LordOfTheIdiot5/energy",
+      "commit": "25ff8c3e8b9238815478506825df60700c1b318c",
+      "path": "data/grid-procurement-v1.json",
+      "blob": "772f391f589aff455372ddfbf09db5e15766ea3c"
+    },
+    {
+      "key": "ppi",
+      "repository": "LordOfTheIdiot5/energy",
+      "commit": "25ff8c3e8b9238815478506825df60700c1b318c",
+      "path": "data/transformer-ppi-v1.json",
+      "blob": "d3b01f3153aec64aaee544347b034db02b87f979"
+    },
+    {
+      "key": "graph",
+      "repository": "LordOfTheIdiot5/stockwatch",
+      "commit": "a9db0550a23151540ccc8877b30341c8f13ac45e",
+      "path": "docs/research/lead-discovery-engine/d04/graph.json",
+      "blob": "b4a229cc5a4daf96007fdbede02e8f8545712bf2"
+    }
+  ],
+  "checks": {
+    "exact": true,
+    "replay": true,
+    "future": true,
+    "duplicate": true,
+    "truncated": true,
+    "noShortage": true,
+    "invalidPrice": true,
+    "noManufacturer": true
+  },
+  "counts": {
+    "plan": 19,
+    "factory": 8,
+    "notices": 153,
+    "findings": 3,
+    "shortagePairs": 0
+  }
+}
