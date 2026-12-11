@@ -17,6 +17,11 @@ INDEX_REF="225bf5286c4dc21f4104aeb7fcb666933691a38a"
 INDEX_PATH="docs/research/lead-agent-integration-2026-12-11/review-index.json"
 INDEX_BLOB="8b05044ec02be758b90c0173898253c7097bf05c"
 KEYS={"prior","rr03","rr04","rr05","med","transport"}
+SUPPLEMENTS=[
+    {"key":"ssb","ref":"72eeec4236dabd03eceb84563a647b6d0851015c","path":"docs/research/lead-release-projection-2026-12-11/ssb-transport-candidate.json","blob":"1f1c87962c1f4405f6127e6caa3c980827f0a4c2"},
+    {"key":"geo","ref":"72eeec4236dabd03eceb84563a647b6d0851015c","path":"docs/research/lead-release-projection-2026-12-11/road-rail-coordinates.json","blob":"0c13e656f62a85ee3f3bb9841cfb9df9bda65f01"},
+    {"key":"med19","ref":"ed4a200dad034a1a5afa8f940023640519c48902","path":"docs/research/a01-19-primary-medical-evidence/dataset.json","blob":"3442568f4b1085e40c4fbfab7b3eb03c923fcc7d"},
+]
 def git_bytes(ref,path,blob):
     data=subprocess.check_output(["git","show",ref+":"+path],cwd=ROOT)
     actual=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
@@ -34,7 +39,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     # Review code plus existing shared UI assets only. No held inputs served over HTTP.
     manifest=json.loads((ROOT/"scripts/public-pages-manifest-v122.json").read_text())
     allow={p for p in manifest["files"] if p.startswith(("sw2/","kit/","brand/"))}
-    allow|={REVIEW+p for p in ("road-rail-v2.html","medicine-v2.html","sector-review.css","sector-review.js","review-model.mjs","project-geo.mjs","commercial-evidence.mjs","handoff-adapters.mjs","consolidated-model.mjs","consolidated-view.mjs")}
+    allow|={REVIEW+p for p in ("road-rail-v2.html","medicine-v2.html","sector-review.css","sector-review.js","review-model.mjs","project-geo.mjs","commercial-evidence.mjs","handoff-adapters.mjs","consolidated-model.mjs","consolidated-view.mjs","supplement-model.mjs")}
     def do_GET(self):
         path=unquote(urlsplit(self.path).path).lstrip("/")
         if path not in self.allow:
@@ -44,6 +49,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 def main():
     bundle,pins=inputs()
+    extended=bundle+[file(p["key"],git_bytes(p["ref"],p["path"],p["blob"])) for p in SUPPLEMENTS]
     assert all(not p.startswith(REVIEW) for p in Handler.manifest["files"])
     server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -81,7 +87,17 @@ def main():
                         page.get_by_label("Consolidated price market").select_option("DK")
                         assert page.get_by_text("6 of 43 price references · current prices unavailable",exact=True).count()==1
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
-                    for private in [INDEX_PATH]+[x["path"] for x in pins]:
+                    page.get_by_label("Pinned consolidated input bundle").set_input_files(extended)
+                    page.get_by_text("10 exact Git blobs accepted. Held research only.",exact=True).wait_for()
+                    if sector_count==21:
+                        page.get_by_text("110 retained observations matched · 40 additional official quarterly observations · 150 candidate rows",exact=True).wait_for()
+                        assert page.get_by_text("Horten station (route reference, not project centroid)",exact=True).count()==1
+                        page.get_by_label("SSB candidate period").select_option("1")
+                    else:
+                        page.get_by_text("27 project IDs reviewed · 2 reported addresses · zero verified coordinate pairs",exact=True).wait_for()
+                        assert page.get_by_role("heading",name="Additional package references",exact=True).count()==1
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+                    for private in [INDEX_PATH]+[x["path"] for x in pins+SUPPLEMENTS]:
                         assert page.request.get(base+private).status==404
                     page.get_by_role("button",name="Clear consolidated review").click()
                     assert page.get_by_role("heading",name="Consolidated review coverage").count()==0
@@ -90,7 +106,7 @@ def main():
                     page.get_by_text("Pinned bundle rejected. Check the original seven Git files; no consolidated data retained.",exact=True).wait_for()
                     assert page.get_by_role("heading",name="Consolidated review coverage").count()==0
                     assert not errors,errors
-                    receipts.append({"width":width,"route":route,"exact_inputs":True,"private_requests_denied":7,"passed":True})
+                    receipts.append({"width":width,"route":route,"exact_inputs":True,"private_requests_denied":10,"passed":True})
                 page.close()
             browser.close()
     finally:
