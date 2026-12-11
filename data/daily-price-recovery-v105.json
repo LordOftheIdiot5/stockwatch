@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-11T12:07:01+00:00",
+  "generated": "2026-12-11T13:05:51+00:00",
   "comparisonDate": "2026-12-10",
   "totalListings": 500,
   "candidates": [
@@ -8205,6 +8205,24 @@
       ]
     },
     {
+      "id": "QBEN.ST",
+      "name": "Qben Infra",
+      "venue": "Stockholm",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "QLIRO.ST",
       "name": "Qliro",
       "venue": "Stockholm",
@@ -8892,23 +8910,6 @@
       "id": "AFISH.OL",
       "name": "Arctic Fish",
       "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-10",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "QBEN.ST",
-      "name": "Qben Infra",
-      "venue": "Stockholm",
       "group": "monitored",
       "lastSavedDate": "2026-12-10",
       "lastSavedKind": "scanner",

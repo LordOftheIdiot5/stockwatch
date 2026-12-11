@@ -1,27 +1,38 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-11T12:08:35Z",
+  "generated": "2026-12-11T13:07:07Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-11T12:08:35Z",
-      "lastSuccess": "2026-12-11T12:08:35Z",
+      "lastAttempt": "2026-12-11T13:07:07Z",
+      "lastSuccess": "2026-12-11T13:07:07Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-11T12:08:35Z",
-      "lastSuccess": "2026-12-11T12:08:35Z",
+      "lastAttempt": "2026-12-11T13:07:07Z",
+      "lastSuccess": "2026-12-11T13:07:07Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:6fff1acb80f07a3a6798b2dc18f5246107a73f76ee21ce56c954da0e3defd289",
+      "title": "Delisting of bond issued by MILLICOM INTERNATIONAL CELLULAR",
+      "published": "2026-12-11T13:00:13Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=bae79a00fdb1735a7441e421209b43090&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:d3d322839b302f7cfba97c7ef1d14def17579f2db5e5602b2ca0b7db8776d1d1",
       "title": "DonkeyRepublic Holding A/S - admission to trading on Nasdaq Copenhagen in connection with removal from trading on Nasdaq First North Growth Market Denmark",
