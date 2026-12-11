@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-11T09:06:44+00:00",
+  "generated": "2026-12-11T10:06:09+00:00",
   "comparisonDate": "2026-12-10",
   "totalListings": 500,
   "candidates": [
@@ -7035,6 +7035,24 @@
       ]
     },
     {
+      "id": "INSTA.OL",
+      "name": "Instabank",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "ISLAX.OL",
       "name": "Icelandic Salmon",
       "venue": "Oslo",
@@ -8855,23 +8873,6 @@
     {
       "id": "AFISH.OL",
       "name": "Arctic Fish",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-10",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "INSTA.OL",
-      "name": "Instabank",
       "venue": "Oslo",
       "group": "monitored",
       "lastSavedDate": "2026-12-10",
