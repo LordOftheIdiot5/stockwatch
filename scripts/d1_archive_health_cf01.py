@@ -46,6 +46,41 @@ def health(env,plan,inventory=fetch,call=api):
         "recentHistoryTruncatedOrAtLimit":len(recent)==31,"latestIndexedAt":latest,"databaseFileBytes":size,
         "accountUsageVerified":False,"productionD1Written":False,"publicPublication":False}
 
+def reconcile_approved_page(env,raw,signature,*,owner_approved=False,read_client_factory,manifest_key,manifest_digest,witness_key,read_witness,cursor_key,cursor=None,inventory=fetch,call=api,clock=lambda:datetime.now(timezone.utc)):
+    """Optional reviewed operator entry; routine main/health never invoke it.
+    Caller must supply independently authorized read-only R2 client and trusted keys/window.
+    """
+    import hashlib
+    from cf01_approved_reconciliation import reconcile_page,git_blob
+    from archive_run_receipt_cf01 import OBSERVATIONS,STATISTICS
+    from private_r2_archive import BUCKET
+    if owner_approved is not True:raise ValueError("owner scope/cost approval required")
+    def bind(m):
+        if m["readScope"]!="owner_authorized_read_only":raise ValueError("live read scope required")
+        account,ident,token,detail=resolve_read(env,inventory,call)
+        target=hashlib.sha256(ident.encode("ascii")).hexdigest()
+        if target!=m["targetDigest"]:raise ValueError("target mismatch")
+        def query(queries):
+            if any(not x["sql"].startswith("SELECT ") for x in queries):raise ValueError("read only")
+            return execute(call,account,ident,token,queries)
+        if classify_schema(query([q(SCHEMA_QUERY)])[0]["results"],ROOT) not in {"legacy","expanded","source-checked"}:raise ValueError("schema mismatch")
+        client=read_client_factory()
+        def receipt(key):
+            try:obj=client.get_object(Bucket=BUCKET,Key=key)
+            except Exception as exc:
+                if getattr(exc,"response",{}).get("ResponseMetadata",{}).get("HTTPStatusCode")==404:return None
+                raise
+            body=obj["Body"]
+            try:return body.read(65537)
+            finally:body.close()
+        def anchor():
+            key,rr=read_current(client,clock())
+            p=plan_from_receipt(key,rr)
+            if not readback(query,p):raise ValueError("current receipt index lag")
+            return p["sha"]
+        return {"targetDigest":target,"anchor":anchor,"receipt":receipt,"plan":plan_from_receipt,"readback":lambda p:readback(query,p),"source":lambda pin:git_blob(ROOT,pin)}
+    return reconcile_page(raw,signature,manifest_key=manifest_key,manifest_digest=manifest_digest,witness_key=witness_key,read_witness=read_witness,cursor_key=cursor_key,cursor=cursor,allowed=OBSERVATIONS|STATISTICS,bind=bind,clock=clock)
+
 def main():
     env=dict(os.environ)
     if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","workflow_dispatch","workflow_run"}:raise ValueError("trusted main required")
