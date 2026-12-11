@@ -1,0 +1,30 @@
+{
+  "asOf": "2026-12-11",
+  "method": "direct V8 function checks on exact GitHub readback; no native execution; synthetic mutations only where noted",
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    "readback candidate 23 rows and zero public release",
+    "reject source escalation",
+    "reject unsupported field",
+    "reject current price upgrade",
+    "reject duplicate row",
+    "reject held project injection",
+    "reject wrong source type",
+    "option arithmetic holds firm allocation null",
+    "reject missing option classification",
+    "reject nonfinite denominator",
+    "exact pin readback matches",
+    "exact joins 87 and 15; D04 zero D05 15",
+    "duplicate prior ID rejected",
+    "commercial readback 12 held D05"
+  ],
+  "readback": {
+    "public-medicine-candidate.json": "6ce1a79c4b7e5c967e86f63bdb99e9a42eac4cec",
+    "rights-and-receipt.json": "6a3f828d342078b00c1d897a84427e95e182cb60",
+    "commercial-overlay.json": "f4522f3c72a517d3ea67e043d2ac92d059b982a8"
+  },
+  "priorDirectChecks": 36,
+  "publicationAuthorized": false,
+  "executionAuthorized": false
+}
