@@ -1,0 +1,384 @@
+{
+  "rights": {
+    "asOf": "2026-12-11",
+    "publicationAuthorized": false,
+    "sourceActivationAuthorized": false,
+    "scope": "row-specific public summary proposal, not legal opinion or blanket source authorization",
+    "policies": {
+      "nhs": "https://www.nhsbsa.nhs.uk/our-policies/terms-and-conditions",
+      "ogl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "fts": "https://supplierregistration.cabinetoffice.gov.uk/terms-of-use",
+      "fda": "https://www.fda.gov/about-fda/about-website/website-policies",
+      "fest": "https://www.dmp.no/om-oss/distribusjon-av-legemiddeldata/fest/ansvar-ved-bruk-av-fest",
+      "geo": "https://kartkatalog.dev.geonorge.no/beta/no/metadata/44eeffdc-6069-4000-a49b-2d6bfc59ac61",
+      "trials": "https://clinicaltrials.gov/terms-conditions"
+    },
+    "sources": [
+      {
+        "id": "nhs-mounjaro",
+        "url": "https://www.nhsbsa.nhs.uk/mounjaro-tirzepatide-price-increase-drug-tariff-redetermination",
+        "title": "Mounjaro (Tirzepatide) Price Increase - Drug Tariff Redetermination",
+        "sourceDate": "2025-09",
+        "dateBasis": "effective month; webpage publication date unavailable",
+        "policy": "nhs",
+        "licence": "OGL v3",
+        "attribution": "Mounjaro (Tirzepatide) Price Increase - Drug Tariff Redetermination, NHSBSA Copyright 2026",
+        "locator": "Part VIIIA category C old/new columns, 6 strengths",
+        "access": "official HTML table re-read",
+        "rights": "source-qualified_candidate",
+        "fields": [
+          "id",
+          "market",
+          "product",
+          "ingredient",
+          "strength",
+          "pack",
+          "currency",
+          "amount",
+          "priceType",
+          "effectiveFrom",
+          "effectiveTo",
+          "dateBasis",
+          "currentPriceEligible",
+          "sourceId",
+          "observedOn"
+        ],
+        "limitations": "Historical reimbursement basic prices only; old effective start not given; no private retail or eligibility claim.",
+        "observedOn": "2026-12-11",
+        "policyUrl": "https://www.nhsbsa.nhs.uk/our-policies/terms-and-conditions",
+        "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "rawBytesRetained": false,
+        "internalPublicationApproved": false,
+        "sourceActivationApproved": false
+      },
+      {
+        "id": "nhs-dec",
+        "url": "https://www.nhsbsa.nhs.uk/sites/default/files/2026-11/Drug%20Tariff%20Part%20VIIIA%20December%202026.pdf#page=101",
+        "title": "Drug Tariff Part VIIIA December 2026",
+        "sourceDate": "2026-12",
+        "dateBasis": "tariff edition month",
+        "policy": "nhs",
+        "licence": "OGL v3",
+        "attribution": "Drug Tariff Part VIIIA December 2026, NHSBSA Copyright 2026",
+        "locator": "printed p455, PDF page101",
+        "access": "official PDF table and screenshot verified",
+        "rights": "source-qualified_candidate",
+        "fields": [
+          "id",
+          "market",
+          "product",
+          "ingredient",
+          "strength",
+          "pack",
+          "currency",
+          "amount",
+          "priceType",
+          "effectiveFrom",
+          "effectiveTo",
+          "dateBasis",
+          "currentPriceEligible",
+          "sourceId",
+          "observedOn"
+        ],
+        "limitations": "Dated December basic tariff edition; later amendments not fully reconciled; current retail false.",
+        "observedOn": "2026-12-11",
+        "policyUrl": "https://www.nhsbsa.nhs.uk/our-policies/terms-and-conditions",
+        "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "rawBytesRetained": false,
+        "internalPublicationApproved": false,
+        "sourceActivationApproved": false
+      },
+      {
+        "id": "fts-glasgow",
+        "url": "https://www.find-tender.service.gov.uk/Notice/037670-2023/PDF",
+        "title": "Greater Glasgow Health Board Radiotherapy Linear Accelerators",
+        "sourceDate": "2023-12-21",
+        "dateBasis": "notice publication",
+        "policy": "fts",
+        "licence": "OGL v3 (covered Crown content only)",
+        "attribution": "Find a Tender, notice 2023/S 000-037670, NHS Greater Glasgow and Clyde, 21 December 2023, licensed under OGL v3",
+        "locator": "II.1.4, II.1.7, V.2",
+        "access": "primary PDF extracted text; screenshot attempted failed; page variants 7/8 pages, stable notice ID",
+        "rights": "source-qualified_candidate",
+        "fields": [
+          "id",
+          "country",
+          "name",
+          "site",
+          "city",
+          "buyer",
+          "supplier",
+          "scope",
+          "units",
+          "signed",
+          "noticeId",
+          "amount",
+          "currency",
+          "taxBasis",
+          "status",
+          "deliveryDate",
+          "commissioningDate",
+          "sourceId",
+          "observedOn"
+        ],
+        "limitations": "Limited government notice facts only; no contact names, source text, logos or third-party attachments. Delivery not proved.",
+        "observedOn": "2026-12-11",
+        "policyUrl": "https://supplierregistration.cabinetoffice.gov.uk/terms-of-use",
+        "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "rawBytesRetained": false,
+        "internalPublicationApproved": false,
+        "sourceActivationApproved": false
+      },
+      {
+        "id": "fts-berkshire",
+        "url": "https://www.find-tender.service.gov.uk/Notice/041061-2025/PDF#page=2",
+        "title": "Maintenance and Support Services for Linear Accelerators and Supporting Software",
+        "sourceDate": "2025-07-17",
+        "dateBasis": "notice publication retained from A01-18",
+        "policy": "fts",
+        "licence": "OGL v3 (covered Crown content only)",
+        "attribution": "Find a Tender, notice 2025/S 000-041061, Royal Berkshire NHS Foundation Trust, licensed under OGL v3",
+        "locator": "contract 2, supplier/value/signing/term",
+        "access": "primary PDF extracted text; screenshot attempted failed",
+        "rights": "source-qualified_candidate",
+        "fields": [
+          "id",
+          "country",
+          "name",
+          "site",
+          "city",
+          "buyer",
+          "supplier",
+          "scope",
+          "units",
+          "signed",
+          "noticeId",
+          "amount",
+          "currency",
+          "taxBasis",
+          "status",
+          "deliveryDate",
+          "commissioningDate",
+          "sourceId",
+          "observedOn",
+          "start",
+          "end"
+        ],
+        "limitations": "Service scope, not machine sale or installed fleet size.",
+        "observedOn": "2026-12-11",
+        "policyUrl": "https://supplierregistration.cabinetoffice.gov.uk/terms-of-use",
+        "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "rawBytesRetained": false,
+        "internalPublicationApproved": false,
+        "sourceActivationApproved": false
+      },
+      {
+        "id": "fda-25",
+        "url": "https://www.fda.gov/drugs/cancer-approvals/fda-expands-pluvictos-metastatic-castration-resistant-prostate-cancer-indication",
+        "title": "FDA expands Pluvicto’s metastatic castration-resistant prostate cancer indication",
+        "sourceDate": "2025-03-28",
+        "dateBasis": "FDA action day",
+        "policy": "fda",
+        "licence": "US government public domain unless noted",
+        "attribution": "U.S. Food and Drug Administration, 28 March 2025",
+        "locator": "approval and PSMAfore paragraph",
+        "access": "official HTML full text",
+        "rights": "source-qualified_candidate",
+        "fields": [
+          "id",
+          "product",
+          "ingredient",
+          "company",
+          "jurisdiction",
+          "eventDate",
+          "kind",
+          "summary",
+          "trialId",
+          "trialName",
+          "participants",
+          "sourceId",
+          "observedOn"
+        ],
+        "limitations": "FDA notification facts, not sponsor raw data or medical advice.",
+        "observedOn": "2026-12-11",
+        "policyUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+        "licenceUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+        "rawBytesRetained": false,
+        "internalPublicationApproved": false,
+        "sourceActivationApproved": false
+      },
+      {
+        "id": "fda-26",
+        "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-lutetium-lu-177-vipivotide-tetraxetan-androgen-receptor-pathway-inhibitor-therapy",
+        "title": "FDA approves lutetium Lu 177 vipivotide tetraxetan with androgen receptor pathway inhibitor therapy",
+        "sourceDate": "2026-07-31",
+        "dateBasis": "FDA action day",
+        "policy": "fda",
+        "licence": "US government public domain unless noted",
+        "attribution": "U.S. Food and Drug Administration, 31 July 2026",
+        "locator": "approval and PSMAddition paragraph",
+        "access": "official HTML full text",
+        "rights": "source-qualified_candidate",
+        "fields": [
+          "id",
+          "product",
+          "ingredient",
+          "company",
+          "jurisdiction",
+          "eventDate",
+          "kind",
+          "summary",
+          "trialId",
+          "trialName",
+          "participants",
+          "sourceId",
+          "observedOn"
+        ],
+        "limitations": "No efficacy inference, recruitment status or trial completion date.",
+        "observedOn": "2026-12-11",
+        "policyUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+        "licenceUrl": "https://www.fda.gov/about-fda/about-website/website-policies",
+        "rawBytesRetained": false,
+        "internalPublicationApproved": false,
+        "sourceActivationApproved": false
+      }
+    ],
+    "held": [
+      {
+        "source": "Norwegian hospital websites",
+        "urls": [
+          "https://www.oslo-universitetssykehus.no/om-oss/nyheter/protonbehandling-norge-endelig-i-gang/",
+          "https://www.helse-bergen.no/nyheiter/protonbehandling-i-gang-i-bergen/"
+        ],
+        "status": "factual summary candidate pending explicit review; no verbatim text or images",
+        "facts": [
+          {
+            "projectId": "project:NO:radium-proton",
+            "actualDate": "2025-03-17",
+            "kind": "first clinical treatment"
+          },
+          {
+            "projectId": "project:NO:haukeland-proton",
+            "actualDate": "2025-05-07",
+            "kind": "first clinical treatment"
+          }
+        ]
+      },
+      {
+        "source": "DMP FEST",
+        "policy": "https://www.dmp.no/om-oss/distribusjon-av-legemiddeldata/fest/ansvar-ved-bruk-av-fest",
+        "status": "NLOD explicitly for FEST; not blanket price workbook or cached legemiddelsok rights; no activation"
+      },
+      {
+        "source": "Kartverket address API",
+        "policy": "https://kartkatalog.dev.geonorge.no/beta/no/metadata/44eeffdc-6069-4000-a49b-2d6bfc59ac61",
+        "status": "CC BY 4.0 metadata identified; production API numeric results inaccessible; no coordinates"
+      },
+      {
+        "source": "ClinicalTrials.gov",
+        "policy": "https://clinicaltrials.gov/terms-conditions",
+        "status": "terms identified; full record/terms not recovered; no registry redistribution"
+      },
+      {
+        "source": "TLV",
+        "url": "https://www.tlv.se/om-tlv/oppna-data.html",
+        "status": "open data catalogue identified; exact dataset licence not verified"
+      },
+      {
+        "source": "Germany G-BA and Danish medicine prices",
+        "status": "prior rows remain held; specific reuse licence unverified"
+      },
+      {
+        "source": "FTS Edinburgh",
+        "url": "https://www.find-tender.service.gov.uk/Notice/003494-2024/PDF",
+        "status": "primary re-read failed; keep earlier evidence, not in candidate"
+      }
+    ],
+    "marketData": [
+      {
+        "source": "Zagreb Stock Exchange",
+        "url": "https://zse.hr/en/data-vendors/78",
+        "status": "free website end-of-day route requires written approval; redistribution separate agreement; historical request contact vendor@zse.hr; no existing grant verified",
+        "retention": null,
+        "derived": null,
+        "redistribution": false
+      },
+      {
+        "source": "Vienna exchange ZSE products",
+        "url": "https://www.wienerborse.at/en/market-data/market-data-sales/partner-exchanges-products/zagreb/",
+        "status": "contracted products include derived/non-display use until further notice; historical on request; CROBEX Total Return available as product; no Nordl entitlement established",
+        "retention": null,
+        "derived": null,
+        "redistribution": false
+      },
+      {
+        "source": "Nasdaq Nordic EOD",
+        "url": "https://www.nasdaq.com/products/data/nordic-baltic/nordic-end-of-day-reports",
+        "status": "licensed EOD product permits content redistribution but not complete original file; existing delayed display permission not assumed to grant EOD history, retention or derived use",
+        "retention": null,
+        "derived": null,
+        "redistribution": false
+      }
+    ]
+  },
+  "receipt": {
+    "method": "direct V8 checks against connector-read pinned inputs and explicitly transcribed primary web evidence; no native tests",
+    "pins": [
+      {
+        "key": "med18",
+        "commit": "db971046c9567a6e2304fd050a1aa4fb8f3920f6",
+        "path": "docs/research/a01-18-historical-medicine-prices/dataset.json",
+        "blob": "2ed50740de4e55295ce20d4370a2aff7d59b4547"
+      },
+      {
+        "key": "med19",
+        "commit": "ed4a200dad034a1a5afa8f940023640519c48902",
+        "path": "docs/research/a01-19-primary-medical-evidence/dataset.json",
+        "blob": "3442568f4b1085e40c4fbfab7b3eb03c923fcc7d"
+      },
+      {
+        "key": "a0120",
+        "commit": "747a67515f1a9bfcd03879149c136aafff783268",
+        "path": "docs/research/a01-20-cross-sector-discovery/dataset.json",
+        "blob": "be0554582d89e0375bb9e3a8ed99af905f4dc180"
+      },
+      {
+        "key": "d04",
+        "commit": "c0a029e4d6414e6684b196b794501a924a14b93d",
+        "path": "docs/research/lead-discovery-engine/d04/graph.json",
+        "blob": "b4a229cc5a4daf96007fdbede02e8f8545712bf2"
+      },
+      {
+        "key": "d04a",
+        "commit": "c0a029e4d6414e6684b196b794501a924a14b93d",
+        "path": "docs/research/lead-discovery-engine/d04a/assessment.json",
+        "blob": "9ec43db43521b10fa2cfca942a56cee21fdd760a"
+      },
+      {
+        "key": "d05",
+        "commit": "c0a029e4d6414e6684b196b794501a924a14b93d",
+        "path": "docs/research/lead-discovery-engine/d05/eligibility.json",
+        "blob": "faf88162d74b8d3568c7b7b72272f5d056494c28"
+      }
+    ],
+    "checks": [
+      "six exact repository pins recovered",
+      "A01-20 count preserved",
+      "D04 graph 35 events",
+      "12 D05 event candidates",
+      "23 projected row IDs unique",
+      "source specific field allowlist",
+      "no current eligible prices",
+      "12 historical Mounjaro references",
+      "seven visually verified December package rows",
+      "no inferred delivery",
+      "FDA linked trial IDs only",
+      "no unqualified source",
+      "no held projects in candidate",
+      "publication and execution held"
+    ],
+    "passed": 14,
+    "failed": 0,
+    "sourceBytesArchived": false
+  }
+}
