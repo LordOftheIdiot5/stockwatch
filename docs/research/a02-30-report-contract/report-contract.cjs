@@ -14,7 +14,7 @@ const shift=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10);
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const count=x=>Number.isSafeInteger(x)&&x>=0;
 const kind=x=>['daily','weekly'].includes(x);
-const max=8*1024*1024,sourceUrls={daily:'https://github.com/LordOfTheIdiot5/stockwatch/blob/main/data/listing-coverage-v1.json',weekly:'https://agtransport.usda.gov/Transportation-Costs/Grain-Transportation-Cost-Indicators/8uye-ieij'};
+const max=8*1024*1024,sourceUrls={daily:'https://github.com/LordOftheIdiot5/stockwatch/blob/main/data/listing-coverage-v1.json',weekly:'https://agtransport.usda.gov/Transportation-Costs/Grain-Transportation-Cost-Indicators/8uye-ieij'};
 function windowFor(type,cutoff){if(!kind(type)||!stamp(cutoff))fail('edition cutoff');const d=cutoff.slice(0,10);if(type==='daily')return {start:d,end:d};const monday=shift(d,-((new Date(d).getUTCDay()+6)%7));return {start:shift(monday,-7),end:shift(monday,-1)};}
 const edition=(type,w)=>'n48:'+type+':'+w.start+':'+w.end;
 const held=x=>x?.publicationAuthorized===false||x?.executionAuthorized===true||['restricted','private'].includes(x?.boundary)||x?.sourceRightsApproved===false;
