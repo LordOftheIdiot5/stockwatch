@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 1,
+  "kind": "road_rail_procurement_research",
+  "asOf": "2026-12-11",
+  "baseline": "5ec2d0eb66bf4ac1f1f4f8395cd76cc97ff1c370",
+  "sources": [
+    {
+      "id": "e134",
+      "url": "https://www.vegvesen.no/vegprosjekter/europaveg/oslofjordforbindelsen/nyhetsarkiv/signerte-kontrakt-for-e134-oslofjordforbindelsen/",
+      "published": "2026-04-08",
+      "locator": "contract signature, amount, scope, duration, equipment requirements",
+      "access": "official buyer page retrieved via web text",
+      "observedOn": "2026-12-11",
+      "sourceBytesArchived": false,
+      "retentionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "oslo-award",
+      "url": "https://www.vegvesen.no/nn/om-oss/presse/aktuelt/2026/05/presis-vegdrift-og-driftskontrakt-oslo/",
+      "published": "2026-05-06",
+      "locator": "selection, standstill, amount, period",
+      "access": "official buyer page retrieved via web text",
+      "observedOn": "2026-12-11",
+      "sourceBytesArchived": false,
+      "retentionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "oslo-active",
+      "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/09/skal-sikre-beredskap-og-framkommelighet-pa-noen-av-landets-mest-trafikkerte-veier/",
+      "published": "2026-09-01",
+      "locator": "contract facts, commencement, national expenditure expectation",
+      "access": "official buyer page retrieved via web text",
+      "observedOn": "2026-12-11",
+      "sourceBytesArchived": false,
+      "retentionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "moss",
+      "url": "https://orv-banenor-no.banenor.no/prosjekter/alle-prosjekter/nytt-dobbeltspor-sandbukta-moss-sastad/2026/skanska/",
+      "published": "2026-11-11",
+      "locator": "HE05, signed date, approximate value, scope and timing",
+      "access": "official buyer page retrieved via web text",
+      "observedOn": "2026-12-11",
+      "sourceBytesArchived": false,
+      "retentionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "stange",
+      "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/skanska-er-tildelt-kontrakt-mellom-stange-nord-og-ottestad/",
+      "published": "2026-03-27",
+      "locator": "SÅ-4 award, standstill, planned commencement, parent project",
+      "access": "official buyer page retrieved via web text",
+      "observedOn": "2026-12-11",
+      "sourceBytesArchived": false,
+      "retentionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "consult",
+      "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/norconsult-tildelt-oppdrag-pa-dovrebanen/",
+      "published": "2026-02-09",
+      "locator": "award date January 28, planning scope, options and forecast",
+      "access": "official buyer page retrieved via web text",
+      "observedOn": "2026-12-11",
+      "sourceBytesArchived": false,
+      "retentionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "power",
+      "url": "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/2026/signerer-veidekke-bane-til-jernbaneprosjekt-mellom-jessnes-og-hamar/",
+      "published": "2026-04-30",
+      "locator": "KL-AT award, approximate value, phased start",
+      "access": "official buyer page retrieved via web text",
+      "observedOn": "2026-12-11",
+      "sourceBytesArchived": false,
+      "retentionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "aasland",
+      "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/12/bygger-dognhvileplass-for-52-vogntog-pa-asland-ved-e6-i-oslo/",
+      "published": "2026-12-03",
+      "locator": "contract amount incl VAT, opening target, charging operator",
+      "access": "official buyer page retrieved via web text",
+      "observedOn": "2026-12-11",
+      "sourceBytesArchived": false,
+      "retentionAuthorized": false,
+      "publicationAuthorized": false
+    },
+    {
+      "id": "north",
+      "url": "https://www.vegvesen.no/om-oss/presse/aktuelt/2026/11/disse-konkurrerer-om-a-drifte-riksveger-i-nord-troms-og-vest-finnmark/",
+      "published": "2026-11-05",
+      "locator": "shortlist, route scope, intended decision and contract period",
+      "access": "official buyer page retrieved via web text",
+      "observedOn": "2026-12-11",
+      "sourceBytesArchived": false,
+      "retentionAuthorized": false,
+      "publicationAuthorized": false
+    }
+  ],
+  "projects": [
+    {
+      "id": "project:NO:e134-oslofjord-2",
+      "name": "E134 Oslofjord connection phase 2",
+      "buyer": "Statens vegvesen",
+      "sector": "road_construction",
+      "region": "Akershus",
+      "coordinates": null,
+      "sourceIds": [
+        "e134"
+      ],
+      "projectBudget": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:NO:oslo-road-maintenance-2026",
+      "name": "Greater Oslo national road maintenance",
+      "buyer": "Statens vegvesen",
+      "sector": "road_maintenance",
+      "region": "Oslo and Akershus",
+      "coordinates": null,
+      "sourceIds": [
+        "oslo-award",
+        "oslo-active"
+      ],
+      "projectBudget": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:NO:sandbukta-moss-sastad",
+      "name": "Sandbukta–Moss–Såstad double track",
+      "buyer": "Bane NOR SF",
+      "sector": "rail_construction",
+      "region": "Østfold",
+      "coordinates": null,
+      "sourceIds": [
+        "moss"
+      ],
+      "projectBudget": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:NO:kleverud-sorli-akersvika",
+      "name": "Kleverud–Sørli–Åkersvika double track",
+      "buyer": "Bane NOR SF",
+      "sector": "rail_construction",
+      "region": "Innlandet",
+      "coordinates": null,
+      "sourceIds": [
+        "stange",
+        "power",
+        "consult"
+      ],
+      "projectBudget": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:NO:ottestad-espern",
+      "name": "Ottestad–Espern rail planning",
+      "buyer": "Bane NOR SF",
+      "sector": "rail_planning",
+      "region": "Innlandet",
+      "coordinates": null,
+      "sourceIds": [
+        "consult"
+      ],
+      "projectBudget": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false,
+      "relatedProjectId": "project:NO:kleverud-sorli-akersvika",
+      "relationship": "related corridor planning; not additive to parent investment"
+    },
+    {
+      "id": "project:NO:aasland-freight-rest",
+      "name": "Åsland freight rest and charging site",
+      "buyer": "Statens vegvesen",
+      "sector": "freight_infrastructure",
+      "region": "Oslo",
+      "coordinates": null,
+      "sourceIds": [
+        "aasland"
+      ],
+      "projectBudget": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "project:NO:nord-troms-vest-finnmark-maintenance-2027",
+      "name": "Nord-Troms and West Finnmark road maintenance",
+      "buyer": "Statens vegvesen",
+      "sector": "road_maintenance",
+      "region": "Troms and Finnmark",
+      "coordinates": null,
+      "sourceIds": [
+        "north"
+      ],
+      "projectBudget": null,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "procurement": [
+    {
+      "id": "proc:NO:e134-20260408",
+      "projectId": "project:NO:e134-oslofjord-2",
+      "sourceId": "e134",
+      "status": "signed",
+      "contractorReported": "Veidekke Entreprenør AS",
+      "contractorEntityId": null,
+      "amount": {
+        "value": 5400000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "not_stated",
+        "precision": "reported",
+        "classification": "contract_value_not_revenue"
+      },
+      "scope": "14 km road widening, tunnels and bridges",
+      "officialNoticeId": null,
+      "actualRevenue": null,
+      "eventDate": "2026-04-08",
+      "plannedCompletion": "spring 2033",
+      "plannedStart": "summer 2026",
+      "requirements": [
+        {
+          "metric": "electric passenger and light commercial vehicle minimum share",
+          "value": 70,
+          "unit": "percent"
+        },
+        {
+          "metric": "electric construction machines up to",
+          "value": 8,
+          "unit": "tonne"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:oslo-20260506",
+      "projectId": "project:NO:oslo-road-maintenance-2026",
+      "sourceId": "oslo-award",
+      "status": "selected_standstill",
+      "contractorReported": "Presis Vegdrift AS",
+      "contractorEntityId": null,
+      "amount": {
+        "value": 964000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "excluded",
+        "precision": "reported",
+        "classification": "contract_value_not_revenue"
+      },
+      "scope": "national road operations",
+      "officialNoticeId": null,
+      "actualRevenue": null,
+      "eventDate": "2026-05-06",
+      "contractKey": "oslo-maint-2026",
+      "plannedStart": "2026-09-01",
+      "baseYears": 5,
+      "optionYears": 3,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:oslo-20260901",
+      "projectId": "project:NO:oslo-road-maintenance-2026",
+      "sourceId": "oslo-active",
+      "status": "commenced",
+      "contractorReported": "Presis Vegdrift AS",
+      "contractorEntityId": null,
+      "amount": {
+        "value": 964000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "excluded",
+        "precision": "reported",
+        "classification": "contract_value_not_revenue"
+      },
+      "scope": "winter operations, response, cleaning, minor maintenance",
+      "officialNoticeId": null,
+      "actualRevenue": null,
+      "eventDate": "2026-09-01",
+      "contractKey": "oslo-maint-2026",
+      "baseYears": 5,
+      "optionYears": 3,
+      "metrics": [
+        {
+          "metric": "national road network including paths",
+          "value": 400,
+          "unit": "km",
+          "precision": "approximate"
+        },
+        {
+          "metric": "walking and cycling paths included",
+          "value": 116,
+          "unit": "km",
+          "precision": "approximate"
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:moss-he05",
+      "projectId": "project:NO:sandbukta-moss-sastad",
+      "sourceId": "moss",
+      "status": "signed",
+      "contractorReported": "Skanska",
+      "contractorEntityId": null,
+      "amount": {
+        "value": 150000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "not_stated",
+        "precision": "approximate",
+        "classification": "contract_value_not_revenue"
+      },
+      "scope": "HE05 Kleberget portal, tunnel works and road, optional technical culvert",
+      "officialNoticeId": null,
+      "actualRevenue": null,
+      "eventDate": "2026-11-11",
+      "plannedStart": "2027-01",
+      "plannedCompletion": "autumn 2028",
+      "otherBidders": [
+        "NCC Norge AS",
+        "Leif Grimsrud AS",
+        "Park & Anlegg AS"
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:stange-sa4",
+      "projectId": "project:NO:kleverud-sorli-akersvika",
+      "sourceId": "stange",
+      "status": "awarded_standstill",
+      "contractorReported": "Skanska",
+      "contractorEntityId": null,
+      "amount": null,
+      "scope": "SÅ-4 civil works and geotechnical work",
+      "officialNoticeId": null,
+      "actualRevenue": null,
+      "eventDate": "2026-03-27",
+      "eventDateBasis": "announcement date",
+      "plannedStart": "2026-05",
+      "standstillDays": 10,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:ottestad-consult",
+      "projectId": "project:NO:ottestad-espern",
+      "sourceId": "consult",
+      "status": "awarded",
+      "contractorReported": "Norconsult",
+      "contractorEntityId": null,
+      "amount": null,
+      "scope": "technical and zoning plans",
+      "officialNoticeId": null,
+      "actualRevenue": null,
+      "eventDate": "2026-01-28",
+      "plannedStart": "2026-Q1",
+      "options": "construction design and construction-phase follow-up",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:jessnes-kl-at",
+      "projectId": "project:NO:kleverud-sorli-akersvika",
+      "sourceId": "power",
+      "status": "contract_announced",
+      "contractorReported": "Veidekke Bane",
+      "contractorEntityId": null,
+      "amount": {
+        "value": 160000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "not_stated",
+        "precision": "approximate",
+        "classification": "contract_value_not_revenue"
+      },
+      "scope": "overhead contact line and autotransformer system",
+      "officialNoticeId": null,
+      "actualRevenue": null,
+      "eventDate": "2026-04-30",
+      "eventDateBasis": "announcement date",
+      "plannedStart": "2026-05-30",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:aasland-20261203",
+      "projectId": "project:NO:aasland-freight-rest",
+      "sourceId": "aasland",
+      "status": "contract_concluded",
+      "contractorReported": "Dokka Entreprenør AS",
+      "contractorEntityId": null,
+      "amount": {
+        "value": 44000000,
+        "currency": "NOK",
+        "unit": "NOK",
+        "vat": "included",
+        "precision": "reported",
+        "classification": "contract_value_not_revenue"
+      },
+      "scope": "rest site and charging-enabling civil infrastructure",
+      "officialNoticeId": null,
+      "actualRevenue": null,
+      "eventDate": "2026-12-03",
+      "eventDateBasis": "announcement date",
+      "plannedCompletion": "summer 2027",
+      "metrics": [
+        {
+          "metric": "truck rest spaces",
+          "value": 52,
+          "unit": "spaces"
+        },
+        {
+          "metric": "heavy truck charging spaces",
+          "value": 15,
+          "unit": "spaces"
+        }
+      ],
+      "relatedParties": [
+        {
+          "name": "St1",
+          "role": "separate charging installation and operator",
+          "awardValue": null
+        }
+      ],
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "proc:NO:north-20261105",
+      "projectId": "project:NO:nord-troms-vest-finnmark-maintenance-2027",
+      "sourceId": "north",
+      "status": "shortlisted_negotiation",
+      "contractorReported": null,
+      "contractorEntityId": null,
+      "amount": null,
+      "scope": "national road operations and county roads",
+      "officialNoticeId": null,
+      "actualRevenue": null,
+      "eventDate": "2026-11-05",
+      "eventDateBasis": "announcement date",
+      "bidders": [
+        "Anlegg Nord",
+        "Presis Vegdrift",
+        "Veidekke"
+      ],
+      "decisionTarget": "before Christmas 2026",
+      "plannedStart": "2027-09-01",
+      "baseYears": 5,
+      "optionYears": 3,
+      "metrics": [
+        {
+          "metric": "national road network including paths",
+          "value": 562,
+          "unit": "km"
+        },
+        {
+          "metric": "walking and cycling paths included",
+          "value": 62,
+          "unit": "km"
+        },
+        {
+          "metric": "county road network additional",
+          "value": 18,
+          "unit": "km"
+        }
+      ],
+      "currentStatusVerified": false,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "marketObservations": [
+    {
+      "id": "NO-road-operations-2026-expected",
+      "sourceId": "oslo-active",
+      "metric": "national road ongoing operations expenditure",
+      "value": 7000000000,
+      "currency": "NOK",
+      "status": "buyer_expectation_approximate",
+      "period": "2026",
+      "notActual": true,
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "NO-road-contract-count",
+      "sourceId": "oslo-active",
+      "metric": "road operations contracts",
+      "value": 29,
+      "unit": "contracts",
+      "status": "reported_at_source",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    },
+    {
+      "id": "NO-electrical-contract-count",
+      "sourceId": "oslo-active",
+      "metric": "electrical operations contracts",
+      "value": 19,
+      "unit": "contracts",
+      "status": "reported_at_source",
+      "publicationAuthorized": false,
+      "executionAuthorized": false,
+      "retentionAuthorized": false,
+      "admissionAuthorized": false
+    }
+  ],
+  "notes": [
+    "No authoritative TED/Doffin notice IDs or source bytes collected. Public buyer statements establish reported milestones only. Source rights and public projections held.",
+    "Repeat Oslo amount is one contract observed twice. No aggregate contract value across inconsistent VAT bases or approximate amounts.",
+    "Project and contract scopes are distinct; Ottestad–Espern is related planning, not an additive capital investment. Null means unavailable.",
+    "Supplier identity and group mapping pending A02. Bidder participation is not a contract award. Latest status of northern maintenance award not established."
+  ],
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "retentionAuthorized": false,
+  "admissionAuthorized": false
+}

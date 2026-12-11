@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "baseline": "5ec2d0eb66bf4ac1f1f4f8395cd76cc97ff1c370",
+  "baselineIndexBlob": "053024f77bc25e1fde3cea16d06dc919d18a7289",
+  "counts": {
+    "priorProjectScopes": 11,
+    "newProjectScopes": 7,
+    "totalResearchProjectScopes": 18,
+    "procurementEvents": 9,
+    "distinctQuantifiedContracts": 5,
+    "sourcePages": 9,
+    "newMarketObservations": 3
+  },
+  "checks": {
+    "method": "direct JavaScript checks over authored data and fetched baseline index; not native tests",
+    "passed": 14,
+    "cases": [
+      "seven unique new project scopes",
+      "no collision with eleven old projects",
+      "nine unique procurement events",
+      "every project and event source resolved",
+      "event project references valid",
+      "Oslo dedup key same and two stage records",
+      "five distinct quantified contracts",
+      "no speculative award to shortlist",
+      "unknown price and official notice IDs remain null",
+      "all monetary rows qualified",
+      "no authorization or archived source claims",
+      "no coordinates guessed",
+      "no actual revenue inferred",
+      "cross-project linkage nonadditive"
+    ]
+  },
+  "publicationAuthorized": false,
+  "executionAuthorized": false,
+  "retentionAuthorized": false,
+  "admissionAuthorized": false
+}
