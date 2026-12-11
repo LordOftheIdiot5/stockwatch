@@ -61,7 +61,7 @@ jobs:
           git show "$freeze:data/listing-coverage-v1.json" > "$scratch/frozen.json"
           git show "$refresh:data/listing-coverage-v1.json" > "$scratch/refresh.json"
           git show "$freeze:data/grid-listing-expansion-v1.json" > "$scratch/grid.json"
-          node docs/research/a02-32-operational-integration/verify-freeze.cjs "$scratch/frozen.json" "$scratch/refresh.json" "$scratch/grid.json"
+          node docs/research/a02-29-freeze-runtime/verify-freeze.cjs "$scratch/frozen.json" "$scratch/refresh.json" "$scratch/grid.json"
           python -B tests/test_cf01_approved_reconciliation.py
           bash docs/research/a02-28-archive-runtime/run-existing-runtime.sh
           node docs/research/a02-31-archive-reconciliation/reconcile-native.cjs "$scratch/frozen.json" "$scratch/refresh.json" --miniflare "$scratch/grid.json"
