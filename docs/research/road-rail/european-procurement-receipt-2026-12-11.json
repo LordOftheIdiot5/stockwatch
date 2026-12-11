@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "base": "e9ee4d8faa25453685108b48b53e766fef9982b7",
+  "main": "ceb13d8d72ae97acafc434c6c997d55575038c46",
+  "baselinePins": [
+    {
+      "path": "data/listing-coverage-v1.json",
+      "blob": "a5da83c0865c087ce484bcf92798161a1422b106"
+    },
+    {
+      "path": "data/grid-listing-expansion-v1.json",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+    }
+  ],
+  "counts": {
+    "priorCombinedScopes": 18,
+    "newScopes": 13,
+    "combinedScopes": 31,
+    "newProcurementRecords": 15,
+    "combinedProcurementEvents": 24,
+    "sourcePages": 15,
+    "companyScreens": 13,
+    "primaryMonetaryRecords": 6
+  },
+  "checks": {
+    "method": "direct JS checks over authored records and connector-fetched cohorts; not native tests",
+    "passed": 16,
+    "cases": [
+      "four new jurisdictions",
+      "13 unique scopes",
+      "15 unique procurement records",
+      "no Norwegian scope collisions",
+      "all source references resolve",
+      "all procurement project references resolve",
+      "all authority held",
+      "no actual revenues or formal notice IDs claimed",
+      "only six priced primary records",
+      "DB parent recorded only once; calloff amounts unknown",
+      "Danish motorway budget not award",
+      "GRK alternate amount not additive",
+      "Feronord shares sum to 100 and chronology held",
+      "Frozen cohorts 500 plus 21 and GRK absent in selected fields",
+      "UK minimum tonnage separated from ad hoc",
+      "No coordinate fabrication"
+    ]
+  },
+  "publicationAuthorized": false,
+  "retentionAuthorized": false,
+  "executionAuthorized": false,
+  "admissionAuthorized": false
+}
