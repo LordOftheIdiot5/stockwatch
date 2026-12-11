@@ -1,0 +1,16 @@
+PASS exact 521 registry and no outbox at genesis
+PASS interruption before commit leaves registry and outbox unchanged
+PASS one approval atomically adds listing and 13 tasks
+PASS old witness and old approval cannot add duplicate
+PASS concurrent approved plans cannot both commit same generation
+PASS re-reviewed cross venue reuses security and entity
+PASS first existing scanner cycle handles outage and revocation
+PASS same cycle replay is idempotent
+PASS second existing scanner cycle retries and preserves revocation
+PASS unlisted market routes remain not applicable
+PASS forged cycle and old cutoff rejected
+PASS authenticated retained inputs and changed observations committed
+PASS retained input mismatch and downgrade rejected
+PASS serialized A03 projection verifies and tampering fails
+PASS rollback below independent witness rejected
+{"node":"v22.16.0","checks":15,"benchmark":521,"listed":523,"unlisted":1,"tasks":39,"cycles":2,"scope":"actual frozen and refreshed registry observations; signed retained replay with scratch admissions, no provider execution"}
