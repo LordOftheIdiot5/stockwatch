@@ -1,0 +1,218 @@
+{
+  "main": "67ba9b61ed96c4d57214c798184329703d25c244",
+  "method": "exact main tree path/blob existence only; related tools not proof of execution",
+  "rows": [
+    {
+      "route": "identity",
+      "paths": [
+        {
+          "path": "scripts/listing_identity_batch.py",
+          "blob": "060327a3f848a0d23141121888ce94381b67ae3a"
+        },
+        {
+          "path": "data/scan-listing-identity-v1.json",
+          "blob": "31a7ad0e43ff33d92609aea40e628d5870d3e02a"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    },
+    {
+      "route": "price",
+      "paths": [
+        {
+          "path": "scripts/price_source_queue.cjs",
+          "blob": "7d956839465cd19e2b1bdd6976a417773e2a7a4b"
+        },
+        {
+          "path": "scripts/daily_price_coverage_v105.py",
+          "blob": "2f2bb1588536826fd33ad23eb4d950cb8d320fd6"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    },
+    {
+      "route": "historical_prices",
+      "paths": [
+        {
+          "path": "scripts/import_licensed_history.py",
+          "blob": "22cc054c0cd3813269bce69a98141fb3c3bd0a49"
+        },
+        {
+          "path": "data/history-coverage.json",
+          "blob": "d9d9f5657a8c3b20e8a5923907ee7d741b3da933"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    },
+    {
+      "route": "news",
+      "paths": [
+        {
+          "path": "scripts/news_universe.py",
+          "blob": "f661bfbb2899f79ec14756b75f7d10f25558d504"
+        },
+        {
+          "path": "sw2/news-v2.js",
+          "blob": "2b3957389db13f20bd974275f575a9f54e2364b5"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    },
+    {
+      "route": "financials",
+      "paths": [
+        {
+          "path": "scripts/sec_public_fundamentals.py",
+          "blob": "c389b4ee66fe0f1d376c45e968239241b7c618ad"
+        },
+        {
+          "path": "scripts/esef_public_fundamentals.py",
+          "blob": "6cffa7374c1ba8ce075c9f018d6b92cb00ad272f"
+        },
+        {
+          "path": "sw2/company-v2.js",
+          "blob": "bf9deddd86e81747953728f06c3a7df52beda270"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    },
+    {
+      "route": "sector",
+      "paths": [
+        {
+          "path": "scripts/build_research_data.py",
+          "blob": "453ce792d8e31e7515c800d539dac5fe43b72747"
+        },
+        {
+          "path": "sw2/sector-public-v1.js",
+          "blob": "66ef7bc0608ad5203edf0ecc928aa4c7a1002856"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    },
+    {
+      "route": "description",
+      "paths": [
+        {
+          "path": "data/company-driver-profiles-v1.json",
+          "blob": "d5f0d7a37727305b8f3d67bcce9d99f9bf0fb645"
+        },
+        {
+          "path": "sw2/company-v2.js",
+          "blob": "bf9deddd86e81747953728f06c3a7df52beda270"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    },
+    {
+      "route": "operating",
+      "paths": [
+        {
+          "path": "data/company-operating-metrics.json",
+          "blob": "372994724caa17c88e3fce6c743e837ec6bbe615"
+        },
+        {
+          "path": "sw2/company-v2.js",
+          "blob": "bf9deddd86e81747953728f06c3a7df52beda270"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    },
+    {
+      "route": "issuer_identity",
+      "paths": [
+        {
+          "path": "data/issuer-identities.json",
+          "blob": "1d633713ee9a32015ef254747edd352fba4964b4"
+        },
+        {
+          "path": "scripts/issuer_ir_curation_v101.py",
+          "blob": "8e4871c4121380a83abb772f747cb7ba5b35b49b"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    },
+    {
+      "route": "corporate_actions",
+      "paths": [
+        {
+          "path": "scripts/esma_identity_history.py",
+          "blob": "eac818609cb6a150af3f14108fbacdc046516d20"
+        },
+        {
+          "path": "data/company-relationships.json",
+          "blob": "94df56300223c8d5e6f948d5085dbe929d6b7432"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Related identity/history tools, dedicated lifecycle execution not demonstrated"
+    },
+    {
+      "route": "earnings_dividends",
+      "paths": [
+        {
+          "path": "data/events.json",
+          "blob": "ef456dbdae506841344c2eb213073c89fe1e97b6"
+        },
+        {
+          "path": "sw2/calendar-v2.js",
+          "blob": "505a1e6dc2aa9b7ed19ccf5c387e224de71ee7ca"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    },
+    {
+      "route": "contracts_capacity",
+      "paths": [
+        {
+          "path": "data/issuer-investments.json",
+          "blob": "3861c5e5c24c5405f7c177de583d8e6b56aae2d0"
+        },
+        {
+          "path": "data/grid-company-updates-n57d.json",
+          "blob": "64bcc946b8250db91669c5e7cb9b7e24c7872923"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Existing investment/evidence tools, generic event queue integration not demonstrated"
+    },
+    {
+      "route": "briefing",
+      "paths": [
+        {
+          "path": "scripts/nordl_briefing_n48.py",
+          "blob": "18b63696d095bd1c02209bd40f78f696aa3a52d7"
+        },
+        {
+          "path": "scripts/nordl_briefing_coverage.py",
+          "blob": "d00ca359fd633afbaa31cbc19cd795acc4dc6735"
+        }
+      ],
+      "status": "existing_related_tool_source_reference_only",
+      "executionAuthorized": false,
+      "limitation": "Actual automatic route-to-tool execution not demonstrated"
+    }
+  ]
+}
