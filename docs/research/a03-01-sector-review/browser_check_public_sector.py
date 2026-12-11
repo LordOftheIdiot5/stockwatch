@@ -6,7 +6,7 @@ REVIEW="docs/research/a03-01-sector-review/"
 def run_public_sector(browser,base):
     manifest=json.loads((ROOT/"scripts/public-pages-manifest-v122.json").read_text())
     required={"road-rail-v2.html","medicine-v2.html","sw2/sector-public-v1.js","sw2/sector-public-v1.css","sw2/ssb-transport-public-v1.js","data/ssb-transport-public-v1.json"}
-    assert required <= set(manifest["files"])
+    assert required | {"data/medicine-public-v1.json","sw2/medicine-public-v1.js"} <= set(manifest["files"])
     assert not any(p.startswith(REVIEW) for p in manifest["files"])
     rows=[r for name in ("listing-coverage-v1.json","grid-listing-expansion-v1.json") for r in json.loads((ROOT/"data"/name).read_text())["records"]]
     ssb=json.loads((ROOT/"data/ssb-transport-public-v1.json").read_text())
@@ -53,6 +53,23 @@ def run_public_sector(browser,base):
                 assert page.locator("#ssb-chart svg").count()==1 or "unavailable" in page.locator("#ssb-chart").inner_text().lower()
             else:
                 assert page.locator("#ssb-controls").count()==0
+                page.locator("#med-price-content").wait_for(state="visible")
+                assert page.locator("#med-total").inner_text()=="21"
+                assert page.locator("#med-price-rows tr").count()==19
+                assert page.locator("#med-comparison .sp-compare").count()==6
+                assert page.locator("#med-events article").count()==2
+                assert page.get_by_text("NCT04689828",exact=False).count()==1
+                assert page.get_by_text("NCT04720157",exact=False).count()==1
+                assert page.locator("#med-sources a[href='https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/']").count()==2
+                page.locator("#med-product").select_option("Mounjaro KwikPen")
+                assert page.locator("#med-price-rows tr").count()==12
+                assert page.locator("#med-comparison .sp-compare").count()==6
+                page.locator("#med-product").select_option("Ozempic")
+                assert page.locator("#med-price-rows tr").count()==2
+                assert page.locator("#med-comparison .sp-compare").count()==0
+                page.locator("#med-product").select_option("all")
+                assert page.locator("#med-price-rows tr").count()==19
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             page.locator("#sp-search").fill("NO_MATCH_A03_FIXTURE")
             assert page.locator("#sp-list tbody tr").count()==0
             page.locator("#sp-search").fill("")
@@ -64,6 +81,12 @@ def run_public_sector(browser,base):
         assert page.locator("#ssb-controls").is_hidden()
         assert page.locator("#ssb-total").inner_text()=="Unavailable"
         page.unroute("**/data/ssb-transport-public-v1.json")
+        page.route("**/data/medicine-public-v1.json",lambda r:r.abort())
+        page.goto(base+"medicine-v2.html")
+        page.get_by_text("Approved medicine research unavailable.",exact=True).wait_for()
+        assert page.locator("#med-price-content").is_hidden()
+        assert page.locator("#med-events").is_hidden()
+        page.unroute("**/data/medicine-public-v1.json")
         page.goto(base+REVIEW+"company-intake.html")
         page.locator("#prepare").wait_for()
         page.wait_for_function("!document.getElementById('prepare').disabled")
@@ -80,4 +103,4 @@ def run_public_sector(browser,base):
         assert page.locator("#save-request").is_disabled()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         page.close()
-    print("A03 public sector and intake checks: 34 SSB series, period filters and outage at two widths; two public routes and held intake",flush=True)
+    print("A03 public sector checks: 34 SSB series; 19 Medicine tariff rows, six exact-package pairs, two FDA events; filters/outages and held intake at two widths",flush=True)
