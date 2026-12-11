@@ -1,0 +1,35 @@
+{
+  "assignment": "A03-13",
+  "baseline": "cf2dafe34decc418472cec8817595e9c597868ea",
+  "scope": "Static source checks executed in JavaScript against exact fetched baseline corpus and authored candidate strings; not Node/browser/PDF integration",
+  "sourceBlob": "27bae9f35dff66d7e746d45cff1e40f04cbf832d",
+  "priorHtmlBlob": "207ee6bc4698b7519baf6408b71ee9497447eda8",
+  "priorRendererBlob": "471d035b875d50291c2dfaee19412da02159ebe2",
+  "checks": [
+    "existing corpus 53 unique rows",
+    "exact road subset 9 observations / 4 projects",
+    "all road observations remain comparison ineligible",
+    "mapping has exact project IDs only",
+    "all mapped project sources resolve",
+    "all stages and missing tender/award/financial bridge",
+    "existing target anchors resolve",
+    "old source renderer and scope guard preserved",
+    "only road project context mounted",
+    "existing source URLs and publication dataset unchanged",
+    "four project counter-evidence present",
+    "page remains noindex"
+  ],
+  "passed": 12,
+  "holds": [
+    "A02 scratch-only contract 546ffcedce6346f4690f0ecf30ef1b74f2b0c802 forbids publication; no frozen public fixture accepted",
+    "Historical weekly correction requires immutable original cutoff/window separate from approval/revision timestamp; A02 current projection derives window from cutoff",
+    "No new browser run: prior loopback ERR_BLOCKED_BY_ADMINISTRATOR; no authorized runner executed",
+    "No full N48, signed public manifest, download/GET/HEAD or archive recovery acceptance"
+  ],
+  "release": {
+    "main": "97f411116e125ebde126f41cfc77b9e45c35d8da",
+    "pr544": "52c55d7fe377d345fc30b3b1a54d809679979c7e",
+    "pr543": "d47ee6dfd7767fdeb557cc6d3a62536ad41c27c1",
+    "pr544SuccessfulWorkflows": 8
+  }
+}
