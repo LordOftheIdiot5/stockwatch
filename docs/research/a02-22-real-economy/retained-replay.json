@@ -1,0 +1,116 @@
+{
+  "method": "direct V8 using exact connector commit/path/blob; no native full dataset execution",
+  "sourceBlob": "60c11c56a7a8d34a24c5061a3b35878d31f01d95",
+  "pins": {
+    "ssb": [
+      "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "data/ssb-transport-public-v1.json",
+      "ad1d9befc794fd1f77445ed7877f16e26f0bc3e2"
+    ],
+    "aviation": [
+      "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "data/aviation-av01.json",
+      "60e3230e98be6b74e462cf944148ccb0c43dd560"
+    ],
+    "candidate": [
+      "f907cc77ef8b7c0911d14f5b20208f78a8abacee",
+      "docs/research/a01-21-public-medicine-commercial/public-medicine-candidate.json",
+      "6ce1a79c4b7e5c967e86f63bdb99e9a42eac4cec"
+    ],
+    "approval": [
+      "a0ec89592ec4959ab1581ede5036181a9f81f905",
+      "docs/research/lead-medicine-commercial-2026-12-11/medicine-approval.json",
+      "1b0a23d95dd4c2650ea147248b005640339a3ba6"
+    ],
+    "rrNO": [
+      "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+      "docs/research/road-rail/norway-procurement-2026-12-11.json",
+      "5017d41f38b66d7d4e9c1ef93a715075257a376c"
+    ],
+    "rrEU": [
+      "38175a1a93e2a8dd72f92a80cf0b1502628163cb",
+      "docs/research/road-rail/european-procurement-2026-12-11.json",
+      "eabffccc880a64b8549152592c9f5606677bcc1a"
+    ]
+  },
+  "counts": {
+    "total": 348,
+    "public": 304,
+    "held": 44,
+    "projects": 20,
+    "procurement": 24,
+    "series": 37
+  },
+  "checks": {
+    "ssb": true,
+    "aviation": true,
+    "medicine": true,
+    "medicineTariffs": true,
+    "medicineRegulatory": true,
+    "heldRoad": true,
+    "publicCount": true,
+    "heldCount": true,
+    "heldProcurements": true,
+    "country": true,
+    "period": true,
+    "companyNotGuessed": true,
+    "series": true,
+    "aviationSeries": true,
+    "unchanged": true,
+    "changedOnly": true,
+    "invalidPeriod": true,
+    "duplicate": true,
+    "tamperedApproval": true,
+    "extraField": true,
+    "currentPrice": true,
+    "futureSource": true,
+    "corruptCache": true,
+    "noInferredRevenue": true,
+    "revisionsHeld": true,
+    "missingHeld": true
+  },
+  "incremental": [
+    {
+      "id": "ssb",
+      "status": "unchanged"
+    },
+    {
+      "id": "aviation",
+      "status": "unchanged"
+    },
+    {
+      "id": "rrNO",
+      "status": "unchanged"
+    },
+    {
+      "id": "rrEU",
+      "status": "unchanged"
+    },
+    {
+      "id": "medicine",
+      "status": "unchanged"
+    }
+  ],
+  "changedFixture": [
+    {
+      "id": "ssb",
+      "status": "unchanged"
+    },
+    {
+      "id": "aviation",
+      "status": "executed"
+    },
+    {
+      "id": "rrNO",
+      "status": "unchanged"
+    },
+    {
+      "id": "rrEU",
+      "status": "unchanged"
+    },
+    {
+      "id": "medicine",
+      "status": "unchanged"
+    }
+  ]
+}
