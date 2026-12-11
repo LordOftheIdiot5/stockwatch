@@ -13,8 +13,11 @@
     "original byte parity after reversing two additions",
     "existing install wrangler@4.164.0 unchanged",
     "existing dry-run/test, job timeout, recovery, permissions and triggers unchanged",
-    "no workflow file edited, no dispatch"
+    "no workflow file edited, no dispatch",
+    "re-read final proposal and reverse only additions: byte-identical to base"
   ],
   "caveat": "Review only. The proposed workflow is stored outside .github; require owner scope/cost and exact candidate approval before applying. Secret-variable check is defense in depth, not proof no secret injection; no secrets referenced. npm/workerd resolution and D1 runtime are unverified until actual approved job. No new workflow or scheduler.",
-  "executionAuthorized": false
+  "executionAuthorized": false,
+  "proposedBlob": "557b7c627c2c553aac3b12fa8da5f59d3c6a18bc",
+  "preflight": "Node resolves miniflare JS entry; npm ls logs wrangler/miniflare/workerd dependency versions; actual isolated bindings test exercises workerd binary. Workerd is not assumed to expose a JS main."
 }
