@@ -50,7 +50,7 @@ jobs:
           set -euo pipefail
           test -z "${CLOUDFLARE_API_TOKEN:-}${CLOUDFLARE_ACCOUNT_ID:-}${R2_ACCESS_KEY_ID:-}${R2_SECRET_ACCESS_KEY:-}"
           node --version
-          node -e 'require.resolve("miniflare"); require.resolve("workerd")'
+          node -e 'require.resolve("miniflare")'
           npm ls wrangler miniflare workerd --all
           freeze=502546d31b41d8328e43271d6721ca61c3d8cb76
           refresh=92d3ebf133aa1b78e643cb8d3ca602a94200b99a
