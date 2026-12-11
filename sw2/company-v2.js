@@ -1,3 +1,4 @@
+import {favorites} from './common-v2.js';
 import {companyEvidence,evidenceSection,bindEvidence} from './company-commercial-v1.js';
 import {scopes,marketOnly} from './research-capabilities-v1.js';
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
@@ -110,6 +111,16 @@ function renderList(all, news) {
 
 // Derive visible tools from the exact loaded listing and retained public evidence.
 // Coverage metadata is not a successful provider receipt. No private status is consumed here.
+function localWatch(u,unlisted=false){
+  if(unlisted)return '<p class="nk-source">Account following and coverage requests require authenticated customer permissions. This operating entity has no local listed-company watchlist action.</p>';
+  return '<div class="cp-watch-action"><button type="button" id="cp-watch-local" class="nk-button nk-button--ghost" aria-pressed="false">Save to browser watchlist</button><p id="cp-watch-status" role="status" class="nk-source">Saved only in this browser. This is not an account follow, coverage request or company admission.</p></div>';
+}
+function bindLocalWatch(u){
+ const b=$("cp-watch-local");if(!b)return;
+ const draw=()=>{const saved=favorites.get().has(u.id);b.setAttribute("aria-pressed",String(saved));b.textContent=saved?"Remove from browser watchlist":"Save to browser watchlist";return saved;};
+ draw();
+ b.addEventListener("click",()=>{const prior=favorites.get().has(u.id);favorites.toggle(u.id);const saved=draw();$("cp-watch-status").textContent=saved===prior?"Browser storage did not save the change.":saved?"Saved in this browser only. No account or collector change.":"Removed from this browser watchlist only.";});
+}
 function researchCapabilities(u, mine=[], unlisted=false) {
   const c=u.c, validClose=x=>x&&num(x.close)!==null&&num(x.close)>0&&Boolean(day(x.date));
   const price=validClose(c)||validClose(u.ms);
@@ -141,7 +152,7 @@ function researchCapabilities(u, mine=[], unlisted=false) {
   if(unlisted)tools.push(["Unlisted company research","unlisted-v2.html?q="+encodeURIComponent(u.name)]);
   const sectorPage=({"Pharma & medtech":"medicine-v2.html","Healthcare services":"medicine-v2.html","Construction":"road-rail-v2.html","Aviation":"aviation-v2.html","Aviation & air freight":"aviation-v2.html"})[u.sector];
   if(sectorPage)tools.push(["Related sector research",sectorPage]);
-  return `<section class="nk-card cp-research-capabilities" aria-labelledby="cp-research-h"><h2 id="cp-research-h">Research tools &amp; availability</h2><p class="nk-source">Available records and tools are derived from the loaded registry and retained evidence. Coverage, entitlement and review are not live refresh receipts.</p>${tools.length?`<div class="cp-tool-links">${tools.map(([label,url])=>`<a class="nk-button nk-button--ghost" href="${esc(url)}">${esc(label)} ↗</a>`).join("")}</div>`:""}<dl class="cp-capability-list">${rows.map(([id,label,status])=>`<div data-capability="${id}"><dt>${esc(label)}</dt><dd>${esc(status)}</dd></div>`).join("")}</dl></section>`;
+  return `<section class="nk-card cp-research-capabilities" aria-labelledby="cp-research-h"><h2 id="cp-research-h">Research tools &amp; availability</h2><p class="nk-source">Available records and tools are derived from the loaded registry and retained evidence. Coverage, entitlement and review are not live refresh receipts.</p>${localWatch(u,unlisted)}${tools.length?`<div class="cp-tool-links">${tools.map(([label,url])=>`<a class="nk-button nk-button--ghost" href="${esc(url)}">${esc(label)} ↗</a>`).join("")}</div>`:""}<dl class="cp-capability-list">${rows.map(([id,label,status])=>`<div data-capability="${id}"><dt>${esc(label)}</dt><dd>${esc(status)}</dd></div>`).join("")}</dl></section>`;
 }
 
 function renderCompany(u, all, news) {
@@ -184,6 +195,7 @@ function renderCompany(u, all, news) {
       </aside>
     </div>`;
   bindEvidence($("cp-commercial"),u.commercial||[]);
+  bindLocalWatch(u);
 }
 
 async function main() {

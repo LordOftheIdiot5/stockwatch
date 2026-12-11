@@ -136,6 +136,11 @@ jobs:
           node docs/research/a02-27-durable-archive/http-native.cjs docs/research/a03-06-onboarding/a0309-retained/frozen
           node docs/research/a02-28-archive-runtime/collector-native.cjs docs/research/a03-06-onboarding/a0309-retained/frozen /tmp/a0311-native-fixture.json docs/research/a03-06-onboarding/a0309-retained/refreshed.json
           node docs/research/a03-06-onboarding/transaction-harness.cjs
+      - name: A03-11 isolated company research journey
+        if: startsWith(github.head_ref, 'research/a03-11-research-journeys')
+        run: |
+          node tests/test_company_commercial_a0311.mjs
+          python tests/browser_check_company_a0311.py
       - name: Save screenshots and diagnostics
         if: always()
         uses: actions/upload-artifact@v5
