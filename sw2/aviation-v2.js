@@ -9,6 +9,14 @@ function valid(series){
 }
 function render(rows,range){
   const selected=range==="all"?rows:rows.slice(-Number(range));
+  const last=rows.at(-1),prior=rows.find(r=>monthIndex(r.period)===monthIndex(last.period)-1),year=rows.find(r=>monthIndex(r.period)===monthIndex(last.period)-12);
+  const change=r=>r&&r.value>0?((last.value/r.value-1)*100>=0?"+":"")+((last.value/r.value-1)*100).toFixed(1)+"%":"Unavailable";
+  const put=(id,t)=>{document.getElementById(id).textContent=t;};
+  put("av-latest","$"+last.value.toFixed(3));put("av-latest-date",last.period+" · USD per US gallon");
+  put("av-mom",change(prior));put("av-yoy",change(year));
+  put("av-average","$"+(selected.reduce((n,r)=>n+r.value,0)/selected.length).toFixed(3));
+  document.getElementById("av-fuel-insights").hidden=false;
+
   lineChart(chart,selected.map(r=>({date:r.period,value:r.value})),{unit:"USD/US gal",label:"US Gulf Coast jet fuel spot price"});
   const fragment=document.createDocumentFragment();
   for(const r of selected){
