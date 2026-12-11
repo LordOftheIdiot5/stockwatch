@@ -1,0 +1,69 @@
+{
+  "assignment": "A03-09",
+  "head": "96e68603877848cec0155581954254adb458f513",
+  "base": "039c38ff9458d3bd16fb2e395681d27c763f0c09",
+  "merge": "3215c9ab188715504ce846f67fc4533f01e6f664",
+  "runs": [
+    {
+      "id": 48823206890,
+      "name": "H119 exact housing supply projection",
+      "conclusion": "success"
+    },
+    {
+      "id": 48823206861,
+      "name": "H125 exact dwelling completion projection",
+      "conclusion": "success"
+    },
+    {
+      "id": 48823206869,
+      "name": "H122 exact household affordability projection",
+      "conclusion": "success"
+    },
+    {
+      "id": 48823206891,
+      "name": "N55 Investment Themes acceptance",
+      "conclusion": "success"
+    },
+    {
+      "id": 48823206824,
+      "name": "N76 Materials focused browser acceptance",
+      "conclusion": "success"
+    },
+    {
+      "id": 48823206828,
+      "name": "V122 public artifact boundary",
+      "conclusion": "success"
+    },
+    {
+      "id": 48823206874,
+      "name": "Final research release checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 48823206873,
+      "name": "Stockwatch visual audit",
+      "conclusion": "success"
+    }
+  ],
+  "visual": {
+    "artifactId": 16542319159,
+    "sha256": "cd40e8d97ad3c4a009f4e1e8c81a5a672a4b96488ace758011c3129f309a8ba6",
+    "bytes": 69413374,
+    "verifiedZip": true,
+    "verifiedHistoricalPngs": 12,
+    "verifiedPriorSectorPngs": 36,
+    "manualReview": "All 12 new historical viewport screenshots opened in two contact sheets; corrected readable headers, filter labels, local scrolling and mobile layout. No blocking defect. Earlier sector 36 hashes verified, not manually reinspected this cycle.",
+    "checkout": "3215c9ab188715504ce846f67fc4533f01e6f664"
+  },
+  "origin": {
+    "release": "2f3c47f11f2cdd69401413bc82fe159a3d2b0600",
+    "sourceArtifact": 16536264698,
+    "receiptPath": "a0308-origin-receipt.json",
+    "verifiedFullHashAndLength": 8,
+    "privateGETHEAD404": 12,
+    "status": "PASS: exact fresh live-origin responses equal independently verified deployed archive bytes. Historical printed abbreviated hash inconsistency remains unexplained, but live parity independently established."
+  },
+  "approved47Blob": "000110a7ab6488da6fb910259394cfddeb2a4bf8",
+  "refreshPathsPreserved": 31,
+  "release": "Final lead GO requested; not merged or deployed"
+}
