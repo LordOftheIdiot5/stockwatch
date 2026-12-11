@@ -105,6 +105,39 @@ function renderList(all, news) {
   draw();
 }
 
+
+// Derive visible tools from the exact loaded listing and retained public evidence.
+// Coverage metadata is not a successful provider receipt. No private status is consumed here.
+function researchCapabilities(u, mine=[], unlisted=false) {
+  const c=u.c, validClose=x=>x&&num(x.close)!==null&&num(x.close)>0&&Boolean(day(x.date));
+  const price=validClose(c)||validClose(u.ms);
+  const history=validClose(c)&&Array.isArray(c.spark)&&c.spark.filter(x=>num(x)!==null).length>=2;
+  const isVerifiedId=Boolean(u.id);
+  const source=(flag, label="Coverage recorded — source review required")=>flag?label:"No approved observation loaded";
+  const rows=[
+    ["identity","Company identity",isVerifiedId?"Registry identity loaded":"Unavailable"],
+    ["price","Dated price",unlisted?"Not applicable":price?"Dated price loaded":u.priceDate?"Coverage date recorded — price not loaded":"Unavailable"],
+    ["historical_prices","Price history",unlisted?"Not applicable":history?"Retained price series loaded":source(u.licensedHistory,"History entitlement recorded — data not loaded")],
+    ["news","News and filings",mine.length?"Retained news loaded":source(Number(u.newsRecords)>0)],
+    ["financials","Financial statements",u.fund?"Retained financial report loaded":source(u.fundamentalsAvailable)],
+    ["sector","Sector and category",u.sector?"Registry classification loaded":"Unclassified"],
+    ["description","Business description",u.description?"Registry description loaded":"Not reported"],
+    ["operating","Operating metrics",source(u.operatingMetricsAvailable)],
+    ["issuer_identity","Canonical issuer linkage",u.entityId?"Canonical issuer reference recorded":"Independent linkage required"],
+    ["corporate_actions","Corporate actions",unlisted?"Not applicable":"No approved observation loaded"],
+    ["earnings_dividends","Earnings and dividends",unlisted?"Not applicable":"No approved observation loaded"],
+    ["contracts_capacity","Contracts and capacity","No verified company-specific observation loaded"],
+    ["briefing","Research briefing","Review and publication approval required"]
+  ];
+  const tools=[];
+  if(!unlisted&&validClose(c))tools.push(["Existing full research page","company.html?ticker="+encodeURIComponent(c.ticker||u.id)]);
+  if(!unlisted&&mine.length)tools.push(["Retained news and filings","news-preview.html?company="+encodeURIComponent(u.id)]);
+  if(unlisted)tools.push(["Unlisted company research","unlisted-v2.html?q="+encodeURIComponent(u.name)]);
+  const sectorPage=({"Pharma & medtech":"medicine-v2.html","Healthcare services":"medicine-v2.html","Construction":"road-rail-v2.html","Aviation":"aviation-v2.html","Aviation & air freight":"aviation-v2.html"})[u.sector];
+  if(sectorPage)tools.push(["Related sector research",sectorPage]);
+  return `<section class="nk-card cp-research-capabilities" aria-labelledby="cp-research-h"><h2 id="cp-research-h">Research tools &amp; availability</h2><p class="nk-source">Available records and tools are derived from the loaded registry and retained evidence. Coverage, entitlement and review are not live refresh receipts.</p>${tools.length?`<div class="cp-tool-links">${tools.map(([label,url])=>`<a class="nk-button nk-button--ghost" href="${esc(url)}">${esc(label)} ↗</a>`).join("")}</div>`:""}<dl class="cp-capability-list">${rows.map(([id,label,status])=>`<div data-capability="${id}"><dt>${esc(label)}</dt><dd>${esc(status)}</dd></div>`).join("")}</dl></section>`;
+}
+
 function renderCompany(u, all, news) {
   document.title = `${u.name} (preview) | Nordl Stockwatch`;
   $("cp-label").innerHTML = `<a href="company-preview.html">Companies</a> · ${esc(u.venue || "")}`;
@@ -128,6 +161,7 @@ function renderCompany(u, all, news) {
       <div class="cp-main">
         ${priceCard}
         ${fundCard(u.fund)}
+        ${researchCapabilities(u,mine)}
         <section class="cp-news" aria-labelledby="cp-news-h"><div class="sw2-head"><h2 id="cp-news-h">News and filings</h2><a class="sw2-more" href="news-preview.html?company=${encodeURIComponent(u.id)}">All news for ${esc(u.name)} →</a></div>
           <ul class="sw2-news cp-newslist">${mine.slice(0, 15).map((x) => {
             const link = safeUrl(x.url), text = x.english || x.headline, lang = x.english || !x.lang || x.lang === "en" ? "" : x.lang.toUpperCase();
@@ -157,7 +191,7 @@ async function main() {
   for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u && !u.fund) u.fund = f; }
   const f = $("cp-fresh"); if (d.signals?.generated) { f.dataset.fresh = "fresh"; f.lastElementChild.textContent = "Updated " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
   const unlisted = id && d.unlisted?.records?.find(r=>r.id===id&&r.kind==="unlisted");
-  if(unlisted){$("cp-title").textContent=unlisted.name;$("cp-lede").textContent=(unlisted.sector||"Unclassified")+" · unlisted operating entity";$("cp-view").innerHTML=`<section class="nk-card"><h2>Company research</h2><p>Standalone market price, price history, corporate actions and earnings/dividend calendar are not applicable to an unlisted entity.</p><p>Financial filings, news, operating metrics and contract evidence require independently authorized source coverage. No data inferred.</p><a href="unlisted-v2.html?q=${encodeURIComponent(unlisted.name)}">Unlisted company research ↗</a></section>`;return;}
+  if(unlisted){$("cp-title").textContent=unlisted.name;$("cp-lede").textContent=(unlisted.sector||"Unclassified")+" · unlisted operating entity";$("cp-view").innerHTML=`<section class="nk-card"><h2>Company research</h2><p>Standalone market price, price history, corporate actions and earnings/dividend calendar are not applicable to an unlisted entity.</p><p>Financial filings, news, operating metrics and contract evidence require independently authorized source coverage. No data inferred.</p><a href="unlisted-v2.html?q=${encodeURIComponent(unlisted.name)}">Unlisted company research ↗</a></section>${researchCapabilities(unlisted,[],true)}`;return;}
   const u = id && all.find((x) => x.id === id || x.c?.ticker === id);
   if (id && !u) { $("cp-title").textContent = "Company not found"; $("cp-lede").innerHTML = `We do not track “${esc(id)}”. <a href="company-preview.html">See all companies</a>.`; return; }
   u ? renderCompany(u, all, news) : renderList(all, news);

@@ -44,3 +44,6 @@
 .cp-fund-grid dd{margin:0;font:500 18px var(--nk-mono);color:var(--nk-text)}
 .cp-fund-grid .ratio dd{color:var(--nk-accent)}
 .cp-fundchip{margin-left:6px;color:var(--nk-fresh);border-color:color-mix(in srgb,var(--nk-fresh) 40%,transparent)}
+
+/* A03-08 company capability visibility; responsive, no private data. */
+.cp-research-capabilities{min-width:0;margin-block:12px}.cp-capability-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:12px 0 0}.cp-capability-list>div{border:1px solid var(--nk-border,rgba(128,128,128,.24));border-radius:8px;padding:10px;min-width:0}.cp-capability-list dt{font-weight:600;overflow-wrap:break-word}.cp-capability-list dd{margin:4px 0 0;font-size:13px;overflow-wrap:break-word}.cp-tool-links{display:flex;flex-wrap:wrap;gap:8px}

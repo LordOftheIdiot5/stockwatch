@@ -39,6 +39,14 @@ try:
                     page.locator("#sr-results a[href='company-preview.html?id="+quote(r["id"],safe="")+"']").click()
                     page.wait_for_function("name=>document.getElementById('cp-title').textContent.toLowerCase()===name.toLowerCase()",arg=r["name"])
                     assert "fictional" in page.locator("#cp-title").inner_text().lower()
+                    assert page.locator(".cp-capability-list [data-capability]").count()==13
+                    assert "Registry classification loaded" in page.locator("[data-capability=sector]").inner_text()
+                    if r.get("kind")=="unlisted":
+                        for key in ("price","historical_prices","corporate_actions","earnings_dividends"):
+                            assert "Not applicable" in page.locator(f"[data-capability={key}]").inner_text()
+                    else:
+                        assert "Unavailable" in page.locator("[data-capability=price]").inner_text()
+                        assert "Not applicable" not in page.locator("[data-capability=historical_prices]").inner_text()
                     if r.get("kind")=="unlisted":assert "unlisted entity" in page.locator("#cp-view").inner_text()
                     else:assert "No dated market price available" in page.locator("#cp-view").inner_text()
                 page.goto(base+"aviation-v2.html")
