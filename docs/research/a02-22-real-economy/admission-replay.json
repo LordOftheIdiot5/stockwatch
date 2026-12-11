@@ -1,0 +1,84 @@
+{
+  "method": "direct V8 exact retained 521 inputs, actual queue and route modules; synthetic candidate, stub crypto equality, NOT real signature or native execution",
+  "pins": {
+    "routes": {
+      "ref": "research/a02-22-real-economy",
+      "path": "docs/research/a02-22-real-economy/canonical-routes.cjs",
+      "blob": "9422c5be6d3fb5c77b275caef7f914d584643470"
+    },
+    "queue": {
+      "ref": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "path": "scripts/listing_enrichment_queue.cjs",
+      "blob": "d8c995d237655ff126291306b180d697c5702977"
+    },
+    "admission": {
+      "ref": "b0baf3b076279faad795c77285f9d09b7edd1b88",
+      "path": "docs/research/a02-22-real-economy/admission.cjs",
+      "blob": "14cdaac70e1530aaa9bf49991876ae40eac22aee"
+    },
+    "b": {
+      "ref": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "path": "data/grid-listing-expansion-v1.json",
+      "blob": "ac6eb3431c4f3bdd53e288329204232ee34bb6ad"
+    },
+    "a": {
+      "ref": "502546d31b41d8328e43271d6721ca61c3d8cb76",
+      "path": "data/listing-coverage-v1.json",
+      "blob": "a5da83c0865c087ce484bcf92798161a1422b106"
+    }
+  },
+  "checks": {
+    "benchmark": true,
+    "oneNew": true,
+    "benchmarkUnchanged": true,
+    "priceCountUnchanged": true,
+    "missingPricePlusOne": true,
+    "search": true,
+    "sector": true,
+    "registry": true,
+    "all13": true,
+    "queue522": true,
+    "unlistedCount": true,
+    "unlisted13": true,
+    "unlistedMarketOnly": true,
+    "duplicate": true,
+    "badSignature": true,
+    "wrongKey": true,
+    "staleApproval": true,
+    "changedCandidate": true,
+    "held": true
+  },
+  "counts": {
+    "before": 521,
+    "after": 522,
+    "unlisted": 1,
+    "priceBefore": 152,
+    "priceAfter": 152,
+    "missingBefore": 369,
+    "missingAfter": 370
+  },
+  "capabilityStates": {
+    "identity": "evidence_present",
+    "price": "review_authorized_price_route",
+    "historical_prices": "review_retention_and_collect",
+    "news": "match_issuer_and_collect",
+    "financials": "resolve_issuer_then_collect_filings",
+    "sector": "classification_present",
+    "description": "build_source_linked_profile",
+    "operating": "review_sector_metrics",
+    "issuer_identity": "await_evidence",
+    "corporate_actions": "await_evidence",
+    "earnings_dividends": "await_evidence",
+    "contracts_capacity": "await_evidence",
+    "briefing": "await_evidence"
+  },
+  "authority": {
+    "admissionAuthorized": false,
+    "executionAuthorized": false,
+    "collectionAuthorized": false,
+    "retentionAuthorized": false,
+    "derivedResearchAuthorized": false,
+    "publicationAuthorized": false,
+    "commercialRedistributionAuthorized": false
+  }
+}
