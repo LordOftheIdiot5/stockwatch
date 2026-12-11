@@ -1,0 +1,38 @@
+{
+  "method": "connector readback, exact field projection; native acceptance pending",
+  "base": "67ba9b61ed96c4d57214c798184329703d25c244",
+  "originalHead": "da8b1a37db31b24b29b9cdf173ce0fc950eba12f",
+  "approvalBlob": "6bed10bd878c90fb21cc1ecd4e3fbabe55671013",
+  "fixtureBlob": "f2b734e3e0893cca470358ccdd630bee65864cf3",
+  "pinMatches": [
+    "e1de14e00dd94e8dff52e7284bb68eeda7e9d31a",
+    "8e84168b71acea17d197dadc190388acded16a3c"
+  ],
+  "rowCounts": [
+    [
+      "medicine_observations",
+      12
+    ],
+    [
+      "medicine_projects",
+      6
+    ],
+    [
+      "transport_aviation_observations",
+      29
+    ],
+    [
+      "transport_aviation_projects",
+      6
+    ]
+  ],
+  "checks": {
+    "exactFixtureParity": true,
+    "unique53": true,
+    "sourceRefsResolved": true,
+    "observationsHeldForComparison": true,
+    "noCoordinates": true,
+    "oldDataUntouched": true
+  },
+  "notes": "Frontend factual projection only; A02-23 signed adapter and canonical scratch admission acceptance outstanding."
+}

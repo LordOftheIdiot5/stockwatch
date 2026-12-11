@@ -130,7 +130,61 @@ def run_public_sector(browser,base):
         assert page.locator("#save-request").is_disabled()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         page.close()
+    run_expansion(browser,base)
     print("A03-04 public dashboard acceptance: 3 routes × 4 widths × 2 themes; 34 SSB series, 21 Medicine records, aviation fuel comparisons; filters/outages and held intake",flush=True)
+
+
+def run_expansion(browser,base):
+    public=json.loads((ROOT/"data/sector-expansion-a0305.json").read_text())
+    expected={"medicine-v2.html":("medicine",12,6),"road-rail-v2.html":("road_rail",9,4),"aviation-v2.html":("aviation",20,2)}
+    rows=[r for g in public["groups"] for r in g["rows"]]
+    assert len(rows)==len({r["id"] for r in rows})==53
+    assert all(r.get("comparisonEligible") is False for r in rows if "metric" in r)
+    assert all("latitude" not in r and "longitude" not in r for r in rows)
+    for width in (1440,390,375,320):
+        for theme in ("dark","light"):
+            page=browser.new_page(viewport={"width":width,"height":1000},color_scheme=theme)
+            page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+            errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            for path,(sector,n,p) in expected.items():
+                page.goto(base+path)
+                page.locator("#sx-content").wait_for(state="visible")
+                obs=[r for r in rows if "metric" in r and r.get("sector","medicine")==sector]
+                projects=[r for r in rows if "name" in r and r.get("sector")==sector]
+                assert len(obs)==n and len(projects)==p
+                assert page.locator("#sx-rows tr").evaluate_all("(els)=>els.map(e=>e.dataset.recordId)")==[r["id"] for r in obs]
+                assert page.locator("#sx-projects article").evaluate_all("(els)=>els.map(e=>e.dataset.recordId)")==[r["id"] for r in projects]
+                page.locator("#sx-geo").select_option(obs[0]["geo"])
+                assert page.locator("#sx-rows tr").count()==sum(r["geo"]==obs[0]["geo"] for r in obs)
+                page.locator("#sx-geo").select_option("all")
+                page.locator("#sx-metric").select_option(obs[0]["metric"])
+                assert page.locator("#sx-rows tr").count()==sum(r["metric"]==obs[0]["metric"] for r in obs)
+                page.locator("#sx-metric").select_option("all")
+                page.locator("#sx-period").select_option(obs[0]["period"])
+                assert page.locator("#sx-rows tr").count()==sum(r["period"]==obs[0]["period"] for r in obs)
+                page.locator("#sx-period").select_option("all")
+                page.locator("#sx-project-search").fill("NO_MATCH_FIXTURE")
+                assert page.locator("#sx-project-empty").is_visible()
+                page.locator("#sx-project-search").fill("")
+                assert page.locator("#sx-projects article").count()==p
+                page.locator("#sx-stage").select_option(projects[0].get("stage",projects[0].get("status")))
+                assert page.locator("#sx-projects article").count()>=1
+                page.locator("#sx-stage").select_option("all")
+                assert page.locator("#sx-rows details").count()==n
+                page.locator("#sx-rows details summary").first.click()
+                assert page.locator("#sx-rows details[open] a").count()>=2
+                assert page.locator(".sw2-nav a").count()==32
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+                if sector=="medicine":assert "Denmark 2023" in page.locator("#sx-note").inner_text() and "Finland" in page.locator("#sx-note").inner_text()
+                if sector=="aviation":assert "not finished fuel import" in page.locator("#sx-note").inner_text()
+            page.route("**/data/sector-expansion-a0305.json",lambda r:r.abort())
+            page.reload()
+            page.get_by_text("Approved expansion evidence unavailable.",exact=True).wait_for()
+            assert page.locator("#sx-content").is_hidden()
+            assert not errors,errors
+            page.close()
+    print("A03-05 53-row expansion: 24 route/theme/width combinations, filters, source drilldown, outage",flush=True)
 
 def run_isolated_artifact():
     """Use the actual production artifact builder, not the broad repository server."""
@@ -143,6 +197,8 @@ def run_isolated_artifact():
         builder["build"](ROOT,out,manifest)
         private=[REVIEW+"company-intake.html",REVIEW+"consolidated-view.mjs","docs/research/a01-21-public-medicine-commercial/public-medicine-candidate.json","docs/research/lead-medicine-commercial-2026-12-11/medicine-approval.json","docs/research/lead-release-projection-2026-12-11/ssb-transport-candidate.json"]
         assert all(not (out/p).exists() for p in private)
+        for asset in ("data/sector-expansion-a0305.json","sw2/sector-expansion-a0305.js"):
+            assert (out/asset).read_bytes()==(ROOT/asset).read_bytes()
         server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(out)))
         threading.Thread(target=server.serve_forever,daemon=True).start()
         base=f"http://127.0.0.1:{server.server_port}/"
@@ -161,6 +217,8 @@ def run_isolated_artifact():
                         assert page.locator(".sw2-nav a").count()==32
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
                         assert page.locator("input[type=file]").count()==0
+                        page.locator("#sx-content").wait_for(state="visible")
+                        assert page.locator("#sx-rows tr").count()=={"aviation-v2.html":20,"road-rail-v2.html":9,"medicine-v2.html":12}[route]
                     for path in private:
                         assert page.request.get(base+path).status==404
                         assert page.request.head(base+path).status==404
