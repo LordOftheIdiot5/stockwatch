@@ -1,3 +1,5 @@
+import {companyEvidence,evidenceSection,bindEvidence} from './company-commercial-v1.js';
+import {scopes,marketOnly} from './research-capabilities-v1.js';
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
 //   company-preview.html            -> searchable list of all tracked listings
 //   company-preview.html?id=<id>    -> one company: identity, price where we may show it, news, data we hold
@@ -126,10 +128,14 @@ function researchCapabilities(u, mine=[], unlisted=false) {
     ["issuer_identity","Canonical issuer linkage",u.entityId?"Canonical issuer reference recorded":"Independent linkage required"],
     ["corporate_actions","Corporate actions",unlisted?"Not applicable":"No approved observation loaded"],
     ["earnings_dividends","Earnings and dividends",unlisted?"Not applicable":"No approved observation loaded"],
-    ["contracts_capacity","Contracts and capacity","No verified company-specific observation loaded"],
+    ["contracts_capacity","Contracts and capacity",u.commercial?.length?u.commercial.length+" issuer-disclosed relationship records loaded":"No verified company-specific observation loaded"],
     ["briefing","Research briefing","Review and publication approval required"]
   ];
+  if(rows.length!==Object.keys(scopes).length||rows.some(([id])=>!Object.hasOwn(scopes,id)))throw Error("Capability contract drift");
+  for(const r of rows)if(unlisted&&marketOnly.includes(r[0]))r[2]="Not applicable";
   const tools=[];
+  if(u.commercial?.length)tools.push(["Issuer-disclosed relationships","#cp-commercial"]);
+  tools.push(["Browser-local watchlist","workspace-v2.html"]);
   if(!unlisted&&validClose(c))tools.push(["Existing full research page","company.html?ticker="+encodeURIComponent(c.ticker||u.id)]);
   if(!unlisted&&mine.length)tools.push(["Retained news and filings","news-preview.html?company="+encodeURIComponent(u.id)]);
   if(unlisted)tools.push(["Unlisted company research","unlisted-v2.html?q="+encodeURIComponent(u.name)]);
@@ -162,6 +168,7 @@ function renderCompany(u, all, news) {
         ${priceCard}
         ${fundCard(u.fund)}
         ${researchCapabilities(u,mine)}
+        ${evidenceSection(u.commercial||[])}
         <section class="cp-news" aria-labelledby="cp-news-h"><div class="sw2-head"><h2 id="cp-news-h">News and filings</h2><a class="sw2-more" href="news-preview.html?company=${encodeURIComponent(u.id)}">All news for ${esc(u.name)} →</a></div>
           <ul class="sw2-news cp-newslist">${mine.slice(0, 15).map((x) => {
             const link = safeUrl(x.url), text = x.english || x.headline, lang = x.english || !x.lang || x.lang === "en" ? "" : x.lang.toUpperCase();
@@ -176,22 +183,24 @@ function renderCompany(u, all, news) {
         ${peers.length ? `<div class="nk-card"><p class="nk-label">Same sector</p><ul class="cp-peers">${peers.map((p) => `<li><a href="?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a><span>${esc(p.venue || "")}</span></li>`).join("")}</ul></div>` : ""}
       </aside>
     </div>`;
+  bindEvidence($("cp-commercial"),u.commercial||[]);
 }
 
 async function main() {
   const id = new URLSearchParams(location.search).get("id");
   const now = new Date(), m = now.toISOString().slice(0, 7), pm = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
-  const want = { unlisted: "data/company-registry-unlisted-v1.json", ms: "data/marketstack-closes-v1.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
+  const want = { relationships: "data/company-relationships.json", unlisted: "data/company-registry-unlisted-v1.json", ms: "data/marketstack-closes-v1.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
   if (id) Object.assign(want, { monthA: `data/news-store/${m}.json`, monthB: `data/news-universe/${m}.json`, prevA: `data/news-store/${pm}.json`, prevB: `data/news-universe/${pm}.json` });
   const keys = Object.keys(want), vals = await Promise.all(keys.map((k) => load(want[k])));
   const d = Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
   const all = universe(d), news = newsRows(d);
+  for(const u of all)u.commercial=companyEvidence(d.relationships,u.id);
   for (const r of d.ms?.rows || []) { const u = all.find((x) => x.id === r.listingId && !x.c); if (u) u.ms = r; }
   for (const f of d.sec?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = { ...f, kind: "sec" }; }
   for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u && !u.fund) u.fund = f; }
   const f = $("cp-fresh"); if (d.signals?.generated) { f.dataset.fresh = "fresh"; f.lastElementChild.textContent = "Updated " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
   const unlisted = id && d.unlisted?.records?.find(r=>r.id===id&&r.kind==="unlisted");
-  if(unlisted){$("cp-title").textContent=unlisted.name;$("cp-lede").textContent=(unlisted.sector||"Unclassified")+" · unlisted operating entity";$("cp-view").innerHTML=`<section class="nk-card"><h2>Company research</h2><p>Standalone market price, price history, corporate actions and earnings/dividend calendar are not applicable to an unlisted entity.</p><p>Financial filings, news, operating metrics and contract evidence require independently authorized source coverage. No data inferred.</p><a href="unlisted-v2.html?q=${encodeURIComponent(unlisted.name)}">Unlisted company research ↗</a></section>${researchCapabilities(unlisted,[],true)}`;return;}
+  if(unlisted){$("cp-title").textContent=unlisted.name;$("cp-lede").textContent=(unlisted.sector||"Unclassified")+" · unlisted operating entity";$("cp-view").innerHTML=`<section class="nk-card"><h2>Company research</h2><p>Standalone market price, price history, corporate actions and earnings/dividend calendar are not applicable to an unlisted entity.</p><p>Financial filings, news, operating metrics and contract evidence require independently authorized source coverage. No data inferred.</p><a href="unlisted-v2.html?q=${encodeURIComponent(unlisted.name)}">Unlisted company research ↗</a></section>${researchCapabilities({...unlisted,commercial:companyEvidence(d.relationships,unlisted.id)},[],true)}${evidenceSection(companyEvidence(d.relationships,unlisted.id))}`;bindEvidence($("cp-commercial"),companyEvidence(d.relationships,unlisted.id));return;}
   const u = id && all.find((x) => x.id === id || x.c?.ticker === id);
   if (id && !u) { $("cp-title").textContent = "Company not found"; $("cp-lede").innerHTML = `We do not track “${esc(id)}”. <a href="company-preview.html">See all companies</a>.`; return; }
   u ? renderCompany(u, all, news) : renderList(all, news);

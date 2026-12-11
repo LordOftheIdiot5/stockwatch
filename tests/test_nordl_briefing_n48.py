@@ -188,4 +188,19 @@ class BriefingTests(unittest.TestCase):
         with self.assertRaises(ValueError):public_projection(changed,as_of)
     def test_unavailable_graph_preview(self):
         self.assertIn("No eligible graph available",b.render(self.report()))
+    def test_research_journey_dates_missingness_and_private_boundary(self):
+        self.freight["series"][0]["history"].pop(0)
+        d=self.report()
+        page=b.render(d)
+        self.assertIn('aria-label="Briefing sections"',page)
+        self.assertIn('2026-11-23 to 2026-11-29',page)
+        self.assertIn("Unavailable — no comparable baseline",page)
+        self.assertNotIn("Unavailable%",page)
+        self.assertIn('tabindex="0" role="region"',page)
+        d["publication"]="public_aggregate_noindex"
+        page=b.render(d)
+        self.assertNotIn('id="sentinel-crypto-coverage"',page)
+        self.assertNotIn('id="price-recovery"',page)
+        self.assertNotIn('id="evidence-graph"',page)
+        self.assertIn("noindex",page)
 if __name__=="__main__":unittest.main()
