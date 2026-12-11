@@ -1,0 +1,8 @@
+PASS retained 521 IDs are registered not assumed active, unknown issuer/security totals stay null
+PASS signed synthetic new listing and cross-listing derive 522 then 523 without double issuer
+PASS unlisted and explicitly test-only membership do not increment registered listing total
+PASS delist, revoke, reinstate and missing status change eligibility without independent counter
+PASS failed append leaves prior witness and totals exact; stale concurrent append and replay rejected
+PASS read rejects stale witness and duplicate canonical identity without a published projection
+PASS arbitrary membership count and independent restored journal parity
+{"node":"v22.16.0","checks":7,"scope":"native existing signed scratch journal; synthetic membership transitions, not admission lifecycle or D1/R2","publicationAuthorized":false}
