@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-12T23:17:46+00:00",
-  "missingPrice": 348,
+  "generated": "2026-12-12T23:58:26+00:00",
+  "missingPrice": 350,
   "queues": {
     "nasdaq_nordic": {
       "venues": [
@@ -4708,13 +4708,41 @@
       "status": "source_selection_required",
       "privateAnalysisConfirmed": false,
       "reportAccessVerified": false,
-      "missing": 16,
+      "missing": 18,
       "readiness": {
-        "isinMic": 16,
+        "isinMic": 18,
         "figiMicWithoutISIN": 0,
         "otherIdentity": 0
       },
       "records": [
+        {
+          "id": "APRILA.NOTC",
+          "venue": "Euronext NOTC",
+          "mic": "NOTC",
+          "isin": "NO0010816473",
+          "figi": null,
+          "identityStatus": "isin_and_mic",
+          "identityReadiness": "isinMic",
+          "next": "review_provider_mapping_and_rights",
+          "collectionEnabled": false,
+          "publicDisplayApproved": false,
+          "historicalRetentionApproved": false,
+          "commercialExportApproved": false
+        },
+        {
+          "id": "RMDX.XNGM",
+          "venue": "Nordic Growth Market",
+          "mic": "XNGM",
+          "isin": "SE0011451921",
+          "figi": null,
+          "identityStatus": "isin_and_mic",
+          "identityReadiness": "isinMic",
+          "next": "review_provider_mapping_and_rights",
+          "collectionEnabled": false,
+          "publicDisplayApproved": false,
+          "historicalRetentionApproved": false,
+          "commercialExportApproved": false
+        },
         {
           "id": "ref:XETR:ALV",
           "venue": "XETRA",

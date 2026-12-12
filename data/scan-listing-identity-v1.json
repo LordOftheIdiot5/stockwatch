@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-07T01:24:11Z",
+ "generated": "2026-12-12T23:59:40Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -315,6 +315,16 @@
    "match": "exact_mic_ticker_and_name"
   },
   {
+   "listingId": "EN.PA",
+   "mic": "XPAR",
+   "figi": "BBG000BBXV34",
+   "compositeFIGI": "BBG000BBXSY7",
+   "shareClassFIGI": "BBG001S5YH82",
+   "directoryName": "BOUYGUES SA",
+   "directoryTicker": "EN",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
    "listingId": "FABG.ST",
    "mic": "XSTO",
    "figi": "BBG000BSP6H6",
@@ -352,6 +362,16 @@
    "shareClassFIGI": "BBG001SCV1W8",
    "directoryName": "GENMAB A/S",
    "directoryTicker": "GMAB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "GRK.HE",
+   "mic": "XHEL",
+   "figi": "BBG01T62XKD9",
+   "compositeFIGI": "BBG005NNTM84",
+   "shareClassFIGI": "BBG005NNTM93",
+   "directoryName": "GRK INFRA OYJ",
+   "directoryTicker": "GRK",
    "match": "exact_mic_ticker_and_name"
   },
   {
@@ -402,6 +422,16 @@
    "shareClassFIGI": "BBG0086LK462",
    "directoryName": "HOIST FINANCE AB",
    "directoryTicker": "HOFI",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "HOT.DE",
+   "mic": "XETR",
+   "figi": "BBG000BC3WH8",
+   "compositeFIGI": "BBG000BC3V44",
+   "shareClassFIGI": "BBG001S68MQ8",
+   "directoryName": "HOCHTIEF AG",
+   "directoryTicker": "HOT",
    "match": "exact_mic_ticker_and_name"
   },
   {
@@ -482,6 +512,16 @@
    "shareClassFIGI": "BBG01TRKKTB3",
    "directoryName": "MORROW BANK AB",
    "directoryTicker": "MORROW",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "MT.AS",
+   "mic": "XAMS",
+   "figi": "BBG000BYLJ52",
+   "compositeFIGI": "BBG000BYLHP4",
+   "shareClassFIGI": "BBG001SB5PV7",
+   "directoryName": "ARCELORMITTAL",
+   "directoryTicker": "MT",
    "match": "exact_mic_ticker_and_name"
   },
   {
@@ -622,6 +662,16 @@
    "shareClassFIGI": "BBG001SB30P1",
    "directoryName": "PER AARSLEFF HOLDING A/S",
    "directoryTicker": "PAALB",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "PEAB-B.ST",
+   "mic": "XSTO",
+   "figi": "BBG000BMT5Z7",
+   "compositeFIGI": "BBG000BMT5N0",
+   "shareClassFIGI": "BBG001S7YWC0",
+   "directoryName": "PEAB AB-CLASS B",
+   "directoryTicker": "PEABB",
    "match": "exact_mic_ticker_and_name"
   },
   {
@@ -967,6 +1017,21 @@
  ],
  "unmatched": [
   {
+   "listingId": "000660.KS",
+   "mic": "XKRX",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "005930.KS",
+   "mic": "XKRX",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "034020.KS",
+   "mic": "XKRX",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "1913.HK",
    "mic": "XHKG",
    "reason": "venue_not_in_directory"
@@ -975,6 +1040,11 @@
    "listingId": "1AST.DE",
    "mic": "XETR",
    "reason": "no_directory_record"
+  },
+  {
+   "listingId": "2330.TW",
+   "mic": "XTAI",
+   "reason": "venue_not_in_directory"
   },
   {
    "listingId": "4DS.DE",
@@ -987,9 +1057,24 @@
    "reason": "no_directory_record"
   },
   {
+   "listingId": "APRILA.NOTC",
+   "mic": "NOTC",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "BBY.L",
+   "mic": "XLON",
+   "reason": "no_directory_record"
+  },
+  {
    "listingId": "BEAMMW-B.ST",
    "mic": "XSTO",
    "reason": "no_directory_record"
+  },
+  {
+   "listingId": "BHEL.NS",
+   "mic": "XNSE",
+   "reason": "venue_not_in_directory"
   },
   {
    "listingId": "BLUE.ST",
@@ -1002,9 +1087,24 @@
    "reason": "venue_not_in_directory"
   },
   {
+   "listingId": "CEZ.PR",
+   "mic": "XPRA",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "CHEF.ST",
    "mic": "XSTO",
    "reason": "no_directory_record"
+  },
+  {
+   "listingId": "CRWV",
+   "mic": "XNAS",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "DSPW.PR",
+   "mic": "XPRA",
+   "reason": "venue_not_in_directory"
   },
   {
    "listingId": "EIOF.OL",
@@ -1014,6 +1114,16 @@
   {
    "listingId": "ELI.BR",
    "mic": "XBRU",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "ENO.MC",
+   "mic": "XMAD",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "ESGR-B.ST",
+   "mic": "FNSE",
    "reason": "venue_not_in_directory"
   },
   {
@@ -1067,6 +1177,11 @@
    "reason": "name_mismatch"
   },
   {
+   "listingId": "MGNS.L",
+   "mic": "XLON",
+   "reason": "no_directory_record"
+  },
+  {
    "listingId": "MRL.MC",
    "mic": "XMAD",
    "reason": "venue_not_in_directory"
@@ -1080,6 +1195,11 @@
    "listingId": "NDX1.DE",
    "mic": "XETR",
    "reason": "no_directory_record"
+  },
+  {
+   "listingId": "NVDA",
+   "mic": "XNAS",
+   "reason": "venue_not_in_directory"
   },
   {
    "listingId": "OBCK.DE",
@@ -1117,6 +1237,11 @@
    "reason": "venue_not_in_directory"
   },
   {
+   "listingId": "PTP.DE",
+   "mic": "XETR",
+   "reason": "no_directory_record"
+  },
+  {
    "listingId": "QBEN.ST",
    "mic": "XSTO",
    "reason": "no_directory_record"
@@ -1124,6 +1249,11 @@
   {
    "listingId": "RACE.MI",
    "mic": "XMIL",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "RMDX.XNGM",
+   "mic": "XNGM",
    "reason": "venue_not_in_directory"
   },
   {
@@ -1145,6 +1275,11 @@
    "listingId": "SOBI.ST",
    "mic": "XSTO",
    "reason": "name_mismatch"
+  },
+  {
+   "listingId": "SRAIL.SW",
+   "mic": "XSWX",
+   "reason": "venue_not_in_directory"
   },
   {
    "listingId": "TISG.MI",
@@ -1177,14 +1312,19 @@
    "reason": "no_directory_record"
   },
   {
+   "listingId": "VOE.VI",
+   "mic": "XWBO",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "YACHT.MI",
    "mic": "XMIL",
    "reason": "venue_not_in_directory"
   }
  ],
  "coverage": {
-  "listings": 139,
-  "mic": 139,
-  "figi": 96
+  "listings": 162,
+  "mic": 162,
+  "figi": 101
  }
 }

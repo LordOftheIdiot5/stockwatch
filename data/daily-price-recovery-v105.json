@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-12T23:17:46+00:00",
+  "generated": "2026-12-12T23:58:26+00:00",
   "comparisonDate": "2026-12-11",
-  "totalListings": 500,
+  "totalListings": 523,
   "candidates": [
     {
       "id": "ref:XAMS:ASM",
@@ -69,6 +69,24 @@
       "needsDailyVerification": true,
       "reasons": [
         "no_saved_price",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "APRILA.NOTC",
+      "name": "Aprila Bank",
+      "venue": "Euronext NOTC",
+      "group": "monitored",
+      "lastSavedDate": null,
+      "lastSavedKind": "missing",
+      "quality": "unavailable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": true,
+      "needsDailyVerification": true,
+      "reasons": [
+        "no_saved_price",
+        "monitored_source_quality_unavailable",
         "licensed_history_not_connected"
       ]
     },
@@ -188,6 +206,24 @@
       "needsDailyVerification": true,
       "reasons": [
         "no_saved_price",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "RMDX.XNGM",
+      "name": "Railway Metrics and Dynamics Sweden",
+      "venue": "Nordic Growth Market",
+      "group": "monitored",
+      "lastSavedDate": null,
+      "lastSavedKind": "missing",
+      "quality": "unavailable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": true,
+      "needsDailyVerification": true,
+      "reasons": [
+        "no_saved_price",
+        "monitored_source_quality_unavailable",
         "licensed_history_not_connected"
       ]
     },
@@ -6533,6 +6569,182 @@
       ]
     },
     {
+      "id": "MT.AS",
+      "name": "ArcelorMittal",
+      "venue": "Amsterdam",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "GRK.HE",
+      "name": "GRK Infra",
+      "venue": "Helsinki",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "000660.KS",
+      "name": "SK hynix",
+      "venue": "KSE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "005930.KS",
+      "name": "Samsung Electronics Co.,",
+      "venue": "KSE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "034020.KS",
+      "name": "Doosan Enerbility Co.,",
+      "venue": "KSE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "BBY.L",
+      "name": "Balfour Beatty",
+      "venue": "LSE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "MGNS.L",
+      "name": "Morgan Sindall",
+      "venue": "LSE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "ENO.MC",
+      "name": "Elecnor",
+      "venue": "MCE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "BHEL.NS",
+      "name": "Bharat Heavy Electricals",
+      "venue": "NSE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "CRWV",
+      "name": "CoreWeave,",
+      "venue": "NasdaqGS",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "NVDA",
+      "name": "NVIDIA",
+      "venue": "NasdaqGS",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "NHY.OL",
       "name": "Norsk Hydro",
       "venue": "Oslo",
@@ -6552,6 +6764,166 @@
       "id": "ALPER.PA",
       "name": "Gerard Perrier Industrie",
       "venue": "Paris",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "EN.PA",
+      "name": "Bouygues",
+      "venue": "Paris",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "CEZ.PR",
+      "name": "ČEZ, a. s.",
+      "venue": "Prague",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "DSPW.PR",
+      "name": "Doosan Škoda Power a.s.",
+      "venue": "Prague",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "ESGR-B.ST",
+      "name": "ES Energy Save",
+      "venue": "Stockholm",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "PEAB-B.ST",
+      "name": "Peab",
+      "venue": "Stockholm",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "SRAIL.SW",
+      "name": "Stadler Rail",
+      "venue": "Swiss",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "2330.TW",
+      "name": "Taiwan Semiconductor Manufacturing",
+      "venue": "Taiwan",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "VOE.VI",
+      "name": "voestalpine",
+      "venue": "Vienna",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "HOT.DE",
+      "name": "HOCHTIEF",
+      "venue": "XETRA",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-11",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "PTP.DE",
+      "name": "Pentixapharm",
+      "venue": "XETRA",
       "group": "monitored",
       "lastSavedDate": "2026-12-11",
       "lastSavedKind": "scanner",
@@ -8826,6 +9198,6 @@
       ]
     }
   ],
-  "unpricedQueue": 348,
+  "unpricedQueue": 350,
   "notice": "Metadata-only operator work queue. No automated vendor queries, no quote source credentials, and no permission to collect or publish market data."
 }
