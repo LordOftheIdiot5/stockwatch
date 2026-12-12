@@ -1,0 +1,200 @@
+"""Bring companies added in the onboarding admin onto the website.
+
+The admin (stocks-admin.nordl.dev) writes to D1 and publishes the public registry at
+/api/registry. The site and its jobs read watchlist.json (listed) and
+data/unlisted-news-reviewed-n41.json (unlisted), so this script copies enabled registry
+companies into those two files. It only ever adds, updates or removes rows it created
+itself (marked with "onboarding": <registry id>); hand-curated rows are never touched,
+and a company that already exists there (same ticker, ISIN or name) is linked, not copied.
+
+Usage: python scripts/sync_onboarding_registry.py [--registry FILE] [--commit]
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+import unicodedata
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY_URL = "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry"
+WATCHLIST = ROOT / "watchlist.json"
+UNLISTED = ROOT / "data/unlisted-news-reviewed-n41.json"
+SNAPSHOT = ROOT / "data/onboarding-registry.json"
+
+# MIC -> (price-ticker suffix used by the scanner, exchange label used on the site).
+# A MIC without a suffix still gets a row (identity, news, filings); its price stays
+# "unavailable" until a price source for that venue is approved.
+VENUES = {
+    "XOSL": (".OL", "Oslo"), "XOAS": (".OL", "Oslo"), "MERK": (".OL", "Oslo"),
+    "XSTO": (".ST", "Stockholm"), "FNSE": (".ST", "Stockholm"), "SSME": (".ST", "Stockholm"),
+    "XCSE": (".CO", "Copenhagen"), "FNDK": (".CO", "Copenhagen"),
+    "XHEL": (".HE", "Helsinki"), "FNFI": (".HE", "Helsinki"),
+    "XETR": (".DE", "XETRA"), "XPAR": (".PA", "Paris"), "XMIL": (".MI", "Milan"),
+    "XWBO": (".VI", "Vienna"), "XBRU": (".BR", "Brussels"), "XMAD": (".MC", "MCE"),
+    "XAMS": (".AS", "Amsterdam"), "XDUB": (".IR", "Dublin"), "XHKG": (".HK", "HKSE"),
+    "XSWX": (".SW", "SIX Swiss"), "XLON": (".L", "London"), "XNAS": ("", "Nasdaq US"), "XNYS": ("", "NYSE"),
+    "XPRA": (".PR", "Prague"), "XKRX": (".KS", "Korea"), "XTAI": (".TW", "Taiwan"), "XNSE": (".NS", "NSE India"),
+    "XSHG": (".SS", "Shanghai"),
+    "NOTC": (None, "Euronext NOTC"), "XNGM": (None, "Nordic Growth Market"),
+}
+LEGAL = {"ASA", "AS", "AB", "PUBL", "PLC", "INC", "LTD", "LIMITED", "AG", "SE", "OYJ", "ABP", "NV", "SA",
+         "SPA", "CORP", "CORPORATION", "CO", "COMPANY", "HOLDING", "HOLDINGS", "GROUP", "GMBH", "KGAA", "BV", "LLC"}
+
+
+def name_key(name):
+    """Same rule as worker/onboarding/identity.js nameKey."""
+    ascii_ = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode()
+    words = re.sub(r"[^A-Z0-9]+", " ", ascii_.upper().replace("&", " AND ")).split()
+    while len(words) > 1 and words[-1] in LEGAL:
+        words.pop()
+    return " ".join(words)
+
+
+def short_name(name):
+    words = str(name).split()
+    while len(words) > 1 and words[-1].upper().strip(".()") in LEGAL | {"(PUBL)"}:
+        words.pop()
+    return " ".join(words)
+
+
+def same_name(alias, key):
+    """Exact name key, or a curated alias of 2+ words that appears whole inside the registry
+    name ("Swedish Implant Technology" in "SIT Swedish Implant Technology AB")."""
+    a = name_key(alias)
+    return a == key or (len(a.split()) >= 2 and f" {a} " in f" {key} ")
+
+
+def symbol_key(s):
+    return re.sub(r"[^A-Z0-9]", "", str(s or "").upper())
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name_key(name).lower()).strip("-")[:40] or "company"
+
+
+def fetch_registry(source=None):
+    if source:
+        doc = json.loads(Path(source).read_text(encoding="utf-8"))
+    else:
+        req = urllib.request.Request(REGISTRY_URL, headers={"User-Agent": "stockwatch-onboarding-sync/1"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            doc = json.loads(r.read().decode("utf-8"))
+    payload = doc.get("payload") if isinstance(doc, dict) else None
+    if not isinstance(payload, dict) or payload.get("schema") != "stockwatch-company-registry/v1":
+        raise ValueError("unexpected registry shape")
+    if not isinstance(payload.get("added"), list) or not isinstance(payload.get("generation"), int):
+        raise ValueError("unexpected registry fields")
+    return doc
+
+
+def listed_row(c):
+    suffix, label = VENUES.get(c["mic"], (None, c["mic"]))
+    base = re.sub(r"[ _]+", "-", c["symbol"])
+    return {"ticker": base + (suffix if suffix is not None else "." + c["mic"]), "name": short_name(c["name"]), "sector": c["sector"],
+            "exchange": label, "mic": c["mic"], "isin": c["isin"], "onboarding": c["id"],
+            **({} if suffix is not None else {"priceSource": "not yet approved for this venue"})}
+
+
+def sync(doc, watch, unlisted):
+    """Returns (watch, unlisted, report). Pure: no I/O."""
+    added = [c for c in doc["payload"]["added"] if c.get("status") == "enabled"]
+    live = {c["id"] for c in added}
+    report = {"generation": doc["payload"]["generation"], "added": [], "linked": [], "removed": [], "updated": []}
+
+    tickers = watch["tickers"]
+    keep = []
+    for row in tickers:
+        if row.get("onboarding") and row["onboarding"] not in live:
+            report["removed"].append(row["ticker"])
+            continue
+        keep.append(row)
+    tickers = keep
+    for c in (c for c in added if c["kind"] == "listed"):
+        mine = next((r for r in tickers if r.get("onboarding") == c["id"]), None)
+        want = listed_row(c)
+        if mine:
+            if any(mine.get(k) != v for k, v in want.items()):
+                mine.update(want)
+                report["updated"].append(want["ticker"])
+            continue
+        same = next((r for r in tickers if r["ticker"] == want["ticker"] or (c.get("isin") and r.get("isin") == c["isin"])
+                     or (r.get("mic") == c["mic"] and symbol_key(r["ticker"].split(".")[0]) == symbol_key(c["symbol"]))
+                     or name_key(r["name"]) == name_key(c["name"])), None)
+        if same:
+            report["linked"].append({"registry": c["id"], "existing": same["ticker"]})
+            continue
+        tickers.append(want)
+        report["added"].append(want["ticker"])
+    watch = {**watch, "tickers": tickers}
+
+    companies = [x for x in unlisted["companies"] if not (x.get("onboarding") and x["onboarding"] not in live)]
+    report["removed"] += [x["id"] for x in unlisted["companies"] if x not in companies]
+    for c in (c for c in added if c["kind"] == "unlisted"):
+        if any(x.get("onboarding") == c["id"] for x in companies):
+            continue
+        key = name_key(c["name"])
+        same = next((x for x in companies if any(same_name(a, key) for a in x.get("aliases", []))), None)
+        if same:
+            report["linked"].append({"registry": c["id"], "existing": same["id"]})
+            continue
+        ident = slug(c["name"])
+        while any(x["id"] == ident for x in companies):
+            ident += "-x"
+        row = {"id": ident, "aliases": list(dict.fromkeys([short_name(c["name"]), c["name"]])), "onboarding": c["id"],
+               "name": short_name(c["name"]), "country": c.get("country"), "sector": c["sector"]}
+        companies.append(row)
+        report["added"].append(ident)
+    unlisted = {**unlisted, "companies": companies}
+    return watch, unlisted, report
+
+
+def write_json(path, data, indent=2):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8", newline="\n")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--registry", help="read the registry from a file instead of the live API")
+    ap.add_argument("--commit", action="store_true", help="commit and push changed files (CI)")
+    a = ap.parse_args(argv)
+    try:
+        doc = fetch_registry(a.registry)
+    except Exception as e:  # the site keeps its current lists when the registry is unreachable
+        print(json.dumps({"skipped": f"registry unavailable: {type(e).__name__}"}))
+        return 0
+    watch = json.loads(WATCHLIST.read_text(encoding="utf-8"))
+    unlisted = json.loads(UNLISTED.read_text(encoding="utf-8"))
+    new_watch, new_unlisted, report = sync(doc, watch, unlisted)
+    snapshot = {"schema": 1, "source": REGISTRY_URL, "signed": bool(doc.get("signature")),
+                "generation": report["generation"], "added": doc["payload"]["added"],
+                "links": report["linked"], "baseline": doc["payload"].get("baseline")}
+    old_snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8")) if SNAPSHOT.exists() else None
+    changed = []
+    if new_watch != watch:
+        write_json(WATCHLIST, new_watch); changed.append("watchlist.json")
+    if new_unlisted != unlisted:
+        write_json(UNLISTED, new_unlisted); changed.append("data/unlisted-news-reviewed-n41.json")
+    if snapshot != old_snapshot:
+        write_json(SNAPSHOT, snapshot); changed.append("data/onboarding-registry.json")
+    print(json.dumps({**report, "changed": changed}, ensure_ascii=False))
+    if a.commit and changed:
+        run = lambda *c: subprocess.run(["git", *c], cwd=ROOT, check=True)
+        run("config", "user.name", "stockwatch")
+        run("config", "user.email", "actions@github.com")
+        run("add", "--", *changed)
+        run("commit", "-m", f"onboarding: sync registry generation {report['generation']}")
+        for _ in range(5):
+            if subprocess.run(["git", "pull", "--rebase", "-q"], cwd=ROOT).returncode == 0 and \
+               subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0:
+                break
+        else:
+            print("push failed", file=sys.stderr)
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

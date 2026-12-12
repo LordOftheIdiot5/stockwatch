@@ -7,7 +7,8 @@ const extract=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.inde
 const registry=Function(extract('function referenceCatalogRows(','function screenMetric(')+'\nreturn referenceCatalogRows')();
 const quick=Function(extract('function quickMatches(','function wireQuickSearch(')+'\nreturn quickMatches')();
 test('500 listing target preserves scanner and existing curated records',()=>{
- const d=read('data/research-expansion.json'),w=read('watchlist.json').tickers,t=read('data/research-targets.json').targets;
+ const d=read('data/research-expansion.json'),w=read('watchlist.json').tickers.filter(x=>!x.onboarding),// curated rows; admin-added rows carry onboarding
+ t=read('data/research-targets.json').targets;
  const catalog=read('data/instrument-directory.json').records,keys=new Set(catalog.map(x=>x.mic+':'+x.figi));
  const selected=registry(d);
  assert.equal(w.length,139);assert.equal(t.length,75);assert.equal(selected.length,287);

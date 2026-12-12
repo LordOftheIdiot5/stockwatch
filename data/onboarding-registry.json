@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
+  "signed": false,
+  "generation": 5,
+  "added": [
+    {
+      "id": "entity:DE:HRB768826",
+      "kind": "unlisted",
+      "name": "NEURA Robotics GmbH",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "DE",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 5
+    },
+    {
+      "id": "entity:SE:5594914367",
+      "kind": "unlisted",
+      "name": "SIT Swedish Implant Technology AB",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "SE",
+      "sector": "Pharma & medtech",
+      "status": "enabled",
+      "admittedGeneration": 4
+    },
+    {
+      "id": "listing:FNSE:ESGR-B",
+      "kind": "listed",
+      "name": "ES Energy Save Holding AB",
+      "mic": "FNSE",
+      "symbol": "ESGR B",
+      "isin": "SE0014428447",
+      "country": "SE",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 1
+    },
+    {
+      "id": "listing:NOTC:APRILA",
+      "kind": "listed",
+      "name": "Aprila Bank ASA",
+      "mic": "NOTC",
+      "symbol": "APRILA",
+      "isin": "NO0010816473",
+      "country": "NO",
+      "sector": "Banks & insurance",
+      "status": "enabled",
+      "admittedGeneration": 2
+    },
+    {
+      "id": "listing:XNGM:RMDX",
+      "kind": "listed",
+      "name": "Railway Metrics and Dynamics Sweden AB",
+      "mic": "XNGM",
+      "symbol": "RMDX",
+      "isin": "SE0011451921",
+      "country": "SE",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 3
+    }
+  ],
+  "links": [
+    {
+      "registry": "entity:DE:HRB768826",
+      "existing": "neura"
+    },
+    {
+      "registry": "entity:SE:5594914367",
+      "existing": "sit"
+    }
+  ],
+  "baseline": {
+    "count": 521,
+    "digest": "21bc713b4bf765099a07b5d454a812b05a587894085c8d79af9679c67b92d3f3"
+  }
+}
