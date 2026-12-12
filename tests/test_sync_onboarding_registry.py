@@ -44,6 +44,11 @@ class SyncTests(unittest.TestCase):
         self.assertNotIn("priceSource", w["tickers"][2])
         self.assertIn("priceSource", w["tickers"][3])
 
+    def test_us_listing_has_no_suffix(self):
+        w, _, _ = self.run_sync(doc(L("XNAS", "NVDA", "US67066G1040", "NVIDIA Corporation")))
+        self.assertEqual(w["tickers"][-1]["ticker"], "NVDA")
+        self.assertNotIn("priceSource", w["tickers"][-1])
+
     def test_existing_listing_is_linked_not_duplicated(self):
         for c in (L("XOSL", "NHY", "NO0005052605", "Norsk Hydro ASA"), L("XSTO", "NCC B", "SE0000117970", "NCC AB")):
             w, _, r = self.run_sync(doc(c))

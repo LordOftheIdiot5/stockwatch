@@ -35,6 +35,9 @@ VENUES = {
     "XETR": (".DE", "XETRA"), "XPAR": (".PA", "Paris"), "XMIL": (".MI", "Milan"),
     "XWBO": (".VI", "Vienna"), "XBRU": (".BR", "Brussels"), "XMAD": (".MC", "MCE"),
     "XAMS": (".AS", "Amsterdam"), "XDUB": (".IR", "Dublin"), "XHKG": (".HK", "HKSE"),
+    "XSWX": (".SW", "SIX Swiss"), "XLON": (".L", "London"), "XNAS": ("", "Nasdaq US"), "XNYS": ("", "NYSE"),
+    "XPRA": (".PR", "Prague"), "XKRX": (".KS", "Korea"), "XTAI": (".TW", "Taiwan"), "XNSE": (".NS", "NSE India"),
+    "XSHG": (".SS", "Shanghai"),
     "NOTC": (None, "Euronext NOTC"), "XNGM": (None, "Nordic Growth Market"),
 }
 LEGAL = {"ASA", "AS", "AB", "PUBL", "PLC", "INC", "LTD", "LIMITED", "AG", "SE", "OYJ", "ABP", "NV", "SA",
@@ -90,9 +93,9 @@ def fetch_registry(source=None):
 def listed_row(c):
     suffix, label = VENUES.get(c["mic"], (None, c["mic"]))
     base = re.sub(r"[ _]+", "-", c["symbol"])
-    return {"ticker": base + (suffix or "." + c["mic"]), "name": short_name(c["name"]), "sector": c["sector"],
+    return {"ticker": base + (suffix if suffix is not None else "." + c["mic"]), "name": short_name(c["name"]), "sector": c["sector"],
             "exchange": label, "mic": c["mic"], "isin": c["isin"], "onboarding": c["id"],
-            **({} if suffix else {"priceSource": "not yet approved for this venue"})}
+            **({} if suffix is not None else {"priceSource": "not yet approved for this venue"})}
 
 
 def sync(doc, watch, unlisted):
