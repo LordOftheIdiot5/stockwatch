@@ -1,0 +1,14 @@
+{
+  "failedHead": "f36b8803bb0e28d0213f84173a682d6ceb338e72",
+  "run": 48830716137,
+  "job": 150144074787,
+  "artifact": 16547870983,
+  "artifactSHA256": "5213e6c66f97e16f36dbb34227eb5957f08595b70fc3a841cda3911e202c1f8a",
+  "verifiedStatePngs": 4,
+  "transactionPartial": 1,
+  "rootCause": "Playwright wait_for_function string evaluation under strict CSP; no handler failure established.",
+  "fix": "expect(locator).to_be_enabled and status locator; no unsafe-eval; ephemeral token via environment, not child argv; new A02-28 exact pins and signed fixture.",
+  "upstream": "0eb4a984ab0f04f35e638fae7fc1463755f286f1",
+  "upstreamNative29": "reported by A02; new native rerun prepared",
+  "status": "pending exact-head acceptance"
+}

@@ -72,7 +72,7 @@ async function main() {
     const favs = favorites.get();
     $("st-rows").innerHTML = rows.slice(0, state.shown).map((u) => {
       const c = u.c, live = c && c.date === date, move = live ? c.changePct : null;
-      const price = c ? `${nf(c.close, 2)}<small>${esc(c.currency || "")}</small>` : u.ms ? `${nf(u.ms.close, 2)}<small>${esc(u.ms.currency || "")} · ${esc(day(u.ms.date))}</small>` : '<span class="muted">exchange display</span>';
+      const price = c ? `${nf(c.close, 2)}<small>${esc(c.currency || "")}</small>` : u.ms ? `${nf(u.ms.close, 2)}<small>${esc(u.ms.currency || "")} · ${esc(day(u.ms.date))}</small>` : u.priceStatus==="missing" ? '<span class="muted">Unavailable</span>' : '<span class="muted">exchange display</span>';
       return `<tr><td><button type="button" class="star${favs.has(u.id) ? " on" : ""}" data-fav="${esc(u.id)}" aria-pressed="${favs.has(u.id)}" aria-label="${favs.has(u.id) ? "Remove" : "Add"} ${esc(u.name)} ${favs.has(u.id) ? "from" : "to"} the watchlist">★</button></td>`
         + `<td><a href="${companyUrl(u.id)}">${esc(u.name)}</a><span>${esc(c?.ticker || u.symbol || "")}</span></td><td>${esc(u.venue || "")}</td><td class="hide-s">${esc(u.sector || "")}</td>`
         + `<td class="n">${price}</td><td class="n">${move !== null ? `<b class="${move >= 0 ? "up" : "down"}" style="background:${moveColor(move)};padding:2px 6px;border-radius:4px;color:#fff">${esc(pct(move, 2))}</b>` : c ? `<span class="muted">${esc(day(c.date))}</span>` : ""}</td>`
