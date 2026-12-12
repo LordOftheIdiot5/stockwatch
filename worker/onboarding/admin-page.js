@@ -10,7 +10,7 @@ const html = `<!doctype html>
 <p class="nk-label">Admin · company onboarding</p><span class="ad-you" id="ad-you">Signing in…</span></header>
 <main class="ad-main" id="main">
 <section class="ad-head"><h1>Company onboarding</h1><p class="ad-lede">Add a company, check it is not already tracked, and enable its research. Research for a capability only runs once you approve a source for it.</p></section>
-<div class="ad-kpis"><article class="nk-card"><span class="nk-label">Baseline companies</span><strong id="k-base">—</strong></article><article class="nk-card"><span class="nk-label">Added</span><strong id="k-added">—</strong></article><article class="nk-card"><span class="nk-label">Research enabled</span><strong id="k-enabled">—</strong></article><article class="nk-card"><span class="nk-label">Tasks running or due</span><strong id="k-active">—</strong></article></div>
+<div class="ad-kpis"><article class="nk-card"><span class="nk-label">Companies tracked</span><strong id="k-base">—</strong><small class="ad-sub" id="k-base-sub"></small></article><article class="nk-card"><span class="nk-label">Added</span><strong id="k-added">—</strong></article><article class="nk-card"><span class="nk-label">Research enabled</span><strong id="k-enabled">—</strong></article><article class="nk-card"><span class="nk-label">Tasks running or due</span><strong id="k-active">—</strong></article></div>
 <p class="ad-status" id="ad-status" role="status"></p>
 <section class="nk-card ad-panel" id="add"><h2>Add a company</h2>
 <form id="f" novalidate>
@@ -38,7 +38,7 @@ const style = `[hidden]{display:none!important}
 body{margin:0;background:var(--nk-ground,#0a101b);color:var(--nk-body,#cfd9e7);font:15px/1.55 var(--nk-body-font,system-ui)}
 .ad-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid var(--nk-line)}.ad-top .nk-label{flex:1}.ad-you{font:500 13px var(--nk-mono);color:var(--nk-muted)}
 .ad-main{max-width:1180px;margin:0 auto;padding:20px 24px 60px}.ad-head h1{font-family:var(--nk-head);color:var(--nk-text);margin:8px 0}.ad-lede{max-width:760px}
-.ad-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.ad-kpis strong{font:600 clamp(20px,2.6vw,30px) var(--nk-mono);color:var(--nk-text)}
+.ad-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.ad-kpis strong{font:600 clamp(20px,2.6vw,30px) var(--nk-mono);color:var(--nk-text)}.ad-kpis .ad-sub{display:block;margin-top:4px;font-size:12px;color:var(--nk-muted)}
 .ad-panel{margin:0 0 16px}.ad-panel h2{font-family:var(--nk-head);color:var(--nk-text);font-size:20px;margin:0 0 8px}
 .ad-kind{border:0;padding:0;margin:0 0 12px;display:flex;gap:18px;flex-wrap:wrap}.ad-kind legend{margin-bottom:6px}.ad-kind label{display:flex;gap:8px;align-items:center;min-height:44px}
 .ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ad-grid label{display:grid;gap:5px;font-size:12px;color:var(--nk-muted);min-width:0}.ad-grid .wide{grid-column:1/-1}
@@ -65,7 +65,7 @@ function form(){const f=new FormData($("f")),kind=f.get("kind"),v=k=>(f.get(k)||
 function kindUi(){const listed=new FormData($("f")).get("kind")==="listed";for(const l of document.querySelectorAll(".listed"))l.hidden=!listed;reset()}
 function reset(){pending=null;$("commit").hidden=true;$("result").hidden=true}
 async function load(){const s=await api("/admin/api/state");if(!s.ok){say(s.status===403?"Sign-in required.":"Could not load ("+(s.j.error||s.status)+").");return}
- state=s.j;$("ad-you").textContent="Signed in as "+state.you;const c=state.state.counts;$("k-base").textContent=c.baseline;$("k-added").textContent=c.companies;$("k-enabled").textContent=c.enabled;$("k-active").textContent=c.activeTasks;
+ state=s.j;$("ad-you").textContent="Signed in as "+state.you;const c=state.state.counts;$("k-base").textContent=c.baseline+c.enabled;$("k-base-sub").textContent=c.baseline+" original + "+c.enabled+" added";$("k-added").textContent=c.companies;$("k-enabled").textContent=c.enabled;$("k-active").textContent=c.activeTasks;
  const sel=$("sector");if(sel.options.length<=1)for(const x of state.sectors){const o=node("option",x);o.value=x;sel.append(o)}
  const src=$("sources");src.replaceChildren();const ent=new Map(state.entitlements.map(e=>[e.capability,e]));
  for(const cap of state.capabilities){const tr=node("tr"),e=ent.get(cap),td=node("td");td.append(node("strong",cap.replace(/_/g," ")));const s=node("td");
