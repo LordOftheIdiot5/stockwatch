@@ -67,6 +67,13 @@ jobs:
       - name: Test Cloudflare D1 Worker API
         run: node --test tests/test_worker.mjs tests/test_final_js.mjs
 
+      - name: Bring companies added in the onboarding admin onto the site
+        # Copies enabled companies from the public registry (/api/registry) into watchlist.json
+        # and the unlisted list, then commits them, so this scan and every page pick them up.
+        # Registry unreachable = the site keeps its current lists.
+        continue-on-error: true
+        run: python scripts/sync_onboarding_registry.py --commit
+
       - name: Scan
         id: scan
         env:

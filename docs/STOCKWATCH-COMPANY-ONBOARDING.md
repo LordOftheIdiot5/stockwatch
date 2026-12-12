@@ -40,6 +40,20 @@ Tests: `node --test tests/test_onboarding_worker.mjs` (Node 22+). They run the r
    - Requests to `workers.dev/admin` without Access are refused with 403.
 7. **Collectors:** when a source is approved, its existing GitHub collector calls `work`, then `claim`, then `receipts` with `COLLECTOR_TOKEN`. Each collector is wired separately, and its schedule goes in `nordl-scheduler` (no new Cloudflare cron).
 
+## How an added company reaches the website
+
+1. You add (and enable) a company at https://stocks-admin.nordl.dev/admin. It appears at once in `/api/registry`.
+2. The next scan run (hourly on weekdays, 09:05 and 15:05 UTC at weekends) starts with
+   `scripts/sync_onboarding_registry.py --commit`, which copies enabled companies into the site's own lists:
+   - listed: a row in `watchlist.json` (ticker with the venue suffix, e.g. `LMGAB.ST`, `ESGR-B.ST`), marked
+     `"onboarding": "<registry id>"`. Venues without an approved price source (Euronext NOTC, NGM) get a row
+     without prices (`priceSource: not yet approved`);
+   - unlisted: an entry in `data/unlisted-news-reviewed-n41.json`; the unlisted page shows a plain card until an
+     editorial one is written.
+   A company the site already tracks (same ticker, ISIN or name) is linked in `data/onboarding-registry.json`
+   instead of copied. Pausing a company removes only the rows the sync created.
+3. The same scan then builds prices, news, the stock lists, search and company pages from those lists.
+
 ## Rollback
 
 - **Instant:** set `ONBOARDING_ENABLED=0` and redeploy. All onboarding routes answer 404, and the existing news, catalog and health routes are unaffected.

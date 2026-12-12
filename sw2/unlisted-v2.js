@@ -9,6 +9,14 @@ for(const a of document.querySelectorAll('.sw2-nav a')){const h=a.getAttribute("
 const spreads=document.querySelector('.sw2-nav a[href="spreads.html"]');if(spreads)spreads.href="spreads-v2.html";
 const shorts=document.querySelector('.sw2-nav a[href="shorts.html"]');if(shorts)shorts.href="shorts-v2.html";
 drawer();
+// Companies added in the onboarding admin (rows with "onboarding" in the reviewed list) get a plain card
+// until someone writes an editorial one; curated cards always win.
+try{const r=await fetch("data/unlisted-news-reviewed-n41.json",{credentials:"omit",cache:"no-cache"});if(r.ok){const d=await r.json(),grid=document.getElementById("ul-company-grid"),countries={SE:"Sweden",NO:"Norway",DK:"Denmark",FI:"Finland",DE:"Germany",FR:"France",CH:"Switzerland",NL:"Netherlands",GB:"United Kingdom",US:"United States"};
+ for(const c of (Array.isArray(d.companies)?d.companies:[]).filter(c=>c&&c.onboarding&&typeof c.id==="string"&&typeof c.name==="string"&&!document.getElementById(c.id))){
+  const a=document.createElement("article");a.className="ul-company";a.id=c.id;a.dataset.kind="Company watch";
+  const s=document.createElement("small");s.textContent=[countries[c.country]||c.country,c.sector].filter(Boolean).join(" · ");
+  const h=document.createElement("h3");h.textContent=c.name;const p=document.createElement("p");p.className="ul-status";p.textContent="Added through company onboarding · research sources pending approval";
+  a.append(s,h,p);grid?.append(a);}}}catch{}
 const cards=[...document.querySelectorAll(".ul-company")],names=new Map(cards.map(c=>[c.id,c.querySelector("h3").textContent]));
 const node=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e;};
 const options=(el,rows)=>{for(const [v,label] of rows){const o=node("option",label);o.value=v;el.append(o);}};

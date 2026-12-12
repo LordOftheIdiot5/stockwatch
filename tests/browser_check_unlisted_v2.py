@@ -23,7 +23,7 @@ try:
             page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
             page.goto(base+"unlisted-v2.html")
             page.wait_for_function("document.querySelector('#ul-news-status').textContent.includes('matching records')")
-            assert page.locator(".ul-company").count() == 21
+            assert page.locator(".ul-company").count() == len(reviewed["companies"])
             assert page.locator(".ul-event").count() == 5
             assert page.locator("#hasko-handoff").count() == 1
             assert "SE0021308566" in page.locator("#hasko-handoff").inner_text()
@@ -55,7 +55,7 @@ try:
             assert page.locator(".ul-news-row").count() == 2
             page.locator("#ul-query").fill("")
             page.locator("#ul-company-next").click()
-            assert "of 21" in page.locator("#ul-company-page").inner_text()
+            assert f"of {len(reviewed['companies'])}" in page.locator("#ul-company-page").inner_text()
             page.locator("#ul-company-prev").click()
             page.locator("#ul-news-company").select_option("neura")
             page.locator("#ul-news-category").select_option("Partnerships")
