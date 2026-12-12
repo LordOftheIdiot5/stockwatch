@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 # MC-08: exact retained release data/asset inventory, not an archive hash.
-ARTIFACT_REFERENCE=(423,58771798,30649,"11a229449b763e054cb53156f8a88e361268a5553d2439a610dcc8c85d9c2d79")
+ARTIFACT_REFERENCE=(423,59096290,30649,"ec7a4b69fcf71a7e1cfbb63384ce6e6067ef6efb2578ec48a2058873854d602b")
 
 
 def measure_artifact(root):
