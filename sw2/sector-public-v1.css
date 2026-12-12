@@ -14,3 +14,15 @@
 
 /* A03-06: avoid dark fixed search backgrounds with light theme foreground. */
 @media(prefers-color-scheme:light){.sw2-global-search input{background:var(--nk-surface);color:var(--nk-text);border-color:var(--nk-line-2)}.sw2-global-search input::placeholder{color:var(--nk-muted);opacity:1}.sw2-global-search button{background:var(--nk-accent);color:var(--nk-accent-ink);border-color:var(--nk-accent)}}
+
+/* A03-08 historical evidence: readable headers, constrained local scrolling. */
+#historical-evidence,#cr-rows,#cr-rows>section{min-width:0;max-width:100%}
+#cr-rows .sp-table{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+#cr-rows table{width:max-content;min-width:100%;table-layout:auto}
+#cr-rows th{min-width:90px;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+#cr-rows td{min-width:90px;max-width:280px;white-space:normal;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+#cr-rows td:first-child{min-width:100px}
+#cr-rows td:last-child{min-width:160px}
+#cr-rows details{max-width:280px}
+#cr-rows details a{overflow-wrap:anywhere}
+.cr-scroll-hint{font-size:13px}
