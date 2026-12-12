@@ -15,7 +15,7 @@
     ["Overview", [["Today", "index.html"], ["Market workspace", "workspace-v2.html"], ["Research terminal", "terminal-v2.html"]]],
     ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks-v2.html"], ["Unlisted companies", "unlisted.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
     ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare companies", "terminal-v2.html?tab=co"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
-    ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["News & filings desk", "news.html"], ["Earnings calendar", "calendar.html"]]],
+    ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["News & filings desk", "news.html"], ["Earnings calendar", "calendar.html"], ["Intelligence briefings", "briefings-v2.html"]]],
     ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities-v2.html"], ["Materials", "materials-v2.html"], ["Housing", "housing-v2.html"], ["Shipping & freight", "shipping-v2.html"], ["Aviation & air freight", "aviation-v2.html"], ["Road & Railroads", "road-rail-v2.html"], ["Medicine", "medicine-v2.html"]]],
     ["Data", [["Coverage & datasets", "index.html#data"], ["Search", "search.html"], ["Data products", "data-products.html"], ["Research methodology", "research.html"], ["Data health", "health.html"], ["About Stockwatch", "welcome.html"]]],
   ];
@@ -37,6 +37,7 @@
     "terminal-v2.html?tab=co": "Compare up to four companies: 30-day price lines, daily swing, volume, news and annual revenue",
     "news-desk-v2.html": "Monitored-company news, issuer disclosures and local, monthly and D1 archives",
     "calendar-v2.html": "Source-backed future event dates and separately published filings",
+    "briefings-v2.html": "Daily and weekly Nordl Intelligence briefings to read or download as PDF",
     "data-products-v2.html": "Research inventory, source rights and metadata-only schemas",
     "research-v2.html": "Historical coverage, instrument identities and evidence rules",
     "health-v2.html": "Operational coverage, freshness, source and archive diagnostics",
