@@ -40,11 +40,11 @@ def main():
                         page.locator("#content h2").first.wait_for()
                         assert page.locator("#status").inner_text().startswith("No research")
                         nav=page.locator(".sw2-nav")
-                        assert nav.locator("a").count()==32
+                        assert nav.locator("a").count()==33
                         assert nav.locator("a[aria-current=page]").get_attribute("href")==REVIEW+route
                         if page.locator(".sw2-menu").is_visible():
                             page.locator(".sw2-menu").click()
-                            assert page.locator("#sw2-drawer a").count()==32
+                            assert page.locator("#sw2-drawer a").count()==33
                             page.locator(".sw2-menu").click()
                         check_width(page)
                         page.locator("#input").set_input_files([files[k] for k in keys])

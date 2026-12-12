@@ -23,7 +23,7 @@ try:
             allowed={r["id"] for r in latest["items"] if r.get("type")=="disclosure" and r.get("match")=="issuer_code" and r.get("sourceIssuer") and r.get("regulatory") is True and r.get("relevance")=="strong"}
             assert set(page.locator("#ca-filings [data-record-id]").evaluate_all("(xs)=>xs.map(x=>x.dataset.recordId)"))<=allowed
             if not events["items"]:assert page.locator("#ca-total").inner_text()=="0"
-            assert page.locator(".sw2-nav a").count()==32
+            assert page.locator(".sw2-nav a").count()==33
             assert page.locator(".sw2-nav a[href='aviation-v2.html']").count()==1
             assert page.locator(".sw2-nav a[href='road-rail-v2.html']").count()==1
             assert page.locator(".sw2-nav a[href='medicine-v2.html']").count()==1
@@ -31,7 +31,7 @@ try:
             assert page.locator(".sw2-nav a[href='news-desk-v2.html']").count()==1
             if width==375:
                 page.locator(".sw2-menu").click()
-                assert page.locator("#sw2-drawer a").count()==32
+                assert page.locator("#sw2-drawer a").count()==33
                 assert page.locator("#sw2-drawer a[href='aviation-v2.html']").count()==1
                 assert page.locator("#sw2-drawer a[href='road-rail-v2.html']").count()==1
                 assert page.locator("#sw2-drawer a[href='medicine-v2.html']").count()==1
