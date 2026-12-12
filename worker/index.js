@@ -4,7 +4,10 @@ const cors={'Access-Control-Allow-Origin':'https://stocks.nordl.dev','Vary':'Ori
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const isHttps=u=>{try{return new URL(u).protocol==='https:'}catch{return false}};
 const validItem=x=>x&&typeof x.id==='string'&&x.id.length>0&&x.id.length<=512&&typeof x.ticker==='string'&&x.ticker.length>0&&x.ticker.length<=40&&typeof x.headline==='string'&&x.headline.length>0&&x.headline.length<=1200&&['news','disclosure'].includes(x.type)&&typeof x.url==='string'&&x.url.length<=2048&&isHttps(x.url)&&Number.isFinite(Date.parse(x.published))&&(!x.match||['unverified','name_mentioned','issuer_code'].includes(x.match))&&(!x.name||(typeof x.name==='string'&&x.name.length<=200))&&(!x.sector||(typeof x.sector==='string'&&x.sector.length<=100))&&(!x.publisher||(typeof x.publisher==='string'&&x.publisher.length<=200))&&(!x.english||(typeof x.english==='string'&&x.english.length<=1200))&&(!x.lang||(typeof x.lang==='string'&&x.lang.length<=16));
+import {handles as onboardingRoute,handle as onboarding} from './onboarding/routes.js';
 export default {async fetch(request,env){const url=new URL(request.url);const path=url.pathname;
+ // Company onboarding (admin behind Cloudflare Access, collectors, signed registry). Off unless ONBOARDING_ENABLED=1.
+ if(onboardingRoute(path))return onboarding(request,env,url);
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
  if(path==='/api/health'&&request.method==='GET'){
   if(!env.DB)return json({status:'unconfigured',storage:'d1'},503);

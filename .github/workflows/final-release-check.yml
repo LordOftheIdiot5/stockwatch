@@ -63,6 +63,12 @@ jobs:
         run: python scripts/catalyst_evidence.py
       - name: Worker API and A/B finance tests
         run: node --test tests/test_worker.mjs tests/test_final_js.mjs
+      - name: Node 22 for company onboarding tests (built-in SQLite runs the real D1 migrations)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Company onboarding Worker tests
+        run: node --test tests/test_onboarding_worker.mjs
       - name: Independent voyage model tests
         run: node --test tests/test_voyage_math.mjs
       - name: V21 workspace behavior tests

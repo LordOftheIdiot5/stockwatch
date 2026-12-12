@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 const content=readFileSync(new URL('../worker/index.js',import.meta.url),'utf8');
-const {default:worker}=await import('data:text/javascript;charset=utf-8,'+encodeURIComponent(content));
+const {default:worker}=await import(new URL('../worker/index.js',import.meta.url));
 const url='https://research.example.workers.dev';
 function req(path,init={}){return new Request(url+path,init)}
 test('unbound D1 fails closed',async()=>{
