@@ -1,0 +1,238 @@
+// Company onboarding Worker: real migrations (database/0001-0006) on SQLite through a D1-shaped
+// adapter, real RS256 Cloudflare Access tokens, real Ed25519 registry signatures. No network.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { isinValid } from '../worker/onboarding/identity.js';
+import { resetAccessCache } from '../worker/onboarding/access.js';
+
+const { default: worker } = await import(new URL('../worker/index.js', import.meta.url));
+const migration = n => readFileSync(new URL(`../database/${n}`, import.meta.url), 'utf8');
+const MIGRATIONS = ['0001_core.sql', '0002_research_assets.sql', '0003_financial_history.sql', '0004_news_archive_count.sql', '0005_company_onboarding.sql', '0006_onboarding_baseline.sql'];
+
+// Minimal D1 API over node:sqlite: prepare/bind/first/all/run and atomic batch().
+function d1(sqlite) {
+  const stmt = (sql, args = []) => ({
+    bind: (...a) => stmt(sql, a.map(v => v === undefined ? null : v)),
+    first: async () => sqlite.prepare(sql).get(...args) ?? null,
+    all: async () => ({ results: sqlite.prepare(sql).all(...args), success: true }),
+    run: async () => { const r = sqlite.prepare(sql).run(...args); return { success: true, meta: { changes: Number(r.changes) } }; },
+    _exec: () => sqlite.prepare(sql).run(...args),
+  });
+  return {
+    prepare: sql => stmt(sql),
+    batch: async list => {
+      sqlite.exec('BEGIN');
+      try { const out = list.map(s => { s._exec(); return { success: true }; }); sqlite.exec('COMMIT'); return out; }
+      catch (e) { sqlite.exec('ROLLBACK'); throw e; }
+    },
+  };
+}
+function freshDb() {
+  const sqlite = new DatabaseSync(':memory:');
+  for (const m of MIGRATIONS) sqlite.exec(migration(m));
+  return { sqlite, db: d1(sqlite) };
+}
+
+// ---- Cloudflare Access test identity ----
+const TEAM = 'nordl-test.cloudflareaccess.com', AUD = 'a'.repeat(64);
+const accessKeys = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+const publicJwk = { ...(await crypto.subtle.exportKey('jwk', accessKeys.publicKey)), kid: 'k1' };
+const b64u = b => Buffer.from(b).toString('base64url');
+async function accessToken({ email = 'owner@example.com', aud = AUD, iss = `https://${TEAM}`, exp = Math.floor(Date.now() / 1000) + 600, key = accessKeys.privateKey } = {}) {
+  const head = b64u(JSON.stringify({ alg: 'RS256', kid: 'k1' })), body = b64u(JSON.stringify({ email, aud: [aud], iss, exp, sub: 'u1' }));
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(head + '.' + body));
+  return `${head}.${body}.${b64u(sig)}`;
+}
+globalThis.fetch = async url => {
+  if (url === `https://${TEAM}/cdn-cgi/access/certs`) return new Response(JSON.stringify({ keys: [publicJwk] }), { headers: { 'content-type': 'application/json' } });
+  throw new Error('unexpected network call ' + url);
+};
+
+const signing = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+const SIGNING_JWK = JSON.stringify(await crypto.subtle.exportKey('jwk', signing.privateKey));
+const COLLECTOR = 'c'.repeat(40);
+const ORIGIN = 'https://stocks-admin.nordl.dev';
+const envFor = db => ({ DB: db, ONBOARDING_ENABLED: '1', ACCESS_TEAM_DOMAIN: TEAM, ACCESS_AUD: AUD, ADMIN_EMAILS: 'owner@example.com',
+  COLLECTOR_TOKEN: COLLECTOR, REGISTRY_SIGNING_KEY: SIGNING_JWK });
+
+let txn = 0;
+const tx = () => 'tx' + String(++txn).padStart(20, '0');
+async function call(env, path, { method = 'GET', body, token, origin = ORIGIN, auth } = {}) {
+  const headers = {};
+  if (token !== null) headers['cf-access-jwt-assertion'] = token ?? await accessToken();
+  if (body !== undefined) headers['content-type'] = 'application/json';
+  if (origin) headers.origin = origin;
+  if (auth) headers.authorization = auth;
+  const res = await worker.fetch(new Request(ORIGIN + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }), env);
+  const type = res.headers.get('content-type') || '';
+  return { status: res.status, res, j: type.includes('json') ? await res.json() : await res.text() };
+}
+const gen = async env => (await call(env, '/admin/api/state')).j.state.generation;
+
+// A valid ISIN for a made-up issuer (check digit computed).
+const isin = base => { for (let d = 0; d <= 9; d++) if (isinValid(base + d)) return base + d; throw new Error('isin'); };
+const NEW_LISTED = { kind: 'listed', name: 'Fjordlys Kraft ASA', sector: 'Aquaculture', mic: 'XOSL', symbol: 'FJKR', isin: isin('NO001234567'), country: 'NO',
+  registrationNumber: '999888777', sourceUrl: 'https://live.euronext.com/en/product/equities/example' };
+
+test('off by default: every onboarding route is 404 and existing API is untouched', async () => {
+  const { db } = freshDb();
+  for (const p of ['/admin', '/admin/api/state', '/api/registry', '/api/onboarding/work?capability=news'])
+    assert.equal((await call({ DB: db }, p)).status, 404, p);
+  const health = await worker.fetch(new Request('https://x/api/catalog'), { DB: db });
+  assert.equal(health.status, 200);
+});
+
+test('Access: signed, right audience/issuer, unexpired and allow-listed email only', async () => {
+  resetAccessCache();
+  const { db } = freshDb(), env = envFor(db);
+  assert.equal((await call(env, '/admin/api/state', { token: null })).status, 403);
+  const other = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign']);
+  for (const bad of [await accessToken({ key: other.privateKey }), await accessToken({ aud: 'b'.repeat(64) }), await accessToken({ iss: 'https://evil.cloudflareaccess.com' }),
+    await accessToken({ exp: Math.floor(Date.now() / 1000) - 120 }), await accessToken({ email: 'someone@else.com' }), 'not.a.jwt'])
+    assert.equal((await call(env, '/admin/api/state', { token: bad })).status, 403);
+  assert.equal((await call({ ...env, ACCESS_AUD: '' }, '/admin/api/state')).status, 503);
+  const ok = await call(env, '/admin/api/state');
+  assert.equal(ok.status, 200);
+  assert.equal(ok.j.you, 'owner@example.com');
+  assert.equal(ok.j.state.counts.baseline, 521);
+  assert.equal(ok.j.state.generation, 0);
+  assert.ok(ok.j.sectors.includes('Aquaculture'));
+  const page = await call(env, '/admin');
+  assert.equal(page.status, 200);
+  assert.match(page.res.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+  assert.match(page.j, /Company onboarding/);
+});
+
+test('duplicate check against the frozen 521 baseline', async () => {
+  const { db } = freshDb(), env = envFor(db);
+  const venue = await call(env, '/admin/api/check', { method: 'POST', body: { company: { ...NEW_LISTED, symbol: 'ANDF' } } });
+  assert.equal(venue.j.hard[0].id, 'ANDF.OL');
+  const byIsin = await call(env, '/admin/api/check', { method: 'POST', body: { company: { ...NEW_LISTED, mic: 'XETR', symbol: 'ENRX', isin: 'DE000ENER6Y0' } } });
+  assert.ok(byIsin.j.hard.some(h => h.id === 'grid:XETR:ENR' && /ISIN/.test(h.reason)));
+  const name = await call(env, '/admin/api/check', { method: 'POST', body: { company: { kind: 'unlisted', name: 'Andfjord Salmon AS', sector: 'Aquaculture', country: 'NO', registrationNumber: '123456789', sourceUrl: 'https://example.com/' } } });
+  assert.deepEqual(name.j.hard, []);
+  assert.deepEqual(name.j.nameMatches.map(m => m.id), ['ANDF.OL']);
+  const badIsin = NEW_LISTED.isin.slice(0, 11) + String((+NEW_LISTED.isin.at(-1) + 1) % 10);
+  assert.equal(isinValid(badIsin), false);
+  const invalid = await call(env, '/admin/api/check', { method: 'POST', body: { company: { ...NEW_LISTED, isin: badIsin } } });
+  assert.equal(invalid.status, 400);
+  assert.match(invalid.j.errors.join(' '), /checksum/);
+  const fresh = await call(env, '/admin/api/check', { method: 'POST', body: { company: NEW_LISTED } });
+  assert.deepEqual([fresh.j.hard, fresh.j.nameMatches, fresh.j.id], [[], [], 'listing:XOSL:FJKR']);
+});
+
+test('Add & enable: one atomic generation, 13 tasks, audit, CSRF, stale and replay safe', async () => {
+  const { sqlite, db } = freshDb(), env = envFor(db);
+  const body = { company: NEW_LISTED, enable: true, transactionId: tx(), expectedGeneration: 0 };
+  assert.equal((await call(env, '/admin/api/companies', { method: 'POST', body, origin: 'https://evil.example' })).status, 403);
+  assert.equal((await call(env, '/admin/api/companies', { method: 'POST', body: { ...body, expectedGeneration: 5 } })).status, 409);
+  assert.equal(sqlite.prepare('SELECT count(*) n FROM onboarding_companies').get().n, 0);
+  const added = await call(env, '/admin/api/companies', { method: 'POST', body });
+  assert.equal(added.status, 200);
+  assert.deepEqual([added.j.generation, added.j.id, added.j.status], [1, 'listing:XOSL:FJKR', 'enabled']);
+  const again = await call(env, '/admin/api/companies', { method: 'POST', body });
+  assert.equal(again.j.replayed, true);
+  assert.equal(await gen(env), 1);
+  const tasks = sqlite.prepare('SELECT capability,phase,status FROM onboarding_tasks').all();
+  assert.equal(tasks.length, 13);
+  assert.ok(tasks.every(t => t.status === 'await_entitlement'), 'nothing runs without an approved source');
+  assert.equal(tasks.find(t => t.capability === 'historical_prices').phase, 'backfill');
+  const audit = sqlite.prepare('SELECT action,actor,generation FROM onboarding_audit').all();
+  assert.deepEqual(audit.map(a => ({ ...a })), [{ action: 'add_and_enable', actor: 'owner@example.com', generation: 1 }]);
+  // Same company again with a new transaction: blocked as duplicate, generation unchanged.
+  const dup = await call(env, '/admin/api/companies', { method: 'POST', body: { ...body, transactionId: tx(), expectedGeneration: 1 } });
+  assert.deepEqual([dup.status, dup.j.error], [409, 'duplicate']);
+  assert.equal(await gen(env), 1);
+  assert.equal(sqlite.prepare('SELECT count(*) n FROM onboarding_baseline').get().n, 521, 'baseline untouched');
+});
+
+test('similar names must be confirmed; unlisted company gets no market-data tasks', async () => {
+  const { sqlite, db } = freshDb(), env = envFor(db);
+  const company = { kind: 'unlisted', name: 'Andfjord Salmon AS', sector: 'Aquaculture', country: 'NO', registrationNumber: '123456789', sourceUrl: 'https://example.com/' };
+  const first = await call(env, '/admin/api/companies', { method: 'POST', body: { company, transactionId: tx(), expectedGeneration: 0 } });
+  assert.deepEqual([first.status, first.j.error], [409, 'confirm_name_matches']);
+  const ok = await call(env, '/admin/api/companies', { method: 'POST', body: { company, confirmNameMatches: ['ANDF.OL'], transactionId: tx(), expectedGeneration: 0 } });
+  assert.deepEqual([ok.status, ok.j.id, ok.j.status], [200, 'entity:NO:123456789', 'admitted']);
+  const na = sqlite.prepare("SELECT capability FROM onboarding_tasks WHERE status='not_applicable' ORDER BY capability").all().map(r => r.capability);
+  assert.deepEqual(na, ['corporate_actions', 'earnings_dividends', 'historical_prices', 'price']);
+});
+
+test('source approval, collector claim/receipts, pause, signed registry, withdrawal', async () => {
+  const { sqlite, db } = freshDb(), env = envFor(db);
+  await call(env, '/admin/api/companies', { method: 'POST', body: { company: NEW_LISTED, enable: true, transactionId: tx(), expectedGeneration: 0 } });
+  const second = { ...NEW_LISTED, name: 'Havbris Holding', symbol: 'HAVB', isin: isin('NO009876543'), registrationNumber: '111222333' };
+  await call(env, '/admin/api/companies', { method: 'POST', body: { company: second, transactionId: tx(), expectedGeneration: 1 } }); // added, not enabled
+  // Approval needs explicit rights confirmation.
+  assert.equal((await call(env, '/admin/api/sources/news', { method: 'POST', body: { approve: true, sourceId: 'gdelt', adapterId: 'news-v1', transactionId: tx(), expectedGeneration: 2 } })).status, 400);
+  const approved = await call(env, '/admin/api/sources/news', { method: 'POST', body: { approve: true, sourceId: 'gdelt', adapterId: 'news-v1', rightsConfirmed: true, transactionId: tx(), expectedGeneration: 2 } });
+  assert.equal(approved.j.generation, 3);
+  const status = id => sqlite.prepare("SELECT status FROM onboarding_tasks WHERE company_id=? AND capability='news'").get(id).status;
+  assert.equal(status('listing:XOSL:FJKR'), 'due');
+  assert.equal(status('listing:XOSL:HAVB'), 'await_entitlement', 'not enabled -> not collected');
+
+  const auth = 'Bearer ' + COLLECTOR;
+  assert.equal((await call(env, '/api/onboarding/work?capability=news', { token: null, auth: 'Bearer wrong' })).status, 403);
+  const work = await call(env, '/api/onboarding/work?capability=news', { token: null, auth });
+  assert.deepEqual(work.j.tasks.map(t => [t.companyId, t.phase, t.sourceId]), [['listing:XOSL:FJKR', 'backfill', 'gdelt']]);
+  const taskId = work.j.tasks[0].taskId;
+  const claim = await call(env, '/api/onboarding/claim', { method: 'POST', token: null, auth, origin: null, body: { runId: 'run-0001-news', taskIds: [taskId] } });
+  assert.deepEqual(claim.j.claimed, [taskId]);
+  const other = await call(env, '/api/onboarding/claim', { method: 'POST', token: null, auth, origin: null, body: { runId: 'run-0002-news', taskIds: [taskId] } });
+  assert.deepEqual(other.j.claimed, [], 'leased task cannot be claimed twice');
+  const result = { taskId, status: 'completed', records: 42, from: '2025-12-01', through: '2026-12-12', resultDigest: 'd'.repeat(64) };
+  const rec = await call(env, '/api/onboarding/receipts', { method: 'POST', token: null, auth, origin: null, body: { runId: 'run-0001-news', collector: 'news-v1', results: [result] } });
+  assert.equal(rec.j.results[0].recorded, true);
+  const replay = await call(env, '/api/onboarding/receipts', { method: 'POST', token: null, auth, origin: null, body: { runId: 'run-0001-news', collector: 'news-v1', results: [result] } });
+  assert.equal(replay.j.results[0].replayed, true);
+  const t = sqlite.prepare('SELECT phase,status,last_success,next_eligible,watermark,attempts FROM onboarding_tasks WHERE id=?').get(taskId);
+  assert.deepEqual([t.phase, t.status, t.watermark, t.attempts], ['refresh', 'due', '2026-12-12', 1]);
+  assert.ok(t.next_eligible > t.last_success, 'next refresh scheduled after today');
+  assert.deepEqual((await call(env, '/api/onboarding/work?capability=news', { token: null, auth })).j.tasks, [], 'not due again until next_eligible');
+
+  // Public signed registry: enabled/paused companies only, baseline 521, verifiable signature.
+  const reg = await call(env, '/api/registry', { token: null });
+  assert.equal(reg.res.headers.get('access-control-allow-origin'), '*');
+  assert.equal(reg.j.payload.baseline.count, 521);
+  assert.deepEqual(reg.j.payload.added.map(c => c.id), ['listing:XOSL:FJKR']);
+  const pub = (await call(env, '/api/registry/public-key', { token: null })).j;
+  const key = await crypto.subtle.importKey('jwk', pub.jwk, { name: 'Ed25519' }, false, ['verify']);
+  const canon = x => x === null || typeof x !== 'object' ? x : Array.isArray(x) ? x.map(canon) : Object.fromEntries(Object.keys(x).sort().map(k => [k, canon(x[k])]));
+  assert.ok(await crypto.subtle.verify({ name: 'Ed25519' }, key, Buffer.from(reg.j.signature.value, 'base64url'), new TextEncoder().encode(JSON.stringify(canon(reg.j.payload)))));
+  assert.equal(pub.jwk.d, undefined, 'private part never published');
+
+  // Pause removes it from collection; withdrawal returns tasks to waiting.
+  const g = await gen(env);
+  await call(env, '/admin/api/companies/' + encodeURIComponent('listing:XOSL:FJKR') + '/pause', { method: 'POST', body: { transactionId: tx(), expectedGeneration: g } });
+  sqlite.prepare("UPDATE onboarding_tasks SET next_eligible=NULL WHERE id=?").run(taskId);
+  assert.deepEqual((await call(env, '/api/onboarding/work?capability=news', { token: null, auth })).j.tasks, []);
+  await call(env, '/admin/api/sources/news', { method: 'POST', body: { approve: false, transactionId: tx(), expectedGeneration: g + 1 } });
+  assert.equal(status('listing:XOSL:FJKR'), 'await_entitlement');
+  assert.equal(sqlite.prepare('SELECT count(*) n FROM onboarding_entitlements').get().n, 0);
+});
+
+test('failed collection backs off; migrations re-apply without resetting state', async () => {
+  const { sqlite, db } = freshDb(), env = envFor(db), auth = 'Bearer ' + COLLECTOR;
+  await call(env, '/admin/api/companies', { method: 'POST', body: { company: NEW_LISTED, enable: true, transactionId: tx(), expectedGeneration: 0 } });
+  await call(env, '/admin/api/sources/financials', { method: 'POST', body: { approve: true, sourceId: 'esef', adapterId: 'esef-v1', rightsConfirmed: true, transactionId: tx(), expectedGeneration: 1 } });
+  const [task] = (await call(env, '/api/onboarding/work?capability=financials', { token: null, auth })).j.tasks;
+  await call(env, '/api/onboarding/claim', { method: 'POST', token: null, auth, origin: null, body: { runId: 'run-fin-0001', taskIds: [task.taskId] } });
+  await call(env, '/api/onboarding/receipts', { method: 'POST', token: null, auth, origin: null, body: { runId: 'run-fin-0001', collector: 'esef-v1', results: [{ taskId: task.taskId, status: 'failed', error: 'source timeout' }] } });
+  const t = sqlite.prepare('SELECT status,phase,reason,next_eligible FROM onboarding_tasks WHERE id=?').get(task.taskId);
+  assert.deepEqual([t.status, t.phase, t.reason], ['retry_wait', 'backfill', 'source timeout']);
+  for (const m of MIGRATIONS.slice(4)) sqlite.exec(migration(m));
+  assert.equal(await gen(env), 2);
+  assert.equal(sqlite.prepare('SELECT count(*) n FROM onboarding_baseline').get().n, 521);
+});
+
+test('race: a writer that commits first makes our guarded batch write nothing', async () => {
+  const { sqlite, db } = freshDb();
+  const racing = { ...db, batch: async list => { sqlite.exec("UPDATE onboarding_state SET generation=generation+1,last_transaction='other-writer' WHERE singleton=1"); return db.batch(list); } };
+  const env = envFor(racing);
+  const r = await call(env, '/admin/api/companies', { method: 'POST', body: { company: NEW_LISTED, enable: true, transactionId: tx(), expectedGeneration: 0 } });
+  assert.deepEqual([r.status, r.j.error], [409, 'stale_generation']);
+  for (const t of ['onboarding_companies', 'onboarding_tasks', 'onboarding_audit'])
+    assert.equal(sqlite.prepare(`SELECT count(*) n FROM ${t}`).get().n, 0, t);
+  assert.equal(sqlite.prepare('SELECT generation FROM onboarding_state').get().generation, 1);
+});

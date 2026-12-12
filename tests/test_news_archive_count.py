@@ -42,9 +42,8 @@ class NewsCounter(unittest.TestCase):
     def test_worker_batch_sql_exact_sqlite_replay(self):
         # Obtain the real Worker SQL and bound payload through its authenticated API.
         harness = r"""
-import {readFileSync} from 'node:fs';
-const source=readFileSync('worker/index.js','utf8');
-const {default:worker}=await import('data:text/javascript;charset=utf-8,'+encodeURIComponent(source));
+import {pathToFileURL} from 'node:url';
+const {default:worker}=await import(pathToFileURL('worker/index.js').href);
 const statements=[];
 const DB={prepare(sql){return {bind(body){statements.push([sql,body]);return {}}}},async batch(x){return x.map(()=>({success:true}))}};
 const base={id:'a',ticker:'A',headline:'first',type:'news',url:'https://example.test/a',published:'2026-12-05T00:00:00Z'};
