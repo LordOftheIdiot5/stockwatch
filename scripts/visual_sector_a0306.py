@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix="a0306-") as d:
                         assert response and response.status==200
                         page.locator("#sx-content").wait_for(state="visible")
                         assert page.locator("#sx-rows tr").count()==count
-                        assert page.locator(".sw2-nav a").count()==32
+                        assert page.locator(".sw2-nav a").count()==33
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
                         button=page.locator(".sw2-global-search button")
                         button.wait_for(state="visible")

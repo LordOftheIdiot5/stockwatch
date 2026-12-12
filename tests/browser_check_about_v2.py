@@ -18,7 +18,7 @@ try:
             page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
             response=page.goto(base+"about-v2.html")
             assert response.status==200
-            assert page.locator(".sw2-nav a").count()==32
+            assert page.locator(".sw2-nav a").count()==33
             assert page.locator(".sw2-nav a[href='aviation-v2.html']").count()==1
             assert page.locator(".sw2-nav a[href='road-rail-v2.html']").count()==1
             assert page.locator(".sw2-nav a[href='medicine-v2.html']").count()==1
@@ -38,7 +38,7 @@ try:
             assert page.locator(".sw2-preview a[href='welcome.html']").count()==1
             if width==375:
                 page.locator(".sw2-menu").click()
-                assert page.locator("#sw2-drawer a").count()==32
+                assert page.locator("#sw2-drawer a").count()==33
                 assert page.locator("#sw2-drawer a[href='aviation-v2.html']").count()==1
                 assert page.locator("#sw2-drawer a[href='road-rail-v2.html']").count()==1
                 assert page.locator("#sw2-drawer a[href='medicine-v2.html']").count()==1
