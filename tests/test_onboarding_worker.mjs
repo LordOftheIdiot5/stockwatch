@@ -236,3 +236,15 @@ test('race: a writer that commits first makes our guarded batch write nothing', 
     assert.equal(sqlite.prepare(`SELECT count(*) n FROM ${t}`).get().n, 0, t);
   assert.equal(sqlite.prepare('SELECT generation FROM onboarding_state').get().generation, 1);
 });
+
+test('share-class ticker with a space: URL-safe id, official ticker kept, enable/pause by id works', async () => {
+  const { sqlite, db } = freshDb(), env = envFor(db);
+  const company = { ...NEW_LISTED, name: 'Klasse Energi AB', mic: 'FNSE', symbol: 'KLAS B', isin: isin('SE001234567'), country: 'SE', registrationNumber: '5560000000' };
+  const added = await call(env, '/admin/api/companies', { method: 'POST', body: { company, transactionId: tx(), expectedGeneration: 0 } });
+  assert.deepEqual([added.status, added.j.id], [200, 'listing:FNSE:KLAS-B']);
+  assert.equal(sqlite.prepare('SELECT symbol FROM onboarding_companies').get().symbol, 'KLAS B');
+  const en = await call(env, '/admin/api/companies/' + encodeURIComponent(added.j.id) + '/enable', { method: 'POST', body: { transactionId: tx(), expectedGeneration: 1 } });
+  assert.equal(en.status, 200);
+  const dup = await call(env, '/admin/api/check', { method: 'POST', body: { company: { ...company, symbol: 'KLAS-B', isin: isin('SE009999999') } } });
+  assert.ok(dup.j.hard.some(h => h.id === 'listing:FNSE:KLAS-B'), 'dash and space spellings are the same listing');
+});
