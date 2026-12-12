@@ -64,7 +64,9 @@ export function validateCandidate(input) {
   }
   if (errors.length) return { ok: false, errors };
   const entityId = country && reg ? `entity:${country}:${reg}` : `entity:isin:${isin}`;
-  const id = kind === 'listed' ? `listing:${mic}:${symbol}` : entityId;
+  // Share-class tickers such as Nasdaq Nordic "ESGR B" keep their official form for display;
+  // the id uses a dash so it stays one URL-safe token (listing:FNSE:ESGR-B).
+  const id = kind === 'listed' ? `listing:${mic}:${symbol.replace(/[ _]+/g, '-')}` : entityId;
   return { ok: true, company: {
     id, kind, name: c.name, nameKey: nameKey(c.name), entityId, securityId: kind === 'listed' ? `security:${isin}` : null,
     mic, symbol, symbolKey: symbolKey(symbol), isin, country, registrationNumber: reg, sector: c.sector,
