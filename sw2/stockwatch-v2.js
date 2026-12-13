@@ -4,6 +4,7 @@ const FILES = {
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",
   catalog: "data/dataset-catalog.json", news: "data/news-latest.json", open: "data/open-data.json",
   listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", newsU: "data/news-universe/latest.json", ms: "data/marketstack-closes-v1.json",
+  watch: "watchlist.json", onboard: "data/onboarding-registry.json",
   coverage: "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2",
 };
 const $ = (id) => document.getElementById(id);
@@ -70,21 +71,30 @@ function registryIds(d) {
   }
   return ids;
 }
+// Companies added through admin onboarding: listed ones are watchlist rows the hourly sync marks
+// with "onboarding"; unlisted ones come from the sync's registry snapshot.
+function onboarded(d, ids) {
+  const listed = (d.watch?.tickers || []).filter((x) => typeof x?.ticker === "string" && x.onboarding && !(ids && ids.has(x.ticker)));
+  const unlisted = (d.onboard?.added || []).filter((x) => x?.kind === "unlisted" && x.status === "enabled").length;
+  return { listed, unlisted, n: listed.length + unlisted };
+}
 function overviewKpis(d, rows, s) {
   const ids = registryIds(d);
-  const total = ids === null ? null : ids.size;
+  const base = ids === null ? null : ids.size;
+  const added = onboarded(d, ids);
+  const total = base === null ? null : base + added.n;
   const c = d.coverage;
   const cov = c && Number.isSafeInteger(c.universe) && c.universe >= 0 && Number.isSafeInteger(c.covered) && c.covered >= 0 && c.covered <= c.universe ? c : null;
   const priceNote = cov
     ? total === null ? `${nf(cov.covered)} priced · coverage service: ${nf(cov.universe)} listings; registry unavailable`
-      : cov.universe !== total ? `${nf(cov.covered)} priced · coverage service: ${nf(cov.universe)} listings (different registry count)`
+      : cov.universe !== base ? `${nf(cov.covered)} priced · coverage service: ${nf(cov.universe)} listings (different registry count)`
       : `${nf(cov.covered)} priced by exchange sources`
     : "Exchange price coverage unavailable";
   const h = d.health || {}, nq = h.newsQuality || {};
   const filings = d.sec || d.nasdaq ? (d.sec?.items?.length || 0) + (d.nasdaq?.items?.length || 0) : null;
   const series = d.econ || d.open ? (d.econ?.series?.length || 0) + (d.open?.series?.length || 0) : null;
   const kpis = [
-    ["Companies tracked", nf(total), priceNote],
+    ["Companies tracked", nf(total), added.n ? `${priceNote} · ${nf(added.n)} added through onboarding` : priceNote],
     ["Unusual moves", nf(s ? rows.filter((c) => Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 2).length : null), "2σ or more today"],
     ["Signals", nf(s ? s.alertsTotal ?? s.alerts?.length ?? 0 : null), "price and news alerts"],
     ["News stored", nf(nq.total ?? d.news?.totalStored ?? null), `${nf(nq.issuerLinked ?? null)} linked to the issuer`],
@@ -208,6 +218,10 @@ function buildUniverse(d) {
   for (const r of d.grid?.records || []) {
     if (seen.has(r.id)) continue; seen.add(r.id);
     out.push({ id: r.id, name: r.name || r.id, venue: MIC_VENUE[r.mic] || r.market || r.mic, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null, symbol: r.symbol });
+  }
+  for (const x of onboarded(d, seen).listed) {
+    if (seen.has(x.ticker)) continue; seen.add(x.ticker);
+    out.push({ id: x.ticker, name: x.name || x.ticker, venue: x.exchange || MIC_VENUE[x.mic] || x.mic, sector: x.sector, news: 0, c: sig.get(x.ticker) || null });
   }
   const ms = new Map((d.ms?.rows || []).map((r) => [r.listingId, r]));
   for (const u of out) if (!u.c && ms.has(u.id)) u.ms = ms.get(u.id);
