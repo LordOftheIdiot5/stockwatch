@@ -1,52 +1,52 @@
 {
-  "generated": "2026-12-13T03:39:49+00:00",
+  "generated": "2026-12-13T03:47:24+00:00",
   "meaning": "HTTP transport-level requests only; success does not establish that a feed returned usable data.",
   "providers": {
     "Yahoo prices": {
-      "requests": 163,
-      "succeeded": 161,
+      "requests": 165,
+      "succeeded": 163,
       "failed": 2,
-      "avgLatencyMs": 85.4,
+      "avgLatencyMs": 146.0,
       "errorTypes": {
         "HTTPError": 2
       },
-      "lastSuccessAt": "2026-12-13T03:39:05+00:00",
-      "lastFailureAt": "2026-12-13T03:39:03+00:00"
+      "lastSuccessAt": "2026-12-13T03:46:44+00:00",
+      "lastFailureAt": "2026-12-13T03:46:41+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 420.4,
+      "avgLatencyMs": 428.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T03:39:12+00:00",
+      "lastSuccessAt": "2026-12-13T03:46:46+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1115.4,
+      "avgLatencyMs": 1423.4,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T03:39:14+00:00",
+      "lastSuccessAt": "2026-12-13T03:46:48+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 702,
-      "succeeded": 702,
+      "requests": 710,
+      "succeeded": 710,
       "failed": 0,
-      "avgLatencyMs": 376.7,
+      "avgLatencyMs": 438.1,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T03:39:36+00:00",
+      "lastSuccessAt": "2026-12-13T03:47:14+00:00",
       "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 7084.8,
+      "avgLatencyMs": 1963.2,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T03:39:12+00:00",
+      "lastSuccessAt": "2026-12-13T03:46:46+00:00",
       "lastFailureAt": null
     }
   }

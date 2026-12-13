@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-13T00:30:44Z",
+ "generated": "2026-12-13T03:47:46Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -1042,6 +1042,11 @@
    "reason": "venue_not_in_directory"
   },
   {
+   "listingId": "1072.HK",
+   "mic": "XHKG",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "1913.HK",
    "mic": "XHKG",
    "reason": "venue_not_in_directory"
@@ -1054,6 +1059,11 @@
   {
    "listingId": "2330.TW",
    "mic": "XTAI",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "2727.HK",
+   "mic": "XHKG",
    "reason": "venue_not_in_directory"
   },
   {
@@ -1333,8 +1343,8 @@
   }
  ],
  "coverage": {
-  "listings": 163,
-  "mic": 163,
+  "listings": 165,
+  "mic": 165,
   "figi": 102
  }
 }

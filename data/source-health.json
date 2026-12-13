@@ -1,18 +1,18 @@
 {
-  "generated": "2026-12-13T03:40:05Z",
-  "latestScan": "2026-12-13T03:38:50+00:00",
+  "generated": "2026-12-13T03:47:44Z",
+  "latestScan": "2026-12-13T03:46:19+00:00",
   "scanAgeHours": 0.02,
   "contextAgeHours": 0.02,
   "priceFreshness": {
     "comparisonDate": "2026-12-11",
     "equities": {
-      "comparable": 157,
+      "comparable": 159,
       "older": 2,
       "no_volume": 2,
       "unconfirmed": 0,
       "unavailable": 2
     },
-    "total": 163,
+    "total": 165,
     "comparablePairs": 12,
     "reportedPairs": 12,
     "status": "coverage_ok",
@@ -20,12 +20,12 @@
   },
   "priceEvidence": {
     "comparisonDate": "2026-12-11",
-    "tracked": 163,
-    "priced": 161,
-    "micProvided": 25,
+    "tracked": 165,
+    "priced": 163,
+    "micProvided": 27,
     "micMissing": 138,
     "ageCalendarDays": {
-      "targetDate": 159,
+      "targetDate": 161,
       "oneDay": 0,
       "twoToThreeDays": 0,
       "fourToSevenDays": 0,
@@ -139,21 +139,21 @@
       },
       {
         "name": "HKSE",
-        "tracked": 1,
-        "priced": 1,
-        "reported": 1,
+        "tracked": 3,
+        "priced": 3,
+        "reported": 3,
         "retained": 0,
         "retainedTargetDate": 0,
-        "micProvided": 0,
+        "micProvided": 2,
         "quality": {
-          "comparable": 1,
+          "comparable": 3,
           "unconfirmed": 0,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 1,
+          "targetDate": 3,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
@@ -611,7 +611,7 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-11",
     "outcomes": {
-      "reported": 159,
+      "reported": 161,
       "insufficient_history": 1,
       "currency_mismatch": 1,
       "no_usable_chart": 2
@@ -630,7 +630,7 @@
         "no_usable_chart": 1
       },
       "HKSE": {
-        "reported": 1
+        "reported": 3
       },
       "Helsinki": {
         "reported": 2
@@ -690,16 +690,16 @@
     "notice": "Diagnostic counts only; retained observations remain excluded from fresh-price alerts. Cutoff is a conservative UTC heuristic, not exchange certification.",
     "venueSessionProbe": {
       "comparisonDate": "2026-12-11",
-      "tracked": 163,
+      "tracked": 165,
       "counts": {
         "chartUnavailable": 2,
         "barBeforeTarget": 1,
-        "barOnTarget": 160,
+        "barOnTarget": 162,
         "barAfterTarget": 0,
         "invalidTimestamp": 0,
         "localDateDiffersUtc": 0,
         "localDateBeforeTarget": 1,
-        "localDateOnTarget": 160,
+        "localDateOnTarget": 162,
         "localDateAfterTarget": 0,
         "unknownExchangeTimezone": 0,
         "barOlderThanRetained": 1,
@@ -820,18 +820,18 @@
         },
         {
           "name": "HKSE",
-          "tracked": 1,
+          "tracked": 3,
           "providerUtcEarliest": "2026-12-11",
           "providerUtcLatest": "2026-12-11",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 1,
+            "barOnTarget": 3,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 1,
+            "localDateOnTarget": 3,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
             "barOlderThanRetained": 0,
@@ -1196,8 +1196,8 @@
       "interpretation": "Provider daily-bar timestamps vs the conservative common target date. Venue-local calendar dates are informational, not proof of a completed session. Bars are not re-dated, stored as raw vendor data, or promoted to a price alert. No official venue holiday, auction cutoff, display licence or closing price is established."
     }
   },
-  "tracked": 163,
-  "priced": 161,
+  "tracked": 165,
+  "priced": 163,
   "missing": [
     {
       "ticker": "APRILA.NOTC",
@@ -1243,8 +1243,8 @@
     },
     {
       "name": "HKSE",
-      "total": 1,
-      "priced": 1,
+      "total": 3,
+      "priced": 3,
       "missing": 0
     },
     {
@@ -1344,7 +1344,7 @@
       "missing": 0
     }
   ],
-  "storedStories": 88,
+  "storedStories": 86,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
@@ -1355,74 +1355,74 @@
   },
   "sourceRequests": {
     "Yahoo prices": {
-      "requests": 163,
-      "succeeded": 161,
+      "requests": 165,
+      "succeeded": 163,
       "failed": 2,
-      "avgLatencyMs": 85.4,
+      "avgLatencyMs": 146.0,
       "errorTypes": {
         "HTTPError": 2
       },
-      "lastSuccessAt": "2026-12-13T03:39:05+00:00",
-      "lastFailureAt": "2026-12-13T03:39:03+00:00"
+      "lastSuccessAt": "2026-12-13T03:46:44+00:00",
+      "lastFailureAt": "2026-12-13T03:46:41+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 420.4,
+      "avgLatencyMs": 428.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T03:39:12+00:00",
+      "lastSuccessAt": "2026-12-13T03:46:46+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1115.4,
+      "avgLatencyMs": 1423.4,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T03:39:14+00:00",
+      "lastSuccessAt": "2026-12-13T03:46:48+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 702,
-      "succeeded": 702,
+      "requests": 710,
+      "succeeded": 710,
       "failed": 0,
-      "avgLatencyMs": 376.7,
+      "avgLatencyMs": 438.1,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T03:39:36+00:00",
+      "lastSuccessAt": "2026-12-13T03:47:14+00:00",
       "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 7084.8,
+      "avgLatencyMs": 1963.2,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T03:39:12+00:00",
+      "lastSuccessAt": "2026-12-13T03:46:46+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 5146,
-    "relevant": 3204,
+    "total": 5148,
+    "relevant": 3206,
     "review": 1713,
     "duplicates": 294,
     "issuerLinked": 525,
-    "namedReferences": 2908,
+    "namedReferences": 2910,
     "withheldFromIssuerEvents": 1713,
     "identityTiers": {
       "issuer_verified": 525,
-      "named_reference": 2908,
+      "named_reference": 2910,
       "review_candidate": 1713
     },
     "driverClassification": {
       "version": 1,
-      "classified": 992,
+      "classified": 993,
       "categories": {
         "numbers": 433,
         "prices": 15,
         "operations": 3,
-        "potential": 575,
+        "potential": 576,
         "risk": 4
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -1432,10 +1432,10 @@
       "Dividends": 60,
       "M&A": 227,
       "Guidance": 102,
-      "Contracts": 480,
+      "Contracts": 481,
       "Capital & ownership": 14,
       "Management": 212,
-      "General": 3601
+      "General": 3602
     }
   },
   "secFilings": {

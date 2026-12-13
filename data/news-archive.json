@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T03:40:05Z",
+  "generated": "2026-12-13T03:47:44Z",
   "items": [
     {
       "id": "AIR.PA:9a80d591be68735bfde56f743589acdd91d6d5a4d8ff112b3629a69059870c34",
@@ -273,6 +273,31 @@
       "sourceIssuer": null,
       "sourceFeed": null,
       "match": "unverified",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "NVDA:492cbd7ccb057caea7ae523cf2a94102700530a9a8a5fe2e16eea86379ec2320",
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "sector": "Tech & space",
+      "type": "news",
+      "headline": "“Almost 80% or More of the Cuts” Came From GPU Volumes, per Bloomberg Intelligence. Nvidia Absorbs Most of the Downgrade",
+      "english": null,
+      "publisher": "TIKR.com",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZGhsUUpKNjhHa21RbHJsMG0zbVVkLS1vdmp0MldNNmE0VzhlUVUwbXM1UVg0dTI5UjhudTNxWENfTnJwSEhHUUhHekt6RWFiLWZjYzQzbGFUWldLUzFabHJIZEdwQXF1dHJXcHRhc2NzOU1hRmlfOFFGb09nNmhGajlKWTZtQmlVVU0wUzBDVm05Tm5rVjlyRDQtOGtJdHNLV190TXh1NVJPWnNxRHhsRHd3TFdjYXdqdm5rMEZQTlFLZWVpSlFpZE1help5Z0tKZDdtR0xKQTg?oc=5",
+      "published": "2026-12-12T20:06:43Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
       "relevance": "mentioned",
       "identityReviewReason": "named headline reference only; not issuer-confirmed",
       "identityTier": "named_reference",
@@ -2418,6 +2443,36 @@
       "category": "Management",
       "driverVersion": 1,
       "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
+    },
+    {
+      "id": "2727.HK:1cfafa8471d6aad5e4dec075c6eaa6d97f70d43414bc783b7c9b0366215ce4e3",
+      "ticker": "2727.HK",
+      "name": "Shanghai Electric",
+      "sector": "Grid & energy",
+      "type": "news",
+      "headline": "Azizi Energy Signs 3,000 MW Cooperation Agreement with Shanghai Electric",
+      "english": null,
+      "publisher": "thekabultribune.com",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8xcHhTWms1UnpXR0FBU3F1U3hTQVFMY2Z2bjRvblJfXzZXY1VIUlpieTZtYVZmMHR0MWU4cUVRTmF5MkVZRnNkbkFxVUdUNEk?oc=5",
+      "published": "2026-12-11T14:51:38Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: Contracts"
+        }
+      ],
       "sourceDomain": "news.google.com",
       "priority": "high"
     },
