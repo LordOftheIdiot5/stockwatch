@@ -13,6 +13,7 @@ on:
       - 'scripts/prepare_intelligence_map.py'
       - 'scripts/intelligence-map-browser.cjs'
       - '.github/workflows/intelligence-map.yml'
+      - 'scripts/public-pages-manifest-v122.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,9 +30,12 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1
           npx playwright install --with-deps chromium
-      - name: Browser acceptance
+      - name: Browser acceptance on the published artifact
+        # Serve exactly what Pages would publish (public-pages-manifest-v122.json), so a file missing from
+        # the manifest fails here instead of in production.
         run: |
-          python3 -m http.server 8768 --bind 127.0.0.1 >/tmp/sw-map.log 2>&1 &
+          python3 scripts/build_public_pages_v122.py --out "$RUNNER_TEMP/public"
+          python3 -m http.server 8768 --bind 127.0.0.1 --directory "$RUNNER_TEMP/public" >/tmp/sw-map.log 2>&1 &
           sleep 1
           mkdir -p "$RUNNER_TEMP/map-shots"
           node scripts/intelligence-map-browser.cjs http://127.0.0.1:8768 "$RUNNER_TEMP/map-shots"
