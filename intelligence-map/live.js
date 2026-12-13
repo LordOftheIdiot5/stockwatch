@@ -65,7 +65,7 @@
   function start() {
     var i = 0;
     (function next() {
-      if (i >= files.length) return;
+      if (i >= files.length) { window.NORDL_MAP_READY = true; document.dispatchEvent(new Event("nordl-map-ready")); return; }
       var s = document.createElement("script");
       s.src = files[i++];
       s.onload = next;

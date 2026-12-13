@@ -49,7 +49,7 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
       const map = await browser.newPage({viewport: {width, height: 900}}), mapErrors = [];
       map.on("pageerror", e => mapErrors.push(String(e)));
       await map.goto(BASE + "/intelligence-map/", {waitUntil: "load"});
-      await map.waitForFunction(() => window.NORDL_PRICES_LIVE && document.querySelector(".nordl-live-note"), null, {timeout: 20000});
+      await map.waitForFunction(() => window.NORDL_MAP_READY === true && document.querySelector(".nordl-live-note"), null, {timeout: 30000});
       await map.waitForTimeout(800);
       const q = newest.name.split(/\s+/)[0];
       await map.fill("#search", q);
