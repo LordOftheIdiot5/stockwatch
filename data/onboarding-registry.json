@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
   "signed": false,
-  "generation": 31,
+  "generation": 34,
   "added": [
     {
       "id": "entity:CH:CHE193138454",
@@ -39,6 +39,18 @@
       "sector": "Pharma & medtech",
       "status": "enabled",
       "admittedGeneration": 28
+    },
+    {
+      "id": "entity:FR:812878742",
+      "kind": "unlisted",
+      "name": "Exotec SAS",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "FR",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 34
     },
     {
       "id": "entity:NO:814630722",
@@ -159,6 +171,30 @@
       "sector": "Construction",
       "status": "enabled",
       "admittedGeneration": 6
+    },
+    {
+      "id": "listing:XHKG:1072",
+      "kind": "listed",
+      "name": "Dongfang Electric Corporation Limited",
+      "mic": "XHKG",
+      "symbol": "1072",
+      "isin": "CNE100000304",
+      "country": "CN",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 33
+    },
+    {
+      "id": "listing:XHKG:2727",
+      "kind": "listed",
+      "name": "Shanghai Electric Group Company Limited",
+      "mic": "XHKG",
+      "symbol": "2727",
+      "isin": "CNE100000437",
+      "country": "CN",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 32
     },
     {
       "id": "listing:XKRX:000660",
@@ -389,6 +425,10 @@
     {
       "registry": "entity:FR:788627198",
       "existing": "wandercraft"
+    },
+    {
+      "registry": "entity:FR:812878742",
+      "existing": "exotec"
     },
     {
       "registry": "entity:NO:916922140",
