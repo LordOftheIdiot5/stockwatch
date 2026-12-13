@@ -42,20 +42,22 @@ VENUES = {
 }
 LEGAL = {"ASA", "AS", "AB", "PUBL", "PLC", "INC", "LTD", "LIMITED", "AG", "SE", "OYJ", "ABP", "NV", "SA",
          "SPA", "CORP", "CORPORATION", "CO", "COMPANY", "HOLDING", "HOLDINGS", "GROUP", "GMBH", "KGAA", "BV", "LLC"}
+# Extra company forms stripped only when matching unlisted cards (not part of the worker's nameKey).
+CARD_LEGAL = LEGAL | {"SAS", "SASU", "SARL", "SRL", "SL", "SLU", "SF", "HF", "KF", "IKS", "OY", "APS", "KG", "PTE", "PTY"}
 
 
-def name_key(name):
-    """Same rule as worker/onboarding/identity.js nameKey."""
+def name_key(name, legal=LEGAL):
+    """Same rule as worker/onboarding/identity.js nameKey (with the default suffix list)."""
     ascii_ = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode()
     words = re.sub(r"[^A-Z0-9]+", " ", ascii_.upper().replace("&", " AND ")).split()
-    while len(words) > 1 and words[-1] in LEGAL:
+    while len(words) > 1 and words[-1] in legal:
         words.pop()
     return " ".join(words)
 
 
 def short_name(name):
     words = str(name).split()
-    while len(words) > 1 and words[-1].upper().strip(".()") in LEGAL | {"(PUBL)"}:
+    while len(words) > 1 and words[-1].upper().strip(".()") in CARD_LEGAL | {"(PUBL)"}:
         words.pop()
     return " ".join(words)
 
@@ -63,7 +65,7 @@ def short_name(name):
 def same_name(alias, key):
     """Exact name key, or a curated alias of 2+ words that appears whole inside the registry
     name ("Swedish Implant Technology" in "SIT Swedish Implant Technology AB")."""
-    a = name_key(alias)
+    a = name_key(alias, CARD_LEGAL)
     return a == key or (len(a.split()) >= 2 and f" {a} " in f" {key} ")
 
 
@@ -133,12 +135,17 @@ def sync(doc, watch, unlisted):
     companies = [x for x in unlisted["companies"] if not (x.get("onboarding") and x["onboarding"] not in live)]
     report["removed"] += [x["id"] for x in unlisted["companies"] if x not in companies]
     for c in (c for c in added if c["kind"] == "unlisted"):
-        if any(x.get("onboarding") == c["id"] for x in companies):
-            continue
-        key = name_key(c["name"])
-        same = next((x for x in companies if any(same_name(a, key) for a in x.get("aliases", []))), None)
+        key = name_key(c["name"], CARD_LEGAL)
+        same = next((x for x in companies if not x.get("onboarding")
+                     and any(same_name(a, key) for a in x.get("aliases", []))), None)
         if same:
+            # A curated card exists: link to it, and drop any card an earlier sync made for this company.
+            own = [x for x in companies if x.get("onboarding") == c["id"]]
+            companies = [x for x in companies if x not in own]
+            report["removed"] += [x["id"] for x in own]
             report["linked"].append({"registry": c["id"], "existing": same["id"]})
+            continue
+        if any(x.get("onboarding") == c["id"] for x in companies):
             continue
         ident = slug(c["name"])
         while any(x["id"] == ident for x in companies):
