@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-13T04:15:04.994162+00:00",
+  "attemptedAt": "2026-12-13T05:16:06.445121+00:00",
   "items": [
     {
       "id": "web-67376fc264872efda1ccf28d55f572038b3faa7ed9ca8a9d84d730f719e47e07",
@@ -225,7 +225,7 @@
     {
       "id": "web-e3a1f43eb765d5cace7d94dff44ac887fb69ae0a22a8d8a7204feaa54af60333",
       "company": "exotec",
-      "date": "2026-11-27T06:50:04+00:00",
+      "date": "2026-11-27T08:00:00+00:00",
       "category": "General",
       "title": "Fnac Darty enlists Exotec to deploy refurbished Skypod automation system at its Massy site near Paris",
       "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQW1SZXM4MXpkR25Jem5jM1dMSUhSazJQbFhURFh1QUg4dmJ0V1BTSXJBQ0hLOHNPWV95MmRjM0F0aWN0ZEpnRDFoVFFGck40UDlVbjJ0ZjBFd1pwVWw2dXpJMEd1bHViZDhPM3ZIVXBHMVdUUWV3ZGZZZGpOY3VnWFZ5STdCekpNMmNwS3ZGWWJQUlR6M0Fub2ozYVU5TEEwdUJvcWVEUUxmelRYS3FTSUJhMVlGS3JVaHdDY1RrcVpuWDIwU1lhMzRXS0w3QnN4RVUxb3JYQ0dYYzg1eXh0eks5QUVNUE4w?oc=5",
@@ -1243,7 +1243,7 @@
     },
     "agile": {
       "status": "named_references_observed",
-      "freshNamedReferences": 7,
+      "freshNamedReferences": 5,
       "retainedReferences": 11
     },
     "sitegeist": {
@@ -1267,94 +1267,118 @@
       "retainedReferences": 9
     },
     "saga": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 2
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 429
     },
     "wandercraft": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 1
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 1,
+      "httpStatus": 429
     },
     "1x": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "robco": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 2
+      "retainedReferences": 2,
+      "httpStatus": 429
     },
     "lovable": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 3
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 3,
+      "httpStatus": 429
     },
     "mistral": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "helsing": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 2
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 429
     },
     "monumental": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "iceye": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 8,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "quantum-systems": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 9,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 7,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 5,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "sykehusbygg-hf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "bane-nor-sf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "consto": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
+    },
+    "monumental-b-v": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 0,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
