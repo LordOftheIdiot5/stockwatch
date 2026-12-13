@@ -1,52 +1,55 @@
 {
-  "generated": "2026-12-13T00:14:40+00:00",
+  "generated": "2026-12-13T00:21:11+00:00",
   "meaning": "HTTP transport-level requests only; success does not establish that a feed returned usable data.",
   "providers": {
     "Yahoo prices": {
       "requests": 162,
       "succeeded": 160,
       "failed": 2,
-      "avgLatencyMs": 89.9,
+      "avgLatencyMs": 72.8,
       "errorTypes": {
         "HTTPError": 2
       },
-      "lastSuccessAt": "2026-12-13T00:14:06+00:00",
-      "lastFailureAt": "2026-12-13T00:14:04+00:00"
+      "lastSuccessAt": "2026-12-13T00:20:31+00:00",
+      "lastFailureAt": "2026-12-13T00:20:30+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 396.2,
+      "avgLatencyMs": 448.0,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T00:14:11+00:00",
+      "lastSuccessAt": "2026-12-13T00:20:35+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1528.0,
+      "avgLatencyMs": 1449.7,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T00:14:12+00:00",
+      "lastSuccessAt": "2026-12-13T00:20:36+00:00",
       "lastFailureAt": null
     },
     "Google News": {
       "requests": 698,
-      "succeeded": 698,
-      "failed": 0,
-      "avgLatencyMs": 362.1,
-      "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T00:14:34+00:00",
-      "lastFailureAt": null
+      "succeeded": 695,
+      "failed": 3,
+      "avgLatencyMs": 352.5,
+      "errorTypes": {
+        "HTTPError": 2,
+        "URLError": 1
+      },
+      "lastSuccessAt": "2026-12-13T00:20:56+00:00",
+      "lastFailureAt": "2026-12-13T00:21:04+00:00"
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 4459.8,
+      "avgLatencyMs": 2731.6,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-13T00:14:10+00:00",
+      "lastSuccessAt": "2026-12-13T00:20:34+00:00",
       "lastFailureAt": null
     }
   }
