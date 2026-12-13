@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-13T16:23:14.096672+00:00",
+  "attemptedAt": "2026-12-13T17:23:32.266159+00:00",
   "items": [
     {
       "id": "web-67376fc264872efda1ccf28d55f572038b3faa7ed9ca8a9d84d730f719e47e07",
@@ -322,13 +322,13 @@
       "dateType": "reported publication time"
     },
     {
-      "id": "web-f599c9792f582f693071069c36e099b6cef065f42565296892c7f4a88b6c6c7a",
+      "id": "web-9c242e07aa865832c22f1161d1b354489fa6896a2c70ba219539c7be0517ac89",
       "company": "robco",
-      "date": "2026-12-11T16:02:52+00:00",
+      "date": "2026-12-11T16:49:43+00:00",
       "category": "General",
       "title": "RobCo survey finds automation is becoming the business default",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTGx1X3FNQmd2NEM4anE0WjVGRnFONWtlQ1lCS3o1N3d3MnRLQW54d2dQYW9US3dWYU4tNXdqZzBPQy0wWjJaT2cwR2dCandHU28xeDRjd0ZTcmJ4TnZ5SkF6bXBBTUlEMUlURElIT01EeldnekQ2UmJ6ZXVzSTZVWTRZOG13dWliWWdqajgzQTNQUXg4R1dSVUlESUY4dnA2OVlzeDV2TGxFVnFpdUxpSlVLMDN4dkE?oc=5",
-      "publisher": "DC Velocity",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNSkZ5X09RNndleURSVFNoQkxMdVZQVGh1RHp1eUhfSDN2N2tXOGxrNXFvdHJTc083aHFXdEZKVnRZMUZFU3dYVE1IVU9Cbi1ZZ1l3OWRkYVZwRnBHWlZGejhfUmlsWl9rNnNDSl80X19kQjBfLVB2c1lmNDR4V09JM08wUjZseG9kWl8tcmZhR0F2TGo2Y2tOS1luTWdnSzE0dThzTjgxOGthMTcxVFd3cEY2VjlZVTJ5MEE3cDRhQQ?oc=5",
+      "publisher": "The Supply Chain Xchange",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -388,6 +388,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-f57e701051300e0f55fbbee3a1e5835a699739615116512bb76c3fe5dc092316",
+      "company": "mistral",
+      "date": "2026-12-11T08:00:00+00:00",
+      "category": "General",
+      "title": "Mistral AI Raises €3B, Reaches $24B Valuation",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQk9NWkhpUUhCRzctc0NTOExlaGF5Y2FYVTJlX295ZzQyRmktdG1HR20tRm42WUFPbkk2OEhZYVFPZDZjd3B2di02YV9JWjM4X0FYb3JsUFY1bVgtWUc3NV9CaHZFc1hUdWR2TzcyOTBlbWlBaVVvY01aaUQ1NXVpcGQ0THlLdkl1Y2VsZTlfT2pEWFJELW1feQ?oc=5",
+      "publisher": "Channel Insider",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-1c88befe7e3c94b78e983043b7b5abdf95129080ca5b18069b800dd60b73bc0c",
       "company": "mistral",
       "date": "2026-12-10T18:42:44+00:00",
@@ -417,17 +428,6 @@
       "title": "FORGIS Releases CAFE Benchmark as 20M-Parameter Saturn Outperforms Mistral AI’s Timestral-209M in Industrial Anomaly Detection + Video",
       "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE95al9FTXBOWXB6T1ZMajJwX2hMWkNsR2t5N1lfS0dkMVdxeUhtMkxleXdXeGI0MThLTnNv?oc=5",
       "publisher": "Howl.Link",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-f57e701051300e0f55fbbee3a1e5835a699739615116512bb76c3fe5dc092316",
-      "company": "mistral",
-      "date": "2026-12-10T08:00:00+00:00",
-      "category": "General",
-      "title": "Mistral AI Raises €3B, Reaches $24B Valuation",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQk9NWkhpUUhCRzctc0NTOExlaGF5Y2FYVTJlX295ZzQyRmktdG1HR20tRm42WUFPbkk2OEhZYVFPZDZjd3B2di02YV9JWjM4X0FYb3JsUFY1bVgtWUc3NV9CaHZFc1hUdWR2TzcyOTBlbWlBaVVvY01aaUQ1NXVpcGQ0THlLdkl1Y2VsZTlfT2pEWFJELW1feQ?oc=5",
-      "publisher": "Channel Insider",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1271,8 +1271,8 @@
       "retainedReferences": 0
     },
     "robco": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 2
     },
     "lovable": {
