@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-13T17:32:49+00:00",
+ "generated": "2026-12-13T17:49:33+00:00",
  "tickers": 165,
- "marketPct": -0.45,
- "marketSampleSize": 159,
+ "marketPct": -0.46,
+ "marketSampleSize": 158,
  "marketComparisonDate": "2026-12-11",
  "priceDiagnostics": {
   "comparisonDate": "2026-12-11",
   "outcomes": {
-   "reported": 161,
-   "insufficient_history": 1,
+   "reported": 160,
+   "insufficient_history": 2,
    "currency_mismatch": 1,
    "no_usable_chart": 2
   },
@@ -66,7 +66,8 @@
     "reported": 2
    },
    "Stockholm": {
-    "reported": 42,
+    "reported": 41,
+    "insufficient_history": 1,
     "currency_mismatch": 1
    },
    "Swiss": {
@@ -82,7 +83,7 @@
     "reported": 20
    }
   },
-  "retainedTargetDateObservedAfterCutoff": 0,
+  "retainedTargetDateObservedAfterCutoff": 1,
   "notice": "Diagnostic counts only; retained observations remain excluded from fresh-price alerts. Cutoff is a conservative UTC heuristic, not exchange certification.",
   "venueSessionProbe": {
    "comparisonDate": "2026-12-11",
@@ -669,10 +670,10 @@
    "medianVolume": 84685,
    "rvol": 1.19,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.86,
-   "excessSigma": -1.9
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.85,
+   "excessSigma": -1.89
   },
   {
    "ticker": "PROXI.OL",
@@ -722,9 +723,9 @@
    "medianVolume": 6242015,
    "rvol": 1.83,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -10.59,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -10.58,
    "excessSigma": -0.91
   },
   {
@@ -775,10 +776,10 @@
    "medianVolume": 22422,
    "rvol": 0.57,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.48,
-   "excessSigma": 0.79
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.49,
+   "excessSigma": 0.8
   },
   {
    "ticker": "SALM.OL",
@@ -828,10 +829,10 @@
    "medianVolume": 226956,
    "rvol": 1.21,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.59,
-   "excessSigma": -0.78,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.58,
+   "excessSigma": -0.77,
    "short": {
     "percent": 0.8,
     "previous": 0.76,
@@ -889,9 +890,9 @@
    "medianVolume": 1911,
    "rvol": 1.26,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.11,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.1,
    "excessSigma": -0.42
   },
   {
@@ -942,9 +943,9 @@
    "medianVolume": 1570678,
    "rvol": 0.45,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.34,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.33,
    "excessSigma": -0.29,
    "short": {
     "percent": 2.94,
@@ -1003,10 +1004,10 @@
    "medianVolume": 211,
    "rvol": 1.44,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.81,
-   "excessSigma": -0.21
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.8,
+   "excessSigma": -0.2
   },
   {
    "ticker": "KLDVK.OL",
@@ -1056,9 +1057,9 @@
    "medianVolume": 15410,
    "rvol": 0.54,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.17,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.16,
    "excessSigma": -0.03
   },
   {
@@ -1109,7 +1110,7 @@
    "medianVolume": 279,
    "rvol": 0.0,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
    "lastValidMovement": {
     "ticker": "AFISH.OL",
     "name": "Arctic Fish",
@@ -1173,9 +1174,9 @@
    "medianVolume": 5984,
    "rvol": 0.54,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.45,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.46,
    "excessSigma": null
   },
   {
@@ -1257,9 +1258,9 @@
    "medianVolume": 4689134,
    "rvol": 1.21,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.47,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.46,
    "excessSigma": -0.7
   },
   {
@@ -1326,10 +1327,10 @@
    "medianVolume": 62805,
    "rvol": 2.22,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.5,
-   "excessSigma": -0.46
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.49,
+   "excessSigma": -0.45
   },
   {
    "ticker": "STB.OL",
@@ -1379,9 +1380,9 @@
    "medianVolume": 477036,
    "rvol": 2.39,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.68,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.67,
    "excessSigma": -2.35
   },
   {
@@ -1432,9 +1433,9 @@
    "medianVolume": 33947,
    "rvol": 2.26,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -3.66,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -3.65,
    "excessSigma": -1.29
   },
   {
@@ -1485,10 +1486,10 @@
    "medianVolume": 254925,
    "rvol": 0.99,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.0,
-   "excessSigma": -1.02
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.99,
+   "excessSigma": -1.01
   },
   {
    "ticker": "SBNOR.OL",
@@ -1538,10 +1539,10 @@
    "medianVolume": 82306,
    "rvol": 1.82,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.66,
-   "excessSigma": -0.63
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.65,
+   "excessSigma": -0.62
   },
   {
    "ticker": "AZA.ST",
@@ -1591,10 +1592,10 @@
    "medianVolume": 237207,
    "rvol": 1.02,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.67,
-   "excessSigma": -0.4
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.66,
+   "excessSigma": -0.39
   },
   {
    "ticker": "NOBA.ST",
@@ -1644,10 +1645,10 @@
    "medianVolume": 746353,
    "rvol": 0.89,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.73,
-   "excessSigma": -0.33
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.72,
+   "excessSigma": -0.32
   },
   {
    "ticker": "MORROW.ST",
@@ -1697,10 +1698,10 @@
    "medianVolume": 812764,
    "rvol": 0.88,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.67,
-   "excessSigma": 0.3
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.68,
+   "excessSigma": 0.31
   },
   {
    "ticker": "HOFI.ST",
@@ -1750,9 +1751,9 @@
    "medianVolume": 104919,
    "rvol": 0.67,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.44,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.43,
    "excessSigma": -0.28
   },
   {
@@ -1803,10 +1804,10 @@
    "medianVolume": 683763,
    "rvol": 0.83,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.19,
-   "excessSigma": -0.26
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.18,
+   "excessSigma": -0.24
   },
   {
    "ticker": "INVE-B.ST",
@@ -1856,10 +1857,10 @@
    "medianVolume": 2579167,
    "rvol": 1.08,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.21,
-   "excessSigma": -0.16
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.2,
+   "excessSigma": -0.15
   },
   {
    "ticker": "AVARDA.ST",
@@ -1909,9 +1910,9 @@
    "medianVolume": 68067,
    "rvol": 1.2,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.24,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.25,
    "excessSigma": 0.14
   },
   {
@@ -1962,10 +1963,10 @@
    "medianVolume": 84962,
    "rvol": 0.81,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.04,
-   "excessSigma": 0.05
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.05,
+   "excessSigma": 0.07
   },
   {
    "ticker": "QLIRO.ST",
@@ -2015,9 +2016,9 @@
    "medianVolume": 51053,
    "rvol": 0.06,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.45,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.46,
    "excessSigma": null
   },
   {
@@ -2100,9 +2101,9 @@
    "medianVolume": 227250,
    "rvol": 1.06,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.18,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.17,
    "excessSigma": -0.65,
    "short": {
     "percent": 0,
@@ -2179,9 +2180,9 @@
    "medianVolume": 105649,
    "rvol": 1.56,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.75,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.74,
    "excessSigma": -0.41
   },
   {
@@ -2250,10 +2251,10 @@
    "medianVolume": 1075826,
    "rvol": 1.8,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.29,
-   "excessSigma": 0.18
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.3,
+   "excessSigma": 0.19
   },
   {
    "ticker": "GRK.HE",
@@ -2305,9 +2306,9 @@
    "medianVolume": 48250,
    "rvol": 1.24,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -3.72,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -3.71,
    "excessSigma": -1.7
   },
   {
@@ -2358,9 +2359,9 @@
    "medianVolume": 703844,
    "rvol": 1.08,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.57,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.58,
    "excessSigma": 0.86
   },
   {
@@ -2413,10 +2414,10 @@
    "medianVolume": 641104,
    "rvol": 0.84,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.87,
-   "excessSigma": 0.68
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.88,
+   "excessSigma": 0.69
   },
   {
    "ticker": "AFG.OL",
@@ -2466,10 +2467,10 @@
    "medianVolume": 65400,
    "rvol": 1.23,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.68,
-   "excessSigma": 0.59
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.69,
+   "excessSigma": 0.6
   },
   {
    "ticker": "PEAB-B.ST",
@@ -2521,9 +2522,9 @@
    "medianVolume": 290794,
    "rvol": 1.57,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.55,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.56,
    "excessSigma": 0.39
   },
   {
@@ -2574,10 +2575,10 @@
    "medianVolume": 18504,
    "rvol": 1.07,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.53,
-   "excessSigma": -0.35
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.52,
+   "excessSigma": -0.34
   },
   {
    "ticker": "MGNS.L",
@@ -2629,10 +2630,10 @@
    "medianVolume": 81667,
    "rvol": 1.53,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.31,
-   "excessSigma": 0.2
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.32,
+   "excessSigma": 0.21
   },
   {
    "ticker": "HOT.DE",
@@ -2684,65 +2685,10 @@
    "medianVolume": 43506,
    "rvol": 0.65,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.52,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.51,
    "excessSigma": -0.19
-  },
-  {
-   "ticker": "LMGAB.ST",
-   "name": "Linjemontage i Grästorp",
-   "sector": "Construction",
-   "exchange": "Stockholm",
-   "currency": "SEK",
-   "thin": false,
-   "spark": [
-    46.95,
-    46.5,
-    48.0,
-    50.3,
-    49.1,
-    48.8,
-    48.5,
-    47.6,
-    47.78,
-    48.46,
-    47.82,
-    47.26,
-    46.78,
-    46.8,
-    47.54,
-    46.66,
-    46.62,
-    46.4,
-    48.0,
-    53.8,
-    58.5,
-    54.0,
-    54.05,
-    57.35,
-    58.15,
-    56.25,
-    55.6,
-    57.7,
-    56.45,
-    56.5
-   ],
-   "stories": [],
-   "isin": "SE0030361606",
-   "mic": "XSTO",
-   "date": "2026-12-11",
-   "close": 56.5,
-   "changePct": 0.09,
-   "sigma": 0.02,
-   "volume": 34464,
-   "medianVolume": 57543,
-   "rvol": 0.6,
-   "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.54,
-   "excessSigma": 0.12
   },
   {
    "ticker": "RAIL.ST",
@@ -2792,10 +2738,10 @@
    "medianVolume": 11417,
    "rvol": 0.36,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.13,
-   "excessSigma": 0.09
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.14,
+   "excessSigma": 0.1
   },
   {
    "ticker": "SKA-B.ST",
@@ -2845,10 +2791,10 @@
    "medianVolume": 868166,
    "rvol": 1.4,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.07,
-   "excessSigma": 0.05
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.08,
+   "excessSigma": 0.06
   },
   {
    "ticker": "VEI.OL",
@@ -2898,10 +2844,10 @@
    "medianVolume": 91049,
    "rvol": 0.54,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.03,
-   "excessSigma": 0.03
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.04,
+   "excessSigma": 0.04
   },
   {
    "ticker": "QBEN.ST",
@@ -2951,9 +2897,64 @@
    "medianVolume": 42067,
    "rvol": 1.39,
    "priceStatus": "reported",
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.46,
+   "excessSigma": null
+  },
+  {
+   "ticker": "LMGAB.ST",
+   "name": "Linjemontage i Grästorp",
+   "sector": "Construction",
+   "exchange": "Stockholm",
+   "mic": "XSTO",
+   "isin": "SE0030361606",
+   "onboarding": "listing:XSTO:LMGAB",
+   "date": "2026-12-11",
+   "close": 56.5,
+   "currency": "SEK",
+   "spark": [
+    46.95,
+    46.5,
+    48.0,
+    50.3,
+    49.1,
+    48.8,
+    48.5,
+    47.6,
+    47.78,
+    48.46,
+    47.82,
+    47.26,
+    46.78,
+    46.8,
+    47.54,
+    46.66,
+    46.62,
+    46.4,
+    48.0,
+    53.8,
+    58.5,
+    54.0,
+    54.05,
+    57.35,
+    58.15,
+    56.25,
+    55.6,
+    57.7,
+    56.45,
+    56.5
+   ],
+   "changePct": 0.09,
+   "sigma": 0.02,
+   "volume": 34464,
+   "medianVolume": 57543,
+   "rvol": 0.6,
+   "stories": [],
+   "priceStatus": "retained",
    "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.45,
+   "marketPct": null,
+   "excessPct": null,
    "excessSigma": null
   },
   {
@@ -3035,9 +3036,9 @@
    "medianVolume": 482104,
    "rvol": 0.98,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.46,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.45,
    "excessSigma": -0.47
   },
   {
@@ -3104,9 +3105,78 @@
    "medianVolume": 5949152,
    "rvol": 0.73,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.1,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.09,
+   "excessSigma": -0.05
+  },
+  {
+   "ticker": "1AST.DE",
+   "name": "ASTA Energy Solutions",
+   "sector": "Grid & energy",
+   "exchange": "XETRA",
+   "currency": "EUR",
+   "thin": true,
+   "spark": [
+    48.5,
+    50.0,
+    49.9,
+    47.9,
+    49.6,
+    51.0,
+    50.8,
+    52.4,
+    50.2,
+    47.3,
+    47.6,
+    48.6,
+    44.9,
+    43.0,
+    38.8,
+    41.6,
+    39.9,
+    37.8,
+    39.7,
+    41.4,
+    42.8,
+    43.5,
+    47.0,
+    47.4,
+    45.1,
+    44.7,
+    44.2,
+    44.4,
+    42.5,
+    42.2
+   ],
+   "stories": [
+    {
+     "kind": "news",
+     "key": "web:https://news.google.com/rss/articles/CBMibEFVX3lxTE5QS20wVV84N19Vc21jNE5EeFN1YXFzU25xcFlncW45bkhkQWp1NXhFMHNyWlVlZjZEUTZaYVlCU1RiX3plVVBmMERMUmhrNUxhWlYySDhSM0hrZUFzbmhtYk9UTzNMSkpHR1NWdg?oc=5",
+     "headline": "ASTA Energy Solutions AG (1AST.HA) Analyst insights, Price targets and Recommendations",
+     "english": null,
+     "lang": "en",
+     "publisher": "Yahoo Finance Australia",
+     "score": 2,
+     "material": 2,
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5QS20wVV84N19Vc21jNE5EeFN1YXFzU25xcFlncW45bkhkQWp1NXhFMHNyWlVlZjZEUTZaYVlCU1RiX3plVVBmMERMUmhrNUxhWlYySDhSM0hrZUFzbmhtYk9UTzNMSkpHR1NWdg?oc=5",
+     "published": "Sat, 12 Dec 2026 23:54:09 GMT",
+     "fresh": true,
+     "identityTier": "named_reference",
+     "identityReviewReason": "named headline reference only; not issuer-confirmed"
+    }
+   ],
+   "date": "2026-12-11",
+   "close": 42.2,
+   "changePct": -0.71,
+   "sigma": -0.15,
+   "volume": 22681,
+   "medianVolume": 36917,
+   "rvol": 0.61,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.25,
    "excessSigma": -0.05
   },
   {
@@ -3173,9 +3243,9 @@
    "medianVolume": 558935,
    "rvol": 0.94,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.78,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.79,
    "excessSigma": 0.38,
    "short": {
     "percent": 6.33,
@@ -3185,75 +3255,6 @@
     "largest": "JPMORGAN ASSET MANAGEMENT (UK) LIMITED",
     "largestPercent": 3.42
    }
-  },
-  {
-   "ticker": "S92.DE",
-   "name": "SMA Solar",
-   "sector": "Grid & energy",
-   "exchange": "XETRA",
-   "currency": "EUR",
-   "thin": false,
-   "spark": [
-    48.84,
-    51.0,
-    54.15,
-    49.08,
-    51.15,
-    49.4,
-    47.96,
-    48.24,
-    49.32,
-    45.26,
-    47.66,
-    46.82,
-    45.44,
-    45.62,
-    43.1,
-    44.2,
-    43.02,
-    42.2,
-    44.16,
-    47.52,
-    48.64,
-    51.65,
-    51.8,
-    53.4,
-    51.85,
-    51.05,
-    49.16,
-    49.86,
-    49.88,
-    49.74
-   ],
-   "stories": [
-    {
-     "kind": "news",
-     "key": "web:https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmV3Yy16SlNjdUxlNkdTdjlMRm51WmFrS21keF9NNHNpZHpsenBvN1N2NWJTREVyb3pxQmRUYkNYMFhkdzdYUkpMUC1SeklOVDY4NzNfT1NLRHFscTFqSW5KOE1mZGlVeVVYYmxiM3pER28zaDZaV2k4U2MxUEtJeWtsQ1ZJcHNWRUM1ekU0RWh4UUhvc2JDZHcySld1bXNUSXQwb2pIYlctUl9USG5qZFFFbGdmMXc?oc=5",
-     "headline": "SMA Solar narrows 2026 guidance to upper half of ranges By Investing.com",
-     "english": null,
-     "lang": "en",
-     "publisher": "Investing.com India",
-     "score": 1,
-     "material": 2,
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmV3Yy16SlNjdUxlNkdTdjlMRm51WmFrS21keF9NNHNpZHpsenBvN1N2NWJTREVyb3pxQmRUYkNYMFhkdzdYUkpMUC1SeklOVDY4NzNfT1NLRHFscTFqSW5KOE1mZGlVeVVYYmxiM3pER28zaDZaV2k4U2MxUEtJeWtsQ1ZJcHNWRUM1ekU0RWh4UUhvc2JDZHcySld1bXNUSXQwb2pIYlctUl9USG5qZFFFbGdmMXc?oc=5",
-     "published": "Sat, 12 Dec 2026 02:18:51 GMT",
-     "fresh": false,
-     "identityTier": "named_reference",
-     "identityReviewReason": "named headline reference only; not issuer-confirmed"
-    }
-   ],
-   "date": "2026-12-11",
-   "close": 49.74,
-   "changePct": -0.28,
-   "sigma": -0.08,
-   "volume": 54091,
-   "medianVolume": 87596,
-   "rvol": 0.62,
-   "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.17,
-   "excessSigma": 0.05
   },
   {
    "ticker": "BONHR.OL",
@@ -3303,10 +3304,10 @@
    "medianVolume": 32906,
    "rvol": 0.5,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.6,
-   "excessSigma": -1.37
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.59,
+   "excessSigma": -1.36
   },
   {
    "ticker": "BHEL.NS",
@@ -3358,10 +3359,10 @@
    "medianVolume": 6873178,
    "rvol": 1.36,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.49,
-   "excessSigma": 0.83
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.5,
+   "excessSigma": 0.84
   },
   {
    "ticker": "VWS.CO",
@@ -3411,10 +3412,10 @@
    "medianVolume": 3307456,
    "rvol": 1.1,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -4.08,
-   "excessSigma": -0.76
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -4.07,
+   "excessSigma": -0.75
   },
   {
    "ticker": "034020.KS",
@@ -3466,10 +3467,63 @@
    "medianVolume": 2146997,
    "rvol": 0.88,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -3.95,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -3.94,
    "excessSigma": -0.72
+  },
+  {
+   "ticker": "CLOUD.OL",
+   "name": "Cloudberry",
+   "sector": "Grid & energy",
+   "exchange": "Oslo",
+   "currency": "NOK",
+   "thin": false,
+   "spark": [
+    12.6,
+    12.42,
+    12.86,
+    13.02,
+    13.0,
+    12.82,
+    12.9,
+    13.1,
+    13.26,
+    13.18,
+    12.98,
+    12.94,
+    12.88,
+    12.92,
+    12.74,
+    12.88,
+    12.74,
+    12.84,
+    13.04,
+    12.86,
+    12.9,
+    12.72,
+    12.78,
+    12.8,
+    12.8,
+    12.74,
+    12.7,
+    12.74,
+    12.66,
+    12.68
+   ],
+   "stories": [],
+   "date": "2026-12-11",
+   "close": 12.68,
+   "changePct": 0.16,
+   "sigma": 0.18,
+   "volume": 245280,
+   "medianVolume": 149427,
+   "rvol": 1.64,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.62,
+   "excessSigma": 0.7
   },
   {
    "ticker": "CEZ.PR",
@@ -3521,10 +3575,10 @@
    "medianVolume": 76799,
    "rvol": 0.73,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.38,
-   "excessSigma": -0.71
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.37,
+   "excessSigma": -0.7
   },
   {
    "ticker": "ALPER.PA",
@@ -3575,63 +3629,10 @@
    "medianVolume": 1337,
    "rvol": 1.35,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.17,
-   "excessSigma": -0.7
-  },
-  {
-   "ticker": "CLOUD.OL",
-   "name": "Cloudberry",
-   "sector": "Grid & energy",
-   "exchange": "Oslo",
-   "currency": "NOK",
-   "thin": false,
-   "spark": [
-    12.6,
-    12.42,
-    12.86,
-    13.02,
-    13.0,
-    12.82,
-    12.9,
-    13.1,
-    13.26,
-    13.18,
-    12.98,
-    12.94,
-    12.88,
-    12.92,
-    12.74,
-    12.88,
-    12.74,
-    12.84,
-    13.04,
-    12.86,
-    12.9,
-    12.72,
-    12.78,
-    12.8,
-    12.8,
-    12.74,
-    12.7,
-    12.74,
-    12.66,
-    12.68
-   ],
-   "stories": [],
-   "date": "2026-12-11",
-   "close": 12.68,
-   "changePct": 0.16,
-   "sigma": 0.18,
-   "volume": 245280,
-   "medianVolume": 149427,
-   "rvol": 1.64,
-   "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.61,
-   "excessSigma": 0.69
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.16,
+   "excessSigma": -0.69
   },
   {
    "ticker": "4DS.DE",
@@ -3681,10 +3682,10 @@
    "medianVolume": 1269,
    "rvol": 0.24,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.76,
-   "excessSigma": -0.65
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.75,
+   "excessSigma": -0.64
   },
   {
    "ticker": "DSPW.PR",
@@ -3736,9 +3737,9 @@
    "medianVolume": 10188,
    "rvol": 0.54,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.85,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.86,
    "excessSigma": 0.64
   },
   {
@@ -3789,10 +3790,10 @@
    "medianVolume": 1159759,
    "rvol": 1.19,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.21,
-   "excessSigma": 0.54
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.22,
+   "excessSigma": 0.55
   },
   {
    "ticker": "ELI.BR",
@@ -3842,10 +3843,10 @@
    "medianVolume": 119518,
    "rvol": 1.37,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.73,
-   "excessSigma": 0.39
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.74,
+   "excessSigma": 0.4
   },
   {
    "ticker": "ZAP.OL",
@@ -3895,10 +3896,10 @@
    "medianVolume": 402561,
    "rvol": 0.74,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.06,
-   "excessSigma": 0.38,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.07,
+   "excessSigma": 0.39,
    "short": {
     "percent": 1.49,
     "previous": 1.52,
@@ -3956,9 +3957,9 @@
    "medianVolume": 203394,
    "rvol": 0.92,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.06,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.05,
    "excessSigma": -0.37
   },
   {
@@ -4011,9 +4012,9 @@
    "medianVolume": 14741000,
    "rvol": 0.63,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.69,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.7,
    "excessSigma": 0.26
   },
   {
@@ -4066,10 +4067,10 @@
    "medianVolume": 3380252,
    "rvol": 0.35,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.73,
-   "excessSigma": 0.23
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.74,
+   "excessSigma": 0.24
   },
   {
    "ticker": "PRY.MI",
@@ -4119,9 +4120,9 @@
    "medianVolume": 1100062,
    "rvol": 0.8,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.43,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.42,
    "excessSigma": -0.11
   },
   {
@@ -4172,9 +4173,9 @@
    "medianVolume": 45045,
    "rvol": 0.49,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.29,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.3,
    "excessSigma": 0.09
   },
   {
@@ -4225,63 +4226,63 @@
    "medianVolume": 163363,
    "rvol": 1.65,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.32,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.31,
    "excessSigma": -0.06
   },
   {
-   "ticker": "1AST.DE",
-   "name": "ASTA Energy Solutions",
+   "ticker": "S92.DE",
+   "name": "SMA Solar",
    "sector": "Grid & energy",
    "exchange": "XETRA",
    "currency": "EUR",
-   "thin": true,
+   "thin": false,
    "spark": [
-    48.5,
-    50.0,
-    49.9,
-    47.9,
-    49.6,
+    48.84,
     51.0,
-    50.8,
-    52.4,
-    50.2,
-    47.3,
-    47.6,
-    48.6,
-    44.9,
-    43.0,
-    38.8,
-    41.6,
-    39.9,
-    37.8,
-    39.7,
-    41.4,
-    42.8,
-    43.5,
-    47.0,
-    47.4,
-    45.1,
-    44.7,
+    54.15,
+    49.08,
+    51.15,
+    49.4,
+    47.96,
+    48.24,
+    49.32,
+    45.26,
+    47.66,
+    46.82,
+    45.44,
+    45.62,
+    43.1,
     44.2,
-    44.4,
-    42.5,
-    42.2
+    43.02,
+    42.2,
+    44.16,
+    47.52,
+    48.64,
+    51.65,
+    51.8,
+    53.4,
+    51.85,
+    51.05,
+    49.16,
+    49.86,
+    49.88,
+    49.74
    ],
    "stories": [],
    "date": "2026-12-11",
-   "close": 42.2,
-   "changePct": -0.71,
-   "sigma": -0.15,
-   "volume": 22681,
-   "medianVolume": 36917,
-   "rvol": 0.61,
+   "close": 49.74,
+   "changePct": -0.28,
+   "sigma": -0.08,
+   "volume": 54091,
+   "medianVolume": 87596,
+   "rvol": 0.62,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.26,
-   "excessSigma": -0.05
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.18,
+   "excessSigma": 0.05
   },
   {
    "ticker": "ESGR-B.ST",
@@ -4333,9 +4334,9 @@
    "medianVolume": 2680,
    "rvol": 2.33,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.08,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.09,
    "excessSigma": 0.05
   },
   {
@@ -4432,9 +4433,9 @@
    "medianVolume": 923628,
    "rvol": 1.05,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.69,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.68,
    "excessSigma": -0.75
   },
   {
@@ -4516,9 +4517,9 @@
    "medianVolume": 35960,
    "rvol": 0.7,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.19,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.2,
    "excessSigma": 0.68
   },
   {
@@ -4600,9 +4601,9 @@
    "medianVolume": 2177606,
    "rvol": 1.35,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.13,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.12,
    "excessSigma": -0.05
   },
   {
@@ -4669,9 +4670,9 @@
    "medianVolume": 119953,
    "rvol": 0.78,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.93,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.92,
    "excessSigma": -0.38
   },
   {
@@ -4738,10 +4739,10 @@
    "medianVolume": 2723611,
    "rvol": 0.81,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.7,
-   "excessSigma": -0.21
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.69,
+   "excessSigma": -0.2
   },
   {
    "ticker": "SAAB-B.ST",
@@ -4807,9 +4808,9 @@
    "medianVolume": 1246605,
    "rvol": 1.0,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.1,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.11,
    "excessSigma": 0.06
   },
   {
@@ -4876,10 +4877,10 @@
    "medianVolume": 49677,
    "rvol": 1.57,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 2.1,
-   "excessSigma": 1.26
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 2.11,
+   "excessSigma": 1.27
   },
   {
    "ticker": "BOL.ST",
@@ -4929,9 +4930,9 @@
    "medianVolume": 1857207,
    "rvol": 0.82,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.53,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.52,
    "excessSigma": -0.19
   },
   {
@@ -4982,10 +4983,10 @@
    "medianVolume": 294927,
    "rvol": 0.8,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.38,
-   "excessSigma": -0.17
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.37,
+   "excessSigma": -0.16
   },
   {
    "ticker": "VOS.DE",
@@ -5035,63 +5036,10 @@
    "medianVolume": 29677,
    "rvol": 0.75,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.16,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.17,
    "excessSigma": 0.07
-  },
-  {
-   "ticker": "PAAL-B.CO",
-   "name": "Per Aarsleff Holding",
-   "sector": "Industry & defence",
-   "exchange": "Copenhagen",
-   "currency": "DKK",
-   "thin": true,
-   "spark": [
-    707.0,
-    716.0,
-    702.0,
-    690.0,
-    701.0,
-    715.0,
-    710.0,
-    716.0,
-    722.0,
-    721.0,
-    730.0,
-    718.0,
-    713.0,
-    710.0,
-    686.0,
-    697.0,
-    683.0,
-    662.0,
-    671.0,
-    688.0,
-    689.0,
-    688.0,
-    699.0,
-    715.0,
-    723.0,
-    734.0,
-    733.0,
-    742.0,
-    719.0,
-    716.0
-   ],
-   "stories": [],
-   "date": "2026-12-11",
-   "close": 716.0,
-   "changePct": -0.42,
-   "sigma": -0.23,
-   "volume": 13539,
-   "medianVolume": 23937,
-   "rvol": 0.57,
-   "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.03,
-   "excessSigma": 0.02
   },
   {
    "ticker": "MTRS.ST",
@@ -5141,10 +5089,10 @@
    "medianVolume": 900470,
    "rvol": 1.17,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.08,
-   "excessSigma": 0.02
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.09,
+   "excessSigma": 0.03
   },
   {
    "ticker": "SRAIL.SW",
@@ -5196,9 +5144,62 @@
    "medianVolume": 103946,
    "rvol": 0.72,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.06,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.07,
+   "excessSigma": 0.03
+  },
+  {
+   "ticker": "PAAL-B.CO",
+   "name": "Per Aarsleff Holding",
+   "sector": "Industry & defence",
+   "exchange": "Copenhagen",
+   "currency": "DKK",
+   "thin": true,
+   "spark": [
+    707.0,
+    716.0,
+    702.0,
+    690.0,
+    701.0,
+    715.0,
+    710.0,
+    716.0,
+    722.0,
+    721.0,
+    730.0,
+    718.0,
+    713.0,
+    710.0,
+    686.0,
+    697.0,
+    683.0,
+    662.0,
+    671.0,
+    688.0,
+    689.0,
+    688.0,
+    699.0,
+    715.0,
+    723.0,
+    734.0,
+    733.0,
+    742.0,
+    719.0,
+    716.0
+   ],
+   "stories": [],
+   "date": "2026-12-11",
+   "close": 716.0,
+   "changePct": -0.42,
+   "sigma": -0.23,
+   "volume": 13539,
+   "medianVolume": 23937,
+   "rvol": 0.57,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.04,
    "excessSigma": 0.02
   },
   {
@@ -5249,9 +5250,9 @@
    "medianVolume": 32841,
    "rvol": 1.04,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.45,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.46,
    "excessSigma": null
   },
   {
@@ -5318,10 +5319,10 @@
    "medianVolume": 409109,
    "rvol": 0.78,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.81,
-   "excessSigma": 0.54
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.82,
+   "excessSigma": 0.55
   },
   {
    "ticker": "RMS.PA",
@@ -5387,10 +5388,10 @@
    "medianVolume": 88026,
    "rvol": 0.95,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.09,
-   "excessSigma": 0.05
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.1,
+   "excessSigma": 0.06
   },
   {
    "ticker": "RACE.MI",
@@ -5456,10 +5457,10 @@
    "medianVolume": 346292,
    "rvol": 1.15,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 2.81,
-   "excessSigma": 1.88
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 2.82,
+   "excessSigma": 1.89
   },
   {
    "ticker": "1913.HK",
@@ -5509,10 +5510,10 @@
    "medianVolume": 733811,
    "rvol": 1.83,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.94,
-   "excessSigma": -0.53
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.93,
+   "excessSigma": -0.52
   },
   {
    "ticker": "SL.MI",
@@ -5562,10 +5563,10 @@
    "medianVolume": 34818,
    "rvol": 0.59,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.52,
-   "excessSigma": -0.28
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.51,
+   "excessSigma": -0.27
   },
   {
    "ticker": "EL.PA",
@@ -5615,10 +5616,10 @@
    "medianVolume": 614575,
    "rvol": 1.12,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.16,
-   "excessSigma": 0.11
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.17,
+   "excessSigma": 0.12
   },
   {
    "ticker": "YACHT.MI",
@@ -5668,9 +5669,9 @@
    "medianVolume": 108944,
    "rvol": 0.74,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.01,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.02,
    "excessSigma": 0.01
   },
   {
@@ -5721,7 +5722,7 @@
    "medianVolume": 0,
    "rvol": 0,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
    "lastValidMovement": {
     "ticker": "TISG.MI",
     "name": "The Italian Sea Group",
@@ -5788,7 +5789,7 @@
      "material": 1,
      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPLXF5OUpucHBRcHNpOElqa25HZXEwWmQ5V1NsS0xvN0hDSkxqcmRyUHljYlRVOExEZlVvRzRLNmNfVXV6NnJ6MVN2Y2hkOFZmZVBFcDJGZlI5akVQWWFyVEhSdW01V0ZqaG5wZzJ5aTJkSHVFQW5vQjFTbV9wRFRvNkV1TloxUkxneFU1YzZVVnVUTDlCM0FaRDVMbllJakFVMFl1cDd5a1pfVnd3SXdoQnhtMVdBVUwxdTVFeGRwZlFsQTFOaVd2MQ?oc=5",
      "published": "Sat, 12 Dec 2026 10:49:10 GMT",
-     "fresh": true,
+     "fresh": false,
      "identityTier": "named_reference",
      "identityReviewReason": "named headline reference only; not issuer-confirmed"
     }
@@ -5803,9 +5804,9 @@
    "medianVolume": 1364716,
    "rvol": 1.1,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.04,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.03,
    "excessSigma": -0.66
   },
   {
@@ -5858,9 +5859,9 @@
    "medianVolume": 4318353,
    "rvol": 0.93,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.74,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.73,
    "excessSigma": -1.81,
    "short": {
     "percent": 0,
@@ -5921,9 +5922,9 @@
    "medianVolume": 344526,
    "rvol": 0.86,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.51,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.5,
    "excessSigma": -0.23
   },
   {
@@ -6118,9 +6119,9 @@
    "medianVolume": 952488,
    "rvol": 0.94,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.17,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.18,
    "excessSigma": 0.52
   },
   {
@@ -6202,9 +6203,9 @@
    "medianVolume": 4161263,
    "rvol": 0.94,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.06,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.07,
    "excessSigma": 0.02
   },
   {
@@ -6271,10 +6272,10 @@
    "medianVolume": 519002,
    "rvol": 0.62,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.59,
-   "excessSigma": 0.25
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.6,
+   "excessSigma": 0.26
   },
   {
    "ticker": "ASML.AS",
@@ -6340,9 +6341,9 @@
    "medianVolume": 758180,
    "rvol": 0.99,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 2.96,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 2.97,
    "excessSigma": 0.72
   },
   {
@@ -6393,9 +6394,9 @@
    "medianVolume": 1088509,
    "rvol": 1.47,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -5.07,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -5.06,
    "excessSigma": -3.78,
    "short": {
     "percent": 1.01,
@@ -6454,9 +6455,9 @@
    "medianVolume": 315405,
    "rvol": 0.9,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.31,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.3,
    "excessSigma": -0.96
   },
   {
@@ -6507,10 +6508,10 @@
    "medianVolume": 433485,
    "rvol": 1.73,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.37,
-   "excessSigma": 0.77,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.38,
+   "excessSigma": 0.78,
    "short": {
     "percent": 1.41,
     "previous": 1.31,
@@ -6568,10 +6569,10 @@
    "medianVolume": 2041270,
    "rvol": 1.03,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.41,
-   "excessSigma": -0.64
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.4,
+   "excessSigma": -0.63
   },
   {
    "ticker": "SAND.ST",
@@ -6621,9 +6622,9 @@
    "medianVolume": 2120479,
    "rvol": 1.07,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.03,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.02,
    "excessSigma": -0.42
   },
   {
@@ -6674,10 +6675,79 @@
    "medianVolume": 3267553,
    "rvol": 0.73,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.3,
-   "excessSigma": 0.18
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.31,
+   "excessSigma": 0.19
+  },
+  {
+   "ticker": "EUZ.DE",
+   "name": "Eckert & Ziegler",
+   "sector": "Pharma & medtech",
+   "exchange": "XETRA",
+   "currency": "EUR",
+   "thin": false,
+   "spark": [
+    13.47,
+    13.39,
+    14.0,
+    14.01,
+    13.8,
+    13.83,
+    13.82,
+    13.93,
+    14.5,
+    15.34,
+    15.47,
+    14.87,
+    14.98,
+    14.75,
+    14.48,
+    14.62,
+    15.14,
+    14.99,
+    15.42,
+    15.65,
+    15.66,
+    15.73,
+    15.68,
+    15.66,
+    15.95,
+    15.86,
+    15.55,
+    15.63,
+    15.46,
+    15.47
+   ],
+   "stories": [
+    {
+     "kind": "news",
+     "key": "web:https://news.google.com/rss/articles/CBMixwFBVV95cUxQUDRoMWxCWFJKdUJEODQ3eG10eUk3MTAtZWszcHFhdVd2Y1lValRmZTd6TnJ0cGdvS2I5dlpiZ3RacnBKT2N5THpaTmxNc2QzOFV6ZzZHdmpUcFpPcTJOaEh2aDNrZHJUWE41dmx2VlROM3pCNmZ4ZXVrX0ZXYUEwTUNsT1FmbXhncGZRekVDU3Y0eHVBaDJ2N0ZQNEhuTml5U2hQNEVEWkhNWjVZR2MwN0x4RnU2VVplbHMwd1V2SFA1eGFmbXRJ?oc=5",
+     "headline": "Eckert & Ziegler stock: UK contract expanded to GBP 6.61 million",
+     "english": null,
+     "lang": "en",
+     "publisher": "ad-hoc-news.de",
+     "score": 0,
+     "material": 2,
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUDRoMWxCWFJKdUJEODQ3eG10eUk3MTAtZWszcHFhdVd2Y1lValRmZTd6TnJ0cGdvS2I5dlpiZ3RacnBKT2N5THpaTmxNc2QzOFV6ZzZHdmpUcFpPcTJOaEh2aDNrZHJUWE41dmx2VlROM3pCNmZ4ZXVrX0ZXYUEwTUNsT1FmbXhncGZRekVDU3Y0eHVBaDJ2N0ZQNEhuTml5U2hQNEVEWkhNWjVZR2MwN0x4RnU2VVplbHMwd1V2SFA1eGFmbXRJ?oc=5",
+     "published": "Sat, 12 Dec 2026 10:32:50 GMT",
+     "fresh": true,
+     "identityTier": "named_reference",
+     "identityReviewReason": "named headline reference only; not issuer-confirmed"
+    }
+   ],
+   "date": "2026-12-11",
+   "close": 15.47,
+   "changePct": 0.06,
+   "sigma": 0.04,
+   "volume": 93933,
+   "medianVolume": 64907,
+   "rvol": 1.45,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.52,
+   "excessSigma": 0.35
   },
   {
    "ticker": "SOBI.ST",
@@ -6743,10 +6813,10 @@
    "medianVolume": 647975,
    "rvol": 0.6,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.55,
-   "excessSigma": 0.33
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.56,
+   "excessSigma": 0.34
   },
   {
    "ticker": "PTP.DE",
@@ -6798,10 +6868,10 @@
    "medianVolume": 11063,
    "rvol": 1.24,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 4.23,
-   "excessSigma": 1.99
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 4.24,
+   "excessSigma": 2.0
   },
   {
    "ticker": "BONEX.ST",
@@ -6851,10 +6921,10 @@
    "medianVolume": 191129,
    "rvol": 1.1,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 2.07,
-   "excessSigma": 1.26
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 2.08,
+   "excessSigma": 1.27
   },
   {
    "ticker": "GUBRA.CO",
@@ -6904,9 +6974,9 @@
    "medianVolume": 57547,
    "rvol": 0.94,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 3.17,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 3.18,
    "excessSigma": 0.96
   },
   {
@@ -6957,10 +7027,10 @@
    "medianVolume": 116596,
    "rvol": 0.5,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.24,
-   "excessSigma": 0.91
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.25,
+   "excessSigma": 0.92
   },
   {
    "ticker": "OBCK.DE",
@@ -7010,10 +7080,10 @@
    "medianVolume": 50683,
    "rvol": 0.56,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.83,
-   "excessSigma": 0.5
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.84,
+   "excessSigma": 0.51
   },
   {
    "ticker": "ZEAL.CO",
@@ -7063,9 +7133,9 @@
    "medianVolume": 412422,
    "rvol": 0.57,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.08,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.09,
    "excessSigma": 0.45
   },
   {
@@ -7116,9 +7186,9 @@
    "medianVolume": 1385530,
    "rvol": 0.62,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.62,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.63,
    "excessSigma": 0.44
   },
   {
@@ -7169,10 +7239,10 @@
    "medianVolume": 129321,
    "rvol": 0.87,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.24,
-   "excessSigma": -0.42
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.23,
+   "excessSigma": -0.41
   },
   {
    "ticker": "FYB.DE",
@@ -7222,9 +7292,9 @@
    "medianVolume": 12070,
    "rvol": 0.73,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.77,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.78,
    "excessSigma": 0.39
   },
   {
@@ -7275,10 +7345,10 @@
    "medianVolume": 4168546,
    "rvol": 0.97,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.57,
-   "excessSigma": 0.38
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.58,
+   "excessSigma": 0.39
   },
   {
    "ticker": "TRMED.OL",
@@ -7328,9 +7398,9 @@
    "medianVolume": 2729758,
    "rvol": 1.58,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.77,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.78,
    "excessSigma": 0.35,
    "short": {
     "percent": 2.41,
@@ -7340,59 +7410,6 @@
     "largest": "TWO SIGMA INVESTMENTS, LP",
     "largestPercent": 1.51
    }
-  },
-  {
-   "ticker": "EUZ.DE",
-   "name": "Eckert & Ziegler",
-   "sector": "Pharma & medtech",
-   "exchange": "XETRA",
-   "currency": "EUR",
-   "thin": false,
-   "spark": [
-    13.47,
-    13.39,
-    14.0,
-    14.01,
-    13.8,
-    13.83,
-    13.82,
-    13.93,
-    14.5,
-    15.34,
-    15.47,
-    14.87,
-    14.98,
-    14.75,
-    14.48,
-    14.62,
-    15.14,
-    14.99,
-    15.42,
-    15.65,
-    15.66,
-    15.73,
-    15.68,
-    15.66,
-    15.95,
-    15.86,
-    15.55,
-    15.63,
-    15.46,
-    15.47
-   ],
-   "stories": [],
-   "date": "2026-12-11",
-   "close": 15.47,
-   "changePct": 0.06,
-   "sigma": 0.04,
-   "volume": 93933,
-   "medianVolume": 64907,
-   "rvol": 1.45,
-   "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.51,
-   "excessSigma": 0.34
   },
   {
    "ticker": "HNSA.ST",
@@ -7442,9 +7459,9 @@
    "medianVolume": 1243384,
    "rvol": 0.69,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.02,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.01,
    "excessSigma": -0.3
   },
   {
@@ -7495,9 +7512,9 @@
    "medianVolume": 989436,
    "rvol": 0.66,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.63,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.64,
    "excessSigma": 0.21
   },
   {
@@ -7548,10 +7565,10 @@
    "medianVolume": 483539,
    "rvol": 0.55,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.2,
-   "excessSigma": -0.12
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.19,
+   "excessSigma": -0.11
   },
   {
    "ticker": "PILA.ST",
@@ -7601,9 +7618,9 @@
    "medianVolume": 21392,
    "rvol": 0.81,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.12,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.13,
    "excessSigma": 0.03
   },
   {
@@ -7654,9 +7671,9 @@
    "medianVolume": 20247,
    "rvol": 3.44,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.04,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.05,
    "excessSigma": 0.02
   },
   {
@@ -7707,9 +7724,9 @@
    "medianVolume": 871395,
    "rvol": 6.02,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 3.37,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 3.38,
    "excessSigma": 2.59
   },
   {
@@ -7760,9 +7777,9 @@
    "medianVolume": 299156,
    "rvol": 1.09,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 2.87,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 2.88,
    "excessSigma": 2.28
   },
   {
@@ -7813,9 +7830,9 @@
    "medianVolume": 1767340,
    "rvol": 1.77,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 2.38,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 2.39,
    "excessSigma": 1.73
   },
   {
@@ -7866,10 +7883,10 @@
    "medianVolume": 267576,
    "rvol": 0.8,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 2.54,
-   "excessSigma": 1.7
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 2.55,
+   "excessSigma": 1.71
   },
   {
    "ticker": "VNA.DE",
@@ -7919,10 +7936,10 @@
    "medianVolume": 3123865,
    "rvol": 1.04,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.22,
-   "excessSigma": 1.14
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.23,
+   "excessSigma": 1.15
   },
   {
    "ticker": "FABG.ST",
@@ -7972,10 +7989,10 @@
    "medianVolume": 347854,
    "rvol": 0.92,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.91,
-   "excessSigma": 1.02
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.92,
+   "excessSigma": 1.03
   },
   {
    "ticker": "MRL.MC",
@@ -8025,10 +8042,10 @@
    "medianVolume": 1652770,
    "rvol": 0.77,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.79,
-   "excessSigma": -0.44
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.78,
+   "excessSigma": -0.43
   },
   {
    "ticker": "EIOF.OL",
@@ -8078,9 +8095,9 @@
    "medianVolume": 13691,
    "rvol": 0.23,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.45,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.46,
    "excessSigma": null
   },
   {
@@ -8131,10 +8148,10 @@
    "medianVolume": 58376,
    "rvol": 0.9,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.71,
-   "excessSigma": 1.1
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.72,
+   "excessSigma": 1.11
   },
   {
    "ticker": "NELLY.ST",
@@ -8184,63 +8201,10 @@
    "medianVolume": 94260,
    "rvol": 1.13,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 2.08,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 2.09,
    "excessSigma": 0.87
-  },
-  {
-   "ticker": "BMAX.ST",
-   "name": "Byggmax",
-   "sector": "Retail",
-   "exchange": "Stockholm",
-   "currency": "SEK",
-   "thin": false,
-   "spark": [
-    64.9,
-    65.0,
-    66.3,
-    65.1,
-    65.6,
-    66.0,
-    66.4,
-    65.6,
-    65.3,
-    65.4,
-    65.5,
-    65.2,
-    65.8,
-    65.2,
-    65.8,
-    66.5,
-    65.4,
-    65.1,
-    66.0,
-    66.2,
-    66.6,
-    66.1,
-    66.0,
-    66.8,
-    68.2,
-    68.2,
-    67.7,
-    67.2,
-    67.4,
-    66.9
-   ],
-   "stories": [],
-   "date": "2026-12-11",
-   "close": 66.9,
-   "changePct": -0.74,
-   "sigma": -0.8,
-   "volume": 142328,
-   "medianVolume": 138780,
-   "rvol": 1.03,
-   "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.29,
-   "excessSigma": -0.31
   },
   {
    "ticker": "ELLOS.ST",
@@ -8290,10 +8254,63 @@
    "medianVolume": 11278,
    "rvol": 0.58,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.87,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.88,
    "excessSigma": 0.31
+  },
+  {
+   "ticker": "BMAX.ST",
+   "name": "Byggmax",
+   "sector": "Retail",
+   "exchange": "Stockholm",
+   "currency": "SEK",
+   "thin": false,
+   "spark": [
+    64.9,
+    65.0,
+    66.3,
+    65.1,
+    65.6,
+    66.0,
+    66.4,
+    65.6,
+    65.3,
+    65.4,
+    65.5,
+    65.2,
+    65.8,
+    65.2,
+    65.8,
+    66.5,
+    65.4,
+    65.1,
+    66.0,
+    66.2,
+    66.6,
+    66.1,
+    66.0,
+    66.8,
+    68.2,
+    68.2,
+    67.7,
+    67.2,
+    67.4,
+    66.9
+   ],
+   "stories": [],
+   "date": "2026-12-11",
+   "close": 66.9,
+   "changePct": -0.74,
+   "sigma": -0.8,
+   "volume": 142328,
+   "medianVolume": 138780,
+   "rvol": 1.03,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.28,
+   "excessSigma": -0.3
   },
   {
    "ticker": "BOHUS.OL",
@@ -8343,9 +8360,9 @@
    "medianVolume": 61183,
    "rvol": 1.37,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.02,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.01,
    "excessSigma": -0.01
   },
   {
@@ -8427,9 +8444,9 @@
    "medianVolume": 864130,
    "rvol": 0.79,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -5.29,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -5.28,
    "excessSigma": -2.3
   },
   {
@@ -8496,10 +8513,10 @@
    "medianVolume": 305498,
    "rvol": 0.92,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -3.31,
-   "excessSigma": -1.7,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -3.3,
+   "excessSigma": -1.69,
    "short": {
     "percent": 0,
     "previous": 0.59,
@@ -8557,10 +8574,10 @@
    "medianVolume": 43937,
    "rvol": 1.15,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -5.17,
-   "excessSigma": -3.54
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -5.16,
+   "excessSigma": -3.53
   },
   {
    "ticker": "WAWI.OL",
@@ -8610,10 +8627,10 @@
    "medianVolume": 235971,
    "rvol": 0.98,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -5.22,
-   "excessSigma": -3.46,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -5.21,
+   "excessSigma": -3.45,
    "short": {
     "percent": 0,
     "previous": 0.5,
@@ -8671,10 +8688,10 @@
    "medianVolume": 32293,
    "rvol": 1.23,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.65,
-   "excessSigma": -2.54
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.64,
+   "excessSigma": -2.53
   },
   {
    "ticker": "KCC.OL",
@@ -8724,10 +8741,10 @@
    "medianVolume": 57343,
    "rvol": 1.23,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.39,
-   "excessSigma": -1.91
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.38,
+   "excessSigma": -1.9
   },
   {
    "ticker": "SOFF.OL",
@@ -8777,10 +8794,10 @@
    "medianVolume": 108134,
    "rvol": 1.18,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.79,
-   "excessSigma": -1.79
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.78,
+   "excessSigma": -1.78
   },
   {
    "ticker": "DOFG.OL",
@@ -8830,9 +8847,9 @@
    "medianVolume": 514327,
    "rvol": 0.94,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -3.31,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -3.3,
    "excessSigma": -1.75,
    "short": {
     "percent": 0,
@@ -8891,9 +8908,9 @@
    "medianVolume": 311715,
    "rvol": 0.79,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -3.05,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -3.04,
    "excessSigma": -1.68
   },
   {
@@ -8944,10 +8961,10 @@
    "medianVolume": 12253,
    "rvol": 1.42,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.03,
-   "excessSigma": -1.09
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.02,
+   "excessSigma": -1.08
   },
   {
    "ticker": "REACH.OL",
@@ -8997,10 +9014,10 @@
    "medianVolume": 452465,
    "rvol": 0.58,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 1.9,
-   "excessSigma": 0.31
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.91,
+   "excessSigma": 0.32
   },
   {
    "ticker": "IWS.OL",
@@ -9050,10 +9067,10 @@
    "medianVolume": 3364,
    "rvol": 1.36,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.18,
-   "excessSigma": -0.08
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.17,
+   "excessSigma": -0.07
   },
   {
    "ticker": "DSV.CO",
@@ -9103,9 +9120,9 @@
    "medianVolume": 411222,
    "rvol": 0.8,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.1,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.09,
    "excessSigma": -0.06
   },
   {
@@ -9276,9 +9293,9 @@
    "medianVolume": 3549378,
    "rvol": 0.85,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -7.67,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -7.66,
    "excessSigma": -1.42
   },
   {
@@ -9347,10 +9364,10 @@
    "medianVolume": 58782450,
    "rvol": 0.92,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -6.79,
-   "excessSigma": -0.83
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -6.78,
+   "excessSigma": -0.82
   },
   {
    "ticker": "MYCR.ST",
@@ -9416,10 +9433,79 @@
    "medianVolume": 256570,
    "rvol": 0.66,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.99,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 1.0,
    "excessSigma": 0.35
+  },
+  {
+   "ticker": "TPE.DE",
+   "name": "PVA Tepla",
+   "sector": "Tech & space",
+   "exchange": "XETRA",
+   "currency": "EUR",
+   "thin": false,
+   "spark": [
+    29.52,
+    31.6,
+    30.06,
+    26.6,
+    27.28,
+    26.98,
+    26.08,
+    26.38,
+    27.42,
+    25.54,
+    25.8,
+    26.72,
+    26.42,
+    27.24,
+    25.08,
+    26.96,
+    24.68,
+    23.04,
+    24.2,
+    24.62,
+    25.5,
+    25.54,
+    25.32,
+    26.08,
+    25.34,
+    25.38,
+    25.36,
+    25.3,
+    24.54,
+    24.6
+   ],
+   "stories": [
+    {
+     "kind": "news",
+     "key": "web:https://news.google.com/rss/articles/CBMiV0FVX3lxTE43SVVWeWRZZ2laR2FLc3hDb1RZbFpEQjhUek1GTWJVUENhMWxlODE5WW9CM2FBRHFvUXRFbXlRcVRRdVI2TVFzSlVQbzVzODhxemFtYi1pZw?oc=5",
+     "headline": "PVA TEPLA AKTIE | Kursziele | Analystenschätzungen | 746100",
+     "english": "PVA TEPLA SHARE | Price targets | Analyst estimates | 746100",
+     "lang": "de",
+     "publisher": "Finanzen.net",
+     "score": 2,
+     "material": 2,
+     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE43SVVWeWRZZ2laR2FLc3hDb1RZbFpEQjhUek1GTWJVUENhMWxlODE5WW9CM2FBRHFvUXRFbXlRcVRRdVI2TVFzSlVQbzVzODhxemFtYi1pZw?oc=5",
+     "published": "Fri, 11 Dec 2026 21:55:40 GMT",
+     "fresh": true,
+     "identityTier": "named_reference",
+     "identityReviewReason": "named headline reference only; not issuer-confirmed"
+    }
+   ],
+   "date": "2026-12-11",
+   "close": 24.6,
+   "changePct": 0.24,
+   "sigma": 0.06,
+   "volume": 50523,
+   "medianVolume": 65316,
+   "rvol": 0.77,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.7,
+   "excessSigma": 0.17
   },
   {
    "ticker": "IVU.DE",
@@ -9469,10 +9555,10 @@
    "medianVolume": 11092,
    "rvol": 0.48,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.81,
-   "excessSigma": -1.53
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.8,
+   "excessSigma": -1.52
   },
   {
    "ticker": "005930.KS",
@@ -9524,9 +9610,9 @@
    "medianVolume": 16805787,
    "rvol": 0.94,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -5.44,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -5.43,
    "excessSigma": -1.24
   },
   {
@@ -9579,9 +9665,9 @@
    "medianVolume": 37722250,
    "rvol": 0.87,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -4.29,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -4.28,
    "excessSigma": -1.21
   },
   {
@@ -9632,9 +9718,9 @@
    "medianVolume": 327405,
    "rvol": 0.89,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -3.91,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -3.9,
    "excessSigma": -0.88
   },
   {
@@ -9685,9 +9771,9 @@
    "medianVolume": 283929,
    "rvol": 1.24,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.51,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.5,
    "excessSigma": -0.68
   },
   {
@@ -9738,9 +9824,9 @@
    "medianVolume": 21665,
    "rvol": 0.85,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -2.49,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -2.48,
    "excessSigma": -0.59
   },
   {
@@ -9791,10 +9877,10 @@
    "medianVolume": 47104,
    "rvol": 1.29,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 2.52,
-   "excessSigma": 0.52
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 2.53,
+   "excessSigma": 0.53
   },
   {
    "ticker": "OVZON.ST",
@@ -9844,9 +9930,9 @@
    "medianVolume": 290509,
    "rvol": 2.01,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.15,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.14,
    "excessSigma": -0.46
   },
   {
@@ -9897,9 +9983,9 @@
    "medianVolume": 59118,
    "rvol": 1.1,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.68,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.69,
    "excessSigma": 0.27
   },
   {
@@ -9950,9 +10036,9 @@
    "medianVolume": 60808,
    "rvol": 0.64,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -1.22,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -1.21,
    "excessSigma": -0.25
   },
   {
@@ -10005,63 +10091,10 @@
    "medianVolume": 332119750,
    "rvol": 0.82,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 2.01,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 2.02,
    "excessSigma": 0.23
-  },
-  {
-   "ticker": "TPE.DE",
-   "name": "PVA Tepla",
-   "sector": "Tech & space",
-   "exchange": "XETRA",
-   "currency": "EUR",
-   "thin": false,
-   "spark": [
-    29.52,
-    31.6,
-    30.06,
-    26.6,
-    27.28,
-    26.98,
-    26.08,
-    26.38,
-    27.42,
-    25.54,
-    25.8,
-    26.72,
-    26.42,
-    27.24,
-    25.08,
-    26.96,
-    24.68,
-    23.04,
-    24.2,
-    24.62,
-    25.5,
-    25.54,
-    25.32,
-    26.08,
-    25.34,
-    25.38,
-    25.36,
-    25.3,
-    24.54,
-    24.6
-   ],
-   "stories": [],
-   "date": "2026-12-11",
-   "close": 24.6,
-   "changePct": 0.24,
-   "sigma": 0.06,
-   "volume": 50523,
-   "medianVolume": 65316,
-   "rvol": 0.77,
-   "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.69,
-   "excessSigma": 0.17
   },
   {
    "ticker": "SMHN.DE",
@@ -10111,9 +10144,9 @@
    "medianVolume": 101596,
    "rvol": 1.67,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": -0.41,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": -0.4,
    "excessSigma": -0.09
   },
   {
@@ -10164,9 +10197,9 @@
    "medianVolume": 3988967,
    "rvol": 0.95,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-13T17:32:49+00:00",
-   "marketPct": -0.45,
-   "excessPct": 0.0,
+   "priceObservedAt": "2026-12-13T17:49:33+00:00",
+   "marketPct": -0.46,
+   "excessPct": 0.01,
    "excessSigma": 0.0,
    "short": {
     "percent": 2.06,
@@ -10262,6 +10295,23 @@
    "identityReviewReason": "named headline reference only; not issuer-confirmed",
    "ticker": "NDX1.DE",
    "name": "Nordex"
+  },
+  {
+   "kind": "news",
+   "key": "web:https://news.google.com/rss/articles/CBMibEFVX3lxTE5QS20wVV84N19Vc21jNE5EeFN1YXFzU25xcFlncW45bkhkQWp1NXhFMHNyWlVlZjZEUTZaYVlCU1RiX3plVVBmMERMUmhrNUxhWlYySDhSM0hrZUFzbmhtYk9UTzNMSkpHR1NWdg?oc=5",
+   "headline": "ASTA Energy Solutions AG (1AST.HA) Analyst insights, Price targets and Recommendations",
+   "english": null,
+   "lang": "en",
+   "publisher": "Yahoo Finance Australia",
+   "score": 2,
+   "material": 2,
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5QS20wVV84N19Vc21jNE5EeFN1YXFzU25xcFlncW45bkhkQWp1NXhFMHNyWlVlZjZEUTZaYVlCU1RiX3plVVBmMERMUmhrNUxhWlYySDhSM0hrZUFzbmhtYk9UTzNMSkpHR1NWdg?oc=5",
+   "published": "Sat, 12 Dec 2026 23:54:09 GMT",
+   "fresh": true,
+   "identityTier": "named_reference",
+   "identityReviewReason": "named headline reference only; not issuer-confirmed",
+   "ticker": "1AST.DE",
+   "name": "ASTA Energy Solutions"
   },
   {
    "kind": "news",
@@ -10435,6 +10485,23 @@
   },
   {
    "kind": "news",
+   "key": "web:https://news.google.com/rss/articles/CBMixwFBVV95cUxQUDRoMWxCWFJKdUJEODQ3eG10eUk3MTAtZWszcHFhdVd2Y1lValRmZTd6TnJ0cGdvS2I5dlpiZ3RacnBKT2N5THpaTmxNc2QzOFV6ZzZHdmpUcFpPcTJOaEh2aDNrZHJUWE41dmx2VlROM3pCNmZ4ZXVrX0ZXYUEwTUNsT1FmbXhncGZRekVDU3Y0eHVBaDJ2N0ZQNEhuTml5U2hQNEVEWkhNWjVZR2MwN0x4RnU2VVplbHMwd1V2SFA1eGFmbXRJ?oc=5",
+   "headline": "Eckert & Ziegler stock: UK contract expanded to GBP 6.61 million",
+   "english": null,
+   "lang": "en",
+   "publisher": "ad-hoc-news.de",
+   "score": 0,
+   "material": 2,
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUDRoMWxCWFJKdUJEODQ3eG10eUk3MTAtZWszcHFhdVd2Y1lValRmZTd6TnJ0cGdvS2I5dlpiZ3RacnBKT2N5THpaTmxNc2QzOFV6ZzZHdmpUcFpPcTJOaEh2aDNrZHJUWE41dmx2VlROM3pCNmZ4ZXVrX0ZXYUEwTUNsT1FmbXhncGZRekVDU3Y0eHVBaDJ2N0ZQNEhuTml5U2hQNEVEWkhNWjVZR2MwN0x4RnU2VVplbHMwd1V2SFA1eGFmbXRJ?oc=5",
+   "published": "Sat, 12 Dec 2026 10:32:50 GMT",
+   "fresh": true,
+   "identityTier": "named_reference",
+   "identityReviewReason": "named headline reference only; not issuer-confirmed",
+   "ticker": "EUZ.DE",
+   "name": "Eckert & Ziegler"
+  },
+  {
+   "kind": "news",
    "key": "web:https://news.google.com/rss/articles/CBMijgFBVV95cUxNYkNfN3VjVGZCa044UDhpb3plNllNOG9LQzZUTE12WmN2dzB0ZmpPZVo1TldXT2dSRXFMNEVuNy05RS1wUE1OdWFGc0NnZW1YSWxEM2FmUzM5MHZIdjBEQVFUWVhwNndFZ0x0STBnWXc3UnlwRFBRdk5SUDhuSk1PemhxR012dHZIUEpSOElB?oc=5",
    "headline": "Sobi names Tolga Tanguler as CEO",
    "english": null,
@@ -10466,6 +10533,23 @@
    "identityReviewReason": "named headline reference only; not issuer-confirmed",
    "ticker": "MYCR.ST",
    "name": "Mycronic"
+  },
+  {
+   "kind": "news",
+   "key": "web:https://news.google.com/rss/articles/CBMiV0FVX3lxTE43SVVWeWRZZ2laR2FLc3hDb1RZbFpEQjhUek1GTWJVUENhMWxlODE5WW9CM2FBRHFvUXRFbXlRcVRRdVI2TVFzSlVQbzVzODhxemFtYi1pZw?oc=5",
+   "headline": "PVA TEPLA AKTIE | Kursziele | Analystenschätzungen | 746100",
+   "english": "PVA TEPLA SHARE | Price targets | Analyst estimates | 746100",
+   "lang": "de",
+   "publisher": "Finanzen.net",
+   "score": 2,
+   "material": 2,
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE43SVVWeWRZZ2laR2FLc3hDb1RZbFpEQjhUek1GTWJVUENhMWxlODE5WW9CM2FBRHFvUXRFbXlRcVRRdVI2TVFzSlVQbzVzODhxemFtYi1pZw?oc=5",
+   "published": "Fri, 11 Dec 2026 21:55:40 GMT",
+   "fresh": true,
+   "identityTier": "named_reference",
+   "identityReviewReason": "named headline reference only; not issuer-confirmed",
+   "ticker": "TPE.DE",
+   "name": "PVA Tepla"
   },
   {
    "kind": "news",
@@ -10540,7 +10624,7 @@
    "key": "px:STB.OL:2026-12-11",
    "ticker": "STB.OL",
    "name": "Storebrand",
-   "headline": "down 2.68% against a -0.45% market (2.35 sigma)",
+   "headline": "down 2.67% against a -0.46% market (2.35 sigma)",
    "url": "https://finance.yahoo.com/quote/STB.OL",
    "fresh": true
   },
@@ -10549,7 +10633,7 @@
    "key": "px:AKRBP.OL:2026-12-11",
    "ticker": "AKRBP.OL",
    "name": "Aker BP",
-   "headline": "down 5.07% against a -0.45% market (3.78 sigma)",
+   "headline": "down 5.06% against a -0.46% market (3.78 sigma)",
    "url": "https://finance.yahoo.com/quote/AKRBP.OL",
    "fresh": true
   },
@@ -10558,7 +10642,7 @@
    "key": "px:GFC.PA:2026-12-11",
    "ticker": "GFC.PA",
    "name": "Gecina",
-   "headline": "up 2.87% against a -0.45% market (2.28 sigma)",
+   "headline": "up 2.88% against a -0.46% market (2.28 sigma)",
    "url": "https://finance.yahoo.com/quote/GFC.PA",
    "fresh": true
   },
@@ -10567,7 +10651,7 @@
    "key": "px:LOGI-B.ST:2026-12-11",
    "ticker": "LOGI-B.ST",
    "name": "Logistea",
-   "headline": "volume 6.02x its 20-day median and up 3.37% against a -0.45% market (2.59 sigma)",
+   "headline": "volume 6.02x its 20-day median and up 3.38% against a -0.46% market (2.59 sigma)",
    "url": "https://finance.yahoo.com/quote/LOGI-B.ST",
    "fresh": true
   },
@@ -10576,7 +10660,7 @@
    "key": "px:FRO.OL:2026-12-11",
    "ticker": "FRO.OL",
    "name": "Frontline",
-   "headline": "down 5.29% against a -0.45% market (2.3 sigma)",
+   "headline": "down 5.28% against a -0.46% market (2.3 sigma)",
    "url": "https://finance.yahoo.com/quote/FRO.OL",
    "fresh": true
   },
@@ -10585,7 +10669,7 @@
    "key": "px:ODF.OL:2026-12-11",
    "ticker": "ODF.OL",
    "name": "Odfjell",
-   "headline": "down 2.65% against a -0.45% market (2.54 sigma)",
+   "headline": "down 2.64% against a -0.46% market (2.53 sigma)",
    "url": "https://finance.yahoo.com/quote/ODF.OL",
    "fresh": true
   },
@@ -10594,7 +10678,7 @@
    "key": "px:WAWI.OL:2026-12-11",
    "ticker": "WAWI.OL",
    "name": "Wallenius Wilhelmsen",
-   "headline": "down 5.22% against a -0.45% market (3.46 sigma)",
+   "headline": "down 5.21% against a -0.46% market (3.45 sigma)",
    "url": "https://finance.yahoo.com/quote/WAWI.OL",
    "fresh": true
   },
@@ -10603,7 +10687,7 @@
    "key": "px:DNORD.CO:2026-12-11",
    "ticker": "DNORD.CO",
    "name": "D/S Norden",
-   "headline": "down 5.17% against a -0.45% market (3.54 sigma)",
+   "headline": "down 5.16% against a -0.46% market (3.53 sigma)",
    "url": "https://finance.yahoo.com/quote/DNORD.CO",
    "fresh": true
   },
@@ -10614,6 +10698,15 @@
    "name": "Ion Beam Applications",
    "headline": "volume 3.44x its 20-day median",
    "url": "https://finance.yahoo.com/quote/IBAB.BR",
+   "fresh": true
+  },
+  {
+   "kind": "price",
+   "key": "px:PTP.DE:2026-12-11",
+   "ticker": "PTP.DE",
+   "name": "Pentixapharm",
+   "headline": "up 4.24% against a -0.46% market (2.0 sigma)",
+   "url": "https://finance.yahoo.com/quote/PTP.DE",
    "fresh": true
   },
   {
@@ -10639,23 +10732,6 @@
    "publisher": "Finanstilsynet",
    "material": 3,
    "fresh": true
-  },
-  {
-   "kind": "news",
-   "key": "web:https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmV3Yy16SlNjdUxlNkdTdjlMRm51WmFrS21keF9NNHNpZHpsenBvN1N2NWJTREVyb3pxQmRUYkNYMFhkdzdYUkpMUC1SeklOVDY4NzNfT1NLRHFscTFqSW5KOE1mZGlVeVVYYmxiM3pER28zaDZaV2k4U2MxUEtJeWtsQ1ZJcHNWRUM1ekU0RWh4UUhvc2JDZHcySld1bXNUSXQwb2pIYlctUl9USG5qZFFFbGdmMXc?oc=5",
-   "headline": "SMA Solar narrows 2026 guidance to upper half of ranges By Investing.com",
-   "english": null,
-   "lang": "en",
-   "publisher": "Investing.com India",
-   "score": 1,
-   "material": 2,
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmV3Yy16SlNjdUxlNkdTdjlMRm51WmFrS21keF9NNHNpZHpsenBvN1N2NWJTREVyb3pxQmRUYkNYMFhkdzdYUkpMUC1SeklOVDY4NzNfT1NLRHFscTFqSW5KOE1mZGlVeVVYYmxiM3pER28zaDZaV2k4U2MxUEtJeWtsQ1ZJcHNWRUM1ekU0RWh4UUhvc2JDZHcySld1bXNUSXQwb2pIYlctUl9USG5qZFFFbGdmMXc?oc=5",
-   "published": "Sat, 12 Dec 2026 02:18:51 GMT",
-   "fresh": false,
-   "identityTier": "named_reference",
-   "identityReviewReason": "named headline reference only; not issuer-confirmed",
-   "ticker": "S92.DE",
-   "name": "SMA Solar"
   },
   {
    "kind": "news",
@@ -10709,5 +10785,5 @@
    "name": "Balfour Beatty"
   }
  ],
- "alertsTotal": 35
+ "alertsTotal": 38
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T17:34:06Z",
+  "generated": "2026-12-13T17:50:59Z",
   "items": [
     {
       "id": "SIE.DE:67fb0af1a1c9c1f9cc663259055e4e0bbcf5dbc95c7ea1f78f0e7a24e6ee5147",
@@ -1503,6 +1503,36 @@
       "priority": "normal"
     },
     {
+      "id": "EUZ.DE:973fdf349f9cfc2a2a842d9c1d91cb3eaec61cf5794f738dabbf1785b45b7bdc",
+      "ticker": "EUZ.DE",
+      "name": "Eckert & Ziegler",
+      "sector": "Pharma & medtech",
+      "type": "news",
+      "headline": "Eckert & Ziegler stock: UK contract expanded to GBP 6.61 million",
+      "english": null,
+      "publisher": "ad-hoc-news.de",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUDRoMWxCWFJKdUJEODQ3eG10eUk3MTAtZWszcHFhdVd2Y1lValRmZTd6TnJ0cGdvS2I5dlpiZ3RacnBKT2N5THpaTmxNc2QzOFV6ZzZHdmpUcFpPcTJOaEh2aDNrZHJUWE41dmx2VlROM3pCNmZ4ZXVrX0ZXYUEwTUNsT1FmbXhncGZRekVDU3Y0eHVBaDJ2N0ZQNEhuTml5U2hQNEVEWkhNWjVZR2MwN0x4RnU2VVplbHMwd1V2SFA1eGFmbXRJ?oc=5",
+      "published": "2026-12-12T10:32:50Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: Contracts"
+        }
+      ],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
+    },
+    {
       "id": "NVDA:dc58ec1c61ada459dfe21d1bc574395733fcd086b5a8b59d13c039efc82ec8ec",
       "ticker": "NVDA",
       "name": "NVIDIA",
@@ -2528,56 +2558,31 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "AIR.PA:1f4e3680e3b878344f4ab973d66584e32ea1c60cd62fe98a80872725a01e7875",
-      "ticker": "AIR.PA",
-      "name": "Airbus",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "Airbus Helicopters fait décoller à Marignane le Tigre Mk III, son hélicoptère de combat nouvelle génération",
-      "english": "Airbus Helicopters launches the Tiger Mk III, its next-generation combat helicopter, in Marignane",
-      "publisher": "La Provence",
-      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOYTl3dDBMdU1jTVVfUm1uN0xQdDVKZHFvT0hUN2R2TW1rMFBrS0F4SzMwZkRKd3NYTi1wVHVrS09yQVhyVFZJZ3RWRHA3a09OUjRtSjYxTHJvbUY1V2tIREZpQkxvYm5YM2dOWm1tYklCOTJzOFV0T05UbExCcmRha2dtLVIwcTlhOFU5d1V3bENRT21vTUZlenZUVmJuR1VjOV90Ym5BMWJVZlpoZVJGYmRBOVluc2pieDZ6Ujl2b283YXItOWYyN3hIQTR5ZHZUVXRPcGRJXzJrUW1KcE5uR3d1YW9RRmNPSERXZHYzR01McjFZNmFR?oc=5",
-      "published": "2026-12-11T17:45:00Z",
-      "lang": "fr",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "review",
-      "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 5185,
+  "totalStored": 5186,
   "limit": 100,
   "quality": {
-    "total": 5185,
-    "relevant": 3230,
+    "total": 5186,
+    "relevant": 3231,
     "review": 1726,
     "duplicates": 294,
     "issuerLinked": 525,
-    "namedReferences": 2934,
+    "namedReferences": 2935,
     "withheldFromIssuerEvents": 1726,
     "identityTiers": {
       "issuer_verified": 525,
-      "named_reference": 2934,
+      "named_reference": 2935,
       "review_candidate": 1726
     },
     "driverClassification": {
       "version": 1,
-      "classified": 996,
+      "classified": 997,
       "categories": {
         "numbers": 435,
         "prices": 15,
         "operations": 3,
-        "potential": 577,
+        "potential": 578,
         "risk": 4
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -2587,7 +2592,7 @@
       "Dividends": 61,
       "M&A": 227,
       "Guidance": 102,
-      "Contracts": 487,
+      "Contracts": 488,
       "Capital & ownership": 14,
       "Management": 215,
       "General": 3628
