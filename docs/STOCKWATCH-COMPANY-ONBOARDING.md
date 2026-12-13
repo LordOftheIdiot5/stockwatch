@@ -40,6 +40,14 @@ Tests: `node --test tests/test_onboarding_worker.mjs` (Node 22+). They run the r
    - Requests to `workers.dev/admin` without Access are refused with 403.
 7. **Collectors:** when a source is approved, its existing GitHub collector calls `work`, then `claim`, then `receipts` with `COLLECTOR_TOKEN`. Each collector is wired separately, and its schedule goes in `nordl-scheduler` (no new Cloudflare cron).
 
+## ISIN lookup (listed companies)
+
+Type the ISIN and press **Look up**. The Worker (`worker/onboarding/lookup.js`, route `POST /admin/api/lookup`, sign-in and same-origin required, changes nothing) asks OpenFIGI's mapping API once: one plain job plus up to nine jobs filtered by the MICs usual for the ISIN's country (Sweden: XSTO, FNSE, XNGM, SSME; Norway: XOSL, XOAS, MERK, NOTC; ...). US shares use the Bloomberg listing-market code instead (UW/UQ/UR Nasdaq, UN NYSE, UA NYSE American, UP Arca), because OpenFIGI's MIC filter puts every US share on NYSE.
+
+It fills the name, exchange, ticker, country and an OpenFIGI source link (fields you typed yourself are kept); you choose the sector, check and add. Several listings give a choice, home listing first. Currency trading lines (ESGRBSEK) and Swedish MTF lines next to a main-market listing are dropped. Class shares get the exchange's space (PEABB -> PEAB B) when OpenFIGI's name shows the class; otherwise the form reminds you. Everything stays editable and the normal validation and duplicate checks run on save.
+
+Limits: OpenFIGI without a key allows 25 requests a minute (one per lookup). An optional Worker secret `OPENFIGI_API_KEY` raises that; none is needed. OpenFIGI names are upper-case ASCII, so accents are lost (Grästorp -> Grastorp): fix the name by hand if it matters.
+
 ## How an added company reaches the website
 
 1. You add (and enable) a company at https://stocks-admin.nordl.dev/admin. It appears at once in `/api/registry`.

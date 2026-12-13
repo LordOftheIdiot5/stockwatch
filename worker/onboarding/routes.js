@@ -7,6 +7,7 @@ import { verifyAccess, accessConfigured } from './access.js';
 import { CAPABILITIES, validateCandidate, digest, canonicalBytes } from './identity.js';
 import * as store from './store.js';
 import { adminPage } from './admin-page.js';
+import { lookupIsin } from './lookup.js';
 
 const MAX_BODY = 20000;
 const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
@@ -83,6 +84,11 @@ async function admin(request, env, url) {
   const b = await body(request);
   if (!b) return json({ error: 'invalid_json' }, 400);
   const meta = async () => ({ actor: who.email, transactionId: b.transactionId, expectedGeneration: b.expectedGeneration, requestDigest: await digest({ path, b }) });
+  // Suggestions from OpenFIGI for the form; changes nothing.
+  if (path === '/admin/api/lookup') {
+    const r = await lookupIsin(b.isin, { apiKey: env.OPENFIGI_API_KEY || '' });
+    return json(r, r.ok ? 200 : r.error === 'invalid_isin' ? 400 : r.error === 'not_found' ? 404 : r.error === 'lookup_busy' ? 429 : 502);
+  }
   if (path !== '/admin/api/check' && (!txId(b.transactionId) || !Number.isSafeInteger(b.expectedGeneration))) return json({ error: 'transaction_required' }, 400);
   try {
     if (path === '/admin/api/check') {
