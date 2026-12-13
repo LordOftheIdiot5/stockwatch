@@ -84,6 +84,7 @@ class OpenDataTests(unittest.TestCase):
             (root/"data/open-data.json").write_text(json.dumps(old),encoding="utf8")
             with mock.patch.object(o,"fx_norges",side_effect=ConnectionError("network down")), \
                  mock.patch.object(o,"fx_ecb",return_value=None), \
+                 mock.patch.object(o,"cpi_ssb",return_value=[]), \
                  mock.patch.object(o,"world_bank",return_value=[]), \
                  mock.patch.object(o,"eurostat",return_value=[]), \
                  mock.patch.object(o,"public_shorts",return_value={"trackedInRegister":0,"matchedByVerifiedIsin":[]}), \
@@ -127,6 +128,47 @@ class OpenDataTests(unittest.TestCase):
         with mock.patch.object(o.urllib.request,"urlopen",return_value=FakeResponse(b"abcdef")):
             with self.assertRaises(ValueError): o.get_bytes("https://example.org/api",max_bytes=3)
 
+
+class NorwegianMacroTests(unittest.TestCase):
+    CSV=("FREQ,BASE_CUR,QUOTE_CUR,TENOR,DECIMALS,CALCULATED,UNIT_MULT,COLLECTION,TIME_PERIOD,OBS_VALUE\n"
+         "B,CHF,NOK,SP,2,false,2,C,2026-12-10,\"1,150.00\"\n"
+         "B,CHF,NOK,SP,2,false,2,C,2026-12-11,\"1,153.71\"\n").encode()
+    def test_norges_bank_per_100_quotes_become_per_unit(self):
+        rows=o.parse_csv_series(self.CSV)
+        self.assertEqual(rows,[{"date":"2026-12-10","value":11.5},{"date":"2026-12-11","value":11.5371}])
+        sek=b"FREQ,BASE_CUR,UNIT_MULT,TIME_PERIOD,OBS_VALUE\nB,SEK,2,2026-12-11,95.1\nB,SEK,x,2026-12-12,95.2\n"
+        self.assertEqual(o.parse_csv_series(sek),[{"date":"2026-12-11","value":0.951}])
+    def test_policy_rate_keeps_zero_only_when_allowed(self):
+        raw=b"FREQ,INSTRUMENT_TYPE,TIME_PERIOD,OBS_VALUE\nB,KPRA,2021-01-04,0\nB,KPRA,2026-12-10,4.5\n"
+        self.assertEqual(len(o.parse_csv_series(raw)),1)
+        self.assertEqual(o.parse_csv_series(raw,allow_zero=True)[0],{"date":"2021-01-04","value":0.0})
+        with mock.patch.object(o,"get_bytes",return_value=raw) as g:
+            item=o.policy_rate_norges()
+        self.assertEqual((item["key"],item["value"],item["unit"],item["license"]),("policy_rate:NO",4.5,"percent","NLOD 2.0"))
+        self.assertIn("/IR/B.KPRA.SD.R?",g.call_args.args[0])
+    def ssb(self,**change):
+        payload={"class":"dataset","id":["VareTjenesteGrp","ContentsCode","Tid"],"size":[1,2,3],
+                 "dimension":{"VareTjenesteGrp":{"category":{"index":{"00":0}}},
+                              "ContentsCode":{"category":{"index":{"KpiIndMnd":0,"Tolvmanedersendring":1}}},
+                              "Tid":{"category":{"index":{"2026M09":0,"2026M10":1,"2026M11":2}}}},
+                 "value":[104,104.3,None,3.4,3.6,3.3]}
+        payload.update(change)
+        return payload
+    def test_ssb_cpi_decodes_by_index_and_skips_missing(self):
+        rows=o.parse_ssb_cpi(self.ssb())
+        self.assertEqual(rows["KpiIndMnd"],[{"date":"2026-09-01","value":104.0},{"date":"2026-10-01","value":104.3}])
+        self.assertEqual(rows["Tolvmanedersendring"][-1],{"date":"2026-11-01","value":3.3})
+        with mock.patch.object(o,"fetch_json",return_value=self.ssb()):
+            items=o.cpi_ssb()
+        self.assertEqual([(x["key"],x["unit"],x["license"],x["frequency"]) for x in items],
+            [("cpi:NO","index 2025=100","CC BY 4.0","monthly"),("cpi_yoy:NO","percent","CC BY 4.0","monthly")])
+    def test_ssb_cpi_rejects_wrong_shape_or_content(self):
+        bad=[self.ssb(id=["ContentsCode","VareTjenesteGrp","Tid"]),self.ssb(value=[1,2,3]),
+             self.ssb(dimension={**self.ssb()["dimension"],"VareTjenesteGrp":{"category":{"index":{"01":0}}}}),
+             self.ssb(dimension={**self.ssb()["dimension"],"ContentsCode":{"category":{"index":{"KpiIndMnd":0,"KpiVektMnd":1}}}}),
+             {"class":"error"}]
+        for payload in bad:
+            with self.assertRaises(ValueError):o.parse_ssb_cpi(payload)
 
 if __name__=="__main__":
     unittest.main()

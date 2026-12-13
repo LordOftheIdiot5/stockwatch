@@ -201,7 +201,7 @@ async function overviewResearch(){
   const row=(inventory.value.datasets||[]).find(x=>x.path==='data/free-research.json');
   catalog.textContent=Number.isInteger(row?.records)&&row.records>=0?N(row.records,0)+' official records':'Official datasets';
  }else catalog.textContent='Official datasets unavailable';
- const preferred=['fx:EUR/NOK','fx:USD/NOK','eia:RBRTE','fred:DGS10','hicp_yoy:NO','hicp_yoy:DE','eia:RWTC','fred:DGS2','fred:DFF'];
+ const preferred=['fx:EUR/NOK','fx:USD/NOK','eia:RBRTE','fred:DGS10','hicp_yoy:NO','hicp_yoy:DE','eia:RWTC','fred:DGS2','fred:DFF','policy_rate:NO','cpi_yoy:NO'];
   const items=preferred.map(key=>allSeries.find(x=>x.key===key)).filter(x=>x&&x.unit&&link(x.sourceUrl)&&overviewMacroPoints(x).length>=2);
  if(!items.length){host.innerHTML='<p class="sw-note">Dated official macro history unavailable. <a href="commodities.html">Browse source data ↗</a></p>';return}
  host.innerHTML='<div class="sw-overview-chart-controls"><label>Series <select id="overviewMacroSeries">'+items.map(x=>'<option value="'+E(x.key)+'">'+E(x.label)+'</option>').join('')+'</select></label><label>Range <select id="overviewMacroRange"><option value="90">3 months</option><option value="365">1 year</option><option value="0">All available</option></select></label><label>View <select id="overviewMacroMode"><option value="absolute">Observed value</option><option value="delta">Change from range start</option></select></label></div><div id="overviewMacroPlot"></div>';
@@ -1278,7 +1278,7 @@ async function renderOpenMacro(){
  const merged=results.flatMap(r=>r.status==='fulfilled'?(r.value.series||[]):[]);
  const series=merged.filter(x=>x&&Array.isArray(x.history)&&x.history.length&&Number.isFinite(Number(x.value)));
  if(!series.length){area.textContent='No validated official observations have been collected yet. Source health will show which feeds are pending.';return}
- const preferred=series.filter(x=>x.key.startsWith('fx:')||x.key.startsWith('hicp_yoy:')||x.key.includes('NY.GDP.MKTP.KD.ZG'));
+ const preferred=series.filter(x=>x.key.startsWith('fx:')||x.key.startsWith('hicp_yoy:')||x.key.startsWith('cpi_yoy:')||x.key.startsWith('policy_rate:')||x.key.includes('NY.GDP.MKTP.KD.ZG'));
  const economics=series.filter(x=>x.key.startsWith('fred:')||x.key.startsWith('eia:'));
  const chosen=[...economics,...preferred,...series].filter((x,i,a)=>a.findIndex(y=>y.key===x.key)===i).slice(0,60);
  area.innerHTML='<div class="sw-filter-row"><label for="officialSeriesSelect">Official time series</label><select id="officialSeriesSelect" aria-label="Choose an official statistical series">'+chosen.map((x,i)=>'<option value="'+i+'">'+E(x.label)+' · '+E(x.country)+'</option>').join('')+'</select></div><div id="officialSeriesDetails"></div>';
