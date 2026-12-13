@@ -39,3 +39,23 @@ class DailyReceipt(unittest.TestCase):
         with self.assertRaises(ValueError):
             retain_internal(None,[{"listingId":"x"},{"listingId":"x"}],[])
 if __name__=="__main__":unittest.main()
+
+class WeeklyRenewal(unittest.TestCase):
+    """The Monday renewal must not publish the free display (48 h trade-age rule)."""
+    def test_monday_run_cannot_display_friday_trades(self):
+        from datetime import datetime,timezone
+        import euronext_free_display as d
+        q={"listingId":"ref:XOSL:EXAMPLE","mic":"XOSL","currency":"NOK","date":"2026-12-11",
+           "lastTradePrice":"10.25","lastTradeAt":"2026-12-11T15:25:00+00:00",
+           "lastPublicationAt":"2026-12-11T15:25:01+00:00","observedEligibleTrades":1,
+           "classification":d.CLASSIFICATION,"officialClose":False,"publicPublicationAllowed":False,
+           "historicalRetentionApproved":False}
+        markets=[{"market":"OSL","sourceSha256":"a"*64,"eligibleListings":1}]
+        inv=[{"id":q["listingId"],"mic":"XOSL","priceDate":None}]
+        with self.assertRaisesRegex(ValueError,"no eligible current display observations"):
+            d.project([q],markets,inv,datetime(2026,12,14,3,40,tzinfo=timezone.utc))
+    def test_renewal_workflow_retains_without_display(self):
+        wf=(Path(__file__).resolve().parents[1]/".github/workflows/euronext-reference-renewal.yml").read_text(encoding="utf-8")
+        self.assertIn("cron: '40 3 * * 1'",wf)
+        self.assertIn("euronext_daily_receipt.py --retain-internal-daily",wf)
+        self.assertNotIn("--publish-free-current",wf)
