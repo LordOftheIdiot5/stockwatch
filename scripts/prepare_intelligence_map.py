@@ -40,6 +40,11 @@ const NORDL_CLOSES_LABEL=(()=>{const c={};for(const p of Object.values(DATA.pric
 LABELS = [
     ("<span class=\"muted\"> · 11 Dec 2026 close</span>", "<span class=\"muted\"> · ${esc(p.date)} close</span>"),
     ("<span>11 Dec closes</span>", "<span>${esc(NORDL_CLOSES_LABEL)}</span>"),
+    # Most missing prices are a rights rule (exchange prices kept display-only) or not collected yet,
+    # not a broken feed; say that instead of "unavailable".
+    (":'Quote unavailable')", ":'No published price')"),
+    ('<p class="subnote">No matching dated quote in this snapshot.</p>',
+     '<p class="subnote">Not published here: the exchange price for this listing is display-only for us, or not collected yet.</p>'),
 ]
 
 EMBED_STYLE = """<style>
