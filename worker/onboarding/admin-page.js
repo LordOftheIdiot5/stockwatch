@@ -16,11 +16,12 @@ const html = `<!doctype html>
 <form id="f" novalidate>
 <fieldset class="ad-kind"><legend class="nk-label">Type</legend><label><input type="radio" name="kind" value="listed" checked> Listed on an exchange</label><label><input type="radio" name="kind" value="unlisted"> Not listed</label></fieldset>
 <div class="ad-grid">
+<div class="listed wide ad-lookup"><label>ISIN<input name="isin" maxlength="12" placeholder="NO0010096985" autocomplete="off"></label><button type="button" class="nk-button" id="lookup">Look up</button></div>
+<div class="listed wide ad-result" id="lookup-result" hidden></div>
 <label>Company name<input name="name" required maxlength="200" autocomplete="off"></label>
 <label>Sector<select name="sector" id="sector" required><option value="">Choose a sector…</option></select></label>
 <label class="listed">Exchange MIC<input name="mic" maxlength="4" placeholder="XOSL" autocomplete="off"></label>
 <label class="listed">Ticker<input name="symbol" maxlength="40" placeholder="EQNR" autocomplete="off"></label>
-<label class="listed">ISIN<input name="isin" maxlength="12" placeholder="NO0010096985" autocomplete="off"></label>
 <label>Country<input name="country" maxlength="2" placeholder="NO" autocomplete="off"></label>
 <label>Registration number<input name="registrationNumber" maxlength="40" autocomplete="off"></label>
 <label class="wide">Source link (company or exchange page)<input name="sourceUrl" type="url" placeholder="https://" autocomplete="off"></label>
@@ -41,7 +42,7 @@ body{margin:0;background:var(--nk-ground,#0a101b);color:var(--nk-body,#cfd9e7);f
 .ad-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.ad-kpis strong{font:600 clamp(20px,2.6vw,30px) var(--nk-mono);color:var(--nk-text)}.ad-kpis .ad-sub{display:block;margin-top:4px;font-size:12px;color:var(--nk-muted)}
 .ad-panel{margin:0 0 16px}.ad-panel h2{font-family:var(--nk-head);color:var(--nk-text);font-size:20px;margin:0 0 8px}
 .ad-kind{border:0;padding:0;margin:0 0 12px;display:flex;gap:18px;flex-wrap:wrap}.ad-kind legend{margin-bottom:6px}.ad-kind label{display:flex;gap:8px;align-items:center;min-height:44px}
-.ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ad-grid label{display:grid;gap:5px;font-size:12px;color:var(--nk-muted);min-width:0}.ad-grid .wide{grid-column:1/-1}
+.ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ad-grid label{display:grid;gap:5px;font-size:12px;color:var(--nk-muted);min-width:0}.ad-grid .wide{grid-column:1/-1}.ad-lookup{display:flex;gap:10px;align-items:end}.ad-lookup label{flex:1}.ad-lookup .nk-button{min-height:44px}#lookup-result{margin-top:0}#lookup-result label{display:flex;gap:8px;align-items:center;color:var(--nk-text);font-size:14px}#lookup-result small{display:block;color:var(--nk-muted)}
 .ad-grid :is(input,select){min-height:44px;width:100%;box-sizing:border-box;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line-2);border-radius:8px;padding:8px 10px;font:inherit}
 .ad-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.ad-result{margin-top:14px;padding:12px;border:1px solid var(--nk-line-2);border-radius:10px}.ad-result ul{margin:6px 0 0;padding-left:18px}
 .ad-result.bad{border-color:var(--nk-down)}.ad-result.ok{border-color:var(--nk-accent)}.ad-status{min-height:22px;font-size:13px;color:var(--nk-muted)}
@@ -62,7 +63,7 @@ function say(t){$("ad-status").textContent=t}
 function form(){const f=new FormData($("f")),kind=f.get("kind"),v=k=>(f.get(k)||"").toString().trim(),c={kind,name:v("name"),sector:v("sector"),sourceUrl:v("sourceUrl")};
  if(v("country"))c.country=v("country").toUpperCase();if(v("registrationNumber"))c.registrationNumber=v("registrationNumber");
  if(kind==="listed"){c.mic=v("mic").toUpperCase();c.symbol=v("symbol").toUpperCase();c.isin=v("isin").toUpperCase()}return c}
-function kindUi(){const listed=new FormData($("f")).get("kind")==="listed";for(const l of document.querySelectorAll(".listed"))l.hidden=!listed;reset()}
+function kindUi(){const listed=new FormData($("f")).get("kind")==="listed";for(const l of document.querySelectorAll(".listed"))l.hidden=!listed||(l.id==="lookup-result"&&!l.childNodes.length);reset()}
 function reset(){pending=null;$("commit").hidden=true;$("result").hidden=true}
 async function load(){const s=await api("/admin/api/state");if(!s.ok){say(s.status===403?"Sign-in required.":"Could not load ("+(s.j.error||s.status)+").");return}
  state=s.j;$("ad-you").textContent="Signed in as "+state.you;const c=state.state.counts;$("k-base").textContent=c.baseline+c.enabled;$("k-base-sub").textContent=c.baseline+" original + "+c.enabled+" added";$("k-added").textContent=c.companies;$("k-enabled").textContent=c.enabled;$("k-active").textContent=c.activeTasks;
@@ -97,6 +98,18 @@ $("check").onclick=async()=>{const c=form(),r=await api("/admin/api/check",{comp
 async function add(enable){if(!pending)return;const confirm=[...document.querySelectorAll(".nm:checked")].map(x=>x.value);
  const r=await change("/admin/api/companies",{company:pending.company,confirmNameMatches:confirm,enable,transactionId:pending.transactionId});
  if(r.ok){$("f").reset();kindUi();say((enable?"Added and enabled ":"Added ")+r.j.id+".")}else if(r.j.error==="confirm_name_matches")say("Tick every similar-name company you checked, then try again.")}
+const fld=n=>$("f").elements[n],auto={};
+function pick(r,l){fld("mic").value=l.mic;fld("symbol").value=l.symbol;reset()}
+$("lookup").onclick=async()=>{const isin=fld("isin").value.trim().toUpperCase(),box=$("lookup-result");if(!isin){say("Type an ISIN first.");return}
+ const b=$("lookup");b.disabled=true;b.textContent="Looking up…";let r;try{r=await api("/admin/api/lookup",{isin})}finally{b.disabled=false;b.textContent="Look up"}
+ box.hidden=false;box.replaceChildren();box.className="listed wide ad-result";
+ if(!r.ok||!r.j.ok){box.classList.add("bad");const e=r.j.error;box.append(node("p",e==="invalid_isin"?"That ISIN is not valid (check the 12 characters).":e==="not_found"?"OpenFIGI has no listing for this ISIN. Fill in the fields yourself.":e==="lookup_busy"?"OpenFIGI is busy; try again in a minute.":"Lookup unavailable right now. Fill in the fields yourself."));return}
+ const j=r.j;fld("isin").value=j.isin;fld("name").value=j.name;for(const [k,v] of [["country",j.country||""],["sourceUrl",j.sourceUrl]]){const e=fld(k);if(!e.value||e.value===auto[k])e.value=auto[k]=v}
+ box.classList.add("ok");box.append(node("strong","Filled in from OpenFIGI. Check the name, then choose the sector."));
+ if(!j.listings.length)box.append(node("p","No listing found on the usual exchanges for this country. Fill in the exchange and ticker yourself."));
+ else if(j.listings.length===1){pick(j,j.listings[0]);box.append(node("small","Listing: "+j.listings[0].mic+" · "+j.listings[0].symbol))}
+ else{box.append(node("small","Listed on several exchanges. Choose the main listing:"));j.listings.forEach((l,i)=>{const lab=node("label"),rb=node("input");rb.type="radio";rb.name="listing";rb.checked=i===0;rb.onchange=()=>pick(j,l);lab.append(rb," "+l.mic+" · "+l.symbol);box.append(lab)});pick(j,j.listings[0])}
+ if(j.tickerHint)box.append(node("small",j.tickerHint));fld("sector").focus()};
 $("add-enable").onclick=()=>add(true);$("add-only").onclick=()=>add(false);
 for(const r of document.querySelectorAll("input[name=kind]"))r.onchange=kindUi;for(const i of document.querySelectorAll("#f input:not([type=radio]),#f select"))i.oninput=reset;
 kindUi();load();`;

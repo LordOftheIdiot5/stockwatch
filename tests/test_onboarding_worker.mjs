@@ -248,3 +248,24 @@ test('share-class ticker with a space: URL-safe id, official ticker kept, enable
   const dup = await call(env, '/admin/api/check', { method: 'POST', body: { company: { ...company, symbol: 'KLAS-B', isin: isin('SE009999999') } } });
   assert.ok(dup.j.hard.some(h => h.id === 'listing:FNSE:KLAS-B'), 'dash and space spellings are the same listing');
 });
+
+test('ISIN lookup route: signed-in, same-origin, read-only', async () => {
+  const { db, sqlite } = freshDb();
+  const env = envFor(db);
+  const rec = JSON.parse(readFileSync(new URL('./fixtures/openfigi-lookup.json', import.meta.url), 'utf8'));
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => url === 'https://api.openfigi.com/v3/mapping'
+    ? new Response(JSON.stringify(rec[JSON.parse(init.body)[0].idValue] || []))
+    : realFetch(url, init);
+  try {
+    const before = await gen(env);
+    const r = await call(env, '/admin/api/lookup', { method: 'POST', body: { isin: 'SE0030361606' } });
+    assert.equal(r.status, 200);
+    assert.deepEqual([r.j.name, r.j.listings[0].mic, r.j.listings[0].symbol, r.j.country], ['Linjemontage I Grastorp AB', 'XSTO', 'LMGAB', 'SE']);
+    assert.equal(await gen(env), before, 'lookup changes nothing');
+    assert.equal(sqlite.prepare('SELECT count(*) n FROM onboarding_audit').get().n, 0);
+    assert.equal((await call(env, '/admin/api/lookup', { method: 'POST', body: { isin: 'NOPE' } })).status, 400);
+    assert.equal((await call(env, '/admin/api/lookup', { method: 'POST', body: { isin: 'SE0030361606' }, origin: 'https://evil.example' })).status, 403);
+    assert.equal((await call(env, '/admin/api/lookup', { method: 'POST', body: { isin: 'SE0030361606' }, token: null })).status, 403);
+  } finally { globalThis.fetch = realFetch; }
+});
