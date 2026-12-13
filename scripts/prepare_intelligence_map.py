@@ -138,6 +138,9 @@ def main() -> None:
     (out / "map.js").write_text(patch_map_js((pkg / "map.js").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     (out / "index.html").write_text(full_page((pkg / "intelligence-map.html").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     (out / "globe.html").write_text(globe_page((pkg / "index.html").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    # V2 Earth patch (idempotent): real-sun day/night, night lights, premultiplied-alpha fix, backdrop.
+    import subprocess, sys
+    subprocess.run([sys.executable, str(Path(__file__).with_name("patch_globe_v2.py")), str(out)], check=True)
     print("wrote intelligence-map/ (map.js hooks, index.html, globe.html, renderer copies)")
 
 
