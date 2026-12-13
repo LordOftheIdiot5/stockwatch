@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "generated": "2026-12-13T03:55:51+00:00",
+ "generated": "2026-12-13T20:27:09+00:00",
  "windowDays": 90,
- "lookups": 0,
+ "lookups": 1,
  "notice": "Suggestions only: names found in stored news headlines, resolved through GLEIF and OpenFIGI. Nothing is added until the owner approves it in the onboarding admin.",
  "items": [
   {
@@ -282,6 +282,29 @@
    }
   },
   {
+   "key": "ITALIAN SEA GROUP S P A",
+   "name": "Italian Sea Group S.p.A.",
+   "score": 1.0,
+   "articles": 1,
+   "coMentioned": [
+    "TISG.MI"
+   ],
+   "evidence": [
+    {
+     "headline": "The Italian Sea Group S.p.A. (TISGM.XC) Analyst insights, Price targets and Recommendations",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5tai1WTUxGeGM3emNUaElhMlFDS0s2XzdaT0ZrdFFERDZTeHgzNl83MW1oZzNJTmVGcmRBN2FTSEpiSUpsYmwyc3NZRjhiR2txaEdLQUZLQ2JPYm9KUnVOaGd2ckZ4UXVoVFBESDh3?oc=5",
+     "published": "2026-12-13",
+     "ticker": "TISG.MI"
+    }
+   ],
+   "firstSeen": "2026-12-13",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "no single exact match in GLEIF",
+    "checkedAt": "2026-12-13T20:27:08+00:00"
+   }
+  },
+  {
    "key": "VIETTEL EQUIPMENT MANUFACTURING",
    "name": "Viettel Equipment Manufacturing Corporation",
    "score": 1.0,
@@ -555,6 +578,11 @@
    "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
    "status": "listed",
    "isin": "US8029122046"
+  },
+  "ITALIAN SEA GROUP S P A": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-13T20:27:08+00:00"
   }
  }
 }
