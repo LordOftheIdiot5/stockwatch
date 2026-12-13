@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T17:23:52Z",
+  "generated": "2026-12-13T17:34:06Z",
   "items": [
     {
       "id": "SIE.DE:67fb0af1a1c9c1f9cc663259055e4e0bbcf5dbc95c7ea1f78f0e7a24e6ee5147",
@@ -1478,6 +1478,31 @@
       "priority": "high"
     },
     {
+      "id": "MT.AS:479f02315dbcadc829ccc09279e0f23ef06311e9a0b553b709bf293f8d29c143",
+      "ticker": "MT.AS",
+      "name": "ArcelorMittal",
+      "sector": "Mining & minerals",
+      "type": "news",
+      "headline": "Moeve and ArcelorMittal to launch a joint innovation platform for industrial decarbonization",
+      "english": null,
+      "publisher": "Biomass Magazine",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPLXF5OUpucHBRcHNpOElqa25HZXEwWmQ5V1NsS0xvN0hDSkxqcmRyUHljYlRVOExEZlVvRzRLNmNfVXV6NnJ6MVN2Y2hkOFZmZVBFcDJGZlI5akVQWWFyVEhSdW01V0ZqaG5wZzJ5aTJkSHVFQW5vQjFTbV9wRFRvNkV1TloxUkxneFU1YzZVVnVUTDlCM0FaRDVMbllJakFVMFl1cDd5a1pfVnd3SXdoQnhtMVdBVUwxdTVFeGRwZlFsQTFOaVd2MQ?oc=5",
+      "published": "2026-12-12T10:49:10Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
       "id": "NVDA:dc58ec1c61ada459dfe21d1bc574395733fcd086b5a8b59d13c039efc82ec8ec",
       "ticker": "NVDA",
       "name": "NVIDIA",
@@ -2528,46 +2553,21 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "UCG.MI:6015036a62ee08ffefe8854639c276c564f6b4df4e3f3c569301119950194093",
-      "ticker": "UCG.MI",
-      "name": "Unicredit",
-      "sector": "Banks & insurance",
-      "type": "news",
-      "headline": "UniCredit, miglioramento dei rating stand alone e junior da parte di Moody’s",
-      "english": "UniCredit: Moody's upgrades stand-alone and junior ratings",
-      "publisher": "SoldiOnline.it",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcExXbVlkbDJwTUpjZHpBLVlRTkdBRVJwRVJyWDRaNUNDOFlDTllfVHU0TVFLWXR0RkN6cWp3MjhwV3FUWjNXdWpQT2hwSVlfUlVaUzZERU8zZW1OcDV1UmlUaTZvQmlaaDVZbkpHNG10Y2hGT1dmR2dsUHZ6LUR2VTBMcU0tLUFOVFh1bXBPVVR1S3c?oc=5",
-      "published": "2026-12-11T17:21:00Z",
-      "lang": "it",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 5184,
+  "totalStored": 5185,
   "limit": 100,
   "quality": {
-    "total": 5184,
-    "relevant": 3229,
+    "total": 5185,
+    "relevant": 3230,
     "review": 1726,
     "duplicates": 294,
     "issuerLinked": 525,
-    "namedReferences": 2933,
+    "namedReferences": 2934,
     "withheldFromIssuerEvents": 1726,
     "identityTiers": {
       "issuer_verified": 525,
-      "named_reference": 2933,
+      "named_reference": 2934,
       "review_candidate": 1726
     },
     "driverClassification": {
@@ -2590,7 +2590,7 @@
       "Contracts": 487,
       "Capital & ownership": 14,
       "Management": 215,
-      "General": 3627
+      "General": 3628
     }
   }
 }
