@@ -12,7 +12,7 @@ const COUNTRY_MICS = {
   IS: ['XICE', 'FNIS'], DE: ['XETR', 'XFRA'], FR: ['XPAR', 'ALXP'], NL: ['XAMS'], BE: ['XBRU'], IT: ['XMIL'], ES: ['XMAD'],
   PT: ['XLIS'], AT: ['XWBO'], CH: ['XSWX'], GB: ['XLON'], IE: ['XDUB', 'XLON'], LU: ['XAMS', 'XPAR', 'XLUX', 'XBRU'],
   CZ: ['XPRA'], PL: ['XWAR'], KR: ['XKRX', 'XKOS'], TW: ['XTAI', 'ROCO'], IN: ['XNSE', 'XBOM'], HK: ['XHKG'],
-  CN: ['XSHG', 'XSHE'], JP: ['XTKS'], CA: ['XTSE', 'XTSX'], AU: ['XASX'], SG: ['XSES'], IL: ['XTAE'],
+  CN: ['XHKG', 'XSHG', 'XSHE'], JP: ['XTKS'], CA: ['XTSE', 'XTSX'], AU: ['XASX'], SG: ['XSES'], IL: ['XTAE'],
 };
 // ISINs issued outside the listing country (XS, Bermuda, Cayman, Jersey, Guernsey, Cyprus, ...).
 const FALLBACK_MICS = ['XOSL', 'XSTO', 'XLON', 'XAMS', 'XPAR', 'XETR', 'XCSE', 'XHEL', 'XSWX'];
@@ -21,7 +21,7 @@ const US_CODES = [['UW', 'XNAS'], ['UQ', 'XNAS'], ['UR', 'XNAS'], ['UN', 'XNYS']
 const NOT_COUNTRIES = new Set(['XS', 'EU', 'QS', 'XC', 'XA']);
 const CURRENCIES = /(SEK|NOK|DKK|EUR|USD|GBP|GBX|CHF|ISK|PLN|CZK|JPY|HKD|KRW|TWD|INR|CAD|AUD)$/;
 const LEGAL = new Set(['AB', 'ASA', 'AS', 'A/S', 'AG', 'SA', 'SE', 'NV', 'PLC', 'OYJ', 'ABP', 'SPA', 'HF', 'BV', 'SAS', 'PUBL', 'LLC', 'II', 'III', 'IV', 'AI']);
-const MIXED = { GMBH: 'GmbH', KGAA: 'KGaA' };
+const MIXED = { GMBH: 'GmbH', KGAA: 'KGaA', LTD: 'Ltd' };
 // Trading lines on Swedish MTFs that most main-market shares also have; dropped when a home listing exists.
 const SECONDARY = { XNGM: ['XSTO', 'FNSE'], SSME: ['XSTO', 'FNSE'] };
 
@@ -33,6 +33,10 @@ export function readName(raw) {
   let shareClass = null;
   const m = s.match(/\s*-\s*(?:CLASS\s+)?([A-D])(?:\s+SHS?)?$/i) || s.match(/\s+(?:CLASS|SER(?:IES)?)\s+([A-D])$/i);
   if (m) { shareClass = m[1].toUpperCase(); s = s.slice(0, m.index).trim(); }
+  // Chinese H-share marker ("... CO L-H") is not a ticker class; Bloomberg's trailing "L" is "Ltd".
+  const h = !m && s.match(/\s*-\s*H(?:\s+SHS?)?$/i);
+  if (h) s = s.slice(0, h.index).trim();
+  s = s.replace(/\s+CO\s+L$/i, ' Co Ltd');
   const words = s.split(' ').map(w => {
     if (MIXED[w.toUpperCase()]) return MIXED[w.toUpperCase()];
     if (LEGAL.has(w.toUpperCase()) || (w.length <= 3 && !/[aeiouy]/i.test(w.slice(1)) && w === w.toUpperCase() && w.length > 1)) return w.toUpperCase();
