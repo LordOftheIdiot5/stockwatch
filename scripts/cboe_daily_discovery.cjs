@@ -24,6 +24,8 @@ const URL="https://www.cboe.com/markets/eu/equities/transparency-data/";
   const box=boxes.nth(index);
   try{await box.click({timeout:5000})}catch(e){await dismissConsent();await box.click({timeout:10000})}
   const options=page.getByRole("option");
+  // The new page renders a list only after the click settles; retry once if none appear.
+  try{await options.first().waitFor({timeout:5000})}catch(e){await dismissConsent();await box.click({timeout:10000});await options.first().waitFor({timeout:10000})}
   const labels=await options.allTextContents();
   console.log("CBOE_FILTER "+JSON.stringify({index,labels}));
   const match=options.filter({hasText:pattern});
