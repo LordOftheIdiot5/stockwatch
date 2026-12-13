@@ -62,6 +62,16 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(u["companies"][-1]["aliases"], ["Consto", "Consto AS"])
         self.assertEqual(u["items"], [])
 
+    def test_one_word_card_with_foreign_company_form_links_and_drops_earlier_copy(self):
+        unl = {**UNL, "companies": UNL["companies"] + [{"id": "wandercraft", "aliases": ["Wandercraft"]},
+                                                      {"id": "wandercraft-sas", "aliases": ["Wandercraft SAS"], "onboarding": "entity:SE:788627198"}]}
+        _, u, r = self.run_sync(doc(U("788627198", "Wandercraft SAS"), U("917082308", "Bane NOR SF")), u=unl)
+        self.assertEqual(r["linked"], [{"registry": "entity:SE:788627198", "existing": "wandercraft"}])
+        self.assertIn("wandercraft-sas", r["removed"])
+        self.assertEqual([x["id"] for x in u["companies"]], ["neura", "sit", "wandercraft", "bane-nor-sf"])
+        self.assertEqual(u["companies"][-1]["name"], "Bane NOR")
+        self.assertEqual(s.sync(doc(U("788627198", "Wandercraft SAS"), U("917082308", "Bane NOR SF")), WATCH, u)[1], u)
+
     def test_paused_or_gone_removes_only_own_rows_and_is_idempotent(self):
         d1 = doc(L("XSTO", "LMGAB", "SE0030361606", "Linjemontage AB"), U("1", "Consto AS"))
         w, u, _ = self.run_sync(d1)
