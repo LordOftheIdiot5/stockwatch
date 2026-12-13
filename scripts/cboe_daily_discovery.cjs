@@ -15,12 +15,17 @@ const URL="https://www.cboe.com/markets/eu/equities/transparency-data/";
  await dismissConsent();
  const boxes=page.getByRole("combobox");
  await boxes.first().waitFor({timeout:20000});
- if(await boxes.count()!==4)throw Error("unexpected provider filter count");
+ // Cboe offered a date filter (4 boxes) until Dec 2026; the page now lists the latest session only (3 boxes).
+ const boxCount=await boxes.count();
+ if(boxCount!==4&&boxCount!==3)throw Error("unexpected provider filter count");
+ const hasDates=boxCount===4;
  async function choose(index,pattern){
   await dismissConsent();
   const box=boxes.nth(index);
   try{await box.click({timeout:5000})}catch(e){await dismissConsent();await box.click({timeout:10000})}
   const options=page.getByRole("option");
+  // The new page renders a list only after the click settles; retry once if none appear.
+  try{await options.first().waitFor({timeout:5000})}catch(e){await dismissConsent();await box.click({timeout:10000});await options.first().waitFor({timeout:10000})}
   const labels=await options.allTextContents();
   console.log("CBOE_FILTER "+JSON.stringify({index,labels}));
   const match=options.filter({hasText:pattern});
@@ -32,13 +37,26 @@ const URL="https://www.cboe.com/markets/eu/equities/transparency-data/";
  await choose(2,/post.?trade|^trade$/i);
  // Latest completed UTC date; no fabricated date selection.
  const now=Date.now(); const today=new Date(now).toISOString().slice(0,10);
- await boxes.nth(3).click();
- const opts=page.getByRole("option"),labels=await opts.allTextContents();
- console.log("CBOE_DATE_OPTIONS "+JSON.stringify(labels));
- const prior=labels.map(label=>({label,date:label.match(/\d{4}-\d{2}-\d{2}/)?.[0]})).filter(x=>x.date&&x.date<today&&now-Date.parse(x.date)<=5*86400000).sort((a,b)=>b.date.localeCompare(a.date));
- if(!prior.length)throw Error("no prior trading day offered");
- const days=prior[0].date.replaceAll("-","");
- await opts.filter({hasText:prior[0].label}).click();
+ let prior=[],days;
+ if(hasDates){
+  await boxes.nth(3).click();
+  const opts=page.getByRole("option"),labels=await opts.allTextContents();
+  console.log("CBOE_DATE_OPTIONS "+JSON.stringify(labels));
+  prior=labels.map(label=>({label,date:label.match(/\d{4}-\d{2}-\d{2}/)?.[0]})).filter(x=>x.date&&x.date<today&&now-Date.parse(x.date)<=5*86400000).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!prior.length)throw Error("no prior trading day offered");
+  days=prior[0].date.replaceAll("-","");
+  await opts.filter({hasText:prior[0].label}).click();
+ }else{
+  // Only the latest session is offered: take its date from the single daily link the page shows.
+  const shown=page.locator('a[href*="cdn.cboe.com/data/europe/equities/delayed_data/"][href$="_daily.csv"]');
+  await shown.first().waitFor({timeout:15000});
+  const dates=[...new Set((await shown.evaluateAll(xs=>xs.map(x=>x.href))).map(h=>(h.match(/_CEUX_(\d{8})_daily\.csv$/i)||[])[1]).filter(Boolean))];
+  if(dates.length!==1)throw Error("no unique daily session offered");
+  const iso=dates[0].slice(0,4)+"-"+dates[0].slice(4,6)+"-"+dates[0].slice(6,8);
+  if(!(iso<today&&now-Date.parse(iso)<=5*86400000))throw Error("no prior trading day offered");
+  days=dates[0];
+  console.log("CBOE_DATE_OPTIONS "+JSON.stringify({latestOnly:iso}));
+ }
  const links=page.locator('a[href*="cdn.cboe.com/data/europe/equities/delayed_data/"]');
  await links.first().waitFor({timeout:15000});
  const all=await links.evaluateAll(xs=>xs.map(x=>x.href));

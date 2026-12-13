@@ -7,6 +7,8 @@ on:
       - 'scripts/nasdaq_official_csv_targets.json'
       - 'tests/test_nordic_missing_identities_n63.py'
       - 'scripts/cboe_eod.py'
+      - 'scripts/cboe_public.py'
+      - 'tests/test_cboe_public.py'
       - 'tests/test_cboe_daily_recovery.py'
       - '.github/workflows/cboe-daily-recovery.yml'
   push:
@@ -16,6 +18,8 @@ on:
       - 'scripts/nasdaq_official_csv_targets.json'
       - 'tests/test_nordic_missing_identities_n63.py'
       - 'scripts/cboe_eod.py'
+      - 'scripts/cboe_public.py'
+      - 'tests/test_cboe_public.py'
       - '.github/workflows/cboe-daily-recovery.yml'
   schedule:
     - cron: '25 6 * * 1-5'
@@ -39,6 +43,7 @@ jobs:
       - run: python -m pip install defusedxml==0.7.1 'boto3>=1.40,<2'
       - run: python -m unittest discover -s tests -p test_cboe_daily_recovery.py -v
       - run: python -m unittest discover -s tests -p test_nordic_missing_identities_n63.py -v
+      - run: python -m unittest discover -s tests -p test_cboe_public.py -v
       - name: Verify live three-source aggregate
         continue-on-error: true
         run: python scripts/live_coverage_readback_n51.py
@@ -69,6 +74,47 @@ jobs:
           else
             python scripts/cboe_daily_recovery.py --url-file "$RUNNER_TEMP/cboe-url.txt" --validate-eod
           fi
+
+  publish:
+    # Shows the stored end-of-day closes on the site (Cboe Europe Data Policy p.11: EOD distribution needs
+    # no fee or agreement; Cboe named as source). Reads the private object (read-only) and commits
+    # data/cboe-eod-closes-v1.json only when it changes.
+    needs: review
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Write the public closes from the private object (read-only)
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/cboe_public.py
+      - name: Commit when the closes changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/cboe-eod-closes-v1.json
+          if git diff --cached --quiet; then echo "No change in published closes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish Cboe end-of-day closes"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then break; fi
+            git pull --rebase origin main
+          done
+          gh workflow run pages.yml --ref main
 
   london:
     if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
