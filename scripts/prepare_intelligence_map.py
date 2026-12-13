@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Build Stockwatch's Intelligence map from the V13 review package (run once per package).
+
+Package: Nordl-Map-V13-Preview.zip, SHA256 43144bb77a320b8add4f7959c3f26d549cf8ba32fc6c6ee3fea7f6948c7a665e
+(stockwatch#534, MC-71). The same package is on nordl.dev (nordl.dev#27); there the companies are merged
+at deploy time, here they are read live from this site's own data.
+
+Outputs in intelligence-map/:
+  index.html  the full workspace, in the Stockwatch menu as "Intelligence map"
+  globe.html  the globe view embedded on the Today page (index.html#sw2-map)
+  live.js     loads data/signals.json (hourly scan: dated closes) and data/onboarding-registry.json
+              (admitted companies), then starts the renderer. Either file failing leaves the snapshot
+              for that part, and the page says which.
+  map.js      the package renderer plus the documented production hooks below (nothing else changed)
+  other renderer files: byte-identical to the package SHA256SUMS
+
+Usage: python scripts/prepare_intelligence_map.py /path/to/extracted-v13 [--site .]
+"""
+import argparse
+import hashlib
+import re
+import shutil
+from pathlib import Path
+
+COPY = ["globe.js", "map.css", "activity-data.js", "facility-data.js", "facility-directory.js",
+        "earth.webp", "relief.webp", "globe-texture.webp", "BASEMAP-LICENSE.txt"]
+SCRIPTS = ["map.js", "activity-data.js", "globe.js", "facility-data.js", "facility-directory.js"]
+
+HOOK = r"""
+// Nordl production hooks (scripts/prepare_intelligence_map.py). live.js sets these before this file runs.
+// 1. Companies admitted through Stockwatch onboarding after this snapshot (data/onboarding-registry.json).
+//    Placement uses the exchange only; unlisted companies stay "Unlocated". Nothing is invented.
+;(()=>{const L=window.NORDL_REGISTRY_LIVE;if(!L||!Array.isArray(L.additions))return;const have=new Set(DATA.records.map(r=>r.id));for(const r of L.additions){if(!r||typeof r.id!=='string'||have.has(r.id))continue;DATA.records.push({id:r.id,name:String(r.name||r.id),venue:String(r.venue||'Unlocated'),sector:String(r.sector||''),kind:r.kind==='unlisted'?'unlisted':'listed',cohort:'onboarding registry'});have.add(r.id)}})();
+// 2. Dated closes from the latest hourly scan (data/signals.json) replace the snapshot quotes.
+;(()=>{const L=window.NORDL_PRICES_LIVE;if(!L||!L.prices||typeof L.prices!=='object')return;const P={};for(const [k,p] of Object.entries(L.prices)){if(p&&Number.isFinite(p.close)&&Number.isFinite(p.change)&&/^\d{4}-\d{2}-\d{2}$/.test(String(p.date)))P[k]={close:p.close,change:p.change,currency:String(p.currency||''),date:p.date}}if(Object.keys(P).length>=20)DATA.prices=P})();
+const NORDL_CLOSES_LABEL=(()=>{const c={};for(const p of Object.values(DATA.prices))c[p.date]=(c[p.date]||0)+1;const d=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];if(!d)return 'Dated closes';const t=new Date(d+'T00:00:00Z');return t.getUTCDate()+' '+t.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})+' closes'})();
+"""
+
+# Hard-coded snapshot dates in the package text, replaced by the date each quote carries.
+LABELS = [
+    ("<span class=\"muted\"> · 11 Dec 2026 close</span>", "<span class=\"muted\"> · ${esc(p.date)} close</span>"),
+    ("<span>11 Dec closes</span>", "<span>${esc(NORDL_CLOSES_LABEL)}</span>"),
+]
+
+EMBED_STYLE = """<style>
+/* Today page embed: Stockwatch supplies the header, menu, market summary and every lower section. */
+html,body.embed{background:transparent}
+body.embed .top,body.embed .stock-nav,body.embed .market-heading,body.embed .market-breadth,body.embed .market-strip{display:none}
+body.embed .shell{display:block;min-height:0}
+body.embed .content{margin:0;padding:0}
+body.embed .market-head{display:block;margin:0}
+/* The facility directory is long; it stays on the full map. Phones also leave the industry panel there. */
+body.embed #facilityDirectory{display:none}
+@media (max-width:760px){body.embed #industryPanel{display:none}}
+</style>"""
+
+EMBED_SIZE = """<script>
+/* Tell the Today page how tall the globe view is (same origin only). */
+(function(){if(window.parent===window)return;var last=0;function send(){var h=Math.ceil(document.documentElement.scrollHeight);if(h!==last){last=h;window.parent.postMessage({nordlGlobeHeight:h},location.origin)}}
+if('ResizeObserver'in window)new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);send()})();
+</script>"""
+
+
+def patch_map_js(src: str) -> str:
+    assert src.count("\nconst $=id=>") == 1 and "NORDL_" not in src
+    out = src.replace("\nconst $=id=>", HOOK + "const $=id=>", 1)
+    for old, new in LABELS:
+        assert out.count(old) == 1, old
+        out = out.replace(old, new)
+    return out
+
+
+def loader_tag() -> str:
+    return f'<script src="live.js" data-scripts="{" ".join(SCRIPTS)}"></script>'
+
+
+def common(html: str) -> str:
+    html = re.sub(r'<meta (?:name="robots" content="noindex,nofollow"|content="noindex,nofollow" name="robots")/?>',
+                  '<meta name="robots" content="noindex">', html, count=1)
+    html = re.sub(r'<span class="preview-pill">.*?</span>', "", html, count=1)
+    html = html.replace('data-home="index.html"', 'data-home="/"').replace('data-intel="intelligence-map.html"', 'data-intel="/intelligence-map/"')
+    html = html.replace('href="index.html"', 'href="/"').replace('href="intelligence-map.html', 'href="/intelligence-map/')
+    tags = "".join(f'<script src="{s}"></script>' for s in SCRIPTS)
+    assert html.count(tags) == 1, "renderer script order changed"
+    html = html.replace(tags, loader_tag())
+    assert html.count('<meta name="robots" content="noindex">') == 1 and "Private review" not in html
+    return html
+
+
+def full_page(src: str) -> str:
+    html = common(src)
+    return re.sub(r"<title>.*?</title>", "<title>Intelligence map · Stockwatch</title>", html, count=1)
+
+
+def globe_page(src: str) -> str:
+    cut = src.index('<div id="hubLower" class="hub-lower">')
+    html = src[:cut] + src[src.index("</main>", cut):]
+    html = html.replace('<a href="#hubLower">Explore Nordl ↓</a>', "")
+    assert "hubLower" not in html
+    html = common(html)
+    html = re.sub(r"<title>.*?</title>", "<title>Stockwatch globe</title><base target=\"_top\">" + EMBED_STYLE, html, count=1)
+    html = html.replace('<body class="home"', '<body class="home embed"', 1)
+    html = html.replace("</body>", EMBED_SIZE + "</body>", 1)
+    assert '<body class="home embed"' in html
+    return html
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("package")
+    ap.add_argument("--site", default=".")
+    a = ap.parse_args()
+    pkg, out = Path(a.package), Path(a.site) / "intelligence-map"
+    out.mkdir(exist_ok=True)
+    sums = {}
+    for line in (pkg / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            digest, name = line.split(maxsplit=1)
+            sums[name.lstrip("*").strip()] = digest
+    for name in COPY + ["map.js"]:
+        assert hashlib.sha256((pkg / name).read_bytes()).hexdigest() == sums[name], f"{name} differs from SHA256SUMS"
+    for name in COPY:
+        shutil.copyfile(pkg / name, out / name)
+    (out / "map.js").write_text(patch_map_js((pkg / "map.js").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    (out / "index.html").write_text(full_page((pkg / "intelligence-map.html").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    (out / "globe.html").write_text(globe_page((pkg / "index.html").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    print("wrote intelligence-map/ (map.js hooks, index.html, globe.html, renderer copies)")
+
+
+if __name__ == "__main__":
+    main()

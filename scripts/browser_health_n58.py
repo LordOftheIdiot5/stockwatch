@@ -171,6 +171,9 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             page.locator("#renew-kpis").scroll_into_view_if_needed()
                         elif name=="stocks-front":
                             # New front page: the map of tracked companies, the key numbers and the news panel render.
+                            # The globe is the default view; the market-moves map (these dots) is one click away.
+                            moves=page.locator('.sw2-views button[data-view="moves"]')
+                            if moves.count():moves.first.click()
                             page.locator(".sw2-map-svg .dot").first.wait_for(timeout=30000)
                             dots=page.locator(".sw2-map-svg .dot").count()
                             if dots<100:issue("stock_front_map_sparse",f"Front-page map shows {dots} companies at {width}px")

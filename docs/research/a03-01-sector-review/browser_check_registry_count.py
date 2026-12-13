@@ -47,6 +47,9 @@ def run_registry(browser,base):
                 assert f"{added} added through onboarding" in card.locator(".nk-source").inner_text(),(label,width)
             if label=="admitted":
                 assert page.locator("#sw2-n-all").inner_text()==f"{baseline+1+listed_added:,}"
+                # The globe is the default Today view; the market-moves map and its search are one click away.
+                views=page.locator('.sw2-views button[data-view="moves"]')
+                if views.count():views.first.click()
                 page.locator("#sw2-search").fill("A03 test-only listing")
                 page.get_by_text("A03 test-only listing",exact=True).first.wait_for()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(label,width)

@@ -18,7 +18,7 @@ try:
             page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
             response=page.goto(base+"about-v2.html")
             assert response.status==200
-            assert page.locator(".sw2-nav a").count()==33
+            assert page.locator(".sw2-nav a").count()==34
             assert page.locator(".sw2-nav a[href='aviation-v2.html']").count()==1
             assert page.locator(".sw2-nav a[href='road-rail-v2.html']").count()==1
             assert page.locator(".sw2-nav a[href='medicine-v2.html']").count()==1
@@ -28,7 +28,8 @@ try:
             for href in page.locator("main a[href]").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))"):
                 u=urlsplit(href)
                 if not u.scheme and u.path:
-                    assert (ROOT/u.path).is_file(),href
+                    target=ROOT/u.path/"index.html" if u.path.endswith("/") else ROOT/u.path
+                    assert target.is_file(),href
             assert page.locator("main a[href='https://nordl.dev/']").count()>=1
             assert page.locator("main a[href='https://energy.nordl.dev/']").count()==1
             assert page.locator("main a[href='https://leivro.com/']").count()==1
@@ -38,7 +39,7 @@ try:
             assert page.locator(".sw2-preview a[href='welcome.html']").count()==1
             if width==375:
                 page.locator(".sw2-menu").click()
-                assert page.locator("#sw2-drawer a").count()==33
+                assert page.locator("#sw2-drawer a").count()==34
                 assert page.locator("#sw2-drawer a[href='aviation-v2.html']").count()==1
                 assert page.locator("#sw2-drawer a[href='road-rail-v2.html']").count()==1
                 assert page.locator("#sw2-drawer a[href='medicine-v2.html']").count()==1

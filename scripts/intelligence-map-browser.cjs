@@ -1,0 +1,76 @@
+/* Stockwatch Intelligence map acceptance (Chromium, desktop 1440 + phone 390).
+   node scripts/intelligence-map-browser.cjs http://127.0.0.1:8768 [shotdir]
+   - Today: globe view by default, live closes loaded, every existing Today section still present and below
+     the map, the Market moves view still draws its dots, no page errors, no horizontal overflow.
+   - /intelligence-map/: live note, newest admitted company found by search.
+   - Menu: "Intelligence map" on the Today page and on another page. */
+const {chromium} = require("playwright"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path");
+const BASE = (process.argv[2] || "http://127.0.0.1:8768").replace(/\/$/, ""), SHOTS = process.argv[3] || "";
+const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
+(async () => {
+  const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? {executablePath: process.env.PLAYWRIGHT_CHROMIUM} : {});
+  const out = [];
+  try {
+    const reg = await (await fetch(BASE + "/data/onboarding-registry.json")).json();
+    const newest = reg.added.filter(c => c.status === "enabled").sort((a, b) => b.admittedGeneration - a.admittedGeneration)[0];
+    for (const width of [1440, 390]) {
+      const page = await browser.newPage({viewport: {width, height: 900}}), errors = [];
+      page.on("pageerror", e => errors.push(String(e)));
+      await page.goto(BASE + "/", {waitUntil: "load"});
+      await page.evaluate(() => { try { localStorage.removeItem("sw2-map-view"); } catch (e) {} });
+      await page.goto(BASE + "/", {waitUntil: "load"});
+      assert.equal(await page.locator("#sw2-globe").isVisible(), true, "globe is the default view");
+      const frame = page.frameLocator("#sw2-globe-frame");
+      await frame.locator("canvas:visible, svg#map:visible").first().waitFor({timeout: 30000});
+      await page.waitForFunction(() => { const f = document.getElementById("sw2-globe-frame"); return f && f.contentWindow && f.contentWindow.NORDL_PRICES_LIVE; }, null, {timeout: 20000});
+      await page.waitForTimeout(800);
+      const layout = await page.evaluate(ids => {
+        const f = document.getElementById("sw2-globe-frame"), w = f.contentWindow;
+        return {frameHeight: f.getBoundingClientRect().height, live: w.NORDL_PRICES_LIVE.count, closes: w.NORDL_CLOSES_LABEL || null,
+          registryGen: w.NORDL_REGISTRY_LIVE && w.NORDL_REGISTRY_LIVE.generation,
+          missing: ids.filter(id => !document.getElementById(id)),
+          below: ids.slice(1).every(id => document.getElementById(id).getBoundingClientRect().top > f.getBoundingClientRect().bottom),
+          overflow: document.documentElement.scrollWidth > innerWidth + 1,
+          menu: [...document.querySelectorAll('a[href="intelligence-map/"]')].filter(a => a.textContent.trim() === "Intelligence map").length};
+      }, SECTIONS);
+      assert.deepEqual(layout.missing, [], "Today sections missing");
+      assert.ok(layout.below, "a Today section is not below the map");
+      assert.ok(layout.live >= 20, "live closes not loaded");
+      assert.ok(!layout.overflow, "horizontal overflow");
+      assert.ok(layout.menu >= 1, "Intelligence map missing from the menu");
+      if (SHOTS) await page.screenshot({path: path.join(SHOTS, `today-globe-${width}.png`)});
+      await page.click('.sw2-views button[data-view="moves"]');
+      await page.locator(".sw2-map-svg .dot").first().waitFor({timeout: 30000});
+      const dots = await page.locator(".sw2-map-svg .dot").count();
+      assert.ok(dots > 50, "market moves map has too few dots");
+      if (SHOTS) await page.screenshot({path: path.join(SHOTS, `today-moves-${width}.png`)});
+      await page.click('.sw2-views button[data-view="globe"]');
+
+      const map = await browser.newPage({viewport: {width, height: 900}}), mapErrors = [];
+      map.on("pageerror", e => mapErrors.push(String(e)));
+      await map.goto(BASE + "/intelligence-map/", {waitUntil: "load"});
+      await map.waitForFunction(() => window.NORDL_PRICES_LIVE && document.querySelector(".nordl-live-note"), null, {timeout: 20000});
+      await map.waitForTimeout(800);
+      const q = newest.name.split(/\s+/)[0];
+      await map.fill("#search", q);
+      await map.waitForTimeout(500);
+      const found = (await map.locator("#results").innerText()).includes(newest.name.split(/\s+/)[0]);
+      assert.ok(found, "newest admitted company not found: " + newest.name);
+      const mapOverflow = await map.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+      assert.ok(!mapOverflow, "map page overflow");
+      if (SHOTS) await map.screenshot({path: path.join(SHOTS, `map-${width}.png`)});
+
+      const other = await browser.newPage({viewport: {width, height: 900}});
+      await other.goto(BASE + "/stocks-v2.html", {waitUntil: "load"});
+      await other.waitForTimeout(1200);
+      const otherMenu = await other.locator('a[href="intelligence-map/"]').count();
+      assert.ok(otherMenu >= 1, "Intelligence map missing from the menu on stocks-v2.html");
+
+      assert.deepEqual(errors, [], "Today page errors");
+      assert.deepEqual(mapErrors, [], "map page errors");
+      out.push({width, ...layout, movesDots: dots, newest: newest.name, mapFound: found, otherMenu});
+      await Promise.all([page.close(), map.close(), other.close()]);
+    }
+  } finally { await browser.close(); }
+  console.log("STOCKWATCH_MAP_BROWSER " + JSON.stringify(out));
+})().catch(e => { console.error(e); process.exit(1); });
