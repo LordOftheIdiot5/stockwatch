@@ -8,6 +8,7 @@ import { CAPABILITIES, validateCandidate, digest, canonicalBytes } from './ident
 import * as store from './store.js';
 import { adminPage } from './admin-page.js';
 import { lookupIsin } from './lookup.js';
+import { loadSuggestions } from './suggestions.js';
 
 const MAX_BODY = 20000;
 const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
@@ -75,6 +76,7 @@ async function admin(request, env, url) {
         return json({ you: who.email, state, entitlements, audit, sectors: sectorList, capabilities: Object.keys(CAPABILITIES) });
       }
       if (path === '/admin/api/companies') return json({ companies: await store.listCompanies(db, { q: url.searchParams.get('q') || '' }) });
+      if (path === '/admin/api/suggestions') { const r = await loadSuggestions(db); return json(r, r.ok ? 200 : 502); }
     } catch (e) { return failure(e); }
     return json({ error: 'not_found' }, 404);
   }

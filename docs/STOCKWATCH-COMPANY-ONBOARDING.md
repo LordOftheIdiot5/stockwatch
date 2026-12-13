@@ -48,6 +48,14 @@ It fills the name, exchange, ticker, country and an OpenFIGI source link (fields
 
 Limits: OpenFIGI without a key allows 25 requests a minute (one per lookup). An optional Worker secret `OPENFIGI_API_KEY` raises that; none is needed. OpenFIGI names are upper-case ASCII, so accents are lost (Grästorp -> Grastorp): fix the name by hand if it matters.
 
+## Suggested companies
+
+`scripts/find_onboarding_suggestions.py` (workflow *Onboarding suggestions*) reads the news Stockwatch already stores, finds company names with a legal-form suffix that are not tracked anywhere (watchlist, the 521 registry, added companies, unlisted cards), and scores them: 1 per article where a tracked company is named too, 0.3 when the article only came through a tracked company's feed or a name collision. Each name is matched to exactly one ACTIVE legal entity in GLEIF; GLEIF's ISINs are checked with OpenFIGI so only shares count. Results go to `data/onboarding-suggestions.json` (published on the site; earlier answers cached for 30 days, at most 25 new lookups a run).
+
+The admin shows them under **Suggested companies**: *Use* fills the form (listed: ISIN + Look up; no shares found: GLEIF name, country, register number, GLEIF link), *Dismiss* hides one on that browser. Names GLEIF cannot match exactly, or whose headline shows an exchange ticker GLEIF does not know, are marked "Identity not certain" and cannot be used directly. Nothing is ever admitted automatically: the owner checks and adds each company.
+
+The workflow runs on demand; a daily start goes in `ops/scheduler/jobs.json` once the owner approves it.
+
 ## How an added company reaches the website
 
 1. You add (and enable) a company at https://stocks-admin.nordl.dev/admin. It appears at once in `/api/registry`.

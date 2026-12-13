@@ -1,0 +1,29 @@
+name: Onboarding suggestions
+# Finds companies named in stored news that Stockwatch does not track yet, resolves them through
+# GLEIF and OpenFIGI (free, no keys) and commits data/onboarding-suggestions.json for the admin's
+# "Suggested companies" list. It never admits a company: the owner approves each one in the admin.
+# Runs on demand; a daily start belongs in ops/scheduler/jobs.json once the owner approves it.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/find_onboarding_suggestions.py'
+      - 'tests/test_find_onboarding_suggestions.py'
+      - '.github/workflows/onboarding-suggestions.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: onboarding-suggestions
+jobs:
+  suggest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_find_onboarding_suggestions.py' -v
+      - name: Find and resolve suggestions
+        run: python scripts/find_onboarding_suggestions.py ${{ github.event_name == 'workflow_dispatch' && '--commit' || '--max-lookups 3' }}

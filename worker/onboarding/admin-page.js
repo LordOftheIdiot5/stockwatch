@@ -12,6 +12,7 @@ const html = `<!doctype html>
 <section class="ad-head"><h1>Company onboarding</h1><p class="ad-lede">Add a company, check it is not already tracked, and enable its research. Research for a capability only runs once you approve a source for it.</p></section>
 <div class="ad-kpis"><article class="nk-card"><span class="nk-label">Companies tracked</span><strong id="k-base">—</strong><small class="ad-sub" id="k-base-sub"></small></article><article class="nk-card"><span class="nk-label">Added</span><strong id="k-added">—</strong></article><article class="nk-card"><span class="nk-label">Research enabled</span><strong id="k-enabled">—</strong></article><article class="nk-card"><span class="nk-label">Tasks running or due</span><strong id="k-active">—</strong></article></div>
 <p class="ad-status" id="ad-status" role="status"></p>
+<section class="nk-card ad-panel" id="suggest" hidden><h2>Suggested companies</h2><p class="nk-source">Found in the news Stockwatch stores and matched to a legal identity through GLEIF. Nothing is added until you check it and press Add. Dismissed suggestions stay hidden on this browser.</p><ul class="ad-suggest" id="suggestions"></ul></section>
 <section class="nk-card ad-panel" id="add"><h2>Add a company</h2>
 <form id="f" novalidate>
 <fieldset class="ad-kind"><legend class="nk-label">Type</legend><label><input type="radio" name="kind" value="listed" checked> Listed on an exchange</label><label><input type="radio" name="kind" value="unlisted"> Not listed</label></fieldset>
@@ -49,6 +50,8 @@ body{margin:0;background:var(--nk-ground,#0a101b);color:var(--nk-body,#cfd9e7);f
 .ad-table{max-width:100%;overflow:auto;border:1px solid var(--nk-line);border-radius:8px}.ad-table table{width:100%;min-width:640px}.ad-table th{text-align:left;background:#17263a;position:sticky;top:0}
 .ad-table td small{display:block;color:var(--nk-muted)}.ad-chips{display:flex;flex-wrap:wrap;gap:4px}.ad-chips .nk-chip{font-size:10px;padding:4px 7px}
 .ad-chip-due{color:var(--nk-accent);border-color:var(--nk-accent)}.ad-chip-wait{color:var(--nk-muted)}.ad-chip-retry{color:var(--nk-down);border-color:var(--nk-down)}
+.ad-suggest{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ad-suggest li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--nk-line,rgba(255,255,255,.08))}.ad-suggest li:first-child{border-top:0}.ad-suggest small{display:block;color:var(--nk-muted);font-size:12px;overflow-wrap:anywhere}.ad-suggest .ad-acts{display:flex;gap:6px;align-items:start;grid-row:1/span 3;grid-column:2}.ad-suggest a{color:inherit}
+@media (max-width:560px){.ad-suggest li{grid-template-columns:1fr}.ad-suggest .ad-acts{grid-row:auto;grid-column:1}}
 .ad-audit{margin:0;padding-left:20px;font-size:13px}.ad-audit li{padding:3px 0}.ad-src-form{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .ad-src-form input[type=text]{min-height:38px;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line-2);border-radius:8px;padding:4px 8px;width:150px}
 button.nk-button{cursor:pointer;border:0}button.nk-button--ghost{border:1px solid var(--nk-line-2)}:focus-visible{outline:2px solid #63a9e5;outline-offset:2px}
@@ -112,7 +115,22 @@ $("lookup").onclick=async()=>{const isin=fld("isin").value.trim().toUpperCase(),
  if(j.tickerHint)box.append(node("small",j.tickerHint));fld("sector").focus()};
 $("add-enable").onclick=()=>add(true);$("add-only").onclick=()=>add(false);
 for(const r of document.querySelectorAll("input[name=kind]"))r.onchange=kindUi;for(const i of document.querySelectorAll("#f input:not([type=radio]),#f select"))i.oninput=reset;
-kindUi();load();`;
+const DKEY="sw-onboarding-dismissed",dismissed=()=>{try{return new Set(JSON.parse(localStorage.getItem(DKEY)||"[]"))}catch{return new Set()}};
+function useSuggestion(x){const r=x.resolution,listed=r.status==="listed";$("f").reset();for(const k of Object.keys(auto))delete auto[k];
+ document.querySelector("input[name=kind][value="+(listed?"listed":"unlisted")+"]").checked=true;kindUi();$("lookup-result").replaceChildren();$("lookup-result").hidden=true;
+ if(listed){fld("isin").value=r.isin;$("add").scrollIntoView({block:"start"});$("lookup").click();return}
+ fld("name").value=r.legalName||x.name;fld("country").value=r.country||"";fld("registrationNumber").value=r.registrationNumber||"";fld("sourceUrl").value=r.sourceUrl||"";
+ $("add").scrollIntoView({block:"start"});fld("sector").focus();say("Filled in from GLEIF. Check the name, choose the sector, then check for duplicates.")}
+async function suggestions(){const r=await api("/admin/api/suggestions"),box=$("suggest"),ul=$("suggestions");if(!r.ok||!r.j.ok){box.hidden=true;return}
+ const gone=dismissed(),items=r.j.items.filter(x=>!gone.has(x.name));ul.replaceChildren();box.hidden=!items.length;
+ const what={listed:r=>"Listed · ISIN "+r.isin+(r.country?" · "+r.country:""),unlisted:r=>"No shares found · "+r.country+" register "+r.registrationNumber,needs_human:r=>"Identity not certain"+(r.reason?": "+r.reason:"")+". Check it yourself.",pending:()=>"Not checked yet (next run).",error:()=>"Check failed; tried again next run."};
+ for(const x of items){const li=node("li"),body=node("div"),acts=node("div",null,"ad-acts"),r=x.resolution;
+  body.append(node("strong",x.name),node("small",(what[r.status]||what.needs_human)(r)+(r.legalName&&r.legalName.toUpperCase()!==x.name.toUpperCase()?" · GLEIF: "+r.legalName:"")),node("small",x.articles+(x.articles===1?" article":" articles")+(x.coMentioned.length?" · with "+x.coMentioned.join(", "):"")+(x.firstSeen?" · first seen "+x.firstSeen:"")));
+  const e=x.evidence[0];if(e){const s=node("small");if(e.url){const a=node("a",e.headline);a.href=e.url;a.rel="noopener noreferrer";a.target="_blank";s.append(a)}else s.textContent=e.headline;body.append(s)}
+  const use=node("button","Use","nk-button");use.type="button";use.disabled=!(r.status==="listed"||r.status==="unlisted");use.onclick=()=>useSuggestion(x);
+  const no=node("button","Dismiss","nk-button");no.type="button";no.onclick=()=>{const g=dismissed();g.add(x.name);localStorage.setItem(DKEY,JSON.stringify([...g]));li.remove();if(!ul.children.length)box.hidden=true};
+  acts.append(use,no);li.append(body,acts);ul.append(li)}}
+kindUi();load();suggestions();`;
 
 export function adminPage() { return html; }
 adminPage.script = script;

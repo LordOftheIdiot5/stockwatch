@@ -269,3 +269,36 @@ test('ISIN lookup route: signed-in, same-origin, read-only', async () => {
     assert.equal((await call(env, '/admin/api/lookup', { method: 'POST', body: { isin: 'SE0030361606' }, token: null })).status, 403);
   } finally { globalThis.fetch = realFetch; }
 });
+
+test('Suggested companies: signed-in only, read-only, drops companies added since', async () => {
+  const { db, sqlite } = freshDb();
+  const env = envFor(db);
+  const doc = { schema: 1, generated: '2026-12-13T05:00:00+00:00', windowDays: 90, items: [
+    { name: 'Amplitude Energy Limited', score: 2, articles: 2, coMentioned: ['DOFG.OL'], evidence: [{ headline: 'DOF awarded contract by Amplitude Energy Limited', url: 'https://x.test/a', published: '2026-12-01', ticker: 'DOFG.OL' }, { headline: '<script>', url: 'javascript:alert(1)' }],
+      firstSeen: '2026-12-13', resolution: { status: 'listed', lei: 'LEI1', legalName: 'Amplitude Energy Limited', country: 'AU', isin: 'AU0000361909', sourceUrl: 'https://search.gleif.org/#/record/LEI1' } },
+    { name: NEW_LISTED.name, score: 1, articles: 1, resolution: { status: 'listed', isin: NEW_LISTED.isin } },
+    { name: 'Thule Marine AS', score: 2, articles: 2, resolution: { status: 'weird', country: 'NO', registrationNumber: '912345678' } },
+  ], resolutions: { secret: 'not sent' } };
+  const realFetch = globalThis.fetch;
+  let mode = 'ok';
+  globalThis.fetch = async (url, init) => url === 'https://stocks.nordl.dev/data/onboarding-suggestions.json'
+    ? (mode === 'ok' ? new Response(JSON.stringify(doc)) : new Response('nope', { status: 404 }))
+    : realFetch(url, init);
+  try {
+    const add = await call(env, '/admin/api/companies', { method: 'POST', body: { company: NEW_LISTED, enable: true, transactionId: tx(), expectedGeneration: 0 } });
+    assert.equal(add.status, 200);
+    const before = await gen(env);
+    const r = await call(env, '/admin/api/suggestions');
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.j.items.map(x => x.name), ['Amplitude Energy Limited', 'Thule Marine AS'], 'the company added since is dropped');
+    assert.equal(r.j.items[0].evidence[1].url, null, 'only https evidence links');
+    assert.equal(r.j.items[1].resolution.status, 'needs_human', 'unknown status is never offered as ready');
+    assert.equal(r.j.resolutions, undefined);
+    assert.equal(await gen(env), before, 'suggestions change nothing');
+    assert.equal(sqlite.prepare('SELECT count(*) n FROM onboarding_audit').get().n, 1);
+    assert.equal((await call(env, '/admin/api/suggestions', { token: null })).status, 403);
+    mode = 'missing';
+    const none = await call(env, '/admin/api/suggestions');
+    assert.deepEqual([none.status, none.j.error], [502, 'no_suggestions_yet']);
+  } finally { globalThis.fetch = realFetch; }
+});

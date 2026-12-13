@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { lookupIsin, readAnswer, readName, exchangeTicker, buildJobs, OPENFIGI_URL } from '../worker/onboarding/lookup.js';
+import { lookupIsin, candidateMics, readAnswer, readName, exchangeTicker, buildJobs, OPENFIGI_URL } from '../worker/onboarding/lookup.js';
 
 const REC = JSON.parse(readFileSync(new URL('./fixtures/openfigi-lookup.json', import.meta.url), 'utf8'));
 const pick = isin => { const o = readAnswer(isin, REC[isin]); return { name: o.name, country: o.country, listings: o.listings.map(l => l.mic + ':' + l.symbol) }; };
@@ -53,4 +53,13 @@ test('one OpenFIGI request of at most 10 jobs; bad input and failures never thro
   let sent;
   await lookupIsin('SE0030361606', { apiKey: 'k', fetchImpl: async (u, init) => { sent = init.headers; return new Response('[]'); } });
   assert.equal(sent['x-openfigi-apikey'], 'k');
+});
+
+test('Chinese ISINs try Hong Kong first (H-shares), then Shanghai and Shenzhen', () => {
+  assert.deepEqual(candidateMics('CNE100000437').slice(0, 3), ['XHKG', 'XSHG', 'XSHE']);
+});
+
+test('H-share marker and Bloomberg "CO L" are tidied', () => {
+  assert.deepEqual(readName('SHANGHAI ELECTRIC GRP CO L-H'), { name: 'Shanghai Electric GRP Co Ltd', shareClass: null });
+  assert.deepEqual(readName('DONGFANG ELECTRIC CORP LTD-H'), { name: 'Dongfang Electric Corp Ltd', shareClass: null });
 });
