@@ -28,7 +28,8 @@ try:
             for href in page.locator("main a[href]").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))"):
                 u=urlsplit(href)
                 if not u.scheme and u.path:
-                    assert (ROOT/u.path).is_file(),href
+                    target=ROOT/u.path/"index.html" if u.path.endswith("/") else ROOT/u.path
+                    assert target.is_file(),href
             assert page.locator("main a[href='https://nordl.dev/']").count()>=1
             assert page.locator("main a[href='https://energy.nordl.dev/']").count()==1
             assert page.locator("main a[href='https://leivro.com/']").count()==1
