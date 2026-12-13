@@ -15,7 +15,7 @@ with sync_playwright() as p:
   page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(URL) else route.abort())
   errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
   page.goto(URL+"stocks.html?coverage=all&q=KON%C4%8CAR",wait_until="domcontentloaded")
-  page.wait_for_function("document.getElementById('stockCount')?.textContent.includes('of 521 research listings')")
+  page.wait_for_function("/^3 of [0-9]+ research listings/.test(document.getElementById('stockCount')?.textContent||'')")  # total grows with admissions
   assert page.locator("#stocksRows tr").count()==3
   assert page.locator("#stocksRows").get_by_text("Quote not connected",exact=True).count()==3
   page.screenshot(path=str(OUT/f"stocks-{width}.png"))
