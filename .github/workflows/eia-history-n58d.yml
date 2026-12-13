@@ -25,7 +25,7 @@ jobs:
           sys.path.insert(0,'scripts')
           import economic_feeds as m
           rows=[]
-          for code in ('RBRTE','RWTC'):
+          for code in m.EIA:
               item=m.eia_history(code)
               assert item['key']=='eia:'+code
               assert item['history'][-1]['date']==item['period']

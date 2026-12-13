@@ -22,6 +22,30 @@ class EconomicFeedsTests(unittest.TestCase):
         self.assertEqual(result['unit'],'USD/barrel')
         self.assertEqual(len(result['history']),1)
         self.assertIn('facets%5Bseries%5D%5B%5D=RBRTE',req.call_args.args[0])
+    def test_eia_routes_per_series(self):
+        payload={'response':{'data':[{'series':'RNGWHHD','period':'2026-12-08','value':'3.09'}]}}
+        with mock.patch.object(m,'request',return_value=payload) as req:
+            result=m.eia('DO-NOT-LOG','RNGWHHD')
+        self.assertIn('/v2/natural-gas/pri/fut/data/',req.call_args.args[0])
+        self.assertEqual((result['key'],result['unit'],result['value']),('eia:RNGWHHD','USD/MMBtu',3.09))
+        payload={'response':{'data':[{'series':'EER_EPD2F_PF4_Y35NY_DPG','period':'2026-12-08','value':'3.309'},
+            {'series':'EER_EPMRU_PF4_Y35NY_DPG','period':'2026-12-08','value':'2.289'}]}}
+        for code,value in (('EER_EPD2F_PF4_Y35NY_DPG',3.309),('EER_EPMRU_PF4_Y35NY_DPG',2.289)):
+            with mock.patch.object(m,'request',return_value=payload) as req:
+                result=m.eia('DO-NOT-LOG',code)
+            self.assertIn('/v2/petroleum/pri/spt/data/',req.call_args.args[0])
+            self.assertEqual((result['unit'],result['value']),('USD/gallon',value))
+        self.assertEqual(set(m.EIA),set(m.EIA_ROUTE))
+        self.assertEqual(set(m.EIA),set(m.EIA_HISTORY))
+    def test_eia_history_checks_series_unit(self):
+        weeks=['2026 Oct-26 to Oct-30','2026 Nov- 2 to Nov- 6','2026 Nov- 9 to Nov-13','2026 Nov-16 to Nov-20','2026 Nov-23 to Nov-27']
+        rows=''.join('<tr><td>'+w+'</td>'+'<td>3.10</td>'*5+'</tr>' for w in weeks)
+        def page(unit):
+            return '<h1>Henry Hub Natural Gas Spot Price ('+unit+')</h1><table>'+rows+'</table><p>Release Date: 12/2/2026</p>'
+        from datetime import date
+        got,_=m.parse_eia_history(page('Dollars per Million Btu'),'RNGWHHD',date(2026,12,3))
+        self.assertEqual(got[-1],{'date':'2026-11-27','value':3.1})
+        with self.assertRaises(ValueError):m.parse_eia_history(page('Dollars per Barrel'),'RNGWHHD',date(2026,12,3))
     def test_eia_has_long_timeout_and_bounded_retries(self):
         payload={'response':{'data':[{'series':'RBRTE','period':'2026-11-12','value':'80.50'}]}}
         with mock.patch.object(m,'request',return_value=payload) as req:

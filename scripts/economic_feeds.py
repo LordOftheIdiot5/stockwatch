@@ -8,6 +8,12 @@ FRED={'PCU483111483111':('US deep sea freight transportation producer price inde
 BLS_PPI={'PCU483111483111','WPU301301','WPU301302','WPU1017','WPU0652'}
 FRED.update({'WPU301301':('US deep sea water freight PPI','index Dec 2008=100'),'WPU301302':('US coastal and intercoastal water freight PPI','index Dec 2008=100'),'WPU1017':('US steel mill products PPI','index 1982=100'),'WPU0652':('US fertilizer materials PPI','index 1982=100')})
 EIA={'RBRTE':('Brent crude spot price','USD/barrel'),'RWTC':('WTI Cushing crude spot price','USD/barrel')}
+EIA.update({'RNGWHHD':('Henry Hub natural gas spot price','USD/MMBtu'),
+            'EER_EPD2F_PF4_Y35NY_DPG':('New York Harbor No. 2 heating oil spot price','USD/gallon'),
+            'EER_EPMRU_PF4_Y35NY_DPG':('New York Harbor conventional regular gasoline spot price','USD/gallon')})
+# EIA API v2 route per series (verified against api.eia.gov 2026-12-13).
+EIA_ROUTE={'RBRTE':'petroleum/pri/spt','RWTC':'petroleum/pri/spt','RNGWHHD':'natural-gas/pri/fut',
+           'EER_EPD2F_PF4_Y35NY_DPG':'petroleum/pri/spt','EER_EPMRU_PF4_Y35NY_DPG':'petroleum/pri/spt'}
 UA='StockwatchResearch/1.0 (+https://stocks.nordl.dev)'
 def timestamp():
     return datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
@@ -50,7 +56,7 @@ def fred(key,series_id):
     return item
 def eia(key,series_id):
     params=urllib.parse.urlencode([('api_key',key),('frequency','daily'),('data[0]','value'),('facets[series][]',series_id),('sort[0][column]','period'),('sort[0][direction]','desc'),('length','370')])
-    data=request('https://api.eia.gov/v2/petroleum/pri/spt/data/?'+params,timeout=60,attempts=2)
+    data=request('https://api.eia.gov/v2/'+EIA_ROUTE[series_id]+'/data/?'+params,timeout=60,attempts=2)
     raw=data.get('response',{}).get('data')
     if not isinstance(raw,list):raise ValueError('invalid_eia_response')
     rows=history([r for r in raw if r.get('series')==series_id],'period','value')
@@ -58,7 +64,12 @@ def eia(key,series_id):
     return observation('eia',series_id,*EIA[series_id],rows,'Global','https://www.eia.gov/opendata/',
         'Source: U.S. Energy Information Administration (EIA); attribution required')
 EIA_HISTORY={"RBRTE":("https://www.eia.gov/dnav/pet/hist/RBRTED.htm","Europe Brent Spot Price FOB"),
-             "RWTC":("https://www.eia.gov/dnav/pet/hist/RWTCD.htm","Cushing, OK WTI Spot Price FOB")}
+             "RWTC":("https://www.eia.gov/dnav/pet/hist/RWTCD.htm","Cushing, OK WTI Spot Price FOB"),
+             "RNGWHHD":("https://www.eia.gov/dnav/ng/hist/rngwhhdD.htm","Henry Hub Natural Gas Spot Price"),
+             "EER_EPD2F_PF4_Y35NY_DPG":("https://www.eia.gov/dnav/pet/hist/EER_EPD2F_PF4_Y35NY_DPGD.htm","New York Harbor No. 2 Heating Oil Spot Price FOB"),
+             "EER_EPMRU_PF4_Y35NY_DPG":("https://www.eia.gov/dnav/pet/hist/EER_EPMRU_PF4_Y35NY_DPGD.htm","New York Harbor Conventional Gasoline Regular Spot Price FOB")}
+# Unit phrase the official history page must show for the series.
+EIA_HISTORY_UNIT={"USD/barrel":"Dollars per Barrel","USD/MMBtu":"Dollars per Million Btu","USD/gallon":"Dollars per Gallon"}
 class HistoryRows(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True);self.row=None;self.cell=None;self.rows=[];self.title_text=[]
@@ -78,7 +89,7 @@ def parse_eia_history(html,series_id,today=None):
     _,title=EIA_HISTORY[series_id]
     parser=HistoryRows();parser.feed(html)
     page=" ".join(" ".join(parser.title_text).split())
-    if title not in page or "Dollars per Barrel" not in page:raise ValueError("history_series_identity")
+    if title not in page or EIA_HISTORY_UNIT[EIA[series_id][1]] not in page:raise ValueError("history_series_identity")
     release=re.search(r"Release Date:\s*(\d{1,2}/\d{1,2}/\d{4})",page)
     if not release:raise ValueError("history_release_missing")
     released=datetime.strptime(release.group(1),"%m/%d/%Y").date()
