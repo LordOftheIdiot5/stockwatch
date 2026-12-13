@@ -114,7 +114,7 @@ function renderFilings(d) {
 async function main() {
   drawer();
   const d = await loadAll({ signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
-    ms: "data/marketstack-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json", econ: "data/economic-feeds.json",
+    ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json", econ: "data/economic-feeds.json",
     open: "data/open-data.json", taiex: "data/global-indices-v1.json", formosa: "data/global-index-formosa.json", tpex: "data/global-index-tpex.json", cov: COVERAGE });
   fresh($("pg-fresh"), d.signals?.generated);
   const all = universe(d);

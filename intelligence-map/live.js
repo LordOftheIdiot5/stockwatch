@@ -30,7 +30,26 @@
       n++;
     });
     if (n < 20) throw new Error("too few dated closes");
-    return { generated: String(s.generated || ""), date: String(s.marketComparisonDate || ""), count: n, prices: out };
+    return { generated: String(s.generated || ""), date: String(s.marketComparisonDate || ""), count: n, prices: out, extra: {} };
+  }
+
+  // End-of-day closes for listings the hourly scan does not price: Cboe Europe (CEUX order-book close,
+  // free to distribute as End of Day Data, Cboe named) and Marketstack (free plan, refreshed every few
+  // weeks). The scan always wins; each close keeps its own date and source.
+  function fill(p, doc, src) {
+    if (!p || !doc || !Array.isArray(doc.rows)) return;
+    var n = 0;
+    doc.rows.forEach(function (r) {
+      if (!r || typeof r.listingId !== "string" || p.prices[r.listingId]) return;
+      if (typeof r.close !== "number" || !isFinite(r.close) || r.close <= 0 || !DAY.test(String(r.date || ""))) return;
+      var ch = typeof r.changePct === "number" && isFinite(r.changePct) ? r.changePct : null;
+      if (ch === null && r.previous && typeof r.previous.close === "number" && r.previous.close > 0 && String(r.previous.date) < r.date)
+        ch = Math.round((r.close / r.previous.close - 1) * 10000) / 100;
+      p.prices[r.listingId] = { close: r.close, change: ch, currency: String(r.currency || ""), date: r.date, src: src };
+      n++;
+    });
+    p.extra[src] = n;
+    p.count += n;
   }
 
   function registry(g) {
@@ -53,7 +72,15 @@
     if (!foot) return;
     var el = document.createElement("p");
     el.className = "nordl-live-note";
-    el.textContent = (p ? "Live: dated closes for " + p.count + " companies from the Stockwatch hourly scan of " + p.generated.slice(0, 16).replace("T", " ") + " UTC."
+    var extra = 0, more = [];
+    if (p) Object.keys(p.extra).forEach(function (k) {
+      if (!p.extra[k]) return;
+      extra += p.extra[k];
+      more.push(p.extra[k] + (k === "Cboe" ? " from Cboe Europe end-of-day closes (source: Cboe Europe; Cboe's close, not the primary exchange's official close)"
+                                           : " from " + k + " end-of-day closes"));
+    });
+    el.textContent = (p ? "Live: dated closes for " + p.count + " companies: " + (p.count - extra) + " from the Stockwatch hourly scan of " +
+                          p.generated.slice(0, 16).replace("T", " ") + " UTC" + (more.length ? "; " + more.join("; ") : "") + "."
                         : "Live prices could not be read; quotes below are the snapshot's.") + " " +
                      (r ? "Companies: onboarding registry generation " + r.generation + "."
                         : window.NORDL_REGISTRY_LIVE ? "Companies: registry from the last site build (generation " + window.NORDL_REGISTRY_LIVE.generation + ")."
@@ -76,8 +103,12 @@
 
   Promise.all([
     get("signals.json").then(prices).catch(function () { return null; }),
-    get("onboarding-registry.json").then(registry).catch(function () { return null; })
+    get("onboarding-registry.json").then(registry).catch(function () { return null; }),
+    get("cboe-eod-closes-v1.json").catch(function () { return null; }),
+    get("marketstack-closes-v1.json").catch(function () { return null; })
   ]).then(function (r) {
+    fill(r[0], r[2], "Cboe");
+    fill(r[0], r[3], "Marketstack");
     if (r[0]) window.NORDL_PRICES_LIVE = r[0];
     if (r[1]) window.NORDL_REGISTRY_LIVE = r[1];
     start();

@@ -39,14 +39,29 @@ export function sessionDate(s) {
 }
 
 const MIC_VENUE = { XETR: "XETRA", XSWX: "SIX Swiss", XZAG: "Zagreb", XIST: "Istanbul", XNYS: "New York", XNAS: "New York", XKRX: "Seoul", XTKS: "Tokyo", XSHG: "Shanghai", XNSE: "Mumbai", XTSE: "Toronto" };
-/** Every tracked listing with whatever we may show for it: scan price (c), Marketstack close (ms), annual figures (fund). */
+/** End-of-day closes for listings the hourly scan does not price, newest per listing, with their source:
+ * Cboe Europe (CEUX order-book close; End of Day Data, Cboe named) and Marketstack (free plan). */
+export function eodRows(d) {
+  const by = new Map();
+  for (const [doc, src] of [[d.ms, "Marketstack"], [d.cb, "Cboe Europe"]]) for (const r of doc?.rows || []) {
+    if (!r || typeof r.listingId !== "string" || !Number.isFinite(r.close)) continue;
+    const o = by.get(r.listingId);
+    if (!o || o.date < r.date) by.set(r.listingId, { ...r, src });
+  }
+  return [...by.values()];
+}
+/** One line on where an end-of-day close comes from. */
+export const eodNote = (r) => r?.src === "Cboe Europe"
+  ? "End-of-day close on Cboe Europe (source: Cboe Europe). Cboe's close for this listing, not the primary exchange's official close. Not a live quote."
+  : "End-of-day close from Marketstack. This listing is refreshed about every 3–4 weeks (free plan), so the close can be weeks old. Not a live quote.";
+/** Every tracked listing with whatever we may show for it: scan price (c), end-of-day close (ms, Cboe or Marketstack), annual figures (fund). */
 export function universe(d) {
   const sig = new Map((d.signals?.companies || []).map((c) => [c.ticker, c]));
   const out = new Map();
   for (const r of d.listing?.records || []) out.set(r.id, { ...r, name: titleCase(r.name || r.id), c: sig.get(r.id) || null });
   for (const r of d.grid?.records || []) if (!out.has(r.id)) out.set(r.id, { ...r, name: titleCase(r.name), venue: MIC_VENUE[r.mic] || r.market, group: "expansion", c: null });
   for (const [t, c] of sig) if (!out.has(t)) out.set(t, { id: t, name: c.name, venue: c.exchange, sector: c.sector, group: "monitored", c });
-  for (const r of d.ms?.rows || []) { const u = out.get(r.listingId); if (u && !u.c) u.ms = r; }
+  for (const r of eodRows(d)) { const u = out.get(r.listingId); if (u && !u.c) u.ms = r; }
   for (const f of [...(d.sec?.companies || []), ...(d.fund?.companies || [])]) for (const id of f.listingIds) { const u = out.get(id); if (u && !u.fund) u.fund = f; }
   return [...out.values()];
 }

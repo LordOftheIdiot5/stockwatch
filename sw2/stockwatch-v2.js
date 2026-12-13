@@ -3,11 +3,23 @@ const FILES = {
   signals: "data/signals.json", context: "data/context.json", econ: "data/economic-feeds.json",
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",
   catalog: "data/dataset-catalog.json", news: "data/news-latest.json", open: "data/open-data.json",
-  listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", newsU: "data/news-universe/latest.json", ms: "data/marketstack-closes-v1.json",
+  listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", newsU: "data/news-universe/latest.json", ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json",
   watch: "watchlist.json", onboard: "data/onboarding-registry.json",
   coverage: "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2",
 };
 const $ = (id) => document.getElementById(id);
+// End-of-day closes for listings the hourly scan does not price, newest per listing, with their source
+// (same as eodRows in sw2/common-v2.js): Cboe Europe (End of Day Data, Cboe named) and Marketstack.
+function eodRows(d) {
+  const by = new Map();
+  for (const [doc, src] of [[d.ms, "Marketstack"], [d.cb, "Cboe Europe"]]) for (const r of doc?.rows || []) {
+    if (!r || typeof r.listingId !== "string" || !Number.isFinite(r.close)) continue;
+    const o = by.get(r.listingId);
+    if (!o || o.date < r.date) by.set(r.listingId, { ...r, src });
+  }
+  return [...by.values()];
+}
+
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : null);
 const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -223,7 +235,7 @@ function buildUniverse(d) {
     if (seen.has(x.ticker)) continue; seen.add(x.ticker);
     out.push({ id: x.ticker, name: x.name || x.ticker, venue: x.exchange || MIC_VENUE[x.mic] || x.mic, sector: x.sector, news: 0, c: sig.get(x.ticker) || null });
   }
-  const ms = new Map((d.ms?.rows || []).map((r) => [r.listingId, r]));
+  const ms = new Map(eodRows(d).map((r) => [r.listingId, r]));
   for (const u of out) if (!u.c && ms.has(u.id)) u.ms = ms.get(u.id);
   // Scan-only symbols are fallback context when the complete registry is unavailable.
   // They must never silently increase the admitted listing count or map universe.
@@ -384,7 +396,7 @@ function renderMap(d) {
     if (c) return `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)} · ${esc(c.sector)}<br><span class="m">${esc(nf(c.close, 2))} ${esc(c.currency)} · ${esc(pct(c.changePct, 2))}</span>`
       + (num(c.excessSigma ?? c.sigma) !== null ? `<br>${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move · volume ${esc(nf(c.rvol, 1))}× usual` : "")
       + (c.date !== date ? `<br>Last price ${esc(day(c.date))}` : "") + newsLine(u) + "<br><em>Click to open the company</em>";
-    const msLine = u.ms ? `<br><span class="m">${esc(nf(u.ms.close, 2))} ${esc(u.ms.currency || "")}</span> last close ${esc(day(u.ms.date))} (Marketstack, end of day)` + (u.ms.previous ? `<br>${esc(pct((u.ms.close / u.ms.previous.close - 1) * 100))} since ${esc(day(u.ms.previous.date))}` : "") : "";
+    const msLine = u.ms ? `<br><span class="m">${esc(nf(u.ms.close, 2))} ${esc(u.ms.currency || "")}</span> last close ${esc(day(u.ms.date))} (${esc(u.ms.src)}, end of day)` + (u.ms.previous ? `<br>${esc(pct((u.ms.close / u.ms.previous.close - 1) * 100))} since ${esc(day(u.ms.previous.date))}` : "") : "";
     return `<strong>${esc(u.name)}</strong>${esc(u.venue || "")}${u.sector ? " · " + esc(u.sector) : ""}${msLine || "<br>Tracked. Its price is on the exchange display, not in the hourly scan."}`
       + newsLine(u) + (u.news ? `<br>${esc(nf(u.news))} news items stored` : "") + "<br><em>Click to open the company</em>";
   }
