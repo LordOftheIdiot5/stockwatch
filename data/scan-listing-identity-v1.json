@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-12T23:59:40Z",
+ "generated": "2026-12-13T00:30:44Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -492,6 +492,16 @@
    "shareClassFIGI": "BBG00V3LCFJ4",
    "directoryName": "KALDVIK AS",
    "directoryTicker": "KLDVK",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "LMGAB.ST",
+   "mic": "XSTO",
+   "figi": "BBG0257985M5",
+   "compositeFIGI": "BBG001B7CR24",
+   "shareClassFIGI": "BBG001TJMC94",
+   "directoryName": "LINJEMONTAGE I GRASTORP AB",
+   "directoryTicker": "LMGAB",
    "match": "exact_mic_ticker_and_name"
   },
   {
@@ -1323,8 +1333,8 @@
   }
  ],
  "coverage": {
-  "listings": 162,
-  "mic": 162,
-  "figi": 101
+  "listings": 163,
+  "mic": 163,
+  "figi": 102
  }
 }
