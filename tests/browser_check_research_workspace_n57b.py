@@ -34,7 +34,7 @@ with sync_playwright() as p:
    page.locator("#theme-drivers").wait_for()
    assert not page.locator("#theme-companies").is_visible()
    page.goto(URL+"stocks.html?coverage=all&q=KON%C4%8CAR",wait_until="domcontentloaded")
-   page.wait_for_function("document.getElementById('stockCount')?.textContent.includes('of 521 research listings')")
+   page.wait_for_function("(()=>{const m=(document.getElementById('stockCount')?.textContent||'').match(/of (\\d+) research listings/);return !!m&&+m[1]>=521})()")  # 521 original listings plus onboarding admissions
    assert page.locator("#v4app").evaluate("(e)=>e.getBoundingClientRect().top")<500
    assert page.locator("body").get_attribute("data-theme")==theme
    assert page.locator("#stocksRows tr").count()==3

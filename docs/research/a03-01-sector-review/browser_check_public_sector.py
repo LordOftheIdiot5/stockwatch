@@ -32,7 +32,7 @@ def run_public_sector(browser,base):
             expected=len({r["id"] for r in rows if r.get("sector") in sectors})
             assert page.locator("#sp-count").inner_text()==str(expected)
             assert page.locator("#sp-list tbody tr").count()==expected
-            assert page.locator(".sw2-nav a").count()==33
+            assert page.locator(".sw2-nav a").count()==34
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")==path
             assert page.locator("input[type=file]").count()==0
             assert page.evaluate("getComputedStyle(document.body).backgroundColor")==("rgb(245, 247, 251)" if theme=="light" else "rgb(10, 16, 27)")
@@ -174,7 +174,7 @@ def run_expansion(browser,base):
                 assert page.locator("#sx-rows details").count()==n
                 page.locator("#sx-rows details summary").first.click()
                 assert page.locator("#sx-rows details[open] a").count()>=2
-                assert page.locator(".sw2-nav a").count()==33
+                assert page.locator(".sw2-nav a").count()==34
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
                 if sector=="medicine":assert "Denmark 2023" in page.locator("#sx-note").inner_text() and "Finland" in page.locator("#sx-note").inner_text()
                 if sector=="aviation":assert "not finished fuel import" in page.locator("#sx-note").inner_text()
@@ -214,7 +214,7 @@ def run_isolated_artifact():
                         response=page.goto(base+route)
                         assert response and response.status==200
                         page.wait_for_function("([s,v])=>document.querySelector(s)?.textContent===v",arg=[selector,value])
-                        assert page.locator(".sw2-nav a").count()==33
+                        assert page.locator(".sw2-nav a").count()==34
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
                         assert page.locator("input[type=file]").count()==0
                         page.locator("#sx-content").wait_for(state="visible")

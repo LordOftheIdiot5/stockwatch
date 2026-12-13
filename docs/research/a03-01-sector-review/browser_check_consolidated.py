@@ -134,11 +134,11 @@ def main():
                     STAGE=f"{route}:{width}:navigation"
                     result=page.goto(base+REVIEW+route)
                     assert result and result.status==200
-                    assert page.locator(".sw2-nav a").count()==33
+                    assert page.locator(".sw2-nav a").count()==34
                     assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")==REVIEW+route
                     if page.locator(".sw2-menu").is_visible():
                         page.locator(".sw2-menu").click()
-                        assert page.locator("#sw2-drawer a").count()==33
+                        assert page.locator("#sw2-drawer a").count()==34
                         page.locator(".sw2-menu").click()
                     STAGE=f"{route}:{width}:base-input-render"
                     page.get_by_label("Pinned consolidated input bundle").set_input_files(bundle)

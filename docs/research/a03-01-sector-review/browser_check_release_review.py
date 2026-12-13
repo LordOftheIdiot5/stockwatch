@@ -21,12 +21,12 @@ def run_review(browser,base,out):
             response=page.goto(base+REVIEW+route)
             assert response and response.status==200
             page.locator("#content h2").first.wait_for()
-            assert page.locator(".sw2-nav a").count()==33
+            assert page.locator(".sw2-nav a").count()==34
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")==REVIEW+route
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),route
             if page.locator(".sw2-menu").is_visible():
                 page.locator(".sw2-menu").click()
-                assert page.locator("#sw2-drawer a").count()==33
+                assert page.locator("#sw2-drawer a").count()==34
                 page.locator(".sw2-menu").click()
             page.locator("#input").set_input_files(file("fixture",fixture))
             page.wait_for_function("document.getElementById('status').textContent.startsWith('Local review inputs loaded')")
