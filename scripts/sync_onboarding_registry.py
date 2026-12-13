@@ -62,11 +62,24 @@ def short_name(name):
     return " ".join(words)
 
 
+def card_key(name):
+    """Name key for matching unlisted cards. Dots are dropped first so dotted company forms
+    ("B.V.", "N.V.", "S.p.A.") are stripped like their undotted spelling. Card matching only:
+    the worker's nameKey (duplicate checks) is unchanged."""
+    return name_key(str(name or "").replace(".", ""), CARD_LEGAL)
+
+
 def same_name(alias, key):
     """Exact name key, or a curated alias of 2+ words that appears whole inside the registry
     name ("Swedish Implant Technology" in "SIT Swedish Implant Technology AB")."""
-    a = name_key(alias, CARD_LEGAL)
+    a = card_key(alias)
     return a == key or (len(a.split()) >= 2 and f" {a} " in f" {key} ")
+
+
+def same_card(card, key):
+    """A curated card matches by one of its aliases, or exactly by its id ("monumental" for
+    "Monumental B.V." when every alias is a longer phrase)."""
+    return card_key(card["id"].replace("-", " ")) == key or any(same_name(a, key) for a in card.get("aliases", []))
 
 
 def symbol_key(s):
@@ -135,9 +148,8 @@ def sync(doc, watch, unlisted):
     companies = [x for x in unlisted["companies"] if not (x.get("onboarding") and x["onboarding"] not in live)]
     report["removed"] += [x["id"] for x in unlisted["companies"] if x not in companies]
     for c in (c for c in added if c["kind"] == "unlisted"):
-        key = name_key(c["name"], CARD_LEGAL)
-        same = next((x for x in companies if not x.get("onboarding")
-                     and any(same_name(a, key) for a in x.get("aliases", []))), None)
+        key = card_key(c["name"])
+        same = next((x for x in companies if not x.get("onboarding") and same_card(x, key)), None)
         if same:
             # A curated card exists: link to it, and drop any card an earlier sync made for this company.
             own = [x for x in companies if x.get("onboarding") == c["id"]]

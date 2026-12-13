@@ -72,6 +72,23 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(u["companies"][-1]["name"], "Bane NOR")
         self.assertEqual(s.sync(doc(U("788627198", "Wandercraft SAS"), U("917082308", "Bane NOR SF")), WATCH, u)[1], u)
 
+    def test_dotted_company_form_links_card_by_id_and_drops_earlier_copy(self):
+        # Monumental B.V. (13 Dec 2026): the curated card's aliases are all longer phrases, and an
+        # earlier sync had added its own copy because "B.V." was not stripped.
+        unl = {**UNL, "companies": UNL["companies"] + [
+            {"id": "monumental", "aliases": ["Monumental Robotics", "Monumental bricklaying"]},
+            {"id": "monumental-b-v", "aliases": ["Monumental B.V."], "onboarding": "entity:SE:83427007"}]}
+        _, u, r = self.run_sync(doc(U("83427007", "Monumental B.V.")), u=unl)
+        self.assertEqual(r["linked"], [{"registry": "entity:SE:83427007", "existing": "monumental"}])
+        self.assertEqual([x["id"] for x in u["companies"]], ["neura", "sit", "monumental"])
+        self.assertEqual(s.card_key("Ferrovial S.p.A."), "FERROVIAL")
+        self.assertEqual(s.name_key("Monumental B.V."), "MONUMENTAL B V", "worker nameKey parity must not change")
+
+    def test_card_id_match_is_exact_only(self):
+        _, u, r = self.run_sync(doc(U("2", "SIT Holding Partners AB")))
+        self.assertEqual(r["linked"], [])
+        self.assertEqual(u["companies"][-1]["id"], "sit-holding-partners")
+
     def test_paused_or_gone_removes_only_own_rows_and_is_idempotent(self):
         d1 = doc(L("XSTO", "LMGAB", "SE0030361606", "Linjemontage AB"), U("1", "Consto AS"))
         w, u, _ = self.run_sync(d1)
