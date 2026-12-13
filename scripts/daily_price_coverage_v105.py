@@ -53,8 +53,11 @@ def build(coverage, signals, health, entitlements):
     if price_health.get("comparisonDate") != target:
         raise ValueError("Source quality day differs from directory scan day")
 
-    quote_by_id = {r["ticker"]: r for r in signals["companies"] if r.get("ticker")}
-    if len(quote_by_id) != len(signals["companies"]):
+    # Companies added through onboarding are scanned but sit outside this reviewed cohort.
+    onboarded = set(coverage.get("onboardingExcluded") or [])
+    scanned = [r for r in signals["companies"] if r.get("ticker") not in onboarded]
+    quote_by_id = {r["ticker"]: r for r in scanned if r.get("ticker")}
+    if len(quote_by_id) != len(scanned):
         raise ValueError("Duplicate monitored quote IDs")
     monitor_ids = {r["id"] for r in records if r.get("group") == "monitored"}
     if monitor_ids != set(quote_by_id):
@@ -138,7 +141,12 @@ def build(coverage, signals, health, entitlements):
     if counts["listings"] != counts["datedPrice"] + counts["missingPrice"]:
         raise ValueError("Incomplete price status partition")
 
-    expected_quality = price_health.get("equities") or {}
+    expected_quality = dict(price_health.get("equities") or {})
+    all_quotes = {r.get("ticker"): r for r in signals["companies"] if r.get("ticker")}
+    for ident in onboarded:  # the daily health counts every watchlist row, onboarded ones included
+        key = price_quality(all_quotes.get(ident), target)
+        if isinstance(expected_quality.get(key), int):
+            expected_quality[key] -= 1
     for key in ("comparable", "older", "unconfirmed", "no_volume", "unavailable"):
         if counts["monitored"+key.capitalize()] != expected_quality.get(key):
             raise ValueError("Per-company source status disagrees with published daily source health: "+key)

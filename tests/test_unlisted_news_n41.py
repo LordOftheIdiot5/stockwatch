@@ -51,7 +51,7 @@ class UnlistedNewsTests(unittest.TestCase):
         self.assertIsNone(n.candidate(company,raw("Monumental Sports announces new deal"),NOW))
     def test_reviewed_seed_covers_all_companies_and_assets(self):
         d=json.loads(n.SEED.read_text(encoding="utf-8"))
-        self.assertEqual({x["id"] for x in d["companies"]},{x["company"] for x in d["items"]})
+        self.assertEqual({x["id"] for x in d["companies"] if not x.get("onboarding")},{x["company"] for x in d["items"]})  # onboarded cards wait for approved sources
         self.assertEqual(len(d["items"]),29)
         self.assertEqual(len({x["id"] for x in d["items"]}),29)
         self.assertTrue(all(x["url"].startswith("https://") and x["date"]<=d["reviewed"] for x in d["items"]))
