@@ -12,7 +12,7 @@
 (function () {
   "use strict";
   var MENU = [
-    ["Overview", [["Today", "index.html"], ["Market workspace", "workspace-v2.html"], ["Research terminal", "terminal-v2.html"]]],
+    ["Overview", [["Today", "index.html"], ["Intelligence map", "intelligence-map/"], ["Market workspace", "workspace-v2.html"], ["Research terminal", "terminal-v2.html"]]],
     ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks-v2.html"], ["Unlisted companies", "unlisted.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
     ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare companies", "terminal-v2.html?tab=co"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
     ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["News & filings desk", "news.html"], ["Earnings calendar", "calendar.html"], ["Intelligence briefings", "briefings-v2.html"]]],

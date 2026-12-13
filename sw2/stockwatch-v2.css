@@ -263,3 +263,16 @@ h2{font-size:clamp(20px,1.6vw,24px);font-weight:600;margin:4px 0 6px}
 
 /* Batch 3 shared global index entry point; no data fetch until navigation. */
 .sw2-global-search{display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 320px;margin:6px 0}.sw2-global-search input{min-width:0;flex:1;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line);border-radius:6px;padding:8px;font:inherit}.sw2-global-search button{border:1px solid var(--nk-line);background:#17263a;color:var(--nk-text);padding:8px 10px;border-radius:6px;font:inherit;cursor:pointer}.sw2-global-search :focus-visible{outline:2px solid #63a9e5;outline-offset:2px}@media(max-width:1050px){.sw2-global-search{order:6;flex:1 1 100%;margin:0 0 8px}}
+
+/* Today map: Globe (Intelligence map) / Market moves switch */
+.sw2-views{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--nk-line)}
+.sw2-views button{min-height:44px;padding:0 14px;border:1px solid var(--nk-line);border-radius:999px;background:transparent;color:var(--nk-body);font:inherit;cursor:pointer}
+.sw2-views button[aria-pressed="true"]{background:rgba(88,166,255,.16);border-color:rgba(88,166,255,.55);color:var(--nk-text)}
+.sw2-views-more{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;color:var(--nk-accent,#58a6ff)}
+.sw2-globe iframe{display:block;width:100%;height:760px;border:0;background:#070f1a}
+.sw2-globe[hidden],.sw2-moves[hidden]{display:none}
+/* Globe view: headline and figures side by side, the globe full width underneath (it needs the width). */
+.sw2-hero-grid.is-globe{grid-template-areas:"text kpis" "map map";grid-template-rows:auto auto}
+.sw2-hero-grid.is-globe .sw2-hero-kpis{align-self:center}
+@media (max-width:760px){.sw2-globe iframe{height:640px}}
+@media (max-width:1180px){.sw2-hero-grid.is-globe{grid-template-columns:1fr;grid-template-areas:"text" "kpis" "map"}}

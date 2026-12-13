@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p11">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -83,6 +83,13 @@
         </div>
         <div class="sw2-hero-kpis"><div class="sw2-kpis" id="sw2-kpis" aria-live="polite"></div></div>
         <figure class="sw2-map" id="sw2-map">
+          <div class="sw2-views" role="group" aria-label="Map view">
+            <button type="button" data-view="globe" aria-pressed="true">Globe</button>
+            <button type="button" data-view="moves" aria-pressed="false">Market moves · Europe</button>
+            <a class="sw2-views-more" href="intelligence-map/">Full Intelligence map →</a>
+          </div>
+          <div class="sw2-globe" id="sw2-globe"><iframe id="sw2-globe-frame" src="intelligence-map/globe.html" title="Stockwatch globe: companies by exchange with their latest dated close, documented supply links, mineral geography and facilities"></iframe></div>
+          <div class="sw2-moves" id="sw2-moves" hidden>
           <div class="sw2-map-bar">
             <div class="sw2-seg" role="group" aria-label="Companies shown">
               <button type="button" data-mode="all" aria-pressed="true">All <span id="sw2-n-all">–</span></button>
@@ -111,6 +118,7 @@
           <div class="sw2-map-stage" id="sw2-map-stage"></div>
           <ul class="sw2-exlist" id="sw2-exlist" aria-label="Exchanges: click to zoom to one"></ul>
           <figcaption class="sw2-map-cap"><span><i class="sw2-key up"></i>up</span><span><i class="sw2-key down"></i>down</span><span><i class="sw2-key pulse"></i>unusual move (2σ+)</span><span><i class="sw2-key msd"></i>last close known (Marketstack, every 3–4 weeks)</span><span><i class="sw2-key tracked"></i>tracked, price on the exchange display</span><span><i class="sw2-key newsring"></i>news today</span><span>Drag to move, scroll or pinch to zoom; names appear as you zoom in.</span></figcaption>
+          </div>
         </figure>
       </div>
     </section>
@@ -175,7 +183,13 @@
   </main>
 </div>
 <div class="sw2-tip" id="sw2-tip" role="tooltip" hidden></div>
-<script src="sw2/menu-v2.js?v=sector01"></script>
+<script>/* Map view switch: the globe by default; the Europe market-moves map (replay, 2σ pulses, news rings) one click away. */
+(function(){var g=document.getElementById("sw2-globe"),m=document.getElementById("sw2-moves"),f=document.getElementById("sw2-globe-frame"),bs=[].slice.call(document.querySelectorAll(".sw2-views button"));if(!g||!m)return;
+var grid=g.closest(".sw2-hero-grid");function show(v){var moves=v==="moves";g.hidden=moves;m.hidden=!moves;if(grid)grid.classList.toggle("is-globe",!moves);bs.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.view===v))});try{localStorage.setItem("sw2-map-view",v)}catch(e){}if(moves)window.dispatchEvent(new Event("resize"))}
+bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});var saved=null;try{saved=localStorage.getItem("sw2-map-view")}catch(e){}show(location.hash==="#moves"?"moves":saved==="moves"?"moves":"globe");
+function set(h){if(typeof h==="number"&&h>0)f.style.height=Math.max(420,Math.min(4000,Math.ceil(h)))+"px"}function measure(){try{set(f.contentDocument.documentElement.scrollHeight)}catch(e){}}
+window.addEventListener("message",function(e){if(e.origin===location.origin&&e.source===f.contentWindow&&e.data)set(e.data.nordlGlobeHeight)});f.addEventListener("load",measure);measure()})();</script>
+<script src="sw2/menu-v2.js?v=intelmap01"></script>
 <script type="module" src="sw2/stockwatch-v2.js?v=registry02"></script>
 </body>
 </html>
