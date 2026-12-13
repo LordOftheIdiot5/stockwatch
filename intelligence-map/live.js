@@ -56,6 +56,7 @@
     el.textContent = (p ? "Live: dated closes for " + p.count + " companies from the Stockwatch hourly scan of " + p.generated.slice(0, 16).replace("T", " ") + " UTC."
                         : "Live prices could not be read; quotes below are the snapshot's.") + " " +
                      (r ? "Companies: onboarding registry generation " + r.generation + "."
+                        : window.NORDL_REGISTRY_LIVE ? "Companies: registry from the last site build (generation " + window.NORDL_REGISTRY_LIVE.generation + ")."
                         : "The onboarding registry could not be read; newly admitted companies are missing.");
     var summary = foot.querySelector("summary");
     foot.insertBefore(el, summary ? summary.nextSibling : foot.firstChild);
@@ -64,7 +65,7 @@
   function start() {
     var i = 0;
     (function next() {
-      if (i >= files.length) return;
+      if (i >= files.length) { window.NORDL_MAP_READY = true; document.dispatchEvent(new Event("nordl-map-ready")); return; }
       var s = document.createElement("script");
       s.src = files[i++];
       s.onload = next;
