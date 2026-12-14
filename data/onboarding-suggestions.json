@@ -1,10 +1,43 @@
 {
  "schema": 1,
- "generated": "2026-12-14T05:56:06+00:00",
+ "generated": "2026-12-14T23:34:22+00:00",
  "windowDays": 90,
- "lookups": 0,
+ "lookups": 2,
  "notice": "Suggestions only: names found in stored news headlines, resolved through GLEIF and OpenFIGI. Nothing is added until the owner approves it in the onboarding admin.",
  "items": [
+  {
+   "key": "ADROIT INFOTECH",
+   "name": "Adroit Infotech Limited",
+   "score": 2.0,
+   "articles": 2,
+   "coMentioned": [
+    "SAP.DE"
+   ],
+   "evidence": [
+    {
+     "headline": "Adroit Infotech Ltd receives International Multi-Stream SAP BRIM Implementation & Agile Support Contracts | EquityBulls",
+     "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBjTUhNNEhLcGRIMWVvbVF5Yi1qcGF3V29WWFctWkNYc05rQ2VPZHVWc2RDNFJCTmhrd1lV?oc=5",
+     "published": "2026-12-14",
+     "ticker": "SAP.DE"
+    },
+    {
+     "headline": "Adroit Infotech Limited Wins ₹11.48 Crore SAP BRIM Contracts",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcnFSS2tFNGZQM012dTdCdXpxZVAzSC1ZNEp4cTY3RlQ3MWFlUWpHOHFPclhwY0gzT2tFdWt2blFyOWw2NEZ0MWRfUUJKRDBTME9fTDI1ejRGSEhTV01FZURQY0c2a0ZtOGI3M3NxZ0N6b1RhY3pmczBZcFE5YXBaajFEQlJycGNj?oc=5",
+     "published": "2026-12-14",
+     "ticker": "SAP.DE"
+    }
+   ],
+   "firstSeen": "2026-12-14",
+   "resolution": {
+    "lei": "335800S1CIVTP7GWM592",
+    "legalName": "ADROIT INFOTECH LIMITED",
+    "country": "IN",
+    "registrationNumber": "L72300TG1990PLC011129",
+    "checkedAt": "2026-12-14T23:34:18+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/335800S1CIVTP7GWM592",
+    "status": "unlisted"
+   }
+  },
   {
    "key": "AMPLITUDE ENERGY",
    "name": "Amplitude Energy Limited",
@@ -140,6 +173,29 @@
     "status": "needs_human",
     "reason": "no single exact match in GLEIF",
     "checkedAt": "2026-12-13T03:49:56+00:00"
+   }
+  },
+  {
+   "key": "BAADER EUROPE UPGRADES INVESTOR",
+   "name": "Baader Europe Upgrades Investor AB",
+   "score": 1.0,
+   "articles": 1,
+   "coMentioned": [
+    "INVE-B.ST"
+   ],
+   "evidence": [
+    {
+     "headline": "AlphaValue/Baader Europe Upgrades Investor AB to Add",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORmVhLTc4MzZGMER4UW04UW02aG9yUkJmc3o1UGFlNElvR2R0MzRJdDdIUUgzeEJieDZyTHpXVkRyZS1fMEV4ajFqTnY2eXlTQnd2UmtBLWt4UVJzNVdqYXJ6NjB5dmVKSDU4QVpZWlNBUzRsNDNDbFlIMnUxR19uR3ViakszTjJyR0pzbUlKZ3E2blM5T3h1bHlFSW1VNVNyWXVxREFHcUk?oc=5",
+     "published": "2026-12-14",
+     "ticker": "INVE-B.ST"
+    }
+   ],
+   "firstSeen": "2026-12-14",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "no single exact match in GLEIF",
+    "checkedAt": "2026-12-14T23:34:19+00:00"
    }
   },
   {
@@ -432,6 +488,20 @@
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
    "checkedAt": "2026-12-13T20:27:08+00:00"
+  },
+  "ADROIT INFOTECH": {
+   "lei": "335800S1CIVTP7GWM592",
+   "legalName": "ADROIT INFOTECH LIMITED",
+   "country": "IN",
+   "registrationNumber": "L72300TG1990PLC011129",
+   "checkedAt": "2026-12-14T23:34:18+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/335800S1CIVTP7GWM592",
+   "status": "unlisted"
+  },
+  "BAADER EUROPE UPGRADES INVESTOR": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-14T23:34:19+00:00"
   }
  }
 }
