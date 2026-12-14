@@ -53,3 +53,65 @@ def completed_market_baseline(rows,now,minimum=10):
     if len(sample)<minimum:return None,len(sample)
     from statistics import median
     return median(sample),len(sample)
+
+# Venue close times (local wall clock, closing auction included) for the
+# exchange names our chart provider reports. A row is a completed observation
+# once its own venue has closed; one global 22:00 UTC cutoff made every
+# European row of the running day "newer than target" until late evening, so
+# the headline average fell to a handful of stragglers from the day before.
+# Holidays are not modelled: a venue holiday simply yields no row on that date.
+VENUE_CLOSE = {
+    "Oslo": ("Europe/Oslo", 16, 25), "Stockholm": ("Europe/Stockholm", 17, 35),
+    "Copenhagen": ("Europe/Copenhagen", 17, 5), "Helsinki": ("Europe/Helsinki", 18, 35),
+    "XETRA": ("Europe/Berlin", 17, 40), "Frankfurt": ("Europe/Berlin", 20, 5),
+    "Paris": ("Europe/Paris", 17, 40), "Amsterdam": ("Europe/Amsterdam", 17, 40),
+    "Brussels": ("Europe/Brussels", 17, 40), "Lisbon": ("Europe/Lisbon", 16, 40),
+    "Irish": ("Europe/Dublin", 16, 35), "Milan": ("Europe/Rome", 17, 40),
+    "MCE": ("Europe/Madrid", 17, 40), "Vienna": ("Europe/Vienna", 17, 40),
+    "Swiss": ("Europe/Zurich", 17, 40), "Prague": ("Europe/Prague", 16, 30),
+    "LSE": ("Europe/London", 16, 40), "NYSE": ("America/New_York", 16, 10),
+    "NasdaqGS": ("America/New_York", 16, 10), "NasdaqGM": ("America/New_York", 16, 10),
+    "NasdaqCM": ("America/New_York", 16, 10), "NSE": ("Asia/Kolkata", 15, 40),
+    "HKSE": ("Asia/Hong_Kong", 16, 20), "KSE": ("Asia/Seoul", 15, 40),
+    "Taiwan": ("Asia/Taipei", 13, 40),
+}
+
+def venue_completed_date(exchange, now):
+    """Latest weekday whose session has closed at this venue, or the
+    conservative global date when the venue is not in the table."""
+    spec = VENUE_CLOSE.get(exchange or "")
+    if not spec:
+        return comparison_date(now)
+    from zoneinfo import ZoneInfo
+    tz, hour, minute = spec
+    local = now.astimezone(ZoneInfo(tz))
+    day = local.date()
+    if (local.hour, local.minute) < (hour, minute):
+        day -= timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day.isoformat()
+
+def market_session_baseline(rows, now, minimum=10):
+    """Median close-to-close move over one completed session.
+
+    Each row counts only on the date its own venue has completed and only when
+    reported with volume (price_quality "comparable" for that date). Sessions
+    are never pooled: the session is the date with the most such rows.
+    Returns (median or None, sample size, session date or None).
+    """
+    from collections import Counter
+    from statistics import median
+    by_day = {}
+    for x in rows:
+        day = venue_completed_date(x.get("exchange"), now)
+        if x.get("date") == day and price_quality(x, day) == "comparable":
+            by_day.setdefault(day, []).append(x["changePct"])
+    if not by_day:
+        return None, 0, None
+    counts = Counter({d: len(v) for d, v in by_day.items()})
+    session = max(counts, key=lambda d: (counts[d], d))
+    sample = by_day[session]
+    if len(sample) < minimum:
+        return None, len(sample), session
+    return median(sample), len(sample), session
