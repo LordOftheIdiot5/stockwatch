@@ -19,7 +19,7 @@ on:
         type: choice
         required: true
         default: ordinary
-        options: [ordinary, fingrid-c07, fingrid-c08]
+        options: [ordinary, fingrid-c07, fingrid-c08, fingrid-delta]
       approval_sha:
         description: Exact reviewed payload/manifest SHA-256; required for fingrid-c07 and fingrid-c08 only
         type: string
@@ -35,6 +35,8 @@ on:
       - 'tests/test_archive_run_receipt_cf01.py'
       - 'tests/test_statistical_archive_n85.py'
       - 'tests/test_private_observation_archive.py'
+      - 'scripts/fingrid_archive.py'
+      - 'tests/test_fingrid_archive.py'
       - '.github/workflows/private-observation-archive.yml'
 permissions:
   contents: read
@@ -194,3 +196,36 @@ jobs:
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
         run: PYTHONPATH=scripts python scripts/fingrid_archive.py write
+
+  fingrid-delta:
+    # C08d: append new Fingrid revisions to the permanent private archive. Off until the repository
+    # variable FINGRID_ARCHIVE_DELTAS is 'on' (owner switch; set it to anything else to stop).
+    if: github.ref == 'refs/heads/main' && vars.FINGRID_ARCHIVE_DELTAS == 'on' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'fingrid-delta'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: cf01-private-d1-canary
+      cancel-in-progress: false
+    env:
+      C08_MODE: fingrid-delta
+      FINGRID_ARCHIVE_DELTAS: ${{ vars.FINGRID_ARCHIVE_DELTAS }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_archive.py
+      - run: pip install 'boto3>=1.40,<2'
+      - name: Append new revisions (create-only R2 delta, D1 row, R2 rebuild proof)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          CLOUDFLARE_D1_READ_TOKEN: ${{ secrets.CLOUDFLARE_D1_READ_TOKEN }}
+          CLOUDFLARE_D1_WRITE_TOKEN: ${{ secrets.CLOUDFLARE_D1_WRITE_TOKEN }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: PYTHONPATH=scripts python scripts/fingrid_archive.py delta

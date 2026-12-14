@@ -164,5 +164,146 @@ class FingridArchiveTests(unittest.TestCase):
         self.assertRegex(a.MANIFEST_SHA, r"^[0-9a-f]{64}$")
 
 
+class ChainD1:
+    """In-memory stand-in for the D1 index, enforcing the 0005 schema with real SQLite."""
+
+    def __init__(self, state="fingrid-indexed"):
+        import sqlite3
+        from pathlib import Path
+        self.s = state
+        self.db = sqlite3.connect(":memory:")
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript((Path(__file__).resolve().parents[1] / "docs/nordl-schema/0005_fingrid_archive.sql").read_text(encoding="utf-8"))
+        self.inserts = 0
+        self.on_month_rows = None
+
+    def state(self): return self.s
+
+    def insert(self, rows):
+        self.inserts += 1
+        self.db.executemany(f"INSERT INTO {a.TABLE} ({a.COLS}) VALUES ({','.join('?' * 13)}) ON CONFLICT(content_sha) DO NOTHING", rows)
+
+    def select(self, shas):
+        return [tuple(r) for r in self.db.execute(f"SELECT {a.COLS} FROM {a.TABLE} WHERE content_sha IN ({','.join('?' * len(shas))})", shas)]
+
+    def month_rows(self, month):
+        if self.on_month_rows: self.on_month_rows(self, month)
+        return [dict(r) for r in self.db.execute(f"SELECT {a.COLS} FROM {a.TABLE} WHERE month=? ORDER BY total_revisions", [month])]
+
+
+class DeltaTests(unittest.TestCase):
+    NOW = datetime(2026, 12, 14, 23, 45, tzinfo=timezone.utc)
+    HEAD = "2" * 40
+
+    def setUp(self):
+        self.store, self.d1 = {}, ChainD1()
+        self.nov = [row(i) for i in range(30)]
+        self.dec = [row(i, "2026-12") for i in range(20)]
+        # baseline exactly as C08c stored it: Nov month object + Dec first delta
+        for kind, month, rows in (("month", "2026-11", self.nov), ("delta", "2026-12", self.dec)):
+            raw = json.dumps(doc(rows, month)).encode()
+            entry, obj = a.build_object(kind, month, rows, {"commit": "1" * 40, "blob": a.git_blob(raw)})
+            self.store[entry["key"]] = obj
+            self.d1.insert(a.d1_rows([entry], "2026-12-14T03:10:49.000Z"))
+        self.files = {m: json.dumps(doc(r, m)).encode() for m, r in (("2026-11", self.nov), ("2026-12", self.dec))}
+        self.calls = []
+
+    def env(self, **extra):
+        return dict({"GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "schedule", "FINGRID_ARCHIVE_DELTAS": "on",
+                     "C08_MODE": "fingrid-delta"}, **extra)
+
+    def read(self, commit, month):
+        raw = self.files.get(month)
+        return None if raw is None else (json.loads(raw), a.git_blob(raw))
+
+    def put(self, client, raw, key, meta, ctype):
+        self.calls.append(key)
+        if key in self.store:
+            if self.store[key] != raw: raise ValueError("conflict")
+            return "already_present"
+        self.store[key] = raw
+        return "created"
+
+    def fetcher(self, client):
+        return lambda key, n: self.store[key][: n + 1]
+
+    def run_(self, env=None, now=None):
+        return a.run_deltas(self.env() if env is None else env, self.d1, lambda: object(), self.put, self.fetcher,
+                            head=lambda: self.HEAD, read=self.read, now=now or self.NOW)
+
+    def test_gate_requires_switch_main_and_mode(self):
+        for env in (self.env(FINGRID_ARCHIVE_DELTAS="off"), self.env(GITHUB_REF="refs/heads/x"),
+                    self.env(C08_MODE="ordinary"), self.env(GITHUB_EVENT_NAME="push"), {}):
+            with self.assertRaises(ValueError): self.run_(env)
+        self.assertEqual((self.calls, self.d1.inserts), ([], 2))
+
+    def test_wrong_schema_blocks(self):
+        self.d1.s = "source-checked"
+        with self.assertRaises(ValueError): self.run_()
+        self.assertEqual(self.calls, [])
+
+    def test_unchanged_months_write_nothing(self):
+        r = self.run_()
+        self.assertEqual(r["months"], {"2026-11": {"status": "unchanged"}, "2026-12": {"status": "unchanged"}})
+        self.assertEqual(self.calls, [])
+
+    def test_new_revisions_append_chained_delta_and_rerun_is_unchanged(self):
+        self.files["2026-12"] = json.dumps(doc(self.dec + [row(i, "2026-12", 193) for i in range(5)], "2026-12")).encode()
+        r = self.run_()
+        m = r["months"]["2026-12"]
+        self.assertEqual((m["status"], m["revisions"], m["totalRevisions"], m["verifiedInR2"]), ("appended", 5, 25, 25))
+        chain = self.d1.month_rows("2026-12")
+        self.assertEqual([c["prev_sha"] for c in chain], [None, chain[0]["content_sha"]])
+        self.assertEqual(chain[1]["source_commit"], self.HEAD)
+        self.assertEqual(r["months"]["2026-11"], {"status": "unchanged"})
+        self.calls.clear()
+        self.assertEqual(self.run_()["months"]["2026-12"], {"status": "unchanged"})
+        self.assertEqual(self.calls, [])
+
+    def test_changed_or_removed_archived_revision_stops_before_write(self):
+        for rows in ([dict(self.dec[0], value=-5)] + self.dec[1:], self.dec[1:] + [row(99, "2026-12")]):
+            self.files["2026-12"] = json.dumps(doc(rows, "2026-12")).encode()
+            with self.assertRaises(ValueError): self.run_()
+        self.assertEqual(self.calls, [])
+
+    def test_blob_change_without_new_revisions_writes_nothing(self):
+        self.files["2026-12"] = json.dumps(doc(list(reversed(self.dec)), "2026-12")).encode()
+        self.assertEqual(self.run_()["months"]["2026-12"], {"status": "no-new-revisions"})
+        self.assertEqual(self.calls, [])
+
+    def test_new_month_starts_its_own_chain_and_absent_month_is_skipped(self):
+        jan = datetime(2027, 1, 1, 23, 45, tzinfo=timezone.utc)
+        self.assertEqual(a.scope_months(jan), ["2026-12", "2027-01"])
+        self.assertEqual(self.run_(now=jan)["months"]["2027-01"], {"status": "absent"})
+        self.files["2027-01"] = json.dumps(doc([row(i, "2027-01") for i in range(3)], "2027-01")).encode()
+        m = self.run_(now=jan)["months"]["2027-01"]
+        self.assertEqual((m["status"], m["totalRevisions"]), ("appended", 3))
+        self.assertIsNone(self.d1.month_rows("2027-01")[0]["prev_sha"])
+
+    def test_tampered_archive_object_stops(self):
+        key = self.d1.month_rows("2026-12")[0]["object_key"]
+        self.store[key] = self.store[key].replace(b'"value":1', b'"value":7', 1)
+        self.files["2026-12"] = json.dumps(doc(self.dec + [row(77, "2026-12", 181)], "2026-12")).encode()
+        with self.assertRaises(ValueError): self.run_()
+        self.assertEqual(self.calls, [])
+
+    def test_broken_chain_in_index_stops(self):
+        self.d1.db.execute(f"UPDATE {a.TABLE} SET total_revisions=total_revisions+1 WHERE month='2026-12'")
+        self.files["2026-12"] = json.dumps(doc(self.dec + [row(77, "2026-12", 181)], "2026-12")).encode()
+        with self.assertRaises(ValueError): self.run_()
+
+    def test_chain_moving_during_run_stops_before_index_insert(self):
+        self.files["2026-12"] = json.dumps(doc(self.dec + [row(77, "2026-12", 181)], "2026-12")).encode()
+        seen = []
+
+        def intruder(db, month):
+            seen.append(month)
+            if month == "2026-12" and seen.count("2026-12") == 2:
+                db.db.execute(f"DELETE FROM {a.TABLE} WHERE month='2026-12'")
+        self.d1.on_month_rows = intruder
+        with self.assertRaises(ValueError): self.run_()
+        self.assertEqual(self.d1.inserts, 2)
+
+
 if __name__ == "__main__":
     unittest.main()
