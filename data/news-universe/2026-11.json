@@ -7043,6 +7043,31 @@
    "priority": "normal"
   },
   {
+   "id": "u:fe674712eb059c05212ba86611f41560",
+   "ticker": "grid:XETR:ENR",
+   "name": "Siemens Energy",
+   "venue": "XETRA",
+   "sector": "Energy & grid infrastructure",
+   "type": "news",
+   "headline": "Siemens Energy heißt ab Dezember Omterra: Alter Name war für Konzern kostspielig",
+   "english": null,
+   "lang": "de",
+   "publisher": "WAZ",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPbW1aaXdEdDZMWU5sMEVSNWNfaHFCZ2lvbDhuNlZfVGxFWTZnZllwQTBxT2hTaFVBWGNWZVFvelg0a0F4M1pnNXFVOFpIVHltbHJzTmRuYk1GWVdsenQzRzFqazB2YW90NnFEcGx0alNuc3BWWmtiM3hxMTlMV2lpSHBfUU0xaV92S0hWOU5na1FfOEJ4eEJGeTVoSzNsbVZiM2tMVEllNGJSQUhWUkNHTmlLN0xIbF9uWkRDZjJfRmZZSm9Rb3E5QUVHQmFMUEUzVGV0MjdB?oc=5",
+   "published": "2026-11-30T08:00:00Z",
+   "sourceFeed": "google_news_rss",
+   "match": "headline_search",
+   "routine": false,
+   "relevance": "mentioned",
+   "identityReviewReason": "named headline reference only; not issuer-confirmed",
+   "identityTier": "named_reference",
+   "category": "General",
+   "driverVersion": 1,
+   "driverTags": [],
+   "sourceDomain": "news.google.com",
+   "priority": "normal"
+  },
+  {
    "id": "u:b2fc6b82a3d480e9d9de1a9ec6a738f8",
    "ticker": "registry:XOSL:BBG00ZDZZ350",
    "name": "CAPSOL TECHNOLOGIES ASA",
@@ -22418,6 +22443,40 @@
    "driverTags": [],
    "sourceDomain": "news.google.com",
    "priority": "normal"
+  },
+  {
+   "id": "u:d1e923d0835f85cd9c205d8cf5a3cfef",
+   "ticker": "grid:XNYS:PWR",
+   "name": "Quanta Services",
+   "venue": "New York",
+   "sector": "Energy & grid infrastructure",
+   "type": "news",
+   "headline": "Quanta Services (NYSE:PWR) Sees Elevated Volume as Third Quarter Results, Backlog and a Higher 2026 Outlook Are Reported",
+   "english": null,
+   "lang": "en",
+   "publisher": "kalkine.ca",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOa0FYZHNSUW1jdlIzUnpJRU96X2FOcDRqbl93WDBhRkhTX3B3Wi1UTDkybWwxbkFma0I0V2oxTmpOWVZCM3M3VWdtbzdWUGZwTVRGMkF5MGJBa1VzVDdjcXBINEpCd1pqb3pxQjdrX3VlLVNvUjgwa21VVktRb09mWk1TdldrTHYtcm5waHZrVlVmd0hZbEpzQUw5bGgxdmc0azMwc0NlSTdUQjhvMzhVSTNrQ3g4YWtFbGlNeEhsb05JMUVlMDRwcXE1R2VBd01hbldXVHUyeF8zZUtLbVhYX3RLOWl1SzQ?oc=5",
+   "published": "2026-11-25T20:36:00Z",
+   "sourceFeed": "google_news_rss",
+   "match": "headline_search",
+   "routine": false,
+   "relevance": "mentioned",
+   "identityReviewReason": "named headline reference only; not issuer-confirmed",
+   "identityTier": "named_reference",
+   "category": "Earnings / results",
+   "driverVersion": 1,
+   "driverTags": [
+    {
+     "driver": "numbers",
+     "basis": "headline category: Earnings / results"
+    },
+    {
+     "driver": "potential",
+     "basis": "headline phrase: outlook"
+    }
+   ],
+   "sourceDomain": "news.google.com",
+   "priority": "high"
   },
   {
    "id": "u:cc55c638227bf528166e2365ba51a12f",

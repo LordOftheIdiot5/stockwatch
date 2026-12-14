@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-14T07:07:18Z",
+  "generated": "2026-12-14T08:10:03Z",
   "windowStart": "2026-11-30",
   "windowEnd": "2026-12-13",
   "notice": "Counts are from this retained rolling archive, not comprehensive monitoring. Zero means no matching retained records, not no news. No attention, sentiment, hype, upside or price-impact score.",
@@ -9477,9 +9477,18 @@
           "media": 0
         }
       ],
-      "potential": [],
-      "observedRecords": 0,
-      "latestRecord": null,
+      "potential": [
+        {
+          "id": "KIST.L:69210dfd3552ee8a1a2ae54085f3bd644880f4d009b4fe9c3ea8bad099884d36",
+          "published": "2026-12-14T07:00:00Z",
+          "headline": "REG - Kistos Holdings PLC - Completed acquisition of Abbey & Baker",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQSHFHLW1HcU4zbUFaT0F3UldIVk5xeXNTM0ZoM2NvYW82SXBGNGNTemp4UGQ4eElGZ3ZVaEk4ckFUVHFJNTk2UWxBaUpXdFlEVEp4eXI4UlhLc0ZCWXZEQWY1T252ZXdabkwzS3BsT1liYlh6TFdiaDF5YXVpWjdUX2NxX2NucER5NE8wZVNrQVgtcTRzbENDWW9RdloxRG5KeFJNa0t0dXc5UU5Xelp4Z3E0cjRFc1pXcjJzN01Gc05pdHllYWpFUUZVc1VsejRCQUE?oc=5",
+          "evidence": "named_reference",
+          "topic": "Transactions"
+        }
+      ],
+      "observedRecords": 1,
+      "latestRecord": "2026-12-14T07:00:00Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -12083,8 +12092,8 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 8,
-      "latestRecord": "2026-12-14T07:00:07Z",
+      "observedRecords": 9,
+      "latestRecord": "2026-12-14T07:49:05Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -12177,6 +12186,14 @@
       ],
       "potential": [
         {
+          "id": "NVDA:f8287300e708ec4503774dfe480d536583fb3f7a8104c05ec977fd2e7f4f0045",
+          "published": "2026-12-14T07:28:47Z",
+          "headline": "How the EU benefits from NVIDIA’s acquisition of Hugging Face",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTERCUV9pU25iX0lqc2Q2VzdmRlhOQ1pTc1FuQW9mbUFrdUo5X25HTlVHQkh5cDd1eW4tVGh1VmFyZk1WeXo3QmhIS08yRHBlTTBNV2RXMGxSellWaVB6M2Q0ZEFuZ1NkanJFMjNpaVFaRXlrb1JUc0JKWnd1UkNsZE5nN0R5VGtIbUhrV0JYSEw0MjczMFptV0FvVmhyZkZQRi1kSEFaN0xQWW5FZ3VUeTF3?oc=5",
+          "evidence": "named_reference",
+          "topic": "Transactions"
+        },
+        {
           "id": "NVDA:b60039650bdf27067fde8c85fb0f00fdfa27660cfe1905ec94f4a8b381256ee7",
           "published": "2026-12-14T05:46:19Z",
           "headline": "Nvidia should do the chip sector a favor and cut its guidance, Klay’s Aadil Ebrahim says",
@@ -12209,8 +12226,8 @@
           "topic": "Transactions"
         }
       ],
-      "observedRecords": 20,
-      "latestRecord": "2026-12-14T06:47:39Z",
+      "observedRecords": 23,
+      "latestRecord": "2026-12-14T07:28:47Z",
       "topicCounts": {
         "numbers": 1,
         "prices": 0,
@@ -16310,10 +16327,18 @@
         {
           "date": "2026-12-13",
           "issuer": 0,
-          "media": 0
+          "media": 1
         }
       ],
       "potential": [
+        {
+          "id": "SKA-B.ST:d0642133d9c0f02cdcbf306a86ddde64bfee03f175fa913155a8b08a8c32ffc2",
+          "published": "2026-12-13T22:05:00Z",
+          "headline": "Skanska får kontrakt på 1,2 miljarder i England",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNblNPVy1mRVhMRG5nY3FLT3RXZ0lUVjJKMjFMQUpnU0hVbjY2SjhiM0pEckZaZlQ3QVl3NmNCX0NxODNrdkdMWW1jY0pmdG5JOG1TZGZ3U3E5M3Z0Uzg5aFhQTG45Q2RSVmJRV2hld0lvcjRGRVlKZkotdFQxRDBwVlZWZnQtYnM?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
         {
           "id": "SKA-B.ST:20a6d979047019f09c37ee0862baaf4acd471cd5fd38d7dc4f9792cb18e82fae",
           "published": "2026-12-11T06:30:00Z",
@@ -16465,23 +16490,15 @@
           "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOdEQ3NkppazJ1WmNNdWtSUExaSUI2MmJ4RHlhZjVMMDRCLUtiRkd5bWJwWFk4VWlkQnlLVkJ6REE0QVVpdHd4QUFSZ21tb0g4aTd6TUJYVFpfOE8xbHpIUDF5ZWZqQUZsRHEyUWYxV1hoaHBIWlFNcXdfdHFBTHRtSmF3?oc=5",
           "evidence": "named_reference",
           "topic": "Contracts / agreements"
-        },
-        {
-          "id": "SKA-B.ST:534121380e4c5019b591bcac0de78fd9bacf056c3e0abc3db20f38670273ef63",
-          "published": "2026-11-18T07:05:02Z",
-          "headline": "Skanska Adds $80 Million to US Technology Facility Contract",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPTE1IOFpVVDhxZzhfbEtnMmx6eE8waDBkTnN5Z2NwTlN1aHFxQi1xcEdzUkJYTmw4b0ttSzlqbnhQS19VWG94eUlBMWg2QnU0Qjh2X3AtSjM4VWJlZjlUX1VyWmNWR3BtR012VHhUZWVTaHVMRFNiX3o4VXJ0bV9zMG9wS2dVNmNLbjdTanFR?oc=5",
-          "evidence": "named_reference",
-          "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 58,
+      "observedRecords": 59,
       "latestRecord": "2026-12-14T06:47:39Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 1,
+        "potential": 2,
         "risk": 0
       },
       "prior7": {
@@ -16490,7 +16507,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 4
+        "media": 5
       }
     },
     "SL.MI": {
