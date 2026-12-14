@@ -51,7 +51,7 @@ jobs:
           python deploy/cloudflare-migration/test_port_dashboard_browser.py
 
   recovery:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/cf-m04-port-independent-recovery'
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/cf-m04-port-independent-recovery' || github.head_ref == 'research/cf-m04-independent-recovery')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -66,3 +66,6 @@ jobs:
         with:
           node-version: '22'
       - run: python -B deploy/cloudflare-migration/test_verify_port_recovery.py
+      - name: Local explicit-file manifest regression
+        if: github.head_ref == 'research/cf-m04-independent-recovery'
+        run: python -B deploy/cloudflare-migration/test_local_backup_manifest.py

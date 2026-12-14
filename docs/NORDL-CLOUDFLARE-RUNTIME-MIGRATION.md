@@ -49,3 +49,7 @@ Owner approves distributing remaining migration work across existing product pha
 Required per-collector register fields before work: repository/workflow and trigger; measured baseline; source/rights and exact dataset; target existing resource; estimated and actual resource use; parity evidence; failure/stale/recovery test; old/new single-writer sequence; cutover owner approval; post-cutover cadence evidence; rollback trigger/command; final state (not eligible / pending / blocked / shadow / accepted / retired / owner-approved retention). Use the actual work register, not a guessed completion percentage. The pilot is not evidence of total ecosystem migration completion.
 
 No new operational settings, source call, scheduler, product activation or billing change by this planning revision. Keep current legacy acquisition and all necessary maintenance running. Prioritize actual intelligence/data coverage and product usefulness, not more architecture for its own sake.
+
+
+### CF-M04R — independent recovery (existing approved scope)
+See [Nordl disaster recovery](NORDL-DISASTER-RECOVERY.md). Reconciled draft #518 against current main; existing migration, schema, private readiness and source-incident gates remain unchanged. Local explicit-file manifest creation and verification only; recovery acceptance requires independently retained expected digest, encrypted owner-selected storage, rights-scoped export and isolated restore evidence. No export, restore, live source attempt, recurring schedule, new resource or spending authorized by this code candidate.
