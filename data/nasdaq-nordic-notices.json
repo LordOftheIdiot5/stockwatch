@@ -1,27 +1,38 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-14T10:07:20Z",
+  "generated": "2026-12-14T11:07:30Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-14T10:07:20Z",
-      "lastSuccess": "2026-12-14T10:07:20Z",
+      "lastAttempt": "2026-12-14T11:07:30Z",
+      "lastSuccess": "2026-12-14T11:07:30Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-14T10:07:20Z",
-      "lastSuccess": "2026-12-14T10:07:20Z",
+      "lastAttempt": "2026-12-14T11:07:30Z",
+      "lastSuccess": "2026-12-14T11:07:30Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:5aa1dc7ce640ef3920fe360ecc3061b9bc716f71654071efea6ef5485ce426b1",
+      "title": "Expiration information - Fixed income",
+      "published": "2026-12-14T10:54:24Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b23842db3d3047530ab6412aae6a049ab&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:76af3978cfd0ae3e827c2944a24df9595102be50cb35737a0f957065a3651ed5",
       "title": "Zealand Pharma A/S - admittance to trading of new shares due to exercise of employee warrants",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-14T10:07:08.758152+00:00",
+  "attemptedAt": "2026-12-14T11:07:08.002289+00:00",
   "items": [
     {
       "id": "web-67376fc264872efda1ccf28d55f572038b3faa7ed9ca8a9d84d730f719e47e07",
@@ -1225,121 +1225,136 @@
       "retainedReferences": 10
     },
     "sitegeist": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
-      "retainedReferences": 0
-    },
-    "sit": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
-      "retainedReferences": 0
-    },
-    "anybotics": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 2
-    },
-    "exotec": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "retainedReferences": 9
-    },
-    "saga": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 2
-    },
-    "wandercraft": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 1
-    },
-    "1x": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
-      "retainedReferences": 0
-    },
-    "robco": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 2
-    },
-    "lovable": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 3,
-      "retainedReferences": 3
-    },
-    "mistral": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 15
-    },
-    "helsing": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 2
-    },
-    "monumental": {
-      "status": "no_usable_results_or_unconfirmed",
-      "freshNamedReferences": 0,
-      "retainedReferences": 0
-    },
-    "iceye": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 9,
-      "retainedReferences": 15
-    },
-    "quantum-systems": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 12,
-      "retainedReferences": 15
-    },
-    "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 7,
-      "retainedReferences": 15
-    },
-    "rocsys": {
       "status": "provider_http_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 429
+      "httpStatus": 503
+    },
+    "sit": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 0,
+      "httpStatus": 503
+    },
+    "anybotics": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 503
+    },
+    "exotec": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 9,
+      "httpStatus": 503
+    },
+    "saga": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 503
+    },
+    "wandercraft": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 1,
+      "httpStatus": 503
+    },
+    "1x": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 0,
+      "httpStatus": 503
+    },
+    "robco": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 503
+    },
+    "lovable": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 3,
+      "httpStatus": 503
+    },
+    "mistral": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 503
+    },
+    "helsing": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 503
+    },
+    "monumental": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 0,
+      "httpStatus": 503
+    },
+    "iceye": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 503
+    },
+    "quantum-systems": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 503
+    },
+    "alice-bob": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 503
+    },
+    "rocsys": {
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 0,
+      "httpStatus": 503
     },
     "lely": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 429
+      "httpStatus": 503
     },
     "reetec": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 429
+      "httpStatus": 503
     },
     "lkab": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
-      "httpStatus": 429
+      "httpStatus": 503
     },
     "sykehusbygg-hf": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 429
+      "httpStatus": 503
     },
     "bane-nor-sf": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 429
+      "httpStatus": 503
     },
     "consto": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 429
+      "httpStatus": 503
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
