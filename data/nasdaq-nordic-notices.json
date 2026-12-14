@@ -1,27 +1,38 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-14T08:10:02Z",
+  "generated": "2026-12-14T09:09:00Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-14T08:10:02Z",
-      "lastSuccess": "2026-12-14T08:10:02Z",
+      "lastAttempt": "2026-12-14T09:09:00Z",
+      "lastSuccess": "2026-12-14T09:09:00Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-14T08:10:02Z",
-      "lastSuccess": "2026-12-14T08:10:02Z",
+      "lastAttempt": "2026-12-14T09:09:00Z",
+      "lastSuccess": "2026-12-14T09:09:00Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:cfdb401d853c0e4f8c13fbee7a915a4783db9aaca98ac3ef15d39e2d80d0ba72",
+      "title": "Investeringsforeningen PortfolioManager - merger",
+      "published": "2026-12-14T08:52:43Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=bd0cc8c48cd6ab194d09a19a7b8af4f1a&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:41aa9d93a1b829b2e782ac322a8ff3cb057f61501a70201e5c71e84bdd2a7308",
       "title": "Derivatives - New Strikes Stock Products 243/26",
