@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-13T03:47:46Z",
+ "generated": "2026-12-14T02:42:48Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -325,6 +325,16 @@
    "match": "exact_mic_ticker_and_name"
   },
   {
+   "listingId": "EQVA.OL",
+   "mic": "XOSL",
+   "figi": "BBG006BFTPY6",
+   "compositeFIGI": "BBG006BFTP67",
+   "shareClassFIGI": "BBG006BFTP76",
+   "directoryName": "EQVA ASA",
+   "directoryTicker": "EQVA",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
    "listingId": "FABG.ST",
    "mic": "XSTO",
    "figi": "BBG000BSP6H6",
@@ -555,6 +565,16 @@
    "match": "exact_mic_ticker_and_name"
   },
   {
+   "listingId": "NDA.DE",
+   "mic": "XETR",
+   "figi": "BBG000BGKND4",
+   "compositeFIGI": "BBG000BGKM37",
+   "shareClassFIGI": "BBG001S65NQ9",
+   "directoryName": "AURUBIS AG",
+   "directoryTicker": "NDA",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
    "listingId": "NELLY.ST",
    "mic": "XSTO",
    "figi": "BBG001BCTW06",
@@ -652,6 +672,16 @@
    "shareClassFIGI": "BBG001S77XJ1",
    "directoryName": "ODFJELL SE-A SHS",
    "directoryTicker": "ODF",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "OET.OL",
+   "mic": "XOSL",
+   "figi": "BBG00L98KG17",
+   "compositeFIGI": "BBG00L98KG08",
+   "shareClassFIGI": "BBG00L98KG35",
+   "directoryName": "OKEANIS ECO TANKERS CORP",
+   "directoryTicker": "OET",
    "match": "exact_mic_ticker_and_name"
   },
   {
@@ -1077,6 +1107,11 @@
    "reason": "no_directory_record"
   },
   {
+   "listingId": "AHR.XTSX",
+   "mic": "XTSX",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "APRILA.NOTC",
    "mic": "NOTC",
    "reason": "venue_not_in_directory"
@@ -1137,6 +1172,11 @@
    "reason": "venue_not_in_directory"
   },
   {
+   "listingId": "ELT.XWAR",
+   "mic": "XWAR",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "ENO.MC",
    "mic": "XMAD",
    "reason": "venue_not_in_directory"
@@ -1154,6 +1194,16 @@
   {
    "listingId": "FCT.MI",
    "mic": "XMIL",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "FCX",
+   "mic": "XNYS",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "FM.XTSE",
+   "mic": "XTSE",
    "reason": "venue_not_in_directory"
   },
   {
@@ -1195,6 +1245,11 @@
    "listingId": "IWS.OL",
    "mic": "XOSL",
    "reason": "name_mismatch"
+  },
+  {
+   "listingId": "KIST.L",
+   "mic": "XLON",
+   "reason": "no_directory_record"
   },
   {
    "listingId": "MGNS.L",
@@ -1343,8 +1398,8 @@
   }
  ],
  "coverage": {
-  "listings": 165,
-  "mic": 165,
-  "figi": 102
+  "listings": 173,
+  "mic": 173,
+  "figi": 105
  }
 }
