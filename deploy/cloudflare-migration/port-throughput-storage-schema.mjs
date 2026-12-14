@@ -12,6 +12,10 @@ export const SOURCE_CHECK_SCHEMA=[
   "CREATE TABLE nordl_port_source_checks_v1 (\n content_sha TEXT NOT NULL CHECK(length(content_sha)=64 AND content_sha NOT GLOB '*[^0-9a-f]*'),\n generation INTEGER NOT NULL CHECK(generation>=1),\n checked_at TEXT NOT NULL CHECK(length(checked_at)=24),\n receipt_json TEXT NOT NULL CHECK(length(receipt_json)<=2048 AND json_valid(receipt_json)),\n PRIMARY KEY(content_sha,generation,checked_at),\n CHECK(json_extract(receipt_json,'$.contentSha') IS content_sha),\n CHECK(json_extract(receipt_json,'$.generation') IS generation),\n CHECK(json_extract(receipt_json,'$.checkedAt') IS checked_at)\n) STRICT",
   "CREATE TABLE nordl_port_check_attempts_v1 (\n scheduled_at TEXT PRIMARY KEY NOT NULL CHECK(length(scheduled_at)=24),\n content_sha TEXT NOT NULL CHECK(length(content_sha)=64 AND content_sha NOT GLOB '*[^0-9a-f]*'),\n generation INTEGER NOT NULL CHECK(generation>=1),\n claimed_at TEXT NOT NULL CHECK(length(claimed_at)=24)\n) STRICT"
 ];
+export const FINGRID_SCHEMA=[
+  "CREATE TABLE nordl_fingrid_archive_objects_v1 (\n content_sha TEXT PRIMARY KEY CHECK(length(content_sha)=64 AND content_sha NOT GLOB '*[^0-9a-f]*'),\n kind TEXT NOT NULL CHECK(kind IN ('month','delta')),\n month TEXT NOT NULL CHECK(length(month)=7 AND month GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]'),\n object_key TEXT NOT NULL UNIQUE CHECK(object_key='archive/fingrid/v1/'||kind||'s/'||month||'/'||content_sha||'.json'),\n revisions INTEGER NOT NULL CHECK(revisions BETWEEN 1 AND 2000000),\n total_revisions INTEGER NOT NULL CHECK(total_revisions>=revisions),\n byte_count INTEGER NOT NULL CHECK(byte_count BETWEEN 1 AND 268435456),\n first_time TEXT NOT NULL CHECK(length(first_time)=25),\n last_time TEXT NOT NULL CHECK(length(last_time)=25 AND last_time>=first_time),\n prev_sha TEXT CHECK(prev_sha IS NULL OR (length(prev_sha)=64 AND prev_sha NOT GLOB '*[^0-9a-f]*' AND prev_sha!=content_sha)),\n source_commit TEXT NOT NULL CHECK(length(source_commit)=40 AND source_commit NOT GLOB '*[^0-9a-f]*'),\n source_blob TEXT NOT NULL CHECK(length(source_blob)=40 AND source_blob NOT GLOB '*[^0-9a-f]*'),\n indexed_at TEXT NOT NULL CHECK(length(indexed_at)=24),\n CHECK(kind='delta' OR (prev_sha IS NULL AND total_revisions=revisions))\n) STRICT",
+  "CREATE INDEX nordl_fingrid_objects_month_v1 ON nordl_fingrid_archive_objects_v1(month,total_revisions,content_sha)"
+];
 const TOKEN=/'(?:''|[^'])*'|"(?:""|[^"])*"|[A-Za-z_][A-Za-z_0-9]*|\d+|\s+|[^\s]/g;
 function tokens(s){if(typeof s!=="string"||s.length>32768)throw Error("schema-sql");const t=s.match(TOKEN).filter(x=>!/^\s+$/.test(x)).map(x=>/^[\x27"]/.test(x)?x:x.toLowerCase());if(t.slice(2,5).join(" ")==="if not exists")t.splice(2,3);return JSON.stringify(t);}
 async function all(db,sql,args=[]){const r=await db.prepare(sql).bind(...args).all();if(r?.success!==true||!Array.isArray(r.results))throw Error("d1-query");return r.results;}
@@ -20,6 +24,7 @@ export async function verifyPortArchiveSchema(db,{sourceRequired=false}={}){
  const encode=definitions=>definitions.map(sql=>{const m=/^CREATE (TABLE|INDEX) (\w+)(?: ON (\w+))?/.exec(sql);return [m[1].toLowerCase(),m[2],m[3]||m[2],tokens(sql)];}).sort((a,b)=>a[1].localeCompare(b[1]));
  const got=JSON.stringify(actual.map(r=>[r.type,r.name,r.tbl_name,tokens(r.sql)]).sort((a,b)=>a[1].localeCompare(b[1])));
  if(got===JSON.stringify(encode([...EXPECTED_SCHEMA,...SOURCE_CHECK_SCHEMA])))return "source-checked";
+ if(got===JSON.stringify(encode([...EXPECTED_SCHEMA,...SOURCE_CHECK_SCHEMA,...FINGRID_SCHEMA])))return "fingrid-indexed";
  if(!sourceRequired&&got===JSON.stringify(encode(EXPECTED_SCHEMA)))return "expanded";
  throw Error("expanded-schema-required");
 }

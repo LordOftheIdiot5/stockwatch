@@ -1,0 +1,168 @@
+import hashlib
+import json
+import unittest
+from datetime import datetime, timezone
+from io import BytesIO
+
+import fingrid_archive as a
+
+LIC = a.LICENSE
+
+
+def row(n, month="2026-11", ds=192, retrieved="2026-12-01T00:00:00+00:00"):
+    t = f"{month}-{(n % 28) + 1:02d}T{n % 24:02d}:00:00+00:00"
+    return {"id": str(ds), "datasetId": ds, "name": "x", "unit": "MW", "time": t, "endTime": t, "value": n,
+            "revision": hashlib.sha256(f"{month}{ds}{n}".encode()).hexdigest(), "firstRetrievedAt": retrieved}
+
+
+def doc(rows, month):
+    return {"schema_version": 1, "provider": "fingrid", "attribution": "Fingrid", "license": LIC, "month": month, "rows": rows}
+
+
+def pins_and_reader(nov, dec):
+    files = {"2026-11": json.dumps(doc(nov, "2026-11")).encode(), "2026-12": json.dumps(doc(dec, "2026-12")).encode()}
+    pins = tuple({"month": m, "kind": k, "commit": "1" * 40, "blob": a.git_blob(files[m])}
+                 for m, k in (("2026-11", "month"), ("2026-12", "delta")))
+
+    def opener(url, timeout):
+        month = url.rsplit("/", 1)[1][:7]
+        resp = BytesIO(files[month])
+        resp.__enter__ = lambda *x: resp
+        resp.__exit__ = lambda *x: None
+        return _Ctx(files[month])
+    return pins, lambda pin: a.read_pin(pin, opener)
+
+
+class _Ctx:
+    def __init__(self, raw): self.raw = raw
+    def __enter__(self): return self
+    def __exit__(self, *x): return False
+    def read(self, n): return self.raw[:n]
+
+
+class FakeD1:
+    def __init__(self, state="fingrid-indexed"):
+        self.s, self.rows, self.inserts = state, {}, 0
+    def state(self): return self.s
+    def insert(self, rows):
+        self.inserts += 1
+        for r in rows: self.rows.setdefault(r[0], tuple(r))
+    def select(self, shas): return [self.rows[s] for s in shas if s in self.rows]
+
+
+class FingridArchiveTests(unittest.TestCase):
+    def setUp(self):
+        self.nov = [row(i) for i in range(40)]
+        self.dec = [row(i, "2026-12") for i in range(25)]
+        self.pins, self.read = pins_and_reader(self.nov, self.dec)
+
+    def plan(self):
+        return a.plan(self.read, self.pins)
+
+    def env(self, sha):
+        return {"GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_REF": "refs/heads/main", "GITHUB_RUN_ATTEMPT": "1",
+                "C08_MODE": "fingrid-c08", "C08_APPROVAL": sha}
+
+    def test_plan_is_deterministic_and_content_addressed(self):
+        m1, s1, p1, _ = self.plan()
+        self.assertEqual(s1, self.plan()[1])
+        e1, raw1 = a.build_object("delta", "2026-12", self.dec, self.pins[1])
+        e2, raw2 = a.build_object("delta", "2026-12", list(reversed(self.dec)), self.pins[1])
+        self.assertEqual((e1, raw1), (e2, raw2))
+        for e in m1["objects"]:
+            self.assertEqual(hashlib.sha256(p1[e["sha"]]).hexdigest(), e["sha"])
+            self.assertTrue(e["key"].startswith(a.PREFIX + e["kind"] + "s/" + e["month"] + "/"))
+            self.assertEqual(e["totalRevisions"], e["revisions"])
+        self.assertEqual([e["revisions"] for e in m1["objects"]], [40, 25])
+
+    def test_blob_mismatch_rejected(self):
+        bad = tuple(dict(p, blob="0" * 40) for p in self.pins)
+        with self.assertRaises(ValueError): a.plan(self.read, bad)
+
+    def test_row_outside_month_and_duplicates_rejected(self):
+        for rows in ([row(1, "2026-12")], [row(1), row(1)]):
+            with self.assertRaises(ValueError): a.validated_rows(doc(rows, "2026-11"), "2026-11")
+
+    def test_delta_is_append_only(self):
+        new = self.dec + [row(99, "2026-12")]
+        self.assertEqual([r["value"] for r in a.delta_rows(self.dec, new)], [99])
+        changed = [dict(self.dec[0], value=-1)] + self.dec[1:]
+        with self.assertRaises(ValueError): a.delta_rows(self.dec, changed)
+        with self.assertRaises(ValueError): a.delta_rows(self.dec, self.dec[1:])
+
+    def test_month_object_cannot_have_previous(self):
+        with self.assertRaises(ValueError): a.build_object("month", "2026-11", self.nov, self.pins[0], prev_sha="a" * 64)
+
+    def test_gate_blocks_before_any_storage_or_d1(self):
+        _, sha, _, _ = self.plan()
+        calls = []
+        for env in ({}, dict(self.env(sha), GITHUB_RUN_ATTEMPT="2"), dict(self.env(sha), GITHUB_REF="refs/heads/x"),
+                    self.env("f" * 64)):
+            with self.assertRaises(ValueError):
+                a.write(env, FakeD1(), lambda: calls.append("client"), lambda *x: calls.append("put"), self.read, pins=self.pins)
+        self.assertEqual(calls, [])
+
+    def test_wrong_schema_state_blocks_before_storage(self):
+        _, sha, _, _ = self.plan()
+        calls = []
+        original = a.MANIFEST_SHA
+        a.MANIFEST_SHA = sha
+        try:
+            with self.assertRaises(ValueError):
+                a.write(self.env(sha), FakeD1("source-checked"), lambda: calls.append("client"),
+                        lambda *x: calls.append("put"), self.read, pins=self.pins)
+        finally:
+            a.MANIFEST_SHA = original
+        self.assertEqual(calls, [])
+
+    def test_write_happy_path_and_rerun(self):
+        _, sha, payloads, _ = self.plan()
+        original, a.MANIFEST_SHA = a.MANIFEST_SHA, sha
+        try:
+            store, d1 = {}, FakeD1()
+
+            def put(client, raw, key, meta, ctype):
+                if key in store:
+                    if store[key] != raw: raise ValueError("conflict")
+                    return "already_present"
+                store[key] = raw
+                return "created"
+            now = datetime(2026, 12, 14, 4, 0, tzinfo=timezone.utc)
+            r1 = a.write(self.env(sha), d1, lambda: object(), put, self.read, now, self.pins)
+            self.assertEqual([o["storage"] for o in r1["objects"]], ["created", "created"])
+            self.assertEqual(r1["baselineVerifiedInR2"], {"2026-11": 40, "2026-12": 25})
+            self.assertEqual(r1["d1RowsVerified"], 2)
+            r2 = a.write(self.env(sha), d1, lambda: object(), put, self.read, now.replace(hour=5), pins=self.pins)
+            self.assertEqual([o["storage"] for o in r2["objects"]], ["already_present"] * 2)
+            self.assertEqual(len(d1.rows), 2)
+            self.assertTrue(all(len(r[12]) == 24 for r in d1.rows.values()))
+        finally:
+            a.MANIFEST_SHA = original
+
+    def test_unknown_storage_outcome_stops(self):
+        _, sha, _, _ = self.plan()
+        original, a.MANIFEST_SHA = a.MANIFEST_SHA, sha
+        try:
+            d1 = FakeD1()
+            with self.assertRaises(ValueError):
+                a.write(self.env(sha), d1, lambda: object(), lambda *x: "maybe", self.read, pins=self.pins)
+            self.assertEqual(d1.inserts, 0)
+        finally:
+            a.MANIFEST_SHA = original
+
+    def test_d1_rows_satisfy_schema(self):
+        import sqlite3
+        from pathlib import Path
+        m, _, _, _ = self.plan()
+        db = sqlite3.connect(":memory:")
+        db.executescript((Path(__file__).resolve().parents[1] / "docs/nordl-schema/0005_fingrid_archive.sql").read_text(encoding="utf-8"))
+        rows = a.d1_rows(m["objects"], "2026-12-14T04:00:00.000Z")
+        db.executemany(f"INSERT INTO {a.TABLE} ({a.COLS}) VALUES ({','.join('?' * 13)})", rows)
+        self.assertEqual(db.execute(f"SELECT count(*) FROM {a.TABLE}").fetchone()[0], 2)
+
+    def test_pinned_manifest_constant_is_hex(self):
+        self.assertRegex(a.MANIFEST_SHA, r"^[0-9a-f]{64}$")
+
+
+if __name__ == "__main__":
+    unittest.main()

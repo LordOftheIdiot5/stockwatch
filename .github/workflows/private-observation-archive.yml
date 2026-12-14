@@ -19,9 +19,9 @@ on:
         type: choice
         required: true
         default: ordinary
-        options: [ordinary, fingrid-c07]
+        options: [ordinary, fingrid-c07, fingrid-c08]
       approval_sha:
-        description: Exact reviewed C07 payload SHA-256; required for fingrid-c07 only
+        description: Exact reviewed payload/manifest SHA-256; required for fingrid-c07 and fingrid-c08 only
         type: string
         required: false
         default: ''
@@ -53,6 +53,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_private_observation_archive.py
       - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_c07_canary.py
+      - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_archive.py
       - run: python tests/test_statistical_archive_n85.py
       - run: python tests/test_archive_run_receipt_cf01.py
       - uses: actions/setup-node@v4
@@ -158,3 +159,38 @@ jobs:
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
         run: python scripts/fingrid_c07_canary.py write "$RUNNER_TEMP/fingrid-c07.json"
+
+  fingrid-c08:
+    # C08 baseline: content-addressed Fingrid archive objects + D1 index. Owner-gated, first attempt only.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'fingrid-c08' && inputs.approval_sha == '854808b70b2b0d60db4628bd4b3c502823e0925b8782b0e22486c917b821858e' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: cf01-private-d1-canary
+      cancel-in-progress: false
+    env:
+      C08_MODE: ${{ inputs.mode }}
+      C08_APPROVAL: ${{ inputs.approval_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_archive.py
+      - run: python -B deploy/cloudflare-migration/test_schema_guard.py
+      - name: Rebuild the exact manifest from pinned public Energy blobs (no credentials)
+        run: python scripts/fingrid_archive.py plan > "$RUNNER_TEMP/fingrid-c08-plan.json"
+      - run: pip install 'boto3>=1.40,<2'
+      - name: Create-only R2 objects, full readback, D1 index rows, completeness proof
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          CLOUDFLARE_D1_READ_TOKEN: ${{ secrets.CLOUDFLARE_D1_READ_TOKEN }}
+          CLOUDFLARE_D1_WRITE_TOKEN: ${{ secrets.CLOUDFLARE_D1_WRITE_TOKEN }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: PYTHONPATH=scripts python scripts/fingrid_archive.py write
