@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
   "signed": false,
-  "generation": 36,
+  "generation": 44,
   "added": [
     {
       "id": "entity:CH:CHE193138454",
@@ -173,6 +173,18 @@
       "admittedGeneration": 7
     },
     {
+      "id": "listing:XETR:NDA",
+      "kind": "listed",
+      "name": "Aurubis AG",
+      "mic": "XETR",
+      "symbol": "NDA",
+      "isin": "DE0006766504",
+      "country": "DE",
+      "sector": "Mining & minerals",
+      "status": "enabled",
+      "admittedGeneration": 37
+    },
+    {
       "id": "listing:XETR:PTP",
       "kind": "listed",
       "name": "Pentixapharm Holding AG",
@@ -269,6 +281,18 @@
       "admittedGeneration": 12
     },
     {
+      "id": "listing:XLON:KIST",
+      "kind": "listed",
+      "name": "Kistos Holdings plc",
+      "mic": "XLON",
+      "symbol": "KIST",
+      "isin": "GB00BP7NQJ77",
+      "country": "GB",
+      "sector": "Energy producers",
+      "status": "enabled",
+      "admittedGeneration": 44
+    },
+    {
       "id": "listing:XLON:MGNS",
       "kind": "listed",
       "name": "Morgan Sindall Group plc",
@@ -339,6 +363,42 @@
       "sector": "Grid & energy",
       "status": "enabled",
       "admittedGeneration": 20
+    },
+    {
+      "id": "listing:XNYS:FCX",
+      "kind": "listed",
+      "name": "Freeport-McMoRan Inc.",
+      "mic": "XNYS",
+      "symbol": "FCX",
+      "isin": "US35671D8570",
+      "country": "US",
+      "sector": "Mining & minerals",
+      "status": "enabled",
+      "admittedGeneration": 38
+    },
+    {
+      "id": "listing:XOSL:EQVA",
+      "kind": "listed",
+      "name": "EQVA ASA",
+      "mic": "XOSL",
+      "symbol": "EQVA",
+      "isin": "NO0010708605",
+      "country": "NO",
+      "sector": "Industry & defence",
+      "status": "enabled",
+      "admittedGeneration": 43
+    },
+    {
+      "id": "listing:XOSL:OET",
+      "kind": "listed",
+      "name": "Okeanis Eco Tankers Corp.",
+      "mic": "XOSL",
+      "symbol": "OET",
+      "isin": "MHY641771016",
+      "country": "MH",
+      "sector": "Shipping & offshore",
+      "status": "enabled",
+      "admittedGeneration": 42
     },
     {
       "id": "listing:XPAR:EN",
@@ -423,6 +483,42 @@
       "sector": "Tech & space",
       "status": "enabled",
       "admittedGeneration": 23
+    },
+    {
+      "id": "listing:XTSE:FM",
+      "kind": "listed",
+      "name": "First Quantum Minerals Ltd.",
+      "mic": "XTSE",
+      "symbol": "FM",
+      "isin": "CA3359341052",
+      "country": "CA",
+      "sector": "Mining & minerals",
+      "status": "enabled",
+      "admittedGeneration": 39
+    },
+    {
+      "id": "listing:XTSX:AHR",
+      "kind": "listed",
+      "name": "Amarc Resources Ltd.",
+      "mic": "XTSX",
+      "symbol": "AHR",
+      "isin": "CA0229121094",
+      "country": "CA",
+      "sector": "Mining & minerals",
+      "status": "enabled",
+      "admittedGeneration": 41
+    },
+    {
+      "id": "listing:XWAR:ELT",
+      "kind": "listed",
+      "name": "Elektrotim S.A.",
+      "mic": "XWAR",
+      "symbol": "ELT",
+      "isin": "PLELEKT00016",
+      "country": "PL",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 40
     },
     {
       "id": "listing:XWBO:VOE",
