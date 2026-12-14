@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-14T17:08:31.657459+00:00",
+  "attemptedAt": "2026-12-14T22:12:13.796643+00:00",
   "items": [
     {
       "id": "web-67376fc264872efda1ccf28d55f572038b3faa7ed9ca8a9d84d730f719e47e07",
@@ -124,12 +124,12 @@
       "dateType": "reported publication time"
     },
     {
-      "id": "web-ef38afdacdcdd337ee5f7d048f1ff1f7d93ded4a895f6f91a355a2e721d60624",
+      "id": "web-9bca0d24dd3b7ffa8a89796697b436016efa0820640ef27c61425fc78ee21cf8",
       "company": "agile",
       "date": "2026-11-19T08:00:00+00:00",
       "category": "General",
       "title": "Humanoid Robotics Sector Gains Momentum as Agile Robots Raises $500M and Agility Goes Public",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSXM0U2NHTDBqdHN3dDVDUFM2dDdtdDVrWlZjTEJOam1fTjMwaVF3aEV4ajV6X0VScC1VVnJYSEpUZ1NxNFVXQjdMOXN0Z0VHM1RISnA1NFU1cWdCSExsc3FEMjFWUlRSQ3Q5d2pxWjZESXFHeVdaWHE3djlRcENTXzFQclp2cjBXTHh5QXU1NVEyYkZPWlg3MVpJMGxfelpSZVMzUlNLMWRlVU1JYUtaMlB4dGpCZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQXVuR1R2LU9GdzNIM29heUxTZGNNZ3dNVHdiZ1Y4WFpVQ1hmQk9pbUhWbENQUjN4UTB2RVE3RnRDM05yWHdKaFlxZHZhS2RkNFpGVFFoTEVTZU9rMVpDbWZ0aDFIbmtlTjZZdG00VU82U3pLMlB3SHFGY3VyZEsxZnpjMjNsWE9JdUhGeFg2S19aYkV3X250SDRaZWN3R2xZME5WZjk4VGpjSk90Y2wzZHpVaG0?oc=5",
       "publisher": "Metrology and Quality News",
       "tier": "named reference",
       "dateType": "reported publication time"
@@ -588,7 +588,7 @@
     {
       "id": "web-0452087ecffd342a8825ccad3f3528eae2e72914c33fdfcbeddc2debf2c2081c",
       "company": "iceye",
-      "date": "2026-12-14T15:00:00+00:00",
+      "date": "2026-12-14T15:04:23+00:00",
       "category": "General",
       "title": "Italy’s private equity weekly roundup. News from Avio, Leonardo, ICEYE, Giorgio Armani, L’Oréal, EssilorLuxottica, Northstar Capital, Azimut, and more – BeBeez International",
       "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNWUdxNGpORVhKTGd4ZTNSMzVYV3B1WFowNHliSnYzam0zMjZ5SVdGbFlwTnpwZXRZZzl4VWVPWmZTckpHVVZ6OHdfWUFZbEo0ajhscUNXaW1uUWlYM1hoVFJRaHVUTE5QaDYxd2szMVFLNGlBWDlsdTZHY1F5UmxMUzhvVmZjdTlGcVpfWGU0bWd1eHdCX1ZsVUVNcXZyZVh2UXdWa1pkWWpTVHN6YTRPbHBMb2dtS2lLX3FkYnpaMnd2WEMxUHp6V3g0UmNYRWpUaktWNFlLYnJyaHVu?oc=5",
@@ -1232,7 +1232,7 @@
     },
     "agile": {
       "status": "named_references_observed",
-      "freshNamedReferences": 5,
+      "freshNamedReferences": 4,
       "retainedReferences": 10
     },
     "sitegeist": {
@@ -1297,53 +1297,62 @@
     },
     "iceye": {
       "status": "named_references_observed",
-      "freshNamedReferences": 8,
+      "freshNamedReferences": 11,
       "retainedReferences": 15
     },
     "quantum-systems": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 10,
-      "retainedReferences": 15
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 8,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 3,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "sykehusbygg-hf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "bane-nor-sf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "consto": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
