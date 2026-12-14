@@ -18,6 +18,7 @@ import json
 import os
 import re
 import statistics
+from collections import Counter
 import sys
 import unicodedata
 from datetime import datetime, timezone
@@ -30,7 +31,7 @@ import translate as translate_module                              # noqa: E402
 from translate import Translator                                  # noqa: E402
 from last_known import load,company_row,context_rows
 import source_telemetry                                            # noqa: E402
-from price_freshness import comparison_date,price_quality,completed_market_baseline
+from price_freshness import comparison_date,price_quality,market_session_baseline,venue_completed_date
 from news_quality import identity_evidence
 from price_quality_diagnostics import outcome as price_outcome,summarize as price_diagnostics
 from venue_session_probe import SessionProbe
@@ -365,6 +366,26 @@ def filing_entry(item, watchlist):
     return None, None
 
 
+def market_baseline(companies, previous, now):
+    """Headline market move: (median, sample size, session, carried-from).
+
+    While the day's sessions are still open the rows already carry intraday
+    bars, so the last completed session has too few rows of its own. Then the
+    previous scan's baseline is kept when it is for exactly that session,
+    marked with the scan it came from; otherwise the move stays missing.
+    """
+    market, size, session = market_session_baseline(companies, now)
+    days = Counter(venue_completed_date(x.get("exchange"), now) for x in companies if x.get("exchange"))
+    expected = max(days, key=lambda d: (days[d], d)) if days else comparison_date(now)
+    if market is not None and session == expected:
+        return market, size, session, None
+    prior_pct = previous.get("marketPct")
+    if (type(prior_pct) in (int, float) and previous.get("marketComparisonDate") == expected
+            and isinstance(previous.get("marketSampleSize"), int) and previous["marketSampleSize"] >= 10):
+        return prior_pct, previous["marketSampleSize"], expected, previous.get("marketBaselineCarriedFrom") or previous.get("generated")
+    return None, size if session == expected else 0, expected, None
+
+
 def main() -> int:
     config = json.loads((ROOT / "watchlist.json").read_text(encoding="utf-8"))
     watchlist = config["tickers"]
@@ -403,14 +424,18 @@ def main() -> int:
 
     # The market baseline is the watchlist's own median move. If everything is
     # up three percent, a stock up four has moved one - and that is what counts.
-    market, sample_size = completed_market_baseline(companies,now)
+    # Each row counts on the session its own venue has completed (see
+    # price_freshness.VENUE_CLOSE); sessions are never pooled.
+    market, sample_size, market_session, market_carried = market_baseline(companies,previous,now)
     target = comparison_date(now)
-    print(f"  comparable market baseline: {market}, {sample_size} observations on {target}")
+    print(f"  comparable market baseline: {market}, {sample_size} observations on {market_session}")
 
     alerts: list[dict] = []
     for row in companies:
         comparable = price_quality(row,target)=="comparable"
-        eligible = comparable and market is not None
+        # Excess moves only against a baseline from the alert gate's own
+        # session: a row is never compared with another day's median.
+        eligible = comparable and market is not None and market_session == target
         row["marketPct"] = round(market,2) if eligible else None
         row["excessPct"] = round(row["changePct"]-market,2) if eligible else None
         sigma_day = abs(row["changePct"]/row["sigma"]) if row.get("sigma") and row.get("changePct") is not None else 0
@@ -642,7 +667,8 @@ def main() -> int:
         "tickers": len(watchlist),
         "marketPct": round(market, 2) if market is not None else None,
         "marketSampleSize": sample_size,
-        "marketComparisonDate": target,
+        "marketComparisonDate": market_session or target,
+        **({"marketBaselineCarriedFrom": market_carried} if market_carried else {}),
         "priceDiagnostics": {**price_diagnostics(companies,price_reasons,target), "venueSessionProbe": session_probe.result()},
         "languages": sorted({l for _, ls in queries for l in ls}),
         "companies": companies,
