@@ -1,7 +1,7 @@
 -- C08 review-only additive DDL for the private research index (nordl-private-research-index).
 -- Execute only after exact owner approval AND after the official-archive Worker that accepts the
 -- 'fingrid-indexed' schema state is deployed (otherwise its port schema check rejects the new table).
-CREATE TABLE nordl_fingrid_archive_objects_v1 (
+CREATE TABLE IF NOT EXISTS nordl_fingrid_archive_objects_v1 (
  content_sha TEXT PRIMARY KEY CHECK(length(content_sha)=64 AND content_sha NOT GLOB '*[^0-9a-f]*'),
  kind TEXT NOT NULL CHECK(kind IN ('month','delta')),
  month TEXT NOT NULL CHECK(length(month)=7 AND month GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]'),
@@ -17,4 +17,4 @@ CREATE TABLE nordl_fingrid_archive_objects_v1 (
  indexed_at TEXT NOT NULL CHECK(length(indexed_at)=24),
  CHECK(kind='delta' OR (prev_sha IS NULL AND total_revisions=revisions))
 ) STRICT;
-CREATE INDEX nordl_fingrid_objects_month_v1 ON nordl_fingrid_archive_objects_v1(month,total_revisions,content_sha);
+CREATE INDEX IF NOT EXISTS nordl_fingrid_objects_month_v1 ON nordl_fingrid_archive_objects_v1(month,total_revisions,content_sha);
