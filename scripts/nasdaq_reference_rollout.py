@@ -15,6 +15,10 @@ ROOT=Path(__file__).resolve().parents[1]
 # so this check failed every PR. The weekly listing-identity batch moves this
 # pointer; the Workers read it first, and so does this check.
 POINTER="listing-identity/v1/current/nordic.json"
+# The original pinned receipt stays exported: aquis_daily_recovery (fallback when
+# no pointer exists) and esef_bulk_fundamentals import it. This check no longer uses it.
+RECEIPT_SHA="2084f673e73013d83072b45b0337afc2f1439524a2b77d4af2f418d6b81b3228"
+RECEIPT="listing-identity/v1/receipts/"+RECEIPT_SHA+".json"
 RECEIPT_KEY=re.compile(r"listing-identity/v1/receipts/([a-f0-9]{64})\.json")
 POINTER_MAX=4096
 MAX=1024*1024
