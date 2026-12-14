@@ -1,3 +1,4 @@
+import json
 import sqlite3
 import unittest
 from pathlib import Path
@@ -8,6 +9,7 @@ LEGACY = (ROOT / 'docs/nordl-schema/0004_archive_verification.sql').read_text(en
 EXPANSION = (ROOT / 'deploy/cloudflare-migration/port-throughput-d1-fixture.sql').read_text(encoding='utf-8')
 
 SOURCE = (ROOT / 'deploy/cloudflare-migration/port-source-schema-migration.review.sql').read_text(encoding='utf-8')
+FINGRID = (ROOT / 'docs/nordl-schema/0005_fingrid_archive.sql').read_text(encoding='utf-8')
 
 class GuardTests(unittest.TestCase):
     def setUp(self):
@@ -75,8 +77,30 @@ class GuardTests(unittest.TestCase):
         self.db.executescript(EXPANSION)
         with self.assertRaises(ValueError): self.state()
 
+    def test_fingrid_indexed(self):
+        self.db.executescript(LEGACY + EXPANSION + SOURCE + FINGRID)
+        self.assertEqual(self.state(), 'fingrid-indexed')
+        self.assertEqual(require_stable('fingrid-indexed', 'fingrid-indexed'), 'fingrid-indexed')
+        with self.assertRaises(ValueError): require_stable('source-checked', 'fingrid-indexed')
+        with self.assertRaises(ValueError): require_stable('fingrid-indexed', 'source-checked')
+
+    def test_fingrid_without_source_check_is_rejected(self):
+        self.db.executescript(LEGACY + EXPANSION + FINGRID)
+        with self.assertRaises(ValueError): self.state()
+
+    def test_fingrid_js_schema_parity(self):
+        js = (ROOT / 'deploy/cloudflare-migration/port-throughput-storage-schema.mjs').read_text(encoding='utf-8')
+        block = js.split('export const FINGRID_SCHEMA=[', 1)[1].split('];', 1)[0]
+        statements = json.loads('[' + block + ']')
+        with sqlite3.connect(':memory:') as a, sqlite3.connect(':memory:') as b:
+            a.row_factory = b.row_factory = sqlite3.Row
+            a.executescript(FINGRID)
+            b.executescript(';\n'.join(statements) + ';')
+            self.assertEqual(fingerprint(a.execute(QUERY)), fingerprint(b.execute(QUERY)))
+        self.assertIn('return "fingrid-indexed"', js)
+
     def test_transitions(self):
-        for state in ('legacy', 'expanded', 'source-checked'):
+        for state in ('legacy', 'expanded', 'source-checked', 'fingrid-indexed'):
             self.assertEqual(require_stable(state, state), state)
         self.assertEqual(require_stable('empty', 'legacy', initial_creation=True), 'legacy')
         for before, after in [('legacy','expanded'), ('expanded','source-checked'), ('source-checked','expanded'), ('expanded','legacy'), ('empty','legacy'), ('empty','empty')]:
