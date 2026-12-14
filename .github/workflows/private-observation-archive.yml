@@ -14,6 +14,17 @@ on:
   schedule:
     - cron: '45 23 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        required: true
+        default: ordinary
+        options: [ordinary, fingrid-c07]
+      approval_sha:
+        description: Exact reviewed C07 payload SHA-256; required for fingrid-c07 only
+        type: string
+        required: false
+        default: ''
   pull_request:
     paths:
       - 'scripts/d1_archive_canary_cf01.py'
@@ -32,6 +43,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
+    if: github.event_name != 'workflow_dispatch' || inputs.mode == 'ordinary'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -40,6 +52,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_private_observation_archive.py
+      - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_c07_canary.py
       - run: python tests/test_statistical_archive_n85.py
       - run: python tests/test_archive_run_receipt_cf01.py
       - uses: actions/setup-node@v4
@@ -49,7 +62,7 @@ jobs:
       - run: python -B deploy/cloudflare-migration/test_schema_guard.py
       - run: python -B deploy/cloudflare-migration/test_canary_schema_integration.py
   archive:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'ordinary')
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -116,3 +129,32 @@ jobs:
         run: |
           export ARCHIVE_REVISION="$(git rev-parse HEAD)"
           python scripts/d1_archive_canary_cf01.py --incremental
+
+  fingrid-c07:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'fingrid-c07' && inputs.approval_sha == '0f69f7bae97806579ccc0b4aaa78385e5d507dc5ed5869a3137931e1dcec3985' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: cf01-private-d1-canary
+      cancel-in-progress: false
+    env:
+      C07_MODE: ${{ inputs.mode }}
+      C07_APPROVAL: ${{ inputs.approval_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_c07_canary.py
+      - run: python scripts/fingrid_c07_canary.py prepare "$RUNNER_TEMP/fingrid-c07.json"
+      - run: pip install 'boto3>=1.40,<2'
+      - name: Store exactly one approved private canary and verify bytes
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/fingrid_c07_canary.py write "$RUNNER_TEMP/fingrid-c07.json"
