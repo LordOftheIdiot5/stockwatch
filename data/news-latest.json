@@ -1,6 +1,36 @@
 {
-  "generated": "2026-12-14T03:03:34Z",
+  "generated": "2026-12-14T03:35:02Z",
   "items": [
+    {
+      "id": "NVDA:bc069e36e0a21697a14621beac2d9ae0d804bfbc0089565b6a1fc040a8c852ef",
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "sector": "Tech & space",
+      "type": "news",
+      "headline": "Nvidia needs to lower 2027 guidance to reset expectations: Klay Group",
+      "english": null,
+      "publisher": "CNBC",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOM1ZHcXBFYjhhYnpmV3RTdUFJc0Z4SFQtWWJkZEIwS0lvUUthMkhGMEZ2cVN3Q3NtbGJfanEyTzhMZU9KeDZ6N1ZWVXdKMVg1Vjl0UUhXMC1nUVZpMVdmcUlWRGNicFcxVmdTQTh1cnVOWnZQT3M5ckJzTTc3Y2V1aUtXSWxrTlNDV29TMzlSX25VM002SGdLSTRNSFlIR0laYlc3VVI2dUxZOHhlb1hidA?oc=5",
+      "published": "2026-12-14T02:56:00Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "Guidance",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: Guidance"
+        }
+      ],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
+    },
     {
       "id": "BOL.ST:5dd4d12a2e83545e20edc886c4193fe4d8361ec7602c2db833ae01a7c4197e52",
       "ticker": "BOL.ST",
@@ -2536,56 +2566,31 @@
       ],
       "sourceDomain": "news.google.com",
       "priority": "high"
-    },
-    {
-      "id": "SAAB-B.ST:094ad03bcda02f64adad69c450c9b4a5cc7af470e2148f713b28076f15723927",
-      "ticker": "SAAB-B.ST",
-      "name": "Saab",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "Saab får miljardorder från BAE Systems",
-      "english": null,
-      "publisher": "Placera.se",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPNjhzS1dfbzhhSzJKWURrRGFfOTZERGI4eWxrS1F4azFOa29SU0ctUFhWLTI1ZDJjN3g0LVRxQzg1ZTZ4SmJPOHFCODBObllxM2ZJa3hKSnNIbkJJVjJpMEJ3VHpYRmloQUE5cllIeFVxZU5mUmRRNVJkbnNzbEk0UEJ0UFB1ODQ?oc=5",
-      "published": "2026-12-12T07:24:43Z",
-      "lang": "sv",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 5212,
+  "totalStored": 5213,
   "limit": 100,
   "quality": {
-    "total": 5212,
-    "relevant": 3248,
+    "total": 5213,
+    "relevant": 3249,
     "review": 1735,
     "duplicates": 294,
     "issuerLinked": 524,
-    "namedReferences": 2953,
+    "namedReferences": 2954,
     "withheldFromIssuerEvents": 1735,
     "identityTiers": {
       "issuer_verified": 524,
-      "named_reference": 2953,
+      "named_reference": 2954,
       "review_candidate": 1735
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1000,
+      "classified": 1001,
       "categories": {
         "numbers": 436,
         "prices": 15,
         "operations": 3,
-        "potential": 581,
+        "potential": 582,
         "risk": 4
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -2594,7 +2599,7 @@
       "Earnings / results": 452,
       "Dividends": 61,
       "M&A": 228,
-      "Guidance": 103,
+      "Guidance": 104,
       "Contracts": 491,
       "Capital & ownership": 14,
       "Management": 217,
