@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-14T09:06:57+00:00",
+  "generated": "2026-12-14T10:06:22+00:00",
   "comparisonDate": "2026-12-11",
   "totalListings": 500,
   "candidates": [
@@ -7125,6 +7125,24 @@
       ]
     },
     {
+      "id": "KLDVK.OL",
+      "name": "Kaldvik",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-14",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "NOHAL.OL",
       "name": "Nordic Halibut",
       "venue": "Oslo",
@@ -7163,6 +7181,24 @@
     {
       "id": "ODF.OL",
       "name": "Odfjell",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-14",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "PLCAN.OL",
+      "name": "Pelican Aqua",
       "venue": "Oslo",
       "group": "monitored",
       "lastSavedDate": "2026-12-14",
@@ -8884,40 +8920,6 @@
       "needsDailyVerification": true,
       "reasons": [
         "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "KLDVK.OL",
-      "name": "Kaldvik",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-11",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "PLCAN.OL",
-      "name": "Pelican Aqua",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-11",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]
