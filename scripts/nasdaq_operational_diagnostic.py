@@ -12,6 +12,8 @@ CATEGORIES={"ok","browser_error","browser_result_invalid","browser_response_limi
     "portal_unavailable","insufficient_reports","unexpected_navigation","ambiguous_report",
     "unexpected_download","download_stream_unsupported","download_stream_unavailable","download_limit"}
 STAGES={"navigation","report_list","report_control","download_event","download_stream"}
+NETWORK={"request_not_seen","request_pending","response_received","failed_dns","failed_connection",
+    "failed_timeout","failed_tls","failed_blocked","failed_aborted","failed_other"}
 
 def sanitize(doc):
     if not isinstance(doc,dict):raise ValueError("invalid status")
@@ -28,7 +30,8 @@ def sanitize(doc):
     for k in ("elapsedMs","browserMs","browserErrorCode","portalHttp","completed","targetCount","currentListings"):
         v=doc.get(k)
         if type(v) is int and 0<=v<=100000000:result[k]=v
-    if doc.get("revision") in ("browser-422-v2","navigation-timeout-v3"):result["revision"]=doc["revision"]
+    if doc.get("revision") in ("browser-422-v2","navigation-timeout-v3","navigation-network-v4"):result["revision"]=doc["revision"]
+    if doc.get("network") in NETWORK:result["network"]=doc["network"]
     stamp=doc.get("checkedAt")
     if isinstance(stamp,str) and len(stamp)<=40:
         try:

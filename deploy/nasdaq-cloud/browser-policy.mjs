@@ -1,10 +1,20 @@
-export const REVISION="navigation-timeout-v3";
-export function permit(prior){
- // One corrected-version attempt for the diagnosed v2 navigation timeout.
- // No retry on access denials, quota errors, or a v3 failure. Preserve the
+export const REVISION="navigation-network-v4";
+// Allow-listed navigation network categories reported by the v4 script.
+export const NETWORK=["request_not_seen","request_pending","response_received","failed_dns","failed_connection","failed_timeout","failed_tls","failed_blocked","failed_aborted","failed_other"];
+function diagnosedNavigationTimeout(prior,revision){
+ return prior?.paused===true&&prior.revision===revision&&prior.status==="navigation_timeout"&&prior.stage==="navigation"&&prior.completed===0&&prior.portalHttp===undefined;
+}
+export function permit(prior,connectivity=null){
+ // One corrected-version attempt per diagnosed navigation timeout.
+ // No retry on access denials, quota errors, or a v4 failure. Preserve the
  // preflight receipt so an interrupted attempt cannot repeat automatically.
  if(!prior?.paused)return true;
- return prior.revision==="browser-422-v2"&&prior.status==="navigation_timeout"&&prior.stage==="navigation"&&prior.completed===0&&prior.portalHttp===undefined;
+ if(diagnosedNavigationTimeout(prior,"browser-422-v2"))return true;
+ // v4 canary: only after the v3 timeout AND the Worker's own bounded HEAD probe
+ // for that exact pause reached the portal (HTTP 200). Same 35 s navigation
+ // limit; the attempt only adds a categorised network diagnostic.
+ return diagnosedNavigationTimeout(prior,"navigation-timeout-v3")&&typeof prior.checkedAt==="string"
+  &&connectivity?.status==="http_reachable"&&connectivity.httpStatus===200&&connectivity.priorCheckedAt===prior.checkedAt;
 }
 export function browserFailure(body,httpStatus){
  const r=body?.result;
@@ -17,6 +27,7 @@ export function browserFailure(body,httpStatus){
  if(stage)out.stage=stage;
  if(Number.isInteger(r?.completed)&&r.completed>=0&&r.completed<=5)out.completed=r.completed;
  if(Number.isInteger(r?.httpStatus)&&r.httpStatus>=100&&r.httpStatus<=599)out.portalHttp=r.httpStatus;
+ if(NETWORK.includes(r?.network))out.network=r.network;
  if(Number.isInteger(body?.errors?.[0]?.code))out.browserErrorCode=body.errors[0].code;
  // Keep only categories, never upstream message/URL/headers.
  const message=String(body?.errors?.[0]?.message||"");

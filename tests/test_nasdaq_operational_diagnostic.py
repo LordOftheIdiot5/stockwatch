@@ -7,6 +7,10 @@ class DiagnosticTests(unittest.TestCase):
     def test_allowed_categories(self):
         self.assertEqual(sanitize({"status":"browser_http_422","paused":True,"errorKind":"timeout","revision":"browser-422-v2","elapsedMs":12000}),
             {"status":"browser_http_422","paused":True,"errorKind":"timeout","revision":"browser-422-v2","elapsedMs":12000})
+    def test_v4_network_category_only(self):
+        self.assertEqual(sanitize({"status":"navigation_timeout","stage":"navigation","paused":True,"revision":"navigation-network-v4","network":"failed_connection","completed":0}),
+            {"status":"navigation_timeout","stage":"navigation","paused":True,"revision":"navigation-network-v4","network":"failed_connection","completed":0})
+        self.assertNotIn("network",sanitize({"status":"navigation_timeout","network":"net::ERR_CONNECTION_RESET https://private"}))
     def test_no_raw_payload(self):
         self.assertEqual(sanitize({"status":"secret text","stage":"private URL","message":"secret","rows":[1,2],"token":"secret","elapsedMs":-1}),{"status":"unclassified"})
     def test_timestamp_only_when_valid_and_dated(self):

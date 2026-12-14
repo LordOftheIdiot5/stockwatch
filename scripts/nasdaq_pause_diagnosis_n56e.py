@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 STAGES={"navigation","report_list","report_control","download_event","download_stream"}
 STATUS={"ok","corrected_version_trial","browser_error","browser_response_limit","browser_result_invalid","portal_unavailable","insufficient_reports","unexpected_navigation","ambiguous_report","unexpected_download","download_stream_unsupported","download_stream_unavailable","download_limit","csv_validation_failed","snapshot_write_failed"}
 STATUS|={s+"_"+k for s in STAGES for k in ("timeout","type_error","unsupported","exception")}
-REVISIONS={"browser-422-v2","navigation-timeout-v3"}
+REVISIONS={"browser-422-v2","navigation-timeout-v3","navigation-network-v4"}
 def project(d):
     if not isinstance(d,dict):raise ValueError("receipt schema")
     status=d.get("status")
