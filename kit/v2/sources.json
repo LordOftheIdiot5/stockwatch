@@ -1,0 +1,233 @@
+{
+ "schema": 1,
+ "generated": "2026-12-14T23:39:31+00:00",
+ "register": {
+  "repo": "nordl-platform",
+  "path": "docs/COVERAGE-REGISTER.json",
+  "commit": "ac2aa9e"
+ },
+ "rule": "Unknown permissions are treated as restricted until verified.",
+ "sources": [
+  {
+   "id": "SW-LISTING-IDENTITY",
+   "name": "Listing identity (ESMA FIRDS, OpenFIGI, Nasdaq reference, GLEIF ISIN-LEI)",
+   "source": "ESMA FIRDS; OpenFIGI; GLEIF; Nasdaq reference",
+   "termsUrl": "https://www.gleif.org/en/about/open-data",
+   "frequency": "weekly + daily",
+   "archive": "Not stated",
+   "commercialClass": "derived_intelligence_only",
+   "permissionsChecked": "2026-12-14 (repo licence string only; provider page not re-read)",
+   "permissions": {
+    "internal_research": {
+     "status": "allowed"
+    },
+    "permanent_retention": {
+     "status": "allowed_with_conditions",
+     "conditions": "private retention flag STOCKWATCH_IDENTITY_PRIVATE_RETENTION"
+    },
+    "public_display": {
+     "status": "allowed_with_conditions",
+     "conditions": "GLEIF CC0; ESMA FIRDS reuse with attribution; FIGI per OpenFIGI terms"
+    },
+    "commercial_redistribution": {
+     "status": "unknown"
+    },
+    "derived_analytics": {
+     "status": "allowed_with_conditions",
+     "conditions": "coverage and identity-quality metrics; GLEIF CC0, ESMA attribution, OpenFIGI terms per field"
+    },
+    "api_delivery": {
+     "status": "unknown"
+    },
+    "broadcast": {
+     "status": "unknown"
+    }
+   }
+  },
+  {
+   "id": "SW-NASDAQ-NORDIC",
+   "name": "Nasdaq Nordic delayed prices (display Worker)",
+   "source": "Nasdaq Nordic official CSV / tradereports.nasdaq.com",
+   "termsUrl": null,
+   "frequency": "none: collector PAUSED (KV status browser_http_422, revision navigation-network-v4, checked 2026-12-14 08:02Z)",
+   "archive": "Not archived",
+   "commercialClass": "internal_or_display_only",
+   "permissionsChecked": "2026-12-13 (data-sources review, side-session notes local_9d3a8eb6)",
+   "permissions": {
+    "internal_research": {
+     "status": "allowed_with_conditions",
+     "conditions": "current display only"
+    },
+    "permanent_retention": {
+     "status": "not_allowed"
+    },
+    "public_display": {
+     "status": "allowed_with_conditions",
+     "conditions": "free website delayed display, 48 h current-only"
+    },
+    "commercial_redistribution": {
+     "status": "not_allowed"
+    },
+    "derived_analytics": {
+     "status": "unknown"
+    },
+    "api_delivery": {
+     "status": "not_allowed"
+    },
+    "broadcast": {
+     "status": "unknown"
+    }
+   }
+  },
+  {
+   "id": "SW-NEWS",
+   "name": "Company news and disclosure metadata (Oslo NewsWeb, MFN, Google News RSS, Nasdaq notices)",
+   "source": "publisher RSS / exchange notices (links + headlines only)",
+   "termsUrl": null,
+   "frequency": "hourly",
+   "archive": "Kept history in git (appended)",
+   "commercialClass": "derived_intelligence_only",
+   "permissionsChecked": "2026-12-14 (repo dataset-catalog.json)",
+   "permissions": {
+    "internal_research": {
+     "status": "allowed"
+    },
+    "permanent_retention": {
+     "status": "allowed_with_conditions",
+     "conditions": "metadata and links only"
+    },
+    "public_display": {
+     "status": "allowed_with_conditions",
+     "conditions": "headline, time, outbound link only (dataset-catalog)"
+    },
+    "commercial_redistribution": {
+     "status": "unknown"
+    },
+    "derived_analytics": {
+     "status": "allowed_with_conditions",
+     "conditions": "counts/derived only"
+    },
+    "api_delivery": {
+     "status": "unknown"
+    },
+    "broadcast": {
+     "status": "unknown"
+    }
+   }
+  },
+  {
+   "id": "SW-OFFICIAL-MACRO",
+   "name": "Official FX and macro (ECB, Norges Bank, Riksbank, Eurostat HICP, World Bank, SSB, FRED/EIA)",
+   "source": "ECB, Norges Bank, Riksbank, Eurostat, World Bank, SSB, FRED, EIA",
+   "termsUrl": "https://data-api.ecb.europa.eu/",
+   "frequency": "weekdays 04:40",
+   "archive": "Permanent dated archive (Cloudflare R2)",
+   "commercialClass": "eligible",
+   "permissionsChecked": "2026-12-14 (repo licence string only; provider page not re-read)",
+   "permissions": {
+    "internal_research": {
+     "status": "allowed_with_conditions",
+     "conditions": "attribution (per series: CC BY 4.0 / NLOD 2.0 / ECB reuse / Eurostat reuse / US public domain); third-party exceptions per series"
+    },
+    "permanent_retention": {
+     "status": "allowed_with_conditions",
+     "conditions": "attribution (per series: CC BY 4.0 / NLOD 2.0 / ECB reuse / Eurostat reuse / US public domain); third-party exceptions per series"
+    },
+    "public_display": {
+     "status": "allowed_with_conditions",
+     "conditions": "attribution (per series: CC BY 4.0 / NLOD 2.0 / ECB reuse / Eurostat reuse / US public domain); third-party exceptions per series"
+    },
+    "commercial_redistribution": {
+     "status": "allowed_with_conditions",
+     "conditions": "per-series attribution; FRED series need per-series check"
+    },
+    "derived_analytics": {
+     "status": "allowed_with_conditions",
+     "conditions": "attribution (per series: CC BY 4.0 / NLOD 2.0 / ECB reuse / Eurostat reuse / US public domain); third-party exceptions per series"
+    },
+    "api_delivery": {
+     "status": "allowed_with_conditions",
+     "conditions": "attribution (per series: CC BY 4.0 / NLOD 2.0 / ECB reuse / Eurostat reuse / US public domain); third-party exceptions per series"
+    },
+    "broadcast": {
+     "status": "allowed_with_conditions",
+     "conditions": "attribution (per series: CC BY 4.0 / NLOD 2.0 / ECB reuse / Eurostat reuse / US public domain); third-party exceptions per series"
+    }
+   }
+  },
+  {
+   "id": "SW-SCAN-YAHOO",
+   "name": "Hourly scan prices (tracked listings, 3-month daily bars)",
+   "source": "Yahoo Finance chart API (query1.finance.yahoo.com)",
+   "termsUrl": "https://legal.yahoo.com/us/en/yahoo/terms/product-atos/apitnc/index.html",
+   "frequency": "hourly weekdays 06-17 UTC + 22:20, weekends 09/15",
+   "archive": "Not archived",
+   "commercialClass": "internal_or_display_only",
+   "permissionsChecked": "2026-12-13 (data-sources review, side-session notes local_9d3a8eb6)",
+   "permissions": {
+    "internal_research": {
+     "status": "unknown"
+    },
+    "permanent_retention": {
+     "status": "not_allowed"
+    },
+    "public_display": {
+     "status": "allowed_with_conditions",
+     "conditions": "permission confirmed in writing (December 2026); delayed end-of-session prices with source attribution"
+    },
+    "commercial_redistribution": {
+     "status": "not_allowed"
+    },
+    "derived_analytics": {
+     "status": "unknown"
+    },
+    "api_delivery": {
+     "status": "not_allowed"
+    },
+    "broadcast": {
+     "status": "not_allowed"
+    }
+   }
+  },
+  {
+   "id": "SW-SEC",
+   "name": "SEC EDGAR: companyfacts (57 CIKs), filings index, insider, 13F candidates",
+   "source": "SEC EDGAR APIs",
+   "termsUrl": "https://www.sec.gov/privacy#dissemination",
+   "frequency": "hourly scan",
+   "archive": "Only previous versions in git; no dated archive",
+   "commercialClass": "needs_enrichment",
+   "permissionsChecked": "2026-12-14 (repo licence string only; provider page not re-read)",
+   "permissions": {
+    "internal_research": {
+     "status": "allowed_with_conditions",
+     "conditions": "SEC fair-access rules (User-Agent, rate limit)"
+    },
+    "permanent_retention": {
+     "status": "allowed_with_conditions",
+     "conditions": "SEC fair-access rules (User-Agent, rate limit)"
+    },
+    "public_display": {
+     "status": "allowed_with_conditions",
+     "conditions": "SEC fair-access rules (User-Agent, rate limit)"
+    },
+    "commercial_redistribution": {
+     "status": "allowed_with_conditions",
+     "conditions": "SEC fair-access rules (User-Agent, rate limit)"
+    },
+    "derived_analytics": {
+     "status": "allowed_with_conditions",
+     "conditions": "SEC fair-access rules (User-Agent, rate limit)"
+    },
+    "api_delivery": {
+     "status": "allowed_with_conditions",
+     "conditions": "SEC fair-access rules (User-Agent, rate limit)"
+    },
+    "broadcast": {
+     "status": "allowed_with_conditions",
+     "conditions": "SEC fair-access rules (User-Agent, rate limit)"
+    }
+   }
+  }
+ ]
+}
