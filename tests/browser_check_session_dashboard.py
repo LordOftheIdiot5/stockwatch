@@ -72,6 +72,11 @@ def source_states(browser):
     assert "retained" in page.inner_text("#session-board").lower()
     assert "Prev close 100" in page.inner_text("#session-board")
     assert "101 EUR" in page.inner_text("#session-board")
+    prices = page.evaluate("""async () => {
+      const {quoteNumber} = await import('/sw2/common-v2.js?v=2g');
+      return [Math.fround(16.87), Math.fround(0.0226), Math.fround(1.81), 26.805, 0.000012345].map(quoteNumber);
+    }""")
+    assert prices == ['16.87','0.0226','1.81','26.805','0.000012345'], prices
     data["companies"] = [dict(ticker="X", name="Undated", changePct=5)]
     page.reload(wait_until="domcontentloaded")
     page.locator("#session-board .sw2-empty").wait_for()

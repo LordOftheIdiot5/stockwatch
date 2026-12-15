@@ -44,7 +44,18 @@ export function priorClose(r) {
   return priced(r) && validSession(p?.date) && p.date < r.date && Number.isFinite(p.close) && p.close > 0 &&
     (!p.currency || p.currency === r.currency) ? p : null;
 }
-export const quoteNumber = n => n.toLocaleString("en-GB", {maximumSignificantDigits: 8});
+// Some scan prices are binary32 values expanded to JavaScript doubles.
+// Use the shortest decimal that converts back to the identical source value.
+function displayPrice(n) {
+  if (Math.fround(n) === n) {
+    for (let digits = 1; digits <= 9; digits++) {
+      const candidate = Number(n.toPrecision(digits));
+      if (Math.fround(candidate) === n) return candidate;
+    }
+  }
+  return n;
+}
+export const quoteNumber = n => displayPrice(n).toLocaleString("en-GB", {maximumSignificantDigits: 9});
 export function priceText(r) {
   if (!priced(r)) return "Price unavailable";
   const prev = priorClose(r);

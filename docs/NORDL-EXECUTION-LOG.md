@@ -549,3 +549,7 @@ Owner requests one central daily and weekly summary across the existing platform
 ## 2026-12-15 — Part 2G. Dated previous close
 
 Baseline 40db06eb. The daily score used adjacent bars but dropped the previous date and value. Keep both together on retention. The screener, watchlist and company view select the newest validated listing observation without splicing providers. Session movement remains a scan-only measure. Cboe Europe end-of-day only. No schedule or rights changes. Test with test_price_pair.py, test_last_known.py and browser_check_session_dashboard.py against the allowlisted build. Roll back the release commit to restore the prior views. Review, production scan and readback recorded separately in the PR and work register.
+
+## 2026-12-15 — Part 2G price formatting
+
+Production scan 5ef961dd revealed binary32 representation artifacts in price labels. Format a decimal only when converting it back to binary32 reproduces the source number. No change to stored values, moves or collection. The dashboard browser check covers ordinary, sub-unit and tiny quotes and a three-decimal Cboe example. Revert this display change to restore the former labels.
