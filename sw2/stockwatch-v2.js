@@ -1,5 +1,5 @@
 // Stockwatch overview v2 (preview). Reads the same public data files as the classic overview.
-import { sessionLabel } from "./common-v2.js";
+import { sessionLabel, sessionDate, validSession, selectQuote, eodRows, priceText, priced, companyUrl } from "./common-v2.js?v=2g";
 const FILES = {
   signals: "data/signals.json", context: "data/context.json", econ: "data/economic-feeds.json",
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",
@@ -9,18 +9,6 @@ const FILES = {
   coverage: "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2",
 };
 const $ = (id) => document.getElementById(id);
-// End-of-day closes for listings the hourly scan does not price, newest per listing, with their source
-// (same as eodRows in sw2/common-v2.js): Cboe Europe (End of Day Data, Cboe named) and Marketstack.
-function eodRows(d) {
-  const by = new Map();
-  for (const [doc, src] of [[d.ms, "Marketstack"], [d.cb, "Cboe Europe"]]) for (const r of doc?.rows || []) {
-    if (!r || typeof r.listingId !== "string" || !Number.isFinite(r.close)) continue;
-    const o = by.get(r.listingId);
-    if (!o || o.date < r.date) by.set(r.listingId, { ...r, src });
-  }
-  return [...by.values()];
-}
-
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : null);
 const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -29,7 +17,7 @@ const pct = (v, d = 1) => (num(v) === null ? "–" : (v > 0 ? "+" : v < 0 ? "−
 const day = (iso) => { const t = Date.parse(iso); return Number.isNaN(t) ? "" : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); };
 const longDay = (iso) => { const t = Date.parse(iso); return Number.isNaN(t) ? "" : new Date(t).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
-const companyUrl = (t) => "company.html?ticker=" + encodeURIComponent(t);
+
 
 async function load(path) {
   try { const r = await fetch(path, { cache: "no-cache", signal: AbortSignal.timeout(path.startsWith("https:") ? 3500 : 15000) }); return r.ok ? await r.json() : null; } catch { return null; }
@@ -56,19 +44,6 @@ const hideTip = () => { tip.hidden = true; };
 /* ---------- hero ---------- */
 // The scan's own comparison date is the last *closed* session; during a trading day most companies
 // already carry today's (delayed) price. Use the newest date that most companies have a price for.
-function validSession(date) {
-  return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10) === date &&
-    date <= new Date().toISOString().slice(0,10);
-}
-function sessionDate(s) {
-  const count = new Map();
-  for (const c of s?.companies || []) if (validSession(c.date) && num(c.changePct) !== null && c.priceStatus !== "unavailable") count.set(c.date, (count.get(c.date) || 0) + 1);
-  const total = [...count.values()].reduce((a, b) => a + b, 0);
-  const dates = [...count].sort((a, b) => b[0].localeCompare(a[0]));
-  const major = dates.find(([, n]) => n >= total * 0.3);
-  return major ? major[0] : validSession(s?.marketComparisonDate) ? s.marketComparisonDate : null;
-}
 function compared(s) {
   const date = sessionDate(s);
   return date ? s.companies.filter(c => num(c.changePct) !== null && c.date === date && c.priceStatus !== "unavailable") : [];
@@ -161,7 +136,7 @@ function renderSession(rows, session) {
   function side(title, dir, list) {
     return `<div class="session-side" data-side="${dir}"><h2>${title}</h2>` +
       (list.slice(0, 3).map(c => `<a data-move href="${companyUrl(c.ticker)}">
-        <span>${esc(c.name || c.ticker)}<small>${esc(c.ticker)}${c.priceStatus === "retained" ? " · retained" : ""}</small></span>
+        <span>${esc(c.name || c.ticker)}<small>${esc(c.ticker)}${c.priceStatus === "retained" && !priced(c) ? " · retained" : ""}</small><small class="session-pair">${esc(priceText(c))}</small></span>
         <b>${esc(pct(c.changePct, 2))}</b></a>`).join("") || '<p class="nk-source">None in this scan</p>') + "</div>";
   }
   board.innerHTML = `<div class="session-title"><span class="nk-label">Largest changes · ${esc(day(session))}</span><a href="stocks-v2.html">All stocks →</a></div>` +
@@ -206,7 +181,7 @@ function renderHero(d) {
     data: { sourceId: "SW-SCAN-YAHOO", source: "Hourly price scan (end-of-session prices)", sourceUrl: "https://stocks.nordl.dev/",
       note: `${up} up, ${flat} unchanged, ${down} down; ${sessionLabel(s, session)}.`, lineage: SCAN_LINEAGE } });
 
-  fresh.dataset.fresh = Date.now() >= stamp && Date.now() - stamp < 26 * 36e5 ? "fresh" : "old";
+  fresh.dataset.fresh = sameDay && Date.now() >= stamp && Date.now() - stamp < 3 * 36e5 ? "fresh" : "old";
   fresh.lastElementChild.textContent = Number.isFinite(stamp) ? "Scan " + new Date(stamp).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" : "Scan time unknown";
 }
 
@@ -321,7 +296,7 @@ function buildUniverse(d) {
     out.push({ id: x.ticker, name: x.name || x.ticker, venue: x.exchange || MIC_VENUE[x.mic] || x.mic, sector: x.sector, news: 0, c: sig.get(x.ticker) || null });
   }
   const ms = new Map(eodRows(d).map((r) => [r.listingId, r]));
-  for (const u of out) if (!u.c && ms.has(u.id)) u.ms = ms.get(u.id);
+  for (const u of out) selectQuote(u, ms.get(u.id));
   // Scan-only symbols are fallback context when the complete registry is unavailable.
   // They must never silently increase the admitted listing count or map universe.
   if (registryIds(d) === null) for (const [t, c] of sig) if (!seen.has(t)) out.push({ id: t, name: c.name, venue: c.exchange, sector: c.sector, news: 0, c });
@@ -478,10 +453,10 @@ function renderMap(d) {
   }
   function tipFor(u) {
     const c = u.c;
-    if (c) return `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)} · ${esc(c.sector)}<br><span class="m">${esc(nf(c.close, 2))} ${esc(c.currency)} · ${esc(pct(c.changePct, 2))}</span>`
+    if (c) return `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)} · ${esc(c.sector)}<br><span class="m">${esc(priceText(c))} · ${esc(pct(c.changePct, 2))}</span>`
       + (num(c.excessSigma ?? c.sigma) !== null ? `<br>${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move · volume ${esc(nf(c.rvol, 1))}× usual` : "")
       + (c.date !== date ? `<br>Last price ${esc(day(c.date))}` : "") + newsLine(u) + "<br><em>Click to open the company</em>";
-    const msLine = u.ms ? `<br><span class="m">${esc(nf(u.ms.close, 2))} ${esc(u.ms.currency || "")}</span> last close ${esc(day(u.ms.date))} (${esc(u.ms.src)}, end of day)` + (u.ms.previous ? `<br>${esc(pct((u.ms.close / u.ms.previous.close - 1) * 100))} since ${esc(day(u.ms.previous.date))}` : "") : "";
+    const msLine = u.ms ? `<br><span class="m">${esc(priceText(u.ms))}</span>` + (u.ms.previous ? `<br>${esc(pct((u.ms.close / u.ms.previous.close - 1) * 100))} since ${esc(day(u.ms.previous.date))}` : "") : "";
     return `<strong>${esc(u.name)}</strong>${esc(u.venue || "")}${u.sector ? " · " + esc(u.sector) : ""}${msLine || "<br>No comparable price in the hourly scan."}`
       + newsLine(u) + (u.news ? `<br>${esc(nf(u.news))} news items stored` : "") + "<br><em>Click to open the company</em>";
   }
@@ -674,7 +649,7 @@ function renderHeat(d) {
     }).join("") + "</div></div>").join("");
   const byT = new Map(s.companies.map((c) => [c.ticker, c]));
   const tipFor = (c) => !comparable(c) ? `<strong>${esc(c.name)}</strong>${esc(missing(c))}` :
-    `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)}<br><span class="m">${esc(nf(c.close, 2))} ${esc(c.currency)} · ${esc(pct(c.changePct, 2))}</span>`
+    `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)}<br><span class="m">${esc(priceText(c))} · ${esc(pct(c.changePct, 2))}</span>`
     + (num(c.excessSigma ?? c.sigma) !== null ? `<br>${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move · volume ${esc(nf(c.rvol, 1))}× usual` : "")
     + (c.priceStatus === "retained" ? "<br>Retained reading" : "");
   box.addEventListener("pointermove", (e) => { const a = e.target.closest(".sw2-tile"); if (!a) return hideTip(); showTip(tipFor(byT.get(a.dataset.t)), e.clientX, e.clientY); });
@@ -682,8 +657,8 @@ function renderHeat(d) {
   box.addEventListener("focusin", (e) => { const a = e.target.closest(".sw2-tile"); if (!a) return; const r = a.getBoundingClientRect(); showTip(tipFor(byT.get(a.dataset.t)), r.left, r.bottom); });
   box.addEventListener("focusout", hideTip);
   const rows = [...s.companies].sort((a, b) => (b.changePct ?? -99) - (a.changePct ?? -99));
-  $("sw2-heat-table").innerHTML = `<div class="sw2-table-wrap"><table><thead><tr><th>Company</th><th>Sector</th><th>Exchange</th><th class="n">Close</th><th class="n">Change</th><th class="n">σ</th><th>Date</th></tr></thead><tbody>`
-    + rows.map((c) => `<tr><td><a href="${companyUrl(c.ticker)}">${esc(c.name)}</a></td><td>${esc(c.sector)}</td><td>${esc(c.exchange)}</td><td class="n">${esc(nf(c.close, 2))} ${esc(c.currency)}</td><td class="n">${esc(pct(c.changePct, 2))}</td><td class="n">${esc(nf(c.excessSigma ?? c.sigma, 1))}</td><td>${esc(c.date)}</td></tr>`).join("")
+  $("sw2-heat-table").innerHTML = `<div class="sw2-table-wrap"><table><thead><tr><th>Company</th><th>Sector</th><th>Exchange</th><th class="n">Latest and previous close</th><th class="n">Change</th><th class="n">σ</th><th>Date</th></tr></thead><tbody>`
+    + rows.map((c) => `<tr><td><a href="${companyUrl(c.ticker)}">${esc(c.name)}</a></td><td>${esc(c.sector)}</td><td>${esc(c.exchange)}</td><td class="n">${esc(priceText(c))}</td><td class="n">${esc(pct(c.changePct, 2))}</td><td class="n">${esc(nf(c.excessSigma ?? c.sigma, 1))}</td><td>${esc(c.date)}</td></tr>`).join("")
     + "</tbody></table></div>";
 }
 
@@ -707,7 +682,7 @@ function renderMovers(d) {
   box.innerHTML = rows.map((c) => {
     const dir = c.changePct >= 0 ? "up" : "down", sig = c.excessSigma ?? c.sigma;
     return `<li class="sw2-mover"><span class="sw2-arrow" data-dir="${dir}" aria-label="${dir}">${dir === "up" ? "▲" : "▼"}</span>`
-      + `<div><a class="name" href="${companyUrl(c.ticker)}">${esc(c.name)}</a><div class="meta">${esc(c.ticker)} · ${esc(c.sector)}</div></div>`
+      + `<div><a class="name" href="${companyUrl(c.ticker)}">${esc(c.name)}</a><div class="meta">${esc(c.ticker)} · ${esc(c.sector)}</div><div class="meta">${esc(priceText(c))}</div></div>`
       + `<div class="num">${esc(pct(c.changePct, 2))}<small>${esc(nf(Math.abs(sig ?? 0), 1))}σ</small></div>${reasonFor(c, s.alerts || [])}</li>`;
   }).join("") || '<li class="sw2-empty">No ranked moves for this session.</li>';
 }
