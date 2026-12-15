@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-15T14:07:02Z",
-  "latestScan": "2026-12-15T14:06:07+00:00",
-  "scanAgeHours": 0.02,
-  "contextAgeHours": 0.02,
+  "generated": "2026-12-15T15:09:02Z",
+  "latestScan": "2026-12-15T15:06:35+00:00",
+  "scanAgeHours": 0.04,
+  "contextAgeHours": 0.04,
   "priceFreshness": {
     "comparisonDate": "2026-12-14",
     "equities": {
-      "comparable": 6,
+      "comparable": 3,
       "older": 2,
       "no_volume": 1,
-      "unconfirmed": 159,
+      "unconfirmed": 162,
       "unavailable": 5
     },
     "total": 173,
@@ -25,12 +25,12 @@
     "micProvided": 35,
     "micMissing": 138,
     "ageCalendarDays": {
-      "targetDate": 7,
+      "targetDate": 4,
       "oneDay": 0,
       "twoToThreeDays": 0,
       "fourToSevenDays": 0,
       "eightPlusDays": 2,
-      "unknownOrFuture": 159
+      "unknownOrFuture": 162
     },
     "byExchange": [
       {
@@ -219,8 +219,8 @@
         "name": "KSE",
         "tracked": 3,
         "priced": 3,
-        "reported": 3,
-        "retained": 0,
+        "reported": 0,
+        "retained": 3,
         "retainedTargetDate": 0,
         "micProvided": 3,
         "quality": {
@@ -238,7 +238,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 3
         },
-        "providerOlderSession": 0,
+        "providerOlderSession": 3,
         "providerCurrencyMismatch": 0
       },
       {
@@ -354,19 +354,19 @@
         "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
-          "comparable": 1,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 1,
+          "targetDate": 0,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 0
+          "unknownOrFuture": 1
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -380,19 +380,19 @@
         "retainedTargetDate": 0,
         "micProvided": 2,
         "quality": {
-          "comparable": 2,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 2,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 2,
+          "targetDate": 0,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 0
+          "unknownOrFuture": 2
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -505,8 +505,8 @@
         "name": "Stockholm",
         "tracked": 43,
         "priced": 43,
-        "reported": 41,
-        "retained": 2,
+        "reported": 42,
+        "retained": 1,
         "retainedTargetDate": 0,
         "micProvided": 3,
         "quality": {
@@ -715,10 +715,11 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-14",
     "outcomes": {
-      "reported": 165,
-      "insufficient_history": 2,
+      "reported": 163,
+      "insufficient_history": 1,
       "currency_mismatch": 1,
-      "no_usable_chart": 5
+      "no_usable_chart": 5,
+      "provider_older_session": 3
     },
     "byExchange": {
       "Amsterdam": {
@@ -743,7 +744,7 @@
         "reported": 1
       },
       "KSE": {
-        "reported": 3
+        "provider_older_session": 3
       },
       "LSE": {
         "reported": 3
@@ -777,8 +778,7 @@
         "reported": 2
       },
       "Stockholm": {
-        "reported": 41,
-        "insufficient_history": 1,
+        "reported": 42,
         "currency_mismatch": 1
       },
       "Swiss": {
@@ -819,7 +819,7 @@
         "localDateOnTarget": 8,
         "localDateAfterTarget": 159,
         "unknownExchangeTimezone": 0,
-        "barOlderThanRetained": 1,
+        "barOlderThanRetained": 4,
         "retainedTargetDateDespiteOlderBar": 0,
         "sameProviderRecovery": 0,
         "currencyMismatch": 1
@@ -982,20 +982,20 @@
         {
           "name": "Korea",
           "tracked": 3,
-          "providerUtcEarliest": "2026-12-15",
-          "providerUtcLatest": "2026-12-15",
+          "providerUtcEarliest": "2026-12-14",
+          "providerUtcLatest": "2026-12-14",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 0,
-            "barAfterTarget": 3,
+            "barOnTarget": 3,
+            "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 0,
-            "localDateAfterTarget": 3,
+            "localDateOnTarget": 3,
+            "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 0,
+            "barOlderThanRetained": 3,
             "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
@@ -1092,18 +1092,18 @@
         {
           "name": "NYSE",
           "tracked": 1,
-          "providerUtcEarliest": "2026-12-14",
-          "providerUtcLatest": "2026-12-14",
+          "providerUtcEarliest": "2026-12-15",
+          "providerUtcLatest": "2026-12-15",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 1,
-            "barAfterTarget": 0,
+            "barOnTarget": 0,
+            "barAfterTarget": 1,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 1,
-            "localDateAfterTarget": 0,
+            "localDateOnTarget": 0,
+            "localDateAfterTarget": 1,
             "unknownExchangeTimezone": 0,
             "barOlderThanRetained": 0,
             "retainedTargetDateDespiteOlderBar": 0,
@@ -1114,18 +1114,18 @@
         {
           "name": "Nasdaq US",
           "tracked": 2,
-          "providerUtcEarliest": "2026-12-14",
-          "providerUtcLatest": "2026-12-14",
+          "providerUtcEarliest": "2026-12-15",
+          "providerUtcLatest": "2026-12-15",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 2,
-            "barAfterTarget": 0,
+            "barOnTarget": 0,
+            "barAfterTarget": 2,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 2,
-            "localDateAfterTarget": 0,
+            "localDateOnTarget": 0,
+            "localDateAfterTarget": 2,
             "unknownExchangeTimezone": 0,
             "barOlderThanRetained": 0,
             "retainedTargetDateDespiteOlderBar": 0,
@@ -1588,13 +1588,13 @@
       "missing": 1
     }
   ],
-  "storedStories": 188,
+  "storedStories": 175,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
     "Oslo NewsWeb": "requests_ok",
     "MFN filings": "requests_ok",
-    "Google News": "request_errors",
+    "Google News": "requests_ok",
     "Finanstilsynet shorts": "requests_ok"
   },
   "sourceRequests": {
@@ -1602,73 +1602,71 @@
       "requests": 173,
       "succeeded": 168,
       "failed": 5,
-      "avgLatencyMs": 67.8,
+      "avgLatencyMs": 184.8,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-15T14:06:19+00:00",
-      "lastFailureAt": "2026-12-15T14:06:20+00:00"
+      "lastSuccessAt": "2026-12-15T15:07:08+00:00",
+      "lastFailureAt": "2026-12-15T15:07:08+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 651.1,
+      "avgLatencyMs": 633.8,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-15T14:06:23+00:00",
+      "lastSuccessAt": "2026-12-15T15:07:11+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 949.0,
+      "avgLatencyMs": 1749.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-15T14:06:24+00:00",
+      "lastSuccessAt": "2026-12-15T15:07:13+00:00",
       "lastFailureAt": null
     },
     "Google News": {
       "requests": 743,
-      "succeeded": 742,
-      "failed": 1,
-      "avgLatencyMs": 319.5,
-      "errorTypes": {
-        "HTTPError": 1
-      },
-      "lastSuccessAt": "2026-12-15T14:06:44+00:00",
-      "lastFailureAt": "2026-12-15T14:06:41+00:00"
+      "succeeded": 743,
+      "failed": 0,
+      "avgLatencyMs": 463.5,
+      "errorTypes": {},
+      "lastSuccessAt": "2026-12-15T15:07:42+00:00",
+      "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 2615.9,
+      "avgLatencyMs": 2136.2,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-15T14:06:22+00:00",
+      "lastSuccessAt": "2026-12-15T15:07:10+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 5635,
-    "relevant": 3505,
-    "review": 1879,
-    "duplicates": 320,
+    "total": 5645,
+    "relevant": 3511,
+    "review": 1882,
+    "duplicates": 321,
     "issuerLinked": 533,
-    "namedReferences": 3223,
-    "withheldFromIssuerEvents": 1879,
+    "namedReferences": 3230,
+    "withheldFromIssuerEvents": 1882,
     "identityTiers": {
       "issuer_verified": 533,
-      "named_reference": 3223,
-      "review_candidate": 1879
+      "named_reference": 3230,
+      "review_candidate": 1882
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1067,
+      "classified": 1068,
       "categories": {
         "numbers": 449,
         "prices": 17,
         "operations": 3,
-        "potential": 630,
+        "potential": 631,
         "risk": 7
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -1678,10 +1676,10 @@
       "Dividends": 64,
       "M&A": 243,
       "Guidance": 110,
-      "Contracts": 540,
+      "Contracts": 541,
       "Capital & ownership": 14,
       "Management": 235,
-      "General": 3963
+      "General": 3972
     }
   },
   "secFilings": {
