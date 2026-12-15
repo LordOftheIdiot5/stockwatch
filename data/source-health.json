@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-15T17:06:44Z",
-  "latestScan": "2026-12-15T17:05:48+00:00",
-  "scanAgeHours": 0.02,
-  "contextAgeHours": 0.02,
+  "generated": "2026-12-15T21:00:46Z",
+  "latestScan": "2026-12-15T20:58:56+00:00",
+  "scanAgeHours": 0.03,
+  "contextAgeHours": 0.03,
   "priceFreshness": {
     "comparisonDate": "2026-12-14",
     "equities": {
@@ -323,8 +323,8 @@
         "name": "NSE",
         "tracked": 1,
         "priced": 1,
-        "reported": 1,
-        "retained": 0,
+        "reported": 0,
+        "retained": 1,
         "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
@@ -342,7 +342,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 1
         },
-        "providerOlderSession": 0,
+        "providerOlderSession": 1,
         "providerCurrencyMismatch": 0
       },
       {
@@ -715,8 +715,8 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-14",
     "outcomes": {
-      "reported": 158,
-      "provider_older_session": 7,
+      "reported": 157,
+      "provider_older_session": 8,
       "insufficient_history": 2,
       "currency_mismatch": 1,
       "no_usable_chart": 5
@@ -756,7 +756,7 @@
         "reported": 7
       },
       "NSE": {
-        "reported": 1
+        "provider_older_session": 1
       },
       "NYSE": {
         "reported": 1
@@ -812,15 +812,15 @@
       "counts": {
         "chartUnavailable": 5,
         "barBeforeTarget": 1,
-        "barOnTarget": 12,
-        "barAfterTarget": 155,
+        "barOnTarget": 13,
+        "barAfterTarget": 154,
         "invalidTimestamp": 0,
         "localDateDiffersUtc": 0,
         "localDateBeforeTarget": 1,
-        "localDateOnTarget": 12,
-        "localDateAfterTarget": 155,
+        "localDateOnTarget": 13,
+        "localDateAfterTarget": 154,
         "unknownExchangeTimezone": 0,
-        "barOlderThanRetained": 8,
+        "barOlderThanRetained": 9,
         "retainedTargetDateDespiteOlderBar": 0,
         "sameProviderRecovery": 0,
         "currencyMismatch": 1
@@ -1071,20 +1071,20 @@
         {
           "name": "NSE India",
           "tracked": 1,
-          "providerUtcEarliest": "2026-12-15",
-          "providerUtcLatest": "2026-12-15",
+          "providerUtcEarliest": "2026-12-14",
+          "providerUtcLatest": "2026-12-14",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 0,
-            "barAfterTarget": 1,
+            "barOnTarget": 1,
+            "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 0,
-            "localDateAfterTarget": 1,
+            "localDateOnTarget": 1,
+            "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 0,
+            "barOlderThanRetained": 1,
             "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
@@ -1589,13 +1589,13 @@
       "missing": 1
     }
   ],
-  "storedStories": 179,
+  "storedStories": 189,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
     "Oslo NewsWeb": "requests_ok",
     "MFN filings": "requests_ok",
-    "Google News": "request_errors",
+    "Google News": "requests_ok",
     "Finanstilsynet shorts": "requests_ok"
   },
   "sourceRequests": {
@@ -1603,86 +1603,84 @@
       "requests": 173,
       "succeeded": 168,
       "failed": 5,
-      "avgLatencyMs": 75.5,
+      "avgLatencyMs": 68.2,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-15T17:06:02+00:00",
-      "lastFailureAt": "2026-12-15T17:06:02+00:00"
+      "lastSuccessAt": "2026-12-15T20:59:09+00:00",
+      "lastFailureAt": "2026-12-15T20:59:09+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 651.7,
+      "avgLatencyMs": 831.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-15T17:06:06+00:00",
+      "lastSuccessAt": "2026-12-15T20:59:12+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1249.2,
+      "avgLatencyMs": 844.2,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-15T17:06:07+00:00",
+      "lastSuccessAt": "2026-12-15T20:59:13+00:00",
       "lastFailureAt": null
     },
     "Google News": {
       "requests": 743,
-      "succeeded": 675,
-      "failed": 68,
-      "avgLatencyMs": 351.2,
-      "errorTypes": {
-        "HTTPError": 68
-      },
-      "lastSuccessAt": "2026-12-15T17:06:29+00:00",
-      "lastFailureAt": "2026-12-15T17:06:29+00:00"
+      "succeeded": 743,
+      "failed": 0,
+      "avgLatencyMs": 345.4,
+      "errorTypes": {},
+      "lastSuccessAt": "2026-12-15T20:59:35+00:00",
+      "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 3004.6,
+      "avgLatencyMs": 1878.5,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-15T17:06:05+00:00",
+      "lastSuccessAt": "2026-12-15T20:59:11+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 5669,
-    "relevant": 3527,
-    "review": 1890,
-    "duplicates": 321,
-    "issuerLinked": 536,
-    "namedReferences": 3243,
-    "withheldFromIssuerEvents": 1890,
+    "total": 5696,
+    "relevant": 3546,
+    "review": 1897,
+    "duplicates": 323,
+    "issuerLinked": 535,
+    "namedReferences": 3264,
+    "withheldFromIssuerEvents": 1897,
     "identityTiers": {
-      "issuer_verified": 536,
-      "named_reference": 3243,
-      "review_candidate": 1890
+      "issuer_verified": 535,
+      "named_reference": 3264,
+      "review_candidate": 1897
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1078,
+      "classified": 1084,
       "categories": {
-        "numbers": 453,
+        "numbers": 456,
         "prices": 17,
         "operations": 3,
-        "potential": 638,
+        "potential": 641,
         "risk": 7
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
     },
     "categories": {
-      "Earnings / results": 469,
+      "Earnings / results": 470,
       "Dividends": 64,
-      "M&A": 244,
+      "M&A": 245,
       "Guidance": 111,
-      "Contracts": 545,
-      "Capital & ownership": 15,
-      "Management": 235,
-      "General": 3986
+      "Contracts": 548,
+      "Capital & ownership": 18,
+      "Management": 236,
+      "General": 4004
     }
   },
   "secFilings": {
