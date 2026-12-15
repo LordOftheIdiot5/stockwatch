@@ -606,18 +606,6 @@ function renderMap(d) {
   layout();
 }
 
-/* ---------- count-up for the key numbers ---------- */
-function countUp(root) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  root.querySelectorAll(".nk-value").forEach((el) => {
-    const node = el.firstChild; if (!node || node.nodeType !== 3) return;
-    const m = node.textContent.match(/^([+−-]?)([\d,]+)(\.\d+)?(%?)$/); if (!m) return;
-    const target = Number((m[2] + (m[3] || "")).replace(/,/g, "")), dec = m[3] ? m[3].length - 1 : 0, t0 = performance.now();
-    const step = (t) => { const k = Math.min(1, (t - t0) / 1100), e = 1 - (1 - k) ** 3; node.textContent = m[1] + (target * e).toLocaleString("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[4]; if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  });
-}
-
 /* ---------- heatmap ---------- */
 function renderHeat(d) {
   const s = d.signals, box = $("sw2-heat");
@@ -779,7 +767,6 @@ async function main() {
   for (const [fn, f] of [["hero", renderHero], ["map", renderMap], ["news", renderNewsToday], ["heat", renderHeat], ["movers", renderMovers], ["filings", renderFilings], ["macro", renderMacro], ["comm", renderComm], ["data", renderData]]) {
     try { f(d); } catch (err) { console.error("Stockwatch overview section failed:", fn, err); }
   }
-  countUp($("sw2-kpis"));
   const target = document.getElementById(location.hash.slice(1));
   if (target && target.matches(".sw2-section, .sw2-map") && document.activeElement === document.body) target.scrollIntoView({behavior:"instant"});
 }
