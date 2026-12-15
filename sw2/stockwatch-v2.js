@@ -1,4 +1,5 @@
 // Stockwatch overview v2 (preview). Reads the same public data files as the classic overview.
+import { sessionLabel } from "./common-v2.js";
 const FILES = {
   signals: "data/signals.json", context: "data/context.json", econ: "data/economic-feeds.json",
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",
@@ -124,7 +125,7 @@ function renderHero(d) {
   const secs = sectorStats(rows).filter((x) => x.n >= 3);
   const top = [...rows].sort((a, b) => Math.abs(b.excessSigma ?? b.sigma ?? 0) - Math.abs(a.excessSigma ?? a.sigma ?? 0))[0];
   const session = sessionDate(s), when = day(session);
-  $("sw2-date").textContent = (session > (s.marketComparisonDate || "") ? "Latest prices, session not yet closed · " : "Market close · ") + longDay(session);
+  $("sw2-date").textContent = sessionLabel(s, session);
   if (secs.length >= 2 && top) {
     const best = secs[0], worst = secs[secs.length - 1];
     $("sw2-headline").textContent = `${best.sector} led on ${when} (${pct(best.med)}), ${worst.sector} lagged (${pct(worst.med)})`;

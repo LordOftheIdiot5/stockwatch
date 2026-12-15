@@ -1,5 +1,5 @@
 // Market workspace (new design): watchlist, snapshot, movers, sectors, indices, economic chart, coverage, filings.
-import { $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js";
+import { $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js";
 
 const COVERAGE = "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2";
 
@@ -38,7 +38,7 @@ function renderSnapshot(s) {
   const date = sessionDate(s), rows = (s.companies || []).filter((c) => c.date === date && num(c.changePct) !== null);
   const up = rows.filter((c) => c.changePct > 0).length, down = rows.filter((c) => c.changePct < 0).length, flat = rows.length - up - down;
   const unusual = rows.filter((c) => Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 2).length;
-  $("ws-date").textContent = (date > (s.marketComparisonDate || "") ? "Latest prices, session not yet closed · " : "Market close · ") + longDay(date);
+  $("ws-date").textContent = sessionLabel(s, date);
   $("ws-snap-date").textContent = day(date);
   const w = (n) => (rows.length ? (n / rows.length) * 100 : 0).toFixed(2);
   $("ws-snap").innerHTML = `<div class="ws-kpis"><div><p class="nk-label">Median move</p><p class="nk-value">${esc(pct(median(rows.map((c) => c.changePct)), 2))}</p></div>`

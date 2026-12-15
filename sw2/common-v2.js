@@ -38,6 +38,21 @@ export function sessionDate(s) {
   return major ? major[0] : s?.marketComparisonDate;
 }
 
+/**
+ * The one session label every top area shows (F2): which session, whether it has closed,
+ * the source and the scan time. A session newer than the scan's last completed session
+ * (marketComparisonDate) is still trading; prices then are the latest delayed ones.
+ */
+export function sessionLabel(s, date = sessionDate(s)) {
+  const closed = s?.marketComparisonDate || "";
+  const t = Date.parse(s?.generated);
+  const at = Number.isNaN(t) ? "time unknown"
+    : new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+  const src = " · hourly price scan, " + at;
+  if (date && closed && date > closed) return "Session in progress · " + longDay(date) + src;
+  return "Market close · " + longDay(date || closed) + src;
+}
+
 const MIC_VENUE = { XETR: "XETRA", XSWX: "SIX Swiss", XZAG: "Zagreb", XIST: "Istanbul", XNYS: "New York", XNAS: "New York", XKRX: "Seoul", XTKS: "Tokyo", XSHG: "Shanghai", XNSE: "Mumbai", XTSE: "Toronto" };
 /** End-of-day closes for listings the hourly scan does not price, newest per listing, with their source:
  * Cboe Europe (CEUX order-book close; End of Day Data, Cboe named) and Marketstack (free plan). */

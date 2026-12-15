@@ -1,5 +1,5 @@
 // Stocks & sectors (new design): one screener over every tracked listing.
-import { $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, universe, favorites, spark, drawer, fresh } from "./common-v2.js";
+import { $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js";
 
 const PAGE = 150;
 const state = { q: "", venue: "", sector: "", cov: "", quick: "", sort: "move", dir: "desc", shown: PAGE };
@@ -28,7 +28,7 @@ async function main() {
   const all = universe(d), date = sessionDate(d.signals);
   const news = new Map(), cut = Date.now() - 7 * 864e5;
   for (const x of [...(d.news?.items || []), ...(d.newsU?.items || [])]) if (Date.parse(x.published) >= cut && x.identityTier !== "review_candidate") news.set(x.ticker, (news.get(x.ticker) || 0) + 1);
-  $("st-date").textContent = (date > (d.signals?.marketComparisonDate || "") ? "Latest prices, session not yet closed · " : "Market close · ") + longDay(date);
+  $("st-date").textContent = sessionLabel(d.signals, date);
   const nMs = all.filter((u) => u.ms).length;
   $("st-lede").textContent = `${nf(all.length)} tracked listings on ${nf(new Set(all.map((u) => u.venue)).size)} exchanges. ${nf(all.filter((u) => u.c).length)} have a daily price from the hourly scan${nMs ? `, ${nf(nMs)} an end-of-day close` : ""}; the rest link to their exchange's own price display.`;
 
