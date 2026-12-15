@@ -100,3 +100,20 @@ def context_rows(new,old,key,stamp,prior_stamp,today):
         out.append(preserve_pair_moves(chosen,p,r) if key=="shareClasses" else chosen)
     out.extend(retained(p) for p in prior.values())
     return out
+
+
+def recover_previous(row, seed):
+    """Repair pre-pair scanner observations only from a real, dated adjacent daily bar."""
+    if not seed or row.get("priceStatus") != "retained" or "previous" in row:
+        return
+    if any(row.get(k) != seed.get(k) for k in ("ticker", "name", "exchange", "currency", "isin", "mic", "date", "close")):
+        return
+    previous = seed.get("previous") or {}
+    if (not dated(row.get("date")) or not dated(previous.get("date"))
+            or date.fromisoformat(row["date"]) - date.fromisoformat(previous["date"]) != timedelta(days=1)
+            or not numeric(previous.get("close")) or previous["close"] <= 0):
+        return
+    # Spark and rounded return are independent consistency checks, never the source.
+    if ((row.get("spark") or [])[-2:] == [previous["close"], row["close"]]
+            and round((row["close"] / previous["close"] - 1) * 100, 2) == row.get("changePct")):
+        row["previous"] = dict(previous)

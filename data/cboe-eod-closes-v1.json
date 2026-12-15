@@ -4,7 +4,7 @@
  "sourceUrl": "https://www.cboe.com/markets/eu/equities/transparency-data/",
  "policy": "https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_Data_Policy_August_2026.pdf",
  "rights": "End of Day Data under the Cboe Europe Data Policy (p.11): no fee or data agreement; Cboe named as source",
- "notice": "End-of-day open, high, low and close on Cboe Europe (CEUX order book) for the previous completed session. Source: Cboe Europe. This is Cboe's close for the listing, not the primary exchange's official close. Not a live quote.",
+ "notice": "End-of-day open, high, low and close on Cboe Europe (CEUX order book) for the previous completed session. Retained closes are older or missing from the latest file and use their own dates. Source: Cboe Europe. This is Cboe's close for the listing, not the primary exchange's official close. Not a live quote.",
  "session": "2026-12-14",
  "checkedAt": "2026-12-15T06:31:32.286138+00:00",
  "generated": "2026-12-15T06:31:57Z",
@@ -3912,6 +3912,160 @@
  ],
  "coverage": {
   "listings": 265,
-  "withChange": 250
- }
+  "withChange": 250,
+  "retained": 15
+ },
+ "retained": [
+  {
+   "listingId": "ref:XAMS:BESI",
+   "mic": "XAMS",
+   "date": "2026-12-11",
+   "currency": "EUR",
+   "open": 130.95,
+   "high": 136.35,
+   "low": 129.9,
+   "close": 136.3,
+   "inventoryIsin": "NL0012866412"
+  },
+  {
+   "listingId": "ref:XHEL:UPM",
+   "mic": "XHEL",
+   "date": "2026-12-11",
+   "currency": "EUR",
+   "open": 20.49,
+   "high": 20.71,
+   "low": 20.29,
+   "close": 20.69
+  },
+  {
+   "listingId": "ref:XSTO:EPI B",
+   "mic": "XSTO",
+   "date": "2026-12-11",
+   "currency": "SEK",
+   "open": 197.6,
+   "high": 201.4,
+   "low": 197.1,
+   "close": 201.0
+  },
+  {
+   "listingId": "registry:XCSE:BBG000BTV3M8",
+   "mic": "XCSE",
+   "date": "2026-12-11",
+   "currency": "DKK",
+   "open": 2.65,
+   "high": 2.67,
+   "low": 2.65,
+   "close": 2.67
+  },
+  {
+   "listingId": "registry:XCSE:BBG000BVCGV5",
+   "mic": "XCSE",
+   "date": "2026-12-11",
+   "currency": "DKK",
+   "open": 0.846,
+   "high": 0.846,
+   "low": 0.846,
+   "close": 0.846
+  },
+  {
+   "listingId": "registry:XCSE:BBG000J940M0",
+   "mic": "XCSE",
+   "date": "2026-12-11",
+   "currency": "DKK",
+   "open": 359.6,
+   "high": 372.4,
+   "low": 359.6,
+   "close": 372.0
+  },
+  {
+   "listingId": "registry:XCSE:BBG001QV4B38",
+   "mic": "XCSE",
+   "date": "2026-12-11",
+   "currency": "DKK",
+   "open": 13.85,
+   "high": 13.85,
+   "low": 13.85,
+   "close": 13.85
+  },
+  {
+   "listingId": "registry:XHEL:BBG00HPYQLQ7",
+   "mic": "XHEL",
+   "date": "2026-12-11",
+   "currency": "EUR",
+   "open": 5.71,
+   "high": 5.71,
+   "low": 5.63,
+   "close": 5.66
+  },
+  {
+   "listingId": "registry:XHEL:BBG00RHC2WZ4",
+   "mic": "XHEL",
+   "date": "2026-12-11",
+   "currency": "EUR",
+   "open": 14.3,
+   "high": 14.4,
+   "low": 14.15,
+   "close": 14.3
+  },
+  {
+   "listingId": "registry:XSTO:BBG000BB48H2",
+   "mic": "XSTO",
+   "date": "2026-12-11",
+   "currency": "SEK",
+   "open": 32.32,
+   "high": 32.32,
+   "low": 31.78,
+   "close": 32.14
+  },
+  {
+   "listingId": "registry:XSTO:BBG000BC1188",
+   "mic": "XSTO",
+   "date": "2026-12-11",
+   "currency": "SEK",
+   "open": 27.05,
+   "high": 27.91,
+   "low": 26.25,
+   "close": 27.91
+  },
+  {
+   "listingId": "registry:XSTO:BBG000BGRY70",
+   "mic": "XSTO",
+   "date": "2026-12-11",
+   "currency": "SEK",
+   "open": 396.2,
+   "high": 400.3,
+   "low": 392.7,
+   "close": 400.0
+  },
+  {
+   "listingId": "registry:XSTO:BBG00J5L6CQ5",
+   "mic": "XSTO",
+   "date": "2026-12-11",
+   "currency": "SEK",
+   "open": 13.64,
+   "high": 13.74,
+   "low": 13.48,
+   "close": 13.54
+  },
+  {
+   "listingId": "registry:XSTO:BBG00KB13LB8",
+   "mic": "XSTO",
+   "date": "2026-12-11",
+   "currency": "SEK",
+   "open": 26.32,
+   "high": 26.46,
+   "low": 25.96,
+   "close": 26.1
+  },
+  {
+   "listingId": "registry:XSTO:BBG01N36R6V4",
+   "mic": "XSTO",
+   "date": "2026-12-11",
+   "currency": "SEK",
+   "open": 31.1,
+   "high": 31.5,
+   "low": 30.9,
+   "close": 31.4
+  }
+ ]
 }

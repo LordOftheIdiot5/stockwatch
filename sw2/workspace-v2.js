@@ -1,5 +1,5 @@
 // Market workspace (new design): watchlist, snapshot, movers, sectors, indices, economic chart, coverage, filings.
-import { priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js?v=2g";
+import { priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js?v=2h1";
 
 const COVERAGE = "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2";
 

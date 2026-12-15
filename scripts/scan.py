@@ -29,7 +29,7 @@ import feed                                                      # noqa: E402
 import sources                                                   # noqa: E402
 import translate as translate_module                              # noqa: E402
 from translate import Translator                                  # noqa: E402
-from last_known import load,company_row,context_rows,dated,numeric
+from last_known import load,company_row,context_rows,dated,numeric,recover_previous
 import source_telemetry                                            # noqa: E402
 from price_freshness import comparison_date,price_quality,market_session_baseline,venue_completed_date
 from news_quality import identity_evidence
@@ -406,6 +406,7 @@ def main() -> int:
     companies: list[dict] = []
     previous=load(OUT_PATH)
     prior={r["ticker"]:r for r in previous.get("companies",[]) if r.get("ticker")}
+    close_seeds=load(ROOT / "scripts" / "previous-close-seeds.json")
     movement_seeds=load(ROOT / "scripts" / "last-valid-movement-seeds.json")
     stamp=now.isoformat(timespec="seconds")
     price_reasons={}
@@ -426,6 +427,7 @@ def main() -> int:
         if fresh:
             fresh["sessionComplete"] = fresh["date"] <= venue_completed_date(fresh["exchange"], now)
         chosen=company_row(entry,fresh,prior.get(entry["ticker"]),now.date().isoformat(),stamp,previous.get("generated"),movement_seeds.get(entry["ticker"]))
+        recover_previous(chosen, close_seeds.get(entry["ticker"]))
         companies.append(chosen)
         price_reasons[entry["ticker"]]=price_outcome(entry,data,measured,prior.get(entry["ticker"]),chosen,price_error)
         session_probe.add(entry,data,measured,chosen,price_reasons[entry["ticker"]])

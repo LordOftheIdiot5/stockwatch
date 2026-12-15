@@ -553,3 +553,9 @@ Baseline 40db06eb. The daily score used adjacent bars but dropped the previous d
 ## 2026-12-15 — Part 2G price formatting
 
 Production scan 5ef961dd revealed binary32 representation artifacts in price labels. Format a decimal only when converting it back to binary32 reproduces the source number. No change to stored values, moves or collection. The dashboard browser check covers ordinary, sub-unit and tiny quotes and a three-decimal Cboe example. Revert this display change to restore the former labels.
+
+## 2026-12-15 — Part 2H.1. Dated price recovery and company coverage
+
+Baseline 9c170d0c. Replayed the previous public Cboe aggregate from 27b4fd41 against the current listing inventory. The publisher replaced the entire session even when individual rows were missing. Keep the last dated pair separately for those listings and revalidate on every publication. Live still receives only current-session rows. The scanner migration uses preceding calendar-day records from the same published scanner, pinned by sourceCommit, only for unchanged retained observations. No added collection, quote permissions or scheduling. A missing earlier observation remains unavailable.
+
+The existing onboarding sync now projects active company coverage from exact directory keys and reviewed share-class links. A changed name in a reviewed pair requires review. This is a tracked directory count, not a worldwide legal-entity register. Further classes, IPOs and cross-venue aliases require reviewed links. Nordl consumes the count after Stockwatch verification. Revert the homepage first, then the code change if needed. Preserve later data refreshes. Test and release receipts belong with the PR.

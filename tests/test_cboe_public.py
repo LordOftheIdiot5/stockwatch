@@ -48,6 +48,32 @@ class CboePublic(unittest.TestCase):
         again = cp.project(snap(row(date="2026-12-12", low="240.0000", close="241.3000"), date="2026-12-12"), nxt, INV)
         self.assertEqual(again["rows"][0]["previous"]["close"], 254.0)
 
+    def test_partial_sessions_keep_one_pair_outside_live_and_recover(self):
+        first = cp.project(snap(row(date="2026-12-08"), date="2026-12-08"), None, INV)
+        second = cp.project(snap(row(date="2026-12-09"), date="2026-12-09"), first, INV)
+        other = row(listingId="NOKIA.HE", mic="XHEL", currency="EUR", isin="FI0009000681", date="2026-12-10")
+        for _ in range(2):
+            second = cp.project(snap(other, date="2026-12-10"), second, INV)
+            self.assertEqual([r["listingId"] for r in second["rows"]], ["NOKIA.HE"])
+            self.assertEqual(second["coverage"]["retained"], 1)
+            self.assertEqual(second["retained"][0]["date"], "2026-12-09")
+            self.assertEqual(second["retained"][0]["previous"]["date"], "2026-12-08")
+        back = cp.project(snap(row(date="2026-12-10"), other, date="2026-12-10"), second, INV)
+        self.assertEqual(back["retained"], [])
+        self.assertEqual(back["rows"][1]["previous"]["date"], "2026-12-09")
+        with self.assertRaises(ValueError):
+            cp.project(snap(date="2026-12-08"), back, INV)
+
+    def test_no_carry_on_removed_or_changed_identity_or_currency(self):
+        first = cp.project(snap(row(date="2026-12-08"), date="2026-12-08"), None, INV)
+        for inv in ({}, {"VOLV-B.ST":dict(INV["VOLV-B.ST"], isin="OTHER")}):
+            self.assertFalse(cp.project(snap(), first, inv)["retained"])
+        first["rows"][0]["currency"] = "USD"
+        self.assertFalse(cp.project(snap(), first, INV)["retained"])
+        first["rows"][0].update(currency="SEK", close=0)
+        with self.assertRaises(ValueError):
+            cp.project(snap(), first, INV)
+
 
 if __name__ == "__main__":
     unittest.main()

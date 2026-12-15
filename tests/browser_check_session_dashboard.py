@@ -17,6 +17,9 @@ def run(browser, width):
     assert page.locator("#session-board a[data-move]").first.inner_text().strip()
     assert 1 <= page.locator("#session-latest a").count() <= 2
     assert page.locator("#sw2-kpis .sw2-kpi").count() == 6
+    coverage = page.request.get(ROOT + "data/onboarding-registry.json").json()["companyCoverage"]
+    assert coverage["total"] == coverage["listed"] + coverage["unlisted"]
+    assert page.locator("#sw2-kpis .nk-value").first.inner_text().replace(",", "") == str(coverage["total"])
     assert "today" not in page.inner_text("#sw2-comm").lower()
     assert "today" not in page.inner_text("#sw2-coverage").lower()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), width
@@ -73,7 +76,7 @@ def source_states(browser):
     assert "Prev close 100" in page.inner_text("#session-board")
     assert "101 EUR" in page.inner_text("#session-board")
     prices = page.evaluate("""async () => {
-      const {quoteNumber} = await import('/sw2/common-v2.js?v=2g');
+      const {quoteNumber} = await import('/sw2/common-v2.js?v=2h1');
       return [Math.fround(16.87), Math.fround(0.0226), Math.fround(1.81), 26.805, 0.000012345].map(quoteNumber);
     }""")
     assert prices == ['16.87','0.0226','1.81','26.805','0.000012345'], prices
