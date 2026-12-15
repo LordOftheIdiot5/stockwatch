@@ -5,2663 +5,3913 @@
  "policy": "https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_Data_Policy_August_2026.pdf",
  "rights": "End of Day Data under the Cboe Europe Data Policy (p.11): no fee or data agreement; Cboe named as source",
  "notice": "End-of-day open, high, low and close on Cboe Europe (CEUX order book) for the previous completed session. Source: Cboe Europe. This is Cboe's close for the listing, not the primary exchange's official close. Not a live quote.",
- "session": "2026-12-11",
- "checkedAt": "2026-12-14T06:31:34.681283+00:00",
- "generated": "2026-12-14T06:32:11Z",
+ "session": "2026-12-14",
+ "checkedAt": "2026-12-15T02:14:10.611680+00:00",
+ "generated": "2026-12-15T02:14:40Z",
  "rows": [
   {
    "listingId": "ALPER.PA",
    "mic": "XPAR",
-   "date": "2026-12-11",
-   "open": 74.0,
-   "high": 74.0,
-   "low": 72.4,
-   "close": 72.8,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 72.8,
+   "high": 73.8,
+   "low": 72.8,
+   "close": 73.8,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 72.8
+   },
+   "changePct": 1.37
   },
   {
    "listingId": "NHY.OL",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 64.18,
-   "high": 64.5,
-   "low": 63.14,
-   "close": 63.18,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 63.28,
+   "high": 63.84,
+   "low": 62.88,
+   "close": 63.34,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 63.18
+   },
+   "changePct": 0.25
   },
   {
    "listingId": "grid:XETR:ENR",
    "mic": "XETR",
-   "date": "2026-12-11",
-   "open": 121.62,
-   "high": 123.06,
-   "low": 117.82,
-   "close": 122.9,
-   "currency": "EUR"
-  },
-  {
-   "listingId": "ref:XAMS:BESI",
-   "mic": "XAMS",
-   "date": "2026-12-11",
-   "open": 130.95,
-   "high": 136.35,
-   "low": 129.9,
-   "close": 136.3,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 123.46,
+   "high": 126.08,
+   "low": 122.68,
+   "close": 125.48,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 122.9
+   },
+   "changePct": 2.1
   },
   {
    "listingId": "ref:XAMS:INGA",
    "mic": "XAMS",
-   "date": "2026-12-11",
-   "open": 26.905,
-   "high": 26.96,
-   "low": 26.375,
-   "close": 26.74,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 26.845,
+   "high": 26.95,
+   "low": 26.63,
+   "close": 26.805,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 26.74
+   },
+   "changePct": 0.24
   },
   {
    "listingId": "ref:XAMS:PRX",
    "mic": "XAMS",
-   "date": "2026-12-11",
-   "open": 31.41,
-   "high": 32.32,
-   "low": 31.28,
-   "close": 32.26,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 32.555,
+   "high": 33.17,
+   "low": 32.435,
+   "close": 32.505,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 32.26
+   },
+   "changePct": 0.76
   },
   {
    "listingId": "ref:XCSE:CARL B",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 1008.0,
-   "high": 1017.0,
-   "low": 1005.0,
-   "close": 1014.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 1008.5,
+   "high": 1023.0,
+   "low": 1008.5,
+   "close": 1020.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 1014.0
+   },
+   "changePct": 0.59
   },
   {
    "listingId": "ref:XCSE:COLO B",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 470.2,
-   "high": 479.1,
-   "low": 468.2,
-   "close": 478.1,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 480.7,
+   "high": 487.1,
+   "low": 480.0,
+   "close": 483.9,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 478.1
+   },
+   "changePct": 1.21
   },
   {
    "listingId": "ref:XCSE:DANSKE",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 364.0,
-   "high": 364.0,
-   "low": 357.5,
-   "close": 361.6,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 363.1,
+   "high": 364.8,
+   "low": 361.3,
+   "close": 363.8,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 361.6
+   },
+   "changePct": 0.61
   },
   {
    "listingId": "ref:XCSE:NSIS B",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 437.8,
-   "high": 443.7,
-   "low": 437.4,
-   "close": 443.3,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 442.1,
+   "high": 451.4,
+   "low": 441.2,
+   "close": 450.9,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 443.3
+   },
+   "changePct": 1.71
   },
   {
    "listingId": "ref:XETR:ALV",
    "mic": "XETR",
-   "date": "2026-12-11",
-   "open": 454.5,
-   "high": 454.5,
-   "low": 446.3,
-   "close": 450.5,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 454.0,
+   "high": 456.6,
+   "low": 449.6,
+   "close": 454.3,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 450.5
+   },
+   "changePct": 0.84
   },
   {
    "listingId": "ref:XETR:BMW",
    "mic": "XETR",
-   "date": "2026-12-11",
-   "open": 55.74,
-   "high": 57.28,
-   "low": 55.66,
-   "close": 57.24,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 58.16,
+   "high": 59.98,
+   "low": 58.16,
+   "close": 59.14,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 57.24
+   },
+   "changePct": 3.32
   },
   {
    "listingId": "ref:XETR:DBK",
    "mic": "XETR",
-   "date": "2026-12-11",
-   "open": 29.485,
-   "high": 29.52,
-   "low": 28.715,
-   "close": 29.52,
+   "date": "2026-12-14",
+   "open": 29.65,
+   "high": 29.97,
+   "low": 29.575,
+   "close": 29.605,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 29.52
+   },
+   "changePct": 0.29
+  },
+  {
+   "listingId": "ref:XETR:MBG",
+   "mic": "XETR",
+   "date": "2026-12-14",
+   "open": 36.8,
+   "high": 38.02,
+   "low": 36.735,
+   "close": 37.44,
    "currency": "EUR"
   },
   {
    "listingId": "ref:XETR:RHM",
    "mic": "XETR",
-   "date": "2026-12-11",
-   "open": 807.7,
-   "high": 814.4,
-   "low": 796.8,
-   "close": 810.9,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 809.6,
+   "high": 824.0,
+   "low": 792.4,
+   "close": 802.8,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 810.9
+   },
+   "changePct": -1.0
   },
   {
    "listingId": "ref:XETR:RWE",
    "mic": "XETR",
-   "date": "2026-12-11",
-   "open": 59.0,
+   "date": "2026-12-14",
+   "open": 58.54,
    "high": 59.16,
-   "low": 57.92,
-   "close": 58.3,
-   "currency": "EUR"
+   "low": 58.06,
+   "close": 58.98,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 58.3
+   },
+   "changePct": 1.17
   },
   {
    "listingId": "ref:XHEL:FORTUM",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 22.5,
-   "high": 22.5,
-   "low": 21.96,
-   "close": 22.03,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 21.97,
+   "high": 21.97,
+   "low": 21.65,
+   "close": 21.78,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 22.03
+   },
+   "changePct": -1.13
   },
   {
    "listingId": "ref:XHEL:NDA FI",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 15.775,
-   "high": 15.84,
-   "low": 15.585,
-   "close": 15.785,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 15.865,
+   "high": 15.975,
+   "low": 15.815,
+   "close": 15.88,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 15.785
+   },
+   "changePct": 0.6
   },
   {
    "listingId": "ref:XHEL:NESTE",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 21.64,
-   "high": 21.76,
-   "low": 21.0,
-   "close": 21.09,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 21.36,
+   "high": 21.64,
+   "low": 21.22,
+   "close": 21.27,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 21.09
+   },
+   "changePct": 0.85
   },
   {
    "listingId": "ref:XHEL:NOKIA",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 6.996,
-   "high": 7.096,
-   "low": 6.902,
-   "close": 7.034,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 7.032,
+   "high": 7.304,
+   "low": 7.01,
+   "close": 7.196,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 7.034
+   },
+   "changePct": 2.3
   },
   {
    "listingId": "ref:XHEL:SAMPO",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 10.175,
-   "high": 10.25,
-   "low": 10.13,
-   "close": 10.225,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 10.28,
+   "high": 10.295,
+   "low": 10.21,
+   "close": 10.28,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 10.225
+   },
+   "changePct": 0.54
   },
   {
    "listingId": "ref:XHEL:STE A",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 8.7,
-   "high": 8.78,
-   "low": 8.64,
-   "close": 8.78,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 9.0,
+   "high": 9.0,
+   "low": 9.0,
+   "close": 9.0,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 8.78
+   },
+   "changePct": 2.51
   },
   {
    "listingId": "ref:XHEL:STERV",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 8.604,
-   "high": 8.788,
-   "low": 8.516,
-   "close": 8.776,
-   "currency": "EUR"
-  },
-  {
-   "listingId": "ref:XHEL:UPM",
-   "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 20.49,
-   "high": 20.71,
-   "low": 20.29,
-   "close": 20.69,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 8.802,
+   "high": 9.052,
+   "low": 8.794,
+   "close": 9.04,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 8.776
+   },
+   "changePct": 3.01
   },
   {
    "listingId": "ref:XHEL:WRT1V",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 24.98,
-   "high": 25.36,
-   "low": 24.6,
-   "close": 25.35,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 25.41,
+   "high": 25.86,
+   "low": 25.41,
+   "close": 25.84,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 25.35
+   },
+   "changePct": 1.93
   },
   {
    "listingId": "ref:XOSL:AKER",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 963.0,
-   "high": 964.0,
-   "low": 912.0,
-   "close": 942.0,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 946.0,
+   "high": 969.0,
+   "low": 941.0,
+   "close": 963.0,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 942.0
+   },
+   "changePct": 2.23
   },
   {
    "listingId": "ref:XOSL:BNOR",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 508.0,
-   "high": 508.0,
-   "low": 490.5,
+   "date": "2026-12-14",
+   "open": 491.0,
+   "high": 493.0,
+   "low": 489.0,
    "close": 490.5,
-   "currency": "NOK"
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 490.5
+   },
+   "changePct": 0.0
   },
   {
    "listingId": "ref:XOSL:BWLPG",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 233.4,
-   "high": 234.4,
-   "low": 222.4,
-   "close": 223.4,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 225.0,
+   "high": 225.0,
+   "low": 218.2,
+   "close": 220.4,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 223.4
+   },
+   "changePct": -1.34
   },
   {
    "listingId": "ref:XOSL:DNB",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 321.6,
-   "high": 321.9,
-   "low": 314.3,
-   "close": 314.5,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 317.4,
+   "high": 318.3,
+   "low": 315.6,
+   "close": 318.1,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 314.5
+   },
+   "changePct": 1.14
   },
   {
    "listingId": "ref:XOSL:EQNR",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 384.4,
-   "high": 384.5,
-   "low": 365.4,
-   "close": 366.0,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 369.8,
+   "high": 371.3,
+   "low": 366.3,
+   "close": 369.7,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 366.0
+   },
+   "changePct": 1.01
   },
   {
    "listingId": "ref:XOSL:KMAR",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 61.5,
-   "high": 61.82,
-   "low": 60.5,
-   "close": 60.6,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 61.08,
+   "high": 61.6,
+   "low": 60.52,
+   "close": 60.8,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 60.6
+   },
+   "changePct": 0.33
   },
   {
    "listingId": "ref:XOSL:KOG",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 393.1,
-   "high": 394.7,
-   "low": 387.4,
-   "close": 389.2,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 395.2,
+   "high": 397.5,
+   "low": 392.7,
+   "close": 394.6,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 389.2
+   },
+   "changePct": 1.39
   },
   {
    "listingId": "ref:XOSL:MOWI",
    "mic": "XOSL",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "open": 232.0,
-   "high": 233.2,
-   "low": 230.6,
-   "close": 230.8,
-   "currency": "NOK"
+   "high": 232.4,
+   "low": 224.6,
+   "close": 225.2,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 230.8
+   },
+   "changePct": -2.43
   },
   {
    "listingId": "ref:XOSL:NAS",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 13.855,
-   "high": 14.26,
-   "low": 13.77,
-   "close": 14.235,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 14.19,
+   "high": 14.56,
+   "low": 14.165,
+   "close": 14.34,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 14.235
+   },
+   "changePct": 0.74
   },
   {
    "listingId": "ref:XOSL:NOD",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 172.8,
-   "high": 179.4,
-   "low": 171.8,
-   "close": 178.3,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 181.0,
+   "high": 185.6,
+   "low": 180.3,
+   "close": 185.0,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 178.3
+   },
+   "changePct": 3.76
   },
   {
    "listingId": "ref:XOSL:ORK",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 108.5,
-   "high": 109.5,
-   "low": 108.4,
-   "close": 108.8,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 109.3,
+   "high": 110.4,
+   "low": 109.2,
+   "close": 109.6,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 108.8
+   },
+   "changePct": 0.74
   },
   {
    "listingId": "ref:XOSL:TEL",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 133.0,
-   "high": 134.3,
-   "low": 132.8,
-   "close": 133.8,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 134.6,
+   "high": 137.0,
+   "low": 134.6,
+   "close": 136.9,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 133.8
+   },
+   "changePct": 2.32
   },
   {
    "listingId": "ref:XOSL:TGS",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 141.0,
-   "high": 141.4,
-   "low": 135.3,
-   "close": 135.3,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 135.9,
+   "high": 139.1,
+   "low": 134.4,
+   "close": 137.8,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 135.3
+   },
+   "changePct": 1.85
   },
   {
    "listingId": "ref:XOSL:TOM",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 77.9,
-   "high": 79.2,
-   "low": 77.25,
-   "close": 79.05,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 79.35,
+   "high": 80.85,
+   "low": 79.3,
+   "close": 80.15,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 79.05
+   },
+   "changePct": 1.39
   },
   {
    "listingId": "ref:XOSL:VAR",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 44.32,
-   "high": 44.39,
-   "low": 42.24,
-   "close": 42.25,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 42.5,
+   "high": 42.79,
+   "low": 42.3,
+   "close": 42.57,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 42.25
+   },
+   "changePct": 0.76
   },
   {
    "listingId": "ref:XOSL:VEND",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 228.0,
-   "high": 231.6,
-   "low": 226.2,
-   "close": 228.6,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 230.2,
+   "high": 236.4,
+   "low": 229.8,
+   "close": 234.8,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 228.6
+   },
+   "changePct": 2.71
   },
   {
    "listingId": "ref:XPAR:BNP",
    "mic": "XPAR",
-   "date": "2026-12-11",
-   "open": 93.0,
-   "high": 93.0,
-   "low": 89.95,
-   "close": 91.48,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 91.72,
+   "high": 92.64,
+   "low": 91.6,
+   "close": 92.02,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 91.48
+   },
+   "changePct": 0.59
   },
   {
    "listingId": "ref:XPAR:MC",
    "mic": "XPAR",
-   "date": "2026-12-11",
-   "open": 382.2,
-   "high": 388.0,
-   "low": 377.6,
-   "close": 387.25,
+   "date": "2026-12-14",
+   "open": 381.9,
+   "high": 388.85,
+   "low": 381.25,
+   "close": 381.25,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 387.25
+   },
+   "changePct": -1.55
+  },
+  {
+   "listingId": "ref:XPAR:SAN",
+   "mic": "XPAR",
+   "date": "2026-12-14",
+   "open": 98.34,
+   "high": 98.85,
+   "low": 97.69,
+   "close": 98.58,
    "currency": "EUR"
   },
   {
    "listingId": "ref:XPAR:SU",
    "mic": "XPAR",
-   "date": "2026-12-11",
-   "open": 222.45,
-   "high": 224.65,
-   "low": 219.8,
-   "close": 224.65,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 227.15,
+   "high": 228.65,
+   "low": 224.85,
+   "close": 227.45,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 224.65
+   },
+   "changePct": 1.25
   },
   {
    "listingId": "ref:XPAR:TTE",
    "mic": "XPAR",
-   "date": "2026-12-11",
-   "open": 78.66,
-   "high": 78.72,
-   "low": 75.44,
-   "close": 76.12,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 76.5,
+   "high": 76.85,
+   "low": 76.02,
+   "close": 76.04,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 76.12
+   },
+   "changePct": -0.11
   },
   {
    "listingId": "ref:XSTO:ABB",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 823.0,
-   "high": 826.6,
-   "low": 814.2,
-   "close": 825.4,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 828.4,
+   "high": 841.6,
+   "low": 827.6,
+   "close": 838.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 825.4
+   },
+   "changePct": 1.62
   },
   {
    "listingId": "ref:XSTO:ALFA",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 540.0,
-   "high": 543.0,
-   "low": 532.6,
-   "close": 535.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 536.2,
+   "high": 540.0,
+   "low": 535.4,
+   "close": 537.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 535.0
+   },
+   "changePct": 0.52
   },
   {
    "listingId": "ref:XSTO:EPI A",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 231.5,
-   "high": 234.9,
-   "low": 230.1,
-   "close": 234.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 234.9,
+   "high": 235.4,
+   "low": 233.1,
+   "close": 234.3,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 234.0
+   },
+   "changePct": 0.13
   },
   {
-   "listingId": "ref:XSTO:EPI B",
+   "listingId": "ref:XSTO:EQT",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 197.6,
-   "high": 201.4,
-   "low": 197.1,
-   "close": 201.0,
+   "date": "2026-12-14",
+   "open": 291.1,
+   "high": 294.8,
+   "low": 290.4,
+   "close": 293.7,
    "currency": "SEK"
   },
   {
    "listingId": "ref:XSTO:HEXA B",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 104.65,
-   "high": 106.25,
-   "low": 103.5,
-   "close": 106.25,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 106.15,
+   "high": 106.95,
+   "low": 105.6,
+   "close": 106.5,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 106.25
+   },
+   "changePct": 0.24
   },
   {
    "listingId": "ref:XSTO:HM B",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 171.5,
-   "high": 173.6,
-   "low": 171.4,
+   "date": "2026-12-14",
+   "open": 173.5,
+   "high": 174.45,
+   "low": 172.55,
    "close": 172.95,
-   "currency": "SEK"
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 172.95
+   },
+   "changePct": 0.0
   },
   {
    "listingId": "ref:XSTO:SEB A",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 206.9,
-   "high": 206.9,
-   "low": 203.4,
-   "close": 205.3,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 206.3,
+   "high": 206.8,
+   "low": 204.9,
+   "close": 206.3,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 205.3
+   },
+   "changePct": 0.49
   },
   {
    "listingId": "ref:XSTO:SEB C",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 212.5,
-   "high": 213.0,
-   "low": 210.5,
-   "close": 211.5,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 214.0,
+   "high": 214.0,
+   "low": 212.0,
+   "close": 213.5,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 211.5
+   },
+   "changePct": 0.95
   },
   {
    "listingId": "ref:XSTO:SHB A",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 158.15,
-   "high": 158.45,
-   "low": 156.2,
-   "close": 158.45,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 159.3,
+   "high": 159.8,
+   "low": 158.7,
+   "close": 159.05,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 158.45
+   },
+   "changePct": 0.38
   },
   {
    "listingId": "ref:XSTO:SHB B",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 248.0,
-   "high": 248.0,
-   "low": 244.2,
-   "close": 246.8,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 249.2,
+   "high": 249.2,
+   "low": 247.4,
+   "close": 247.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 246.8
+   },
+   "changePct": 0.41
   },
   {
    "listingId": "ref:XSTO:SWED A",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 402.7,
-   "high": 403.1,
-   "low": 396.2,
-   "close": 402.3,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 403.9,
+   "high": 405.5,
+   "low": 401.4,
+   "close": 402.2,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 402.3
+   },
+   "changePct": -0.02
   },
   {
    "listingId": "registry:XCSE:BBG000BCZ3D1",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 158.7,
-   "high": 159.5,
-   "low": 154.6,
-   "close": 154.7,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 155.9,
+   "high": 158.1,
+   "low": 153.1,
+   "close": 153.9,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 154.7
+   },
+   "changePct": -0.52
   },
   {
    "listingId": "registry:XCSE:BBG000BHJC57",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 0.96,
-   "high": 0.97,
-   "low": 0.96,
-   "close": 0.97,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 0.98,
+   "high": 0.98,
+   "low": 0.98,
+   "close": 0.98,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 0.97
+   },
+   "changePct": 1.03
   },
   {
    "listingId": "registry:XCSE:BBG000BJKJ65",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 18.19,
-   "high": 18.19,
-   "low": 17.94,
-   "close": 18.01,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 17.95,
+   "high": 18.2,
+   "low": 17.95,
+   "close": 18.18,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 18.01
+   },
+   "changePct": 0.94
   },
   {
    "listingId": "registry:XCSE:BBG000BMC7B7",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 5600.0,
-   "high": 5600.0,
-   "low": 5600.0,
-   "close": 5600.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 5560.0,
+   "high": 5560.0,
+   "low": 5560.0,
+   "close": 5560.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 5600.0
+   },
+   "changePct": -0.71
   },
   {
    "listingId": "registry:XCSE:BBG000BMDJS2",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 502.5,
-   "high": 506.0,
-   "low": 501.5,
-   "close": 504.5,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 502.0,
+   "high": 506.5,
+   "low": 499.6,
+   "close": 501.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 504.5
+   },
+   "changePct": -0.69
   },
   {
    "listingId": "registry:XCSE:BBG000BP3TK2",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 88.5,
-   "high": 90.45,
-   "low": 88.45,
-   "close": 90.25,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 90.7,
+   "high": 91.95,
+   "low": 89.35,
+   "close": 89.5,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 90.25
+   },
+   "changePct": -0.83
   },
   {
    "listingId": "registry:XCSE:BBG000BP5D70",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 8.64,
-   "high": 8.68,
+   "date": "2026-12-14",
+   "open": 8.46,
+   "high": 8.58,
    "low": 8.46,
-   "close": 8.68,
-   "currency": "DKK"
+   "close": 8.58,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 8.68
+   },
+   "changePct": -1.15
   },
   {
    "listingId": "registry:XCSE:BBG000BPGN94",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 1030.0,
+   "date": "2026-12-14",
+   "open": 1010.0,
    "high": 1035.0,
-   "low": 1020.0,
+   "low": 1010.0,
    "close": 1025.0,
-   "currency": "DKK"
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 1025.0
+   },
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XCSE:BBG000BPRYC4",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 1210.0,
-   "high": 1210.0,
-   "low": 1205.0,
-   "close": 1205.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 1195.0,
+   "high": 1225.0,
+   "low": 1195.0,
+   "close": 1225.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 1205.0
+   },
+   "changePct": 1.66
   },
   {
    "listingId": "registry:XCSE:BBG000BPT4R2",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 112.0,
-   "high": 113.0,
-   "low": 112.0,
-   "close": 112.8,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 112.2,
+   "high": 112.4,
+   "low": 112.2,
+   "close": 112.4,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 112.8
+   },
+   "changePct": -0.35
   },
   {
    "listingId": "registry:XCSE:BBG000BPV293",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 323.5,
-   "high": 331.0,
-   "low": 323.5,
-   "close": 329.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 335.0,
+   "high": 337.0,
+   "low": 329.5,
+   "close": 336.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 329.0
+   },
+   "changePct": 2.13
   },
   {
    "listingId": "registry:XCSE:BBG000BPXMP9",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 109.8,
+   "date": "2026-12-14",
+   "open": 110.6,
    "high": 110.8,
-   "low": 109.2,
-   "close": 110.8,
-   "currency": "DKK"
+   "low": 109.8,
+   "close": 110.6,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 110.8
+   },
+   "changePct": -0.18
   },
   {
    "listingId": "registry:XCSE:BBG000BPY7N3",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 1070.0,
-   "high": 1070.0,
-   "low": 1054.0,
-   "close": 1060.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 1067.0,
+   "high": 1073.0,
+   "low": 1060.0,
+   "close": 1072.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 1060.0
+   },
+   "changePct": 1.13
   },
   {
    "listingId": "registry:XCSE:BBG000BPYCP0",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 612.0,
-   "high": 612.0,
+   "date": "2026-12-14",
+   "open": 610.0,
+   "high": 614.0,
    "low": 610.0,
-   "close": 612.0,
+   "close": 614.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 612.0
+   },
+   "changePct": 0.33
+  },
+  {
+   "listingId": "registry:XCSE:BBG000BPZTF3",
+   "mic": "XCSE",
+   "date": "2026-12-14",
+   "open": 894.0,
+   "high": 900.0,
+   "low": 894.0,
+   "close": 900.0,
    "currency": "DKK"
   },
   {
    "listingId": "registry:XCSE:BBG000BQL700",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 1666.0,
-   "high": 1676.0,
-   "low": 1647.0,
-   "close": 1648.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 1664.0,
+   "high": 1682.0,
+   "low": 1650.0,
+   "close": 1681.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 1648.0
+   },
+   "changePct": 2.0
   },
   {
    "listingId": "registry:XCSE:BBG000BQLJC1",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 98.8,
-   "high": 98.8,
-   "low": 96.6,
-   "close": 96.6,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 96.8,
+   "high": 96.8,
+   "low": 96.0,
+   "close": 96.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 96.6
+   },
+   "changePct": -0.62
   },
   {
    "listingId": "registry:XCSE:BBG000BQLLZ1",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 0.874,
-   "high": 0.874,
-   "low": 0.874,
-   "close": 0.874,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 0.88,
+   "high": 0.88,
+   "low": 0.88,
+   "close": 0.88,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 0.874
+   },
+   "changePct": 0.69
   },
   {
    "listingId": "registry:XCSE:BBG000BQNGS8",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 190.6,
-   "high": 190.6,
-   "low": 186.2,
-   "close": 189.2,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 190.4,
+   "high": 197.0,
+   "low": 190.4,
+   "close": 194.8,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 189.2
+   },
+   "changePct": 2.96
   },
   {
    "listingId": "registry:XCSE:BBG000BQNKQ1",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 167.3,
-   "high": 173.9,
-   "low": 167.1,
-   "close": 173.7,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 174.0,
+   "high": 179.6,
+   "low": 174.0,
+   "close": 177.7,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 173.7
+   },
+   "changePct": 2.3
   },
   {
    "listingId": "registry:XCSE:BBG000BQV273",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 337.5,
-   "high": 339.5,
-   "low": 334.0,
-   "close": 334.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 335.0,
+   "high": 340.5,
+   "low": 335.0,
+   "close": 338.5,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 334.0
+   },
+   "changePct": 1.35
   },
   {
    "listingId": "registry:XCSE:BBG000BQXR76",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 695.5,
-   "high": 701.0,
-   "low": 686.5,
-   "close": 701.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 704.0,
+   "high": 706.0,
+   "low": 695.5,
+   "close": 704.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 701.0
+   },
+   "changePct": 0.43
   },
   {
    "listingId": "registry:XCSE:BBG000BQYT35",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 386.5,
-   "high": 387.5,
+   "date": "2026-12-14",
+   "open": 388.0,
+   "high": 389.0,
    "low": 385.5,
-   "close": 386.5,
-   "currency": "DKK"
+   "close": 385.5,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 386.5
+   },
+   "changePct": -0.26
   },
   {
    "listingId": "registry:XCSE:BBG000BSFT05",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 11.56,
-   "high": 11.96,
-   "low": 11.54,
-   "close": 11.96,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 12.1,
+   "high": 12.1,
+   "low": 11.66,
+   "close": 11.68,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 11.96
+   },
+   "changePct": -2.34
   },
   {
    "listingId": "registry:XCSE:BBG000BSFVW5",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 482.4,
-   "high": 494.6,
-   "low": 478.4,
-   "close": 491.0,
-   "currency": "DKK"
-  },
-  {
-   "listingId": "registry:XCSE:BBG000BTV3M8",
-   "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 2.65,
-   "high": 2.67,
-   "low": 2.65,
-   "close": 2.67,
-   "currency": "DKK"
-  },
-  {
-   "listingId": "registry:XCSE:BBG000BVCGV5",
-   "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 0.846,
-   "high": 0.846,
-   "low": 0.846,
-   "close": 0.846,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 492.0,
+   "high": 495.8,
+   "low": 490.4,
+   "close": 494.8,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 491.0
+   },
+   "changePct": 0.77
   },
   {
    "listingId": "registry:XCSE:BBG000BVGZ03",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 128.0,
-   "high": 130.7,
-   "low": 126.95,
-   "close": 129.6,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 130.5,
+   "high": 132.9,
+   "low": 130.5,
+   "close": 132.8,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 129.6
+   },
+   "changePct": 2.47
   },
   {
    "listingId": "registry:XCSE:BBG000BW3GZ9",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 189.8,
+   "date": "2026-12-14",
+   "open": 188.4,
    "high": 189.8,
-   "low": 188.6,
-   "close": 188.6,
-   "currency": "DKK"
+   "low": 188.4,
+   "close": 188.8,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 188.6
+   },
+   "changePct": 0.11
   },
   {
    "listingId": "registry:XCSE:BBG000BWGYL1",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 87.6,
-   "high": 88.5,
-   "low": 87.6,
-   "close": 88.3,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 89.0,
+   "high": 89.1,
+   "low": 88.4,
+   "close": 88.7,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 88.3
+   },
+   "changePct": 0.45
   },
   {
    "listingId": "registry:XCSE:BBG000BZVM24",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 944.0,
-   "high": 947.0,
-   "low": 938.0,
-   "close": 945.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 943.0,
+   "high": 946.0,
+   "low": 932.0,
+   "close": 938.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 945.0
+   },
+   "changePct": -0.74
   },
   {
    "listingId": "registry:XCSE:BBG000D1FH35",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 74.75,
-   "high": 76.75,
-   "low": 74.55,
-   "close": 75.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 74.7,
+   "high": 75.45,
+   "low": 73.15,
+   "close": 73.75,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 75.0
+   },
+   "changePct": -1.67
   },
   {
    "listingId": "registry:XCSE:BBG000FBNG52",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 247.2,
-   "high": 249.8,
-   "low": 245.8,
-   "close": 249.2,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 249.6,
+   "high": 252.4,
+   "low": 248.8,
+   "close": 252.2,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 249.2
+   },
+   "changePct": 1.2
   },
   {
    "listingId": "registry:XCSE:BBG000FX2HV6",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 261.2,
-   "high": 263.0,
-   "low": 260.6,
-   "close": 262.4,
-   "currency": "DKK"
-  },
-  {
-   "listingId": "registry:XCSE:BBG000J940M0",
-   "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 359.6,
-   "high": 372.4,
-   "low": 359.6,
-   "close": 372.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 266.2,
+   "high": 268.4,
+   "low": 262.0,
+   "close": 262.2,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 262.4
+   },
+   "changePct": -0.08
   },
   {
    "listingId": "registry:XCSE:BBG000JLF3C6",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 45.3,
-   "high": 45.6,
-   "low": 45.3,
-   "close": 45.5,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 45.7,
+   "high": 45.7,
+   "low": 45.2,
+   "close": 45.2,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 45.5
+   },
+   "changePct": -0.66
   },
   {
    "listingId": "registry:XCSE:BBG000L8FL50",
    "mic": "XCSE",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "open": 200.0,
-   "high": 201.0,
+   "high": 200.0,
    "low": 200.0,
-   "close": 201.0,
-   "currency": "DKK"
+   "close": 200.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 201.0
+   },
+   "changePct": -0.5
   },
   {
    "listingId": "registry:XCSE:BBG000MR2JK9",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 97.8,
-   "high": 98.8,
-   "low": 96.5,
-   "close": 96.6,
+   "date": "2026-12-14",
+   "open": 97.1,
+   "high": 100.6,
+   "low": 97.1,
+   "close": 100.4,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 96.6
+   },
+   "changePct": 3.93
+  },
+  {
+   "listingId": "registry:XCSE:BBG000QGTYF3",
+   "mic": "XCSE",
+   "date": "2026-12-14",
+   "open": 65.8,
+   "high": 65.8,
+   "low": 65.8,
+   "close": 65.8,
    "currency": "DKK"
   },
   {
    "listingId": "registry:XCSE:BBG000R59D46",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 702.5,
-   "high": 704.0,
-   "low": 695.5,
-   "close": 703.5,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 707.5,
+   "high": 707.5,
+   "low": 695.0,
+   "close": 700.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 703.5
+   },
+   "changePct": -0.5
   },
   {
    "listingId": "registry:XCSE:BBG0016S3JL1",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 911.6,
-   "high": 931.4,
-   "low": 894.8,
-   "close": 927.0,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 939.0,
+   "high": 964.4,
+   "low": 937.2,
+   "close": 959.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 927.0
+   },
+   "changePct": 3.45
   },
   {
-   "listingId": "registry:XCSE:BBG001QV4B38",
+   "listingId": "registry:XCSE:BBG001J78T81",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 13.85,
-   "high": 13.85,
-   "low": 13.85,
-   "close": 13.85,
+   "date": "2026-12-14",
+   "open": 313.6,
+   "high": 316.6,
+   "low": 312.8,
+   "close": 314.8,
    "currency": "DKK"
   },
   {
    "listingId": "registry:XCSE:BBG002H90GX5",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 91.1,
-   "high": 91.1,
-   "low": 89.9,
-   "close": 90.7,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 90.0,
+   "high": 90.8,
+   "low": 89.4,
+   "close": 90.4,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 90.7
+   },
+   "changePct": -0.33
   },
   {
    "listingId": "registry:XCSE:BBG004N14X79",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 79.2,
-   "high": 79.7,
-   "low": 78.8,
-   "close": 79.4,
+   "date": "2026-12-14",
+   "open": 79.0,
+   "high": 79.6,
+   "low": 78.6,
+   "close": 78.9,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 79.4
+   },
+   "changePct": -0.63
+  },
+  {
+   "listingId": "registry:XCSE:BBG00J25X0C4",
+   "mic": "XCSE",
+   "date": "2026-12-14",
+   "open": 545.0,
+   "high": 545.0,
+   "low": 545.0,
+   "close": 545.0,
    "currency": "DKK"
   },
   {
    "listingId": "registry:XCSE:BBG00J3LJP75",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 62.8,
-   "high": 62.8,
-   "low": 62.6,
-   "close": 62.6,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 63.4,
+   "high": 63.4,
+   "low": 63.2,
+   "close": 63.2,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 62.6
+   },
+   "changePct": 0.96
   },
   {
    "listingId": "registry:XCSE:BBG00KW6K3S7",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 374.4,
-   "high": 376.6,
+   "date": "2026-12-14",
+   "open": 368.8,
+   "high": 378.0,
    "low": 368.8,
-   "close": 369.2,
-   "currency": "DKK"
+   "close": 377.8,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 369.2
+   },
+   "changePct": 2.33
   },
   {
    "listingId": "registry:XCSE:BBG017ZL93Y5",
    "mic": "XCSE",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "open": 71.2,
-   "high": 73.0,
-   "low": 70.2,
-   "close": 71.4,
-   "currency": "DKK"
+   "high": 71.5,
+   "low": 69.0,
+   "close": 70.0,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 71.4
+   },
+   "changePct": -1.96
   },
   {
    "listingId": "registry:XCSE:BBG022QL7GQ7",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 127.8,
-   "high": 128.4,
-   "low": 127.3,
-   "close": 127.4,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 127.1,
+   "high": 128.0,
+   "low": 123.9,
+   "close": 124.5,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 127.4
+   },
+   "changePct": -2.28
   },
   {
    "listingId": "registry:XCSE:BBG022S1PK62",
    "mic": "XCSE",
-   "date": "2026-12-11",
-   "open": 14.7,
-   "high": 14.8,
-   "low": 14.51,
-   "close": 14.61,
-   "currency": "DKK"
+   "date": "2026-12-14",
+   "open": 14.86,
+   "high": 14.9,
+   "low": 14.5,
+   "close": 14.5,
+   "currency": "DKK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 14.61
+   },
+   "changePct": -0.75
   },
   {
    "listingId": "registry:XHEL:BBG000BBS332",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 2.54,
-   "high": 2.565,
-   "low": 2.525,
-   "close": 2.56,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 2.57,
+   "high": 2.675,
+   "low": 2.57,
+   "close": 2.675,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 2.56
+   },
+   "changePct": 4.49
   },
   {
    "listingId": "registry:XHEL:BBG000BG9FS8",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 25.05,
-   "high": 25.15,
-   "low": 24.95,
-   "close": 25.15,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 25.6,
+   "high": 26.0,
+   "low": 25.6,
+   "close": 25.9,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 25.15
+   },
+   "changePct": 2.98
   },
   {
    "listingId": "registry:XHEL:BBG000BHLW05",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 16.1,
-   "high": 16.26,
-   "low": 16.06,
-   "close": 16.14,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 16.3,
+   "high": 16.32,
+   "low": 16.22,
+   "close": 16.22,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 16.14
+   },
+   "changePct": 0.5
   },
   {
    "listingId": "registry:XHEL:BBG000BJK6G2",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 4.02,
-   "high": 4.02,
-   "low": 4.02,
-   "close": 4.02,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 4.17,
+   "high": 4.17,
+   "low": 4.0,
+   "close": 4.0,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 4.02
+   },
+   "changePct": -0.5
   },
   {
    "listingId": "registry:XHEL:BBG000BNP2B2",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 25.46,
-   "high": 25.76,
-   "low": 25.42,
-   "close": 25.72,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 26.0,
+   "high": 26.38,
+   "low": 25.98,
+   "close": 26.22,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 25.72
+   },
+   "changePct": 1.94
   },
   {
    "listingId": "registry:XHEL:BBG000BP8HG8",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 1.898,
-   "high": 1.9,
-   "low": 1.866,
-   "close": 1.898,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 1.896,
+   "high": 1.906,
+   "low": 1.896,
+   "close": 1.906,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 1.898
+   },
+   "changePct": 0.42
   },
   {
    "listingId": "registry:XHEL:BBG000BQ5Z60",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 3.19,
-   "high": 3.26,
-   "low": 3.17,
-   "close": 3.242,
+   "date": "2026-12-14",
+   "open": 3.27,
+   "high": 3.288,
+   "low": 3.218,
+   "close": 3.218,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 3.242
+   },
+   "changePct": -0.74
+  },
+  {
+   "listingId": "registry:XHEL:BBG000BR6NM6",
+   "mic": "XHEL",
+   "date": "2026-12-14",
+   "open": 44.0,
+   "high": 44.1,
+   "low": 43.9,
+   "close": 44.1,
    "currency": "EUR"
   },
   {
    "listingId": "registry:XHEL:BBG000BR6Q58",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 41.5,
-   "high": 41.5,
-   "low": 40.9,
-   "close": 41.0,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 41.4,
+   "high": 41.4,
+   "low": 40.8,
+   "close": 41.2,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 41.0
+   },
+   "changePct": 0.49
   },
   {
    "listingId": "registry:XHEL:BBG000BRJ6J3",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 2.59,
-   "high": 2.64,
-   "low": 2.59,
-   "close": 2.59,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 2.62,
+   "high": 2.62,
+   "low": 2.51,
+   "close": 2.55,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 2.59
+   },
+   "changePct": -1.54
   },
   {
    "listingId": "registry:XHEL:BBG000BRP553",
    "mic": "XHEL",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "open": 3.055,
    "high": 3.055,
-   "low": 3.045,
+   "low": 3.055,
    "close": 3.055,
-   "currency": "EUR"
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 3.055
+   },
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XHEL:BBG000BRP820",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 5.74,
-   "high": 6.28,
-   "low": 5.73,
-   "close": 6.27,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 6.25,
+   "high": 6.445,
+   "low": 6.215,
+   "close": 6.3,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 6.27
+   },
+   "changePct": 0.48
   },
   {
    "listingId": "registry:XHEL:BBG000BRPNR0",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 13.8,
-   "high": 13.9,
-   "low": 13.75,
-   "close": 13.9,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 13.9,
+   "high": 14.0,
+   "low": 13.8,
+   "close": 13.95,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 13.9
+   },
+   "changePct": 0.36
   },
   {
    "listingId": "registry:XHEL:BBG000BRSG56",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 8.52,
-   "high": 8.52,
-   "low": 8.4,
-   "close": 8.4,
+   "date": "2026-12-14",
+   "open": 8.2,
+   "high": 8.24,
+   "low": 8.2,
+   "close": 8.24,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 8.4
+   },
+   "changePct": -1.9
+  },
+  {
+   "listingId": "registry:XHEL:BBG000BS1PK6",
+   "mic": "XHEL",
+   "date": "2026-12-14",
+   "open": 18.33,
+   "high": 18.65,
+   "low": 18.29,
+   "close": 18.49,
    "currency": "EUR"
   },
   {
    "listingId": "registry:XHEL:BBG000BS78B8",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 59.1,
-   "high": 59.3,
-   "low": 58.4,
-   "close": 59.0,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 59.0,
+   "high": 59.9,
+   "low": 58.7,
+   "close": 59.8,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 59.0
+   },
+   "changePct": 1.36
   },
   {
    "listingId": "registry:XHEL:BBG000BSTFH2",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 35.5,
-   "high": 35.75,
-   "low": 34.75,
-   "close": 35.0,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 35.35,
+   "high": 36.45,
+   "low": 35.3,
+   "close": 36.15,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 35.0
+   },
+   "changePct": 3.29
   },
   {
    "listingId": "registry:XHEL:BBG000BT9744",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 9.18,
-   "high": 9.23,
-   "low": 9.12,
-   "close": 9.21,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 9.25,
+   "high": 9.32,
+   "low": 9.18,
+   "close": 9.22,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 9.21
+   },
+   "changePct": 0.11
   },
   {
    "listingId": "registry:XHEL:BBG000BTGTP5",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 12.9,
-   "high": 13.1,
-   "low": 12.9,
-   "close": 13.08,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 13.1,
+   "high": 13.2,
+   "low": 13.06,
+   "close": 13.2,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 13.08
+   },
+   "changePct": 0.92
   },
   {
    "listingId": "registry:XHEL:BBG000BTHTD7",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 15.04,
-   "high": 15.11,
-   "low": 14.87,
-   "close": 15.11,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 15.16,
+   "high": 15.75,
+   "low": 15.16,
+   "close": 15.71,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 15.11
+   },
+   "changePct": 3.97
   },
   {
    "listingId": "registry:XHEL:BBG000BTHVC3",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 11.1,
-   "high": 11.1,
-   "low": 10.6,
-   "close": 10.9,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 10.85,
+   "high": 11.15,
+   "low": 10.85,
+   "close": 11.15,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 10.9
+   },
+   "changePct": 2.29
   },
   {
    "listingId": "registry:XHEL:BBG000BVB4G0",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 8.73,
+   "date": "2026-12-14",
+   "open": 8.72,
    "high": 8.73,
-   "low": 8.66,
+   "low": 8.65,
    "close": 8.69,
-   "currency": "EUR"
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 8.69
+   },
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XHEL:BBG000BVF0D7",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 26.3,
-   "high": 26.66,
-   "low": 26.24,
-   "close": 26.5,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 26.8,
+   "high": 27.24,
+   "low": 26.8,
+   "close": 27.1,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 26.5
+   },
+   "changePct": 2.26
   },
   {
    "listingId": "registry:XHEL:BBG000BVMKC6",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 9.41,
-   "high": 9.55,
-   "low": 9.3,
-   "close": 9.52,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 9.65,
+   "high": 9.76,
+   "low": 9.65,
+   "close": 9.76,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 9.52
+   },
+   "changePct": 2.52
   },
   {
    "listingId": "registry:XHEL:BBG000BVRSS7",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 7.36,
-   "high": 7.4,
-   "low": 7.26,
-   "close": 7.3,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 7.28,
+   "high": 7.46,
+   "low": 7.28,
+   "close": 7.44,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 7.3
+   },
+   "changePct": 1.92
   },
   {
    "listingId": "registry:XHEL:BBG000BVTV99",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 2.62,
-   "high": 2.654,
-   "low": 2.594,
-   "close": 2.644,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 2.698,
+   "high": 2.73,
+   "low": 2.692,
+   "close": 2.724,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 2.644
+   },
+   "changePct": 3.03
   },
   {
    "listingId": "registry:XHEL:BBG000C04J45",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 1.54,
-   "high": 1.548,
-   "low": 1.528,
-   "close": 1.542,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 1.544,
+   "high": 1.55,
+   "low": 1.536,
+   "close": 1.548,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 1.542
+   },
+   "changePct": 0.39
   },
   {
    "listingId": "registry:XHEL:BBG000C1W4X3",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 4.9,
-   "high": 4.9,
-   "low": 4.9,
-   "close": 4.9,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 4.98,
+   "high": 5.04,
+   "low": 4.98,
+   "close": 5.02,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 4.9
+   },
+   "changePct": 2.45
   },
   {
    "listingId": "registry:XHEL:BBG000C2LXW0",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 6.24,
-   "high": 6.24,
+   "date": "2026-12-14",
+   "open": 6.28,
+   "high": 6.34,
    "low": 6.18,
-   "close": 6.22,
-   "currency": "EUR"
+   "close": 6.34,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 6.22
+   },
+   "changePct": 1.93
   },
   {
    "listingId": "registry:XHEL:BBG000C3VXP5",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 46.82,
-   "high": 48.02,
-   "low": 46.82,
-   "close": 47.9,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 48.26,
+   "high": 49.04,
+   "low": 48.12,
+   "close": 48.34,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 47.9
+   },
+   "changePct": 0.92
   },
   {
    "listingId": "registry:XHEL:BBG000C3VY91",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 60.5,
-   "high": 61.24,
-   "low": 60.22,
-   "close": 61.22,
+   "date": "2026-12-14",
+   "open": 61.36,
+   "high": 61.4,
+   "low": 60.62,
+   "close": 60.78,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 61.22
+   },
+   "changePct": -0.72
+  },
+  {
+   "listingId": "registry:XHEL:BBG000CJJ7D4",
+   "mic": "XHEL",
+   "date": "2026-12-14",
+   "open": 6.98,
+   "high": 6.98,
+   "low": 6.98,
+   "close": 6.98,
    "currency": "EUR"
   },
   {
    "listingId": "registry:XHEL:BBG000CLNN58",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 9.94,
-   "high": 10.08,
-   "low": 9.93,
-   "close": 10.02,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 10.06,
+   "high": 10.1,
+   "low": 10.0,
+   "close": 10.08,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 10.02
+   },
+   "changePct": 0.6
   },
   {
    "listingId": "registry:XHEL:BBG000CNBSS1",
    "mic": "XHEL",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "open": 11.3,
-   "high": 11.38,
-   "low": 11.24,
-   "close": 11.3,
-   "currency": "EUR"
+   "high": 11.52,
+   "low": 11.3,
+   "close": 11.52,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 11.3
+   },
+   "changePct": 1.95
   },
   {
    "listingId": "registry:XHEL:BBG000D80VY1",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 0.246,
-   "high": 0.246,
-   "low": 0.246,
-   "close": 0.246,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 0.24,
+   "high": 0.24,
+   "low": 0.229,
+   "close": 0.239,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 0.246
+   },
+   "changePct": -2.85
   },
   {
    "listingId": "registry:XHEL:BBG000F092P1",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 33.4,
-   "high": 33.58,
-   "low": 33.14,
-   "close": 33.44,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 33.68,
+   "high": 34.44,
+   "low": 33.68,
+   "close": 34.22,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 33.44
+   },
+   "changePct": 2.33
   },
   {
    "listingId": "registry:XHEL:BBG000F93KK3",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 13.53,
-   "high": 13.8,
-   "low": 13.53,
-   "close": 13.8,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 13.96,
+   "high": 14.35,
+   "low": 13.95,
+   "close": 14.3,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 13.8
+   },
+   "changePct": 3.62
   },
   {
    "listingId": "registry:XHEL:BBG000FZV3X8",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 0.216,
-   "high": 0.216,
-   "low": 0.213,
-   "close": 0.213,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 0.207,
+   "high": 0.21,
+   "low": 0.207,
+   "close": 0.21,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 0.213
+   },
+   "changePct": -1.41
   },
   {
    "listingId": "registry:XHEL:BBG000GZ1YQ0",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 9.34,
-   "high": 9.34,
-   "low": 9.1,
-   "close": 9.3,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 9.36,
+   "high": 9.74,
+   "low": 9.26,
+   "close": 9.26,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 9.3
+   },
+   "changePct": -0.43
   },
   {
    "listingId": "registry:XHEL:BBG000H8LKZ7",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 5.33,
-   "high": 5.42,
-   "low": 5.33,
-   "close": 5.42,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 5.47,
+   "high": 5.57,
+   "low": 5.41,
+   "close": 5.57,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 5.42
+   },
+   "changePct": 2.77
   },
   {
    "listingId": "registry:XHEL:BBG000HZ94H7",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 16.75,
-   "high": 17.7,
-   "low": 16.25,
-   "close": 17.65,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 17.7,
+   "high": 17.95,
+   "low": 17.6,
+   "close": 17.7,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 17.65
+   },
+   "changePct": 0.28
   },
   {
    "listingId": "registry:XHEL:BBG000KGTCV9",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 0.419,
-   "high": 0.419,
-   "low": 0.415,
-   "close": 0.415,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 0.42,
+   "high": 0.42,
+   "low": 0.414,
+   "close": 0.414,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 0.415
+   },
+   "changePct": -0.24
   },
   {
    "listingId": "registry:XHEL:BBG000LXHMD2",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 27.95,
-   "high": 28.05,
+   "date": "2026-12-14",
+   "open": 27.9,
+   "high": 28.15,
    "low": 27.8,
-   "close": 27.85,
-   "currency": "EUR"
+   "close": 28.05,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 27.85
+   },
+   "changePct": 0.72
   },
   {
    "listingId": "registry:XHEL:BBG000LXHS49",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 12.8,
-   "high": 12.8,
+   "date": "2026-12-14",
+   "open": 12.9,
+   "high": 12.9,
    "low": 12.8,
    "close": 12.8,
-   "currency": "EUR"
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 12.8
+   },
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XHEL:BBG000PPDYY0",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 102.9,
-   "high": 104.7,
+   "date": "2026-12-14",
+   "open": 103.5,
+   "high": 104.2,
    "low": 102.7,
-   "close": 103.9,
-   "currency": "EUR"
+   "close": 102.7,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 103.9
+   },
+   "changePct": -1.15
   },
   {
    "listingId": "registry:XHEL:BBG000PPF018",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 102.8,
-   "high": 104.6,
+   "date": "2026-12-14",
+   "open": 103.4,
+   "high": 103.8,
    "low": 102.6,
-   "close": 103.8,
-   "currency": "EUR"
+   "close": 102.8,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 103.8
+   },
+   "changePct": -0.96
   },
   {
    "listingId": "registry:XHEL:BBG000R0F1T9",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 14.9,
-   "high": 15.2,
-   "low": 14.79,
-   "close": 15.18,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 15.23,
+   "high": 15.39,
+   "low": 15.1,
+   "close": 15.12,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 15.18
+   },
+   "changePct": -0.4
   },
   {
    "listingId": "registry:XHEL:BBG003569DH8",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 0.2655,
-   "high": 0.2715,
-   "low": 0.2625,
-   "close": 0.267,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 0.263,
+   "high": 0.263,
+   "low": 0.256,
+   "close": 0.257,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 0.267
+   },
+   "changePct": -3.75
   },
   {
    "listingId": "registry:XHEL:BBG005PTLS84",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 27.86,
-   "high": 28.16,
-   "low": 27.64,
-   "close": 28.14,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 28.26,
+   "high": 28.56,
+   "low": 28.22,
+   "close": 28.46,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 28.14
+   },
+   "changePct": 1.14
   },
   {
    "listingId": "registry:XHEL:BBG0067FH3V6",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 3.26,
-   "high": 3.285,
-   "low": 3.25,
-   "close": 3.27,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 3.265,
+   "high": 3.325,
+   "low": 3.265,
+   "close": 3.31,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 3.27
+   },
+   "changePct": 1.22
   },
   {
    "listingId": "registry:XHEL:BBG006X0TY67",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 7.714,
-   "high": 7.748,
-   "low": 7.646,
-   "close": 7.74,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 7.826,
+   "high": 7.826,
+   "low": 7.664,
+   "close": 7.664,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 7.74
+   },
+   "changePct": -0.98
   },
   {
    "listingId": "registry:XHEL:BBG0087C7WG3",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 16.84,
-   "high": 16.84,
-   "low": 16.36,
-   "close": 16.54,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 16.82,
+   "high": 16.82,
+   "low": 16.6,
+   "close": 16.82,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 16.54
+   },
+   "changePct": 1.69
   },
   {
    "listingId": "registry:XHEL:BBG008MSHNN2",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 8.21,
-   "high": 8.25,
-   "low": 8.18,
-   "close": 8.22,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 8.23,
+   "high": 8.37,
+   "low": 8.23,
+   "close": 8.35,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 8.22
+   },
+   "changePct": 1.58
   },
   {
    "listingId": "registry:XHEL:BBG00BGK37G7",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 9.38,
-   "high": 9.4,
-   "low": 9.02,
-   "close": 9.22,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 9.12,
+   "high": 9.48,
+   "low": 9.12,
+   "close": 9.46,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 9.22
+   },
+   "changePct": 2.6
   },
   {
    "listingId": "registry:XHEL:BBG00BP1ZKG5",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 28.76,
-   "high": 28.76,
-   "low": 28.14,
-   "close": 28.3,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 28.52,
+   "high": 30.18,
+   "low": 28.52,
+   "close": 30.06,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 28.3
+   },
+   "changePct": 6.22
   },
   {
    "listingId": "registry:XHEL:BBG00CP8KSB2",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 5.995,
-   "high": 6.03,
-   "low": 5.95,
-   "close": 6.0,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 6.02,
+   "high": 6.125,
+   "low": 6.02,
+   "close": 6.09,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 6.0
+   },
+   "changePct": 1.5
   },
   {
    "listingId": "registry:XHEL:BBG00GPW2ZW1",
    "mic": "XHEL",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "open": 14.98,
-   "high": 15.0,
-   "low": 14.82,
-   "close": 14.96,
-   "currency": "EUR"
-  },
-  {
-   "listingId": "registry:XHEL:BBG00HPYQLQ7",
-   "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 5.71,
-   "high": 5.71,
-   "low": 5.63,
-   "close": 5.66,
-   "currency": "EUR"
+   "high": 15.04,
+   "low": 14.8,
+   "close": 14.8,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 14.96
+   },
+   "changePct": -1.07
   },
   {
    "listingId": "registry:XHEL:BBG00J5HF4Z2",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 12.38,
-   "high": 12.6,
-   "low": 12.26,
-   "close": 12.56,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 12.8,
+   "high": 13.12,
+   "low": 12.8,
+   "close": 13.0,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 12.56
+   },
+   "changePct": 3.5
   },
   {
    "listingId": "registry:XHEL:BBG00K60SBR4",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 5.12,
-   "high": 5.13,
-   "low": 5.03,
-   "close": 5.03,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 5.05,
+   "high": 5.12,
+   "low": 4.99,
+   "close": 5.12,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 5.03
+   },
+   "changePct": 1.79
   },
   {
    "listingId": "registry:XHEL:BBG00K84H3D9",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 37.05,
-   "high": 37.05,
-   "low": 36.25,
-   "close": 36.65,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 36.9,
+   "high": 37.5,
+   "low": 36.75,
+   "close": 37.3,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 36.65
+   },
+   "changePct": 1.77
   },
   {
-   "listingId": "registry:XHEL:BBG00RHC2WZ4",
+   "listingId": "registry:XHEL:BBG00MNZLFQ3",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 14.3,
-   "high": 14.4,
-   "low": 14.15,
-   "close": 14.3,
+   "date": "2026-12-14",
+   "open": 17.24,
+   "high": 17.24,
+   "low": 17.24,
+   "close": 17.24,
    "currency": "EUR"
   },
   {
    "listingId": "registry:XHEL:BBG00ZN82D08",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 4.24,
-   "high": 4.3,
-   "low": 4.24,
-   "close": 4.3,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 4.31,
+   "high": 4.31,
+   "low": 4.25,
+   "close": 4.26,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 4.3
+   },
+   "changePct": -0.93
   },
   {
    "listingId": "registry:XHEL:BBG013PLGN91",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 4.89,
-   "high": 4.89,
+   "date": "2026-12-14",
+   "open": 4.878,
+   "high": 4.91,
    "low": 4.812,
-   "close": 4.856,
-   "currency": "EUR"
+   "close": 4.814,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 4.856
+   },
+   "changePct": -0.86
   },
   {
    "listingId": "registry:XHEL:BBG016GBNLR2",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 21.8,
-   "high": 22.2,
-   "low": 21.8,
-   "close": 22.2,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 22.5,
+   "high": 22.6,
+   "low": 22.1,
+   "close": 22.4,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 22.2
+   },
+   "changePct": 0.9
   },
   {
    "listingId": "registry:XHEL:BBG018K8P2W4",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 1.452,
-   "high": 1.482,
-   "low": 1.44,
-   "close": 1.474,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 1.486,
+   "high": 1.51,
+   "low": 1.482,
+   "close": 1.502,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 1.474
+   },
+   "changePct": 1.9
   },
   {
    "listingId": "registry:XHEL:BBG01BTQ2173",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 7.32,
-   "high": 7.42,
-   "low": 7.24,
-   "close": 7.29,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 7.26,
+   "high": 7.43,
+   "low": 7.13,
+   "close": 7.25,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 7.29
+   },
+   "changePct": -0.55
   },
   {
    "listingId": "registry:XHEL:BBG01JJWZV45",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 5.77,
-   "high": 5.775,
-   "low": 5.7,
-   "close": 5.74,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 5.78,
+   "high": 5.825,
+   "low": 5.765,
+   "close": 5.795,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 5.74
+   },
+   "changePct": 0.96
   },
   {
    "listingId": "registry:XHEL:BBG01MC17LC7",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 35.34,
-   "high": 36.04,
-   "low": 35.2,
-   "close": 35.68,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 36.0,
+   "high": 36.36,
+   "low": 35.9,
+   "close": 36.06,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 35.68
+   },
+   "changePct": 1.07
   },
   {
    "listingId": "registry:XHEL:BBG020MDWY68",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 0.399,
-   "high": 0.402,
-   "low": 0.3905,
-   "close": 0.391,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 0.388,
+   "high": 0.4015,
+   "low": 0.388,
+   "close": 0.3915,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 0.391
+   },
+   "changePct": 0.13
   },
   {
    "listingId": "registry:XHEL:BBG025PS7QP5",
    "mic": "XHEL",
-   "date": "2026-12-11",
-   "open": 25.02,
-   "high": 26.7,
-   "low": 24.38,
-   "close": 25.94,
-   "currency": "EUR"
+   "date": "2026-12-14",
+   "open": 26.82,
+   "high": 26.82,
+   "low": 24.48,
+   "close": 24.68,
+   "currency": "EUR",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 25.94
+   },
+   "changePct": -4.86
   },
   {
    "listingId": "registry:XOSL:BBG000GWRJ37",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 451.95,
-   "high": 454.9,
-   "low": 451.95,
-   "close": 454.9,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 454.8,
+   "high": 454.8,
+   "low": 454.8,
+   "close": 454.8,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 454.9
+   },
+   "changePct": -0.02
   },
   {
    "listingId": "registry:XOSL:BBG00LYL0PB1",
    "mic": "XOSL",
-   "date": "2026-12-11",
-   "open": 14.24,
-   "high": 14.28,
-   "low": 13.94,
-   "close": 14.18,
-   "currency": "NOK"
+   "date": "2026-12-14",
+   "open": 14.02,
+   "high": 14.82,
+   "low": 14.02,
+   "close": 14.82,
+   "currency": "NOK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 14.18
+   },
+   "changePct": 4.51
   },
   {
    "listingId": "registry:XSTO:BBG000BB28Z4",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 32.0,
-   "high": 32.0,
-   "low": 31.95,
-   "close": 31.95,
-   "currency": "SEK"
-  },
-  {
-   "listingId": "registry:XSTO:BBG000BB48H2",
-   "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 32.32,
-   "high": 32.32,
-   "low": 31.78,
-   "close": 32.14,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 32.5,
+   "high": 32.5,
+   "low": 32.05,
+   "close": 32.25,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 31.95
+   },
+   "changePct": 0.94
   },
   {
    "listingId": "registry:XSTO:BBG000BBZWR4",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 97.5,
-   "high": 97.5,
-   "low": 96.7,
-   "close": 97.3,
-   "currency": "SEK"
-  },
-  {
-   "listingId": "registry:XSTO:BBG000BC1188",
-   "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 27.05,
-   "high": 27.91,
-   "low": 26.25,
-   "close": 27.91,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 97.75,
+   "high": 98.2,
+   "low": 97.25,
+   "close": 97.45,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 97.3
+   },
+   "changePct": 0.15
   },
   {
    "listingId": "registry:XSTO:BBG000BCH127",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 335.4,
-   "high": 340.6,
-   "low": 334.8,
-   "close": 340.6,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 341.6,
+   "high": 346.2,
+   "low": 341.6,
+   "close": 343.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 340.6
+   },
+   "changePct": 0.94
   },
   {
    "listingId": "registry:XSTO:BBG000BCNP81",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 564.0,
-   "high": 570.5,
-   "low": 560.5,
-   "close": 570.5,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 573.0,
+   "high": 574.5,
+   "low": 570.5,
+   "close": 573.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 570.5
+   },
+   "changePct": 0.44
   },
   {
    "listingId": "registry:XSTO:BBG000BDSFG7",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 118.2,
-   "high": 119.9,
-   "low": 117.9,
-   "close": 119.9,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 120.0,
+   "high": 122.0,
+   "low": 120.0,
+   "close": 121.9,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 119.9
+   },
+   "changePct": 1.67
   },
   {
    "listingId": "registry:XSTO:BBG000BF1X54",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 150.2,
-   "high": 151.6,
-   "low": 149.2,
-   "close": 151.2,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 151.0,
+   "high": 151.2,
+   "low": 150.0,
+   "close": 150.4,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 151.2
+   },
+   "changePct": -0.53
   },
   {
    "listingId": "registry:XSTO:BBG000BF20X4",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 44.2,
-   "high": 44.72,
-   "low": 43.74,
+   "date": "2026-12-14",
+   "open": 44.7,
+   "high": 44.98,
+   "low": 44.48,
    "close": 44.68,
-   "currency": "SEK"
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 44.68
+   },
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XSTO:BBG000BG96K6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 395.6,
-   "high": 401.4,
-   "low": 395.4,
-   "close": 401.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 403.2,
+   "high": 404.1,
+   "low": 400.2,
+   "close": 403.6,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 401.0
+   },
+   "changePct": 0.65
   },
   {
    "listingId": "registry:XSTO:BBG000BGD8Q1",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 88.92,
-   "high": 89.34,
-   "low": 87.38,
-   "close": 88.96,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 88.38,
+   "high": 90.26,
+   "low": 88.38,
+   "close": 88.38,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 88.96
+   },
+   "changePct": -0.65
   },
   {
    "listingId": "registry:XSTO:BBG000BGK0K6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 524.5,
-   "high": 530.5,
-   "low": 522.5,
-   "close": 530.0,
-   "currency": "SEK"
-  },
-  {
-   "listingId": "registry:XSTO:BBG000BGRY70",
-   "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 396.2,
-   "high": 400.3,
-   "low": 392.7,
-   "close": 400.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 532.5,
+   "high": 534.0,
+   "low": 530.0,
+   "close": 532.5,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 530.0
+   },
+   "changePct": 0.47
   },
   {
    "listingId": "registry:XSTO:BBG000BGX3S8",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 121.2,
-   "high": 121.6,
-   "low": 120.1,
-   "close": 120.7,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 121.0,
+   "high": 121.1,
+   "low": 118.8,
+   "close": 119.3,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 120.7
+   },
+   "changePct": -1.16
   },
   {
    "listingId": "registry:XSTO:BBG000BHFT09",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 316.5,
-   "high": 326.0,
-   "low": 316.5,
-   "close": 325.5,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 328.5,
+   "high": 345.0,
+   "low": 328.5,
+   "close": 344.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 325.5
+   },
+   "changePct": 5.68
   },
   {
    "listingId": "registry:XSTO:BBG000BHPFZ0",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 13.98,
-   "high": 13.98,
-   "low": 13.74,
-   "close": 13.78,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 13.4,
+   "high": 13.4,
+   "low": 13.4,
+   "close": 13.4,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 13.78
+   },
+   "changePct": -2.76
   },
   {
    "listingId": "registry:XSTO:BBG000BHRR37",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 132.2,
-   "high": 133.1,
-   "low": 131.5,
-   "close": 132.5,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 133.2,
+   "high": 133.6,
+   "low": 132.1,
+   "close": 133.6,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 132.5
+   },
+   "changePct": 0.83
   },
   {
    "listingId": "registry:XSTO:BBG000BHYWQ3",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 63.7,
-   "high": 64.3,
-   "low": 63.4,
-   "close": 63.65,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 63.45,
+   "high": 63.75,
+   "low": 63.05,
+   "close": 63.15,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 63.65
+   },
+   "changePct": -0.79
   },
   {
    "listingId": "registry:XSTO:BBG000BJ94K5",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 166.1,
-   "high": 168.9,
-   "low": 165.0,
-   "close": 168.7,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 170.1,
+   "high": 171.9,
+   "low": 169.8,
+   "close": 171.6,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 168.7
+   },
+   "changePct": 1.72
   },
   {
    "listingId": "registry:XSTO:BBG000BK7GN4",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 323.0,
-   "high": 330.5,
-   "low": 321.0,
-   "close": 328.5,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 328.5,
+   "high": 336.5,
+   "low": 328.5,
+   "close": 334.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 328.5
+   },
+   "changePct": 1.67
   },
   {
    "listingId": "registry:XSTO:BBG000BM0LT0",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 54.6,
-   "high": 55.0,
-   "low": 53.8,
-   "close": 54.3,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 54.7,
+   "high": 56.4,
+   "low": 54.7,
+   "close": 56.2,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 54.3
+   },
+   "changePct": 3.5
   },
   {
    "listingId": "registry:XSTO:BBG000BMQJ99",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 80.6,
-   "high": 85.0,
-   "low": 80.6,
-   "close": 85.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 82.0,
+   "high": 82.4,
+   "low": 81.9,
+   "close": 81.9,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 85.0
+   },
+   "changePct": -3.65
   },
   {
    "listingId": "registry:XSTO:BBG000BPMSL2",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 278.0,
-   "high": 280.4,
-   "low": 276.0,
-   "close": 279.4,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 279.6,
+   "high": 283.8,
+   "low": 279.6,
+   "close": 282.4,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 279.4
+   },
+   "changePct": 1.07
   },
   {
    "listingId": "registry:XSTO:BBG000BQ6VS4",
    "mic": "XSTO",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "open": 280.0,
-   "high": 281.0,
+   "high": 280.0,
    "low": 280.0,
-   "close": 281.0,
-   "currency": "SEK"
+   "close": 280.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 281.0
+   },
+   "changePct": -0.36
   },
   {
    "listingId": "registry:XSTO:BBG000BRF9X5",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 57.1,
-   "high": 57.9,
-   "low": 56.7,
-   "close": 57.9,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 58.1,
+   "high": 58.4,
+   "low": 58.1,
+   "close": 58.1,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 57.9
+   },
+   "changePct": 0.35
   },
   {
    "listingId": "registry:XSTO:BBG000BRX5Y2",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 138.4,
-   "high": 140.25,
-   "low": 138.35,
-   "close": 140.2,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 140.7,
+   "high": 141.8,
+   "low": 140.7,
+   "close": 141.65,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 140.2
+   },
+   "changePct": 1.03
   },
   {
    "listingId": "registry:XSTO:BBG000BS1TV6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 404.6,
-   "high": 413.6,
-   "low": 403.8,
-   "close": 408.8,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 410.0,
+   "high": 411.0,
+   "low": 406.4,
+   "close": 408.6,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 408.8
+   },
+   "changePct": -0.05
   },
   {
    "listingId": "registry:XSTO:BBG000BTT7H8",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 122.1,
-   "high": 124.7,
-   "low": 121.1,
-   "close": 124.1,
+   "date": "2026-12-14",
+   "open": 125.2,
+   "high": 128.3,
+   "low": 125.0,
+   "close": 128.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 124.1
+   },
+   "changePct": 3.14
+  },
+  {
+   "listingId": "registry:XSTO:BBG000BV5823",
+   "mic": "XSTO",
+   "date": "2026-12-14",
+   "open": 122.3,
+   "high": 124.4,
+   "low": 122.1,
+   "close": 123.2,
    "currency": "SEK"
   },
   {
    "listingId": "registry:XSTO:BBG000BVGQJ3",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 156.0,
-   "high": 158.2,
-   "low": 154.6,
-   "close": 157.8,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 157.8,
+   "high": 166.4,
+   "low": 157.8,
+   "close": 166.2,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 157.8
+   },
+   "changePct": 5.32
   },
   {
    "listingId": "registry:XSTO:BBG000BZ1ZH2",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 85.65,
-   "high": 86.15,
-   "low": 84.55,
-   "close": 85.6,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 86.0,
+   "high": 87.75,
+   "low": 86.0,
+   "close": 87.6,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 85.6
+   },
+   "changePct": 2.34
   },
   {
    "listingId": "registry:XSTO:BBG000C2P138",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 541.5,
-   "high": 554.5,
-   "low": 541.5,
-   "close": 553.5,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 531.5,
+   "high": 540.5,
+   "low": 527.5,
+   "close": 533.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 553.5
+   },
+   "changePct": -3.7
   },
   {
    "listingId": "registry:XSTO:BBG000CBWT57",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 256.0,
-   "high": 257.0,
+   "date": "2026-12-14",
+   "open": 255.0,
+   "high": 258.0,
    "low": 255.0,
-   "close": 257.0,
-   "currency": "SEK"
+   "close": 258.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 257.0
+   },
+   "changePct": 0.39
   },
   {
    "listingId": "registry:XSTO:BBG000CC2CD6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 278.1,
-   "high": 281.0,
-   "low": 277.7,
-   "close": 281.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 280.6,
+   "high": 284.7,
+   "low": 280.6,
+   "close": 284.6,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 281.0
+   },
+   "changePct": 1.28
   },
   {
    "listingId": "registry:XSTO:BBG000CDZP94",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 90.4,
-   "high": 91.7,
-   "low": 89.85,
-   "close": 91.7,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 92.0,
+   "high": 92.85,
+   "low": 91.95,
+   "close": 92.2,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 91.7
+   },
+   "changePct": 0.55
   },
   {
    "listingId": "registry:XSTO:BBG000CLKT12",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 51.45,
-   "high": 51.95,
-   "low": 51.3,
-   "close": 51.95,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 52.0,
+   "high": 52.6,
+   "low": 51.8,
+   "close": 51.9,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 51.95
+   },
+   "changePct": -0.1
   },
   {
    "listingId": "registry:XSTO:BBG000CQN8Q7",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 145.4,
-   "high": 145.4,
+   "date": "2026-12-14",
+   "open": 143.8,
+   "high": 144.4,
    "low": 143.4,
-   "close": 144.6,
-   "currency": "SEK"
+   "close": 144.4,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 144.6
+   },
+   "changePct": -0.14
   },
   {
    "listingId": "registry:XSTO:BBG000CT59T6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 79.0,
-   "high": 80.8,
-   "low": 78.4,
+   "date": "2026-12-14",
+   "open": 80.2,
+   "high": 80.5,
+   "low": 79.6,
    "close": 80.0,
-   "currency": "SEK"
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 80.0
+   },
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XSTO:BBG000D22JB4",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 230.8,
-   "high": 230.8,
-   "low": 224.4,
-   "close": 228.2,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 228.8,
+   "high": 234.2,
+   "low": 228.6,
+   "close": 233.2,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 228.2
+   },
+   "changePct": 2.19
   },
   {
    "listingId": "registry:XSTO:BBG000D22MJ9",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 328.0,
-   "high": 333.0,
-   "low": 325.2,
-   "close": 332.8,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 332.8,
+   "high": 340.0,
+   "low": 332.6,
+   "close": 334.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 332.8
+   },
+   "changePct": 0.36
   },
   {
    "listingId": "registry:XSTO:BBG000DBNNQ6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 2.014,
-   "high": 2.102,
-   "low": 1.965,
-   "close": 2.04,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 2.08,
+   "high": 2.134,
+   "low": 1.858,
+   "close": 1.91,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 2.04
+   },
+   "changePct": -6.37
   },
   {
    "listingId": "registry:XSTO:BBG000DQ7TV2",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 13.498,
-   "high": 13.7,
-   "low": 13.112,
-   "close": 13.66,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 13.55,
+   "high": 13.9,
+   "low": 13.432,
+   "close": 13.456,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 13.66
+   },
+   "changePct": -1.49
   },
   {
    "listingId": "registry:XSTO:BBG000F8R023",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 49.1,
-   "high": 49.25,
-   "low": 48.7,
-   "close": 48.7,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 49.0,
+   "high": 49.7,
+   "low": 49.0,
+   "close": 49.25,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 48.7
+   },
+   "changePct": 1.13
   },
   {
    "listingId": "registry:XSTO:BBG000FF9BP8",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 223.8,
-   "high": 225.8,
-   "low": 222.2,
-   "close": 224.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 224.6,
+   "high": 230.6,
+   "low": 224.6,
+   "close": 230.4,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 224.0
+   },
+   "changePct": 2.86
   },
   {
    "listingId": "registry:XSTO:BBG000GMMB77",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 424.6,
-   "high": 435.4,
-   "low": 421.8,
-   "close": 434.4,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 436.2,
+   "high": 444.6,
+   "low": 436.2,
+   "close": 443.4,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 434.4
+   },
+   "changePct": 2.07
   },
   {
    "listingId": "registry:XSTO:BBG000GY6VC9",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 100.0,
-   "high": 100.7,
-   "low": 98.8,
-   "close": 100.3,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 100.3,
+   "high": 101.5,
+   "low": 99.6,
+   "close": 101.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 100.3
+   },
+   "changePct": 0.7
   },
   {
    "listingId": "registry:XSTO:BBG000HL0165",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 178.0,
-   "high": 180.4,
-   "low": 177.6,
-   "close": 179.9,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 179.8,
+   "high": 181.2,
+   "low": 178.8,
+   "close": 180.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 179.9
+   },
+   "changePct": 0.5
   },
   {
    "listingId": "registry:XSTO:BBG000LCKCM6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 280.0,
-   "high": 284.1,
-   "low": 280.0,
-   "close": 284.1,
+   "date": "2026-12-14",
+   "open": 285.3,
+   "high": 287.5,
+   "low": 284.9,
+   "close": 286.9,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 284.1
+   },
+   "changePct": 0.99
+  },
+  {
+   "listingId": "registry:XSTO:BBG000LKHWQ4",
+   "mic": "XSTO",
+   "date": "2026-12-14",
+   "open": 225.0,
+   "high": 226.0,
+   "low": 221.5,
+   "close": 223.0,
    "currency": "SEK"
   },
   {
    "listingId": "registry:XSTO:BBG000M3HZX6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 50.34,
-   "high": 50.66,
-   "low": 50.14,
-   "close": 50.38,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 50.8,
+   "high": 51.68,
+   "low": 50.7,
+   "close": 51.58,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 50.38
+   },
+   "changePct": 2.38
   },
   {
    "listingId": "registry:XSTO:BBG000PKP8L9",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 62.8,
-   "high": 64.2,
-   "low": 62.6,
-   "close": 64.1,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 64.2,
+   "high": 65.0,
+   "low": 64.2,
+   "close": 64.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 64.1
+   },
+   "changePct": 1.09
   },
   {
    "listingId": "registry:XSTO:BBG000PL0745",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 141.6,
-   "high": 143.0,
-   "low": 141.6,
-   "close": 142.6,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 144.0,
+   "high": 145.6,
+   "low": 144.0,
+   "close": 145.4,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 142.6
+   },
+   "changePct": 1.96
   },
   {
    "listingId": "registry:XSTO:BBG000QB05C1",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 261.2,
-   "high": 265.6,
-   "low": 259.8,
-   "close": 265.2,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 265.8,
+   "high": 269.2,
+   "low": 263.2,
+   "close": 263.4,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 265.2
+   },
+   "changePct": -0.68
   },
   {
    "listingId": "registry:XSTO:BBG00193BR09",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 168.6,
-   "high": 172.4,
-   "low": 168.4,
-   "close": 171.8,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 173.8,
+   "high": 175.4,
+   "low": 173.4,
+   "close": 175.2,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 171.8
+   },
+   "changePct": 1.98
   },
   {
    "listingId": "registry:XSTO:BBG001PJBHW3",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 93.4,
-   "high": 96.1,
-   "low": 92.5,
-   "close": 95.9,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 96.1,
+   "high": 98.8,
+   "low": 96.1,
+   "close": 98.5,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 95.9
+   },
+   "changePct": 2.71
   },
   {
    "listingId": "registry:XSTO:BBG002HB9BH0",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 286.8,
-   "high": 292.0,
-   "low": 286.8,
-   "close": 292.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 292.6,
+   "high": 296.4,
+   "low": 292.6,
+   "close": 294.4,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 292.0
+   },
+   "changePct": 0.82
   },
   {
    "listingId": "registry:XSTO:BBG0060MG5G1",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 131.2,
-   "high": 134.6,
-   "low": 131.2,
-   "close": 134.2,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 134.8,
+   "high": 135.4,
+   "low": 132.8,
+   "close": 132.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 134.2
+   },
+   "changePct": -1.04
   },
   {
    "listingId": "registry:XSTO:BBG0077PSKF0",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 169.3,
-   "high": 169.3,
-   "low": 163.6,
-   "close": 166.4,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 167.0,
+   "high": 168.8,
+   "low": 166.5,
+   "close": 167.7,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 166.4
+   },
+   "changePct": 0.78
   },
   {
    "listingId": "registry:XSTO:BBG007NFV689",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 246.5,
-   "high": 255.0,
-   "low": 246.5,
-   "close": 253.5,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 256.5,
+   "high": 259.5,
+   "low": 256.0,
+   "close": 257.5,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 253.5
+   },
+   "changePct": 1.58
   },
   {
    "listingId": "registry:XSTO:BBG0088M4LQ6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 882.2,
-   "high": 895.4,
-   "low": 879.6,
-   "close": 886.6,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 888.0,
+   "high": 889.4,
+   "low": 881.8,
+   "close": 882.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 886.6
+   },
+   "changePct": -0.52
   },
   {
    "listingId": "registry:XSTO:BBG009BVVJC0",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 55.0,
-   "high": 55.0,
-   "low": 53.85,
-   "close": 54.35,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 54.35,
+   "high": 54.7,
+   "low": 53.6,
+   "close": 53.75,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 54.35
+   },
+   "changePct": -1.1
   },
   {
    "listingId": "registry:XSTO:BBG009CB8V14",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 121.4,
-   "high": 126.4,
-   "low": 121.2,
-   "close": 126.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 126.4,
+   "high": 128.0,
+   "low": 125.8,
+   "close": 126.2,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 126.0
+   },
+   "changePct": 0.16
   },
   {
    "listingId": "registry:XSTO:BBG00B0DSW69",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 42.02,
-   "high": 42.45,
-   "low": 41.56,
-   "close": 41.85,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 41.86,
+   "high": 43.86,
+   "low": 41.86,
+   "close": 43.59,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 41.85
+   },
+   "changePct": 4.16
   },
   {
    "listingId": "registry:XSTO:BBG00B2GTWX9",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 144.6,
-   "high": 146.9,
-   "low": 144.4,
-   "close": 146.6,
+   "date": "2026-12-14",
+   "open": 146.7,
+   "high": 148.1,
+   "low": 146.4,
+   "close": 147.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 146.6
+   },
+   "changePct": 0.82
+  },
+  {
+   "listingId": "registry:XSTO:BBG00BDZ85J3",
+   "mic": "XSTO",
+   "date": "2026-12-14",
+   "open": 23.36,
+   "high": 24.4,
+   "low": 23.36,
+   "close": 23.74,
    "currency": "SEK"
   },
   {
    "listingId": "registry:XSTO:BBG00CDXJ7Y3",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 172.6,
-   "high": 177.7,
-   "low": 171.1,
-   "close": 177.1,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 177.4,
+   "high": 180.5,
+   "low": 176.7,
+   "close": 177.2,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 177.1
+   },
+   "changePct": 0.06
   },
   {
    "listingId": "registry:XSTO:BBG00CTZF2G6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 128.9,
-   "high": 130.2,
-   "low": 128.0,
-   "close": 129.2,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 129.7,
+   "high": 130.7,
+   "low": 128.8,
+   "close": 130.1,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 129.2
+   },
+   "changePct": 0.7
   },
   {
    "listingId": "registry:XSTO:BBG00D0Q4DZ2",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 140.4,
+   "date": "2026-12-14",
+   "open": 140.8,
    "high": 141.2,
-   "low": 140.0,
-   "close": 140.6,
-   "currency": "SEK"
+   "low": 139.8,
+   "close": 140.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 140.6
+   },
+   "changePct": 0.14
   },
   {
    "listingId": "registry:XSTO:BBG00D1P2JY3",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 4.4,
-   "high": 4.47,
-   "low": 4.21,
-   "close": 4.255,
+   "date": "2026-12-14",
+   "open": 4.49,
+   "high": 4.49,
+   "low": 4.29,
+   "close": 4.305,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 4.255
+   },
+   "changePct": 1.18
+  },
+  {
+   "listingId": "registry:XSTO:BBG00F5R5G37",
+   "mic": "XSTO",
+   "date": "2026-12-14",
+   "open": 6.745,
+   "high": 6.745,
+   "low": 6.45,
+   "close": 6.565,
    "currency": "SEK"
   },
   {
    "listingId": "registry:XSTO:BBG00F6NXGJ7",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 33.4,
-   "high": 33.6,
-   "low": 33.35,
-   "close": 33.6,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 33.6,
+   "high": 33.8,
+   "low": 33.55,
+   "close": 33.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 33.6
+   },
+   "changePct": 0.6
   },
   {
    "listingId": "registry:XSTO:BBG00G6Q7WG5",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 456.4,
-   "high": 469.4,
-   "low": 453.2,
-   "close": 468.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 470.0,
+   "high": 479.0,
+   "low": 469.6,
+   "close": 471.4,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 468.0
+   },
+   "changePct": 0.73
   },
   {
    "listingId": "registry:XSTO:BBG00G90FCF5",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 207.4,
-   "high": 210.2,
-   "low": 207.0,
-   "close": 209.6,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 209.4,
+   "high": 211.0,
+   "low": 207.4,
+   "close": 208.2,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 209.6
+   },
+   "changePct": -0.67
   },
   {
    "listingId": "registry:XSTO:BBG00GBNWL72",
    "mic": "XSTO",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "open": 24.5,
-   "high": 24.6,
+   "high": 24.5,
    "low": 24.5,
-   "close": 24.6,
-   "currency": "SEK"
+   "close": 24.5,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 24.6
+   },
+   "changePct": -0.41
   },
   {
    "listingId": "registry:XSTO:BBG00GM92TM0",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 41.8,
-   "high": 41.8,
-   "low": 40.78,
-   "close": 41.38,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 41.96,
+   "high": 41.96,
+   "low": 41.2,
+   "close": 41.36,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 41.38
+   },
+   "changePct": -0.05
   },
   {
    "listingId": "registry:XSTO:BBG00GNN0V81",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 174.7,
-   "high": 175.9,
-   "low": 173.2,
-   "close": 175.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 176.9,
+   "high": 177.6,
+   "low": 174.7,
+   "close": 175.1,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 175.0
+   },
+   "changePct": 0.06
   },
   {
    "listingId": "registry:XSTO:BBG00GV10D71",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 288.5,
-   "high": 290.5,
-   "low": 288.5,
-   "close": 290.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 290.5,
+   "high": 293.0,
+   "low": 290.5,
+   "close": 293.0,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 290.0
+   },
+   "changePct": 1.03
   },
   {
    "listingId": "registry:XSTO:BBG00GV10DH0",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 289.7,
-   "high": 291.1,
-   "low": 288.8,
-   "close": 291.0,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 291.3,
+   "high": 293.4,
+   "low": 291.0,
+   "close": 292.9,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 291.0
+   },
+   "changePct": 0.65
   },
   {
    "listingId": "registry:XSTO:BBG00GVM2L02",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 18.15,
-   "high": 18.15,
-   "low": 18.15,
-   "close": 18.15,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 18.2,
+   "high": 18.75,
+   "low": 18.2,
+   "close": 18.75,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 18.15
+   },
+   "changePct": 3.31
   },
   {
    "listingId": "registry:XSTO:BBG00HVQ6XD7",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 365.4,
-   "high": 376.2,
-   "low": 361.4,
-   "close": 375.2,
-   "currency": "SEK"
-  },
-  {
-   "listingId": "registry:XSTO:BBG00J5L6CQ5",
-   "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 13.64,
-   "high": 13.74,
-   "low": 13.48,
-   "close": 13.54,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 372.0,
+   "high": 375.2,
+   "low": 367.8,
+   "close": 368.8,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 375.2
+   },
+   "changePct": -1.71
   },
   {
    "listingId": "registry:XSTO:BBG00J6JF3J7",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 37.2,
-   "high": 37.42,
-   "low": 36.76,
-   "close": 37.34,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 37.46,
+   "high": 38.14,
+   "low": 37.46,
+   "close": 37.92,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 37.34
+   },
+   "changePct": 1.55
   },
   {
    "listingId": "registry:XSTO:BBG00K665G31",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 133.0,
-   "high": 136.1,
-   "low": 132.95,
-   "close": 136.05,
-   "currency": "SEK"
-  },
-  {
-   "listingId": "registry:XSTO:BBG00KB13LB8",
-   "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 26.32,
-   "high": 26.46,
-   "low": 25.96,
-   "close": 26.1,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 135.7,
+   "high": 136.95,
+   "low": 135.7,
+   "close": 136.5,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 136.05
+   },
+   "changePct": 0.33
   },
   {
    "listingId": "registry:XSTO:BBG00KXBQPV6",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 69.0,
-   "high": 71.2,
-   "low": 68.2,
-   "close": 71.1,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 71.3,
+   "high": 73.6,
+   "low": 71.3,
+   "close": 72.7,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 71.1
+   },
+   "changePct": 2.25
   },
   {
    "listingId": "registry:XSTO:BBG00S8Y04V2",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 55.0,
-   "high": 56.7,
-   "low": 54.9,
-   "close": 56.6,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 56.8,
+   "high": 57.2,
+   "low": 55.7,
+   "close": 55.7,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 56.6
+   },
+   "changePct": -1.59
   },
   {
    "listingId": "registry:XSTO:BBG00VPLYPT3",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 17.28,
-   "high": 17.3,
-   "low": 17.14,
-   "close": 17.28,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 17.2,
+   "high": 17.66,
+   "low": 17.2,
+   "close": 17.66,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 17.28
+   },
+   "changePct": 2.2
   },
   {
    "listingId": "registry:XSTO:BBG00YCNW1R4",
    "mic": "XSTO",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "open": 16.65,
-   "high": 16.65,
+   "high": 16.75,
    "low": 16.65,
    "close": 16.65,
-   "currency": "SEK"
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 16.65
+   },
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XSTO:BBG00ZL78BL7",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 232.2,
-   "high": 239.8,
-   "low": 229.2,
-   "close": 234.8,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 237.0,
+   "high": 245.8,
+   "low": 235.0,
+   "close": 242.6,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 234.8
+   },
+   "changePct": 3.32
   },
   {
    "listingId": "registry:XSTO:BBG00ZYVMKP0",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 47.64,
-   "high": 47.82,
-   "low": 46.76,
-   "close": 47.26,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 47.76,
+   "high": 52.9,
+   "low": 47.76,
+   "close": 49.94,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 47.26
+   },
+   "changePct": 5.67
   },
   {
    "listingId": "registry:XSTO:BBG0118T7X95",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 56.9,
-   "high": 57.55,
-   "low": 56.8,
-   "close": 57.4,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 57.75,
+   "high": 58.55,
+   "low": 57.75,
+   "close": 58.3,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 57.4
+   },
+   "changePct": 1.57
   },
   {
    "listingId": "registry:XSTO:BBG011BZQT95",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 29.7,
+   "date": "2026-12-14",
+   "open": 29.95,
    "high": 30.1,
-   "low": 29.05,
-   "close": 29.95,
-   "currency": "SEK"
+   "low": 29.85,
+   "close": 29.9,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 29.95
+   },
+   "changePct": -0.17
   },
   {
    "listingId": "registry:XSTO:BBG01836R8F1",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 48.8,
-   "high": 50.3,
-   "low": 48.75,
-   "close": 48.75,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 48.85,
+   "high": 51.4,
+   "low": 48.85,
+   "close": 50.9,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 48.75
+   },
+   "changePct": 4.41
   },
   {
    "listingId": "registry:XSTO:BBG019CG5BR1",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 84.7,
-   "high": 85.05,
-   "low": 83.4,
+   "date": "2026-12-14",
+   "open": 85.1,
+   "high": 86.25,
+   "low": 84.5,
    "close": 84.85,
-   "currency": "SEK"
-  },
-  {
-   "listingId": "registry:XSTO:BBG01N36R6V4",
-   "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 31.1,
-   "high": 31.5,
-   "low": 30.9,
-   "close": 31.4,
-   "currency": "SEK"
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 84.85
+   },
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XSTO:BBG01R0WBNP8",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 109.3,
-   "high": 111.0,
-   "low": 109.1,
-   "close": 110.5,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 110.7,
+   "high": 111.4,
+   "low": 110.0,
+   "close": 111.3,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 110.5
+   },
+   "changePct": 0.72
   },
   {
    "listingId": "registry:XSTO:BBG01SNLMLD0",
    "mic": "XSTO",
-   "date": "2026-12-11",
-   "open": 74.95,
-   "high": 76.35,
-   "low": 74.35,
-   "close": 76.35,
-   "currency": "SEK"
+   "date": "2026-12-14",
+   "open": 76.0,
+   "high": 77.5,
+   "low": 76.0,
+   "close": 76.6,
+   "currency": "SEK",
+   "previous": {
+    "date": "2026-12-11",
+    "close": 76.35
+   },
+   "changePct": 0.33
   }
  ],
  "coverage": {
   "listings": 265,
-  "withChange": 0
+  "withChange": 250
  }
 }
