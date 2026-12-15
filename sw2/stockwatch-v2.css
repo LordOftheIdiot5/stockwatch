@@ -276,3 +276,4 @@ h2{font-size:clamp(20px,1.6vw,24px);font-weight:600;margin:4px 0 6px}
 .sw2-hero-grid.is-globe .sw2-hero-kpis{align-self:center}
 @media (max-width:760px){.sw2-globe iframe{height:640px}}
 @media (max-width:1180px){.sw2-hero-grid.is-globe{grid-template-columns:1fr;grid-template-areas:"text" "kpis" "map"}}
+.sw2-kpi-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;margin-top:auto;padding-top:8px;border-top:1px solid var(--nk-line);min-width:0}.sw2-kpi-foot .nk-fresh{font-size:11px}.sw2-kpi-foot .nkc-data{margin-left:auto;min-height:32px}#sw2-breadth .sw2-kpi-foot{margin-top:10px}

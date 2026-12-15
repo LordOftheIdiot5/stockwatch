@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
+<link rel="stylesheet" href="kit/v2/nordl-kit.css?v=2.1">
 <link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p11">
 </head>
 <body>
@@ -190,6 +190,7 @@ bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view
 function set(h){if(typeof h==="number"&&h>0)f.style.height=Math.max(420,Math.min(4000,Math.ceil(h)))+"px"}function measure(){try{set(f.contentDocument.documentElement.scrollHeight)}catch(e){}}
 window.addEventListener("message",function(e){if(e.origin===location.origin&&e.source===f.contentWindow&&e.data)set(e.data.nordlGlobeHeight)});f.addEventListener("load",measure);measure()})();</script>
 <script src="sw2/menu-v2.js?v=intelmap01"></script>
-<script type="module" src="sw2/stockwatch-v2.js?v=registry03-session"></script>
+<script src="kit/v2/nordl-cards.js?v=2.1"></script>
+<script type="module" src="sw2/stockwatch-v2.js?v=registry03-kit21"></script>
 </body>
 </html>

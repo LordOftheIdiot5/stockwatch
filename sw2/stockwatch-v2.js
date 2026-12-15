@@ -106,15 +106,45 @@ function overviewKpis(d, rows, s) {
   const h = d.health || {}, nq = h.newsQuality || {};
   const filings = d.sec || d.nasdaq ? (d.sec?.items?.length || 0) + (d.nasdaq?.items?.length || 0) : null;
   const series = d.econ || d.open ? (d.econ?.series?.length || 0) + (d.open?.series?.length || 0) : null;
+  const unusual = s ? rows.filter((c) => Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 2).length : null;
+  const alerts = s ? s.alertsTotal ?? s.alerts?.length ?? 0 : null;
+  const stored = nq.total ?? d.news?.totalStored ?? null;
+  const day2 = { freshHours: 26, oldHours: 80 };
+  const filingFeed = [d.sec, d.nasdaq].filter((x) => x?.generated).sort((a, b) => String(b.generated).localeCompare(String(a.generated)))[0];
   const kpis = [
-    ["Companies tracked", nf(total), added.n ? `${priceNote} · ${nf(added.n)} added through onboarding` : priceNote],
-    ["Unusual moves", nf(s ? rows.filter((c) => Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 2).length : null), "2σ or more today"],
-    ["Signals", nf(s ? s.alertsTotal ?? s.alerts?.length ?? 0 : null), "price and news alerts"],
-    ["News stored", nf(nq.total ?? d.news?.totalStored ?? null), `${nf(nq.issuerLinked ?? null)} linked to the issuer`],
-    ["Filings & notices", nf(filings), "SEC EDGAR + Nasdaq Nordic"],
-    ["Economic series", nf(series), "EIA, FRED, World Bank and more"],
+    ["Companies tracked", nf(total), added.n ? `${priceNote} · ${nf(added.n)} added through onboarding` : priceNote,
+      kpiSpec("Companies tracked", total, "SW-LISTING-IDENTITY", "Stockwatch registry with listing identity (ESMA FIRDS, OpenFIGI, GLEIF)", d.signals, day2,
+        "Listings in the Stockwatch registry plus companies added through onboarding; " + priceNote + ".", ["Listing identity sources (ESMA FIRDS, OpenFIGI, GLEIF, exchange references)", "Stockwatch registry and onboarding", "This card"])],
+    ["Unusual moves", nf(unusual), "2σ or more today",
+      kpiSpec("Unusual moves", unusual, "SW-SCAN-YAHOO", "Hourly price scan (end-of-session prices)", s, day2, "Companies whose latest move is at least 2σ from their own normal day.", SCAN_LINEAGE)],
+    ["Signals", nf(alerts), "price and news alerts",
+      kpiSpec("Signals", alerts, "SW-SCAN-YAHOO", "Hourly price scan plus company news", s, day2, "Price and news alerts raised by the hourly scan.", SCAN_LINEAGE)],
+    ["News stored", nf(stored), `${nf(nq.issuerLinked ?? null)} linked to the issuer`,
+      kpiSpec("News stored", stored, "SW-NEWS", "Company news and disclosure metadata (Oslo NewsWeb, MFN, news feeds)", d.news, { freshHours: 3, oldHours: 26 },
+        "Headlines and disclosures stored as metadata with outbound links; article text is not republished.", ["Publisher feeds and exchange disclosure services", "Issuer matching, duplicate and routine filtering", "news-latest.json", "This card"])],
+    ["Filings & notices", nf(filings), "SEC EDGAR + Nasdaq Nordic",
+      kpiSpec("Filings & notices", filings, "SW-SEC", "SEC EDGAR and Nasdaq Nordic company notices", filingFeed, { freshHours: 26, oldHours: 72 },
+        "SEC filings index items plus Nasdaq Nordic company notices.", ["SEC EDGAR filings index; Nasdaq Nordic notices", "Stockwatch collectors", "sec-filings.json and nasdaq-nordic-notices.json", "This card"])],
+    ["Economic series", nf(series), "EIA, FRED, World Bank and more",
+      kpiSpec("Economic series", series, "SW-OFFICIAL-MACRO", "Official statistics (EIA, FRED, ECB, Eurostat, World Bank and more)", d.econ, { freshHours: 26, oldHours: 72 },
+        "Number of official economic series in the published feeds; attribution per series.", ["Official statistics APIs", "Stockwatch open-data job (weekdays) with dated archive", "economic-feeds.json and open-data.json", "This card"])],
   ];
   $("sw2-kpis").innerHTML = kpis.map(([l, v, m]) => `<div class="sw2-kpi"><p class="nk-label">${esc(l)}</p><p class="nk-value">${v}</p><p class="nk-source">${esc(m)}</p></div>`).join("");
+  [...$("sw2-kpis").children].forEach((node, i) => kitFoot(node, kpis[i][3]));
+}
+/* Kit v2.1 card contract: freshness chip + Data button (source, terms, register permissions, archive, lineage). */
+const KIT_SOURCES = "kit/v2/sources.json";
+const SCAN_LINEAGE = ["Exchange closing prices via the hourly price scan", "Per-company change, sigma and volume ratio", "signals.json", "This card"];
+function kitFoot(node, spec) {
+  if (!node || !spec || !window.NordlCards) return;
+  const f = document.createElement("div");
+  f.className = "sw2-kpi-foot";
+  f.append(spec.observedAt ? window.NordlCards.freshChip(spec) : document.createElement("span"), window.NordlCards.dataButton(spec, { sourcesUrl: KIT_SOURCES }));
+  node.append(f);
+}
+function kpiSpec(label, value, sourceId, source, feed, fresh, note, lineage) {
+  return { label, value: typeof value === "number" ? value : NaN, unit: "", digits: 0, observedAt: feed?.generated, collectedAt: feed?.generated, fresh,
+    data: { sourceId, source, sourceUrl: "https://stocks.nordl.dev/", note, lineage } };
 }
 function renderHero(d) {
   const s = Array.isArray(d.signals?.companies) ? d.signals : null;
@@ -139,6 +169,9 @@ function renderHero(d) {
   $("sw2-breadth").innerHTML = `<p class="nk-label">Breadth · ${nf(rows.length)} companies in the hourly scan</p>`
     + `<div class="sw2-bar" role="img" aria-label="${up} up, ${flat} unchanged, ${down} down"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
     + `<div class="sw2-bar-l"><span><b>${up}</b> up</span><span><b>${flat}</b> unchanged</span><span><b>${down}</b> down</span></div>`;
+  kitFoot($("sw2-breadth"), { label: "Breadth", value: up, unit: "up of " + rows.length, digits: 0, observedAt: s.generated, collectedAt: s.generated, fresh: { freshHours: 26, oldHours: 80 },
+    data: { sourceId: "SW-SCAN-YAHOO", source: "Hourly price scan (end-of-session prices)", sourceUrl: "https://stocks.nordl.dev/",
+      note: `${up} up, ${flat} unchanged, ${down} down; ${sessionLabel(s, session)}.`, lineage: SCAN_LINEAGE } });
 
   const fresh = $("sw2-fresh");
   const age = (Date.now() - Date.parse(s.generated)) / 36e5;
