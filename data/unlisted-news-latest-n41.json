@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-15T03:20:59.816255+00:00",
+  "attemptedAt": "2026-12-15T04:12:28.363432+00:00",
   "items": [
     {
       "id": "web-67376fc264872efda1ccf28d55f572038b3faa7ed9ca8a9d84d730f719e47e07",
@@ -883,6 +883,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-89ec3a2ed6a6326c1ac65a69bad9a76e14a6a5749474b1dcb0660e7fe15f752c",
+      "company": "quantum-systems",
+      "date": "2026-12-09T15:51:29+00:00",
+      "category": "General",
+      "title": "MIT to site a Google quantum computer at its new Quantum Systems Laboratory",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSWppZVJreU9rMzBubncxSy1EYkZleDA2dFpEaWtISjJ3b1VjWGtOUjgtTS1Nc0NYZjRpVkh0ckhxS25fSC1EVXRTb2hSM1ZIbWl4cVRmMlo0TWtfSXd0NUR2c1BoSHVicHdiOWp2YzdTdFFTRVJBb1BwUW8yemhEUnVNYjNrOUdiOVhTZzFpcndpazVzRVF3dzFHSTNmZ1ZBc3U2QjBidGg?oc=5",
+      "publisher": "MIT Physics",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-618640a3280020e596b795e4dae21c106bdfbcfb5dfacad7197b1113a19079fb",
       "company": "quantum-systems",
       "date": "2026-12-09T12:03:51+00:00",
@@ -890,17 +901,6 @@
       "title": "Google Quantum Computer to be Installed at MIT’s New Quantum Systems Laboratory",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRTBwSlJrNzVMc2VEMEJmWEg4Mm8wWnRYaVhOUUNDQXhWQnBhRnE0X1lURDV0MDdTTm1IVVRyTUxjVHI2VXVoSjVDWTJCRUVwT2pyS0pET01CRU41RjM1Zkp1MzRqTDhDdnl0czh1YWEwRnNQRWNYZzR2ZnJjSXhFSDJSWnlwSmExQ0tkTV9XUmRNUGhGUVBzeFljYmg0dThWMzRMQ1FlMGEwTm5DbGh4TGxyQW9GUEpxSjV2Zw?oc=5",
       "publisher": "The Quantum Insider",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-bae978bb79d68faa764953e244c0fede9c771295cb5865669ee2635b02552a81",
-      "company": "quantum-systems",
-      "date": "2026-12-09T11:30:00+00:00",
-      "category": "General",
-      "title": "MIT to site a Google quantum computer at its new Quantum Systems Laboratory",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZ1k4OWdPcnZLNXFZNjVPNjgtRHdxdEJsMVFIbVpwOGZ0LUNlOUJ2NTZEcWJHT3NhcjdScmp3ZVlxQ1EySklaeU9oV21qZ3pkbFZ3SEp6YmlDSGMzTW53WDFkR2ZMcXN2ZS02VTd6ZUVzYWhKODNOckVKVEctRnZoM3RfeUk5YktmUTFqcDVnVk5PZzNiblh4bm9n?oc=5",
-      "publisher": "MIT News",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1247,136 +1247,114 @@
       "retainedReferences": 10
     },
     "sitegeist": {
-      "status": "provider_http_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "sit": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "anybotics": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "retainedReferences": 2
     },
     "exotec": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 10,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
+      "retainedReferences": 10
     },
     "saga": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 2
     },
     "wandercraft": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "retainedReferences": 2
     },
     "1x": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "robco": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 2
     },
     "lovable": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 3,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 3
     },
     "mistral": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 15
     },
     "helsing": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "retainedReferences": 2
     },
     "monumental": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "iceye": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 12,
+      "retainedReferences": 15
     },
     "quantum-systems": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 11,
+      "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 8,
+      "retainedReferences": 15
     },
     "rocsys": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 15
     },
     "sykehusbygg-hf": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "bane-nor-sf": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "consto": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
