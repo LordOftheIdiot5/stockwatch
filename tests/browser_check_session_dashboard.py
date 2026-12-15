@@ -20,6 +20,10 @@ def run(browser, width):
     assert "today" not in page.inner_text("#sw2-comm").lower()
     assert "today" not in page.inner_text("#sw2-coverage").lower()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), width
+    if width == 1440:
+        page.evaluate("document.documentElement.style.zoom='200%'")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        page.evaluate("document.documentElement.style.zoom=''")
     nav = page.locator(".sw2-nav")
     drawer = page.locator("#sw2-drawer")
     menu = page.locator(".sw2-menu")

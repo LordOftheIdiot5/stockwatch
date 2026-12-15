@@ -228,7 +228,7 @@ h2{font-size:clamp(20px,1.6vw,24px);font-weight:600;margin:4px 0 6px}
 .sw2-chips button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--nk-line-2);background:transparent;color:var(--nk-body);font:600 13px var(--nk-head);cursor:pointer}
 .sw2-chips button span{font:500 11.5px var(--nk-mono);color:var(--nk-faint)}
 .sw2-chips button[aria-pressed=true]{background:#132a3d;border-color:var(--nk-accent);color:var(--nk-text)}
-.sw2-news{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:0 32px}
+.sw2-news{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 32px}
 .sw2-news li{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-top:1px solid var(--nk-line);min-width:0}
 .sw2-news .co{font:600 12.5px var(--nk-mono);color:var(--nk-accent);text-transform:none}
 .sw2-news .hl{color:var(--nk-text);font-weight:500;line-height:1.4}
@@ -335,4 +335,19 @@ h2{font-size:clamp(20px,1.6vw,24px);font-weight:600;margin:4px 0 6px}
  #session-latest span{font-size:14px}
  .sw2-data .sw2-hero-kpis .sw2-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .menu-filter input{font-size:16px}
+}
+
+/* The content area also narrows when magnified alongside the desktop sidebar. */
+.sw2-main:has(>.session-overview){container-type:inline-size}
+@container (max-width:740px){
+ .session-overview .sw2-hero-grid,.session-overview .sw2-hero-grid.is-globe{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "board" "stories" "links" "map";gap:14px}
+ .sw2-split{grid-template-columns:minmax(0,1fr)}
+ .sw2-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sw2-comm{overflow-wrap:anywhere}
+}
+@container (max-width:520px){
+ .sw2-heat{grid-template-columns:minmax(0,1fr)}
+ .sw2-sector--wide{grid-column:auto}
+ .sw2-legend{display:none}
+ .session-side a{flex-direction:column;align-items:start;gap:4px}
 }

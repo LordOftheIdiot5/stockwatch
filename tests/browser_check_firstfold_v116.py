@@ -34,8 +34,16 @@ def main():
        heat=page.locator('.sw98-market-secondary .sw-ws-heatmap')
        coverage=page.locator('.sw98-market-secondary .sw110d-market-coverage')
        watch=page.locator('.sw98-market-secondary .sw99-watchlist')
-       box={k:v.bounding_box() for k,v in [('chart',chart),('summary',summary),
-         ('news',news),('heat',heat),('coverage',coverage),('watch',watch)]}
+       # Read all bounds in one layout. Separate protocol calls can straddle
+       # a font or data reflow and report different tops for the same grid row.
+       panels = dict(chart=chart, summary=summary, news=news, heat=heat,
+                     coverage=coverage, watch=watch)
+       for panel in panels.values():
+        panel.wait_for(state="visible")
+       page.evaluate("document.fonts.ready.then(() => true)")
+       box=page.evaluate("""panels => Object.fromEntries(
+         Object.entries(panels).map(([key,node]) => [key,node.getBoundingClientRect().toJSON()])
+       )""", {key: panel.element_handle() for key,panel in panels.items()})
        assert all(box.values()),box
        assert abs(box['chart']['y']-box['summary']['y'])<7
        assert abs(box['chart']['y']-box['news']['y'])<7
