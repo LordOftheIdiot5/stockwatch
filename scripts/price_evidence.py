@@ -6,7 +6,7 @@ supplied by the existing watchlist/scanner; no MIC is guessed from a suffix.
 """
 from collections import Counter
 from datetime import date
-from price_freshness import comparison_date, price_quality, number
+from price_freshness import coverage_date, completed_quality, scan_clock, number
 
 QUALITY = ("comparable", "unconfirmed", "older", "no_volume", "unavailable")
 AGE = ("targetDate", "oneDay", "twoToThreeDays", "fourToSevenDays", "eightPlusDays", "unknownOrFuture")
@@ -34,7 +34,8 @@ def age_bucket(row, target):
 
 
 def build(snapshot, watchlist, now):
-    target = comparison_date(now)
+    at = scan_clock(snapshot, now)
+    target = coverage_date(snapshot, now)
     by_ticker = {r["ticker"]: r for r in snapshot.get("companies", []) if r.get("ticker")}
     diag = (snapshot.get("priceDiagnostics") or {}).get("byExchange") or {}
     grouped = {}
@@ -52,7 +53,7 @@ def build(snapshot, watchlist, now):
         if (row or entry).get("mic") or entry.get("mic"):
             bucket["micProvided"] += 1
             mic_provided += 1
-        status = price_quality(row, target)
+        status = completed_quality(row, target, at)
         bucket["quality"][status] += 1
         if row and number(row.get("close")) and row["close"] > 0:
             bucket["priced"] += 1
@@ -84,8 +85,8 @@ def build(snapshot, watchlist, now):
         "micMissing": total - mic_provided,
         "ageCalendarDays": {key: global_ages[key] for key in AGE},
         "byExchange": result,
-        "method": ("Conservative common 22:00 UTC weekday comparison date; "
-                   "not a venue-specific exchange close or holiday calendar. "
+        "method": ("Most common completed weekday at scan time with per-venue close checks; "
+                   "unknown venues use 22:00 UTC. Holidays are not modelled. "
                    "Calendar-day ages refer to retained quote dates, not the age of provider HTTP responses. "
                    "MICs are counted only when explicitly supplied; no implied venue certification. "
                    "Source outcomes describe the current provider response versus retained data.")

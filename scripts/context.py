@@ -259,7 +259,7 @@ def individual_pair_move(data, ticker, currency, matched_stamp):
     change = 100 * (valid[matched_stamp] / valid[prior] - 1)
     if not math.isfinite(change):
         return None
-    return {"date": day, "previousDate": previous_day,
+    return {"date": day, "previousDate": previous_day, "previousClose": valid[prior],
             "changePct": round(change, 6), "method": "individual_daily_closes"}
 
 

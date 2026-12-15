@@ -392,6 +392,15 @@ def market_baseline(companies, previous, now):
     return None, size if session == expected else 0, expected, None
 
 
+def reference_symbols(root):
+    """Only attach reviewed links to unchanged registry records. No quote requests."""
+    rows = load(root / "data" / "listing-coverage-v1.json").get("records", [])
+    known = {r["id"]: r for r in rows}
+    refs = json.loads((root / "scripts" / "reference-symbols.json").read_text(encoding="utf8"))
+    return {r["listingId"]: {k: v for k, v in r.items() if k != "listingId"} for r in refs
+            if all(known.get(r["listingId"], {}).get(k) == r[k] for k in ("name", "mic"))}
+
+
 def main() -> int:
     config = json.loads((ROOT / "watchlist.json").read_text(encoding="utf-8"))
     watchlist = config["tickers"]
@@ -682,6 +691,7 @@ def main() -> int:
         "priceDiagnostics": {**price_diagnostics(companies,price_reasons,target), "venueSessionProbe": session_probe.result()},
         "languages": sorted({l for _, ls in queries for l in ls}),
         "companies": companies,
+        "referenceSymbols": reference_symbols(ROOT),
         "alerts": sorted(alerts, key=lambda a: (
             not a["fresh"], a["kind"], -(a.get("material") or 0)
         ))[:MAX_ALERTS_SHOWN],

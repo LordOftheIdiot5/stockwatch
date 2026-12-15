@@ -1,5 +1,5 @@
 // Stocks & sectors (new design): one screener over every tracked listing.
-import { priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js?v=2h1";
+import { quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js?v=2h2";
 
 const PAGE = 150;
 const state = { q: "", venue: "", sector: "", cov: "", quick: "", sort: "move", dir: "desc", shown: PAGE };
@@ -22,7 +22,7 @@ function value(u, key, date, news) {
 async function main() {
   drawer();
   const d = await loadAll({ signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
-    ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json",
+    context: "data/context.json", ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json",
     fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json" });
   fresh($("pg-fresh"), d.signals?.generated);
   const all = universe(d), date = sessionDate(d.signals);
@@ -30,7 +30,7 @@ async function main() {
   for (const x of [...(d.news?.items || []), ...(d.newsU?.items || [])]) if (Date.parse(x.published) >= cut && x.identityTier !== "review_candidate") news.set(x.ticker, (news.get(x.ticker) || 0) + 1);
   $("st-date").textContent = sessionLabel(d.signals, date);
   const nMs = all.filter((u) => u.ms).length;
-  $("st-lede").textContent = `${nf(all.length)} tracked listings on ${nf(new Set(all.map((u) => u.venue)).size)} exchanges. ${nf(all.filter((u) => u.c).length)} have a daily price from the hourly scan${nMs ? `, ${nf(nMs)} an end-of-day close` : ""}; the rest link to their exchange's own price display.`;
+  $("st-lede").textContent = `${nf(all.length)} tracked listings on ${nf(new Set(all.map((u) => u.venue)).size)} exchanges. ${nf(all.filter((u) => u.c).length)} have a daily price from the hourly scan${nMs ? `, ${nf(nMs)} a separate dated price` : ""}; follow the links for other prices.`;
 
   const params = new URLSearchParams(location.search);
   state.sector = params.get("sector") || ""; state.venue = params.get("venue") || ""; state.q = params.get("q") || "";
@@ -72,7 +72,9 @@ async function main() {
     const favs = favorites.get();
     $("st-rows").innerHTML = rows.slice(0, state.shown).map((u) => {
       const c = u.c, live = c && c.date === date, move = live ? c.changePct : null;
-      const price = priceCell(c || u.ms);
+      const price = !c && !u.ms && quoteLink(u)
+        ? `<a href="${esc(quoteLink(u))}" target="_blank" rel="noopener noreferrer">View price ↗<small style="display:block">Yahoo · ${esc(u.quoteSymbol)}</small></a>`
+        : priceCell(c || u.ms);
       return `<tr><td><button type="button" class="star${favs.has(u.id) ? " on" : ""}" data-fav="${esc(u.id)}" aria-pressed="${favs.has(u.id)}" aria-label="${favs.has(u.id) ? "Remove" : "Add"} ${esc(u.name)} ${favs.has(u.id) ? "from" : "to"} the watchlist">★</button></td>`
         + `<td><a href="${companyUrl(u.id)}">${esc(u.name)}</a><span>${esc(c?.ticker || u.symbol || "")}</span></td><td>${esc(u.venue || "")}</td><td class="hide-s">${esc(u.sector || "")}</td>`
         + `<td class="n">${price}</td><td class="n">${move !== null ? `<b class="${move >= 0 ? "up" : "down"}" style="background:${moveColor(move)};padding:2px 6px;border-radius:4px;color:#fff">${esc(pct(move, 2))}</b>` : c ? `<span class="muted">${esc(day(c.date))}</span>` : ""}</td>`

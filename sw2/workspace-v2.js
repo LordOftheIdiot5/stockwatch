@@ -1,5 +1,5 @@
 // Market workspace (new design): watchlist, snapshot, movers, sectors, indices, economic chart, coverage, filings.
-import { priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js?v=2h1";
+import { quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js?v=2h2";
 
 const COVERAGE = "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2";
 
@@ -9,7 +9,9 @@ function renderWatch(all, newsCount) {
   $("ws-watch-n").textContent = rows.length ? `${rows.length} saved in this browser` : "";
   $("ws-watch").innerHTML = rows.length ? `<table class="cp-table ws-wtable"><tbody>${rows.map((u) => {
     const c = u.c, move = c && num(c.changePct) !== null ? c.changePct : null;
-    const price = priceCell(c || u.ms);
+    const price = !c && !u.ms && quoteLink(u)
+      ? `<a href="${esc(quoteLink(u))}" target="_blank" rel="noopener noreferrer">View price ↗ · Yahoo</a>`
+      : priceCell(c || u.ms);
     return `<tr><td><button type="button" class="star on" data-fav="${esc(u.id)}" aria-label="Remove ${esc(u.name)} from the watchlist">★</button></td>`
       + `<td><a href="${companyUrl(u.id)}">${esc(u.name)}</a><span>${esc(u.venue || "")}</span></td><td class="n">${price}</td>`
       + `<td class="n">${move !== null ? `<b style="color:${move >= 0 ? "var(--nk-up)" : "var(--nk-down)"}">${esc(pct(move, 2))}</b>` : ""}</td>`
@@ -114,7 +116,7 @@ function renderFilings(d) {
 async function main() {
   drawer();
   const d = await loadAll({ signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
-    ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json", econ: "data/economic-feeds.json",
+    context: "data/context.json", ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json", econ: "data/economic-feeds.json",
     open: "data/open-data.json", taiex: "data/global-indices-v1.json", formosa: "data/global-index-formosa.json", tpex: "data/global-index-tpex.json", cov: COVERAGE });
   fresh($("pg-fresh"), d.signals?.generated);
   const all = universe(d);
