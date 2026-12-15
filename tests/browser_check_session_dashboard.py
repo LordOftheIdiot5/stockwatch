@@ -61,6 +61,10 @@ def source_states(browser):
     assert "Last available" in page.text_content("#sw2-date")
     assert "2 of 4" in page.inner_text("#sw2-breadth")
     assert "Older" not in page.inner_text("#session-board")
+    missing = page.locator('#sw2-heat a[data-t="D"]')
+    assert "price unavailable" in missing.get_attribute("aria-label")
+    missing.focus()
+    assert "price unavailable" in page.inner_text("#sw2-tip")
     assert "retained" in page.inner_text("#session-board")
     data["companies"] = [dict(ticker="X", name="Undated", changePct=5)]
     page.reload(wait_until="domcontentloaded")

@@ -658,21 +658,25 @@ function renderHeat(d) {
   const s = d.signals, box = $("sw2-heat");
   if (!s?.companies?.length) { box.innerHTML = '<p class="sw2-empty">Prices are not available right now.</p>'; return; }
   const date = sessionDate(s);
+  const comparable = c => date && c.date === date && num(c.changePct) !== null && c.priceStatus !== "unavailable";
+  const missing = c => "No comparable change" +
+    (validSession(c.date) && num(c.close) !== null ? " · last price " + longDay(c.date) : " · price unavailable");
   const by = new Map();
   for (const c of s.companies) { if (!by.has(c.sector)) by.set(c.sector, []); by.get(c.sector).push(c); }
   const groups = [...by].map(([sector, list]) => {
-    const live = list.filter(c => date && c.date === date && num(c.changePct) !== null && c.priceStatus !== "unavailable");
+    const live = list.filter(comparable);
     return { sector, list: list.sort((a, b) => (b.changePct ?? -99) - (a.changePct ?? -99)), med: median(live.map((c) => c.changePct)) };
   }).sort((a, b) => b.list.length - a.list.length);
   box.innerHTML = groups.map((g) => `<div class="sw2-sector${g.list.length >= 12 ? " sw2-sector--wide" : ""}"><div class="sw2-sector-head"><h3>${esc(g.sector)}</h3><span>${esc(pct(g.med))} · ${g.list.length}</span></div><div class="sw2-tiles">`
     + g.list.map((c) => {
-      const stale = !date || c.date !== date || c.priceStatus === "unavailable" || num(c.changePct) === null;
-      return `<a class="sw2-tile" href="${companyUrl(c.ticker)}" data-t="${esc(c.ticker)}"${stale ? " data-stale" : ""} style="background-color:${moveColor(stale ? null : c.changePct)}" aria-label="${esc(c.name)} ${esc(pct(c.changePct, 2))}${stale ? ", last price " + esc(day(c.date)) : ""}"><b>${esc(c.ticker.split(".")[0])}</b><span>${stale ? "–" : esc(pct(c.changePct))}</span></a>`;
+      const stale = !comparable(c);
+      return `<a class="sw2-tile" href="${companyUrl(c.ticker)}" data-t="${esc(c.ticker)}"${stale ? " data-stale" : ""} style="background-color:${moveColor(stale ? null : c.changePct)}" aria-label="${esc(c.name)} ${esc(stale ? missing(c) : pct(c.changePct, 2))}"><b>${esc(c.ticker.split(".")[0])}</b><span>${stale ? "–" : esc(pct(c.changePct))}</span></a>`;
     }).join("") + "</div></div>").join("");
   const byT = new Map(s.companies.map((c) => [c.ticker, c]));
-  const tipFor = (c) => `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)}<br><span class="m">${esc(nf(c.close, 2))} ${esc(c.currency)} · ${esc(pct(c.changePct, 2))}</span>`
+  const tipFor = (c) => !comparable(c) ? `<strong>${esc(c.name)}</strong>${esc(missing(c))}` :
+    `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)}<br><span class="m">${esc(nf(c.close, 2))} ${esc(c.currency)} · ${esc(pct(c.changePct, 2))}</span>`
     + (num(c.excessSigma ?? c.sigma) !== null ? `<br>${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move · volume ${esc(nf(c.rvol, 1))}× usual` : "")
-    + (c.date !== date ? `<br>Last price ${esc(day(c.date))} (outside this session)` : "");
+    + (c.priceStatus === "retained" ? "<br>Retained reading" : "");
   box.addEventListener("pointermove", (e) => { const a = e.target.closest(".sw2-tile"); if (!a) return hideTip(); showTip(tipFor(byT.get(a.dataset.t)), e.clientX, e.clientY); });
   box.addEventListener("pointerleave", hideTip);
   box.addEventListener("focusin", (e) => { const a = e.target.closest(".sw2-tile"); if (!a) return; const r = a.getBoundingClientRect(); showTip(tipFor(byT.get(a.dataset.t)), r.left, r.bottom); });
