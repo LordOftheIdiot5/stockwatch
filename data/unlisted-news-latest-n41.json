@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-15T21:00:32.036375+00:00",
+  "attemptedAt": "2026-12-15T21:49:32.561432+00:00",
   "items": [
     {
       "id": "web-186371579b5e0a1f0a506bcd7113f6c9649725f0a87c0b4a4aa37658ec69c5d0",
@@ -773,6 +773,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-93b24eac9454e52ecc30beb8e8bb3b4f85967310ddb96bd0ba2a7aada0ceb7cd",
+      "company": "quantum-systems",
+      "date": "2026-12-15T21:12:55+00:00",
+      "category": "General",
+      "title": "Quantum Systems JV produces 10,000 drones for Ukraine",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObTF3RUh0OTNUdkYyOG0zQVlLMFRjTGxJcDU2dGpGd1RVVnA2VWUwVzk2YmVCMDltY2ZsQUQ5TDRNdS1vN19lVkUtbzkwQ0MybTJxaGsxSXFUUktSREZoMzFPMUVPaDd1VURBX3N3SFpES0ZOMkFYdl9JS1lOOXBYb0hmN3hWRHZtdUQ2UklxcHBscFB2N2pWRmtxeVc3Zw?oc=5",
+      "publisher": "Asia Pacific Defence Reporter",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-88a127db7da00cc0503277b08145587ff1014f805702a7435eefc8578d7f1e81",
       "company": "quantum-systems",
       "date": "2026-12-15T04:00:00+00:00",
@@ -927,20 +938,9 @@
       "dateType": "reported publication time"
     },
     {
-      "id": "web-757ee9f97ae3c4b1a657cee0ce6421c35b91b33af7c4ae6f010d3371503ec03d",
-      "company": "quantum-systems",
-      "date": "2026-12-09T16:51:35+00:00",
-      "category": "General",
-      "title": "French Scientists Define Partitions For Non-factor Quantum Systems",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB1Tk5Ta3NJelBKWWxmOW9yNThBbDhXUE5mU09PQkY0VTcweEp0YWFjTUotYnFONG1xWm5EVVZYVEVLZGRSXzg4NTludkZ0eXV2dkxtVWktM3lpRmQtWjc2ZWg0TG1tV2k4Q2F0Z2JTOTBtbWVVclc0SU5VSGo?oc=5",
-      "publisher": "Quantum Zeitgeist",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
       "id": "web-7c798e63625fb3b81c073f9b023c828d107efb948218b9070f30c0bcbfd459a0",
       "company": "alice-bob",
-      "date": "2026-12-15T11:37:30+00:00",
+      "date": "2026-12-15T11:44:29+00:00",
       "category": "General",
       "title": "FeMoco Simulation Needs 6,808 Qubits With Alice & Bob’s Cat Qubits",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1zakF0dHVnT0M5aEd3U1diejlkV00tMVN4aXdfcHpFNWVzSEpxcmhEU0tmNHVIQUgzdnJDeE82TU82SklyZTktTHlTQTZQMEZvNl9BZnZuRFliZVZERkg5cEd4S2ZzOFVTVTB3V0h0OA?oc=5",
@@ -1340,64 +1340,54 @@
       "retainedReferences": 0
     },
     "iceye": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 15,
+      "retainedReferences": 15
     },
     "quantum-systems": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 8,
+      "retainedReferences": 15
     },
     "alice-bob": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 8,
+      "retainedReferences": 15
     },
     "rocsys": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 15
     },
     "sykehusbygg-hf": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "bane-nor-sf": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "consto": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
