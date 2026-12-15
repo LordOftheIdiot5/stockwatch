@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-15T01:18:02+00:00",
+  "generated": "2026-12-15T03:19:45+00:00",
   "comparisonDate": "2026-12-14",
   "totalListings": 500,
   "candidates": [
@@ -6549,6 +6549,24 @@
       ]
     },
     {
+      "id": "1913.HK",
+      "name": "Prada",
+      "venue": "HKSE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-15",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "KCR.HE",
       "name": "Konecranes",
       "venue": "Helsinki",
@@ -6803,24 +6821,6 @@
       ]
     },
     {
-      "id": "ANDF.OL",
-      "name": "Andfjord Salmon",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-14",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
       "id": "AUSS.OL",
       "name": "Austevoll Seafood",
       "venue": "Oslo",
@@ -6906,24 +6906,6 @@
       "needsDailyVerification": true,
       "reasons": [
         "older_than_comparison_date",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "CLOUD.OL",
-      "name": "Cloudberry",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-14",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]
@@ -7111,24 +7093,6 @@
     {
       "id": "KLDVK.OL",
       "name": "Kaldvik",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-14",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "NOHAL.OL",
-      "name": "Nordic Halibut",
       "venue": "Oslo",
       "group": "monitored",
       "lastSavedDate": "2026-12-14",
@@ -7471,24 +7435,6 @@
     {
       "id": "WWI.OL",
       "name": "Wilh. Wilhelmsen",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-14",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "YAR.OL",
-      "name": "Yara",
       "venue": "Oslo",
       "group": "monitored",
       "lastSavedDate": "2026-12-14",
@@ -8945,9 +8891,60 @@
       ]
     },
     {
-      "id": "1913.HK",
-      "name": "Prada",
-      "venue": "HKSE",
+      "id": "ANDF.OL",
+      "name": "Andfjord Salmon",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-14",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "CLOUD.OL",
+      "name": "Cloudberry",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-14",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "NOHAL.OL",
+      "name": "Nordic Halibut",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-14",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "YAR.OL",
+      "name": "Yara",
+      "venue": "Oslo",
       "group": "monitored",
       "lastSavedDate": "2026-12-14",
       "lastSavedKind": "scanner",
