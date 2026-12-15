@@ -44,7 +44,7 @@ function draw(reset=false){
   title.append(link);card.append(node("small",r.kind,"nk-label"),title,node("p",r.detail));out.append(card);
  }
  if(!matches.length)out.append(node("p",q.value.trim()?"No matching records in available indexes.":"Search by name, identifier, topic or route.","nk-source"));
- $("sr-page").textContent=matches.length?(page*size+1)+"–"+Math.min((page+1)*size,matches.length)+" of "+nf(matches.length):"No results";
+ $("sr-page").textContent=matches.length?(page*size+1)+"–"+Math.min((page+1)*size,matches.length)+" of "+nf(matches.length):q.value.trim()?"No results":"";
  $("sr-prev").disabled=page===0;$("sr-next").disabled=(page+1)*size>=matches.length;
 }
 function save(){const url=new URL(location.href);if(q.value.trim())url.searchParams.set("q",q.value);else url.searchParams.delete("q");if(kind.value!=="all")url.searchParams.set("kind",kind.value);else url.searchParams.delete("kind");history.replaceState(null,"",url);}
