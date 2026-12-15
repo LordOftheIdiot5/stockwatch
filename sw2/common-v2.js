@@ -102,6 +102,41 @@ export function sessionLabel(s, date = sessionDate(s)) {
 const MIC_VENUE = { XETR: "XETRA", XSWX: "SIX Swiss", XZAG: "Zagreb", XIST: "Istanbul", XNYS: "New York", XNAS: "New York", XKRX: "Seoul", XTKS: "Tokyo", XSHG: "Shanghai", XNSE: "Mumbai", XTSE: "Toronto" };
 /** End-of-day closes for listings the hourly scan does not price, newest per listing, with their source:
  * Cboe Europe (CEUX order-book close; End of Day Data, Cboe named) and Marketstack (free plan). */
+// The spread feed already contains individual observations for these exact
+// listings. Never derive a close from a ratio, another class or another venue.
+const pairListings = [
+  ["ATCO", "ST", "XSTO", "SEK"], ["ERIC", "ST", "XSTO", "SEK"],
+  ["SKF", "ST", "XSTO", "SEK"], ["MAERSK", "CO", "XCSE", "DKK"]
+];
+export function pairReferences(context) {
+  const rows = [];
+  if (!Array.isArray(context?.shareClasses)) return rows;
+  for (const [base, suffix, mic, currency] of pairListings) {
+    const matches = context.shareClasses.filter(p => p?.a === base+"-A."+suffix && p.b === base+"-B."+suffix);
+    if (matches.length !== 1) continue;
+    const p = matches[0], date = p.priceDate;
+    const retained = p.observationStatus === "retained";
+    if (p.currency !== currency || !validSession(date) || (!retained && (p.observationStatus !== "reported" ||
+        p.latestPairEligible !== true || p.aLatestDate !== date || p.bLatestDate !== date))) continue;
+    for (const side of ["a","b"]) {
+      const r = {listingId:"ref:"+mic+":"+base+" "+side.toUpperCase(), mic, date, currency,
+        close:p[side+"Price"], src:"Share class", priceStatus:retained ? "retained" : "reported", reference:true};
+      if (!priced(r)) continue;
+      const move = p[side+"DailyMove"];
+      if (move?.date === date && move.method === "individual_daily_closes") {
+        r.previous = priorClose({...r, previous:{date:move.previousDate,close:move.previousClose}});
+      }
+      rows.push(r);
+    }
+  }
+  return rows;
+}
+export function quoteLink(u) {
+  const sym = u?.quoteSymbol;
+  return typeof sym === "string" && /^[A-Z0-9-]{1,32}\.(OL|ST|CO|AS|HE)$/.test(sym)
+    ? "https://finance.yahoo.com/quote/" + encodeURIComponent(sym) + "/" : null;
+}
+
 export function eodRows(d) {
   const by = new Map();
   for (const [doc, src] of [[d.ms, "Marketstack"], [d.cb, "Cboe Europe"]]) for (const r of doc?.rows || []) {
@@ -119,10 +154,16 @@ export function eodRows(d) {
       }
     }
   }
+  for (const r of pairReferences(d.context)) {
+    const o = by.get(r.listingId);
+    if (!o || (o.mic === r.mic && o.currency === r.currency && o.date < r.date)) by.set(r.listingId,r);
+  }
   return [...by.values()];
 }
 /** One line on where an end-of-day close comes from. */
-export const eodNote = (r) => r?.src === "Cboe Europe"
+export const eodNote = (r) => r?.reference
+  ? "Individual daily observation from the Stockwatch share-class feed (Yahoo Finance). It may change during trading."
+  : r?.src === "Cboe Europe"
   ? "End-of-day close on Cboe Europe (source: Cboe Europe). Cboe's close for this listing, not the primary exchange's official close. Not a live quote."
   : "End-of-day close from Marketstack. This listing is refreshed about every 3–4 weeks (free plan), so the close can be weeks old. Not a live quote.";
 /** Every tracked listing with whatever we may show for it: scan price (c), end-of-day close (ms, Cboe or Marketstack), annual figures (fund). */
@@ -133,7 +174,14 @@ export function universe(d) {
   for (const r of d.grid?.records || []) if (!out.has(r.id)) out.set(r.id, { ...r, name: titleCase(r.name), venue: MIC_VENUE[r.mic] || r.market, group: "expansion", c: null });
   for (const [t, c] of sig) if (!out.has(t)) out.set(t, { id: t, name: c.name, venue: c.exchange, sector: c.sector, group: "monitored", c });
   const closes = new Map(eodRows(d).map(r => [r.listingId,r]));
-  for (const u of out.values()) selectQuote(u, closes.get(u.id));
+  for (const u of out.values()) {
+    const ref = d.signals?.referenceSymbols?.[u.id];
+    if (ref && ref.mic === u.mic && titleCase(ref.name) === u.name) {
+      u.quoteSymbol = ref.symbol;
+      u.quoteSegment = ref.segment;
+    }
+    selectQuote(u, closes.get(u.id));
+  }
   for (const f of [...(d.sec?.companies || []), ...(d.fund?.companies || [])]) for (const id of f.listingIds) { const u = out.get(id); if (u && !u.fund) u.fund = f; }
   return [...out.values()];
 }

@@ -1,5 +1,5 @@
 // Stockwatch overview v2 (preview). Reads the same public data files as the classic overview.
-import { sessionLabel, sessionDate, validSession, selectQuote, eodRows, priceText, priced, companyUrl } from "./common-v2.js?v=2h1";
+import { sessionLabel, sessionDate, validSession, selectQuote, eodRows, priceText, priced, companyUrl } from "./common-v2.js?v=2h2";
 const FILES = {
   signals: "data/signals.json", context: "data/context.json", econ: "data/economic-feeds.json",
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",

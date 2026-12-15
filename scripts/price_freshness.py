@@ -26,18 +26,62 @@ def price_quality(row, target):
     if volume==0:return "no_volume"
     return "older" if day<target else "comparable"
 
+SESSION_BASIS = "venue-majority-v1"
+
+
+def scan_clock(snapshot, now):
+    """Anchor close checks to observation time even if the build crosses a cutoff."""
+    try:
+        stamp = datetime.fromisoformat(snapshot["generated"].replace("Z", "+00:00"))
+        if stamp.tzinfo and stamp <= now:
+            return stamp
+    except (KeyError, AttributeError, TypeError, ValueError):
+        pass
+    return now
+
+
+def coverage_date(snapshot, now):
+    """Same venue majority as the scanner, without trusting a supplied comparison date."""
+    from collections import Counter
+    at = scan_clock(snapshot, now)
+    days = Counter(venue_completed_date(r["exchange"], at)
+                   for r in snapshot.get("companies", []) if r.get("exchange"))
+    return max(days, key=lambda d: (days[d], d)) if days else comparison_date(at)
+
+
+def completed_quality(row, target, at):
+    status = price_quality(row, target)
+    if status == "comparable" and (row.get("sessionComplete") is False
+                                  or venue_completed_date(row.get("exchange"), at) != target):
+        return "unconfirmed"
+    return status
+
+
+def pair_complete(p, target, at):
+    if (p.get("latestPairEligible") is not True or p.get("observationStatus") == "retained"
+            or not p.get("currency") or any(p.get(k) != target for k in ("priceDate", "aLatestDate", "bLatestDate"))):
+        return False
+    venues = {"ST": "Stockholm", "OL": "Oslo", "CO": "Copenhagen", "HE": "Helsinki"}
+    return all(venue_completed_date(venues.get(str(p.get(side)).split(".")[-1]), at) == target
+               for side in ("a", "b"))
+
+
 def coverage(snapshot,watchlist,context,now):
-    target=comparison_date(now)
+    at = scan_clock(snapshot, now)
+    target = coverage_date(snapshot, now)
     rows={x["ticker"]:x for x in snapshot.get("companies",[]) if x.get("ticker")}
     counts={k:0 for k in ("comparable","older","no_volume","unconfirmed","unavailable")}
     for entry in watchlist.get("tickers",[]):
-        counts[price_quality(rows.get(entry.get("ticker")),target)]+=1
+        counts[completed_quality(rows.get(entry.get("ticker")),target,at)]+=1
     pairs=context.get("shareClasses") or []
-    eligible=sum(p.get("priceDate")==target and p.get("aLatestDate")==target and p.get("bLatestDate")==target and p.get("latestPairEligible") is True and bool(p.get("currency")) for p in pairs)
+    eligible=sum(pair_complete(p,target,at) for p in pairs)
     total=sum(counts.values())
-    return {"comparisonDate":target,"equities":counts,"total":total,"comparablePairs":eligible,"reportedPairs":len(pairs),
-            "status":"unknown" if not total else "degraded" if counts["comparable"]<total*.9 or eligible<len(pairs) else "coverage_ok",
-            "method":"Conservative 22:00 UTC weekday cutoff; no exchange-specific holidays; not a live-quote guarantee."}
+    stale = now - at > timedelta(hours=26)
+    return {"comparisonDate":target, "basis":SESSION_BASIS, "equities":counts,"total":total,
+            "comparablePairs":eligible,"reportedPairs":len(pairs),
+            "status":"unknown" if not total else "degraded" if stale or counts["comparable"]<total*.9 or eligible<len(pairs) else "coverage_ok",
+            "method":"Most common completed weekday at scan time. Each venue must have closed. Unknown venues use 22:00 UTC. Holidays are not modelled."}
+
 
 def current_alerts(snapshot,now):
     target=comparison_date(now)
