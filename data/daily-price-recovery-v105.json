@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-15T09:06:45+00:00",
+  "generated": "2026-12-15T10:05:59+00:00",
   "comparisonDate": "2026-12-14",
   "totalListings": 500,
   "candidates": [
@@ -7071,6 +7071,24 @@
       ]
     },
     {
+      "id": "ISLAX.OL",
+      "name": "Icelandic Salmon",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-15",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "IWS.OL",
       "name": "IWS",
       "venue": "Oslo",
@@ -8884,23 +8902,6 @@
       "needsDailyVerification": true,
       "reasons": [
         "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "ISLAX.OL",
-      "name": "Icelandic Salmon",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-14",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]
