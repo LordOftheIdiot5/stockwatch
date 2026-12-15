@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-15T13:07:37.896587+00:00",
+  "attemptedAt": "2026-12-15T14:06:50.603289+00:00",
   "items": [
     {
       "id": "web-186371579b5e0a1f0a506bcd7113f6c9649725f0a87c0b4a4aa37658ec69c5d0",
@@ -1325,69 +1325,82 @@
       "retainedReferences": 3
     },
     "mistral": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 15
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "helsing": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 2
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 429
     },
     "monumental": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "iceye": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 14,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "quantum-systems": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 7,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 9,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 3,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "sykehusbygg-hf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "bane-nor-sf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "consto": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
