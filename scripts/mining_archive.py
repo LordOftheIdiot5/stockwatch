@@ -13,7 +13,7 @@ verify : read-only recovery check: every D1 row's object is read from R2, re-has
          rebuilt and re-verified from those bytes alone.
 
 Runs from an operator machine with the owner's wrangler login (nordl-crypto is private, so GitHub runners of this
-repository cannot read it). Usage:
+repository cannot read it). Use Node 22+ with wrangler@4.164.0 in node_modules or NODE_PATH. Usage:
   python scripts/mining_archive.py plan   --crypto D:/nordl/repos/nordl-crypto
   python scripts/mining_archive.py write  --crypto D:/nordl/repos/nordl-crypto --approve <MANIFEST_SHA>
   python scripts/mining_archive.py verify
@@ -22,7 +22,8 @@ import argparse
 import hashlib
 import json
 import re
-import shutil
+import base64
+from contextlib import contextmanager
 import subprocess
 import sys
 import tempfile
@@ -45,7 +46,7 @@ COLS = ("dataset,content_sha,kind,period,name,object_key,byte_count,row_count,fi
 NCOLS = len(COLS.split(","))
 D1_NAME = "nordl-private-research-index"
 BUCKET = "stockwatch-private-market-history"
-WRANGLER = ["npx", "--yes", "wrangler@4.164.0"]
+D1_ID = "9a645cce-930c-4dfa-8db9-c674d9862e3b"
 EXPECTED_FILES = 79          # 70 partitions + manifest, 5 source CSVs + report, README, zip checksums
 EXPECTED_OBSERVATIONS = 25414
 HEX40 = re.compile(r"[0-9a-f]{40}")
@@ -248,24 +249,43 @@ def recovery_check(d1, storage):
 
 # ---------------------------------------------------------------- operator adapters (wrangler, owner login)
 
-def wrangler(args, run=subprocess.run, **kw):
-    proc = run(WRANGLER + args, capture_output=True, cwd=str(ROOT), shell=sys.platform == "win32", **kw)
-    if proc.returncode != 0:
-        tail = (proc.stderr or b"")[-300:].decode("utf-8", "replace")
-        raise RuntimeError("wrangler %s failed: %s" % (" ".join(args[:3]), tail))
-    return proc.stdout
+@contextmanager
+def bindings(writable=False):
+    """Use pinned Wrangler from node_modules or NODE_PATH. No token export, listeners or persistent local data."""
+    config = {"name": "nordl-archive-local", "compatibility_date": "2026-11-20",
+              "workers_dev": False, "preview_urls": False,
+              "r2_buckets": [{"binding": "ARCHIVE", "bucket_name": BUCKET, "remote": True}],
+              "d1_databases": [{"binding": "INDEX", "database_name": D1_NAME, "database_id": D1_ID, "remote": True}]}
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "wrangler.json"
+        path.write_bytes(canonical(config))
+        args = ["node", str(ROOT / "scripts/mining_bindings.cjs"), str(path), "write" if writable else "read"]
+        with subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
+            def request(op, **params):
+                child.stdin.write(canonical({"op": op, **params}) + b"\n")
+                child.stdin.flush()
+                for line in child.stdout:
+                    if line.startswith(b"P01 "):
+                        return json.loads(line[4:])
+                raise RuntimeError("binding failed during " + op)
+            try:
+                yield request
+            finally:
+                child.stdin.close()
+                try:
+                    child.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+            if child.returncode:
+                raise RuntimeError("binding did not close cleanly")
 
 
 class D1:
-    def query(self, sql):
-        with tempfile.TemporaryDirectory() as tmp:
-            f = Path(tmp) / "q.sql"
-            f.write_text(sql, encoding="utf-8")
-            out = wrangler(["d1", "execute", D1_NAME, "--remote", "--json", "--file", str(f)])
-        doc = json.loads(out.decode("utf-8"))
-        if not isinstance(doc, list) or not doc or doc[0].get("success") is not True:
-            raise RuntimeError("d1 query failed")
-        return doc[0].get("results") or []
+    def __init__(self, request):
+        self.request = request
+
+    def query(self, sql, params=()):
+        return self.request("sql", sql=sql, params=list(params))
 
     def state(self):
         sys.path.insert(0, str(ROOT / "deploy/cloudflare-migration"))
@@ -273,10 +293,10 @@ class D1:
         return classify_schema(self.query(QUERY), ROOT)
 
     def insert(self, rows):
-        payload = json.dumps(rows, separators=(",", ":"), ensure_ascii=False).replace("'", "''")
+        payload = json.dumps(rows, separators=(",", ":"), ensure_ascii=False)
         expr = ",".join("json_extract(value,'$[%d]')" % i for i in range(NCOLS))
-        self.query("INSERT INTO %s (%s) SELECT %s FROM json_each('%s') WHERE true "
-                   "ON CONFLICT(dataset,content_sha) DO NOTHING;" % (TABLE, COLS, expr, payload))
+        self.query("INSERT INTO %s (%s) SELECT %s FROM json_each(?) WHERE true "
+                   "ON CONFLICT(dataset,content_sha) DO NOTHING;" % (TABLE, COLS, expr), [payload])
 
     def select(self):
         res = self.query("SELECT %s FROM %s WHERE dataset='%s' ORDER BY name LIMIT 500;" % (COLS, TABLE, DATASET))
@@ -284,31 +304,19 @@ class D1:
 
 
 class R2:
-    def get(self, key):
-        with tempfile.TemporaryDirectory() as tmp:
-            f = Path(tmp) / "o"
-            wrangler(["r2", "object", "get", BUCKET + "/" + key, "--remote", "--file", str(f)])
-            return f.read_bytes()
+    def __init__(self, request):
+        self.request = request
 
-    def exists(self, key):
-        try:
-            return self.get(key)
-        except RuntimeError as exc:
-            if "does not exist" in str(exc) or "not found" in str(exc).lower():
-                return None
-            raise
+    def get(self, key):
+        return base64.b64decode(self.request("get", key=key), validate=True)
 
     def put_create_only(self, key, raw, ctype):
-        present = self.exists(key)
-        if present is not None:
-            if present != raw:
-                raise ValueError("different bytes already at " + key + "; stop and inspect")
-            return "already_present"
-        with tempfile.TemporaryDirectory() as tmp:
-            f = Path(tmp) / "o"
-            f.write_bytes(raw)
-            wrangler(["r2", "object", "put", BUCKET + "/" + key, "--remote", "--file", str(f), "--content-type", ctype])
-        return "created"
+        created = self.request("create", key=key, data=base64.b64encode(raw).decode("ascii"), ctype=ctype)
+        if created is True:
+            return "created"
+        if created is not False or self.get(key) != raw:
+            raise ValueError("different bytes already at " + key + "; stop and inspect")
+        return "already_present"
 
 
 def main():
@@ -319,7 +327,9 @@ def main():
     a = ap.parse_args()
     try:
         if a.mode == "verify":
-            print("P01 " + json.dumps(recovery_check(D1(), R2()), sort_keys=True))
+            with bindings() as request:
+                result = recovery_check(D1(request), R2(request))
+            print("P01 " + json.dumps(result, sort_keys=True))
             return
         if not a.crypto:
             raise ValueError("--crypto is required")
@@ -330,7 +340,9 @@ def main():
                               "bytes": sum(e["bytes"] for e in manifest["objects"]),
                               "observations": manifest["observations"], **manifest}, indent=1, sort_keys=True))
             return
-        print("P01 " + json.dumps(write(a.approve, D1(), R2(), files, blobs), sort_keys=True))
+        with bindings(writable=True) as request:
+            result = write(a.approve, D1(request), R2(request), files, blobs)
+        print("P01 " + json.dumps(result, sort_keys=True))
     except Exception as exc:
         print("P01 stopped: " + type(exc).__name__ + ": " + str(exc)[:200]
               + "; do not retry a write without exact-key inspection")

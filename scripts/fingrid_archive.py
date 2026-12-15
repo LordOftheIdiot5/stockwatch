@@ -346,7 +346,7 @@ class D1Index:
     def __init__(self, env):
         from d1_archive_canary_cf01 import api, resolve, execute, q, classify_schema, ROOT, SCHEMA_QUERY
         self.q, self.classify, self.root, self.schema_query = q, classify_schema, ROOT, SCHEMA_QUERY
-        account, ident, read_token, write_token = resolve(env)
+        account, ident, read_token, write_token = resolve(env, incremental=deltas_enabled(env))
         self.read = lambda queries: execute(api, account, ident, read_token, queries)
         self.mutate = lambda queries: execute(api, account, ident, write_token, queries)
 

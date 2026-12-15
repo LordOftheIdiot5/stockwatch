@@ -89,6 +89,35 @@ class MiningArchiveTest(unittest.TestCase):
     def tearDown(self):
         M.EXPECTED_OBSERVATIONS, M.EXPECTED_FILES = self.old
 
+    def test_operator_insert_and_select_use_bound_parameters(self):
+        db = SqliteD1().db
+        calls = []
+        def request(op, **args):
+            self.assertEqual(op, "sql")
+            calls.append(args)
+            return [dict(row) for row in db.execute(args["sql"], args["params"])]
+        d1 = M.D1(request)
+        self.assertEqual(d1.state(), "archive-indexed")
+        rows = M.d1_rows(self.manifest["objects"], "2026-12-15T04:00:00.000Z")
+        d1.insert(rows)
+        d1.insert(rows)
+        self.assertEqual([list(r) for r in d1.select()], rows)
+        self.assertNotIn(M.LICENCE, calls[1]["sql"])
+
+    def test_operator_put_conflict_requires_identical_readback(self):
+        calls = []
+        def request(op, **args):
+            calls.append(op)
+            if op == "create":
+                return False
+            return "YWJj"
+        r2 = M.R2(request)
+        key = self.manifest["objects"][0]["key"]
+        self.assertEqual(r2.put_create_only(key, b"abc", "text/plain"), "already_present")
+        with self.assertRaisesRegex(ValueError, "different bytes"):
+            r2.put_create_only(key, b"xyz", "text/plain")
+        self.assertEqual(calls, ["create", "get", "create", "get"])
+
     def run_write(self, d1=None, r2=None, approval=None):
         return M.write(approval or self.sha, d1 or SqliteD1(), r2 or FakeR2(), self.files, self.blobs, now=NOW, expected_sha=self.sha)
 
