@@ -18,7 +18,9 @@ class PricePair(unittest.TestCase):
 
     def test_weekend_and_failure(self):
         row = score(self.bars)
+        self.assertEqual(row["close"], 0.00325)
         self.assertEqual(row["changePct"], 4)
+        self.assertAlmostEqual((row["close"]/row["previous"]["close"]-1)*100,row["changePct"])
         self.assertEqual(row["previous"], dict(date="2026-12-11", close=0.003125))
         entry = dict(ticker="A", name="A", currency="EUR")
         old = dict(**entry, **row, sessionComplete=False, priceObservedAt="2026-12-14T11:00:00Z")

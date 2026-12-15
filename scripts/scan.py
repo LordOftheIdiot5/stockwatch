@@ -137,7 +137,7 @@ def score(bars: list[dict]) -> dict | None:
 
     return {
         "date": latest["date"],
-        "close": round(latest["close"], 4) or latest["close"],
+        "close": latest["close"],
         "previous": {"date": prior["date"], "close": prior["close"]},
         "changePct": round(change * 100, 2),
         "sigma": round(z, 2),
