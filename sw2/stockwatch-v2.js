@@ -1,5 +1,5 @@
 // Stockwatch overview v2 (preview). Reads the same public data files as the classic overview.
-import { sessionLabel, sessionDate, validSession, selectQuote, eodRows, priceText, priced, companyUrl } from "./common-v2.js?v=2g";
+import { sessionLabel, sessionDate, validSession, selectQuote, eodRows, priceText, priced, companyUrl } from "./common-v2.js?v=2h1";
 const FILES = {
   signals: "data/signals.json", context: "data/context.json", econ: "data/economic-feeds.json",
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",
@@ -285,11 +285,11 @@ function buildUniverse(d) {
   const out = [], seen = new Set();
   for (const r of d.listing?.records || []) {
     if (seen.has(r.id)) continue; seen.add(r.id);
-    out.push({ id: r.id, name: titleCase(r.name || r.id), venue: r.venue, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null });
+    out.push({ id: r.id, mic: r.mic, isin: r.isin, name: titleCase(r.name || r.id), venue: r.venue, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null });
   }
   for (const r of d.grid?.records || []) {
     if (seen.has(r.id)) continue; seen.add(r.id);
-    out.push({ id: r.id, name: r.name || r.id, venue: MIC_VENUE[r.mic] || r.market || r.mic, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null, symbol: r.symbol });
+    out.push({ id: r.id, mic: r.mic, isin: r.isin, name: r.name || r.id, venue: MIC_VENUE[r.mic] || r.market || r.mic, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null, symbol: r.symbol });
   }
   for (const x of onboarded(d, seen).listed) {
     if (seen.has(x.ticker)) continue; seen.add(x.ticker);

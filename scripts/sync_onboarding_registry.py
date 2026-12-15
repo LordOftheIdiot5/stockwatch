@@ -190,6 +190,12 @@ def main(argv=None):
     snapshot = {"schema": 1, "source": REGISTRY_URL, "signed": bool(doc.get("signature")),
                 "generation": report["generation"], "added": doc["payload"]["added"],
                 "links": report["linked"], "baseline": doc["payload"].get("baseline")}
+    from company_coverage import coverage
+    # A coverage review must never block an unrelated onboarding update.
+    try:
+        snapshot["companyCoverage"] = coverage(snapshot, new_watch, new_unlisted)
+    except (ValueError, OSError, TypeError, KeyError) as error:
+        print(f"::warning::Company coverage needs review ({type(error).__name__})")
     old_snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8")) if SNAPSHOT.exists() else None
     changed = []
     if new_watch != watch:

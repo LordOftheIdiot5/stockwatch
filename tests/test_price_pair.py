@@ -33,3 +33,17 @@ class PricePair(unittest.TestCase):
     def test_bad_prior(self):
         for k,v in (("date","2026-12-14"),("date","2026-02-31"),("close",0),("close",float("nan")),("close",True)):
             self.assertIsNone(score(self.bars[:-2]+[dict(self.bars[-2],**{k:v}),self.bars[-1]]))
+
+    def test_dated_migration_requires_exact_old_observation(self):
+        from last_known import recover_previous
+        seed = dict(ticker="A", name="Example", mic="XSTO", currency="SEK", date="2026-12-15",
+                    close=51, previous={"date":"2026-12-14","close":50})
+        old = dict(seed, priceStatus="retained", spark=[50,51], changePct=2)
+        del old["previous"]
+        for change in (dict(mic="XHEL"), dict(date="2026-12-16"), dict(currency="EUR"),
+                       dict(spark=[49,51]), dict(priceStatus="reported"), dict(changePct=5)):
+            row = dict(old, **change)
+            recover_previous(row,seed)
+            self.assertNotIn("previous",row)
+        recover_previous(old,seed)
+        self.assertEqual(old["previous"],seed["previous"])

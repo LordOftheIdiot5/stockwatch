@@ -59,7 +59,7 @@ export const quoteNumber = n => displayPrice(n).toLocaleString("en-GB", {maximum
 export function priceText(r) {
   if (!priced(r)) return "Price unavailable";
   const prev = priorClose(r);
-  const status = r.priceStatus === "retained" ? "Retained" : r.src || (r.sessionComplete ? "Close" : "Latest");
+  const status = r.priceStatus === "retained" ? (r.src ? "Retained · " + r.src : "Retained") : r.src || (r.sessionComplete ? "Close" : "Latest");
   return status + " · " + day(r.date) + " · " + quoteNumber(r.close) + " " + r.currency +
     (prev ? " · Prev close " + quoteNumber(prev.close) + " (" + day(prev.date) + ")" : " · Prev close unavailable");
 }
@@ -67,7 +67,7 @@ export function priceText(r) {
 // Keep each observation and its own comparison together. Never splice two venues.
 export function selectQuote(u, eod) {
   if (!priced(u.c)) u.c = null;
-  if (priced(eod) && u.id === eod.listingId && (!u.mic || !eod.mic || u.mic === eod.mic) &&
+  if (priced(eod) && (!eod.inventoryIsin || eod.inventoryIsin === u.isin) && u.id === eod.listingId && (!u.mic || !eod.mic || u.mic === eod.mic) &&
       (!u.c || (u.c.currency === eod.currency && u.c.date < eod.date))) {
     u.c = null;
     u.ms = eod;
@@ -108,6 +108,16 @@ export function eodRows(d) {
     if (!priced(r) || typeof r.listingId !== "string" || (src === "Cboe Europe" && r.date !== doc.session)) continue;
     const o = by.get(r.listingId);
     if (!o || o.date < r.date) by.set(r.listingId, { ...r, src, previous: priorClose(r) });
+  }
+  const cb = d.cb;
+  if (cb?.source === "Cboe Europe" && validSession(cb.session) && Array.isArray(cb.retained)) {
+    for (const r of cb.retained) {
+      if (!priced(r) || !r.listingId || !r.mic || r.date > cb.session) continue;
+      const o = by.get(r.listingId);
+      if (!o || (o.date < r.date && o.currency === r.currency)) {
+        by.set(r.listingId, {...r, src:"Cboe Europe", priceStatus:"retained", previous:priorClose(r)});
+      }
+    }
   }
   return [...by.values()];
 }
@@ -235,7 +245,7 @@ export function fresh(el, iso) {
 export function priceCell(r) {
   if (!priced(r)) return '<span class="muted">Price unavailable</span>';
   const prev = priorClose(r);
-  const state = r.priceStatus === "retained" ? "Retained" : r.src || (r.sessionComplete ? "Close" : "Latest");
+  const state = r.priceStatus === "retained" ? (r.src ? "Retained · " + r.src : "Retained") : r.src || (r.sessionComplete ? "Close" : "Latest");
   return esc(quoteNumber(r.close)) + ' ' + esc(r.currency) + '<small style="display:block">' + esc(state) + ' · ' + esc(day(r.date)) +
     '</small><small style="display:block">' + (prev ? 'Prev ' + esc(quoteNumber(prev.close)) + ' · ' + esc(day(prev.date)) : 'Prev unavailable') + '</small>';
 }

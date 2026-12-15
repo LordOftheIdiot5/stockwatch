@@ -1,5 +1,5 @@
 // Stocks & sectors (new design): one screener over every tracked listing.
-import { priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js?v=2g";
+import { priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js?v=2h1";
 
 const PAGE = 150;
 const state = { q: "", venue: "", sector: "", cov: "", quick: "", sort: "move", dir: "desc", shown: PAGE };
