@@ -168,7 +168,7 @@ def write(env, d1, storage, writer, read=read_pin, now=None, pins=PINS):
     manifest, manifest_sha, payloads, sources = plan(read, pins)
     if not approved(env, manifest_sha):
         raise ValueError("C08 approval gate")
-    if d1.state() != "fingrid-indexed":
+    if d1.state() not in ("fingrid-indexed", "archive-indexed"):
         raise ValueError("D1 schema is not fingrid-indexed; apply 0005 first")
     entries = manifest["objects"]
     client = storage()
@@ -288,7 +288,7 @@ def run_deltas(env, d1, storage, writer, fetcher, head=energy_head, read=read_he
     """fetcher(client) -> fetch(key, max_bytes). d1 needs state(), month_rows(month), insert(), select()."""
     if not deltas_enabled(env):
         raise ValueError("C08d delta gate")
-    if d1.state() != "fingrid-indexed":
+    if d1.state() not in ("fingrid-indexed", "archive-indexed"):
         raise ValueError("D1 schema is not fingrid-indexed")
     now = now or datetime.now(timezone.utc)
     commit = head()
