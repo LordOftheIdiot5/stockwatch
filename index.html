@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stockwatch — Nordic and European companies, markets and news | Nordl</title>
 <link rel="canonical" href="https://stocks.nordl.dev/">
-<meta name="description" content="Nordic and European listed companies, markets, filings and the real economy in one view. Preview of the new Stockwatch overview.">
+<meta name="description" content="Nordic and European listed companies, markets, filings and the real economy in one view. Explore the new Stockwatch overview.">
 <link rel="icon" href="brand/stockwatch.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v2/nordl-kit.css?v=2.1">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p11">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=session2d">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -68,12 +68,12 @@
     <header class="sw2-top">
       <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
       <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
-      <p class="sw2-preview">Prefer the dense research view? <a href="workspace-v2.html">Market workspace</a></p>
+      <p class="sw2-preview"><a href="workspace-v2.html">Market workspace ↗</a></p>
       <span class="nk-fresh" data-fresh="archive" id="sw2-fresh"><span class="nk-dot"></span><span>Loading data…</span></span>
     </header>
     <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
 
-    <section id="today" class="sw2-hero" aria-labelledby="sw2-headline">
+    <section id="today" class="sw2-hero session-overview" aria-labelledby="sw2-headline">
       <div class="sw2-hero-grid">
         <div class="sw2-hero-text">
           <p class="nk-label" id="sw2-date">Today</p>
@@ -81,11 +81,15 @@
           <p class="sw2-lede" id="sw2-lede">Prices, company news, filings, commodities and the real economy, collected from public and official sources every hour on weekdays.</p>
           <div class="sw2-breadth" id="sw2-breadth"></div>
         </div>
-        <div class="sw2-hero-kpis"><div class="sw2-kpis" id="sw2-kpis" aria-live="polite"></div></div>
+        <section id="session-board" aria-label="Largest changes in the scan"></section>
+        <div id="session-latest"></div>
+        <nav class="session-links" aria-label="On this dashboard">
+          <a href="#movers">Unusual moves</a><a href="#heatmap">Sectors</a><a href="#news">News</a><a href="#filings">Filings</a><a href="#economy">Economy</a><a href="#sw2-map">Map</a><a href="#data">Coverage</a>
+        </nav>
         <figure class="sw2-map" id="sw2-map">
           <div class="sw2-views" role="group" aria-label="Map view">
             <button type="button" data-view="globe" aria-pressed="true">Globe</button>
-            <button type="button" data-view="moves" aria-pressed="false">Market moves · Europe</button>
+            <button type="button" data-view="moves" aria-pressed="false">Moves by exchange</button>
             <a class="sw2-views-more" href="intelligence-map/">Full Intelligence map →</a>
           </div>
           <div class="sw2-globe" id="sw2-globe"><iframe id="sw2-globe-frame" src="intelligence-map/globe.html" title="Stockwatch globe: companies by exchange with their latest dated close, documented supply links, mineral geography and facilities"></iframe></div>
@@ -117,14 +121,14 @@
           </div>
           <div class="sw2-map-stage" id="sw2-map-stage"></div>
           <ul class="sw2-exlist" id="sw2-exlist" aria-label="Exchanges: click to zoom to one"></ul>
-          <figcaption class="sw2-map-cap"><span><i class="sw2-key up"></i>up</span><span><i class="sw2-key down"></i>down</span><span><i class="sw2-key pulse"></i>unusual move (2σ+)</span><span><i class="sw2-key msd"></i>last close known (Marketstack, every 3–4 weeks)</span><span><i class="sw2-key tracked"></i>tracked, price on the exchange display</span><span><i class="sw2-key newsring"></i>news today</span><span>Drag to move, scroll or pinch to zoom; names appear as you zoom in.</span></figcaption>
+          <figcaption class="sw2-map-cap"><span><i class="sw2-key up"></i>up</span><span><i class="sw2-key down"></i>down</span><span><i class="sw2-key pulse"></i>unusual move (2σ+)</span><span><i class="sw2-key msd"></i>last known close (Cboe or Marketstack)</span><span><i class="sw2-key tracked"></i>tracked without a scan price</span><span><i class="sw2-key newsring"></i>news in 24h</span><span>Circles are grouped by exchange, not company headquarters. Drag or pinch to explore.</span></figcaption>
           </div>
         </figure>
       </div>
     </section>
 
     <section id="news" class="sw2-section" aria-labelledby="h-news">
-      <div class="sw2-head"><div><p class="nk-label">News &amp; filings</p><h2 id="h-news">News today</h2></div>
+      <div class="sw2-head"><div><p class="nk-label">News &amp; filings</p><h2 id="h-news">Latest company news</h2></div>
         <a class="sw2-more" href="news-preview.html">All news →</a></div>
       <p class="nk-meaning" id="sw2-news-note">Headlines and exchange disclosures about the companies we track, newest first. Weak name matches are hidden.</p>
       <div class="sw2-chips" id="sw2-news-types" role="group" aria-label="Filter by type"></div>
@@ -136,42 +140,43 @@
         <div><p class="nk-label">Markets</p><h2 id="h-heat">Sector heatmap</h2></div>
         <div class="sw2-legend" aria-hidden="true"><span>−3% or worse</span><i class="sw2-ramp"></i><span>+3% or better</span></div>
       </div>
-      <p class="nk-meaning" id="sw2-heat-note">Each tile is one company, coloured by its last daily move. Hover or tap a tile for details; click to open the company.</p>
+      <p class="nk-meaning" id="sw2-heat-note">Colours show changes for the selected session. A dash means there is no comparable change. Open a tile for the company.</p>
       <div class="sw2-heat" id="sw2-heat"></div>
       <details class="sw2-table"><summary>Table view</summary><div id="sw2-heat-table"></div></details>
     </section>
 
     <div class="sw2-split">
-      <section class="sw2-section" aria-labelledby="h-movers">
+      <section id="movers" class="sw2-section" aria-labelledby="h-movers">
         <p class="nk-label">Markets</p><h2 id="h-movers">Unusual moves</h2>
-        <p class="nk-meaning">Ranked by how unusual the move is for that stock (σ = standard deviations from its normal daily move), with the reason when we have one.</p>
+        <p class="nk-meaning">Ranked by how unusual the move is for that stock (σ = standard deviations from its normal daily move), with related headlines where available. A headline alone cannot establish the cause.</p>
         <ol class="sw2-movers" id="sw2-movers"></ol>
       </section>
       <section id="filings" class="sw2-section" aria-labelledby="h-filings">
         <p class="nk-label">News &amp; filings</p><h2 id="h-filings">Latest filings and notices</h2>
         <p class="nk-meaning">Official filings and exchange notices, newest first.</p>
         <ul class="sw2-feed" id="sw2-filings"></ul>
-        <a class="sw2-more" href="news-preview.html">All news and filings →</a>
+        <a class="sw2-more" href="news-desk-v2.html">News and filings desk →</a>
       </section>
     </div>
 
     <section id="economy" class="sw2-section" aria-labelledby="h-econ">
       <div class="sw2-head"><div><p class="nk-label">Real economy</p><h2 id="h-econ">Macro, energy and freight costs</h2></div>
-        <a class="sw2-more" href="commodities.html">Commodities →</a></div>
+        <a class="sw2-more" href="commodities-v2.html">Commodities →</a></div>
       <p class="nk-meaning">Official series from the U.S. EIA and FRED. Lines show the stored history; hover for any point.</p>
       <div class="sw2-macro" id="sw2-macro"></div>
     </section>
 
     <section class="sw2-section" aria-labelledby="h-comm">
-      <p class="nk-label">Real economy</p><h2 id="h-comm">Metals, energy and freight today</h2>
+      <p class="nk-label">Real economy</p><h2 id="h-comm">Metals, energy and freight</h2>
       <p class="nk-meaning">Last close, daily change, and where the price sits in its one-year range.</p>
       <div class="sw2-strip" id="sw2-comm"></div>
     </section>
 
     <section id="data" class="sw2-section sw2-data" aria-labelledby="h-data">
       <div class="sw2-head"><div><p class="nk-label">Data</p><h2 id="h-data">What we collect, and what you can use</h2></div>
-        <a class="nk-button" href="data-products.html">Data products</a></div>
-      <p class="nk-meaning">Every number on this page comes from a dataset we keep and extend every day. Licences follow each original source.</p>
+        <a class="nk-button" href="data-products-v2.html">Data products</a></div>
+      <p class="nk-meaning">Session changes use the hourly scan. The wider registry also includes companies without comparable prices. Open Data on a card for its sources and terms.</p>
+      <div class="sw2-hero-kpis"><div class="sw2-kpis" id="sw2-kpis" aria-live="polite"></div></div>
       <div class="sw2-coverage" id="sw2-coverage"></div>
       <div class="sw2-datasets" id="sw2-datasets"></div>
     </section>
@@ -189,8 +194,8 @@ var grid=g.closest(".sw2-hero-grid");function show(v){var moves=v==="moves";g.hi
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});var saved=null;try{saved=localStorage.getItem("sw2-map-view")}catch(e){}show(location.hash==="#moves"?"moves":saved==="moves"?"moves":"globe");
 function set(h){if(typeof h==="number"&&h>0)f.style.height=Math.max(420,Math.min(4000,Math.ceil(h)))+"px"}function measure(){try{set(f.contentDocument.documentElement.scrollHeight)}catch(e){}}
 window.addEventListener("message",function(e){if(e.origin===location.origin&&e.source===f.contentWindow&&e.data)set(e.data.nordlGlobeHeight)});f.addEventListener("load",measure);measure()})();</script>
-<script src="sw2/menu-v2.js?v=intelmap01"></script>
+<script src="sw2/menu-v2.js?v=session2d"></script>
 <script src="kit/v2/nordl-cards.js?v=2.1"></script>
-<script type="module" src="sw2/stockwatch-v2.js?v=registry03-kit21"></script>
+<script type="module" src="sw2/stockwatch-v2.js?v=session2d"></script>
 </body>
 </html>
