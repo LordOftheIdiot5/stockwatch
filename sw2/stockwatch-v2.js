@@ -6,7 +6,6 @@ const FILES = {
   catalog: "data/dataset-catalog.json", news: "data/news-latest.json", open: "data/open-data.json",
   listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", newsU: "data/news-universe/latest.json", ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json",
   watch: "watchlist.json", onboard: "data/onboarding-registry.json",
-  coverage: "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2",
 };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -64,25 +63,15 @@ function registryIds(d) {
   }
   return ids;
 }
-// Companies added through admin onboarding: listed ones are watchlist rows the hourly sync marks
-// with "onboarding"; unlisted ones come from the sync's registry snapshot.
-function onboarded(d, ids) {
-  const listed = (d.watch?.tickers || []).filter((x) => typeof x?.ticker === "string" && x.onboarding && !(ids && ids.has(x.ticker)));
-  const unlisted = (d.onboard?.added || []).filter((x) => x?.kind === "unlisted" && x.status === "enabled").length;
-  return { listed, unlisted, n: listed.length + unlisted };
+function trackedCompanies(snapshot) {
+  const c = snapshot?.companyCoverage;
+  if (snapshot?.schema !== 1 || c?.schema !== 1 || !Number.isSafeInteger(snapshot.generation) ||
+      c.generation !== snapshot.generation || ![c.listed,c.unlisted,c.total].every(n => Number.isSafeInteger(n) && n > 0) ||
+      c.listed + c.unlisted !== c.total) return null;
+  return c.total;
 }
 function overviewKpis(d, rows, s) {
-  const ids = registryIds(d);
-  const base = ids === null ? null : ids.size;
-  const added = onboarded(d, ids);
-  const total = base === null ? null : base + added.n;
-  const c = d.coverage;
-  const cov = c && Number.isSafeInteger(c.universe) && c.universe >= 0 && Number.isSafeInteger(c.covered) && c.covered >= 0 && c.covered <= c.universe ? c : null;
-  const priceNote = cov
-    ? total === null ? `${nf(cov.covered)} priced · coverage service: ${nf(cov.universe)} listings; registry unavailable`
-      : cov.universe !== base ? `${nf(cov.covered)} priced · coverage service: ${nf(cov.universe)} listings (different registry count)`
-      : `${nf(cov.covered)} priced by exchange sources`
-    : "Exchange price coverage unavailable";
+  const total = trackedCompanies(d.onboard);
   const h = d.health || {}, nq = h.newsQuality || {};
   const filings = d.sec || d.nasdaq ? (d.sec?.items?.length || 0) + (d.nasdaq?.items?.length || 0) : null;
   const series = d.econ || d.open ? (d.econ?.series?.length || 0) + (d.open?.series?.length || 0) : null;
@@ -92,9 +81,10 @@ function overviewKpis(d, rows, s) {
   const day2 = { freshHours: 26, oldHours: 80 };
   const filingFeed = [d.sec, d.nasdaq].filter((x) => x?.generated).sort((a, b) => String(b.generated).localeCompare(String(a.generated)))[0];
   const kpis = [
-    ["Companies tracked", nf(total), added.n ? `${priceNote} · ${nf(added.n)} added through onboarding` : priceNote,
-      kpiSpec("Companies tracked", total, "SW-LISTING-IDENTITY", "Stockwatch registry with listing identity (ESMA FIRDS, OpenFIGI, GLEIF)", d.signals, day2,
-        "Listings in the Stockwatch registry plus companies added through onboarding; " + priceNote + ".", ["Listing identity sources (ESMA FIRDS, OpenFIGI, GLEIF, exchange references)", "Stockwatch registry and onboarding", "This card"])],
+    ["Companies tracked", nf(total), total === null ? "Company directory unavailable" : "Listed and unlisted companies worldwide",
+      kpiSpec("Companies tracked", total, "SW-LISTING-IDENTITY", "Stockwatch company directory", d.onboard, day2,
+        "Includes reviewed unlisted profiles. Linked share classes count once per company.",
+        ["Listing registry and unlisted profiles", "Reviewed company links", "This card"])],
     ["Unusual moves", nf(unusual), sessionDate(s) ? "2σ or more · " + day(sessionDate(s)) : "No comparable session",
       kpiSpec("Unusual moves", unusual, "SW-SCAN-YAHOO", "Hourly price scan (end-of-session prices)", s, day2, "Companies whose latest move is at least 2σ from their own normal day.", SCAN_LINEAGE)],
     ["Signals", nf(alerts), "price and news alerts",
@@ -291,8 +281,8 @@ function buildUniverse(d) {
     if (seen.has(r.id)) continue; seen.add(r.id);
     out.push({ id: r.id, mic: r.mic, isin: r.isin, name: r.name || r.id, venue: MIC_VENUE[r.mic] || r.market || r.mic, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null, symbol: r.symbol });
   }
-  for (const x of onboarded(d, seen).listed) {
-    if (seen.has(x.ticker)) continue; seen.add(x.ticker);
+  for (const x of d.watch?.tickers || []) {
+    if (!x?.onboarding || typeof x.ticker !== "string" || seen.has(x.ticker)) continue; seen.add(x.ticker);
     out.push({ id: x.ticker, name: x.name || x.ticker, venue: x.exchange || MIC_VENUE[x.mic] || x.mic, sector: x.sector, news: 0, c: sig.get(x.ticker) || null });
   }
   const ms = new Map(eodRows(d).map((r) => [r.listingId, r]));
