@@ -30,12 +30,45 @@ export function moveColor(p) {
 }
 
 /** The newest date most companies have a price for (the scan's own comparison date is the last closed session). */
+export function validSession(date) {
+  return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10) === date &&
+    date <= new Date().toISOString().slice(0,10);
+}
+export function priced(r) {
+  return !!r && r.priceStatus !== "unavailable" && validSession(r.date) &&
+    Number.isFinite(r.close) && r.close > 0 && /^[A-Za-z]{3}$/.test(r.currency || "");
+}
+export function priorClose(r) {
+  const p = r?.previous;
+  return priced(r) && validSession(p?.date) && p.date < r.date && Number.isFinite(p.close) && p.close > 0 &&
+    (!p.currency || p.currency === r.currency) ? p : null;
+}
+export const quoteNumber = n => n.toLocaleString("en-GB", {maximumSignificantDigits: 8});
+export function priceText(r) {
+  if (!priced(r)) return "Price unavailable";
+  const prev = priorClose(r);
+  const status = r.priceStatus === "retained" ? "Retained" : r.src || (r.sessionComplete ? "Close" : "Latest");
+  return status + " · " + day(r.date) + " · " + quoteNumber(r.close) + " " + r.currency +
+    (prev ? " · Prev close " + quoteNumber(prev.close) + " (" + day(prev.date) + ")" : " · Prev close unavailable");
+}
+
+// Keep each observation and its own comparison together. Never splice two venues.
+export function selectQuote(u, eod) {
+  if (!priced(u.c)) u.c = null;
+  if (priced(eod) && u.id === eod.listingId && (!u.mic || !eod.mic || u.mic === eod.mic) &&
+      (!u.c || (u.c.currency === eod.currency && u.c.date < eod.date))) {
+    u.c = null;
+    u.ms = eod;
+  }
+}
+
 export function sessionDate(s) {
   const count = new Map();
-  for (const c of s?.companies || []) if (c.date && num(c.changePct) !== null) count.set(c.date, (count.get(c.date) || 0) + 1);
+  for (const c of s?.companies || []) if (validSession(c.date) && c.priceStatus !== "unavailable" && num(c.changePct) !== null) count.set(c.date, (count.get(c.date) || 0) + 1);
   const total = [...count.values()].reduce((a, b) => a + b, 0);
   const major = [...count].sort((a, b) => b[0].localeCompare(a[0])).find(([, n]) => n >= total * 0.3);
-  return major ? major[0] : s?.marketComparisonDate;
+  return major ? major[0] : validSession(s?.marketComparisonDate) ? s.marketComparisonDate : null;
 }
 
 /**
@@ -49,8 +82,10 @@ export function sessionLabel(s, date = sessionDate(s)) {
   const at = Number.isNaN(t) ? "time unknown"
     : new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
   const src = " · hourly price scan, " + at;
-  if (date && closed && date > closed) return "Session in progress · " + longDay(date) + src;
-  return "Market close · " + longDay(date || closed) + src;
+  if (date && closed && date > closed) return "Session snapshot · " + longDay(date) + src;
+  if (!date) return "Session unavailable" + src;
+  const partial = s?.companies?.some(c => c.date===date && c.sessionComplete===false);
+  return (partial || !closed ? "Session snapshot · " : "Market close · ") + longDay(date) + src;
 }
 
 const MIC_VENUE = { XETR: "XETRA", XSWX: "SIX Swiss", XZAG: "Zagreb", XIST: "Istanbul", XNYS: "New York", XNAS: "New York", XKRX: "Seoul", XTKS: "Tokyo", XSHG: "Shanghai", XNSE: "Mumbai", XTSE: "Toronto" };
@@ -59,9 +94,9 @@ const MIC_VENUE = { XETR: "XETRA", XSWX: "SIX Swiss", XZAG: "Zagreb", XIST: "Ist
 export function eodRows(d) {
   const by = new Map();
   for (const [doc, src] of [[d.ms, "Marketstack"], [d.cb, "Cboe Europe"]]) for (const r of doc?.rows || []) {
-    if (!r || typeof r.listingId !== "string" || !Number.isFinite(r.close)) continue;
+    if (!priced(r) || typeof r.listingId !== "string" || (src === "Cboe Europe" && r.date !== doc.session)) continue;
     const o = by.get(r.listingId);
-    if (!o || o.date < r.date) by.set(r.listingId, { ...r, src });
+    if (!o || o.date < r.date) by.set(r.listingId, { ...r, src, previous: priorClose(r) });
   }
   return [...by.values()];
 }
@@ -76,7 +111,8 @@ export function universe(d) {
   for (const r of d.listing?.records || []) out.set(r.id, { ...r, name: titleCase(r.name || r.id), c: sig.get(r.id) || null });
   for (const r of d.grid?.records || []) if (!out.has(r.id)) out.set(r.id, { ...r, name: titleCase(r.name), venue: MIC_VENUE[r.mic] || r.market, group: "expansion", c: null });
   for (const [t, c] of sig) if (!out.has(t)) out.set(t, { id: t, name: c.name, venue: c.exchange, sector: c.sector, group: "monitored", c });
-  for (const r of eodRows(d)) { const u = out.get(r.listingId); if (u && !u.c) u.ms = r; }
+  const closes = new Map(eodRows(d).map(r => [r.listingId,r]));
+  for (const u of out.values()) selectQuote(u, closes.get(u.id));
   for (const f of [...(d.sec?.companies || []), ...(d.fund?.companies || [])]) for (const id of f.listingIds) { const u = out.get(id); if (u && !u.fund) u.fund = f; }
   return [...out.values()];
 }
@@ -183,4 +219,12 @@ export function fresh(el, iso) {
   if (!el || !iso) return;
   el.dataset.fresh = (Date.now() - Date.parse(iso)) / 36e5 < 26 ? "fresh" : "old";
   el.lastElementChild.textContent = "Updated " + new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+}
+
+export function priceCell(r) {
+  if (!priced(r)) return '<span class="muted">Price unavailable</span>';
+  const prev = priorClose(r);
+  const state = r.priceStatus === "retained" ? "Retained" : r.src || (r.sessionComplete ? "Close" : "Latest");
+  return esc(quoteNumber(r.close)) + ' ' + esc(r.currency) + '<small style="display:block">' + esc(state) + ' · ' + esc(day(r.date)) +
+    '</small><small style="display:block">' + (prev ? 'Prev ' + esc(quoteNumber(prev.close)) + ' · ' + esc(day(prev.date)) : 'Prev unavailable') + '</small>';
 }

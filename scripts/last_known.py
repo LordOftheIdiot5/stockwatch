@@ -26,7 +26,7 @@ def _company_row(entry,fresh,old,today,stamp,prior_stamp):
     partial_same_day=bool(old and valid(fresh,today) and fresh["date"]==old["date"] and valid_move(old) and not valid_move(fresh))
     if not valid(fresh,today) or partial_same_day or (old and (fresh["date"]<old["date"] or fresh["currency"]!=old["currency"])):
         if old:
-            fields=("date","close","currency","exchange","spark","changePct","sigma","volume","medianVolume","rvol","isin","mic")
+            fields=("date","close","previous","sessionComplete","currency","exchange","spark","changePct","sigma","volume","medianVolume","rvol","isin","mic")
             return {**entry,**{k:old[k] for k in fields if k in old},"stories":[],"priceStatus":"retained","priceObservedAt":old.get("priceObservedAt") or prior_stamp,"marketPct":None,"excessPct":None,"excessSigma":None}
         return {**entry,"stories":[],"unavailable":True,"priceStatus":"unavailable","marketPct":None,"excessPct":None,"excessSigma":None}
     return {**fresh,"priceStatus":"reported","priceObservedAt":stamp}

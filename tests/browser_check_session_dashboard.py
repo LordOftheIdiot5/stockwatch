@@ -53,7 +53,7 @@ def source_states(browser):
     page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
     page.set_default_timeout(15000)
     rows = [
-        dict(ticker="A", name="Retained", changePct=1, date="2025-03-03", priceStatus="retained"),
+        dict(ticker="A", name="Retained", close=101, currency="EUR", previous=dict(date="2025-02-28",close=100), changePct=1, date="2025-03-03", priceStatus="retained"),
         dict(ticker="B", name="Reported", changePct=-2, date="2025-03-03"),
         dict(ticker="C", name="Older", changePct=10, date="2025-02-28"),
         dict(ticker="D", name="Unknown", changePct=None),
@@ -69,7 +69,9 @@ def source_states(browser):
     assert "price unavailable" in missing.get_attribute("aria-label")
     missing.focus()
     assert "price unavailable" in page.inner_text("#sw2-tip")
-    assert "retained" in page.inner_text("#session-board")
+    assert "retained" in page.inner_text("#session-board").lower()
+    assert "Prev close 100" in page.inner_text("#session-board")
+    assert "101 EUR" in page.inner_text("#session-board")
     data["companies"] = [dict(ticker="X", name="Undated", changePct=5)]
     page.reload(wait_until="domcontentloaded")
     page.locator("#session-board .sw2-empty").wait_for()

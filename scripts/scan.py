@@ -29,7 +29,7 @@ import feed                                                      # noqa: E402
 import sources                                                   # noqa: E402
 import translate as translate_module                              # noqa: E402
 from translate import Translator                                  # noqa: E402
-from last_known import load,company_row,context_rows
+from last_known import load,company_row,context_rows,dated,numeric
 import source_telemetry                                            # noqa: E402
 from price_freshness import comparison_date,price_quality,market_session_baseline,venue_completed_date
 from news_quality import identity_evidence
@@ -116,6 +116,11 @@ def score(bars: list[dict]) -> dict | None:
         return None
 
     latest, prior = bars[-1], bars[-2]
+    # Both prices come from adjacent bars in the very same listing response.
+    # Never reverse-engineer a close from rounded percentages or spark points.
+    if (any(not dated(b.get("date")) or not numeric(b.get("close")) or b["close"] <= 0
+            for b in (latest, prior)) or prior["date"] >= latest["date"]):
+        return None
     history = bars[-(BASELINE_DAYS + 1):-1]
 
     volumes = [b["volume"] for b in history if b["volume"]]
@@ -132,7 +137,8 @@ def score(bars: list[dict]) -> dict | None:
 
     return {
         "date": latest["date"],
-        "close": round(latest["close"], 4),
+        "close": latest["close"],
+        "previous": {"date": prior["date"], "close": prior["close"]},
         "changePct": round(change * 100, 2),
         "sigma": round(z, 2),
         "volume": latest["volume"],
@@ -417,6 +423,8 @@ def main() -> int:
         except Exception as error:
             price_error=True
             print(f"  ! {entry['ticker']}: {type(error).__name__}")
+        if fresh:
+            fresh["sessionComplete"] = fresh["date"] <= venue_completed_date(fresh["exchange"], now)
         chosen=company_row(entry,fresh,prior.get(entry["ticker"]),now.date().isoformat(),stamp,previous.get("generated"),movement_seeds.get(entry["ticker"]))
         companies.append(chosen)
         price_reasons[entry["ticker"]]=price_outcome(entry,data,measured,prior.get(entry["ticker"]),chosen,price_error)

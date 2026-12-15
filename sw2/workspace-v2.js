@@ -1,5 +1,5 @@
 // Market workspace (new design): watchlist, snapshot, movers, sectors, indices, economic chart, coverage, filings.
-import { $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js";
+import { priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js?v=2g";
 
 const COVERAGE = "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2";
 
@@ -9,7 +9,7 @@ function renderWatch(all, newsCount) {
   $("ws-watch-n").textContent = rows.length ? `${rows.length} saved in this browser` : "";
   $("ws-watch").innerHTML = rows.length ? `<table class="cp-table ws-wtable"><tbody>${rows.map((u) => {
     const c = u.c, move = c && num(c.changePct) !== null ? c.changePct : null;
-    const price = c ? `${nf(c.close, 2)} <small>${esc(c.currency || "")}</small>` : u.ms ? `${nf(u.ms.close, 2)} <small>${esc(u.ms.currency || "")}</small>` : '<span class="muted">exchange display</span>';
+    const price = priceCell(c || u.ms);
     return `<tr><td><button type="button" class="star on" data-fav="${esc(u.id)}" aria-label="Remove ${esc(u.name)} from the watchlist">★</button></td>`
       + `<td><a href="${companyUrl(u.id)}">${esc(u.name)}</a><span>${esc(u.venue || "")}</span></td><td class="n">${price}</td>`
       + `<td class="n">${move !== null ? `<b style="color:${move >= 0 ? "var(--nk-up)" : "var(--nk-down)"}">${esc(pct(move, 2))}</b>` : ""}</td>`
@@ -35,14 +35,14 @@ function setupAdd(all, refresh) {
 }
 
 function renderSnapshot(s) {
-  const date = sessionDate(s), rows = (s.companies || []).filter((c) => c.date === date && num(c.changePct) !== null);
+  const date = sessionDate(s), rows = (s.companies || []).filter((c) => c.priceStatus !== "unavailable" && c.date === date && num(c.changePct) !== null);
   const up = rows.filter((c) => c.changePct > 0).length, down = rows.filter((c) => c.changePct < 0).length, flat = rows.length - up - down;
   const unusual = rows.filter((c) => Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 2).length;
   $("ws-date").textContent = sessionLabel(s, date);
   $("ws-snap-date").textContent = day(date);
   const w = (n) => (rows.length ? (n / rows.length) * 100 : 0).toFixed(2);
   $("ws-snap").innerHTML = `<div class="ws-kpis"><div><p class="nk-label">Median move</p><p class="nk-value">${esc(pct(median(rows.map((c) => c.changePct)), 2))}</p></div>`
-    + `<div><p class="nk-label">Priced today</p><p class="nk-value">${nf(rows.length)}<small> / ${nf((s.companies || []).length)}</small></p></div>`
+    + `<div><p class="nk-label">Priced · ${esc(day(date))}</p><p class="nk-value">${nf(rows.length)}<small> / ${nf((s.companies || []).length)}</small></p></div>`
     + `<div><p class="nk-label">Unusual moves</p><p class="nk-value">${nf(unusual)}</p></div></div>`
     + `<div class="sw2-bar"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
     + `<div class="sw2-bar-l"><span><b>${up}</b> up</span><span><b>${flat}</b> unchanged</span><span><b>${down}</b> down</span></div>`;
