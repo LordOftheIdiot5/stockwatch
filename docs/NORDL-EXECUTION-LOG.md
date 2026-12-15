@@ -565,3 +565,7 @@ The existing onboarding sync now projects active company coverage from exact dir
 Baseline 58f2b143. Replaying the 21:47 UTC snapshot reproduced a mismatch between the scanner and the 22:00 UTC health audit. Use the scanner's modal completed weekday at observation time and check each venue separately. Keep the threshold, retained/volume exclusions, alert gates and the legacy daily audit replay. Local replay matched 161 equities and 12 class pairs. No holiday calendar is implied.
 
 Review the four existing share pairs against the exact class, market and currency. Use observed previous closes only. The 74 reviewed source links cover 35 Oslo, one Amsterdam and 38 Nordic listings. A source link is not a quote. PEGA maps to PEG.CO per Nasdaq's Pharma Equity Group ticker change. Six Oslo market segments retain their separate identity in reference-symbols.json. No new Yahoo collection or permission, private Euronext rows, raw data, or schedule. Revert code to roll back, keeping subsequent source refreshes.
+
+## 2026-12-15 — Part 2H.2. Stable overview counts
+
+Base cc971be3. The dashboard rendered correct totals and then replaced them with estimated values for 1.1 seconds. A frame timestamp earlier than performance.now() even produced a negative starting value. Render all six values directly. Test the sequence of visible values with motion enabled in tests/browser_check_session_dashboard.py. No collector, registry, data or schedule changes. Revert this display commit to roll back.

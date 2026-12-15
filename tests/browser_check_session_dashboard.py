@@ -6,11 +6,19 @@ ROOT = os.environ["STOCKS_TEST_URL"].rstrip("/") + "/"
 
 
 def run(browser, width):
-    page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce",
+    page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="no-preference" if width in (390, 1440) else "reduce",
                             has_touch=width < 980, is_mobile=width < 980)
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.set_default_timeout(16000)
+    # Capture the first rendered counts even when the request for the directory is slow.
+    page.add_init_script("""
+        window.countSnapshots = new Set();
+        new MutationObserver(() => {
+          const cards = document.querySelectorAll("#sw2-kpis .nk-value");
+          if (cards.length === 6) window.countSnapshots.add(Array.from(cards, el => el.textContent).join("|"));
+        }).observe(document, {subtree: true, childList: true, characterData: true});
+    """)
     page.goto(ROOT, wait_until="domcontentloaded")
     page.locator("#sw2-breadth .sw2-bar").wait_for()
     assert 1 <= page.locator("#session-board a[data-move]").count() <= 6
@@ -20,6 +28,8 @@ def run(browser, width):
     coverage = page.request.get(ROOT + "data/onboarding-registry.json").json()["companyCoverage"]
     assert coverage["total"] == coverage["listed"] + coverage["unlisted"]
     assert page.locator("#sw2-kpis .nk-value").first.inner_text().replace(",", "") == str(coverage["total"])
+    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))")
+    assert page.evaluate("window.countSnapshots.size") == 1
     assert "today" not in page.inner_text("#sw2-comm").lower()
     assert "today" not in page.inner_text("#sw2-coverage").lower()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), width
