@@ -1,27 +1,38 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-15T16:12:23Z",
+  "generated": "2026-12-15T17:06:43Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-15T16:12:23Z",
-      "lastSuccess": "2026-12-15T16:12:23Z",
+      "lastAttempt": "2026-12-15T17:06:43Z",
+      "lastSuccess": "2026-12-15T17:06:43Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-15T16:12:23Z",
-      "lastSuccess": "2026-12-15T16:12:23Z",
+      "lastAttempt": "2026-12-15T17:06:43Z",
+      "lastSuccess": "2026-12-15T17:06:43Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:e713cb32d6dcfc27b469fd51c9730fbfe40bdf17a441d4b7a6fadbfc373055a0",
+      "title": "Derivatives - New Strikes Stock Products 245/26",
+      "published": "2026-12-15T16:46:10Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b87e8da9a04b9dedaebbbb961a00205f5&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:99f74f7df12a5f6edb4e7d63b84927e96a75d374d7968635e4f38528bd6f7299",
       "title": "Bond loan(s) issued by Norrköpings kommun will be admitted to trading on Nasdaq STO Corporate Bonds (Record Id 376433)",
