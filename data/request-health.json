@@ -1,55 +1,57 @@
 {
-  "generated": "2026-12-16T08:13:09+00:00",
+  "generated": "2026-12-16T09:07:59+00:00",
   "meaning": "HTTP transport-level requests only; success does not establish that a feed returned usable data.",
   "providers": {
     "Yahoo prices": {
       "requests": 173,
       "succeeded": 168,
       "failed": 5,
-      "avgLatencyMs": 73.1,
+      "avgLatencyMs": 69.2,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-16T08:12:38+00:00",
-      "lastFailureAt": "2026-12-16T08:12:38+00:00"
+      "lastSuccessAt": "2026-12-16T09:07:04+00:00",
+      "lastFailureAt": "2026-12-16T09:07:04+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 221.5,
+      "avgLatencyMs": 531.3,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-16T08:12:40+00:00",
+      "lastSuccessAt": "2026-12-16T09:07:30+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 820.8,
+      "avgLatencyMs": 1223.6,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-16T08:12:41+00:00",
+      "lastSuccessAt": "2026-12-16T09:07:31+00:00",
       "lastFailureAt": null
     },
     "Google News": {
       "requests": 743,
-      "succeeded": 732,
-      "failed": 11,
-      "avgLatencyMs": 347.2,
+      "succeeded": 741,
+      "failed": 2,
+      "avgLatencyMs": 329.0,
       "errorTypes": {
-        "HTTPError": 11
+        "HTTPError": 2
       },
-      "lastSuccessAt": "2026-12-16T08:13:03+00:00",
-      "lastFailureAt": "2026-12-16T08:13:03+00:00"
+      "lastSuccessAt": "2026-12-16T09:07:52+00:00",
+      "lastFailureAt": "2026-12-16T09:07:51+00:00"
     },
     "Finanstilsynet shorts": {
       "requests": 1,
-      "succeeded": 1,
-      "failed": 0,
-      "avgLatencyMs": 1866.3,
-      "errorTypes": {},
-      "lastSuccessAt": "2026-12-16T08:12:40+00:00",
-      "lastFailureAt": null
+      "succeeded": 0,
+      "failed": 1,
+      "avgLatencyMs": 25213.1,
+      "errorTypes": {
+        "URLError": 1
+      },
+      "lastSuccessAt": null,
+      "lastFailureAt": "2026-12-16T09:07:29+00:00"
     }
   }
 }
