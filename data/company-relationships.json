@@ -950,6 +950,127 @@
         "AuRORA Minerals Ltd."
       ],
       "listingId": null
+    },
+    {
+      "id": "agf",
+      "name": "AGF A/S",
+      "aliases": [
+        "AGF A/S"
+      ],
+      "listingId": "registry:XCSE:BBG000BHJC57"
+    },
+    {
+      "id": "royal-unibrew",
+      "name": "Royal Unibrew",
+      "aliases": [
+        "Royal Unibrew"
+      ],
+      "listingId": "registry:XCSE:BBG000BMDJS2"
+    },
+    {
+      "id": "cez",
+      "name": "ČEZ, a. s.",
+      "aliases": [
+        "ČEZ, a. s."
+      ],
+      "listingId": "CEZ.PR"
+    },
+    {
+      "id": "consto",
+      "name": "Consto AS",
+      "aliases": [
+        "Consto AS"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:consto"
+    },
+    {
+      "id": "norden",
+      "name": "D/S Norden",
+      "aliases": [
+        "D/S Norden"
+      ],
+      "listingId": "DNORD.CO"
+    },
+    {
+      "id": "doosan-enerbility",
+      "name": "Doosan Enerbility Co., Ltd.",
+      "aliases": [
+        "Doosan Enerbility Co., Ltd."
+      ],
+      "listingId": "034020.KS"
+    },
+    {
+      "id": "doosan-skoda",
+      "name": "Doosan Škoda Power a.s.",
+      "aliases": [
+        "Doosan Škoda Power a.s."
+      ],
+      "listingId": "DSPW.PR"
+    },
+    {
+      "id": "grk",
+      "name": "GRK Infra Oyj",
+      "aliases": [
+        "GRK Infra Oyj"
+      ],
+      "listingId": "GRK.HE"
+    },
+    {
+      "id": "railway-metrics",
+      "name": "Railway Metrics and Dynamics Sweden AB",
+      "aliases": [
+        "Railway Metrics and Dynamics Sweden AB"
+      ],
+      "listingId": "RMDX.XNGM"
+    },
+    {
+      "id": "rwe",
+      "name": "RWE",
+      "aliases": [
+        "RWE"
+      ],
+      "listingId": "ref:XETR:RWE"
+    },
+    {
+      "id": "vestas",
+      "name": "Vestas",
+      "aliases": [
+        "Vestas"
+      ],
+      "listingId": "VWS.CO"
+    },
+    {
+      "id": "aibel",
+      "name": "Aibel AS",
+      "aliases": [
+        "Aibel AS"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "global-business-power",
+      "name": "Global Business Power",
+      "aliases": [
+        "Global Business Power"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "trafikverket",
+      "name": "Trafikverket",
+      "aliases": [
+        "Trafikverket"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "transitio",
+      "name": "AB Transitio",
+      "aliases": [
+        "AB Transitio"
+      ],
+      "listingId": null
     }
   ],
   "relationships": [
@@ -2894,6 +3015,133 @@
       "actualCashFlow": false,
       "status": "signed_at_announcement",
       "conditions": "Bane NOR names Multiconsult. The announcement describes additional options separately."
+    },
+    {
+      "id": "royal-unibrew-to-agf-2024-11-10",
+      "from": "royal-unibrew",
+      "to": "agf",
+      "type": "partnership",
+      "subject": "Extension of the stadium and sponsorship partnership",
+      "disclosedOn": "2024-11-10",
+      "sourceUrl": "https://agf.dk/nyheder/2024/november/historisk-dag-agf-og-royal-unibrew-i-ny-aftale",
+      "sourceLocator": "AGF announcement, opening paragraphs and stadium activities",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_extension"
+    },
+    {
+      "id": "doosan-enerbility-to-doosan-skoda-2025-09-10",
+      "from": "doosan-enerbility",
+      "to": "doosan-skoda",
+      "type": "equity_investment",
+      "subject": "Majority ownership reported by the Czech company",
+      "disclosedOn": "2025-09-10",
+      "sourceUrl": "https://www.doosanskodapower.com/download/pdf/en/TZ_generators_ETE_10_9_25_EN.pdf#page=2",
+      "sourceLocator": "Doosan Škoda Power release, company profile",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_ownership",
+      "conditions": "The subsidiary identifies its majority owner without specifying a percentage here."
+    },
+    {
+      "id": "doosan-skoda-to-cez-2025-09-10",
+      "from": "doosan-skoda",
+      "to": "cez",
+      "type": "supply_contract",
+      "subject": "Generator replacement award at Temelín",
+      "disclosedOn": "2025-09-10",
+      "sourceUrl": "https://www.doosanskodapower.com/download/pdf/en/TZ_generators_ETE_10_9_25_EN.pdf#page=1",
+      "sourceLocator": "Joint press release, tender result and service scope",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "award_announced",
+      "conditions": "The bid includes a 15-year service agreement. The release gives no exact contract amount."
+    },
+    {
+      "id": "consto-to-aibel-2023-11-28",
+      "from": "consto",
+      "to": "aibel",
+      "type": "service_contract",
+      "subject": "Civil works for Snøhvit Future at Melkøya",
+      "disclosedOn": "2023-11-28",
+      "sourceUrl": "https://consto.no/2023/11/valgt-som-samarbeidspartner-til-aibel-og-equinor/",
+      "sourceLocator": "Consto release, contract scope and Aibel project director",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "award_announced",
+      "conditions": "Aibel awarded the package for a project owned by Equinor. The contract is attributed to Aibel."
+    },
+    {
+      "id": "norden-to-global-business-power-2021-02-04",
+      "from": "norden",
+      "to": "global-business-power",
+      "type": "service_contract",
+      "subject": "Five-year coal transport agreement for Philippine power plants",
+      "disclosedOn": "2021-02-04",
+      "sourceUrl": "https://www.norden.com/norden-signs-cargo-contract-with-global-business-power/",
+      "sourceLocator": "NORDEN announcement, opening paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "Historical contract term. No extension is assumed."
+    },
+    {
+      "id": "grk-to-trafikverket-2026-12-01",
+      "from": "grk",
+      "to": "trafikverket",
+      "type": "service_contract",
+      "subject": "Norrbotniabanan railway construction in Skellefteå",
+      "disclosedOn": "2026-12-01",
+      "sourceUrl": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+      "sourceLocator": "GRK release, signing date and identification of Trafikverket",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "GRK describes a group project in Sweden. The release does not establish a payment to the listed parent."
+    },
+    {
+      "id": "railway-metrics-to-transitio-2024-04-26",
+      "from": "railway-metrics",
+      "to": "transitio",
+      "type": "partnership",
+      "subject": "Collaboration on infrastructure measurements from railway vehicles",
+      "disclosedOn": "2024-04-26",
+      "sourceUrl": "https://railwaymetrics.com/collaboration-agreement-with-ab-transitio/",
+      "sourceLocator": "Railway Metrics and Dynamics announcement, introduction",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "The parties named in the collaboration are distinct from the procurement authority."
+    },
+    {
+      "id": "vestas-to-rwe-2026-02-20",
+      "from": "vestas",
+      "to": "rwe",
+      "type": "supply_contract",
+      "subject": "Supply and commissioning of 92 turbines for Vanguard West",
+      "disclosedOn": "2026-02-20",
+      "sourceUrl": "https://www.rwe.com/-/media/RWE/RWE-UK/downloads/press/2026/2026-02-20-rwe-and-vestas-agree-turbine-supply-agreement-for-vanguard-west-offshore-wind-farm.pdf#page=1",
+      "sourceLocator": "RWE release, p. 1, contract scope and investment decision",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "RWE described the final investment decision as pending at the announcement. The contract does not establish delivery or revenue."
     }
   ]
 }

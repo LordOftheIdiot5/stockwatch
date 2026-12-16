@@ -165,3 +165,15 @@ test('joint ventures open their evidence graph without creating extra bilateral 
   assert.ok(idx.get('FCX').every(e=>e.id!=='AHR.XTSX'));
   assert.ok(idx.get('FCX').some(e=>e.entity==='freeport-canada'));
 });
+test('project suppliers connect to their disclosed party and retain award conditions',()=>{
+  const idx=maps.connectionIndex(companies,inputs,graph(links));
+  const wind=idx.get('VWS.CO').find(e=>e.id==='ref:XETR:RWE');
+  assert.match(wind.detail,/investment decision/);
+  assert.equal(wind.kind,'supply_contract');
+  assert.ok(idx.get('034020.KS').some(e=>e.id==='DSPW.PR'&&e.kind==='equity_investment'));
+  assert.ok(idx.get('DSPW.PR').some(e=>e.id==='CEZ.PR'&&e.kind==='supply_contract'));
+  assert.ok(!idx.get('034020.KS').some(e=>e.id==='CEZ.PR'));
+  const civil=idx.get('unlisted:consto');
+  assert.ok(civil.some(e=>e.other==='Aibel AS'&&!e.id));
+  assert.ok(!civil.some(e=>e.id==='ref:XOSL:EQNR'));
+});
