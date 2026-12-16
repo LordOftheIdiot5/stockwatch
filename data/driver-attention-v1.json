@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-16T02:11:58Z",
+  "generated": "2026-12-16T06:08:06Z",
   "windowStart": "2026-12-02",
   "windowEnd": "2026-12-15",
   "notice": "Counts are from this retained rolling archive, not comprehensive monitoring. Zero means no matching retained records, not no news. No attention, sentiment, hype, upside or price-impact score.",
@@ -721,8 +721,8 @@
         }
       ],
       "potential": [],
-      "observedRecords": 0,
-      "latestRecord": null,
+      "observedRecords": 1,
+      "latestRecord": "2026-12-16T03:38:25Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -2484,8 +2484,8 @@
           "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 86,
-      "latestRecord": "2026-12-15T11:49:27Z",
+      "observedRecords": 87,
+      "latestRecord": "2026-12-16T05:30:00Z",
       "topicCounts": {
         "numbers": 1,
         "prices": 0,
@@ -4789,8 +4789,8 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 9,
-      "latestRecord": "2026-12-15T13:17:23Z",
+      "observedRecords": 10,
+      "latestRecord": "2026-12-16T04:35:00Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -6999,8 +6999,8 @@
           "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 4,
-      "latestRecord": "2026-12-15T18:13:44Z",
+      "observedRecords": 5,
+      "latestRecord": "2026-12-16T05:16:39Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -10013,17 +10013,26 @@
         {
           "date": "2026-12-15",
           "issuer": 0,
-          "media": 0
+          "media": 1
         }
       ],
-      "potential": [],
-      "observedRecords": 0,
-      "latestRecord": null,
+      "potential": [
+        {
+          "id": "MGNS.L:5d8d46bdff0333ffd61696c6c85d7fea592f687094549b0a7f76e36f13d0a2d0",
+          "published": "2026-12-15T17:00:00Z",
+          "headline": "Morgan Sindall Group (LSE:MGNS) Jumps On A Capital Return And Firmer Guidance",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbmdYQ19WU2JOeWNqXy1tNmlibjgwQmJUakFsWm9Sd0VmazhFeVItd2RlZjF1X0E4cWdPOWpJZlpKdXNEQjRMVWhuLWhRRl9KcmNCLW9wV0ZMdW53WW95WHZjOGpsRHBBbnJUT0JucDdkeW9RX0pWWTFURVl2dWdGZnNUN3MzMGJyc0lHU1JUN0l1X1lOOEpTc0VGcVc1MEhrR0hVNzZoS1J2TzVKN2VqOWVqV3ItQnM?oc=5",
+          "evidence": "named_reference",
+          "topic": "Guidance / outlook"
+        }
+      ],
+      "observedRecords": 1,
+      "latestRecord": "2026-12-15T17:00:00Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 0,
+        "potential": 1,
         "risk": 0
       },
       "prior7": {
@@ -10032,7 +10041,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 0
+        "media": 1
       }
     },
     "MORROW.ST": {
@@ -10318,10 +10327,18 @@
         {
           "date": "2026-12-15",
           "issuer": 0,
-          "media": 2
+          "media": 3
         }
       ],
       "potential": [
+        {
+          "id": "MT.AS:3277aea5df9cb5fed6c61cf90832ae41a55dc32eea28aae7dec05b383524c9dd",
+          "published": "2026-12-15T16:22:04Z",
+          "headline": "ArcelorMittal reaches an agreement that allows operations at its Lázaro Cárdenas steel complex to be fully resumed",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPMVVVcnRlaVZkM193TE8yQm1hMVZUdVdKV3dKTnlxeXcxclMxakN1WnRKX1BaOUVzel93VzJzREJfTFV3dzZodVBoSXoyckVIdThHRVhXNm55ZVZzVGZTaXdUdlFzd2Y0cFlnTnNMaHoySmg2b0R5NTBZcEdBaUNTTkFuY3djY3g1eld5dEhUVGREUGUxaDh1THNvbXMyV2hmdDBGbUZQQkthTUZCTGRzbzlvRXBHWHdWRG0tNGgyMC1jT09COFBObVlOY3dUNW5DYVhBQ1VKZ1hjUEM1LXlpR2xfaG1TUEZF?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
         {
           "id": "MT.AS:851b25b8db80ddae9df80ab56b992cdae27ec25668c5a1bce8b88d702f267743",
           "published": "2026-12-15T16:19:45Z",
@@ -10331,13 +10348,13 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 4,
+      "observedRecords": 5,
       "latestRecord": "2026-12-15T16:22:04Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 1,
+        "potential": 2,
         "risk": 0
       },
       "prior7": {
@@ -10346,7 +10363,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 4
+        "media": 5
       }
     },
     "MTRS.ST": {
@@ -11357,15 +11374,15 @@
         {
           "date": "2026-12-15",
           "issuer": 0,
-          "media": 5
+          "media": 4
         }
       ],
       "potential": [
         {
-          "id": "NEX.PA:e3881c3fb48c1b9482f1c80812f197e5241120f484170905416ad4c6cd908d58",
-          "published": "2026-12-15T13:38:26Z",
+          "id": "NEX.PA:f8407dc101e0f9e8f5ab41c6bf16baa360ef7ad6b4efb456f9a1eefe301d3601",
+          "published": "2026-12-16T00:46:00Z",
           "headline": "Jefferies analyse les risques pour Nexans liés à l'acquisition de Viakable",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxObGdRQ0VTVnVodlB0djBteWt5a0E0ZFRGMl9pb0w5eXlDSkZ0UFM5dHVwRklzNV9YUTNCUG1xaGY0WE9SSk5GUXA2VDFXYmlHaHNzWTlQQTlTLXJYTklUeHlhUkFlb08taGl6cTk5a3VqMjRSMGZ0UnhaWGx1N1M0Wi1nRWdURnBZUll4ZHBCY2FEVTBXQ1k1MkZnUHkyR2F1N2NNR0dfOGYtSVJVYWFUMmRFMG1KVmhOYUZ6SExPcnJGTFBQemg3b0x5cFB0RE0?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMi2wJBVV95cUxQckItR3llekZaMmVXYUVXVjVtVlJsaVcwX0tTZHNDeGo3VnpQTU1tUHFiaDNhZERYNzJYeUdVLW1yeFo2YXk0QnNaWU5QM01wUE1OZTVzNmc2elFvc0pfZlZmcWlwOVZ1NXhRZmxLc0FYVXNGa1hMdm5sdlBVVG1jMlpGSldxVnJtNXoxZVE2STVFMGVwZ1FDRWRRbGdqZnFyWG1DRGFpRFNuYXE1dnBWMDJYdGlfMnlGQlRRblRSdDZVc1pmcTVtX2ZzZk1vR3hLdnpOaVlOa2FQZGlWazJHRDZ4S0Rmcmc4SjY3Qnkwekl1NVFVYWJQbWxCRjFlRHdyVFNDT0RPb3dQTnA3U01kdkpuSWh4bEQ0d0RHX2NmQkd1WEFWcXo1V0UxckZuaTltc0o2Q3ZydE93QmRZWHJhSDQwOWp0UUx2Vm9odUxOemlRVUIyR3EtdzhBdw?oc=5",
           "evidence": "named_reference",
           "topic": "Transactions"
         },
@@ -11483,12 +11500,12 @@
         }
       ],
       "observedRecords": 39,
-      "latestRecord": "2026-12-15T15:35:57Z",
+      "latestRecord": "2026-12-16T00:46:00Z",
       "topicCounts": {
         "numbers": 1,
         "prices": 0,
         "operations": 0,
-        "potential": 14,
+        "potential": 13,
         "risk": 0
       },
       "prior7": {
@@ -11497,7 +11514,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 24
+        "media": 23
       }
     },
     "NHY.OL": {
@@ -11575,8 +11592,8 @@
         }
       ],
       "potential": [],
-      "observedRecords": 14,
-      "latestRecord": "2026-12-14T16:06:03Z",
+      "observedRecords": 15,
+      "latestRecord": "2026-12-16T05:13:20Z",
       "topicCounts": {
         "numbers": 1,
         "prices": 0,
@@ -12400,8 +12417,8 @@
           "topic": "Transactions"
         }
       ],
-      "observedRecords": 62,
-      "latestRecord": "2026-12-16T01:35:37Z",
+      "observedRecords": 67,
+      "latestRecord": "2026-12-16T05:55:59Z",
       "topicCounts": {
         "numbers": 2,
         "prices": 0,
@@ -13687,7 +13704,7 @@
         {
           "date": "2026-12-15",
           "issuer": 0,
-          "media": 1
+          "media": 2
         }
       ],
       "potential": [
@@ -13716,8 +13733,8 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 6,
-      "latestRecord": "2026-12-15T10:54:10Z",
+      "observedRecords": 7,
+      "latestRecord": "2026-12-15T13:26:45Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -13731,7 +13748,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 2
       }
     },
     "PROT.OL": {
@@ -14207,14 +14224,14 @@
         {
           "date": "2026-12-15",
           "issuer": 0,
-          "media": 3
+          "media": 4
         }
       ],
       "potential": [],
-      "observedRecords": 3,
-      "latestRecord": "2026-12-15T17:52:12Z",
+      "observedRecords": 4,
+      "latestRecord": "2026-12-15T23:09:20Z",
       "topicCounts": {
-        "numbers": 1,
+        "numbers": 2,
         "prices": 0,
         "operations": 0,
         "potential": 0,
@@ -14226,7 +14243,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 3
+        "media": 4
       }
     },
     "QBEN.ST": {
@@ -17453,8 +17470,8 @@
         }
       ],
       "potential": [],
-      "observedRecords": 24,
-      "latestRecord": "2026-12-13T03:35:44Z",
+      "observedRecords": 25,
+      "latestRecord": "2026-12-16T05:32:09Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -19198,12 +19215,12 @@
         {
           "date": "2026-12-15",
           "issuer": 0,
-          "media": 0
+          "media": 1
         }
       ],
       "potential": [],
-      "observedRecords": 1,
-      "latestRecord": "2026-12-11T11:45:03Z",
+      "observedRecords": 2,
+      "latestRecord": "2026-12-15T23:01:10Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -19217,7 +19234,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 2
       }
     },
     "VOLV-B.ST": {
@@ -24702,7 +24719,7 @@
         {
           "date": "2026-12-15",
           "issuer": 0,
-          "media": 0
+          "media": 1
         }
       ],
       "potential": [
@@ -24715,10 +24732,10 @@
           "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 26,
-      "latestRecord": "2026-12-10T09:26:49Z",
+      "observedRecords": 27,
+      "latestRecord": "2026-12-15T15:14:19Z",
       "topicCounts": {
-        "numbers": 0,
+        "numbers": 1,
         "prices": 0,
         "operations": 0,
         "potential": 0,
@@ -24730,7 +24747,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 3
+        "media": 4
       }
     },
     "ZAP.OL": {
