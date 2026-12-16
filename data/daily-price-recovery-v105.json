@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-16T10:06:08+00:00",
+  "generated": "2026-12-16T11:06:52+00:00",
   "comparisonDate": "2026-12-15",
   "totalListings": 500,
   "candidates": [
@@ -6853,6 +6853,24 @@
       ]
     },
     {
+      "id": "ANDF.OL",
+      "name": "Andfjord Salmon",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-16",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "AUSS.OL",
       "name": "Austevoll Seafood",
       "venue": "Oslo",
@@ -8882,23 +8900,6 @@
       "needsDailyVerification": true,
       "reasons": [
         "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "ANDF.OL",
-      "name": "Andfjord Salmon",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-15",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]

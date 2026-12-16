@@ -1,27 +1,38 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-16T10:08:08Z",
+  "generated": "2026-12-16T11:09:01Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-16T10:08:08Z",
-      "lastSuccess": "2026-12-16T10:08:08Z",
+      "lastAttempt": "2026-12-16T11:09:01Z",
+      "lastSuccess": "2026-12-16T11:09:01Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-16T10:08:08Z",
-      "lastSuccess": "2026-12-16T10:08:08Z",
+      "lastAttempt": "2026-12-16T11:09:01Z",
+      "lastSuccess": "2026-12-16T11:09:01Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:018ab70d3f48d0d3a48cb44b94f1f1f48005db7c08e4074a909c6d7dfe6c06a3",
+      "title": "Investeringsforeningen Maj Invest - Admission to trading of sub-funds",
+      "published": "2026-12-16T10:41:35Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b071355b3d4d9b8a1d637eeca7d6ab6ff&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:d56a89d9f22acb87ea2e042a79059f1e602ddb9b55cf02b616683b398d7bb1b0",
       "title": "Suspension of Trading in PortfolioManager Marselis Core kl n at XCSE",
