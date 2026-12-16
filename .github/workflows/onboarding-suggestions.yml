@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths:
       - 'scripts/find_onboarding_suggestions.py'
+      - 'scripts/onboarding_verifier.mjs'
+      - 'scripts/onboarding_evidence.json'
+      - 'scripts/verify_onboarding_registry.mjs'
+      - 'scripts/onboarding_registry_public.json'
+      - 'tests/test_onboarding_verifier.mjs'
       - 'tests/test_find_onboarding_suggestions.py'
       - '.github/workflows/onboarding-suggestions.yml'
   workflow_dispatch:
@@ -28,5 +33,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_find_onboarding_suggestions.py' -v
-      - name: Find and resolve suggestions
-        run: python scripts/find_onboarding_suggestions.py ${{ github.event_name != 'pull_request' && '--commit' || '--max-lookups 3' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/test_onboarding_verifier.mjs
+      - name: Find and verify suggestions against the signed registry
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        run: python scripts/find_onboarding_suggestions.py ${{ github.event_name != 'pull_request' && '--commit' || '--verify --max-lookups 3' }}
