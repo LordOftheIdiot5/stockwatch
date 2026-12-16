@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-16T08:06:51.076530+00:00",
+  "attemptedAt": "2026-12-16T08:13:09.147918+00:00",
   "items": [
     {
       "id": "web-186371579b5e0a1f0a506bcd7113f6c9649725f0a87c0b4a4aa37658ec69c5d0",
@@ -432,6 +432,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-68b06e3ad7657a51d5a5219514b8cb8f9ff14d9ad108474c8334090c5c9f59b2",
+      "company": "mistral",
+      "date": "2026-12-16T08:08:12+00:00",
+      "category": "General",
+      "title": "France Backs €229M Loan For Mistral AI Computing Facility",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOaVdUbTFIbXlGZk1LN0VJNXYwU3Azd0hyeGFLczJOZjg4Nm5MQ1o5ZFJ0eXlGOTl6dVczRlNteU1JaFlyVlVFcmE0cWREdXZJbklGaDVrcU1hRnNJc2t3Vl9DRTdBZENTX0doTjQ5bzc0ODF2ZUpfb0J4OFVFUFV4TUY1V1hhQQ?oc=5",
+      "publisher": "Arise News",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-191374ccdcee48c6ce2c3ec6922d7ad4a2224d36c68ec0ededb7bddd750e554f",
       "company": "mistral",
       "date": "2026-12-16T06:40:20+00:00",
@@ -582,17 +593,6 @@
       "title": "Everything you need to know about Mistral AI - أراجيك",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE02M2U4MlhHLUZmQ19OeUItbklYUkw3ZkVvOXlaSkdjR0sxOGRqNjhQQ2k1UW85eUp6Njl2SzdGMXljVTNzamRsalZybnBfWE11Y0l4TkoxdFQ?oc=5",
       "publisher": "أراجيك - Arageek",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-621f8446a510c774f96afa705a861a6bc7129410d6862d1deecf47ad5b9841e7",
-      "company": "mistral",
-      "date": "2026-12-04T16:37:31+00:00",
-      "category": "General",
-      "title": "Mistral AI Releases Crashtral, a 1.5B Crash Simulation Foundation Model",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdC1YSVl1SDNBbkgzU2dDbnVMZmxmdmpULW11NF82NmllQkp4RWlRNlBrWTlqV0NiWVM3cXV1T3dpekNHenJQbFItX3RMODhRUGxmTTl3Q2xFYmxUNXYwMFFDY0c2ZUNfQ25WUHdxZ1VYczdNa0xDUm9nMEtnTWxnQ3VtTmsweEwwblY0VEJXSnRmNXlyRVNj0gGXAUFVX3lxTE50LVhJWXVIM0FuSDNTZ0NudUxmbGZ2alQtbXU0XzY2aWVCSnhFaVE2UGtZOWpXQ2JZUzdxdXVPd2l6Q0d6clBsUi1fdEw4OFFQbGZNOXdDbEVibFQ1djAwUUNjRzZlQ19DblZQd3FnVVhzN01rTENSb2cwS2dNbGdDdW1OazB4TDBuVjRUQldKdGY1eXJFU2M?oc=5",
-      "publisher": "MarkTechPost",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1287,7 +1287,7 @@
     },
     "agile": {
       "status": "named_references_observed",
-      "freshNamedReferences": 2,
+      "freshNamedReferences": 1,
       "retainedReferences": 9
     },
     "sitegeist": {
@@ -1337,7 +1337,7 @@
     },
     "mistral": {
       "status": "named_references_observed",
-      "freshNamedReferences": 3,
+      "freshNamedReferences": 4,
       "retainedReferences": 15
     },
     "helsing": {
@@ -1352,7 +1352,7 @@
     },
     "iceye": {
       "status": "named_references_observed",
-      "freshNamedReferences": 14,
+      "freshNamedReferences": 13,
       "retainedReferences": 15
     },
     "quantum-systems": {
@@ -1371,40 +1371,34 @@
       "retainedReferences": 0
     },
     "lely": {
-      "status": "provider_http_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "reetec": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "lkab": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 15
     },
     "sykehusbygg-hf": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "bane-nor-sf": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "consto": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
