@@ -148,6 +148,21 @@
     window.addEventListener("hashchange",highlight);
     window.addEventListener("popstate",highlight);
   }
+  // Counts refer to unique companies, regardless of available prices.
+  if (typeof fetch==="function") fetch("data/onboarding-registry.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
+    const c=d?.companyCoverage;
+    if(!d?.signed||!c||c.generation!==d.generation||!Number.isSafeInteger(c.total)||c.listed+c.unlisted!==c.total)return;
+    document.querySelectorAll('a[href="company-preview.html"]').forEach(a=>{
+      if(a.textContent.trim()==="All companies")a.append(" · "+c.total.toLocaleString("en-GB"));
+    });
+    const archive=document.getElementById("br-status");
+    if(archive){
+      const a=document.createElement("a");a.href="company-preview.html";a.className="sw2-more";
+      a.textContent="Current directory · "+c.listed+" listed + "+c.unlisted+" unlisted = "+c.total+" companies →";
+      archive.before(a);
+    }
+  }).catch(()=>{});
+
   if (fresh.length) { menuTools(); return; }
 
   document.documentElement.classList.add("sw2m-on");

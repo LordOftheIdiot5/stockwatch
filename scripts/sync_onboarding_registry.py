@@ -235,13 +235,19 @@ def main(argv=None):
                 "generation": report["generation"], "added": doc["payload"]["added"],
                 "links": report["linked"], "baseline": doc["payload"].get("baseline")}
     from company_coverage import coverage
+    from company_directory import project
     # No partial snapshot when the listing projection fails.
     try:
         snapshot["companyCoverage"] = coverage(snapshot, new_watch, new_unlisted)
+        directory = project(snapshot, new_watch, new_unlisted)
     except (ValueError, OSError, TypeError, KeyError) as error:
         print(f"Company coverage needs review ({type(error).__name__})", file=sys.stderr)
         return 1
     changed = []
+    output = SNAPSHOT.with_name("company-directory-v1.json")
+    if not output.exists() or directory != json.loads(output.read_text(encoding="utf-8")):
+        write_json(output, directory)
+        changed.append("data/company-directory-v1.json")
     if new_watch != watch:
         write_json(WATCHLIST, new_watch); changed.append("watchlist.json")
     if new_unlisted != unlisted:

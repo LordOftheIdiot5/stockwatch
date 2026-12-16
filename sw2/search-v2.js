@@ -9,6 +9,7 @@ drawer();
 // Reuse the classic engine (it does not mount unless #globalSearch exists).
 const engine=window.StockwatchGlobalSearch;
 const sources={
+ issuersV1:["data/company-directory-v1.json","companies","All tracked companies"],
  gridListings:["data/grid-listing-expansion-v1.json","records","Expansion listings"],
  watchlist:["watchlist.json","tickers","Monitored watchlist"],
  issuers:["data/issuer-identities.json","entities","Issuer identities"],
@@ -26,7 +27,7 @@ if([...kind.options].some(o=>o.value===params.get("kind")))kind.value=params.get
 let rows=[],page=0,ready=false,failed=[];
 const node=(tag,value,cls)=>{const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;};
 function resultHref(r){
- if(r.kind==="Company")return "company-preview.html?q="+encodeURIComponent(r.id);
+ if(r.kind==="Company")return "company-preview.html?id="+encodeURIComponent(r.id);
  if(r.kind==="Instrument")return "directory-v2.html?q="+encodeURIComponent(r.id.split(":").at(-1));
  if(r.kind==="Freight route")return "shipping-v2.html";
  return r.href; // Preserve exact existing news, catalogue and official-research destinations.

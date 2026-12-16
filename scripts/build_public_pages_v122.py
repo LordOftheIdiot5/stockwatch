@@ -40,6 +40,12 @@ def build(root, out, manifest):
         dest = out / rel
         dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(root / rel,dest)
+    for rel in manifest.get("derived", []):
+        if rel != "data/company-history-v1.json" or rel in paths:
+            raise ValueError("Unexpected generated artifact")
+        from company_history import publish
+        publish(out)
+        paths.add(rel)
     (out / ".nojekyll").touch()
     actual = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
     if actual != paths | {".nojekyll"}:

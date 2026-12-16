@@ -25,7 +25,7 @@ function setupAdd(all, refresh) {
   let hits = [];
   input.addEventListener("input", () => {
     const q = norm(input.value.trim());
-    hits = q ? all.filter((u) => norm(u.name).includes(q) || norm(u.id).includes(q) || norm(u.c?.ticker).includes(q)).slice(0, 8) : [];
+    hits = q ? all.filter((u) => norm(u.name).includes(q) || norm(u.issuer?.aliases?.join(" ")).includes(q) || norm(u.id).includes(q) || norm(u.c?.ticker).includes(q)).slice(0, 8) : [];
     list.innerHTML = hits.map((u, i) => `<li role="option" data-i="${i}"><b>${esc(u.name)}</b><span>${esc(u.venue || "")}</span></li>`).join("") || (q ? '<li class="none">No tracked company matches</li>' : "");
     list.hidden = !q;
   });
@@ -106,7 +106,7 @@ function renderCoverage(cov, s) {
 }
 
 function renderFilings(d) {
-  const rows = [...(d.news?.items || []), ...(d.newsU?.items || [])].filter((x) => x.type === "disclosure" && x.identityTier === "issuer_verified" && !x.routine)
+  const rows = [...(d.news?.items || []), ...(d.newsU?.items || []), ...(d.privateNews?.items || []).filter(r=>r.tier==="named reference").map(x=>({ticker:"unlisted:"+x.company,published:x.date}))].filter((x) => x.type === "disclosure" && x.identityTier === "issuer_verified" && !x.routine)
     .sort((a, b) => String(b.published).localeCompare(String(a.published))).slice(0, 8);
   $("ws-filings").innerHTML = rows.map((x) => `<li><a class="co" href="${companyUrl(x.ticker)}">${esc(x.name || x.ticker)}</a><a class="hl" href="${esc(safeUrl(x.url) || "#")}" target="_blank" rel="noopener noreferrer">${esc(x.english || x.headline)}</a>`
     + `<span class="meta"><span class="nk-chip">${esc(x.category && x.category !== "General" ? x.category.replace(" / results", "") : "Filing")}</span>${esc(x.publisher || "")} · ${esc(day(x.published))}</span></li>`).join("")
@@ -116,12 +116,12 @@ function renderFilings(d) {
 async function main() {
   drawer();
   const d = await loadAll({ signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
-    context: "data/context.json", ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json", econ: "data/economic-feeds.json",
+    context: "data/context.json", ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", privateNews: "data/unlisted-news-latest-n41.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json", econ: "data/economic-feeds.json",
     open: "data/open-data.json", taiex: "data/global-indices-v1.json", formosa: "data/global-index-formosa.json", tpex: "data/global-index-tpex.json", cov: COVERAGE });
   fresh($("pg-fresh"), d.signals?.generated);
-  const all = universe(d);
+  const all = universe(d,true);
   const cut = Date.now() - 7 * 864e5, newsCount = new Map();
-  for (const x of [...(d.news?.items || []), ...(d.newsU?.items || [])]) if (Date.parse(x.published) >= cut && x.identityTier !== "review_candidate") newsCount.set(x.ticker, (newsCount.get(x.ticker) || 0) + 1);
+  for (const x of [...(d.news?.items || []), ...(d.newsU?.items || []), ...(d.privateNews?.items || []).filter(r=>r.tier==="named reference").map(x=>({ticker:"unlisted:"+x.company,published:x.date}))]) if (Date.parse(x.published) >= cut && x.identityTier !== "review_candidate") newsCount.set(x.ticker, (newsCount.get(x.ticker) || 0) + 1);
   const sections = [
     ["watch", () => { const refresh = () => renderWatch(all, newsCount); refresh(); setupAdd(all, refresh);
       $("ws-watch").addEventListener("click", (e) => { const b = e.target.closest("[data-fav]"); if (b) { favorites.toggle(b.dataset.fav); refresh(); } }); }],

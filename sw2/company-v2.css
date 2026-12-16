@@ -44,3 +44,9 @@
 .cp-fund-grid dd{margin:0;font:500 18px var(--nk-mono);color:var(--nk-text)}
 .cp-fund-grid .ratio dd{color:var(--nk-accent)}
 .cp-fundchip{margin-left:6px;color:var(--nk-fresh);border-color:color-mix(in srgb,var(--nk-fresh) 40%,transparent)}
+.cp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:12px 0 20px;font-size:14px}
+.cp-actions [aria-current=page]{font-weight:700;text-decoration:underline}
+.cp-actions button{cursor:pointer;font:inherit}
+.cp-actions button[aria-pressed=true]{background:var(--nk-fresh);color:#082019}
+.cp-main,.cp-side,.cp-peers li,.cp-actions a,#cp-title{overflow-wrap:anywhere;min-width:0}
+.cp-holds li>span:first-child{min-width:22px}

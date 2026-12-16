@@ -5,7 +5,7 @@ legal-form suffix ("Lerøy Seafood Group ASA", "Amplitude Energy Limited") that 
 anywhere yet, scores them, and resolves each one to a legal identity through GLEIF (LEI,
 country, national registration number, ISINs). ISINs are checked against OpenFIGI so only
 shares count. The result is data/onboarding-suggestions.json, which the admin shows under
-"Suggested companies". Nothing is ever admitted here: the owner approves each company.
+"Suggested companies". Admission is a separate verified HQ operation.
 
 Sources: GLEIF API (CC0), OpenFIGI mapping API (free tier, no key). Both are queried politely,
 at most --max-lookups new names per run; earlier answers are cached in the output file.
@@ -262,7 +262,9 @@ def resolve(net, item, idx):
     if shares:
         if any(x in idx["isins"] for x in shares):
             return {**res, "status": "tracked"}
-        isin = max(shares, key=lambda x: (shares[x], x.startswith(res["country"] or "")))
+        if len(shares) != 1:
+            return {**res,"status":"needs_human","ambiguousSecurities":True,"reason":"Multiple share identifiers"}
+        isin = next(iter(shares))
         return {**res, "status": "listed", "isin": isin}
     if res["country"] and res["registrationNumber"]:
         return unknown_listing(res)
@@ -283,13 +285,44 @@ def stale(res):
         return True
 
 
-def build(items, idx, prior, net, days, max_lookups, today=None):
+def counterparties(dataset, idx, since):
+    """Reuse dated issuer disclosures. A counterparty is a lead only."""
+    nodes = {e['id']:e for e in dataset.get('entities', [])}
+    leads = []
+    for r in dataset.get('relationships', []):
+        date = r.get('disclosedOn') or ''
+        url = r.get('sourceUrl') or ''
+        if (r.get('evidenceStatus') != 'issuer_disclosed' or date < since or
+                not url.startswith('https://') or not r.get('subject')):
+            continue
+        a, b = nodes.get(r['from']), nodes.get(r['to'])
+        if not a or not b:
+            continue
+        for lead, other in ((a,b),(b,a)):
+            key = name_key(lead['name'])
+            if not key or key in idx['keys'] or name_key(other['name']) not in idx['keys']:
+                continue
+            leads.append(dict(key=key,name=lead['name'],tagged=bool(lead.get('listingId')),
+                              url=url,published=date,headline=r['subject'][:240]))
+    return leads
+
+
+def build(items, idx, prior, net, days, max_lookups, today=None, relationships=None):
     today = today or datetime.now(timezone.utc).date()
     since = (today - timedelta(days=days)).isoformat()
     cache = dict((prior or {}).get("resolutions") or {})
     cache = {k: unknown_listing(v) if v.get("status") == "unlisted" else v for k, v in cache.items()}
     first_seen = {x["key"]: x.get("firstSeen") for x in (prior or {}).get("items", [])}
     found = mentions(items, idx, since)
+    for lead in counterparties(relationships or {}, idx, since):
+        f = found.setdefault(lead['key'], dict(key=lead['key'],name=lead['name'],score=0.0,articles=set(),
+                                               coMentioned=set(),evidence=[],tagged=False))
+        f['tagged'] |= lead['tagged']
+        if lead['url'] not in f['articles']:
+            f['articles'].add(lead['url'])
+            f['score'] += 1
+            if len(f['evidence']) < 3:
+                f['evidence'].append({k:lead[k] for k in ('headline','url','published')})
     ranked = sorted(found.values(), key=lambda f: (-f["score"], -len(f["articles"]), f["key"]))
     lookups = 0
     for f in ranked:
@@ -308,14 +341,14 @@ def build(items, idx, prior, net, days, max_lookups, today=None):
         if not (f["score"] >= 1 or (ready and f["score"] >= 0.3)):
             continue
         out.append({"key": f["key"], "name": f["name"], "score": round(f["score"], 2), "articles": len(f["articles"]),
-                    "tickerMentioned": bool(f["tagged"]), "coMentioned": sorted(f["coMentioned"])[:5], "evidence": f["evidence"],
+                    "tickerMentioned": bool(f["tagged"] or res.get("ambiguousSecurities")), "coMentioned": sorted(f["coMentioned"])[:5], "evidence": f["evidence"],
                     "firstSeen": first_seen.get(f["key"]) or today.isoformat(), "resolution": res})
         if len(out) >= MAX_ITEMS:
             break
     keep = {k: v for k, v in cache.items() if k in found}
     return {"schema": 1, "generated": now_iso(), "windowDays": days, "lookups": lookups,
-            "notice": "Suggestions only: names found in stored news headlines, resolved through GLEIF and OpenFIGI. "
-                      "Nothing is added until the owner approves it in the onboarding admin.",
+            "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. "
+                      "HQ checks verified legal identities, independent listing status and publication rights before admission.",
             "items": out, "resolutions": keep}
 
 
@@ -357,7 +390,8 @@ def main(argv=None):
     ap.add_argument("--verify", action="store_true", help="verify discovery queue without committing")
     a = ap.parse_args(argv)
     prior = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
-    doc = build(news_items(a.days), tracked_index(), prior, Net(offline=a.offline), a.days, a.max_lookups)
+    doc = build(news_items(a.days), tracked_index(), prior, Net(offline=a.offline), a.days, a.max_lookups,
+                relationships=read("data/company-relationships.json", {}))
     if a.commit or a.verify:
         if a.offline:
             ap.error("verified discovery requires the signed registry")
@@ -366,7 +400,8 @@ def main(argv=None):
     summary = {"items": len(doc["items"]), "lookups": doc["lookups"],
                "ready": sum(1 for x in doc["items"] if x["resolution"].get("status") in ("listed", "unlisted"))}
     print(json.dumps(summary))
-    if same or (a.verify and not a.commit):
+    # Give HQ a fresh receipt once per completed discovery day, including quiet days.
+    if (same and prior.get("generated", "")[:10] == doc["generated"][:10]) or (a.verify and not a.commit):
         return 0
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     if a.commit:

@@ -283,8 +283,10 @@ function buildUniverse(d) {
   }
   for (const x of d.watch?.tickers || []) {
     if (!x?.onboarding || typeof x.ticker !== "string" || seen.has(x.ticker)) continue; seen.add(x.ticker);
-    out.push({ id: x.ticker, name: x.name || x.ticker, venue: x.exchange || MIC_VENUE[x.mic] || x.mic, sector: x.sector, news: 0, c: sig.get(x.ticker) || null });
+    out.push({ id: x.ticker, mic:x.mic, isin:x.isin, name: x.name || x.ticker, venue: x.exchange || MIC_VENUE[x.mic] || x.mic, sector: x.sector, news: 0, c: sig.get(x.ticker) || null });
   }
+  const revisions=new Map((d.onboard?.listingRevision?.rows||[]).map(r=>[r.id,r]));
+  for(const u of out) if(revisions.has(u.id))Object.assign(u,revisions.get(u.id));
   const ms = new Map(eodRows(d).map((r) => [r.listingId, r]));
   for (const u of out) selectQuote(u, ms.get(u.id));
   // Scan-only symbols are fallback context when the complete registry is unavailable.

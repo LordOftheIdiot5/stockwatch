@@ -18,6 +18,7 @@ export async function load(path) {
   try { const r = await fetch(path, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch { return null; }
 }
 export async function loadAll(map) {
+  if (map.listing) map = { issuersV1: "data/company-directory-v1.json", onboard: "data/onboarding-registry.json", ...map };
   const keys = Object.keys(map), vals = await Promise.all(keys.map((k) => load(map[k])));
   return Object.fromEntries(keys.map((k, i) => [k, vals[i]]));
 }
@@ -167,14 +168,59 @@ export const eodNote = (r) => r?.reference
   ? "End-of-day close on Cboe Europe (source: Cboe Europe). Cboe's close for this listing, not the primary exchange's official close. Not a live quote."
   : "End-of-day close from Marketstack. This listing is refreshed about every 3–4 weeks (free plan), so the close can be weeks old. Not a live quote.";
 /** Every tracked listing with whatever we may show for it: scan price (c), end-of-day close (ms, Cboe or Marketstack), annual figures (fund). */
-export function universe(d) {
+// Projection emitted by the signature-verified sync. Do not mix deployment generations.
+export function companyIndex(d) {
+  const x = d.issuersV1, s = d.onboard, rows = x?.companies, c = s?.companyCoverage;
+  if (!s?.signed || !c || x?.schema !== 1 || x.payloadHash !== s.payloadHash ||
+      x.generation !== s.generation || c.generation !== s.generation || !Array.isArray(rows) ||
+      c.listed + c.unlisted !== rows.length || c.total !== rows.length ||
+      rows.filter(r => r?.kind === "listed").length !== c.listed ||
+      rows.filter(r => r?.kind === "unlisted").length !== c.unlisted) return null;
+  const keys = new Set();
+  for (const r of rows) {
+    if (!r.name || !r.id || !Array.isArray(r.listingIds) || !Array.isArray(r.aliases) ||
+        (r.kind === "listed" ? r.listingIds[0] !== r.id : !r.id.startsWith("unlisted:") || r.listingIds.length)) return null;
+    for (const id of r.listingIds.length ? r.listingIds : [r.id]) {
+      if (!id || keys.has(id)) return null;
+      keys.add(id);
+    }
+  }
+  return rows;
+}
+
+export function universe(d, includeUnlisted = false) {
   const sig = new Map((d.signals?.companies || []).map((c) => [c.ticker, c]));
   const out = new Map();
   for (const r of d.listing?.records || []) out.set(r.id, { ...r, name: titleCase(r.name || r.id), c: sig.get(r.id) || null });
   for (const r of d.grid?.records || []) if (!out.has(r.id)) out.set(r.id, { ...r, name: titleCase(r.name), venue: MIC_VENUE[r.mic] || r.market, group: "expansion", c: null });
   for (const [t, c] of sig) if (!out.has(t)) out.set(t, { id: t, name: c.name, venue: c.exchange, sector: c.sector, group: "monitored", c });
+  const directory = companyIndex(d);
+  if (directory) {
+    const current = new Map(out);
+    out.clear();
+    for (const issuer of directory) {
+      if (issuer.kind === "unlisted") {
+        if (includeUnlisted) out.set(issuer.id, { ...issuer, issuer, venue: "Unlisted", group: "unlisted", c: null });
+        continue;
+      }
+      for (const id of issuer.listingIds) {
+        const u = current.get(id) || { id, group: "registry", c: sig.get(id) || null };
+        if (id === issuer.id) {
+          u.name = issuer.name;
+          u.sector = issuer.sector || u.sector;
+          u.isin = issuer.isin || u.isin;
+          u.mic = issuer.mic || u.mic;
+          u.venue ||= MIC_VENUE[u.mic] || u.mic;
+        }
+        u.issuer = issuer;
+        u.name ||= id;
+        out.set(id, u);
+      }
+    }
+  }
   const closes = new Map(eodRows(d).map(r => [r.listingId,r]));
   for (const u of out.values()) {
+    if (u.kind === "unlisted") continue;
     const ref = d.signals?.referenceSymbols?.[u.id];
     if (ref && ref.mic === u.mic && titleCase(ref.name) === u.name) {
       u.quoteSymbol = ref.symbol;

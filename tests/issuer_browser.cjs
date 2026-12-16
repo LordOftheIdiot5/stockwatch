@@ -1,0 +1,76 @@
+// Run from the checkout with Playwright available. Intercept every request locally.
+const {chromium}=require("playwright"), fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const dir=require("../data/company-directory-v1.json"),root=path.resolve(__dirname,"..");
+const origin="https://stocks.nordl.dev/";
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
+ try{
+ const page=await browser.newPage({viewport:{width:1300,height:840}}),errors=[];
+ page.setDefaultTimeout(7500);
+ page.on("pageerror",e=>errors.push(e.message));
+ page.on("console",m=>{if(m.type()==="error"&&!m.text().includes("Failed to load resource"))errors.push(m.text().slice(0,120))});
+ await page.route("**/*",route=>{
+   const url=route.request().url(),local=path.resolve(root,new URL(url).pathname.slice(1));
+   if(url.startsWith(origin)&&local.startsWith(root+path.sep)&&fs.existsSync(local)&&fs.statSync(local).isFile())return route.fulfill({path:local});
+   return route.fulfill({status:404,body:""});
+ });
+ const visit=async url=>page.goto(origin+url,{waitUntil:"networkidle"});
+ await visit("company-preview.html");
+ const anchors=await page.locator("#cp-rows a").evaluateAll(els=>els.map(a=>new URL(a.href).searchParams.get("id")));
+ assert.deepEqual(anchors.sort(),dir.companies.map(c=>c.id).sort(),JSON.stringify(errors));
+ const first=dir.companies.find(c=>c.kind==="unlisted"),last=dir.companies.find(c=>c.members.length&&c.kind==="listed");
+ await visit(first.profile);
+ assert.equal(await page.locator("#cp-title").textContent(),first.name);
+ await page.locator("#cp-save").click();
+ await visit("workspace-v2.html");
+ assert.equal(await page.locator("#ws-watch a").first().textContent(),first.name);
+ await visit("terminal-v2.html?tab=co&c="+encodeURIComponent([last.id,first.id].join(",")));
+ assert.equal(await page.locator("#tm-co-rows tr").count(),2,JSON.stringify(errors));
+ await visit("unlisted-v2.html?company="+first.id.slice(9));
+ assert.equal(await page.locator(".ul-company a[href^='company-preview']").count(),dir.coverage.unlisted);
+ assert.equal(Number(await page.locator("#ul-company-total").textContent()),dir.coverage.unlisted);
+ assert.equal(await page.locator("#ul-news-company").inputValue(),first.id.slice(9));
+ await visit("search-v2.html?kind=Company&q="+encodeURIComponent(first.id));
+ assert.equal(await page.locator("#sr-results a").first().getAttribute("href"),first.profile);
+ await visit("stocks-v2.html?q="+encodeURIComponent(last.id));
+ assert.ok((await page.locator('a[href="'+last.profile+'"]').count())>0,"new listed company on Stocks");
+ await visit("briefings-v2.html");
+ assert.match(await page.locator("main").textContent(),new RegExp("= "+dir.coverage.total+" companies"));
+ await page.setViewportSize({width:375,height:760});
+ await visit(last.profile);
+ assert.equal(await page.locator("#cp-title").textContent(),last.name);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+ // Repeat the real route initializer for every company and extra class, reusing local data in memory.
+ const audit=await page.evaluate(async rows=>{
+  const cache=new Map(),request=window.fetch.bind(window);
+  window.fetch=async (url,options)=>{
+   if(!cache.has(url))cache.set(url,request(url,options).then(async r=>({ok:r.ok,json:async()=>r.ok?JSON.parse(await r.clone().text()):null})));
+   const r=await cache.get(url);
+   if(!r.ready){const obj=await r.json();r.json=async()=>obj;r.ready=true}
+   return r;
+  };
+  const out=[];
+  for(const row of rows)for(const id of row.listingIds.length?row.listingIds:[row.id]){
+    history.replaceState(null,"","?id="+encodeURIComponent(id));
+    document.querySelector("#cp-view").replaceChildren();
+    await import("./sw2/company-v2.js?case="+encodeURIComponent(id));
+    for(let i=0;i<50&&!document.querySelector("#cp-save");i++)await new Promise(r=>setTimeout(r,10));
+    const q=s=>document.querySelector(s),caps=[...document.querySelectorAll("[data-capability]")],button=q("#cp-save");
+    if(!button||caps.length!==13||!q(".cp-news")||!q(".cp-actions a[href^='terminal-v2']")||!q("a[href='briefings-v2.html']")||
+       (row.id===id&&q("#cp-title").textContent!==row.name))throw Error("profile "+id);
+    const saved=button.getAttribute("aria-pressed");button.click();
+    if(button.getAttribute("aria-pressed")===saved)throw Error("save "+id);
+    button.click();
+    const na=caps.filter(x=>x.textContent.includes("N/A")).length;
+    if(na!==(row.kind==="listed"?0:4))throw Error("applicability "+id);
+    out.push({id,primary:id===row.id,available:caps.map(x=>x.classList.contains("yes")),na});
+  }
+  return out;
+ },dir.companies);
+ const primary=audit.filter(r=>r.primary);
+ assert.equal(primary.length,dir.coverage.total);
+ assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({profileRoutes:audit.length,unique:primary.length,capabilities:13*primary.length,na:primary.reduce((n,r)=>n+r.na,0),
+    available:primary[0].available.map((_,i)=>primary.filter(r=>r.available[i]).length),errors}));
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
