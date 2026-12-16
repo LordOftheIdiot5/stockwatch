@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "generated": "2026-12-15T05:56:02+00:00",
+ "generated": "2026-12-16T00:22:19+00:00",
  "windowDays": 90,
- "lookups": 0,
+ "lookups": 10,
  "notice": "Suggestions only: names found in stored news headlines, resolved through GLEIF and OpenFIGI. Nothing is added until the owner approves it in the onboarding admin.",
  "items": [
   {
@@ -10,6 +10,7 @@
    "name": "Adroit Infotech Limited",
    "score": 2.0,
    "articles": 2,
+   "tickerMentioned": false,
    "coMentioned": [
     "SAP.DE"
    ],
@@ -29,13 +30,15 @@
    ],
    "firstSeen": "2026-12-14",
    "resolution": {
+    "registrationStatus": "ISSUED",
     "lei": "335800S1CIVTP7GWM592",
     "legalName": "ADROIT INFOTECH LIMITED",
     "country": "IN",
     "registrationNumber": "L72300TG1990PLC011129",
-    "checkedAt": "2026-12-14T23:34:18+00:00",
+    "checkedAt": "2026-12-16T00:21:58+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/335800S1CIVTP7GWM592",
-    "status": "unlisted"
+    "status": "needs_human",
+    "reason": "identity or status evidence insufficient"
    }
   },
   {
@@ -43,6 +46,7 @@
    "name": "Amplitude Energy Limited",
    "score": 2.0,
    "articles": 2,
+   "tickerMentioned": false,
    "coMentioned": [
     "DOFG.OL"
    ],
@@ -62,14 +66,16 @@
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
+    "registrationStatus": "LAPSED",
     "lei": "261700Y30XMDCWR50Z59",
     "legalName": "AMPLITUDE ENERGY LIMITED",
     "country": "AU",
     "registrationNumber": "096 170 295",
-    "checkedAt": "2026-12-13T03:49:45+00:00",
+    "checkedAt": "2026-12-16T00:22:00+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
-    "status": "listed",
-    "isin": "AU0000361909"
+    "status": "needs_human",
+    "isin": "AU0000361909",
+    "reason": "Current LEI registration required"
    }
   },
   {
@@ -77,6 +83,7 @@
    "name": "Thule Marine AS",
    "score": 2.0,
    "articles": 2,
+   "tickerMentioned": false,
    "coMentioned": [
     "NOHAL.OL"
    ],
@@ -97,7 +104,7 @@
    "firstSeen": "2026-12-13",
    "resolution": {
     "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
+    "reason": "No unique active legal match",
     "checkedAt": "2026-12-13T03:49:47+00:00"
    }
   },
@@ -106,6 +113,7 @@
    "name": "Aerovel Corporation",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "AIR.PA"
    ],
@@ -120,7 +128,7 @@
    "firstSeen": "2026-12-13",
    "resolution": {
     "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
+    "reason": "No unique active legal match",
     "checkedAt": "2026-12-13T03:49:49+00:00"
    }
   },
@@ -129,6 +137,7 @@
    "name": "ALSO Holding AG",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "SIE.DE"
    ],
@@ -142,14 +151,16 @@
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
+    "registrationStatus": "ISSUED",
     "lei": "529900ACS8A6PTQI6141",
     "legalName": "ALSO Holding AG",
     "country": "CH",
     "registrationNumber": "CHE100000259",
-    "checkedAt": "2026-12-13T03:49:51+00:00",
+    "checkedAt": "2026-12-16T00:22:02+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/529900ACS8A6PTQI6141",
-    "status": "listed",
-    "isin": "CH0024590272"
+    "status": "needs_human",
+    "isin": "CH0024590272",
+    "reason": "Independent identity match. Reference rights require review"
    }
   },
   {
@@ -157,6 +168,7 @@
    "name": "American Digital Corporation",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "SAP.DE"
    ],
@@ -171,31 +183,8 @@
    "firstSeen": "2026-12-13",
    "resolution": {
     "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
+    "reason": "No unique active legal match",
     "checkedAt": "2026-12-13T03:49:56+00:00"
-   }
-  },
-  {
-   "key": "BAADER EUROPE UPGRADES INVESTOR",
-   "name": "Baader Europe Upgrades Investor AB",
-   "score": 1.0,
-   "articles": 1,
-   "coMentioned": [
-    "INVE-B.ST"
-   ],
-   "evidence": [
-    {
-     "headline": "AlphaValue/Baader Europe Upgrades Investor AB to Add",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORmVhLTc4MzZGMER4UW04UW02aG9yUkJmc3o1UGFlNElvR2R0MzRJdDdIUUgzeEJieDZyTHpXVkRyZS1fMEV4ajFqTnY2eXlTQnd2UmtBLWt4UVJzNVdqYXJ6NjB5dmVKSDU4QVpZWlNBUzRsNDNDbFlIMnUxR19uR3ViakszTjJyR0pzbUlKZ3E2blM5T3h1bHlFSW1VNVNyWXVxREFHcUk?oc=5",
-     "published": "2026-12-14",
-     "ticker": "INVE-B.ST"
-    }
-   ],
-   "firstSeen": "2026-12-14",
-   "resolution": {
-    "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
-    "checkedAt": "2026-12-14T23:34:19+00:00"
    }
   },
   {
@@ -203,6 +192,7 @@
    "name": "Bending Spoons S.p.A.",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "RACE.MI"
    ],
@@ -216,14 +206,16 @@
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
+    "registrationStatus": "ISSUED",
     "lei": "8156003EE5CFCCBBEB31",
     "legalName": "BENDING SPOONS S.P.A.",
     "country": "IT",
     "registrationNumber": "08931860962",
-    "checkedAt": "2026-12-13T03:49:59+00:00",
+    "checkedAt": "2026-12-16T00:22:05+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/8156003EE5CFCCBBEB31",
-    "status": "listed",
-    "isin": "IT0005717696"
+    "status": "needs_human",
+    "isin": "IT0005717696",
+    "reason": "identity or status evidence insufficient"
    }
   },
   {
@@ -231,6 +223,7 @@
    "name": "Deca Cables Inc.",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "PRY.MI"
    ],
@@ -244,13 +237,46 @@
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
+    "registrationStatus": "LAPSED",
     "lei": "549300MEQXPY90J6FZ63",
     "legalName": "Deca Cables Inc.",
     "country": "CA",
     "registrationNumber": "1311372",
-    "checkedAt": "2026-12-13T03:50:02+00:00",
+    "checkedAt": "2026-12-16T00:22:08+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/549300MEQXPY90J6FZ63",
-    "status": "unlisted"
+    "status": "needs_human",
+    "reason": "Current LEI registration required"
+   }
+  },
+  {
+   "key": "EIDESVIK OFFSHORE",
+   "name": "Eidesvik Offshore ASA",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "AKRBP.OL"
+   ],
+   "evidence": [
+    {
+     "headline": "Eidesvik Offshore ASA Awarded Aker BP Contract With Expected Minimum 30-Month Duration",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxONmFtS2ZxeEJyUGRobFdwRElZYkVtOGQ4UkhPdTVZeEloU2xQTmJoMDhCTUNXMm0wM1FrRGlfMlZiQzF0RHBGYXdvb3lvbTVpZUxJbWFLSzVkTFRqalNYc3pzVTBiQVdPRTQ3U1YxYlBYT1dNYUcwWmFHcXpzOGV1ZTVPbnpkRDdISHdXQ1I0Mm9tMmVRdXhVbjc0aUgzdFdiYmtsUExMNi05b3pEdGdHQkVWQjhYVF9nYmh0TG8xdHlHRW4wbnNUejJraUtMc3dzUEFuaw?oc=5",
+     "published": "2026-12-15",
+     "ticker": "AKRBP.OL"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "registrationStatus": "ISSUED",
+    "lei": "5967007LIEEXZXFOMO31",
+    "legalName": "EIDESVIK OFFSHORE ASA",
+    "country": "NO",
+    "registrationNumber": "986942785",
+    "checkedAt": "2026-12-16T00:22:09+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/5967007LIEEXZXFOMO31",
+    "status": "needs_human",
+    "isin": "NO0010263023",
+    "reason": "Independent identity match. Reference rights require review"
    }
   },
   {
@@ -258,6 +284,7 @@
    "name": "Federated Hermes Inc",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": true,
    "coMentioned": [
     "RMS.PA"
    ],
@@ -271,14 +298,9 @@
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
-    "lei": "R05X5UQ874RGFF7HHD84",
-    "legalName": "FEDERATED HERMES, INC.",
-    "country": "US",
-    "registrationNumber": "119660",
-    "checkedAt": "2026-12-13T03:50:06+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/R05X5UQ874RGFF7HHD84",
-    "status": "listed",
-    "isin": "US3142111034"
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-16T00:22:12+00:00"
    }
   },
   {
@@ -286,6 +308,7 @@
    "name": "Italian Sea Group S.p.A.",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "TISG.MI"
    ],
@@ -300,8 +323,32 @@
    "firstSeen": "2026-12-13",
    "resolution": {
     "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
+    "reason": "No unique active legal match",
     "checkedAt": "2026-12-13T20:27:08+00:00"
+   }
+  },
+  {
+   "key": "KISTEFOS",
+   "name": "Kistefos AS",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "SOFF.OL"
+   ],
+   "evidence": [
+    {
+     "headline": "Kistefos AS - rullering av terminer i Solstad Offshore ASA",
+     "url": "https://newsweb.oslobors.no/message/689061",
+     "published": "2026-12-15",
+     "ticker": "SOFF.OL"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-16T00:22:13+00:00"
    }
   },
   {
@@ -309,6 +356,7 @@
    "name": "Viettel Equipment Manufacturing Corporation",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "AIR.PA"
    ],
@@ -323,7 +371,7 @@
    "firstSeen": "2026-12-13",
    "resolution": {
     "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
+    "reason": "No unique active legal match",
     "checkedAt": "2026-12-13T03:50:11+00:00"
    }
   },
@@ -332,6 +380,7 @@
    "name": "Willis Lease Finance Corporation",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "AIR.PA"
    ],
@@ -345,14 +394,16 @@
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
+    "registrationStatus": "LAPSED",
     "lei": "54930023EP1OE5MKWF89",
     "legalName": "WILLIS LEASE FINANCE CORPORATION",
     "country": "US",
     "registrationNumber": "2870540",
-    "checkedAt": "2026-12-13T03:50:13+00:00",
+    "checkedAt": "2026-12-16T00:22:14+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/54930023EP1OE5MKWF89",
-    "status": "listed",
-    "isin": "US9706461053"
+    "status": "needs_human",
+    "isin": "US9706461053",
+    "reason": "Current LEI registration required"
    }
   },
   {
@@ -360,6 +411,7 @@
    "name": "Saputo Inc.",
    "score": 0.3,
    "articles": 1,
+   "tickerMentioned": true,
    "coMentioned": [
     "SAP.DE"
    ],
@@ -373,24 +425,27 @@
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
+    "registrationStatus": "ISSUED",
     "lei": "549300HH4U1DPY0TBT90",
     "legalName": "SAPUTO INC.",
     "country": "CA",
     "registrationNumber": "283373-5",
-    "checkedAt": "2026-12-13T03:50:32+00:00",
+    "checkedAt": "2026-12-16T00:22:17+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
-    "status": "listed",
-    "isin": "US8029122046"
+    "status": "needs_human",
+    "isin": "US8029122046",
+    "reason": "incomplete or stale legal identity"
    }
   }
  ],
  "resolutions": {
   "AMPLITUDE ENERGY": {
+   "registrationStatus": "LAPSED",
    "lei": "261700Y30XMDCWR50Z59",
    "legalName": "AMPLITUDE ENERGY LIMITED",
    "country": "AU",
    "registrationNumber": "096 170 295",
-   "checkedAt": "2026-12-13T03:49:45+00:00",
+   "checkedAt": "2026-12-16T00:22:00+00:00",
    "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
    "status": "listed",
    "isin": "AU0000361909"
@@ -406,11 +461,12 @@
    "checkedAt": "2026-12-13T03:49:49+00:00"
   },
   "ALSO": {
+   "registrationStatus": "ISSUED",
    "lei": "529900ACS8A6PTQI6141",
    "legalName": "ALSO Holding AG",
    "country": "CH",
    "registrationNumber": "CHE100000259",
-   "checkedAt": "2026-12-13T03:49:51+00:00",
+   "checkedAt": "2026-12-16T00:22:02+00:00",
    "sourceUrl": "https://search.gleif.org/#/record/529900ACS8A6PTQI6141",
    "status": "listed",
    "isin": "CH0024590272"
@@ -421,33 +477,31 @@
    "checkedAt": "2026-12-13T03:49:56+00:00"
   },
   "BENDING SPOONS S P A": {
+   "registrationStatus": "ISSUED",
    "lei": "8156003EE5CFCCBBEB31",
    "legalName": "BENDING SPOONS S.P.A.",
    "country": "IT",
    "registrationNumber": "08931860962",
-   "checkedAt": "2026-12-13T03:49:59+00:00",
+   "checkedAt": "2026-12-16T00:22:05+00:00",
    "sourceUrl": "https://search.gleif.org/#/record/8156003EE5CFCCBBEB31",
    "status": "listed",
    "isin": "IT0005717696"
   },
   "DECA CABLES": {
+   "registrationStatus": "LAPSED",
    "lei": "549300MEQXPY90J6FZ63",
    "legalName": "Deca Cables Inc.",
    "country": "CA",
    "registrationNumber": "1311372",
-   "checkedAt": "2026-12-13T03:50:02+00:00",
+   "checkedAt": "2026-12-16T00:22:08+00:00",
    "sourceUrl": "https://search.gleif.org/#/record/549300MEQXPY90J6FZ63",
-   "status": "unlisted"
+   "status": "needs_human",
+   "reason": "Listing status needs independent evidence"
   },
   "FEDERATED HERMES": {
-   "lei": "R05X5UQ874RGFF7HHD84",
-   "legalName": "FEDERATED HERMES, INC.",
-   "country": "US",
-   "registrationNumber": "119660",
-   "checkedAt": "2026-12-13T03:50:06+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/R05X5UQ874RGFF7HHD84",
-   "status": "listed",
-   "isin": "US3142111034"
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-16T00:22:12+00:00"
   },
   "VIETTEL EQUIPMENT MANUFACTURING": {
    "status": "needs_human",
@@ -455,11 +509,12 @@
    "checkedAt": "2026-12-13T03:50:11+00:00"
   },
   "WILLIS LEASE FINANCE": {
+   "registrationStatus": "LAPSED",
    "lei": "54930023EP1OE5MKWF89",
    "legalName": "WILLIS LEASE FINANCE CORPORATION",
    "country": "US",
    "registrationNumber": "2870540",
-   "checkedAt": "2026-12-13T03:50:13+00:00",
+   "checkedAt": "2026-12-16T00:22:14+00:00",
    "sourceUrl": "https://search.gleif.org/#/record/54930023EP1OE5MKWF89",
    "status": "listed",
    "isin": "US9706461053"
@@ -475,11 +530,12 @@
    "checkedAt": "2026-12-13T03:50:21+00:00"
   },
   "SAPUTO": {
+   "registrationStatus": "ISSUED",
    "lei": "549300HH4U1DPY0TBT90",
    "legalName": "SAPUTO INC.",
    "country": "CA",
    "registrationNumber": "283373-5",
-   "checkedAt": "2026-12-13T03:50:32+00:00",
+   "checkedAt": "2026-12-16T00:22:17+00:00",
    "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
    "status": "listed",
    "isin": "US8029122046"
@@ -490,18 +546,32 @@
    "checkedAt": "2026-12-13T20:27:08+00:00"
   },
   "ADROIT INFOTECH": {
+   "registrationStatus": "ISSUED",
    "lei": "335800S1CIVTP7GWM592",
    "legalName": "ADROIT INFOTECH LIMITED",
    "country": "IN",
    "registrationNumber": "L72300TG1990PLC011129",
-   "checkedAt": "2026-12-14T23:34:18+00:00",
+   "checkedAt": "2026-12-16T00:21:58+00:00",
    "sourceUrl": "https://search.gleif.org/#/record/335800S1CIVTP7GWM592",
-   "status": "unlisted"
+   "status": "needs_human",
+   "reason": "Listing status needs independent evidence"
   },
-  "BAADER EUROPE UPGRADES INVESTOR": {
+  "EIDESVIK OFFSHORE": {
+   "registrationStatus": "ISSUED",
+   "lei": "5967007LIEEXZXFOMO31",
+   "legalName": "EIDESVIK OFFSHORE ASA",
+   "country": "NO",
+   "registrationNumber": "986942785",
+   "checkedAt": "2026-12-16T00:22:09+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/5967007LIEEXZXFOMO31",
+   "status": "listed",
+   "isin": "NO0010263023"
+  },
+  "KISTEFOS": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-14T23:34:19+00:00"
+   "checkedAt": "2026-12-16T00:22:13+00:00"
   }
- }
+ },
+ "registryGeneration": 44
 }
