@@ -1,10 +1,52 @@
 {
  "schema": 1,
- "generated": "2026-12-16T01:38:00+00:00",
+ "generated": "2026-12-16T16:21:07+00:00",
  "windowDays": 90,
- "lookups": 0,
- "notice": "Suggestions only: names found in stored news headlines, resolved through GLEIF and OpenFIGI. Nothing is added until the owner approves it in the onboarding admin.",
+ "lookups": 10,
+ "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. HQ checks verified legal identities, independent listing status and publication rights before admission.",
  "items": [
+  {
+   "key": "AMPLITUDE ENERGY",
+   "name": "Amplitude Energy Limited",
+   "score": 3.0,
+   "articles": 3,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "DOFG.OL"
+   ],
+   "evidence": [
+    {
+     "headline": "DOF Group ASA – Awarded subsea SURF services contract in the APAC region by Amplitude Energy Limited",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNSjFRUERBakkxTDJBZmtBT1BoS1cxZW5iRXFQZzNjdkNHN1hZWEhQWkRLVGp1R05lMUJHVWVpTjZ3QnVNcVF2TmZsTFdZVER5VXV6R09fNTRfWnEwaVEwaEdIa0hVcU1pRkdpa05Tc3ZHZXZ5bllZdXBoWF9LTEl2aW1pNl9LRkMwTzJfdlM5NldzNkxmU01HVzlKcDFCRU1BcTZCSFYxODd6UUZwbVktamNrRS11bm5iLV9HaG5WOXR1SzlSajNPLUpMUVV1TnViTDVWWHoyU0Y?oc=5",
+     "published": "2026-11-18",
+     "ticker": "DOFG.OL"
+    },
+    {
+     "headline": "DOF Group ASA - Awarded subsea SURF services contract in the APAC region by Amplitude Energy Limited",
+     "url": "https://newsweb.oslobors.no/message/686559",
+     "published": "2026-11-16",
+     "ticker": "DOFG.OL"
+    },
+    {
+     "headline": "East Coast Supply Project subsea services",
+     "url": "https://www.dof.com/news-company-disclosures/dof-group-asa---awarded-subsea-surf-services-contract-in-the-apac-region-by-amplitude-energy-limited",
+     "published": "2026-11-16"
+    }
+   ],
+   "firstSeen": "2026-12-13",
+   "resolution": {
+    "registrationStatus": "LAPSED",
+    "lei": "261700Y30XMDCWR50Z59",
+    "legalName": "AMPLITUDE ENERGY LIMITED",
+    "country": "AU",
+    "registrationNumber": "096 170 295",
+    "checkedAt": "2026-12-16T00:22:00+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
+    "status": "needs_human",
+    "isin": "AU0000361909",
+    "reason": "Current LEI registration required"
+   }
+  },
   {
    "key": "ADROIT INFOTECH",
    "name": "Adroit Infotech Limited",
@@ -39,43 +81,6 @@
     "sourceUrl": "https://search.gleif.org/#/record/335800S1CIVTP7GWM592",
     "status": "needs_human",
     "reason": "identity or status evidence insufficient"
-   }
-  },
-  {
-   "key": "AMPLITUDE ENERGY",
-   "name": "Amplitude Energy Limited",
-   "score": 2.0,
-   "articles": 2,
-   "tickerMentioned": false,
-   "coMentioned": [
-    "DOFG.OL"
-   ],
-   "evidence": [
-    {
-     "headline": "DOF Group ASA – Awarded subsea SURF services contract in the APAC region by Amplitude Energy Limited",
-     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNSjFRUERBakkxTDJBZmtBT1BoS1cxZW5iRXFQZzNjdkNHN1hZWEhQWkRLVGp1R05lMUJHVWVpTjZ3QnVNcVF2TmZsTFdZVER5VXV6R09fNTRfWnEwaVEwaEdIa0hVcU1pRkdpa05Tc3ZHZXZ5bllZdXBoWF9LTEl2aW1pNl9LRkMwTzJfdlM5NldzNkxmU01HVzlKcDFCRU1BcTZCSFYxODd6UUZwbVktamNrRS11bm5iLV9HaG5WOXR1SzlSajNPLUpMUVV1TnViTDVWWHoyU0Y?oc=5",
-     "published": "2026-11-18",
-     "ticker": "DOFG.OL"
-    },
-    {
-     "headline": "DOF Group ASA - Awarded subsea SURF services contract in the APAC region by Amplitude Energy Limited",
-     "url": "https://newsweb.oslobors.no/message/686559",
-     "published": "2026-11-16",
-     "ticker": "DOFG.OL"
-    }
-   ],
-   "firstSeen": "2026-12-13",
-   "resolution": {
-    "registrationStatus": "LAPSED",
-    "lei": "261700Y30XMDCWR50Z59",
-    "legalName": "AMPLITUDE ENERGY LIMITED",
-    "country": "AU",
-    "registrationNumber": "096 170 295",
-    "checkedAt": "2026-12-16T00:22:00+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
-    "status": "needs_human",
-    "isin": "AU0000361909",
-    "reason": "Current LEI registration required"
    }
   },
   {
@@ -219,6 +224,69 @@
    }
   },
   {
+   "key": "BREKER VERIFICATION SYSTEMS",
+   "name": "Breker Verification Systems, Inc.",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Proposed acquisition of semiconductor verification software business",
+     "url": "https://news.siemens.com/en-us/siemens-to-acquire-breker-verification-systems/",
+     "published": "2026-11-17"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-16T16:20:50+00:00"
+   }
+  },
+  {
+   "key": "BYD ENERGY STORAGE",
+   "name": "BYD Energy Storage",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Aurora No. 12 battery technology cooperation",
+     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
+     "published": "2026-11-13"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-16T16:20:51+00:00"
+   }
+  },
+  {
+   "key": "CHINA MERCHANTS HEAVY INDUSTRY JIANGSU",
+   "name": "China Merchants Heavy Industry (Jiangsu) Co., Ltd.",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Aurora class vessel construction",
+     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
+     "published": "2026-11-13"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-16T16:20:53+00:00"
+   }
+  },
+  {
    "key": "DECA CABLES",
    "name": "Deca Cables Inc.",
    "score": 1.0,
@@ -249,34 +317,66 @@
    }
   },
   {
-   "key": "EIDESVIK OFFSHORE",
-   "name": "Eidesvik Offshore ASA",
+   "key": "DELTAMARIN",
+   "name": "Deltamarin",
    "score": 1.0,
    "articles": 1,
    "tickerMentioned": false,
-   "coMentioned": [
-    "AKRBP.OL"
-   ],
+   "coMentioned": [],
    "evidence": [
     {
-     "headline": "Eidesvik Offshore ASA Awarded Aker BP Contract With Expected Minimum 30-Month Duration",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxONmFtS2ZxeEJyUGRobFdwRElZYkVtOGQ4UkhPdTVZeEloU2xQTmJoMDhCTUNXMm0wM1FrRGlfMlZiQzF0RHBGYXdvb3lvbTVpZUxJbWFLSzVkTFRqalNYc3pzVTBiQVdPRTQ3U1YxYlBYT1dNYUcwWmFHcXpzOGV1ZTVPbnpkRDdISHdXQ1I0Mm9tMmVRdXhVbjc0aUgzdFdiYmtsUExMNi05b3pEdGdHQkVWQjhYVF9nYmh0TG8xdHlHRW4wbnNUejJraUtMc3dzUEFuaw?oc=5",
-     "published": "2026-12-15",
-     "ticker": "AKRBP.OL"
+     "headline": "Aurora vessel design partner",
+     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
+     "published": "2026-11-13"
     }
    ],
    "firstSeen": "2026-12-16",
    "resolution": {
-    "registrationStatus": "ISSUED",
-    "lei": "5967007LIEEXZXFOMO31",
-    "legalName": "EIDESVIK OFFSHORE ASA",
-    "country": "NO",
-    "registrationNumber": "986942785",
-    "checkedAt": "2026-12-16T00:22:09+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/5967007LIEEXZXFOMO31",
     "status": "needs_human",
-    "isin": "NO0010263023",
-    "reason": "Independent identity match. Reference rights require review"
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-16T16:20:54+00:00"
+   }
+  },
+  {
+   "key": "DNV",
+   "name": "DNV",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Aurora vessel classification partner",
+     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
+     "published": "2026-11-13"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-16T16:20:56+00:00"
+   }
+  },
+  {
+   "key": "EVERLLENCE",
+   "name": "Everllence",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Aurora main engine",
+     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
+     "published": "2026-11-13"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-16T16:20:58+00:00"
    }
   },
   {
@@ -301,6 +401,34 @@
     "status": "needs_human",
     "reason": "No unique active legal match",
     "checkedAt": "2026-12-16T00:22:12+00:00"
+   }
+  },
+  {
+   "key": "INFINEON TECHNOLOGIES",
+   "name": "Infineon Technologies AG",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": true,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Silicon and silicon-carbide power semiconductor supply",
+     "url": "https://www.vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-and-infineon-deepen-strategic-partnership-for-critical-power-infrastructure/",
+     "published": "2026-11-04"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "registrationStatus": "ISSUED",
+    "lei": "TSI2PJM6EPETEQ4X1U25",
+    "legalName": "Infineon Technologies AG",
+    "country": "DE",
+    "registrationNumber": "HRB 126492",
+    "checkedAt": "2026-12-16T16:20:59+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/TSI2PJM6EPETEQ4X1U25",
+    "status": "needs_human",
+    "ambiguousSecurities": true,
+    "reason": "incomplete or stale legal identity"
    }
   },
   {
@@ -349,6 +477,61 @@
     "status": "needs_human",
     "reason": "No unique active legal match",
     "checkedAt": "2026-12-16T00:22:13+00:00"
+   }
+  },
+  {
+   "key": "LIFE FLIGHT NETWORK",
+   "name": "Life Flight Network",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "H135 medical helicopter order",
+     "url": "https://www.airbus.com/en/newsroom/press-releases/2026-10-life-flight-network-orders-five-airbus-h135-helicopters",
+     "published": "2026-10-26"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "registrationStatus": "LAPSED",
+    "lei": "549300II4W8JHIDYUF17",
+    "legalName": "Life Flight Network, LLC",
+    "country": "US",
+    "registrationNumber": null,
+    "checkedAt": "2026-12-16T16:21:02+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/549300II4W8JHIDYUF17",
+    "status": "needs_human",
+    "reason": "Current LEI registration required"
+   }
+  },
+  {
+   "key": "VERBUND",
+   "name": "VERBUND AG",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": true,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Spille wind farm equipment, installation and service",
+     "url": "https://www.nordex-online.com/en/2026/11/nordex-group-to-enter-albania-with-84-mw-order-from-verbund/",
+     "published": "2026-11-09"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "registrationStatus": "ISSUED",
+    "lei": "5299006UDSEJCTTEJS30",
+    "legalName": "VERBUND AG",
+    "country": "AT",
+    "registrationNumber": "76023z",
+    "checkedAt": "2026-12-16T16:21:04+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/5299006UDSEJCTTEJS30",
+    "status": "needs_human",
+    "ambiguousSecurities": true,
+    "reason": "incomplete or stale legal identity"
    }
   },
   {
@@ -556,22 +739,81 @@
    "status": "needs_human",
    "reason": "Listing status needs independent evidence"
   },
-  "EIDESVIK OFFSHORE": {
-   "registrationStatus": "ISSUED",
-   "lei": "5967007LIEEXZXFOMO31",
-   "legalName": "EIDESVIK OFFSHORE ASA",
-   "country": "NO",
-   "registrationNumber": "986942785",
-   "checkedAt": "2026-12-16T00:22:09+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/5967007LIEEXZXFOMO31",
-   "status": "listed",
-   "isin": "NO0010263023"
-  },
   "KISTEFOS": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
    "checkedAt": "2026-12-16T00:22:13+00:00"
+  },
+  "BREKER VERIFICATION SYSTEMS": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-16T16:20:50+00:00"
+  },
+  "BYD ENERGY STORAGE": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-16T16:20:51+00:00"
+  },
+  "CHINA MERCHANTS HEAVY INDUSTRY JIANGSU": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-16T16:20:53+00:00"
+  },
+  "DELTAMARIN": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-16T16:20:54+00:00"
+  },
+  "DNV": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-16T16:20:56+00:00"
+  },
+  "EVERLLENCE": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-16T16:20:58+00:00"
+  },
+  "INFINEON TECHNOLOGIES": {
+   "registrationStatus": "ISSUED",
+   "lei": "TSI2PJM6EPETEQ4X1U25",
+   "legalName": "Infineon Technologies AG",
+   "country": "DE",
+   "registrationNumber": "HRB 126492",
+   "checkedAt": "2026-12-16T16:20:59+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/TSI2PJM6EPETEQ4X1U25",
+   "status": "needs_human",
+   "ambiguousSecurities": true,
+   "reason": "Multiple share identifiers"
+  },
+  "LIFE FLIGHT NETWORK": {
+   "registrationStatus": "LAPSED",
+   "lei": "549300II4W8JHIDYUF17",
+   "legalName": "Life Flight Network, LLC",
+   "country": "US",
+   "registrationNumber": null,
+   "checkedAt": "2026-12-16T16:21:02+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/549300II4W8JHIDYUF17",
+   "status": "needs_human",
+   "reason": "GLEIF has no registration number"
+  },
+  "VERBUND": {
+   "registrationStatus": "ISSUED",
+   "lei": "5299006UDSEJCTTEJS30",
+   "legalName": "VERBUND AG",
+   "country": "AT",
+   "registrationNumber": "76023z",
+   "checkedAt": "2026-12-16T16:21:04+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/5299006UDSEJCTTEJS30",
+   "status": "needs_human",
+   "ambiguousSecurities": true,
+   "reason": "Multiple share identifiers"
+  },
+  "AARSLEFF HOLDING A S": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-16T16:21:07+00:00"
   }
  },
- "registryGeneration": 44
+ "registryGeneration": 45
 }
