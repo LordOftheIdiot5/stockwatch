@@ -16,7 +16,13 @@ try{const r=await fetch("data/unlisted-news-reviewed-n41.json",{credentials:"omi
   const a=document.createElement("article");a.className="ul-company";a.id=c.id;a.dataset.kind="Company watch";
   const s=document.createElement("small");s.textContent=[countries[c.country]||c.country,c.sector].filter(Boolean).join(" · ");
   const h=document.createElement("h3");h.textContent=c.name;const p=document.createElement("p");p.className="ul-status";p.textContent="Added through company onboarding · research sources pending approval";
-  a.append(s,h,p);grid?.append(a);}}}catch{}
+  a.append(s,h,p);
+  if(c.country==="JP"){
+   const credit=document.createElement("p");credit.className="nk-source";
+   credit.innerHTML='Adapted by Nordl from <a href="https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip">Japan FSA EDINET</a> · <a href="https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0">PDL 1.0</a>';
+   a.append(credit);
+  }
+  grid?.append(a);}}}catch{}
 const cards=[...document.querySelectorAll(".ul-company")],names=new Map(cards.map(c=>[c.id,c.querySelector("h3").textContent]));
 const node=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e;};
 const options=(el,rows)=>{for(const [v,label] of rows){const o=node("option",label);o.value=v;el.append(o);}};

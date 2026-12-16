@@ -74,3 +74,35 @@ test('a signed revision cannot appear at an old generation, change, or vanish',a
   payload.generation=46;
   await assert.rejects(verify(saved));
 });
+
+test('official directory sources have fixed hosts, licenses, date and listing scope',async()=>{
+ const {officialSources}=await import('../scripts/onboarding_verifier.mjs');
+ const {item,row}=fixture(true);
+ const r=item.resolution;
+ Object.assign(r,{country:'US',isin:'US0378331005'});
+ Object.assign(row,{asOf,legalName:r.legalName,country:'US',mic:'XNAS',cik:'0000000123',sic:'7370',
+   isin:r.isin,sourceUrl:'https://data.sec.gov/submissions/CIK0000000123.json',evidence:['https://www.sec.gov/files/company_tickers_exchange.json']});
+ const feed={origin:'https://data.sec.gov',license:'https://www.sec.gov/about/webmaster-frequently-asked-questions',
+   mic:'XNAS',publicReferenceAllowed:true,authority:'regulator',records:[row]};
+ const run=async f=>(await screen([item],[],officialSources({schema:1,generated:asOf,sources:[f]},now),now))[0].status;
+ assert.equal(await run(feed),'listed');
+ for(const change of [{origin:'https://example.org'},{publicReferenceAllowed:false},{license:'unknown'},{authority:'exchange'},
+   {records:[{...row,sourceUrl:'https://data.sec.gov/other'}]},{records:[{...row,registrationNumber:'00000000'}]},
+   {records:[{...row,cik:'222'}]},{records:[{...row,legalName:'Wrong'}]}])assert.equal(await run({...feed,...change}),'needs_human');
+ assert.deepEqual(officialSources({schema:1,generated:asOf,sources:[feed]},now+4*86400000),[]);
+});
+
+test('Japan requires explicit EDINET status with an exact issuer key and credit',async()=>{
+ const {officialSources}=await import('../scripts/onboarding_verifier.mjs');
+ const {item,row}=fixture(false);
+ Object.assign(item.resolution,{country:'JP',registrationNumber:'1234567890123'});
+ Object.assign(row,{country:'JP',registrationNumber:'1234567890123',edinet:'E00001',legalName:item.name,
+   sourceDate:asOf.slice(0,10),sourceUrl:'https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip'});
+ const feed={authority:'registry',country:'JP',origin:'https://disclosure2dl.edinet-fsa.go.jp',publicReferenceAllowed:true,
+   license:'https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0',
+   credit:'Nordl adaptation of FSA Japan EDINET code list, PDL 1.0',records:[row]};
+ const run=async f=>(await screen([item],[],officialSources({schema:1,generated:asOf,sources:[f]},now),now))[0].status;
+ assert.equal(await run(feed),'unlisted');
+ for(const change of [{credit:null},{records:[{...row,listingStatus:''}]},{records:[{...row,symbol:'JP'}]},
+   {records:[{...row,sourceDate:'2025-01-01'}]}])assert.equal(await run({...feed,...change}),'needs_human');
+});

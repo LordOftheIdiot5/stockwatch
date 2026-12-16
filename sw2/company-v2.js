@@ -116,6 +116,8 @@ function renderCompany(u, all, news, d) {
     <a class="sw2-more" href="briefings-v2.html">Daily and weekly briefings</a>
     ${related.length>1 ? "Listings "+related.map(t=>`<a href="?id=${encodeURIComponent(t)}" ${t===u.id?'aria-current="page"':""}>${esc(t)}</a>`).join(" ") : ""}
     </nav>`;
+  const credit=unlisted&&u.issuer?.country==="JP"&&u.issuer?.members?.length
+    ? '<p class="nk-source">Listing status adapted by Nordl from <a href="https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip">Japan FSA EDINET</a> · <a href="https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0">PDL 1.0</a></p>' : "";
   const periods=Object.entries(extra.periods||{}).reverse();
   const archive=`<div class="nk-card"><p class="nk-label">Company reference history</p><p class="nk-source">Reviewed and named references across share classes. Named mentions may require verification.</p>
     <div class="cp-actions">${periods.map(([m,n])=>`<a class="sw2-more" href="${newsHref}&amp;month=${esc(m)}&amp;issuer=1">${esc(m)} · ${nf(n)}</a>`).join("") || (extra.periods?"No retained references yet.":"History index unavailable.")}</div></div>`;
@@ -157,7 +159,7 @@ function renderCompany(u, all, news, d) {
         ${archive}${research}
       </div>
       <aside class="cp-side">
-        <div class="nk-card"><p class="nk-label">Identity</p><dl class="cp-facts">${facts}</dl></div>
+        <div class="nk-card"><p class="nk-label">Identity</p><dl class="cp-facts">${facts}</dl>${credit}</div>
         <div class="nk-card"><p class="nk-label">Research coverage</p><p class="nk-source">● Available here · ○ Unavailable · N/A Does not apply</p><ul class="cp-holds">${holds.map(([k, ok]) => `<li data-capability="${esc(k)}" class="${ok ? "yes" : "no"}"><span aria-hidden="true">${ok===null ? "N/A" : ok ? "●" : "○"}</span>${esc(k)}<span class="sw2-sr">${ok===null?" — not applicable":ok ? " — yes" : " — unavailable"}</span></li>`).join("")}</ul>
           <a class="sw2-more" href="data-products.html">Data products →</a></div>
         ${peers.length ? `<div class="nk-card"><p class="nk-label">Same sector</p><ul class="cp-peers">${peers.map((p) => `<li><a href="?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a><span>${esc(p.venue || "")}</span></li>`).join("")}</ul></div>` : ""}

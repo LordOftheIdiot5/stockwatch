@@ -37,7 +37,7 @@ export async function checkIdentity(item, verifyStatus, now) {
       || !['listed', 'unlisted'].includes(proof.kind))
     return hold('identity or status evidence insufficient');
   if (proof.kind === 'listed'
-      ? proof.authority !== 'exchange' || r.status !== 'listed' || r.isin !== proof.isin
+      ? !['exchange','regulator'].includes(proof.authority) || r.status !== 'listed' || r.isin !== proof.isin
       : proof.authority !== 'registry' || proof.explicitlyUnlisted !== true
         || item.tickerMentioned !== false || r.status === 'listed' || r.isin)
     return hold('conflicting or missing listing evidence');
@@ -52,6 +52,35 @@ function load(path) {
   return JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 }
 
+const EDINET='https://disclosure2dl.edinet-fsa.go.jp';
+function validOfficial(feed,r,now){
+  if(feed.publicReferenceAllowed!==true || !recent(r.asOf,now,3) ||
+     !r.lei || !r.legalName || !r.registrationNumber || !r.sector || !r.country || r.active!==true)return false;
+  if(feed.authority==='regulator'){
+    if(feed.origin!=='https://data.sec.gov'||feed.license!=='https://www.sec.gov/about/webmaster-frequently-asked-questions'||
+       !['XNAS','XNYS'].includes(feed.mic)||feed.mic!==r.mic||!/^\d{10}$/.test(r.cik)||!/^\d{4}$/.test(r.sic)||
+       r.sourceUrl!==feed.origin+'/submissions/CIK'+r.cik+'.json'||!Array.isArray(r.evidence))return false;
+    if(r.country==='US')return r.isin?.startsWith('US')&&r.evidence[0]==='https://www.sec.gov/files/company_tickers_exchange.json';
+    return r.country==='IT'&&r.lei==='8156003EE5CFCCBBEB31'&&r.isin==='IT0005717696'&&r.cik==='0002004711'&&
+      r.mic==='XNAS'&&r.registrationNumber==='08931860962'&&r.symbol==='BSP'&&r.sic==='7370'&&
+      r.evidence.length===3&&r.evidence[0]==='https://www.sec.gov/Archives/edgar/data/2004711/000135445726000631/BSP_8A_Cert_2004711.pdf'&&
+      r.evidence[1]==='https://www.sec.gov/Archives/edgar/data/2004711/000110465926054644/filename5.htm'&&
+      r.evidence[2]==='https://www.sec.gov/Archives/edgar/data/2060280/000094040026047100/primary_doc.xml';
+  }
+  return feed.authority==='registry'&&feed.origin===EDINET&&r.sourceUrl===EDINET+'/searchdocument/codelist/Edinetcode.zip'&&
+    feed.country==='JP'&&r.country==='JP'&&/^\d{13}$/.test(r.registrationNumber)&&/^E\d{5}$/.test(r.edinet)&&
+    r.listingStatus==='unlisted'&&!r.symbol&&!r.isin&&!r.mic&&recent(r.sourceDate+'T00:00:00+09:00',now,5)&&
+    feed.license==='https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0'&&
+    feed.credit==='Nordl adaptation of FSA Japan EDINET code list, PDL 1.0';
+}
+
+// Only trusted reference data, never a discovery-provided URL or permission.
+export function officialSources(doc,now=Date.now()){
+  if (doc?.schema!==1||!Array.isArray(doc.sources)||doc.sources.length>6||!recent(doc.generated,now,3))return [];
+  return doc.sources.filter(s=>Array.isArray(s.records)&&s.records.length>0&&s.records.length<=25&&
+    s.records.every(r=>r.asOf===doc.generated && validOfficial(s,r,now)));
+}
+
 export function authorityReader(legalRecords, sources, now = Date.now()) {
   const legal = structuredClone(legalRecords);
   const feeds = structuredClone(sources);
@@ -64,10 +93,10 @@ export function authorityReader(legalRecords, sources, now = Date.now()) {
         !Array.isArray(entity.isins) || !entity.registrationNumber) return [];
     const result = [];
     for (const feed of feeds) {
-      if (!['exchange','registry'].includes(feed.authority) || !Array.isArray(feed.records))
+      if (!['exchange','registry','regulator'].includes(feed.authority) || !Array.isArray(feed.records))
         throw Error('invalid authority feed');
       for (const row of feed.records) {
-        const listed = feed.authority === 'exchange';
+        const listed = feed.authority !== 'registry';
         // Check contradictions before filtering by the relationship inventory. An
         // incomplete ISIN list cannot overrule an exchange record for the same entity.
         const sameCompany = row.lei === lei || (row.country === entity.country &&
@@ -80,6 +109,11 @@ export function authorityReader(legalRecords, sources, now = Date.now()) {
           if (sameCompany) return [];
           continue;
         }
+        if (row.legalName && row.legalName !== entity.legalName) return [];
+        if (feed.authority==='regulator' && (row.lei!==lei || row.legalName!==entity.legalName ||
+            row.registrationNumber!==entity.registrationNumber || row.country!==entity.country ||
+            !validOfficial(feed,row,now))) return [];
+        if (feed.origin===EDINET && (!validOfficial(feed,row,now)||row.legalName!==entity.legalName))return [];
         const url = new URL(row.sourceUrl);
         const observationAge = now - Date.parse(row.asOf);
         if (!(observationAge >= 0 && observationAge <= 7*86400000) || row.active !== true ||
@@ -140,7 +174,8 @@ export async function verifyQueue({snapshot,window}) {
   const verified = await verifyRegistry(snapshot,load('./onboarding_registry_public.json'),prior);
   if (verified.generation !== prior.generation || window.schema !== 1 ||
       !Array.isArray(window.items) || window.items.length > 25) throw Error('directory not synchronized');
-  const decisions = await screen(window.items,snapshot.payload.added,load('./onboarding_evidence.json'));
+  const extra=officialSources(load('../data/official-directory-evidence-v1.json'));
+  const decisions = await screen(window.items,snapshot.payload.added,[...load('./onboarding_evidence.json'),...extra]);
   return {generation:verified.generation,mode:'review',decisions};
 }
 
