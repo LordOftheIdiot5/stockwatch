@@ -2,7 +2,42 @@
   "schema": 1,
   "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
   "signed": true,
-  "generation": 44,
+  "payloadHash": "a9d463e42534ac45c27e57877909c80746339720da61a2483d90e607d7642c5a",
+  "kid": "f9c2368b09dafece",
+  "proof": {
+    "fields": {
+      "schema": "stockwatch-company-registry/v1",
+      "registryDigest": "c7ce5cafaa220365b2ef3f99be8d66d982726ec5d57e55e6b3b6c248e9d08eee",
+      "note": "Baseline = frozen 521 benchmark listings. \"added\" lists companies enabled after it; unknown fields are null."
+    },
+    "signature": {
+      "alg": "Ed25519",
+      "kid": "f9c2368b09dafece",
+      "value": "PonbJT2WbIj_QcwY1eEDAHhHm4WYfW3FM5z_klbNwpLssD5SQbhgxNEebFZ0XDdSvJc8kicx835FtWFt2iheCw",
+      "signs": "canonical JSON of payload (sorted keys)"
+    }
+  },
+  "listingRevision": {
+    "id": "EIOF-ELLOS-1",
+    "generation": 45,
+    "rows": [
+      {
+        "id": "EIOF.OL",
+        "mic": "XOSL",
+        "name": "Eidesvik Offshore ASA",
+        "isin": "NO0010263023",
+        "sector": "Shipping & offshore"
+      },
+      {
+        "id": "ELLOS.ST",
+        "mic": "XSTO",
+        "name": "Ellos Holding AB",
+        "isin": "SE0028799429",
+        "sector": "Retail"
+      }
+    ]
+  },
+  "generation": 45,
   "added": [
     {
       "id": "entity:CH:CHE193138454",
@@ -569,7 +604,7 @@
   },
   "companyCoverage": {
     "schema": 1,
-    "generation": 44,
+    "generation": 45,
     "listed": 531,
     "unlisted": 24,
     "total": 555
