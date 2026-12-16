@@ -35,6 +35,9 @@ def names_agree(a: str, b: str) -> bool:
     x, y = words(a), words(b)
     if not x or not y:
         return False
+    # Numbers distinguish group entities even when the first word agrees.
+    if [w for w in x if w.isdigit()] != [w for w in y if w.isdigit()]:
+        return False
     if x[0] == y[0] or x[0].startswith(y[0]) or y[0].startswith(x[0]):
         return True
     sx, sy = set(x), set(y)

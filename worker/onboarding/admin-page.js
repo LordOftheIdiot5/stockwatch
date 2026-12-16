@@ -11,6 +11,9 @@ const html = `<!doctype html>
 <main class="ad-main" id="main">
 <section class="ad-head"><h1>Company onboarding</h1><p class="ad-lede">Add a company, check it is not already tracked, and enable its research. Research for a capability only runs once you approve a source for it.</p></section>
 <div class="ad-kpis"><article class="nk-card"><span class="nk-label">Companies tracked</span><strong id="k-base">—</strong><small class="ad-sub" id="k-base-sub"></small></article><article class="nk-card"><span class="nk-label">Added</span><strong id="k-added">—</strong></article><article class="nk-card"><span class="nk-label">Research enabled</span><strong id="k-enabled">—</strong></article><article class="nk-card"><span class="nk-label">Tasks running or due</span><strong id="k-active">—</strong></article></div>
+<details id="revision" hidden><summary>Review two listing corrections</summary>
+<p>Keep the original benchmark. Update EIOF.OL to Eidesvik Offshore ASA (XOSL, NO0010263023) and ELLOS.ST to Ellos Holding AB (XSTO, SE0028799429). This adds a signed revision without enabling sources.</p>
+<button type="button" id="revise" class="nk-button">Apply both corrections</button></details>
 <p class="ad-status" id="ad-status" role="status"></p>
 <section class="nk-card ad-panel" id="suggest" hidden><h2>Suggested companies</h2><p class="nk-source">Found in the news Stockwatch stores and matched to a legal identity through GLEIF. Nothing is added until you check it and press Add. Dismissed suggestions stay hidden on this browser.</p><ul class="ad-suggest" id="suggestions"></ul></section>
 <section class="nk-card ad-panel" id="add"><h2>Add a company</h2>
@@ -69,7 +72,7 @@ function form(){const f=new FormData($("f")),kind=f.get("kind"),v=k=>(f.get(k)||
 function kindUi(){const listed=new FormData($("f")).get("kind")==="listed";for(const l of document.querySelectorAll(".listed"))l.hidden=!listed||(l.id==="lookup-result"&&!l.childNodes.length);reset()}
 function reset(){pending=null;$("commit").hidden=true;$("result").hidden=true}
 async function load(){const s=await api("/admin/api/state");if(!s.ok){say(s.status===403?"Sign-in required.":"Could not load ("+(s.j.error||s.status)+").");return}
- state=s.j;$("ad-you").textContent="Signed in as "+state.you;const c=state.state.counts;$("k-base").textContent=c.baseline+c.enabled;$("k-base-sub").textContent=c.baseline+" original + "+c.enabled+" added";$("k-added").textContent=c.companies;$("k-enabled").textContent=c.enabled;$("k-active").textContent=c.activeTasks;
+ state=s.j;$("revision").hidden=!!state.listingRevision;$("ad-you").textContent="Signed in as "+state.you;const c=state.state.counts;$("k-base").textContent=c.baseline+c.enabled;$("k-base-sub").textContent=c.baseline+" original + "+c.enabled+" added";$("k-added").textContent=c.companies;$("k-enabled").textContent=c.enabled;$("k-active").textContent=c.activeTasks;
  const sel=$("sector");if(sel.options.length<=1)for(const x of state.sectors){const o=node("option",x);o.value=x;sel.append(o)}
  const src=$("sources");src.replaceChildren();const ent=new Map(state.entitlements.map(e=>[e.capability,e]));
  for(const cap of state.capabilities){const tr=node("tr"),e=ent.get(cap),td=node("td");td.append(node("strong",cap.replace(/_/g," ")));const s=node("td");
@@ -91,6 +94,8 @@ async function load(){const s=await api("/admin/api/state");if(!s.ok){say(s.stat
  if(!tb.children.length){const tr=node("tr"),td=node("td","No companies added yet. The 521 baseline companies are tracked already.");td.colSpan=5;tr.append(td);tb.append(tr)}}
 async function change(path,body){const r=await api(path,{...body,transactionId:tx(),expectedGeneration:state.state.generation});
  say(r.ok?"Saved (generation "+r.j.generation+").":r.j.error==="stale_generation"?"Someone else changed the list; reloaded, please try again.":"Not saved: "+(r.j.error||r.status));await load();return r}
+$("revise").onclick=async()=>{if(!state)return;$("revise").disabled=true;
+ try{await change("/admin/api/listing-revision",{revision:"EIOF-ELLOS-1"})}finally{$("revise").disabled=false}};
 function source(cap,body){if(body.approve&&!body.rightsConfirmed){say("Tick the rights confirmation first.");return}return change("/admin/api/sources/"+cap,body)}
 $("check").onclick=async()=>{const c=form(),r=await api("/admin/api/check",{company:c}),box=$("result");box.hidden=false;box.replaceChildren();box.className="ad-result";$("commit").hidden=true;
  if(!r.ok||!r.j.ok){box.classList.add("bad");box.append(node("strong","Please fix:"));const ul=node("ul");for(const e of r.j.errors||[r.j.error||"error "+r.status])ul.append(node("li",e));box.append(ul);return}

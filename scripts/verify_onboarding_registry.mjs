@@ -25,6 +25,14 @@ export async function verifyRegistry(doc, pin, prior) {
         !c.id || !c.name || !Number.isSafeInteger(c.admittedGeneration) ||
         c.admittedGeneration < 1 || c.admittedGeneration > p.generation))
     throw Error('registry generation, baseline or identity mismatch');
+  const rev=p.listingRevision;
+  if (rev !== undefined && (rev?.id !== 'EIOF-ELLOS-1' ||
+      !Number.isSafeInteger(rev.generation) || rev.generation < 1 || rev.generation > p.generation ||
+      await digest(rev.rows) !== 'c84f5202e3301cae1073f069ee0eec0a3eb96066094d53ee64846d76da169e8d' ||
+      (!prior.listingRevision && rev.generation <= prior.generation)))
+    throw Error('unreviewed listing revision');
+  if (prior.listingRevision && (!rev || await digest(rev) !== await digest(prior.listingRevision)))
+    throw Error('listing revision changed or missing');
   const payloadHash = await digest(p);
   if (p.generation === prior.generation && (await digest(p.added) !== await digest(prior.added) ||
       (prior.payloadHash && prior.payloadHash !== payloadHash)))

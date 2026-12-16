@@ -18,6 +18,8 @@ function build(inventory,inputs){
  for(const r of news){
   if(!r||!nonempty(r.id)||!nonempty(r.ticker)||!https(r.url)||r.duplicateOf||!['strong','mentioned'].includes(r.relevance)||r.sourceFeed==='sec_edgar')continue;
   if(!Number.isFinite(Date.parse(r.published))||Date.parse(r.published)>Date.parse(signals.generated))continue;
+  const watched=w.get(r.ticker);
+  if(watched?.securityEvidence && r.name!==watched.name)continue;
   if(!items.has(r.ticker))items.set(r.ticker,new Set());
   items.get(r.ticker).add(r.id);
  }
@@ -39,6 +41,9 @@ function build(inventory,inputs){
   const scanId=group==='monitored'?scanIds.get(r.id):null;
   const mic=r.mic||primary.mic||(group==='monitored'?scanMic.get(r.id):null)||null;
   const figi=r.figi||scanId?.figi||null;
+  if(primary.securityEvidence && (r.name!==primary.name || mic!==primary.mic || isin!==primary.isin ||
+      !issuerRow || issuerRow.name!==primary.name || issuerRow.isin!==isin || issuerRow.evidence!==primary.securityEvidence ||
+      (scanId && scanId.directoryName!==primary.name.toUpperCase())))throw Error('Stale issuer inputs: '+r.id);
   const f=fundamentals.companies[r.id];
   const hasFundamentals=!!(f&&https(f.sourceUrl)&&safeDate(f.asOf)&&nonempty(f.currency)&&Object.values(f.metrics||{}).some(Number.isFinite));
   const hasOperating=!!op.get(r.id)?.series?.some(y=>y.observations?.some(z=>Number.isFinite(z.value)&&https(z.sourceUrl)));

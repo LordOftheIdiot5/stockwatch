@@ -73,7 +73,7 @@ async function admin(request, env, url) {
     try {
       if (path === '/admin/api/state') {
         const [state, entitlements, audit, sectorList] = await Promise.all([store.readState(db), store.listEntitlements(db), store.recentAudit(db), store.sectors(db)]);
-        return json({ you: who.email, state, entitlements, audit, sectors: sectorList, capabilities: Object.keys(CAPABILITIES) });
+        return json({ you: who.email, state, listingRevision:await store.listingRevision(db), entitlements, audit, sectors: sectorList, capabilities: Object.keys(CAPABILITIES) });
       }
       if (path === '/admin/api/companies') return json({ companies: await store.listCompanies(db, { q: url.searchParams.get('q') || '' }) });
       if (path === '/admin/api/suggestions') { const r = await loadSuggestions(db); return json(r, r.ok ? 200 : 502); }
@@ -97,6 +97,12 @@ async function admin(request, env, url) {
       const v = validateCandidate(b.company);
       if (!v.ok) return json({ ok: false, errors: v.errors }, 400);
       return json({ ok: true, id: v.company.id, ...(await store.duplicates(db, v.company)) });
+    }
+    if (path === '/admin/api/listing-revision') {
+      if (b.revision !== 'EIOF-ELLOS-1' || Object.keys(b).some(k=>!['expectedGeneration','transactionId','revision'].includes(k)))
+        return json({error:'invalid_revision'},400);
+      if (!await signingKey(env)) return json({error:'signing_unavailable'},503);
+      return json(await store.reviseListings(db,await meta()));
     }
     if (path === '/admin/api/companies') {
       const v = validateCandidate(b.company);

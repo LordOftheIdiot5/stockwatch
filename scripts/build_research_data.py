@@ -172,6 +172,24 @@ def build_health(snapshot,watchlist,context,now, transport=None):
                 sourceRequests=(transport or {}).get('providers',{}))
 
 
+def issuer_record(w):
+    ticker = w.get('ticker')
+    isin = evidence = None
+    if ticker == 'ALPER.PA':
+        isin, evidence = 'FR0000061459', 'https://live.euronext.com/fr/product/equities/FR0000061459-XPAR'
+    elif ticker in ('EIOF.OL', 'ELLOS.ST'):
+        expected = {
+            'EIOF.OL': ('Eidesvik Offshore ASA', 'XOSL', 'NO0010263023', 'https://live.euronext.com/'),
+            'ELLOS.ST': ('Ellos Holding AB', 'XSTO', 'SE0028799429', 'https://view.news.eu.nasdaq.com/'),
+        }[ticker]
+        if (tuple(w.get(k) for k in ('name', 'mic', 'isin')) != expected[:3]
+                or not str(w.get('securityEvidence')).startswith(expected[3])):
+            raise ValueError('Review changed listing evidence for ' + ticker)
+        isin, evidence = w['isin'], w['securityEvidence']
+    return dict(name=w.get('name'),ticker=ticker,sector=w.get('sector'),exchange=w.get('exchange'),
+                isin=isin,evidence=evidence)
+
+
 def build(root=ROOT, now=None):
     now=now or datetime.now(timezone.utc)
     folder=root/'data'
@@ -231,10 +249,7 @@ def build(root=ROOT, now=None):
     health['abRatios']['snapshotPairs']=len(snapshots.get('pairs',{}))
     health['abRatios']['sessionPairs']=len(snapshots.get('sessionPairs',{}))
     issuer_index={'generated':iso(now),'identityLevel':'Watchlist issuer names and listing symbols, not full legal entity verification',
-                  'entities':[dict(name=w.get('name'),ticker=w.get('ticker'),sector=w.get('sector'),exchange=w.get('exchange'),
-                                   isin='FR0000061459' if w.get('ticker')=='ALPER.PA' else None,
-                                   evidence='https://live.euronext.com/fr/product/equities/FR0000061459-XPAR' if w.get('ticker')=='ALPER.PA' else None)
-                              for w in watchlist.get('tickers',[])]}
+                  'entities':[issuer_record(w) for w in watchlist.get('tickers',[])]}
     (folder/'issuer-identities.json').write_text(json.dumps(issuer_index,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (folder/'news-quality.json').write_text(json.dumps(dict(generated=iso(now),**quality),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (folder/'dataset-catalog.json').write_text(json.dumps(dict(generated=iso(now),datasets=[
