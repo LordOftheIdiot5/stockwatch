@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-16T07:05:50+00:00",
+  "generated": "2026-12-16T07:39:48+00:00",
   "listings": 500,
   "totals": {
     "identity": {
@@ -8,8 +8,8 @@
       "evidence_present": 46
     },
     "price": {
-      "dated_observation_present": 150,
-      "review_authorized_price_route": 44,
+      "dated_observation_present": 152,
+      "review_authorized_price_route": 42,
       "await_identity": 306
     },
     "historical_prices": {
@@ -17,8 +17,8 @@
       "review_retention_and_collect": 46
     },
     "news": {
-      "archive_matches_present": 127,
-      "match_issuer_and_collect": 373
+      "archive_matches_present": 128,
+      "match_issuer_and_collect": 372
     },
     "financials": {
       "resolve_issuer_then_collect_filings": 497,
@@ -1852,12 +1852,12 @@
       "isin": "NO0010263023",
       "figi": "BBG000CQCPY2",
       "priceRoute": "euronext",
-      "priceDate": null,
+      "priceDate": "2026-12-14",
       "tasks": {
         "identity": "evidence_present",
-        "price": "review_authorized_price_route",
+        "price": "dated_observation_present",
         "historical_prices": "review_retention_and_collect",
-        "news": "match_issuer_and_collect",
+        "news": "archive_matches_present",
         "financials": "resolve_issuer_then_collect_filings",
         "sector": "classification_present",
         "description": "build_source_linked_profile",
@@ -2041,10 +2041,10 @@
       "isin": "SE0028799429",
       "figi": null,
       "priceRoute": "nasdaq_nordic",
-      "priceDate": null,
+      "priceDate": "2026-12-14",
       "tasks": {
         "identity": "evidence_present",
-        "price": "review_authorized_price_route",
+        "price": "dated_observation_present",
         "historical_prices": "review_retention_and_collect",
         "news": "match_issuer_and_collect",
         "financials": "resolve_issuer_then_collect_filings",

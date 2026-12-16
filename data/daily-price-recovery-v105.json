@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-16T07:05:50+00:00",
+  "generated": "2026-12-16T07:39:48+00:00",
   "comparisonDate": "2026-12-15",
   "totalListings": 500,
   "candidates": [
@@ -6227,6 +6227,23 @@
       ]
     },
     {
+      "id": "EIOF.OL",
+      "name": "Eidesvik Offshore ASA",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-14",
+      "lastSavedKind": "scanner",
+      "quality": "older",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "older_than_comparison_date",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "NHY.OL",
       "name": "Norsk Hydro",
       "venue": "Oslo",
@@ -6257,6 +6274,23 @@
       "needsDailyVerification": true,
       "reasons": [
         "monitored_source_quality_unconfirmed",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "ELLOS.ST",
+      "name": "Ellos Holding AB",
+      "venue": "Stockholm",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-14",
+      "lastSavedKind": "scanner",
+      "quality": "older",
+      "reviewedIdentity": true,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "older_than_comparison_date",
         "licensed_history_not_connected"
       ]
     },
@@ -6966,24 +7000,6 @@
     {
       "id": "DOFG.OL",
       "name": "DOF Group",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-15",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "EIOF.OL",
-      "name": "Eiendomsspar",
       "venue": "Oslo",
       "group": "monitored",
       "lastSavedDate": "2026-12-15",
@@ -7866,24 +7882,6 @@
     {
       "id": "EKTA-B.ST",
       "name": "Elekta",
-      "venue": "Stockholm",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-15",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "ELLOS.ST",
-      "name": "Ellos",
       "venue": "Stockholm",
       "group": "monitored",
       "lastSavedDate": "2026-12-15",

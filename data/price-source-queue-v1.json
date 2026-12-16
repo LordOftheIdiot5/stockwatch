@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-16T07:05:50+00:00",
-  "missingPrice": 350,
+  "generated": "2026-12-16T07:39:48+00:00",
+  "missingPrice": 348,
   "queues": {
     "nasdaq_nordic": {
       "venues": [
@@ -18,27 +18,13 @@
       "reportAccessVerified": false,
       "publicDisplayReview": "pending_scope_and_agreement",
       "retentionReview": "pending",
-      "missing": 271,
+      "missing": 270,
       "readiness": {
-        "isinMic": 2,
+        "isinMic": 1,
         "figiMicWithoutISIN": 256,
         "otherIdentity": 13
       },
       "records": [
-        {
-          "id": "ELLOS.ST",
-          "venue": "Stockholm",
-          "mic": "XSTO",
-          "isin": "SE0028799429",
-          "figi": null,
-          "identityStatus": "isin_and_mic",
-          "identityReadiness": "isinMic",
-          "next": "review_provider_mapping_and_rights",
-          "collectionEnabled": false,
-          "publicDisplayApproved": false,
-          "historicalRetentionApproved": false,
-          "commercialExportApproved": false
-        },
         {
           "id": "ref:XSTO:ABB",
           "venue": "Stockholm",
@@ -3837,27 +3823,13 @@
       "status": "public_distribution_not_confirmed",
       "privateAnalysisConfirmed": true,
       "reportAccessVerified": true,
-      "missing": 63,
+      "missing": 62,
       "readiness": {
-        "isinMic": 26,
+        "isinMic": 25,
         "figiMicWithoutISIN": 37,
         "otherIdentity": 0
       },
       "records": [
-        {
-          "id": "EIOF.OL",
-          "venue": "Oslo",
-          "mic": "XOSL",
-          "isin": "NO0010263023",
-          "figi": "BBG000CQCPY2",
-          "identityStatus": "isin_and_mic",
-          "identityReadiness": "isinMic",
-          "next": "review_provider_mapping_and_rights",
-          "collectionEnabled": false,
-          "publicDisplayApproved": false,
-          "historicalRetentionApproved": false,
-          "commercialExportApproved": false
-        },
         {
           "id": "ref:XOSL:EQNR",
           "venue": "Oslo",
