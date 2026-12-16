@@ -2,7 +2,7 @@
 // Registry changes are one atomic D1 batch guarded by the expected generation AND this request's
 // transaction ID, so a stale or concurrent request writes nothing (A02 "stale transaction witness").
 // A repeated transaction ID returns the original result (idempotent operator retry).
-import { CADENCE_DAYS, addDays, digest, planTasks } from './identity.js';
+import { nameKey, CADENCE_DAYS, addDays, digest, planTasks } from './identity.js';
 
 export class Conflict extends Error { constructor(code, detail) { super(code); this.code = code; this.detail = detail; } }
 
@@ -26,6 +26,47 @@ async function audited(db, transactionId) {
   return db.prepare('SELECT action,subject,actor,generation,at FROM onboarding_audit WHERE transaction_id=?').bind(transactionId).first();
 }
 
+// This version can only attest the reviewed pair. The existing audit row commits
+// the exact content hash and generation. Never change the rows under an old hash.
+const revisionRows = [
+  {id:'EIOF.OL', mic:'XOSL', name:'Eidesvik Offshore ASA', isin:'NO0010263023', sector:'Shipping & offshore'},
+  {id:'ELLOS.ST', mic:'XSTO', name:'Ellos Holding AB', isin:'SE0028799429', sector:'Retail'},
+];
+const revisionSubject = async () => 'EIOF-ELLOS-1/' + await digest(revisionRows);
+
+export async function listingRevision(db) {
+  const rows = (await db.prepare("SELECT generation,subject FROM onboarding_audit WHERE action='listing_revision'").all()).results;
+  if (!rows.length) return null;
+  if (rows.length !== 1 || rows[0].subject !== await revisionSubject())
+    throw new Conflict('unknown_listing_revision');
+  return {id:'EIOF-ELLOS-1', generation:rows[0].generation, rows:revisionRows};
+}
+
+export async function reviseListings(db, {actor, transactionId, expectedGeneration, requestDigest, now=Date.now()}) {
+  const subject = await revisionSubject();
+  const replay = await precheck(db,transactionId,expectedGeneration);
+  if (replay) {
+    if (replay.action !== 'listing_revision' || replay.subject !== subject || replay.actor !== actor ||
+        replay.generation !== expectedGeneration+1) throw new Conflict('transaction_reused');
+    return {replayed:true,generation:replay.generation};
+  }
+  const state = await readState(db);
+  if (await listingRevision(db)) throw new Conflict('already_revised');
+  const original = await db.prepare(`SELECT count(*) AS n FROM onboarding_baseline WHERE isin IS NULL AND
+    ((id='EIOF.OL' AND name='Eiendomsspar' AND sector='Property' AND mic='XOSL' AND symbol_key='EIOF') OR
+     (id='ELLOS.ST' AND name='Ellos' AND sector='Retail' AND mic='XSTO' AND symbol_key='ELLOS'))`).first();
+  const collision = await db.prepare(`SELECT id FROM onboarding_baseline WHERE isin IN (?,?)
+    UNION ALL SELECT id FROM onboarding_companies WHERE isin IN (?,?) OR
+    (mic='XOSL' AND symbol_key='EIOF') OR (mic='XSTO' AND symbol_key='ELLOS') LIMIT 1`)
+    .bind(...revisionRows.map(r=>r.isin), ...revisionRows.map(r=>r.isin)).first();
+  if (original.n !== 2 || collision || state.counts.baseline !== 521 ||
+      state.baselineDigest !== '21bc713b4bf765099a07b5d454a812b05a587894085c8d79af9679c67b92d3f3')
+    throw new Conflict('listing_revision_mismatch');
+  const generation = await commit(db,{expectedGeneration,transactionId,newDigest:state.registryDigest,
+    now,action:'listing_revision',subject,actor,requestDigest},[]);
+  return {replayed:false,generation};
+}
+
 // Hard conflicts block admission; name matches must be confirmed explicitly by the admin.
 export async function duplicates(db, c) {
   const hard = [];
@@ -43,6 +84,14 @@ export async function duplicates(db, c) {
     ...((await db.prepare('SELECT id,name FROM onboarding_baseline WHERE name_key=?').bind(c.nameKey).all()).results || []),
     ...((await db.prepare('SELECT id,name FROM onboarding_companies WHERE name_key=?').bind(c.nameKey).all()).results || []),
   ];
+  const revision = await listingRevision(db);
+  for (const row of revision?.rows || []) {
+    for (const h of hard) if (h.id === row.id) h.name = row.name;
+    if (row.isin === c.isin) hard.push({id:row.id, name:row.name, reason:'same ISIN in reviewed revision'});
+    const i = names.findIndex(n=>n.id === row.id);
+    if (i>=0) names.splice(i,1);
+    if (nameKey(row.name) === c.nameKey) names.push(row);
+  }
   const seen = new Set();
   return { hard: hard.filter(h => !seen.has(h.id + h.reason) && seen.add(h.id + h.reason)), nameMatches: names.map(r => ({ id: r.id, name: r.name })) };
 }
@@ -220,7 +269,12 @@ export async function registry(db) {
   const s = await readState(db);
   const companies = (await db.prepare(`SELECT id,kind,name,mic,symbol,isin,country,sector,status,admitted_generation AS admittedGeneration
     FROM onboarding_companies WHERE status IN ('enabled','paused') ORDER BY id`).all()).results || [];
-  return { schema: 'stockwatch-company-registry/v1', generation: s.generation, registryDigest: s.registryDigest,
+  const revision = await listingRevision(db);
+  // Do not sign a mixture of state from before and after a concurrent write.
+  const end = await db.prepare('SELECT generation FROM onboarding_state WHERE singleton=1').first();
+  if (s.generation !== end.generation || (revision && revision.generation > end.generation))
+    throw new Conflict('stale_generation');
+  return { ...(revision ? {listingRevision:revision} : {}), schema: 'stockwatch-company-registry/v1', generation: s.generation, registryDigest: s.registryDigest,
     baseline: { count: s.counts.baseline, digest: s.baselineDigest }, added: companies,
     note: 'Baseline = frozen 521 benchmark listings. "added" lists companies enabled after it; unknown fields are null.' };
 }

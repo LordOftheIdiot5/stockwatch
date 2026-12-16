@@ -103,6 +103,10 @@ test('Access: signed, right audience/issuer, unexpired and allow-listed email on
   assert.equal(page.status, 200);
   assert.match(page.res.headers.get('content-security-policy'), /frame-ancestors 'none'/);
   assert.match(page.j, /Company onboarding/);
+  // Generic advertising selectors must not hide the protected admin shell.
+  assert.doesNotMatch(page.j, /class="[^"]*\bad-/);
+  assert.match(page.j, /<main class="sw-admin-main"/);
+  assert.match(page.j, /Review two listing corrections/);
 });
 
 test('duplicate check against the frozen 521 baseline', async () => {
@@ -301,4 +305,54 @@ test('Suggested companies: signed-in only, read-only, drops companies added sinc
     const none = await call(env, '/admin/api/suggestions');
     assert.deepEqual([none.status, none.j.error], [502, 'no_suggestions_yet']);
   } finally { globalThis.fetch = realFetch; }
+});
+
+const revisePath = '/admin/api/listing-revision';
+const revisionRequest = () => ({method:'POST',body:{transactionId:tx(),expectedGeneration:0,revision:'EIOF-ELLOS-1'}});
+test('listing revision is signed once, survives additions and does not change the frozen benchmark or rights', async () => {
+  const {db,sqlite} = freshDb(), env=envFor(db);
+  const prior=(await call(env,'/api/registry')).j.payload, opts=revisionRequest();
+  assert.equal(prior.listingRevision,undefined);
+  const result=await call(env,revisePath,opts);
+  assert.equal(result.status,200);
+  assert.equal(result.j.generation,1);
+  assert.equal((await call(env,revisePath,opts)).j.replayed,true);
+  assert.equal((await call(env,revisePath,revisionRequest())).status,409);
+  const later=revisionRequest(); later.body.expectedGeneration=1;
+  assert.equal((await call(env,revisePath,later)).status,409);
+  assert.equal(sqlite.prepare("SELECT count(*) AS n FROM onboarding_audit").get().n,1);
+  assert.equal(sqlite.prepare("SELECT name FROM onboarding_baseline WHERE id='EIOF.OL'").get().name,'Eiendomsspar');
+  for(const table of ['onboarding_companies','onboarding_tasks','onboarding_entitlements'])
+    assert.equal(sqlite.prepare('SELECT count(*) AS n FROM '+table).get().n,0);
+  const signed=(await call(env,'/api/registry',{token:null})).j;
+  const pin=(await call(env,'/api/registry/public-key',{token:null})).j;
+  const {verifyRegistry}=await import('../scripts/verify_onboarding_registry.mjs');
+  assert.equal((await verifyRegistry(signed,pin,prior)).generation,1);
+  const rev=signed.payload.listingRevision;
+  assert.equal(rev.generation,1);
+  assert.deepEqual(rev.rows.map(r=>r.isin),['NO0010263023','SE0028799429']);
+  assert.deepEqual(signed.payload.baseline,prior.baseline);
+  const check=await call(env,'/admin/api/check',{method:'POST',body:{company:{...NEW_LISTED,isin:rev.rows[0].isin}}});
+  assert.ok(check.j.hard.some(r=>r.id==='EIOF.OL' && r.name==='Eidesvik Offshore ASA'));
+  const added=await call(env,'/admin/api/companies',{method:'POST',body:{company:NEW_LISTED,enable:true,expectedGeneration:1,transactionId:tx()}});
+  assert.equal(added.status,200);
+  assert.deepEqual((await call(env,'/api/registry')).j.payload.listingRevision,rev);
+  rev.rows[0].name='Incorrect';
+  await assert.rejects(verifyRegistry(signed,pin,prior));
+});
+
+test('revision rejects unauthorized, unreviewed, conflicting or changed input without writes', async () => {
+  const {db,sqlite}=freshDb(), env=envFor(db);
+  for (const o of [{token:null},{origin:'https://example.invalid'}])
+    assert.equal((await call(env,revisePath,{...revisionRequest(),...o})).status,403);
+  const bad=revisionRequest(); bad.body.revision='other';
+  assert.equal((await call(env,revisePath,bad)).status,400);
+  assert.equal((await call({...env,REGISTRY_SIGNING_KEY:''},revisePath,revisionRequest())).status,503);
+  sqlite.exec("UPDATE onboarding_baseline SET name='not reviewed' WHERE id='ELLOS.ST'");
+  assert.equal((await call(env,revisePath,revisionRequest())).status,409);
+  assert.equal(await gen(env),0);
+  sqlite.exec("UPDATE onboarding_baseline SET name='Ellos' WHERE id='ELLOS.ST'");
+  sqlite.exec("UPDATE onboarding_baseline SET isin='NO0010263023' WHERE id='ELLOS.ST'");
+  assert.equal((await call(env,revisePath,revisionRequest())).status,409);
+  assert.equal(await gen(env),0);
 });

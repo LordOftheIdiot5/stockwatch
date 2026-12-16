@@ -55,3 +55,22 @@ test('unsigned and modified registries cannot replace the review queue',async()=
   payload.generation++;
   await assert.rejects(verifyRegistry(snapshot,pin,prior));
 });
+
+test('a signed revision cannot appear at an old generation, change, or vanish',async()=>{
+  const {generateKeyPairSync,sign}=await import('node:crypto');
+  const {canonicalBytes,digest}=await import('../worker/onboarding/identity.js');
+  const {verifyRegistry}=await import('../scripts/verify_onboarding_registry.mjs');
+  const {privateKey,publicKey}=generateKeyPairSync('ed25519');
+  const jwk=publicKey.export({format:'jwk'}),kid=(await digest(jwk)).slice(0,16),pin={alg:'Ed25519',kid,jwk};
+  const prior={generation:44,baseline:{count:521,digest:'e'.repeat(64)},added:[]};
+  const payload={...prior,schema:'stockwatch-company-registry/v1',registryDigest:'1'.repeat(64)};
+  const verify=prev=>verifyRegistry({payload,signature:{alg:'Ed25519',kid,value:sign(null,canonicalBytes(payload),privateKey).toString('base64url')}},pin,prev);
+  payload.listingRevision={id:'EIOF-ELLOS-1',generation:44,rows:[]};
+  await assert.rejects(verify(prior));
+  payload.generation=45;
+  await assert.rejects(verify(prior));
+  const saved=structuredClone(payload);
+  delete payload.listingRevision;
+  payload.generation=46;
+  await assert.rejects(verify(saved));
+});

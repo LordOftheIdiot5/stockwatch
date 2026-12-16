@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generated": "2026-12-16T07:05:50+00:00",
-  "missingPrice": 348,
+  "missingPrice": 350,
   "queues": {
     "nasdaq_nordic": {
       "venues": [
@@ -18,13 +18,27 @@
       "reportAccessVerified": false,
       "publicDisplayReview": "pending_scope_and_agreement",
       "retentionReview": "pending",
-      "missing": 270,
+      "missing": 271,
       "readiness": {
-        "isinMic": 1,
+        "isinMic": 2,
         "figiMicWithoutISIN": 256,
         "otherIdentity": 13
       },
       "records": [
+        {
+          "id": "ELLOS.ST",
+          "venue": "Stockholm",
+          "mic": "XSTO",
+          "isin": "SE0028799429",
+          "figi": null,
+          "identityStatus": "isin_and_mic",
+          "identityReadiness": "isinMic",
+          "next": "review_provider_mapping_and_rights",
+          "collectionEnabled": false,
+          "publicDisplayApproved": false,
+          "historicalRetentionApproved": false,
+          "commercialExportApproved": false
+        },
         {
           "id": "ref:XSTO:ABB",
           "venue": "Stockholm",
@@ -3823,13 +3837,27 @@
       "status": "public_distribution_not_confirmed",
       "privateAnalysisConfirmed": true,
       "reportAccessVerified": true,
-      "missing": 62,
+      "missing": 63,
       "readiness": {
-        "isinMic": 25,
+        "isinMic": 26,
         "figiMicWithoutISIN": 37,
         "otherIdentity": 0
       },
       "records": [
+        {
+          "id": "EIOF.OL",
+          "venue": "Oslo",
+          "mic": "XOSL",
+          "isin": "NO0010263023",
+          "figi": "BBG000CQCPY2",
+          "identityStatus": "isin_and_mic",
+          "identityReadiness": "isinMic",
+          "next": "review_provider_mapping_and_rights",
+          "collectionEnabled": false,
+          "publicDisplayApproved": false,
+          "historicalRetentionApproved": false,
+          "commercialExportApproved": false
+        },
         {
           "id": "ref:XOSL:EQNR",
           "venue": "Oslo",

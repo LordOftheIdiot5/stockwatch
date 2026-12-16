@@ -82,6 +82,20 @@ ISSUER_CONTEXT = {
 
 def identity_evidence(item):
     """Return issuer-evidence tier and a reviewable reason; never guess bodies."""
+    # Check the original evidence before the generic disclosure fast path.
+    # Retained records have the old company label. Never transfer them by ticker.
+    listed = {'EIOF.OL': 'Eidesvik Offshore ASA', 'ELLOS.ST': 'Ellos Holding AB'}
+    symbol = item.get('ticker')
+    if symbol in listed:
+        legal = listed[symbol]
+        if item.get('name') != legal:
+            return 'review', 'legacy or unexpected issuer label'
+        if item.get('type') == 'disclosure' and item.get('match') == 'issuer_code':
+            if not (symbol == 'EIOF.OL' and item.get('sourceFeed') == 'newsweb'
+                    and item.get('sourceIssuer') == 'EIOF'):
+                return 'review', 'issuer code or venue not verified'
+        elif not has_phrase(item.get('headline'), legal):
+            return 'review', 'original headline lacks the qualified issuer name'
     if item.get('match') == 'issuer_code' and item.get('type') == 'disclosure':
         return 'strong', 'source-provided issuer code on disclosure'
     title = (item.get('headline') or '') + ' ' + (item.get('english') or '')

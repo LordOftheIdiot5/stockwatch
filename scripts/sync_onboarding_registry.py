@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -174,6 +175,24 @@ def write_json(path, data, indent=2):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8", newline="\n")
 
 
+def check_revision(payload, watch):
+    """Check the exact signed public fields, without replacing curated rows."""
+    expected = {'EIOF.OL', 'ELLOS.ST'}
+    actual = [{**{k:row.get(k) for k in ('name','mic','sector','isin')}, 'id':row['ticker']}
+              for row in watch['tickers'] if row['ticker'] in expected]
+    rows = payload.get('listingRevision', {}).get('rows', [])
+    if (len(rows)!=len(expected) or {x['id'] for x in rows}!=expected
+            or sorted(rows,key=lambda x:x['id'])!=sorted(actual,key=lambda x:x['id'])):
+        raise ValueError('signed listing revision required')
+
+
+def verify(doc, prior):
+    proc = subprocess.run(['node', str(ROOT/'scripts/verify_onboarding_registry.mjs')],
+                          input=json.dumps(dict(doc=doc,prior=prior)), text=True,
+                          capture_output=True, check=True, timeout=30)
+    return json.loads(proc.stdout)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--registry", help="read the registry from a file instead of the live API")
@@ -181,22 +200,47 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         doc = fetch_registry(a.registry)
-    except Exception as e:  # the site keeps its current lists when the registry is unreachable
-        print(json.dumps({"skipped": f"registry unavailable: {type(e).__name__}"}))
-        return 0
+    except (urllib.error.URLError, TimeoutError):
+        # An outage can only retain a previously verified revision.
+        doc = None
+    except (ValueError, OSError):
+        print("Invalid registry input. Keeping the previous directory.", file=sys.stderr)
+        return 1
     watch = json.loads(WATCHLIST.read_text(encoding="utf-8"))
+    try:
+        old_snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+        offline = doc is None
+        if offline:
+            proof = old_snapshot["proof"]
+            fields = {k: old_snapshot[k] for k in ("generation","added","baseline","listingRevision")}
+            doc = {"payload": {**proof["fields"], **fields}, "signature": proof["signature"]}
+        receipt = verify(doc, old_snapshot)
+        check_revision(doc["payload"], watch)
+        if offline:
+            if receipt != {k:old_snapshot[k] for k in ("generation","payloadHash","kid")}:
+                raise ValueError("invalid retained proof")
+            print(json.dumps({"skipped":"registry unavailable, retained verified directory"}))
+            return 0
+    except (KeyError, ValueError, TypeError, OSError, subprocess.SubprocessError):
+        print("Registry or listing revision not verified. No directory changes.", file=sys.stderr)
+        return 1
     unlisted = json.loads(UNLISTED.read_text(encoding="utf-8"))
     new_watch, new_unlisted, report = sync(doc, watch, unlisted)
-    snapshot = {"schema": 1, "source": REGISTRY_URL, "signed": bool(doc.get("signature")),
+    # Preserve a re-verifiable proof, including every signed payload field.
+    extra = {k:v for k,v in doc["payload"].items() if k not in ("generation","added","baseline","listingRevision")}
+    snapshot = {"schema": 1, "source": REGISTRY_URL, "signed": True,
+                "payloadHash": receipt["payloadHash"], "kid": receipt["kid"],
+                "proof": {"fields":extra,"signature":doc["signature"]},
+                "listingRevision":doc["payload"]["listingRevision"],
                 "generation": report["generation"], "added": doc["payload"]["added"],
                 "links": report["linked"], "baseline": doc["payload"].get("baseline")}
     from company_coverage import coverage
-    # A coverage review must never block an unrelated onboarding update.
+    # No partial snapshot when the listing projection fails.
     try:
         snapshot["companyCoverage"] = coverage(snapshot, new_watch, new_unlisted)
     except (ValueError, OSError, TypeError, KeyError) as error:
-        print(f"::warning::Company coverage needs review ({type(error).__name__})")
-    old_snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8")) if SNAPSHOT.exists() else None
+        print(f"Company coverage needs review ({type(error).__name__})", file=sys.stderr)
+        return 1
     changed = []
     if new_watch != watch:
         write_json(WATCHLIST, new_watch); changed.append("watchlist.json")

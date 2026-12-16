@@ -4,21 +4,21 @@
   "listings": 500,
   "totals": {
     "identity": {
-      "resolve_identity": 456,
-      "evidence_present": 44
+      "resolve_identity": 454,
+      "evidence_present": 46
     },
     "price": {
-      "dated_observation_present": 152,
-      "review_authorized_price_route": 42,
+      "dated_observation_present": 150,
+      "review_authorized_price_route": 44,
       "await_identity": 306
     },
     "historical_prices": {
-      "await_identity": 456,
-      "review_retention_and_collect": 44
+      "await_identity": 454,
+      "review_retention_and_collect": 46
     },
     "news": {
-      "archive_matches_present": 129,
-      "match_issuer_and_collect": 371
+      "archive_matches_present": 127,
+      "match_issuer_and_collect": 373
     },
     "financials": {
       "resolve_issuer_then_collect_filings": 497,
@@ -1845,19 +1845,19 @@
     },
     {
       "id": "EIOF.OL",
-      "name": "Eiendomsspar",
+      "name": "Eidesvik Offshore ASA",
       "venue": "Oslo",
       "group": "monitored",
       "mic": "XOSL",
-      "isin": null,
-      "figi": null,
+      "isin": "NO0010263023",
+      "figi": "BBG000CQCPY2",
       "priceRoute": "euronext",
-      "priceDate": "2026-12-15",
+      "priceDate": null,
       "tasks": {
-        "identity": "resolve_identity",
-        "price": "dated_observation_present",
-        "historical_prices": "await_identity",
-        "news": "archive_matches_present",
+        "identity": "evidence_present",
+        "price": "review_authorized_price_route",
+        "historical_prices": "review_retention_and_collect",
+        "news": "match_issuer_and_collect",
         "financials": "resolve_issuer_then_collect_filings",
         "sector": "classification_present",
         "description": "build_source_linked_profile",
@@ -2034,19 +2034,19 @@
     },
     {
       "id": "ELLOS.ST",
-      "name": "Ellos",
+      "name": "Ellos Holding AB",
       "venue": "Stockholm",
       "group": "monitored",
       "mic": "XSTO",
-      "isin": null,
-      "figi": "BBG023DTM8R2",
+      "isin": "SE0028799429",
+      "figi": null,
       "priceRoute": "nasdaq_nordic",
-      "priceDate": "2026-12-15",
+      "priceDate": null,
       "tasks": {
-        "identity": "resolve_identity",
-        "price": "dated_observation_present",
-        "historical_prices": "await_identity",
-        "news": "archive_matches_present",
+        "identity": "evidence_present",
+        "price": "review_authorized_price_route",
+        "historical_prices": "review_retention_and_collect",
+        "news": "match_issuer_and_collect",
         "financials": "resolve_issuer_then_collect_filings",
         "sector": "classification_present",
         "description": "build_source_linked_profile",
