@@ -741,6 +741,215 @@
         "Nordic KYC joint venture"
       ],
       "listingId": null
+    },
+    {
+      "id": "eaton",
+      "name": "Eaton",
+      "aliases": [
+        "Eaton"
+      ],
+      "listingId": "grid:XNYS:ETN"
+    },
+    {
+      "id": "ge-vernova",
+      "name": "GE Vernova",
+      "aliases": [
+        "GE Vernova"
+      ],
+      "listingId": "grid:XNYS:GEV"
+    },
+    {
+      "id": "schneider-electric",
+      "name": "Schneider Electric",
+      "aliases": [
+        "Schneider Electric"
+      ],
+      "listingId": "ref:XPAR:SU"
+    },
+    {
+      "id": "mitsubishi-electric",
+      "name": "Mitsubishi Electric",
+      "aliases": [
+        "Mitsubishi Electric"
+      ],
+      "listingId": "grid:XTKS:6503"
+    },
+    {
+      "id": "shell",
+      "name": "Shell",
+      "aliases": [
+        "Shell"
+      ],
+      "listingId": "ref:XLON:SHEL"
+    },
+    {
+      "id": "totalenergies",
+      "name": "TotalEnergies",
+      "aliases": [
+        "TotalEnergies"
+      ],
+      "listingId": "ref:XPAR:TTE"
+    },
+    {
+      "id": "var-energi",
+      "name": "Vår Energi",
+      "aliases": [
+        "Vår Energi"
+      ],
+      "listingId": "ref:XOSL:VAR"
+    },
+    {
+      "id": "yara",
+      "name": "Yara",
+      "aliases": [
+        "Yara"
+      ],
+      "listingId": "YAR.OL"
+    },
+    {
+      "id": "bnp-paribas",
+      "name": "BNP Paribas",
+      "aliases": [
+        "BNP Paribas"
+      ],
+      "listingId": "ref:XPAR:BNP"
+    },
+    {
+      "id": "deutsche-bank",
+      "name": "Deutsche Bank",
+      "aliases": [
+        "Deutsche Bank"
+      ],
+      "listingId": "ref:XETR:DBK"
+    },
+    {
+      "id": "bmw",
+      "name": "BMW",
+      "aliases": [
+        "BMW"
+      ],
+      "listingId": "ref:XETR:BMW"
+    },
+    {
+      "id": "mercedes-benz",
+      "name": "Mercedes-Benz",
+      "aliases": [
+        "Mercedes-Benz"
+      ],
+      "listingId": "ref:XETR:MBG"
+    },
+    {
+      "id": "sap",
+      "name": "SAP",
+      "aliases": [
+        "SAP"
+      ],
+      "listingId": "SAP.DE"
+    },
+    {
+      "id": "finnair",
+      "name": "Finnair Oyj",
+      "aliases": [
+        "Finnair Oyj"
+      ],
+      "listingId": "registry:XHEL:BBG000BRP820"
+    },
+    {
+      "id": "amarc",
+      "name": "Amarc Resources Ltd.",
+      "aliases": [
+        "Amarc Resources Ltd."
+      ],
+      "listingId": "AHR.XTSX"
+    },
+    {
+      "id": "freeport",
+      "name": "Freeport-McMoRan Inc.",
+      "aliases": [
+        "Freeport-McMoRan Inc."
+      ],
+      "listingId": "FCX"
+    },
+    {
+      "id": "mowi",
+      "name": "Mowi",
+      "aliases": [
+        "Mowi"
+      ],
+      "listingId": "ref:XOSL:MOWI"
+    },
+    {
+      "id": "arctic-fish",
+      "name": "Arctic Fish",
+      "aliases": [
+        "Arctic Fish"
+      ],
+      "listingId": "AFISH.OL"
+    },
+    {
+      "id": "schouw",
+      "name": "Schouw & Co.",
+      "aliases": [
+        "Schouw & Co."
+      ],
+      "listingId": "registry:XCSE:BBG000BZVM24"
+    },
+    {
+      "id": "biomar",
+      "name": "BioMar Group A/S",
+      "aliases": [
+        "BioMar Group A/S"
+      ],
+      "listingId": "registry:XCSE:BBG022QL7GQ7"
+    },
+    {
+      "id": "multiconsult",
+      "name": "Multiconsult ASA",
+      "aliases": [
+        "Multiconsult ASA"
+      ],
+      "listingId": "registry:XOSL:BBG008NN03P2"
+    },
+    {
+      "id": "bane-nor",
+      "name": "Bane NOR SF",
+      "aliases": [
+        "Bane NOR SF"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:bane-nor-sf"
+    },
+    {
+      "id": "northern-lights",
+      "name": "Northern Lights JV DA",
+      "aliases": [
+        "Northern Lights JV DA"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "cofinity-x",
+      "name": "Cofinity-X GmbH",
+      "aliases": [
+        "Cofinity-X GmbH"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "freeport-canada",
+      "name": "Freeport-McMoRan Mineral Properties Canada Inc.",
+      "aliases": [
+        "Freeport-McMoRan Mineral Properties Canada Inc."
+      ],
+      "listingId": null
+    },
+    {
+      "id": "aurora-minerals",
+      "name": "AuRORA Minerals Ltd.",
+      "aliases": [
+        "AuRORA Minerals Ltd."
+      ],
+      "listingId": null
     }
   ],
   "relationships": [
@@ -2252,6 +2461,439 @@
       "actualCashFlow": false,
       "status": "historical_formation",
       "conditions": "Formation only. No current operations, ownership percentage or bilateral contract is inferred."
+    },
+    {
+      "id": "abb-to-nvidia-2025-10-13",
+      "from": "abb",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "eaton-to-nvidia-2025-10-13",
+      "from": "eaton",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "ge-vernova-to-nvidia-2025-10-13",
+      "from": "ge-vernova",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "mitsubishi-electric-to-nvidia-2025-10-13",
+      "from": "mitsubishi-electric",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "schneider-electric-to-nvidia-2025-10-13",
+      "from": "schneider-electric",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "siemens-to-nvidia-2025-10-13",
+      "from": "siemens",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "vertiv-to-nvidia-2025-10-13",
+      "from": "vertiv",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "infineon-to-nvidia-2025-10-13",
+      "from": "infineon",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on silicon",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for silicon",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "shell-to-northern-lights-2025-08-25",
+      "from": "shell",
+      "to": "northern-lights",
+      "type": "equity_investment",
+      "subject": "One of three equal owners of the CO₂ transport and storage venture",
+      "disclosedOn": "2025-08-25",
+      "sourceUrl": "https://www.equinor.com/news/20250825-first-co2-volumes-stored-at-northern-lights",
+      "sourceLocator": "Equinor announcement, About Northern Lights",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_joint_ownership",
+      "conditions": "The reported ownership is in the venture. It does not imply ownership of a partner."
+    },
+    {
+      "id": "totalenergies-to-northern-lights-2025-08-25",
+      "from": "totalenergies",
+      "to": "northern-lights",
+      "type": "equity_investment",
+      "subject": "One of three equal owners of the CO₂ transport and storage venture",
+      "disclosedOn": "2025-08-25",
+      "sourceUrl": "https://www.equinor.com/news/20250825-first-co2-volumes-stored-at-northern-lights",
+      "sourceLocator": "Equinor announcement, About Northern Lights",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_joint_ownership",
+      "conditions": "The reported ownership is in the venture. It does not imply ownership of a partner."
+    },
+    {
+      "id": "equinor-to-northern-lights-2025-08-25",
+      "from": "equinor",
+      "to": "northern-lights",
+      "type": "equity_investment",
+      "subject": "One of three equal owners of the CO₂ transport and storage venture",
+      "disclosedOn": "2025-08-25",
+      "sourceUrl": "https://www.equinor.com/news/20250825-first-co2-volumes-stored-at-northern-lights",
+      "sourceLocator": "Equinor announcement, About Northern Lights",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_joint_ownership",
+      "conditions": "The reported ownership is in the venture. It does not imply ownership of a partner."
+    },
+    {
+      "id": "equinor-to-var-energi-2026-10-30",
+      "from": "equinor",
+      "to": "var-energi",
+      "type": "asset_transfer",
+      "subject": "Peon operatorship transferred to Vår Energi in an asset swap",
+      "disclosedOn": "2026-10-30",
+      "sourceUrl": "https://www.equinor.com/no/nyheter/20260630-equinor-og-var-energi-bytter-eiendeler",
+      "sourceLocator": "Equinor, completion update dated 30 October 2026",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "completed",
+      "conditions": "The arrow shows the Peon side of a reciprocal exchange. Equinor received other licence interests."
+    },
+    {
+      "id": "bnp-paribas-to-yara-2025-03-20",
+      "from": "bnp-paribas",
+      "to": "yara",
+      "type": "financing",
+      "subject": "Participant in Yara’s revolving credit facility",
+      "disclosedOn": "2025-03-20",
+      "sourceUrl": "https://www.yara.com/corporate-releases/yara-refinances-revolving-credit-facility-with-11-banks/",
+      "sourceLocator": "Yara refinancing announcement, syndicate list",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of eleven banks in a shared facility. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "danske-to-yara-2025-03-20",
+      "from": "danske",
+      "to": "yara",
+      "type": "financing",
+      "subject": "Participant in Yara’s revolving credit facility",
+      "disclosedOn": "2025-03-20",
+      "sourceUrl": "https://www.yara.com/corporate-releases/yara-refinances-revolving-credit-facility-with-11-banks/",
+      "sourceLocator": "Yara refinancing announcement, syndicate list",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of eleven banks in a shared facility. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "deutsche-bank-to-yara-2025-03-20",
+      "from": "deutsche-bank",
+      "to": "yara",
+      "type": "financing",
+      "subject": "Participant in Yara’s revolving credit facility",
+      "disclosedOn": "2025-03-20",
+      "sourceUrl": "https://www.yara.com/corporate-releases/yara-refinances-revolving-credit-facility-with-11-banks/",
+      "sourceLocator": "Yara refinancing announcement, syndicate list",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of eleven banks in a shared facility. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "seb-to-yara-2025-03-20",
+      "from": "seb",
+      "to": "yara",
+      "type": "financing",
+      "subject": "Participant in Yara’s revolving credit facility",
+      "disclosedOn": "2025-03-20",
+      "sourceUrl": "https://www.yara.com/corporate-releases/yara-refinances-revolving-credit-facility-with-11-banks/",
+      "sourceLocator": "Yara refinancing announcement, syndicate list",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of eleven banks in a shared facility. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "bmw-to-cofinity-x-2023-01-31",
+      "from": "bmw",
+      "to": "cofinity-x",
+      "type": "equity_investment",
+      "subject": "Founding shareholder in the automotive data venture",
+      "disclosedOn": "2023-01-31",
+      "sourceUrl": "https://news.sap.com/2023/01/cofinity-x-joint-venture-further-catena-x-network/",
+      "sourceLocator": "SAP announcement, opening paragraph and Cofinity-X profile",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "One of ten shareholders identified at formation. Later ownership may differ."
+    },
+    {
+      "id": "mercedes-benz-to-cofinity-x-2023-01-31",
+      "from": "mercedes-benz",
+      "to": "cofinity-x",
+      "type": "equity_investment",
+      "subject": "Founding shareholder in the automotive data venture",
+      "disclosedOn": "2023-01-31",
+      "sourceUrl": "https://news.sap.com/2023/01/cofinity-x-joint-venture-further-catena-x-network/",
+      "sourceLocator": "SAP announcement, opening paragraph and Cofinity-X profile",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "One of ten shareholders identified at formation. Later ownership may differ."
+    },
+    {
+      "id": "sap-to-cofinity-x-2023-01-31",
+      "from": "sap",
+      "to": "cofinity-x",
+      "type": "equity_investment",
+      "subject": "Founding shareholder in the automotive data venture",
+      "disclosedOn": "2023-01-31",
+      "sourceUrl": "https://news.sap.com/2023/01/cofinity-x-joint-venture-further-catena-x-network/",
+      "sourceLocator": "SAP announcement, opening paragraph and Cofinity-X profile",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "One of ten shareholders identified at formation. Later ownership may differ."
+    },
+    {
+      "id": "siemens-to-cofinity-x-2023-01-31",
+      "from": "siemens",
+      "to": "cofinity-x",
+      "type": "equity_investment",
+      "subject": "Founding shareholder in the automotive data venture",
+      "disclosedOn": "2023-01-31",
+      "sourceUrl": "https://news.sap.com/2023/01/cofinity-x-joint-venture-further-catena-x-network/",
+      "sourceLocator": "SAP announcement, opening paragraph and Cofinity-X profile",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "One of ten shareholders identified at formation. Later ownership may differ."
+    },
+    {
+      "id": "airbus-to-finnair-2021-10-20",
+      "from": "airbus",
+      "to": "finnair",
+      "type": "service_contract",
+      "subject": "Maintenance support for the Finnair A320 family fleet",
+      "disclosedOn": "2021-10-20",
+      "sourceUrl": "https://www.aircraft.airbus.com/en/newsroom/press-releases/2021-10-airbus-receives-first-a320-flight-hour-services-maintenance-contract-in-europe-with-finnair",
+      "sourceLocator": "Airbus service announcement, opening paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement"
+    },
+    {
+      "id": "freeport-to-freeport-canada-2026-11-12",
+      "from": "freeport",
+      "to": "freeport-canada",
+      "type": "equity_investment",
+      "subject": "Wholly owned Canadian subsidiary",
+      "disclosedOn": "2026-11-12",
+      "sourceUrl": "https://amarcresources.com/news-releases/amarc-and-freeport-successfully-complete-2026-joy-copper-gold-district-exploration-program/",
+      "sourceLocator": "Amarc JOY release, paragraph on the mineral property agreement",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_ownership",
+      "conditions": "Amarc identifies the subsidiary as the direct investor in the venture."
+    },
+    {
+      "id": "freeport-canada-to-aurora-minerals-2026-11-12",
+      "from": "freeport-canada",
+      "to": "aurora-minerals",
+      "type": "equity_investment",
+      "subject": "60% interest in the JOY project venture",
+      "disclosedOn": "2026-11-12",
+      "sourceUrl": "https://amarcresources.com/news-releases/amarc-and-freeport-successfully-complete-2026-joy-copper-gold-district-exploration-program/",
+      "sourceLocator": "Amarc JOY release, opening paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_joint_ownership",
+      "conditions": "Ownership of the project company as reported by Amarc."
+    },
+    {
+      "id": "amarc-to-aurora-minerals-2026-11-12",
+      "from": "amarc",
+      "to": "aurora-minerals",
+      "type": "equity_investment",
+      "subject": "40% interest in the JOY project venture",
+      "disclosedOn": "2026-11-12",
+      "sourceUrl": "https://amarcresources.com/news-releases/amarc-and-freeport-successfully-complete-2026-joy-copper-gold-district-exploration-program/",
+      "sourceLocator": "Amarc JOY release, opening paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_joint_ownership",
+      "conditions": "Ownership of the project company as reported by Amarc."
+    },
+    {
+      "id": "mowi-to-arctic-fish-2023-02-15",
+      "from": "mowi",
+      "to": "arctic-fish",
+      "type": "equity_investment",
+      "subject": "51.28% share purchase completed on 2022-12-29",
+      "disclosedOn": "2023-02-15",
+      "sourceUrl": "https://mowi.com/wp-content/uploads/2022/05/Mowi_Q4_2022_Report.pdf#page=36",
+      "sourceLocator": "Mowi Q4 2022, p. 36, Arctic Fish purchase accounting",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "completed_at_disclosure",
+      "eventOn": "2022-12-29",
+      "ownershipPercent": 51.28,
+      "conditions": "The percentage describes the transaction at closing."
+    },
+    {
+      "id": "schouw-to-biomar-2026-11-06",
+      "from": "schouw",
+      "to": "biomar",
+      "type": "equity_investment",
+      "subject": "74% ownership reported in Q3 2026",
+      "disclosedOn": "2026-11-06",
+      "sourceUrl": "https://www.schouw.dk/media/gf4cbnd0/schouwco-2026q3-eng.pdf#page=14",
+      "sourceLocator": "Schouw & Co. interim report, p. 14, BioMar ownership",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_ownership",
+      "conditions": "Rounded percentage as displayed in the business profile."
+    },
+    {
+      "id": "multiconsult-to-bane-nor-2023-11-14",
+      "from": "multiconsult",
+      "to": "bane-nor",
+      "type": "service_contract",
+      "subject": "Engineering and advisory services on the northern Hovedbanen line",
+      "disclosedOn": "2023-11-14",
+      "sourceUrl": "https://www.banenor.no/prosjekter/alle-prosjekter/tiltak-langs-hovedbanen-nord/2023/multiconsult-skal-prosjektere-tiltak-pa-hovedbanen/",
+      "sourceLocator": "Bane NOR, opening award paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "Bane NOR names Multiconsult. The announcement describes additional options separately."
     }
   ]
 }

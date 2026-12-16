@@ -153,3 +153,15 @@ test('the evidence graph finds a company through a selected share class or direc
   assert.equal(lookup('ref:XSTO:ATCO B')?.id,'ref:XSTO:ATCO A');
   assert.equal(lookup('WWI.OL','NVDA'),undefined);
 });
+test('joint ventures open their evidence graph without creating extra bilateral links',()=>{
+  const idx=maps.connectionIndex(companies,inputs,graph(links));
+  const shell=idx.get('ref:XLON:SHEL');
+  assert.ok(shell.some(e=>e.entity==='northern-lights'&&!e.id));
+  assert.ok(!shell.some(e=>e.id==='ref:XPAR:TTE'));
+  assert.ok(idx.get('ref:XOSL:MOWI').some(e=>e.id==='AFISH.OL'&&e.title.includes('51.28%')));
+  assert.ok(idx.get('YAR.OL').filter(e=>e.kind==='financing'&&e.at==='2025-03-20').length===4);
+  assert.ok(idx.get('grid:XNYS:ETN').some(e=>e.id==='NVDA'&&e.kind==='partnership'));
+  assert.ok(idx.get('unlisted:bane-nor-sf').some(e=>e.id==='registry:XOSL:BBG008NN03P2'));
+  assert.ok(idx.get('FCX').every(e=>e.id!=='AHR.XTSX'));
+  assert.ok(idx.get('FCX').some(e=>e.entity==='freeport-canada'));
+});

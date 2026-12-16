@@ -39,20 +39,20 @@ export function issuerResolver(companies){
 export function connectionIndex(companies,data,graph){
   const {lookup,resolve}=issuerResolver(companies);
   const rows=new Map(companies.map(c=>[c.id,[]])),seen=new Set();
-  function emit(from,to,left,right,edge){
+  function emit(from,to,left,right,edge,record){
     if((!from&&!to)||from===to||!left||!right||!source(edge.url)||!day(edge.at))return;
     const token=JSON.stringify([from?.id||left,to?.id||right,edge.type,edge.title,edge.url,edge.at]);
     if(seen.has(token))return;
     seen.add(token);
-    if(from)rows.get(from.id).push({...edge,outgoing:true,other:right,id:to?.id});
-    if(to)rows.get(to.id).push({...edge,outgoing:false,other:left,id:from?.id});
+    if(from)rows.get(from.id).push({...edge,outgoing:true,other:right,id:to?.id,entity:record?.to});
+    if(to)rows.get(to.id).push({...edge,outgoing:false,other:left,id:from?.id,entity:record?.from});
   }
   if(graph)for(const e of graph.edges){
     const from=graph.nodes.get(e.from),to=graph.nodes.get(e.to);
     if(!from||!to||!day(e.reviewedOn)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
     emit(resolve(from),resolve(to),from.name,to.name,{title:e.subject,kind:e.type,
       type:e.type.replaceAll('_',' '),status:e.status?.replaceAll('_',' '),at:e.disclosedOn,url:e.sourceUrl,
-      detail:e.conditions,locator:e.sourceLocator});
+      detail:e.conditions,locator:e.sourceLocator},e);
   }
   const doc=data.owners;
   if(doc?.schemaVersion===1&&day(doc.compiledOn))for(const owner of array(doc.owners)){
@@ -127,7 +127,8 @@ function sectorContext(data,sector){
 
 export function intelligence(u,all,d,extra,news){
   const c=u.issuer,edges=extra.links;
-  const related=e=>e.id?`<a href="${companyUrl(e.id)}#intelligence-map">${esc(e.other)}</a>`:esc(e.other);
+  const related=e=>e.id?`<a href="${companyUrl(e.id)}#intelligence-map">${esc(e.other)}</a>`:
+    e.entity?`<a href="intelligence-v2.html?entity=${encodeURIComponent(e.entity)}#ig-network">${esc(e.other)}</a>`:esc(e.other);
   const stamp=e=>(e.review?'Reviewed ':'Disclosed ')+esc(e.at);
   const line=e=>`<li><div><strong>${related(e)}</strong><small>${esc(e.type)} · ${stamp(e)}</small></div>
     <div>${link(e.url,e.title)}${e.status?`<small>${esc(e.status)}</small>`:''}
