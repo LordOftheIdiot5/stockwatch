@@ -1,27 +1,60 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-16T12:08:12Z",
+  "generated": "2026-12-16T13:07:00Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-16T12:08:12Z",
-      "lastSuccess": "2026-12-16T12:08:12Z",
+      "lastAttempt": "2026-12-16T13:07:00Z",
+      "lastSuccess": "2026-12-16T13:07:00Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-16T12:08:12Z",
-      "lastSuccess": "2026-12-16T12:08:12Z",
+      "lastAttempt": "2026-12-16T13:07:00Z",
+      "lastSuccess": "2026-12-16T13:07:00Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:dc57ac985c303cf6cf7cfd4cdb854e0982bc6c9f6bfc3f36fcb3d2f98e309f1c",
+      "title": "Bond loan(s) issued by NOBA Bank Group AB (publ) will be admitted to trading on Nasdaq STO Corporate Bonds (Record Id 376465)",
+      "published": "2026-12-16T12:58:14Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b3cc948e1d0a3e1eac6487c71737a748e&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:4ea93b8bc2a8e8d11352147d28384ddf89b108d0eaeb76b7cfc53bf4c6ba966f",
+      "title": "Structured bond(s) issued by BNP Paribas Issuance B.V. will be admitted to trading on STO Structured Products NOK (Record Id 376543)",
+      "published": "2026-12-16T12:52:15Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b944caa0c16f14a29f94bd6fa8379eb19&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:600026c71eef29be67ea1c000e67725cb708ca2ecae9d8acd14d8766e02a8a4d",
+      "title": "Changes to the Market Cap Segments",
+      "published": "2026-12-16T12:36:42Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b48cf230dc38cd49a69f441b7c04e2317&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:d51c4843d60ff86aba4338db376727cfd0fa5e344774df8868dcbed6620f61f4",
       "title": "Structured bond(s) issued by Barclays Bank PLC will be admitted to trading on STO Structured Products NOK (Record Id 376017)",
