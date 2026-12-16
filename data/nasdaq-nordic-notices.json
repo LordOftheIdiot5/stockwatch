@@ -1,27 +1,49 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-16T17:07:55Z",
+  "generated": "2026-12-16T22:27:58Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-16T17:07:55Z",
-      "lastSuccess": "2026-12-16T17:07:55Z",
+      "lastAttempt": "2026-12-16T22:27:58Z",
+      "lastSuccess": "2026-12-16T22:27:58Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-16T17:07:55Z",
-      "lastSuccess": "2026-12-16T17:07:55Z",
+      "lastAttempt": "2026-12-16T22:27:58Z",
+      "lastSuccess": "2026-12-16T22:27:58Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:0893aec2cc707ef967f3f01e2757d0d499cad3f7dff07f0bd4dfae71dba02c6f",
+      "title": "Price adjustment of Auction trades in OMXS307A from 3194,50 to 3200,50",
+      "published": "2026-12-16T19:46:47Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=bdf244d72bd1405bdb7acbd3452eb1cd1&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:dd4e8e2d4ecc706f645f63a332b22763dd3b6059389963e0df71e6e6df74e78e",
+      "title": "Nasdaq Clearing Extension",
+      "published": "2026-12-16T18:27:21Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=bcb7089530a1ad7a70f8461dc867486bb&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:402e2a22253cb003eaa02812668969f3d0584e95d5a1dfe843768d3f5456e489",
       "title": "Derivatives - New Strikes Stock Products 246/26",
