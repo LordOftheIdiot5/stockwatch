@@ -373,7 +373,7 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             for section in ("daily","weekly","us-grid","grid","gaps"):
                                 assert page.locator("#"+section).count()==1,"Missing report section: "+section
                             assert page.locator('meta[name=robots]').get_attribute("content")=="noindex","Report indexing guard missing"
-                            stamp=re.search(r"Briefing date (\d{4}-\d{2}-\d{2})",page.locator("header").inner_text())
+                            stamp=re.search(r"Briefing date (\d{4}-\d{2}-\d{2})",page.locator("main header.ic-header").inner_text())
                             assert stamp,"Report date missing"
                             today=datetime.now(timezone.utc)
                             age=(today.date()-date.fromisoformat(stamp.group(1))).days
