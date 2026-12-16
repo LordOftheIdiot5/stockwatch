@@ -1,6 +1,6 @@
 """N58 rendered production checks; append findings to the existing incident report."""
 import argparse, functools, http.server, json, re, threading, math, hashlib
-from urllib.parse import urlparse,parse_qs
+from urllib.parse import urlparse,parse_qs,quote
 from pathlib import Path
 from datetime import datetime,timezone,date,timedelta
 from playwright.sync_api import sync_playwright
@@ -248,8 +248,12 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             for entry,markets in searches.items():
                                 assert set(markets)=={"NO","SE"},"Incorrect regional search scope"
                                 for market,host in (("NO","www.prisjakt.no"),("SE","www.prisjakt.nu")):
-                                    u=urlparse(markets[market])
-                                    assert u.scheme=="https" and u.hostname==host and not u.query and not u.fragment and u.path.startswith("/s/"),"Unexpected purchase search URL"
+                                    # Leivro #212 uses one encoded search term on the regional host.
+                                    url=markets[market]
+                                    terms=parse_qs(urlparse(url).query,keep_blank_values=True).get("search",[])
+                                    assert len(terms)==1 and terms[0].strip(),"Missing or repeated search term"
+                                    expected_url=f"https://{host}/search?search="+quote(terms[0],safe="")
+                                    assert url==expected_url,"Unexpected purchase search URL"
                             panel=page.locator("#lv27-detail .lv27-purchase-panel")
                             assert panel.locator("a[data-purchase-market]").count()==2,"Missing product detail retailer search links"
                             for market,href in searches[ident].items():
