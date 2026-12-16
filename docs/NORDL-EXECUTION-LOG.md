@@ -569,3 +569,8 @@ Review the four existing share pairs against the exact class, market and currenc
 ## 2026-12-15 — Part 2H.2. Stable overview counts
 
 Base cc971be3. The dashboard rendered correct totals and then replaced them with estimated values for 1.1 seconds. A frame timestamp earlier than performance.now() even produced a negative starting value. Render all six values directly. Test the sequence of visible values with motion enabled in tests/browser_check_session_dashboard.py. No collector, registry, data or schedule changes. Revert this display commit to roll back.
+
+### 2026-12-16 · Part 2H.7 · Dated CEUX refresh
+- #585 published the reviewed 15 December session. The undated symbol endpoint rolled to the next day before the weekday job. The production DXE selectedDate variant returned the correct prior session. Check exact production descriptor, no warning, equity, live flag, MIC, unique ISIN and currency against reviewed identity receipts. Only the approved public listing IDs can expand the existing job.
+- Reuse the current morning workflow and ignore corrected rows. Keep prior dated public values when unavailable. No raw file persistence, intraday distribution, or implied official exchange close. See Cboe Europe Data Policy section 6 and Reference Data Specification section 1.4.
+- Local regression passed via unittest discovery for test_cboe*.py and test_nordic_missing_identities_n63.py. Require actual source verification and release checks. Roll back the refresh commit independently of the last verified public data.

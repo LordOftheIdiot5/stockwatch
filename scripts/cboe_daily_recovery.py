@@ -133,6 +133,138 @@ def prior_candidates(current,prior,withheld,missing,now):
     recovered=[r for r in eligible if missing is not None and r["listingId"] in missing]
     return {"latestDate":str(d1),"earlierDate":str(d2),"latestEligible":len(current),"earlierEligible":len(prior),"additionalEligible":len(eligible),"combinedMissingRecovered":len(recovered) if missing is not None else None,"byMic":dict(Counter(r["mic"] for r in recovered)),"recoveredListingIds":sorted(r["listingId"] for r in recovered),"published":False,"rawRowsRetained":False}
 
+# These are public directory IDs only. No provider identification mapping is stored here.
+REVIEWED = frozenset((
+    'ref:XAMS:ASM',
+    'registry:XCSE:BBG000BLV7S0',
+    'registry:XHEL:BBG000BVTW60',
+    'registry:XHEL:BBG000LXHPB7',
+    'registry:XOSL:BBG000BDCGZ1',
+    'registry:XOSL:BBG000BGKF87',
+    'registry:XOSL:BBG000BK0DQ5',
+    'registry:XOSL:BBG000BPVNF0',
+    'registry:XOSL:BBG000C33229',
+    'registry:XOSL:BBG000C9S737',
+    'registry:XOSL:BBG000CHPTC4',
+    'registry:XOSL:BBG000CJSQG9',
+    'registry:XOSL:BBG000GZMBS5',
+    'registry:XOSL:BBG000JSQ5T6',
+    'registry:XOSL:BBG003CC3287',
+    'registry:XOSL:BBG006FCV2Q6',
+    'registry:XOSL:BBG007P8KLP3',
+    'registry:XOSL:BBG008NN03P2',
+    'registry:XOSL:BBG0099WSVD7',
+    'registry:XOSL:BBG00B45YNW6',
+    'registry:XOSL:BBG00K64JXC4',
+    'registry:XOSL:BBG00P35HCT3',
+    'registry:XOSL:BBG00P4FBY63',
+    'registry:XOSL:BBG00WYWVWB4',
+    'registry:XOSL:BBG00ZDZZ350',
+    'registry:XOSL:BBG011C7K335',
+    'registry:XOSL:BBG01N74YYH2',
+    'registry:XSTO:BBG000BQG7Y9',
+    'registry:XSTO:BBG00MJLWLZ4',
+))
+
+
+def registry_targets(registry, references, fixed, private):
+    """Unique ISIN + primary MIC + exact unit. Trades without a primary MIC must resolve uniquely."""
+    identities = {}
+    conflicts = set()
+    for i, row in registry.items():
+        if row['id'] != i:
+            raise ValueError('unstable listing ID')
+        if valid_isin(row.get('isin') or ''):
+            identities[i] = row['isin']
+    for source, rows in [('reviewed', fixed), ('private', private)]:
+        for x in rows:
+            i = x.get('listingId')
+            r = registry.get(i)
+            if not r or r['mic'] not in CCY or r['mic'] != x.get('mic'):
+                continue
+            if source == 'private' and (x.get('reviewRequired') is not True or x.get('pricePublicationAllowed') is not False
+                    or x.get('status') != 'exact_candidate_join' or not x.get('figi') or r.get('figi') != x['figi']):
+                continue
+            if not valid_isin(x.get('isin') or ''):
+                continue
+            if i in identities and identities[i] != x['isin']:
+                conflicts.add(i)
+            if x.get('currency') == CCY[r['mic']]:
+                identities[i] = x['isin']
+    groups = defaultdict(list)
+    for i, isin in identities.items():
+        mic = registry[i]['mic']
+        if mic in CCY:
+            groups[isin, CCY[mic]].append(i)
+    targets = {}
+    for (isin, unit), ids in groups.items():
+        if len(ids) != 1 or ids[0] in conflicts:
+            continue
+        i = ids[0]
+        r = registry[i]
+        if r.get('currency') and r['currency'] != unit:
+            continue
+        # No automatic GBX/GBP conversion. Prices need a reviewed scale first.
+        if unit != 'GBX' and references.get((isin, r['mic'], unit)) == 1:
+            targets[isin, unit] = i
+    return targets
+
+
+def dated_dxe(session):
+    from cboe_reference_probe import DXE_URL, LIMIT, dxe_index
+    url = DXE_URL + '?selectedDate=' + session.isoformat()
+    with urlopen(Request(url, headers={'User-Agent':'Nordl Research (https://stocks.nordl.dev/)',
+                                      'Accept':'text/csv'}), timeout=30) as response:
+        if response.status != 200 or response.geturl() != url:
+            raise ValueError('DXE response')
+        return dxe_index(response.read(LIMIT+1), session)
+
+
+def oslo_reference(now):
+    from lseg_current_n75 import storage_client
+    from euronext_reference_refresh import current_reference
+    from euronext_daily_receipt import RECEIPT_SHA
+    doc = current_reference(storage_client(dict(os.environ)), RECEIPT_SHA, now)
+    if (doc['source'] != 'ESMA FIRDS' or doc['group'] != 'euronext' or
+            not 0 <= (now.date() - datetime.fromisoformat(doc['sourceDate']).date()).days <= 14):
+        raise ValueError('Euronext identity receipt')
+    return [r for r in doc['records'] if r['mic'] == 'XOSL']
+
+
+def refresh_targets(known, legacy, fixed, nordic, url, now):
+    match = re.fullmatch(r'https://cdn[.]cboe[.]com/data/europe/equities/delayed_data/'
+                         r'eqt_trade_CEUX/[a-z0-9]+/daily/eqt_trade_CEUX_([0-9]{8})_daily[.]csv', url)
+    if not match:
+        raise ValueError('CEUX daily file required')
+    session = datetime.strptime(match[1], '%Y%m%d').date()
+    if session.weekday() >= 5 or not 1 <= (now.date()-session).days <= 4:
+        raise ValueError('expected completed session')
+    # Never let an older mapping bypass the dated reference, even for overlap.
+    result = {k:i for k,i in legacy.items() if i not in REVIEWED}
+    try:
+        references = dated_dxe(session)
+        try:
+            oslo = oslo_reference(now)
+        except Exception as exc:
+            print('::warning::Oslo receipt unavailable, retaining dated closes ' + type(exc).__name__)
+            oslo = []
+        resolved = registry_targets(known, references, fixed, nordic + oslo)
+        for key, i in resolved.items():
+            if i in REVIEWED and key not in result:
+                result[key] = i
+    except Exception as exc:
+        print('::warning::Daily DXE validation unavailable, retaining dated closes ' + type(exc).__name__)
+    count = len(REVIEWED.intersection(result.values()))
+    if count < len(REVIEWED):
+        print('::warning::Some approved CEUX identities could not be verified for this date')
+    print('CBOE_DXE_CHECK', session, count, 'of', len(REVIEWED))
+    return result
+
+
+def eligible_daily(rows, withheld):
+    return [r for r in rows if r['listingId'] not in withheld]
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--url-file",required=True,type=Path);p.add_argument("--validate-eod",action="store_true");p.add_argument("--publish-eod",action="store_true");p.add_argument("--prior-url-file",type=Path);args=p.parse_args()
     if args.prior_url_file and (args.publish_eod or not args.validate_eod):raise ValueError("prior session acquisition is review-only")
@@ -143,8 +275,13 @@ def main():
     inv=load(inv)
     inv=expanded_inventory(inv,json.loads((ROOT/"data/grid-listing-expansion-v1.json").read_text()))
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
-    targets,known=mapping(inv,fixed+private_records(now))
-    raw=acquire(args.url_file.read_text().strip())
+    nordic=private_records(now)
+    targets,known=mapping(inv,fixed+nordic)
+    url=args.url_file.read_text().strip()
+    prior_targets=targets
+    if args.validate_eod:
+        targets=refresh_targets(known,targets,fixed,nordic,url,now)
+    raw=acquire(url)
     print("CBOE_RECEIVED "+json.dumps({"bytes":len(raw),"targetMappings":len(targets)}),flush=True)
     try:
         from live_coverage_readback_n51 import load
@@ -158,7 +295,9 @@ def main():
     if args.validate_eod:
         print("CBOE_EXPANDED_ACCEPTANCE "+json.dumps({"eligibleExpandedListings":[r["listingId"] for r in eod if r["listingId"].startswith("grid:")],"expandedTargets":sum(r["id"].startswith("grid:") for r in inv),"date":result["tradeDate"]}),flush=True)
         from cboe_eod import snapshot
-        doc=snapshot(eod,now,args.url_file.read_text().strip())
+        eod=eligible_daily(eod,withheld)
+        print('CBOE_REVIEWED_DAILY',sum(r['listingId'] in REVIEWED for r in eod))
+        doc=snapshot(eod,now,url)
         print("CBOE_EOD_VALIDATED "+json.dumps({"rows":len(doc["rows"]),"date":doc["date"],"publication":False,"policy":doc["policy"]}),flush=True)
         if args.publish_eod:
             from cboe_eod import publish
@@ -180,7 +319,7 @@ def main():
                 live_missing={x["id"] for x in report["missing"]}
             except (OSError,ValueError):live_missing=None
             prior=[]
-            prior_summary=review(acquire(prior_url),targets,known,now,live_missing,prior)
+            prior_summary=review(acquire(prior_url),prior_targets,known,now,live_missing,prior)
             snapshot(prior,now,prior_url)
             print("CBOE_PRIOR_RECOVERY "+json.dumps(prior_candidates(eod,prior,withheld,live_missing,now),sort_keys=True),flush=True)
         else:
