@@ -14,19 +14,20 @@ export function unlistedNews(d) {
 }
 
 export function evidence(u,d){
-  const company=u.issuer, keys=new Set(company?.listingIds || [u.id]);
+  const company=u.issuer, keys=new Set(company?.listingIds?.length?company.listingIds:[u.id]);
   const periods=d.history?.payloadHash===d.onboard?.payloadHash && d.history?.generation===d.onboard?.generation
     ? d.history?.periods?.[company?.id || u.id] : null;
   const ops=(d.metrics?.companies||[]).filter(r=>keys.has(r.ticker)).flatMap(c=>c.series.flatMap(s=>
     s.observations.filter(v=>Number.isFinite(v.value)&&v.sourceUrl).map(v=>({date:v.periodEnd,title:s.label+" · "+v.value+" "+s.unit,url:v.sourceUrl}))));
   const owners=(d.owners?.owners||[]).filter(o=>o.listingTickers.some(t=>keys.has(t)));
-  const ids=new Set([...(company?.members||[]).filter(k=>k.startsWith("listing:")).map(k=>k.slice(8)),
+  const ids=new Set([...keys,...(company?.members||[]).filter(k=>k.startsWith("listing:")).map(k=>k.slice(8)),
     ...[...keys].filter(k=>k.startsWith("ref:")).map(k=>k.slice(4))]);
   if(u.mic && u.c?.ticker && !u.c.ticker.includes("."))ids.add(u.mic+":"+u.c.ticker);
-  const related=new Set((d.links?.entities||[]).filter(e=>ids.has(e.listingId)).map(e=>e.id));
-  const links=(d.links?.relationships||[]).filter(r=>r.evidenceStatus==="issuer_disclosed"&&(related.has(r.from)||related.has(r.to)));
+  const graph=d.links?.schemaVersion===1?globalThis.StockwatchRelationships?.graph(d.links):null;
+  const related=new Set([...(graph?.nodes.values()||[])].filter(e=>ids.has(e.listingId)).map(e=>e.id));
+  const links=(graph?.edges||[]).filter(r=>r.evidenceStatus==="issuer_disclosed"&&(related.has(r.from)||related.has(r.to)));
   const events=(d.events?.items||[]).filter(e=>e.ticker===u.id && e.sourceUrl && e.date);
-  return {periods,ops,links,owners,events};
+  return {periods,ops,links,owners,events,graph};
 }
 
 // True = observed here, false = unavailable, null = outside the company's scope.

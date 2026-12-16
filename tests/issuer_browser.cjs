@@ -19,8 +19,42 @@ const origin="https://stocks.nordl.dev/";
  const anchors=await page.locator("#cp-rows a").evaluateAll(els=>els.map(a=>new URL(a.href).searchParams.get("id")));
  assert.deepEqual(anchors.sort(),dir.companies.map(c=>c.id).sort(),JSON.stringify(errors));
  const first=dir.companies.find(c=>c.kind==="unlisted"),last=dir.companies.find(c=>c.members.length&&c.kind==="listed");
+ await page.locator('#cp-lists [data-view="new"]').click();
+ const dated=await page.locator('#cp-rows tr').count();
+ if(dated){
+   const star=page.locator('#cp-rows [data-follow]').first();
+   const id=await star.getAttribute('data-follow');
+   await star.click();
+   await page.locator('#cp-lists [data-view="saved"]').click();
+   assert.equal(await page.locator('#cp-rows tr').count(),1);
+   assert.equal(await star.getAttribute("data-follow"),id);
+   await star.click();
+   assert.equal(await page.locator('#cp-rows tr').count(),0);
+ }
+ await page.locator('#cp-lists [data-view="all"]').click();
+ assert.equal(await page.locator('#cp-rows tr').count(),dir.coverage.total);
+ await visit('stocks-v2.html');
+ const more=page.locator("#st-more");
+ while(await more.isVisible()){
+   const n=await page.locator("#st-rows tr").count();
+   await more.click();
+   assert.ok(await page.locator("#st-rows tr").count()>n,"Show more must be hidden after the last row");
+ }
+ const stocks=await page.locator('#st-rows [data-fav]').evaluateAll(els=>els.map(e=>e.dataset.fav));
+ assert.deepEqual(stocks.sort(),dir.companies.flatMap(c=>c.listingIds.length?c.listingIds:[c.id]).sort());
+ if(dated){
+   await page.locator('#st-quick [data-q="new"]').click();
+   assert.ok((await page.locator('#st-rows [data-fav]').count())>=Math.min(dated,150));
+ }
+ await visit('stocks-v2.html?q='+encodeURIComponent(first.id));
+ assert.ok((await page.locator('#st-rows').textContent()).includes('N/A'));
  await visit(first.profile);
  assert.equal(await page.locator("#cp-title").textContent(),first.name);
+ const group=page.locator('.cp-groups a').last();
+ const destination=await group.getAttribute('href');
+ await visit(destination);
+ assert.ok((await page.locator('#cp-rows a').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get("id")))).includes(first.id));
+ await visit(first.profile);
  await page.locator("#cp-save").click();
  await visit("workspace-v2.html");
  assert.equal(await page.locator("#ws-watch a").first().textContent(),first.name);
@@ -56,6 +90,8 @@ const origin="https://stocks.nordl.dev/";
     await import("./sw2/company-v2.js?case="+encodeURIComponent(id));
     for(let i=0;i<50&&!document.querySelector("#cp-save");i++)await new Promise(r=>setTimeout(r,10));
     const q=s=>document.querySelector(s),caps=[...document.querySelectorAll("[data-capability]")],button=q("#cp-save");
+    if(!q("#company-brief")||!q("#intelligence-map")||!q(".cp-groups a")||!q('#cp-view a[href="#company-brief"]')||
+       !q('#cp-view a[href="#intelligence-map"]')||!q(".cp-hub").textContent.includes(row.name))throw Error("map or brief "+id);
     if(!button||caps.length!==13||!q(".cp-news")||!q(".cp-actions a[href^='terminal-v2']")||!q("a[href='briefings-v2.html']")||
        (row.id===id&&q("#cp-title").textContent!==row.name))throw Error("profile "+id);
     const saved=button.getAttribute("aria-pressed");button.click();
@@ -63,7 +99,7 @@ const origin="https://stocks.nordl.dev/";
     button.click();
     const na=caps.filter(x=>x.textContent.includes("N/A")).length;
     if(na!==(row.kind==="listed"?0:4))throw Error("applicability "+id);
-    out.push({id,primary:id===row.id,available:caps.map(x=>x.classList.contains("yes")),na});
+    out.push({id,primary:id===row.id,connected:!!q(".cp-branch li"),withBriefSource:!!q('#company-brief a[target="_blank"]'),available:caps.map(x=>x.classList.contains("yes")),na});
   }
   return out;
  },dir.companies);
@@ -71,6 +107,7 @@ const origin="https://stocks.nordl.dev/";
  assert.equal(primary.length,dir.coverage.total);
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({profileRoutes:audit.length,unique:primary.length,capabilities:13*primary.length,na:primary.reduce((n,r)=>n+r.na,0),
+    linkedCompanies:primary.filter(r=>r.connected).length,briefsWithExternalSources:primary.filter(r=>r.withBriefSource).length,
     available:primary[0].available.map((_,i)=>primary.filter(r=>r.available[i]).length),errors}));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

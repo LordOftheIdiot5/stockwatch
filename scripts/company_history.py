@@ -53,4 +53,7 @@ def publish(out):
             or directory['coverage'] != reg['companyCoverage'] or len(directory['companies']) != directory['coverage']['total']):
         raise ValueError('company directory out of sync')
     path = data / 'company-history-v1.json'
-    path.write_text(json.dumps(archive(data,directory),sort_keys=True,separators=(',',':'))+'\n',encoding='utf8')
+    from company_arrivals import published, read_receipts
+    result = archive(data, directory)
+    result["addedAt"] = published(read_receipts(), reg, directory)
+    path.write_text(json.dumps(result,sort_keys=True,separators=(',',':'))+'\n',encoding='utf8')

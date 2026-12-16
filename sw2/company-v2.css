@@ -50,3 +50,21 @@
 .cp-actions button[aria-pressed=true]{background:var(--nk-fresh);color:#082019}
 .cp-main,.cp-side,.cp-peers li,.cp-actions a,#cp-title{overflow-wrap:anywhere;min-width:0}
 .cp-holds li>span:first-child{min-width:22px}
+.cp-star{font:600 19px var(--nk-head);min-width:34px;min-height:34px;border:1px solid var(--nk-line);border-radius:8px;color:var(--nk-accent);background:var(--nk-surface);cursor:pointer;margin-right:6px}
+.cp-star[aria-pressed=true]{color:var(--nk-fresh)}
+.cp-table td .cp-added{color:var(--nk-fresh);margin-top:5px}
+.cp-summary,.cp-map{scroll-margin:20px;overflow-wrap:anywhere;min-width:0}
+.cp-summary h2,.cp-map h2{margin:0;font:650 21px var(--nk-head);color:var(--nk-text)}
+.cp-summary p,.cp-map p,.cp-map h3{margin:4px 0;font-size:14px}
+.cp-summary small,.cp-map small{display:block;color:var(--nk-faint);font:500 12px/1.6 var(--nk-mono)}
+.cp-summary .cp-actions,.cp-map .cp-actions{margin:6px 0}
+.cp-hub{background:color-mix(in srgb,var(--nk-accent) 9%,transparent);border:1px solid var(--nk-accent);padding:14px;border-radius:12px;align-self:start;color:var(--nk-text);max-width:100%}
+.cp-branch{border-left:2px solid var(--nk-accent);padding-left:20px;margin-left:12px}
+.cp-branch ul{list-style:none;padding:0;margin:0}
+.cp-branch li{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:10px;position:relative;padding:11px 0;border-bottom:1px solid var(--nk-line);font-size:14px}
+.cp-branch li:before{content:"";position:absolute;top:20px;left:-21px;width:14px;border-top:1px solid var(--nk-accent)}
+.cp-peer-map{padding-top:12px;border-top:1px dashed var(--nk-line-2)}
+@media(max-width:640px){.cp-branch li{grid-template-columns:1fr}.cp-table td:first-child{min-width:150px}.cp-branch{margin-left:5px}}
+.cp-groups{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.cp-groups a{border:1px solid var(--nk-line-2);border-left:3px solid var(--nk-accent);padding:10px 14px;border-radius:8px;max-width:100%}
+#cp-lists [aria-pressed=false]{background:var(--nk-surface);border:1px solid var(--nk-line-2);color:var(--nk-text)}
