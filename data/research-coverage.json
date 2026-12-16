@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T04:49:58Z",
+  "generated": "2026-12-16T00:47:34Z",
   "sourceUrl": "https://www.openfigi.com/api/documentation",
   "notice": "Mapping history records changes observed by Stockwatch, not historical FIGI assignments before collection began. Current and prior candidates are unverified; no price feed or corporate relationship is implied.",
   "records": [
@@ -13,8 +13,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Energy producers",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000NSV6T3",
+        "shareClassFIGI": "BBG001SDM4Q7",
+        "compositeFIGI": "BBG000NSV604",
+        "providerName": "EQUINOR ASA",
+        "providerTicker": "EQNR",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000NSV6T3",
         "shareClassFIGI": "BBG001SDM4Q7",
@@ -26,7 +36,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -55,8 +65,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG011M0SYC3",
+        "shareClassFIGI": "BBG011M0SYF0",
+        "compositeFIGI": "BBG011M0SYB4",
+        "providerName": "DNB BANK ASA",
+        "providerTicker": "DNB",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG011M0SYC3",
         "shareClassFIGI": "BBG011M0SYF0",
@@ -68,7 +88,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -97,8 +117,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BL6JL9",
+        "shareClassFIGI": "BBG001S8FT90",
+        "compositeFIGI": "BBG000BL6J84",
+        "providerName": "KONGSBERG GRUPPEN ASA",
+        "providerTicker": "KOG",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BL6JL9",
         "shareClassFIGI": "BBG001S8FT90",
@@ -110,7 +140,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -139,8 +169,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG021MWXYK7",
+        "shareClassFIGI": "BBG001SLSLC0",
+        "compositeFIGI": "BBG000PTTLP3",
+        "providerName": "KONGSBERG MARITIME ASA",
+        "providerTicker": "KMAR",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG021MWXYK7",
         "shareClassFIGI": "BBG001SLSLC0",
@@ -152,7 +192,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -181,8 +221,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Mining & minerals",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000C34KL7",
+        "shareClassFIGI": "BBG001S6FHB7",
+        "compositeFIGI": "BBG000C34K73",
+        "providerName": "NORSK HYDRO ASA",
+        "providerTicker": "NHY",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000C34KL7",
         "shareClassFIGI": "BBG001S6FHB7",
@@ -194,7 +244,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -223,8 +273,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Aquaculture",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000JDLY02",
+        "shareClassFIGI": "BBG001SB2PP7",
+        "compositeFIGI": "BBG000JDLX22",
+        "providerName": "MOWI ASA",
+        "providerTicker": "MOWI",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000JDLY02",
         "shareClassFIGI": "BBG001SB2PP7",
@@ -236,7 +296,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -265,8 +325,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Telecommunications",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BBPV51",
+        "shareClassFIGI": "BBG001S60MV0",
+        "compositeFIGI": "BBG000BBPTP4",
+        "providerName": "TELENOR ASA",
+        "providerTicker": "TEL",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BBPV51",
         "shareClassFIGI": "BBG001S60MV0",
@@ -278,7 +348,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -307,8 +377,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Consumer staples",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BDCCC5",
+        "shareClassFIGI": "BBG001S6MCX6",
+        "compositeFIGI": "BBG000BDCBX4",
+        "providerName": "ORKLA ASA",
+        "providerTicker": "ORK",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BDCCC5",
         "shareClassFIGI": "BBG001S6MCX6",
@@ -320,7 +400,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -349,8 +429,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Energy producers",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG014SVXK46",
+        "shareClassFIGI": "BBG00MS8XY66",
+        "compositeFIGI": "BBG00MS8XY57",
+        "providerName": "VAR ENERGI ASA",
+        "providerTicker": "VAR",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG014SVXK46",
         "shareClassFIGI": "BBG00MS8XY66",
@@ -362,7 +452,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -391,10 +481,10 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Tech & space",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "ambiguous",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -413,8 +503,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Industrial investments",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000C2P156",
+        "shareClassFIGI": "BBG001SDP7H7",
+        "compositeFIGI": "BBG000C2P0S3",
+        "providerName": "AKER ASA-A SHARES",
+        "providerTicker": "AKER",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000C2P156",
         "shareClassFIGI": "BBG001SDP7H7",
@@ -426,7 +526,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -455,8 +555,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Shipping & offshore",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BZWMK3",
+        "shareClassFIGI": "BBG001SBMT04",
+        "compositeFIGI": "BBG000BZWM96",
+        "providerName": "TGS ASA",
+        "providerTicker": "TGS",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BZWMK3",
         "shareClassFIGI": "BBG001SBMT04",
@@ -468,7 +578,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -497,8 +607,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BCQZM0",
+        "shareClassFIGI": "BBG001S6H9Q7",
+        "compositeFIGI": "BBG000BCQZ31",
+        "providerName": "TOMRA SYSTEMS ASA",
+        "providerTicker": "TOM",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BCQZM0",
         "shareClassFIGI": "BBG001S6H9Q7",
@@ -510,7 +630,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -539,8 +659,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Aviation",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BWKSY5",
+        "shareClassFIGI": "BBG001SFCVW6",
+        "compositeFIGI": "BBG000BWKSN7",
+        "providerName": "NORWEGIAN AIR SHUTTLE AS",
+        "providerTicker": "NAS",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BWKSY5",
         "shareClassFIGI": "BBG001SFCVW6",
@@ -552,7 +682,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -581,8 +711,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Energy producers",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000P8SVJ5",
+        "shareClassFIGI": "BBG001SLD9B4",
+        "compositeFIGI": "BBG000P8STV6",
+        "providerName": "BLUENORD ASA",
+        "providerTicker": "BNOR",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000P8SVJ5",
         "shareClassFIGI": "BBG001SLD9B4",
@@ -594,7 +734,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -623,8 +763,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Shipping & offshore",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG005KMVVV0",
+        "shareClassFIGI": "BBG005KMVVT3",
+        "compositeFIGI": "BBG005KMVVS4",
+        "providerName": "BW LPG LTD",
+        "providerTicker": "BWLPG",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG005KMVVV0",
         "shareClassFIGI": "BBG005KMVVT3",
@@ -636,7 +786,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -665,8 +815,18 @@
       "sourceUrl": "https://live.euronext.com/en/popout-page/getIndexComposition/NO0007035376-XOSL",
       "sector": "Tech & space",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG008HL9800",
+        "shareClassFIGI": "BBG008HL9828",
+        "compositeFIGI": "BBG008HL97Z4",
+        "providerName": "VEND MARKETPLACES ASA CL",
+        "providerTicker": "VEND",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG008HL9800",
         "shareClassFIGI": "BBG008HL9828",
@@ -678,7 +838,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -707,8 +867,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BXRMY9",
+        "shareClassFIGI": "BBG001SCX147",
+        "compositeFIGI": "BBG000BXRMP9",
+        "providerName": "ABB LTD-REG",
+        "providerTicker": "ABB",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BXRMY9",
         "shareClassFIGI": "BBG001SCX147",
@@ -720,7 +890,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -749,10 +919,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -771,10 +941,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -793,10 +963,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Tech & space",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -815,10 +985,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Tech & space",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -837,8 +1007,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BGXV15",
+        "shareClassFIGI": "BBG001S7Q7X1",
+        "compositeFIGI": "BBG000BGXTP4",
+        "providerName": "ALFA LAVAL AB",
+        "providerTicker": "ALFA",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BGXV15",
         "shareClassFIGI": "BBG001S7Q7X1",
@@ -850,7 +1030,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -879,10 +1059,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -901,10 +1081,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -923,10 +1103,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Tech & space",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -945,10 +1125,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Retail",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -967,10 +1147,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -989,10 +1169,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1011,10 +1191,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1033,10 +1213,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1055,10 +1235,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1077,10 +1257,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1099,10 +1279,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1121,8 +1301,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Industrial investments",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG00Q57JLK2",
+        "shareClassFIGI": "BBG006WY0T93",
+        "compositeFIGI": "BBG006WY0T84",
+        "providerName": "EQT AB",
+        "providerTicker": "EQT",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG00Q57JLK2",
         "shareClassFIGI": "BBG006WY0T93",
@@ -1134,7 +1324,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1163,10 +1353,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Shipping & offshore",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1185,10 +1375,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Shipping & offshore",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1207,8 +1397,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BR5TK6",
+        "shareClassFIGI": "BBG001S9JRX1",
+        "compositeFIGI": "BBG000BR5SD6",
+        "providerName": "DANSKE BANK A/S",
+        "providerTicker": "DANSKE",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BR5TK6",
         "shareClassFIGI": "BBG001S9JRX1",
@@ -1220,7 +1420,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1249,10 +1449,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Consumer staples",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1271,10 +1471,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Pharma & medtech",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1293,10 +1493,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Consumer staples",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1315,8 +1515,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Tech & space",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BBWZ54",
+        "shareClassFIGI": "BBG001S67PX4",
+        "compositeFIGI": "BBG000BBWYN7",
+        "providerName": "NOKIA OYJ",
+        "providerTicker": "NOKIA",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BBWZ54",
         "shareClassFIGI": "BBG001S67PX4",
@@ -1328,7 +1538,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1357,8 +1567,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Energy producers",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000C4DP34",
+        "shareClassFIGI": "BBG001SLD3K7",
+        "compositeFIGI": "BBG000C4DNY5",
+        "providerName": "NESTE OYJ",
+        "providerTicker": "NESTE",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000C4DP34",
         "shareClassFIGI": "BBG001SLD3K7",
@@ -1370,7 +1590,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1399,8 +1619,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Grid & energy",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000CKYDQ7",
+        "shareClassFIGI": "BBG001S66NL3",
+        "compositeFIGI": "BBG000CKYDB3",
+        "providerName": "FORTUM OYJ",
+        "providerTicker": "FORTUM",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000CKYDQ7",
         "shareClassFIGI": "BBG001S66NL3",
@@ -1412,7 +1642,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1441,8 +1671,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BS65Q9",
+        "shareClassFIGI": "BBG001S77XL8",
+        "compositeFIGI": "BBG000BS64Z2",
+        "providerName": "WARTSILA OYJ ABP",
+        "providerTicker": "WRT1V",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BS65Q9",
         "shareClassFIGI": "BBG001S77XL8",
@@ -1454,7 +1694,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1483,8 +1723,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Materials",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000GM9CH9",
+        "shareClassFIGI": "BBG001S8X654",
+        "compositeFIGI": "BBG000GM9C07",
+        "providerName": "UPM-KYMMENE OYJ",
+        "providerTicker": "UPM",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000GM9CH9",
         "shareClassFIGI": "BBG001S8X654",
@@ -1496,7 +1746,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1525,8 +1775,18 @@
       "sourceUrl": "https://www.storaenso.com/en/investors/governance/insiders/instructions-for-insiders",
       "sector": "Materials",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000G1Q5Y2",
+        "shareClassFIGI": "BBG001S8Q2R7",
+        "compositeFIGI": "BBG000G1Q5K7",
+        "providerName": "STORA ENSO OYJ-A SHS",
+        "providerTicker": "STEAV",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000G1Q5Y2",
         "shareClassFIGI": "BBG001S8Q2R7",
@@ -1538,7 +1798,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1572,8 +1832,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Materials",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000G1VR87",
+        "shareClassFIGI": "BBG001S5NWH1",
+        "compositeFIGI": "BBG000G1VQF1",
+        "providerName": "STORA ENSO OYJ-R SHS",
+        "providerTicker": "STERV",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000G1VR87",
         "shareClassFIGI": "BBG001S5NWH1",
@@ -1585,7 +1855,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1614,8 +1884,18 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BRP3P6",
+        "shareClassFIGI": "BBG001S7XYB8",
+        "compositeFIGI": "BBG000BRP3G6",
+        "providerName": "SAMPO OYJ-A SHS",
+        "providerTicker": "SAMPO",
+        "securityType": "Common Stock",
+        "method": "Ticker + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BRP3P6",
         "shareClassFIGI": "BBG001S7XYB8",
@@ -1627,7 +1907,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1656,10 +1936,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "unresolved",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1678,8 +1958,18 @@
       "sourceUrl": "https://live.deutsche-boerse.com/equity/allianz-se?mic=XETR",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BBFBD7",
+        "shareClassFIGI": "BBG001S5XGR4",
+        "compositeFIGI": "BBG000BBF8T7",
+        "providerName": "ALLIANZ SE-REG",
+        "providerTicker": "ALV",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BBFBD7",
         "shareClassFIGI": "BBG001S5XGR4",
@@ -1691,7 +1981,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1735,8 +2025,18 @@
       "sourceUrl": "https://live.deutsche-boerse.com/aktie/rheinmetall-ag?mic=XETR",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BC7S29",
+        "shareClassFIGI": "BBG001S699S4",
+        "compositeFIGI": "BBG000BC7QR6",
+        "providerName": "RHEINMETALL AG",
+        "providerTicker": "RHM",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BC7S29",
         "shareClassFIGI": "BBG001S699S4",
@@ -1748,7 +2048,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1792,8 +2092,18 @@
       "sourceUrl": "https://live.deutsche-boerse.com/aktie/deutsche-bank-ag?lang=en",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BBZW12",
+        "shareClassFIGI": "BBG001S683N3",
+        "compositeFIGI": "BBG000BBZTH2",
+        "providerName": "DEUTSCHE BANK AG-REGISTERED",
+        "providerTicker": "DBK",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BBZW12",
         "shareClassFIGI": "BBG001S683N3",
@@ -1805,7 +2115,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1849,8 +2159,18 @@
       "sourceUrl": "https://live.deutsche-boerse.com/equity/bmw-ag-st?lang=en",
       "sector": "Automotive",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BBXB74",
+        "shareClassFIGI": "BBG001S676R3",
+        "compositeFIGI": "BBG000BBX8Q0",
+        "providerName": "BAYERISCHE MOTOREN WERKE AG",
+        "providerTicker": "BMW",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BBXB74",
         "shareClassFIGI": "BBG001S676R3",
@@ -1862,7 +2182,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1906,8 +2226,18 @@
       "sourceUrl": "https://live.deutsche-boerse.com/aktie/mercedes-benz-group",
       "sector": "Automotive",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000CCW1K9",
+        "shareClassFIGI": "BBG001S69JW7",
+        "compositeFIGI": "BBG000CCVZZ9",
+        "providerName": "MERCEDES-BENZ GROUP AG",
+        "providerTicker": "MBG",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000CCW1K9",
         "shareClassFIGI": "BBG001S69JW7",
@@ -1919,7 +2249,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -1963,8 +2293,18 @@
       "sourceUrl": "https://live.deutsche-boerse.com/equity/rwe-ag-st?lang=en",
       "sector": "Grid & energy",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BBQ209",
+        "shareClassFIGI": "BBG001S64570",
+        "compositeFIGI": "BBG000BBQ012",
+        "providerName": "RWE AG",
+        "providerTicker": "RWE",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BBQ209",
         "shareClassFIGI": "BBG001S64570",
@@ -1976,7 +2316,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2022,8 +2362,18 @@
       "identityEvidence": "official_exchange_security_or_index_constituent_reference",
       "identityReviewedAt": "2026-12-03",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BC7Q05",
+        "shareClassFIGI": "BBG001S641T5",
+        "compositeFIGI": "BBG000BC7PK5",
+        "providerName": "LVMH MOET HENNESSY LOUIS VUI",
+        "providerTicker": "MC",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BC7Q05",
         "shareClassFIGI": "BBG001S641T5",
@@ -2035,7 +2385,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2081,8 +2431,18 @@
       "identityEvidence": "official_exchange_security_or_index_constituent_reference",
       "identityReviewedAt": "2026-12-03",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000C1M4K8",
+        "shareClassFIGI": "BBG001S67Y74",
+        "compositeFIGI": "BBG000C1M473",
+        "providerName": "TOTALENERGIES SE",
+        "providerTicker": "TTE",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000C1M4K8",
         "shareClassFIGI": "BBG001S67Y74",
@@ -2094,7 +2454,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2140,8 +2500,18 @@
       "identityEvidence": "official_exchange_security_or_index_constituent_reference",
       "identityReviewedAt": "2026-12-03",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BBWCH2",
+        "shareClassFIGI": "BBG001S67MN2",
+        "compositeFIGI": "BBG000BBWBV8",
+        "providerName": "SCHNEIDER ELECTRIC SE",
+        "providerTicker": "SU",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BBWCH2",
         "shareClassFIGI": "BBG001S67MN2",
@@ -2153,7 +2523,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2199,8 +2569,18 @@
       "identityEvidence": "official_exchange_security_or_index_constituent_reference",
       "identityReviewedAt": "2026-12-03",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BWBBP2",
+        "shareClassFIGI": "BBG001SCSQN7",
+        "compositeFIGI": "BBG000BWBBF3",
+        "providerName": "SANOFI",
+        "providerTicker": "SAN",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BWBBP2",
         "shareClassFIGI": "BBG001SCSQN7",
@@ -2212,7 +2592,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2258,8 +2638,18 @@
       "identityEvidence": "official_exchange_security_or_index_constituent_reference",
       "identityReviewedAt": "2026-12-03",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BBXJ95",
+        "shareClassFIGI": "BBG001S67SB2",
+        "compositeFIGI": "BBG000BBXJ04",
+        "providerName": "BNP PARIBAS",
+        "providerTicker": "BNP",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BBXJ95",
         "shareClassFIGI": "BBG001S67SB2",
@@ -2271,7 +2661,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2315,7 +2705,7 @@
       "sourceUrl": "https://www.londonstockexchange.com/en/quote/equity/SHEL/company-page",
       "sector": "Energy producers",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "ambiguous",
       "currentCandidate": null,
       "lastCandidate": {
         "figi": "BBG0149N4YC8",
@@ -2328,7 +2718,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2362,10 +2752,10 @@
       "sourceUrl": "https://www.londonstockexchange.com/en/quote/equity/BP./bp-plc",
       "sector": "Energy producers",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "ambiguous",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2384,10 +2774,10 @@
       "sourceUrl": "https://www.londonstockexchange.com/en/quote/equity/AZN/company-page",
       "sector": "Pharma & medtech",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "ambiguous",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2406,10 +2796,10 @@
       "sourceUrl": "https://www.londonstockexchange.com/en/quote/equity/HSBA/company-page",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "ambiguous",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2428,10 +2818,10 @@
       "sourceUrl": "https://www.londonstockexchange.com/en/quote/equity/RR./company-page",
       "sector": "Industry & defence",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "ambiguous",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2450,10 +2840,10 @@
       "sourceUrl": "https://www.londonstockexchange.com/en/quote/equity/RIO/rio-tinto-plc",
       "sector": "Mining & minerals",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
+      "mappingStatus": "ambiguous",
       "currentCandidate": null,
       "lastCandidate": null,
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2472,8 +2862,18 @@
       "sourceUrl": "https://www.six-group.com/en/market-data/indices/switzerland/equity/smi.html",
       "sector": "Consumer staples",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG00HCYRYM6",
+        "shareClassFIGI": "BBG001S6BX08",
+        "compositeFIGI": "BBG000CPBD63",
+        "providerName": "NESTLE SA-REG",
+        "providerTicker": "NESN",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG00HCYRYM6",
         "shareClassFIGI": "BBG001S6BX08",
@@ -2485,7 +2885,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2529,8 +2929,18 @@
       "sourceUrl": "https://www.roche.com/investors/bonds",
       "sector": "Pharma & medtech",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG020ZHBNF2",
+        "shareClassFIGI": "BBG020ZHBNT7",
+        "compositeFIGI": "BBG020ZHBNC5",
+        "providerName": "ROCHE HOLDING AG",
+        "providerTicker": "ROP",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG020ZHBNF2",
         "shareClassFIGI": "BBG020ZHBNT7",
@@ -2542,7 +2952,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-12-01T23:52:32Z",
@@ -2571,8 +2981,18 @@
       "sourceUrl": "https://www.six-group.com/en/market-data/indices/switzerland/equity/smi.html",
       "sector": "Pharma & medtech",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG00HCYS021",
+        "shareClassFIGI": "BBG001SD31N7",
+        "compositeFIGI": "BBG000NQV2C4",
+        "providerName": "NOVARTIS AG-REG",
+        "providerTicker": "NOVN",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG00HCYS021",
         "shareClassFIGI": "BBG001SD31N7",
@@ -2584,7 +3004,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2628,8 +3048,18 @@
       "sourceUrl": "https://www.six-group.com/en/market-data/indices/switzerland/equity/smi.html",
       "sector": "Banks & insurance",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG00HCYVBT4",
+        "shareClassFIGI": "BBG007936GX0",
+        "compositeFIGI": "BBG007936GV2",
+        "providerName": "UBS GROUP AG-REG",
+        "providerTicker": "UBSG",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG00HCYVBT4",
         "shareClassFIGI": "BBG007936GX0",
@@ -2641,7 +3071,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2687,8 +3117,18 @@
       "identityEvidence": "official_exchange_security_or_index_constituent_reference",
       "identityReviewedAt": "2026-12-03",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000F5L454",
+        "shareClassFIGI": "BBG001S9HL57",
+        "compositeFIGI": "BBG000F5L3Q3",
+        "providerName": "ASM INTERNATIONAL NV",
+        "providerTicker": "ASM",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000F5L454",
         "shareClassFIGI": "BBG001S9HL57",
@@ -2700,7 +3140,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2746,8 +3186,18 @@
       "identityEvidence": "official_exchange_security_or_index_constituent_reference",
       "identityReviewedAt": "2026-12-03",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000FT9SV4",
+        "shareClassFIGI": "BBG001S87KN2",
+        "compositeFIGI": "BBG000FT9S80",
+        "providerName": "BE SEMICONDUCTOR INDUSTRIES",
+        "providerTicker": "BESI",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000FT9SV4",
         "shareClassFIGI": "BBG001S87KN2",
@@ -2759,7 +3209,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2805,8 +3255,18 @@
       "identityEvidence": "official_exchange_security_or_index_constituent_reference",
       "identityReviewedAt": "2026-12-03",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG000BW4SZ2",
+        "shareClassFIGI": "BBG001S6RKC6",
+        "compositeFIGI": "BBG000BW4SH2",
+        "providerName": "ING GROEP NV",
+        "providerTicker": "INGA",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG000BW4SZ2",
         "shareClassFIGI": "BBG001S6RKC6",
@@ -2818,7 +3278,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
@@ -2864,8 +3324,18 @@
       "identityEvidence": "official_exchange_security_or_index_constituent_reference",
       "identityReviewedAt": "2026-12-03",
       "quoteStatus": "not_connected",
-      "mappingStatus": "source_unavailable",
-      "currentCandidate": null,
+      "mappingStatus": "candidate",
+      "currentCandidate": {
+        "figi": "BBG00NQKSQ99",
+        "shareClassFIGI": "BBG00NQKSQ35",
+        "compositeFIGI": "BBG00NQKSQ26",
+        "providerName": "PROSUS NV",
+        "providerTicker": "PRX",
+        "securityType": "Common Stock",
+        "method": "ISIN + MIC",
+        "sourceUrl": "https://www.openfigi.com/api/documentation",
+        "verified": false
+      },
       "lastCandidate": {
         "figi": "BBG00NQKSQ99",
         "shareClassFIGI": "BBG00NQKSQ35",
@@ -2877,7 +3347,7 @@
         "sourceUrl": "https://www.openfigi.com/api/documentation",
         "verified": false
       },
-      "lastChecked": "2026-12-14T21:38:05Z",
+      "lastChecked": "2026-12-16T00:47:34Z",
       "mappingHistory": [
         {
           "observedAt": "2026-11-16T20:10:27Z",
