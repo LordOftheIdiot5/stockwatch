@@ -6,45 +6,150 @@ const source=url=>{
 };
 const link=(url,title)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a>`;
 const date=stamp=>Number.isFinite(Date.parse(stamp))&&Date.parse(stamp)<=Date.now();
-const identities=c=>new Set([...(c.listingIds||[]),...(c.members||[]).filter(x=>x.startsWith('listing:')).map(x=>x.slice(8)),
-  ...(c.listingIds||[]).filter(x=>x.startsWith('ref:')).map(x=>x.slice(4))]);
+const day=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&date(x)&&new Date(x).toISOString().slice(0,10)===x;
+const array=x=>Array.isArray(x)?x:[];
+const eligible=x=>x&&!x.status&&!x.evidenceStatus&&!x.reviewRequired&&!x.candidate;
+const share=x=>Number.isFinite(x)&&x>0&&x<=100;
 
-// Same-sector peers are a separate comparison, never evidence of a trade or payment.
-export function connections(company,companies,data,graph){
-  const ids=identities(company),targets=new Map(),edges=[];
-  for(const c of companies)for(const id of identities(c))targets.set(id,targets.has(id)?null:c.id);
-  if(graph)for(const e of graph.edges){
-    const from=graph.nodes.get(e.from),to=graph.nodes.get(e.to);
-    const outgoing=ids.has(from.listingId),incoming=ids.has(to.listingId);
-    if(outgoing===incoming||!date(e.disclosedOn)||!source(e.sourceUrl))continue;
-    const other=outgoing?to:from;
-    edges.push({outgoing,other:other.name,id:targets.get(other.listingId),title:e.subject,
-      type:e.type.replaceAll('_',' '),status:e.status?.replaceAll('_',' '),at:e.disclosedOn,url:e.sourceUrl});
+// Resolve each endpoint once against the active issuer projection. Ambiguous keys
+// stay unlinked, including when two different key types point at different issuers.
+export function issuerResolver(companies){
+  const keys=new Map();
+  for(const c of companies){
+    const ids=new Set([c.id,...array(c.listingIds),...array(c.members)]);
+    for(const id of ids){
+      if(typeof id!=='string'||!id){ids.delete(id);continue}
+      if(id.startsWith('listing:'))ids.add(id.slice(8));
+      if(/^(ref|grid):[A-Z0-9]{4}:/.test(id))ids.add(id.slice(id.indexOf(':')+1));
+    }
+    for(const id of ids)keys.set(id,keys.has(id)?null:c);
   }
-  for(const owner of data.owners?.owners||[])for(const item of owner.investments||[]){
-    const outgoing=owner.listingTickers.some(t=>ids.has(t)),incoming=ids.has(item.targetTicker);
-    if(outgoing===incoming)continue;
-    const observation=(item.ownership||[]).filter(x=>date(x.publishedOn)&&source(x.sourceUrl)&&
-      Number.isFinite(x.percent)&&x.percent>=0&&x.percent<=100&&/^\d{4}-\d\d(-\d\d)?$/.test(x.asOf))
-      .sort((a,b)=>b.asOf.localeCompare(a.asOf))[0];
-    if(!observation)continue;
-    const target=outgoing?item.targetTicker:owner.listingTickers[0];
-    edges.push({outgoing,other:outgoing?item.targetName:owner.name,id:targets.get(target),
-      title:observation.percent+'% as of '+observation.asOf,type:'reported ownership',
-      at:observation.publishedOn,url:observation.sourceUrl});
+  function lookup(...names){
+    const hits=new Set(names.filter(x=>keys.has(x)).map(x=>keys.get(x)));
+    return hits.size===1?[...hits][0]||undefined:undefined;
   }
-  return edges.sort((a,b)=>b.at.localeCompare(a.at));
+  function resolve(node){
+    const c=lookup(node.profileId,node.listingId,node.memberId);
+    if(!c||node.isin&&node.isin!==c.isin||node.memberId&&!array(c.members).includes(node.memberId))return;
+    return c;
+  }
+  return {lookup,resolve};
 }
 
-export function intelligence(u,all,d,extra,news,peers){
-  const c=u.issuer,edges=connections(c,all.map(x=>x.issuer),d,extra.graph);
+export function connectionIndex(companies,data,graph){
+  const {lookup,resolve}=issuerResolver(companies);
+  const rows=new Map(companies.map(c=>[c.id,[]])),seen=new Set();
+  function emit(from,to,left,right,edge){
+    if((!from&&!to)||from===to||!left||!right||!source(edge.url)||!day(edge.at))return;
+    const token=JSON.stringify([from?.id||left,to?.id||right,edge.type,edge.title,edge.url,edge.at]);
+    if(seen.has(token))return;
+    seen.add(token);
+    if(from)rows.get(from.id).push({...edge,outgoing:true,other:right,id:to?.id});
+    if(to)rows.get(to.id).push({...edge,outgoing:false,other:left,id:from?.id});
+  }
+  if(graph)for(const e of graph.edges){
+    const from=graph.nodes.get(e.from),to=graph.nodes.get(e.to);
+    if(!from||!to||!day(e.reviewedOn)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
+    emit(resolve(from),resolve(to),from.name,to.name,{title:e.subject,kind:e.type,
+      type:e.type.replaceAll('_',' '),status:e.status?.replaceAll('_',' '),at:e.disclosedOn,url:e.sourceUrl,
+      detail:e.conditions,locator:e.sourceLocator});
+  }
+  const doc=data.owners;
+  if(doc?.schemaVersion===1&&day(doc.compiledOn))for(const owner of array(doc.owners)){
+    if(!eligible(owner))continue;
+    const from=lookup(...array(owner.listingTickers));
+    for(const item of array(owner.investments)){
+      if(!eligible(item))continue;
+      const history=array(item.ownership).filter(x=>eligible(x)&&day(x.publishedOn)&&x.publishedOn<=doc.compiledOn&&
+        source(x.sourceUrl)&&typeof x.sourceLocator==='string'&&x.sourceLocator.trim()&&
+        (owner.id!=='wilh-wilhelmsen-holding'||new URL(x.sourceUrl).hostname==='www.wilhelmsen.com')&&
+        typeof x.asOf==='string'&&(x.precision==='day'?day(x.asOf):x.precision==='month'&&
+          /^\d{4}-\d\d$/.test(x.asOf)&&day(x.asOf+'-01'))&&x.asOf<=x.publishedOn)
+        .sort((a,b)=>b.asOf.localeCompare(a.asOf)||b.publishedOn.localeCompare(a.publishedOn));
+      const x=history[0];
+      if(!x||!share(x.percent)||history.some(y=>y.asOf===x.asOf&&y.publishedOn===x.publishedOn&&y.percent!==x.percent))continue;
+      emit(from,lookup(item.targetTicker),owner.name,item.targetName,{title:x.percent+'% as of '+x.asOf,
+        type:'reported ownership',at:x.publishedOn,url:x.sourceUrl,locator:x.sourceLocator});
+    }
+  }
+  if(data.subsidiaries?.schemaVersion===1)for(const r of array(data.subsidiaries.links)){
+    if(!eligible(r)||!day(r.asOf)||r.asOf>r.reviewedOn||!share(r.sharePct)||!r.orgNumber||!source(r.identitySource))continue;
+    emit(lookup(r.ticker),undefined,r.parent,r.subsidiary,{title:r.sharePct+'% as of '+r.asOf,
+      type:'reported ownership',at:r.reviewedOn,url:r.ownershipSource,review:true,locator:r.sourceLocator});
+  }
+  const registry=data.gridRegistry;
+  if(registry?.schemaVersion===1&&day(registry.reviewed)){
+    for(const r of array(registry.records)){
+      if(!eligible(r)||r.sameIssuerAs||!r.relatedGroupId)continue;
+      const parent=lookup(r.relatedGroupId),child=lookup(r.id);
+      const ref=array(r.links).find(x=>x.label?.startsWith('Research source'));
+      if(parent&&child&&ref)emit(parent,child,parent.name,child.name,{title:'Group affiliation',type:'group company',
+        at:registry.reviewed,url:ref.url,review:true});
+    }
+    for(const r of array(registry.operatingEntities)){
+      if(!eligible(r)||!['operating_subsidiary','fully acquired operating business'].includes(r.relationship))continue;
+      const parent=lookup(r.parentId);
+      if(parent)emit(parent,lookup(r.id),parent.name,r.name,{title:r.relationship.replaceAll('_',' '),
+        type:'group company',at:registry.reviewed,url:r.source,review:true});
+    }
+  }
+  for(const list of rows.values())list.sort((a,b)=>b.at.localeCompare(a.at)||a.other.localeCompare(b.other));
+  return rows;
+}
+
+export function connections(company,companies,data,graph){
+  return connectionIndex(companies,data,graph).get(company.id)||[];
+}
+
+export function researchLeads(news){
+  const categories=new Set(['Contracts','Capital & ownership','M&A','Partnerships','Financing',
+    'Customers','Products','Projects','Acquisitions','Funding','Commercial deployments']);
+  const mentions=x=>Number(x.identityTier==='named_reference');
+  const seen=new Set();
+  return array(news).filter(x=>x&&categories.has(x.category)&&source(x.url)&&
+    typeof x.published==='string'&&day(x.published.slice(0,10))&&date(x.published)&&
+    !x.routine&&!x.duplicate&&!x.duplicateOf&&['reviewed','issuer_verified','named_reference'].includes(x.identityTier))
+    .sort((a,b)=>mentions(a)-mentions(b)||Date.parse(b.published)-Date.parse(a.published))
+    .filter(x=>!seen.has(x.url)&&seen.add(x.url)).slice(0,3);
+}
+
+function sectorContext(data,sector){
+  if(data?.schemaVersion!==1||!sector)return '';
+  const routes=new Set(['shipping.html','commodities.html','health.html','terminal.html?research=official']);
+  return array(data.rules).filter(r=>array(r?.sectors).includes(sector)).map(r=>{
+    const links=array(data.datasets).filter(x=>routes.has(x?.href)&&array(r.datasets).includes(x.id))
+      .map(x=>`<a href="${esc(x.href)}">${esc(x.label)}</a>`);
+    return links.length?`<details><summary>Sector research · ${esc(r.label)}</summary>
+      <p class="nk-source">These indicators describe the sector. Check filings for company exposure.</p>
+      <div class="cp-actions">${links.join('')}</div></details>`:'';
+  }).join('');
+}
+
+export function intelligence(u,all,d,extra,news){
+  const c=u.issuer,edges=extra.links;
   const related=e=>e.id?`<a href="${companyUrl(e.id)}#intelligence-map">${esc(e.other)}</a>`:esc(e.other);
-  const line=e=>`<li><div><strong>${related(e)}</strong><small>${esc(e.type)} · ${esc(e.at)}</small></div>
-    <div>${link(e.url,e.title)}${e.status?`<small>${esc(e.status)}</small>`:''}</div></li>`;
+  const stamp=e=>(e.review?'Reviewed ':'Disclosed ')+esc(e.at);
+  const line=e=>`<li><div><strong>${related(e)}</strong><small>${esc(e.type)} · ${stamp(e)}</small></div>
+    <div>${link(e.url,e.title)}${e.status?`<small>${esc(e.status)}</small>`:''}
+    ${e.detail||e.locator?`<details><summary>Source details</summary>${esc(e.detail)} <small>${esc(e.locator)}</small></details>`:''}</div></li>`;
   const branch=(out,title)=>{
     const part=edges.filter(e=>e.outgoing===out);
     return part.length?`<div class="cp-branch"><h3>${title}</h3><ul>${part.map(line).join('')}</ul></div>`:'';
   };
+  const names=new Map(all.map(p=>[p.id,p.name]));
+  const direct=new Set(edges.map(e=>e.id).filter(Boolean));
+  const next=[];
+  for(const id of direct){
+    const paths=d.network.get(id).filter(e=>e.id&&e.id!==c.id&&!direct.has(e.id));
+    if(!paths.length)continue;
+    const via=related({id,other:names.get(id)});
+    next.push(`<h4>Via ${via}</h4>${paths.map(e=>`<p>${e.outgoing?via:related(e)} → ${e.outgoing?related(e):via}
+      · ${link(e.url,e.title)}<small>${esc(e.type)} · ${stamp(e)}</small></p>`).join('')}`);
+  }
+  const shared=array(extra.research?.shared).filter(r=>r.id!==c.id&&names.has(r.id)&&source(r.url)&&day(r.date));
+  const leads=researchLeads(news);
+  const topics=Object.entries(extra.research?.topics||{}).filter(([,n])=>Number.isSafeInteger(n)&&n>0)
+    .sort(([a,x],[b,y])=>y-x||a.localeCompare(b));
   const reviewed=news.filter(x=>['issuer_verified','reviewed'].includes(x.identityTier)&&source(x.url)&&date(x.published)&&x.headline);
   const observations=[...extra.ops,...extra.events.map(x=>({date:x.date,title:x.title||x.type,url:x.sourceUrl}))]
     .filter(x=>x.title&&date(x.date)&&source(x.url)).sort((a,b)=>b.date.localeCompare(a.date));
@@ -53,7 +158,6 @@ export function intelligence(u,all,d,extra,news,peers){
   const annual=filing&&date(u.fund.periodEnd);
   const close=u.c||u.ms;
   const price=close&&Number.isFinite(close.close)&&date(close.date)&&close.currency;
-  const matched=extra.graph&&d.owners;
   const anchor=all.find(p=>p.id===c.id)||u;
   const groups=[];
   for(const [field,label] of [["sector","Category"],["venue","Market"]]){
@@ -63,14 +167,18 @@ export function intelligence(u,all,d,extra,news,peers){
     const href="company-preview.html?"+field+"="+encodeURIComponent(value);
     groups.push(`<a href="${href}"><small>${label}</small>${esc(value)} · ${members.length}</a>`);
   }
-  const comparison=peers.length?peers:all.filter(p=>p.id!==c.id&&anchor.venue&&p.venue===anchor.venue);
+  const sectorPeers=all.filter(p=>p.id!==c.id&&anchor.sector&&p.sector===anchor.sector);
+  const bySector=sectorPeers.length>0;
+  const comparison=(bySector?sectorPeers:all.filter(p=>p.id!==c.id&&anchor.venue&&p.venue===anchor.venue))
+    .map(p=>({p,common:topics.map(([name])=>name).filter(name=>d.history.research[p.id]?.topics?.[name]>0)}))
+    .sort((a,b)=>b.common.length-a.common.length||Number(b.p.venue===anchor.venue)-Number(a.p.venue===anchor.venue)||a.p.name.localeCompare(b.p.name));
   const referenceCount=Object.values(extra.periods||{}).reduce((a,b)=>a+b,0);
   const brief=`<section class="nk-card cp-summary" id="company-brief" tabindex="-1">
     <h2>Company brief</h2>
     <p>${esc(c.name)} · ${esc([c.kind==='listed'?'Listed':'Unlisted',c.mic,c.country,c.sector].filter(Boolean).join(' · '))}</p>
     ${lead?`<div><small>Latest reviewed reference · ${esc(longDay(lead.published))}</small>${link(lead.url,lead.english||lead.headline)}</div>`:''}
     ${fact?`<div><small>Operating data or event · ${esc(fact.date)}</small>${link(fact.url,fact.title)}</div>`:''}
-    ${edge?`<div><small>Disclosed connection · ${esc(edge.at)}</small>${related(edge)} · ${link(edge.url,edge.title)}</div>`:''}
+    ${edge?`<div><small>${esc(edge.type)} · ${stamp(edge)}</small>${related(edge)} · ${link(edge.url,edge.title)}</div>`:''}
     ${annual?`<div><small>Annual report · year to ${esc(u.fund.periodEnd)}</small>${link(filing.url,u.fund.kind==='sec'?'SEC filing':'ESEF filing')} · <a href="#cp-annual">Reported figures</a></div>`:''}
     ${price?`<div><small>${close.priceStatus==="retained"?"Retained price":"Price observation"} · ${esc(close.date)}</small><a href="#cp-price-detail">${esc(close.close)} ${esc(close.currency)} · Price details</a></div>`:''}
     ${referenceCount?`<a href="#cp-history">${referenceCount} archived references across share classes</a>`:''}
@@ -80,21 +188,48 @@ export function intelligence(u,all,d,extra,news,peers){
   </section>`;
   const map=`<section class="nk-card cp-map" id="intelligence-map" tabindex="-1">
     <h2>Intelligence map</h2>
-    <p class="nk-source">Arrows show the direction in each disclosure. Dates refer to the source.</p>
     <div class="cp-hub"><strong>${esc(c.name)}</strong><small>${esc([c.sector,c.country,c.mic].filter(Boolean).join(' · ')||c.kind)}</small></div>
-    <nav class="cp-actions" aria-label="Company evidence"><a href="#cp-news-h">News and filings</a>
-      ${annual?'<a href="#cp-annual">Financial statements</a>':''}
-      ${price?'<a href="#cp-price-detail">Price details</a>':''}
-      ${c.listingIds.length>1?c.listingIds.map(key=>`<a href="${companyUrl(key)}">${esc(key)}</a>`).join(''):''}
+    <nav class="cp-lanes" aria-label="Company evidence">
+      <a href="#cp-direct"><strong>${edges.length||'—'}</strong>Disclosures</a>
+      <a href="#cp-sources"><strong>${referenceCount||'—'}</strong>References</a>
+      <a href="#cp-comparisons"><strong>${comparison.length||'—'}</strong>${bySector?'Sector peers':c.kind==='unlisted'?'Other unlisted':'Market peers'}</a>
     </nav>
-    ${branch(false,'Counterparty → '+esc(c.name))}${branch(true,esc(c.name)+' → Counterparty')}
-    ${!matched?'<p>Some relationship sources are unavailable.</p>':''}
-    ${!edges.length?'<p>No documented business connections in the loaded data.</p>':''}
-    <div class="cp-peer-map"><h3>Compare companies</h3>
-      <p class="nk-source">Groups show shared categories or markets. A business relationship requires separate evidence.</p>
+    <div id="cp-direct" class="cp-section">
+      <h3>Documented connections</h3>
+      ${!d.completeNetwork?'<p role="status">Some relationship sources are unavailable. Connections may be missing.</p>':''}
+      ${edges.length?'<p class="nk-source">Arrows follow supply, investment or group direction. Disclosures can be historical or conditional.</p>':
+        '<p class="nk-source">No documented counterparty in the available records. Check the references below for developments.</p>'}
+      ${branch(false,'Incoming → '+esc(c.name))}${branch(true,esc(c.name)+' → Outgoing')}
+      ${next.length?`<details class="cp-next"><summary>Explore another step</summary>
+        <p>These are the counterparties’ own disclosures. They do not establish a direct relationship with ${esc(c.name)}.</p>${next.join('')}</details>`:''}
+    </div>
+    <div id="cp-sources" class="cp-section">
+      <h3>Research leads</h3>
+      ${leads.length?`<p class="nk-source">Check these references for named counterparties. Mentions may be incidental.</p>
+        <ul class="cp-leads">${leads.map(x=>`<li>${x.identityTier==='named_reference'?'Named mention':'Reviewed reference'} ·
+          ${link(x.url,x.category+' · '+x.published.slice(0,10))}</li>`).join('')}</ul>`:''}
+      ${shared.length?`<p class="nk-source">The same link appears in both archives. Check the source before drawing a connection.</p>
+        <ul class="cp-shared">${shared.map(r=>`<li>${related({id:r.id,other:names.get(r.id)})} · ${link(r.url,'Shared reference · '+r.date)}</li>`).join('')}</ul>`:''}
+      ${topics.length?`<p class="nk-source">Archive topics include named mentions. Counts refer to distinct links.</p>
+        <div class="cp-topics">${topics.map(([title,n])=>`<span>${esc(title)} <b>${n}</b></span>`).join('')}</div>`:''}
+      ${!extra.research?'<p class="nk-source">Archive connections unavailable for this directory version.</p>':''}
+      ${!referenceCount&&extra.research?'<p class="nk-source">No archived references yet. The map updates when eligible records arrive.</p>':''}
+      <nav class="cp-actions" aria-label="Explore company sources">
+        ${referenceCount?`<a href="#cp-history">Reference history</a>`:''}
+        <a href="#cp-news-h">News and filings</a>
+        ${annual?'<a href="#cp-annual">Financial statements</a>':''}
+        ${price?'<a href="#cp-price-detail">Price details</a>':''}
+        ${c.listingIds.length>1?c.listingIds.map(key=>`<a href="${companyUrl(key)}">${esc(key)}</a>`).join(''):''}
+      </nav>
+    </div>
+    <div id="cp-comparisons" class="cp-section">
+      <h3>Compare companies</h3>
+      ${sectorContext(d.contextRules,anchor.sector)}
+      <p class="nk-source">Shared categories, markets and news topics are comparison criteria only.</p>
       <div class="cp-groups">${groups.join('')}</div>
-      ${comparison.length?`<small>Also in ${esc(peers.length?u.sector:anchor.venue)}</small>
-        <div class="cp-actions">${comparison.slice(0,5).map(p=>`<a href="${companyUrl(p.id)}#intelligence-map">${esc(p.name)}</a>`).join('')}</div>`:''}
+      ${comparison.length?`<small>Also in ${esc(bySector?anchor.sector:anchor.venue)}</small>
+        <div class="cp-neighbors">${comparison.slice(0,6).map(({p,common})=>`<a href="${companyUrl(p.id)}#intelligence-map">${esc(p.name)}
+          <small>${esc(common.length?'Shared topic · '+common[0]:bySector?p.venue:p.sector||p.venue)}</small></a>`).join('')}</div>`:''}
     </div>
     <a href="#company-brief">Back to brief ↑</a>
   </section>`;

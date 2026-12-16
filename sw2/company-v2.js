@@ -1,5 +1,5 @@
-import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=2h3";
-import { intelligence } from "./company-intelligence.js";
+import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=2h4";
+import { intelligence, connectionIndex } from "./company-intelligence.js?v=2h4";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h2";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
@@ -83,6 +83,7 @@ function renderList(all, news, d) {
   for (const x of news) if (Date.parse(x.published) >= cut) counts.set(x.ticker, (counts.get(x.ticker) || 0) + 1);
   const listed=all.filter(u=>u.kind!=="unlisted").length;
   $("cp-lede").textContent = nf(all.length)+" companies · "+nf(listed)+" listed · "+nf(all.length-listed)+" unlisted. Share classes are grouped under one company. Select a company to compare, save or explore its sources.";
+  const connected=all.filter(u=>d.network.get(u.id).length).length;
   const venues = [...new Set(all.map((u) => u.venue).filter(Boolean))].sort(), sectors = [...new Set(all.map((u) => u.sector).filter(Boolean))].sort();
   $("cp-view").innerHTML = `<div class="cp-actions" id="cp-lists">
     <button class="nk-button" data-view="all">All companies · ${all.length}</button>
@@ -94,9 +95,12 @@ function renderList(all, news, d) {
       <label class="nw-q"><span class="sw2-sr">Search companies</span><input type="search" id="cp-q" placeholder="Search a company, ticker or ISIN…" autocomplete="off"></label>
       <label><span>Exchange</span><select id="cp-venue"><option value="">All exchanges</option>${venues.map((v) => `<option>${esc(v)}</option>`).join("")}</select></label>
       <label><span>Sector</span><select id="cp-sector"><option value="">All sectors</option>${sectors.map((v) => `<option>${esc(v)}</option>`).join("")}</select></label>
-      <label><span>Coverage</span><select id="cp-group"><option value="">All tracked</option><option value="scan">Hourly scan</option><option value="other">Other tracked listings</option><option value="news">With news this week</option><option value="fund">With annual report figures</option></select></label>
+      <label><span>Coverage</span><select id="cp-group"><option value="">All tracked</option><option value="scan">Hourly scan</option><option value="other">Other tracked listings</option><option value="news">With news this week</option><option value="fund">With annual report figures</option>
+        <option value="connected">Documented connections · ${connected}</option>
+        ${d.completeNetwork?'<option value="open">No documented connection yet · '+(all.length-connected)+'</option>':''}</select></label>
     </form>
     <p class="nw-count" id="cp-count"></p>
+    ${!d.completeNetwork?'<p class="nk-source">Some relationship sources are unavailable. Connection totals are partial.</p>':''}
     <div class="cp-table-wrap"><table class="cp-table"><thead><tr><th>Company</th><th>Exchange</th><th>Sector</th><th class="n">Last move</th><th class="n">News 7d</th><th>Coverage</th></tr></thead><tbody id="cp-rows"></tbody></table></div>`;
   const draw = () => {
     const q = norm($("cp-q").value.trim()), v = $("cp-venue").value, s = $("cp-sector").value, g = $("cp-group").value;
@@ -105,11 +109,12 @@ function renderList(all, news, d) {
     for(const b of $("cp-lists").querySelectorAll("button"))b.setAttribute("aria-pressed",String(mode===b.dataset.view));
     const rows = all.filter((u) => (mode==="all"||(mode==="new"?added?.has(u.id):watched(u))) && (!q || norm(u.name).includes(q) || norm(u.id).includes(q) || norm(u.isin).includes(q) || norm(u.symbol).includes(q) || norm(u.issuer?.aliases.join(" ")).includes(q) || norm(u.issuer?.listingIds.join(" ")).includes(q))
       && (!v || u.venue === v) && (!s || u.sector === s)
-      && (!g || (g === "scan" ? u.c : g === "other" ? !u.c && u.kind!=="unlisted" : g === "fund" ? u.fund : counts.get(u.id))))
+      && (!g || (g === "connected" ? d.network.get(u.id).length : g === "open" ? !d.network.get(u.id).length : g === "scan" ? u.c : g === "other" ? !u.c && u.kind!=="unlisted" : g === "fund" ? u.fund : counts.get(u.id))))
       .sort((a, b) => (mode==="new"?added.get(b.id)-added.get(a.id):0) || a.name.localeCompare(b.name));
     $("cp-count").textContent = mode==="new"&&!added?"Addition dates unavailable. Reload to try again.":`${nf(rows.length)} compan${rows.length === 1 ? "y" : "ies"}`;
     $("cp-rows").innerHTML = rows.map((u) => `<tr><td><button class="cp-star" data-follow="${esc(u.id)}" aria-label="Watch ${esc(u.name)}" aria-pressed="${watched(u)}">${watched(u)?"★":"☆"}</button>
-      <a href="?id=${encodeURIComponent(u.id)}">${esc(u.name)}</a>${added?.has(u.id)?`<span class="cp-added">New · ${esc(day(new Date(added.get(u.id)).toISOString()))}</span>`:""}<span>${esc(u.c?.ticker || u.symbol || "")}</span></td><td>${esc(u.venue || "")}</td><td>${esc(u.sector || "")}</td>`
+      <a href="?id=${encodeURIComponent(u.id)}">${esc(u.name)}</a>${added?.has(u.id)?`<span class="cp-added">New · ${esc(day(new Date(added.get(u.id)).toISOString()))}</span>`:""}<span>${esc(u.c?.ticker || u.symbol || "")}</span>
+      <a class="cp-map-link" href="?id=${encodeURIComponent(u.id)}#intelligence-map" aria-label="Intelligence map for ${esc(u.name)}">Map${d.network.get(u.id).length?' · '+d.network.get(u.id).length+' disclosures':''} ↗</a></td><td>${esc(u.venue || "")}</td><td>${esc(u.sector || "")}</td>`
       + `<td class="n">${u.c && num(u.c.changePct) !== null ? `<b class="${u.c.changePct >= 0 ? "up" : "down"}">${esc(pct(u.c.changePct))}</b>` : u.ms ? `<span class="muted">${u.ms.reference ? "price" : "close"} ${esc(day(u.ms.date))}</span>` : u.kind==="unlisted" ? '<span class="muted">N/A</span>' : '<span class="muted">unavailable</span>' }</td>`
       + `<td class="n">${counts.get(u.id) ? nf(counts.get(u.id)) : '<span class="muted">0</span>'}</td><td><span class="nk-chip">${esc(GROUP[u.group] || "Tracked")}</span>${u.fund ? '<span class="nk-chip cp-fundchip">Annual figures</span>' : ""}</td></tr>`).join("");
   };
@@ -161,10 +166,9 @@ function renderCompany(u, all, news, d) {
   const periods=Object.entries(extra.periods||{}).reverse();
   const archive=`<div id="cp-history" class="nk-card"><p class="nk-label">Company reference history</p><p class="nk-source">Reviewed and named references across share classes. Named mentions may require verification.</p>
     <div class="cp-actions">${periods.map(([m,n])=>`<a class="sw2-more" href="${newsHref}&amp;month=${esc(m)}&amp;issuer=1">${esc(m)} · ${nf(n)}</a>`).join("") || (extra.periods?"No retained references yet.":"History index unavailable.")}</div></div>`;
-  const factsList=[...extra.ops,...extra.links.map(r=>({date:r.disclosedOn,title:r.subject,url:r.sourceUrl})),...extra.events.map(r=>({date:r.date,title:r.title||r.type,url:r.sourceUrl}))].filter(r=>safeUrl(r.url));
-  const research=`<div class="nk-card"><p class="nk-label">Operations, relationships and events</p><ul class="cp-peers">${factsList.map(r=>`<li><a href="${esc(r.url)}" rel="noopener noreferrer" target="_blank">${esc(r.title)} ↗</a><span>${esc(r.date)}</span></li>`).join("") || "<li>No source-linked observations available.</li>"}</ul>
-    ${extra.owners.map(o=>`<p class="nk-source">Reported investments · ${esc(d.owners.compiledOn)} · ${esc(o.investments.map(r=>r.targetName).join(", "))}</p>`).join("")}</div>`;
-
+  const factsList=[...extra.ops,...extra.events.map(r=>({date:r.date,title:r.title||r.type,url:r.sourceUrl}))].filter(r=>safeUrl(r.url));
+  const research=`<div class="nk-card"><p class="nk-label">Operations and events</p><ul class="cp-peers">${factsList.map(r=>`<li><a href="${esc(r.url)}" rel="noopener noreferrer" target="_blank">${esc(r.title)} ↗</a><span>${esc(r.date)}</span></li>`).join("") || "<li>No source-linked observations available.</li>"}</ul>
+    </div>`;
   document.title = `${u.name} (preview) | Nordl Stockwatch`;
   $("cp-label").innerHTML = `<a href="company-preview.html">Companies</a> · ${esc(u.venue || "")}`;
   $("cp-title").textContent = u.name;
@@ -186,7 +190,7 @@ function renderCompany(u, all, news, d) {
        ${safeUrl(u.listingSource) ? `<a class="cp-out" href="${esc(u.listingSource)}" target="_blank" rel="noopener noreferrer">Listing on the exchange website ↗</a>` : ""}</div>`;
   const holds=coverageRows(u,mine,extra);
   const peers = all.filter((x) => x.issuer?.id !== u.issuer?.id && x.sector && x.sector === u.sector).sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || a.name.localeCompare(b.name)).slice(0, 12);
-  const {brief,map}=intelligence(u,all,d,extra,mine,peers);
+  const {brief,map}=intelligence(u,all,d,extra,mine);
   $("cp-view").innerHTML = `${actions}<div class="cp-grid">
       <div class="cp-main">
         ${brief}
@@ -227,7 +231,10 @@ async function main() {
   const now = new Date(), m = now.toISOString().slice(0, 7), pm = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
   const want = { cards:"data/unlisted-news-reviewed-n41.json",unlisted:"data/unlisted-news-latest-n41.json", context: "data/context.json", ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
   want.history="data/company-history-v1.json";
-  if(id) Object.assign(want,{events:"data/events.json",metrics:"data/company-operating-metrics.json",owners:"data/issuer-investments.json",links:"data/company-relationships.json"});
+  Object.assign(want,{owners:"data/issuer-investments.json",links:"data/company-relationships.json",
+    gridRegistry:"data/grid-evidence-registry-v1.json",subsidiaries:"data/ownership-pilot-v1.json"});
+  if(id) Object.assign(want,{events:"data/events.json",metrics:"data/company-operating-metrics.json",
+    contextRules:"data/intelligence-context.json"});
   if (id && !id.startsWith("unlisted:")) Object.assign(want, { monthA: `data/news-store/${m}.json`, monthB: `data/news-universe/${m}.json`, prevA: `data/news-store/${pm}.json`, prevB: `data/news-universe/${pm}.json` });
   const d=await loadAll(want);
   if(!companyIndex(d)){
@@ -236,6 +243,13 @@ async function main() {
   }
   const all=universe(d,true), news=newsRows(d);
   const issuers=all.filter(u=>u.id===u.issuer.id);
+  const graph=Array.isArray(d.links?.entities)&&Array.isArray(d.links?.relationships)?
+    globalThis.StockwatchRelationships?.graph(d.links):null;
+  d.completeNetwork=!!graph?.nodes.size&&graph.edges.length===d.links.relationships.length&&
+    d.owners?.schemaVersion===1&&Array.isArray(d.owners.owners)&&d.gridRegistry?.schemaVersion===1&&
+    Array.isArray(d.gridRegistry.records)&&Array.isArray(d.gridRegistry.operatingEntities)&&
+    d.subsidiaries?.schemaVersion===1&&Array.isArray(d.subsidiaries.links);
+  d.network=connectionIndex(issuers.map(u=>u.issuer),d,graph);
   for (const f of d.sec?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = { ...f, kind: "sec" }; }
   for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u && !u.fund) u.fund = f; }
   const f = $("cp-fresh"); if (d.signals?.generated) { f.dataset.fresh = Date.now() - Date.parse(d.signals.generated) < 3 * 36e5 ? "fresh" : "old"; f.lastElementChild.textContent = "Updated " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
