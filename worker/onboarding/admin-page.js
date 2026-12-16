@@ -6,22 +6,22 @@ const html = `<!doctype html>
 <meta name="robots" content="noindex"><link rel="icon" href="https://stocks.nordl.dev/brand/stockwatch.svg"><title>Company onboarding | Stockwatch admin</title>
 <link rel="stylesheet" href="https://stocks.nordl.dev/kit/v1/nordl-kit.css?v=1.0"><link rel="stylesheet" href="/admin/app.css">
 </head><body>
-<header class="ad-top"><a href="https://stocks.nordl.dev/" class="ad-brand"><img src="https://stocks.nordl.dev/brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
-<p class="nk-label">Admin · company onboarding</p><span class="ad-you" id="ad-you">Signing in…</span></header>
-<main class="ad-main" id="main">
-<section class="ad-head"><h1>Company onboarding</h1><p class="ad-lede">Add a company, check it is not already tracked, and enable its research. Research for a capability only runs once you approve a source for it.</p></section>
-<div class="ad-kpis"><article class="nk-card"><span class="nk-label">Companies tracked</span><strong id="k-base">—</strong><small class="ad-sub" id="k-base-sub"></small></article><article class="nk-card"><span class="nk-label">Added</span><strong id="k-added">—</strong></article><article class="nk-card"><span class="nk-label">Research enabled</span><strong id="k-enabled">—</strong></article><article class="nk-card"><span class="nk-label">Tasks running or due</span><strong id="k-active">—</strong></article></div>
+<header class="sw-admin-top"><a href="https://stocks.nordl.dev/" class="sw-admin-brand"><img src="https://stocks.nordl.dev/brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+<p class="nk-label">Admin · company onboarding</p><span class="sw-admin-you" id="sw-admin-you">Signing in…</span></header>
+<main class="sw-admin-main" id="main">
+<section class="sw-admin-head"><h1>Company onboarding</h1><p class="sw-admin-lede">Add a company, check it is not already tracked, and enable its research. Research for a capability only runs once you approve a source for it.</p></section>
+<div class="sw-admin-kpis"><article class="nk-card"><span class="nk-label">Companies tracked</span><strong id="k-base">—</strong><small class="sw-admin-sub" id="k-base-sub"></small></article><article class="nk-card"><span class="nk-label">Added</span><strong id="k-added">—</strong></article><article class="nk-card"><span class="nk-label">Research enabled</span><strong id="k-enabled">—</strong></article><article class="nk-card"><span class="nk-label">Tasks running or due</span><strong id="k-active">—</strong></article></div>
 <details id="revision" hidden><summary>Review two listing corrections</summary>
 <p>Keep the original benchmark. Update EIOF.OL to Eidesvik Offshore ASA (XOSL, NO0010263023) and ELLOS.ST to Ellos Holding AB (XSTO, SE0028799429). This adds a signed revision without enabling sources.</p>
 <button type="button" id="revise" class="nk-button">Apply both corrections</button></details>
-<p class="ad-status" id="ad-status" role="status"></p>
-<section class="nk-card ad-panel" id="suggest" hidden><h2>Suggested companies</h2><p class="nk-source">Found in the news Stockwatch stores and matched to a legal identity through GLEIF. Nothing is added until you check it and press Add. Dismissed suggestions stay hidden on this browser.</p><ul class="ad-suggest" id="suggestions"></ul></section>
-<section class="nk-card ad-panel" id="add"><h2>Add a company</h2>
+<p class="sw-admin-status" id="sw-admin-status" role="status"></p>
+<section class="nk-card sw-admin-panel" id="suggest" hidden><h2>Suggested companies</h2><p class="nk-source">Found in the news Stockwatch stores and matched to a legal identity through GLEIF. Nothing is added until you check it and press Add. Dismissed suggestions stay hidden on this browser.</p><ul class="sw-admin-suggest" id="suggestions"></ul></section>
+<section class="nk-card sw-admin-panel" id="add"><h2>Add a company</h2>
 <form id="f" novalidate>
-<fieldset class="ad-kind"><legend class="nk-label">Type</legend><label><input type="radio" name="kind" value="listed" checked> Listed on an exchange</label><label><input type="radio" name="kind" value="unlisted"> Not listed</label></fieldset>
-<div class="ad-grid">
-<div class="listed wide ad-lookup"><label>ISIN<input name="isin" maxlength="12" placeholder="NO0010096985" autocomplete="off"></label><button type="button" class="nk-button" id="lookup">Look up</button></div>
-<div class="listed wide ad-result" id="lookup-result" hidden></div>
+<fieldset class="sw-admin-kind"><legend class="nk-label">Type</legend><label><input type="radio" name="kind" value="listed" checked> Listed on an exchange</label><label><input type="radio" name="kind" value="unlisted"> Not listed</label></fieldset>
+<div class="sw-admin-grid">
+<div class="listed wide sw-admin-lookup"><label>ISIN<input name="isin" maxlength="12" placeholder="NO0010096985" autocomplete="off"></label><button type="button" class="nk-button" id="lookup">Look up</button></div>
+<div class="listed wide sw-admin-result" id="lookup-result" hidden></div>
 <label>Company name<input name="name" required maxlength="200" autocomplete="off"></label>
 <label>Sector<select name="sector" id="sector" required><option value="">Choose a sector…</option></select></label>
 <label class="listed">Exchange MIC<input name="mic" maxlength="4" placeholder="XOSL" autocomplete="off"></label>
@@ -30,55 +30,55 @@ const html = `<!doctype html>
 <label>Registration number<input name="registrationNumber" maxlength="40" autocomplete="off"></label>
 <label class="wide">Source link (company or exchange page)<input name="sourceUrl" type="url" placeholder="https://" autocomplete="off"></label>
 </div>
-<div class="ad-actions"><button type="button" class="nk-button nk-button--ghost" id="check">Check for duplicates</button></div>
-<div id="result" class="ad-result" hidden></div>
-<div class="ad-actions" id="commit" hidden><button type="button" class="nk-button" id="add-enable">Add &amp; enable research</button><button type="button" class="nk-button nk-button--ghost" id="add-only">Add only</button></div>
+<div class="sw-admin-actions"><button type="button" class="nk-button nk-button--ghost" id="check">Check for duplicates</button></div>
+<div id="result" class="sw-admin-result" hidden></div>
+<div class="sw-admin-actions" id="commit" hidden><button type="button" class="nk-button" id="add-enable">Add &amp; enable research</button><button type="button" class="nk-button nk-button--ghost" id="add-only">Add only</button></div>
 </form></section>
-<section class="nk-card ad-panel"><h2>Added companies</h2><div class="ad-table" tabindex="0" role="region" aria-label="Added companies"><table class="nk-table"><thead><tr><th>Company</th><th>Identity</th><th>Research</th><th>Status</th><th></th></tr></thead><tbody id="companies"></tbody></table></div></section>
-<section class="nk-card ad-panel"><h2>Approved sources</h2><p class="nk-source">A capability (news, prices, financials…) runs for enabled companies only after you approve the source and confirm you have the right to collect and keep its data.</p><div class="ad-table" tabindex="0" role="region" aria-label="Approved sources"><table class="nk-table"><thead><tr><th>Capability</th><th>Source</th><th></th></tr></thead><tbody id="sources"></tbody></table></div></section>
-<section class="nk-card ad-panel"><h2>Recent changes</h2><ol class="ad-audit" id="audit"></ol></section>
+<section class="nk-card sw-admin-panel"><h2>Added companies</h2><div class="sw-admin-table" tabindex="0" role="region" aria-label="Added companies"><table class="nk-table"><thead><tr><th>Company</th><th>Identity</th><th>Research</th><th>Status</th><th></th></tr></thead><tbody id="companies"></tbody></table></div></section>
+<section class="nk-card sw-admin-panel"><h2>Approved sources</h2><p class="nk-source">A capability (news, prices, financials…) runs for enabled companies only after you approve the source and confirm you have the right to collect and keep its data.</p><div class="sw-admin-table" tabindex="0" role="region" aria-label="Approved sources"><table class="nk-table"><thead><tr><th>Capability</th><th>Source</th><th></th></tr></thead><tbody id="sources"></tbody></table></div></section>
+<section class="nk-card sw-admin-panel"><h2>Recent changes</h2><ol class="sw-admin-audit" id="audit"></ol></section>
 </main><script src="/admin/app.js" defer></script></body></html>`;
 
 const style = `[hidden]{display:none!important}
 body{margin:0;background:var(--nk-ground,#0a101b);color:var(--nk-body,#cfd9e7);font:15px/1.55 var(--nk-body-font,system-ui)}
-.ad-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid var(--nk-line)}.ad-top .nk-label{flex:1}.ad-you{font:500 13px var(--nk-mono);color:var(--nk-muted)}
-.ad-main{max-width:1180px;margin:0 auto;padding:20px 24px 60px}.ad-head h1{font-family:var(--nk-head);color:var(--nk-text);margin:8px 0}.ad-lede{max-width:760px}
-.ad-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.ad-kpis strong{font:600 clamp(20px,2.6vw,30px) var(--nk-mono);color:var(--nk-text)}.ad-kpis .ad-sub{display:block;margin-top:4px;font-size:12px;color:var(--nk-muted)}
-.ad-panel{margin:0 0 16px}.ad-panel h2{font-family:var(--nk-head);color:var(--nk-text);font-size:20px;margin:0 0 8px}
-.ad-kind{border:0;padding:0;margin:0 0 12px;display:flex;gap:18px;flex-wrap:wrap}.ad-kind legend{margin-bottom:6px}.ad-kind label{display:flex;gap:8px;align-items:center;min-height:44px}
-.ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ad-grid label{display:grid;gap:5px;font-size:12px;color:var(--nk-muted);min-width:0}.ad-grid .wide{grid-column:1/-1}.ad-lookup{display:flex;gap:10px;align-items:end}.ad-lookup label{flex:1}.ad-lookup .nk-button{min-height:44px}#lookup-result{margin-top:0}#lookup-result label{display:flex;gap:8px;align-items:center;color:var(--nk-text);font-size:14px}#lookup-result small{display:block;color:var(--nk-muted)}
-.ad-grid :is(input,select){min-height:44px;width:100%;box-sizing:border-box;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line-2);border-radius:8px;padding:8px 10px;font:inherit}
-.ad-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.ad-result{margin-top:14px;padding:12px;border:1px solid var(--nk-line-2);border-radius:10px}.ad-result ul{margin:6px 0 0;padding-left:18px}
-.ad-result.bad{border-color:var(--nk-down)}.ad-result.ok{border-color:var(--nk-accent)}.ad-status{min-height:22px;font-size:13px;color:var(--nk-muted)}
-.ad-table{max-width:100%;overflow:auto;border:1px solid var(--nk-line);border-radius:8px}.ad-table table{width:100%;min-width:640px}.ad-table th{text-align:left;background:#17263a;position:sticky;top:0}
-.ad-table td small{display:block;color:var(--nk-muted)}.ad-chips{display:flex;flex-wrap:wrap;gap:4px}.ad-chips .nk-chip{font-size:10px;padding:4px 7px}
-.ad-chip-due{color:var(--nk-accent);border-color:var(--nk-accent)}.ad-chip-wait{color:var(--nk-muted)}.ad-chip-retry{color:var(--nk-down);border-color:var(--nk-down)}
-.ad-suggest{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ad-suggest li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--nk-line,rgba(255,255,255,.08))}.ad-suggest li:first-child{border-top:0}.ad-suggest small{display:block;color:var(--nk-muted);font-size:12px;overflow-wrap:anywhere}.ad-suggest .ad-acts{display:flex;gap:6px;align-items:start;grid-row:1/span 3;grid-column:2}.ad-suggest a{color:inherit}
-@media (max-width:560px){.ad-suggest li{grid-template-columns:1fr}.ad-suggest .ad-acts{grid-row:auto;grid-column:1}}
-.ad-audit{margin:0;padding-left:20px;font-size:13px}.ad-audit li{padding:3px 0}.ad-src-form{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.ad-src-form input[type=text]{min-height:38px;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line-2);border-radius:8px;padding:4px 8px;width:150px}
+.sw-admin-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid var(--nk-line)}.sw-admin-top .nk-label{flex:1}.sw-admin-you{font:500 13px var(--nk-mono);color:var(--nk-muted)}
+.sw-admin-main{max-width:1180px;margin:0 auto;padding:20px 24px 60px}.sw-admin-head h1{font-family:var(--nk-head);color:var(--nk-text);margin:8px 0}.sw-admin-lede{max-width:760px}
+.sw-admin-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.sw-admin-kpis strong{font:600 clamp(20px,2.6vw,30px) var(--nk-mono);color:var(--nk-text)}.sw-admin-kpis .sw-admin-sub{display:block;margin-top:4px;font-size:12px;color:var(--nk-muted)}
+.sw-admin-panel{margin:0 0 16px}.sw-admin-panel h2{font-family:var(--nk-head);color:var(--nk-text);font-size:20px;margin:0 0 8px}
+.sw-admin-kind{border:0;padding:0;margin:0 0 12px;display:flex;gap:18px;flex-wrap:wrap}.sw-admin-kind legend{margin-bottom:6px}.sw-admin-kind label{display:flex;gap:8px;align-items:center;min-height:44px}
+.sw-admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sw-admin-grid label{display:grid;gap:5px;font-size:12px;color:var(--nk-muted);min-width:0}.sw-admin-grid .wide{grid-column:1/-1}.sw-admin-lookup{display:flex;gap:10px;align-items:end}.sw-admin-lookup label{flex:1}.sw-admin-lookup .nk-button{min-height:44px}#lookup-result{margin-top:0}#lookup-result label{display:flex;gap:8px;align-items:center;color:var(--nk-text);font-size:14px}#lookup-result small{display:block;color:var(--nk-muted)}
+.sw-admin-grid :is(input,select){min-height:44px;width:100%;box-sizing:border-box;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line-2);border-radius:8px;padding:8px 10px;font:inherit}
+.sw-admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.sw-admin-result{margin-top:14px;padding:12px;border:1px solid var(--nk-line-2);border-radius:10px}.sw-admin-result ul{margin:6px 0 0;padding-left:18px}
+.sw-admin-result.bad{border-color:var(--nk-down)}.sw-admin-result.ok{border-color:var(--nk-accent)}.sw-admin-status{min-height:22px;font-size:13px;color:var(--nk-muted)}
+.sw-admin-table{max-width:100%;overflow:auto;border:1px solid var(--nk-line);border-radius:8px}.sw-admin-table table{width:100%;min-width:640px}.sw-admin-table th{text-align:left;background:#17263a;position:sticky;top:0}
+.sw-admin-table td small{display:block;color:var(--nk-muted)}.sw-admin-chips{display:flex;flex-wrap:wrap;gap:4px}.sw-admin-chips .nk-chip{font-size:10px;padding:4px 7px}
+.sw-admin-chip-due{color:var(--nk-accent);border-color:var(--nk-accent)}.sw-admin-chip-wait{color:var(--nk-muted)}.sw-admin-chip-retry{color:var(--nk-down);border-color:var(--nk-down)}
+.sw-admin-suggest{list-style:none;margin:0;padding:0;display:grid;gap:10px}.sw-admin-suggest li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--nk-line,rgba(255,255,255,.08))}.sw-admin-suggest li:first-child{border-top:0}.sw-admin-suggest small{display:block;color:var(--nk-muted);font-size:12px;overflow-wrap:anywhere}.sw-admin-suggest .sw-admin-acts{display:flex;gap:6px;align-items:start;grid-row:1/span 3;grid-column:2}.sw-admin-suggest a{color:inherit}
+@media (max-width:560px){.sw-admin-suggest li{grid-template-columns:1fr}.sw-admin-suggest .sw-admin-acts{grid-row:auto;grid-column:1}}
+.sw-admin-audit{margin:0;padding-left:20px;font-size:13px}.sw-admin-audit li{padding:3px 0}.sw-admin-src-form{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sw-admin-src-form input[type=text]{min-height:38px;background:#0b1422;color:var(--nk-text);border:1px solid var(--nk-line-2);border-radius:8px;padding:4px 8px;width:150px}
 button.nk-button{cursor:pointer;border:0}button.nk-button--ghost{border:1px solid var(--nk-line-2)}:focus-visible{outline:2px solid #63a9e5;outline-offset:2px}
-@media(max-width:760px){.ad-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-grid{grid-template-columns:1fr}.ad-main{padding:16px 14px 48px}.ad-table table{min-width:560px}}`;
+@media(max-width:760px){.sw-admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sw-admin-grid{grid-template-columns:1fr}.sw-admin-main{padding:16px 14px 48px}.sw-admin-table table{min-width:560px}}`;
 
 const script = `"use strict";
 const $=id=>document.getElementById(id);let state=null,pending=null;
 const node=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const tx=()=>crypto.randomUUID().replace(/-/g,"");
 async function api(path,body){const r=await fetch(path,body?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:{});let j={};try{j=await r.json()}catch{}return {ok:r.ok,status:r.status,j}}
-function say(t){$("ad-status").textContent=t}
+function say(t){$("sw-admin-status").textContent=t}
 function form(){const f=new FormData($("f")),kind=f.get("kind"),v=k=>(f.get(k)||"").toString().trim(),c={kind,name:v("name"),sector:v("sector"),sourceUrl:v("sourceUrl")};
  if(v("country"))c.country=v("country").toUpperCase();if(v("registrationNumber"))c.registrationNumber=v("registrationNumber");
  if(kind==="listed"){c.mic=v("mic").toUpperCase();c.symbol=v("symbol").toUpperCase();c.isin=v("isin").toUpperCase()}return c}
 function kindUi(){const listed=new FormData($("f")).get("kind")==="listed";for(const l of document.querySelectorAll(".listed"))l.hidden=!listed||(l.id==="lookup-result"&&!l.childNodes.length);reset()}
 function reset(){pending=null;$("commit").hidden=true;$("result").hidden=true}
 async function load(){const s=await api("/admin/api/state");if(!s.ok){say(s.status===403?"Sign-in required.":"Could not load ("+(s.j.error||s.status)+").");return}
- state=s.j;$("revision").hidden=!!state.listingRevision;$("ad-you").textContent="Signed in as "+state.you;const c=state.state.counts;$("k-base").textContent=c.baseline+c.enabled;$("k-base-sub").textContent=c.baseline+" original + "+c.enabled+" added";$("k-added").textContent=c.companies;$("k-enabled").textContent=c.enabled;$("k-active").textContent=c.activeTasks;
+ state=s.j;$("revision").hidden=!!state.listingRevision;$("sw-admin-you").textContent="Signed in as "+state.you;const c=state.state.counts;$("k-base").textContent=c.baseline+c.enabled;$("k-base-sub").textContent=c.baseline+" original + "+c.enabled+" added";$("k-added").textContent=c.companies;$("k-enabled").textContent=c.enabled;$("k-active").textContent=c.activeTasks;
  const sel=$("sector");if(sel.options.length<=1)for(const x of state.sectors){const o=node("option",x);o.value=x;sel.append(o)}
  const src=$("sources");src.replaceChildren();const ent=new Map(state.entitlements.map(e=>[e.capability,e]));
  for(const cap of state.capabilities){const tr=node("tr"),e=ent.get(cap),td=node("td");td.append(node("strong",cap.replace(/_/g," ")));const s=node("td");
   if(e){s.append(node("span",e.sourceId+" · "+e.adapterId),node("small","approved by "+e.approvedBy+" on "+e.approvedAt.slice(0,10)));}else s.append(node("small","Not approved · nothing is collected"));
   const a=node("td");if(e){const b=node("button","Withdraw","nk-button nk-button--ghost");b.type="button";b.onclick=()=>source(cap,{approve:false});a.append(b)}
-  else{const w=node("div",null,"ad-src-form"),sid=node("input"),aid=node("input"),lab=node("label"),cb=node("input"),b=node("button","Approve","nk-button");sid.type=aid.type="text";sid.placeholder="source id";aid.placeholder="adapter id";
+  else{const w=node("div",null,"sw-admin-src-form"),sid=node("input"),aid=node("input"),lab=node("label"),cb=node("input"),b=node("button","Approve","nk-button");sid.type=aid.type="text";sid.placeholder="source id";aid.placeholder="adapter id";
    sid.setAttribute("aria-label","Source id for "+cap);aid.setAttribute("aria-label","Adapter id for "+cap);cb.type="checkbox";lab.append(cb," Rights to collect and keep");b.type="button";
    b.onclick=()=>source(cap,{approve:true,sourceId:sid.value.trim(),adapterId:aid.value.trim(),rightsConfirmed:cb.checked});w.append(sid,aid,lab,b);a.append(w)}
   tr.append(td,s,a);src.append(tr)}
@@ -86,9 +86,9 @@ async function load(){const s=await api("/admin/api/state");if(!s.ok){say(s.stat
  if(!state.audit.length)au.append(node("li","No changes yet."));
  const cs=await api("/admin/api/companies");const tb=$("companies");tb.replaceChildren();
  for(const co of cs.j.companies||[]){const tr=node("tr"),n=node("td"),id=node("td"),r=node("td"),st=node("td"),act=node("td");n.append(node("strong",co.name),node("small",co.sector));
-  id.append(node("span",co.id),node("small",[co.isin,co.country].filter(Boolean).join(" · ")||"—"));const chips=node("div",null,"ad-chips"),count={};
+  id.append(node("span",co.id),node("small",[co.isin,co.country].filter(Boolean).join(" · ")||"—"));const chips=node("div",null,"sw-admin-chips"),count={};
   for(const t of co.tasks)count[t.status]=(count[t.status]||0)+1;
-  for(const [k,v] of Object.entries(count)){chips.append(node("span",v+" "+k.replace(/_/g," "),"nk-chip "+(k==="due"||k==="running"?"ad-chip-due":k==="retry_wait"?"ad-chip-retry":"ad-chip-wait")))}r.append(chips);
+  for(const [k,v] of Object.entries(count)){chips.append(node("span",v+" "+k.replace(/_/g," "),"nk-chip "+(k==="due"||k==="running"?"sw-admin-chip-due":k==="retry_wait"?"sw-admin-chip-retry":"sw-admin-chip-wait")))}r.append(chips);
   st.append(node("span",co.status));const b=node("button",co.status==="enabled"?"Pause":"Enable research",co.status==="enabled"?"nk-button nk-button--ghost":"nk-button");b.type="button";
   b.onclick=()=>change("/admin/api/companies/"+encodeURIComponent(co.id)+"/"+(co.status==="enabled"?"pause":"enable"),{});act.append(b);tr.append(n,id,r,st,act);tb.append(tr)}
  if(!tb.children.length){const tr=node("tr"),td=node("td","No companies added yet. The 521 baseline companies are tracked already.");td.colSpan=5;tr.append(td);tb.append(tr)}}
@@ -97,7 +97,7 @@ async function change(path,body){const r=await api(path,{...body,transactionId:t
 $("revise").onclick=async()=>{if(!state)return;$("revise").disabled=true;
  try{await change("/admin/api/listing-revision",{revision:"EIOF-ELLOS-1"})}finally{$("revise").disabled=false}};
 function source(cap,body){if(body.approve&&!body.rightsConfirmed){say("Tick the rights confirmation first.");return}return change("/admin/api/sources/"+cap,body)}
-$("check").onclick=async()=>{const c=form(),r=await api("/admin/api/check",{company:c}),box=$("result");box.hidden=false;box.replaceChildren();box.className="ad-result";$("commit").hidden=true;
+$("check").onclick=async()=>{const c=form(),r=await api("/admin/api/check",{company:c}),box=$("result");box.hidden=false;box.replaceChildren();box.className="sw-admin-result";$("commit").hidden=true;
  if(!r.ok||!r.j.ok){box.classList.add("bad");box.append(node("strong","Please fix:"));const ul=node("ul");for(const e of r.j.errors||[r.j.error||"error "+r.status])ul.append(node("li",e));box.append(ul);return}
  if(r.j.hard.length){box.classList.add("bad");box.append(node("strong","Already tracked, not added:"));const ul=node("ul");for(const h of r.j.hard)ul.append(node("li",h.name+" ("+h.id+") · "+h.reason));box.append(ul);return}
  box.classList.add("ok");box.append(node("strong","New company id: "+r.j.id));const confirm=[];
@@ -110,7 +110,7 @@ const fld=n=>$("f").elements[n],auto={};
 function pick(r,l){fld("mic").value=l.mic;fld("symbol").value=l.symbol;reset()}
 $("lookup").onclick=async()=>{const isin=fld("isin").value.trim().toUpperCase(),box=$("lookup-result");if(!isin){say("Type an ISIN first.");return}
  const b=$("lookup");b.disabled=true;b.textContent="Looking up…";let r;try{r=await api("/admin/api/lookup",{isin})}finally{b.disabled=false;b.textContent="Look up"}
- box.hidden=false;box.replaceChildren();box.className="listed wide ad-result";
+ box.hidden=false;box.replaceChildren();box.className="listed wide sw-admin-result";
  if(!r.ok||!r.j.ok){box.classList.add("bad");const e=r.j.error;box.append(node("p",e==="invalid_isin"?"That ISIN is not valid (check the 12 characters).":e==="not_found"?"OpenFIGI has no listing for this ISIN. Fill in the fields yourself.":e==="lookup_busy"?"OpenFIGI is busy; try again in a minute.":"Lookup unavailable right now. Fill in the fields yourself."));return}
  const j=r.j;fld("isin").value=j.isin;fld("name").value=j.name;for(const [k,v] of [["country",j.country||""],["sourceUrl",j.sourceUrl]]){const e=fld(k);if(!e.value||e.value===auto[k])e.value=auto[k]=v}
  box.classList.add("ok");box.append(node("strong","Filled in from OpenFIGI. Check the name, then choose the sector."));
@@ -129,7 +129,7 @@ function useSuggestion(x){const r=x.resolution,listed=r.status==="listed";$("f")
 async function suggestions(){const r=await api("/admin/api/suggestions"),box=$("suggest"),ul=$("suggestions");if(!r.ok||!r.j.ok){box.hidden=true;return}
  const gone=dismissed(),items=r.j.items.filter(x=>!gone.has(x.name));ul.replaceChildren();box.hidden=!items.length;
  const what={listed:r=>"Listed · ISIN "+r.isin+(r.country?" · "+r.country:""),unlisted:r=>"No shares found · "+r.country+" register "+r.registrationNumber,needs_human:r=>"Identity not certain"+(r.reason?": "+r.reason:"")+". Check it yourself.",pending:()=>"Not checked yet (next run).",error:()=>"Check failed; tried again next run."};
- for(const x of items){const li=node("li"),body=node("div"),acts=node("div",null,"ad-acts"),r=x.resolution;
+ for(const x of items){const li=node("li"),body=node("div"),acts=node("div",null,"sw-admin-acts"),r=x.resolution;
   body.append(node("strong",x.name),node("small",(what[r.status]||what.needs_human)(r)+(r.legalName&&r.legalName.toUpperCase()!==x.name.toUpperCase()?" · GLEIF: "+r.legalName:"")),node("small",x.articles+(x.articles===1?" article":" articles")+(x.coMentioned.length?" · with "+x.coMentioned.join(", "):"")+(x.firstSeen?" · first seen "+x.firstSeen:"")));
   const e=x.evidence[0];if(e){const s=node("small");if(e.url){const a=node("a",e.headline);a.href=e.url;a.rel="noopener noreferrer";a.target="_blank";s.append(a)}else s.textContent=e.headline;body.append(s)}
   const use=node("button","Use","nk-button");use.type="button";use.disabled=!(r.status==="listed"||r.status==="unlisted");use.onclick=()=>useSuggestion(x);

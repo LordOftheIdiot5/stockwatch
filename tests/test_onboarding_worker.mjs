@@ -103,6 +103,10 @@ test('Access: signed, right audience/issuer, unexpired and allow-listed email on
   assert.equal(page.status, 200);
   assert.match(page.res.headers.get('content-security-policy'), /frame-ancestors 'none'/);
   assert.match(page.j, /Company onboarding/);
+  // Generic advertising selectors must not hide the protected admin shell.
+  assert.doesNotMatch(page.j, /class="[^"]*\bad-/);
+  assert.match(page.j, /<main class="sw-admin-main"/);
+  assert.match(page.j, /Review two listing corrections/);
 });
 
 test('duplicate check against the frozen 521 baseline', async () => {
