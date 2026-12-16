@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {screen,verifyQueue} from '../scripts/onboarding_verifier.mjs';
+import {verifyRegistry} from '../scripts/verify_onboarding_registry.mjs';
+import {generateKeyPairSync,sign} from 'node:crypto';
+import {canonicalBytes,digest} from '../worker/onboarding/identity.js';
+
+const asOf='2026-12-15T18:00:00Z', now=Date.parse(asOf), base='100000000000000005';
+const lei=base+String(98n-BigInt(base+'00')%97n).padStart(2,'0');
+const isin='NO0012345679', origin='https://authority.example';
+function fixture(listed) {
+  const item={key:'fixture',name:'Fjordlys Kraft ASA',tickerMentioned:listed,
+    resolution:{lei,checkedAt:asOf,legalName:'Fjordlys Kraft ASA',country:'NO',registrationNumber:'111333222',
+      registrationStatus:'ISSUED',sourceUrl:'https://search.gleif.org/#/record/'+lei,
+      status:listed?'listed':'needs_human',isin:listed?isin:undefined}};
+  const row={lei,country:'NO',registrationNumber:'111333222',active:true,sourceUrl:origin+'/issuer',
+    sector:'Energy',asOf,...(listed?{isin,mic:'XOSL',symbol:'FJKR',securityType:'equity',listingStatus:'listed'}:
+      {listingStatus:'unlisted'})};
+  const source={authority:listed?'exchange':'registry',mic:'XOSL',country:'NO',origin,publicReferenceAllowed:true,records:[row]};
+  return {item,row,source};
+}
+
+for (const listed of [true,false]) {
+  test('review requires independent current evidence for '+(listed?'listed':'unlisted'),async()=>{
+    const {item,row,source}=fixture(listed);
+    const run=async(sources=[source],dir=[],items=[item])=>(await screen(items,dir,sources,now))[0].status;
+    assert.equal(await run(),listed?'listed':'unlisted');
+    assert.equal(await run([]),'needs_human');
+    assert.equal(await run([source,fixture(!listed).source]),'needs_human');
+    assert.equal(await run([source],[{name:item.name}]),'needs_human');
+    assert.equal(await run([source],[],[item,item]),'needs_human');
+    assert.equal(await run([{...source,publicReferenceAllowed:false}]),'needs_human');
+    for(const change of [{listingStatus:null},{active:false},{asOf:'2026-11-30T00:00:00Z'},
+                         {registrationNumber:'0000'},{sourceUrl:'https://elsewhere.example'}])
+      assert.equal(await run([{...source,records:[{...row,...change}]}]),'needs_human');
+    if (!listed) {
+      item.tickerMentioned=true;
+      assert.equal(await run(),'needs_human');
+      item.tickerMentioned=false;
+    }
+    item.resolution.registrationStatus='LAPSED';
+    assert.equal(await run(),'needs_human');
+  });
+}
+test('unsigned and modified registries cannot replace the review queue',async()=>{
+  await assert.rejects(verifyQueue({snapshot:{},window:{schema:1,items:[]}}));
+  const {publicKey,privateKey}=generateKeyPairSync('ed25519');
+  const jwk=publicKey.export({format:'jwk'}),kid=(await digest(jwk)).slice(0,16);
+  const pin={alg:'Ed25519',kid,jwk};
+  const prior={generation:44,baseline:{count:521,digest:'e'.repeat(64)},added:[]};
+  const payload={...prior,schema:'stockwatch-company-registry/v1',registryDigest:'1'.repeat(64)};
+  const snapshot={payload,signature:{alg:'Ed25519',kid,value:sign(null,canonicalBytes(payload),privateKey).toString('base64url')}};
+  assert.equal((await verifyRegistry(snapshot,pin,prior)).generation,44);
+  await assert.rejects(verifyRegistry(snapshot,pin,{...prior,generation:45}));
+  payload.generation++;
+  await assert.rejects(verifyRegistry(snapshot,pin,prior));
+});

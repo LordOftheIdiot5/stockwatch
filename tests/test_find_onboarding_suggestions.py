@@ -45,6 +45,17 @@ def lei(lei_id, name, country, reg=None, isins=()):
 
 
 class Mentions(unittest.TestCase):
+    def test_rating_headline_is_not_an_issuer(self):
+        self.assertIsNone(f.clean("Broker Europe Upgrades Example AB"))
+        self.assertEqual(f.clean("Example AB"), ("Example AB","EXAMPLE"))
+
+    def test_leading_legal_match_carries_registration_status(self):
+        rec = lei("fixture","Example AB","SE","123456")
+        rec["record"]["attributes"]["registration"] = {"status":"LAPSED"}
+        found = f.resolve(FakeNet({"Example":rec}), {"name":"Example AB","key":"EXAMPLE"}, IDX)
+        self.assertEqual(found["registrationStatus"],"LAPSED")
+        self.assertEqual(found["status"],"needs_human")
+
     def test_finds_untracked_counterparty_and_skips_tracked_names(self):
         items = [item("DOF Group ASA – Awarded subsea contract by Amplitude Energy Limited"),
                  item("Orsted A/S : Ørsted wins a prize", ticker="ORSTED.CO", name="Ørsted"),
@@ -69,7 +80,7 @@ class Mentions(unittest.TestCase):
 
 
 class Build(unittest.TestCase):
-    def test_resolves_listed_and_unlisted_and_caches(self):
+    def test_resolves_listed_and_holds_unknown_including_legacy_cache(self):
         net = FakeNet({"Amplitude Energy Limited": lei("LEI1", "Amplitude Energy Limited", "AU", isins=["AU0000361909"]),
                        "Thule Marine AS": lei("LEI2", "Thule Marine AS", "NO", reg="912345678")})
         items = [item("DOF awarded contract by Amplitude Energy Limited"), item("DOF completes merger with Thule Marine AS")]
@@ -77,11 +88,15 @@ class Build(unittest.TestCase):
         res = {x["name"]: x["resolution"] for x in doc["items"]}
         self.assertEqual(res["Amplitude Energy Limited"]["status"], "listed")
         self.assertEqual(res["Amplitude Energy Limited"]["isin"], "AU0000361909")
-        self.assertEqual(res["Thule Marine AS"]["status"], "unlisted")
+        self.assertEqual(res["Thule Marine AS"]["status"], "needs_human")
+        # Simulate an older cache that inferred unlisted from an empty mapping.
+        doc["resolutions"]["THULE MARINE"]["status"] = "unlisted"
         self.assertEqual(res["Thule Marine AS"]["registrationNumber"], "912345678")
         self.assertTrue(res["Thule Marine AS"]["sourceUrl"].startswith("https://search.gleif.org/"))
         again = FakeNet({})
         doc2 = f.build(items, IDX, doc, again, 90, 25, today=date(2026, 12, 13))
+        self.assertEqual(doc2["resolutions"]["THULE MARINE"]["status"], "needs_human")
+        self.assertFalse(any(x["resolution"]["status"] == "unlisted" for x in doc2["items"]))
         self.assertEqual(again.calls, [])  # fresh answers come from the cache
         self.assertEqual(doc2["items"][0]["firstSeen"], doc["items"][0]["firstSeen"])
 

@@ -104,6 +104,9 @@ def tracked_index():
 def clean(raw):
     """Cut headline words before the company name; None when nothing name-like is left."""
     words = raw.replace("’", "'").split()
+    # A financial headline can join two names into a spurious issuer.
+    if any(w.upper() in {"UPGRADES", "DOWNGRADES", "REITERATES"} for w in words):
+        return None
     cut = 0
     for i, w in enumerate(words[:-1]):
         if w.upper().strip(".,'") in STOP:
@@ -214,8 +217,9 @@ def gleif_record(net, name, key):
             if lei and name_key(c.get("attributes", {}).get("value"), CARD_LEGAL) == key:
                 rec = (net.call(f"{GLEIF}/lei-records/{lei}") or {}).get("data")
                 if rec:
-                    hits = [rec]
-                break
+                    hits.append(rec)
+    if len(hits) >= 5:  # truncated result cannot establish uniqueness
+        return None
     exact = [h for h in hits if name_key(h["attributes"]["entity"]["legalName"]["name"], CARD_LEGAL) == key
              and h["attributes"]["entity"].get("status") == "ACTIVE"]
     return exact[0] if len(exact) == 1 else None
@@ -246,7 +250,8 @@ def resolve(net, item, idx):
         return {"status": "needs_human", "reason": "no single exact match in GLEIF", "checkedAt": checked}
     ent = rec["attributes"]["entity"]
     lei = rec["id"]
-    res = {"lei": lei, "legalName": ent["legalName"]["name"], "country": (ent.get("legalAddress") or {}).get("country"),
+    res = {"registrationStatus": (rec["attributes"].get("registration") or {}).get("status"),
+           "lei": lei, "legalName": ent["legalName"]["name"], "country": (ent.get("legalAddress") or {}).get("country"),
            "registrationNumber": ent.get("registeredAs"), "checkedAt": checked,
            "sourceUrl": f"https://search.gleif.org/#/record/{lei}"}
     try:
@@ -260,12 +265,17 @@ def resolve(net, item, idx):
         isin = max(shares, key=lambda x: (shares[x], x.startswith(res["country"] or "")))
         return {**res, "status": "listed", "isin": isin}
     if res["country"] and res["registrationNumber"]:
-        return {**res, "status": "unlisted"}
+        return unknown_listing(res)
     return {**res, "status": "needs_human", "reason": "GLEIF has no registration number"}
 
 
+def unknown_listing(res):
+    # An empty OpenFIGI mapping is not positive evidence of private status.
+    return {**res, "status": "needs_human", "reason": "Listing status needs independent evidence"}
+
+
 def stale(res):
-    if not res or res.get("status") == "error":
+    if not res or res.get("status") == "error" or (res.get("lei") and "registrationStatus" not in res):
         return True
     try:
         return datetime.fromisoformat(res["checkedAt"]) < datetime.now(timezone.utc) - timedelta(days=RECHECK_DAYS)
@@ -277,6 +287,7 @@ def build(items, idx, prior, net, days, max_lookups, today=None):
     today = today or datetime.now(timezone.utc).date()
     since = (today - timedelta(days=days)).isoformat()
     cache = dict((prior or {}).get("resolutions") or {})
+    cache = {k: unknown_listing(v) if v.get("status") == "unlisted" else v for k, v in cache.items()}
     first_seen = {x["key"]: x.get("firstSeen") for x in (prior or {}).get("items", [])}
     found = mentions(items, idx, since)
     ranked = sorted(found.values(), key=lambda f: (-f["score"], -len(f["articles"]), f["key"]))
@@ -293,13 +304,11 @@ def build(items, idx, prior, net, days, max_lookups, today=None):
         res = cache.get(f["key"]) or {"status": "pending"}
         if res.get("status") == "tracked":
             continue
-        if res.get("status") == "unlisted" and f["tagged"]:
-            res = {**res, "status": "needs_human", "reason": "a headline shows a stock-exchange ticker, but GLEIF lists no shares"}
-        ready = res.get("status") in ("listed", "unlisted")
+        ready = res.get("status") == "listed" or bool(res.get("lei") and res.get("registrationNumber"))
         if not (f["score"] >= 1 or (ready and f["score"] >= 0.3)):
             continue
         out.append({"key": f["key"], "name": f["name"], "score": round(f["score"], 2), "articles": len(f["articles"]),
-                    "coMentioned": sorted(f["coMentioned"])[:5], "evidence": f["evidence"],
+                    "tickerMentioned": bool(f["tagged"]), "coMentioned": sorted(f["coMentioned"])[:5], "evidence": f["evidence"],
                     "firstSeen": first_seen.get(f["key"]) or today.isoformat(), "resolution": res})
         if len(out) >= MAX_ITEMS:
             break
@@ -319,20 +328,45 @@ def news_items(days):
     return items
 
 
+def review_queue(doc):
+    from sync_onboarding_registry import fetch_registry
+    # Never consume an approved status from the suggestions cache itself.
+    packet = {"snapshot": fetch_registry(), "window": doc}
+    proc = subprocess.run(["node", str(ROOT/"scripts/onboarding_verifier.mjs")],
+                          input=json.dumps(packet), capture_output=True, encoding="utf-8", timeout=45)
+    if proc.returncode:
+        raise ValueError("Registry or evidence check failed. Keeping the previous queue.")
+    result = json.loads(proc.stdout)
+    if (result["mode"] != "review" or len(result["decisions"]) != len(doc["items"])
+            or [r["key"] for r in result["decisions"]] != [x["key"] for x in doc["items"]]):
+        raise ValueError("invalid verifier result")
+    for item, decision in zip(doc["items"], result["decisions"]):
+        # The resolution cache stores candidates only. Recheck evidence even on cache hits.
+        item["resolution"] = dict(item["resolution"], status=decision["status"], reason=decision["reason"])
+    doc["registryGeneration"] = result["generation"]
+    print("Verified signed registry generation", result["generation"], "review only")
+    return doc
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=90)
     ap.add_argument("--max-lookups", type=int, default=25)
     ap.add_argument("--offline", action="store_true", help="no network: reuse cached resolutions only")
     ap.add_argument("--commit", action="store_true")
+    ap.add_argument("--verify", action="store_true", help="verify discovery queue without committing")
     a = ap.parse_args(argv)
     prior = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
     doc = build(news_items(a.days), tracked_index(), prior, Net(offline=a.offline), a.days, a.max_lookups)
+    if a.commit or a.verify:
+        if a.offline:
+            ap.error("verified discovery requires the signed registry")
+        doc = review_queue(doc)
     same = prior and {k: v for k, v in prior.items() if k != "generated"} == {k: v for k, v in doc.items() if k != "generated"}
     summary = {"items": len(doc["items"]), "lookups": doc["lookups"],
                "ready": sum(1 for x in doc["items"] if x["resolution"].get("status") in ("listed", "unlisted"))}
     print(json.dumps(summary))
-    if same:
+    if same or (a.verify and not a.commit):
         return 0
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     if a.commit:
