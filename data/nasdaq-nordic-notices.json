@@ -1,27 +1,38 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-16T07:41:40Z",
+  "generated": "2026-12-16T08:07:04Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-16T07:41:40Z",
-      "lastSuccess": "2026-12-16T07:41:40Z",
+      "lastAttempt": "2026-12-16T08:07:04Z",
+      "lastSuccess": "2026-12-16T08:07:04Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-16T07:41:40Z",
-      "lastSuccess": "2026-12-16T07:41:40Z",
+      "lastAttempt": "2026-12-16T08:07:04Z",
+      "lastSuccess": "2026-12-16T08:07:04Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:eb138861d71c14dedf57a5d07ef537415d8a67a9b35cb380924f3e5c6735a9cb",
+      "title": "Nykredit Realkredit A/S - Admission for trading",
+      "published": "2026-12-16T08:00:00Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b802cd8eb3ec7dfed3cd4e9143e6a7a81&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:b2b98d6f11b1ac02707ac27a78876dc947b3c64c4f547b82f50429140e1e46b1",
       "title": "Changes to the Nasdaq Nordic Market Cap Segments",
