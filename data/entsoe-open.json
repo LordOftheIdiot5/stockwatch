@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-16T00:47:34.605915Z",
+  "generated": "2026-12-16T04:49:46.821537Z",
   "source": "ENTSO-E Transparency Platform",
   "sourceUrl": "https://transparency.entsoe.eu/",
   "license": "CC BY 4.0",
@@ -3418,572 +3418,580 @@
       "status": "ok"
     },
     {
-      "article": "6.1.b",
-      "endUtc": "2026-12-15T00:00:00Z",
       "id": "load-forecast:SE2",
       "kind": "day_ahead_load_forecast",
+      "zone": "SE2",
+      "article": "6.1.b",
+      "startUtc": "2026-12-15T00:00:00Z",
+      "endUtc": "2026-12-16T00:00:00Z",
+      "unit": "MW",
       "points": [
         {
-          "curveType": "A03",
-          "mw": 2174.0,
+          "startUtc": "2026-12-15T00:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T00:00:00Z"
+          "mw": 2205.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2164.0,
+          "startUtc": "2026-12-15T00:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T00:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2158.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T00:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2156.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T00:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2157.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T01:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2158.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T01:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2157.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T01:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2155.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T02:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2156.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T02:15:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2158.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T02:30:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2163.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T02:45:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2171.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T03:00:00Z"
-        },
-        {
-          "curveType": "A03",
-          "mw": 2181.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T03:15:00Z"
-        },
-        {
-          "curveType": "A03",
           "mw": 2193.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T03:30:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
+          "startUtc": "2026-12-15T00:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2183.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T00:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2176.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T01:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2171.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T01:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2167.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T01:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2165.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T01:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2164.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T02:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2163.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T02:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2165.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T02:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2167.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T03:00:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2171.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T03:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2177.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T03:30:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2185.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T03:45:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2195.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T04:00:00Z",
+          "resolutionMinutes": 15,
           "mw": 2209.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T03:45:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
+          "startUtc": "2026-12-15T04:15:00Z",
+          "resolutionMinutes": 15,
           "mw": 2228.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T04:00:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2251.0,
+          "startUtc": "2026-12-15T04:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T04:15:00Z"
+          "mw": 2255.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2280.0,
+          "startUtc": "2026-12-15T04:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T04:30:00Z"
+          "mw": 2288.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2315.0,
+          "startUtc": "2026-12-15T05:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T04:45:00Z"
+          "mw": 2328.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2355.0,
+          "startUtc": "2026-12-15T05:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T05:00:00Z"
+          "mw": 2363.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2390.0,
+          "startUtc": "2026-12-15T05:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T05:15:00Z"
+          "mw": 2394.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
+          "startUtc": "2026-12-15T05:45:00Z",
+          "resolutionMinutes": 15,
           "mw": 2420.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T05:30:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
+          "startUtc": "2026-12-15T06:00:00Z",
+          "resolutionMinutes": 15,
           "mw": 2444.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T05:45:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
+          "startUtc": "2026-12-15T06:15:00Z",
+          "resolutionMinutes": 15,
+          "mw": 2459.0,
+          "curveType": "A03"
+        },
+        {
+          "startUtc": "2026-12-15T06:30:00Z",
+          "resolutionMinutes": 15,
           "mw": 2467.0,
-          "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T06:00:00Z"
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2482.0,
+          "startUtc": "2026-12-15T06:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T06:15:00Z"
+          "mw": 2469.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2493.0,
+          "startUtc": "2026-12-15T07:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T06:30:00Z"
+          "mw": 2470.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2499.0,
+          "startUtc": "2026-12-15T07:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T06:45:00Z"
+          "mw": 2467.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2506.0,
+          "startUtc": "2026-12-15T07:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T07:00:00Z"
+          "mw": 2465.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2509.0,
+          "startUtc": "2026-12-15T07:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T07:15:00Z"
+          "mw": 2464.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2512.0,
+          "startUtc": "2026-12-15T08:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T07:30:00Z"
+          "mw": 2465.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2515.0,
+          "startUtc": "2026-12-15T08:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T07:45:00Z"
+          "mw": 2464.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2520.0,
+          "startUtc": "2026-12-15T08:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T08:00:00Z"
+          "mw": 2461.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2524.0,
+          "startUtc": "2026-12-15T08:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T08:15:00Z"
+          "mw": 2455.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2526.0,
+          "startUtc": "2026-12-15T09:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T08:30:00Z"
+          "mw": 2448.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2528.0,
+          "startUtc": "2026-12-15T09:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T08:45:00Z"
+          "mw": 2442.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2530.0,
+          "startUtc": "2026-12-15T09:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T09:00:00Z"
+          "mw": 2436.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2532.0,
+          "startUtc": "2026-12-15T09:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T09:15:00Z"
+          "mw": 2431.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2533.0,
+          "startUtc": "2026-12-15T10:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T09:30:00Z"
+          "mw": 2428.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2535.0,
+          "startUtc": "2026-12-15T10:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T09:45:00Z"
+          "mw": 2424.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2537.0,
+          "startUtc": "2026-12-15T10:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T10:00:00Z"
+          "mw": 2421.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2535.0,
+          "startUtc": "2026-12-15T10:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T10:45:00Z"
+          "mw": 2419.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2532.0,
+          "startUtc": "2026-12-15T11:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T11:00:00Z"
+          "mw": 2417.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2529.0,
+          "startUtc": "2026-12-15T11:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T11:15:00Z"
+          "mw": 2415.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2527.0,
+          "startUtc": "2026-12-15T11:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T11:30:00Z"
+          "mw": 2414.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2525.0,
+          "startUtc": "2026-12-15T11:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T11:45:00Z"
+          "mw": 2412.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2524.0,
+          "startUtc": "2026-12-15T12:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T12:00:00Z"
+          "mw": 2411.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2526.0,
+          "startUtc": "2026-12-15T12:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T12:30:00Z"
+          "mw": 2410.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2529.0,
+          "startUtc": "2026-12-15T12:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T12:45:00Z"
+          "mw": 2408.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2534.0,
+          "startUtc": "2026-12-15T12:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T13:00:00Z"
+          "mw": 2405.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2540.0,
+          "startUtc": "2026-12-15T13:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T13:15:00Z"
+          "mw": 2403.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2546.0,
+          "startUtc": "2026-12-15T13:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T13:30:00Z"
+          "mw": 2404.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2551.0,
+          "startUtc": "2026-12-15T13:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T13:45:00Z"
+          "mw": 2409.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2557.0,
+          "startUtc": "2026-12-15T13:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T14:00:00Z"
+          "mw": 2417.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2563.0,
+          "startUtc": "2026-12-15T14:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T14:15:00Z"
+          "mw": 2428.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2569.0,
+          "startUtc": "2026-12-15T14:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T14:30:00Z"
+          "mw": 2436.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2575.0,
+          "startUtc": "2026-12-15T14:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T14:45:00Z"
+          "mw": 2440.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2582.0,
+          "startUtc": "2026-12-15T14:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T15:00:00Z"
+          "mw": 2441.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2586.0,
+          "startUtc": "2026-12-15T15:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T15:15:00Z"
+          "mw": 2440.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2590.0,
+          "startUtc": "2026-12-15T15:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T15:30:00Z"
+          "mw": 2442.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2592.0,
+          "startUtc": "2026-12-15T15:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T15:45:00Z"
+          "mw": 2447.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2593.0,
+          "startUtc": "2026-12-15T16:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T16:00:00Z"
+          "mw": 2454.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2592.0,
+          "startUtc": "2026-12-15T16:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T16:15:00Z"
+          "mw": 2455.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2588.0,
+          "startUtc": "2026-12-15T16:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T16:30:00Z"
+          "mw": 2451.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2581.0,
+          "startUtc": "2026-12-15T16:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T16:45:00Z"
+          "mw": 2441.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2572.0,
+          "startUtc": "2026-12-15T17:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T17:00:00Z"
+          "mw": 2426.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2564.0,
+          "startUtc": "2026-12-15T17:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T17:15:00Z"
+          "mw": 2413.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2556.0,
+          "startUtc": "2026-12-15T17:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T17:30:00Z"
+          "mw": 2402.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2549.0,
+          "startUtc": "2026-12-15T17:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T17:45:00Z"
+          "mw": 2395.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2542.0,
+          "startUtc": "2026-12-15T18:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T18:00:00Z"
+          "mw": 2389.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2535.0,
+          "startUtc": "2026-12-15T18:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T18:15:00Z"
+          "mw": 2383.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2529.0,
+          "startUtc": "2026-12-15T18:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T18:30:00Z"
+          "mw": 2376.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2523.0,
+          "startUtc": "2026-12-15T18:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T18:45:00Z"
+          "mw": 2367.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2516.0,
+          "startUtc": "2026-12-15T19:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T19:00:00Z"
+          "mw": 2356.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2508.0,
+          "startUtc": "2026-12-15T19:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T19:15:00Z"
+          "mw": 2345.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2499.0,
+          "startUtc": "2026-12-15T19:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T19:30:00Z"
+          "mw": 2333.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2488.0,
+          "startUtc": "2026-12-15T19:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T19:45:00Z"
+          "mw": 2321.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2474.0,
+          "startUtc": "2026-12-15T20:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T20:00:00Z"
+          "mw": 2307.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2460.0,
+          "startUtc": "2026-12-15T20:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T20:15:00Z"
+          "mw": 2294.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2444.0,
+          "startUtc": "2026-12-15T20:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T20:30:00Z"
+          "mw": 2283.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2427.0,
+          "startUtc": "2026-12-15T20:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T20:45:00Z"
+          "mw": 2273.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2406.0,
+          "startUtc": "2026-12-15T21:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T21:00:00Z"
+          "mw": 2262.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2387.0,
+          "startUtc": "2026-12-15T21:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T21:15:00Z"
+          "mw": 2249.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2369.0,
+          "startUtc": "2026-12-15T21:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T21:30:00Z"
+          "mw": 2232.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2350.0,
+          "startUtc": "2026-12-15T21:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T21:45:00Z"
+          "mw": 2212.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2331.0,
+          "startUtc": "2026-12-15T22:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T22:00:00Z"
+          "mw": 2189.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2316.0,
+          "startUtc": "2026-12-15T22:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T22:15:00Z"
+          "mw": 2170.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2304.0,
+          "startUtc": "2026-12-15T22:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T22:30:00Z"
+          "mw": 2157.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2296.0,
+          "startUtc": "2026-12-15T22:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T22:45:00Z"
+          "mw": 2149.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2258.0,
+          "startUtc": "2026-12-15T23:00:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T23:00:00Z"
+          "mw": 2134.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2248.0,
+          "startUtc": "2026-12-15T23:15:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T23:15:00Z"
+          "mw": 2130.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2236.0,
+          "startUtc": "2026-12-15T23:30:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T23:30:00Z"
+          "mw": 2125.0,
+          "curveType": "A03"
         },
         {
-          "curveType": "A03",
-          "mw": 2222.0,
+          "startUtc": "2026-12-15T23:45:00Z",
           "resolutionMinutes": 15,
-          "startUtc": "2026-12-14T23:45:00Z"
+          "mw": 2118.0,
+          "curveType": "A03"
         }
       ],
-      "startUtc": "2026-12-14T00:00:00Z",
-      "status": "retained",
-      "unit": "MW",
-      "zone": "SE2",
-      "archiveRecovery": {
-        "snapshotDay": "2026-12-15",
-        "status": "retained"
-      }
+      "status": "ok"
     },
     {
       "id": "load-forecast:SE3",
@@ -25382,7 +25390,7 @@
           "assets": [
             {
               "mRID": "46TAC0000000180Q",
-              "name": "Skogssäter-Kilanda"
+              "name": "Skogss\u00e4ter-Kilanda"
             }
           ],
           "minAvailableMw": 200.0,
@@ -25476,7 +25484,7 @@
           "assets": [
             {
               "mRID": "46TAC0000000180Q",
-              "name": "Skogssäter-Kilanda"
+              "name": "Skogss\u00e4ter-Kilanda"
             }
           ],
           "minAvailableMw": 200.0,
@@ -25604,401 +25612,7 @@
       "startUtc": "2026-12-15T00:00:00Z",
       "endUtc": "2026-12-23T00:00:00Z",
       "unit": "MW",
-      "events": [
-        {
-          "mRID": "9hLT--b5Qd6gbRSFGlHULA",
-          "revision": 229,
-          "type": "planned",
-          "startUtc": "2026-11-30T06:00:00Z",
-          "endUtc": "2026-12-15T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-1517-9",
-              "name": "TTG/380/AUDORF S-HANDEWITT/BL"
-            }
-          ],
-          "minAvailableMw": 900.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "SA7GGrtfmiK4UjFWkQN-vw",
-          "revision": 230,
-          "type": "planned",
-          "startUtc": "2026-11-30T06:00:00Z",
-          "endUtc": "2026-12-15T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-1516-C",
-              "name": "TTG/380/AUDORF S-HANDEWITT/GN"
-            }
-          ],
-          "minAvailableMw": 900.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "jnOfOj2DaIoY02N55yAyQQ",
-          "revision": 230,
-          "type": "planned",
-          "startUtc": "2026-11-30T06:00:00Z",
-          "endUtc": "2026-12-15T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-1516-C",
-              "name": "TTG/380/AUDORF S-HANDEWITT/GN"
-            }
-          ],
-          "minAvailableMw": 700.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "uc0QdN4Cg3Z9XFFTXp-XMA",
-          "revision": 229,
-          "type": "planned",
-          "startUtc": "2026-11-30T06:00:00Z",
-          "endUtc": "2026-12-15T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-1517-9",
-              "name": "TTG/380/AUDORF S-HANDEWITT/BL"
-            }
-          ],
-          "minAvailableMw": 700.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "03E9H_inoREAAkFX2XMtqg",
-          "revision": 28,
-          "type": "planned",
-          "startUtc": "2026-12-07T05:00:00Z",
-          "endUtc": "2026-12-17T17:30:00Z",
-          "assets": [
-            {
-              "mRID": "10T-DE-DK-00002G",
-              "name": "ENDK-TTG/380/KASSOE-JARDELUND/2"
-            }
-          ],
-          "minAvailableMw": 700.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "Bknm3FyoEsKJXkEAIOolow",
-          "revision": 28,
-          "type": "planned",
-          "startUtc": "2026-12-07T05:00:00Z",
-          "endUtc": "2026-12-17T17:30:00Z",
-          "assets": [
-            {
-              "mRID": "10T-DE-DK-00002G",
-              "name": "ENDK-TTG/380/KASSOE-JARDELUND/2"
-            }
-          ],
-          "minAvailableMw": 900.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "WLqejBTEK_IFdyzPSUn_Mg",
-          "revision": 87,
-          "type": "planned",
-          "startUtc": "2026-12-07T07:00:00Z",
-          "endUtc": "2026-12-17T15:00:00Z",
-          "assets": [
-            {
-              "mRID": "10T-DE-DK-00001I",
-              "name": "ENDK-TTG/380/KASSOE-JARDELUND/1"
-            }
-          ],
-          "minAvailableMw": 500.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "zUzqNyXvOd-1Q2wOxjoUWg",
-          "revision": 87,
-          "type": "planned",
-          "startUtc": "2026-12-07T07:00:00Z",
-          "endUtc": "2026-12-17T15:00:00Z",
-          "assets": [
-            {
-              "mRID": "10T-DE-DK-00001I",
-              "name": "ENDK-TTG/380/KASSOE-JARDELUND/1"
-            }
-          ],
-          "minAvailableMw": 1250.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "YxxFmweZYlNZ4aH1orLCbA",
-          "revision": 5,
-          "type": "forced",
-          "startUtc": "2026-12-07T20:50:00Z",
-          "endUtc": "2026-12-16T22:59:00Z",
-          "assets": [
-            {
-              "mRID": "45T000000000109P",
-              "name": "KAS_400_REV2"
-            }
-          ],
-          "minAvailableMw": 900.0,
-          "reasonCode": "A95",
-          "reasonText": "Aggregated Unavailability from NUCS."
-        },
-        {
-          "mRID": "jS7PD5atg34VymI9ajGkAA",
-          "revision": 5,
-          "type": "forced",
-          "startUtc": "2026-12-07T20:50:00Z",
-          "endUtc": "2026-12-16T22:59:00Z",
-          "assets": [
-            {
-              "mRID": "45T000000000109P",
-              "name": "KAS_400_REV2"
-            }
-          ],
-          "minAvailableMw": 700.0,
-          "reasonCode": "A95",
-          "reasonText": "Aggregated Unavailability from NUCS."
-        },
-        {
-          "mRID": "270HiCGiuDCDBpD1PDLJOw",
-          "revision": 8,
-          "type": "planned",
-          "startUtc": "2026-12-10T06:00:00Z",
-          "endUtc": "2026-12-15T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-0925-Y",
-              "name": "TTG/380/HANDEWITT-JARDELUND/GN"
-            }
-          ],
-          "minAvailableMw": 1500.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "G85ucx-pm16SBqjRoCHCbw",
-          "revision": 8,
-          "type": "planned",
-          "startUtc": "2026-12-10T06:00:00Z",
-          "endUtc": "2026-12-15T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "10T-DE-DK-00002G",
-              "name": "ENDK-TTG/380/KASSOE-JARDELUND/2"
-            }
-          ],
-          "minAvailableMw": 1500.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "S0jvOOXp7MO45QY7yxZezQ",
-          "revision": 8,
-          "type": "planned",
-          "startUtc": "2026-12-10T06:00:00Z",
-          "endUtc": "2026-12-15T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-0925-Y",
-              "name": "TTG/380/HANDEWITT-JARDELUND/GN"
-            }
-          ],
-          "minAvailableMw": 1500.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "mkZpHT1adbKWEhSnaDs6bQ",
-          "revision": 8,
-          "type": "planned",
-          "startUtc": "2026-12-10T06:00:00Z",
-          "endUtc": "2026-12-15T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "10T-DE-DK-00002G",
-              "name": "ENDK-TTG/380/KASSOE-JARDELUND/2"
-            }
-          ],
-          "minAvailableMw": 1500.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "MUbfxwswxLrLzU4nKM_XIA",
-          "revision": 45,
-          "type": "planned",
-          "startUtc": "2026-12-14T07:00:00Z",
-          "endUtc": "2026-12-23T15:00:00Z",
-          "assets": [
-            {
-              "mRID": "10T-DE-DK-00001I",
-              "name": "ENDK-TTG/380/KASSOE-JARDELUND/1"
-            }
-          ],
-          "minAvailableMw": 500.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "kNunpYi49PHKEIcJal21zQ",
-          "revision": 45,
-          "type": "planned",
-          "startUtc": "2026-12-14T07:00:00Z",
-          "endUtc": "2026-12-23T15:00:00Z",
-          "assets": [
-            {
-              "mRID": "10T-DE-DK-00001I",
-              "name": "ENDK-TTG/380/KASSOE-JARDELUND/1"
-            }
-          ],
-          "minAvailableMw": 1250.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "32X3xpFOhq00suEKUaLXWg",
-          "revision": 384,
-          "type": "planned",
-          "startUtc": "2026-12-15T06:00:00Z",
-          "endUtc": "2026-12-15T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11TD2L000000092X",
-              "name": "TTG/380/GROHNDE-WUERGASSEN/2"
-            }
-          ],
-          "minAvailableMw": 1500.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "A6aNnL00Et44-eVpHzPunA",
-          "revision": 384,
-          "type": "planned",
-          "startUtc": "2026-12-15T06:00:00Z",
-          "endUtc": "2026-12-15T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11TD2L000000092X",
-              "name": "TTG/380/GROHNDE-WUERGASSEN/2"
-            }
-          ],
-          "minAvailableMw": 1500.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "FmuL87ZnlDjieMVpDgnniA",
-          "revision": 27,
-          "type": "planned",
-          "startUtc": "2026-12-17T06:00:00Z",
-          "endUtc": "2026-12-17T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-0971-Q",
-              "name": "TTG/380/HEIDE W-SUEDERDONN/BL"
-            }
-          ],
-          "minAvailableMw": 1875.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "McSS2PkKbNX5-wixHee7Zw",
-          "revision": 27,
-          "type": "planned",
-          "startUtc": "2026-12-17T06:00:00Z",
-          "endUtc": "2026-12-17T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-0970-T",
-              "name": "TTG/380/HEIDE W-SUEDERDONN/GN"
-            }
-          ],
-          "minAvailableMw": 1875.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "NHSk0cRFosVFajcNaohYKA",
-          "revision": 27,
-          "type": "planned",
-          "startUtc": "2026-12-17T06:00:00Z",
-          "endUtc": "2026-12-17T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-0971-Q",
-              "name": "TTG/380/HEIDE W-SUEDERDONN/BL"
-            }
-          ],
-          "minAvailableMw": 1875.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "ZGFSfQwRhFoiM7fGQ9T4OA",
-          "revision": 27,
-          "type": "planned",
-          "startUtc": "2026-12-17T06:00:00Z",
-          "endUtc": "2026-12-17T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-0970-T",
-              "name": "TTG/380/HEIDE W-SUEDERDONN/GN"
-            }
-          ],
-          "minAvailableMw": 1875.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "4nmoBGx_Hv80YqLK8yUlvg",
-          "revision": 27,
-          "type": "planned",
-          "startUtc": "2026-12-18T06:00:00Z",
-          "endUtc": "2026-12-18T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-0970-T",
-              "name": "TTG/380/HEIDE W-SUEDERDONN/GN"
-            }
-          ],
-          "minAvailableMw": 1875.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "7FwUEDdVvp7MaLDhI7lyXA",
-          "revision": 27,
-          "type": "planned",
-          "startUtc": "2026-12-18T06:00:00Z",
-          "endUtc": "2026-12-18T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-0970-T",
-              "name": "TTG/380/HEIDE W-SUEDERDONN/GN"
-            }
-          ],
-          "minAvailableMw": 1875.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "Hhs3IdP4IYFXsK2G4vZJ9A",
-          "revision": 27,
-          "type": "planned",
-          "startUtc": "2026-12-18T06:00:00Z",
-          "endUtc": "2026-12-18T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-0971-Q",
-              "name": "TTG/380/HEIDE W-SUEDERDONN/BL"
-            }
-          ],
-          "minAvailableMw": 1875.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "rvC7NyfwGKZTUZIpJefsQQ",
-          "revision": 27,
-          "type": "planned",
-          "startUtc": "2026-12-18T06:00:00Z",
-          "endUtc": "2026-12-18T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11T0-0000-0971-Q",
-              "name": "TTG/380/HEIDE W-SUEDERDONN/BL"
-            }
-          ],
-          "minAvailableMw": 1875.0,
-          "reasonCode": "B19"
-        }
-      ],
-      "status": "ok"
+      "status": "skipped_time_budget"
     },
     {
       "id": "transmission-unavailability:SE4:DE-LU",
@@ -26009,44 +25623,7 @@
       "startUtc": "2026-12-15T00:00:00Z",
       "endUtc": "2026-12-23T00:00:00Z",
       "unit": "MW",
-      "events": [
-        {
-          "mRID": "6d3CuvLUOD4iQsVG8us65A",
-          "revision": 41,
-          "type": "planned",
-          "startUtc": "2026-11-06T11:00:00Z",
-          "endUtc": "2027-01-31T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11TD2T0000000898",
-              "name": "TTG/380-110/HERRENWYK/TRAFO 411"
-            }
-          ],
-          "minAvailableMw": 0.0,
-          "reasonCode": "B19"
-        },
-        {
-          "mRID": "9C-b-BlpvwHx80JMXi9t9Q",
-          "revision": 41,
-          "type": "planned",
-          "startUtc": "2026-11-06T11:00:00Z",
-          "endUtc": "2027-01-31T16:00:00Z",
-          "assets": [
-            {
-              "mRID": "11TD2T0000000898",
-              "name": "TTG/380-110/HERRENWYK/TRAFO 411"
-            }
-          ],
-          "minAvailableMw": 0.0,
-          "reasonCode": "B19"
-        }
-      ],
-      "status": "ok"
+      "status": "skipped_time_budget"
     }
-  ],
-  "archiveRecovery": {
-    "snapshotDay": "2026-12-15",
-    "restoredSeries": 1,
-    "status": "retained"
-  }
+  ]
 }
