@@ -59,7 +59,19 @@ def eia(key,series_id):
     data=request('https://api.eia.gov/v2/'+EIA_ROUTE[series_id]+'/data/?'+params,timeout=60,attempts=2)
     raw=data.get('response',{}).get('data')
     if not isinstance(raw,list):raise ValueError('invalid_eia_response')
-    rows=history([r for r in raw if r.get('series')==series_id],'period','value')
+    # Do not let an impossible or conflicting date advance the freshness clock.
+    values={}
+    today=datetime.now(timezone.utc).date()
+    for r in raw:
+        if r.get('series')!=series_id:continue
+        value=number(r.get('value'))
+        if value is None:continue
+        period=r.get('period')
+        if not isinstance(period,str) or not re.fullmatch(r'20\d\d-\d\d-\d\d',period) or date.fromisoformat(period)>today:
+            raise ValueError('invalid_eia_day')
+        if period in values and values[period]!=value:raise ValueError('conflicting_eia_day')
+        values[period]=value
+    rows=[{'date':d,'value':values[d]} for d in sorted(values)[-370:]]
     if not rows:raise ValueError('empty_eia_response')
     return observation('eia',series_id,*EIA[series_id],rows,'Global','https://www.eia.gov/opendata/',
         'Source: U.S. Energy Information Administration (EIA); attribution required')
@@ -127,21 +139,35 @@ def eia_history(series_id):
         "Source: U.S. Energy Information Administration (EIA); attribution required")
     item.update(sourceReleaseDate=released,acquisition="official_daily_history")
     return item
+def eia_due(period):
+    # A trading day is dated at midnight UTC in the dashboard.
+    return (datetime.now(timezone.utc).date()-date.fromisoformat(period)).days>=7
+
 def newest_eia(key,series_id,prior=None):
-    # Keep registered API as primary. Query the same official series' history
-    # only if the API observation is older than seven calendar days.
-    item=eia(key,series_id)
-    if (datetime.now(timezone.utc).date()-date.fromisoformat(item["period"])).days>7:
-        try:
-            fallback=eia_history(series_id)
-            if fallback["period"]>item["period"]:item=fallback
-        except Exception as err:
-            # Do not log provider messages or secret-bearing request URLs.
-            item["freshnessCheck"]={"status":"history_unavailable","errorType":type(err).__name__}
+    try:
+        item=eia(key,series_id)
+    except (TimeoutError,urllib.error.URLError) as err:
+        # Only transport failures and temporary server faults. Never retry
+        # through a different path after denial, throttling or a schema error.
+        if isinstance(err,urllib.error.HTTPError) and err.code not in (500,502,503,504):raise
+        item=eia_history(series_id)
+        item["freshnessCheck"]={"status":"history_after_transport_error","errorType":type(err).__name__}
+    else:
+        if eia_due(item["period"]):
+            try:
+                fallback=eia_history(series_id)
+                if fallback["period"]>item["period"]:
+                    item=fallback
+                else:
+                    item["freshnessCheck"]={"status":"history_not_newer","historyPeriod":fallback["period"],
+                                            "historyRelease":fallback.get("sourceReleaseDate")}
+            except Exception as err:
+                # Do not log provider messages or secret-bearing request URLs.
+                item["freshnessCheck"]={"status":"history_unavailable","errorType":type(err).__name__}
     if prior and prior.get("period","")>item["period"]:
-        # Do not replace newer verified history with an older source vintage.
-        return {**prior,"freshnessCheck":{"status":"retained_newer_observation"}}
+        return {**prior,"freshnessCheck":{"status":"retained_newer_observation","candidatePeriod":item["period"]}}
     return item
+
 def observation(provider,code,label,unit,rows,country,source,license):
     return {'key':provider+':'+code,'provider':provider,'label':label,'unit':unit,'country':country,
             'frequency':'business_day' if provider=='eia' else 'official_series',
@@ -173,6 +199,22 @@ def build(root=ROOT):
         statuses[name]={'status':'ok' if count==len(series) else 'partial_error' if count else 'error',
                        'records':count,'expected':len(series),'errors':errors,'sourceUrl':source,
                        'lastSuccessAt':timestamp() if count else prior.get('lastSuccessAt')}
+        if name=='eia':
+            # Successful requests and recent observations are separate facts.
+            # Preserve the last successful retrieval time even on a stale run.
+            stale=[]
+            for code in sorted(EIA):
+                record=stored.get('eia:'+code)
+                if record is None:continue
+                try:
+                    if eia_due(record['period']):stale.append(code)
+                except (KeyError,ValueError,TypeError):
+                    stale.append(code)
+            if stale:
+                print('EIA stale observations: '+', '.join(stale))
+            statuses[name]['staleSeries']=stale
+            if stale and statuses[name]['status']=='ok':
+                statuses[name]['status']='stale'
     output={'generated':timestamp(),'notice':'Official dated observations, not tradable quotes; per-series reuse rights apply.',
             'series':sorted(stored.values(),key=lambda s:s['key']),'sources':statuses}
     path.parent.mkdir(parents=True,exist_ok=True)
