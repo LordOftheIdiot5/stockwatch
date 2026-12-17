@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-17T13:08:07.994519+00:00",
+  "attemptedAt": "2026-12-17T14:07:23.553160+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1362,7 +1362,7 @@
     },
     "exotec": {
       "status": "named_references_observed",
-      "freshNamedReferences": 8,
+      "freshNamedReferences": 9,
       "retainedReferences": 14
     },
     "saga": {
@@ -1407,7 +1407,7 @@
     },
     "iceye": {
       "status": "named_references_observed",
-      "freshNamedReferences": 11,
+      "freshNamedReferences": 12,
       "retainedReferences": 15
     },
     "quantum-systems": {
@@ -1441,19 +1441,22 @@
       "retainedReferences": 15
     },
     "sykehusbygg-hf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 503
     },
     "bane-nor-sf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 503
     },
     "consto": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 503
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
