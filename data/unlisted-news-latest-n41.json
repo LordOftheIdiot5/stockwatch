@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-17T14:07:23.553160+00:00",
+  "attemptedAt": "2026-12-17T15:07:35.985605+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -674,6 +674,17 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-4578c1a04b1b342e33448bf622d979f423637eea2b091e24573fe44e469dc953",
+      "company": "iceye",
+      "date": "2026-12-17T14:26:25+00:00",
+      "category": "General",
+      "title": "ICEYE-Led Consortium Completes Finland F-35 Space-Based ISR Project Two Years Ahead of Schedule",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZUF1a19jV0x5Q094R0wwQ2E5cGh5NTB6MTlDbDNuY054cjZZT1RDb01Ia3pXTGpaUTNMeWtzLWYyYlNldGlZSXk5Q0ZIekhrRjQ3X21wc0duUmU0MW5uMTNUVkc0enBEUEZXSWdkRHhla3lNdkQweXdDcVNXTS03TUllZl9SRFBHazZUanNKU09pbGhBcXBCREZxSGd5NFVsME9hWHl3Yzk2THhOZDh3ZWotUU0zcVRBTHpvcTYzX2dGY2ZlZ1E?oc=5",
+      "publisher": "satnews.com",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-7642b0efb44a420ee1591b0a687cf66b0b32a8aae85505af04069ddcb8607291",
       "company": "iceye",
       "date": "2026-12-17T10:34:36+00:00",
@@ -824,17 +835,6 @@
       "title": "Finnish official sees benefits from Iceye-Avio deal",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZXljdHEyS0ZkVEQtOWFkRWpDdmwxZGs3UkxNLTJVR2xuTnZaWWREQnZnYnhXaENLVkdQcVFqbUxWRF9ZaDc5YlNEM0hIM0Q1OFJJS2RlVmtTMmZyTUtKUkp1MW1SdmlOeFlGNDdWQW52eU1JSVFLMW9IeDM5RE5oM0ppNVVvWVVYbGxObmVkLVZYZWpQZktKYzBwQjlmaGtqUkpZdVl0dGRQYm5WT2c?oc=5",
       "publisher": "Reuters",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-9e8fa8b3c582888cf0aa3b218c714da615451519e75517b4e0e0adba6644a90f",
-      "company": "iceye",
-      "date": "2026-12-15T13:41:42+00:00",
-      "category": "M&A",
-      "title": "Leonardo Prioritizes Avio’s Italian Operations Amid Iceye Takeover Bid",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPODlHQVF0TTIybmxDaUM3QTAyQW1FMElQbVUzenBpaFRYYi1JWU82OTkyNGZIRW5pWi1ZMWM0NEFWa2EyWjVUcU9lRndvS2o5OC1GWE1QSmZpWktFcjY3SURyS2RpX0N2NnpydkZ2VUNoWnZ1RkVKTkVUWHN1TUFSREM1eWxxeElGc3JReXhmWG11UQ?oc=5",
-      "publisher": "Global Banking & Finance Review",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1337,7 +1337,7 @@
   "coverage": {
     "neura": {
       "status": "named_references_observed",
-      "freshNamedReferences": 6,
+      "freshNamedReferences": 5,
       "retainedReferences": 8
     },
     "agile": {
@@ -1407,7 +1407,7 @@
     },
     "iceye": {
       "status": "named_references_observed",
-      "freshNamedReferences": 12,
+      "freshNamedReferences": 13,
       "retainedReferences": 15
     },
     "quantum-systems": {
@@ -1441,22 +1441,19 @@
       "retainedReferences": 15
     },
     "sykehusbygg-hf": {
-      "status": "provider_http_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 503
+      "retainedReferences": 0
     },
     "bane-nor-sf": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 503
+      "retainedReferences": 0
     },
     "consto": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 503
+      "retainedReferences": 0
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
