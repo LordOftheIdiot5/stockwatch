@@ -1,27 +1,49 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-17T09:06:48Z",
+  "generated": "2026-12-17T10:08:32Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-17T09:06:48Z",
-      "lastSuccess": "2026-12-17T09:06:48Z",
+      "lastAttempt": "2026-12-17T10:08:32Z",
+      "lastSuccess": "2026-12-17T10:08:32Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-17T09:06:48Z",
-      "lastSuccess": "2026-12-17T09:06:48Z",
+      "lastAttempt": "2026-12-17T10:08:32Z",
+      "lastSuccess": "2026-12-17T10:08:32Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:0bb32c40399888ac63b049b00f2317076da5be619e1c7b5b27d1fbe3f1b7c7b2",
+      "title": "Price adjustment of Auction trades in OMXS307A from 3194,50 to 3200,50",
+      "published": "2026-12-17T09:17:00Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=bc99b663e11eacdf85476253d8bbcb2fc&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:d08ef76ca7f9e28233f71a68b3956248c223c4a8f140875890de0289fef88a9f",
+      "title": "Investeringsforeningen Sparinvest - Admission to trading",
+      "published": "2026-12-17T09:14:28Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b9988e8352abf995e2fb968885ed7bd01&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:92c695ce1c9e34cfb847fb91bf4f51fcb88d3176ff68bb10c4e7952799a2765c",
       "title": "Genmab A/S - admittance to trading of new shares due to employee warrant exercise",
