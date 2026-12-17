@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-16T15:52:34Z",
+  "generated": "2026-12-17T05:00:15Z",
   "notice": "Annual country container-port throughput in TEUs; NOT spot freight rates, charter earnings, daily vessel movements or Baltic benchmarks.",
   "source": {
-    "status": "ok",
+    "status": "error",
     "sourceUrl": "https://data.worldbank.org/indicator/IS.SHP.GOOD.TU",
     "lastSuccessAt": "2026-12-16T15:52:34Z",
-    "series": 15,
-    "observations": 225
+    "errorType": "TimeoutError",
+    "note": "Previous observations retained with their original dates; not refreshed."
   },
   "series": [
     {
