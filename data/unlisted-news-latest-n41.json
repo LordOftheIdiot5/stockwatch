@@ -1,7 +1,18 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-17T10:08:18.532105+00:00",
+  "attemptedAt": "2026-12-17T11:07:52.506920+00:00",
   "items": [
+    {
+      "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
+      "company": "neura",
+      "date": "2026-12-17T10:25:42+00:00",
+      "category": "General",
+      "title": "Neura Robotics Plans 6,800-Square-Meter Physical AI Training Center in Stuttgart Region",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxONlZGanQ3MmlMTGN1bWJyaEVhYjRWRVJTS0hxUDA3U3ZkLVV0VG5LUTNPUnZjbDNIdXBWdUQzN2FPUkpyU1dWaU5LQUwtVkJXZHZnZmFJRzMyWENVY3p2Tkg1OGpUcU5DbWFZREFKY0RjR1h1S3ltbEU5bDJLNmdueTBoamkydi1OaDVPUVhrUURpN1djcExGREdUeGxPTW0zRDdnX1ktT0NGQzRkZFo4SXpLeWJhSThRN0Vwdk9rTXNpUQ?oc=5",
+      "publisher": "AI Insider",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
     {
       "id": "web-a29fd0fa8bb3d51e78e37c83edc413e4d095cb4513a5683e03162a024bda8033",
       "company": "neura",
@@ -197,6 +208,17 @@
       "title": "Anybotics launches world's first explosion-proof robot for oil and gas",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPU1EzcV80WE5ub21zYXM2ODk4c3dqczhGelloNnV1ak9NZWlsTEhwXzlHUU1LTmM4VV9MTmFHRU1DZ1lBVjNvSkUta2tDcmJ2S1dQU0JEbGZ5Rkd3UzcyRDh5Y216M283TTlDN0NMYVpQVWtpRXJuWUdFVkpIZ1lTcnN0UjllMWM2anBJd1JXZkg4MTBvRW5UTmJnMkE1cV9TZU1Kcl84MmxTaS16cnRtOFdR?oc=5",
       "publisher": "CNBC",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-3442db149ce2ce87a03777fb4b8f213b6b9388d14892abb108d94c00df994cc8",
+      "company": "exotec",
+      "date": "2026-12-16T15:01:55+00:00",
+      "category": "General",
+      "title": "Exotec opens Imaginarium, its new global headquarters",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORkRyd193OHhaT0VWaDQ4NGstSWdURFRIdl9rMFVzNVhqem9fa0VmbDdROVVXcW01bTZsU2ItSUtEcHdSUUJSSTNFYlRQVi1FNFRadzNWNWd0SGp4amQxb0xMRGk1dkY3SVdxT2QwdlNBeE14U0czeEZMLU9NU3l2SXB5RmZqZkE?oc=5",
+      "publisher": "The Robot Report",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1315,8 +1337,8 @@
   "coverage": {
     "neura": {
       "status": "named_references_observed",
-      "freshNamedReferences": 5,
-      "retainedReferences": 7
+      "freshNamedReferences": 6,
+      "retainedReferences": 8
     },
     "agile": {
       "status": "no_usable_results_or_unconfirmed",
@@ -1340,98 +1362,116 @@
     },
     "exotec": {
       "status": "named_references_observed",
-      "freshNamedReferences": 8,
-      "retainedReferences": 13
+      "freshNamedReferences": 9,
+      "retainedReferences": 14
     },
     "saga": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 3
+      "status": "provider_http_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 3,
+      "httpStatus": 429
     },
     "wandercraft": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 2
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 429
     },
     "1x": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "robco": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 3
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 3,
+      "httpStatus": 429
     },
     "lovable": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 3
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 3,
+      "httpStatus": 429
     },
     "mistral": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 5,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "helsing": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
-      "retainedReferences": 2
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 2,
+      "httpStatus": 429
     },
     "monumental": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "iceye": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 13,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "quantum-systems": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 11,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "alice-bob": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 4,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "sykehusbygg-hf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "bane-nor-sf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "consto": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
