@@ -60,3 +60,27 @@ class Drivers(unittest.TestCase):
         row = self.row("Kistefos sells its entire stake through an accelerated bookbuild", relevance="review")
         item = annotate([row])[0]
         self.assertEqual(item["eventTypes"], [])
+
+
+    def test_nordic_language_event_aliases(self):
+        rows = annotate([
+            self.row("Instabank: riktad emission announced", ticker="INSTA.OL", name="Instabank"),
+            self.row("Instabank: närstående företag köper aktier", ticker="INSTA.OL", name="Instabank"),
+            self.row("Instabank: rättelse av Tier 2 obligationer", ticker="INSTA.OL", name="Instabank"),
+            self.row("Instabank: SB1 höjer rekommendation och riktkurs", ticker="INSTA.OL", name="Instabank"),
+            self.row("Instabank: accelerated bookbuilding", ticker="INSTA.OL", name="Instabank"),
+        ])
+        kinds = [{e["type"] for e in row["eventTypes"]} for row in rows]
+        self.assertIn("placement", kinds[0])
+        self.assertIn("pdmr_associated_entity_trade", kinds[1])
+        self.assertTrue({"disclosure_correction", "bond_t2"} <= kinds[2])
+        self.assertTrue({"analyst_rating_revision", "analyst_target_revision"} <= kinds[3])
+        self.assertIn("accelerated_bookbuild", kinds[4])
+
+    def test_event_taxonomy_does_not_classify_unrelated_or_review_headlines(self):
+        rows = annotate([
+            self.row("A football club announces a new manager", ticker="FRO.OL", name="Frontline"),
+            self.row("A football club announces a new manager", ticker="FRO.OL", name="Frontline", relevance="review"),
+        ])
+        self.assertEqual(rows[0]["eventTypes"], [])
+        self.assertEqual(rows[1]["eventTypes"], [])
