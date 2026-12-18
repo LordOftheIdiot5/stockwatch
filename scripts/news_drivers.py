@@ -7,10 +7,10 @@ EVENT_TAXONOMY_VERSION=1
 # event type, not its truth, legal status, market impact or causal significance.
 EVENT_PATTERNS={
  "accelerated_bookbuild":r"\b(accelerated bookbuild(?:ing)?|accelerated placing|bookbuild(?:ing)?|akseler(?:t|te) bookbuild(?:ing)?|akseler(?:t|te) plassering)\b",
- "major_holder_exit":r"\b(sell(?:s|ing)?|sold|dispos(?:e|es|ed|ing)|exit(?:s|ed|ing)?|selger|solgt|selge|avhender|avhendet)\b.{0,90}\b(entire|whole|all|full|stake|holding|shareholding|position|aksjepost|eierandel|beholdning|post)\b|\b(entire|whole|all|full)\b.{0,50}\b(stake|holding|shareholding|position|aksjepost|eierandel|beholdning|post)\b.{0,90}\b(sell|sold|dispose|exit|selger|solgt|selge)\b",
+ "major_holder_exit":r"\b(sell(?:s|ing)?|sold|dispos(?:e|es|ed|ing)|exit(?:s|ed|ing)?|selger seg helt ut|selger|solgt|selge|avhender|avhendet)\b.{0,90}\b(entire|whole|all|full|stake|holding|shareholding|position|aksjepost|eierandel|beholdning|post)\b|\b(entire|whole|all|full)\b.{0,50}\b(stake|holding|shareholding|position|aksjepost|eierandel|beholdning|post)\b.{0,90}\b(sell|sold|dispose|exit|selger|solgt|selge)\b",
  "block_sale":r"\b(block sale|block trade|sale of existing shares|existing share sale|large shareholding sale|blokksalg|storpost|aksjepost til salgs)\b",
  "placement":r"\b(private placement|placement of shares|share placement|directed issue|rettet emisjon|emisjon|plassering av aksjer)\b",
- "pdmr_associated_entity_trade":r"\b(closely associated (?:company|entity|undertaking)|associated (?:company|entity|undertaking)|n[aæ]rst[aå]ende foretak|n[aæ]rst[aå]ende selskap)\b",
+ "pdmr_associated_entity_trade":r"\b(closely associated (?:with|company|entity|undertaking)|associated (?:with|company|entity|undertaking)|n[aæ]rst[aå]ende foretak|n[aæ]rst[aå]ende selskap)\b",
  "pdmr_trade":r"\b(primary insider|pdmr|person discharging managerial responsibilities|prim[aæ]rinnsider|meldepliktig innsidehandel|mandatory notification of trade by primary insider)\b",
  "bond_at1":r"\b(additional tier ?1|at1|tier ?1 capital)\b",
  "bond_t2":r"\b(tier ?2|t2 capital|subordinated tier ?2)\b",
