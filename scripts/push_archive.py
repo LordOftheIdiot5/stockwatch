@@ -163,6 +163,7 @@ def clean_token(value):
 def main(argv=None, root=ROOT):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--backfill', action='store_true')
+    parser.add_argument('--include-events', action='store_true', help='Opt in to event upload only after migration and Worker acceptance')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--require-config', action='store_true', help='Fail if database ingestion is not configured')
     args = parser.parse_args(argv)
@@ -185,7 +186,7 @@ def main(argv=None, root=ROOT):
         # table has a foreign key to news_items.
         news_total = post_batches(dest, token, pack_batches(items), key='items')
         event_url = dest.removesuffix('/api/news/ingest') + '/api/events/ingest'
-        event_total = post_batches(event_url, token, pack_event_batches(event_rows), key='events')
+        event_total = post_batches(event_url, token, pack_event_batches(event_rows), key='events') if args.include_events else 0
     print(f'{"Validated" if args.dry_run else "Uploaded"} {news_total} unique news records and {event_total} structured events'
           + (' (full backfill)' if args.backfill else ' (rolling 7 days)'))
     return 0
