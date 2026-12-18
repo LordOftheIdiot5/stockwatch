@@ -5,6 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE = (ROOT / "database/0001_core.sql").read_text(encoding="utf-8")
+ONBOARDING = (ROOT / "database/0005_company_onboarding.sql").read_text(encoding="utf-8")
+BASELINE = (ROOT / "database/0006_onboarding_baseline.sql").read_text(encoding="utf-8")
 EVENTS = (ROOT / "database/0007_classified_events.sql").read_text(encoding="utf-8")
 OWNERSHIP = (ROOT / "database/0008_ownership_observations.sql").read_text(encoding="utf-8")
 
@@ -15,8 +17,11 @@ class OwnershipObservationSchema(unittest.TestCase):
         self.db.execute("PRAGMA foreign_keys=ON")
         self.addCleanup(self.db.close)
         self.db.executescript(CORE)
+        self.db.executescript(ONBOARDING)
+        self.db.executescript(BASELINE)
         self.db.executescript(EVENTS)
         self.db.executescript(OWNERSHIP)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM onboarding_baseline").fetchone()[0], 521)
 
     def insert(self, **overrides):
         row = {
