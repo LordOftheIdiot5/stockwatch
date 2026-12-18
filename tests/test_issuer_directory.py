@@ -30,12 +30,8 @@ class DirectoryTests(unittest.TestCase):
   self.assertNotIn('sourceUrl',json.dumps(d))
  def test_reviewed_cadeler_projection(self):
   w=copy.deepcopy(W)
-  old=next(r for r in w['tickers'] if r['ticker']=='CADLR.OL')
-  row=dict(ticker='CDLR.OL',name='Cadeler plc',sector=old['sector'],mic='XOSL',
-           isin='GB00BN49H029',previousTicker='CADLR.OL',previousIsin='DK0061412772',
-           effectiveDate='2026-11-05',historyPolicy='separate_predecessor_security',
-           corporateActionSource='https://www.euronext.com/en/about/media/euronext-press-releases/cadeler-plc-lists-euronext')
-  w['tickers'][w['tickers'].index(old)]=row
+  row=next(r for r in w['tickers'] if r['ticker']=='CDLR.OL')
+  self.assertEqual(row,read('scripts/reviewed-corporate-actions.json')['transitions'][0])
   d=cd.project(S,w,P,reviewed_transitions=[row])
   self.assertEqual(d,cd.project(S,w,P))
   self.assertEqual(d['coverage'],S['companyCoverage'])
