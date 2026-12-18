@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-16T07:23:40Z",
+ "generated": "2026-12-18T11:07:26Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -202,16 +202,6 @@
    "shareClassFIGI": "BBG001S6H2S0",
    "directoryName": "BONHEUR ASA",
    "directoryTicker": "BONHR",
-   "match": "exact_mic_ticker_and_name"
-  },
-  {
-   "listingId": "CADLR.OL",
-   "mic": "XOSL",
-   "figi": "BBG00Y3JQ2N2",
-   "compositeFIGI": "BBG006YGRS20",
-   "shareClassFIGI": "BBG006YGRS39",
-   "directoryName": "CADELER A/S",
-   "directoryTicker": "CADLR",
    "match": "exact_mic_ticker_and_name"
   },
   {
@@ -1137,6 +1127,11 @@
    "reason": "no_directory_record"
   },
   {
+   "listingId": "CADLR.OL",
+   "mic": "XOSL",
+   "reason": "no_directory_record"
+  },
+  {
    "listingId": "CAF.MC",
    "mic": "XMAD",
    "reason": "venue_not_in_directory"
@@ -1400,6 +1395,6 @@
  "coverage": {
   "listings": 173,
   "mic": 173,
-  "figi": 105
+  "figi": 104
  }
 }
