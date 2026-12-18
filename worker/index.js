@@ -35,7 +35,7 @@ export default {async fetch(request,env){const url=new URL(request.url);const pa
   if(!payload||!Array.isArray(payload.events)||payload.events.length>300||payload.events.some(x=>!validEvent(x)))return json({error:'invalid_events'},400);
   const unique=new Map();for(const e of payload.events){if(!unique.has(e.eventId))unique.set(e.eventId,[e.eventId,e.newsItemId,e.ticker,e.eventType,e.classifierVersion,e.evidenceBasis,'observed',e.correctsNewsItemId||null,new Date(e.classifiedAt).toISOString()]);}
   const q=`INSERT INTO classified_events(event_id,news_item_id,ticker,event_type,classifier_version,evidence_basis,lifecycle_status,corrects_news_item_id,classified_at)
-SELECT ${Array.from({length:9},(_,i)=>"json_extract(value,'$["+i+"]')").join(",")} FROM json_each(?)
+SELECT ${Array.from({length:9},(_,i)=>"json_extract(value,'$["+i+"]')").join(",")} FROM json_each(?) WHERE 1
 ON CONFLICT(event_id) DO NOTHING`;
   const stmts=[];let rows=[];const flush=()=>{if(rows.length){stmts.push(env.DB.prepare(q).bind(JSON.stringify(rows)));rows=[]}};
   for(const row of unique.values()){rows.push(row);if(rows.length>=50)flush()}flush();
