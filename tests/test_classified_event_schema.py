@@ -41,6 +41,8 @@ class ClassifiedEventSchema(unittest.TestCase):
         self.assertIn("news_items", tables)
         self.assertIn("corporate_events", tables)
         self.assertIn("classified_events", tables)
+        self.assertIn("onboarding_companies", tables)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM onboarding_baseline").fetchone()[0], 521)
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM news_items").fetchone()[0], 0)
 
     def test_event_links_to_existing_news_and_replay_is_idempotent(self):
