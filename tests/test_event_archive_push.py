@@ -26,9 +26,10 @@ class EventArchivePush(unittest.TestCase):
         now = datetime(2026, 12, 18, 8, 0, tzinfo=timezone.utc)
         rows = build_event_rows(items, now=now)
         self.assertEqual([r["eventType"] for r in rows], ["block_sale", "bond_t2"])
-        self.assertEqual(rows[1]["eventId"], "issuer:notice-1:block_sale:v1")
-        self.assertEqual(rows[1]["newsItemId"], "issuer:notice-1")
-        self.assertEqual(rows[1]["classifiedAt"], "2026-12-18T08:00:00Z")
+        block = next(r for r in rows if r["eventType"] == "block_sale")
+        self.assertEqual(block["eventId"], "issuer:notice-1:block_sale:v1")
+        self.assertEqual(block["newsItemId"], "issuer:notice-1")
+        self.assertEqual(block["classifiedAt"], "2026-12-18T08:00:00Z")
         self.assertEqual(build_event_rows(items, now=now), rows)
 
     def test_unclassified_or_invalid_items_do_not_emit_events(self):
