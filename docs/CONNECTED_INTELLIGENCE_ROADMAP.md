@@ -291,3 +291,12 @@ Primary public references reviewed:
 **Recommended staged coverage:** Stage 1: use existing public issuer announcements and existing NewsWeb/MFN feeds for major-holding threshold events and PDMR notifications in supported markets. Stage 2: add public regulator registers where documented machine access and rights are confirmed. Stage 3: consider Euronext/UC licensed daily snapshots if commercial terms and budget are separately approved. Do not promise complete shareholder coverage from public threshold notices; show snapshot dates, thresholds, nominee limitations and coverage gaps.
 
 The ownership observation schema is a storage contract, not an entitlement. Every adapter must be blocked unless source rights permit automated collection, retention, derived analysis and intended user display. A rights-denied source returns an explicit unsupported/permission-required status, never a browser-scraping fallback.
+
+
+### O. Critical collector gap found — ownership notices were filtered as routine
+
+During review of `scripts/scan.py`, found that the existing `ROUTINE` suppression tuple included generic markers `flagging` and `mandatory notification`. The regulated NewsWeb/MFN disclosure loop discarded any matching title before it could enter the company news/filing archive. This risked suppressing precisely the major-holding threshold notices and PDMR transaction notices needed by the ownership intelligence pipeline.
+
+Corrective change in this branch: `is_routine()` now exempts recognized major-holding and PDMR notice phrases (English and Nordic variants) before applying generic routine suppression. Genuine routine buyback tallies, financial calendars and interest-rate fixings remain suppressed. The event taxonomy adds `major_holding_notification`; it is included in the D1 allowlist, Worker validator and archive uploader. It records the disclosure as an event only; it does not fabricate holder quantities/percentages or create an ownership observation from a headline.
+
+Regression coverage: positive cases for English major-holdings, Norwegian flagging, Swedish flaggningsmeddelande, Finnish liputusilmoitus and PDMR notifications; negative controls preserve suppression of actual routine reports. This is a high-priority completeness fix for the ownership collector plan. Exact-head CI is required before acceptance.
