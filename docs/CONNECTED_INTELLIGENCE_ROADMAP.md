@@ -251,3 +251,14 @@ Ownership collector adapter remains preparation-only until an owner-approved sou
 Do not code a live adapter against a guessed source. Candidate sources must first be evaluated for public accessibility, legal entity and holder identifiers, nominee transparency, date semantics, historical coverage, rate limits, terms/retention, and whether the data can lawfully be displayed or redistributed. One source may support only one country or one ownership threshold; coverage gaps must remain explicit. Avoid deriving beneficial ownership from registered holder names alone.
 
 Proposed collector quality gates: exact source fixture replay; identity matching confidence; same-holder alias collision tests; multiple share classes; nominee/custodian preservation; denominator changes; threshold-only filings; corrections and late filings; missing percentages; stale snapshots; pagination/cursor continuity; source outage; rights revocation; idempotent retry; and per-task receipts. Only after these pass should an owner-approved capability entitlement and bounded collection run be considered.
+
+
+### M. Ownership API contract (code candidate; source activation remains blocked)
+
+The existing Stockwatch Worker now has code-candidate routes for the ownership schema:
+- `POST /api/ownership/ingest`: requires the existing `NEWS_INGEST_TOKEN`; validates holder role, issuer ID, shares/percentage, denominator, ISO as-of date, source ID/HTTPS URL, rights-policy ID, confidence and timestamps; caps payload size and batch count; deduplicates by immutable observation ID; writes bounded batches to `ownership_observations`.
+- `GET /api/ownership?issuer=<canonical-id>` or `?holder=<entity-id|LEI|exact-name>`: bounded query returning dated observations with source and rights provenance. At least one filter is required.
+
+The API does not resolve nominees to beneficial owners, infer missing percentages, or expose Sentinel/private case records. A source adapter must only submit observations after the relevant onboarding entitlement is active and source rights permit collection and retention. The current generic ingestion token is reused; no new credential or secret is created. Routes are not deployed, and schema is not applied to production.
+
+Worker acceptance now includes auth denial, invalid percentage rejection before DB access, nominee-role/null-preservation, duplicate idempotency and bounded read tests. Exact-head CI is required before any further acceptance claim.
