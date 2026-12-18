@@ -235,3 +235,19 @@ Migration acceptance must run `0001_core.sql`, existing onboarding `0005_company
 ### K. CI correction — migration test setup
 
 The first CI run after adding ownership/event schema tests failed because `test_classified_event_schema.py` asserted that onboarding tables and the 521-row baseline existed but its setup initially applied only `0001_core.sql` and the event migration. This was a test-fixture omission, not a production schema failure. Corrected setup now applies, in order: `0001_core.sql`, existing `0005_company_onboarding.sql`, existing `0006_onboarding_baseline.sql`, then `0007_classified_events.sql`; ownership tests additionally apply `0008_ownership_observations.sql`. A follow-up cleanup removed duplicate onboarding migration application from the ownership test setup. The corrected exact head requires a fresh CI run; do not report green until its result is returned.
+
+
+### L. Multilingual classifier and ownership adapter preparation
+
+The event taxonomy remains deterministic and headline-only. Current version 1 is being expanded with Nordic-language aliases (Norwegian, Swedish, Danish and Finnish) and transliterations where source feeds omit diacritics. Keep language-specific phrase dictionaries explicit and versioned; do not translate full publisher text or classify based on inferred sentiment. Every emitted label retains its matched phrase as evidence basis. Unknown language/ambiguous wording should produce no event label rather than a guess. Regression fixtures include positive cases and unrelated/review-only negative controls.
+
+Ownership collector adapter remains preparation-only until an owner-approved source and onboarding capability are selected. Adapter interface proposal:
+- `capability_id`, `source_id`, `adapter_version`, `rights_policy_id`;
+- `collect(task, cursor, issuer_identity)` -> source-native records + next cursor + source timestamps + coverage/status;
+- `normalize(record)` -> one or more immutable `ownership_observations` with exact issuer/listing/share-class and holder role;
+- `validate(observation)` -> schema, identifier, share-class, denominator, date, source-rights and duplicate checks;
+- `receipt(run_id, task_id)` -> counts, as-of range, source digest, cursor and explicit no-data/partial/error reason.
+
+Do not code a live adapter against a guessed source. Candidate sources must first be evaluated for public accessibility, legal entity and holder identifiers, nominee transparency, date semantics, historical coverage, rate limits, terms/retention, and whether the data can lawfully be displayed or redistributed. One source may support only one country or one ownership threshold; coverage gaps must remain explicit. Avoid deriving beneficial ownership from registered holder names alone.
+
+Proposed collector quality gates: exact source fixture replay; identity matching confidence; same-holder alias collision tests; multiple share classes; nominee/custodian preservation; denominator changes; threshold-only filings; corrections and late filings; missing percentages; stale snapshots; pagination/cursor continuity; source outage; rights revocation; idempotent retry; and per-task receipts. Only after these pass should an owner-approved capability entitlement and bounded collection run be considered.
