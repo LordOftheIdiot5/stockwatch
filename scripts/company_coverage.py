@@ -10,7 +10,18 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 
-def coverage(snapshot, watch, profiles, *, reviewed_transitions=()):
+def configured_transitions(watch):
+    """Activate only reviewed transitions whose successor is already in the watchlist."""
+    config = json.loads(read("scripts/reviewed-corporate-actions.json"))
+    if config["schema"] != 1:
+        raise ValueError("unknown transition configuration")
+    ids = {r["ticker"] for r in watch["tickers"]}
+    return tuple(r for r in config["transitions"] if r["ticker"] in ids)
+
+
+def coverage(snapshot, watch, profiles, *, reviewed_transitions=None):
+    if reviewed_transitions is None:
+        reviewed_transitions = configured_transitions(watch)
     records = [r for file in ("listing-coverage-v1", "grid-listing-expansion-v1")
                for r in json.loads(read(f"data/{file}.json"))["records"]]
     groups = json.loads(read("scripts/reviewed-share-classes.json"))

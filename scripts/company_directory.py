@@ -1,12 +1,12 @@
 """One browsable company per reviewed group, preserving exact security routes."""
 import json
 from urllib.parse import quote
-from company_coverage import coverage, read
+from company_coverage import coverage, read, configured_transitions
 from sync_onboarding_registry import listed_row
 
 
-def project(snapshot, watch, profiles, *, reviewed_transitions=()):
-    reviewed_transitions = tuple(reviewed_transitions)
+def project(snapshot, watch, profiles, *, reviewed_transitions=None):
+    reviewed_transitions = tuple(configured_transitions(watch) if reviewed_transitions is None else reviewed_transitions)
     totals = coverage(snapshot, watch, profiles, reviewed_transitions=reviewed_transitions)
     if totals != snapshot['companyCoverage']:
         raise ValueError('inconsistent signed generation or counts')

@@ -37,6 +37,7 @@ class DirectoryTests(unittest.TestCase):
            corporateActionSource='https://www.euronext.com/en/about/media/euronext-press-releases/cadeler-plc-lists-euronext')
   w['tickers'][w['tickers'].index(old)]=row
   d=cd.project(S,w,P,reviewed_transitions=[row])
+  self.assertEqual(d,cd.project(S,w,P))
   self.assertEqual(d['coverage'],S['companyCoverage'])
   self.assertEqual(len(d['companies']),len(build()['companies']))
   c=next(r for r in d['companies'] if r['id']=='CDLR.OL')
