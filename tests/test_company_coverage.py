@@ -36,3 +36,32 @@ class Coverage(unittest.TestCase):
         self.records[1]["name"]="Different business"
         with self.assertRaises(ValueError):
             self.result()
+
+
+    def transition_fixture(self):
+        row = dict(ticker="D", isin="GB00BN49H029", previousTicker="A",
+                   previousIsin="DK0061412772", effectiveDate="2026-11-05",
+                   historyPolicy="separate_predecessor_security",
+                   corporateActionSource="https://example.org/action")
+        self.groups = []
+        self.watch[0] = row.copy()
+        return row
+
+    def test_reviewed_successor_preserves_count(self):
+        row = self.transition_fixture()
+        result = reconcile(self.snapshot,self.watch,self.profiles,self.records,self.groups,
+                           reviewed_transitions=[row])
+        self.assertEqual(result["total"],5)
+        self.assertEqual(self.records[0]["id"],"A")
+
+    def test_unreviewed_successor_rejected(self):
+        self.transition_fixture()
+        with self.assertRaises(ValueError):
+            self.result()
+
+    def test_successor_evidence_mismatch_rejected(self):
+        row = self.transition_fixture()
+        self.watch[0]["isin"] = "different"
+        with self.assertRaises(ValueError):
+            reconcile(self.snapshot,self.watch,self.profiles,self.records,self.groups,
+                      reviewed_transitions=[row])

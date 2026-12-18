@@ -1,6 +1,7 @@
 """Project Stockwatch's reviewed company coverage without changing price or map identities."""
 import json
 from pathlib import Path
+from corporate_action_identity import selection_aliases
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,7 +17,7 @@ def coverage(snapshot, watch, profiles):
     return reconcile(snapshot, watch["tickers"], profiles["companies"], records, groups)
 
 
-def reconcile(snapshot, tickers, profiles, records, groups):
+def reconcile(snapshot, tickers, profiles, records, groups, *, reviewed_transitions=()):
     """Use exact, reviewed links only. Count active companies once across listing classes."""
     names = {r["id"]: r["name"] for r in records}
     if len(names) != len(records) or len(names) != snapshot["baseline"]["count"]:
@@ -30,6 +31,21 @@ def reconcile(snapshot, tickers, profiles, records, groups):
             raise ValueError("review share class links")
         aliases[alias] = anchor
         anchors.add(anchor)
+
+    # Explicit review input only; never infer a transition from ticker similarity.
+    transitions = selection_aliases(reviewed_transitions, [r["ticker"] for r in tickers])
+    successors = {new: old for old, new in transitions.items()}
+    if (len(successors) != len(transitions)
+            or any(old not in names or old in aliases or old in anchors
+                   or new in names for old, new in transitions.items())):
+        raise ValueError("invalid baseline transition")
+    watch_by_id = {r["ticker"]: r for r in tickers}
+    for row in reviewed_transitions:
+        current = watch_by_id[row["ticker"]]
+        if current.get("onboarding") or any(current.get(k) != row[k] for k in
+                ("isin", "previousTicker", "previousIsin", "effectiveDate",
+                 "historyPolicy", "corporateActionSource")):
+            raise ValueError("transition evidence mismatch")
 
     active = {a["id"]: a["kind"] for a in snapshot["added"] if a["status"] == "enabled"}
     if len(active) != sum(a["status"] == "enabled" for a in snapshot["added"]):
@@ -57,7 +73,7 @@ def reconcile(snapshot, tickers, profiles, records, groups):
                 pool.add(admission)
             elif kind == "unlisted":
                 pool.add(key)
-            elif key not in names:
+            elif key not in names and key not in successors:
                 raise ValueError("unknown baseline ticker")
         for admission, existing in links.items():
             if active[admission] == kind:
