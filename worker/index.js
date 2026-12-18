@@ -22,13 +22,13 @@ export default {async fetch(request,env){const url=new URL(request.url);const pa
   const limit=Math.min(100,Math.max(1,+url.searchParams.get('limit')||50));
   const ticker=(url.searchParams.get('ticker')||'').trim().slice(0,40),kind=url.searchParams.get('type')||'',before=url.searchParams.get('before')||'';
   if(kind&&!EVENT_TYPES.has(kind))return json({error:'invalid_type'},400);
-  if(before&&!/^20\\d\\d-\\d\\d-\\d\\d(?:T[0-9:]+Z)?$/.test(before))return json({error:'invalid_before'},400);
+  if(before&&!/^20\d\d-\d\d-\d\d(?:T[0-9:]+Z)?$/.test(before))return json({error:'invalid_before'},400);
   let sql='SELECT e.event_id AS eventId,e.news_item_id AS newsItemId,e.ticker,e.event_type AS eventType,e.classifier_version AS classifierVersion,e.evidence_basis AS evidenceBasis,e.lifecycle_status AS lifecycleStatus,e.corrects_news_item_id AS correctsNewsItemId,e.classified_at AS classifiedAt,n.headline,n.original_url AS url,n.published_at AS published FROM classified_events e JOIN news_items n ON n.id=e.news_item_id WHERE 1=1';const args=[];
   if(ticker){sql+=' AND e.ticker=?';args.push(ticker)}if(kind){sql+=' AND e.event_type=?';args.push(kind)}if(before){sql+=' AND e.classified_at<?';args.push(before)}sql+=' ORDER BY e.classified_at DESC,e.event_id DESC LIMIT ?';args.push(limit);
   try{const out=await env.DB.prepare(sql).bind(...args).all();return json({items:out.results||[],count:out.results?.length||0,limit})}catch{return json({error:'event_store_unavailable'},503)}
  }
  if(path==='/api/events/ingest'&&request.method==='POST'){
-  const secret=String(env.NEWS_INGEST_TOKEN||'').replace(/^\\uFEFF+/, '').trim();if(!secret)return json({error:'not_configured'},503);
+  const secret=String(env.NEWS_INGEST_TOKEN||'').replace(/^\uFEFF+/, '').trim();if(!secret)return json({error:'not_configured'},503);
   if((request.headers.get('authorization')||'')!==`Bearer ${secret}`)return json({error:'forbidden'},403);
   if(+(request.headers.get('content-length')||0)>450000)return json({error:'too_large'},413);
   let payload;try{const raw=await request.text();if(new TextEncoder().encode(raw).length>450000)return json({error:'too_large'},413);payload=JSON.parse(raw)}catch{return json({error:'invalid_json'},400)}
