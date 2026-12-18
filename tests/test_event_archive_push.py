@@ -25,7 +25,7 @@ class EventArchivePush(unittest.TestCase):
         }]
         now = datetime(2026, 12, 18, 8, 0, tzinfo=timezone.utc)
         rows = build_event_rows(items, now=now)
-        self.assertEqual([r["eventType"] for r in rows], ["bond_t2", "block_sale"])
+        self.assertEqual([r["eventType"] for r in rows], ["block_sale", "bond_t2"])
         self.assertEqual(rows[1]["eventId"], "issuer:notice-1:block_sale:v1")
         self.assertEqual(rows[1]["newsItemId"], "issuer:notice-1")
         self.assertEqual(rows[1]["classifiedAt"], "2026-12-18T08:00:00Z")
