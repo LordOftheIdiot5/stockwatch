@@ -149,3 +149,47 @@ Current `sw2/menu-v2.js` has six groups: Overview, Markets, Companies, News & fi
 8. Browser acceptance desktop/mobile, light/dark, empty/error/stale/rights states, navigation and console.
 
 No new schedules, increased polling, new paid sources, credentials, production writes, D1/Worker mutations, deployment, publication, company admission or restricted Sentinel data access are included in this plan. Any such action requires its existing separate approval.
+
+
+### H. Collection, background processing and durable persistence (required architecture)
+
+The Market Event Engine is not complete when a headline is classified in a GitHub Actions workspace. It must have a traceable, idempotent path into durable storage and a read API. Reuse the existing NewsWeb/MFN/SEC collectors, existing scheduled Stockwatch scan, existing authenticated `/api/news/ingest` Worker, existing D1 `news_items` archive and existing private R2 archive/receipt infrastructure. Do not create a parallel collector or duplicate Worker/database.
+
+**Collector layer**
+- Existing source adapters remain responsible for retrieval and source-specific rate/rights limits. Preserve raw source identifiers, original URLs, publication timestamps, source issuer codes and original headline; do not scrape/store publisher article bodies where prohibited.
+- Existing scheduled scan remains the orchestrator for current sources. No new schedule or increased polling is part of this task. A separate Cloudflare Worker consumer/queue is only a future option if measured throughput/latency requires it and owner approval is recorded.
+- Each collector emits a normalized source observation envelope: `observation_id`, `source_id`, `source_record_id`, `canonical_issuer_id` (nullable until matched), `instrument_id` (nullable), `source_published_at_raw`, `source_timezone`, `published_at_utc`, `observed_at_utc`, `retrieved_at_utc`, `source_url`, `raw_headline`, `content_hash`, `rights_policy_id`, `collector_version`, and validation status. Missing identities remain null, never guessed.
+
+**Processing layer**
+- Deterministic normalization and identity matching precede event classification. Event candidates retain classifier version, matched phrase/basis, language, identity tier and confidence category. A headline label is not verification.
+- Corrections create a new immutable version linked to the prior source record/event. Replays are idempotent by stable source + record ID; a better identity match may enrich a record without overwriting original source evidence.
+- Enrichment that requires additional data (ownership percentages, market ADV, exchange calendar) is a separate bounded join to already-authorized datasets. Missing, stale or incompatible denominators remain null with explicit status.
+
+**Storage responsibilities**
+- Git-backed monthly archives remain the durable public-source metadata fallback and reproducible build input; never rely on ephemeral runner files.
+- Existing Stockwatch D1 Worker is the query/index layer for public-eligible news metadata. Its current `/api/news/ingest` contract accepts headline metadata (`news`/`disclosure`), is authenticated with the existing Worker secret, and writes to existing `news_items`; current schema does not yet store structured event fields. Extend the existing table/API through an additive, versioned migration after schema/readback review; preserve existing first-insert payload and idempotent upsert semantics. Do not silently alter the current ingestion contract.
+- Proposed additive D1 entities: `source_observations` (stable source IDs and provenance), `classified_events` (event ID, canonical issuer ID, event type, classifier version, evidence basis, lifecycle and correction links), `event_observation_links` (many-to-many evidence), `ownership_observations` (dated holder/issuer/share-class facts), and bounded indexes by issuer/time/type. Prefer normalized tables and explicit foreign keys; avoid one giant JSON blob and avoid duplicating full headline data already in `news_items`.
+- Existing private R2 remains for rights-cleared immutable source snapshots and large historical evidence where permitted, addressed by content hash and accompanied by manifests/checksums/retention policy. D1 stores searchable metadata, current projections, relationships and pointers, not bulk raw article bodies or an unrestricted market-data warehouse. Existing private archive index infrastructure is separate from the public news D1; do not mix databases or bindings.
+- Public display, private retention, derived analytics and commercial/API redistribution are distinct rights flags. A technically accessible record is not automatically storable or publishable. Restricted Sentinel case material never enters Stockwatch public D1/R2 projections or Nordl One user widgets.
+
+**Background Worker / queue responsibilities**
+- Current scheduled GitHub Actions scan is the collector/orchestrator; current Cloudflare Worker provides authenticated ingestion and read endpoints. Keep those roles distinct: do not move collection into a new Worker merely for architectural fashion.
+- If future measured need justifies asynchronous processing, use one bounded queue consumer to validate envelope, deduplicate, persist immutable observation, classify, write event links and update a rebuildable current projection. Require retry limits, dead-letter/quarantine, replay cursor, backpressure, idempotency keys, per-source budgets and observable freshness. No automatic retries for authorization/rate-limit failures.
+- Worker handlers must enforce authentication on writes, least privilege, payload and batch bounds, schema validation, request timeouts, no secret logging, no public access to private evidence, and explicit 4xx/5xx behavior. Read endpoints expose only public-eligible projections and carry source/observed timestamps plus stale/unavailable status.
+
+**Read path and dashboard**
+- Stockwatch pages and Nordl One widgets consume the same versioned read contract keyed by canonical issuer ID. Public static snapshots remain a last-known-good fallback; account-specific company selections and widget layout are stored separately in the existing Nordl One account/dashboard service, not in Stockwatch public D1.
+- My Companies stores canonical issuer IDs and optional explicit listing/share-class IDs, user sector selections, widget configuration and layout version. It does not copy market/event data into user records. Dashboard reads join user selection to shared public intelligence. New companies become selectable through the canonical directory without rewriting existing dashboards.
+
+**Database and collector acceptance**
+1. Inspect actual Worker bindings, D1 database identity, schema, migrations, existing writer concurrency and current archive receipts before any schema change.
+2. Offline fixtures test schema migration, foreign keys, uniqueness, correction links, null handling, exact source timestamps, rights gating, and replay idempotency.
+3. Test authenticated ingest against a local/isolated D1 fixture; unauthorized, malformed, oversize, duplicate and rate-limited cases must not mutate storage.
+4. Test one approved bounded canary only after separate owner approval: immutable R2 object/manifest first where applicable, D1 write, exact readback, replay with no duplicate rows, health/freshness check and restore/rebuild path. No production write is authorized by this plan.
+5. Verify the existing Git monthly archive still works if D1 is unavailable; the dashboard must show last-known-good with its real observation time, not pretend the latest scan is a fresh source observation.
+6. Measure Worker CPU, D1 rows read/written, storage, egress, query latency, retry volume and archive growth before considering additional queues, schedules or services.
+
+**Current verified baseline versus planned work**
+- Existing: NewsWeb/MFN/SEC collectors; scheduled GitHub Actions orchestration; Git monthly news archives; authenticated Cloudflare Worker `/api/news/ingest`; D1 `news_items` schema and read endpoint; existing private R2 archive/receipt infrastructure.
+- Not yet implemented in this workstream: structured event persistence in D1, normalized source-observation tables, ownership-observation tables, event correction/link tables, event query endpoints, async queue consumer, and account-backed My Companies persistence integration.
+- This distinction is mandatory in status reporting. Do not claim that adding `eventTypes` to a generated news record means those fields have been stored in D1 or exposed through the API.
