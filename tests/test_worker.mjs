@@ -86,7 +86,15 @@ test('event ingestion deduplicates event IDs and writes bounded idempotent batch
 
 test('event read endpoint filters by issuer and event type with bounded result size',async()=>{
  let sql='',args=[];
- const DB={prepare(q){sql=q;return {bind(...v){args=v;return {all:async()=>({results:[{eventId:'e1',ticker:'INSTA.OL',eventType:'block_sale'}]})}}}};
+ const DB={
+  prepare(q){
+   sql=q;
+   return {bind(...v){
+    args=v;
+    return {all:async()=>({results:[{eventId:'e1',ticker:'INSTA.OL',eventType:'block_sale'}]})};
+   }};
+  }
+ };
  const response=await worker.fetch(req('/api/events?ticker=INSTA.OL&type=block_sale&limit=999'),{DB});
  assert.equal(response.status,200);const body=await response.json();assert.equal(body.count,1);assert.equal(body.limit,100);
  assert.match(sql,/JOIN news_items/);assert.deepEqual(args,['INSTA.OL','block_sale',100]);
