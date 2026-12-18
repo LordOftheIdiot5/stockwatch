@@ -2,6 +2,7 @@ import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from news_quality import annotate,summary
+from news_drivers import classify_events
 class Drivers(unittest.TestCase):
     def row(self,title,**fields):
         return {"id":title,"headline":title,"ticker":"FRO.OL","name":"Frontline","type":"news","match":"name_mentioned","published":"2026-11-18T10:00:00Z","url":"https://example.com/news",**fields}
@@ -63,19 +64,18 @@ class Drivers(unittest.TestCase):
 
 
     def test_nordic_language_event_aliases(self):
-        rows = annotate([
-            self.row("Instabank: riktad emission announced", ticker="INSTA.OL", name="Instabank", relevance="strong"),
-            self.row("Instabank: närstående företag köper aktier", ticker="INSTA.OL", name="Instabank", relevance="strong"),
-            self.row("Instabank: rättelse av Tier 2 obligationer", ticker="INSTA.OL", name="Instabank", relevance="strong"),
-            self.row("Instabank: SB1 höjer rekommendation och riktkurs", ticker="INSTA.OL", name="Instabank", relevance="strong"),
-            self.row("Instabank: accelerated bookbuilding", ticker="INSTA.OL", name="Instabank", relevance="strong"),
-        ])
-        kinds = [{e["type"] for e in row["eventTypes"]} for row in rows]
-        self.assertIn("placement", kinds[0])
-        self.assertIn("pdmr_associated_entity_trade", kinds[1])
-        self.assertTrue({"disclosure_correction", "bond_t2"} <= kinds[2])
-        self.assertTrue({"analyst_rating_revision", "analyst_target_revision"} <= kinds[3])
-        self.assertIn("accelerated_bookbuild", kinds[4])
+        headlines = [
+            ("Instabank: riktad emission announced", {"placement"}),
+            ("Instabank: närstående företag köper aktier", {"pdmr_associated_entity_trade"}),
+            ("Instabank: rättelse av Tier 2 obligationer", {"disclosure_correction", "bond_t2"}),
+            ("Instabank: SB1 höjer rekommendation och riktkurs", {"analyst_rating_revision", "analyst_target_revision"}),
+            ("Instabank: accelerated bookbuilding", {"accelerated_bookbuild"}),
+        ]
+        for headline, expected in headlines:
+            with self.subTest(headline=headline):
+                found = {e["type"] for e in classify_events({"relevance": "strong"}, headline)}
+                self.assertTrue(expected <= found)
+
 
     def test_event_taxonomy_does_not_classify_unrelated_or_review_headlines(self):
         rows = annotate([
