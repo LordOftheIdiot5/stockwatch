@@ -133,3 +133,13 @@ test('ownership read endpoint requires an issuer or holder and bounds results',a
  assert.equal(response.status,200);const body=await response.json();assert.equal(body.count,1);assert.equal(body.limit,100);
  assert.match(sql,/FROM ownership_observations/);assert.deepEqual(args,['listing:XOSL:INSTA',100]);
 });
+
+test('ownership ingestion rejects impossible dates and non-HTTPS source URLs',async()=>{
+ let touched=0;const DB={prepare(){touched++;throw Error('must not write')}};
+ const base={observationId:'bad-date',issuerId:'listing:XOSL:INSTA',holderName:'Holder',holderRole:'direct_registered',shares:100,ownershipPercent:null,asOfDate:'2026-02-30',sourceId:'register',sourceUrl:'https://issuer.example/register',confidence:'verified_primary',rightsPolicyId:'public-register',collectedAt:'2026-12-18T08:00:00Z'};
+ for(const observation of [base,{...base,observationId:'bad-url',asOfDate:'2026-02-28',sourceUrl:'http://issuer.example/register'}]){
+  const response=await worker.fetch(req('/api/ownership/ingest',{method:'POST',headers:{authorization:'Bearer secret'},body:JSON.stringify({observations:[observation]})}),{DB,NEWS_INGEST_TOKEN:'secret'});
+  assert.equal(response.status,400);
+ }
+ assert.equal(touched,0);
+});
