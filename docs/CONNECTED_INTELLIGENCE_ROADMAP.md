@@ -217,3 +217,16 @@ Acceptance requirements:
 - Reconcile total enabled registry entries, canonical directory membership, watchlist/unlisted representation and source-capability approvals; preserve nulls and explicit gaps.
 
 The event engine must be a default shared enrichment step for every eligible company, not an optional feature manually switched on one issuer at a time. New event types and future ownership observations should be added to the common schema/processing contract, while source-specific collectors are activated only through existing onboarding approvals.
+
+
+### J. Ownership observations — schema candidate and onboarding boundary
+
+A first additive schema candidate is provided in `database/0008_ownership_observations.sql`, following the repository's existing migration sequence: `0005_company_onboarding.sql` and `0006_onboarding_baseline.sql` already exist on main; event storage is therefore numbered `0007`. Never reuse migration numbers or assume filename order proves production application.
+
+The ownership observation model stores dated source facts rather than a mutable current-owner field. It separates issuer, listing and share-class identity; holder legal-entity identifiers; direct registered, indirect, nominee/custodian, beneficial-owner, associated-entity and unknown roles; shares and/or percentage with optional denominator; as-of date versus publication/retrieval dates; source record and URL; confidence; rights-policy identifier; and supersession links. Nominee positions are never promoted to beneficial ownership without evidence. Unknown values remain null. New snapshots supersede by link and do not overwrite old observations.
+
+Onboarding currently defines 13 capabilities in `worker/onboarding/identity.js`; none is explicitly named ownership. Do not silently add a fourteenth capability or pretend ownership collection is already wired. A future owner-approved change should decide whether ownership belongs under the existing `issuer_identity` capability or warrants a dedicated capability with an approved source/adapter, entitlement, cadence, backfill scope and collector. Until that decision and source rights approval, the schema is offline-only and no ownership collection runs.
+
+Required ownership collector contract once approved: consume only due onboarding tasks with a valid entitlement; retrieve public source records within per-source rate/rights limits; emit one observation per dated holder/security fact; retain source-native holder classification; do not resolve nominees to beneficial owners by name similarity; validate share denominator and share class; store source timestamps separately; submit through the existing authenticated ingestion pattern; produce task receipt and exact count/digest; preserve last-known-good on source outage. Do not introduce a new recurring schedule or source activation in this PR.
+
+Migration acceptance must run `0001_core.sql`, existing onboarding `0005_company_onboarding.sql` and `0006_onboarding_baseline.sql`, then `0007_classified_events.sql` and `0008_ownership_observations.sql` in an offline SQLite fixture. Verify all original tables remain, migration replay is safe, foreign keys and constraints work, nominee/beneficial distinctions survive, null values remain null, and multiple dated snapshots are append-only. Production migrations remain separately approval-gated.
