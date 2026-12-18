@@ -10,11 +10,11 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 
-def coverage(snapshot, watch, profiles):
+def coverage(snapshot, watch, profiles, *, reviewed_transitions=()):
     records = [r for file in ("listing-coverage-v1", "grid-listing-expansion-v1")
                for r in json.loads(read(f"data/{file}.json"))["records"]]
     groups = json.loads(read("scripts/reviewed-share-classes.json"))
-    return reconcile(snapshot, watch["tickers"], profiles["companies"], records, groups)
+    return reconcile(snapshot, watch["tickers"], profiles["companies"], records, groups, reviewed_transitions=reviewed_transitions)
 
 
 def reconcile(snapshot, tickers, profiles, records, groups, *, reviewed_transitions=()):
@@ -33,6 +33,7 @@ def reconcile(snapshot, tickers, profiles, records, groups, *, reviewed_transiti
         anchors.add(anchor)
 
     # Explicit review input only; never infer a transition from ticker similarity.
+    reviewed_transitions = tuple(reviewed_transitions)
     transitions = selection_aliases(reviewed_transitions, [r["ticker"] for r in tickers])
     successors = {new: old for old, new in transitions.items()}
     if (len(successors) != len(transitions)

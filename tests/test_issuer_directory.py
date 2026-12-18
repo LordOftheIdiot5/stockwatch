@@ -28,6 +28,23 @@ class DirectoryTests(unittest.TestCase):
   for r in S['listingRevision']['rows']:
    self.assertEqual(next(c for c in listed if c['id']==r['id'])['isin'],r['isin'])
   self.assertNotIn('sourceUrl',json.dumps(d))
+ def test_reviewed_cadeler_projection(self):
+  w=copy.deepcopy(W)
+  old=next(r for r in w['tickers'] if r['ticker']=='CADLR.OL')
+  row=dict(ticker='CDLR.OL',name='Cadeler plc',sector=old['sector'],mic='XOSL',
+           isin='GB00BN49H029',previousTicker='CADLR.OL',previousIsin='DK0061412772',
+           effectiveDate='2026-11-05',historyPolicy='separate_predecessor_security',
+           corporateActionSource='https://www.euronext.com/en/about/media/euronext-press-releases/cadeler-plc-lists-euronext')
+  w['tickers'][w['tickers'].index(old)]=row
+  d=cd.project(S,w,P,reviewed_transitions=[row])
+  self.assertEqual(d['coverage'],S['companyCoverage'])
+  self.assertEqual(len(d['companies']),len(build()['companies']))
+  c=next(r for r in d['companies'] if r['id']=='CDLR.OL')
+  self.assertEqual(c['listingIds'],['CDLR.OL'])
+  self.assertEqual(c['selectionAliases'],['CADLR.OL'])
+  self.assertEqual(c['previousSecurity']['isin'],'DK0061412772')
+  self.assertNotIn('CADLR.OL',[r['id'] for r in d['companies']])
+  self.assertNotIn('BBG00Y3JQ2N2',c['aliases'])
  def test_drift(self):
   for key in ('listed','unlisted','total'):
    s=copy.deepcopy(S);s['companyCoverage'][key]+=1

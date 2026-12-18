@@ -5,8 +5,9 @@ from company_coverage import coverage, read
 from sync_onboarding_registry import listed_row
 
 
-def project(snapshot, watch, profiles):
-    totals = coverage(snapshot, watch, profiles)
+def project(snapshot, watch, profiles, *, reviewed_transitions=()):
+    reviewed_transitions = tuple(reviewed_transitions)
+    totals = coverage(snapshot, watch, profiles, reviewed_transitions=reviewed_transitions)
     if totals != snapshot['companyCoverage']:
         raise ValueError('inconsistent signed generation or counts')
     active = {r['id']: r for r in snapshot['added'] if r['status'] == 'enabled'}
@@ -22,6 +23,19 @@ def project(snapshot, watch, profiles):
             if any(r.get(k) != expected[k] for k in ('ticker','isin','mic','name','sector')):
                 raise ValueError('security projection drift')
             securities[r['ticker']] = r
+    # Replace only the active directory projection, never the baseline records.
+    historical = {}
+    for transition in reviewed_transitions:
+        old, new = transition["previousTicker"], transition["ticker"]
+        if old in links or any(r["id"] == old for r in snapshot["listingRevision"]["rows"]):
+            raise ValueError("transition requires signed link revision")
+        previous = securities.pop(old)
+        current = next(r for r in watch["tickers"] if r["ticker"] == new)
+        securities[new] = current.copy()
+        historical[new] = dict(ticker=old, isin=transition["previousIsin"],
+                               figi=previous.get("figi"),
+                               effectiveDate=transition["effectiveDate"],
+                               historyPolicy=transition["historyPolicy"])
     rows = {}
 
     def add(key, data, kind, listing_ids):
@@ -50,6 +64,9 @@ def project(snapshot, watch, profiles):
             rows[anchor]['members'].append(links[alias])
     for data in profiles['companies']:
         add(data['id'], data, 'unlisted', [])
+    for key, previous in historical.items():
+        rows[key]['previousSecurity'] = previous
+        rows[key]['selectionAliases'] = [previous['ticker']]
     for row in rows.values():
         labels = [*row['aliases'], row['isin'], securities.get(row['id'], {}).get('figi')]
         row['aliases'] = list(dict.fromkeys(x for x in labels if x and x != row['name']))
