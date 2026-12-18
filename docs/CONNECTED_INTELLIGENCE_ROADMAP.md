@@ -91,3 +91,61 @@ This release is measured **only** by newly published, source-dated, authorized p
 - Price coverage of **152/500** is unchanged. This is usable source observation extraction, not source license approval. Euronext delayed terms: https://marketdata.euronext.com/data-reporting-service/trades-file — right to Use freely except distribution; an agreement is necessary if distribution commercially benefits Stockwatch. Private retention must follow the R2 review gate; public publication must follow the display grant; commercial dataset resale is a separate permission.
 - Next: configure a legally reviewed internal retention scope for Euronext and capture two successive completed sessions in private R2; establish separately public website display permission, then add a properly labelled last-eligible-trade importer (never call this exchange's official daily close). Do not promote sources to public based merely on a successful technical parse.
 - Cboe is replacing its legacy delayed download with a new delayed transparency feed; migration parallel-run ends **27 November 2026** (official notice: https://www.cboe.com/europe/equities/notices/182428/release_notes/). Legacy website files may prohibit commercial use independently of the EOD distribution exemption. Check new file source and terms before wiring it to any public price pipeline.
+
+
+## Market Event + Ownership Intelligence and My Companies extension — 2026-12-18
+
+This extends the existing connected-intelligence architecture; it does not create a second collector, source registry, company directory, or dashboard persistence service. Existing public/private rights boundaries remain mandatory. This section is a design/implementation plan, not a claim of shipped functionality.
+
+### A. Market Event Engine (extend existing scanner)
+
+Current foundation: `.github/workflows/scan.yml`, `scripts/sources.py`, `scripts/scan.py`, `scripts/news_quality.py`, existing issuer-code matching, event scoring, deduplication, archives and alerting. Existing NewsWeb and MFN collection limits and schedules remain unchanged until separately approved.
+
+Add deterministic structured event types on the existing disclosure/news records:
+- `major_holder_exit`, `major_holder_increase`, `block_sale`, `accelerated_bookbuild`, `placement`, `rights_issue`, `buyback`;
+- `pdmr_trade`, `pdmr_associated_entity_trade`, `insider_notification_correction`;
+- `bond_at1`, `bond_t2`, `bond_senior`, `capital_adequacy_update`;
+- `analyst_rating_revision`, `analyst_target_revision`, `profit_warning`, `guidance_change`, `takeover`, `trading_halt`, `disclosure_correction`.
+
+Each event must retain raw source ID/URL, source, source issuer code, canonical issuer ID, raw headline/body reference, raw timestamp and timezone, normalized UTC timestamp, exchange-local timestamp, observed/scan timestamp, event date, event type, confidence, source authority, correction relationship, and rights/retention flags. Never overwrite the original announcement when corrected; link versions using `corrects_event_id` / `supersedes_event_id`.
+
+Lifecycle: `observed -> identity_matched -> classified -> corroborated -> updated/corrected -> closed`. Keep source authority separate from event materiality. A classifier must not infer seller, buyer, allocation, beneficial ownership, inside-information possession, motive, or misconduct from matching date/price/venue alone.
+
+### B. Exchange session context
+
+Normalize source timestamps without losing originals. Join to a versioned exchange calendar and classify event timing as pre-market, continuous session, closing auction, post-close, pre-open, opening auction, or market holiday. Display next scheduled trading opportunity where calendar data is verified. Keep placement price distinct from exchange OHLC and distinguish announcement time from transaction execution, allocation, settlement and PDMR notification times.
+
+### C. Ownership Intelligence (new normalized model using existing identity architecture)
+
+Ownership observations require canonical issuer ID; holder legal-entity ID plus LEI/org number when available; holder name and aliases; relationship type (direct, indirect, nominee/custodian, beneficial, associated person/entity, unknown); shares; percentage; share class/ISIN; as-of date; publication date; source and source URL; confidence; rights; and explicit unknown/null states. Do not promote a registered nominee position to beneficial ownership without evidence.
+
+Derived measures: top-1/top-5/top-10 concentration; holder concentration changes between dated snapshots; stake divided by comparable average daily volume; turnover/float metrics only when denominator, period, share class and source are compatible. Structural concentration/liquidity risk is not a prediction that an owner will sell.
+
+### D. Instabank historical acceptance fixture
+
+Use only public, rights-cleared evidence. Test cases include the 16 Dec 2026 Kistefos contemplated secondary block sale, 17 Dec completed sale, 16 Nov 2026 Tier 2 headline correction, and 17 Dec Kaare Berntsen AS corrected PDMR filing. Preserve source-local timestamps and UTC conversions. Assertions: corrected filing links to prior filing; AT1 and Tier 2 remain distinct instruments; placement price is not exchange close; PDMR-associated purchase remains a separate transaction with unknown counterparty/allocation; reported formal mandate timing is attributed to secondary reporting and exact time remains unknown. Include negative tests preventing unsupported causal or misconduct conclusions.
+
+### E. My Companies (upgrade existing watchlist; do not replace)
+
+Existing `overview-watchlist-v99.js` reads browser-local keys `stockwatch-terminal-v31` and `stockwatch-v4-favorites`, max 100, and explicitly stores selections in this browser. Preserve backward-compatible local fallback. Target authenticated account-backed selections using the existing Nordl One account/dashboard persistence contract after inspecting its actual schema and APIs; do not invent a new account database or disturb saved layouts.
+
+Selections use canonical issuer IDs, not ticker strings alone. Support individual companies and sector/category collections; avoid duplicate issuers across multiple listings while allowing explicit listing/share-class selection when needed. Newly admitted canonical companies become selectable automatically. Users can choose widgets and layout per dashboard; saved selections and layouts survive sign-out/sign-in and browser/device changes once account sync is implemented and accepted.
+
+Initial widget catalogue: price/history with source and as-of time; financial performance; ownership/concentration; insider/PDMR activity; analyst revisions; news/filings; material events; market-impact studies; intelligence maps; coverage/freshness. Each widget must show unavailable/stale/rights-restricted states honestly.
+
+### F. Menu and category integration
+
+Current `sw2/menu-v2.js` has six groups: Overview, Markets, Companies, News & filings, Real economy, Data. Existing Real economy already contains Materials, Housing, Shipping, Aviation, Road & Railroads and Medicine. Audit all current routes before adding destinations. Banking and Insurance should use existing sector/category taxonomy and avoid duplicate pages. Infrastructure should reuse existing Road & Railroads, Grid & energy, Materials and relevant telecom/network equipment coverage; create a dedicated page only if inventory confirms a distinct useful workflow. Do not add duplicate menu entries.
+
+### G. Acceptance gates
+
+1. Unit tests for deterministic event types, multilingual aliases, confidence, deduplication, correction linking and source-issuer matching.
+2. Historical replay of Instabank fixtures plus positive and negative controls across unrelated issuers.
+3. Timestamp/session tests across UTC/CET/CEST, auctions, after-hours, weekends and corrections.
+4. Ownership tests for nominee vs beneficial, partial data, nulls, share-class mismatches and incompatible ADV windows.
+5. Existing watchlist localStorage migration/backward-compatibility tests.
+6. Account sync tests against the actual Nordl One contract; verify existing saved dashboards remain intact.
+7. 555-company canonical-directory reconciliation and duplicate issuer/listing tests; newly admitted company availability.
+8. Browser acceptance desktop/mobile, light/dark, empty/error/stale/rights states, navigation and console.
+
+No new schedules, increased polling, new paid sources, credentials, production writes, D1/Worker mutations, deployment, publication, company admission or restricted Sentinel data access are included in this plan. Any such action requires its existing separate approval.
