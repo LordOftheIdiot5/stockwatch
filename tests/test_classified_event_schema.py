@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE = (ROOT / "database/0001_core.sql").read_text(encoding="utf-8")
-MIGRATION = (ROOT / "database/0005_classified_events.sql").read_text(encoding="utf-8")
+MIGRATION = (ROOT / "database/0007_classified_events.sql").read_text(encoding="utf-8")
 
 
 class ClassifiedEventSchema(unittest.TestCase):
