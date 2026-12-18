@@ -64,11 +64,11 @@ class Drivers(unittest.TestCase):
 
     def test_nordic_language_event_aliases(self):
         rows = annotate([
-            self.row("Instabank: riktad emission announced", ticker="INSTA.OL", name="Instabank"),
-            self.row("Instabank: närstående företag köper aktier", ticker="INSTA.OL", name="Instabank"),
-            self.row("Instabank: rättelse av Tier 2 obligationer", ticker="INSTA.OL", name="Instabank"),
-            self.row("Instabank: SB1 höjer rekommendation och riktkurs", ticker="INSTA.OL", name="Instabank"),
-            self.row("Instabank: accelerated bookbuilding", ticker="INSTA.OL", name="Instabank"),
+            self.row("Instabank: riktad emission announced", ticker="INSTA.OL", name="Instabank", relevance="strong"),
+            self.row("Instabank: närstående företag köper aktier", ticker="INSTA.OL", name="Instabank", relevance="strong"),
+            self.row("Instabank: rättelse av Tier 2 obligationer", ticker="INSTA.OL", name="Instabank", relevance="strong"),
+            self.row("Instabank: SB1 höjer rekommendation och riktkurs", ticker="INSTA.OL", name="Instabank", relevance="strong"),
+            self.row("Instabank: accelerated bookbuilding", ticker="INSTA.OL", name="Instabank", relevance="strong"),
         ])
         kinds = [{e["type"] for e in row["eventTypes"]} for row in rows]
         self.assertIn("placement", kinds[0])
