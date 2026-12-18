@@ -25,7 +25,7 @@ class Drivers(unittest.TestCase):
 
 
     def test_instabank_block_sale_is_structured_without_inference(self):
-        row = self.row("Kistefos sells its entire 23.7% stake in Instabank through an accelerated bookbuilding sale of existing shares")
+        row = self.row("Kistefos sells its entire 23.7% stake in Instabank through an accelerated bookbuilding sale of existing shares", ticker="INSTA.OL", name="Instabank")
         item = annotate([row])[0]
         types = {x["type"] for x in item["eventTypes"]}
         self.assertTrue({"accelerated_bookbuild", "major_holder_exit", "block_sale"} <= types)
@@ -33,13 +33,13 @@ class Drivers(unittest.TestCase):
         self.assertTrue(all("basis" in x for x in item["eventTypes"]))
 
     def test_pdmr_associated_entity_trade_is_distinguished(self):
-        row = self.row("Mandatory notification of trade by primary insider: company closely associated with chairman buys shares")
+        row = self.row("Instabank: mandatory notification of trade by primary insider; company closely associated with chairman buys shares", ticker="INSTA.OL", name="Instabank")
         item = annotate([row])[0]
         types = {x["type"] for x in item["eventTypes"]}
         self.assertTrue({"pdmr_trade", "pdmr_associated_entity_trade"} <= types)
 
     def test_tier_two_correction_is_not_misclassified_as_at1(self):
-        row = self.row("Correction: successful issuance of subordinated Tier 2 bonds")
+        row = self.row("Instabank correction: successful issuance of subordinated Tier 2 bonds", ticker="INSTA.OL", name="Instabank")
         item = annotate([row])[0]
         types = {x["type"] for x in item["eventTypes"]}
         self.assertIn("bond_t2", types)
@@ -48,8 +48,8 @@ class Drivers(unittest.TestCase):
 
     def test_at1_and_analyst_revisions_are_separate_event_types(self):
         rows = annotate([
-            self.row("Successful issuance of Additional Tier 1 AT1 bonds"),
-            self.row("SB1 upgrades Instabank to Buy and raises its price target"),
+            self.row("Instabank successful issuance of Additional Tier 1 AT1 bonds", ticker="INSTA.OL", name="Instabank"),
+            self.row("SB1 upgrades Instabank to Buy and raises its price target", ticker="INSTA.OL", name="Instabank"),
         ])
         self.assertIn("bond_at1", {x["type"] for x in rows[0]["eventTypes"]})
         self.assertNotIn("bond_t2", {x["type"] for x in rows[0]["eventTypes"]})
