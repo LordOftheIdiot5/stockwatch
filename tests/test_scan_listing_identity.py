@@ -36,6 +36,16 @@ class ScanIdentityTests(unittest.TestCase):
         self.assertEqual(unmatched["UCG.MI"], "venue_not_in_directory")
         self.assertEqual(doc["coverage"], {"listings": 4, "mic": 4, "figi": 1})
 
+    def test_cadeler_predecessor_never_matches_successor(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d, [{"ticker":"CDLR.OL","name":"Cadeler plc","mic":"XOSL",
+                             "isin":"GB00BN49H029","previousTicker":"CADLR.OL"}],
+                        [rec("BBG00Y3JQ2N2","CADLR","XOSL","CADELER A/S")])
+            doc = si.build(root)
+            self.assertEqual(doc["matched"], [])
+            self.assertEqual(doc["unmatched"][0]["listingId"], "CDLR.OL")
+            self.assertEqual(doc["unmatched"][0]["reason"], "no_directory_record")
+
     def test_names(self):
         self.assertTrue(si.names_agree("Ørsted", "ORSTED A/S"))
         self.assertTrue(si.names_agree("Höegh Autoliners", "HOEGH AUTOLINERS ASA"))

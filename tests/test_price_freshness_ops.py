@@ -27,6 +27,14 @@ class PriceFreshnessTests(unittest.TestCase):
   s["alerts"]=[a,news]
   self.assertEqual(current_alerts(s,now),[a,news])
 
+ def test_cadeler_predecessor_price_not_successor(self):
+  now=datetime(2026,11,17,1,tzinfo=timezone.utc)
+  old={"ticker":"CADLR.OL","date":"2026-11-16","close":10,"changePct":0,"volume":100}
+  watch={"tickers":[{"ticker":"CDLR.OL","previousTicker":"CADLR.OL","isin":"GB00BN49H029"}]}
+  result=coverage({"companies":[old],"alerts":[]},watch,{},now)
+  self.assertEqual(result["equities"]["unavailable"],1)
+  self.assertEqual(result["equities"]["comparable"],0)
+
  def test_baseline_excludes_stale_and_zero_volume(self):
   now=datetime(2026,11,17,1,tzinfo=timezone.utc)
   row={"close":10,"changePct":4,"date":"2026-11-16","volume":100}
