@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "generated": "2026-12-17T11:57:11+00:00",
+ "generated": "2026-12-18T05:56:04+00:00",
  "windowDays": 90,
- "lookups": 0,
+ "lookups": 1,
  "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. HQ checks verified legal identities, independent listing status and publication rights before admission.",
  "items": [
   {
@@ -284,6 +284,30 @@
     "status": "needs_human",
     "reason": "No unique active legal match",
     "checkedAt": "2026-12-16T16:20:53+00:00"
+   }
+  },
+  {
+   "key": "CONTRACTSAIRBUS",
+   "name": "ContractsAirbus SE",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "AIR.PA"
+   ],
+   "evidence": [
+    {
+     "headline": "Airbus and the Ministry of Defence: £4.7bn in ContractsAirbus SE - Action on Armed Violence",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5yNXFRTDE3cDhIeGpuallPZEE3d0daWUsyTGxacE44ZDJXTWpCcTNEVFpyWDI3NmNRNHBYdUZtNkVSd01GQ3cydUZ0WW1qazZ6d0hXamFUWmFZNmRHeWQyN2Y1S3VSd28ydzkzS2hpYw?oc=5",
+     "published": "2026-12-17",
+     "ticker": "AIR.PA"
+    }
+   ],
+   "firstSeen": "2026-12-18",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-18T05:56:02+00:00"
    }
   },
   {
@@ -649,37 +673,6 @@
     "isin": "DK0060083210",
     "reason": "identity or status evidence insufficient"
    }
-  },
-  {
-   "key": "SAPUTO",
-   "name": "Saputo Inc.",
-   "score": 0.3,
-   "articles": 1,
-   "tickerMentioned": true,
-   "coMentioned": [
-    "SAP.DE"
-   ],
-   "evidence": [
-    {
-     "headline": "Saputo Inc. (TSX:SAP) announces a share buyback for 22,504,748 shares, representing 5.73% of the issued share capital.",
-     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQVmhHRGdGb2FOcUhmNDBJQUFBUnVmVlZIbG5LdElkVHNZLUJ5WTFtazZrN1FnaUVQaTl6b1RmMWFlbm95RGpoNzlkdUQyMjlIRkdKclNEQUU0cWhSdUVGZC1WbGlLZXhFNnhPWXZoR3FzR1pOX0prcWU4SzZSTlByOUk2Z05wQjJSaXluRTBfd2VwTVNVUVc2UTl1d2dzWWlGMDhldDFvSDBCSTBrWlRNNlZoSzZzcjVXR01xWDl6X1RxbnQ4RGRYZlkyWG1fNm1RRXRNeUp1RGk5SG1YU3N4UjFENXcyUDltUG94Q1VOQ3RScURmUFE?oc=5",
-     "published": "2026-11-16",
-     "ticker": "SAP.DE"
-    }
-   ],
-   "firstSeen": "2026-12-13",
-   "resolution": {
-    "registrationStatus": "ISSUED",
-    "lei": "549300HH4U1DPY0TBT90",
-    "legalName": "SAPUTO INC.",
-    "country": "CA",
-    "registrationNumber": "283373-5",
-    "checkedAt": "2026-12-16T00:22:17+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
-    "status": "needs_human",
-    "isin": "US8029122046",
-    "reason": "incomplete or stale legal identity"
-   }
   }
  ],
  "resolutions": {
@@ -896,6 +889,11 @@
    "sourceUrl": "https://search.gleif.org/#/record/529900RGXD3CBR3BRU63",
    "status": "listed",
    "isin": "DK0060083210"
+  },
+  "CONTRACTSAIRBUS": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-18T05:56:02+00:00"
   }
  },
  "registryGeneration": 45
