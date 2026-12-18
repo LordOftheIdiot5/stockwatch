@@ -193,3 +193,27 @@ The Market Event Engine is not complete when a headline is classified in a GitHu
 - Existing: NewsWeb/MFN/SEC collectors; scheduled GitHub Actions orchestration; Git monthly news archives; authenticated Cloudflare Worker `/api/news/ingest`; D1 `news_items` schema and read endpoint; existing private R2 archive/receipt infrastructure.
 - Not yet implemented in this workstream: structured event persistence in D1, normalized source-observation tables, ownership-observation tables, event correction/link tables, event query endpoints, async queue consumer, and account-backed My Companies persistence integration.
 - This distinction is mandatory in status reporting. Do not claim that adding `eventTypes` to a generated news record means those fields have been stored in D1 or exposed through the API.
+
+
+### I. Mandatory onboarding integration — apply intelligence to every new company
+
+The existing onboarding path is already designed to propagate enabled companies into Stockwatch's canonical lists before the normal scan runs. Preserve and extend that path; do not create a second onboarding collector.
+
+Verified current sequence in `.github/workflows/scan.yml`:
+1. `scripts/sync_onboarding_registry.py --commit` runs first and syncs enabled signed-registry entries into the tracked universe.
+2. `scripts/scan.py` collects existing listing prices/news/disclosures for the now-current watchlist.
+3. `scripts/build_research_data.py` merges the scan output with retained records and runs `news_quality.annotate()`, which is where the new event taxonomy attaches to records.
+4. Existing archive ingestion pushes headline metadata to D1 through `scripts/push_archive.py`; this PR extends it to submit structured event rows after news rows are acknowledged.
+
+Therefore every newly enabled company that successfully enters the canonical watchlist is eligible for the same event classification and archive pipeline on the next scan, without a per-company event-engine configuration. This does NOT mean every possible source or dataset is automatically collected: onboarding's 13 research tasks, listed/unlisted distinction, source approvals, rights and capability-specific collector wiring remain controlling. Unlisted companies do not receive market-data tasks. No capability is collected until its source is approved and rights to collect/retain are confirmed.
+
+Acceptance requirements:
+- Add a synthetic offline listed company to a signed-registry fixture, run registry sync, and prove it appears in the watchlist before scan processing.
+- Feed a source-linked disclosure for that new issuer through existing identity matching and annotation; assert event types are attached.
+- Prove the archive uploader emits the event row with canonical source-news ID and ticker; verify news-first then event-second order.
+- Repeat the scan/upload and assert no duplicate news or event rows.
+- Repeat for an unlisted company and assert only its approved unlisted/news capabilities run; no price or market-data assumptions.
+- Verify a paused company is removed only from onboarding-created rows and does not erase unrelated tracked data or historical evidence.
+- Reconcile total enabled registry entries, canonical directory membership, watchlist/unlisted representation and source-capability approvals; preserve nulls and explicit gaps.
+
+The event engine must be a default shared enrichment step for every eligible company, not an optional feature manually switched on one issuer at a time. New event types and future ownership observations should be added to the common schema/processing contract, while source-specific collectors are activated only through existing onboarding approvals.
