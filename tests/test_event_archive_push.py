@@ -78,5 +78,21 @@ class EventArchivePush(unittest.TestCase):
                              [[{"eventId": "e"}]], key="events")
 
 
+
+    def test_existing_archive_upload_does_not_enable_event_writes(self):
+        from push_archive import main
+        item = {"id": "a", "ticker": "A", "eventTaxonomyVersion": 1,
+                "eventTypes": [{"type": "block_sale", "basis": "block sale"}]}
+        with patch.dict("os.environ", {"STOCKWATCH_ARCHIVE_URL": "https://example.test/api/news/ingest",
+                                      "STOCKWATCH_ARCHIVE_TOKEN": "a" * 64}), \
+             patch("push_archive.load_items", return_value=[item]), \
+             patch("push_archive.post_batches", return_value=1) as post:
+            main([])
+            self.assertEqual(post.call_count, 1)
+            self.assertEqual(post.call_args.kwargs["key"], "items")
+            post.reset_mock()
+            main(["--include-events"])
+            self.assertEqual([c.kwargs["key"] for c in post.call_args_list], ["items", "events"])
+
 if __name__ == "__main__":
     unittest.main()
