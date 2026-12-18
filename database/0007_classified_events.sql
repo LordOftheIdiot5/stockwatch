@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS classified_events (
     news_item_id TEXT NOT NULL REFERENCES news_items(id) ON DELETE CASCADE,
     ticker TEXT NOT NULL,
     event_type TEXT NOT NULL CHECK(event_type IN (
-        'accelerated_bookbuild','major_holder_exit','block_sale','placement',
+        'accelerated_bookbuild','major_holding_notification','major_holder_exit','block_sale','placement',
         'pdmr_trade','pdmr_associated_entity_trade','bond_at1','bond_t2',
         'disclosure_correction','analyst_rating_revision','analyst_target_revision'
     )),
