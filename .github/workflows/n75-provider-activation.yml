@@ -1,0 +1,25 @@
+name: N75 provider activation status
+on:
+  pull_request:
+    paths:
+      - 'scripts/provider_activation_n75.py'
+      - 'tests/test_provider_activation_n75.py'
+      - '.github/workflows/n75-provider-activation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tests/test_provider_activation_n75.py
+      - name: Read-only provider connectivity
+        env:
+          STOCKWATCH_OPENFIGI_KEY: ${{ secrets.STOCKWATCH_OPENFIGI_KEY }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+        run: python scripts/provider_activation_n75.py
