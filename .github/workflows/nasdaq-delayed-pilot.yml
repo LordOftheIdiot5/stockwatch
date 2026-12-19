@@ -1,0 +1,25 @@
+name: Nasdaq delayed display pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/nasdaq_delayed_display_pilot.py'
+      - 'scripts/nasdaq_delayed_pilot_identities.json'
+      - 'tests/test_nasdaq_delayed_display_pilot.py'
+      - '.github/workflows/nasdaq-delayed-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Focused delayed display tests
+        run: python -m unittest discover -s tests -p test_nasdaq_delayed_display_pilot.py -v
+      - name: One advertised official CSV schema probe (no trade retention)
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        run: python scripts/nasdaq_delayed_display_pilot.py --probe
