@@ -61,3 +61,85 @@ test('failed batch is not acknowledged',async()=>{
  const response=await worker.fetch(req('/api/news/ingest',{method:'POST',headers:{authorization:'Bearer secret'},body:JSON.stringify({items})}),{DB,NEWS_INGEST_TOKEN:'secret'});
  assert.equal(response.status,503);
 });
+
+
+test('event ingestion requires authentication and validates the complete event envelope',async()=>{
+ let touched=0;
+ const DB={prepare(){touched++;return {bind(){return {}}}},async batch(){touched++;return [{success:true}]}};
+ const event={eventId:'news-1:accelerated_bookbuild',newsItemId:'news-1',ticker:'INSTA.OL',eventType:'accelerated_bookbuild',classifierVersion:1,evidenceBasis:'headline phrase: accelerated bookbuilding',classifiedAt:'2026-12-18T08:00:00Z'};
+ const denied=await worker.fetch(req('/api/events/ingest',{method:'POST',body:JSON.stringify({events:[event]})}),{DB,NEWS_INGEST_TOKEN:'secret'});
+ assert.equal(denied.status,403);assert.equal(touched,0);
+ const invalid=await worker.fetch(req('/api/events/ingest',{method:'POST',headers:{authorization:'Bearer secret'},body:JSON.stringify({events:[{...event,eventType:'insider_guilt'}]})}),{DB,NEWS_INGEST_TOKEN:'secret'});
+ assert.equal(invalid.status,400);assert.equal(touched,0);
+});
+
+test('event ingestion deduplicates event IDs and writes bounded idempotent batches',async()=>{
+ let sql='',bound=null,batches=0;
+ const DB={prepare(q){sql=q;return {bind(v){bound=v;return {}}}},async batch(stmts){batches++;assert.equal(stmts.length,1);return [{success:true}]}};
+ const event={eventId:'news-1:block_sale',newsItemId:'news-1',ticker:'INSTA.OL',eventType:'block_sale',classifierVersion:1,evidenceBasis:'headline phrase: block sale',classifiedAt:'2026-12-18T08:00:00Z'};
+ const response=await worker.fetch(req('/api/events/ingest',{method:'POST',headers:{authorization:'Bearer secret'},body:JSON.stringify({events:[event,event]})}),{DB,NEWS_INGEST_TOKEN:'secret'});
+ assert.equal(response.status,200);assert.equal((await response.json()).accepted,2);
+ assert.match(sql,/ON CONFLICT\(event_id\) DO NOTHING/);
+ assert.match(sql,/FROM json_each\(\?\)/);
+ const rows=JSON.parse(bound);assert.equal(rows.length,1);assert.equal(rows[0][3],'block_sale');assert.equal(batches,1);
+});
+
+test('event read endpoint filters by issuer and event type with bounded result size',async()=>{
+ let sql='',args=[];
+ const DB={
+  prepare(q){
+   sql=q;
+   return {bind(...v){
+    args=v;
+    return {all:async()=>({results:[{eventId:'e1',ticker:'INSTA.OL',eventType:'block_sale'}]})};
+   }};
+  }
+ };
+ const response=await worker.fetch(req('/api/events?ticker=INSTA.OL&type=block_sale&limit=999'),{DB});
+ assert.equal(response.status,200);const body=await response.json();assert.equal(body.count,1);assert.equal(body.limit,100);
+ assert.match(sql,/JOIN news_items/);assert.deepEqual(args,['INSTA.OL','block_sale',100]);
+});
+
+test('event read endpoint rejects unknown event types and malformed dates',async()=>{
+ let touched=0;const DB={prepare(){touched++;throw Error('must not query')}};
+ const badType=await worker.fetch(req('/api/events?type=made_up'),{DB});
+ const badDate=await worker.fetch(req('/api/events?before=yesterday'),{DB});
+ assert.equal(badType.status,400);assert.equal(badDate.status,400);assert.equal(touched,0);
+});
+
+
+test('ownership ingestion requires auth and rejects invalid beneficial claims before storage',async()=>{
+ let touched=0;const DB={prepare(){touched++;return {bind(){return {}}}},async batch(){touched++;return [{success:true}]}};
+ const observation={observationId:'obs-1',issuerId:'listing:XOSL:INSTA',holderName:'Nominee Custodian',holderRole:'nominee_custodian',shares:1000000,ownershipPercent:null,denominatorShares:null,asOfDate:'2026-12-17',sourceId:'issuer-register',sourceUrl:'https://issuer.example/shareholders',confidence:'verified_primary',rightsPolicyId:'public-register',collectedAt:'2026-12-18T08:00:00Z'};
+ const denied=await worker.fetch(req('/api/ownership/ingest',{method:'POST',body:JSON.stringify({observations:[observation]})}),{DB,NEWS_INGEST_TOKEN:'secret'});
+ assert.equal(denied.status,403);assert.equal(touched,0);
+ const invalid=await worker.fetch(req('/api/ownership/ingest',{method:'POST',headers:{authorization:'Bearer secret'},body:JSON.stringify({observations:[{...observation,ownershipPercent:120}]})}),{DB,NEWS_INGEST_TOKEN:'secret'});
+ assert.equal(invalid.status,400);assert.equal(touched,0);
+});
+
+test('ownership ingestion persists dated nominee observations idempotently',async()=>{
+ let sql='',bound=null,batches=0;
+ const DB={prepare(q){sql=q;return {bind(v){bound=v;return {}}}},async batch(stmts){batches++;return stmts.map(()=>({success:true}))}};
+ const observation={observationId:'obs-1',issuerId:'listing:XOSL:INSTA',issuerListingId:'listing:XOSL:INSTA',shareClassId:'security:NO0010762792',holderEntityId:null,holderLei:null,holderName:'Nominee Custodian',holderRole:'nominee_custodian',shares:1000000,ownershipPercent:null,denominatorShares:null,currency:'NOK',asOfDate:'2026-12-17',publishedAt:'2026-12-18T08:00:00Z',sourceId:'issuer-register',sourceUrl:'https://issuer.example/shareholders',sourceRecordId:'snapshot-2026-12-17',confidence:'verified_primary',rightsPolicyId:'public-register',collectedAt:'2026-12-18T08:01:00Z',supersedesObservationId:null};
+ const response=await worker.fetch(req('/api/ownership/ingest',{method:'POST',headers:{authorization:'Bearer secret'},body:JSON.stringify({observations:[observation,observation]})}),{DB,NEWS_INGEST_TOKEN:'secret'});
+ assert.equal(response.status,200);assert.equal((await response.json()).accepted,2);assert.match(sql,/ON CONFLICT\(observation_id\) DO NOTHING/);
+ const rows=JSON.parse(bound);assert.equal(rows.length,1);assert.equal(rows[0][9],'nominee_custodian');assert.equal(rows[0][11],null);assert.equal(batches,1);
+});
+
+test('ownership read endpoint requires an issuer or holder and bounds results',async()=>{
+ let sql='',args=[];const DB={prepare(q){sql=q;return {bind(...v){args=v;return {all:async()=>({results:[{observationId:'obs-1',holderRole:'nominee_custodian'}]})}}}}};
+ const missing=await worker.fetch(req('/api/ownership'),{DB});assert.equal(missing.status,400);
+ const response=await worker.fetch(req('/api/ownership?issuer=listing%3AXOSL%3AINSTA&limit=500'),{DB});
+ assert.equal(response.status,200);const body=await response.json();assert.equal(body.count,1);assert.equal(body.limit,100);
+ assert.match(sql,/FROM ownership_observations/);assert.deepEqual(args,['listing:XOSL:INSTA',100]);
+});
+
+test('ownership ingestion rejects impossible dates and non-HTTPS source URLs',async()=>{
+ let touched=0;const DB={prepare(){touched++;throw Error('must not write')}};
+ const base={observationId:'bad-date',issuerId:'listing:XOSL:INSTA',holderName:'Holder',holderRole:'direct_registered',shares:100,ownershipPercent:null,asOfDate:'2026-02-30',sourceId:'register',sourceUrl:'https://issuer.example/register',confidence:'verified_primary',rightsPolicyId:'public-register',collectedAt:'2026-12-18T08:00:00Z'};
+ for(const observation of [base,{...base,observationId:'bad-url',asOfDate:'2026-02-28',sourceUrl:'http://issuer.example/register'}]){
+  const response=await worker.fetch(req('/api/ownership/ingest',{method:'POST',headers:{authorization:'Bearer secret'},body:JSON.stringify({observations:[observation]})}),{DB,NEWS_INGEST_TOKEN:'secret'});
+  assert.equal(response.status,400);
+ }
+ assert.equal(touched,0);
+});

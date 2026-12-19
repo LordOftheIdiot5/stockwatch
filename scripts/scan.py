@@ -92,6 +92,20 @@ ROUTINE = (
 
 def is_routine(title: str) -> bool:
     lowered = title.lower()
+    # Ownership-threshold and PDMR notices are material even though their
+    # generic filing labels contain routine markers such as "flagging" or
+    # "mandatory notification". Keep these in the regulated-disclosure feed.
+    ownership_or_pdmr = any(marker in lowered for marker in (
+        "major holding", "major holdings", "notification of major holdings",
+        "major shareholder notification", "flagging notification", "flaggemelding",
+        "melding om flaggepliktig", "flaggningsmeddelande", "storaktionærmeddelelse",
+        "liputusilmoitus", "ilmoitus huomattavasta omistusosuudesta",
+        "primary insider", "pdmr", "person discharging managerial responsibilities",
+        "primærinnsider", "primarinnsider", "primärinsider",
+        "mandatory notification of trade by primary insider",
+    ))
+    if ownership_or_pdmr:
+        return False
     return any(marker in lowered for marker in ROUTINE)
 
 

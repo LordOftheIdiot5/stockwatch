@@ -2,6 +2,7 @@ import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from news_quality import annotate,summary
+from news_drivers import classify_events
 class Drivers(unittest.TestCase):
     def row(self,title,**fields):
         return {"id":title,"headline":title,"ticker":"FRO.OL","name":"Frontline","type":"news","match":"name_mentioned","published":"2026-11-18T10:00:00Z","url":"https://example.com/news",**fields}
@@ -22,3 +23,64 @@ class Drivers(unittest.TestCase):
         row=annotate([self.row("Mowi harvest volumes rise amid salmon prices and sea lice",ticker="MOWI.OL",name="Mowi")])[0]
         self.assertEqual({r["driver"] for r in row["driverTags"]},{"operations","prices","risk"})
         self.assertEqual(row["driverVersion"],1)
+
+
+    def test_instabank_block_sale_is_structured_without_inference(self):
+        row = self.row("Kistefos sells its entire 23.7% stake in Instabank through an accelerated bookbuilding sale of existing shares", ticker="INSTA.OL", name="Instabank")
+        item = annotate([row])[0]
+        types = {x["type"] for x in item["eventTypes"]}
+        self.assertTrue({"accelerated_bookbuild", "major_holder_exit", "block_sale"} <= types)
+        self.assertEqual(item["eventTaxonomyVersion"], 1)
+        self.assertTrue(all("basis" in x for x in item["eventTypes"]))
+
+    def test_pdmr_associated_entity_trade_is_distinguished(self):
+        row = self.row("Instabank: mandatory notification of trade by primary insider; company closely associated with chairman buys shares", ticker="INSTA.OL", name="Instabank")
+        item = annotate([row])[0]
+        types = {x["type"] for x in item["eventTypes"]}
+        self.assertTrue({"pdmr_trade", "pdmr_associated_entity_trade"} <= types)
+
+    def test_tier_two_correction_is_not_misclassified_as_at1(self):
+        row = self.row("Instabank correction: successful issuance of subordinated Tier 2 bonds", ticker="INSTA.OL", name="Instabank")
+        item = annotate([row])[0]
+        types = {x["type"] for x in item["eventTypes"]}
+        self.assertIn("bond_t2", types)
+        self.assertIn("disclosure_correction", types)
+        self.assertNotIn("bond_at1", types)
+
+    def test_at1_and_analyst_revisions_are_separate_event_types(self):
+        rows = annotate([
+            self.row("Instabank successful issuance of Additional Tier 1 AT1 bonds", ticker="INSTA.OL", name="Instabank"),
+            self.row("SB1 upgrades Instabank to Buy and raises its price target", ticker="INSTA.OL", name="Instabank"),
+        ])
+        self.assertIn("bond_at1", {x["type"] for x in rows[0]["eventTypes"]})
+        self.assertNotIn("bond_t2", {x["type"] for x in rows[0]["eventTypes"]})
+        self.assertTrue({"analyst_rating_revision", "analyst_target_revision"} <=
+                        {x["type"] for x in rows[1]["eventTypes"]})
+
+    def test_review_only_records_do_not_receive_event_classifications(self):
+        row = self.row("Kistefos sells its entire stake through an accelerated bookbuild", relevance="review")
+        item = annotate([row])[0]
+        self.assertEqual(item["eventTypes"], [])
+
+
+    def test_nordic_language_event_aliases(self):
+        headlines = [
+            ("Instabank: riktad emission announced", {"placement"}),
+            ("Instabank: närstående företag köper aktier", {"pdmr_associated_entity_trade"}),
+            ("Instabank: rättelse av Tier 2 obligationer", {"disclosure_correction", "bond_t2"}),
+            ("Instabank: SB1 höjer rekommendation och riktkurs", {"analyst_rating_revision", "analyst_target_revision"}),
+            ("Instabank: accelerated bookbuilding", {"accelerated_bookbuild"}),
+        ]
+        for headline, expected in headlines:
+            with self.subTest(headline=headline):
+                found = {e["type"] for e in classify_events({"relevance": "strong"}, headline)}
+                self.assertTrue(expected <= found)
+
+
+    def test_event_taxonomy_does_not_classify_unrelated_or_review_headlines(self):
+        rows = annotate([
+            self.row("A football club announces a new manager", ticker="FRO.OL", name="Frontline"),
+            self.row("A football club announces a new manager", ticker="FRO.OL", name="Frontline", relevance="review"),
+        ])
+        self.assertEqual(rows[0]["eventTypes"], [])
+        self.assertEqual(rows[1]["eventTypes"], [])

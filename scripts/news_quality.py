@@ -10,7 +10,7 @@ import re
 import unicodedata
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
-from news_drivers import classify, VERSION
+from news_drivers import classify, classify_events, EVENT_TAXONOMY_VERSION, VERSION
 
 CATEGORIES = {
     "Earnings / results": r"\b(earnings?|results?|quarterly|q[1-4]|half.year|annual report|interim|resultat|rapport|delars|arseresultat)\b",
@@ -149,6 +149,8 @@ def annotate(items):
         x['category'] = topic(x.get('headline') or x.get('english') or '')
         x['driverVersion'] = VERSION
         x['driverTags'] = classify(x,norm(x.get('headline') or x.get('english') or ''))
+        x['eventTaxonomyVersion'] = EVENT_TAXONOMY_VERSION
+        x['eventTypes'] = classify_events(x,norm(x.get('headline') or x.get('english') or ''))
         x['sourceDomain'] = (urlsplit(x.get('url') or '').hostname or '').lower()
         x['priority'] = 'high' if x['category'] != 'General' and x['relevance'] != 'review' else 'normal'
         x.pop('duplicateOf', None)
