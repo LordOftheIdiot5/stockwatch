@@ -70,6 +70,9 @@ def run(group,root=ROOT,api_key=None,retain_private=False,inspect_candidates=Non
     target=eligible(json.loads((root/"data/price-source-queue-v1.json").read_text()),group) if targets_override is None else targets_override
     if not isinstance(target,dict) or len(target)>4000 or any(not valid_figi(v[0]) or v[1] not in VENUES[group] for v in target.values()):raise ValueError("invalid target scope")
     if not target:raise ValueError("no eligible queue listings")
+    # Only scan venues represented in the requested target subset. Exact
+    # reconciliation still uses the full inventory to detect conflicts.
+    scoped_mics={v[1] for v in target.values()}
     key=api_key or os.getenv("STOCKWATCH_OPENFIGI_KEY","").strip()
     if not key:raise ValueError("OpenFIGI credential unavailable")
     full=probe()["latestEquityFullSet"];files=full["files"]
@@ -77,7 +80,7 @@ def run(group,root=ROOT,api_key=None,retain_private=False,inspect_candidates=Non
     total=0;keys=defaultdict(set);parts=[]
     with tempfile.TemporaryDirectory() as tmp:
         for f in files:
-            p=Path(tmp)/"equity.zip";meta=download(f,p);n,found=archive(p,set(VENUES[group]));total+=n
+            p=Path(tmp)/"equity.zip";meta=download(f,p);n,found=archive(p,scoped_mics);total+=n
             for k,v in found.items():keys[k].update(v)
             if len(keys)>MAX_KEYS:raise ValueError("combined key cap exceeded; narrow venue group")
             parts.append({"name":f["name"],"sha256":meta["sha256"],"rows":n});p.unlink()
