@@ -39,6 +39,13 @@ def project(rows,known,now):
         if expired and expired==len(seen):raise ExpiredCandidates(expired,dates)
         raise ValueError("no candidates")
     return {"schemaVersion":1,"source":"Aquis EU public post-trade transparency","sourceTerms":TERMS,"scope":SCOPE,"checkedAt":now.isoformat(),"rows":sorted(out,key=lambda r:r["listingId"])}
+def weekend_gap(dates,now):
+    """Monday runs read the previous-day file, i.e. Friday's trades (~58 h old),
+    past the reviewed 48 h display rule. That is expected, not a source failure
+    (same reasoning as #564 for Euronext): keep the receipt, publish nothing."""
+    if now.weekday()!=0 or not dates:return False
+    friday=(now.date()-timedelta(days=3)).isoformat()
+    return all(d==friday for d in dates)
 def publish(snapshot,env):
     if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"} or env.get("STOCKWATCH_AQUIS_FREE_DISPLAY_DISABLED")=="true":raise ValueError("trusted current display only")
     import boto3
@@ -86,8 +93,9 @@ def main():
     print("AQUIS_SPLITS "+json.dumps(summary,sort_keys=True),flush=True)
     try:snapshot=project(rows,known,now)
     except ExpiredCandidates as exc:
-        print("AQUIS_CURRENT "+json.dumps({"status":"expired_source_batch","candidateListings":exc.count,"sourceDates":exc.dates,"eligible":0,"snapshotReadback":False,"publicWebsiteReadback":False,"publicationAccepted":False,"maximumTradeAgeHours":48,"reviewOnly":args.review_only}),flush=True)
-        if args.review_only:return
+        gap=weekend_gap(exc.dates,now)
+        print("AQUIS_CURRENT "+json.dumps({"status":"expired_source_batch","candidateListings":exc.count,"sourceDates":exc.dates,"eligible":0,"snapshotReadback":False,"publicWebsiteReadback":False,"publicationAccepted":False,"maximumTradeAgeHours":48,"reviewOnly":args.review_only,"weekendGap":gap}),flush=True)
+        if args.review_only or gap:return
         raise
     if args.publish:publish(snapshot,os.environ)
     print("AQUIS_CURRENT "+json.dumps({"rows":len(snapshot["rows"]),"additionalToInventory":sum(not known[r["listingId"]].get("priceDate") for r in snapshot["rows"]),"sourceDate":snapshot["rows"][0]["date"],"snapshotReadback":args.publish,"publicWebsiteReadback":False,"officialClose":False,"fullCorrectionLedgerVerified":False}))
