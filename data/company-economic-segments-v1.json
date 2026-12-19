@@ -1,0 +1,166 @@
+{
+ "schema": "nordl.stockwatch.company-economic-segments.v1",
+ "generated": "2026-12-19",
+ "source": "Nordl industry mapping, mirrored from energy models/economics/companies.json (schema nordl.economics.companies.v1)",
+ "notice": "Industry exposure only: which benchmark economics a company's segments relate to. No company volumes, weights, hedges, costs or results are used. Values live on the Energy page.",
+ "energy_link": "https://energy.nordl.dev/?economics_company={id}#market",
+ "companies": {
+  "ref:XOSL:EQNR": {
+   "name": "Equinor",
+   "segments": [
+    {
+     "segment": "Oil and gas production",
+     "model": "upstream.benchmark_revenue",
+     "label": "Upstream benchmark revenue per barrel of oil equivalent",
+     "industry": "oil_gas",
+     "unit": "USD/boe",
+     "status": "ready"
+    },
+    {
+     "segment": "Refining and marketing",
+     "model": "refining.crack321",
+     "label": "Refining 3:2:1 crack spread",
+     "industry": "refining",
+     "unit": "USD/bbl",
+     "status": "ready"
+    },
+    {
+     "segment": "Renewables",
+     "model": "power.capture_price",
+     "label": "Generation capture price",
+     "industry": "power_generation",
+     "unit": "EUR/MWh",
+     "status": "blocked"
+    }
+   ],
+   "gaps": []
+  },
+  "AKRBP.OL": {
+   "name": "Aker BP",
+   "segments": [
+    {
+     "segment": "Oil and gas production",
+     "model": "upstream.benchmark_revenue",
+     "label": "Upstream benchmark revenue per barrel of oil equivalent",
+     "industry": "oil_gas",
+     "unit": "USD/boe",
+     "status": "ready"
+    }
+   ],
+   "gaps": []
+  },
+  "ref:XOSL:VAR": {
+   "name": "Vår Energi",
+   "segments": [
+    {
+     "segment": "Oil and gas production",
+     "model": "upstream.benchmark_revenue",
+     "label": "Upstream benchmark revenue per barrel of oil equivalent",
+     "industry": "oil_gas",
+     "unit": "USD/boe",
+     "status": "ready"
+    }
+   ],
+   "gaps": []
+  },
+  "YAR.OL": {
+   "name": "Yara",
+   "segments": [
+    {
+     "segment": "Nitrogen fertiliser",
+     "model": "fertiliser.urea_gas",
+     "label": "Urea less gas feedstock",
+     "industry": "fertiliser",
+     "unit": "USD/t",
+     "status": "ready"
+    }
+   ],
+   "gaps": []
+  },
+  "NHY.OL": {
+   "name": "Norsk Hydro",
+   "segments": [
+    {
+     "segment": "Primary aluminium",
+     "model": "aluminium.power_contribution",
+     "label": "Aluminium less smelter electricity",
+     "industry": "aluminium",
+     "unit": "USD/t",
+     "status": "partial"
+    },
+    {
+     "segment": "Hydropower",
+     "model": "power.capture_price",
+     "label": "Generation capture price",
+     "industry": "power_generation",
+     "unit": "EUR/MWh",
+     "status": "blocked"
+    }
+   ],
+   "gaps": []
+  },
+  "BOL.ST": {
+   "name": "Boliden",
+   "segments": [
+    {
+     "segment": "Mining and smelting",
+     "model": "mining.metal_basket",
+     "label": "Base-metal price basket index",
+     "industry": "mining",
+     "unit": "index",
+     "status": "ready"
+    }
+   ],
+   "gaps": []
+  },
+  "registry:XSTO:BBG000BGD8Q1": {
+   "name": "SSAB",
+   "segments": [
+    {
+     "segment": "Steelmaking",
+     "model": "steel.input_cost",
+     "label": "Blast-furnace steel raw-material cost index",
+     "industry": "steel",
+     "unit": "USD/t",
+     "status": "partial"
+    }
+   ],
+   "gaps": []
+  },
+  "registry:XOSL:BBG00K64JXC4": {
+   "name": "Elkem",
+   "segments": [],
+   "gaps": [
+    "No silicon, ferrosilicon or silicones benchmark in the store yet."
+   ]
+  },
+  "ref:XHEL:FORTUM": {
+   "name": "Fortum",
+   "segments": [
+    {
+     "segment": "Power generation",
+     "model": "power.capture_price",
+     "label": "Generation capture price",
+     "industry": "power_generation",
+     "unit": "EUR/MWh",
+     "status": "blocked"
+    }
+   ],
+   "gaps": []
+  },
+  "ORSTED.CO": {
+   "name": "Ørsted",
+   "segments": [
+    {
+     "segment": "Offshore wind",
+     "model": "power.capture_price",
+     "label": "Generation capture price",
+     "industry": "power_generation",
+     "unit": "EUR/MWh",
+     "status": "blocked"
+    }
+   ],
+   "gaps": []
+  }
+ }
+}
