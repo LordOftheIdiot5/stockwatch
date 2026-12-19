@@ -89,6 +89,14 @@
      "status": "partial"
     },
     {
+     "segment": "Primary aluminium (annual, with alumina)",
+     "model": "aluminium.smelter_contribution",
+     "label": "Aluminium less alumina and smelter electricity (annual)",
+     "industry": "aluminium",
+     "unit": "USD/t",
+     "status": "partial"
+    },
+    {
      "segment": "Hydropower",
      "model": "power.capture_price",
      "label": "Generation capture price",
@@ -117,9 +125,17 @@
    "name": "SSAB",
    "segments": [
     {
-     "segment": "Steelmaking",
+     "segment": "Blast-furnace steelmaking",
      "model": "steel.input_cost",
      "label": "Blast-furnace steel raw-material cost index",
+     "industry": "steel",
+     "unit": "USD/t",
+     "status": "partial"
+    },
+    {
+     "segment": "Electric-arc steelmaking",
+     "model": "steel.eaf_input_cost",
+     "label": "Electric-arc-furnace steel scrap and power cost",
      "industry": "steel",
      "unit": "USD/t",
      "status": "partial"
@@ -129,9 +145,26 @@
   },
   "registry:XOSL:BBG00K64JXC4": {
    "name": "Elkem",
-   "segments": [],
+   "segments": [
+    {
+     "segment": "Silicon metal",
+     "model": "silicon.metal_power",
+     "label": "Silicon metal less smelter electricity",
+     "industry": "silicon",
+     "unit": "USD/t",
+     "status": "partial"
+    },
+    {
+     "segment": "Ferrosilicon",
+     "model": "silicon.ferrosilicon_power",
+     "label": "Ferrosilicon 75% less smelter electricity",
+     "industry": "silicon",
+     "unit": "USD/t",
+     "status": "partial"
+    }
+   ],
    "gaps": [
-    "No silicon, ferrosilicon or silicones benchmark in the store yet."
+    "No silicones (chemicals) benchmark; silicon prices are annual US import prices."
    ]
   },
   "ref:XHEL:FORTUM": {
