@@ -1,0 +1,39 @@
+name: Nasdaq hosted download recovery
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths:
+      - 'scripts/nasdaq_hosted_recovery.py'
+      - 'deploy/nasdaq-common/hosted-check.mjs'
+      - '.github/workflows/nasdaq-hosted-recovery.yml'
+permissions:
+  contents: read
+concurrency:
+  group: nasdaq-hosted-recovery
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install playwright==1.56.0 defusedxml==0.7.1 'boto3>=1.40,<2'
+      - run: google-chrome --version
+      - run: python tests/test_nasdaq_csv_connect.py && node --test deploy/nasdaq-common/*.test.mjs deploy/nasdaq-cloud/*.test.mjs
+      - name: One ordinary official download trial (no uploads)
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/nasdaq_hosted_recovery.py
