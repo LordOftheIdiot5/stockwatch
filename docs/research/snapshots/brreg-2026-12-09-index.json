@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "source": "Brønnøysundregistrene — Regnskapsregisteret",
+  "licence": "NLOD 2.0",
+  "retrievedDate": "2026-12-09",
+  "snapshotInputCommit": "0a20f82d6f88e3e603447a5a4483ccdc4c4b9493",
+  "totals": {
+    "issuers": 25,
+    "accounts": 150,
+    "observations": 1041,
+    "missing": 9
+  },
+  "batches": [
+    {
+      "path": "docs/research/snapshots/brreg-2026-12-09-pilot.json",
+      "blob": "6567e144606829e13e65d372806f964d3199db73",
+      "issuers": 6,
+      "accounts": 36,
+      "observations": 252,
+      "missing": 0
+    },
+    {
+      "path": "docs/research/snapshots/brreg-2026-12-09-no02-batch02.json",
+      "blob": "afa3420b62ec198bb5cb0820c67ab0bb160ccb41",
+      "issuers": 5,
+      "accounts": 30,
+      "observations": 207,
+      "missing": 3
+    },
+    {
+      "path": "docs/research/snapshots/brreg-2026-12-09-no02-batch03.json",
+      "blob": "b7a3f78038be1cada1ebb493e861b35977f76150",
+      "issuers": 5,
+      "accounts": 30,
+      "observations": 210,
+      "missing": 0
+    },
+    {
+      "path": "docs/research/snapshots/brreg-2026-12-09-no02-batch04.json",
+      "blob": "d0a73a32f92913a3a94f932ba23316e375f2bc7d",
+      "issuers": 5,
+      "accounts": 30,
+      "observations": 205,
+      "missing": 5
+    },
+    {
+      "path": "docs/research/snapshots/brreg-2026-12-09-no02-batch05.json",
+      "blob": "43514307b69777a624fb52a21593b4cae116b23a",
+      "issuers": 4,
+      "accounts": 24,
+      "observations": 167,
+      "missing": 1
+    }
+  ],
+  "notice": "Research snapshot inventory, not production publication. Counts reconcile across disjoint pilot issuer batches. Missing values excluded from non-null observation counts. Source values not independently audited."
+}
