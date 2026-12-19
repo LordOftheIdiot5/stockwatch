@@ -16,11 +16,51 @@ const origin="https://stocks.nordl.dev/";
  });
  const visit=async url=>page.goto(origin+url,{waitUntil:"networkidle"});
  await visit("company-preview.html");
- const anchors=await page.locator("#cp-rows a").evaluateAll(els=>els.map(a=>new URL(a.href).searchParams.get("id")));
+ const anchors=await page.locator("#cp-rows a:not(.cp-map-link)").evaluateAll(els=>els.map(a=>new URL(a.href).searchParams.get("id")));
  assert.deepEqual(anchors.sort(),dir.companies.map(c=>c.id).sort(),JSON.stringify(errors));
+ assert.equal(await page.locator('#cp-rows .cp-map-link').count(),dir.companies.length);
+ await page.selectOption('#cp-group','connected');
+ const linkedCount=await page.locator('#cp-rows tr').count();
+ await page.selectOption('#cp-group','open');
+ assert.equal(linkedCount+await page.locator('#cp-rows tr').count(),dir.companies.length);
+ await page.selectOption('#cp-group','');
  const first=dir.companies.find(c=>c.kind==="unlisted"),last=dir.companies.find(c=>c.members.length&&c.kind==="listed");
+ await page.locator('#cp-lists [data-view="new"]').click();
+ const dated=await page.locator('#cp-rows tr').count();
+ if(dated){
+   const star=page.locator('#cp-rows [data-follow]').first();
+   const id=await star.getAttribute('data-follow');
+   await star.click();
+   await page.locator('#cp-lists [data-view="saved"]').click();
+   assert.equal(await page.locator('#cp-rows tr').count(),1);
+   assert.equal(await star.getAttribute("data-follow"),id);
+   await star.click();
+   assert.equal(await page.locator('#cp-rows tr').count(),0);
+ }
+ await page.locator('#cp-lists [data-view="all"]').click();
+ assert.equal(await page.locator('#cp-rows tr').count(),dir.coverage.total);
+ await visit('stocks-v2.html');
+ const more=page.locator("#st-more");
+ while(await more.isVisible()){
+   const n=await page.locator("#st-rows tr").count();
+   await more.click();
+   assert.ok(await page.locator("#st-rows tr").count()>n,"Show more must be hidden after the last row");
+ }
+ const stocks=await page.locator('#st-rows [data-fav]').evaluateAll(els=>els.map(e=>e.dataset.fav));
+ assert.deepEqual(stocks.sort(),dir.companies.flatMap(c=>c.listingIds.length?c.listingIds:[c.id]).sort());
+ if(dated){
+   await page.locator('#st-quick [data-q="new"]').click();
+   assert.ok((await page.locator('#st-rows [data-fav]').count())>=Math.min(dated,150));
+ }
+ await visit('stocks-v2.html?q='+encodeURIComponent(first.id));
+ assert.ok((await page.locator('#st-rows').textContent()).includes('N/A'));
  await visit(first.profile);
  assert.equal(await page.locator("#cp-title").textContent(),first.name);
+ const group=page.locator('.cp-groups a').last();
+ const destination=await group.getAttribute('href');
+ await visit(destination);
+ assert.ok((await page.locator('#cp-rows a').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get("id")))).includes(first.id));
+ await visit(first.profile);
  await page.locator("#cp-save").click();
  await visit("workspace-v2.html");
  assert.equal(await page.locator("#ws-watch a").first().textContent(),first.name);
@@ -36,6 +76,21 @@ const origin="https://stocks.nordl.dev/";
  assert.ok((await page.locator('a[href="'+last.profile+'"]').count())>0,"new listed company on Stocks");
  await visit("briefings-v2.html");
  assert.match(await page.locator("main").textContent(),new RegExp("= "+dir.coverage.total+" companies"));
+ await visit("intelligence-v2.html?ticker=000660.KS");
+ assert.equal(await page.locator('#ig-company').inputValue(),'sk-hynix');
+ assert.equal(await page.locator('#ig-network .ig-center a').getAttribute('href'),'company-preview.html?id=000660.KS#intelligence-map');
+ await page.selectOption('#ig-company','mistral-ai');
+ assert.equal(await page.locator('#ig-network .ig-center a').getAttribute('href'),'company-preview.html?id=unlisted%3Amistral#intelligence-map');
+ await visit('company-preview.html?id=000660.KS#intelligence-map');
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'intelligence-map');
+ const hop=page.locator('.cp-next summary');
+ await hop.focus();await page.keyboard.press('Enter');
+ assert.ok(await page.locator('.cp-next[open]').isVisible());
+ await page.locator('.cp-branch a[href*="NVDA"]').first().click();
+ await page.waitForSelector('#intelligence-map .cp-hub');
+ assert.match(await page.locator('.cp-hub').textContent(),/NVIDIA/);
+ await page.setViewportSize({width:320,height:760});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
  await page.setViewportSize({width:375,height:760});
  await visit(last.profile);
  assert.equal(await page.locator("#cp-title").textContent(),last.name);
@@ -56,6 +111,9 @@ const origin="https://stocks.nordl.dev/";
     await import("./sw2/company-v2.js?case="+encodeURIComponent(id));
     for(let i=0;i<50&&!document.querySelector("#cp-save");i++)await new Promise(r=>setTimeout(r,10));
     const q=s=>document.querySelector(s),caps=[...document.querySelectorAll("[data-capability]")],button=q("#cp-save");
+    if(!q("#company-brief")||!q("#intelligence-map")||!q(".cp-groups a")||!q('#cp-view a[href="#company-brief"]')||
+       !q('#cp-view a[href="#intelligence-map"]')||!q(".cp-hub").textContent.includes(row.name))throw Error("map or brief "+id);
+    if(q(".cp-lanes a")===null||!q("#cp-direct")||!q("#cp-sources")||!q("#cp-comparisons"))throw Error("map navigation "+id);
     if(!button||caps.length!==13||!q(".cp-news")||!q(".cp-actions a[href^='terminal-v2']")||!q("a[href='briefings-v2.html']")||
        (row.id===id&&q("#cp-title").textContent!==row.name))throw Error("profile "+id);
     const saved=button.getAttribute("aria-pressed");button.click();
@@ -63,14 +121,21 @@ const origin="https://stocks.nordl.dev/";
     button.click();
     const na=caps.filter(x=>x.textContent.includes("N/A")).length;
     if(na!==(row.kind==="listed"?0:4))throw Error("applicability "+id);
-    out.push({id,primary:id===row.id,available:caps.map(x=>x.classList.contains("yes")),na});
+    out.push({id,primary:id===row.id,connected:!!q(".cp-branch li"),shared:!!q(".cp-shared li"),leads:!!q(".cp-leads li"),topics:!!q(".cp-topics span"),withBriefSource:!!q('#company-brief a[target="_blank"]'),available:caps.map(x=>x.classList.contains("yes")),na});
   }
   return out;
  },dir.companies);
  const primary=audit.filter(r=>r.primary);
  assert.equal(primary.length,dir.coverage.total);
+ assert.equal(linkedCount,primary.filter(r=>r.connected).length);
+ await page.route(/(company-relationships|issuer-investments|company-history-v1|grid-evidence-registry-v1|ownership-pilot-v1)\.json/,r=>r.fulfill({status:503,body:""}));
+ await visit("company-preview.html?id=NVDA#intelligence-map");
+ assert.equal(await page.locator(".cp-branch li,.cp-shared li").count(),0);
+ assert.match(await page.locator('#cp-direct').textContent(),/unavailable/);
+ assert.equal(await page.locator("#cp-comparisons a").count()>0,true);
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({profileRoutes:audit.length,unique:primary.length,capabilities:13*primary.length,na:primary.reduce((n,r)=>n+r.na,0),
+    linkedCompanies:linkedCount,shared:primary.filter(r=>r.shared).length,topics:primary.filter(r=>r.topics).length,sourceLeads:primary.filter(r=>r.leads).length,briefsWithExternalSources:primary.filter(r=>r.withBriefSource).length,
     available:primary[0].available.map((_,i)=>primary.filter(r=>r.available[i]).length),errors}));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -236,14 +236,20 @@ def main(argv=None):
                 "links": report["linked"], "baseline": doc["payload"].get("baseline")}
     from company_coverage import coverage
     from company_directory import project
+    from company_arrivals import read_receipts, record, RECEIPTS
     # No partial snapshot when the listing projection fails.
     try:
         snapshot["companyCoverage"] = coverage(snapshot, new_watch, new_unlisted)
         directory = project(snapshot, new_watch, new_unlisted)
+        prior_dates = read_receipts()
+        dates = record(prior_dates, old_snapshot, snapshot)
     except (ValueError, OSError, TypeError, KeyError) as error:
         print(f"Company coverage needs review ({type(error).__name__})", file=sys.stderr)
         return 1
     changed = []
+    if dates != prior_dates:
+        write_json(RECEIPTS, dates)
+        changed.append("scripts/company-first-seen.json")
     output = SNAPSHOT.with_name("company-directory-v1.json")
     if not output.exists() or directory != json.loads(output.read_text(encoding="utf-8")):
         write_json(output, directory)

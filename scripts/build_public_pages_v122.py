@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,8 +44,14 @@ def build(root, out, manifest):
     for rel in manifest.get("derived", []):
         if rel != "data/company-history-v1.json" or rel in paths:
             raise ValueError("Unexpected generated artifact")
-        from company_history import publish
-        publish(out)
+        # runpy callers need the builder's own sibling modules, independent of
+        # the caller's working directory and the directory being published.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        try:
+            from company_history import publish
+            publish(out)
+        finally:
+            sys.path.pop(0)
         paths.add(rel)
     (out / ".nojekyll").touch()
     actual = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
