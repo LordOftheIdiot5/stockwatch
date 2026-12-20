@@ -279,6 +279,12 @@ def main():
     inv=with_onboarded(inv)
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
     nordic=private_records(now)
+    # Registry listings whose ISIN was verified against their own FIGI (data/registry-isin-v1.json).
+    from registry_isin import isin_map
+    # They never override or collide with an existing mapping (same listing or same ISIN).
+    taken_ids={r["listingId"] for r in fixed+nordic};taken_pairs={(r["isin"],r.get("currency")) for r in fixed+nordic}
+    nordic=nordic+[{"listingId":i,"mic":r["registryMic"],"currency":CCY[r["registryMic"]],"isin":r["isin"]} for i,r in isin_map().items()
+                   if r["registryMic"] in CCY and i not in taken_ids and (r["isin"],CCY[r["registryMic"]]) not in taken_pairs]
     targets,known=mapping(inv,fixed+nordic)
     url=args.url_file.read_text().strip()
     prior_targets=targets
