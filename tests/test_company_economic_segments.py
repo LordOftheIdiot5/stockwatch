@@ -30,7 +30,7 @@ class CompanyEconomicSegments(unittest.TestCase):
         self.assertEqual(self.seg["energy_link"], "https://energy.nordl.dev/?economics_company={id}#market")
         js = (ROOT / "sw2/company-v2.js").read_text(encoding="utf-8")
         self.assertIn('econ:"data/company-economic-segments-v1.json"', js)
-        self.assertIn("company-v2.js?v=2h6", (ROOT / "company-preview.html").read_text(encoding="utf-8"))
+        self.assertIn("company-v2.js?v=2h7", (ROOT / "company-preview.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
