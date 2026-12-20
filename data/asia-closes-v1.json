@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "source": "Naver Finance",
  "sourceUrl": "https://finance.naver.com/",
- "notice": "End-of-day close for the date shown, from Naver Finance (source: Naver Finance). Collected once a day for Korean and Japanese listings no other Stockwatch source prices. Not a live quote.",
- "generated": "2026-12-20T04:12:17Z",
+ "notice": "End-of-day close for the date shown, from Naver Finance (source: Naver Finance). Collected once a day for Korean, Japanese and Chinese listings no other Stockwatch source prices. Not a live quote.",
+ "generated": "2026-12-20T05:07:47Z",
  "session": "2026-12-18",
  "rows": [
   {
@@ -61,6 +61,24 @@
    "changePct": -0.5
   },
   {
+   "listingId": "grid:XSHG:600089",
+   "mic": "XSHG",
+   "symbol": "600089.SS",
+   "currency": "CNY",
+   "date": "2026-12-18",
+   "open": 18.18,
+   "high": 18.22,
+   "low": 18.05,
+   "close": 18.15,
+   "volume": 27753029,
+   "sourceUrl": "https://m.stock.naver.com/worldstock/stock/600089.SS/total",
+   "previous": {
+    "date": "2026-12-17",
+    "close": 18.13
+   },
+   "changePct": 0.11
+  },
+  {
    "listingId": "grid:XTKS:6501",
    "mic": "XTKS",
    "symbol": "6501.T",
@@ -98,7 +116,7 @@
   }
  ],
  "coverage": {
-  "listings": 5,
+  "listings": 6,
   "retained": 0
  }
 }
