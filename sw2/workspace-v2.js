@@ -1,5 +1,5 @@
 // Market workspace (new design): watchlist, snapshot, movers, sectors, indices, economic chart, coverage, filings.
-import { quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js?v=2h5";
+import { quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js?v=2h6";
 
 const COVERAGE = "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2";
 
@@ -116,7 +116,7 @@ function renderFilings(d) {
 async function main() {
   drawer();
   const d = await loadAll({ signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
-    context: "data/context.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", us: "data/us-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", privateNews: "data/unlisted-news-latest-n41.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json", econ: "data/economic-feeds.json",
+    context: "data/context.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", us: "data/us-closes-v1.json", no: "data/nordic-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", privateNews: "data/unlisted-news-latest-n41.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json", econ: "data/economic-feeds.json",
     open: "data/open-data.json", taiex: "data/global-indices-v1.json", formosa: "data/global-index-formosa.json", tpex: "data/global-index-tpex.json", cov: COVERAGE });
   fresh($("pg-fresh"), d.signals?.generated);
   const all = universe(d,true);
