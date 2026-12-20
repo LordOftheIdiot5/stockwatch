@@ -1,12 +1,12 @@
-"""End-of-day closes from Naver Finance for tracked Korean and Japanese listings no other source prices.
+"""End-of-day closes from Naver Finance for tracked Korean, Japanese and Chinese listings no other source prices.
 
 Naver Finance's public stock API needs no key (owner data-rights decision, 19 Dec 2026: collected data
 usable with attribution). Plain requests with Stockwatch's own user agent; no browser headers.
 Two requests per listing: the stock's basic record, which must name the listing's own exchange
-(KOSPI, KOSDAQ or Tokyo) and currency, then the last two weeks of daily bars.
+(KOSPI, KOSDAQ, Tokyo, Shanghai or Shenzhen) and currency, then the last two weeks of daily bars.
 
 Targets are chosen at run time: tracked listings (reviewed inventory, grid expansion, onboarded
-companies) on XKRX, XKOS or XTKS with no price from another source. A listing whose request fails
+companies) on XKRX, XKOS, XTKS, XSHG or XSHE with no price from another source. A listing whose request fails
 keeps its previous row for up to 30 days.
 
     python scripts/asia_closes.py --write
@@ -26,11 +26,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/asia-closes-v1.json"
 AGENT = "Nordl Stockwatch (+https://stocks.nordl.dev/)"
-# MIC -> (Naver exchange code, currency, kind)
-VENUES = {"XKRX": ("KS", "KRW", "domestic"), "XKOS": ("KQ", "KRW", "domestic"), "XTKS": ("TYO", "JPY", "foreign")}
+# MIC -> (Naver exchange code, currency, kind, ticker suffix)
+VENUES = {"XKRX": ("KS", "KRW", "domestic", ""), "XKOS": ("KQ", "KRW", "domestic", ""),
+          "XTKS": ("TYO", "JPY", "foreign", ".T"), "XSHG": ("SHH", "CNY", "foreign", ".SS"),
+          "XSHE": ("SHZ", "CNY", "foreign", ".SZ")}
 RETAIN_DAYS = 30
 NOTICE = ("End-of-day close for the date shown, from Naver Finance (source: Naver Finance). Collected once a day "
-          "for Korean and Japanese listings no other Stockwatch source prices. Not a live quote.")
+          "for Korean, Japanese and Chinese listings no other Stockwatch source prices. Not a live quote.")
 
 
 def code_of(lid: str, record: dict) -> str | None:
@@ -50,8 +52,8 @@ def targets(inventory: dict[str, dict], priced: set[str]) -> list[dict]:
             continue
         code = code_of(lid, r)
         if code:
-            ex, ccy, kind = VENUES[mic]
-            naver = code if kind == "domestic" else code + ".T"
+            ex, ccy, kind, suffix = VENUES[mic]
+            naver = code + suffix
             out.append({"listingId": lid, "mic": mic, "code": naver, "exchange": ex, "currency": ccy, "kind": kind})
     return out
 

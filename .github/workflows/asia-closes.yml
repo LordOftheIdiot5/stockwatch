@@ -1,8 +1,9 @@
-name: Korea and Japan end-of-day closes (Naver Finance, unpriced listings)
+name: Korea, Japan and China end-of-day closes (Naver Finance, unpriced listings)
 on:
   pull_request:
     paths:
       - 'scripts/asia_closes.py'
+      - 'tests/test_india_closes.py'
       - 'tests/test_asia_closes.py'
       - '.github/workflows/asia-closes.yml'
   schedule:
@@ -26,7 +27,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_asia_closes.py -v
   collect:
-    # Two Naver Finance requests per unpriced Korean or Japanese listing (no key); commits data/asia-closes-v1.json
+    # Two Naver Finance requests per unpriced Korean, Japanese or Chinese listing (no key); commits data/asia-closes-v1.json
     # only when it changes.
     needs: test
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
@@ -53,7 +54,7 @@ jobs:
           if git diff --cached --quiet; then echo "No change in Asia closes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Publish Korea and Japan end-of-day closes"
+          git commit -m "Publish Korea, Japan and China end-of-day closes"
           for attempt in 1 2 3 4 5; do
             if git push origin HEAD:main; then break; fi
             git pull --rebase origin main
