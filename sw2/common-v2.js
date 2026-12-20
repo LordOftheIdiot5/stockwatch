@@ -140,7 +140,7 @@ export function quoteLink(u) {
 
 export function eodRows(d) {
   const by = new Map();
-  for (const [doc, src] of [[d.ms, "Marketstack"], [d.en, "Euronext"], [d.us, "Tiingo"], [d.no, "EODHD"], [d.as, "Naver Finance"], [d.ca, "TMX Money"], [d.cb, "Cboe Europe"]]) for (const r of doc?.rows || []) {
+  for (const [doc, src] of [[d.ms, "Marketstack"], [d.en, "Euronext"], [d.us, "Tiingo"], [d.no, "EODHD"], [d.as, "Naver Finance"], [d.ca, "TMX Money"], [d.hr, "Zagreb Stock Exchange"], [d.cb, "Cboe Europe"]]) for (const r of doc?.rows || []) {
     if (!priced(r) || typeof r.listingId !== "string" || (src === "Cboe Europe" && r.date !== doc.session)) continue;
     const o = by.get(r.listingId);
     if (!o || o.date < r.date) by.set(r.listingId, { ...r, src, previous: priorClose(r) });
@@ -164,6 +164,8 @@ export function eodRows(d) {
 /** One line on where an end-of-day close comes from. */
 export const eodNote = (r) => r?.reference
   ? "Individual daily observation from the Stockwatch share-class feed (Yahoo Finance). It may change during trading."
+  : r?.src === "Zagreb Stock Exchange"
+  ? "Closing price from the Zagreb Stock Exchange (source: Zagreb Stock Exchange). Collected once a day. Not a live quote."
   : r?.src === "TMX Money"
   ? "End-of-day close from TMX Money (source: TMX Group). Collected once a day. Not a live quote."
   : r?.src === "Naver Finance"

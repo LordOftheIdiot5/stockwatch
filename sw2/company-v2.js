@@ -1,5 +1,5 @@
 import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js";
-import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h8";
+import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h9";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
 //   company-preview.html            -> searchable list of all tracked listings
 //   company-preview.html?id=<id>    -> one company: identity, price where we may show it, news, data we hold
@@ -182,7 +182,7 @@ function renderCompany(u, all, news, d) {
 async function main() {
   const id = new URLSearchParams(location.search).get("id");
   const now = new Date(), m = now.toISOString().slice(0, 7), pm = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
-  const want = { cards:"data/unlisted-news-reviewed-n41.json",unlisted:"data/unlisted-news-latest-n41.json", context: "data/context.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", us: "data/us-closes-v1.json", no: "data/nordic-closes-v1.json", as: "data/asia-closes-v1.json", ca: "data/canada-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
+  const want = { cards:"data/unlisted-news-reviewed-n41.json",unlisted:"data/unlisted-news-latest-n41.json", context: "data/context.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", us: "data/us-closes-v1.json", no: "data/nordic-closes-v1.json", as: "data/asia-closes-v1.json", ca: "data/canada-closes-v1.json", hr: "data/croatia-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
   if(id) Object.assign(want,{econ:"data/company-economic-segments-v1.json",history:"data/company-history-v1.json",events:"data/events.json",metrics:"data/company-operating-metrics.json",owners:"data/issuer-investments.json",links:"data/company-relationships.json"});
   if (id && !id.startsWith("unlisted:")) Object.assign(want, { monthA: `data/news-store/${m}.json`, monthB: `data/news-universe/${m}.json`, prevA: `data/news-store/${pm}.json`, prevB: `data/news-universe/${pm}.json` });
   const d=await loadAll(want);
