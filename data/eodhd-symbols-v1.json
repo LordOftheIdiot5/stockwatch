@@ -1,6 +1,86 @@
 {
- "exchanges": {},
+ "exchanges": {
+  "CO": "2026-12-20",
+  "HE": "2026-12-20",
+  "ST": "2026-12-20"
+ },
  "schemaVersion": 1,
  "source": "EODHD exchange symbol lists, matched by ISIN",
- "symbols": {}
+ "symbols": {
+  "registry:XCSE:BBG000BF7FM8": {
+   "code": "FLUG-B.CO",
+   "isin": "DK0010218189",
+   "matched": "2026-12-20"
+  },
+  "registry:XCSE:BBG000BPKNV4": {
+   "code": "PARKST-A.CO",
+   "isin": "DK0010158500",
+   "matched": "2026-12-20"
+  },
+  "registry:XCSE:BBG000BX7097": {
+   "code": "FYNBK.CO",
+   "isin": "DK0060520377",
+   "matched": "2026-12-20"
+  },
+  "registry:XCSE:BBG000C7VJK2": {
+   "code": "AAB.CO",
+   "isin": "DK0060868966",
+   "matched": "2026-12-20"
+  },
+  "registry:XCSE:BBG000RWJ6F9": {
+   "code": "GERHSP.CO",
+   "isin": "DK0060093524",
+   "matched": "2026-12-20"
+  },
+  "registry:XHEL:BBG000HC1YX2": {
+   "code": "REBL.HE",
+   "isin": "FI0009900468",
+   "matched": "2026-12-20"
+  },
+  "registry:XHEL:BBG007FHQVZ5": {
+   "code": "UNITED.HE",
+   "isin": "FI4000081427",
+   "matched": "2026-12-20"
+  },
+  "registry:XHEL:BBG00ZKTRNY9": {
+   "code": "HEALTH.HE",
+   "isin": "FI4000490875",
+   "matched": "2026-12-20"
+  },
+  "registry:XHEL:BBG0113LH864": {
+   "code": "TOIVO.HE",
+   "isin": "FI4000496716",
+   "matched": "2026-12-20"
+  },
+  "registry:XHEL:BBG013YQWRR3": {
+   "code": "LAMOR.HE",
+   "isin": "FI4000512488",
+   "matched": "2026-12-20"
+  },
+  "registry:XSTO:BBG000BHRPV0": {
+   "code": "RATO-A.ST",
+   "isin": "SE0000191090",
+   "matched": "2026-12-20"
+  },
+  "registry:XSTO:BBG000BHRWB7": {
+   "code": "HAKI-A.ST",
+   "isin": "SE0000122657",
+   "matched": "2026-12-20"
+  },
+  "registry:XSTO:BBG005HH07P9": {
+   "code": "EQL.ST",
+   "isin": "SE0005497732",
+   "matched": "2026-12-20"
+  },
+  "registry:XSTO:BBG00NKG5HL5": {
+   "code": "VPLAY-A.ST",
+   "isin": "SE0012324226",
+   "matched": "2026-12-20"
+  },
+  "registry:XSTO:BBG0118K5KK1": {
+   "code": "SLEEP.ST",
+   "isin": "SE0015961404",
+   "matched": "2026-12-20"
+  }
+ }
 }
