@@ -29,8 +29,11 @@ OUT = ROOT / "data" / "cboe-eod-closes-v1.json"
 KEY = "cboe-eod/v1/latest.json"
 POLICY = "https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_Data_Policy_August_2026.pdf"
 SOURCE = "https://www.cboe.com/markets/eu/equities/transparency-data/"
-CCY = {"XSTO": "SEK", "XCSE": "DKK", "XHEL": "EUR", "XOSL": "NOK", "XETR": "EUR", "XPAR": "EUR", "XAMS": "EUR", "XSWX": "CHF"}
-NOTICE = ("End-of-day open, high, low and close on Cboe Europe (CEUX order book) for the previous completed session. Retained closes are older or missing from the latest file and use their own dates. "
+CCY = {"XSTO": "SEK", "XCSE": "DKK", "XHEL": "EUR", "XOSL": "NOK", "XETR": "EUR", "XPAR": "EUR", "XAMS": "EUR", "XSWX": "CHF",
+       "XMAD": "EUR", "XWBO": "EUR", "XLON": "GBP"}
+# London and SIX lines are priced from the CHIX (UK) book; every other MIC from CEUX (EU).
+UK_BOOK_MICS = {"XLON", "XSWX"}
+NOTICE = ("End-of-day open, high, low and close on Cboe Europe (CEUX order book; London and SIX lines from the Cboe UK CHIX book) for the previous completed session. Retained closes are older or missing from the latest file and use their own dates. "
           "Source: Cboe Europe. This is Cboe's close for the listing, not the primary exchange's official close. Not a live quote.")
 PRICE = re.compile(r"\d{1,12}\.\d{1,6}")
 
@@ -115,7 +118,7 @@ def project(private: dict, previous_public: dict | None, inventory: dict[str, di
         lid, mic, day = r.get("listingId"), r.get("mic"), _day(r.get("date"))
         known = inventory.get(lid)
         if (mic not in CCY or lid in seen or not known or known.get("mic") != mic or CCY.get(mic) != r.get("currency") or not day or day != session
-                or r.get("executionMic") != "CEUX" or r.get("officialClose") is not False or (known.get("isin") and known["isin"] != r.get("isin"))):
+                or not (r.get("executionMic") == "CEUX" or (r.get("executionMic") == "CHIX" and mic in UK_BOOK_MICS)) or r.get("officialClose") is not False or (known.get("isin") and known["isin"] != r.get("isin"))):
             continue
         o, h, lo, c = (_price(r.get(k)) for k in ("open", "high", "low", "close"))
         if None in (o, h, lo, c) or not lo <= min(o, c) <= max(o, c) <= h:
@@ -153,6 +156,9 @@ def tracked(root: Path = ROOT) -> dict[str, dict]:
                 out[r["id"]] = r
         except (OSError, ValueError) as error:
             raise ValueError("incomplete listing inventory") from error
+    from onboarded_inventory import load as with_onboarded
+    for r in with_onboarded(list(out.values()), root)[len(out):]:
+        out[r["id"]] = r
     return out
 
 
