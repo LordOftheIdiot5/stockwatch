@@ -1,5 +1,5 @@
 // Stocks & sectors (new design): one screener over every tracked listing.
-import { quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js?v=2h4";
+import { quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js?v=2h5";
 
 const PAGE = 150;
 const state = { q: "", venue: "", sector: "", cov: "", quick: "", sort: "move", dir: "desc", shown: PAGE };
@@ -22,7 +22,7 @@ function value(u, key, date, news) {
 async function main() {
   drawer();
   const d = await loadAll({ signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
-    context: "data/context.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json",
+    context: "data/context.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", us: "data/us-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json",
     fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json" });
   fresh($("pg-fresh"), d.signals?.generated);
   const all = universe(d), date = sessionDate(d.signals);
