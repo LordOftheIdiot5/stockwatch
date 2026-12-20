@@ -86,7 +86,7 @@ def source_states(browser):
     assert "Prev close 100" in page.inner_text("#session-board")
     assert "101 EUR" in page.inner_text("#session-board")
     prices = page.evaluate("""async () => {
-      const {quoteNumber} = await import('/sw2/common-v2.js?v=2h2');
+      const {quoteNumber} = await import('/sw2/common-v2.js?v=2h4');
       return [Math.fround(16.87), Math.fround(0.0226), Math.fround(1.81), 26.805, 0.000012345].map(quoteNumber);
     }""")
     assert prices == ['16.87','0.0226','1.81','26.805','0.000012345'], prices

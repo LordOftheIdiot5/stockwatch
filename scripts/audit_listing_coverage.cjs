@@ -14,6 +14,8 @@ function build(inventory,inputs){
  const w=index(watchlist.tickers,'ticker'),s=index(signals.companies,'ticker'),t=index(targets.targets,'id'),i=index(issuer.entities,'ticker'),c=index(coverage.records,'id');
  const x=new Map(expansion.records.map(r=>['registry:'+r.mic+':'+r.figi,r]));
  const op=index(operating.companies,'ticker');
+ // Registry ISINs verified against the listing's own FIGI (scripts/registry_isin.py).
+ const regIsin=new Map(((inputs.registryIsin&&inputs.registryIsin.records)||[]).filter(v=>v&&v.status==='verified'&&v.isin).map(v=>[v.listingId,v.isin]));
  const items=new Map();
  for(const r of news){
   if(!r||!nonempty(r.id)||!nonempty(r.ticker)||!https(r.url)||r.duplicateOf||!['strong','mentioned'].includes(r.relevance)||r.sourceFeed==='sec_edgar')continue;
@@ -37,7 +39,7 @@ function build(inventory,inputs){
   const quote=group==='monitored'?s.get(r.id):null;
   const targetEvidence=group==='target'?c.get(r.id.slice(4)):null;
   const issuerRow=group==='monitored'?i.get(r.id):null;
-  const isin=r.isin||primary.isin||issuerRow?.isin||null;
+  const isin=r.isin||primary.isin||issuerRow?.isin||(group==='registry'?regIsin.get(r.id):null)||null;
   const scanId=group==='monitored'?scanIds.get(r.id):null;
   const mic=r.mic||primary.mic||(group==='monitored'?scanMic.get(r.id):null)||null;
   const figi=r.figi||scanId?.figi||null;
@@ -75,7 +77,7 @@ function run(){
  const inventory=JSON.parse(execFileSync(process.execPath,[path.join(ROOT,'scripts/audit_price_inventory.cjs')],{encoding:'utf8',maxBuffer:8*1024*1024}));
  const folder=path.join(ROOT,'data/news-store');
  const news=fs.readdirSync(folder).filter(n=>/^20\d\d-(0[1-9]|1[0-2])\.json$/.test(n)).flatMap(n=>read('data/news-store/'+n).items);
- const out=build(inventory,{watchlist:read('watchlist.json'),signals:read('data/signals.json'),targets:read('data/research-targets.json'),expansion:read('data/research-expansion.json'),issuer:read('data/issuer-identities.json'),scanIdentity:fs.existsSync(path.join(ROOT,'data/scan-listing-identity-v1.json'))?read('data/scan-listing-identity-v1.json'):null,coverage:read('data/research-coverage.json'),fundamentals:read('data/fundamentals.json'),news,operating:read('data/company-operating-metrics.json')});
+ const out=build(inventory,{watchlist:read('watchlist.json'),signals:read('data/signals.json'),targets:read('data/research-targets.json'),expansion:read('data/research-expansion.json'),issuer:read('data/issuer-identities.json'),scanIdentity:fs.existsSync(path.join(ROOT,'data/scan-listing-identity-v1.json'))?read('data/scan-listing-identity-v1.json'):null,registryIsin:fs.existsSync(path.join(ROOT,'data/registry-isin-v1.json'))?read('data/registry-isin-v1.json'):null,coverage:read('data/research-coverage.json'),fundamentals:read('data/fundamentals.json'),news,operating:read('data/company-operating-metrics.json')});
  if(process.argv.includes('--write')){
   const dest=path.join(ROOT,'data/listing-coverage-v1.json');fs.writeFileSync(dest+'.tmp',JSON.stringify(out,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);
   require('./price_source_queue.cjs').write(out,ROOT);
