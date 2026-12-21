@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "generated": "2026-12-21T08:04:33+00:00",
+ "generated": "2026-12-21T09:54:33+00:00",
  "windowDays": 90,
- "lookups": 22,
+ "lookups": 0,
  "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. HQ checks verified legal identities, independent listing status and publication rights before admission.",
  "items": [
   {
@@ -651,6 +651,30 @@
    }
   },
   {
+   "key": "CENTREPOINT ALLIANCE",
+   "name": "Centrepoint Alliance Limited",
+   "score": 0.3,
+   "articles": 1,
+   "tickerMentioned": true,
+   "coMentioned": [
+    "CAF.MC"
+   ],
+   "evidence": [
+    {
+     "headline": "How Has Centrepoint Alliance Limited (ASX:CAF) Grown Its Adviser Network and Earnings?",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVzZ6amh6N3BwdXpuTGVLbk9pQXF3cTV0czBCYlRUUFBjaVZJbW4tTWNMN3d5dUxXYlBiaF9IWVM5c0g3WkVpaXc3eWFzY0owX3dfNFR5QjZuY01SUjJhME9hMGZVZks0LVk4QTJ6S21zZTBSbG1uSXNaZ0hwTVc3ZHpfRVVJNHJ0LWVTMTVyQjJQdXpja29XLWpwSzJseUkyck1ISTNoLWlFY2JFOHpOZTE3bjMwWTM2M2pReQ?oc=5",
+     "published": "2026-12-11",
+     "ticker": "CAF.MC"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:04:28+00:00"
+   }
+  },
+  {
    "key": "DAMPSKIBSSELSKABET NORDEN A S",
    "name": "Dampskibsselskabet NORDEN A/S",
    "score": 0.3,
@@ -679,6 +703,61 @@
     "status": "needs_human",
     "isin": "DK0060083210",
     "reason": "identity or status evidence insufficient"
+   }
+  },
+  {
+   "key": "DISCOVERY MINING",
+   "name": "Discovery Mining Ltd.",
+   "score": 0.3,
+   "articles": 1,
+   "tickerMentioned": true,
+   "coMentioned": [
+    "DSV.CO"
+   ],
+   "evidence": [
+    {
+     "headline": "Discovery Mining Ltd. (TSX:DSV) to Acquire About 18% of Galleon Gold in All-Share Deal With Sprott Company",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOajhaR19lbkZncTJPNjJKY1QzVmxhbkJNem5QeGNiSC1UUWphTVFiQ1VzakpUZzNyc1N6TVI4eEYwQnJIT1dNYThyejRzcHFwbm9leU5yVEZFVU0yZWdQQW82ak5meXVNOFl1bUlfN1dlYkxwUWo4Y0tqUzh5a2pxVmIxSnVyRlN5cjRFb0w5QWVRSHpfZFJVUlhfbmlZeldyaVVBVnNfUXRzU2ZuWmQ2anZXRm0zUDNISS1zMEQyTm9VQUhvOGtvR0I3aUk?oc=5",
+     "published": "2026-12-10",
+     "ticker": "DSV.CO"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:04:30+00:00"
+   }
+  },
+  {
+   "key": "SAPUTO",
+   "name": "Saputo Inc.",
+   "score": 0.3,
+   "articles": 1,
+   "tickerMentioned": true,
+   "coMentioned": [
+    "SAP.DE"
+   ],
+   "evidence": [
+    {
+     "headline": "Saputo Inc. (TSX:SAP) announces a share buyback for 22,504,748 shares, representing 5.73% of the issued share capital.",
+     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQVmhHRGdGb2FOcUhmNDBJQUFBUnVmVlZIbG5LdElkVHNZLUJ5WTFtazZrN1FnaUVQaTl6b1RmMWFlbm95RGpoNzlkdUQyMjlIRkdKclNEQUU0cWhSdUVGZC1WbGlLZXhFNnhPWXZoR3FzR1pOX0prcWU4SzZSTlByOUk2Z05wQjJSaXluRTBfd2VwTVNVUVc2UTl1d2dzWWlGMDhldDFvSDBCSTBrWlRNNlZoSzZzcjVXR01xWDl6X1RxbnQ4RGRYZlkyWG1fNm1RRXRNeUp1RGk5SG1YU3N4UjFENXcyUDltUG94Q1VOQ3RScURmUFE?oc=5",
+     "published": "2026-11-16",
+     "ticker": "SAP.DE"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "registrationStatus": "ISSUED",
+    "lei": "549300HH4U1DPY0TBT90",
+    "legalName": "SAPUTO INC.",
+    "country": "CA",
+    "registrationNumber": "283373-5",
+    "checkedAt": "2026-12-16T00:22:17+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
+    "status": "needs_human",
+    "isin": "US8029122046",
+    "reason": "incomplete or stale legal identity"
    }
   }
  ],
