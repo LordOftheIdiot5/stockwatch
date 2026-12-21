@@ -1,0 +1,57 @@
+# ENTSO-E power backup for Nordl One (Finland, Denmark): actual load, generation by type, day-ahead prices.
+# Every three hours; publishes data/entsoe-power-v1.json, then starts pages.yml to redeploy. Started by the Nordl scheduler
+# (ops/scheduler/jobs.json in nordl.dev); the cron below stays as a fallback. On any other branch, or with
+# probe=true, and on pull requests, it only collects and prints a summary: nothing is written or published.
+name: ENTSO-E power backup
+on:
+  schedule:
+    - cron: "25 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: Collect and print a summary only
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - scripts/entsoe_power.py
+      - tests/test_entsoe_power.py
+      - .github/workflows/entsoe-power.yml
+permissions:
+  actions: write   # start pages.yml after publishing (a GITHUB_TOKEN push starts no workflows)
+  contents: write
+concurrency:
+  group: scan
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Test
+        run: python -m unittest discover -s tests -p 'test_entsoe_*.py' -v
+      - name: Probe (no output written)
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' && (github.ref != 'refs/heads/main' || inputs.probe)
+        env:
+          STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
+        working-directory: scripts
+        run: python entsoe_power.py --probe
+      - name: Collect
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
+        env:
+          STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
+        working-directory: scripts
+        run: python entsoe_power.py
+      - name: Commit without racing the market scanner
+        id: publish
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/publish_data.py --mode official
+          # Pages is built and verified only by the reviewed pages.yml release path.
+          gh workflow run pages.yml --ref main
