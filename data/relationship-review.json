@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-18T08:08:08.416352+00:00",
-  "newsRecordsScanned": 6506,
+  "generated": "2026-12-21T04:19:38.069233+00:00",
+  "newsRecordsScanned": 6649,
   "notice": "Metadata-only leads, not evidence-backed relationships. Source review required; no headlines or article text copied.",
   "candidates": [
     {
@@ -67,9 +67,11 @@
       "amount": null
     },
     {
-      "id": "aba2f86a84b36f1dcad9016e3bd406c9ecfdf4a26d7f334f2169ec9233a2eaaa",
+      "id": "ec20e7cdb75af5b42cd48a0a9408c0b385efd80a475b9d8f8253ce1f0a2c97ff",
       "newsId": "CADLR.OL:6bc0ed0378d7c81416cc735f92b5374bb9e24d7a87b917dfc96d9e19ecccf93b",
-      "entityIds": [],
+      "entityIds": [
+        "cadeler"
+      ],
       "issuerTicker": "CADLR.OL",
       "candidateType": "headline_event",
       "published": "2026-11-12T14:49:34Z",
@@ -203,9 +205,11 @@
       "amount": null
     },
     {
-      "id": "cab965e112779509db67233394d57f5cbb1849a22132bd0bd00ba3643445a7f4",
+      "id": "88aa56179e5d6de0fdb1a43356359b209bb40578345ede8a1a973ed48f391b1e",
       "newsId": "BOL.ST:9620b36af85b21885bdf529036eda17503811bf90f9a2e8796815691fab85142",
-      "entityIds": [],
+      "entityIds": [
+        "amarc"
+      ],
       "issuerTicker": "BOL.ST",
       "candidateType": "headline_event",
       "published": "2026-11-13T09:59:00Z",
@@ -801,9 +805,11 @@
       ]
     },
     {
-      "id": "70789392eb6455ca53524a4cba67efd38082f797f3d3f802e316e602a669411c",
+      "id": "cf6aef3ec6ae71ec814fd979ac80c56800c2402cad75ac58be4e6760eddaa20b",
       "newsId": "VWS.CO:ba22a9b8b82d3b8732fa112a2243efa8880c67c67e9e2211ac4c03ea33192d46",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-11-17T00:43:58Z",
@@ -813,9 +819,11 @@
       "amount": null
     },
     {
-      "id": "4eef443dc4bec5c0cb93cdb42ab9bdab7a514928e6d9ffdc34b0a4479155508c",
+      "id": "cfe67d5b7c07d6ffa110ec2054afbe5b3ab4288493bfdc33c102f9f17bb338ce",
       "newsId": "VWS.CO:293e772da945e94e1c99c13db6989433d4728deda8f54e63e43296ed45400e61",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-11-17T02:21:07Z",
@@ -837,13 +845,14 @@
       "amount": null
     },
     {
-      "id": "2b8ad88efc8db99542cfe194e940dc76433f66c36bf6c50e36b35d2c5a1285e9",
+      "id": "d0da36b3e2f6ee363c9ff6d75bced220e135d8bbc0aa46e84faff4d04687a2ba",
       "newsId": "AIR.PA:fe55c0c93c9cef0b5a208395c956f941c30b8429174987af465d108e9c476fd4",
       "entityIds": [
-        "airbus"
+        "airbus",
+        "mistral-ai"
       ],
       "issuerTicker": "AIR.PA",
-      "candidateType": "headline_event",
+      "candidateType": "co_mention",
       "published": "2026-11-17T05:20:00Z",
       "sourceUrl": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNenlXelIwZ1JicjNiUWliT1QyUUdFeXkyRkRCVlF3a0JPclBua2YtTWtJeUhNUlRhYnJiRWgwcDNtT1lZSkJWRWNQMG1Qek5jcFprTjRPNjhFMHpHbG9DWmh5V3NXd1hyaEdOOHJra2VTbVJzc1RRTFZDRF9GZDRhaG1CUHdkb3hMdndQMWRTYWhJR3llSjV3eV95U09fVlZCczFVV2pmWUVVMHItbWhZX2dSXzhzbUpUWFRMbHM5VTNqU0NFMWN4b2N2enJiWEEwVW1vM2F6VEZrVm95Y3NfeW1jNmtTUQ?oc=5",
       "status": "review_required",
@@ -2293,9 +2302,11 @@
       "amount": null
     },
     {
-      "id": "18a31a613d4704dc4094e1c0144c39f4accb65c4d13e1787adfb0061de5cf13b",
+      "id": "6a2ca1bf1b2918d0f5f16529186a64a64732141d2fe4bd9b9124415be28a20d1",
       "newsId": "VWS.CO:2963392d990903e3407cf8392dc2fffe1ae77c095184d1cadbc806297ce2eac2",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-11-19T23:59:14Z",
@@ -2878,9 +2889,11 @@
       "amount": null
     },
     {
-      "id": "137309e84dd68e02f97cf81883d2aeb52bb369e1488136e412b7064912003faa",
+      "id": "567bd463e830667b97778d1bcd95b255919af339bc7e11e59f975a61321cbe55",
       "newsId": "CADLR.OL:8e1cc5a8c6a243a3792fd8675e2e4be1c39a9081c287918224c44e6b01fba5a9",
-      "entityIds": [],
+      "entityIds": [
+        "cadeler"
+      ],
       "issuerTicker": "CADLR.OL",
       "candidateType": "headline_event",
       "published": "2026-11-23T07:58:58Z",
@@ -3036,9 +3049,11 @@
       "amount": null
     },
     {
-      "id": "dd95c1ec29a98699b5e7cc9e50073b5c1bd6a1cbba329c92f0e44a29063c55e3",
+      "id": "96effce331e076e3c7d13477eba254e8fffeb34ee76671406383b74c54c61f5f",
       "newsId": "CADLR.OL:98464ac828eecb017e84e35ea7a0dd962acc6039359631d6eb196be6cf967729",
-      "entityIds": [],
+      "entityIds": [
+        "cadeler"
+      ],
       "issuerTicker": "CADLR.OL",
       "candidateType": "headline_event",
       "published": "2026-11-23T11:21:04Z",
@@ -3482,9 +3497,11 @@
       "amount": null
     },
     {
-      "id": "adee7d0401ca2461d75c1d6607ea5593fe59b4bf8b561110ef1d5668fa50b687",
+      "id": "d0c44d5abdab64f9f250c63264504c4757bb231321d41be3ea2c8ff27c28fe34",
       "newsId": "CADLR.OL:0df465be62a87af7b1cc85df0c713ef16caed8805df2835e8552c7125aea3844",
-      "entityIds": [],
+      "entityIds": [
+        "cadeler"
+      ],
       "issuerTicker": "CADLR.OL",
       "candidateType": "headline_event",
       "published": "2026-11-25T05:45:00Z",
@@ -3948,9 +3965,11 @@
       "amount": null
     },
     {
-      "id": "b911fd841389b5211add4231a5e144cb2c5439d7fc53502c98631c0525a299cc",
+      "id": "b157951250ff7049f8a40206253ce54d7e741bc8f2fe612eeb73bd36a1bc9c31",
       "newsId": "VWS.CO:14c2a4a5f5171b566360bc12065641b40f56670003230d7c6c17734353b9354e",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-11-26T11:33:21Z",
@@ -3996,9 +4015,11 @@
       "amount": null
     },
     {
-      "id": "57cab6bd952275d626491a88a5eb0b7884fc60d401159c0c3dba6263cdb5f089",
+      "id": "2a2a1be3334a078de8462b8addd24f6ab800220af6b51d78b5109939476097ad",
       "newsId": "VWS.CO:ea33b668e8640e2342584f7b61c35be945847781ba58249c96c172d94dd437c3",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-11-26T12:51:40Z",
@@ -4072,13 +4093,14 @@
       "amount": null
     },
     {
-      "id": "f4dca89d8e3e564fa7ea778ff2e45f14eed1a97eeac3776ec48553e7733c767c",
+      "id": "5e113897ef2687dc1cced60fcfba5e874e48efc56bafd6aa4d94b44d14695370",
       "newsId": "SUBC.OL:6c0d34bf7b815f05a48f43630728a6372b145fc82d73cdf8a90b52aec0ec1568",
       "entityIds": [
+        "equinor",
         "subsea7"
       ],
       "issuerTicker": "SUBC.OL",
-      "candidateType": "headline_event",
+      "candidateType": "co_mention",
       "published": "2026-11-26T14:09:00Z",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbGEwZ2NOc25hSExTUm1xY25pNlktajR5WTFKbTNrbmZ0UGxVTXZCOUVkMXZrb21yVTg3T3ZMQ0VQSW1Ha0hXeFl2N18zWE1JU1N6ZlFSYVp6MWI2TkNDclJ1VUF6cV93S2N4cjdzS1dLdTJJa19pMEg3M3Iyb05wY0pyQV8tUlVTQzdYZFl5ODd4WjBHZ2hHbkNRMDNfX3JSUTh5LUw4c1FfaWZoSnpHUGdpR012OXNYR0lqR2c3RzZjb3FsdUtWUA?oc=5",
       "status": "review_required",
@@ -4086,13 +4108,14 @@
       "amount": null
     },
     {
-      "id": "57c98f711f95c7aea05d4ff4652e73b94862b627048f893382a43d45e3db90d2",
+      "id": "752abd361abd770c317942d207424eaf7e1742463ccf961491818b01c476f086",
       "newsId": "SUBC.OL:7c6fbddc3be9b97d361f74ad1c22dd995e861b533decbad989bf5368ec95be4c",
       "entityIds": [
+        "equinor",
         "subsea7"
       ],
       "issuerTicker": "SUBC.OL",
-      "candidateType": "headline_event",
+      "candidateType": "co_mention",
       "published": "2026-11-26T14:16:53Z",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE85eGFlRFowdlJybDZsUnlmdGNpdEtMZDg1blg2OVhNRmJISzFaMXBWODFWZHFRTTZiYUx5RUZIMF9BWHhOM0h0SXRtUDFHckZ3QjFJaGtmWnJKVGQ5UGFIbnNVdDZKUQ?oc=5",
       "status": "review_required",
@@ -4100,13 +4123,14 @@
       "amount": null
     },
     {
-      "id": "5d5dc391dde690d93ee3f195a841ecf484a101191205e1efb8d40df6ca9e9f1a",
+      "id": "b758e7109c5eaad1db2ade61f2d2c6952afd6da1720517e6138d42cb2167c30b",
       "newsId": "SUBC.OL:9fc74f487099f6c38fbbb06c5643e53cee277514669df3106a0d36856e3a5cf2",
       "entityIds": [
+        "equinor",
         "subsea7"
       ],
       "issuerTicker": "SUBC.OL",
-      "candidateType": "headline_event",
+      "candidateType": "co_mention",
       "published": "2026-11-26T15:12:12Z",
       "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZ0VyS042bXdjYmxMTG5xUnpBU1otZ0xTQ2ZzWlI4anRnZjRVbWY2SnhveTlNZ2ppYVF0VnlfLU1hU19SZWU1RlVJLWE2NXVqOURDODhOMDlHa1lpVjA3U2NPTEpKem83T3k0bTkyV19rU2t2aEtvTUctNjM0UG1oRlBKLTY0eE5icE8xS1RxTWpuYXMwS3lYRzdqQzZNZUh2MWtFNzBxMG1HM3hkZTdCOHVyUXhMSTg?oc=5",
       "status": "review_required",
@@ -4284,9 +4308,11 @@
       "amount": null
     },
     {
-      "id": "08202103472f70b2316a76b0079fb76c46b6059b0b6758e3f9ebf420e42facc4",
+      "id": "c0047b3344ee1b811b60a47a0d951bf84db161535e500eabae7510a6ccc564f8",
       "newsId": "VWS.CO:91dac1650b0ad6c46729f6b671ec17c8fae1d278ba6672a921fd5542dd259f8b",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-11-27T08:39:45Z",
@@ -4648,9 +4674,11 @@
       "amount": null
     },
     {
-      "id": "ea5914de1cba85f75d30b0afec3e3145a9cd04c47ccbaa47ae93ef4747489547",
+      "id": "4c5ebbc6580785f659d04fe068afa1c7f12f720495222cac0d46e4f1c4e2e506",
       "newsId": "CADLR.OL:5d1d1ca37d2dc68228582e494bc3d07f6a23b6d9d00a3d280189750ae5b1e185",
-      "entityIds": [],
+      "entityIds": [
+        "cadeler"
+      ],
       "issuerTicker": "CADLR.OL",
       "candidateType": "headline_event",
       "published": "2026-11-29T22:43:25Z",
@@ -4760,9 +4788,11 @@
       "amount": null
     },
     {
-      "id": "2a8f30ac11dcd5d0ac8fbfb4c1bdbc54fcb60ffc4bcc2d8dfb53e6a1d7264821",
+      "id": "b2c99039900ea13197e11faf0a3a38d5ca65d473c1d797787724f2783eb43a30",
       "newsId": "ODF.OL:6f76fde03561f8521240a70f750c6105258dbedb571c53f2164f873c9dd3f235",
-      "entityIds": [],
+      "entityIds": [
+        "equinor"
+      ],
       "issuerTicker": "ODF.OL",
       "candidateType": "headline_event",
       "published": "2026-11-30T11:22:34Z",
@@ -4796,9 +4826,11 @@
       "amount": null
     },
     {
-      "id": "29590f0d57ce98ac1c791ac825d5cb6c6fbd15a607c95b6201e0c682382afbce",
+      "id": "edf68b8b74be58fba6d84979015e1492f7fa6105d214fd8f621bf79412b730b8",
       "newsId": "ORSTED.CO:706e91b834482eaac9fe532c1bf7229a7bdab35e9424a7d098b7dbf44bbccbf3",
-      "entityIds": [],
+      "entityIds": [
+        "orsted"
+      ],
       "issuerTicker": "ORSTED.CO",
       "candidateType": "headline_event",
       "published": "2026-11-30T11:42:11Z",
@@ -4876,13 +4908,14 @@
       "amount": null
     },
     {
-      "id": "418f0ae6ece041ddb19cdbe1ad2495fe3b539e27f610c475a82d7217f88b1164",
-      "newsId": "NDX1.DE:540d945c2aaf4bccebfbd6884c700b384a035512f112a970dad66fda18d5148b",
+      "id": "55e8a7fd2064729847c3e090ae72fcb60eb059a88c2990b4178bfb3b4d744510",
+      "newsId": "VWS.CO:540d945c2aaf4bccebfbd6884c700b384a035512f112a970dad66fda18d5148b",
       "entityIds": [
-        "nordex"
+        "nordex",
+        "vestas"
       ],
-      "issuerTicker": "NDX1.DE",
-      "candidateType": "headline_event",
+      "issuerTicker": "VWS.CO",
+      "candidateType": "co_mention",
       "published": "2026-11-30T14:59:37Z",
       "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRmRYRFl5RFZSV3N2cFh0T093RlpQRXNIV0pKN2Vib0c3NVNlSW5yTmtzNE0ybW05TkFUN25kQnJRZ0FQdm8zTjVoemVXcTNOVkp3T3BqZ3gxWGpRMXo2clRtYlh5NE9ZLUNYZGJRUnFhbHE5cEdsQUxEOWxnTmZTOVNKNmZPS004b2dnaTAyTHUwWGxOSVZKT2Z6VGdiQnRFbnQtTmdZaVdUa3pBcmZWdWVQTXZDc01hVFVmOXhweGhGWVA3bWc?oc=5",
       "status": "review_required",
@@ -4890,13 +4923,14 @@
       "amount": null
     },
     {
-      "id": "d14c290a0bcf5c57e85f316d1475d50d64aec2cae723caaeeb390380f7fc83d4",
-      "newsId": "VWS.CO:540d945c2aaf4bccebfbd6884c700b384a035512f112a970dad66fda18d5148b",
+      "id": "bb9903f928fafd65a269b5a13fe6dbbf57b56543107660872995042c681592a8",
+      "newsId": "NDX1.DE:540d945c2aaf4bccebfbd6884c700b384a035512f112a970dad66fda18d5148b",
       "entityIds": [
-        "nordex"
+        "nordex",
+        "vestas"
       ],
-      "issuerTicker": "VWS.CO",
-      "candidateType": "headline_event",
+      "issuerTicker": "NDX1.DE",
+      "candidateType": "co_mention",
       "published": "2026-11-30T14:59:37Z",
       "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRmRYRFl5RFZSV3N2cFh0T093RlpQRXNIV0pKN2Vib0c3NVNlSW5yTmtzNE0ybW05TkFUN25kQnJRZ0FQdm8zTjVoemVXcTNOVkp3T3BqZ3gxWGpRMXo2clRtYlh5NE9ZLUNYZGJRUnFhbHE5cEdsQUxEOWxnTmZTOVNKNmZPS004b2dnaTAyTHUwWGxOSVZKT2Z6VGdiQnRFbnQtTmdZaVdUa3pBcmZWdWVQTXZDc01hVFVmOXhweGhGWVA3bWc?oc=5",
       "status": "review_required",
@@ -5184,9 +5218,11 @@
       "amount": null
     },
     {
-      "id": "b4b056ebd4f55469038add1c0bff8d1cb29341a92f84062d36a05ad2726990e4",
+      "id": "b75bf900b8cbf5d2fad93892700643293e0c442740d50fb633499f28ad054e00",
       "newsId": "VWS.CO:75b5dbd7a65f1822ca0364f7d8c4860b473d36a0cdd146c1c45ba4635c379920",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-01T12:40:00Z",
@@ -5976,9 +6012,11 @@
       "amount": null
     },
     {
-      "id": "9bf667e0a658726394439d61a795dd9010388c440738cc5c4b47e8a427c0befe",
+      "id": "4e70a8a53a13b98e74532de14294767e674989a79a2dd9c3f0c099559eb4aaa2",
       "newsId": "VWS.CO:4ef8fc876b2ae540af0ad40b1be1b065fef0ec89731affc405eff02fef878166",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-03T14:10:01Z",
@@ -6242,9 +6280,11 @@
       "amount": null
     },
     {
-      "id": "d5f5c39f102f1060368296e89e2807f205ab5eccede0a67b96c3610364c3125f",
+      "id": "2630745f07df705511da2d7da336aa4f8814278c9783acb96447d5b4adeceab5",
       "newsId": "VWS.CO:a77cea4d1bedb3573b44e6b32df4826ef5c46a581764cc3ac67e84a7e0882d72",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-04T08:34:14Z",
@@ -6544,9 +6584,11 @@
       "amount": null
     },
     {
-      "id": "32bb07a148e34bbe098ce59f6fe625b8ae1a594019c17216b4674a1dcc69df18",
+      "id": "6f77f5efa1cd557a57becf005097b6e10c4ed4d4b19570176723df66d9ecadc2",
       "newsId": "VWS.CO:eef41d4f6c29afaa51dc22991939e6cce3a197d07046887f03e40a58fc04f2a5",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-05T21:13:58Z",
@@ -6770,6 +6812,21 @@
       "amount": null
     },
     {
+      "id": "a59ad05c7ee091beb51b9481e993ca87afd0ce36a8794ed144c88cfd45bf37b7",
+      "newsId": "ASML.AS:eb07468d2621b55fc284d66a0b2c1656d28803612891637069e05d86c0482a6b",
+      "entityIds": [
+        "asml",
+        "tsmc"
+      ],
+      "issuerTicker": null,
+      "candidateType": "co_mention",
+      "published": "2026-12-07T12:03:08Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigANBVV95cUxQeGFtVDVoTG56dTJoQjF4b0lPWktGeUtsMlpfSWc2U19KTmdhUzFqSXlwRVRBZjBpYkxoWXRuc1Z2SFkxQ1Y1NkhfdGxmdVlZdWNvaTBPM0ljNUlHWEtFb3RCNS1ZQjJWRFdzMTJTUHFvQUlLaHNBeG5CYi1HS2N2UWtIdDI3c0xOZmo4bGRkV0dTMnl5YkRmeU5OZ3A1RDJNamw1UUR2cWJRbmRDQnNQWkdPY2dZZ2gwRUk0T3BNUllOeEZCcGQzOXdaWDlBVXhnZ3JoTFh3NGxkdjBJb1ROM1dKSEVCUkhBMlp5a0g5elBZVWZyVjlma1g4cVZKOU5xR0FCRWVUbTJiY2htSm9PejlsaDlpS25kVUxGazd0RGxLZlMwMWd6TlphbXRyZzhMaVNaSmx5d1pVRms5anNDLXhvbGZYbE5GZzFSbGdpbW1Lekh0d1gzWkZGdEpEQkNKNnYxRUgtVHVfcm5ybWh0Vlo0ZHNLazJaV0Y1RXU1ZjE?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
       "id": "6263b60662aad51ed7bad88bd1695dd6a76c38deff94d86a634f2241fd24f8c9",
       "newsId": "FCT.MI:9fb03b70fa4b611ca8a0119c5296d9a406a1adff844950e27dd6a99ea0a2c004",
       "entityIds": [],
@@ -6941,9 +6998,11 @@
       "amount": null
     },
     {
-      "id": "c4c85486200157fd68f39db9b04271055efa38650274181009fa88ac6e2fb2b6",
+      "id": "3454b804abc973b93bea012f46b959d1deedcaeb2daa4de213f327ae57649b92",
       "newsId": "SAND.ST:a04474d3fb7232e19a830c9c6a538ce47038fbf3e008ddfaa5b6ad05e20d3193",
-      "entityIds": [],
+      "entityIds": [
+        "sandvik"
+      ],
       "issuerTicker": "SAND.ST",
       "candidateType": "headline_event",
       "published": "2026-12-08T12:27:13Z",
@@ -6979,9 +7038,11 @@
       "amount": null
     },
     {
-      "id": "a8b9878794ac8acc99dbe62d067790a61bfedb78108c09b6fdaaf45163ded245",
+      "id": "60951a15b7b42e96f1bc41411d5899115d9ab82fbbc0f0006b5287af3c9ae4e3",
       "newsId": "SAND.ST:b4061dd760011c259b4c8437e4e396f19bac221b031e6545772a8dba8ccdc509",
-      "entityIds": [],
+      "entityIds": [
+        "sandvik"
+      ],
       "issuerTicker": "SAND.ST",
       "candidateType": "headline_event",
       "published": "2026-12-08T13:42:33Z",
@@ -7147,9 +7208,11 @@
       "amount": null
     },
     {
-      "id": "89577895f16b6f728e801c3dc8756923b2703cd3cfb658d52f0e4dfe1a25d6a5",
+      "id": "483440eb202214c99dd878f9e213abab9864a1f1bfd9dc444adc1ef372ed43e9",
       "newsId": "CADLR.OL:5fb907321a54dd57cb1fab32ea5f560349d6886d345c2baf68d3800c4590fe0d",
-      "entityIds": [],
+      "entityIds": [
+        "cadeler"
+      ],
       "issuerTicker": "CADLR.OL",
       "candidateType": "issuer_event",
       "published": "2026-12-09T11:27:41Z",
@@ -7185,9 +7248,11 @@
       "amount": null
     },
     {
-      "id": "b1b0291c4b514f35e1487274e2935ffcd196a63e6c0bd31721d2c87204dc104d",
+      "id": "1d093ec87f5c46515387efa2a001a3063aabe837326d334ce706f765d546fdb3",
       "newsId": "CADLR.OL:ef0f09319acd91e436114c3a64873fa03e375f36aba809b2500338d8ff16c4f3",
-      "entityIds": [],
+      "entityIds": [
+        "cadeler"
+      ],
       "issuerTicker": "CADLR.OL",
       "candidateType": "headline_event",
       "published": "2026-12-09T12:31:16Z",
@@ -7209,9 +7274,11 @@
       "amount": null
     },
     {
-      "id": "3609c865d5791d4e6e4c8aae7799e3b9c1d9aec9c0505d4503315f5dfedefe62",
+      "id": "635b6e90726ce35efec0c4ae892731cd225a2f97f1f85a32c1e0933215a72326",
       "newsId": "SAND.ST:da793c8079e0420218a59f50d667b7fe34f40fcb69eeecdbd38cc7a03f965115",
-      "entityIds": [],
+      "entityIds": [
+        "sandvik"
+      ],
       "issuerTicker": "SAND.ST",
       "candidateType": "headline_event",
       "published": "2026-12-09T13:05:08Z",
@@ -7435,9 +7502,11 @@
       "amount": null
     },
     {
-      "id": "62e3826ba4cb115702cca6f8576b50f961d1f3b2af590366c8dddc00092ca43b",
+      "id": "0f19875df74185830bffa979dff1681835b6ae970ff709a84975ff9e00f02958",
       "newsId": "VWS.CO:ead2623355d194f039531d5a0a1748949c6444263a671ecf80a8dbcdbccd42cd",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-10T10:21:53Z",
@@ -7585,13 +7654,14 @@
       "amount": null
     },
     {
-      "id": "b86d0584190992d0877feadecd2a1c8e37bb30f83a08eed160ee14f679a0a774",
+      "id": "5a55c7f59beae5d5ac34298bfe6ac15a9f02583c28a53115470d0813b78ebcf2",
       "newsId": "000660.KS:87e2b0a79163619ec9a969b4e5315355f5040bfbacc56d72523263bf8915075a",
       "entityIds": [
+        "ge-vernova",
         "sk-hynix"
       ],
       "issuerTicker": "000660.KS",
-      "candidateType": "headline_event",
+      "candidateType": "co_mention",
       "published": "2026-12-11T00:18:35Z",
       "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMkpvZWZ1LVpuSTZjV0hodEN1QmJLUUJHT2NPREFsWW1nUEdUbmVabVpWVWdVQnRWOENzY05sbDdmM20xVjFOMVNXUG9tejlTbEI4YmZzREplbjJIeE9rR2ctczd5b04ycnZZWUthRmxOTzhfeUNYbmVVS0RzUnRxUTVjS1BZWWttTVNKc1dZcld4VlVZT25hUmZVZDJxeXdPSW16UWs5V0VYQnozWWNVQmt3?oc=5",
       "status": "review_required",
@@ -7651,9 +7721,11 @@
       "amount": null
     },
     {
-      "id": "880f942d04176a6bddf81aefa7dfde624d00a17e6d6cc0bd393d4db8fa683698",
+      "id": "d018d9b15e0556fab3306d1a5a2776549309ed01cf10b1b4af588f4b4340d4f5",
       "newsId": "VWS.CO:1303c672d62d217bdf22c21ca4d8c2fac6fa927a4d3501a5ed8a4869ef4bcb0c",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-11T06:50:22Z",
@@ -8043,9 +8115,11 @@
       "amount": null
     },
     {
-      "id": "f7868e0d14dde47a2fabfc9fdc9af210881e8254a75d47f815c8b3a771203c64",
+      "id": "be0de47261fb98ea626355864ddd9defad0d9e1fb6615ba67bbdea4d17c71c65",
       "newsId": "VWS.CO:23c744cd92d0c557d3a7ab1e7bd1568593d9ddb9ad7a651fc4c254bbfa5162ee",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-14T07:20:21Z",
@@ -8069,9 +8143,11 @@
       "amount": null
     },
     {
-      "id": "f9f122f7dbfc7388a15c6ce9d04ee9bc49e7965903c2a03f038aaba4344fe9e6",
+      "id": "11ece3804e8d8eb93f3e2c40ec979e4996d69719ab0e9bc7dacedc0fab2e83d3",
       "newsId": "VWS.CO:17076abe44ff66b5a2ff0b144bd28f93647a61b3146ba2d3cd8ff5a5cdd59165",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-14T07:41:03Z",
@@ -8081,9 +8157,11 @@
       "amount": null
     },
     {
-      "id": "49df7fcc8199a06530a8b2a558823bc0c9fad10828931c59459ec5c776afc37d",
+      "id": "456c781d63a9db8eb2be8f25e3e2451536f685ac5e375f353c21ed50d155a0a4",
       "newsId": "VWS.CO:85a62eb096bbfb57d0e28472a6079777b798186623da2c3b19964605aea9fdaa",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-14T07:56:57Z",
@@ -8165,9 +8243,11 @@
       "amount": null
     },
     {
-      "id": "cb4879c21633b7772ea8568751cfbf531162c5381687fac75af7c70e9dbb7eb0",
+      "id": "7cb0d6698a378cc1b4bf82d8703ad000f901b8bd09c5da89053c6e2e9d14ee26",
       "newsId": "VWS.CO:e08bf267368cf086b19701d14396e470340ba0dfc9e9f3b03e20f87c0fcf2840",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-14T09:35:35Z",
@@ -8177,9 +8257,11 @@
       "amount": null
     },
     {
-      "id": "1c35dc6284565b3e32423d17e2d4d698ee04d8e8bd5f0c02b828daac03d80e7e",
+      "id": "af9bbcf5eff54948ac33b8b8aed458a84f402af96b93d18dce84991d3b9cf98f",
       "newsId": "VWS.CO:d4d62fb6df84069df51d710d68110a5b2685e49a046fa0baa1dad69439a7e6b5",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-14T10:13:04Z",
@@ -8289,9 +8371,11 @@
       "amount": null
     },
     {
-      "id": "56e9a55a9b3cb9204259d6ff13670e9a04e24a3de0ca75f5dd054467ebb8034c",
+      "id": "ffe0d43f208e5183d72a523e675978e2086a9c09b54100f6051e8855e079d584",
       "newsId": "CADLR.OL:79aa3fbd7ecc052432f2dee8a583008c70e999a32fb8746f1ad633b2cedaf633",
-      "entityIds": [],
+      "entityIds": [
+        "cadeler"
+      ],
       "issuerTicker": "CADLR.OL",
       "candidateType": "headline_event",
       "published": "2026-12-14T14:54:19Z",
@@ -8367,9 +8451,11 @@
       "amount": null
     },
     {
-      "id": "91121dfc44bf35effb263b82ac6d01517d001dcfb9307217d9c9bd2d7a479ceb",
+      "id": "c5a004359fdb41bb3bf8cf10168e2b2d3f1b2fba5f2bdfc3a10d90a6b06bb17e",
       "newsId": "CADLR.OL:c97cb4b588f2dadc9ccc50517c7e75c920683063fba1efe7b94e658fc98b80b3",
-      "entityIds": [],
+      "entityIds": [
+        "cadeler"
+      ],
       "issuerTicker": "CADLR.OL",
       "candidateType": "headline_event",
       "published": "2026-12-14T19:05:58Z",
@@ -8379,9 +8465,11 @@
       "amount": null
     },
     {
-      "id": "ae609ac326f809f8172fb6e62da05afd6b56463f0d9ec7f18bc94482ac8fbaed",
+      "id": "2e3f521941b676344d8a29f4cb260e28792062d2f16d8ef4b07c192c7148a2d6",
       "newsId": "VWS.CO:15bad09bb3f4d49348648cc54a4e788cfdb67d5b172d9cb74ed116910329f8f1",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-14T19:52:49Z",
@@ -8468,9 +8556,11 @@
       "amount": null
     },
     {
-      "id": "20b5155d48f340e1c6d255bc90ab3d1611b521d7921c6835fcd8e24f8b7449b9",
+      "id": "c1816dfc34ed5f6faad5f5d25b148aa3fe2145ef923ff516d2e6510d41b45198",
       "newsId": "VWS.CO:25c6d59f52eb6b2594df0005c5bce045e8b4c34aaf6343a47e5e24340243ec47",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-15T00:02:08Z",
@@ -8506,9 +8596,11 @@
       "amount": null
     },
     {
-      "id": "3553ea02f3e71ab2600966e1199667c96e79f81314e519e80f64f07a427d6465",
+      "id": "57bf4fe90976f3b6a89bd5df724b1046d1755b1b1d9a17bc2f5927ac20151bae",
       "newsId": "SALM.OL:e7c7f9f28dd2c5def28ead8fcf5810961a44989e2f956f90f791911511004644",
-      "entityIds": [],
+      "entityIds": [
+        "salmar"
+      ],
       "issuerTicker": "SALM.OL",
       "candidateType": "headline_event",
       "published": "2026-12-15T06:41:31Z",
@@ -8556,9 +8648,11 @@
       "amount": null
     },
     {
-      "id": "576b3ecb44242a00f1349947da954281ed6a89cb77cd07909d7f71445b4ecf3f",
+      "id": "85dffb9816d43e824391d3ae2615c522fbd6749d02ee0d2c7a2ff61aab2dde9f",
       "newsId": "ORSTED.CO:6a27bdbbfbe40e8991a7c3aafc93a3e9153b219845260a6428a56b1bb55f070d",
-      "entityIds": [],
+      "entityIds": [
+        "orsted"
+      ],
       "issuerTicker": "ORSTED.CO",
       "candidateType": "headline_event",
       "published": "2026-12-15T08:15:10Z",
@@ -9016,9 +9110,11 @@
       "amount": null
     },
     {
-      "id": "95e0f3337aeddc7f511fe4366634b391cf4a857ee849f7e7b3f4ae563bb8a07d",
+      "id": "1364d014c0dd148c7920ac4e5f57b4915d6cdde915ef77543fa8a16d9cdb44d1",
       "newsId": "EIOF.OL:bc86041e2f8abe5d549ad6a3071bbc2fc87b45b9db3086ccedd108497470f2a5",
-      "entityIds": [],
+      "entityIds": [
+        "aker-bp"
+      ],
       "issuerTicker": "EIOF.OL",
       "candidateType": "headline_event",
       "published": "2026-12-15T18:18:10Z",
@@ -9028,9 +9124,11 @@
       "amount": null
     },
     {
-      "id": "cd83e66a6ee037172ebb4bd07481acd8bd7a80009bfdc084a5c0d79e54f45496",
+      "id": "81f91276a2edbc5afb1a0f13efa8ee58f61636517e52bf67877690da8ad021e9",
       "newsId": "AKRBP.OL:bc86041e2f8abe5d549ad6a3071bbc2fc87b45b9db3086ccedd108497470f2a5",
-      "entityIds": [],
+      "entityIds": [
+        "aker-bp"
+      ],
       "issuerTicker": "AKRBP.OL",
       "candidateType": "headline_event",
       "published": "2026-12-15T18:18:10Z",
@@ -9304,9 +9402,11 @@
       "amount": null
     },
     {
-      "id": "258e9df191d944d4025c456f9972a8c7f1b8e556ec3452589b585012d425f973",
+      "id": "cab157d53631d696be1c893d1e924a3213b08acd4a5713a7275c4e0fea61c2fb",
       "newsId": "VWS.CO:41ba0000bfe045aea4b5e72b8e78a74bce1b57c768c915e681b1b1c22dfb41f8",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-16T11:55:00Z",
@@ -9316,9 +9416,11 @@
       "amount": null
     },
     {
-      "id": "408a9423f488238badb8da1910fe11831573d69bd57bee9e268ed02eb12a714c",
+      "id": "8d56da5f9bad8f562db00f0e66e8e777dbbb28dccbfe8b5d3c22ce67427d323d",
       "newsId": "VWS.CO:2bce220b659edba9e3f4ab4ff3f310cffea6a169f7bbfe449ffa44da7776323e",
-      "entityIds": [],
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-16T12:02:54Z",
@@ -9818,23 +9920,11 @@
       "amount": null
     },
     {
-      "id": "77cf74dc64f5e563f46f9aa1a54b8fc87473021f88f1bc2bde8d205a1789faad",
-      "newsId": "NDX1.DE:baa74b0477d2063fb7b7da6e00df80ae42ea73df0338a2827ae29d33737d6c0d",
-      "entityIds": [
-        "nordex"
-      ],
-      "issuerTicker": "NDX1.DE",
-      "candidateType": "headline_event",
-      "published": "2026-12-17T08:14:36Z",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTVRIUGNXbV9GdTNZZjZCem1SVU5FbnlzQjJySl83WnI4NVBwa3JhUS0zSkNYSHlvQVpZdlo3WTNYR1Y4dmdhQTA1dWxnR3ZBakxibGo2WDc4cEFySU5icVhXdmlMb2J1WF9ES2VTWFJSMDFHZXNhNE5IVWJFX2p6bg?oc=5",
-      "status": "review_required",
-      "relationshipVerified": false,
-      "amount": null
-    },
-    {
-      "id": "86f9158125884d70d1acb70d003826f0f94b408f02f368e5e5e57508685c7374",
+      "id": "df4c0f38290188548d847026fbcd5a69f2d90f65093311a2f3aa4bd94db10c27",
       "newsId": "AFG.OL:de5fe752cdfead298487d999d6d1887e062484a5571122a860abfcdc8d01a9c5",
-      "entityIds": [],
+      "entityIds": [
+        "equinor"
+      ],
       "issuerTicker": "AFG.OL",
       "candidateType": "headline_event",
       "published": "2026-12-17T08:23:05Z",
@@ -9865,6 +9955,20 @@
       "candidateType": "headline_event",
       "published": "2026-12-17T09:00:27Z",
       "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUF80SHhsLUdPMWZjQXFuN2M2UDI2NUlwd3czQnZ4OTNkMzNqVWRyUjMzV20tRXp4OHJ3cTNhZWlwYkVqT29xQlN1U21XV2d3YjN5TVFHWVhTSldsQ1A3V3RxRXhNRWJFNm5DTzJHNVJPU0NBcFV3U09oOUh5em9NZzRFMnZ4Y3dYWGxwNWVOeDFlQXFpckhab2xPSEc3VFBFQTVKM0Q5ZzhveXhoMHllNDBfVXByS3dwU2NySDZHRGU3YktaZlBN?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "66236fdcd47a26b243b536eaa1c8536c5b8957f55eba44f78fd1bf593523409e",
+      "newsId": "NDX1.DE:cffcbfd493f63a05003894555058f5d6eed85174598e0cdaf226379e048d795b",
+      "entityIds": [
+        "nordex"
+      ],
+      "issuerTicker": "NDX1.DE",
+      "candidateType": "headline_event",
+      "published": "2026-12-17T09:10:38Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgJBVV95cUxONTF4bVB4dHd4bjdIaFZ6M3RjQkdsRHB4WWUycEdWZTZkRnBIdE1DZHR0cnZscU8wVG5DREFyOFhyZnhWODN4RXhvSTVpeTZHNWpMTlFMSmwwMWRCeWZ1Rk02MmFtdzRvc2tBZkE2QnI2c0dKcGpPSTFDNGtBdXlGU2RaLU1UYlM5V09xTHhueFEzUFhRRHBlZXVNbGRremdsNDVQMm1jb2V3djNOd0tHTTVIS3F6N2VheTFSVUpfdkdoV19uMlg5cXprODVsRlR0ZUZDMlpRTFZjY2ZQTUdYZE54b0FqMWladGxwZU1oNU1CMmFiUlp6eGFBWm5tSXlDdFYzalhmN0NkeHM3RFJIRVJIXzNjV19KT3c?oc=5",
       "status": "review_required",
       "relationshipVerified": false,
       "amount": null
@@ -10328,9 +10432,11 @@
       "amount": null
     },
     {
-      "id": "a4b693d71535a7dcb5377294644ce2ed86e2249f7b4e6e9889a58bfb87bdb949",
+      "id": "13a04e2c15cfb819a45ec55747df88b9efc19999eee2ff75e609f7c474443938",
       "newsId": "SAND.ST:ff91d1075b8995ed23a181fd7f160408c6dd019bb6e50658634aff081b21eeae",
-      "entityIds": [],
+      "entityIds": [
+        "sandvik"
+      ],
       "issuerTicker": "SAND.ST",
       "candidateType": "headline_event",
       "published": "2026-12-17T21:27:09Z",
@@ -10494,13 +10600,353 @@
       "amount": null
     },
     {
-      "id": "9bdb2662d4728609178c0641fbed4ae6db5feff311515ed20ea4a5bf273b47d3",
-      "newsId": "VWS.CO:9ce8f0d88c20d440c681189354d3a7da7d393ee1267627e145e62ab1237ec12a",
+      "id": "06fd5f868e8bea44ddf1f44067ef41a5a36ce09733e38c4304c0447a29255dba",
+      "newsId": "PRY.MI:f4857f65a9b428140def245e70f2143d7542732525e858ea000317fc718d484b",
       "entityIds": [],
+      "issuerTicker": "PRY.MI",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T08:00:00Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAzWkZyU0NCLVFQTTNMVWJjUFpQMjFHWFZrcFBtWVJjZEtBcVM1M1BTMFNXU1VhbWZxQUNXYTRMQ1lab0tKbG90QTNoQ1J4QUgwR1lPUjY5dU5yRXpyQjNqTzZXcktuOVRo?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "f9bc21a1884161699b93ed945f7c95dbca129317c6b7a47dc2acac55d93d4b4e",
+      "newsId": "VWS.CO:9ce8f0d88c20d440c681189354d3a7da7d393ee1267627e145e62ab1237ec12a",
+      "entityIds": [
+        "vestas"
+      ],
       "issuerTicker": "VWS.CO",
       "candidateType": "headline_event",
       "published": "2026-12-18T08:02:02Z",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbU1WUERQRXpBTVZLMVhpdFpMVnNmZG9DdXRUNk42TDVOMFFiemt0QU9hMFM3c3JkdUxlY243WElOUS1VWmtHWFBOYmxST0ZiUERONTRWUkdvbHA0eVU1MnBqd0QtZFQ0NmdwNTlFT3QxRnJrVGl5aVlVcmxtYzJwSE9FelBtTC01TXpWUE41ZVZvYWRIeEs2ODVleWFZN3FuNW1nRVppZmt3dw?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "c4860e0be582e1646474a479f451f6dbcf5ee571eba8947602d70d2d370116f6",
+      "newsId": "AIR.PA:954c8334a82b92b9fadd04b8509be98b81e49a1940f3aff3d5cefc8511f330ff",
+      "entityIds": [
+        "airbus"
+      ],
+      "issuerTicker": "AIR.PA",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T08:14:00Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQekF5NU53dWJSUDRtVlIxZGpZNVQxNjh5ZUhla2xKRFhTdjJQWDNzUzdKTlJzWGJuTE11SnNQaS1fVklDaThCZFJjREp6dUxVMDZYLWc1ajVQbWpIeGFhT3QzaldqdHEzWEtIcERKcGU0dXlYTVkwY3dPdVNRUGEyUGM5SXZaQm9qc05Wd1hVUFFOMlFneXlsSUdlTWp6cW5obFFDRm1oa2VvbURvc2N2Y1BSQy1qYVFnYkw1YTZ0MDVkRmhPRm1vZGVIX2tVenhJanhuVTJDQ01QUG5ZeVNCWVJCaDd4RUxxdW5n?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "779d211c2a0af00325957e17f6ff1e82bab4b0912d9a094ece61a2e0faf56ce1",
+      "newsId": "RMS.PA:d421e2fa608c0261ab4dfd71d4f879c70ed5caa48cdf7b399af0add3c4ee8e8c",
+      "entityIds": [],
+      "issuerTicker": "RMS.PA",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T08:37:10Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9udjItaGdkVVhRZ0FicVQwWFRIbHFoOXBCVm1iUnhNUDRpWm80eFlzSU9GanI4MWhjNTRJ?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "e201a9589d4b0be2d999fca4909d93de7a8852b1325be6598150d82c1100c3bc",
+      "newsId": "PRY.MI:6a5dec23bec171419df815ee7051ae922c3a7be176fa7bf6f30202646535a846",
+      "entityIds": [],
+      "issuerTicker": "PRY.MI",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T08:39:31Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQZ0J4OFhWaEJ6RWUyREZYZTFTdmR1REFDZ2lLU3FPNlJLSFhSMmZCSGpYTktXLWY0NzB0MTFrTEZOMjRoNXl4MzRyTUJIN0xRSlZUYkdrcTJMQVI2cGxJazV3NzB5STA2R2tWNDBoLWxYYklZajQxQV91RWVaQS1mdENGNm9VVzhkWnVrXzdVbS16MnBpWG1jNlR2b0hHcHkxRFpaYWpNblVSc3VjZF9PR0djbHJ6SUVZb0MzSnl5UFloWjF4SWRORGtKandGQTlCS1NNdHVmUXp6T0Uwa25rZGVpdFgwQkZ3VGM5UnRudFExZDI3cmN0eXRnb05VcnVHOS1PWThvc2d2czJy?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "f370bc0549c6ffb3d3edc79f1a781522648b8aeab41dbc2c58925160d26b000b",
+      "newsId": "VEI.OL:9ea5c29a9c34d98c28c4fcfe43f82848a51868ae273578daa9d07d42fb608424",
+      "entityIds": [],
+      "issuerTicker": "VEI.OL",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T08:44:07Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVkk0VEptTC0tQkFrczVoQmtZQ1JMSTBLU2JLaGgxbEdPV3JCak5DQlppTlJWMlZwZkRna1VKd1U0UDZHLVU4SHZsZ21hWTRmLXg2UXpNaE95T0g2M0hhSi1ET09PY0pFczAwajRkZXJVQmI2Y3lTQndWaERFMWVnQ2xCZWNvVnZ2aTBmMUZPd1JaeHBHYjBkQUp2YTZ5cVBnOVlleFRtMjBRR3c1azFWMTJBN2xkZzB1Mmh1X21YTHU?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "cd7deec87cddb60a5ea77cbd70e51143c337d8284457262b188344df977adb72",
+      "newsId": "FCT.MI:72383fd1c7719698590a9c8c7a0b8eb578e37de393adda5d34bcf8abefb0c293",
+      "entityIds": [],
+      "issuerTicker": "FCT.MI",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T09:01:00Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTE82TE85em54eFFaZ1dSOXl6b2cwTnVJelhsTkc4VkxaT0lVcnVxQWJ2YnFNRHRWcUEzbHdkLVdMcldzNnIzaG9nOWw1cUs2RDhlTTNDOGVvUG9ibzZCOU5pLXNndjJwZFdMTTliQ0FMUnprXzlJcmc?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "824f0913ae48435f7d6fc2cddd87a1f8653a9ab8ecfb0ea0bfbbfdce770acb06",
+      "newsId": "FCT.MI:3b3aca09c67d38cf256ca9637918cd4b105c767fc5678c6722da550bde50ccbc",
+      "entityIds": [],
+      "issuerTicker": "FCT.MI",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T09:01:15Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQVTlCUFMtZHZqSjduQkptSzNYUFptWWNSUmE3aWtyMVlTdl9fREFtOU9VRlZTUWstRmtSUVFfZjhFX19lbklDN2VNS1NWOHFCQUI1ZzQ3YWFuNkhVMUNxSnNIMHJncVE3TU0tMkZ2STBBb2NZbmtXN053VG5DUjBkekprVVVZZnNQMUdvU1htRnF2TmR2MmRMQ1BjQll5M0c4bDdnWXJPNGRNWGM?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "a10af6fe87233fd47bb63c29d1b30361d55e3555d8da015a6f4628609e79b37b",
+      "newsId": "PRY.MI:17d731c80de43178f073866df4b8a9db51ee68ad26095d2cafa7d3810f791c46",
+      "entityIds": [],
+      "issuerTicker": "PRY.MI",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T09:19:16Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQal9nckRuTTFuMmRHSkFMX0JsN2VSWlZfMjNiS2NJdEhnSG5KbU12TXQxMFg4WERMOV9RNUVfNkVtVEl0LUI5SHZpRzVubjlNbU9oTDJqODE5SC1BQjgxNVF5QkpHcHpxSF94LUJZYXNNY0luUDdjMDV2UGtIWXpBdk52WDB1YjJuOVFSU1RZUUF5X1cxdkE?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "785d584a4049aabc4db5ee16709040c89caa52540857f5eb823e47163d8de381",
+      "newsId": "ORSTED.CO:90f9f0dd59e4c1da1a2fecfaaf96e226df0faad344689a8dcda141c9f45ed7eb",
+      "entityIds": [
+        "orsted"
+      ],
+      "issuerTicker": "ORSTED.CO",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T09:21:49Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOV3BGUDZoV0xHdE8yX2Z4QUNNS1g0TFEzazNZUDdkeTduQ0N3QkxRMDBMa3FSVlpnNzVOdS1Wd01PSDhZRE05XzlES0hxb000RkhwMkJvcjRsVlNjSV9JTHVpb3hVZmZpa3ZNNkt5VHBCMEczMnNuUVFvRVJTUEJESEhtaE03eHpza2lCWFpaV2Rzc1NhOGxnRHg5bGpjemR6NEdEdWk0elJDV1k?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "cc3f48bc9923e3a7d12706e779807b55588198f80d3db5a5cd3b7f40134310cb",
+      "newsId": "VEI.OL:a1874fb652b25174281f38fa4d01dac37cf89d67bc5277126e4bdbc1c60761f3",
+      "entityIds": [],
+      "issuerTicker": "VEI.OL",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T09:24:05Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNV2tJSVBxRndTTHJtc2pMbmZjcGd1U1FrVFQ2SG5LOEVRWE9IRnAzMmN1UzE0T19CUmZaYnlwNXhCbXExN1BPdVBpRVU5WWV1aXk4aS12aUF6WmFzbnlBOEF0MVJWd0xPeWJMU0p6OENCY2FXa3R2WXhOT2ZOQkJSeHEyNTUxQ3FpNXhYZkNqSlNvOVNuREtTQm1kU0NKQ3dM?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "72a15305fabbb4082702116c7b5db40719671502446e8dd393dcca7edede4649",
+      "newsId": "SRAIL.SW:5eac16bb98cd4a615f7c469273463b2d72fd16c6975a39ad46347ac7f8f6c19e",
+      "entityIds": [],
+      "issuerTicker": "SRAIL.SW",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T09:45:18Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9wVXQxdnVSczBDNHdYR3cySEFvN1BZUFlORjlHaDgzUVFKbGZ4cTg5ZDZaamR4YmxzRGp5R085SnhsdE5yWkZvT3pvbVY2UGtvdWdROXR0aTB3alNXRzV4M2hB?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "f04f90449933327da7cfac8aa87e56794a0acf7f473982749b628c49c7e61fe3",
+      "newsId": "SUBC.OL:450682a79f79f6dd7a6f0214ffc094f30240eb83cbd2d0d63919f57fc20c0c94",
+      "entityIds": [
+        "subsea7"
+      ],
+      "issuerTicker": "SUBC.OL",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T09:47:20Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObnVEaW5wU2ZTcksyU0R6MHpLM0FHYWxwTVJBN0N4SEhBUE1hYlhJbGFHTHByZ0M3enczR2wzdWM4bk13bTVVX0owY20xYnUyNE1WUHhoSDdIRWVQdzRzd2d0ZW8tNThpd1pmOWpjam9mUDQ1OHF6cFlBMHlwdmhiYmFyZ09iTVpERG5kbjhnZHFLaWQyR1BkMjVqRQ?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "64cc6c1b7ce2f9a961ce6bdf13eccc0c91e4d9862b98a43f4db21756a861bd9b",
+      "newsId": "FCT.MI:0d310645841a234f74d3e4fcfbeff63ee344c9fd543cca60c5db6b54f12b78b7",
+      "entityIds": [],
+      "issuerTicker": "FCT.MI",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T09:51:45Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNV1hFeEswTEcwR3VTTjBYTzktR2o4SERwNmlFcnkzNGtqV2xLTFozM0NUVDYzcC1WeHhKenQ1QTV4NllNNXNvQkhZLTh3aXh5Snh2SVpmUXNrSS1SRUg5VGFWX19aTzAzVVpaMTNKOE45SHE5X1hmT1pQN1pKc1YzNDVlRVpkeXBjYjJXaElJalZCWGhyRkRCTlVqMXhCNmhtblk3d3p5T2M0SC1XSktKVQ?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "0a4e6823fca747e349bf10851912211867618364e541c57b897bdc955c6571db",
+      "newsId": "PRY.MI:6aacfb852c2abeea0c6037a8440ab58a311c742c130ca4d59f3a4b9311ac8808",
+      "entityIds": [],
+      "issuerTicker": "PRY.MI",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T10:18:26Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPaG5aalRpNG9UM09hNTkzM1BZd1FtbUJhaHdRN3ZTTWdTak5MT0UxNEtESGtvR2Mta3EtS19Od3Zvd05DZThPSDFFZnFnUUdvUThJWmZTR3l4NE1fWV9LWFNaWmhSOWVzek5rTTBVXzBycmVGSnFtR0Z3MlB5ZlVjZHBKaTBvY0E0UjNxOF9DS0lfTW5adFZwMGdMbVVtTUFBZFczSmJkM2tMNTcxd0w1WENsQ2owTElMbTh2TTR5Ty1zcmNqckJDYkNReFZCQmPSAdQBQVVfeXFMT3p2bkFkWHhKWG9KRUNMbVVHZHl3QjByY0FXbFRVbmoybWtleFRtc3ZGQ0pnRWhDZnBBUGZtd3RlRzB1TnE3ek56WElucFFxTUY1TkszUUZlUVI3NHR0TWZXRE0wbkFXMzhGRjFvb2JncEZKM0RzTnVSU2lGcXJsYjczNjI3LVlULUJxYWQ2UURkczNhRkl6VkZnSkFkdmZnUV9ZYWlEQThhcWJodU9KeHNDOTl0azdYaWdkWE03ZHpucGc0dHhReFhWLWxzczRIOVEzS1M?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "53aff0237f5be7fbb75f53741c1e22ae779ceeccf3dc61ca435f5b15cdf0370b",
+      "newsId": "FCT.MI:8892773a29c9ec268c5d6950e461f2785b398716b818b82a67e850569c76b4dc",
+      "entityIds": [],
+      "issuerTicker": "FCT.MI",
+      "candidateType": "headline_event",
+      "published": "2026-12-18T10:56:51Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNampyeTl1SURZaVY1YjdjX0sxNVVXa1FmSmxSRFVJUGJHZWFqLWFfbHNOY2xmcUVMb3hnX0FldFRFdGVTR05ERGRjQkpiTFlkR08zZHpMZk1PLXh5amFPMmxLcUdWOFNuZEItS0hsR1piU29CZlpSMC1BQUtXM01PQnBZTHZSY3VFVl84S3Z3SnRiRmc5VHRuZWVNbnVfQTJLdWc?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "10979f001d7cae1b60bab5b0b9b54fcc8e3502848a07d754ad19e82649b89065",
+      "newsId": "OVZON.ST:2e44758838d86eeb2be55971e1921dd876d1b9fa712433c5484015a97e50fc11",
+      "entityIds": [],
+      "issuerTicker": "OVZON.ST",
+      "candidateType": "headline_event",
+      "published": "2026-12-19T05:56:19Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPYkN6TGhZWk0xZ2V1bGNRZURhaFBBVzRBQTdMTmh3ak9RMXZITE1Sck9aT3FsRnBZY1Y3RjF3c1haZ01ITEdPWW9BSHdpSEN2S2FqSG5UTTdMQ0syMGRaQXRpVTJ2M0dVTHA2SXpkLXhXaTNCbVZFbFpqOHBqQk11TXpRdWFCTEF0cG9MelNncTZYZW4tbUZockE3Q3ljT2hGOUZnR09US2poeVdWdTJuUHVkNEV2c2Q3ell4V1RIb0ZEQ0E0R3JNcXBFYVRwbWRFLXptM1l6RVdZLVZqQnplSHJMNXdjcjZidEhhTDBPRm56Q28?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "7f554bb69848d9fb7069636cae43291e779edde372592cc2919105fea0a2920d",
+      "newsId": "FCT.MI:5aaede0a99d6c40032ae2b8bcac3f64925f43a401950c0a8ba693f5679eeed38",
+      "entityIds": [],
+      "issuerTicker": "FCT.MI",
+      "candidateType": "headline_event",
+      "published": "2026-12-19T15:00:00Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQaGRVY2JITGZ1RTdEcEM0b21CbWdNMXkxQThXSTdVWm1meVVRR3NuUXZpNjBEcWZzR3VoN0U1enR1bXE4ZlpCSzVXN2l4ZmVlTG1DSWU3Vm5xTlNWVFdzWTJWSzNPNGhxUnluZGpBNVFiRjA4cnBQLTlkNGpCSkRjR3R2dlU5b0NfM3JB?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "99bd1d1139f18e97b5b1fd8de1118cdb82b38417ffc22f23c9797a690939324b",
+      "newsId": "SL.MI:a66289b88c63881338f4dc7a7007408dcf99557e78033df51e9dd5f791b8b34e",
+      "entityIds": [],
+      "issuerTicker": "SL.MI",
+      "candidateType": "headline_event",
+      "published": "2026-12-19T17:31:00Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQVi1ocW4wSEN4MlBBdmk0NmowbGl5S1I5c2stdjc0OVh2TUZILVhXYlV6X1psRzNwaFRVZ24yV2c3eFFXYWZ6Q1FWZ3lNTEdhZTZoXzJNZ1FvcXZjcTAtbE4xMm9idXY3QU1zclRaVUkyWVljNE9INUgzZDRGb1ZVaXZuczZpaW1MNy0zeU9kdFVtWVNBWkFzOU1UTDcxd01vbldIUU9sd1Rqb3VlaTVMZllKN0xsZ0xJY01OY29tZjlqNUZ2TWJtQklsdkt3cFlwM1JtbmZfWVJrdUp1b1UwQ1N0RC1lNVlUX1dobXFXQldFQkJfblZmRVNVY1RiNDhDdFJia2xIdkjSAY4CQVVfeXFMT0tOU1NVbERkRC1qLXNnX0RJX000NmJyUlJFUWFDU2EwbTV0TENiLUdtVmYyZWx6d2ZsdnNuTGpzejJxUWJqSHZtRk05cjZzOE8tckROQ0lVTW9hOEFoWDVhY3l5TzM4T2FpbjNnaUxxUU52Wm9EMFRpSnhuMWVCVW9EempuaUFUaDlSYmlEazNPaldOZmtOMXVuT012STU2bm5RUkZDWkhPQjRKemJYbXBTR1hHOXRPTlp0dlVKc2JMQWtycGRCTlBZN0tGMlVvTjk0WklfMFZLYUhJNFJkMlFpdTBuY3Bud05YWWY3Q2xwaUNUVjJWbHpfLTZWSkRxd0tJeWliZ2JtdzlkaGZB?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "cfcfa6d56e58a1be4a5959c4c733fff5c4bf47917e1dce20c6ddeeed391425a6",
+      "newsId": "000660.KS:edc9189ffc29aeb392452e999abb884859aefc2cc38375f92097190d49569302",
+      "entityIds": [
+        "sk-hynix"
+      ],
+      "issuerTicker": "000660.KS",
+      "candidateType": "headline_event",
+      "published": "2026-12-20T02:00:53Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTU1paXhXSWdLblhNWmVjYzdqdllUZXdLbTZvOXlOMWdhOVRZa21Ua0NHc0RUYVZrQ2UwR1hXSXVDbWFZeWVrQ1RqeTNwTzlnVm1rRXhza3ZwOG9QaS1FMThkLWpad3Q4Nk9EYmF2SVhJVU02Q2E5b1RMRVhPZXRKME90ZnB1T1lhYW5RbTE1RXBoOF94OWxVT3FyNUVXdkxfYlZzTklhRdIBrAFBVV95cUxPRDlfOEd1Sm1ZbHdKdHJiNnk4ZFpKblUzaTQtZHMwdFJiYkR5cE9YcGkyT2pKQWVJWDNsb1RrTHJfb3VsNUFXU2lYMVVWVnFoMThyRkpPX3RMRjYydS02N2Y5QkF0NUY0OWYxLWJpVC1nSXBCX3FyQ1IzdF9tRWdldGZWQl92WWdQYlZaY1hXNHBsM0l3VVhZYTlVS0JYUG1ITkFLWW5rY1hldDVN?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "1e55f2b0c0bd6d7fbc02936fda36746608a995a26aa236e446062183b27aea07",
+      "newsId": "SCATC.OL:dec22b2c38e7515dda2f59328dba45476e4ce51947ad4daf09f795db6e9351a0",
+      "entityIds": [],
+      "issuerTicker": "SCATC.OL",
+      "candidateType": "headline_event",
+      "published": "2026-12-20T08:12:36Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNR3B3MVh2YTZydGQzVE85QWRaVWxDZjZIMWJ2NndLUmtIa1NnSzVsRUNUVXAxLVptMzg1dWdhRzJ3QU1GaG5zVWkzRmVNWXlQazA5UEQwdlFhVHJ1eXVPZDR3Z29ZYVlIYVZ1U0M1eUVKalc4cEdlVjFqTWFHSFl2NXlacWVsZ0szU25tbFdYWU1oQndTQ1hIY2RjaFQ?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "2267adad1b164e0349e8f0cc4fb32115fc517ebb8133a83740274dc6a3251e8b",
+      "newsId": "KIST.L:3f007239f8432e5c8479dda9bafbd5965636a973675612d0cbd48cf07e73a04c",
+      "entityIds": [],
+      "issuerTicker": "KIST.L",
+      "candidateType": "headline_event",
+      "published": "2026-12-20T22:19:20Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNaFgtdW5MeTBQQy00MWdacXlnTC1KZVE0X3ZUN0xvOTRUZlJ5VWJVMDVnalN5eERWV2tSUkcyNF92WEdMNi1Gc29xNzlHYVo2U0ljT1VSamZQeENFbWQyUzhTMFNYbmJwS3NUMWlMTXlMdF9MMU5ReXkyRUFTOEhLVG1EcG1FT0dia3p0RQ?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "05debe3301adee1887bf39c4a90f60c35e83eb8cbcfb42b9bb61d598c4fbbada",
+      "newsId": "000660.KS:c7769cb8a4a5c8addf5da10f1f634b649d5fba6975d0736dcc3663ca01bdddc1",
+      "entityIds": [
+        "sk-hynix"
+      ],
+      "issuerTicker": "000660.KS",
+      "candidateType": "headline_event",
+      "published": "2026-12-20T22:50:47Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB2UFdBR1JuSnpTLWhCNEJYYTJCOVFXU1FEc0pSeEJzR0txdFV1cG00R2ZUOHpfVllkSk5mZ3R4ZmpUaW1wVE5lZ0lrbVhVMm1wTVRweFZ6ZW5lNDNTVzFtSVpfT3RLbWM?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "c01a6ade53386a2b8719d1bace14641d548079df68745e321ba3717ef57af7a7",
+      "newsId": "000660.KS:ab0148c0cf084c06b5784dca63f1050d53dab5e448512ec28d822b90660028ad",
+      "entityIds": [
+        "sk-hynix"
+      ],
+      "issuerTicker": "000660.KS",
+      "candidateType": "headline_event",
+      "published": "2026-12-20T22:50:47Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9lR1FpN05uLU52NlV4QUVIbEJCb2x6WkRlay04MzhhX0RISTNhSUF1NEF5aE1DbnBCbkg1eEdjM2pXRW02eXFPWW8xMnIxSDRuQ1dFa3ljcng4MlRXLXlSSF9OWkhvOGM?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "10b7968730c3a47bb4941dbc18d6479e56b8408d809de320bc4f3428b9eae153",
+      "newsId": "EN.PA:6677c89bb500f0ad87d344decac90aa94d9b610374b1eeab1ee86936a68ff903",
+      "entityIds": [],
+      "issuerTicker": "EN.PA",
+      "candidateType": "headline_event",
+      "published": "2026-12-20T23:00:00Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQX2pfVklxUVZPMUhtcFh6QWhPTlAzQ0lKc0FaN3loOUpDWDBUR2QzVVlmVXlBUGRCX3BuWWtQQUl3MmRENV95eVVRd1lfZnZWUGE1RnFPM09udU03TFZVdUtTbWVLOWphamtUZkw2ZDhaeXNaX2QtVTJDblgyOW9qS1N3b1RxVTMzRGk0QWF1NFh0UjdidVRLelhVVHRGd0g0M1ZFWDE5LUhHQVoyRnlfb3NUWnE1SjM0bGNnYjdMNFlLNThxUVBSZUJkOUtGY2Z3NzBTb2ttcmk?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "0cf177cb3183d449e6113196837981761256a1a6aed0cc6a3bde3a672f366509",
+      "newsId": "NVDA:82f18517a250538214d28740b00e90cd5483f7b47c2edb755f840191a9eb4931",
+      "entityIds": [
+        "nvidia"
+      ],
+      "issuerTicker": "NVDA",
+      "candidateType": "headline_event",
+      "published": "2026-12-21T02:02:00Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE94b21oTU43QkhZUjF3SGZ6akJEekZJM3FkaHVHNTJOVjBZT2QyYnZhZDg2TEtpeXZwcU1jUGthQWZRLWV5U29yQlhnUUFmMzRITkpYeG12MDJuamRHMUFwWThaUXQ2SEZGR1pkLWoyb1hsUFpZV0hUNVZ30gF_QVVfeXFMUFhjVHRzQzJ3SjFlcVdXeW5NaG9YTDFnQjRlYkFySC1OV3VIZ3Y5cHMxY2YyMmpvTGxkMzAtbnp2eWlBZm5CQkZ5eHZ1elJUcjN0cXpERmpidm5Md1Q5MS1Sa1F0OHZia1ZUenBpRE03SlRFS0ZBMjhBLS10RFk3RQ?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "1dc54fd13fbaa6277cbc17c5b8fafc1225a922b018408a541f2ae979632d0d97",
+      "newsId": "VEI.OL:bbd190a0bc668cf75af2a959da5ae7605910ab989db77776475905d2b8396a55",
+      "entityIds": [],
+      "issuerTicker": "VEI.OL",
+      "candidateType": "headline_event",
+      "published": "2026-12-21T03:00:52Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdU43cThtdF9UWE91YUVHLUJqcXRIbzRiWmp1Smx6MmhPcVZlOUN6cWNibUhoMWRGSG5nTDlFRC04dHZuR2Ytd2N4MVF1NTA5RTluYnBxSWhNcjdVdmp1eXhpQUZwRlVLVzBLaF9HaG1tYWU3aUNoV0tCNUxMTHdUOENWVXZuaFVvRlhsLXZ6RWp2dDlhbENlWVBKY2tQU2FfaUJMZWt3?oc=5",
+      "status": "review_required",
+      "relationshipVerified": false,
+      "amount": null
+    },
+    {
+      "id": "034e1f26e54935e88e84876f3fd034d6d1d895ad5c78199a8c58d3f9418f91de",
+      "newsId": "EN.PA:85afd3aee6798591609099032e89ed160ac67e0122b199857a916ab386d8cac1",
+      "entityIds": [],
+      "issuerTicker": "EN.PA",
+      "candidateType": "headline_event",
+      "published": "2026-12-21T04:00:00Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQVHRsTjVEbXFuWkZuTlZBTVVZVkNiMVBHRTMwQ090cmhRQ0dHUklTYjlnc2V3ZnRlZ0xLRDIxdHhhMGlCN3ZsenRzajJWNVFnd2FxWjZsYjRPWm91djJHS0dDdWptUnh6ZU5kNHV6VFBaeWhEVUxtZUlkS29rMEFPMnFaUzEyQ1pJeDNhTjN1Wk0zeERiUkJKTGl5RXRjZWxNcC1LeG5vNWl4VURqcjFCajNackw4N0dEVkhzR1c3eEVwVWM3dGZUNUtpRXY5MFFYTk5VS2R1TTNUWnp3NExNRTEzcllxdHNubWJsSEYySWNKVy0w?oc=5",
       "status": "review_required",
       "relationshipVerified": false,
       "amount": null

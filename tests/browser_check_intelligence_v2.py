@@ -26,12 +26,24 @@ try:
             assert "NVIDIA" in page.locator(".ig-network .ig-center").inner_text()
             assert "TSMC" in page.locator("#ig-records").inner_text() or "Taiwan Semiconductor" in page.locator("#ig-records").inner_text()
             assert all(e in {r["id"] for r in data["relationships"]} for e in page.locator("#ig-records [data-edge]").evaluate_all("(els)=>els.map(x=>x.dataset.edge)"))
-            assert page.locator(".sw2-nav a").count()==29
+            # The shared menu grows independently of the commercial graph.
+            hrefs="nodes => nodes.map(a => a.getAttribute('href'))"
+            routes=page.locator(".sw2-nav a").evaluate_all(hrefs)
+            assert all(routes) and len(routes)==len(set(routes))
+            required=set("""index.html intelligence-map/ workspace-v2.html terminal-v2.html
+                index.html#heatmap stocks-v2.html unlisted-v2.html spreads-v2.html shorts-v2.html
+                company-preview.html directory-v2.html terminal-v2.html?tab=co intelligence-v2.html
+                themes-v2.html#theme-sectors themes-v2.html#theme-opportunity-radar index.html#news
+                news-preview.html news-desk-v2.html calendar-v2.html briefings-v2.html index.html#economy
+                commodities-v2.html materials-v2.html housing-v2.html shipping-v2.html aviation-v2.html
+                road-rail-v2.html medicine-v2.html index.html#data search-v2.html data-products-v2.html
+                research-v2.html health-v2.html about-v2.html""".split())
+            assert required.issubset(routes),required.difference(routes)
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")=="intelligence-v2.html"
             if width==375:
                 page.locator(".sw2-menu").click()
                 assert page.locator("#sw2-drawer").is_visible()
-                assert page.locator("#sw2-drawer a").count()==29
+                assert page.locator("#sw2-drawer a").evaluate_all(hrefs)==routes
                 page.locator(".sw2-menu").click()
             else:
                 assert page.locator(".sw2-side").is_visible()

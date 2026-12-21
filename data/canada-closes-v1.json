@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 1,
+ "source": "TMX Money",
+ "sourceUrl": "https://money.tmx.com/",
+ "notice": "End-of-day close for the date shown, from TMX Money (source: TMX Group). Collected once a day for Toronto listings no other Stockwatch source prices. Not a live quote.",
+ "generated": "2026-12-20T04:23:24Z",
+ "session": "2026-12-18",
+ "rows": [
+  {
+   "listingId": "AHR.XTSX",
+   "mic": "XTSX",
+   "symbol": "AHR",
+   "currency": "CAD",
+   "date": "2026-12-18",
+   "open": 0.88,
+   "high": 0.91,
+   "low": 0.86,
+   "close": 0.91,
+   "volume": 70508,
+   "sourceUrl": "https://money.tmx.com/en/quote/AHR",
+   "previous": {
+    "date": "2026-12-17",
+    "close": 0.87
+   },
+   "changePct": 4.6
+  },
+  {
+   "listingId": "FM.XTSE",
+   "mic": "XTSE",
+   "symbol": "FM",
+   "currency": "CAD",
+   "date": "2026-12-18",
+   "open": 27.28,
+   "high": 28.235,
+   "low": 27.22,
+   "close": 28.11,
+   "volume": 4806585,
+   "sourceUrl": "https://money.tmx.com/en/quote/FM",
+   "previous": {
+    "date": "2026-12-17",
+    "close": 27.73
+   },
+   "changePct": 1.37
+  },
+  {
+   "listingId": "grid:XTSE:HPS.A",
+   "mic": "XTSE",
+   "symbol": "HPS.A",
+   "currency": "CAD",
+   "date": "2026-12-18",
+   "open": 178.96,
+   "high": 186.17,
+   "low": 178.96,
+   "close": 182.77,
+   "volume": 58765,
+   "sourceUrl": "https://money.tmx.com/en/quote/HPS.A",
+   "previous": {
+    "date": "2026-12-17",
+    "close": 182.27
+   },
+   "changePct": 0.27
+  }
+ ],
+ "coverage": {
+  "listings": 3,
+  "retained": 0
+ }
+}

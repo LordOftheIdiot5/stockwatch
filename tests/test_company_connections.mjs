@@ -1,0 +1,195 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {arrivals} from '../sw2/company-arrivals.js';
+import {connections} from '../sw2/company-intelligence.js';
+import {universe,companyIndex} from '../sw2/common-v2.js';
+const read=path=>JSON.parse(readFileSync(new URL('../data/'+path+'.json',import.meta.url)));
+const issuersV1=read('company-directory-v1'),onboard=read('onboarding-registry');
+const companies=issuersV1.companies;
+const {graph}=createRequire(import.meta.url)('../company-network-v84.js');
+const links=read('company-relationships'),owners=read('issuer-investments');
+
+test('only active companies with real dates in this release are new for 30 days',()=>{
+  const [a,b,c]=companies;
+  const now=Date.parse('2026-12-16T00:00:00Z');
+  const history={schema:1,generation:onboard.generation,payloadHash:onboard.payloadHash,
+    addedAt:{[a.id]:'2026-11-16T00:00:01Z',[b.id]:'2026-11-16T00:00:00Z',[c.id]:'2027-01-01T00:00:00Z',
+      GHOST:'2026-12-01T00:00:00Z'}};
+  const data={issuersV1,onboard,history};
+  assert.deepEqual([...arrivals(data,now).keys()],[a.id]);
+  assert.equal(arrivals(data,now+1000).size,0);
+  assert.equal(arrivals({...data,history:{...history,generation:0}},now),null);
+  assert.equal(arrivals({...data,history:{...history,payloadHash:'wrong'}},now),null);
+});
+test('directional map requires a reviewed disclosure and an exact identifier',()=>{
+  const nv=companies.find(c=>c.id==='NVDA');
+  const list=connections(nv,companies,{owners},graph(links));
+  assert.ok(list.some(x=>x.id==='CRWV'));
+  assert.ok(list.some(x=>!x.outgoing&&x.type==='supplies'));
+  assert.ok(list.every(x=>x.url.startsWith('https://')));
+  const other={...nv,id:'DIFFERENT',members:[],listingIds:['DIFFERENT']};
+  assert.deepEqual(connections(other,[other],{owners},graph(links)),[]);
+  for(const patch of [{evidenceStatus:'review_candidate'},{sourceUrl:'javascript:void(0)'},{actualCashFlow:true}]){
+    const altered={...links,relationships:links.relationships.map(x=>({...x,...patch}))};
+    assert.deepEqual(connections(nv,companies,{owners},graph(altered)),[]);
+  }
+  const investment=connections(companies.find(c=>c.id==='WAWI.OL'),companies,{owners},graph(links));
+  assert.ok(investment.some(r=>r.type==='reported ownership'&&!r.outgoing));
+});
+test('a later generation projects once to Stocks, New companies and main directory without a price',()=>{
+  const generation=onboard.generation+1, coverage={...onboard.companyCoverage,generation};
+  coverage.listed++;coverage.total++;
+  const addition={id:'FIXTURE',kind:'listed',listingIds:['FIXTURE'],members:['listing:XNAS:FIXTURE'],
+    name:'Local fixture',sector:'Example',mic:'XNAS',aliases:[]};
+  const now='2026-12-16T11:00:00Z';
+  const d={issuersV1:{...issuersV1,generation,coverage,companies:[...companies,addition]},
+    onboard:{...onboard,generation,companyCoverage:coverage},
+    history:{schema:1,generation,payloadHash:onboard.payloadHash,addedAt:{FIXTURE:now}}};
+  assert.equal(companyIndex(d).length,companies.length+1);
+  const rows=universe(d,true);
+  const matches=rows.filter(x=>x.id==='FIXTURE');
+  assert.equal(matches.length,1);assert.equal(matches[0].sector,'Example');assert.equal(matches[0].c,null);
+  assert.ok(arrivals(d,Date.parse(now)).has('FIXTURE'));
+  assert.equal(new Set(rows.map(r=>r.issuer.id)).size,companies.length+1);
+  assert.ok(rows.filter(r=>r.kind==='unlisted').every(u=>!u.c&&!u.ms));
+});
+
+import * as maps from '../sw2/company-intelligence.js';
+const inputs={owners,links,gridRegistry:read('grid-evidence-registry-v1'),subsidiaries:read('ownership-pilot-v1')};
+test('both endpoints, one issuer per share group, and no inferred customer',()=>{
+  const idx=maps.connectionIndex(companies,inputs,graph(links));
+  assert.equal(idx.size,companies.length);
+  for(const [a,b] of [['000660.KS','NVDA'],['005930.KS','NVDA'],['2330.TW','NVDA'],
+    ['NVDA','ref:XHEL:NOKIA'],['ref:XOSL:KMAR','HAUTO.OL'],['IFX.DE','grid:XNYS:VRT'],
+    ['grid:XZAG:KOEI','grid:XZAG:KODT'],['WWI.OL','REACH.OL']]){
+    assert.ok(idx.get(a).some(e=>e.outgoing&&e.id===b),a);
+    assert.ok(idx.get(b).some(e=>!e.outgoing&&e.id===a),b);
+  }
+  assert.equal(idx.get('grid:XZAG:KOEI').filter(e=>e.id==='grid:XZAG:KODT').length,1);
+  assert.ok(idx.get('NHY.OL').some(e=>e.other==='Hydro Energi AS'));
+  assert.ok(idx.get('grid:XTKS:6501').some(e=>e.other==='Hitachi Energy'));
+  assert.ok(!idx.get('SKA-B.ST').some(e=>e.other.includes('Fastpartner')),'a similarly named subsidiary must not map to the parent');
+  for(const [id,rows] of idx)for(const e of rows)if(e.id){
+    assert.notEqual(e.id,id);
+    assert.ok(idx.get(e.id).some(r=>r.id===id&&r.outgoing!==e.outgoing&&r.url===e.url&&r.title===e.title));
+  }
+});
+test('new listed and unlisted profiles resolve reviewed evidence, including reverse links, and disappear on pause',()=>{
+  const a={id:'AAA',kind:'listed',listingIds:['AAA','BBB'],members:['listing:XOSL:ABCD'],name:'Fixture'},
+    b={id:'unlisted:example',kind:'unlisted',listingIds:[],members:['entity:NO:000000009'],name:'Private fixture'};
+  const g=graph({...links,entities:[{id:'one',name:a.name,listingId:'XOSL:ABCD'},{id:'two',name:b.name,memberId:b.members[0]}],
+    relationships:[{...links.relationships[0],from:'one',to:'two'}]});
+  const run=cs=>maps.connectionIndex(cs,{},g);
+  assert.equal(run([a]).get(a.id)[0].id,undefined);
+  for(let i=0;i<2;i++){
+    const idx=run([a,b]);
+    assert.equal(idx.get(a.id).length,1);assert.equal(idx.get(a.id)[0].id,b.id);
+    assert.equal(idx.get(b.id)[0].id,a.id);
+  }
+  const collision={...a,id:'CCC',listingIds:['CCC']};
+  const idx=run([a,b,collision]);
+  assert.deepEqual(idx.get(a.id),[]);assert.deepEqual(idx.get(collision.id),[]);
+  assert.equal(idx.get(b.id)[0].id,undefined);
+  assert.deepEqual([...run([b]).keys()],[b.id]);
+  assert.equal(run([b]).get(b.id)[0].id,undefined);
+});
+test('invalid chronology, review-only ownership, conflicting and zero stakes are not current links',()=>{
+  const data=structuredClone(owners),inv=data.owners[0].investments[0],base=inv.ownership[0];
+  const testRows=ownership=>{
+    inv.ownership=ownership;
+    return connections(companies.find(x=>x.id===inv.targetTicker),companies,{owners:data},null);
+  };
+  for(const patch of [{asOf:'2025-02-31'},{asOf:'2099-12-01'},{publishedOn:'2026-09-01'},
+    {status:'review_required'},{percent:0},{percent:101},{sourceUrl:'http://example.test'},
+    {precision:'unknown'},{sourceLocator:''},{sourceUrl:'https://example.test'}])
+    assert.deepEqual(testRows([{...base,...patch}]),[]);
+  assert.deepEqual(testRows([base,{...base,percent:10}]),[]);
+  assert.equal(testRows([base,base]).length,1);
+});
+test('a changed registry never reuses prior archive topics or shared references',async()=>{
+  const {evidence}=await import('../sw2/issuer-v1.js');
+  const issuer=companies[0],u={issuer,id:issuer.id};
+  const history={schema:1,generation:onboard.generation,payloadHash:onboard.payloadHash,
+    periods:{[issuer.id]:{}},research:{[issuer.id]:{topics:{Contracts:1},shared:[]}}};
+  assert.equal(evidence(u,{history,onboard}).research.topics.Contracts,1);
+  assert.equal(evidence(u,{history:{...history,generation:history.generation-1},onboard}).research,null);
+  assert.equal(evidence(u,{history:{...history,payloadHash:'wrong'},onboard}).research,null);
+});
+
+test('dated holdings, historic partnerships and unlisted companies retain evidence and scope',()=>{
+  const idx=maps.connectionIndex(companies,inputs,graph(links));
+  const stake=idx.get('INVE-B.ST').find(e=>e.id==='ref:XSTO:ABB');
+  assert.match(stake.title,/14.6%.*2026-09-30/);
+  assert.equal(stake.at,'2026-10-16');
+  assert.match(stake.url,/investorab.com.*#page=4/);
+  assert.ok(idx.get('unlisted:mistral').some(e=>e.id==='ASML.AS'&&!e.outgoing));
+  assert.ok(idx.get('unlisted:agile').some(e=>e.id==='grid:XTKS:6501'));
+  const joint=idx.get('ref:XOSL:DNB').filter(e=>e.other.includes('joint venture'));
+  assert.equal(joint.length,1);assert.equal(joint[0].id,undefined);
+  assert.equal(idx.get('ref:XOSL:DNB').some(e=>e.id==='ref:XCSE:DANSKE'),false);
+});
+test('source leads use qualifying records only and never become a supplied product',()=>{
+  const base={category:'Contracts',published:'2025-03-12',url:'https://example.test/one',identityTier:'named_reference'};
+  const examples=[base,{...base,url:'https://example.test/two',identityTier:'issuer_verified'}];
+  for(const patch of [{identityTier:'review_candidate'},{routine:true},{duplicate:true},{published:'2099-12-01'},{url:'http://example.test'},{category:'General'}])
+    assert.deepEqual(maps.researchLeads([{...base,...patch}]),[]);
+  const list=maps.researchLeads([...examples,base]);
+  assert.equal(list.length,2);
+  assert.equal(list[0].identityTier,'issuer_verified');
+  assert.equal(list[1].identityTier,'named_reference');
+  assert.equal(list[0].outgoing,undefined);
+});
+test('the evidence graph finds a company through a selected share class or directory member',()=>{
+  const {lookup,resolve}=maps.issuerResolver(companies);
+  for(const [ticker,key] of [['000660.KS','sk-hynix'],['unlisted:mistral','mistral-ai'],['INVE-B.ST','investor']]){
+    const node=links.entities.find(n=>n.id===key);
+    assert.ok(node,key);
+    assert.equal(resolve(node)?.id,ticker);
+    assert.equal(lookup(ticker)?.id,ticker);
+    assert.equal(resolve({...node,isin:'wrong'}),undefined);
+  }
+  assert.equal(lookup('ref:XSTO:ATCO B')?.id,'ref:XSTO:ATCO A');
+  assert.equal(lookup('WWI.OL','NVDA'),undefined);
+});
+test('joint ventures open their evidence graph without creating extra bilateral links',()=>{
+  const idx=maps.connectionIndex(companies,inputs,graph(links));
+  const shell=idx.get('ref:XLON:SHEL');
+  assert.ok(shell.some(e=>e.entity==='northern-lights'&&!e.id));
+  assert.ok(!shell.some(e=>e.id==='ref:XPAR:TTE'));
+  assert.ok(idx.get('ref:XOSL:MOWI').some(e=>e.id==='AFISH.OL'&&e.title.includes('51.28%')));
+  assert.ok(idx.get('YAR.OL').filter(e=>e.kind==='financing'&&e.at==='2025-03-20').length===4);
+  assert.ok(idx.get('grid:XNYS:ETN').some(e=>e.id==='NVDA'&&e.kind==='partnership'));
+  assert.ok(idx.get('unlisted:bane-nor-sf').some(e=>e.id==='registry:XOSL:BBG008NN03P2'));
+  assert.ok(idx.get('FCX').every(e=>e.id!=='AHR.XTSX'));
+  assert.ok(idx.get('FCX').some(e=>e.entity==='freeport-canada'));
+});
+test('project suppliers connect to their disclosed party and retain award conditions',()=>{
+  const idx=maps.connectionIndex(companies,inputs,graph(links));
+  const wind=idx.get('VWS.CO').find(e=>e.id==='ref:XETR:RWE');
+  assert.match(wind.detail,/investment decision/);
+  assert.equal(wind.kind,'supply_contract');
+  assert.ok(idx.get('034020.KS').some(e=>e.id==='DSPW.PR'&&e.kind==='equity_investment'));
+  assert.ok(idx.get('DSPW.PR').some(e=>e.id==='CEZ.PR'&&e.kind==='supply_contract'));
+  assert.ok(!idx.get('034020.KS').some(e=>e.id==='CEZ.PR'));
+  const civil=idx.get('unlisted:consto');
+  assert.ok(civil.some(e=>e.other==='Aibel AS'&&!e.id));
+  assert.ok(!civil.some(e=>e.id==='ref:XOSL:EQNR'));
+});
+
+test('the 2021 Cadeler disclosure links both current profiles after the Oslo ticker change',()=>{
+  // The directory in #608 replaced CADLR.OL. A reused old symbol must not
+  // inherit the contract, even if it is later assigned to another company.
+  const current={id:'CDLR.OL',listingIds:['CDLR.OL']};
+  const retired={id:'CADLR.OL',listingIds:['CADLR.OL']};
+  const buyer=companies.find(c=>c.id==='ORSTED.CO');
+  const directory=[current,retired,buyer];
+  const evidence=links.relationships.find(e=>e.id==='cadeler-to-orsted-2021-11-11');
+  assert.equal(evidence.disclosedOn,'2021-11-11');
+  const edges=c=>connections(c,directory,{},graph(links)).filter(e=>e.url===evidence.sourceUrl);
+  const direction=c=>edges(c).map(e=>[e.id,e.outgoing,e.at,e.kind]);
+  assert.deepEqual(direction(current),[[buyer.id,true,'2021-11-11','service_contract']]);
+  assert.deepEqual(direction(buyer),[[current.id,false,'2021-11-11','service_contract']]);
+  assert.deepEqual(edges(retired),[]);
+});

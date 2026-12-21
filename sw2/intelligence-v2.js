@@ -1,4 +1,5 @@
-import {$,esc,nf,drawer,load,loadAll,companyUrl,norm} from "./common-v2.js";
+import {$,esc,nf,drawer,load,loadAll,companyUrl,companyIndex,norm} from "./common-v2.js?v=2h2";
+import {issuerResolver} from "./company-intelligence.js?v=2h4";
 // Existing classic pure validators and typed graph builders, retained verbatim from v4.js.
 // Do not promote review candidates or editorial classifications into commercial edges.
 function reportedInvestments(data){
@@ -145,14 +146,23 @@ function commercial(d){
  $("ig-entities").textContent=nf(g.nodes.size);$("ig-edges").textContent=nf(g.edges.length);
  for(const n of [...g.nodes.values()].sort((a,b)=>a.name.localeCompare(b.name)))sel.append(new Option(n.name,n.id));
  for(const [k,v] of Object.entries(types))kind.append(new Option(v,k));
- const requested=params.get("entity")||rel.entityForListing(d.relationships,params.get("ticker"));
+ const {lookup,resolve}=issuerResolver(companyIndex(d)||[]);
+ const ticker=params.get("ticker"),issuer=lookup(ticker);
+ const matches=issuer?[...g.nodes.values()].filter(n=>resolve(n)===issuer):[];
+ const requested=params.get("entity")||(issuer?(matches.length===1?matches[0].id:null):rel.entityForListing(d.relationships,ticker));
  sel.value=g.nodes.has(requested)?requested:g.nodes.has("nvidia")?"nvidia":[...g.nodes.keys()][0];
  function draw(){
   const id=sel.value,n=rel.neighborhood(g,id,kind.value,Number(depth.value)),center=g.nodes.get(id);
   $("ig-commercial-status").textContent="Compiled "+d.relationships.compiledOn+" · "+nf(n.edges.length)+" matching disclosed relationships";
   const net=node("div",undefined,"ig-network");
   for(const direction of ["incoming","center","outgoing"]){
-   const col=node("div");if(direction==="center"){col.className="ig-center";col.append(node("small","Selected entity"),node("strong",center.name),node("small",center.listingId||"No mapped stock listing"));if(center.listingId)col.append(local("Search company research","company-preview.html?q="+encodeURIComponent(center.listingId)));}
+   const col=node("div");if(direction==="center"){
+    const company=resolve(center);
+    col.className="ig-center";
+    col.append(node("small","Selected entity"),node("strong",center.name),node("small",company?.id||center.listingId||"No mapped stock listing"));
+    if(company)col.append(local("Open company map",companyUrl(company.id)+"#intelligence-map"));
+    else if(center.listingId)col.append(local("Search company research","company-preview.html?q="+encodeURIComponent(center.listingId)));
+   }
    else{col.append(node("strong",direction==="incoming"?"Incoming →":"→ Outgoing"));const edges=n.edges.filter(e=>direction==="incoming"?e.to===id:e.from===id);if(!edges.length)col.append(note("No documented connections in this direction."));for(const e of edges){const other=g.nodes.get(direction==="incoming"?e.from:e.to);const button=node("button",other.name+" · "+types[e.type],"nk-button nk-button--ghost");button.type="button";button.dataset.entity=other.id;button.onclick=()=>{sel.value=other.id;draw()};col.append(button,note(e.subject));}}
    net.append(col);
   }
@@ -207,7 +217,7 @@ function instruments(d){
 }
 function us(d){const records=usSeedRows(d.us),host=$("ig-us");let limit=12;$("ig-us-status").textContent=d.us?nf(records.length)+" SEC-associated reference listings · not connected prices":"US reference snapshot unavailable";function draw(){host.replaceChildren();for(const r of records.slice(0,limit))host.append(card(local(r.name,"company.html?ticker="+encodeURIComponent(r.id)),note(r.exchange+" · "+r.symbol),note(r.group),external("SEC source",r.sourceUrl)));$("ig-us-more").hidden=records.length<=limit;}$("ig-us-more").onclick=()=>{limit+=12;draw()};draw();}
 async function start(){
- const d=await loadAll({relationships:"data/company-relationships.json",review:"data/relationship-review.json",photos:"data/company-image-catalog.json",watchlist:"watchlist.json",signals:"data/signals.json",targets:"data/research-targets.json",coverage:"data/research-coverage.json",expansion:"data/research-expansion.json",grid:"data/grid-listing-expansion-v1.json",config:"data/intelligence-context.json",identities:"data/registered-source-status.json",investments:"data/issuer-investments.json",operating:"data/company-operating-metrics.json",us:"data/us-equity-seed.json"});
+ const d=await loadAll({issuersV1:"data/company-directory-v1.json",onboard:"data/onboarding-registry.json",relationships:"data/company-relationships.json",review:"data/relationship-review.json",photos:"data/company-image-catalog.json",watchlist:"watchlist.json",signals:"data/signals.json",targets:"data/research-targets.json",coverage:"data/research-coverage.json",expansion:"data/research-expansion.json",grid:"data/grid-listing-expansion-v1.json",config:"data/intelligence-context.json",identities:"data/registered-source-status.json",investments:"data/issuer-investments.json",operating:"data/company-operating-metrics.json",us:"data/us-equity-seed.json"});
  for(const [fn,status] of [[commercial,"ig-commercial-status"],[instruments,"ig-instrument-status"],[us,"ig-us-status"]]){try{fn(d)}catch{$(status).textContent="Source data unavailable or invalid; no records inferred.";}}
  $("pg-fresh").lastElementChild.textContent="Source-dated research";
 }

@@ -58,3 +58,32 @@ def project(snapshot, watch, profiles):
         raise ValueError('incomplete projection')
     return dict(schema=1, generation=snapshot['generation'], payloadHash=snapshot['payloadHash'],
                 coverage=totals, companies=sorted(rows.values(), key=lambda r:r['id']))
+
+
+def main(argv=None):
+    """Rebuild data/company-directory-v1.json from the committed registry snapshot, watchlist, unlisted
+    profiles and listing coverage. The scan runs this after the listing coverage refresh, so an upstream
+    identity change (for example a FIGI withdrawn by OpenFIGI) updates the directory instead of leaving it
+    out of step with coverage. Fails closed: on any inconsistency nothing is written."""
+    import argparse, sys
+    from pathlib import Path
+    from sync_onboarding_registry import write_json
+    a = argparse.ArgumentParser(); a.add_argument('--write', action='store_true'); args = a.parse_args(argv)
+    root = Path(__file__).resolve().parents[1]
+    load = lambda n: json.loads((root / n).read_text(encoding='utf-8'))
+    try:
+        directory = project(load('data/onboarding-registry.json'), load('watchlist.json'),
+                            load('data/unlisted-news-reviewed-n41.json'))
+    except (ValueError, OSError, TypeError, KeyError) as error:
+        print(f'Company directory needs review ({type(error).__name__}); kept the published file', file=sys.stderr)
+        return 1
+    out = root / 'data' / 'company-directory-v1.json'
+    same = out.exists() and json.loads(out.read_text(encoding='utf-8')) == directory
+    print('Company directory unchanged' if same else 'Company directory updated' if args.write else 'Company directory differs')
+    if args.write and not same:
+        write_json(out, directory)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

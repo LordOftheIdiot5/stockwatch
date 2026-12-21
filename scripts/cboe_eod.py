@@ -9,12 +9,12 @@ POLICY="https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_Data_Po
 SOURCE="https://www.cboe.com/markets/eu/equities/transparency-data/"
 def snapshot(rows,now,url):
     m=re.search(r"_CEUX_(\d{8})_daily\.csv$",url)
-    if not m or now.tzinfo is None or now.utcoffset()!=timedelta(0) or not 1<=len(rows)<=500:raise ValueError("EOD source scope")
+    if not m or now.tzinfo is None or now.utcoffset()!=timedelta(0) or not 1<=len(rows)<=1000:raise ValueError("EOD source scope")
     session=datetime.strptime(m.group(1),"%Y%m%d").date()
     if not 1<=(now.date()-session).days<=4:raise ValueError("completed day only")
     seen=set()
     for r in rows:
-        if r["listingId"] in seen or r["date"]!=str(session) or r["executionMic"]!="CEUX" or r["kind"]!="observed_ceux_clob_daily_ohlc" or r["officialClose"] is not False:raise ValueError("EOD row scope")
+        if r["listingId"] in seen or r["date"]!=str(session) or (r["executionMic"],r["kind"]) not in {("CEUX","observed_ceux_clob_daily_ohlc"),("CHIX","observed_chix_clob_daily_ohlc")} or r["officialClose"] is not False:raise ValueError("EOD row scope")
         seen.add(r["listingId"])
         if type(r["eligibleTradeCount"]) is not int or r["eligibleTradeCount"]<=0:raise ValueError("EOD count")
         for key in ("open","high","low","close"):

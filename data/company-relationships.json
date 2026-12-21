@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "compiledOn": "2026-11-18",
+  "compiledOn": "2026-12-16",
   "notice": "Manually reviewed factual issuer disclosures, not current verified cash movements, exposure weights or revenue forecasts. Unmapped entities have no invented ticker. Supply arrows represent goods/services, not payment direction. Rights for commercial bulk export must be assessed separately.",
   "entities": [
     {
@@ -28,6 +28,8 @@
         "TSMC",
         "Taiwan Semiconductor Manufacturing Company"
       ],
+      "memberId": "listing:XTAI:2330",
+      "isin": "TW0002330008",
       "listingId": null
     },
     {
@@ -36,6 +38,8 @@
       "aliases": [
         "Samsung Electronics"
       ],
+      "memberId": "listing:XKRX:005930",
+      "isin": "KR7005930003",
       "listingId": null
     },
     {
@@ -44,6 +48,8 @@
       "aliases": [
         "SK hynix"
       ],
+      "memberId": "listing:XKRX:000660",
+      "isin": "KR7000660001",
       "listingId": null
     },
     {
@@ -105,6 +111,7 @@
       "aliases": [
         "Nokia"
       ],
+      "profileId": "ref:XHEL:NOKIA",
       "listingId": "NOKIA.HE"
     },
     {
@@ -278,6 +285,8 @@
       "aliases": [
         "Kongsberg Maritime"
       ],
+      "profileId": "ref:XOSL:KMAR",
+      "isin": "NO0013697029",
       "listingId": null
     },
     {
@@ -334,6 +343,732 @@
       "name": "Skanska Mark och Exploatering",
       "aliases": [
         "Skanska Mark och Exploatering"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "investor",
+      "name": "Investor AB",
+      "aliases": [
+        "Investor AB"
+      ],
+      "listingId": "INVE-B.ST"
+    },
+    {
+      "id": "abb",
+      "name": "ABB",
+      "aliases": [
+        "ABB"
+      ],
+      "listingId": "ref:XSTO:ABB"
+    },
+    {
+      "id": "atlas-copco",
+      "name": "Atlas Copco",
+      "aliases": [
+        "Atlas Copco"
+      ],
+      "listingId": "ref:XSTO:ATCO A"
+    },
+    {
+      "id": "seb",
+      "name": "SEB",
+      "aliases": [
+        "SEB"
+      ],
+      "listingId": "ref:XSTO:SEB A"
+    },
+    {
+      "id": "saab",
+      "name": "Saab AB",
+      "aliases": [
+        "Saab AB"
+      ],
+      "listingId": "SAAB-B.ST"
+    },
+    {
+      "id": "astrazeneca",
+      "name": "AstraZeneca",
+      "aliases": [
+        "AstraZeneca"
+      ],
+      "listingId": "ref:XLON:AZN"
+    },
+    {
+      "id": "epiroc",
+      "name": "Epiroc",
+      "aliases": [
+        "Epiroc"
+      ],
+      "listingId": "ref:XSTO:EPI A"
+    },
+    {
+      "id": "sobi",
+      "name": "Sobi",
+      "aliases": [
+        "Sobi"
+      ],
+      "listingId": "SOBI.ST"
+    },
+    {
+      "id": "wartsila",
+      "name": "Wärtsilä",
+      "aliases": [
+        "Wärtsilä"
+      ],
+      "listingId": "ref:XHEL:WRT1V"
+    },
+    {
+      "id": "ericsson",
+      "name": "Ericsson",
+      "aliases": [
+        "Ericsson"
+      ],
+      "listingId": "ref:XSTO:ERIC A"
+    },
+    {
+      "id": "electrolux",
+      "name": "Electrolux AB",
+      "aliases": [
+        "Electrolux AB"
+      ],
+      "listingId": "registry:XSTO:BBG000BC0YZ7"
+    },
+    {
+      "id": "husqvarna",
+      "name": "Husqvarna AB",
+      "aliases": [
+        "Husqvarna AB"
+      ],
+      "listingId": "registry:XSTO:BBG000BB48H2"
+    },
+    {
+      "id": "electrolux-professional",
+      "name": "Electrolux Professional",
+      "aliases": [
+        "Electrolux Professional"
+      ],
+      "listingId": "registry:XSTO:BBG00S8Y04V2"
+    },
+    {
+      "id": "eqt",
+      "name": "EQT AB",
+      "aliases": [
+        "EQT AB"
+      ],
+      "listingId": "ref:XSTO:EQT"
+    },
+    {
+      "id": "industrivarden",
+      "name": "Industrivärden",
+      "aliases": [
+        "Industrivärden"
+      ],
+      "listingId": "registry:XSTO:BBG000BGK0K6"
+    },
+    {
+      "id": "sandvik",
+      "name": "Sandvik",
+      "aliases": [
+        "Sandvik"
+      ],
+      "listingId": "SAND.ST"
+    },
+    {
+      "id": "volvo",
+      "name": "Volvo AB",
+      "aliases": [
+        "Volvo AB"
+      ],
+      "listingId": "VOLV-B.ST"
+    },
+    {
+      "id": "handelsbanken",
+      "name": "Handelsbanken",
+      "aliases": [
+        "Handelsbanken"
+      ],
+      "listingId": "ref:XSTO:SHB A"
+    },
+    {
+      "id": "essity",
+      "name": "Essity",
+      "aliases": [
+        "Essity"
+      ],
+      "listingId": "registry:XSTO:BBG00GV10D71"
+    },
+    {
+      "id": "skanska",
+      "name": "Skanska AB",
+      "aliases": [
+        "Skanska AB"
+      ],
+      "listingId": "SKA-B.ST"
+    },
+    {
+      "id": "alleima",
+      "name": "Alleima",
+      "aliases": [
+        "Alleima"
+      ],
+      "listingId": "registry:XSTO:BBG019CG5BR1"
+    },
+    {
+      "id": "lundbergs",
+      "name": "Lundbergföretagen",
+      "aliases": [
+        "Lundbergföretagen"
+      ],
+      "listingId": "registry:XSTO:BBG000BCNP81"
+    },
+    {
+      "id": "holmen",
+      "name": "Holmen",
+      "aliases": [
+        "Holmen"
+      ],
+      "listingId": "registry:XSTO:BBG000BQ6VS4"
+    },
+    {
+      "id": "hufvudstaden",
+      "name": "Hufvudstaden",
+      "aliases": [
+        "Hufvudstaden"
+      ],
+      "listingId": "registry:XSTO:BBG000BDSFG7"
+    },
+    {
+      "id": "indutrade",
+      "name": "Indutrade",
+      "aliases": [
+        "Indutrade"
+      ],
+      "listingId": "registry:XSTO:BBG000QB05C1"
+    },
+    {
+      "id": "aker",
+      "name": "Aker ASA",
+      "aliases": [
+        "Aker ASA"
+      ],
+      "listingId": "ref:XOSL:AKER"
+    },
+    {
+      "id": "aker-bp",
+      "name": "Aker BP",
+      "aliases": [
+        "Aker BP"
+      ],
+      "listingId": "AKRBP.OL"
+    },
+    {
+      "id": "aker-solutions",
+      "name": "Aker Solutions",
+      "aliases": [
+        "Aker Solutions"
+      ],
+      "listingId": "registry:XOSL:BBG006FCV2Q6"
+    },
+    {
+      "id": "salmar",
+      "name": "SalMar",
+      "aliases": [
+        "SalMar"
+      ],
+      "listingId": "SALM.OL"
+    },
+    {
+      "id": "icelandic-salmon",
+      "name": "Icelandic Salmon",
+      "aliases": [
+        "Icelandic Salmon"
+      ],
+      "listingId": "ISLAX.OL"
+    },
+    {
+      "id": "austevoll",
+      "name": "Austevoll Seafood",
+      "aliases": [
+        "Austevoll Seafood"
+      ],
+      "listingId": "AUSS.OL"
+    },
+    {
+      "id": "leroy",
+      "name": "Lerøy Seafood Group",
+      "aliases": [
+        "Lerøy Seafood Group"
+      ],
+      "listingId": "registry:XOSL:BBG000C9S737"
+    },
+    {
+      "id": "equinor",
+      "name": "Equinor",
+      "aliases": [
+        "Equinor"
+      ],
+      "listingId": "ref:XOSL:EQNR"
+    },
+    {
+      "id": "orsted",
+      "name": "Ørsted",
+      "aliases": [
+        "Ørsted"
+      ],
+      "listingId": "ORSTED.CO"
+    },
+    {
+      "id": "cadeler",
+      "name": "Cadeler",
+      "aliases": [
+        "Cadeler"
+      ],
+      "listingId": "CDLR.OL"
+    },
+    {
+      "id": "nkt",
+      "name": "NKT A/S",
+      "aliases": [
+        "NKT A/S"
+      ],
+      "listingId": "NKT.CO"
+    },
+    {
+      "id": "agile-robots",
+      "name": "Agile Robots",
+      "aliases": [
+        "Agile Robots"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:agile"
+    },
+    {
+      "id": "hitachi",
+      "name": "Hitachi",
+      "aliases": [
+        "Hitachi"
+      ],
+      "listingId": "grid:XTKS:6501"
+    },
+    {
+      "id": "lkab",
+      "name": "LKAB",
+      "aliases": [
+        "LKAB"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:lkab"
+    },
+    {
+      "id": "reetec",
+      "name": "REEtec",
+      "aliases": [
+        "REEtec"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:reetec"
+    },
+    {
+      "id": "asml",
+      "name": "ASML",
+      "aliases": [
+        "ASML"
+      ],
+      "listingId": "ASML.AS"
+    },
+    {
+      "id": "mistral-ai",
+      "name": "Mistral AI",
+      "aliases": [
+        "Mistral AI"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:mistral"
+    },
+    {
+      "id": "telia",
+      "name": "Telia Company",
+      "aliases": [
+        "Telia Company"
+      ],
+      "listingId": "registry:XSTO:BBG000M3HZX6"
+    },
+    {
+      "id": "elisa",
+      "name": "Elisa Oyj",
+      "aliases": [
+        "Elisa Oyj"
+      ],
+      "listingId": "registry:XHEL:BBG000F092P1"
+    },
+    {
+      "id": "dnb",
+      "name": "DNB Bank",
+      "aliases": [
+        "DNB Bank"
+      ],
+      "listingId": "ref:XOSL:DNB"
+    },
+    {
+      "id": "swedbank",
+      "name": "Swedbank",
+      "aliases": [
+        "Swedbank"
+      ],
+      "listingId": "ref:XSTO:SWED A"
+    },
+    {
+      "id": "nordea",
+      "name": "Nordea Bank",
+      "aliases": [
+        "Nordea Bank"
+      ],
+      "listingId": "ref:XHEL:NDA FI"
+    },
+    {
+      "id": "danske",
+      "name": "Danske Bank",
+      "aliases": [
+        "Danske Bank"
+      ],
+      "listingId": "ref:XCSE:DANSKE"
+    },
+    {
+      "id": "nordic-kyc-2019",
+      "name": "Nordic KYC joint venture (2019)",
+      "aliases": [
+        "Nordic KYC joint venture"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "eaton",
+      "name": "Eaton",
+      "aliases": [
+        "Eaton"
+      ],
+      "listingId": "grid:XNYS:ETN"
+    },
+    {
+      "id": "ge-vernova",
+      "name": "GE Vernova",
+      "aliases": [
+        "GE Vernova"
+      ],
+      "listingId": "grid:XNYS:GEV"
+    },
+    {
+      "id": "schneider-electric",
+      "name": "Schneider Electric",
+      "aliases": [
+        "Schneider Electric"
+      ],
+      "listingId": "ref:XPAR:SU"
+    },
+    {
+      "id": "mitsubishi-electric",
+      "name": "Mitsubishi Electric",
+      "aliases": [
+        "Mitsubishi Electric"
+      ],
+      "listingId": "grid:XTKS:6503"
+    },
+    {
+      "id": "shell",
+      "name": "Shell",
+      "aliases": [
+        "Shell"
+      ],
+      "listingId": "ref:XLON:SHEL"
+    },
+    {
+      "id": "totalenergies",
+      "name": "TotalEnergies",
+      "aliases": [
+        "TotalEnergies"
+      ],
+      "listingId": "ref:XPAR:TTE"
+    },
+    {
+      "id": "var-energi",
+      "name": "Vår Energi",
+      "aliases": [
+        "Vår Energi"
+      ],
+      "listingId": "ref:XOSL:VAR"
+    },
+    {
+      "id": "yara",
+      "name": "Yara",
+      "aliases": [
+        "Yara"
+      ],
+      "listingId": "YAR.OL"
+    },
+    {
+      "id": "bnp-paribas",
+      "name": "BNP Paribas",
+      "aliases": [
+        "BNP Paribas"
+      ],
+      "listingId": "ref:XPAR:BNP"
+    },
+    {
+      "id": "deutsche-bank",
+      "name": "Deutsche Bank",
+      "aliases": [
+        "Deutsche Bank"
+      ],
+      "listingId": "ref:XETR:DBK"
+    },
+    {
+      "id": "bmw",
+      "name": "BMW",
+      "aliases": [
+        "BMW"
+      ],
+      "listingId": "ref:XETR:BMW"
+    },
+    {
+      "id": "mercedes-benz",
+      "name": "Mercedes-Benz",
+      "aliases": [
+        "Mercedes-Benz"
+      ],
+      "listingId": "ref:XETR:MBG"
+    },
+    {
+      "id": "sap",
+      "name": "SAP",
+      "aliases": [
+        "SAP"
+      ],
+      "listingId": "SAP.DE"
+    },
+    {
+      "id": "finnair",
+      "name": "Finnair Oyj",
+      "aliases": [
+        "Finnair Oyj"
+      ],
+      "listingId": "registry:XHEL:BBG000BRP820"
+    },
+    {
+      "id": "amarc",
+      "name": "Amarc Resources Ltd.",
+      "aliases": [
+        "Amarc Resources Ltd."
+      ],
+      "listingId": "AHR.XTSX"
+    },
+    {
+      "id": "freeport",
+      "name": "Freeport-McMoRan Inc.",
+      "aliases": [
+        "Freeport-McMoRan Inc."
+      ],
+      "listingId": "FCX"
+    },
+    {
+      "id": "mowi",
+      "name": "Mowi",
+      "aliases": [
+        "Mowi"
+      ],
+      "listingId": "ref:XOSL:MOWI"
+    },
+    {
+      "id": "arctic-fish",
+      "name": "Arctic Fish",
+      "aliases": [
+        "Arctic Fish"
+      ],
+      "listingId": "AFISH.OL"
+    },
+    {
+      "id": "schouw",
+      "name": "Schouw & Co.",
+      "aliases": [
+        "Schouw & Co."
+      ],
+      "listingId": "registry:XCSE:BBG000BZVM24"
+    },
+    {
+      "id": "biomar",
+      "name": "BioMar Group A/S",
+      "aliases": [
+        "BioMar Group A/S"
+      ],
+      "listingId": "registry:XCSE:BBG022QL7GQ7"
+    },
+    {
+      "id": "multiconsult",
+      "name": "Multiconsult ASA",
+      "aliases": [
+        "Multiconsult ASA"
+      ],
+      "listingId": "registry:XOSL:BBG008NN03P2"
+    },
+    {
+      "id": "bane-nor",
+      "name": "Bane NOR SF",
+      "aliases": [
+        "Bane NOR SF"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:bane-nor-sf"
+    },
+    {
+      "id": "northern-lights",
+      "name": "Northern Lights JV DA",
+      "aliases": [
+        "Northern Lights JV DA"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "cofinity-x",
+      "name": "Cofinity-X GmbH",
+      "aliases": [
+        "Cofinity-X GmbH"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "freeport-canada",
+      "name": "Freeport-McMoRan Mineral Properties Canada Inc.",
+      "aliases": [
+        "Freeport-McMoRan Mineral Properties Canada Inc."
+      ],
+      "listingId": null
+    },
+    {
+      "id": "aurora-minerals",
+      "name": "AuRORA Minerals Ltd.",
+      "aliases": [
+        "AuRORA Minerals Ltd."
+      ],
+      "listingId": null
+    },
+    {
+      "id": "agf",
+      "name": "AGF A/S",
+      "aliases": [
+        "AGF A/S"
+      ],
+      "listingId": "registry:XCSE:BBG000BHJC57"
+    },
+    {
+      "id": "royal-unibrew",
+      "name": "Royal Unibrew",
+      "aliases": [
+        "Royal Unibrew"
+      ],
+      "listingId": "registry:XCSE:BBG000BMDJS2"
+    },
+    {
+      "id": "cez",
+      "name": "ČEZ, a. s.",
+      "aliases": [
+        "ČEZ, a. s."
+      ],
+      "listingId": "CEZ.PR"
+    },
+    {
+      "id": "consto",
+      "name": "Consto AS",
+      "aliases": [
+        "Consto AS"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:consto"
+    },
+    {
+      "id": "norden",
+      "name": "D/S Norden",
+      "aliases": [
+        "D/S Norden"
+      ],
+      "listingId": "DNORD.CO"
+    },
+    {
+      "id": "doosan-enerbility",
+      "name": "Doosan Enerbility Co., Ltd.",
+      "aliases": [
+        "Doosan Enerbility Co., Ltd."
+      ],
+      "listingId": "034020.KS"
+    },
+    {
+      "id": "doosan-skoda",
+      "name": "Doosan Škoda Power a.s.",
+      "aliases": [
+        "Doosan Škoda Power a.s."
+      ],
+      "listingId": "DSPW.PR"
+    },
+    {
+      "id": "grk",
+      "name": "GRK Infra Oyj",
+      "aliases": [
+        "GRK Infra Oyj"
+      ],
+      "listingId": "GRK.HE"
+    },
+    {
+      "id": "railway-metrics",
+      "name": "Railway Metrics and Dynamics Sweden AB",
+      "aliases": [
+        "Railway Metrics and Dynamics Sweden AB"
+      ],
+      "listingId": "RMDX.XNGM"
+    },
+    {
+      "id": "rwe",
+      "name": "RWE",
+      "aliases": [
+        "RWE"
+      ],
+      "listingId": "ref:XETR:RWE"
+    },
+    {
+      "id": "vestas",
+      "name": "Vestas",
+      "aliases": [
+        "Vestas"
+      ],
+      "listingId": "VWS.CO"
+    },
+    {
+      "id": "aibel",
+      "name": "Aibel AS",
+      "aliases": [
+        "Aibel AS"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "global-business-power",
+      "name": "Global Business Power",
+      "aliases": [
+        "Global Business Power"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "trafikverket",
+      "name": "Trafikverket",
+      "aliases": [
+        "Trafikverket"
+      ],
+      "listingId": null
+    },
+    {
+      "id": "transitio",
+      "name": "AB Transitio",
+      "aliases": [
+        "AB Transitio"
       ],
       "listingId": null
     }
@@ -999,6 +1734,1414 @@
       "reviewedOn": "2026-11-18",
       "actualCashFlow": false,
       "discoveryNewsId": "SKA-B.ST:caacc41e2ed626b1eee815a8eb8e6964c5c7b8af43cc2705d0a7f916dacfd3ea"
+    },
+    {
+      "id": "investor-to-abb-2026-10-16",
+      "from": "investor",
+      "to": "abb",
+      "type": "equity_investment",
+      "subject": "14.6% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 14.6,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-atlas-copco-2026-10-16",
+      "from": "investor",
+      "to": "atlas-copco",
+      "type": "equity_investment",
+      "subject": "17.1% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 17.1,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-seb-2026-10-16",
+      "from": "investor",
+      "to": "seb",
+      "type": "equity_investment",
+      "subject": "22% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 22,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-saab-2026-10-16",
+      "from": "investor",
+      "to": "saab",
+      "type": "equity_investment",
+      "subject": "30.2% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 30.2,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-astrazeneca-2026-10-16",
+      "from": "investor",
+      "to": "astrazeneca",
+      "type": "equity_investment",
+      "subject": "3.3% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 3.3,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-epiroc-2026-10-16",
+      "from": "investor",
+      "to": "epiroc",
+      "type": "equity_investment",
+      "subject": "17.1% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 17.1,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-sobi-2026-10-16",
+      "from": "investor",
+      "to": "sobi",
+      "type": "equity_investment",
+      "subject": "34.4% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 34.4,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-wartsila-2026-10-16",
+      "from": "investor",
+      "to": "wartsila",
+      "type": "equity_investment",
+      "subject": "17.7% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 17.7,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-ericsson-2026-10-16",
+      "from": "investor",
+      "to": "ericsson",
+      "type": "equity_investment",
+      "subject": "9.9% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 9.9,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-electrolux-2026-10-16",
+      "from": "investor",
+      "to": "electrolux",
+      "type": "equity_investment",
+      "subject": "18.5% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 18.5,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-husqvarna-2026-10-16",
+      "from": "investor",
+      "to": "husqvarna",
+      "type": "equity_investment",
+      "subject": "16.8% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 16.8,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-electrolux-professional-2026-10-16",
+      "from": "investor",
+      "to": "electrolux-professional",
+      "type": "equity_investment",
+      "subject": "20.4% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 20.4,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "investor-to-eqt-2026-10-16",
+      "from": "investor",
+      "to": "eqt",
+      "type": "equity_investment",
+      "subject": "14% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-16",
+      "sourceUrl": "https://www.investorab.com/sites/investorab/files/2026-10/202610164292-1.pdf#page=4",
+      "sourceLocator": "Q3 2026, p. 4, net asset value overview, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 14,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "industrivarden-to-sandvik-2026-10-07",
+      "from": "industrivarden",
+      "to": "sandvik",
+      "type": "equity_investment",
+      "subject": "14.9% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-07",
+      "sourceUrl": "https://www.industrivarden.se/globalassets/delarsrapporter/engelska/2026/delarsrapport_9m-2026_eng.pdf#page=2",
+      "sourceLocator": "9M 2026, p. 2, net asset value, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 14.9,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "industrivarden-to-volvo-2026-10-07",
+      "from": "industrivarden",
+      "to": "volvo",
+      "type": "equity_investment",
+      "subject": "9.7% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-07",
+      "sourceUrl": "https://www.industrivarden.se/globalassets/delarsrapporter/engelska/2026/delarsrapport_9m-2026_eng.pdf#page=2",
+      "sourceLocator": "9M 2026, p. 2, net asset value, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 9.7,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "industrivarden-to-handelsbanken-2026-10-07",
+      "from": "industrivarden",
+      "to": "handelsbanken",
+      "type": "equity_investment",
+      "subject": "12% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-07",
+      "sourceUrl": "https://www.industrivarden.se/globalassets/delarsrapporter/engelska/2026/delarsrapport_9m-2026_eng.pdf#page=2",
+      "sourceLocator": "9M 2026, p. 2, net asset value, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 12,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "industrivarden-to-essity-2026-10-07",
+      "from": "industrivarden",
+      "to": "essity",
+      "type": "equity_investment",
+      "subject": "12.2% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-07",
+      "sourceUrl": "https://www.industrivarden.se/globalassets/delarsrapporter/engelska/2026/delarsrapport_9m-2026_eng.pdf#page=2",
+      "sourceLocator": "9M 2026, p. 2, net asset value, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 12.2,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "industrivarden-to-skanska-2026-10-07",
+      "from": "industrivarden",
+      "to": "skanska",
+      "type": "equity_investment",
+      "subject": "7.7% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-07",
+      "sourceUrl": "https://www.industrivarden.se/globalassets/delarsrapporter/engelska/2026/delarsrapport_9m-2026_eng.pdf#page=2",
+      "sourceLocator": "9M 2026, p. 2, net asset value, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 7.7,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "industrivarden-to-ericsson-2026-10-07",
+      "from": "industrivarden",
+      "to": "ericsson",
+      "type": "equity_investment",
+      "subject": "2.6% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-07",
+      "sourceUrl": "https://www.industrivarden.se/globalassets/delarsrapporter/engelska/2026/delarsrapport_9m-2026_eng.pdf#page=2",
+      "sourceLocator": "9M 2026, p. 2, net asset value, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 2.6,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "industrivarden-to-alleima-2026-10-07",
+      "from": "industrivarden",
+      "to": "alleima",
+      "type": "equity_investment",
+      "subject": "21.6% of share capital on 2026-09-30",
+      "disclosedOn": "2026-10-07",
+      "sourceUrl": "https://www.industrivarden.se/globalassets/delarsrapporter/engelska/2026/delarsrapport_9m-2026_eng.pdf#page=2",
+      "sourceLocator": "9M 2026, p. 2, net asset value, capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 21.6,
+      "eventOn": "2026-09-30",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "lundbergs-to-alleima-2026-11-24",
+      "from": "lundbergs",
+      "to": "alleima",
+      "type": "equity_investment",
+      "subject": "10.5% of share capital on 2026-11-23",
+      "disclosedOn": "2026-11-24",
+      "sourceUrl": "https://www.lundbergforetagen.se/sites/default/files/pr/202611232880-1.pdf#page=3",
+      "sourceLocator": "9M 2026, p. 3, shareholdings table, November 23 capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 10.5,
+      "eventOn": "2026-11-23",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "lundbergs-to-handelsbanken-2026-11-24",
+      "from": "lundbergs",
+      "to": "handelsbanken",
+      "type": "equity_investment",
+      "subject": "3.5% of share capital on 2026-11-23",
+      "disclosedOn": "2026-11-24",
+      "sourceUrl": "https://www.lundbergforetagen.se/sites/default/files/pr/202611232880-1.pdf#page=3",
+      "sourceLocator": "9M 2026, p. 3, shareholdings table, November 23 capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 3.5,
+      "eventOn": "2026-11-23",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "lundbergs-to-holmen-2026-11-24",
+      "from": "lundbergs",
+      "to": "holmen",
+      "type": "equity_investment",
+      "subject": "36.7% of share capital on 2026-11-23",
+      "disclosedOn": "2026-11-24",
+      "sourceUrl": "https://www.lundbergforetagen.se/sites/default/files/pr/202611232880-1.pdf#page=3",
+      "sourceLocator": "9M 2026, p. 3, shareholdings table, November 23 capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 36.7,
+      "eventOn": "2026-11-23",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "lundbergs-to-hufvudstaden-2026-11-24",
+      "from": "lundbergs",
+      "to": "hufvudstaden",
+      "type": "equity_investment",
+      "subject": "51.4% of share capital on 2026-11-23",
+      "disclosedOn": "2026-11-24",
+      "sourceUrl": "https://www.lundbergforetagen.se/sites/default/files/pr/202611232880-1.pdf#page=3",
+      "sourceLocator": "9M 2026, p. 3, shareholdings table, November 23 capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 51.4,
+      "eventOn": "2026-11-23",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "lundbergs-to-husqvarna-2026-11-24",
+      "from": "lundbergs",
+      "to": "husqvarna",
+      "type": "equity_investment",
+      "subject": "7.8% of share capital on 2026-11-23",
+      "disclosedOn": "2026-11-24",
+      "sourceUrl": "https://www.lundbergforetagen.se/sites/default/files/pr/202611232880-1.pdf#page=3",
+      "sourceLocator": "9M 2026, p. 3, shareholdings table, November 23 capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 7.8,
+      "eventOn": "2026-11-23",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "lundbergs-to-industrivarden-2026-11-24",
+      "from": "lundbergs",
+      "to": "industrivarden",
+      "type": "equity_investment",
+      "subject": "21.8% of share capital on 2026-11-23",
+      "disclosedOn": "2026-11-24",
+      "sourceUrl": "https://www.lundbergforetagen.se/sites/default/files/pr/202611232880-1.pdf#page=3",
+      "sourceLocator": "9M 2026, p. 3, shareholdings table, November 23 capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 21.8,
+      "eventOn": "2026-11-23",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "lundbergs-to-indutrade-2026-11-24",
+      "from": "lundbergs",
+      "to": "indutrade",
+      "type": "equity_investment",
+      "subject": "27.2% of share capital on 2026-11-23",
+      "disclosedOn": "2026-11-24",
+      "sourceUrl": "https://www.lundbergforetagen.se/sites/default/files/pr/202611232880-1.pdf#page=3",
+      "sourceLocator": "9M 2026, p. 3, shareholdings table, November 23 capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 27.2,
+      "eventOn": "2026-11-23",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "lundbergs-to-sandvik-2026-11-24",
+      "from": "lundbergs",
+      "to": "sandvik",
+      "type": "equity_investment",
+      "subject": "3.5% of share capital on 2026-11-23",
+      "disclosedOn": "2026-11-24",
+      "sourceUrl": "https://www.lundbergforetagen.se/sites/default/files/pr/202611232880-1.pdf#page=3",
+      "sourceLocator": "9M 2026, p. 3, shareholdings table, November 23 capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 3.5,
+      "eventOn": "2026-11-23",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "lundbergs-to-skanska-2026-11-24",
+      "from": "lundbergs",
+      "to": "skanska",
+      "type": "equity_investment",
+      "subject": "5.4% of share capital on 2026-11-23",
+      "disclosedOn": "2026-11-24",
+      "sourceUrl": "https://www.lundbergforetagen.se/sites/default/files/pr/202611232880-1.pdf#page=3",
+      "sourceLocator": "9M 2026, p. 3, shareholdings table, November 23 capital column",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 5.4,
+      "eventOn": "2026-11-23",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "aker-to-aker-bp-2026-03-27",
+      "from": "aker",
+      "to": "aker-bp",
+      "type": "equity_investment",
+      "subject": "21.16% of share capital on 2025-12-31",
+      "disclosedOn": "2026-03-27",
+      "sourceUrl": "https://www.akerasa.com/~/media/Files/A/aker-corp/results-and-presentations/Aker_ASA_Annual_Report-2025.pdf#page=142",
+      "sourceLocator": "Annual report 2025, p. 142, note 8, group equity investments",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 21.16,
+      "eventOn": "2025-12-31",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "aker-to-aker-solutions-2026-03-27",
+      "from": "aker",
+      "to": "aker-solutions",
+      "type": "equity_investment",
+      "subject": "39.41% of share capital on 2025-12-31",
+      "disclosedOn": "2026-03-27",
+      "sourceUrl": "https://www.akerasa.com/~/media/Files/A/aker-corp/results-and-presentations/Aker_ASA_Annual_Report-2025.pdf#page=142",
+      "sourceLocator": "Annual report 2025, p. 142, note 8, group equity investments",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 39.41,
+      "eventOn": "2025-12-31",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "salmar-to-icelandic-salmon-2026-03-27",
+      "from": "salmar",
+      "to": "icelandic-salmon",
+      "type": "equity_investment",
+      "subject": "52.48% of share capital on 2025-12-31",
+      "disclosedOn": "2026-03-27",
+      "sourceUrl": "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/03/27/669519_Icelandic%20Salmon%20AS%20-%20Consolidated%20Annual%20Report%202025.pdf?VersionId=SH_sLXHH2Z2Nfqfu8Yf02NPlO97bTOWi#page=91",
+      "sourceLocator": "Icelandic Salmon annual report 2025, p. 91, note 4.2",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 52.48,
+      "eventOn": "2025-12-31",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "austevoll-to-leroy-2026-05-12",
+      "from": "austevoll",
+      "to": "leroy",
+      "type": "equity_investment",
+      "subject": "52.7% of share capital on 2026-03-31",
+      "disclosedOn": "2026-05-12",
+      "sourceUrl": "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/05/12/673067_lsg-q1-2026-report.pdf#page=24",
+      "sourceLocator": "Lerøy Q1 2026, p. 24, largest shareholders, rounded",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 52.7,
+      "eventOn": "2026-03-31",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "equinor-to-orsted-2024-12-23",
+      "from": "equinor",
+      "to": "orsted",
+      "type": "equity_investment",
+      "subject": "10% of share capital on 2024-12-23",
+      "disclosedOn": "2024-12-23",
+      "sourceUrl": "https://www.equinor.com/news/20241223-completes-10-percent-stake-orsted",
+      "sourceLocator": "Equinor completion announcement, first paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipPercent": 10,
+      "eventOn": "2024-12-23",
+      "conditions": "Issuer-level holding at the reporting date. Voting power and individual share classes may differ."
+    },
+    {
+      "id": "aker-solutions-to-aker-bp-2021-07-09",
+      "from": "aker-solutions",
+      "to": "aker-bp",
+      "type": "partnership",
+      "subject": "Kobra East and Gekko subsea alliance",
+      "disclosedOn": "2021-07-09",
+      "sourceUrl": "https://akerbp.com/en/borsmelding/contract-call-off-award-for-the-kobra-east-gekko-keg-subsea-project-scope-2/",
+      "sourceLocator": "Aker BP project award, first paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "alliance_member",
+      "conditions": "Award to the alliance. No individual order value is attributed."
+    },
+    {
+      "id": "subsea7-to-aker-bp-2021-07-09",
+      "from": "subsea7",
+      "to": "aker-bp",
+      "type": "partnership",
+      "subject": "Kobra East and Gekko subsea alliance",
+      "disclosedOn": "2021-07-09",
+      "sourceUrl": "https://akerbp.com/en/borsmelding/contract-call-off-award-for-the-kobra-east-gekko-keg-subsea-project-scope-2/",
+      "sourceLocator": "Aker BP project award, first paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "alliance_member",
+      "conditions": "Award to the alliance. No individual order value is attributed."
+    },
+    {
+      "id": "cadeler-to-orsted-2021-11-11",
+      "from": "cadeler",
+      "to": "orsted",
+      "type": "service_contract",
+      "subject": "Turbine installation for Gode Wind 3 and Borkum Riffgrund 3",
+      "disclosedOn": "2021-11-11",
+      "sourceUrl": "https://ir.cadeler.com/press-releases/detail/57/cadeler-as-signs-firm-contract-with-rsted-for-execution-of-joint-german-offshore-wind-projects",
+      "sourceLocator": "Cadeler announcement, opening paragraphs",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "The issuer described project investment decisions as pending at the time."
+    },
+    {
+      "id": "nkt-to-orsted-2023-03-31",
+      "from": "nkt",
+      "to": "orsted",
+      "type": "supply_contract",
+      "subject": "Export cables for the Ørsted-led Hornsea 3 project",
+      "disclosedOn": "2023-03-31",
+      "sourceUrl": "https://www.nkt.com/news-press-releases/nkt-awarded-supply-contract-for-the-hornsea-3-offshore-wind-farm-in-the-uk",
+      "sourceLocator": "NKT announcement 11, Hornsea 3 project developer and award",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "project_supply_award",
+      "conditions": "Ørsted is the disclosed developer. The legal purchasing entity and realized sales are not established."
+    },
+    {
+      "id": "agile-robots-to-hitachi-2026-09-29",
+      "from": "agile-robots",
+      "to": "hitachi",
+      "type": "partnership",
+      "subject": "Joint development of factory robotics",
+      "disclosedOn": "2026-09-29",
+      "sourceUrl": "https://www.agile-robots.com/en/news/detail/agile-robots-and-hitachi-partner-on-physical-ai-for-manufacturing/",
+      "sourceLocator": "Agile Robots announcement, opening paragraphs",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration"
+    },
+    {
+      "id": "lkab-to-reetec-2022-11-08",
+      "from": "lkab",
+      "to": "reetec",
+      "type": "equity_investment",
+      "subject": "LKAB became the largest shareholder in a financing round",
+      "disclosedOn": "2022-11-08",
+      "sourceUrl": "https://lkab.com/en/press/lkab-becomes-largest-owner-in-reetec-as-builds-a-strong-nordic-industry-for-rare-earth-elements/",
+      "sourceLocator": "LKAB announcement, section on the new share issue",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding"
+    },
+    {
+      "id": "asml-to-mistral-ai-2025-09-09",
+      "from": "asml",
+      "to": "mistral-ai",
+      "type": "equity_investment",
+      "subject": "Lead investor in Series C and strategic AI partnership",
+      "disclosedOn": "2025-09-09",
+      "sourceUrl": "https://www.asml.com/en/news/press-releases/2025/asml-mistral-ai-enter-strategic-partnership",
+      "sourceLocator": "ASML announcement, partnership and Series C paragraphs",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_investment",
+      "conditions": "The announced stake of about 11% was on a fully diluted basis at the time."
+    },
+    {
+      "id": "nokia-to-elisa-2025-06-12",
+      "from": "nokia",
+      "to": "elisa",
+      "type": "partnership",
+      "subject": "Voice core modernization in Finland and Estonia",
+      "disclosedOn": "2025-06-12",
+      "sourceUrl": "https://www.nokia.com/newsroom/nokia-and-elisa-modernize-network-for-advanced-5g-era/",
+      "sourceLocator": "Nokia announcement, deal scope",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration"
+    },
+    {
+      "id": "ericsson-to-telia-2025-11-06",
+      "from": "ericsson",
+      "to": "telia",
+      "type": "partnership",
+      "subject": "Four-year radio network partnership extension across four countries",
+      "disclosedOn": "2025-11-06",
+      "sourceUrl": "https://www.ericsson.com/en/press-releases/2025/11/telia-extends-ericsson-ran-partnership-in-sweden-norway-lithuania-and-estonia",
+      "sourceLocator": "Ericsson announcement, opening paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_extension"
+    },
+    {
+      "id": "danske-to-nordic-kyc-2019-2019-07-05",
+      "from": "danske",
+      "to": "nordic-kyc-2019",
+      "type": "partnership",
+      "subject": "Founding participant in a shared customer verification venture",
+      "disclosedOn": "2019-07-05",
+      "sourceUrl": "https://www.nordea.com/en/press/2019-07-05/the-collaboration-of-six-nordic-banks-results-in-a-joint-kyc-company",
+      "sourceLocator": "Nordea announcement, opening paragraph naming all six founders",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "Formation only. No current operations, ownership percentage or bilateral contract is inferred."
+    },
+    {
+      "id": "dnb-to-nordic-kyc-2019-2019-07-05",
+      "from": "dnb",
+      "to": "nordic-kyc-2019",
+      "type": "partnership",
+      "subject": "Founding participant in a shared customer verification venture",
+      "disclosedOn": "2019-07-05",
+      "sourceUrl": "https://www.nordea.com/en/press/2019-07-05/the-collaboration-of-six-nordic-banks-results-in-a-joint-kyc-company",
+      "sourceLocator": "Nordea announcement, opening paragraph naming all six founders",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "Formation only. No current operations, ownership percentage or bilateral contract is inferred."
+    },
+    {
+      "id": "nordea-to-nordic-kyc-2019-2019-07-05",
+      "from": "nordea",
+      "to": "nordic-kyc-2019",
+      "type": "partnership",
+      "subject": "Founding participant in a shared customer verification venture",
+      "disclosedOn": "2019-07-05",
+      "sourceUrl": "https://www.nordea.com/en/press/2019-07-05/the-collaboration-of-six-nordic-banks-results-in-a-joint-kyc-company",
+      "sourceLocator": "Nordea announcement, opening paragraph naming all six founders",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "Formation only. No current operations, ownership percentage or bilateral contract is inferred."
+    },
+    {
+      "id": "seb-to-nordic-kyc-2019-2019-07-05",
+      "from": "seb",
+      "to": "nordic-kyc-2019",
+      "type": "partnership",
+      "subject": "Founding participant in a shared customer verification venture",
+      "disclosedOn": "2019-07-05",
+      "sourceUrl": "https://www.nordea.com/en/press/2019-07-05/the-collaboration-of-six-nordic-banks-results-in-a-joint-kyc-company",
+      "sourceLocator": "Nordea announcement, opening paragraph naming all six founders",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "Formation only. No current operations, ownership percentage or bilateral contract is inferred."
+    },
+    {
+      "id": "handelsbanken-to-nordic-kyc-2019-2019-07-05",
+      "from": "handelsbanken",
+      "to": "nordic-kyc-2019",
+      "type": "partnership",
+      "subject": "Founding participant in a shared customer verification venture",
+      "disclosedOn": "2019-07-05",
+      "sourceUrl": "https://www.nordea.com/en/press/2019-07-05/the-collaboration-of-six-nordic-banks-results-in-a-joint-kyc-company",
+      "sourceLocator": "Nordea announcement, opening paragraph naming all six founders",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "Formation only. No current operations, ownership percentage or bilateral contract is inferred."
+    },
+    {
+      "id": "swedbank-to-nordic-kyc-2019-2019-07-05",
+      "from": "swedbank",
+      "to": "nordic-kyc-2019",
+      "type": "partnership",
+      "subject": "Founding participant in a shared customer verification venture",
+      "disclosedOn": "2019-07-05",
+      "sourceUrl": "https://www.nordea.com/en/press/2019-07-05/the-collaboration-of-six-nordic-banks-results-in-a-joint-kyc-company",
+      "sourceLocator": "Nordea announcement, opening paragraph naming all six founders",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "Formation only. No current operations, ownership percentage or bilateral contract is inferred."
+    },
+    {
+      "id": "abb-to-nvidia-2025-10-13",
+      "from": "abb",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "eaton-to-nvidia-2025-10-13",
+      "from": "eaton",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "ge-vernova-to-nvidia-2025-10-13",
+      "from": "ge-vernova",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "mitsubishi-electric-to-nvidia-2025-10-13",
+      "from": "mitsubishi-electric",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "schneider-electric-to-nvidia-2025-10-13",
+      "from": "schneider-electric",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "siemens-to-nvidia-2025-10-13",
+      "from": "siemens",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "vertiv-to-nvidia-2025-10-13",
+      "from": "vertiv",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on data centre power systems",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for data centre power systems",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "infineon-to-nvidia-2025-10-13",
+      "from": "infineon",
+      "to": "nvidia",
+      "type": "partnership",
+      "subject": "800 V DC infrastructure collaboration on silicon",
+      "disclosedOn": "2025-10-13",
+      "sourceUrl": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories",
+      "sourceLocator": "NVIDIA technical blog, partner list for silicon",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_collaboration",
+      "conditions": "Participation in design work. The announcement does not establish a sales order or revenue."
+    },
+    {
+      "id": "shell-to-northern-lights-2025-08-25",
+      "from": "shell",
+      "to": "northern-lights",
+      "type": "equity_investment",
+      "subject": "One of three equal owners of the CO₂ transport and storage venture",
+      "disclosedOn": "2025-08-25",
+      "sourceUrl": "https://www.equinor.com/news/20250825-first-co2-volumes-stored-at-northern-lights",
+      "sourceLocator": "Equinor announcement, About Northern Lights",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_joint_ownership",
+      "conditions": "The reported ownership is in the venture. It does not imply ownership of a partner."
+    },
+    {
+      "id": "totalenergies-to-northern-lights-2025-08-25",
+      "from": "totalenergies",
+      "to": "northern-lights",
+      "type": "equity_investment",
+      "subject": "One of three equal owners of the CO₂ transport and storage venture",
+      "disclosedOn": "2025-08-25",
+      "sourceUrl": "https://www.equinor.com/news/20250825-first-co2-volumes-stored-at-northern-lights",
+      "sourceLocator": "Equinor announcement, About Northern Lights",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_joint_ownership",
+      "conditions": "The reported ownership is in the venture. It does not imply ownership of a partner."
+    },
+    {
+      "id": "equinor-to-northern-lights-2025-08-25",
+      "from": "equinor",
+      "to": "northern-lights",
+      "type": "equity_investment",
+      "subject": "One of three equal owners of the CO₂ transport and storage venture",
+      "disclosedOn": "2025-08-25",
+      "sourceUrl": "https://www.equinor.com/news/20250825-first-co2-volumes-stored-at-northern-lights",
+      "sourceLocator": "Equinor announcement, About Northern Lights",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_joint_ownership",
+      "conditions": "The reported ownership is in the venture. It does not imply ownership of a partner."
+    },
+    {
+      "id": "equinor-to-var-energi-2026-10-30",
+      "from": "equinor",
+      "to": "var-energi",
+      "type": "asset_transfer",
+      "subject": "Peon operatorship transferred to Vår Energi in an asset swap",
+      "disclosedOn": "2026-10-30",
+      "sourceUrl": "https://www.equinor.com/no/nyheter/20260630-equinor-og-var-energi-bytter-eiendeler",
+      "sourceLocator": "Equinor, completion update dated 30 October 2026",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "completed",
+      "conditions": "The arrow shows the Peon side of a reciprocal exchange. Equinor received other licence interests."
+    },
+    {
+      "id": "bnp-paribas-to-yara-2025-03-20",
+      "from": "bnp-paribas",
+      "to": "yara",
+      "type": "financing",
+      "subject": "Participant in Yara’s revolving credit facility",
+      "disclosedOn": "2025-03-20",
+      "sourceUrl": "https://www.yara.com/corporate-releases/yara-refinances-revolving-credit-facility-with-11-banks/",
+      "sourceLocator": "Yara refinancing announcement, syndicate list",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of eleven banks in a shared facility. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "danske-to-yara-2025-03-20",
+      "from": "danske",
+      "to": "yara",
+      "type": "financing",
+      "subject": "Participant in Yara’s revolving credit facility",
+      "disclosedOn": "2025-03-20",
+      "sourceUrl": "https://www.yara.com/corporate-releases/yara-refinances-revolving-credit-facility-with-11-banks/",
+      "sourceLocator": "Yara refinancing announcement, syndicate list",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of eleven banks in a shared facility. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "deutsche-bank-to-yara-2025-03-20",
+      "from": "deutsche-bank",
+      "to": "yara",
+      "type": "financing",
+      "subject": "Participant in Yara’s revolving credit facility",
+      "disclosedOn": "2025-03-20",
+      "sourceUrl": "https://www.yara.com/corporate-releases/yara-refinances-revolving-credit-facility-with-11-banks/",
+      "sourceLocator": "Yara refinancing announcement, syndicate list",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of eleven banks in a shared facility. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "seb-to-yara-2025-03-20",
+      "from": "seb",
+      "to": "yara",
+      "type": "financing",
+      "subject": "Participant in Yara’s revolving credit facility",
+      "disclosedOn": "2025-03-20",
+      "sourceUrl": "https://www.yara.com/corporate-releases/yara-refinances-revolving-credit-facility-with-11-banks/",
+      "sourceLocator": "Yara refinancing announcement, syndicate list",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_syndicate",
+      "conditions": "One of eleven banks in a shared facility. Individual commitments and drawdowns are unspecified."
+    },
+    {
+      "id": "bmw-to-cofinity-x-2023-01-31",
+      "from": "bmw",
+      "to": "cofinity-x",
+      "type": "equity_investment",
+      "subject": "Founding shareholder in the automotive data venture",
+      "disclosedOn": "2023-01-31",
+      "sourceUrl": "https://news.sap.com/2023/01/cofinity-x-joint-venture-further-catena-x-network/",
+      "sourceLocator": "SAP announcement, opening paragraph and Cofinity-X profile",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "One of ten shareholders identified at formation. Later ownership may differ."
+    },
+    {
+      "id": "mercedes-benz-to-cofinity-x-2023-01-31",
+      "from": "mercedes-benz",
+      "to": "cofinity-x",
+      "type": "equity_investment",
+      "subject": "Founding shareholder in the automotive data venture",
+      "disclosedOn": "2023-01-31",
+      "sourceUrl": "https://news.sap.com/2023/01/cofinity-x-joint-venture-further-catena-x-network/",
+      "sourceLocator": "SAP announcement, opening paragraph and Cofinity-X profile",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "One of ten shareholders identified at formation. Later ownership may differ."
+    },
+    {
+      "id": "sap-to-cofinity-x-2023-01-31",
+      "from": "sap",
+      "to": "cofinity-x",
+      "type": "equity_investment",
+      "subject": "Founding shareholder in the automotive data venture",
+      "disclosedOn": "2023-01-31",
+      "sourceUrl": "https://news.sap.com/2023/01/cofinity-x-joint-venture-further-catena-x-network/",
+      "sourceLocator": "SAP announcement, opening paragraph and Cofinity-X profile",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "One of ten shareholders identified at formation. Later ownership may differ."
+    },
+    {
+      "id": "siemens-to-cofinity-x-2023-01-31",
+      "from": "siemens",
+      "to": "cofinity-x",
+      "type": "equity_investment",
+      "subject": "Founding shareholder in the automotive data venture",
+      "disclosedOn": "2023-01-31",
+      "sourceUrl": "https://news.sap.com/2023/01/cofinity-x-joint-venture-further-catena-x-network/",
+      "sourceLocator": "SAP announcement, opening paragraph and Cofinity-X profile",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_formation",
+      "conditions": "One of ten shareholders identified at formation. Later ownership may differ."
+    },
+    {
+      "id": "airbus-to-finnair-2021-10-20",
+      "from": "airbus",
+      "to": "finnair",
+      "type": "service_contract",
+      "subject": "Maintenance support for the Finnair A320 family fleet",
+      "disclosedOn": "2021-10-20",
+      "sourceUrl": "https://www.aircraft.airbus.com/en/newsroom/press-releases/2021-10-airbus-receives-first-a320-flight-hour-services-maintenance-contract-in-europe-with-finnair",
+      "sourceLocator": "Airbus service announcement, opening paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement"
+    },
+    {
+      "id": "freeport-to-freeport-canada-2026-11-12",
+      "from": "freeport",
+      "to": "freeport-canada",
+      "type": "equity_investment",
+      "subject": "Wholly owned Canadian subsidiary",
+      "disclosedOn": "2026-11-12",
+      "sourceUrl": "https://amarcresources.com/news-releases/amarc-and-freeport-successfully-complete-2026-joy-copper-gold-district-exploration-program/",
+      "sourceLocator": "Amarc JOY release, paragraph on the mineral property agreement",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_ownership",
+      "conditions": "Amarc identifies the subsidiary as the direct investor in the venture."
+    },
+    {
+      "id": "freeport-canada-to-aurora-minerals-2026-11-12",
+      "from": "freeport-canada",
+      "to": "aurora-minerals",
+      "type": "equity_investment",
+      "subject": "60% interest in the JOY project venture",
+      "disclosedOn": "2026-11-12",
+      "sourceUrl": "https://amarcresources.com/news-releases/amarc-and-freeport-successfully-complete-2026-joy-copper-gold-district-exploration-program/",
+      "sourceLocator": "Amarc JOY release, opening paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_joint_ownership",
+      "conditions": "Ownership of the project company as reported by Amarc."
+    },
+    {
+      "id": "amarc-to-aurora-minerals-2026-11-12",
+      "from": "amarc",
+      "to": "aurora-minerals",
+      "type": "equity_investment",
+      "subject": "40% interest in the JOY project venture",
+      "disclosedOn": "2026-11-12",
+      "sourceUrl": "https://amarcresources.com/news-releases/amarc-and-freeport-successfully-complete-2026-joy-copper-gold-district-exploration-program/",
+      "sourceLocator": "Amarc JOY release, opening paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_joint_ownership",
+      "conditions": "Ownership of the project company as reported by Amarc."
+    },
+    {
+      "id": "mowi-to-arctic-fish-2023-02-15",
+      "from": "mowi",
+      "to": "arctic-fish",
+      "type": "equity_investment",
+      "subject": "51.28% share purchase completed on 2022-12-29",
+      "disclosedOn": "2023-02-15",
+      "sourceUrl": "https://mowi.com/wp-content/uploads/2022/05/Mowi_Q4_2022_Report.pdf#page=36",
+      "sourceLocator": "Mowi Q4 2022, p. 36, Arctic Fish purchase accounting",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "completed_at_disclosure",
+      "eventOn": "2022-12-29",
+      "ownershipPercent": 51.28,
+      "conditions": "The percentage describes the transaction at closing."
+    },
+    {
+      "id": "schouw-to-biomar-2026-11-06",
+      "from": "schouw",
+      "to": "biomar",
+      "type": "equity_investment",
+      "subject": "74% ownership reported in Q3 2026",
+      "disclosedOn": "2026-11-06",
+      "sourceUrl": "https://www.schouw.dk/media/gf4cbnd0/schouwco-2026q3-eng.pdf#page=14",
+      "sourceLocator": "Schouw & Co. interim report, p. 14, BioMar ownership",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_ownership",
+      "conditions": "Rounded percentage as displayed in the business profile."
+    },
+    {
+      "id": "multiconsult-to-bane-nor-2023-11-14",
+      "from": "multiconsult",
+      "to": "bane-nor",
+      "type": "service_contract",
+      "subject": "Engineering and advisory services on the northern Hovedbanen line",
+      "disclosedOn": "2023-11-14",
+      "sourceUrl": "https://www.banenor.no/prosjekter/alle-prosjekter/tiltak-langs-hovedbanen-nord/2023/multiconsult-skal-prosjektere-tiltak-pa-hovedbanen/",
+      "sourceLocator": "Bane NOR, opening award paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "Bane NOR names Multiconsult. The announcement describes additional options separately."
+    },
+    {
+      "id": "royal-unibrew-to-agf-2024-11-10",
+      "from": "royal-unibrew",
+      "to": "agf",
+      "type": "partnership",
+      "subject": "Extension of the stadium and sponsorship partnership",
+      "disclosedOn": "2024-11-10",
+      "sourceUrl": "https://agf.dk/nyheder/2024/november/historisk-dag-agf-og-royal-unibrew-i-ny-aftale",
+      "sourceLocator": "AGF announcement, opening paragraphs and stadium activities",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "announced_extension"
+    },
+    {
+      "id": "doosan-enerbility-to-doosan-skoda-2025-09-10",
+      "from": "doosan-enerbility",
+      "to": "doosan-skoda",
+      "type": "equity_investment",
+      "subject": "Majority ownership reported by the Czech company",
+      "disclosedOn": "2025-09-10",
+      "sourceUrl": "https://www.doosanskodapower.com/download/pdf/en/TZ_generators_ETE_10_9_25_EN.pdf#page=2",
+      "sourceLocator": "Doosan Škoda Power release, company profile",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "reported_ownership",
+      "conditions": "The subsidiary identifies its majority owner without specifying a percentage here."
+    },
+    {
+      "id": "doosan-skoda-to-cez-2025-09-10",
+      "from": "doosan-skoda",
+      "to": "cez",
+      "type": "supply_contract",
+      "subject": "Generator replacement award at Temelín",
+      "disclosedOn": "2025-09-10",
+      "sourceUrl": "https://www.doosanskodapower.com/download/pdf/en/TZ_generators_ETE_10_9_25_EN.pdf#page=1",
+      "sourceLocator": "Joint press release, tender result and service scope",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "award_announced",
+      "conditions": "The bid includes a 15-year service agreement. The release gives no exact contract amount."
+    },
+    {
+      "id": "consto-to-aibel-2023-11-28",
+      "from": "consto",
+      "to": "aibel",
+      "type": "service_contract",
+      "subject": "Civil works for Snøhvit Future at Melkøya",
+      "disclosedOn": "2023-11-28",
+      "sourceUrl": "https://consto.no/2023/11/valgt-som-samarbeidspartner-til-aibel-og-equinor/",
+      "sourceLocator": "Consto release, contract scope and Aibel project director",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "award_announced",
+      "conditions": "Aibel awarded the package for a project owned by Equinor. The contract is attributed to Aibel."
+    },
+    {
+      "id": "norden-to-global-business-power-2021-02-04",
+      "from": "norden",
+      "to": "global-business-power",
+      "type": "service_contract",
+      "subject": "Five-year coal transport agreement for Philippine power plants",
+      "disclosedOn": "2021-02-04",
+      "sourceUrl": "https://www.norden.com/norden-signs-cargo-contract-with-global-business-power/",
+      "sourceLocator": "NORDEN announcement, opening paragraph",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "Historical contract term. No extension is assumed."
+    },
+    {
+      "id": "grk-to-trafikverket-2026-12-01",
+      "from": "grk",
+      "to": "trafikverket",
+      "type": "service_contract",
+      "subject": "Norrbotniabanan railway construction in Skellefteå",
+      "disclosedOn": "2026-12-01",
+      "sourceUrl": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+      "sourceLocator": "GRK release, signing date and identification of Trafikverket",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "GRK describes a group project in Sweden. The release does not establish a payment to the listed parent."
+    },
+    {
+      "id": "railway-metrics-to-transitio-2024-04-26",
+      "from": "railway-metrics",
+      "to": "transitio",
+      "type": "partnership",
+      "subject": "Collaboration on infrastructure measurements from railway vehicles",
+      "disclosedOn": "2024-04-26",
+      "sourceUrl": "https://railwaymetrics.com/collaboration-agreement-with-ab-transitio/",
+      "sourceLocator": "Railway Metrics and Dynamics announcement, introduction",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "The parties named in the collaboration are distinct from the procurement authority."
+    },
+    {
+      "id": "vestas-to-rwe-2026-02-20",
+      "from": "vestas",
+      "to": "rwe",
+      "type": "supply_contract",
+      "subject": "Supply and commissioning of 92 turbines for Vanguard West",
+      "disclosedOn": "2026-02-20",
+      "sourceUrl": "https://www.rwe.com/-/media/RWE/RWE-UK/downloads/press/2026/2026-02-20-rwe-and-vestas-agree-turbine-supply-agreement-for-vanguard-west-offshore-wind-farm.pdf#page=1",
+      "sourceLocator": "RWE release, p. 1, contract scope and investment decision",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-16",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "signed_at_announcement",
+      "conditions": "RWE described the final investment decision as pending at the announcement. The contract does not establish delivery or revenue."
     }
   ]
 }

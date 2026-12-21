@@ -28,6 +28,11 @@ class DirectoryTests(unittest.TestCase):
   for r in S['listingRevision']['rows']:
    self.assertEqual(next(c for c in listed if c['id']==r['id'])['isin'],r['isin'])
   self.assertNotIn('sourceUrl',json.dumps(d))
+ def test_rebuild_entry_point_matches_committed(self):
+  import io, contextlib
+  buf=io.StringIO()
+  with contextlib.redirect_stdout(buf):self.assertEqual(cd.main([]),0)
+  self.assertIn('unchanged',buf.getvalue())
  def test_drift(self):
   for key in ('listed','unlisted','total'):
    s=copy.deepcopy(S);s['companyCoverage'][key]+=1
