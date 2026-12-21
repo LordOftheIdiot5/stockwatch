@@ -65,7 +65,7 @@ class EntsoePowerTest(unittest.TestCase):
         self.assertEqual({r[0] for r in rows}, {"FI", "DK1", "DK2"})
         params, start, end = self.window("load")
         self.assertEqual(params, {"documentType": "A65", "processType": "A16", "outBiddingZone_Domain": FI})
-        self.assertEqual((start.isoformat(), end.isoformat()), ("2026-12-20T10:00:00+00:00", "2026-12-21T10:00:00+00:00"))
+        self.assertEqual((start.isoformat(), end.isoformat()), ("2026-12-19T10:00:00+00:00", "2026-12-21T10:00:00+00:00"))
         params, start, end = self.window("price")
         self.assertEqual(params["contract_MarketAgreement.type"], "A01")
         self.assertEqual((end - start).days, 2)

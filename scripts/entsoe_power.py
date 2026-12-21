@@ -148,7 +148,8 @@ def parse_price(raw, params, start, end):
 
 def plan(now):
     hour = now.replace(minute=0, second=0, microsecond=0)
-    recent = (hour - timedelta(days=1), hour)
+    # Two days back: Denmark's actuals reach ENTSO-E hours late, so a 24-hour window often holds only a few.
+    recent = (hour - timedelta(days=2), hour)
     day = now.replace(hour=0, minute=0, second=0, microsecond=0)
     prices = (day, day + timedelta(days=2))  # today and, after about 12:45 CET, tomorrow
     for zone, eic in ZONES.items():
@@ -182,8 +183,11 @@ def collect(token, now=None, reader=base.read):
                 row.update(status="unavailable", httpStatus=int(e.code))
                 if e.code in (401, 403, 429):
                     blocked = True
-            except (ValueError, InvalidOperation, ET.ParseError, OSError):
-                row["status"] = "unavailable"
+            except ValueError as e:
+                # Our own short check codes (e.g. "overlap"), never a URL or response text.
+                row.update(status="unavailable", reason=str(e)[:40])
+            except (InvalidOperation, ET.ParseError, OSError) as e:
+                row.update(status="unavailable", reason=type(e).__name__)
             except Exception:
                 row["status"] = "unavailable"
         zones.setdefault(zone, {})[kind] = row
@@ -192,7 +196,7 @@ def collect(token, now=None, reader=base.read):
             "termsUrl": base.TERMS, "rights": RIGHTS,
             "purpose": "Backup for Nordl One when Fingrid (Finland) or Energinet (Denmark) are unavailable or late.",
             "changes": "UTC, MW and EUR/MWh; points are [startUtc, resolution minutes, value]; reported points only, "
-                       "A03 not expanded, gaps stay gaps. Load and generation: the last 24 hours to the start of the "
+                       "A03 not expanded, gaps stay gaps. Load and generation: the last 48 hours to the start of the "
                        "current hour. Prices: today and tomorrow when published; finest resolution kept.",
             "okSeries": ok, "zones": zones}
 
@@ -202,6 +206,10 @@ def build(root=ROOT, probe=False):
     summary = {z: {k: (v["status"], len(v.get("points", [])) or len(v.get("types", {}))) for k, v in kinds.items()}
                for z, kinds in doc["zones"].items()}
     print("ENTSO-E power:", doc["okSeries"], "of 9 series ok", json.dumps(summary))
+    for z, kinds in doc["zones"].items():
+        for k, v in kinds.items():
+            if v.get("reason") or v.get("httpStatus"):
+                print("  ", z, k, v["status"], v.get("reason") or v.get("httpStatus"))
     if probe:
         return doc
     if doc["okSeries"] == 0:
