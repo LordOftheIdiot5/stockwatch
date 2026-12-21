@@ -149,6 +149,9 @@ def annotate(items):
         x['category'] = topic(x.get('headline') or x.get('english') or '')
         x['driverVersion'] = VERSION
         x['driverTags'] = classify(x,norm(x.get('headline') or x.get('english') or ''))
+        # Replayed archives can still contain private candidate labels.
+        x.pop('eventTaxonomyVersion', None)
+        x.pop('eventTypes', None)
         x['sourceDomain'] = (urlsplit(x.get('url') or '').hostname or '').lower()
         x['priority'] = 'high' if x['category'] != 'General' and x['relevance'] != 'review' else 'normal'
         x.pop('duplicateOf', None)
