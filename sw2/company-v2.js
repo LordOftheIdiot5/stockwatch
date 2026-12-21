@@ -75,14 +75,17 @@ function fundCard(f) {
       : `As tagged in the company's ESEF annual report (IFRS)${src?.published ? `, published ${esc(src.published)}` : ""}. Whether these are group totals is not independently verified. <a href="${esc(safeUrl(src?.url) || "#")}" target="_blank" rel="noopener noreferrer">The filing on filings.xbrl.org ↗</a>`}</p></div>`;
 }
 
+// A delisting ends a venue relationship, not the issuer's research history.
+const retiredOslo=u=>u.id==="registry:XOSL:BBG000QBN055";
 function renderList(all, news, d) {
   const added=arrivals(d);
   let mode=new URLSearchParams(location.search).get("view")==="new"?"new":"all";
   const counts = new Map();
   const cut = Date.now() - 7 * 864e5;
   for (const x of news) if (Date.parse(x.published) >= cut) counts.set(x.ticker, (counts.get(x.ticker) || 0) + 1);
-  const listed=all.filter(u=>u.kind!=="unlisted").length;
-  $("cp-lede").textContent = nf(all.length)+" companies · "+nf(listed)+" listed · "+nf(all.length-listed)+" unlisted. Share classes are grouped under one company. Select a company to compare, save or explore its sources.";
+  const unlisted=all.filter(u=>u.kind==="unlisted").length, ended=all.filter(retiredOslo).length;
+  const listed=all.length-unlisted-ended;
+  $("cp-lede").textContent = nf(all.length)+" companies · "+nf(listed)+" listed · "+nf(unlisted)+" unlisted"+(ended?" · "+nf(ended)+" delisted":"")+". Share classes are grouped under one company. Select a company to compare, save or explore its sources.";
   const connected=all.filter(u=>d.network.get(u.id).length).length;
   const venues = [...new Set(all.map((u) => u.venue).filter(Boolean))].sort(), sectors = [...new Set(all.map((u) => u.sector).filter(Boolean))].sort();
   $("cp-view").innerHTML = `<div class="cp-actions" id="cp-lists">
@@ -115,7 +118,7 @@ function renderList(all, news, d) {
     $("cp-rows").innerHTML = rows.map((u) => `<tr><td><button class="cp-star" data-follow="${esc(u.id)}" aria-label="Watch ${esc(u.name)}" aria-pressed="${watched(u)}">${watched(u)?"★":"☆"}</button>
       <a href="?id=${encodeURIComponent(u.id)}">${esc(u.name)}</a>${added?.has(u.id)?`<span class="cp-added">New · ${esc(day(new Date(added.get(u.id)).toISOString()))}</span>`:""}<span>${esc(u.c?.ticker || u.symbol || "")}</span>
       <a class="cp-map-link" href="?id=${encodeURIComponent(u.id)}#intelligence-map" aria-label="Intelligence map for ${esc(u.name)}">Map${d.network.get(u.id).length?' · '+d.network.get(u.id).length+' disclosures':''} ↗</a></td><td>${esc(u.venue || "")}</td><td>${esc(u.sector || "")}</td>`
-      + `<td class="n">${u.c && num(u.c.changePct) !== null ? `<b class="${u.c.changePct >= 0 ? "up" : "down"}">${esc(pct(u.c.changePct))}</b>` : u.ms ? `<span class="muted">${u.ms.reference ? "price" : "close"} ${esc(day(u.ms.date))}</span>` : u.kind==="unlisted" ? '<span class="muted">N/A</span>' : '<span class="muted">unavailable</span>' }</td>`
+      + `<td class="n">${retiredOslo(u) ? "Delisted" : u.c && num(u.c.changePct) !== null ? `<b class="${u.c.changePct >= 0 ? "up" : "down"}">${esc(pct(u.c.changePct))}</b>` : u.ms ? `<span class="muted">${u.ms.reference ? "price" : "close"} ${esc(day(u.ms.date))}</span>` : u.kind==="unlisted" ? '<span class="muted">N/A</span>' : '<span class="muted">unavailable</span>' }</td>`
       + `<td class="n">${counts.get(u.id) ? nf(counts.get(u.id)) : '<span class="muted">0</span>'}</td><td><span class="nk-chip">${esc(GROUP[u.group] || "Tracked")}</span>${u.fund ? '<span class="nk-chip cp-fundchip">Annual figures</span>' : ""}</td></tr>`).join("");
   };
   $("cp-lists").onclick=e=>{
@@ -177,9 +180,12 @@ function renderCompany(u, all, news, d) {
     seen.add(x.url);return true;
   });
   $("cp-lede").textContent = [u.sector, u.description].filter(Boolean).join(" · ") || (unlisted?"Unlisted company":"Tracked listing");
-  const facts = [["Status", unlisted?"Unlisted":"Listed"],["Country",u.issuer?.country],["Exchange", unlisted?null:u.venue], ["Market code (MIC)", u.mic], ["Ticker", c?.ticker || u.symbol], ["ISIN", u.isin], ["FIGI", u.figi], ["Sector", u.sector], ["Coverage", GROUP[u.group] || "Tracked"], ["Currency", c?.currency]]
+  const facts = [["Status", retiredOslo(u)?"Delisted from Oslo":unlisted?"Unlisted":"Listed"],["Country",u.issuer?.country],["Exchange", unlisted?null:u.venue], ["Market code (MIC)", u.mic], ["Ticker", c?.ticker || u.symbol], ["ISIN", u.isin], ["FIGI", u.figi], ["Sector", u.sector], ["Coverage", GROUP[u.group] || "Tracked"], ["Currency", c?.currency]]
     .filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-  const priceCard = unlisted ? '<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">Unlisted company</p><p class="nk-meaning">Exchange prices and trading history do not apply. Follow issuer reports and listing developments below.</p></div>' : c
+  const priceCard = retiredOslo(u) ? `<div id="cp-price-detail" class="nk-card cp-price">
+      <p class="nk-label">Delisted from Oslo Børs</p>
+      <p class="nk-meaning">Oslo Børs delisted AKVA on 15 December 2026. Its last trading day was 14 December. Company research and earlier reports remain available.</p>
+      <a class="sw2-more" href="https://newsweb.oslobors.no/message/688789" target="_blank" rel="noopener noreferrer">Oslo Børs delisting notice ↗</a></div>` : unlisted ? '<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">Unlisted company</p><p class="nk-meaning">Exchange prices and trading history do not apply. Follow issuer reports and listing developments below.</p></div>' : c
     ? `<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">${c.priceStatus === "retained" ? "Retained price" : c.sessionComplete ? "Close" : "Latest price"} · ${esc(day(c.date))}</p><p class="nk-value">${esc(quoteNumber(c.close))} <small>${esc(c.currency)}</small></p>
        <p class="nk-source">${priorClose(c) ? "Previous close " + quoteNumber(c.previous.close) + " · " + esc(day(c.previous.date)) : "Previous close unavailable"}</p>
        <p class="cp-move ${c.changePct >= 0 ? "up" : "down"}">${esc(pct(c.changePct))}${num(c.excessSigma ?? c.sigma) !== null ? ` · ${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move` : ""}${num(c.rvol) !== null ? ` · volume ${esc(nf(c.rvol, 1))}× usual` : ""}</p>

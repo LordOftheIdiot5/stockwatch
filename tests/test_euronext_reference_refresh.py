@@ -81,6 +81,36 @@ class Renewal(unittest.TestCase):
         with patch("euronext_reference_refresh.read_reference",return_value=gap):
             with self.assertRaises(ValueError): comparison_baseline(self.b,gap,"b"*64)
 
+    def test_retired_oslo_security_keeps_evidence_but_never_reenters_automatically(self):
+        day = date(2026, 12, 15)
+        akva = dict(self.c, listingId=AKVA, figi=AKVA.split(":")[-1],
+                    isin="NO0003097503", currency="NOK")
+        old = {"records": [self.c, akva]}
+        rows = self.queue["queues"]["euronext"]["records"]
+        pairs = {(self.c["isin"], "XOSL"), (akva["isin"], "DUSB")}
+        def verify():
+            return review(self.queue, old, [self.c], day, source_pairs=pairs)
+        self.assertEqual(verify()["retiredListings"], 1)
+        self.assertEqual(verify()["sourceGapsHeldForReview"], 0)
+        self.assertEqual(verify()["priorCandidatesPreserved"], 1)
+        self.assertEqual(len(old["records"]), 2)
+        rows.append(dict(rows[0], id=AKVA, figi=akva["figi"]))
+        self.assertIn(AKVA, renewal_targets(self.queue, old, date(2026, 12, 14)))
+        self.assertNotIn(AKVA, renewal_targets(self.queue, old, day))
+        self.assertEqual(verify()["retiredListings"], 1)
+        for missing in (None, set(), pairs | {(akva["isin"], "XOSL")}):
+            with self.assertRaises(ValueError):
+                review(self.queue, old, [self.c], day, source_pairs=missing)
+        with self.assertRaises(ValueError):
+            review(self.queue, old, [self.c, akva], day, source_pairs=pairs)
+        for field in ("isin", "mic", "figi", "currency"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                review(self.queue, {"records":[self.c, dict(akva, **{field:"bad"})]},
+                       [self.c], day, source_pairs=pairs)
+        rows[-1]["mic"] = "XOAS"
+        with self.assertRaises(ValueError):
+            verify()
+
     def test_removed_or_conflicting_listing_stops_before_mapping(self):
         for rows in ([],[dict(id=self.c["listingId"],mic="XOAS",figi=self.c["figi"])]):
             self.queue["queues"]["euronext"]["records"] = rows
