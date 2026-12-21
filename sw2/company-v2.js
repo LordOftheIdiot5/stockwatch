@@ -76,14 +76,40 @@ function fundCard(f) {
 }
 
 // A delisting ends a venue relationship, not the issuer's research history.
-const retiredOslo=u=>u.id==="registry:XOSL:BBG000QBN055";
+function validEvents(projection){
+  if(projection.listingEventsVersion!==1)return false;
+  const dayOK=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+  const seen=new Set();
+  for(const issuer of projection.companies){
+    if(issuer.listingEvents===undefined)continue;
+    if(!Array.isArray(issuer.listingEvents))return false;
+    for(const e of issuer.listingEvents){
+      if(e?.status!=="delisted"||!issuer.listingIds.includes(e.listingId)||seen.has(e.listingId)||
+         e.mic!=="XOSL"||!e.listingId.startsWith("registry:XOSL:")||
+         !dayOK(e.lastTradingDay)||!dayOK(e.effective)||e.lastTradingDay>=e.effective||
+         typeof e.source!=="string"||!/^https:\/\/newsweb\.oslobors\.no\/message\/\d+$/.test(e.source))return false;
+      seen.add(e.listingId);
+    }
+  }
+  return seen.size>0;
+}
+const exitFor=(issuer,id)=>issuer.listingEvents?.find(e=>e.listingId===id&&Date.parse(e.effective)<=Date.now());
+const endedIssuer=u=>u.issuer.listingIds.length>0&&u.issuer.listingIds.every(id=>exitFor(u.issuer,id));
+function shareName(security){
+  const symbol=security.c?.ticker||security.symbol||(/^(ref|grid):/.test(security.id)?security.id.split(":").at(-1):!security.id.includes(":")?security.id:"");
+  const name=security.name||"";
+  const tag=/(?:^|[ -])([ABCR])(?:\.\w+| SHS| SHARES)?$/i.exec(symbol)||/(?:[- ](?:CLASS )?)([ABCR])(?: SHS| SHARES)?$/i.exec(name);
+  if(/ — preferred$/i.test(name))return "Preferred · "+(symbol||name);
+  if(tag)return "Class "+tag[1].toUpperCase()+(symbol?" · "+symbol:"");
+  return symbol||name||security.id;
+}
 function renderList(all, news, d) {
   const added=arrivals(d);
   let mode=new URLSearchParams(location.search).get("view")==="new"?"new":"all";
   const counts = new Map();
   const cut = Date.now() - 7 * 864e5;
   for (const x of news) if (Date.parse(x.published) >= cut) counts.set(x.ticker, (counts.get(x.ticker) || 0) + 1);
-  const unlisted=all.filter(u=>u.kind==="unlisted").length, ended=all.filter(retiredOslo).length;
+  const unlisted=all.filter(u=>u.kind==="unlisted").length, ended=all.filter(endedIssuer).length;
   const listed=all.length-unlisted-ended;
   $("cp-lede").textContent = nf(all.length)+" companies · "+nf(listed)+" listed · "+nf(unlisted)+" unlisted"+(ended?" · "+nf(ended)+" delisted":"")+". Share classes are grouped under one company. Select a company to compare, save or explore its sources.";
   const connected=all.filter(u=>d.network.get(u.id).length).length;
@@ -118,7 +144,7 @@ function renderList(all, news, d) {
     $("cp-rows").innerHTML = rows.map((u) => `<tr><td><button class="cp-star" data-follow="${esc(u.id)}" aria-label="Watch ${esc(u.name)}" aria-pressed="${watched(u)}">${watched(u)?"★":"☆"}</button>
       <a href="?id=${encodeURIComponent(u.id)}">${esc(u.name)}</a>${added?.has(u.id)?`<span class="cp-added">New · ${esc(day(new Date(added.get(u.id)).toISOString()))}</span>`:""}<span>${esc(u.c?.ticker || u.symbol || "")}</span>
       <a class="cp-map-link" href="?id=${encodeURIComponent(u.id)}#intelligence-map" aria-label="Intelligence map for ${esc(u.name)}">Map${d.network.get(u.id).length?' · '+d.network.get(u.id).length+' disclosures':''} ↗</a></td><td>${esc(u.venue || "")}</td><td>${esc(u.sector || "")}</td>`
-      + `<td class="n">${retiredOslo(u) ? "Delisted" : u.c && num(u.c.changePct) !== null ? `<b class="${u.c.changePct >= 0 ? "up" : "down"}">${esc(pct(u.c.changePct))}</b>` : u.ms ? `<span class="muted">${u.ms.reference ? "price" : "close"} ${esc(day(u.ms.date))}</span>` : u.kind==="unlisted" ? '<span class="muted">N/A</span>' : '<span class="muted">unavailable</span>' }</td>`
+      + `<td class="n">${endedIssuer(u) ? "Delisted" : u.c && num(u.c.changePct) !== null ? `<b class="${u.c.changePct >= 0 ? "up" : "down"}">${esc(pct(u.c.changePct))}</b>` : u.ms ? `<span class="muted">${u.ms.reference ? "price" : "close"} ${esc(day(u.ms.date))}</span>` : u.kind==="unlisted" ? '<span class="muted">N/A</span>' : '<span class="muted">unavailable</span>' }</td>`
       + `<td class="n">${counts.get(u.id) ? nf(counts.get(u.id)) : '<span class="muted">0</span>'}</td><td><span class="nk-chip">${esc(GROUP[u.group] || "Tracked")}</span>${u.fund ? '<span class="nk-chip cp-fundchip">Annual figures</span>' : ""}</td></tr>`).join("");
   };
   $("cp-lists").onclick=e=>{
@@ -154,6 +180,9 @@ function renderList(all, news, d) {
 function renderCompany(u, all, news, d) {
   const unlisted=u.kind==="unlisted", extra=evidence(u,d);
   const related=u.issuer?.listingIds || [u.id];
+  const exit=exitFor(u.issuer,u.id);
+  const label=exit?"Delisted from Oslo":unlisted?"Unlisted":"Listed";
+  const shares=new Map(d.securities.map(x=>[x.id,x]));
   const newsHref=unlisted?"unlisted-v2.html?company="+encodeURIComponent(u.id.slice(9)):"news-preview.html?company="+encodeURIComponent(u.id);
   const actions=`<nav class="cp-actions" aria-label="Company tools">
     <button class="nk-button" id="cp-save" type="button"></button>
@@ -162,7 +191,7 @@ function renderCompany(u, all, news, d) {
     <a class="sw2-more" href="workspace-v2.html">My watchlist</a>
     <a class="sw2-more" href="terminal-v2.html?tab=co&amp;c=${encodeURIComponent(u.id)}">Compare</a>
     <a class="sw2-more" href="briefings-v2.html">Daily and weekly briefings</a>
-    ${related.length>1 ? "Listings "+related.map(t=>`<a href="?id=${encodeURIComponent(t)}" ${t===u.id?'aria-current="page"':""}>${esc(t)}</a>`).join(" ") : ""}
+    ${related.length>1 ? "Share classes "+related.map(t=>`<a href="?id=${encodeURIComponent(t)}" ${t===u.id?'aria-current="page"':""}>${esc(shareName(shares.get(t)||{id:t}))}</a>`).join(" ") : ""}
     </nav>`;
   const credit=unlisted&&u.issuer?.country==="JP"&&u.issuer?.members?.length
     ? '<p class="nk-source">Listing status adapted by Nordl from <a href="https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip">Japan FSA EDINET</a> · <a href="https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0">PDL 1.0</a></p>' : "";
@@ -179,13 +208,13 @@ function renderCompany(u, all, news, d) {
     if((x.ticker!==u.id && !related.includes(x.ticker)) || seen.has(x.url))return false;
     seen.add(x.url);return true;
   });
-  $("cp-lede").textContent = [u.sector, u.description].filter(Boolean).join(" · ") || (unlisted?"Unlisted company":"Tracked listing");
-  const facts = [["Status", retiredOslo(u)?"Delisted from Oslo":unlisted?"Unlisted":"Listed"],["Country",u.issuer?.country],["Exchange", unlisted?null:u.venue], ["Market code (MIC)", u.mic], ["Ticker", c?.ticker || u.symbol], ["ISIN", u.isin], ["FIGI", u.figi], ["Sector", u.sector], ["Coverage", GROUP[u.group] || "Tracked"], ["Currency", c?.currency]]
+  $("cp-lede").textContent = [label, related.length>1?shareName(u):null, u.sector, u.description].filter(Boolean).join(" · ") || (unlisted?"Unlisted company":"Tracked listing");
+  const facts = [["Status", label],["Country",u.issuer?.country],["Exchange", unlisted?null:u.venue], ["Market code (MIC)", u.mic], ["Ticker", c?.ticker || u.symbol], ["ISIN", u.isin], ["FIGI", u.figi], ["Sector", u.sector], ["Coverage", GROUP[u.group] || "Tracked"], ["Currency", c?.currency]]
     .filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-  const priceCard = retiredOslo(u) ? `<div id="cp-price-detail" class="nk-card cp-price">
+  const priceCard = exit ? `<div id="cp-price-detail" class="nk-card cp-price">
       <p class="nk-label">Delisted from Oslo Børs</p>
-      <p class="nk-meaning">Oslo Børs delisted AKVA on 15 December 2026. Its last trading day was 14 December. Company research and earlier reports remain available.</p>
-      <a class="sw2-more" href="https://newsweb.oslobors.no/message/688789" target="_blank" rel="noopener noreferrer">Oslo Børs delisting notice ↗</a></div>` : unlisted ? '<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">Unlisted company</p><p class="nk-meaning">Exchange prices and trading history do not apply. Follow issuer reports and listing developments below.</p></div>' : c
+      <p class="nk-meaning">Trading ended on ${esc(day(exit.lastTradingDay))}. The delisting took effect on ${esc(day(exit.effective))}. Company research and earlier reports remain available.</p>
+      <a class="sw2-more" href="${esc(exit.source)}" target="_blank" rel="noopener noreferrer">Oslo Børs delisting notice ↗</a></div>` : unlisted ? '<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">Unlisted company</p><p class="nk-meaning">Exchange prices and trading history do not apply. Follow issuer reports and listing developments below.</p></div>' : c
     ? `<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">${c.priceStatus === "retained" ? "Retained price" : c.sessionComplete ? "Close" : "Latest price"} · ${esc(day(c.date))}</p><p class="nk-value">${esc(quoteNumber(c.close))} <small>${esc(c.currency)}</small></p>
        <p class="nk-source">${priorClose(c) ? "Previous close " + quoteNumber(c.previous.close) + " · " + esc(day(c.previous.date)) : "Previous close unavailable"}</p>
        <p class="cp-move ${c.changePct >= 0 ? "up" : "down"}">${esc(pct(c.changePct))}${num(c.excessSigma ?? c.sigma) !== null ? ` · ${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move` : ""}${num(c.rvol) !== null ? ` · volume ${esc(nf(c.rvol, 1))}× usual` : ""}</p>
@@ -248,11 +277,12 @@ async function main() {
     contextRules:"data/intelligence-context.json"});
   if (id && !id.startsWith("unlisted:")) Object.assign(want, { monthA: `data/news-store/${m}.json`, monthB: `data/news-universe/${m}.json`, prevA: `data/news-store/${pm}.json`, prevB: `data/news-universe/${pm}.json` });
   const d=await loadAll(want);
-  if(!companyIndex(d)){
+  if(!companyIndex(d)||!validEvents(d.issuersV1)){
     $("cp-title").textContent="Company directory is updating";
     $("cp-lede").textContent="Please reload to get a consistent directory and company count.";return;
   }
   const all=universe(d,true), news=newsRows(d);
+  d.securities=all;
   const issuers=all.filter(u=>u.id===u.issuer.id);
   const graph=Array.isArray(d.links?.entities)&&Array.isArray(d.links?.relationships)?
     globalThis.StockwatchRelationships?.graph(d.links):null;

@@ -28,6 +28,25 @@ class DirectoryTests(unittest.TestCase):
   for r in S['listingRevision']['rows']:
    self.assertEqual(next(c for c in listed if c['id']==r['id'])['isin'],r['isin'])
   self.assertNotIn('sourceUrl',json.dumps(d))
+ def test_venue_exit_preserves_issuer(self):
+  d=build()
+  self.assertEqual(d["listingEventsVersion"],1)
+  self.assertEqual(d["coverage"],S["companyCoverage"])
+  rows=[x for x in d["companies"] if "listingEvents" in x]
+  self.assertEqual(len(rows),1)
+  r=rows[0]
+  self.assertEqual((r["kind"],r["name"]),("listed","AKVA GROUP ASA"))
+  self.assertEqual(r["listingEvents"],[{"listingId":"registry:XOSL:BBG000QBN055","status":"delisted","mic":"XOSL","effective":"2026-12-15","lastTradingDay":"2026-12-14","source":"https://newsweb.oslobors.no/message/688789"}])
+  self.assertEqual(r["listingIds"],[r["listingEvents"][0]["listingId"]])
+ def test_exchange_notice_rejects_identity_drift(self):
+  key="registry:XOSL:BBG000QBN055"
+  record=dict(mic="XOSL",figi="BBG000QBN055",name="AKVA GROUP ASA")
+  group=dict(kind="listed",listingIds=["other",key])
+  for patch in [dict(mic="XLON"),dict(figi="other"),dict(name="Wrong"),dict(isin="wrong")]:
+   with self.assertRaises(ValueError):cd.attach_listing_events({"other":group},{key:{**record,**patch}})
+  with self.assertRaises(ValueError):cd.attach_listing_events({},{key:record})
+  cd.attach_listing_events({"other":group},{key:record})
+  self.assertEqual([x["listingId"] for x in group["listingEvents"]],[key])
  def test_rebuild_entry_point_matches_committed(self):
   import io, contextlib
   buf=io.StringIO()

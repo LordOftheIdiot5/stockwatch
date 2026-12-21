@@ -7184,7 +7184,17 @@
       "country": null,
       "sector": "Aquaculture",
       "mic": "XOSL",
-      "isin": null
+      "isin": null,
+      "listingEvents": [
+        {
+          "listingId": "registry:XOSL:BBG000QBN055",
+          "status": "delisted",
+          "mic": "XOSL",
+          "effective": "2026-12-15",
+          "lastTradingDay": "2026-12-14",
+          "source": "https://newsweb.oslobors.no/message/688789"
+        }
+      ]
     },
     {
       "id": "registry:XOSL:BBG0029P0143",
@@ -9812,5 +9822,6 @@
       "mic": null,
       "isin": null
     }
-  ]
+  ],
+  "listingEventsVersion": 1
 }
