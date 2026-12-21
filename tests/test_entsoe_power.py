@@ -104,6 +104,27 @@ class EntsoePowerTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.parse_price(price_doc(price_ts("PT60M", [(1, 50)], eic="X")), params, start, end)
 
+    def test_price_second_sequence_ignored(self):
+        params, start, end = self.window("price")
+        main = price_ts("PT60M", [(1, 50)])
+        extra = price_ts("PT60M", [(1, 70)]).replace("<curveType>", "<classificationSequence_AttributeInstanceComponent.position>2</classificationSequence_AttributeInstanceComponent.position><curveType>")
+        out = m.parse_price(price_doc(main + extra), params, start, end)
+        self.assertEqual(out["points"], [["2026-12-21T00:00:00Z", 60, 50.0]])
+
+    def test_server_error_retried_once_client_error_not(self):
+        calls = []
+        def reader(params, token, start, end):
+            calls.append(params["documentType"])
+            if len(calls) == 1:
+                raise urllib.error.HTTPError("x", 599, "busy", {}, None)
+            if params["documentType"] == "A65":
+                return gl("A65", "A16", load_ts())
+            raise urllib.error.HTTPError("x", 400, "bad", {}, None)
+        doc = m.collect("T", NOW, reader)
+        self.assertEqual(calls[:3], ["A65", "A65", "A75"])
+        self.assertEqual(doc["zones"]["FI"]["load"]["status"], "ok")
+        self.assertEqual(calls.count("A75"), 3)  # one per zone, no retry after 400
+
     def test_collect_statuses_and_no_token_never_calls(self):
         calls = []
         def reader(params, token, start, end):

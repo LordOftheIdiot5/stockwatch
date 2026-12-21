@@ -130,6 +130,10 @@ def parse_price(raw, params, start, end):
             if ts.findtext("currency_Unit.name") != "EUR" or ts.findtext("price_Measure_Unit.name") != "MWH":
                 raise ValueError("not_eur_mwh")
             _curve_ok(ts)
+            # Some zones publish a second classification sequence for the same hours; keep the main one (1).
+            seq = ts.findtext("classificationSequence_AttributeInstanceComponent.position") or "1"
+            if seq != "1":
+                continue
             pts = _points(ts, "price.amount", start, end, Decimal(-10000), Decimal(100000))
             for k, v in pts.items():
                 rows = by_res.setdefault(v[1], {})
@@ -159,6 +163,18 @@ def plan(now):
                               "contract_MarketAgreement.type": "A01"}, parse_price, prices
 
 
+def _read_retry(reader, params, token, start, end):
+    """One retry after an ENTSO-E server error (5xx, incl. its 599) or a timeout; never after 4xx."""
+    try:
+        return reader(params, token, start, end)
+    except urllib.error.HTTPError as e:
+        if e.code < 500:
+            raise
+    except (TimeoutError, urllib.error.URLError):
+        pass
+    return reader(params, token, start, end)
+
+
 def collect(token, now=None, reader=base.read):
     now = now or datetime.now(timezone.utc)
     zones, blocked, ok = {}, False, 0
@@ -174,7 +190,7 @@ def collect(token, now=None, reader=base.read):
             row["status"] = "skipped_time_budget"
         else:
             try:
-                row.update(parser(reader(params, token, start, end), params, start, end))
+                row.update(parser(_read_retry(reader, params, token, start, end), params, start, end))
                 row["status"] = "ok"
                 ok += 1
             except base.NoData:
