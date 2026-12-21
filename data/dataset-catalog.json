@@ -1,10 +1,70 @@
 {
-  "generated": "2026-12-21T04:40:33Z",
+  "generated": "2026-12-21T05:07:18Z",
   "datasets": [
+    {
+      "name": "ENTSO-E power backup (Finland, Denmark)",
+      "path": "data/entsoe-power-v1.json",
+      "records": 3038,
+      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "Official macroeconomic and FX observations",
+      "path": "data/open-data.json",
+      "records": 34,
+      "license": "Attributed per original source and series; official-source exception policies apply"
+    },
+    {
+      "name": "OpenFIGI instrument identity candidates",
+      "path": "data/registered-source-status.json",
+      "records": 112,
+      "license": "OpenFIGI reference symbology only; matches unverified, ENTSO-E observations withheld"
+    },
+    {
+      "name": "European common-stock instrument directory",
+      "path": "data/instrument-directory.json",
+      "records": 3454,
+      "license": "OpenFIGI open symbology and associated metadata; no quote rights implied"
+    },
+    {
+      "name": "European research targets and observed OpenFIGI mapping evidence",
+      "path": "data/research-coverage.json",
+      "records": 75,
+      "license": "OpenFIGI reference metadata and Stockwatch research selections; no market price rights implied"
+    },
+    {
+      "name": "ENTSO-E open energy reference series",
+      "path": "data/entsoe-open.json",
+      "records": 3785,
+      "license": "CC BY 4.0; selected load forecasts, physical flows, imbalance prices and transmission unavailability; ENTSO-E Transparency Platform"
+    },
+    {
+      "name": "USDA weekly ocean-grain freight cost indices",
+      "path": "data/shipping-open.json",
+      "records": 326,
+      "license": "USDA AMS source-attributed index observations; not commercial freight quotes"
+    },
+    {
+      "name": "World Bank annual container-port traffic (TEU)",
+      "path": "data/shipping-ports.json",
+      "records": 225,
+      "license": "CC BY 4.0 — World Bank WDI / UNCTAD-origin indicator; attribution required"
+    },
+    {
+      "name": "UNCTAD monthly liner shipping connectivity",
+      "path": "data/shipping-connectivity.json",
+      "records": 1582,
+      "license": "CC BY 3.0 IGO — United Nations Trade and Development Data Hub (UNCTADstat)"
+    },
+    {
+      "name": "Official industry, assets, filings and mineral research",
+      "path": "data/free-research.json",
+      "records": 35467,
+      "license": "Per-dataset source terms; Comtrade preview metadata only"
+    },
     {
       "name": "European issuer directory",
       "path": "data/issuer-identities.json",
-      "records": 173,
+      "records": 174,
       "license": "Original watchlist identities; underlying exchange identifiers subject to source terms"
     },
     {
@@ -16,7 +76,7 @@
     {
       "name": "Company driver attention",
       "path": "data/driver-attention-v1.json",
-      "records": 223,
+      "records": 224,
       "license": "Derived archive counts and source-linked metadata; not market-wide attention or forecasts"
     },
     {
@@ -28,7 +88,7 @@
     {
       "name": "Historical article index",
       "path": "data/news-store/index.json",
-      "records": 6569,
+      "records": 6570,
       "license": "Git-backed source-linked metadata; inspect original publisher terms"
     },
     {
@@ -46,14 +106,8 @@
     {
       "name": "Source quality",
       "path": "data/source-health.json",
-      "records": 173,
+      "records": 174,
       "license": "Original scanner telemetry"
-    },
-    {
-      "name": "ENTSO-E power backup (Finland, Denmark)",
-      "path": "data/entsoe-power-v1.json",
-      "records": 3038,
-      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
     }
   ]
 }

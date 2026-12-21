@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-21T01:08:32Z",
+ "generated": "2026-12-21T05:07:07Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -1137,6 +1137,11 @@
    "reason": "no_directory_record"
   },
   {
+   "listingId": "BSP",
+   "mic": "XNAS",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "CAF.MC",
    "mic": "XMAD",
    "reason": "venue_not_in_directory"
@@ -1398,8 +1403,8 @@
   }
  ],
  "coverage": {
-  "listings": 173,
-  "mic": 173,
+  "listings": 174,
+  "mic": 174,
   "figi": 105
  }
 }
