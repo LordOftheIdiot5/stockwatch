@@ -21,11 +21,18 @@ function issuerKey(name) {
   return nameKey(nameKey(name).replace(/ (?:CLASS )?[AB](?: SHS)?$/, ''));
 }
 
+// Preserve the exact register text for the authority comparison.
+function registrationValid(country, value) {
+  return /^[A-Z0-9]{3,40}$/.test(value) ||
+    (country === 'DE' && /^HR[AB] [0-9]{1,12}$/.test(value)) ||
+    (country === 'AT' && /^[0-9]{1,9}[a-z]$/.test(value));
+}
+
 export async function checkIdentity(item, verifyStatus, now) {
   const r = item?.resolution;
   if (!r || typeof r.lei !== 'string' || typeof r.registrationNumber !== 'string' || !['listed', 'needs_human'].includes(r.status) || !leiValid(r.lei)
       || !r.legalName || !issuerKey(item.name) || issuerKey(item.name) !== issuerKey(r.legalName)
-      || !/^[A-Z]{2}$/.test(r.country || '') || !/^[A-Z0-9]{3,40}$/.test(r.registrationNumber || '')
+      || !/^[A-Z]{2}$/.test(r.country || '') || !registrationValid(r.country, r.registrationNumber)
       || r.sourceUrl !== 'https://search.gleif.org/#/record/' + r.lei || !recent(r.checkedAt, now, 30))
     return hold('incomplete or stale legal identity');
   if (r.registrationStatus !== 'ISSUED') return hold('current LEI registration required');
@@ -42,7 +49,7 @@ export async function checkIdentity(item, verifyStatus, now) {
         || item.tickerMentioned !== false || r.status === 'listed' || r.isin)
     return hold('conflicting or missing listing evidence');
   // A reference check may confirm an identifier without a right to show the mapping.
-  if (!proof.publicReferenceAllowed) return hold('Independent identity match. Reference rights require review');
+  if (proof.publicReferenceAllowed !== true) return hold('Independent identity match. Reference rights require review');
   const validated = validateCandidate(proof);
   if (!validated.ok || !issuerKey(proof.name) || new URL(proof.sourceUrl).hostname === 'search.gleif.org') return hold('invalid reference');
   return {company:validated.company, proof};
@@ -155,7 +162,9 @@ export async function screen(items, directory, sources, now = Date.now()) {
           (r.registrationNumber && x.resolution?.registrationNumber===r.registrationNumber && x.resolution?.country===r.country)))) {
       review('Multiple candidates for one identity'); continue;
     }
-    if (directory.some(c=>issuerKey(c.name)===issuerKey(r.legalName) ||
+    if (directory.some(c=>c.lei===r.lei ||
+        [c.name,...(c.aliases || [])].some(n=>issuerKey(n)===issuerKey(r.legalName) ||
+          (r.isin && n===r.isin)) ||
         (r.isin && c.isin===r.isin) || (r.registrationNumber && c.country===r.country && c.registrationNumber===r.registrationNumber))) {
       review('Possible existing company'); continue;
     }
@@ -169,13 +178,30 @@ export async function screen(items, directory, sources, now = Date.now()) {
   return decisions;
 }
 
+export function reviewDirectory(directory, verified, coverage, added) {
+  const rows = directory?.companies;
+  if (directory?.schema !== 1 || directory.generation !== verified.generation ||
+      directory.payloadHash !== verified.payloadHash || !Array.isArray(rows) ||
+      coverage?.generation !== verified.generation || coverage.total !== rows.length ||
+      coverage.total !== coverage.listed + coverage.unlisted ||
+      ['generation','listed','unlisted','total'].some(k=>directory.coverage?.[k] !== coverage[k]) ||
+      ['listed','unlisted'].some(k=>rows.filter(r=>r.kind===k).length !== coverage[k]) ||
+      rows.some(r=>!r.id || !r.name || !Array.isArray(r.aliases)) ||
+      new Set(rows.map(r=>r.id)).size !== rows.length)
+    throw Error('directory projection out of sync');
+  // Include admitted records even before they are enabled on the public site.
+  return [...rows, ...added];
+}
+
 export async function verifyQueue({snapshot,window}) {
   const prior = load('../data/onboarding-registry.json');
   const verified = await verifyRegistry(snapshot,load('./onboarding_registry_public.json'),prior);
   if (verified.generation !== prior.generation || window.schema !== 1 ||
       !Array.isArray(window.items) || window.items.length > 25) throw Error('directory not synchronized');
   const extra=officialSources(load('../data/official-directory-evidence-v1.json'));
-  const decisions = await screen(window.items,snapshot.payload.added,[...load('./onboarding_evidence.json'),...extra]);
+  const directory = reviewDirectory(load('../data/company-directory-v1.json'),verified,
+                                    prior.companyCoverage,snapshot.payload.added);
+  const decisions = await screen(window.items,directory,[...load('./onboarding_evidence.json'),...extra]);
   return {generation:verified.generation,mode:'review',decisions};
 }
 

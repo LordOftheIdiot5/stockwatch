@@ -45,6 +45,10 @@ def lei(lei_id, name, country, reg=None, isins=()):
 
 
 class Mentions(unittest.TestCase):
+    def test_joined_heading_is_not_an_issuer(self):
+        self.assertIsNone(f.clean("ContractsAirbus SE"))
+        self.assertEqual(f.clean("Airbus SE")[0], "Airbus SE")
+
     def test_rating_headline_is_not_an_issuer(self):
         self.assertIsNone(f.clean("Broker Europe Upgrades Example AB"))
         self.assertEqual(f.clean("Example AB"), ("Example AB","EXAMPLE"))

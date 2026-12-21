@@ -103,6 +103,10 @@ def tracked_index():
 
 def clean(raw):
     """Cut headline words before the company name; None when nothing name-like is left."""
+    # Joined section labels are not part of an issuer name. Drop the
+    # ambiguous extraction instead of inventing a corrected legal name.
+    if re.match(r"^Contracts[A-Z]", raw.lstrip()):
+        return None
     words = raw.replace("’", "'").split()
     # A financial headline can join two names into a spurious issuer.
     if any(w.upper() in {"UPGRADES", "DOWNGRADES", "REITERATES"} for w in words):
