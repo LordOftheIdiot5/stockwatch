@@ -24,9 +24,11 @@ on:
 permissions:
   actions: write   # start pages.yml after publishing (a GITHUB_TOKEN push starts no workflows)
   contents: write
+# Keep pending writers when another producer arrives during a long refresh.
 concurrency:
-  group: scan
+  group: ${{ github.event_name == 'pull_request' && 'entsoe-pr-probe' || 'scan' }}
   cancel-in-progress: false
+  queue: max
 jobs:
   refresh:
     runs-on: ubuntu-24.04
