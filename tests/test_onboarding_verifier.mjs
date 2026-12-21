@@ -104,6 +104,15 @@ test('Japan requires explicit EDINET status with an exact issuer key and credit'
    credit:'Nordl adaptation of FSA Japan EDINET code list, PDL 1.0',records:[row]};
  const run=async f=>(await screen([item],[],officialSources({schema:1,generated:asOf,sources:[f]},now),now))[0].status;
  assert.equal(await run(feed),'unlisted');
+ Object.assign(item.resolution,{nativeLegalName:'株式会社試験',registeredAs:'0100-01-000001',
+   registrationAuthority:'RA000412',registrationNumber:'6010001000001'});
+ row.registrationNumber=item.resolution.registrationNumber;
+ assert.equal(await run(feed),'needs_human');
+ row.registeredAs=item.resolution.registeredAs;
+ assert.equal(await run(feed),'unlisted');
+ item.resolution.registeredAs='0100-01-000002';
+ assert.equal(await run(feed),'needs_human');
+ item.resolution.registeredAs=row.registeredAs;
  for(const change of [{credit:null},{records:[{...row,listingStatus:''}]},{records:[{...row,symbol:'JP'}]},
    {records:[{...row,sourceDate:'2025-01-01'}]}])assert.equal(await run({...feed,...change}),'needs_human');
 });
@@ -167,5 +176,29 @@ test('both admission paths bind the exact current match and hold aliases and amb
   item.name=item.resolution.legalName;
   item.resolution.ambiguousSecurities=true;
   assert.equal((await run()).status,'needs_human');
+ }
+});
+
+test('both kinds at 26 and 50 and no partial verification on oversize input',async()=>{
+ for(const listed of [true,false]){
+  for(const n of [26,50]){
+   const {item,source}=fixture(listed);
+   const items=Array.from({length:n-1},(_,i)=>({key:String(i),name:'Pending '+i,resolution:{status:'pending'}}));
+   items.push(item);
+   assert.equal((await screen(items,[],[source],now)).at(-1).status,listed?'listed':'unlisted');
+   if(n===50)await assert.rejects(screen([...items,items[0]],[],[source],now),/window/);
+  }
+ }
+});
+
+test('international formatting can hold a duplicate but cannot authorize a join',async()=>{
+ for(const country of ['NO','AU']){
+  const {item,row,source}=fixture(true);
+  for(const o of [item.resolution,row])Object.assign(o,{country,registrationNumber:'123 456 789'});
+  const run=async(directory=[])=>(await screen([item],directory,[source],now))[0].status;
+  assert.equal(await run(),'listed');
+  assert.equal(await run([{name:'Other Name',country,registrationNumber:'123456789'}]),'needs_human');
+  row.registrationNumber='123456789';
+  assert.equal(await run(),'needs_human');
  }
 });
