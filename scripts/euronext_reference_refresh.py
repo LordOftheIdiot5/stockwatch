@@ -1,7 +1,7 @@
 """Renew the existing Euronext exact-identity reference; no public mapping export."""
 import hashlib,json,os,re
 from datetime import datetime,timezone
-from listing_identity_batch import run,ROOT
+from listing_identity_batch import run,ROOT,eligible
 from esef_bulk_fundamentals import read_reference,iso_day
 from nasdaq_reference_rollout import get
 from private_r2_archive import BUCKET,configuration
@@ -30,16 +30,63 @@ def current_reference(client,pinned,now):
     if meta.get("sourceDate")!=p["sourceDate"] or meta.get("mappingObservedAt")!=p["mappingObservedAt"]:raise ValueError("pointer/receipt mismatch")
     if not 0<=(now.date()-iso_day(p["sourceDate"])).days<=14 or datetime.fromisoformat(p["mappingObservedAt"])>now:raise ValueError("stale reference")
     return read_reference(client,"euronext",KEY.fullmatch(p["receiptKey"]).group(1))
-def review(queue,prior,candidates,today):
+# Public registry identifier only. Never copy a missing venue from another market.
+AKVA = "registry:XOSL:BBG000QBN055"
+
+
+def comparison_baseline(client, prior, pinned):
+    """Retain the reviewed identity across gaps, never as a fresh observation."""
+    if any(row["listingId"] == AKVA for row in prior["records"]):
+        return prior
+    anchor = read_reference(client, "euronext", pinned)
+    held = [row for row in anchor["records"] if row["listingId"] == AKVA]
+    if len(held) != 1 or held[0]["mic"] != "XOSL":
+        raise ValueError("reviewed comparison unavailable")
+    return {**prior, "records": [*prior["records"], held[0]]}
+
+
+def renewal_targets(queue, prior):
+    targets = eligible(queue, "euronext")
+    rows = {r["id"]: r for r in queue["queues"]["euronext"]["records"]}
+    for previous in prior["records"]:
+        key = previous["listingId"]
+        row = rows.get(key)
+        if (not row or row.get("figi") != previous["figi"] or row.get("mic") != previous["mic"]
+                or (row.get("isin") and row["isin"] != previous["isin"])):
+            raise ValueError("review previous listing against current queue")
+        # A known ISIN leaves the discovery queue, but Cboe still needs a dated join.
+        targets[key] = (previous["figi"], previous["mic"])
+    return targets
+
+
+def review(queue,prior,candidates,today,*,source_pairs=None):
     from euronext_daily_receipt import candidates_for_queue
     admitted=candidates_for_queue(queue,{"group":"euronext","source":"ESMA FIRDS","sourceDate":today.isoformat(),"records":candidates},today)
-    relevant={r["id"] for r in queue["queues"]["euronext"]["records"] if not r.get("isin")}
-    old={x["listingId"]:(x["isin"],x["mic"],x["figi"]) for x in prior["records"] if x["listingId"] in relevant}
-    new={x["listingId"]:(x["isin"],x["mic"],x["figi"]) for x in admitted}
-    if any(new.get(i)!=identity for i,identity in old.items()):raise ValueError("reference regression or corporate action; review required")
-    oslo=sum(x["mic"]=="XOSL" for x in admitted)
-    if not oslo:raise ValueError("no Oslo candidates")
-    return {"candidateRows":len(admitted),"osloCandidates":oslo,"priorCandidatesPreserved":len(old),"publicPublication":False}
+    targets = renewal_targets(queue, prior)
+    fresh = {row["listingId"]: row for row in candidates}
+    if set(fresh) - targets.keys():
+        raise ValueError("unexpected identity outside renewal")
+    held = 0
+    for old in prior["records"]:
+        key = old["listingId"]
+        replacement = fresh.get(key)
+        if (key == AKVA and old["mic"] == "XOSL" and replacement is None
+                and source_pairs and (old["isin"], old["mic"]) not in source_pairs):
+            # Only the reviewed source gap is allowed. Mapping failures,
+            # ambiguous keys and changed identities must still block promotion.
+            held += 1
+            continue
+        if not replacement or any(old.get(f) != replacement.get(f)
+                                  for f in ("isin", "mic", "figi", "lei", "currency")):
+            raise ValueError("reference regression or corporate action; review required")
+    oslo = sum(row["mic"] == "XOSL" for row in candidates)
+    if not oslo:
+        raise ValueError("no Oslo candidates")
+    return {"candidateRows": len(candidates), "missingQueueMatches": len(admitted),
+            "osloCandidates": oslo, "priorCandidatesPreserved": len(prior["records"]) - held,
+            "sourceGapsHeldForReview": held, "publicPublication": False}
+
+
 def promote(client,payload):
     old=read_pointer(client)
     if old and (iso_day(payload["sourceDate"]),datetime.fromisoformat(payload["mappingObservedAt"]))<(iso_day(old["sourceDate"]),datetime.fromisoformat(old["mappingObservedAt"])):raise ValueError("pointer regression")
@@ -58,15 +105,23 @@ def main():
     # Read prior evidence even if it is too old for daily quote collection;
     # freshness is checked on the new receipt before promotion.
     prior=read_reference(client,"euronext",KEY.fullmatch(pointer["receiptKey"]).group(1) if pointer else RECEIPT_SHA)
+    prior = comparison_baseline(client, prior, RECEIPT_SHA)
     queue=json.loads((ROOT/"data/price-source-queue-v1.json").read_text())
-    summary=run("euronext",retain_private=trusted,inspect_candidates=lambda rows:review(queue,prior,rows,now.date()))
+    pairs = set()
+    def validate(rows):
+        return review(queue, prior, rows, now.date(), source_pairs=pairs)
+    summary = run("euronext", retain_private=trusted, targets_override=renewal_targets(queue, prior),
+                  inspect_source_pairs=pairs.update, inspect_candidates=validate)
+    if summary["downstreamProbe"]["sourceGapsHeldForReview"]:
+        print("::warning::Reviewed venue gap withheld. Prior receipt retained for review.")
     if trusted:
         key=summary["receiptKey"];match=KEY.fullmatch(key)
         if not match or summary.get("readbackVerified") is not True:raise ValueError("receipt missing")
         meta=json.loads(get(client,key,match.group(1)))
         doc=read_reference(client,"euronext",match.group(1))
         if not 0<=(now.date()-iso_day(doc["sourceDate"])).days<=14 or doc["sourceDate"]!=summary["sourceDate"] or meta["candidateMatches"]!=summary["candidateMatches"]:raise ValueError("reference freshness")
-        review(queue,prior,doc["records"],now.date())
+        if validate(doc["records"]) != summary["downstreamProbe"]:
+            raise ValueError("renewal readback differs")
         stamp=datetime.fromisoformat(meta["mappingObservedAt"])
         if stamp.tzinfo is None or stamp>datetime.now(timezone.utc):raise ValueError("receipt time")
         promote(client,{"schemaVersion":1,"group":"euronext","receiptKey":key,"sourceDate":doc["sourceDate"],"mappingObservedAt":meta["mappingObservedAt"]})
