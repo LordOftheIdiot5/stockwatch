@@ -1,54 +1,54 @@
 {
-  "generated": "2026-12-21T10:06:50+00:00",
+  "generated": "2026-12-21T10:38:30+00:00",
   "meaning": "HTTP transport-level requests only; success does not establish that a feed returned usable data.",
   "providers": {
     "Yahoo prices": {
       "requests": 174,
       "succeeded": 169,
       "failed": 5,
-      "avgLatencyMs": 65.2,
+      "avgLatencyMs": 71.4,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-21T10:05:58+00:00",
-      "lastFailureAt": "2026-12-21T10:05:57+00:00"
+      "lastSuccessAt": "2026-12-21T10:31:05+00:00",
+      "lastFailureAt": "2026-12-21T10:31:05+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 725.0,
+      "avgLatencyMs": 312.5,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-21T10:06:01+00:00",
+      "lastSuccessAt": "2026-12-21T10:31:09+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 663.7,
+      "avgLatencyMs": 1048.1,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-21T10:06:01+00:00",
+      "lastSuccessAt": "2026-12-21T10:31:10+00:00",
       "lastFailureAt": null
     },
     "Google News": {
       "requests": 747,
-      "succeeded": 697,
-      "failed": 50,
-      "avgLatencyMs": 332.5,
+      "succeeded": 0,
+      "failed": 747,
+      "avgLatencyMs": 6919.4,
       "errorTypes": {
-        "HTTPError": 50
+        "HTTPError": 747
       },
-      "lastSuccessAt": "2026-12-21T10:06:23+00:00",
-      "lastFailureAt": "2026-12-21T10:06:19+00:00"
+      "lastSuccessAt": null,
+      "lastFailureAt": "2026-12-21T10:38:25+00:00"
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 2490.1,
+      "avgLatencyMs": 3296.4,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-21T10:06:00+00:00",
+      "lastSuccessAt": "2026-12-21T10:31:08+00:00",
       "lastFailureAt": null
     }
   }
