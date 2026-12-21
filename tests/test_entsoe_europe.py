@@ -1,0 +1,108 @@
+import json
+import sys
+import unittest
+import urllib.error
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import entsoe_europe as m
+from test_entsoe_power import gl, load_ts, gen_ts, period, ACK
+
+NOW = datetime(2026, 12, 21, 10, 20, tzinfo=timezone.utc)
+
+
+def flow_doc(out_eic, in_eic, values):
+    ts = (f"<TimeSeries><in_Domain.mRID>{in_eic}</in_Domain.mRID><out_Domain.mRID>{out_eic}</out_Domain.mRID>"
+          f"<quantity_Measure_Unit.name>MAW</quantity_Measure_Unit.name><curveType>A01</curveType>"
+          + period("2026-12-20T10:00Z", "2026-12-21T10:00Z", "PT60M", values) + "</TimeSeries>")
+    return (f'<Publication_MarketDocument xmlns="urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3">'
+            f"<type>A11</type>{ts}</Publication_MarketDocument>").encode()
+
+
+def reader(params, token, start, end):
+    t = params["documentType"]
+    if t == "A65":
+        eic = params["outBiddingZone_Domain"]
+        return gl("A65", "A16", load_ts(eic=eic))
+    if t == "A75":
+        eic = params["in_Domain"]
+        return gl("A75", "A16", gen_ts("B14", eic=eic) + gen_ts("B19", eic=eic, values=((1, 50), (3, 70))))
+    if params["out_Domain"] == m.AREAS["FR"] and params["in_Domain"] == m.AREAS["ES"]:
+        return ACK
+    out, into = params["out_Domain"], params["in_Domain"]
+    big = out < into
+    return flow_doc(out, into, [(1, 1000 if big else 200), (2, 900 if big else 300)])
+
+
+class Clock:
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        self.t += 0.01
+        return self.t
+
+
+class EntsoeEuropeTest(unittest.TestCase):
+    def test_plan_covers_every_area_and_border_once(self):
+        borders = {tuple(sorted(b)) for b in m.BORDERS}
+        self.assertEqual(len(borders), len(m.BORDERS))
+        self.assertTrue(all(a in m.AREAS and b in m.AREAS for a, b in m.BORDERS))
+        self.assertFalse([b for b in m.BORDERS if b[0][:2] == b[1][:2] and b[0][:2] in ("NO", "SE", "DK")])
+        jobs = list(m.plan(NOW))
+        self.assertEqual(len(jobs), 2 * len(m.AREAS) + 2 * len(m.BORDERS))
+        (_, start, end) = (None, *jobs[0][3])
+        self.assertEqual((start.isoformat(), end.isoformat()), ("2026-12-20T10:00:00+00:00", "2026-12-21T10:00:00+00:00"))
+
+    def test_hourly_keeps_complete_hours_only(self):
+        pts = [["2026-12-21T08:00:00Z", 15, 10.0], ["2026-12-21T08:15:00Z", 15, 20.0],
+               ["2026-12-21T08:30:00Z", 15, 30.0], ["2026-12-21T08:45:00Z", 15, 40.0],
+               ["2026-12-21T09:00:00Z", 15, 10.0], ["2026-12-21T09:30:00Z", 15, 10.0]]
+        self.assertEqual(m.hourly(pts), [["2026-12-21T08:00:00Z", 25.0]])
+
+    def test_collect_areas_flows_and_net(self):
+        doc = m.collect("token", NOW, reader=reader, clock=Clock())
+        fi = doc["areas"]["FI"]
+        self.assertEqual(fi["load"]["status"], "ok")
+        self.assertEqual(fi["load"]["hourly"][0], ["2026-12-20T10:00:00Z", 9000.0])
+        self.assertEqual(fi["generation"]["types"]["B14"]["hourly"][1], ["2026-12-20T11:00:00Z", 110.0])
+        self.assertEqual([r[0] for r in fi["generation"]["types"]["B19"]["hourly"]],
+                         ["2026-12-20T10:00:00Z", "2026-12-20T12:00:00Z"])  # the missing hour stays missing
+        de_at = doc["flows"]["DE-LU>AT"]
+        self.assertEqual((de_at["from"], de_at["to"], de_at["aToB"]["status"], de_at["bToA"]["status"]),
+                         ("DE-LU", "AT", "ok", "ok"))
+        a, b = de_at["aToB"]["hourly"][0][1], de_at["bToA"]["hourly"][0][1]
+        self.assertEqual(de_at["netAToB"][0], ["2026-12-20T10:00:00Z", a - b])
+        fr_es = doc["flows"]["FR>ES"]
+        self.assertEqual(fr_es["aToB"]["status"], "no_data")
+        self.assertNotIn("netAToB", fr_es)  # never a net from one direction
+        self.assertNotIn("token", json.dumps(doc))
+        self.assertEqual(doc["okSeries"], 2 * len(m.AREAS) + 2 * len(m.BORDERS) - 1)
+
+    def test_no_token_and_provider_block(self):
+        doc = m.collect("", NOW, reader=reader, clock=Clock())
+        self.assertEqual(doc["okSeries"], 0)
+        self.assertEqual(doc["areas"]["DE-LU"]["load"]["status"], "awaiting_token")
+        calls = []
+
+        def limited(params, token, start, end):
+            calls.append(params)
+            raise urllib.error.HTTPError("u", 429, "limit", {}, None)
+        doc = m.collect("token", NOW, reader=limited, clock=Clock())
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(doc["areas"]["AL"]["generation"]["status"], "skipped_provider_limit")
+
+    def test_time_budget(self):
+        class Slow(Clock):
+            def __call__(self):
+                self.t += 60
+                return self.t
+        doc = m.collect("token", NOW, reader=reader, clock=Slow())
+        self.assertGreater(doc["okSeries"], 0)
+        self.assertEqual(doc["flows"]["GR>AL"]["bToA"]["status"], "skipped_time_budget")
+
+
+if __name__ == "__main__":
+    unittest.main()

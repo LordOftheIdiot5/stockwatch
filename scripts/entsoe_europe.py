@@ -1,0 +1,213 @@
+"""ENTSO-E Europe grid: actual load (6.1.A), actual generation per type (16.1.B&C) for every bidding zone and
+control area Nordl shows, and physical cross-border flows (12.1.G) for the borders between them.
+
+Backup and second source for the Europe grid layer on energy.nordl.dev (Energy-Charts, CC BY 4.0) and for Nordl
+One's Europe grid widgets. Published with attribution under the owner's data-use decision of 19 Dec 2026, as
+entsoe_power.py is; kept in its own file so that file's FI/DK1/DK2 backup contract is unchanged.
+
+Reuses the bounded request, XML and period guards of entsoe_open and the load/generation parsers of entsoe_power.
+Hourly values are means of complete hours only: an hour missing any reported interval stays out, nothing is
+interpolated. Flow directions are kept apart; the net is given only for hours where both directions were reported.
+No token or raw response is ever written to the output.
+"""
+from datetime import datetime, timedelta, timezone
+from decimal import InvalidOperation
+import argparse
+import json
+import os
+import urllib.error
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import entsoe_open as base
+import entsoe_power as power
+
+ROOT = Path(__file__).resolve().parents[1]
+PATH = "data/entsoe-europe-v1.json"
+RUN_SECONDS = 540  # the 3-hourly job has a 15-minute limit and runs entsoe_power.py first
+
+# EIC codes as ENTSO-E publishes them (cross-checked with entsoe-py's Area table). Italy is read as one control
+# area (IT); Ireland and Northern Ireland as the single electricity market (IE-SEM).
+AREAS = {
+    "AL": "10YAL-KESH-----5", "AT": "10YAT-APG------L", "BA": "10YBA-JPCC-----D", "BE": "10YBE----------2",
+    "BG": "10YCA-BULGARIA-R", "CH": "10YCH-SWISSGRIDZ", "CZ": "10YCZ-CEPS-----N", "DE-LU": "10Y1001A1001A82H",
+    "DK1": "10YDK-1--------W", "DK2": "10YDK-2--------M", "EE": "10Y1001A1001A39I", "ES": "10YES-REE------0",
+    "FI": "10YFI-1--------U", "FR": "10YFR-RTE------C", "GR": "10YGR-HTSO-----Y", "HR": "10YHR-HEP------M",
+    "HU": "10YHU-MAVIR----U", "IE-SEM": "10Y1001A1001A59C", "IT": "10YIT-GRTN-----B", "LT": "10YLT-1001A0008Q",
+    "LV": "10YLV-1001A00074", "ME": "10YCS-CG-TSO---S", "MK": "10YMK-MEPSO----8", "NL": "10YNL----------L",
+    "NO1": "10YNO-1--------2", "NO2": "10YNO-2--------T", "NO3": "10YNO-3--------J", "NO4": "10YNO-4--------9",
+    "NO5": "10Y1001A1001A48H", "PL": "10YPL-AREA-----S", "PT": "10YPT-REN------W", "RO": "10YRO-TEL------P",
+    "RS": "10YCS-SERBIATSOV", "SE1": "10Y1001A1001A44P", "SE2": "10Y1001A1001A45N", "SE3": "10Y1001A1001A46L",
+    "SE4": "10Y1001A1001A47J", "SI": "10YSI-ELES-----O", "SK": "10YSK-SEPS-----K",
+}
+
+# Borders between different countries (entsoe-py's neighbour table, limited to AREAS). Internal splits such as
+# NO1-NO2 or DK1-DK2 are left to Statnett and Energinet.
+BORDERS = (
+    ("DE-LU", "AT"), ("DE-LU", "BE"), ("DE-LU", "CH"), ("DE-LU", "CZ"), ("DE-LU", "DK1"), ("DE-LU", "DK2"),
+    ("DE-LU", "FR"), ("DE-LU", "NL"), ("DE-LU", "NO2"), ("DE-LU", "PL"), ("DE-LU", "SE4"),
+    ("FR", "BE"), ("FR", "CH"), ("FR", "ES"), ("FR", "IT"), ("NL", "BE"), ("NL", "NO2"), ("NL", "DK1"),
+    ("CH", "AT"), ("CH", "IT"), ("AT", "CZ"), ("AT", "HU"), ("AT", "IT"), ("AT", "SI"), ("CZ", "PL"), ("CZ", "SK"),
+    ("NO2", "DK1"), ("HU", "HR"), ("HU", "RO"), ("HU", "RS"), ("HU", "SI"), ("HU", "SK"), ("IT", "GR"),
+    ("IT", "ME"), ("IT", "SI"), ("ES", "PT"), ("SI", "HR"), ("RS", "AL"), ("RS", "BA"), ("RS", "BG"), ("RS", "HR"),
+    ("RS", "ME"), ("RS", "MK"), ("RS", "RO"), ("PL", "LT"), ("PL", "SE4"), ("PL", "SK"), ("ME", "AL"), ("ME", "BA"),
+    ("DK1", "SE3"), ("RO", "BG"), ("LT", "LV"), ("LT", "SE4"), ("BG", "GR"), ("BG", "MK"), ("SE3", "FI"),
+    ("SE3", "NO1"), ("LV", "EE"), ("BA", "HR"), ("EE", "FI"), ("DK2", "SE4"), ("FI", "NO4"), ("FI", "SE1"),
+    ("NO4", "SE1"), ("NO4", "SE2"), ("NO3", "SE2"), ("MK", "GR"), ("GR", "AL"),
+)
+RIGHTS = ("ENTSO-E 6.1.A, 16.1.B&C and 12.1.G are published here with attribution under the Nordl owner's data-use "
+          "decision of 19 Dec 2026 (6.1.A and 16.1.B&C are outside ENTSO-E's free re-use list).")
+
+
+def hourly(points):
+    """[[hourUtc, mean]] for hours whose every interval was reported. points: [[startUtc, minutes, value]]."""
+    hours = {}
+    for start, minutes, value in points:
+        t = datetime.fromisoformat(start.replace("Z", "+00:00"))
+        if 60 % minutes:
+            continue
+        hours.setdefault(t.replace(minute=0), {})[t.minute] = (minutes, value)
+    out = []
+    for h in sorted(hours):
+        got = hours[h]
+        minutes = {m for m, _ in got.values()}
+        if len(minutes) != 1:
+            continue
+        step = minutes.pop()
+        if sorted(got) != list(range(0, 60, step)):
+            continue
+        out.append([base.stamp(h), round(sum(v for _, v in got.values()) / len(got), 1)])
+    return out
+
+
+def parse_flow(raw, params, start, end):
+    """entsoe_open.parse, but ENTSO-E's acknowledgement ("no matching data") is no data, not an error."""
+    if base.xml_root(raw).tag == "Acknowledgement_MarketDocument":
+        raise base.NoData()
+    return base.parse(raw, params, start, end)
+
+
+def flow_points(rows):
+    return [[r["startUtc"], r["resolutionMinutes"], r["mw"]] for r in rows]
+
+
+def plan(now):
+    hour = now.replace(minute=0, second=0, microsecond=0)
+    window = (hour - timedelta(days=1), hour)
+    for area, eic in AREAS.items():
+        yield ("area", area, "load"), {"documentType": "A65", "processType": "A16", "outBiddingZone_Domain": eic}, \
+            power.parse_load, window
+        yield ("area", area, "generation"), {"documentType": "A75", "processType": "A16", "in_Domain": eic}, \
+            power.parse_generation, window
+    for a, b in BORDERS:
+        for src, dst in ((a, b), (b, a)):
+            yield ("flow", a + ">" + b, src + ">" + dst), {"documentType": "A11", "out_Domain": AREAS[src],
+                                                          "in_Domain": AREAS[dst]}, parse_flow, window
+
+
+def project(kind, parsed):
+    if kind == "load":
+        return {"hourly": hourly(parsed["points"])}
+    if kind == "generation":
+        types = {}
+        for code, t in parsed["types"].items():
+            rows = hourly(t["points"])
+            if rows:
+                types[code] = {"name": t["name"], "hourly": rows}
+        return {"types": types}
+    return {"hourly": hourly(flow_points(parsed))}
+
+
+def collect(token, now=None, reader=base.read, clock=base.clock):
+    now = now or datetime.now(timezone.utc)
+    areas, flows, blocked, ok = {}, {}, False, 0
+    deadline = clock() + RUN_SECONDS
+    for (section, key, kind), params, parser, (start, end) in plan(now):
+        row = {}
+        if not token:
+            row["status"] = "awaiting_token"
+        elif blocked:
+            row["status"] = "skipped_provider_limit"
+        elif clock() > deadline:
+            row["status"] = "skipped_time_budget"
+        else:
+            try:
+                row.update(project(kind, parser(power._read_retry(reader, params, token, start, end), params, start, end)))
+                row["status"] = "ok"
+                ok += 1
+            except base.NoData:
+                row["status"] = "no_data"
+            except urllib.error.HTTPError as e:
+                row.update(status="unavailable", httpStatus=int(e.code))
+                if e.code in (401, 403, 429):
+                    blocked = True
+            except ValueError as e:
+                row.update(status="unavailable", reason=str(e)[:40])
+            except (InvalidOperation, ET.ParseError, OSError) as e:
+                row.update(status="unavailable", reason=type(e).__name__)
+            except Exception:
+                row["status"] = "unavailable"
+        if section == "area":
+            areas.setdefault(key, {"eic": AREAS[key]})[kind] = row
+        else:
+            a, b = key.split(">")
+            border = flows.setdefault(key, {"from": a, "to": b})
+            border["aToB" if kind == key else "bToA"] = row
+    for border in flows.values():
+        x, y = border.get("aToB", {}), border.get("bToA", {})
+        if x.get("status") == "ok" and y.get("status") == "ok":
+            back = dict(y["hourly"])
+            border["netAToB"] = [[t, round(v - back[t], 1)] for t, v in x["hourly"] if t in back]
+    return {"schemaVersion": 1, "generated": base.stamp(now), "source": base.SOURCE,
+            "sourceUrl": "https://transparency.entsoe.eu/", "license": "CC BY 4.0", "licenseUrl": base.LICENSE,
+            "termsUrl": base.TERMS, "rights": RIGHTS,
+            "attribution": "Source: ENTSO-E Transparency Platform",
+            "purpose": "Second source and backup for the Europe grid layer (Energy-Charts) on energy.nordl.dev and "
+                       "Nordl One.",
+            "window": {"startUtc": base.stamp(now.replace(minute=0, second=0, microsecond=0) - timedelta(days=1)),
+                       "endUtc": base.stamp(now.replace(minute=0, second=0, microsecond=0))},
+            "units": "MW",
+            "changes": "UTC hour-start means of complete hours only (every reported interval present); gaps stay "
+                       "gaps. Generation by ENTSO-E production type (psr code). Flows: aToB and bToA are physical "
+                       "flows as reported (12.1.G, MW, non-negative); netAToB = aToB - bToA where both were reported.",
+            "okSeries": ok, "areas": areas, "flows": flows}
+
+
+def build(root=ROOT, probe=False):
+    doc = collect(os.getenv("STOCKWATCH_ENTSOE_TOKEN", "").strip())
+    statuses = {}
+    for a in doc["areas"].values():
+        for k in ("load", "generation"):
+            statuses[a[k]["status"]] = statuses.get(a[k]["status"], 0) + 1
+    for f in doc["flows"].values():
+        for k in ("aToB", "bToA"):
+            statuses[f[k]["status"]] = statuses.get(f[k]["status"], 0) + 1
+    print("ENTSO-E Europe:", doc["okSeries"], "series ok", json.dumps(statuses, sort_keys=True))
+    for name, a in doc["areas"].items():
+        for k in ("load", "generation"):
+            if a[k].get("reason") or a[k].get("httpStatus"):
+                print("  ", name, k, a[k]["status"], a[k].get("reason") or a[k].get("httpStatus"))
+    if probe:
+        return doc
+    if doc["okSeries"] == 0:
+        raise SystemExit("ENTSO-E Europe: no series collected; previous file kept")
+    path = root / PATH
+    path.write_text(json.dumps(doc, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
+    catalog = root / "data/dataset-catalog.json"
+    d = json.loads(catalog.read_text(encoding="utf-8"))
+    count = sum(len(a[k].get("hourly", [])) for a in doc["areas"].values() for k in ("load",)) + sum(
+        len(t["hourly"]) for a in doc["areas"].values() for t in a["generation"].get("types", {}).values()) + sum(
+        len(f[k].get("hourly", [])) for f in doc["flows"].values() for k in ("aToB", "bToA"))
+    d["datasets"] = [x for x in d["datasets"] if x.get("path") != PATH] + [
+        {"name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)", "path": PATH,
+         "records": count,
+         "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under "
+                    "the owner's 19 Dec 2026 decision"}]
+    catalog.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return doc
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--probe", action="store_true", help="collect and print a summary; write nothing")
+    build(probe=ap.parse_args().probe)
