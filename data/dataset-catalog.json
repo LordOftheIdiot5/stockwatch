@@ -1,54 +1,6 @@
 {
-  "generated": "2026-12-21T12:54:19Z",
+  "generated": "2026-12-21T13:08:02Z",
   "datasets": [
-    {
-      "name": "European issuer directory",
-      "path": "data/issuer-identities.json",
-      "records": 174,
-      "license": "Original watchlist identities; underlying exchange identifiers subject to source terms"
-    },
-    {
-      "name": "SEC EDGAR filing metadata",
-      "path": "data/sec-filings.json",
-      "records": 502,
-      "license": "Official public filing metadata and source links only"
-    },
-    {
-      "name": "Company driver attention",
-      "path": "data/driver-attention-v1.json",
-      "records": 224,
-      "license": "Derived archive counts and source-linked metadata; not market-wide attention or forecasts"
-    },
-    {
-      "name": "Latest company news",
-      "path": "data/news-latest.json",
-      "records": 100,
-      "license": "Metadata and outbound source links, not reproduced articles"
-    },
-    {
-      "name": "Historical article index",
-      "path": "data/news-store/index.json",
-      "records": 6688,
-      "license": "Git-backed source-linked metadata; inspect original publisher terms"
-    },
-    {
-      "name": "A/B indicator observations",
-      "path": "data/spread-observations.json",
-      "records": 420,
-      "license": "Derived research indicators; no raw historical OHLCV"
-    },
-    {
-      "name": "Freight route definitions",
-      "path": "data/freight-routes.json",
-      "records": 30,
-      "license": "Route metadata only; Baltic benchmark quotes require a redistribution license"
-    },
-    {
-      "name": "Source quality",
-      "path": "data/source-health.json",
-      "records": 174,
-      "license": "Original scanner telemetry"
-    },
     {
       "name": "Official macroeconomic and FX observations",
       "path": "data/open-data.json",
@@ -114,6 +66,54 @@
       "path": "data/entsoe-europe-v1.json",
       "records": 10742,
       "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "European issuer directory",
+      "path": "data/issuer-identities.json",
+      "records": 174,
+      "license": "Original watchlist identities; underlying exchange identifiers subject to source terms"
+    },
+    {
+      "name": "SEC EDGAR filing metadata",
+      "path": "data/sec-filings.json",
+      "records": 502,
+      "license": "Official public filing metadata and source links only"
+    },
+    {
+      "name": "Company driver attention",
+      "path": "data/driver-attention-v1.json",
+      "records": 224,
+      "license": "Derived archive counts and source-linked metadata; not market-wide attention or forecasts"
+    },
+    {
+      "name": "Latest company news",
+      "path": "data/news-latest.json",
+      "records": 100,
+      "license": "Metadata and outbound source links, not reproduced articles"
+    },
+    {
+      "name": "Historical article index",
+      "path": "data/news-store/index.json",
+      "records": 6696,
+      "license": "Git-backed source-linked metadata; inspect original publisher terms"
+    },
+    {
+      "name": "A/B indicator observations",
+      "path": "data/spread-observations.json",
+      "records": 420,
+      "license": "Derived research indicators; no raw historical OHLCV"
+    },
+    {
+      "name": "Freight route definitions",
+      "path": "data/freight-routes.json",
+      "records": 30,
+      "license": "Route metadata only; Baltic benchmark quotes require a redistribution license"
+    },
+    {
+      "name": "Source quality",
+      "path": "data/source-health.json",
+      "records": 174,
+      "license": "Original scanner telemetry"
     }
   ]
 }
