@@ -43,6 +43,11 @@ def build(root, out, manifest):
     for rel in manifest.get("derived", []):
         if rel != "data/company-history-v1.json" or rel in paths:
             raise ValueError("Unexpected generated artifact")
+        # Also when loaded with runpy from another folder (browser acceptance): scripts/ is not on sys.path then.
+        import sys
+        here = str(Path(__file__).resolve().parent)
+        if here not in sys.path:
+            sys.path.insert(0, here)
         from company_history import publish
         publish(out)
         paths.add(rel)
