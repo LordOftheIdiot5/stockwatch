@@ -211,6 +211,7 @@ def collect(token, now=None, reader=base.read):
             "sourceUrl": "https://transparency.entsoe.eu/", "license": "CC BY 4.0", "licenseUrl": base.LICENSE,
             "termsUrl": base.TERMS, "rights": RIGHTS,
             "purpose": "Backup for Nordl One when Fingrid (Finland) or Energinet (Denmark) are unavailable or late.",
+            "knownGaps": "Denmark generation by type: ENTSO-E returned no data for DK1/DK2 even over 7 days (checked 21 Dec 2026); kept in the plan so it fills in if ENTSO-E resumes.",
             "changes": "UTC, MW and EUR/MWh; points are [startUtc, resolution minutes, value]; reported points only, "
                        "A03 not expanded, gaps stay gaps. Load and generation: the last 48 hours to the start of the "
                        "current hour. Prices: today and tomorrow when published; finest resolution kept.",
