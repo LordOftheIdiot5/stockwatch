@@ -24,8 +24,18 @@ function issuerKey(name) {
 // Preserve the exact register text for the authority comparison.
 function registrationValid(country, value) {
   return /^[A-Z0-9]{3,40}$/.test(value) ||
+    (['NO','AU'].includes(country) && /^\d{3} \d{3} \d{3}$/.test(value)) ||
     (country === 'DE' && /^HR[AB] [0-9]{1,12}$/.test(value)) ||
     (country === 'AT' && /^[0-9]{1,9}[a-z]$/.test(value));
+}
+
+// Formatting differences can block duplicates, never establish a positive match.
+function sameRegistration(a,b) {
+  if(!a.registrationNumber || !b.registrationNumber || a.country!==b.country)return false;
+  const key=s=>String(s).replace(/[ .-]/g,'').toUpperCase();
+  return key(a.registrationNumber)===key(b.registrationNumber) ||
+    (a.country==='JP' && ((a.registeredAs && key(a.registeredAs)===key(b.registrationNumber)) ||
+      (b.registeredAs && key(b.registeredAs)===key(a.registrationNumber))));
 }
 
 export async function checkIdentity(item, verifyStatus, now) {
@@ -91,7 +101,7 @@ function validOfficial(feed,r,now){
 export function officialSources(doc,now=Date.now()){
   if (doc?.schema!==1||!Array.isArray(doc.sources)||doc.sources.length>6||!recent(doc.generated,now,3))return [];
   // A rejected feed might contradict another feed in this same publication.
-  return doc.sources.every(s=>Array.isArray(s?.records)&&s.records.length>0&&s.records.length<=25&&
+  return doc.sources.every(s=>Array.isArray(s?.records)&&s.records.length>0&&s.records.length<=50&&
     s.records.every(r=>r?.asOf===doc.generated && validOfficial(s,r,now))) ? doc.sources : [];
 }
 
@@ -113,8 +123,7 @@ export function authorityReader(legalRecords, sources, now = Date.now()) {
         const listed = feed.authority !== 'registry';
         // Check contradictions before filtering by the relationship inventory. An
         // incomplete ISIN list cannot overrule an exchange record for the same entity.
-        const sameCompany = row.lei === lei || (row.country === entity.country &&
-          row.registrationNumber === entity.registrationNumber);
+        const sameCompany = row.lei === lei || sameRegistration(row,entity);
         if (listed && (!row.isin || !entity.isins.includes(row.isin))) {
           if (sameCompany) return [];
           continue;
@@ -127,7 +136,16 @@ export function authorityReader(legalRecords, sources, now = Date.now()) {
         if (feed.authority==='regulator' && (row.lei!==lei || row.legalName!==entity.legalName ||
             row.registrationNumber!==entity.registrationNumber || row.country!==entity.country ||
             !validOfficial(feed,row,now))) return [];
-        if (feed.origin===EDINET && (!validOfficial(feed,row,now)||row.legalName!==entity.legalName))return [];
+        if (feed.origin===EDINET) {
+          if (!validOfficial(feed,row,now)||row.legalName!==entity.legalName) return [];
+          if (entity.nativeLegalName || entity.registrationAuthority || entity.registeredAs || row.registeredAs) {
+            if (!entity.nativeLegalName || entity.registrationAuthority!=='RA000412' ||
+                !/^\d{4}-\d{2}-\d{6}$/.test(row.registeredAs) || row.registeredAs!==entity.registeredAs) return [];
+            const base=row.registeredAs.replaceAll('-','');
+            const total=[...base].reverse().reduce((s,n,i)=>s+Number(n)*(1+i%2),0);
+            if(String(9-total%9)+base!==row.registrationNumber)return [];
+          }
+        }
         const url = new URL(row.sourceUrl);
         const observationAge = now - Date.parse(row.asOf);
         if (!(observationAge >= 0 && observationAge <= 7*86400000) || row.active !== true ||
@@ -164,6 +182,7 @@ async function matchReceipt(p) {
 }
 
 export async function screen(items, directory, sources, now = Date.now()) {
+  if(!Array.isArray(items)||items.length>50)throw Error('invalid discovery window');
   const records = items.map(x=>x.resolution).filter(r=>r?.lei).map(r=>({
     ...r, active:r.registrationStatus === 'ISSUED', isins:r.isin ? [r.isin] : []
   }));
@@ -178,13 +197,13 @@ export async function screen(items, directory, sources, now = Date.now()) {
         items.some(x=>x!==item && (x.key===item.key ||
           (issuerKey(r.legalName) && [x.name,x.resolution?.legalName].some(n=>issuerKey(n)===issuerKey(r.legalName))) ||
           (r.isin && x.resolution?.isin===r.isin) ||
-          (r.registrationNumber && x.resolution?.registrationNumber===r.registrationNumber && x.resolution?.country===r.country)))) {
+          sameRegistration(r,x.resolution || {})))) {
       review('Multiple candidates for one identity'); continue;
     }
     if (directory.some(c=>c.lei===r.lei ||
         [c.name,...(c.aliases || [])].some(n=>issuerKey(n)===issuerKey(r.legalName) ||
           (r.isin && n===r.isin)) ||
-        (r.isin && c.isin===r.isin) || (r.registrationNumber && c.country===r.country && c.registrationNumber===r.registrationNumber))) {
+        (r.isin && c.isin===r.isin) || sameRegistration(r,c))) {
       review('Possible existing company'); continue;
     }
     const check = await checkIdentity(item,async lei => {
@@ -222,7 +241,7 @@ export async function verifyQueue({snapshot,window}) {
   const prior = load('../data/onboarding-registry.json');
   const verified = await verifyRegistry(snapshot,load('./onboarding_registry_public.json'),prior);
   if (verified.generation !== prior.generation || window.schema !== 1 ||
-      !Array.isArray(window.items) || window.items.length > 25) throw Error('directory not synchronized');
+      !Array.isArray(window.items) || window.items.length > 50) throw Error('directory not synchronized');
   const extra=officialSources(load('../data/official-directory-evidence-v1.json'));
   const directory = reviewDirectory(load('../data/company-directory-v1.json'),verified,
                                     prior.companyCoverage,snapshot.payload.added);

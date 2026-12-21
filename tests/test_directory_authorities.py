@@ -95,4 +95,36 @@ class SourceTests(unittest.TestCase):
         self.assertNotIn('test@example.invalid',json.dumps(rights))
         self.assertEqual(da.collect([],NOW,None,fetch,get),[])
 
+    def test_includes_last_but_never_truncates(self):
+        items=[dict(key=str(i),tickerMentioned=False) for i in range(50)]
+        doc=dict(items=items,resolutions={'49':JP,'25':BSP})
+        self.assertEqual(da.eligible(doc,NOW),[BSP,JP])
+        items.append(dict(key='50'))
+        with self.assertRaises(ValueError): da.eligible(doc,NOW)
+
+    def test_all_eligible_issuers_get_a_turn(self):
+        rows=[dict(BSP,lei=str(i)) for i in range(50)]
+        seen=set()
+        for day in range(14):
+            batch=da.sec_batch(rows,NOW+da.timedelta(days=day))
+            self.assertEqual(len(batch),4)
+            self.assertEqual(batch,da.sec_batch(rows[::-1],NOW+da.timedelta(days=day)))
+            seen.update(r['lei'] for r in batch)
+        self.assertEqual(len(seen),50)
+        self.assertFalse(da.sec_batch([JP,BSP,BSP],NOW))
+
+    def test_bilingual_issuer_checks_native_and_translated_names_and_number(self):
+        r=dict(JP,registrationNumber='6010001000001',registeredAs='0100-01-000001',
+               registrationAuthority='RA000412',nativeLegalName='株式会社試験')
+        row=ROW.copy()
+        row[6]=r['nativeLegalName']
+        row[12]=r['registrationNumber']
+        def read(r): return da.jp_records(edinet([row]),[r],NOW)
+        self.assertEqual(read(r)[0]['registeredAs'],r['registeredAs'])
+        for change in (dict(nativeLegalName='株式会社別'),dict(registrationAuthority='other'),
+                       dict(registeredAs='0100-01-000002'),dict(legalName='Other Inc')):
+            self.assertFalse(read(dict(r,**change)))
+        row[12]='7010001000001'
+        self.assertFalse(read(dict(r,registrationNumber=row[12])))
+
 if __name__=='__main__':unittest.main()

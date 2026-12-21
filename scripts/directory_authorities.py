@@ -44,7 +44,10 @@ def full(name):
 
 def eligible(doc,now):
     rows=[]
-    for item in doc.get('items',[])[:25]:
+    items=doc.get('items',[])
+    if not isinstance(items,list) or len(items)>50:
+        raise ValueError('invalid discovery window')
+    for item in items:
         r=doc.get('resolutions',{}).get(item.get('key')) or {}
         try:
             age=now-datetime.fromisoformat(r['checkedAt'].replace('Z','+00:00'))
@@ -109,6 +112,22 @@ def us_pin(r,index):
     return dict(**{k:r[k] for k in ('country','registrationNumber','isin','legalName')},
                 mic=mic,symbol=ticker,cik=str(cik).zfill(10))
 
+def jp_names(r,row):
+    if not full(row[7]) or full(row[7])!=full(r['legalName']):
+        return False
+    if not any(k in r for k in ('nativeLegalName','registeredAs','registrationAuthority')):
+        return True
+    # Bilingual GLEIF records must match *both* official names and
+    # the complete registration including the NTA check digit.
+    base=r.get('registeredAs') or ''
+    if (r.get('registrationAuthority')!='RA000412' or not re.fullmatch('[0-9]{4}-[0-9]{2}-[0-9]{6}',base)
+            or not r.get('nativeLegalName') or not full(row[6]) or full(row[6])!=full(r['nativeLegalName'])):
+        return False
+    base=base.replace('-','')
+    digit=9-sum(int(n)*(1+i%2) for i,n in enumerate(reversed(base)))%9
+    return str(digit)+base==row[12]
+
+
 def jp_records(raw,candidates,now):
     # EDINET code list only. Ignore all natural persons, addresses, funds,
     # domestic issuers with a security code, and every non-exact identity.
@@ -139,10 +158,11 @@ def jp_records(raw,candidates,now):
         row=rows[0]
         if (row[1]!='内国法人・組合' or row[2]!='非上場' or row[11].strip()
             or not re.fullmatch('E[0-9]{5}',row[0]) or not row[10].strip()
-            or not full(row[7]) or full(row[7])!=full(r['legalName'])):
+            or not jp_names(r,row)):
             continue
         result.append(dict(**project(r,now),listingStatus='unlisted',sourceUrl=LIST,edinet=row[0],
-                           sector=unicodedata.normalize('NFKC',row[10]).strip(),sourceDate=published.isoformat()))
+                           sector=unicodedata.normalize('NFKC',row[10]).strip(),sourceDate=published.isoformat(),
+                           **({'registeredAs':r['registeredAs']} if 'registeredAs' in r else {})))
     return result
 
 def download(url,agent):
@@ -168,6 +188,17 @@ def us_match(isin,symbol,net):
             listings[0].get('securityType2')=='Common Stock' and listings[0].get('exchCode')=='US')
 
 
+def sec_batch(rows,now):
+    # Rotate the existing four checks across eligible issuers. Duplicated
+    # identities wait for resolution rather than occupying multiple slots.
+    pool=[x for x in rows if x['country']!='JP']
+    pool=sorted((r for r in pool if sum(x['lei']==r['lei'] for x in pool)==1),key=lambda r:r['lei'])
+    if len(pool)<=4:
+        return pool
+    offset=(now.date().toordinal()*4)%len(pool)
+    return (pool[offset:]+pool[:offset])[:4]
+
+
 def collect(rows,now,agent,fetch,get=download,pause=time.sleep,net=None):
     feeds=[]
     jp=[r for r in rows if r['country']=='JP']
@@ -182,7 +213,7 @@ def collect(rows,now,agent,fetch,get=download,pause=time.sleep,net=None):
     if not agent or '@' not in agent:
         return feeds
     index=None
-    for r in [x for x in rows if x['country']!='JP'][:4]:
+    for r in sec_batch(rows,now):
         try:
             pin=BRIDGES.get(r['lei'])
             if not pin:

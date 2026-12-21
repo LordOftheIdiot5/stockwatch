@@ -18,6 +18,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -40,12 +41,14 @@ UA = "stockwatch-onboarding-suggestions/1 (+https://stocks.nordl.dev)"
 GLEIF = "https://api.gleif.org/api/v1"
 OPENFIGI = "https://api.openfigi.com/v3/mapping"
 RECHECK_DAYS = 30
-MAX_ITEMS = 25
+MAX_ITEMS = 50
+MAX_LOOKUPS = 25
 
-SUFFIX = (r"(?:ASA|AS|AB|AG|SE|SA|S\.A\.|plc|PLC|Inc\.?|Ltd\.?|Limited|GmbH|Oyj|Oy|NV|N\.V\.|SpA|S\.p\.A\.|"
+SUFFIX = (r"(?:Pte\.? Ltd\.?|Pty\.? Ltd\.?|Co\.,? Ltd\.?|S\.?à r\.?l\.?|Bhd\.?|Berhad|ApS|A\.S\.|"
+          r"ASA|AS|AB|AG|SE|SA|S\.A\.|plc|PLC|Inc\.?|Ltd\.?|Limited|GmbH|Oyj|Oy|NV|N\.V\.|SpA|S\.p\.A\.|"
           r"Corp\.?|Corporation|A/S|KGaA|BV|B\.V\.|SAS|AB \(publ\))")
 NAME = re.compile(r"\b((?:(?:[A-ZÆØÅÄÖÜÉ][\w&\-\.'’]*|&)\s){0,4}[A-ZÆØÅÄÖÜÉ][\w&\-\.'’]*\s" + SUFFIX + r")(?=[\s,;:)'’–-]|$)")
-EXCHANGE_TAG = re.compile(r"\((?:NYSE|NASDAQ|Nasdaq|TSX|TSXV|ASX|LSE|AIM|OTC|OTCQX|NYSEAMERICAN|CSE|JSE|HKEX|SGX)\s*:\s*[A-Z0-9.\-]+\)")
+EXCHANGE_TAG = re.compile(r"\((?:NYSE|NASDAQ|Nasdaq|TSX|TSXV|ASX|LSE|AIM|OTC|OTCQX|NYSEAMERICAN|CSE|JSE|HKEX|SGX|TWSE|TSE|BSE|NSE|KRX|B3|SIX|XETRA|Euronext)\s*:\s*[A-Z0-9.\-]+\)")
 # Words that start a headline phrase rather than a company name; anything up to the last one is cut.
 STOP = {"A", "AN", "THE", "AND", "OF", "WITH", "BY", "FROM", "FOR", "TO", "IN", "ON", "AT", "AS", "HOW", "HAS", "HAVE",
         "WHY", "WHAT", "ANNOUNCES", "ANNOUNCE", "ACQUISITION", "ACQUIRES", "ACQUIRE", "REMAINING", "REPORTING",
@@ -228,6 +231,30 @@ def complete_rows(page, limit):
     return rows
 
 
+def japan_translation(hit, name):
+    """Use only the LEI's legal alternative, retaining both names for EDINET."""
+    entity = hit["attributes"]["entity"]
+    if ((entity.get("legalAddress") or {}).get("country") != "JP"
+            or (entity.get("registeredAt") or {}).get("id") != "RA000412"
+            or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{6}", entity.get("registeredAs") or "")):
+        return None
+
+    def exact(value):
+        return "".join(c for c in unicodedata.normalize("NFKC", value).upper() if c.isalnum())
+
+    alternatives = [x["name"] for x in entity.get("otherNames", [])
+                    if x.get("type") == "ALTERNATIVE_LANGUAGE_LEGAL_NAME"
+                    and x.get("name") and exact(x["name"]) == exact(name)]
+    if not exact(name) or len(alternatives) != 1:
+        return None
+    # https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf
+    base = entity["registeredAs"].replace("-", "")
+    digit = 9 - sum(int(n) * (1 + i % 2) for i, n in enumerate(reversed(base))) % 9
+    return dict(legalName=unicodedata.normalize("NFKC", alternatives[0]).strip(),
+                nativeLegalName=entity["legalName"]["name"], registrationNumber=str(digit)+base,
+                registeredAs=entity["registeredAs"], registrationAuthority="RA000412")
+
+
 def gleif_record(net, name, key, evidence=()):
     """Bounded legal-name search. A search hint never supplies identity or listing proof."""
     params = {"filter[entity.legalName]": name, "filter[entity.status]": "ACTIVE", "page[size]": "50"}
@@ -248,13 +275,18 @@ def gleif_record(net, name, key, evidence=()):
                 and h["attributes"]["entity"]["legalAddress"]["country"] == "US"
                 and h["attributes"]["entity"]["legalName"]["name"].upper() == "FEDERATED HERMES, INC."]
     elif not hits and params["filter[entity.legalName]"] != name:
-        params["filter[entity.legalName]"] = name
+        # Use the same second query budget for bilingual corporate names.
+        if re.search(r"(?:Corporation|Co\.?[,]? Ltd\.?)$", name, re.I):
+            params["filter[fulltext]"] = params.pop("filter[entity.legalName]")
+        else:
+            params["filter[entity.legalName]"] = name
         try:
             hits = complete_rows(net.call(f"{GLEIF}/lei-records?{urllib.parse.urlencode(params)}"), 50)
         except ValueError:
             return None
     # Fuzzy autocomplete is a ranked sample. It cannot establish uniqueness.
-    exact = [h for h in hits if name_key(h["attributes"]["entity"]["legalName"]["name"], CARD_LEGAL) == key
+    exact = [h for h in hits if (name_key(h["attributes"]["entity"]["legalName"]["name"], CARD_LEGAL) == key
+                 or japan_translation(h, name))
              and h["attributes"]["entity"].get("status") == "ACTIVE"]
     return exact[0] if len(exact) == 1 else None
 
@@ -300,6 +332,9 @@ def resolve(net, item, idx):
            "lei": lei, "legalName": ent["legalName"]["name"], "country": (ent.get("legalAddress") or {}).get("country"),
            "registrationNumber": ent.get("registeredAs"), "checkedAt": checked,
            "sourceUrl": f"https://search.gleif.org/#/record/{lei}"}
+    alternate = japan_translation(rec, item["name"])
+    if alternate:
+        res.update(alternate)
     try:
         page = net.call(f"{GLEIF}/lei-records/{lei}/isins?page%5Bsize%5D=100")
         isins = [d["attributes"]["isin"] for d in complete_rows(page, 100)]
@@ -378,12 +413,21 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
             if len(f['evidence']) < 3:
                 f['evidence'].append({k:lead[k] for k in ('headline','url','published')})
     ranked = sorted(found.values(), key=lambda f: (-f["score"], -len(f["articles"]), f["key"]))
-    lookups = 0
+    # Interleave new names with oldest retries. A failing top-ranked
+    # lookup must not consume tomorrow's budget before untouched leads.
+    pending, retries = [], []
     for f in ranked:
-        if f["score"] < 0.3 or not stale(cache.get(f["key"])):
-            continue
-        if lookups >= max_lookups:
-            break
+        prior_result = cache.get(f["key"])
+        if f["score"] >= 0.3 and stale(prior_result):
+            (retries if prior_result else pending).append(f)
+    retries.sort(key=lambda f: str(cache[f["key"]].get("checkedAt") or ""))
+    due = []
+    for pos in range(max(len(pending), len(retries))):
+        for group in (pending, retries):
+            if pos < len(group):
+                due.append(group[pos])
+    lookups = 0
+    for f in due[:max(0, min(MAX_LOOKUPS, max_lookups))]:
         cache[f["key"]] = resolve(net, f, idx)
         lookups += 1
     out = []
@@ -392,7 +436,10 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
         if res.get("status") == "tracked":
             continue
         ready = res.get("status") == "listed" or bool(res.get("lei") and res.get("registrationNumber"))
-        if not (f["score"] >= 1 or (ready and f["score"] >= 0.3)):
+        # A dated exchange tag can justify human review even for a single
+        # low-weight mention. It never supplies issuer or listing evidence.
+        tagged = f["tagged"] and any(e.get("url") for e in f["evidence"])
+        if not (f["score"] >= 1 or ((ready or tagged) and f["score"] >= 0.3)):
             continue
         out.append({"key": f["key"], "name": f["name"], "score": round(f["score"], 2), "articles": len(f["articles"]),
                     "tickerMentioned": bool(f["tagged"] or res.get("ambiguousSecurities")), "coMentioned": sorted(f["coMentioned"])[:5], "evidence": f["evidence"],

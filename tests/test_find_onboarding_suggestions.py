@@ -202,3 +202,52 @@ class IntakeSafety(unittest.TestCase):
             self.assertEqual(result["registryPayloadHash"], "hash")
             self.assertEqual(row.get("verification"), current.get("verification"))
             self.assertEqual(row["resolution"]["status"], kind)
+
+class ExpandedDiscovery(unittest.TestCase):
+    def build(self, news, budget=0, prior=None):
+        return f.build(news, IDX, prior, FakeNet({}), 90, budget, today=date(2026,12,15))
+
+    def test_capacity_is_distinct_from_network_budget(self):
+        news = [item(f"DOF signs with Partner{n:02} Limited") for n in range(60)]
+        doc = self.build(news, 100)
+        self.assertEqual((len(doc["items"]),doc["lookups"]), (50,25))
+        self.assertEqual(doc["items"][-1]["key"],"PARTNER49")
+        again = self.build(news[::-1], 25, doc)
+        self.assertEqual([x["key"] for x in doc["items"]],[x["key"] for x in again["items"]])
+        self.assertEqual(len(again["resolutions"]),50)
+        self.assertEqual(again["items"][-1]["resolution"]["status"],"needs_human")
+
+    def test_retry_cannot_starve_new_lead_and_replaces_withdrawn_evidence(self):
+        news = [item(f"DOF signs with Partner{n} Ltd") for n in range(4)]
+        old = {"resolutions": {"PARTNER0":dict(status="error",checkedAt="2026-01-02T00:00:00Z"),
+                               "PARTNER1":dict(status="listed",isin="old",checkedAt="2026-01-01T00:00:00Z")}}
+        res = self.build(news, 2, old)["resolutions"]
+        self.assertEqual(res["PARTNER2"]["status"],"needs_human")
+        self.assertNotIn("isin",res["PARTNER1"])
+        self.assertNotIn("PARTNER3",res)
+
+    def test_foreign_suffix_and_tag_only_supply_review_leads(self):
+        news = [item("Kaihatsu Co., Ltd. (TSE:1234) announces results"),
+                item("DOF partners with Horizon Pte. Ltd."),item("DOF signs with Horizon Pte. Ltd."),
+                item("DOF signs with Airbus Pty Ltd"),item("DOF signs with Solstice Berhad")]
+        rows=self.build(news)["items"]
+        self.assertEqual({x["name"] for x in rows},{"Kaihatsu Co., Ltd.","Horizon Pte. Ltd.","Solstice Berhad"})
+        self.assertTrue(all(x["resolution"]["status"]=="pending" for x in rows))
+        self.assertTrue(next(x for x in rows if x["name"].startswith("Kaihatsu"))["tickerMentioned"])
+
+    def test_japan_legal_translation_and_check_digit(self):
+        rec = lei("fixture", "株式会社試験", "JP", "0100-01-000001")
+        entity = rec["record"]["attributes"]["entity"]
+        entity.update(registeredAt={"id":"RA000412"},
+                      otherNames=[{"type":"ALTERNATIVE_LANGUAGE_LEGAL_NAME","name":"Example Corporation"}])
+        run = lambda: f.resolve(FakeNet({"Example":rec}), {"name":"Example Corporation","key":"EXAMPLE"}, IDX)
+        res=run()
+        self.assertEqual(res["nativeLegalName"], "株式会社試験")
+        self.assertEqual(res["registrationNumber"],"6010001000001")
+        self.assertEqual(res["status"],"needs_human")
+        for change in ({"registeredAt":{"id":"other"}},{"registeredAs":"0100-01-00000X"},
+                       {"otherNames":[{"type":"TRADING_OR_OPERATING_NAME","name":"Example Corporation"}]}):
+            old = entity.copy()
+            entity.update(change)
+            self.assertNotIn("lei", run())
+            entity.update(old)

@@ -49,8 +49,38 @@ def coverage_date(snapshot, now):
     return max(days, key=lambda d: (days[d], d)) if days else comparison_date(at)
 
 
+def prior_comparison_date(bars):
+    """Check the previous completed move inside this listing's daily response."""
+    if len(bars) < 3:
+        return None
+    older, prior, latest = bars[-3:]
+    try:
+        dates = [date.fromisoformat(x["date"]) for x in (older, prior, latest)]
+    except (TypeError, KeyError, ValueError):
+        return None
+    if not all(number(x.get("close")) and x["close"] > 0 for x in (older, prior, latest)):
+        return None
+    if not number(prior.get("volume")) or prior["volume"] <= 0:
+        return None
+    for earlier, later in zip(dates, dates[1:]):
+        if later.weekday() >= 5 or earlier.weekday() >= 5 or (later-earlier).days != (3 if later.weekday()==0 else 1):
+            return None
+    return prior["date"]
+
+
+def intraday_for(day, target, at):
+    return day == at.astimezone(timezone.utc).date().isoformat() and day > target and at.weekday() < 5
+
+
 def completed_quality(row, target, at):
     status = price_quality(row, target)
+    if status == "unconfirmed" and row.get("priceStatus") == "reported" and row.get("sessionComplete") is False:
+        previous = row.get("previous")
+        if (row.get("priorComparisonDate") == target and isinstance(previous, dict)
+                and previous.get("date") == target and number(previous.get("close")) and previous["close"] > 0
+                and row.get("exchange") in VENUE_CLOSE and venue_completed_date(row["exchange"], at) == target
+                and intraday_for(row.get("date"), target, at) and row.get("currency")):
+            return "comparable"
     if status == "comparable" and (row.get("sessionComplete") is False
                                   or venue_completed_date(row.get("exchange"), at) != target):
         return "unconfirmed"
@@ -58,9 +88,22 @@ def completed_quality(row, target, at):
 
 
 def pair_complete(p, target, at):
+    day = p.get("priceDate")
     if (p.get("latestPairEligible") is not True or p.get("observationStatus") == "retained"
-            or not p.get("currency") or any(p.get(k) != target for k in ("priceDate", "aLatestDate", "bLatestDate"))):
+            or not p.get("currency") or not day or p.get("aLatestDate") != day or p.get("bLatestDate") != day):
         return False
+    if day != target:
+        # individual_pair_move checks symbols, positive volume and adjacent trading
+        # days on each leg. A ratio, one leg, or a retained observation cannot qualify.
+        if p.get("observationStatus") != "reported" or not intraday_for(day,target,at):
+            return False
+        for side in ("a", "b"):
+            leg = p.get(side+"DailyMove")
+            if (not isinstance(leg,dict) or leg.get("method") != "individual_daily_closes"
+                    or leg.get("date") != day or leg.get("previousDate") != target
+                    or not number(leg.get("previousClose")) or leg["previousClose"] <= 0
+                    or not number(leg.get("changePct"))):
+                return False
     venues = {"ST": "Stockholm", "OL": "Oslo", "CO": "Copenhagen", "HE": "Helsinki"}
     return all(venue_completed_date(venues.get(str(p.get(side)).split(".")[-1]), at) == target
                for side in ("a", "b"))
@@ -75,12 +118,16 @@ def coverage(snapshot,watchlist,context,now):
         counts[completed_quality(rows.get(entry.get("ticker")),target,at)]+=1
     pairs=context.get("shareClasses") or []
     eligible=sum(pair_complete(p,target,at) for p in pairs)
+    prior_equities = sum(r.get("date") != target and completed_quality(r,target,at) == "comparable"
+                         for t in watchlist.get("tickers",[]) if (r := rows.get(t.get("ticker"))))
+    prior_pairs = sum(p.get("priceDate") != target and pair_complete(p,target,at) for p in pairs)
     total=sum(counts.values())
     stale = now - at > timedelta(hours=26)
     return {"comparisonDate":target, "basis":SESSION_BASIS, "equities":counts,"total":total,
             "comparablePairs":eligible,"reportedPairs":len(pairs),
+            "fromPriorSession":{"equities":prior_equities,"pairs":prior_pairs},
             "status":"unknown" if not total else "degraded" if stale or counts["comparable"]<total*.9 or eligible<len(pairs) else "coverage_ok",
-            "method":"Most common completed weekday at scan time. Each venue must have closed. Unknown venues use 22:00 UTC. Holidays are not modelled."}
+            "method":"Most common completed weekday at scan time. Newer intraday readings use independently checked prior bars for coverage only. Unknown venues use 22:00 UTC. Holidays are not modelled."}
 
 
 def current_alerts(snapshot,now):
