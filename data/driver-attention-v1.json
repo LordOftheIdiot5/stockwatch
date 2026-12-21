@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-21T21:28:30Z",
+  "generated": "2026-12-21T22:27:37Z",
   "windowStart": "2026-12-07",
   "windowEnd": "2026-12-20",
   "notice": "Counts are from this retained rolling archive, not comprehensive monitoring. Zero means no matching retained records, not no news. No attention, sentiment, hype, upside or price-impact score.",
@@ -4480,8 +4480,17 @@
           "media": 0
         }
       ],
-      "potential": [],
-      "observedRecords": 1,
+      "potential": [
+        {
+          "id": "CDLR.OL:e16bdbecfa6aed14b2b904000c765760eb2f3fa766eb929612a5deb3a8f570c8",
+          "published": "2026-12-21T06:05:59Z",
+          "headline": "Cadeler signs vessel reservation agreement for Berwick Bank B",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQQ2R0OTd2VG1qSEtXdEFaSF9GZjlXRDhFUk8wLVdKdlhRTEpNSGNvUkFkc01URV9Nc1IteWgxNWRNQ0x3a2E2UGk0VDBTdXYwWXZvbm11bWJ5OG9la1BCSVZLdGJ0TFZDQ0ZqVjYzU19GVWZaSnZDUEhBUjRGYWRtZTBqRUc2S2NranJkSlkzQUV3Mng2a0Z0RDJ4ZFRhQ0xScGpVWDlJZHpoc21Eby1STG45XzJBSi1aRHow?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        }
+      ],
+      "observedRecords": 2,
       "latestRecord": "2026-12-21T10:40:09Z",
       "topicCounts": {
         "numbers": 0,
@@ -12917,8 +12926,8 @@
           "topic": "Transactions"
         }
       ],
-      "observedRecords": 146,
-      "latestRecord": "2026-12-21T19:15:23Z",
+      "observedRecords": 147,
+      "latestRecord": "2026-12-21T21:43:20Z",
       "topicCounts": {
         "numbers": 3,
         "prices": 0,
@@ -13169,8 +13178,8 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 15,
-      "latestRecord": "2026-12-18T08:06:40Z",
+      "observedRecords": 16,
+      "latestRecord": "2026-12-21T14:25:58Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -17020,6 +17029,14 @@
       ],
       "potential": [
         {
+          "id": "SIE.DE:b71238e9897fcae60525ae428d049753dde02c11e01cb5c34532e4c1c3a71b4a",
+          "published": "2026-12-21T22:08:01Z",
+          "headline": "Nuclidium, Siemens sign Cu-61 supply agreement",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaW5TU0pVclB0VEczOThNQ0RIQUlKdGg0aWJRSFl0OUhNQ2c4Yl9ZQUR2UVAzRUl5R1dtci03R05DWTNzRnJjbkVPdm1Kb0dxOF9JQ3lIZU5pbmxsT2lBanNiMF9OdmJqTWZFM2otTWNoV2w2anZ0Q25hd0Q4ZnUxZ0JZc1RPRWxPclFQeXpHQ3FsYXhneFR2aFFCU092MXA2VU5CYk5penlWOWVtdGw4bjJhYjdqYlg2?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
+        {
           "id": "SIE.DE:0b66360432c1f347898740730a1b2954ff150cd561f2ba1b16fe1976cd8fac20",
           "published": "2026-12-21T20:26:26Z",
           "headline": "Siemens Stock Forecast: Analysts See an Average of 310 Euros, Jefferies Cuts to 269 – who is right at 260 Euros?",
@@ -17170,18 +17187,10 @@
           "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZjBVOTQ2bm1rUHRsdms3cDZTSTZkQzlIODU5Q0xDdFVUempBN1VjdWNMeVY0OGhZRzhBQTdCc1FkZi1wNW5pUFFUVFBzTm1kRUhvNEp3eFpWV1JUQW5yclRsRklNaUt4UGpXVVNQcVBIeWViVkdoMG9yVU5XMl8yNXhzRHB3clFpQ3VtcWJDMWt6NW1JZS0tQQ?oc=5",
           "evidence": "named_reference",
           "topic": "Contracts / agreements"
-        },
-        {
-          "id": "SIE.DE:ac3c0b48197aeab1da199081be24b1803e5105d0dd7cdf03505e90dd6806d0de",
-          "published": "2026-11-23T14:54:14Z",
-          "headline": "Siemens and First Bus sign five-year service agreement for UK-wide electric bus charging infrastructure",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQWlozNWR6d3dqeU9XVTJXZTA4cVNmRU1ncFduaFV3eU11dE92ems5Y29hRVJsQno1Z3dqTkllTVZiYVBVc1lGM2ZhdkQzLUFRaXdXb2V2MXFvT2hra0s1VHVqT0VBdmlfSkxZNGhrRUtNdkZGWkRveE8xLWlNaWpXZjE4UVlpQkQzcmtzYkRMWHd5YTVscXV5b2lQOFlnZWt3WmNJcWVUMXdzM3JiYUt6dUFLckMwNjRuQl8wTjJzVFZycjJIcm91a2VQMmJ2VlhT?oc=5",
-          "evidence": "named_reference",
-          "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 189,
-      "latestRecord": "2026-12-21T20:26:28Z",
+      "observedRecords": 190,
+      "latestRecord": "2026-12-21T22:08:01Z",
       "topicCounts": {
         "numbers": 2,
         "prices": 0,
@@ -19332,8 +19341,8 @@
           "topic": "Guidance / outlook"
         }
       ],
-      "observedRecords": 280,
-      "latestRecord": "2026-12-21T15:00:00Z",
+      "observedRecords": 281,
+      "latestRecord": "2026-12-21T22:06:15Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -19992,8 +20001,8 @@
         }
       ],
       "potential": [],
-      "observedRecords": 15,
-      "latestRecord": "2026-12-21T12:15:04Z",
+      "observedRecords": 16,
+      "latestRecord": "2026-12-21T13:52:32Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
