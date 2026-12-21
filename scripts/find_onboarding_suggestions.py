@@ -97,8 +97,17 @@ def tracked_index():
         for n in [x.get("name"), *(x.get("aliases") or [])]:
             if n:
                 add(n)
+    listing_ids = set(tickers)
+    for row in read("data/company-directory-v1.json", {}).get("companies", []):
+        listing_ids.update(x for x in [row.get("id"), *row.get("listingIds", [])] if x)
+        for label in [row.get("name"), *row.get("aliases", [])]:
+            if label:
+                add(label)
+        if row.get("isin"):
+            isins.add(row["isin"])
+    listing_ids.discard("")
     roots = {ticker_root(t) for t in tickers if len(ticker_root(t)) >= 3}
-    return {"keys": keys, "firsts": firsts, "isins": isins, "tickers": tickers, "roots": roots}
+    return {"keys": keys, "firsts": firsts, "isins": isins, "tickers": tickers, "roots": roots, "listing_ids": listing_ids}
 
 
 def clean(raw):
@@ -210,33 +219,66 @@ class Net:
         return None
 
 
-def gleif_record(net, name, key):
-    """Exact legal-name match in GLEIF (ACTIVE entities only); None when unsure."""
-    q = urllib.parse.urlencode({"filter[entity.legalName]": name, "filter[entity.status]": "ACTIVE", "page[size]": "5"})
-    hits = (net.call(f"{GLEIF}/lei-records?{q}") or {}).get("data") or []
-    if not hits:
-        q = urllib.parse.urlencode({"field": "entity.legalName", "q": name})
-        for c in ((net.call(f"{GLEIF}/fuzzycompletions?{q}") or {}).get("data") or [])[:5]:
-            lei = (((c.get("relationships") or {}).get("lei-records") or {}).get("data") or {}).get("id")
-            if lei and name_key(c.get("attributes", {}).get("value"), CARD_LEGAL) == key:
-                rec = (net.call(f"{GLEIF}/lei-records/{lei}") or {}).get("data")
-                if rec:
-                    hits.append(rec)
-    if len(hits) >= 5:  # truncated result cannot establish uniqueness
+def complete_rows(page, limit):
+    rows = page["data"]
+    total = page.get("meta", {}).get("pagination", {}).get("total")
+    if (not isinstance(rows, list) or len(rows) > limit or page.get("links", {}).get("next")
+            or (total is not None and total != len(rows)) or (total is None and len(rows) == limit)):
+        raise ValueError("Incomplete authority result")
+    return rows
+
+
+def gleif_record(net, name, key, evidence=()):
+    """Bounded legal-name search. A search hint never supplies identity or listing proof."""
+    params = {"filter[entity.legalName]": name, "filter[entity.status]": "ACTIVE", "page[size]": "50"}
+    # SEC CIK 0001056288, FY2026 Q3. The unrestricted name query is truncated.
+    fhi = (key == "FEDERATED HERMES" and name.upper() == "FEDERATED HERMES INC" and
+           any(re.search(r"Federated Hermes Inc\s*\(NYSE:FHI\)", x.get("headline", ""), re.I) for x in evidence))
+    if fhi:
+        params.update({"filter[entity.legalName]": "Federated Hermes", "filter[entity.jurisdiction]": "US-PA"})
+    elif len(name.split()) > 1 and '"' not in name:
+        params["filter[entity.legalName]"] = '"' + name + '"'
+    page = net.call(f"{GLEIF}/lei-records?{urllib.parse.urlencode(params)}")
+    try:
+        hits = complete_rows(page, 50)
+    except ValueError:
         return None
+    if fhi:
+        hits = [h for h in hits if h["attributes"]["entity"].get("jurisdiction") == "US-PA"
+                and h["attributes"]["entity"]["legalAddress"]["country"] == "US"
+                and h["attributes"]["entity"]["legalName"]["name"].upper() == "FEDERATED HERMES, INC."]
+    elif not hits and params["filter[entity.legalName]"] != name:
+        params["filter[entity.legalName]"] = name
+        try:
+            hits = complete_rows(net.call(f"{GLEIF}/lei-records?{urllib.parse.urlencode(params)}"), 50)
+        except ValueError:
+            return None
+    # Fuzzy autocomplete is a ranked sample. It cannot establish uniqueness.
     exact = [h for h in hits if name_key(h["attributes"]["entity"]["legalName"]["name"], CARD_LEGAL) == key
              and h["attributes"]["entity"].get("status") == "ACTIVE"]
     return exact[0] if len(exact) == 1 else None
 
 
+class UnresolvedSecurity(ValueError):
+    """The mapping service responded but did not identify every security."""
+
+
 def equity_isins(net, isins):
     """ISINs OpenFIGI knows as shares, each with how many listings it has."""
     out = {}
-    for i in range(0, min(len(isins), 30), 10):
+    if len(isins) > 30:
+        raise ValueError("Too many identifiers to check in full")
+    for i in range(0, len(isins), 10):
         chunk = isins[i:i + 10]
         jobs = [{"idType": "ID_ISIN", "idValue": x, "marketSecDes": "Equity"} for x in chunk]
         answer = net.call(OPENFIGI, jobs) or []
+        if not isinstance(answer, list) or len(answer) != len(chunk):
+            raise ValueError("Incomplete security response")
         for x, a in zip(chunk, answer):
+            if a == {"warning": "No identifier found."}:
+                raise UnresolvedSecurity("Unknown instrument")
+            if a.get("error") or a.get("warning") or not a.get("data") or not isinstance(a["data"], list):
+                raise ValueError("Unresolved security")
             rows = [d for d in (a.get("data") or []) if d.get("securityType2") in ("Common Stock", "Depositary Receipt", "Preference")
                     or d.get("securityType") in ("Common Stock", "Ordinary Shares")]
             if rows:
@@ -247,7 +289,7 @@ def equity_isins(net, isins):
 def resolve(net, item, idx):
     checked = now_iso()
     try:
-        rec = gleif_record(net, item["name"], item["key"])
+        rec = gleif_record(net, item["name"], item["key"], item.get("evidence", []))
     except Exception as e:  # network trouble: try again next run
         return {"status": "error", "error": type(e).__name__, "checkedAt": checked}
     if not rec:
@@ -259,8 +301,12 @@ def resolve(net, item, idx):
            "registrationNumber": ent.get("registeredAs"), "checkedAt": checked,
            "sourceUrl": f"https://search.gleif.org/#/record/{lei}"}
     try:
-        isins = [d["attributes"]["isin"] for d in ((net.call(f"{GLEIF}/lei-records/{lei}/isins?page%5Bsize%5D=100") or {}).get("data") or [])]
+        page = net.call(f"{GLEIF}/lei-records/{lei}/isins?page%5Bsize%5D=100")
+        isins = [d["attributes"]["isin"] for d in complete_rows(page, 100)]
         shares = equity_isins(net, isins) if isins else {}
+    except UnresolvedSecurity:
+        return {**res, "status": "needs_human", "ambiguousSecurities": True,
+                "reason": "Incomplete instrument mapping"}
     except Exception as e:
         return {"status": "error", "error": type(e).__name__, "checkedAt": checked}
     if shares:
@@ -284,8 +330,11 @@ def stale(res):
     if not res or res.get("status") == "error" or (res.get("lei") and "registrationStatus" not in res):
         return True
     try:
-        return datetime.fromisoformat(res["checkedAt"]) < datetime.now(timezone.utc) - timedelta(days=RECHECK_DAYS)
-    except (KeyError, ValueError):
+        complete = res.get("registrationStatus") == "ISSUED" and not res.get("ambiguousSecurities")
+        days = RECHECK_DAYS if complete else min(RECHECK_DAYS, 3)
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(res["checkedAt"])
+        return not timedelta(0) <= age <= timedelta(days=days)
+    except (KeyError, TypeError, ValueError):
         return True
 
 
@@ -304,7 +353,8 @@ def counterparties(dataset, idx, since):
             continue
         for lead, other in ((a,b),(b,a)):
             key = name_key(lead['name'])
-            if not key or key in idx['keys'] or name_key(other['name']) not in idx['keys']:
+            if (not key or key in idx['keys'] or lead.get('listingId') in idx.get('listing_ids', ())
+                    or name_key(other['name']) not in idx['keys']):
                 continue
             leads.append(dict(key=key,name=lead['name'],tagged=bool(lead.get('listingId')),
                               url=url,published=date,headline=r['subject'][:240]))
@@ -380,6 +430,10 @@ def review_queue(doc):
     for item, decision in zip(doc["items"], result["decisions"]):
         # The resolution cache stores candidates only. Recheck evidence even on cache hits.
         item["resolution"] = dict(item["resolution"], status=decision["status"], reason=decision["reason"])
+        item.pop("verification", None)
+        if decision["status"] in ("listed", "unlisted"):
+            item["verification"] = decision["verification"]
+    doc["registryPayloadHash"] = result["payloadHash"]
     doc["registryGeneration"] = result["generation"]
     print("Verified signed registry generation", result["generation"], "review only")
     return doc

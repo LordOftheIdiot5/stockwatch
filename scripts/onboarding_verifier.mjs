@@ -30,11 +30,17 @@ function registrationValid(country, value) {
 
 export async function checkIdentity(item, verifyStatus, now) {
   const r = item?.resolution;
-  if (!r || typeof r.lei !== 'string' || typeof r.registrationNumber !== 'string' || !['listed', 'needs_human'].includes(r.status) || !leiValid(r.lei)
+  if (r?.ambiguousSecurities) return hold('Multiple or unresolved securities');
+  if (!r || typeof r.legalName !== 'string' || typeof item.name !== 'string' ||
+      typeof r.lei !== 'string' || typeof r.registrationNumber !== 'string' || !['listed', 'needs_human'].includes(r.status) || !leiValid(r.lei)
       || !r.legalName || !issuerKey(item.name) || issuerKey(item.name) !== issuerKey(r.legalName)
       || !/^[A-Z]{2}$/.test(r.country || '') || !registrationValid(r.country, r.registrationNumber)
       || r.sourceUrl !== 'https://search.gleif.org/#/record/' + r.lei || !recent(r.checkedAt, now, 30))
     return hold('incomplete or stale legal identity');
+  // A group, subsidiary or share-class suffix can hide a distinct legal entity.
+  // Relax names for duplicate screening only.
+  const fullName = s => s.normalize('NFKC').toUpperCase().replace(/[^\p{L}\p{N}]/gu,'');
+  if (fullName(item.name) !== fullName(r.legalName)) return hold('legal name needs review');
   if (r.registrationStatus !== 'ISSUED') return hold('current LEI registration required');
   if (typeof verifyStatus !== 'function') return hold('independent listing evidence required');
   const proof = await verifyStatus(r.lei);
@@ -84,8 +90,9 @@ function validOfficial(feed,r,now){
 // Only trusted reference data, never a discovery-provided URL or permission.
 export function officialSources(doc,now=Date.now()){
   if (doc?.schema!==1||!Array.isArray(doc.sources)||doc.sources.length>6||!recent(doc.generated,now,3))return [];
-  return doc.sources.filter(s=>Array.isArray(s.records)&&s.records.length>0&&s.records.length<=25&&
-    s.records.every(r=>r.asOf===doc.generated && validOfficial(s,r,now)));
+  // A rejected feed might contradict another feed in this same publication.
+  return doc.sources.every(s=>Array.isArray(s?.records)&&s.records.length>0&&s.records.length<=25&&
+    s.records.every(r=>r?.asOf===doc.generated && validOfficial(s,r,now))) ? doc.sources : [];
 }
 
 export function authorityReader(legalRecords, sources, now = Date.now()) {
@@ -146,6 +153,16 @@ export function authorityReader(legalRecords, sources, now = Date.now()) {
 
 
 // A status match is still only a review decision. Publication and admission require separate rights.
+// Compare the actual identity and reference across daily jobs, even when the
+// authority has refreshed its timestamp. This checksum conveys no permission.
+async function matchReceipt(p) {
+  const values = [p.lei,p.name,p.country,p.registrationNumber,p.kind,p.authority,p.sourceUrl,
+    p.sector,p.isin,p.mic,p.symbol,p.explicitlyUnlisted];
+  const bytes = new TextEncoder().encode(JSON.stringify(values));
+  const sum = await crypto.subtle.digest('SHA-256',bytes);
+  return {matchHash:Array.from(new Uint8Array(sum),b=>b.toString(16).padStart(2,'0')).join(''),asOf:p.asOf};
+}
+
 export async function screen(items, directory, sources, now = Date.now()) {
   const records = items.map(x=>x.resolution).filter(r=>r?.lei).map(r=>({
     ...r, active:r.registrationStatus === 'ISSUED', isins:r.isin ? [r.isin] : []
@@ -158,7 +175,9 @@ export async function screen(items, directory, sources, now = Date.now()) {
     if (r?.lei && r.registrationStatus !== 'ISSUED') { review('Current LEI registration required'); continue; }
     if (!r?.lei) { review(r?.status === 'error' ? 'Identity service unavailable' : 'No unique active legal match'); continue; }
     if (records.filter(x=>x.lei===r.lei).length!==1 ||
-        items.some(x=>x!==item && (x.key===item.key || (r.isin && x.resolution?.isin===r.isin) ||
+        items.some(x=>x!==item && (x.key===item.key ||
+          (issuerKey(r.legalName) && [x.name,x.resolution?.legalName].some(n=>issuerKey(n)===issuerKey(r.legalName))) ||
+          (r.isin && x.resolution?.isin===r.isin) ||
           (r.registrationNumber && x.resolution?.registrationNumber===r.registrationNumber && x.resolution?.country===r.country)))) {
       review('Multiple candidates for one identity'); continue;
     }
@@ -173,7 +192,13 @@ export async function screen(items, directory, sources, now = Date.now()) {
       return proofs.length === 1 ? proofs[0] : null;
     },now);
     if (!check.company) { review(check.reason); continue; }
-    decisions.push({key:item.key,status:check.company.kind,reason:'Identity and status matched. Owner review required'});
+    const p = check.proof;
+    if (p.kind==='listed' && directory.some(c=>c.mic===p.mic && c.symbol &&
+        c.symbol.toUpperCase()===p.symbol.toUpperCase())) {
+      review('Existing exchange symbol'); continue;
+    }
+    decisions.push({key:item.key,status:check.company.kind,verification:await matchReceipt(p),
+      reason:'Identity and status matched. Admission requires a fresh HQ check'});
   }
   return decisions;
 }
@@ -202,7 +227,7 @@ export async function verifyQueue({snapshot,window}) {
   const directory = reviewDirectory(load('../data/company-directory-v1.json'),verified,
                                     prior.companyCoverage,snapshot.payload.added);
   const decisions = await screen(window.items,directory,[...load('./onboarding_evidence.json'),...extra]);
-  return {generation:verified.generation,mode:'review',decisions};
+  return {generation:verified.generation,payloadHash:verified.payloadHash,mode:'review',decisions};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
