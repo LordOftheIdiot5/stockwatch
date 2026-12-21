@@ -46,12 +46,13 @@ def build(root, out, manifest):
             raise ValueError("Unexpected generated artifact")
         # runpy callers need the builder's own sibling modules, independent of
         # the caller's working directory and the directory being published.
+        original_path = sys.path[:]
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         try:
             from company_history import publish
             publish(out)
         finally:
-            sys.path.pop(0)
+            sys.path[:] = original_path
         paths.add(rel)
     (out / ".nojekyll").touch()
     actual = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}

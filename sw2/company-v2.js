@@ -1,7 +1,7 @@
 import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=2h4";
 import { intelligence, connectionIndex } from "./company-intelligence.js?v=2h4";
 import { arrivals } from "./company-arrivals.js";
-import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h2";
+import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
 //   company-preview.html            -> searchable list of all tracked listings
 //   company-preview.html?id=<id>    -> one company: identity, price where we may show it, news, data we hold
@@ -189,6 +189,10 @@ function renderCompany(u, all, news, d) {
        <a class="nk-button nk-button--ghost" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a>
        ${safeUrl(u.listingSource) ? `<a class="cp-out" href="${esc(u.listingSource)}" target="_blank" rel="noopener noreferrer">Listing on the exchange website ↗</a>` : ""}</div>`;
   const holds=coverageRows(u,mine,extra);
+  // CE09: industry exposure to benchmark economics (mapping only; values live on the Energy page).
+  const econId=[u.issuer?.id,u.id].find(k=>k&&d.econ?.companies?.[k]), econ=econId&&d.econ.companies[econId];
+  const econCard=econ?`<div class="nk-card cp-econ"><p class="nk-label">Industrial economics exposure</p>${econ.segments.length?econ.segments.map(x=>`<p class="nk-source">${esc(x.segment)}</p><p class="nk-meaning">${esc(x.label)}${x.status==="blocked"?" · waiting for data":""}</p>`).join(""):`<p class="nk-meaning">${esc(econ.gaps.join(" ")||"No benchmark model yet.")}</p>`}
+    <p class="nk-source">${esc(d.econ.notice)}</p>${econ.segments.some(x=>x.status!=="blocked")?`<a class="sw2-more" href="${esc(d.econ.energy_link.replace("{id}",encodeURIComponent(econId)))}">Benchmark economics on Energy →</a>`:""}</div>`:"";
   const peers = all.filter((x) => x.issuer?.id !== u.issuer?.id && x.sector && x.sector === u.sector).sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || a.name.localeCompare(b.name)).slice(0, 12);
   const {brief,map}=intelligence(u,all,d,extra,mine);
   $("cp-view").innerHTML = `${actions}<div class="cp-grid">
@@ -207,6 +211,7 @@ function renderCompany(u, all, news, d) {
       </div>
       <aside class="cp-side">
         <div class="nk-card"><p class="nk-label">Identity</p><dl class="cp-facts">${facts}</dl>${credit}</div>
+        ${econCard}
         <div class="nk-card"><p class="nk-label">Research coverage</p><p class="nk-source">● Available here · ○ Unavailable · N/A Does not apply</p><ul class="cp-holds">${holds.map(([k, ok]) => `<li data-capability="${esc(k)}" class="${ok ? "yes" : "no"}"><span aria-hidden="true">${ok===null ? "N/A" : ok ? "●" : "○"}</span>${esc(k)}<span class="sw2-sr">${ok===null?" — not applicable":ok ? " — yes" : " — unavailable"}</span></li>`).join("")}</ul>
           <a class="sw2-more" href="data-products.html">Data products →</a></div>
         ${peers.length ? `<div class="nk-card"><p class="nk-label">Same sector</p><ul class="cp-peers">${peers.map((p) => `<li><a href="?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a><span>${esc(p.venue || "")}</span></li>`).join("")}</ul></div>` : ""}
@@ -229,11 +234,11 @@ function renderCompany(u, all, news, d) {
 async function main() {
   const id = new URLSearchParams(location.search).get("id");
   const now = new Date(), m = now.toISOString().slice(0, 7), pm = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
-  const want = { cards:"data/unlisted-news-reviewed-n41.json",unlisted:"data/unlisted-news-latest-n41.json", context: "data/context.json", ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
+  const want = { cards:"data/unlisted-news-reviewed-n41.json",unlisted:"data/unlisted-news-latest-n41.json", context: "data/context.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", us: "data/us-closes-v1.json", no: "data/nordic-closes-v1.json", as: "data/asia-closes-v1.json", ca: "data/canada-closes-v1.json", hr: "data/croatia-closes-v1.json", ni: "data/india-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
   want.history="data/company-history-v1.json";
   Object.assign(want,{owners:"data/issuer-investments.json",links:"data/company-relationships.json",
     gridRegistry:"data/grid-evidence-registry-v1.json",subsidiaries:"data/ownership-pilot-v1.json"});
-  if(id) Object.assign(want,{events:"data/events.json",metrics:"data/company-operating-metrics.json",
+  if(id) Object.assign(want,{econ:"data/company-economic-segments-v1.json",events:"data/events.json",metrics:"data/company-operating-metrics.json",
     contextRules:"data/intelligence-context.json"});
   if (id && !id.startsWith("unlisted:")) Object.assign(want, { monthA: `data/news-store/${m}.json`, monthB: `data/news-universe/${m}.json`, prevA: `data/news-store/${pm}.json`, prevB: `data/news-universe/${pm}.json` });
   const d=await loadAll(want);
