@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T05:07:04Z",
+  "generated": "2026-12-21T05:11:13Z",
   "items": [
     {
       "id": "EN.PA:0d5b3c182732c526097c2a88dbd7650da32c6abb586219e0494f4669cc7fa83e",
@@ -21,6 +21,31 @@
       "identityReviewReason": "named headline reference only; not issuer-confirmed",
       "identityTier": "named_reference",
       "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "005930.KS:470dffe398f060bd802cf8556864fd941a0904ff32825007acb2668ccb23744e",
+      "ticker": "005930.KS",
+      "name": "Samsung Electronics Co.,",
+      "sector": "Tech & space",
+      "type": "news",
+      "headline": "Samsung forecast to overtake SK hynix in global HBM market in 2027",
+      "english": null,
+      "publisher": "Yonhap News Agency",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBHTEZjV1pxYllETEhGT0ZNdjdlNHpxcGxNNDVEVEVtazRvRXd6TWNXV2tTZUYtS1pDNVNMX2J1dFZab2JjdHpNN2pOYkpaX05fUkF5MXZCV3hyZw?oc=5",
+      "published": "2026-12-21T04:56:34Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "review",
+      "identityReviewReason": "no issuer-specific headline reference",
+      "identityTier": "review_candidate",
+      "category": "Guidance",
       "driverVersion": 1,
       "driverTags": [],
       "sourceDomain": "news.google.com",
@@ -855,6 +880,36 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
+    },
+    {
+      "id": "SIE.DE:294255b884f64faee8bc3eb8b863d2807d25e4eb60130769b57b0cff57964a9e",
+      "ticker": "SIE.DE",
+      "name": "Siemens",
+      "sector": "Industry & defence",
+      "type": "news",
+      "headline": "Bokslutskommuniké och finansiella resultat för Siemens AG - Q4 F ...",
+      "english": null,
+      "publisher": "Siemens Press",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONnMzZXVxbnE1amJsTlJ3STdFZjN3cVpGeVpOaHZDeVVfaTZ5YllDSTZ1ZVNhaElEX1o2OWRrMUtJdjdnVGJCenJVd0ZwZmEtamhDOFp5YXhVZDVTZDFkc1ZpTk52dDhMMzNnT0VKVzJHSFV4dDRRX2VpTjFqZ1R4VzJ0OUVYUk5BT3pHTzBydmFzXzVUbWNQbmNJd19ZOE8tcXpIM29ReEMxbXNsQ3hILWxVWQ?oc=5",
+      "published": "2026-12-20T16:53:29Z",
+      "lang": "sv",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "Earnings / results",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "numbers",
+          "basis": "headline category: Earnings / results"
+        }
+      ],
+      "sourceDomain": "news.google.com",
+      "priority": "high"
     },
     {
       "id": "TKMS.DE:cab880b1a1b02f1a5defaafd0ee0265dbca1f17b2b7b93e9e004f4485588bcab",
