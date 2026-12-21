@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-21T07:05:36+00:00",
-  "missingPrice": 348,
+  "generated": "2026-12-21T08:02:19+00:00",
+  "missingPrice": 347,
+  "excludedListings": [
+    {
+      "id": "registry:XOSL:BBG000QBN055",
+      "effective": "2026-12-15",
+      "reason": "delisted",
+      "source": "https://newsweb.oslobors.no/message/688789"
+    }
+  ],
   "queues": {
     "nasdaq_nordic": {
       "venues": [
@@ -3823,10 +3831,10 @@
       "status": "public_distribution_not_confirmed",
       "privateAnalysisConfirmed": true,
       "reportAccessVerified": true,
-      "missing": 62,
+      "missing": 61,
       "readiness": {
         "isinMic": 58,
-        "figiMicWithoutISIN": 4,
+        "figiMicWithoutISIN": 3,
         "otherIdentity": 0
       },
       "records": [
@@ -4217,20 +4225,6 @@
           "identityStatus": "isin_and_mic",
           "identityReadiness": "isinMic",
           "next": "review_provider_mapping_and_rights",
-          "collectionEnabled": false,
-          "publicDisplayApproved": false,
-          "historicalRetentionApproved": false,
-          "commercialExportApproved": false
-        },
-        {
-          "id": "registry:XOSL:BBG000QBN055",
-          "venue": "Oslo",
-          "mic": "XOSL",
-          "isin": null,
-          "figi": "BBG000QBN055",
-          "identityStatus": "figi_and_mic",
-          "identityReadiness": "figiMicWithoutISIN",
-          "next": "resolve_exact_isin_for_figi_and_mic",
           "collectionEnabled": false,
           "publicDisplayApproved": false,
           "historicalRetentionApproved": false,
