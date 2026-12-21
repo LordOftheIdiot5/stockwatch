@@ -34,9 +34,11 @@ permissions:
   pages: write
   id-token: write
 
+# Keep pending writers when another producer arrives during a long refresh.
 concurrency:
   group: scan
   cancel-in-progress: false
+  queue: max
 
 jobs:
   scan:
