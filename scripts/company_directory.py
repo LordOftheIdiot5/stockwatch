@@ -5,6 +5,22 @@ from company_coverage import coverage, read
 from sync_onboarding_registry import listed_row
 
 
+# Public exchange notice 688789 applies only to the Oslo security.
+# The signed issuer kind, grouping and historical identifiers remain unchanged.
+def attach_listing_events(rows, securities):
+    key = 'registry:XOSL:BBG000QBN055'
+    record = securities.get(key) or {}
+    issuers = [r for r in rows.values() if key in r['listingIds']]
+    if (len(issuers) != 1 or issuers[0]['kind'] != 'listed'
+            or record.get('mic') != 'XOSL' or record.get('figi') != 'BBG000QBN055'
+            or record.get('name') != 'AKVA GROUP ASA'
+            or record.get('isin') not in (None, 'NO0003097503')):
+        raise ValueError('review Oslo listing notice against current identity')
+    issuers[0]['listingEvents'] = [dict(
+        listingId=key, status='delisted', mic='XOSL', effective='2026-12-15',
+        lastTradingDay='2026-12-14', source='https://newsweb.oslobors.no/message/688789')]
+
+
 def project(snapshot, watch, profiles):
     totals = coverage(snapshot, watch, profiles)
     if totals != snapshot['companyCoverage']:
@@ -56,8 +72,10 @@ def project(snapshot, watch, profiles):
     if (len(rows) != totals['total'] or sorted(m for r in rows.values() for m in r['members']) != sorted(active)
             or sum(r['kind']=='listed' for r in rows.values()) != totals['listed']):
         raise ValueError('incomplete projection')
+    attach_listing_events(rows, securities)
     return dict(schema=1, generation=snapshot['generation'], payloadHash=snapshot['payloadHash'],
-                coverage=totals, companies=sorted(rows.values(), key=lambda r:r['id']))
+                coverage=totals, companies=sorted(rows.values(), key=lambda r:r['id']),
+                listingEventsVersion=1)
 
 
 def main(argv=None):
