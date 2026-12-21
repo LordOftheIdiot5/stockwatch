@@ -90,8 +90,11 @@ class EntsoeEuropeTest(unittest.TestCase):
         def limited(params, token, start, end):
             calls.append(params)
             raise urllib.error.HTTPError("u", 429, "limit", {}, None)
-        doc = m.collect("token", NOW, reader=limited, clock=Clock())
+        doc = m.collect("token", NOW, reader=limited, clock=Clock(), workers=1)
         self.assertEqual(len(calls), 1)
+        calls.clear()
+        m.collect("token", NOW, reader=limited, clock=Clock())
+        self.assertLessEqual(len(calls), m.WORKERS)  # only requests already in flight
         self.assertEqual(doc["areas"]["AL"]["generation"]["status"], "skipped_provider_limit")
 
     def test_time_budget(self):
@@ -102,6 +105,38 @@ class EntsoeEuropeTest(unittest.TestCase):
         doc = m.collect("token", NOW, reader=reader, clock=Slow())
         self.assertGreater(doc["okSeries"], 0)
         self.assertEqual(doc["flows"]["GR>AL"]["bToA"]["status"], "skipped_time_budget")
+
+
+    def test_rotation_and_carry_over(self):
+        class Budget(Clock):  # the budget runs out after about 30 requests
+            def __call__(self):
+                self.t += 20
+                return self.t
+        first = m.collect("token", NOW, reader=reader, clock=Budget(), workers=1)
+        done = {k for k, a in first["areas"].items() if a["load"]["status"] == "ok"}
+        self.assertTrue(done and "AL" in done and "SK" not in done)
+        later = NOW.replace(hour=13)
+        second = m.collect("token", later, reader=reader, clock=Budget(), workers=1, previous=first)
+        # never-fetched series go first; earlier ones are kept with their own fetchedAt
+        def fetched(doc, fresh_only):
+            rows = [(k, kind, r) for k, a in doc["areas"].items() for kind, r in a.items() if kind != "eic"]
+            rows += [(k, side, f[side]) for k, f in doc["flows"].items() for side in ("aToB", "bToA")]
+            return {(k, kind) for k, kind, r in rows if r["status"] == "ok" and not (fresh_only and r.get("carried"))}
+        new = fetched(second, True)
+        self.assertTrue(new and new.isdisjoint(fetched(first, False)))
+        al = second["areas"]["AL"]["load"]
+        self.assertEqual((al["status"], al.get("carried"), al["fetchedAt"]), ("ok", True, "2026-12-21T10:20:00Z"))
+        self.assertEqual(second["carriedSeries"], sum(1 for a in second["areas"].values()
+                                                       for k in ("load", "generation") if a[k].get("carried"))
+                         + sum(1 for f in second["flows"].values() for k in ("aToB", "bToA") if f[k].get("carried")))
+        # nothing older than KEEP_HOURS is carried
+        third = m.collect("", NOW.replace(day=23), reader=reader, clock=Clock(), previous=first)
+        self.assertEqual(third["carriedSeries"], 0)
+
+    def test_parallel_collect_matches_serial(self):
+        a = m.collect("token", NOW, reader=reader, clock=Clock(), workers=1)
+        b = m.collect("token", NOW, reader=reader, clock=Clock())
+        self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
 
 
 if __name__ == "__main__":

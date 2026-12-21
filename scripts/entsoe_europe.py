@@ -15,6 +15,8 @@ from decimal import InvalidOperation
 import argparse
 import json
 import os
+import threading
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -24,7 +26,9 @@ import entsoe_power as power
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = "data/entsoe-europe-v1.json"
-RUN_SECONDS = 540  # the 3-hourly job has a 15-minute limit and runs entsoe_power.py first
+RUN_SECONDS = 540  # the 3-hourly job has a 20-minute limit and runs entsoe_power.py first
+WORKERS = 6        # parallel requests; far below ENTSO-E's 400 a minute
+KEEP_HOURS = 24    # a series not refreshed keeps its last good row this long
 
 # EIC codes as ENTSO-E publishes them (cross-checked with entsoe-py's Area table). Italy is read as one control
 # area (IT); Ireland and Northern Ireland as the single electricity market (IE-SEM).
@@ -118,35 +122,83 @@ def project(kind, parsed):
     return {"hourly": hourly(flow_points(parsed))}
 
 
-def collect(token, now=None, reader=base.read, clock=base.clock):
+def _previous_rows(previous, now):
+    """Last good rows of the previous file, by plan key, if fetched within KEEP_HOURS."""
+    out = {}
+    if not isinstance(previous, dict):
+        return out
+
+    def fresh(row):
+        try:
+            t = datetime.fromisoformat(str(row.get("fetchedAt")).replace("Z", "+00:00"))
+        except ValueError:
+            return False
+        return row.get("status") == "ok" and timedelta(0) <= now - t <= timedelta(hours=KEEP_HOURS)
+    for area, a in (previous.get("areas") or {}).items():
+        for kind in ("load", "generation"):
+            row = (a or {}).get(kind) or {}
+            if area in AREAS and fresh(row):
+                out[("area", area, kind)] = row
+    for key, f in (previous.get("flows") or {}).items():
+        a, b = (key.split(">") + [""])[:2]
+        for side, kind in (("aToB", a + ">" + b), ("bToA", b + ">" + a)):
+            row = (f or {}).get(side) or {}
+            if fresh(row):
+                out[("flow", key, kind)] = row
+    return out
+
+
+def collect(token, now=None, reader=base.read, clock=base.clock, previous=None, workers=WORKERS):
+    """One pass over the plan, WORKERS requests at a time (ENTSO-E allows 400 a minute; single answers can take
+    30 s). Series fetched longest ago go first, so successive runs cover every area and border even when one run's
+    time budget ends early; a series not refreshed keeps its last good row (with its own fetchedAt) for KEEP_HOURS."""
     now = now or datetime.now(timezone.utc)
-    areas, flows, blocked, ok = {}, {}, False, 0
+    jobs = list(plan(now))
+    carried = _previous_rows(previous, now)
+    order = sorted(range(len(jobs)), key=lambda i: (carried.get(jobs[i][0], {}).get("fetchedAt") or "", i))
     deadline = clock() + RUN_SECONDS
-    for (section, key, kind), params, parser, (start, end) in plan(now):
+    state, lock = {"blocked": False}, threading.Lock()
+
+    def run(i):
+        (section, key, kind), params, parser, (start, end) = jobs[i]
         row = {}
+        with lock:
+            blocked, late = state["blocked"], bool(token) and clock() > deadline
         if not token:
             row["status"] = "awaiting_token"
         elif blocked:
             row["status"] = "skipped_provider_limit"
-        elif clock() > deadline:
+        elif late:
             row["status"] = "skipped_time_budget"
         else:
             try:
                 row.update(project(kind, parser(power._read_retry(reader, params, token, start, end), params, start, end)))
-                row["status"] = "ok"
-                ok += 1
+                row.update(status="ok", fetchedAt=base.stamp(now))
             except base.NoData:
                 row["status"] = "no_data"
             except urllib.error.HTTPError as e:
                 row.update(status="unavailable", httpStatus=int(e.code))
                 if e.code in (401, 403, 429):
-                    blocked = True
+                    with lock:
+                        state["blocked"] = True
             except ValueError as e:
                 row.update(status="unavailable", reason=str(e)[:40])
             except (InvalidOperation, ET.ParseError, OSError) as e:
                 row.update(status="unavailable", reason=type(e).__name__)
             except Exception:
                 row["status"] = "unavailable"
+        return i, row
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        results = dict(pool.map(run, order))
+    areas, flows, ok, kept = {}, {}, 0, 0
+    for i, ((section, key, kind), _, _, _) in enumerate(jobs):
+        row = results[i]
+        if row["status"] == "ok":
+            ok += 1
+        elif (section, key, kind) in carried:
+            row = {**carried[(section, key, kind)], "carried": True, "lastAttempt": row["status"]}
+            kept += 1
         if section == "area":
             areas.setdefault(key, {"eic": AREAS[key]})[kind] = row
         else:
@@ -170,11 +222,15 @@ def collect(token, now=None, reader=base.read, clock=base.clock):
             "changes": "UTC hour-start means of complete hours only (every reported interval present); gaps stay "
                        "gaps. Generation by ENTSO-E production type (psr code). Flows: aToB and bToA are physical "
                        "flows as reported (12.1.G, MW, non-negative); netAToB = aToB - bToA where both were reported.",
-            "okSeries": ok, "areas": areas, "flows": flows}
+            "okSeries": ok, "carriedSeries": kept, "areas": areas, "flows": flows}
 
 
 def build(root=ROOT, probe=False):
-    doc = collect(os.getenv("STOCKWATCH_ENTSOE_TOKEN", "").strip())
+    try:
+        previous = json.loads((root / PATH).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = None
+    doc = collect(os.getenv("STOCKWATCH_ENTSOE_TOKEN", "").strip(), previous=previous)
     statuses = {}
     for a in doc["areas"].values():
         for k in ("load", "generation"):
@@ -182,7 +238,8 @@ def build(root=ROOT, probe=False):
     for f in doc["flows"].values():
         for k in ("aToB", "bToA"):
             statuses[f[k]["status"]] = statuses.get(f[k]["status"], 0) + 1
-    print("ENTSO-E Europe:", doc["okSeries"], "series ok", json.dumps(statuses, sort_keys=True))
+    print("ENTSO-E Europe:", doc["okSeries"], "series ok,", doc["carriedSeries"], "kept from earlier runs",
+          json.dumps(statuses, sort_keys=True))
     for name, a in doc["areas"].items():
         for k in ("load", "generation"):
             if a[k].get("reason") or a[k].get("httpStatus"):
