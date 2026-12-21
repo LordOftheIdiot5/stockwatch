@@ -177,3 +177,19 @@ test('project suppliers connect to their disclosed party and retain award condit
   assert.ok(civil.some(e=>e.other==='Aibel AS'&&!e.id));
   assert.ok(!civil.some(e=>e.id==='ref:XOSL:EQNR'));
 });
+
+test('the 2021 Cadeler disclosure links both current profiles after the Oslo ticker change',()=>{
+  // The directory in #608 replaced CADLR.OL. A reused old symbol must not
+  // inherit the contract, even if it is later assigned to another company.
+  const current={id:'CDLR.OL',listingIds:['CDLR.OL']};
+  const retired={id:'CADLR.OL',listingIds:['CADLR.OL']};
+  const buyer=companies.find(c=>c.id==='ORSTED.CO');
+  const directory=[current,retired,buyer];
+  const evidence=links.relationships.find(e=>e.id==='cadeler-to-orsted-2021-11-11');
+  assert.equal(evidence.disclosedOn,'2021-11-11');
+  const edges=c=>connections(c,directory,{},graph(links)).filter(e=>e.url===evidence.sourceUrl);
+  const direction=c=>edges(c).map(e=>[e.id,e.outgoing,e.at,e.kind]);
+  assert.deepEqual(direction(current),[[buyer.id,true,'2021-11-11','service_contract']]);
+  assert.deepEqual(direction(buyer),[[current.id,false,'2021-11-11','service_contract']]);
+  assert.deepEqual(edges(retired),[]);
+});
