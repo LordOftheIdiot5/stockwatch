@@ -12,6 +12,17 @@ from push_archive import build_event_rows, pack_event_batches, post_batches
 
 
 class EventArchivePush(unittest.TestCase):
+    def test_private_events_recomputed_without_changing_news(self):
+        item = {"id": "test", "ticker": "INSTA.OL", "relevance": "strong",
+                "headline": "Instabank: närstående företag köper aktier",
+                "eventTypes": [{"type": "major_holder_exit", "basis": "stale"}],
+                "eventTaxonomyVersion": 1}
+        before = json.dumps(item)
+        rows = build_event_rows([item])
+        self.assertEqual([r["eventType"] for r in rows], ["pdmr_associated_entity_trade"])
+        self.assertEqual(json.dumps(item), before)
+        self.assertEqual(build_event_rows([dict(item, relevance="review")]), [])
+
     def test_event_rows_are_stable_deduplicated_and_right_shaped(self):
         items = [{
             "id": "issuer:notice-1", "ticker": "INSTA.OL", "eventTaxonomyVersion": 1,

@@ -8,7 +8,7 @@ EVENT_TAXONOMY_VERSION=1
 EVENT_PATTERNS={
  "accelerated_bookbuild":r"\b(accelerated bookbuild(?:ing)?|accelerated placing|bookbuild(?:ing)?|akseler(?:t|te) bookbuild(?:ing)?|akseler(?:t|te) plassering|accelererad bookbuilding|accelererat bookbuilding|accelereret bookbuilding)\b",
  "major_holding_notification":r"\b(major (?:share)?holdings?|notification of major holdings?|major shareholder notification|flagging notification|flaggemelding|melding om flaggepliktig|flaggningsmeddelande|storaktion[aæ]rmeddelelse|liputusilmoitus|ilmoitus huomattavasta omistusosuudesta)\b",
- "major_holder_exit":r"\b(sell(?:s|ing)?|sold|dispos(?:e|es|ed|ing)|exit(?:s|ed|ing)?|selger seg helt ut|selger|solgt|selge|avhender|avhendet)\b.{0,90}\b(entire|whole|all|full|stake|holding|shareholding|position|aksjepost|eierandel|beholdning|post)\b|\b(entire|whole|all|full)\b.{0,50}\b(stake|holding|shareholding|position|aksjepost|eierandel|beholdning|post)\b.{0,90}\b(sell|sold|dispose|exit|selger|solgt|selge)\b",
+ "major_holder_exit":r"\b(?:sells|sold|disposed of|exited)\s+(?:(?:its|their|his|her|the)\s+)?(?:entire|whole|full|all)\s+(?:\d+(?:[.,]\d+)?%\s+)?(?:stake|holding|shareholding|position|shares)\b|\b(?:selger|solgt) seg helt ut\b",
  "block_sale":r"\b(block sale|block trade|sale of existing shares|existing share sale|large shareholding sale|blokksalg|storpost|aksjepost til salgs|blockaffär|blockhandel|stor aktiepost till salu|storaktionær sælger|storaktionaer saelger)\b",
  "placement":r"\b(private placement|placement of shares|share placement|directed issue|rettet emisjon|rettet emission|riktad emission|suunnattu osakeanti|emisjon|plassering av aksjer)\b",
  "pdmr_associated_entity_trade":r"\b(closely associated (?:with|company|entity|undertaking)|associated (?:with|company|entity|undertaking)|n(?:ae|a)rst(?:ae|a)ende foretak|n(?:ae|a)rst(?:ae|a)ende selskap|närstående företag|närstående bolag|naerstaaende foretak|naertstaaende virksomhed|naertstaende virksomhed|lähipiiriin kuuluva yhteisö)\b",
@@ -28,6 +28,26 @@ TOPICS={
  "risk":r"\b(export controls?|export restrictions?|sanctions?|lawsuit|regulatory investigation|antitrust|recall|cyberattack|bankruptcy|tax dispute|skattesak|sea lice|lakselus|mortality|supply disruption|debt covenant|profit warning|resultatvarsel|strike action|tariffs?|tollsatser)\b",
 }
 CATEGORY_MAP={"Earnings / results":"numbers","Dividends":"numbers","Capital & ownership":"numbers","M&A":"potential","Guidance":"potential","Contracts":"potential"}
+def _supported_event(name, text):
+    if name == "major_holder_exit":
+        return not re.search(r"\b(?:may|might|could|would|if|plans?|considers?|potential|possible|proposed|intends?|expects?|rumou?rs?|denies|not|never|no|hasn't|option|seeks?|explores?)\b|\?", text, re.I)
+    if name == "analyst_rating_revision":
+        return re.search(r"\b(?:recommendation|anbefaling|rekommendation|suositusta|(?:to|til|from|as|at|its) (?:a )?(?:buy|sell|hold|neutral|underperform|outperform|overweight|underweight|kjøp|salg)|(?:buy|hold|sell) rating)\b", text, re.I)
+    if name in ("pdmr_trade", "pdmr_associated_entity_trade"):
+        if name == "pdmr_associated_entity_trade" and not re.search(
+                r"\b(?:closely associated|pdmr|primary insider|nærstående|närstående|narstaende|naerstaaende|naertstaende|naertstaaende|lähipiiriin)\b", text, re.I):
+            return False
+        return re.search(r"\b(?:trades?|transactions?|purchases?|purchased|bought|buys|sells|sold|acquired|disposed|kjøper|kjøpt|selger|solgt|köper|sålt|säljer|handel|innsidehandel|transaksjoner|transaktioner)\b", text, re.I)
+    return True
+
+
+def private_event_candidate(item):
+    """Classify a copy at the private archive boundary. Never trust saved tags."""
+    headline = item.get("headline") or item.get("english")
+    return dict(item, eventTaxonomyVersion=EVENT_TAXONOMY_VERSION,
+                eventTypes=classify_events(item, headline if isinstance(headline, str) else ""))
+
+
 def classify_events(item,text):
     """Return explicit event-type evidence from a relevant headline only.
 
@@ -38,7 +58,7 @@ def classify_events(item,text):
         return []
     return [{"type":name,"basis":"headline phrase: "+match.group(0)}
             for name,expression in EVENT_PATTERNS.items()
-            if (match:=re.search(expression,text,re.I))]
+            if (match:=re.search(expression,text,re.I)) and _supported_event(name, text)]
 
 def classify(item,text):
     """Only classify relevant records. Attention is the complete relevant feed,
