@@ -1,6 +1,6 @@
 """Renew the existing Euronext exact-identity reference; no public mapping export."""
 import hashlib,json,os,re
-from datetime import datetime,timezone
+from datetime import date,datetime,timezone
 from listing_identity_batch import run,ROOT,eligible
 from esef_bulk_fundamentals import read_reference,iso_day
 from nasdaq_reference_rollout import get
@@ -32,6 +32,18 @@ def current_reference(client,pinned,now):
     return read_reference(client,"euronext",KEY.fullmatch(p["receiptKey"]).group(1))
 # Public registry identifier only. Never copy a missing venue from another market.
 AKVA = "registry:XOSL:BBG000QBN055"
+# Oslo Børs 688789: https://newsweb.oslobors.no/message/688789
+AKVA_END = date(2026, 12, 15)
+AKVA_ISIN = "NO0003097503"
+
+
+def retired(row, day):
+    if day < AKVA_END or row["listingId"] != AKVA:
+        return False
+    if (row.get("isin"), row.get("mic"), row.get("figi"), row.get("currency")) != (
+            AKVA_ISIN, "XOSL", AKVA.split(":")[-1], "NOK"):
+        raise ValueError("review retired Oslo identity")
+    return True
 
 
 def comparison_baseline(client, prior, pinned):
@@ -45,15 +57,22 @@ def comparison_baseline(client, prior, pinned):
     return {**prior, "records": [*prior["records"], held[0]]}
 
 
-def renewal_targets(queue, prior):
+def renewal_targets(queue, prior, day=None):
+    day = day or datetime.now(timezone.utc).date()
     targets = eligible(queue, "euronext")
     rows = {r["id"]: r for r in queue["queues"]["euronext"]["records"]}
     for previous in prior["records"]:
         key = previous["listingId"]
         row = rows.get(key)
+        ended = retired(previous, day)
+        if ended and row is None:
+            continue  # current queues exclude the retired listing
         if (not row or row.get("figi") != previous["figi"] or row.get("mic") != previous["mic"]
                 or (row.get("isin") and row["isin"] != previous["isin"])):
             raise ValueError("review previous listing against current queue")
+        if ended:
+            targets.pop(key, None)  # old queue pending regeneration
+            continue
         # A known ISIN leaves the discovery queue, but Cboe still needs a dated join.
         targets[key] = (previous["figi"], previous["mic"])
     return targets
@@ -62,13 +81,18 @@ def renewal_targets(queue, prior):
 def review(queue,prior,candidates,today,*,source_pairs=None):
     from euronext_daily_receipt import candidates_for_queue
     admitted=candidates_for_queue(queue,{"group":"euronext","source":"ESMA FIRDS","sourceDate":today.isoformat(),"records":candidates},today)
-    targets = renewal_targets(queue, prior)
+    targets = renewal_targets(queue, prior, today)
     fresh = {row["listingId"]: row for row in candidates}
     if set(fresh) - targets.keys():
         raise ValueError("unexpected identity outside renewal")
-    held = 0
+    held = ended = 0
     for old in prior["records"]:
         key = old["listingId"]
+        if retired(old, today):
+            if not source_pairs or (AKVA_ISIN, "XOSL") in source_pairs:
+                raise ValueError("review retired Oslo share against source")
+            ended += 1
+            continue
         replacement = fresh.get(key)
         if (key == AKVA and old["mic"] == "XOSL" and replacement is None
                 and source_pairs and (old["isin"], old["mic"]) not in source_pairs):
@@ -83,7 +107,8 @@ def review(queue,prior,candidates,today,*,source_pairs=None):
     if not oslo:
         raise ValueError("no Oslo candidates")
     return {"candidateRows": len(candidates), "missingQueueMatches": len(admitted),
-            "osloCandidates": oslo, "priorCandidatesPreserved": len(prior["records"]) - held,
+            "osloCandidates": oslo, "priorCandidatesPreserved": len(prior["records"]) - held - ended,
+            "retiredListings": ended,
             "sourceGapsHeldForReview": held, "publicPublication": False}
 
 
@@ -110,7 +135,7 @@ def main():
     pairs = set()
     def validate(rows):
         return review(queue, prior, rows, now.date(), source_pairs=pairs)
-    summary = run("euronext", retain_private=trusted, targets_override=renewal_targets(queue, prior),
+    summary = run("euronext", retain_private=trusted, targets_override=renewal_targets(queue, prior, now.date()),
                   inspect_source_pairs=pairs.update, inspect_candidates=validate)
     if summary["downstreamProbe"]["sourceGapsHeldForReview"]:
         print("::warning::Reviewed venue gap withheld. Prior receipt retained for review.")
