@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-16T16:25:10+00:00",
+ "generated": "2026-12-20T05:56:13+00:00",
  "windowDays": 90,
  "lookups": 0,
  "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. HQ checks verified legal identities, independent listing status and publication rights before admission.",
@@ -287,6 +287,30 @@
    }
   },
   {
+   "key": "CONTRACTSAIRBUS",
+   "name": "ContractsAirbus SE",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "AIR.PA"
+   ],
+   "evidence": [
+    {
+     "headline": "Airbus and the Ministry of Defence: £4.7bn in ContractsAirbus SE - Action on Armed Violence",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5yNXFRTDE3cDhIeGpuallPZEE3d0daWUsyTGxacE44ZDJXTWpCcTNEVFpyWDI3NmNRNHBYdUZtNkVSd01GQ3cydUZ0WW1qazZ6d0hXamFUWmFZNmRHeWQyN2Y1S3VSd28ydzkzS2hpYw?oc=5",
+     "published": "2026-12-17",
+     "ticker": "AIR.PA"
+    }
+   ],
+   "firstSeen": "2026-12-18",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-18T05:56:02+00:00"
+   }
+  },
+  {
    "key": "DECA CABLES",
    "name": "Deca Cables Inc.",
    "score": 1.0,
@@ -507,6 +531,36 @@
    }
   },
   {
+   "key": "LPX",
+   "name": "LPX Inc",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "AIR.PA"
+   ],
+   "evidence": [
+    {
+     "headline": "LPX Inc launches immersive procedural trainer for the Airbus A321XLR",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb05iLVVFemd4OHBaa0tZWUg4Wk5mSTRCcDk1UnozNVJFN2ZreHNLZTNpcXQ5UzJRRG8zNnloVFJYRXVXWDEzejdVSHpLNVBKanNMZXhVM0gwX20zMlE1enV3ZkhZNV9jdXlEa0VWLWlhaVFuV0xGU0tDV3lBcS11NWxROXBCZWQ2c3JDVnV6U21EaWlJMnRuWkNR?oc=5",
+     "published": "2026-12-16",
+     "ticker": "AIR.PA"
+    }
+   ],
+   "firstSeen": "2026-12-17",
+   "resolution": {
+    "registrationStatus": "LAPSED",
+    "lei": "254900HJIXQ2JOMEXL76",
+    "legalName": "LPX, Inc.",
+    "country": "US",
+    "registrationNumber": "0032490",
+    "checkedAt": "2026-12-17T05:56:02+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/254900HJIXQ2JOMEXL76",
+    "status": "needs_human",
+    "reason": "Current LEI registration required"
+   }
+  },
+  {
    "key": "VERBUND",
    "name": "VERBUND AG",
    "score": 1.0,
@@ -590,34 +644,34 @@
    }
   },
   {
-   "key": "SAPUTO",
-   "name": "Saputo Inc.",
+   "key": "DAMPSKIBSSELSKABET NORDEN A S",
+   "name": "Dampskibsselskabet NORDEN A/S",
    "score": 0.3,
    "articles": 1,
-   "tickerMentioned": true,
+   "tickerMentioned": false,
    "coMentioned": [
-    "SAP.DE"
+    "DNORD.CO"
    ],
    "evidence": [
     {
-     "headline": "Saputo Inc. (TSX:SAP) announces a share buyback for 22,504,748 shares, representing 5.73% of the issued share capital.",
-     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQVmhHRGdGb2FOcUhmNDBJQUFBUnVmVlZIbG5LdElkVHNZLUJ5WTFtazZrN1FnaUVQaTl6b1RmMWFlbm95RGpoNzlkdUQyMjlIRkdKclNEQUU0cWhSdUVGZC1WbGlLZXhFNnhPWXZoR3FzR1pOX0prcWU4SzZSTlByOUk2Z05wQjJSaXluRTBfd2VwTVNVUVc2UTl1d2dzWWlGMDhldDFvSDBCSTBrWlRNNlZoSzZzcjVXR01xWDl6X1RxbnQ4RGRYZlkyWG1fNm1RRXRNeUp1RGk5SG1YU3N4UjFENXcyUDltUG94Q1VOQ3RScURmUFE?oc=5",
-     "published": "2026-11-16",
-     "ticker": "SAP.DE"
+     "headline": "Notification of managers’ and closely related parties’ transactions with Dampskibsselskabet NORDEN A/S’ shares",
+     "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQczMyc0xQUTJiOFpucjlPbEhrMXJLb3RnUEFvS2xhc3hYUERCdlhkU2s0SndPNkRLelZybFhPSEsyS0xIM1VBTjdBeldBeF8wUEMyVTRueWlxV3UyaHFYR3ZjVWFpc0JDVFloaFluc2w5LUsydE9ReEkwYzVtN0FreGJVQWhUZk44LV9ENDFQMmlSNTBzMHhSTkotS1BMNXJpbnNjbXh5X0UzS3pMeWRWRl9mbU9HaEZxSDY3NTlncVRJNmtDUGNydlFxNHp4djdleTlNUTBZOG9vXzRSdjBPUzNOVEhsZWkydGNINjdPUmNTOGNnZTRYOTJfMVBqcE91NTZNZ29yWHBPY0E0VE1vZXpUOU5ZRGU5TW04anZidjVMbk0?oc=5",
+     "published": "2026-12-16",
+     "ticker": "DNORD.CO"
     }
    ],
-   "firstSeen": "2026-12-13",
+   "firstSeen": "2026-12-17",
    "resolution": {
     "registrationStatus": "ISSUED",
-    "lei": "549300HH4U1DPY0TBT90",
-    "legalName": "SAPUTO INC.",
-    "country": "CA",
-    "registrationNumber": "283373-5",
-    "checkedAt": "2026-12-16T00:22:17+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
+    "lei": "529900RGXD3CBR3BRU63",
+    "legalName": "DAMPSKIBSSELSKABET NORDEN A/S",
+    "country": "DK",
+    "registrationNumber": "67758919",
+    "checkedAt": "2026-12-17T05:56:04+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/529900RGXD3CBR3BRU63",
     "status": "needs_human",
-    "isin": "US8029122046",
-    "reason": "incomplete or stale legal identity"
+    "isin": "DK0060083210",
+    "reason": "identity or status evidence insufficient"
    }
   }
  ],
@@ -813,6 +867,33 @@
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
    "checkedAt": "2026-12-16T16:21:07+00:00"
+  },
+  "LPX": {
+   "registrationStatus": "LAPSED",
+   "lei": "254900HJIXQ2JOMEXL76",
+   "legalName": "LPX, Inc.",
+   "country": "US",
+   "registrationNumber": "0032490",
+   "checkedAt": "2026-12-17T05:56:02+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/254900HJIXQ2JOMEXL76",
+   "status": "needs_human",
+   "reason": "Listing status needs independent evidence"
+  },
+  "DAMPSKIBSSELSKABET NORDEN A S": {
+   "registrationStatus": "ISSUED",
+   "lei": "529900RGXD3CBR3BRU63",
+   "legalName": "DAMPSKIBSSELSKABET NORDEN A/S",
+   "country": "DK",
+   "registrationNumber": "67758919",
+   "checkedAt": "2026-12-17T05:56:04+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/529900RGXD3CBR3BRU63",
+   "status": "listed",
+   "isin": "DK0060083210"
+  },
+  "CONTRACTSAIRBUS": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-18T05:56:02+00:00"
   }
  },
  "registryGeneration": 45

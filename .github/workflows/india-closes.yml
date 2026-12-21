@@ -1,0 +1,61 @@
+name: India end-of-day closes (NSE daily file, unpriced listings)
+on:
+  pull_request:
+    paths:
+      - 'scripts/india_closes.py'
+      - 'tests/test_india_closes.py'
+      - '.github/workflows/india-closes.yml'
+  schedule:
+    - cron: '30 14 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: india-closes
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_india_closes.py -v
+  collect:
+    # Two NSE daily files per run, whatever the number of listings (no key); commits data/india-closes-v1.json
+    # only when it changes.
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect end-of-day closes
+        run: cd scripts && python india_closes.py --write
+      - name: Commit when the closes changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f data/india-closes-v1.json ] || { echo "No India closes yet"; exit 0; }
+          git add data/india-closes-v1.json
+          if git diff --cached --quiet; then echo "No change in India closes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish India end-of-day closes"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then break; fi
+            git pull --rebase origin main
+          done
+          gh workflow run pages.yml --ref main

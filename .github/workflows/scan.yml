@@ -147,6 +147,11 @@ jobs:
       - name: Build listing coverage inventory
         run: node scripts/audit_listing_coverage.cjs --write
 
+      # Keep the company directory in step with the refreshed coverage (for example when OpenFIGI withdraws
+      # a FIGI). Without this the committed directory drifts and test_issuer_directory blocks every scan.
+      - name: Rebuild company directory from the refreshed coverage
+        run: python scripts/company_directory.py --write
+
       # Audit all 500 exact UI listing IDs after the inventory updates.
       # This is evidence/triage only: it cannot add quotes or alter current
       # scanner, heatmap, market pulse or provider polling cadence.

@@ -10,7 +10,7 @@ from aquis_daily_recovery import ROOT,private_records
 from exchange_identity import valid_isin
 MAX_BYTES=256*1024*1024
 MAX_ROWS=3000000
-CCY={"XSTO":"SEK","XCSE":"DKK","XHEL":"EUR","XOSL":"NOK","XETR":"EUR","XPAR":"EUR","XAMS":"EUR","XSWX":"CHF"}
+CCY={"XSTO":"SEK","XCSE":"DKK","XHEL":"EUR","XOSL":"NOK","XETR":"EUR","XPAR":"EUR","XAMS":"EUR","XSWX":"CHF","XMAD":"EUR","XWBO":"EUR","XLON":"GBP"}
 FIELDS=[
  {"tradingdatetime","tradedatetime","tradingdateandtime","tradetime","updatetime"},
  {"instrumentid","instrumentidentificationcode","isin"},
@@ -274,8 +274,17 @@ def main():
     from oslo_source_identities_n59c import load
     inv=load(inv)
     inv=expanded_inventory(inv,json.loads((ROOT/"data/grid-listing-expansion-v1.json").read_text()))
+    # Companies added through the onboarding admin join automatically (checked MIC + ISIN).
+    from onboarded_inventory import load as with_onboarded
+    inv=with_onboarded(inv)
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
     nordic=private_records(now)
+    # Registry listings whose ISIN was verified against their own FIGI (data/registry-isin-v1.json).
+    from registry_isin import isin_map
+    # They never override or collide with an existing mapping (same listing or same ISIN).
+    taken_ids={r["listingId"] for r in fixed+nordic};taken_pairs={(r["isin"],r.get("currency")) for r in fixed+nordic}
+    nordic=nordic+[{"listingId":i,"mic":r["registryMic"],"currency":CCY[r["registryMic"]],"isin":r["isin"]} for i,r in isin_map().items()
+                   if r["registryMic"] in CCY and i not in taken_ids and (r["isin"],CCY[r["registryMic"]]) not in taken_pairs]
     targets,known=mapping(inv,fixed+nordic)
     url=args.url_file.read_text().strip()
     prior_targets=targets
@@ -296,6 +305,13 @@ def main():
         print("CBOE_EXPANDED_ACCEPTANCE "+json.dumps({"eligibleExpandedListings":[r["listingId"] for r in eod if r["listingId"].startswith("grid:")],"expandedTargets":sum(r["id"].startswith("grid:") for r in inv),"date":result["tradeDate"]}),flush=True)
         from cboe_eod import snapshot
         eod=eligible_daily(eod,withheld)
+        # London and SIX lines trade on the CHIX (UK) book, published as minute files only.
+        try:
+            from cboe_uk_eod import collect
+            have={r['listingId'] for r in eod}
+            eod+=[r for r in collect(url,inv,now) if r['listingId'] not in have]
+        except Exception as exc:
+            print('::warning::Cboe UK minute files unavailable '+type(exc).__name__)
         print('CBOE_REVIEWED_DAILY',sum(r['listingId'] in REVIEWED for r in eod))
         doc=snapshot(eod,now,url)
         print("CBOE_EOD_VALIDATED "+json.dumps({"rows":len(doc["rows"]),"date":doc["date"],"publication":False,"policy":doc["policy"]}),flush=True)
