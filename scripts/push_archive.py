@@ -46,6 +46,8 @@ def load_items(root=ROOT, *, backfill=False, now=None):
                 continue
             if not item.get('id') or not str(item.get('url', '')).startswith('https://'):
                 continue
+            item.pop('eventTypes', None)
+            item.pop('eventTaxonomyVersion', None)
             records[item['id']] = item
     return sorted(records.values(), key=lambda x: (x['published'], x['id']))
 
@@ -86,7 +88,10 @@ def _event_text(value, limit):
 
 
 def build_event_rows(items, *, now=None):
-    """Build idempotent event records from already-annotated archived news metadata."""
+    """Only private event processing derives candidates from news headlines."""
+    from news_drivers import private_event_candidate
+    items = (private_event_candidate(item) if isinstance(item, dict) and
+             ('headline' in item or 'english' in item) else item for item in items)
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     classified_at = now.isoformat(timespec='seconds').replace('+00:00', 'Z')
     rows = {}
