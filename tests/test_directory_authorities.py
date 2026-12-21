@@ -95,6 +95,32 @@ class SourceTests(unittest.TestCase):
         self.assertNotIn('test@example.invalid',json.dumps(rights))
         self.assertEqual(da.collect([],NOW,None,fetch,get),[])
 
+    def test_canadian_cross_listing_requires_same_security_federal_filing_and_us_common_stock(self):
+        r=dict(JP,country='CA',registrationNumber='123456-7',isin='CA7800871021',status='listed')
+        index=dict(fields=['cik','name','ticker','exchange'],data=[[123,r['legalName'],'EX','NYSE']])
+        payload=dict(SEC,name=r['legalName'],cik='123',tickers=['EX'],exchanges=['NYSE'],stateOfIncorporation='Z4')
+        class Net:
+            def call(self,url,queries):
+                self.query=queries[0]
+                return [dict(data=[self.stock])]
+        net=Net()
+        net.stock=dict(ticker='EX',exchCode='US',securityType2='Common Stock')
+        def check(candidate=r,filing=payload):
+            rows=da.eligible(dict(items=[dict(key='a')],resolutions={'a':candidate}),NOW)
+            return da.collect(rows,NOW,'a@example.invalid',lambda *args:filing,
+                              lambda *args:json.dumps(index),lambda _:None,net)
+        record=check()[0]['records'][0]
+        self.assertEqual((record['incorporation'],record['foreignForm'],record['foreignDate']),('Z4','6-K','2026-10-28'))
+        self.assertEqual(net.query['idValue'],r['isin'])
+        self.assertEqual(net.query['exchCode'],'US')
+        for change in (dict(isin='US0378331005'),dict(registrationNumber='123-4'),dict(country='GB')):
+            self.assertFalse(check(dict(r,**change)))
+        for change in (dict(stateOfIncorporation='A6'),dict(stateOfIncorporation=None),
+                       dict(filings={'recent':dict(form=['6-K','10-Q'],filingDate=['2020-01-01','2026-10-28'])})):
+            self.assertFalse(check(filing=dict(payload,**change)))
+        net.stock['securityType2']='Depositary Receipt'
+        self.assertFalse(check())
+
     def test_includes_last_but_never_truncates(self):
         items=[dict(key=str(i),tickerMentioned=False) for i in range(50)]
         doc=dict(items=items,resolutions={'49':JP,'25':BSP})

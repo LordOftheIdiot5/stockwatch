@@ -25,6 +25,7 @@ function issuerKey(name) {
 function registrationValid(country, value) {
   return /^[A-Z0-9]{3,40}$/.test(value) ||
     (['NO','AU'].includes(country) && /^\d{3} \d{3} \d{3}$/.test(value)) ||
+    (country === 'CA' && /^\d{6,7}-\d$/.test(value)) ||
     (country === 'DE' && /^HR[AB] [0-9]{1,12}$/.test(value)) ||
     (country === 'AT' && /^[0-9]{1,9}[a-z]$/.test(value));
 }
@@ -83,6 +84,15 @@ function validOfficial(feed,r,now){
     if(feed.origin!=='https://data.sec.gov'||feed.license!=='https://www.sec.gov/about/webmaster-frequently-asked-questions'||
        !['XNAS','XNYS'].includes(feed.mic)||feed.mic!==r.mic||!/^\d{10}$/.test(r.cik)||!/^\d{4}$/.test(r.sic)||
        r.sourceUrl!==feed.origin+'/submissions/CIK'+r.cik+'.json'||!Array.isArray(r.evidence))return false;
+    if(r.country==='CA'){
+      const filed=r.foreignDate+'T00:00:00Z';
+      return r.incorporation==='Z4' && /^\d{6,7}-\d$/.test(r.registrationNumber) &&
+        r.listingStatus==='listed' && r.securityType==='equity' && /^[A-Z]{1,5}$/.test(r.symbol||'') &&
+        r.isin?.startsWith('CA') && isinValid(r.isin) && ['6-K','40-F'].includes(r.foreignForm) &&
+        /^\d{4}-\d{2}-\d{2}$/.test(r.foreignDate) && recent(filed,Date.parse(new Date(r.asOf).toISOString().slice(0,10)),180) &&
+        new Date(filed).toISOString().slice(0,10)===r.foreignDate &&
+        r.evidence.length===1 && r.evidence[0]==='https://www.sec.gov/files/company_tickers_exchange.json';
+    }
     if(r.country==='US')return r.isin?.startsWith('US')&&r.evidence[0]==='https://www.sec.gov/files/company_tickers_exchange.json';
     return r.country==='IT'&&r.lei==='8156003EE5CFCCBBEB31'&&r.isin==='IT0005717696'&&r.cik==='0002004711'&&
       r.mic==='XNAS'&&r.registrationNumber==='08931860962'&&r.symbol==='BSP'&&r.sic==='7370'&&
