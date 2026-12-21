@@ -43,8 +43,10 @@ OPENFIGI = "https://api.openfigi.com/v3/mapping"
 RECHECK_DAYS = 30
 MAX_ITEMS = 50
 MAX_LOOKUPS = 25
+MIN_ROTATING = 15
 
 SUFFIX = (r"(?:Pte\.? Ltd\.?|Pty\.? Ltd\.?|Co\.,? Ltd\.?|S\.?à r\.?l\.?|Bhd\.?|Berhad|ApS|A\.S\.|"
+          r"S\.A\.B\. de C\.V\.|S\.A\. de C\.V\.|S\.r\.l\.|Sp\. z o\.o\.|K\.K\.|SASU|SARL|"
           r"ASA|AS|AB|AG|SE|SA|S\.A\.|plc|PLC|Inc\.?|Ltd\.?|Limited|GmbH|Oyj|Oy|NV|N\.V\.|SpA|S\.p\.A\.|"
           r"Corp\.?|Corporation|A/S|KGaA|BV|B\.V\.|SAS|AB \(publ\))")
 NAME = re.compile(r"\b((?:(?:[A-ZÆØÅÄÖÜÉ][\w&\-\.'’]*|&)\s){0,4}[A-ZÆØÅÄÖÜÉ][\w&\-\.'’]*\s" + SUFFIX + r")(?=[\s,;:)'’–-]|$)")
@@ -124,7 +126,9 @@ def clean(raw):
     if any(w.upper() in {"UPGRADES", "DOWNGRADES", "REITERATES"} for w in words):
         return None
     cut = 0
-    for i, w in enumerate(words[:-1]):
+    # Do not strip the "de" inside a Mexican corporate legal form.
+    suffix_size = 3 if re.search(r" S\.A\.(?:B\.)? de C\.V\.$", raw) else 1
+    for i, w in enumerate(words[:-suffix_size]):
         if w.upper().strip(".,'") in STOP:
             cut = i + 1
     words = words[cut:]
@@ -396,7 +400,47 @@ def counterparties(dataset, idx, since):
     return leads
 
 
-def build(items, idx, prior, net, days, max_lookups, today=None, relationships=None):
+def rotate_after(rows, cursor):
+    """Continue by stable name key even if a former lead vanished or scores changed."""
+    ordered = sorted(rows, key=lambda x: x["key"])
+    start = next((i for i, x in enumerate(ordered) if x["key"] > cursor), 0)
+    return ordered[start:] + ordered[:start]
+
+
+def review_batch(rows, previous, checked, official_leis, today):
+    # This is a transport page, not a lifetime ceiling. Rebuild the eligible
+    # population from current dated evidence, never resurrect an expired row.
+    cycle = (previous or {}).get("cycle") or {}
+    same_day = cycle.get("date") == today.isoformat()
+    after = cycle.get("after", "")
+    if len(rows) <= MAX_ITEMS:
+        return rows, ""
+    old = {x["key"] for x in (previous or {}).get("items", [])}
+    if not cycle:
+        page = rows[:MAX_ITEMS]
+        return page, ""
+    # Carry newly checked identities and regulator responses to the verifier.
+    # Always reserve space for a walk through the entire eligible population.
+    official = [x["key"] for x in rows if x["resolution"].get("lei") in official_leis]
+    fresh = [x["key"] for x in rows if x["key"] in checked and x["resolution"].get("lei")]
+    priority = list(dict.fromkeys(official + fresh))
+    selected = set(priority[:MAX_ITEMS - MIN_ROTATING])
+    if same_day:
+        for x in rows:
+            if len(selected) == MAX_ITEMS:
+                break
+            if x["key"] in old:
+                selected.add(x["key"])
+    for x in rotate_after(rows, after):
+        if len(selected) == MAX_ITEMS:
+            break
+        if not same_day:
+            after = x["key"]
+        selected.add(x["key"])
+    return [x for x in rows if x["key"] in selected], after
+
+
+def build(items, idx, prior, net, days, max_lookups, today=None, relationships=None, official_leis=()):
     today = today or datetime.now(timezone.utc).date()
     since = (today - timedelta(days=days)).isoformat()
     cache = dict((prior or {}).get("resolutions") or {})
@@ -421,13 +465,20 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
         if f["score"] >= 0.3 and stale(prior_result):
             (retries if prior_result else pending).append(f)
     retries.sort(key=lambda f: str(cache[f["key"]].get("checkedAt") or ""))
+    lookup_after = ((prior or {}).get("cycle") or {}).get("lookupAfter", "")
+    if lookup_after or len(pending) > MAX_ITEMS:
+        pending = rotate_after(pending, lookup_after)
     due = []
     for pos in range(max(len(pending), len(retries))):
         for group in (pending, retries):
             if pos < len(group):
                 due.append(group[pos])
+    checked = set()
     lookups = 0
     for f in due[:max(0, min(MAX_LOOKUPS, max_lookups))]:
+        if f["key"] not in cache:
+            lookup_after = f["key"]
+        checked.add(f["key"])
         cache[f["key"]] = resolve(net, f, idx)
         lookups += 1
     out = []
@@ -444,13 +495,25 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
         out.append({"key": f["key"], "name": f["name"], "score": round(f["score"], 2), "articles": len(f["articles"]),
                     "tickerMentioned": bool(f["tagged"] or res.get("ambiguousSecurities")), "coMentioned": sorted(f["coMentioned"])[:5], "evidence": f["evidence"],
                     "firstSeen": first_seen.get(f["key"]) or today.isoformat(), "resolution": res})
-        if len(out) >= MAX_ITEMS:
-            break
-    keep = {k: v for k, v in cache.items() if k in found}
+    population = len(out)
+    out, after = review_batch(out, prior, checked, official_leis, today)
+    # Keep the active page and recent lookups first. Evict cold entries by
+    # serialized size, not rank. Their source mentions remain eligible.
+    active = {x["key"] for x in out}
+    keep = {}
+    remaining = 215000
+    for k in sorted((k for k in cache if k in found), key=lambda k: (
+            k in active, k in checked, str(cache[k].get("checkedAt") or ""), k), reverse=True):
+        cost = len(json.dumps({k: cache[k]}, ensure_ascii=False, indent=1).encode("utf-8")) + 32
+        if cost <= remaining or k in active:
+            keep[k] = cache[k]
+            remaining -= cost
+    cycle = dict(date=today.isoformat(), eligible=population, deferred=population-len(out),
+                 after=after, lookupAfter=lookup_after)
     return {"schema": 1, "generated": now_iso(), "windowDays": days, "lookups": lookups,
             "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. "
                       "HQ checks verified legal identities, independent listing status and publication rights before admission.",
-            "items": out, "resolutions": keep}
+            "items": out, "resolutions": keep, "cycle": cycle}
 
 
 def news_items(days):
@@ -496,7 +559,9 @@ def main(argv=None):
     a = ap.parse_args(argv)
     prior = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
     doc = build(news_items(a.days), tracked_index(), prior, Net(offline=a.offline), a.days, a.max_lookups,
-                relationships=read("data/company-relationships.json", {}))
+                relationships=read("data/company-relationships.json", {}),
+                official_leis={r["lei"] for src in read("data/official-directory-evidence-v1.json", {}).get("sources", [])
+                               for r in src.get("records", []) if r.get("lei")})
     if a.commit or a.verify:
         if a.offline:
             ap.error("verified discovery requires the signed registry")
@@ -508,7 +573,10 @@ def main(argv=None):
     # Give HQ a fresh receipt once per completed discovery day, including quiet days.
     if (same and prior.get("generated", "")[:10] == doc["generated"][:10]) or (a.verify and not a.commit):
         return 0
-    OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    payload = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+    if len(payload.encode("utf-8")) > 650000:
+        raise ValueError("Discovery packet exceeds HQ transport budget. Previous queue retained.")
+    OUT.write_text(payload, encoding="utf-8", newline="\n")
     if a.commit:
         run = lambda *c: subprocess.run(["git", *c], cwd=ROOT, check=True)
         run("config", "user.name", "stockwatch")
