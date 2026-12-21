@@ -97,8 +97,10 @@ class EntsoePowerTest(unittest.TestCase):
         params, start, end = self.window("price")
         doc = price_doc(price_ts("PT60M", [(1, 50), (2, 60)]) + price_ts("PT15M", [(1, 49.5), (2, -3.2), (5, 61)]))
         out = m.parse_price(doc, params, start, end)
-        self.assertEqual([p[1] for p in out["points"]], [15, 15, 15])
-        self.assertEqual(out["points"][1], ["2026-12-21T00:15:00Z", 15, -3.2])
+        pts = out["points"]  # A03: each price holds to the next point
+        self.assertEqual((len(pts), {p[1] for p in pts}), (96, {15}))
+        self.assertEqual(pts[1], ["2026-12-21T00:15:00Z", 15, -3.2])
+        self.assertEqual([p[2] for p in pts[:5]], [49.5, -3.2, -3.2, -3.2, 61])
         with self.assertRaises(ValueError):
             m.parse_price(price_doc(price_ts("PT60M", [(1, 50)], cur="NOK")), params, start, end)
         with self.assertRaises(ValueError):
@@ -109,7 +111,17 @@ class EntsoePowerTest(unittest.TestCase):
         main = price_ts("PT60M", [(1, 50)])
         extra = price_ts("PT60M", [(1, 70)]).replace("<curveType>", "<classificationSequence_AttributeInstanceComponent.position>2</classificationSequence_AttributeInstanceComponent.position><curveType>")
         out = m.parse_price(price_doc(main + extra), params, start, end)
-        self.assertEqual(out["points"], [["2026-12-21T00:00:00Z", 60, 50.0]])
+        self.assertEqual({p[2] for p in out["points"]}, {50.0})
+        self.assertEqual(len(out["points"]), 24)
+
+    def test_a03_blocks_expand_to_next_point_and_period_end(self):
+        params, start, end = self.window("generation")
+        ts = gen_ts("B14", values=((1, 4000), (3, 4100), (23, 4200))).replace("<curveType>A01", "<curveType>A03")
+        out = m.parse_generation(gl("A75", "A16", ts), params, start, end)["types"]["B14"]["points"]
+        self.assertEqual([p[2] for p in out], [4000, 4000] + [4100] * 20 + [4200] * 2)
+        bad = gen_ts("B14", values=((2, 1),)).replace("<curveType>A01", "<curveType>A03")
+        with self.assertRaises(ValueError):
+            m.parse_generation(gl("A75", "A16", bad), params, start, end)
 
     def test_server_error_retried_once_client_error_not(self):
         calls = []

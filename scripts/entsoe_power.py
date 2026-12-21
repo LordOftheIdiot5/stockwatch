@@ -35,24 +35,36 @@ MAX_POINTS = 96 * 2 + 8  # two days at 15 minutes, with room for a clock change
 
 
 def _points(ts, value_tag, start, end, low, high):
-    """[[startUtc, minutes, value], ...] for one TimeSeries; reported points only."""
+    """[[startUtc, minutes, value], ...] for one TimeSeries.
+
+    A01: one point per interval, gaps stay gaps. A03 (variable-sized blocks, ENTSO-E's
+    compressed form): a point's value holds for every interval up to the next point in
+    its Period, and the last point holds to the Period's end.
+    """
+    blocks = (ts.findtext("curveType") or "A01") == "A03"
     out = {}
     for a, minutes, count, p in base.periods(ts):
-        seen = set()
+        values = {}
         for point in p.findall("Point"):
             i = int(point.findtext("position") or "")
-            if i < 1 or i > count or i in seen:
+            if i < 1 or i > count or i in values:
                 raise ValueError("position")
-            seen.add(i)
             value = Decimal(point.findtext(value_tag) or "")
             if not value.is_finite() or value < low or value > high:
                 raise ValueError("value")
-            t = a + (i - 1) * timedelta(minutes=minutes)
-            if start <= t < end:
-                key = base.stamp(t)
-                if key in out and out[key][2] != float(value):
-                    raise ValueError("overlap")
-                out[key] = [key, minutes, float(value)]
+            values[i] = float(value)
+        positions = sorted(values)
+        if blocks and positions and positions[0] != 1:
+            raise ValueError("a03_start")
+        for n, i in enumerate(positions):
+            stop = (positions[n + 1] if n + 1 < len(positions) else count + 1) if blocks else i + 1
+            for j in range(i, stop):
+                t = a + (j - 1) * timedelta(minutes=minutes)
+                if start <= t < end:
+                    key = base.stamp(t)
+                    if key in out and out[key][2] != values[i]:
+                        raise ValueError("overlap")
+                    out[key] = [key, minutes, values[i]]
     return out
 
 
@@ -212,8 +224,8 @@ def collect(token, now=None, reader=base.read):
             "termsUrl": base.TERMS, "rights": RIGHTS,
             "purpose": "Backup for Nordl One when Fingrid (Finland) or Energinet (Denmark) are unavailable or late.",
             "knownGaps": "Denmark generation by type: ENTSO-E returned no data for DK1/DK2 even over 7 days (checked 21 Dec 2026); kept in the plan so it fills in if ENTSO-E resumes.",
-            "changes": "UTC, MW and EUR/MWh; points are [startUtc, resolution minutes, value]; reported points only, "
-                       "A03 not expanded, gaps stay gaps. Load and generation: the last 48 hours to the start of the "
+            "changes": "UTC, MW and EUR/MWh; points are [startUtc, resolution minutes, value]. A01 curves: reported "
+                       "points only, gaps stay gaps. A03 curves expanded per ENTSO-E: a value holds to the next point in its period. Load and generation: the last 48 hours to the start of the "
                        "current hour. Prices: today and tomorrow when published; finest resolution kept.",
             "okSeries": ok, "zones": zones}
 
