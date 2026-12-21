@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-21T10:38:30.398094+00:00",
+  "attemptedAt": "2026-12-21T11:07:01.440748+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -269,7 +269,7 @@
     {
       "id": "web-bd483cfc90d9a31310c74a423c3671efa6491f9a2bee4d5f286b1d126e67fa15",
       "company": "exotec",
-      "date": "2026-12-19T15:10:15+00:00",
+      "date": "2026-12-19T15:10:16+00:00",
       "category": "General",
       "title": "Skypod showroom opens in Seoul at Exotec’s second demo center in Asia",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc21rcnlqcFJUeTFmWVcyUUpjbVIzSVU2dnFBbHhZY2ZQeWk4N0VLVnAzRDdTdFVCbUR5TllXN2JXZTJBM3VqTExCQ19PRUNZSE8zYlpDYVlhTUFBSnRCVlp6cVBNS2hMRVZORFFjM3oteXlWc2o4TmNoazRnTDhaeWtYNFFnRkxoVkJyOTRVNmt6M192ZFQtSzZEdmN6eE9TeWc?oc=5",
@@ -1336,148 +1336,140 @@
   ],
   "coverage": {
     "neura": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 8,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 6,
+      "retainedReferences": 8
     },
     "agile": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 7,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 7
     },
     "sitegeist": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 503
+      "retainedReferences": 0
     },
     "sit": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 503
+      "retainedReferences": 0
     },
     "anybotics": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 4,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 4
     },
     "exotec": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 9,
+      "retainedReferences": 15
     },
     "saga": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 3,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "retainedReferences": 3
     },
     "wandercraft": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 3,
-      "httpStatus": 503
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 3
     },
     "1x": {
-      "status": "provider_skipped_after_error",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "robco": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 2,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "lovable": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 3,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "mistral": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "helsing": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 1,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "monumental": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "iceye": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "quantum-systems": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "alice-bob": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "rocsys": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "lely": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "reetec": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "lkab": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 15,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "sykehusbygg-hf": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "bane-nor-sf": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     },
     "consto": {
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "httpStatus": 503
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
