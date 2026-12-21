@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-21T16:07:03.432609+00:00",
+  "attemptedAt": "2026-12-21T17:08:08.810529+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1361,49 +1361,42 @@
       "retainedReferences": 4
     },
     "exotec": {
-      "status": "provider_http_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 9,
+      "retainedReferences": 15
     },
     "saga": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 3,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
+      "retainedReferences": 3
     },
     "wandercraft": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 3,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 3
     },
     "1x": {
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
-      "retainedReferences": 0,
-      "httpStatus": 429
+      "retainedReferences": 0
     },
     "robco": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 2,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
+      "retainedReferences": 2
     },
     "lovable": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 3,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
+      "retainedReferences": 3
     },
     "mistral": {
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
-      "retainedReferences": 15,
-      "httpStatus": 429
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
+      "retainedReferences": 15
     },
     "helsing": {
-      "status": "provider_skipped_after_error",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
       "retainedReferences": 1,
       "httpStatus": 429

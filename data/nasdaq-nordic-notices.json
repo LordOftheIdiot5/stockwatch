@@ -1,27 +1,71 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-21T16:07:12Z",
+  "generated": "2026-12-21T17:08:21Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-21T16:07:12Z",
-      "lastSuccess": "2026-12-21T16:07:12Z",
+      "lastAttempt": "2026-12-21T17:08:21Z",
+      "lastSuccess": "2026-12-21T17:08:21Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-21T16:07:12Z",
-      "lastSuccess": "2026-12-21T16:07:12Z",
+      "lastAttempt": "2026-12-21T17:08:21Z",
+      "lastSuccess": "2026-12-21T17:08:21Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:49348f549d76324d63751882eab9005228f3c038d0f1277edb49c788c0fda519",
+      "title": "Nasdaq announces Semi-annual changes to First North 25™ Index",
+      "published": "2026-12-21T17:00:00Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b3ede5196a2d4746f8c6fc3857dc54bcf&lang=en&src=rss",
+      "feed": "nordicInvestorNews",
+      "category": "Nordic investor & press releases",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:44380175175c9afb8a7cfa9006e7496c81a5c7422890941738ef9f8afb5e51f7",
+      "title": "Standard Exercise - Swedish Stock (VSURE)",
+      "published": "2026-12-21T16:58:42Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b96a0888fb09ac2785f6a6522cc9675ff&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:28214647581e5afe03cf7ba99d5d8ea096035660ed0f071cbe2cc283ee2879c7",
+      "title": "Derivatives - New Strikes Stock Products 249/26",
+      "published": "2026-12-21T16:39:50Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=bcbc815713bd8b9539c6911e8544ffdd4&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
+    {
+      "id": "nasdaq:646a84da50b4383bb73642e6c6a0a543f95d43e158e86786ffae2e00e64f6695",
+      "title": "OMXS30 Daily Options Expiration Value 138/26",
+      "published": "2026-12-21T16:37:21Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b08b9163ff2db5351e7779dc83fc7bd3d&lang=en&src=rss",
+      "feed": "nordicExchangeNotices",
+      "category": "Nordic exchange notices",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:ead69d9c7ada779463788c8ecf968b428e1e106fbfd100ad9dcfcbd7794ad042",
       "title": "Risk Management 26/26: Collateral List Update",
