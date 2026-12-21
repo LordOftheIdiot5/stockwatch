@@ -1,5 +1,7 @@
 # ENTSO-E power backup for Nordl One (Finland, Denmark): actual load, generation by type, day-ahead prices.
-# Every three hours; publishes data/entsoe-power-v1.json, then starts pages.yml to redeploy. Started by the Nordl scheduler
+# Same run: ENTSO-E Europe grid (load and generation for 39 areas, physical flows on 68 borders), the second source
+# for the Europe grid layer. Every three hours; publishes data/entsoe-power-v1.json and data/entsoe-europe-v1.json,
+# then starts pages.yml to redeploy. Started by the Nordl scheduler
 # (ops/scheduler/jobs.json in nordl.dev); the cron below stays as a fallback. On any other branch, or with
 # probe=true, and on pull requests, it only collects and prints a summary: nothing is written or published.
 name: ENTSO-E power backup
@@ -15,7 +17,9 @@ on:
   pull_request:
     paths:
       - scripts/entsoe_power.py
+      - scripts/entsoe_europe.py
       - tests/test_entsoe_power.py
+      - tests/test_entsoe_europe.py
       - .github/workflows/entsoe-power.yml
 permissions:
   actions: write   # start pages.yml after publishing (a GITHUB_TOKEN push starts no workflows)
@@ -26,7 +30,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -39,13 +43,18 @@ jobs:
         env:
           STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
         working-directory: scripts
-        run: python entsoe_power.py --probe
+        run: |
+          python entsoe_power.py --probe
+          python entsoe_europe.py --probe
       - name: Collect
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
         env:
           STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
         working-directory: scripts
-        run: python entsoe_power.py
+        run: |
+          python entsoe_power.py
+          # The Europe file is a second source: its failure must never hold back the FI/DK backup above.
+          python entsoe_europe.py || echo "::warning::ENTSO-E Europe not refreshed; previous file kept"
       - name: Commit without racing the market scanner
         id: publish
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
