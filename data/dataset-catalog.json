@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T12:40:38Z",
+  "generated": "2026-12-21T12:54:19Z",
   "datasets": [
     {
       "name": "European issuer directory",
@@ -50,18 +50,6 @@
       "license": "Original scanner telemetry"
     },
     {
-      "name": "ENTSO-E power backup (Finland, Denmark)",
-      "path": "data/entsoe-power-v1.json",
-      "records": 3044,
-      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
-    },
-    {
-      "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
-      "path": "data/entsoe-europe-v1.json",
-      "records": 9634,
-      "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
-    },
-    {
       "name": "Official macroeconomic and FX observations",
       "path": "data/open-data.json",
       "records": 34,
@@ -88,7 +76,7 @@
     {
       "name": "ENTSO-E open energy reference series",
       "path": "data/entsoe-open.json",
-      "records": 2003,
+      "records": 2565,
       "license": "CC BY 4.0; selected load forecasts, physical flows, imbalance prices and transmission unavailability; ENTSO-E Transparency Platform"
     },
     {
@@ -114,6 +102,18 @@
       "path": "data/free-research.json",
       "records": 35472,
       "license": "Per-dataset source terms; Comtrade preview metadata only"
+    },
+    {
+      "name": "ENTSO-E power backup (Finland, Denmark)",
+      "path": "data/entsoe-power-v1.json",
+      "records": 3332,
+      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
+      "path": "data/entsoe-europe-v1.json",
+      "records": 10742,
+      "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
     }
   ]
 }
