@@ -33,6 +33,11 @@ try:
             nav.get_by_text("Class A",exact=False).click()
             page.locator("a[aria-current=page][href^='?id=registry']").wait_for()
             assert "Class A" in page.locator("#cp-lede").inner_text()
+            for security,expected in [("XCSE:CARL%20B","Class B"),("XSTO:SEB%20C","Class C"),("XHEL:STERV","Class R")]:
+                page.goto(preview+"?id=ref:"+security)
+                selected=page.locator("nav[aria-label='Company tools'] a[aria-current=page]")
+                selected.wait_for(timeout=7000)
+                assert expected in selected.inner_text(),selected.inner_text()
             page.goto(preview)
             page.wait_for_function("document.querySelector('#cp-lede').textContent.includes('1 delisted')")
             page.goto(base+"company.html?ticker=NOVO-B.CO")

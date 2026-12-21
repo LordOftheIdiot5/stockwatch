@@ -96,9 +96,10 @@ function validEvents(projection){
 const exitFor=(issuer,id)=>issuer.listingEvents?.find(e=>e.listingId===id&&Date.parse(e.effective)<=Date.now());
 const endedIssuer=u=>u.issuer.listingIds.length>0&&u.issuer.listingIds.every(id=>exitFor(u.issuer,id));
 function shareName(security){
-  const symbol=security.c?.ticker||security.symbol||(!security.id.includes(":")?security.id:"");
+  const symbol=security.c?.ticker||security.symbol||(/^(ref|grid):/.test(security.id)?security.id.split(":").at(-1):!security.id.includes(":")?security.id:"");
   const name=security.name||"";
-  const tag=/(?:^|[ -])([AB])(?:\.\w+| SHS)?$/i.exec(symbol)||/(?:[- ](?:CLASS )?)([AB])(?: SHS)?$/i.exec(name);
+  const tag=/(?:^|[ -])([ABCR])(?:\.\w+| SHS| SHARES)?$/i.exec(symbol)||/(?:[- ](?:CLASS )?)([ABCR])(?: SHS| SHARES)?$/i.exec(name);
+  if(/ — preferred$/i.test(name))return "Preferred · "+(symbol||name);
   if(tag)return "Class "+tag[1].toUpperCase()+(symbol?" · "+symbol:"");
   return symbol||name||security.id;
 }
