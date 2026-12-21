@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "attemptedAt": "2026-12-21T04:35:38.597525+00:00",
+  "attemptedAt": "2026-12-21T05:06:49.941852+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -87,6 +87,17 @@
       "title": "NEURA Robotics Plans Aragón Physical AI Gym and Model Zone",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQcHh1NmtGc1RjQVBpakV1MnpRcGltUmtRcHRKOWVSeUZTV0IwVlZnRDVqRlpzS2Rsa1lNTVM2em5pc2dndGloUzNPaW44SEpFQW9ETUlfMDBtamt2dTNyR0ZRd0FLRjFkMlZUVUxmWGVpR0RzbGFPSHpMc0VWaDNMcVhjNGt3QTg?oc=5",
       "publisher": "Unite.AI",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-6c87fd2407f3fad1d7cc33239ff5df7597460b3cb83deb10290bf2925ff56a3e",
+      "company": "agile",
+      "date": "2026-12-20T15:20:42+00:00",
+      "category": "General",
+      "title": "SoftBank Leads $500 Million Round in Agile Robots at $8.5 Billion Valuation",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5JN0UzRGw3UWZQQkxZaU1fUktrenBnVDlfc1hla0JiRDVDWUE4SUs0YTNxTjJnelgyX2hmUS12Z0pCajNSRElnZWRvMURBS2hpaGVfTExQZzFfbkVmZUxpdHB6QmVJLWIwcXZQNU83cXdQSzJHZ3c?oc=5",
+      "publisher": "BigGo Finance",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1342,8 +1353,8 @@
     },
     "agile": {
       "status": "named_references_observed",
-      "freshNamedReferences": 1,
-      "retainedReferences": 7
+      "freshNamedReferences": 2,
+      "retainedReferences": 8
     },
     "sitegeist": {
       "status": "no_usable_results_or_unconfirmed",
@@ -1421,39 +1432,46 @@
       "retainedReferences": 15
     },
     "rocsys": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lely": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "reetec": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "lkab": {
-      "status": "named_references_observed",
-      "freshNamedReferences": 5,
-      "retainedReferences": 15
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 15,
+      "httpStatus": 429
     },
     "sykehusbygg-hf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "bane-nor-sf": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     },
     "consto": {
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
