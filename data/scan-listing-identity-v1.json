@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-18T11:07:26Z",
+ "generated": "2026-12-21T01:08:32Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -212,6 +212,16 @@
    "shareClassFIGI": "BBG00732K0F7",
    "directoryName": "CAMURUS AB",
    "directoryTicker": "CAMX",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "CDLR.OL",
+   "mic": "XOSL",
+   "figi": "BBG02625CTN8",
+   "compositeFIGI": "BBG025BH8089",
+   "shareClassFIGI": "BBG025BH80B5",
+   "directoryName": "CADELER PLC",
+   "directoryTicker": "CDLR",
    "match": "exact_mic_ticker_and_name"
   },
   {
@@ -1127,11 +1137,6 @@
    "reason": "no_directory_record"
   },
   {
-   "listingId": "CADLR.OL",
-   "mic": "XOSL",
-   "reason": "no_directory_record"
-  },
-  {
    "listingId": "CAF.MC",
    "mic": "XMAD",
    "reason": "venue_not_in_directory"
@@ -1395,6 +1400,6 @@
  "coverage": {
   "listings": 173,
   "mic": 173,
-  "figi": 104
+  "figi": 105
  }
 }

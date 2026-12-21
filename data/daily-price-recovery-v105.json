@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-21T01:00:16+00:00",
+  "generated": "2026-12-21T01:19:14+00:00",
   "comparisonDate": "2026-12-18",
   "totalListings": 500,
   "candidates": [
@@ -6091,6 +6091,24 @@
       ]
     },
     {
+      "id": "1913.HK",
+      "name": "Prada",
+      "venue": "HKSE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-21",
+      "lastSavedKind": "scanner",
+      "quality": "unconfirmed",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": true,
+      "reasons": [
+        "monitored_source_quality_unconfirmed",
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
       "id": "TISG.MI",
       "name": "The Italian Sea Group",
       "venue": "Milan",
@@ -6104,24 +6122,6 @@
       "needsDailyVerification": true,
       "reasons": [
         "monitored_source_quality_no_volume",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "CADLR.OL",
-      "name": "Cadeler",
-      "venue": "Oslo",
-      "group": "monitored",
-      "lastSavedDate": "2026-11-05",
-      "lastSavedKind": "scanner",
-      "quality": "older",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "older_than_comparison_date",
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]
@@ -6555,23 +6555,6 @@
       ]
     },
     {
-      "id": "1913.HK",
-      "name": "Prada",
-      "venue": "HKSE",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-18",
-      "lastSavedKind": "scanner",
-      "quality": "comparable",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": false,
-      "reasons": [
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
       "id": "KCR.HE",
       "name": "Konecranes",
       "venue": "Helsinki",
@@ -6863,6 +6846,23 @@
     {
       "id": "BONHR.OL",
       "name": "Bonheur",
+      "venue": "Oslo",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-18",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "CDLR.OL",
+      "name": "Cadeler",
       "venue": "Oslo",
       "group": "monitored",
       "lastSavedDate": "2026-12-18",

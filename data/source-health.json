@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-21T01:02:49Z",
-  "latestScan": "2026-12-21T01:00:16+00:00",
+  "generated": "2026-12-21T01:21:27Z",
+  "latestScan": "2026-12-21T01:19:14+00:00",
   "scanAgeHours": 0.04,
-  "contextAgeHours": 0.04,
+  "contextAgeHours": 0.35,
   "priceFreshness": {
     "comparisonDate": "2026-12-18",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 162,
-      "older": 2,
+      "comparable": 161,
+      "older": 1,
       "no_volume": 1,
-      "unconfirmed": 3,
+      "unconfirmed": 5,
       "unavailable": 5
     },
     "total": 173,
@@ -26,12 +26,12 @@
     "micProvided": 37,
     "micMissing": 136,
     "ageCalendarDays": {
-      "targetDate": 163,
+      "targetDate": 162,
       "oneDay": 0,
       "twoToThreeDays": 0,
       "fourToSevenDays": 0,
-      "eightPlusDays": 2,
-      "unknownOrFuture": 3
+      "eightPlusDays": 1,
+      "unknownOrFuture": 5
     },
     "byExchange": [
       {
@@ -147,19 +147,19 @@
         "retainedTargetDate": 0,
         "micProvided": 2,
         "quality": {
-          "comparable": 3,
-          "unconfirmed": 0,
+          "comparable": 1,
+          "unconfirmed": 2,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 3,
+          "targetDate": 1,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 0
+          "unknownOrFuture": 2
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -428,23 +428,23 @@
         "name": "Oslo",
         "tracked": 46,
         "priced": 46,
-        "reported": 45,
-        "retained": 1,
+        "reported": 46,
+        "retained": 0,
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
-          "comparable": 45,
+          "comparable": 46,
           "unconfirmed": 0,
-          "older": 1,
+          "older": 0,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 45,
+          "targetDate": 46,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
-          "eightPlusDays": 1,
+          "eightPlusDays": 0,
           "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
@@ -716,8 +716,7 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-18",
     "outcomes": {
-      "reported": 166,
-      "insufficient_history": 1,
+      "reported": 167,
       "currency_mismatch": 1,
       "no_usable_chart": 5
     },
@@ -768,8 +767,7 @@
         "no_usable_chart": 1
       },
       "Oslo": {
-        "reported": 45,
-        "insufficient_history": 1
+        "reported": 46
       },
       "Paris": {
         "reported": 10
@@ -810,16 +808,16 @@
       "tracked": 173,
       "counts": {
         "chartUnavailable": 5,
-        "barBeforeTarget": 1,
-        "barOnTarget": 164,
-        "barAfterTarget": 3,
+        "barBeforeTarget": 0,
+        "barOnTarget": 163,
+        "barAfterTarget": 5,
         "invalidTimestamp": 0,
         "localDateDiffersUtc": 0,
-        "localDateBeforeTarget": 1,
-        "localDateOnTarget": 164,
-        "localDateAfterTarget": 3,
+        "localDateBeforeTarget": 0,
+        "localDateOnTarget": 163,
+        "localDateAfterTarget": 5,
         "unknownExchangeTimezone": 0,
-        "barOlderThanRetained": 1,
+        "barOlderThanRetained": 0,
         "retainedTargetDateDespiteOlderBar": 0,
         "sameProviderRecovery": 0,
         "currencyMismatch": 1
@@ -939,17 +937,17 @@
           "name": "HKSE",
           "tracked": 3,
           "providerUtcEarliest": "2026-12-18",
-          "providerUtcLatest": "2026-12-18",
+          "providerUtcLatest": "2026-12-21",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 3,
-            "barAfterTarget": 0,
+            "barOnTarget": 1,
+            "barAfterTarget": 2,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 3,
-            "localDateAfterTarget": 0,
+            "localDateOnTarget": 1,
+            "localDateAfterTarget": 2,
             "unknownExchangeTimezone": 0,
             "barOlderThanRetained": 0,
             "retainedTargetDateDespiteOlderBar": 0,
@@ -1158,20 +1156,20 @@
         {
           "name": "Oslo",
           "tracked": 46,
-          "providerUtcEarliest": "2026-11-04",
+          "providerUtcEarliest": "2026-12-18",
           "providerUtcLatest": "2026-12-18",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 1,
-            "barOnTarget": 45,
+            "barBeforeTarget": 0,
+            "barOnTarget": 46,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 1,
-            "localDateOnTarget": 45,
+            "localDateBeforeTarget": 0,
+            "localDateOnTarget": 46,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 1,
+            "barOlderThanRetained": 0,
             "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
@@ -1588,7 +1586,7 @@
       "missing": 1
     }
   ],
-  "storedStories": 57,
+  "storedStories": 62,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
@@ -1649,16 +1647,16 @@
     }
   },
   "newsQuality": {
-    "total": 6539,
-    "relevant": 4112,
+    "total": 6548,
+    "relevant": 4121,
     "review": 2123,
     "duplicates": 383,
     "issuerLinked": 557,
-    "namedReferences": 3859,
+    "namedReferences": 3868,
     "withheldFromIssuerEvents": 2123,
     "identityTiers": {
       "issuer_verified": 557,
-      "named_reference": 3859,
+      "named_reference": 3868,
       "review_candidate": 2123
     },
     "driverClassification": {
@@ -1680,8 +1678,8 @@
       "Guidance": 125,
       "Contracts": 666,
       "Capital & ownership": 30,
-      "Management": 268,
-      "General": 4588
+      "Management": 269,
+      "General": 4596
     }
   },
   "secFilings": {
