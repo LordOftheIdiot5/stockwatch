@@ -251,3 +251,41 @@ class ExpandedDiscovery(unittest.TestCase):
             entity.update(change)
             self.assertNotIn("lei", run())
             entity.update(old)
+
+    def test_rotation_covers_large_population_and_preserves_a_same_day_replay(self):
+        from datetime import timedelta
+        news = [item(f"DOF signs with Partner{n:03} Limited") for n in range(187)]
+        seen, looked = set(), set()
+        prior = None
+        for day in range(10):
+            when = date(2026,12,15) + timedelta(days=day)
+            doc = f.build(news[::-1], IDX, prior, FakeNet({}), 90, 25, today=when)
+            keys = {x["key"] for x in doc["items"]}
+            self.assertEqual((len(keys), doc["cycle"]["deferred"]), (50,137))
+            self.assertLessEqual(doc["lookups"],25)
+            replay = f.build(news, IDX, doc, FakeNet({}), 90, 0, today=when)
+            self.assertEqual(keys, {x["key"] for x in replay["items"]})
+            seen.update(keys)
+            looked.update(doc["resolutions"])
+            prior = doc
+        self.assertEqual(len(seen),187)
+        self.assertEqual(len(looked),187)
+
+    def test_official_response_rejoins_page_and_removed_names_expire(self):
+        news = [item(f"DOF signs with Partner{n:03} Limited") for n in range(120)]
+        old = self.build(news)
+        old["resolutions"]["PARTNER119"] = dict(lei="official",status="needs_human",registrationNumber="123")
+        doc = f.build(news[1:], IDX, old, FakeNet({}), 90, 0, today=date(2026,12,16), official_leis={"official"})
+        keys = {x["key"] for x in doc["items"]}
+        self.assertIn("PARTNER119",keys)
+        self.assertNotIn("PARTNER000",keys)
+        self.assertEqual(doc["cycle"]["eligible"],119)
+        self.assertFalse(any(x.get("verification") for x in doc["items"]))
+        empty = f.build(news,IDX,doc,FakeNet({}),90,0,today=date(2027,8,1))
+        self.assertEqual((empty["items"],empty["resolutions"]),([],{}))
+
+    def test_international_forms_are_only_candidates(self):
+        names = ["Example Energia S.A.B. de C.V.", "Grid Labs Sp. z o.o.", "Hikari K.K.", "Rete Verde S.r.l."]
+        doc = self.build([item("DOF partners with " + name) for name in names])
+        self.assertEqual({x["name"] for x in doc["items"]},set(names))
+        self.assertTrue(all(x["resolution"]["status"]=="pending" for x in doc["items"]))

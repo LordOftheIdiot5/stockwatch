@@ -202,3 +202,21 @@ test('international formatting can hold a duplicate but cannot authorize a join'
   assert.equal(await run(),'needs_human');
  }
 });
+
+test('Canadian federal issuer requires recent SEC foreign filing plus domestic ISIN and US exchange',async()=>{
+ const {officialSources}=await import('../scripts/onboarding_verifier.mjs');
+ const {item,row}=fixture(true);
+ const identity={country:'CA',registrationNumber:'123456-7',isin:'CA7800871021'};
+ Object.assign(item.resolution,identity);
+ Object.assign(row,identity,{legalName:item.name,mic:'XNYS',cik:'0000000123',sic:'7370',
+   incorporation:'Z4',foreignForm:'40-F',foreignDate:'2026-12-10',
+   sourceUrl:'https://data.sec.gov/submissions/CIK0000000123.json',evidence:['https://www.sec.gov/files/company_tickers_exchange.json']});
+ const feed={origin:'https://data.sec.gov',license:'https://www.sec.gov/about/webmaster-frequently-asked-questions',
+   mic:'XNYS',publicReferenceAllowed:true,authority:'regulator',records:[row]};
+ const run=async change=>(await screen([item],[],officialSources({schema:1,generated:asOf,
+   sources:[{...feed,records:[{...row,...change}]}]},now),now))[0].status;
+ assert.equal(await run({}),'listed');
+ for(const change of [{incorporation:'CA'},{isin:'US0378331005'},{foreignDate:'2026-12-16'},
+   {foreignDate:'2026-02-01'},{foreignDate:'2026-11-31'},{foreignForm:'10-Q'},{registrationNumber:'1234567'},
+   {symbol:'A.B'},{securityType:'ADR'},{evidence:[]}])assert.equal(await run(change),'needs_human');
+});
