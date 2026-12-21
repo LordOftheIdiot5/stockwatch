@@ -195,6 +195,15 @@ def collect(token, now=None, reader=base.read):
                 ok += 1
             except base.NoData:
                 row["status"] = "no_data"
+                if kind == "generation":
+                    # Denmark's per-type actuals can reach ENTSO-E days late: one wider look back.
+                    wide = end - timedelta(days=7)
+                    try:
+                        row.update(parser(_read_retry(reader, params, token, wide, end), params, wide, end))
+                        row.update(status="ok", startUtc=base.stamp(wide), lookbackDays=7)
+                        ok += 1
+                    except Exception:
+                        pass
             except urllib.error.HTTPError as e:
                 row.update(status="unavailable", httpStatus=int(e.code))
                 if e.code in (401, 403, 429):
