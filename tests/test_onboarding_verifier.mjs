@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {screen,verifyQueue} from '../scripts/onboarding_verifier.mjs';
+import {screen,verifyQueue,reviewDirectory} from '../scripts/onboarding_verifier.mjs';
 import {verifyRegistry} from '../scripts/verify_onboarding_registry.mjs';
 import {generateKeyPairSync,sign} from 'node:crypto';
 import {canonicalBytes,digest} from '../worker/onboarding/identity.js';
@@ -105,4 +105,43 @@ test('Japan requires explicit EDINET status with an exact issuer key and credit'
  assert.equal(await run(feed),'unlisted');
  for(const change of [{credit:null},{records:[{...row,listingStatus:''}]},{records:[{...row,symbol:'JP'}]},
    {records:[{...row,sourceDate:'2025-01-01'}]}])assert.equal(await run({...feed,...change}),'needs_human');
+});
+
+test('review compares the full matching directory and signed pending additions',async()=>{
+  const {item,source}=fixture(true);
+  const verified={generation:5,payloadHash:'hash'};
+  const coverage={generation:5,total:1,listed:0,unlisted:1};
+  const rows=[{id:'one',kind:'unlisted',name:'First',aliases:['Fjordlys Kraft']}];
+  const doc={schema:1,...verified,coverage,companies:rows};
+  const all=reviewDirectory(doc,verified,coverage,[{name:'Second'}]);
+  assert.equal(all.length,2);
+  assert.equal((await screen([item],all,[source],now))[0].reason,'Possible existing company');
+  for(const changed of [{generation:4},{payloadHash:'old'},{companies:[]},
+                        {companies:[{...rows[0],kind:'listed'}]}])
+    assert.throws(()=>reviewDirectory({...doc,...changed},verified,coverage,[]));
+});
+
+test('registration formats are country-specific and still need exact independent proof',async()=>{
+  for (const [country,number] of [['DE','HRB 126492'],['AT','76023z']]) {
+    const {item,row,source}=fixture(true);
+    Object.assign(item.resolution,{country,registrationNumber:number});
+    Object.assign(row,{country,registrationNumber:number});
+    const result=async()=> (await screen([item],[],[source],now))[0].status;
+    assert.equal(await result(),'listed');
+    row.registrationNumber=number+'1';
+    assert.equal(await result(),'needs_human');
+    row.registrationNumber=number;
+    row.country=item.resolution.country='NO';
+    assert.equal(await result(),'needs_human');
+  }
+});
+
+test('BSP cannot be proposed twice even when the name or listing changes',async()=>{
+  const {item}=fixture(true);
+  Object.assign(item.resolution,{legalName:'BENDING SPOONS S.P.A.',country:'IT',isin:'IT0005717696',
+    registrationNumber:'08931860962',lei:'8156003EE5CFCCBBEB31'});
+  item.name='Bending Spoons S.p.A.';
+  for(const existing of [{name:'Bending Spoons S.p.A.'},{name:'Earlier name',isin:item.resolution.isin},
+                         {name:'Other',lei:item.resolution.lei}])
+    assert.equal((await screen([item],[existing],[],now))[0].reason,'Possible existing company');
 });
