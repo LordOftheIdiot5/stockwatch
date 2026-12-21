@@ -1,6 +1,12 @@
 {
-  "generated": "2026-12-21T04:23:54Z",
+  "generated": "2026-12-21T04:36:03Z",
   "datasets": [
+    {
+      "name": "ENTSO-E power backup (Finland, Denmark)",
+      "path": "data/entsoe-power-v1.json",
+      "records": 2267,
+      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
     {
       "name": "European issuer directory",
       "path": "data/issuer-identities.json",
@@ -28,7 +34,7 @@
     {
       "name": "Historical article index",
       "path": "data/news-store/index.json",
-      "records": 6568,
+      "records": 6569,
       "license": "Git-backed source-linked metadata; inspect original publisher terms"
     },
     {
@@ -48,12 +54,6 @@
       "path": "data/source-health.json",
       "records": 173,
       "license": "Original scanner telemetry"
-    },
-    {
-      "name": "ENTSO-E power backup (Finland, Denmark)",
-      "path": "data/entsoe-power-v1.json",
-      "records": 2267,
-      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
     }
   ]
 }
