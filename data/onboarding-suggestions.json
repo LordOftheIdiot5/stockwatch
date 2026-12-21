@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-21T09:54:33+00:00",
+ "generated": "2026-12-21T21:26:49+00:00",
  "windowDays": 90,
  "lookups": 0,
  "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. HQ checks verified legal identities, independent listing status and publication rights before admission.",
@@ -757,74 +757,20 @@
     "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
     "status": "needs_human",
     "isin": "US8029122046",
-    "reason": "incomplete or stale legal identity"
+    "reason": "identity or status evidence insufficient"
    }
   }
  ],
  "resolutions": {
-  "AMPLITUDE ENERGY": {
-   "registrationStatus": "LAPSED",
-   "lei": "261700Y30XMDCWR50Z59",
-   "legalName": "AMPLITUDE ENERGY LIMITED",
-   "country": "AU",
-   "registrationNumber": "096 170 295",
-   "checkedAt": "2026-12-21T08:03:48+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
-   "status": "listed",
-   "isin": "AU0000361909"
-  },
-  "THULE MARINE": {
+  "DISCOVERY MINING": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:03:50+00:00"
+   "checkedAt": "2026-12-21T08:04:30+00:00"
   },
-  "AEROVEL": {
+  "CENTREPOINT ALLIANCE": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:03:52+00:00"
-  },
-  "ALSO": {
-   "registrationStatus": "ISSUED",
-   "lei": "529900ACS8A6PTQI6141",
-   "legalName": "ALSO Holding AG",
-   "country": "CH",
-   "registrationNumber": "CHE100000259",
-   "checkedAt": "2026-12-16T00:22:02+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/529900ACS8A6PTQI6141",
-   "status": "listed",
-   "isin": "CH0024590272"
-  },
-  "AMERICAN DIGITAL": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:03:54+00:00"
-  },
-  "DECA CABLES": {
-   "registrationStatus": "LAPSED",
-   "lei": "549300MEQXPY90J6FZ63",
-   "legalName": "Deca Cables Inc.",
-   "country": "CA",
-   "registrationNumber": "1311372",
-   "checkedAt": "2026-12-21T08:04:02+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/549300MEQXPY90J6FZ63",
-   "status": "needs_human",
-   "reason": "Listing status needs independent evidence"
-  },
-  "FEDERATED HERMES": {
-   "registrationStatus": "ISSUED",
-   "lei": "R05X5UQ874RGFF7HHD84",
-   "legalName": "FEDERATED HERMES, INC.",
-   "country": "US",
-   "registrationNumber": "119660",
-   "checkedAt": "2026-12-21T08:04:09+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/R05X5UQ874RGFF7HHD84",
-   "status": "listed",
-   "isin": "US3142111034"
-  },
-  "VIETTEL EQUIPMENT MANUFACTURING": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:04:22+00:00"
+   "checkedAt": "2026-12-21T08:04:28+00:00"
   },
   "WILLIS LEASE FINANCE": {
    "registrationStatus": "LAPSED",
@@ -838,102 +784,10 @@
    "ambiguousSecurities": true,
    "reason": "Incomplete instrument mapping"
   },
-  "CENTREPOINT ALLIANCE": {
+  "VIETTEL EQUIPMENT MANUFACTURING": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:04:28+00:00"
-  },
-  "DISCOVERY MINING": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:04:30+00:00"
-  },
-  "SAPUTO": {
-   "registrationStatus": "ISSUED",
-   "lei": "549300HH4U1DPY0TBT90",
-   "legalName": "SAPUTO INC.",
-   "country": "CA",
-   "registrationNumber": "283373-5",
-   "checkedAt": "2026-12-16T00:22:17+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
-   "status": "listed",
-   "isin": "US8029122046"
-  },
-  "ITALIAN SEA GROUP S P A": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:04:12+00:00"
-  },
-  "ADROIT INFOTECH": {
-   "registrationStatus": "ISSUED",
-   "lei": "335800S1CIVTP7GWM592",
-   "legalName": "ADROIT INFOTECH LIMITED",
-   "country": "IN",
-   "registrationNumber": "L72300TG1990PLC011129",
-   "checkedAt": "2026-12-16T00:21:58+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/335800S1CIVTP7GWM592",
-   "status": "needs_human",
-   "reason": "Listing status needs independent evidence"
-  },
-  "KISTEFOS": {
-   "registrationStatus": "ISSUED",
-   "lei": "5967007LIEEXZXGL1C83",
-   "legalName": "KISTEFOS AS",
-   "country": "NO",
-   "registrationNumber": "951 408 743",
-   "checkedAt": "2026-12-21T08:04:12+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/5967007LIEEXZXGL1C83",
-   "status": "needs_human",
-   "ambiguousSecurities": true,
-   "reason": "Incomplete instrument mapping"
-  },
-  "BREKER VERIFICATION SYSTEMS": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:03:58+00:00"
-  },
-  "BYD ENERGY STORAGE": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:03:59+00:00"
-  },
-  "CHINA MERCHANTS HEAVY INDUSTRY JIANGSU": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:04:00+00:00"
-  },
-  "DELTAMARIN": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:04:04+00:00"
-  },
-  "DNV": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:04:05+00:00"
-  },
-  "EVERLLENCE": {
-   "registrationStatus": "ISSUED",
-   "lei": "5299004CXTCZTR2LD739",
-   "legalName": "Everllence SE",
-   "country": "DE",
-   "registrationNumber": "HRB 22056",
-   "checkedAt": "2026-12-21T08:04:07+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/5299004CXTCZTR2LD739",
-   "status": "needs_human",
-   "ambiguousSecurities": true,
-   "reason": "Incomplete instrument mapping"
-  },
-  "LIFE FLIGHT NETWORK": {
-   "registrationStatus": "LAPSED",
-   "lei": "549300II4W8JHIDYUF17",
-   "legalName": "Life Flight Network, LLC",
-   "country": "US",
-   "registrationNumber": null,
-   "checkedAt": "2026-12-21T08:04:15+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/549300II4W8JHIDYUF17",
-   "status": "needs_human",
-   "reason": "GLEIF has no registration number"
+   "checkedAt": "2026-12-21T08:04:22+00:00"
   },
   "VERBUND": {
    "registrationStatus": "ISSUED",
@@ -947,11 +801,6 @@
    "ambiguousSecurities": true,
    "reason": "Multiple share identifiers"
   },
-  "AARSLEFF HOLDING A S": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T08:04:27+00:00"
-  },
   "LPX": {
    "registrationStatus": "LAPSED",
    "lei": "254900HJIXQ2JOMEXL76",
@@ -962,6 +811,140 @@
    "sourceUrl": "https://search.gleif.org/#/record/254900HJIXQ2JOMEXL76",
    "status": "needs_human",
    "reason": "Listing status needs independent evidence"
+  },
+  "LIFE FLIGHT NETWORK": {
+   "registrationStatus": "LAPSED",
+   "lei": "549300II4W8JHIDYUF17",
+   "legalName": "Life Flight Network, LLC",
+   "country": "US",
+   "registrationNumber": null,
+   "checkedAt": "2026-12-21T08:04:15+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/549300II4W8JHIDYUF17",
+   "status": "needs_human",
+   "reason": "GLEIF has no registration number"
+  },
+  "KISTEFOS": {
+   "registrationStatus": "ISSUED",
+   "lei": "5967007LIEEXZXGL1C83",
+   "legalName": "KISTEFOS AS",
+   "country": "NO",
+   "registrationNumber": "951 408 743",
+   "checkedAt": "2026-12-21T08:04:12+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/5967007LIEEXZXGL1C83",
+   "status": "needs_human",
+   "ambiguousSecurities": true,
+   "reason": "Incomplete instrument mapping"
+  },
+  "ITALIAN SEA GROUP S P A": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:04:12+00:00"
+  },
+  "FEDERATED HERMES": {
+   "registrationStatus": "ISSUED",
+   "lei": "R05X5UQ874RGFF7HHD84",
+   "legalName": "FEDERATED HERMES, INC.",
+   "country": "US",
+   "registrationNumber": "119660",
+   "checkedAt": "2026-12-21T08:04:09+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/R05X5UQ874RGFF7HHD84",
+   "status": "listed",
+   "isin": "US3142111034"
+  },
+  "EVERLLENCE": {
+   "registrationStatus": "ISSUED",
+   "lei": "5299004CXTCZTR2LD739",
+   "legalName": "Everllence SE",
+   "country": "DE",
+   "registrationNumber": "HRB 22056",
+   "checkedAt": "2026-12-21T08:04:07+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/5299004CXTCZTR2LD739",
+   "status": "needs_human",
+   "ambiguousSecurities": true,
+   "reason": "Incomplete instrument mapping"
+  },
+  "DNV": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:04:05+00:00"
+  },
+  "DELTAMARIN": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:04:04+00:00"
+  },
+  "DECA CABLES": {
+   "registrationStatus": "LAPSED",
+   "lei": "549300MEQXPY90J6FZ63",
+   "legalName": "Deca Cables Inc.",
+   "country": "CA",
+   "registrationNumber": "1311372",
+   "checkedAt": "2026-12-21T08:04:02+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/549300MEQXPY90J6FZ63",
+   "status": "needs_human",
+   "reason": "Listing status needs independent evidence"
+  },
+  "CHINA MERCHANTS HEAVY INDUSTRY JIANGSU": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:04:00+00:00"
+  },
+  "BYD ENERGY STORAGE": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:03:59+00:00"
+  },
+  "BREKER VERIFICATION SYSTEMS": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:03:58+00:00"
+  },
+  "AMERICAN DIGITAL": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:03:54+00:00"
+  },
+  "AEROVEL": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:03:52+00:00"
+  },
+  "THULE MARINE": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:03:50+00:00"
+  },
+  "AMPLITUDE ENERGY": {
+   "registrationStatus": "LAPSED",
+   "lei": "261700Y30XMDCWR50Z59",
+   "legalName": "AMPLITUDE ENERGY LIMITED",
+   "country": "AU",
+   "registrationNumber": "096 170 295",
+   "checkedAt": "2026-12-21T08:03:48+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
+   "status": "listed",
+   "isin": "AU0000361909"
+  },
+  "TRAFIKVERKET": {
+   "registrationStatus": "ISSUED",
+   "lei": "549300SZWUZNW051EX70",
+   "legalName": "Trafikverket",
+   "country": "SE",
+   "registrationNumber": "2021006297",
+   "checkedAt": "2026-12-21T05:56:24+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/549300SZWUZNW051EX70",
+   "status": "needs_human",
+   "reason": "Listing status needs independent evidence"
+  },
+  "FREEPORT MCMORAN MINERAL PROPERTIES CANADA": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T05:56:14+00:00"
+  },
+  "AURORA MINERALS": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T05:56:07+00:00"
   },
   "DAMPSKIBSSELSKABET NORDEN A S": {
    "registrationStatus": "ISSUED",
@@ -974,27 +957,51 @@
    "status": "listed",
    "isin": "DK0060083210"
   },
-  "AURORA MINERALS": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T05:56:07+00:00"
-  },
-  "FREEPORT MCMORAN MINERAL PROPERTIES CANADA": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-21T05:56:14+00:00"
-  },
-  "TRAFIKVERKET": {
+  "SAPUTO": {
    "registrationStatus": "ISSUED",
-   "lei": "549300SZWUZNW051EX70",
-   "legalName": "Trafikverket",
-   "country": "SE",
-   "registrationNumber": "2021006297",
-   "checkedAt": "2026-12-21T05:56:24+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/549300SZWUZNW051EX70",
+   "lei": "549300HH4U1DPY0TBT90",
+   "legalName": "SAPUTO INC.",
+   "country": "CA",
+   "registrationNumber": "283373-5",
+   "checkedAt": "2026-12-16T00:22:17+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
+   "status": "listed",
+   "isin": "US8029122046"
+  },
+  "ALSO": {
+   "registrationStatus": "ISSUED",
+   "lei": "529900ACS8A6PTQI6141",
+   "legalName": "ALSO Holding AG",
+   "country": "CH",
+   "registrationNumber": "CHE100000259",
+   "checkedAt": "2026-12-16T00:22:02+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/529900ACS8A6PTQI6141",
+   "status": "listed",
+   "isin": "CH0024590272"
+  },
+  "ADROIT INFOTECH": {
+   "registrationStatus": "ISSUED",
+   "lei": "335800S1CIVTP7GWM592",
+   "legalName": "ADROIT INFOTECH LIMITED",
+   "country": "IN",
+   "registrationNumber": "L72300TG1990PLC011129",
+   "checkedAt": "2026-12-16T00:21:58+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/335800S1CIVTP7GWM592",
    "status": "needs_human",
    "reason": "Listing status needs independent evidence"
+  },
+  "AARSLEFF HOLDING A S": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:04:27+00:00"
   }
+ },
+ "cycle": {
+  "date": "2026-12-21",
+  "eligible": 28,
+  "deferred": 0,
+  "after": "",
+  "lookupAfter": ""
  },
  "registryPayloadHash": "0fd8ea62f5a825b975f9cdff28c5f9172ba4fa916e0ea177c04b8dbde076c31b",
  "registryGeneration": 47
