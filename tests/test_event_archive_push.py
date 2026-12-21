@@ -79,6 +79,21 @@ class EventArchivePush(unittest.TestCase):
 
 
 
+    def test_malformed_event_fields_cannot_break_the_news_archive(self):
+        item = {"id": "a", "ticker": "A", "eventTaxonomyVersion": 1,
+                "eventTypes": [{"type": "block_sale", "basis": "sale"}]}
+        for key, value in [("eventTypes", None), ("eventTypes", [{"type": []}]),
+                           ("eventTaxonomyVersion", True), ("ticker", " " * 3),
+                           ("id", "n" * 513), ("ticker", "A" * 41)]:
+            self.assertEqual(build_event_rows([{**item, key: value}]), [])
+        from push_archive import main
+        with patch.dict("os.environ", {"STOCKWATCH_ARCHIVE_URL": "https://example.test/api/news/ingest",
+                                      "STOCKWATCH_ARCHIVE_TOKEN": "a" * 64}), \
+             patch("push_archive.load_items", return_value=[item]), \
+             patch("push_archive.post_batches", return_value=1), \
+             patch("push_archive.build_event_rows", side_effect=AssertionError("not enabled")):
+            self.assertEqual(main([]), 0)
+
     def test_existing_archive_upload_does_not_enable_event_writes(self):
         from push_archive import main
         item = {"id": "a", "ticker": "A", "eventTaxonomyVersion": 1,

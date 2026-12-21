@@ -253,7 +253,7 @@ Do not code a live adapter against a guessed source. Candidate sources must firs
 Proposed collector quality gates: exact source fixture replay; identity matching confidence; same-holder alias collision tests; multiple share classes; nominee/custodian preservation; denominator changes; threshold-only filings; corrections and late filings; missing percentages; stale snapshots; pagination/cursor continuity; source outage; rights revocation; idempotent retry; and per-task receipts. Only after these pass should an owner-approved capability entitlement and bounded collection run be considered.
 
 
-### M. Ownership API contract (code candidate; source activation remains blocked)
+### M. Ownership API contract (private candidate, subject to the access controls in section P)
 
 The existing Stockwatch Worker now has code-candidate routes for the ownership schema:
 - `POST /api/ownership/ingest`: requires the existing `NEWS_INGEST_TOKEN`; validates holder role, issuer ID, shares/percentage, denominator, ISO as-of date, source ID/HTTPS URL, rights-policy ID, confidence and timestamps; caps payload size and batch count; deduplicates by immutable observation ID; writes bounded batches to `ownership_observations`.
@@ -300,3 +300,13 @@ During review of `scripts/scan.py`, found that the existing `ROUTINE` suppressio
 Corrective change in this branch: `is_routine()` now exempts recognized major-holding and PDMR notice phrases (English and Nordic variants) before applying generic routine suppression. Genuine routine buyback tallies, financial calendars and interest-rate fixings remain suppressed. The event taxonomy adds `major_holding_notification`; it is included in the D1 allowlist, Worker validator and archive uploader. It records the disclosure as an event only; it does not fabricate holder quantities/percentages or create an ownership observation from a headline.
 
 Regression coverage: positive cases for English major-holdings, Norwegian flagging, Swedish flaggningsmeddelande, Finnish liputusilmoitus and PDMR notifications; negative controls preserve suppression of actual routine reports. This is a high-priority completeness fix for the ownership collector plan. Exact-head CI is required before acceptance.
+
+### P. SW593 private integration review, 21 December 2026
+
+**Release boundary.** The event and ownership routes remain off unless `MARKET_INTELLIGENCE_ENABLED=1`. No setting or production migration was applied. A separate Owner decision is required for activation, schema changes and any new credential. After activation, ingestion still requires the existing archive credential. GET requests require a separate server-side `MARKET_REVIEW_TOKEN`. An absent or reused credential denies reads. Keep both out of browsers and public dashboards. A source URL or rights label on a row does not grant publication rights.
+
+**Data checks.** Keep the news upload independent of optional event classification. In review, check invalid dates, multilingual batch sizes, conflicting IDs in one submission and replay against the actual SQLite schema. Acknowledgements count accepted input rows. Replaying a previously stored ID keeps its original record. Corrections need a new ID and a reference to the original. Nominee positions do not establish beneficial ownership.
+
+**Integration.** The failed directory proof predates the rebuild in #607. Verify the combined tree against current main, including #591 profiles and the issuer directory test. Do not copy stale directory snapshots from the feature branch. The existing watchlist and My Companies proposal remain separate from this private API. No new issuer is admitted by this change.
+
+**Rollback.** Keep the feature off and continue ordinary news uploads without the event flag. If a later release fails, restore the prior Worker and retain data for review. Do not reverse migrations automatically.

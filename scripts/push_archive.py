@@ -75,26 +75,39 @@ EVENT_TYPES = {
 MAX_EVENTS_PER_BATCH = 200
 
 
+def _event_text(value, limit):
+    """Match the Worker's UTF-16 length limits before sending a batch."""
+    if not isinstance(value, str) or not value.strip():
+        return False
+    try:
+        return len(value.encode('utf-16-le')) <= 2 * limit
+    except UnicodeEncodeError:
+        return False
+
+
 def build_event_rows(items, *, now=None):
     """Build idempotent event records from already-annotated archived news metadata."""
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     classified_at = now.isoformat(timespec='seconds').replace('+00:00', 'Z')
     rows = {}
     for item in items:
-        if not isinstance(item, dict) or not item.get('id') or not item.get('ticker'):
+        if not isinstance(item, dict) or not isinstance(item.get('eventTypes'), list):
+            continue
+        if not _event_text(item.get('id'), 512) or not _event_text(item.get('ticker'), 40):
             continue
         version = item.get('eventTaxonomyVersion')
-        if not isinstance(version, int) or version < 1:
+        if type(version) is not int or not 1 <= version <= 2**53 - 1:
             continue
         for event in item.get('eventTypes', []):
-            if not isinstance(event, dict) or event.get('type') not in EVENT_TYPES:
+            if (not isinstance(event, dict) or not isinstance(event.get('type'), str)
+                    or event['type'] not in EVENT_TYPES):
                 continue
             basis = event.get('basis')
-            if not isinstance(basis, str) or not basis.strip() or len(basis) > 500:
+            if not _event_text(basis, 500):
                 continue
             event_type = event['type']
             event_id = f"{item['id']}:{event_type}:v{version}"
-            if len(event_id) > 600:
+            if not _event_text(event_id, 600):
                 continue
             rows[event_id] = {
                 'eventId': event_id, 'newsItemId': item['id'], 'ticker': item['ticker'],
@@ -177,7 +190,8 @@ def main(argv=None, root=ROOT):
     if dest and (not dest.startswith('https://') or not dest.endswith('/api/news/ingest')):
         raise SystemExit('Archive endpoint must be an HTTPS /api/news/ingest URL')
     items = load_items(root, backfill=args.backfill)
-    event_rows = build_event_rows(items)
+    # A bad or future classifier record must not stop ordinary news uploads.
+    event_rows = build_event_rows(items) if args.dry_run or args.include_events else []
     if args.dry_run:
         news_total = sum(len(batch) for batch in pack_batches(items))
         event_total = sum(len(batch) for batch in pack_event_batches(event_rows))
