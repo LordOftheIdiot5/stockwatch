@@ -86,6 +86,7 @@ test('official directory sources have fixed hosts, licenses, date and listing sc
    mic:'XNAS',publicReferenceAllowed:true,authority:'regulator',records:[row]};
  const run=async f=>(await screen([item],[],officialSources({schema:1,generated:asOf,sources:[f]},now),now))[0].status;
  assert.equal(await run(feed),'listed');
+ assert.deepEqual(officialSources({schema:1,generated:asOf,sources:[feed,{...feed,publicReferenceAllowed:false}]},now),[]);
  for(const change of [{origin:'https://example.org'},{publicReferenceAllowed:false},{license:'unknown'},{authority:'exchange'},
    {records:[{...row,sourceUrl:'https://data.sec.gov/other'}]},{records:[{...row,registrationNumber:'00000000'}]},
    {records:[{...row,cik:'222'}]},{records:[{...row,legalName:'Wrong'}]}])assert.equal(await run({...feed,...change}),'needs_human');
@@ -144,4 +145,27 @@ test('BSP cannot be proposed twice even when the name or listing changes',async(
   for(const existing of [{name:'Bending Spoons S.p.A.'},{name:'Earlier name',isin:item.resolution.isin},
                          {name:'Other',lei:item.resolution.lei}])
     assert.equal((await screen([item],[existing],[],now))[0].reason,'Possible existing company');
+});
+
+test('both admission paths bind the exact current match and hold aliases and ambiguity',async()=>{
+ for(const listed of [true,false]){
+  const {item,row,source}=fixture(listed);
+  const run=async(items=[item],directory=[])=>(await screen(items,directory,[source],now))[0];
+  const first=await run();
+  assert.match(first.verification.matchHash,/^[a-f0-9]{64}$/);
+  assert.equal(first.verification.asOf,asOf);
+  row.asOf='2026-12-15T17:59:00Z';
+  assert.equal((await run()).verification.matchHash,first.verification.matchHash);
+  row.sourceUrl=origin+'/different';
+  assert.notEqual((await run()).verification.matchHash,first.verification.matchHash);
+  if(listed)assert.equal((await run([item],[{mic:'XOSL',symbol:'fjkr'}])).status,'needs_human');
+  const held=await run([item,{key:'other',name:'Fjordlys Kraft AS',resolution:{status:'pending'}}]);
+  assert.equal(held.status,'needs_human');
+  assert.equal(held.verification,undefined);
+  item.name='Fjordlys Kraft Holdings ASA';
+  assert.equal((await run()).status,'needs_human');
+  item.name=item.resolution.legalName;
+  item.resolution.ambiguousSecurities=true;
+  assert.equal((await run()).status,'needs_human');
+ }
 });

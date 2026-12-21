@@ -134,3 +134,71 @@ class Tagged(unittest.TestCase):
         items = [item("Amarc Resources Ltd. (TSXV:AHR): DOF partnership", ticker="DOFG.OL", name="DOF")]
         doc = f.build(items, IDX, None, net, 90, 25, today=date(2026, 12, 13))
         self.assertEqual(doc["items"][0]["resolution"]["status"], "needs_human")
+
+class IntakeSafety(unittest.TestCase):
+    def test_exact_listing_reference_suppresses_renamed_counterparty_only(self):
+        data = {"entities": [{"id":"a","name":"DOF"}, {"id":"b","name":"Different Brand","listingId":"ref:XSTO:ATCO A"}],
+                "relationships":[{"from":"a","to":"b","disclosedOn":"2026-12-10","subject":"deal",
+                                  "sourceUrl":"https://example.test/record","evidenceStatus":"issuer_disclosed"}]}
+        self.assertEqual(len(f.counterparties(data, IDX, "2026-11-01")), 1)
+        self.assertEqual(f.counterparties(data, dict(IDX, listing_ids={"ref:XSTO:ATCO A"}), "2026-11-01"), [])
+
+    def test_incomplete_identity_and_share_checks_never_mean_unlisted(self):
+        with self.assertRaises(ValueError):
+            f.complete_rows({"data": [], "meta":{"pagination":{"total":1}}}, 100)
+        with self.assertRaises(ValueError):
+            f.complete_rows({"data": [1], "links":{"next":"next-page"}}, 50)
+        from unittest.mock import Mock
+        for reply in [[], [{}], [{"warning":"No identifier found"}], [{"error":"limit"}]]:
+            net = Mock()
+            net.call.return_value = reply
+            with self.assertRaises(ValueError):
+                f.equity_isins(net, ["AU0000361909"])
+        with self.assertRaises(ValueError):
+            f.equity_isins(net, ["AU0000361909"]*31)
+
+    def test_unmatched_security_is_a_review_item_not_an_outage_or_unlisted(self):
+        class Missing(FakeNet):
+            def call(self, url, body=None):
+                if url == f.OPENFIGI:
+                    return [{"warning":"No identifier found."}]
+                return super().call(url, body)
+        net = Missing({"Firm":lei("fixture", "Firm AS", "NO", "123456789", ["NO0000000000"])})
+        result = f.resolve(net, {"key":"FIRM","name":"Firm AS"}, IDX)
+        self.assertEqual((result["status"], result["lei"]), ("needs_human", "fixture"))
+        self.assertTrue(result["ambiguousSecurities"])
+
+    def test_issuer_hint_narrows_search_but_does_not_confirm_exchange(self):
+        rec = lei("ID", "FEDERATED HERMES, INC.", "US", "123456", ["US0000000000"])
+        entity = rec["record"]["attributes"]["entity"]
+        entity["jurisdiction"] = "US-PA"
+        net = FakeNet({"Federated Hermes":rec})
+        lead = {"key":"FEDERATED HERMES","name":"Federated Hermes Inc",
+                "evidence":[{"headline":"Federated Hermes Inc (NYSE:FHI) News"}]}
+        result = f.resolve(net, lead, IDX)
+        self.assertIn("US-PA", net.calls[0])
+        self.assertEqual(result["status"], "listed")
+        self.assertNotIn("verification", result)
+        entity["jurisdiction"] = "US-NY"
+        self.assertNotIn("lei", f.resolve(net, lead, IDX))
+
+    def test_retry_older_misses_and_hold_future_or_malformed_cache(self):
+        at = f.datetime.now(f.timezone.utc)
+        for t in [(at - f.timedelta(days=4)).isoformat(), (at + f.timedelta(days=1)).isoformat(), None]:
+            self.assertTrue(f.stale({"status":"needs_human","checkedAt":t}))
+
+    def test_only_the_current_verifier_can_supply_a_receipt(self):
+        from unittest.mock import patch, Mock
+        import json
+        for kind in ("listed", "unlisted", "needs_human"):
+            row = {"key":"A", "resolution":{"status":"listed"}, "verification":{"matchHash":"stale"}}
+            current = {"key":"A", "status":kind, "reason":"checked"}
+            if kind != "needs_human":
+                current["verification"] = {"matchHash":"current", "asOf":"2026-12-17T05:30:00Z"}
+            answer = {"generation":47,"mode":"review","payloadHash":"hash","decisions":[current]}
+            with patch("sync_onboarding_registry.fetch_registry", return_value={}), \
+                 patch.object(f.subprocess, "run", return_value=Mock(returncode=0, stdout=json.dumps(answer))):
+                result = f.review_queue({"items":[row]})
+            self.assertEqual(result["registryPayloadHash"], "hash")
+            self.assertEqual(row.get("verification"), current.get("verification"))
+            self.assertEqual(row["resolution"]["status"], kind)
