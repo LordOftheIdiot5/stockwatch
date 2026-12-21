@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
 <link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
 <link rel="stylesheet" href="sw2/news-v2.css?v=n01">
-<link rel="stylesheet" href="sw2/company-v2.css?v=c01">
-<link rel="stylesheet" href="sw2/stocks-v2.css?v=s01">
+<link rel="stylesheet" href="sw2/company-v2.css?v=c03">
+<link rel="stylesheet" href="sw2/stocks-v2.css?v=s02">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -76,17 +76,17 @@
     <section class="pg-head" aria-labelledby="pg-title">
       <p class="nk-label" id="st-date">Markets</p>
       <h1 id="pg-title">Stocks &amp; sectors</h1>
-      <p class="sw2-lede" id="st-lede">Every tracked listing in one screener.</p>
+      <p class="sw2-lede" id="st-lede">Listed and unlisted companies in one screener.</p>
     </section>
     <div class="st-sectors" id="st-sectors" role="group" aria-label="Sectors"></div>
     <form class="nw-filters" id="st-filters" role="search" aria-label="Screen stocks">
       <label class="nw-q"><span class="sw2-sr">Search</span><input type="search" id="st-q" placeholder="Search a company, ticker or ISIN…" autocomplete="off"></label>
       <label><span>Exchange</span><select id="st-venue"><option value="">All exchanges</option></select></label>
       <label><span>Sector</span><select id="st-sector"><option value="">All sectors</option></select></label>
-      <label><span>Prices</span><select id="st-cov"><option value="">All listings</option><option value="scan">Daily price (hourly scan)</option><option value="ms">Other dated prices</option><option value="none">No saved price</option></select></label>
+      <label><span>Prices</span><select id="st-cov"><option value="">All companies</option><option value="scan">Daily price (hourly scan)</option><option value="ms">Other dated prices</option><option value="none">No saved price</option></select></label>
     </form>
     <div class="sw2-chips" id="st-quick" role="group" aria-label="Quick screens">
-      <button type="button" data-q="" aria-pressed="true">All</button><button type="button" data-q="move3">Moves ≥ 3%</button><button type="button" data-q="sigma2">Unusual (2σ+)</button><button type="button" data-q="vol">Volume ≥ 2.5×</button><button type="button" data-q="news">News this week</button><button type="button" data-q="fund">Annual figures</button><button type="button" data-q="fav">★ My watchlist</button>
+      <button type="button" data-q="" aria-pressed="true">All</button><button type="button" data-q="new">New companies · 30 days</button><button type="button" data-q="move3">Moves ≥ 3%</button><button type="button" data-q="sigma2">Unusual (2σ+)</button><button type="button" data-q="vol">Volume ≥ 2.5×</button><button type="button" data-q="news">News this week</button><button type="button" data-q="fund">Annual figures</button><button type="button" data-q="fav">★ My watchlist</button>
     </div>
     <p class="nw-count" id="st-count" aria-live="polite">Loading…</p>
     <div class="cp-table-wrap"><table class="cp-table st-table"><thead><tr>
@@ -110,6 +110,6 @@
   </main>
 </div>
 <script src="sw2/menu-v2.js?v=intelmap01"></script>
-<script type="module" src="sw2/stocks-v2.js?v=2h10"></script>
+<script type="module" src="sw2/stocks-v2.js?v=2h10-intel591"></script>
 </body>
 </html>
