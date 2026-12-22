@@ -1,5 +1,5 @@
 import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=2h4";
-import { intelligence, connectionIndex } from "./company-intelligence.js?v=2h4";
+import { intelligence, connectionIndex } from "./company-intelligence.js?v=sw78";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
@@ -187,7 +187,7 @@ function renderCompany(u, all, news, d) {
   const actions=`<nav class="cp-actions" aria-label="Company tools">
     <button class="nk-button" id="cp-save" type="button"></button>
     <a class="sw2-more" href="#company-brief">Company brief</a>
-    <a class="sw2-more" href="#intelligence-map">Intelligence map</a>
+    <a class="sw2-more" href="#intelligence-map">Intelligence map</a> <a class="sw2-more" href="#cp-ownership">Ownership</a>
     <a class="sw2-more" href="workspace-v2.html">My watchlist</a>
     <a class="sw2-more" href="terminal-v2.html?tab=co&amp;c=${encodeURIComponent(u.id)}">Compare</a>
     <a class="sw2-more" href="briefings-v2.html">Daily and weekly briefings</a>
@@ -259,7 +259,7 @@ function renderCompany(u, all, news, d) {
     button.textContent=saved?"★ Saved to watchlist":"☆ Save to watchlist";
   };
   button.onclick=()=>{favorites.toggle(u.id);refresh()};refresh();
-  if(["#intelligence-map","#company-brief"].includes(location.hash)){
+  if(["#intelligence-map","#company-brief","#cp-ownership"].includes(location.hash)){
     const section=$(location.hash.slice(1));
     section.focus({preventScroll:true});
     section.scrollIntoView({block:"start",behavior:"instant"});
