@@ -590,30 +590,73 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
                     workers: int = 12) -> dict[str, list[dict]]:
     """Run monitored searches while respecting the shared RSS backoff."""
     from concurrent.futures import ThreadPoolExecutor
-    from news_universe import NewsGate, ROOT, shared_news_pause, _runner_pause_path
+    import hashlib
+    from news_universe import (NewsGate, ROOT, shared_news_pause, _runner_pause_path,
+                               first_queue, load, primary_receipt_path, rotate_ids)
 
     now = datetime.now(timezone.utc)
     gate = NewsGate(now, lambda: datetime.now(timezone.utc))
     jobs = [(name, locale) for name, locales in queries for locale in locales]
     out: dict[str, list[dict]] = {name: [] for name, _ in queries}
 
+    path = primary_receipt_path()
+    previous = load(ROOT / "data/news-universe/index.json", {}) if path else {}
+    prior = previous.get("primarySearch", {})
+    # Opaque keys keep search phrases out of the public progress record.
+    lookup = {hashlib.sha256(json.dumps(job).encode()).hexdigest(): job for job in jobs}
+    order = rotate_ids(lookup, prior.get("rotation", []))
+    attempted, successful, nonempty = [], 0, 0
+
+    def report(status):
+        if not path:
+            return
+        consumed = set(attempted)
+        record = {"status": status, "at": now.isoformat(), "throttled": bool(gate.until),
+                  "attempted": len(attempted), "succeeded": successful,
+                  "empty": successful - nonempty, "deferred": len(order) - len(attempted),
+                  "rotation": [key for key in order if key not in consumed] + attempted}
+        if successful:
+            record["lastSuccess"] = now.isoformat()
+        elif prior.get("lastSuccess"):
+            record["lastSuccess"] = prior["lastSuccess"]
+        path.write_text(json.dumps(record), encoding="utf-8")
+
     if shared_news_pause(ROOT, now):
+        report('cooldown')
         print("News searches deferred during the provider cooldown")
         return out
 
-    def one(job: tuple[str, str]) -> tuple[str, list[dict]]:
-        name, locale = job
+    if path and first_queue(previous) != "primary":
+        report("queued")
+        return out
+
+    def one(key):
+        name, locale = lookup[key]
         try:
-            return name, gate.call(strict_news, name, count, locale) or []
+            return gate.call(strict_news, name, count, locale)
         except Exception:
-            return name, []
+            return False
 
     def strict_news(name, limit, locale):
-        return news(name, limit, locale, strict=True)
+        result = news(name, limit, locale, strict=True)
+        if not isinstance(result, list) or not all(isinstance(item, dict) for item in result):
+            raise ValueError("Invalid news response")
+        return result
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        for name, items in pool.map(one, jobs):
-            out[name].extend(items)
+    # Keep a rolling window on scheduled scans. Do not retry a throttled feed
+    # or rotate work that never reached the provider.
+    selected = order[:80] if path else order
+    with ThreadPoolExecutor(max_workers=min(workers, 2)) as pool:
+        for key, items in zip(selected, pool.map(one, selected)):
+            if items is None:
+                continue
+            attempted.append(key)
+            if items is not False:
+                successful += 1
+                nonempty += bool(items)
+                out[lookup[key][0]].extend(items)
+    report("idle" if not attempted else "unavailable" if not successful else
+           "partial" if successful < len(attempted) or len(attempted) < len(order) else "complete")
     if gate.until:
         print("News provider requested a pause", gate.until.isoformat())
         marker = _runner_pause_path()

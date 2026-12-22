@@ -361,6 +361,58 @@ class OfficialEvidenceTests(unittest.TestCase):
             self.assertTrue(result["index"]["webResumeAfter"])
             self.assertEqual(nu.run(NOW,root,self.fail,feeds)["batch"],[])
 
+    def test_scheduled_search_fairness_and_real_attempt_counts(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        import os, sources
+        from datetime import timedelta
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,
+                {"GITHUB_ACTIONS":"true","GITHUB_RUN_ID":"12","RUNNER_TEMP":d}):
+            root = repo(d)
+            index = root / "data/news-universe/index.json"
+            unlisted = root / "data/unlisted-news-latest-n41.json"
+            jobs = [("Issuer %d" % i, ["en"]) for i in range(90)]
+            now = datetime.now(timezone.utc)
+            with patch.object(nu, "ROOT", root), patch.object(sources,"news",return_value=[]) as provider:
+                sources.news_everywhere(jobs,workers=1)
+                result = nu.run(now,root,web,lambda:[])["index"]
+                p = result["primarySearch"]
+                self.assertEqual((p["attempted"],p["deferred"],p["empty"]),(80,10,80))
+                self.assertNotIn("Issuer",json.dumps(p))
+                provider.reset_mock()
+                provider.side_effect = HTTPError("",429,"busy",{},None)
+                sources.news_everywhere(jobs,workers=1)
+                self.assertEqual(provider.call_args.args[0],"Issuer 80")
+                first = nu.run(now,root,self.fail,lambda:[])["index"]
+                self.assertEqual(first["nextSearchQueue"],"unlisted")
+                self.assertEqual(first["primarySearch"]["attempted"],1)
+                self.assertEqual(first["primarySearch"]["lastSuccess"], p["lastSuccess"])
+                sources.news_everywhere(jobs,workers=1)
+                waiting = nu.run(now,root,self.fail,lambda:[])["index"]
+                self.assertEqual(waiting["nextSearchQueue"],"unlisted")
+                self.assertEqual(waiting["primarySearch"]["status"],"cooldown")
+                # New job after deadline. Unlisted gets the first chance.
+                nu._runner_pause_path().unlink()
+                waiting.pop("webResumeAfter")
+                index.write_text(json.dumps(waiting))
+                sources.news_everywhere(jobs,workers=1)
+                self.assertEqual(provider.call_count,1)
+                unlisted.write_text(json.dumps({"provider":{"attempted":1,
+                    "resumeAfter":(now+timedelta(minutes=30)).isoformat()}}))
+                second = nu.run(now,root,self.fail,lambda:[])["index"]
+                self.assertEqual(second["nextSearchQueue"],"rotating")
+                second.pop("webResumeAfter")
+                index.write_text(json.dumps(second))
+                unlisted.write_text(json.dumps({"provider":{"status":"queued","attempted":0}}))
+                sources.news_everywhere(jobs,workers=1)
+                third = nu.run(now,root,web,lambda:[])["index"]
+                self.assertTrue(third["checkedOnce"])
+                self.assertEqual(third["nextSearchQueue"],"primary")
+                self.assertEqual(provider.call_count,1)
+                provider.side_effect=None
+                sources.news_everywhere(jobs,workers=1)
+                self.assertEqual(provider.call_args_list[1].args[0],"Issuer 81")
+
     def test_main_scanner_passes_cooldown_without_search_data(self):
         from unittest.mock import patch
         from urllib.error import HTTPError
