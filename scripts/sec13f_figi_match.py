@@ -77,6 +77,41 @@ def match(path,bridge,evidence=None):
     if not stats["sourceRows"]:raise ValueError("empty holdings archive")
     return {"source":SOURCE,"counts":dict(stats),"matchedListings":len(by_listing),"candidateListings":sum(r["status"]=="candidate" for r in bridge["records"]),"reportPeriods":dict(periods),"listingCounts":{k:dict(v) for k,v in sorted(by_listing.items())},"verifiedHoldings":0,"notice":"Candidate exact FIGI joins only. FIGI-level counts can overlap. Today's mapping is not proven for historical reporting dates. No ownership sum, manager ranking, position amounts or capital-flow inference."}
 
+def manager_review(evidence, as_of):
+    """Private 13F leads. Never treat a manager as a fund or sum overlapping rows."""
+    import re
+    from datetime import date
+    cutoff = date.fromisoformat(as_of)
+    filings, blocked, groups = defaultdict(set), set(), defaultdict(list)
+    for row in evidence:
+        cik = str(row["managerCIK"]).strip()
+        if not re.fullmatch("[0-9]{1,10}", cik) or not int(cik):
+            continue
+        period, filed = map(date.fromisoformat, (row["reportPeriod"], row["filingDate"]))
+        if filed > cutoff or period.strftime("%m%d") not in {"0331","0630","0930","1231"}:
+            continue
+        group = (cik.zfill(10), period.isoformat())
+        filings[group].add(row["accession"])
+        if (filed < period or not row["accession"] or row["form"] != "13F-HR"
+                or row["amendmentType"] or row["otherManagerReferencePresent"] is not False):
+            blocked.add(group)
+            continue
+        if (row["quantityType"] == "SH" and not row["putCall"] and row["sourceFIGI"]
+                and row["classification"] == "shareRowsWithoutOption"
+                and nonnegative(row["reportedQuantity"]) > 0):
+            groups[group, row["listingId"]].append(row)
+    result = []
+    for (group, listing), hits in sorted(groups.items()):
+        if group in blocked or len(filings[group]) != 1 or len(hits) != 1:
+            continue
+        r = hits[0]
+        result.append(dict(kind="manager_position", managerCIK=group[0], reportPeriod=group[1],
+                           listingId=listing, accession=r["accession"], filingDate=r["filingDate"],
+                           sourceFIGI=r["sourceFIGI"], sourceRowKey=r["sourceRowKey"],
+                           historicalIdentityVerified=False, reviewRequired=True))
+    return result
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--retain-private",action="store_true")
