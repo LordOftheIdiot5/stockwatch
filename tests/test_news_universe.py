@@ -243,6 +243,148 @@ class OfficialEvidenceTests(unittest.TestCase):
             self.assertIsNone(nu.official_match(c, nu.official_target(c), doc))
             e[field] = old
 
+    def test_complete_result_set_requires_one_exact_registration(self):
+        from copy import deepcopy
+        company = dict(self.private, name="Nord Tools AB", country="SE", members=["entity:SE:1234567890"])
+        target = nu.official_target(company)
+        doc = self.registry("")
+        item = doc["data"][0]
+        item["attributes"]["entity"].update(legalName={"name":"Nord Tools AB (publ)"},
+                                             jurisdiction="SE", registeredAs="123456-7890")
+        other = deepcopy(item)
+        other["attributes"]["entity"]["registeredAs"] = "123456-7891"
+        doc["meta"]["pagination"]["total"] = 2
+        doc["data"].insert(0, other)
+        self.assertTrue(nu.official_match(company, target, doc))
+        doc["meta"]["pagination"]["total"] = 3
+        self.assertIsNone(nu.official_match(company, target, doc))
+        doc["meta"]["pagination"]["total"] = 2
+        other["attributes"]["entity"]["registeredAs"] = "123456-7890"
+        self.assertIsNone(nu.official_match(company, target, doc))
+
+    def test_private_french_registration_cannot_confirm_a_listing(self):
+        company = dict(self.private, name="Essai SAS", country="FR", members=["entity:FR:812878742"])
+        row = dict(siren="812878742", nom_raison_sociale="ESSAI", etat_administratif="A",
+                   nature_juridique="5710",date_mise_a_jour="2026-10-10T00:00:00")
+        def check(data):
+            return nu.french_register_review(company, {"total_results":1,"results":[data]}, NOW.date())
+        self.assertEqual(check(row)["status"],"review_registration")
+        self.assertNotIn("listing",check(row))
+        for bad in (dict(siren="123456789"),dict(nom_raison_sociale="Different"),
+                    dict(nature_juridique="5720"),dict(etat_administratif="C"),dict(date_mise_a_jour="2099-01-01")):
+            self.assertIsNone(check(dict(row, **bad)))
+
+    def test_mixed_queue_and_separate_provider_outage(self):
+        from urllib.error import HTTPError
+        directory = {"companies":[self.listed,dict(self.listed,id="two",isin="US0378331005"),self.private]}
+        def outage(url):
+            if "brreg.no" in url:
+                return self.registry(url)
+            raise HTTPError(url,503,"retry",{},None)
+        report = nu.official_cycle(directory, {}, NOW, outage, 2)
+        self.assertEqual(report["records"]["unlisted:saga"]["status"], "matched")
+        self.assertEqual(report["records"]["two"]["status"], "queued")
+        self.assertEqual(report["records"]["eq"]["status"], "retry")
+        next_run = nu.official_cycle(directory, report, NOW, self.fail)
+        self.assertEqual(next_run["rotation"][0],"two")
+
+    def test_rss_cooldown_keeps_other_disclosures_running(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d)
+            (root/"data/unlisted-news-latest-n41.json").write_text(json.dumps({
+                "provider":{"resumeAfter":"2026-12-07T10:00:00Z"}}))
+            first = nu.run(NOW,root,self.fail,feeds)
+            self.assertEqual(first["batch"],[])
+            self.assertEqual(first["index"]["exchangeFetch"],"received")
+            self.assertEqual(first["index"]["queries"],{})
+            self.assertTrue(sum(first["added"].values()))
+
+    def test_polish_form_is_limited_to_the_exact_security(self):
+        company = dict(self.listed, name="Test S.A.", country="PL", mic="XWAR", isin="PLELEKT00016")
+        target = nu.official_target(company)
+        doc = self.registry("")
+        legal = doc["data"][0]["attributes"]["entity"]["legalName"]
+        legal["name"] = "TEST SPÓŁKA AKCYJNA"
+        self.assertTrue(nu.official_match(company, target, doc))
+        for bad in (dict(mic="XSTO"), dict(country="DE"), dict(name="Other S.A.")):
+            self.assertIsNone(nu.official_match(dict(company, **bad), target, doc))
+        legal["name"] = "TEST GROUP SPÓŁKA AKCYJNA"
+        self.assertIsNone(nu.official_match(company, target, doc))
+
+    def test_existing_listing_first_queue_does_not_starve_unlisted(self):
+        second = dict(self.listed, id="two", isin="US0378331005")
+        directory = {"companies":[self.listed,second,self.private]}
+        prior = {"rotation":["eq","two","unlisted:saga"]}
+        state = nu.official_cycle(directory, prior, NOW, self.registry, 2)
+        self.assertEqual(state["records"]["unlisted:saga"]["status"],"matched")
+        self.assertEqual(state["rotation"],["two"])
+
+    def test_official_notices_need_approved_page_unique_number_and_exact_entity(self):
+        company = dict(self.private, members=[], name="Saga Robotics")
+        page = "https://example.org/legal"
+        pages = {company["id"]:page}
+        def verify(text, lookup=self.registry, issuer=company, url=page):
+            return nu.review_issuer_notice(issuer,url,text,pages,lookup,NOW.date())
+        info = "Org.no: 916 922 140"
+        self.assertEqual(verify(info)["status"],"review_registration")
+        self.assertEqual(company["members"],[])
+        self.assertIsNone(verify(info,self.fail,url=page+"-fake"))
+        self.assertIsNone(verify(info+" SIREN: 123456789",self.fail))
+        self.assertIsNone(verify(info,self.fail,issuer=dict(company,kind="listed")))
+        self.assertIsNone(verify(info,self.fail,issuer=dict(company,country="FR")))
+        self.assertIsNone(verify(info,issuer=dict(company,name="Other")))
+        self.assertIsNone(verify("random 916 922 140",self.fail))
+        fr = dict(company,country=None,name="Atelier")
+        response = dict(total_results=1,results=[dict(siren="812878742",nom_raison_sociale="ATELIER",
+                        etat_administratif="A", nature_juridique="5710",date_mise_a_jour="2026-10-10")])
+        for prefix in ("(R.C.S.) de Paris sous le numéro ", "(RCS) under number "):
+            self.assertEqual(verify(prefix+"812 878 742",lambda url:response,fr)["status"],"review_registration")
+
+    def test_search_throttling_and_delayed_response(self):
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        calls = []
+        def limited(*args):
+            calls.append(args)
+            raise HTTPError("",429,"retry",{"Retry-After":"1800"},None)
+        gate = nu.NewsGate(NOW, lambda: NOW + timedelta(minutes=5))
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d)
+            batch = nu.universe(root)
+            outcomes = {}
+            nu.web_news(batch, limited, NOW, workers=1, outcomes=outcomes, gate=gate)
+            self.assertEqual(len(calls),1)
+            self.assertNotIn("complete",outcomes.values())
+            self.assertIn("deferred",outcomes.values())
+            self.assertEqual(gate.until, NOW+timedelta(minutes=35))
+            result = nu.run(NOW,root,limited,feeds)
+            self.assertTrue(result["index"]["webResumeAfter"])
+            self.assertEqual(nu.run(NOW,root,self.fail,feeds)["batch"],[])
+
+    def test_main_scanner_passes_cooldown_without_search_data(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        import os, sources
+        import unlisted_news_n41 as un
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,
+                {"GITHUB_ACTIONS":"true","GITHUB_RUN_ID":"12","RUNNER_TEMP":d}):
+            root = repo(d)
+            with patch.object(nu, "ROOT", root), patch.object(sources,"news",
+                    side_effect=HTTPError("",503,"busy",{},None)) as provider:
+                queries = [("one",["en"]),("two",["en"])]
+                sources.news_everywhere(queries,workers=1)
+                self.assertEqual(provider.call_count,1)
+                sources.news_everywhere(queries,workers=1)
+                self.assertEqual(provider.call_count,1)
+            now = datetime.now(timezone.utc)
+            deadline = nu.shared_news_pause(root, now)
+            self.assertGreater(deadline,now)
+            self.assertEqual(set(json.loads(nu._runner_pause_path().read_text())),{"until"})
+            reg={"companies":[{"id":"one","aliases":["one"]}]}
+            state = un.collect(reg,{},self.fail,now,shared_pause=deadline)
+            self.assertEqual(state["provider"]["attempted"],0)
+            self.assertNotIn("lastAttempt",state["coverage"]["one"])
+
     def test_expire_retry_and_conflict(self):
         from datetime import timedelta
         from company_history import registry_facts
@@ -270,9 +412,12 @@ class OfficialEvidenceTests(unittest.TestCase):
         first = nu.official_cycle(directory, {}, NOW, limited)
         self.assertEqual(first["records"]["eq"]["status"], "retry")
         paused = nu.official_cycle(directory, first, NOW+timedelta(hours=1), self.fail)
-        self.assertEqual(paused["rotation"][0], "unlisted:saga")
+        self.assertEqual(first["records"]["unlisted:saga"]["status"], "retry")
+        self.assertEqual(set(paused["rotation"]), {"unlisted:saga","eq"})
         resumed = nu.official_cycle(directory, paused, NOW+timedelta(hours=2), self.registry, 1)
-        self.assertEqual(resumed["records"]["unlisted:saga"]["status"], "matched")
+        self.assertEqual(resumed["records"]["eq"]["status"], "matched")
+        following = nu.official_cycle(directory, resumed, NOW+timedelta(hours=2), self.registry, 1)
+        self.assertEqual(following["records"]["unlisted:saga"]["status"], "matched")
 
     def test_full_directory_plus_1201_new_entries(self):
         original = nu.load(ROOT / "data/company-directory-v1.json", {})["companies"]

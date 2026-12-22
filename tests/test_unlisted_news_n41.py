@@ -2,7 +2,7 @@ import json
 import sys
 import unittest
 from urllib.error import HTTPError
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
@@ -51,10 +51,55 @@ class UnlistedNewsTests(unittest.TestCase):
         for i in range(26):
             reg["companies"].insert(0, {"id": "extra"+str(i), "aliases": ["New "+str(i)]})
             doc = n.collect(reg, json.loads(json.dumps(doc)),
-                            lambda name, **kw: calls.append(name) or [], NOW)
+                            lambda name, **kw: calls.append(name) or [], NOW+timedelta(hours=2))
         self.assertEqual(calls[:600], ["Business "+str(i) for i in range(600)])
         self.assertIn("New 0", calls)
         self.assertEqual(len(doc["coverage"]), 626)
+
+    def test_cooldown_and_first_recovered_request(self):
+        reg={"companies":[COMP,{"id":"other","aliases":["Other company"]}]}
+        first=n.collect(reg,{},lambda *a,**kw:[raw()],NOW)
+        def fail(*a,**kw):
+            raise HTTPError("",503,"busy",{"Retry-After":"7200"},None)
+        down=n.collect(reg,first,fail,NOW+timedelta(minutes=1))
+        paused=n.collect(reg,down,self.fail,NOW+timedelta(hours=1))
+        self.assertEqual(paused["rotation"],down["rotation"])
+        self.assertEqual(paused["items"],first["items"])
+        self.assertEqual(paused["provider"]["attempted"],0)
+        self.assertEqual(paused["coverage"]["sit"]["lastSuccess"],NOW.isoformat())
+        calls=[]
+        healed=n.collect(reg,paused,lambda name,**kw:calls.append(name) or [],NOW+timedelta(hours=3))
+        self.assertEqual(calls,["Other company","Swedish Implant Technology"])
+        self.assertEqual(healed["provider"]["status"],"recovered")
+        self.assertEqual(healed["coverage"]["sit"]["freshNamedReferences"],0)
+        self.assertEqual(healed["items"],first["items"])
+        self.assertEqual(healed["coverage"]["sit"]["lastSuccess"],(NOW+timedelta(hours=3)).isoformat())
+
+    def test_malformed_rss_and_duplicate_results(self):
+        import sources
+        from unittest.mock import patch
+        with patch.object(sources,"_get",return_value=b"<html/>"):
+            with self.assertRaises(ValueError):
+                sources.news("Test",strict=True)
+        with patch.object(sources,"_get",return_value=b"<rss><channel/></rss>"):
+            self.assertEqual(sources.news("Test",strict=True),[])
+        result=n.collect({"companies":[COMP]}, {},lambda *a,**kw:[raw(),raw()], NOW)
+        self.assertEqual(result["coverage"]["sit"]["freshNamedReferences"],1)
+
+    def test_partial_overload_then_timeout(self):
+        reg={"companies":[COMP,{"id":"other","aliases":["Other company"]}]}
+        def fetch(name, **kw):
+            if name=="Other company":
+                raise HTTPError("",429,"retry",{"Retry-After":"Thu, 26 Nov 2026 18:00:00 GMT"},None)
+            return [raw()]
+        result=n.collect(reg,{},fetch,NOW)
+        self.assertEqual(result["provider"]["status"],"partial")
+        paused=n.collect(reg,result,self.fail,NOW+timedelta(hours=23))
+        self.assertEqual(paused["provider"]["attempted"],0)
+        def timeout(*a,**kw): raise TimeoutError()
+        again=n.collect(reg,paused,timeout,NOW+timedelta(days=1))
+        self.assertEqual(again["provider"]["status"],"unavailable")
+        self.assertEqual(again["coverage"]["sit"]["lastSuccess"],NOW.isoformat())
 
     def test_changed_alias_drops_previous_references(self):
         first = n.collect({"companies":[COMP]}, {}, lambda *a, **k:[raw()], NOW)
