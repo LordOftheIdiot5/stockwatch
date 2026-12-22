@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T02:45:51+00:00",
+ "generated": "2026-12-22T02:58:44+00:00",
  "tickers": 174,
  "marketPct": 0.43,
  "marketSampleSize": 159,
@@ -8,11 +8,10 @@
  "priceDiagnostics": {
   "comparisonDate": "2026-12-21",
   "outcomes": {
-   "provider_older_session": 148,
+   "provider_older_session": 152,
    "reported": 16,
-   "no_usable_chart": 7,
-   "insufficient_history": 2,
-   "currency_mismatch": 1
+   "currency_mismatch": 1,
+   "no_usable_chart": 5
   },
   "byExchange": {
    "Amsterdam": {
@@ -62,9 +61,8 @@
     "no_usable_chart": 1
    },
    "Oslo": {
-    "provider_older_session": 44,
-    "reported": 1,
-    "insufficient_history": 1
+    "provider_older_session": 45,
+    "reported": 1
    },
    "Paris": {
     "provider_older_session": 10
@@ -73,10 +71,8 @@
     "provider_older_session": 2
    },
    "Stockholm": {
-    "provider_older_session": 39,
-    "insufficient_history": 1,
+    "provider_older_session": 41,
     "currency_mismatch": 1,
-    "no_usable_chart": 1,
     "reported": 1
    },
    "Swiss": {
@@ -89,9 +85,8 @@
     "provider_older_session": 3
    },
    "XETRA": {
-    "provider_older_session": 19,
-    "reported": 1,
-    "no_usable_chart": 1
+    "provider_older_session": 20,
+    "reported": 1
    },
    "XTSE": {
     "no_usable_chart": 1
@@ -109,18 +104,18 @@
    "comparisonDate": "2026-12-21",
    "tracked": 174,
    "counts": {
-    "chartUnavailable": 7,
-    "barBeforeTarget": 153,
-    "barOnTarget": 7,
+    "chartUnavailable": 5,
+    "barBeforeTarget": 157,
+    "barOnTarget": 5,
     "barAfterTarget": 7,
     "invalidTimestamp": 0,
     "localDateDiffersUtc": 0,
-    "localDateBeforeTarget": 153,
-    "localDateOnTarget": 7,
+    "localDateBeforeTarget": 157,
+    "localDateOnTarget": 5,
     "localDateAfterTarget": 7,
     "unknownExchangeTimezone": 0,
-    "barOlderThanRetained": 148,
-    "retainedTargetDateDespiteOlderBar": 148,
+    "barOlderThanRetained": 152,
+    "retainedTargetDateDespiteOlderBar": 152,
     "sameProviderRecovery": 0,
     "currencyMismatch": 1
    },
@@ -459,20 +454,20 @@
      "name": "Oslo",
      "tracked": 46,
      "providerUtcEarliest": "2026-12-18",
-     "providerUtcLatest": "2026-12-21",
+     "providerUtcLatest": "2026-12-18",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 45,
-      "barOnTarget": 1,
+      "barBeforeTarget": 46,
+      "barOnTarget": 0,
       "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 45,
-      "localDateOnTarget": 1,
+      "localDateBeforeTarget": 46,
+      "localDateOnTarget": 0,
       "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 44,
-      "retainedTargetDateDespiteOlderBar": 44,
+      "barOlderThanRetained": 45,
+      "retainedTargetDateDespiteOlderBar": 45,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -547,20 +542,20 @@
      "name": "Stockholm",
      "tracked": 43,
      "providerUtcEarliest": "2026-12-18",
-     "providerUtcLatest": "2026-12-21",
+     "providerUtcLatest": "2026-12-18",
      "counts": {
-      "chartUnavailable": 1,
-      "barBeforeTarget": 41,
-      "barOnTarget": 1,
+      "chartUnavailable": 0,
+      "barBeforeTarget": 43,
+      "barOnTarget": 0,
       "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 41,
-      "localDateOnTarget": 1,
+      "localDateBeforeTarget": 43,
+      "localDateOnTarget": 0,
       "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 39,
-      "retainedTargetDateDespiteOlderBar": 39,
+      "barOlderThanRetained": 41,
+      "retainedTargetDateDespiteOlderBar": 41,
       "sameProviderRecovery": 0,
       "currencyMismatch": 1
      }
@@ -615,18 +610,18 @@
      "providerUtcEarliest": "2026-12-18",
      "providerUtcLatest": "2026-12-18",
      "counts": {
-      "chartUnavailable": 1,
-      "barBeforeTarget": 20,
+      "chartUnavailable": 0,
+      "barBeforeTarget": 21,
       "barOnTarget": 0,
       "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 20,
+      "localDateBeforeTarget": 21,
       "localDateOnTarget": 0,
       "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 19,
-      "retainedTargetDateDespiteOlderBar": 19,
+      "barOlderThanRetained": 20,
+      "retainedTargetDateDespiteOlderBar": 20,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -714,80 +709,6 @@
   "sv"
  ],
  "companies": [
-  {
-   "ticker": "AUSS.OL",
-   "name": "Austevoll Seafood",
-   "sector": "Aquaculture",
-   "exchange": "Oslo",
-   "annualVolPct": 21.4,
-   "medianVolume": 96323,
-   "date": "2026-12-21",
-   "close": 88.0999984741211,
-   "previous": {
-    "date": "2026-12-18",
-    "close": 87.69999694824219
-   },
-   "sessionComplete": true,
-   "currency": "NOK",
-   "spark": [
-    90.2,
-    90.1,
-    89.5,
-    89.3,
-    89.5,
-    89.6,
-    88.6,
-    88.0,
-    87.8,
-    88.2,
-    86.2,
-    86.0,
-    86.9,
-    87.2,
-    87.7,
-    87.5,
-    89.3,
-    89.3,
-    90.0,
-    90.3,
-    92.0,
-    91.8,
-    90.9,
-    88.8,
-    86.2,
-    86.0,
-    86.1,
-    87.3,
-    87.7,
-    88.1
-   ],
-   "changePct": 0.46,
-   "sigma": 0.35,
-   "volume": 122634,
-   "rvol": 1.27,
-   "stories": [
-    {
-     "kind": "news",
-     "key": "web:https://news.google.com/rss/articles/CBMiaEFVX3lxTFBOaGl2R3RpSVpRNEFHR1phbXNINVZlWkVKMzdmWDY2bmQtSTJpNV9XSUtCd2gtcW5TWGp3dmoxUWNIQjhzOG9DZGtmNERMVkhzV3R1QjJHSVFQRzhZUGhEem9wa0U3cXhQ?oc=5",
-     "headline": "Kursprognose for Austevoll Seafood ASA-aksjen (AUSS/NOK) for 2027 og 2030–2040",
-     "english": null,
-     "lang": "da",
-     "publisher": "Traders Union",
-     "score": 2,
-     "material": 2,
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBOaGl2R3RpSVpRNEFHR1phbXNINVZlWkVKMzdmWDY2bmQtSTJpNV9XSUtCd2gtcW5TWGp3dmoxUWNIQjhzOG9DZGtmNERMVkhzV3R1QjJHSVFQRzhZUGhEem9wa0U3cXhQ?oc=5",
-     "published": "Sun, 20 Dec 2026 03:28:03 GMT",
-     "fresh": true,
-     "identityTier": "named_reference",
-     "identityReviewReason": "named headline reference only; not issuer-confirmed"
-    }
-   ],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-21T22:46:35+00:00",
-   "marketPct": null,
-   "excessPct": null,
-   "excessSigma": null
-  },
   {
    "ticker": "ANDF.OL",
    "name": "Andfjord Salmon",
@@ -899,6 +820,64 @@
    "sigma": 0.0,
    "volume": 485,
    "rvol": 0.68,
+   "stories": [],
+   "priceStatus": "retained",
+   "priceObservedAt": "2026-12-21T22:46:35+00:00",
+   "marketPct": null,
+   "excessPct": null,
+   "excessSigma": null
+  },
+  {
+   "ticker": "AUSS.OL",
+   "name": "Austevoll Seafood",
+   "sector": "Aquaculture",
+   "exchange": "Oslo",
+   "annualVolPct": 21.4,
+   "medianVolume": 96323,
+   "date": "2026-12-21",
+   "close": 88.0999984741211,
+   "previous": {
+    "date": "2026-12-18",
+    "close": 87.69999694824219
+   },
+   "sessionComplete": true,
+   "currency": "NOK",
+   "spark": [
+    90.2,
+    90.1,
+    89.5,
+    89.3,
+    89.5,
+    89.6,
+    88.6,
+    88.0,
+    87.8,
+    88.2,
+    86.2,
+    86.0,
+    86.9,
+    87.2,
+    87.7,
+    87.5,
+    89.3,
+    89.3,
+    90.0,
+    90.3,
+    92.0,
+    91.8,
+    90.9,
+    88.8,
+    86.2,
+    86.0,
+    86.1,
+    87.3,
+    87.7,
+    88.1
+   ],
+   "changePct": 0.46,
+   "sigma": 0.35,
+   "volume": 122634,
+   "rvol": 1.27,
    "stories": [],
    "priceStatus": "retained",
    "priceObservedAt": "2026-12-21T22:46:35+00:00",
@@ -1325,7 +1304,7 @@
    "rvol": 1.76,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3285,7 +3264,7 @@
    "rvol": 0.72,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": 0.43,
    "excessPct": -0.95,
    "excessSigma": -0.53
@@ -3870,7 +3849,7 @@
    "rvol": 1.47,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4395,26 +4374,26 @@
     48800.0,
     50400.0,
     51900.0,
-    52000.0
+    51900.0
    ],
    "stories": [],
    "isin": "KR7034020008",
    "mic": "XKRX",
    "date": "2026-12-22",
-   "close": 52000.0,
+   "close": 51900.0,
    "previous": {
     "date": "2026-12-21",
     "close": 51900.0
    },
-   "changePct": 0.19,
-   "sigma": 0.04,
-   "volume": 1226305,
+   "changePct": 0.0,
+   "sigma": 0.0,
+   "volume": 1259909,
    "medianVolume": 2085471,
-   "rvol": 0.59,
+   "rvol": 0.6,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-21",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4576,26 +4555,26 @@
     14.48,
     14.34,
     14.57,
-    14.55
+    14.62
    ],
    "stories": [],
    "isin": "CNE100000304",
    "mic": "XHKG",
    "date": "2026-12-22",
-   "close": 14.550000190734863,
+   "close": 14.619999885559082,
    "previous": {
     "date": "2026-12-21",
     "close": 14.569999694824219
    },
-   "changePct": -0.14,
-   "sigma": -0.05,
-   "volume": 401261,
+   "changePct": 0.34,
+   "sigma": 0.13,
+   "volume": 558061,
    "medianVolume": 2544355,
-   "rvol": 0.16,
+   "rvol": 0.22,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-21",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4650,13 +4629,13 @@
    },
    "changePct": 0.24,
    "sigma": 0.09,
-   "volume": 2300000,
+   "volume": 2448000,
    "medianVolume": 11001005,
-   "rvol": 0.21,
+   "rvol": 0.22,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-21",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5880,24 +5859,24 @@
     32.9,
     32.9,
     33.34,
-    32.86
+    32.9
    ],
    "stories": [],
    "date": "2026-12-22",
-   "close": 32.86000061035156,
+   "close": 32.900001525878906,
    "previous": {
     "date": "2026-12-21",
     "close": 33.34000015258789
    },
-   "changePct": -1.44,
-   "sigma": -0.72,
-   "volume": 296600,
+   "changePct": -1.32,
+   "sigma": -0.66,
+   "volume": 309700,
    "medianVolume": 1156598,
-   "rvol": 0.26,
+   "rvol": 0.27,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-21",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6013,7 +5992,7 @@
    "rvol": 0,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "lastValidMovement": {
     "ticker": "TISG.MI",
     "name": "The Italian Sea Group",
@@ -6084,7 +6063,7 @@
    "rvol": 0.68,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": 0.43,
    "excessPct": 0.83,
    "excessSigma": 0.26
@@ -9807,7 +9786,7 @@
    "rvol": 0.66,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": 0.43,
    "excessPct": -1.6,
    "excessSigma": -0.19
@@ -9867,7 +9846,7 @@
    "rvol": 0.8,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": 0.43,
    "excessPct": -0.27,
    "excessSigma": -0.03
@@ -10398,7 +10377,7 @@
    "rvol": 0.6,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10630,26 +10609,26 @@
     1224000.0,
     1225000.0,
     1247000.0,
-    1191500.0
+    1192000.0
    ],
    "stories": [],
    "isin": "KR7000660001",
    "mic": "XKRX",
    "date": "2026-12-22",
-   "close": 1191500.0,
+   "close": 1192000.0,
    "previous": {
     "date": "2026-12-21",
     "close": 1247000.0
    },
-   "changePct": -4.45,
-   "sigma": -0.89,
-   "volume": 782258,
+   "changePct": -4.41,
+   "sigma": -0.88,
+   "volume": 822331,
    "medianVolume": 3436143,
-   "rvol": 0.23,
+   "rvol": 0.24,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-21",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10691,26 +10670,26 @@
     179000.0,
     178100.0,
     185600.0,
-    180400.0
+    180900.0
    ],
    "stories": [],
    "isin": "KR7005930003",
    "mic": "XKRX",
    "date": "2026-12-22",
-   "close": 180400.0,
+   "close": 180900.0,
    "previous": {
     "date": "2026-12-21",
     "close": 185600.0
    },
-   "changePct": -2.8,
-   "sigma": -0.71,
-   "volume": 6582654,
+   "changePct": -2.53,
+   "sigma": -0.64,
+   "volume": 6797924,
    "medianVolume": 16958640,
-   "rvol": 0.39,
+   "rvol": 0.4,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-21",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10752,26 +10731,26 @@
     2090.0,
     2125.0,
     2195.0,
-    2170.0
+    2165.0
    ],
    "stories": [],
    "isin": "TW0002330008",
    "mic": "XTAI",
    "date": "2026-12-22",
-   "close": 2170.0,
+   "close": 2165.0,
    "previous": {
     "date": "2026-12-21",
     "close": 2195.0
    },
-   "changePct": -1.14,
-   "sigma": -0.43,
-   "volume": 8729187,
+   "changePct": -1.37,
+   "sigma": -0.52,
+   "volume": 9776867,
    "medianVolume": 31774395,
-   "rvol": 0.27,
+   "rvol": 0.31,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-21",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10831,7 +10810,7 @@
    "rvol": 0.51,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-22T02:45:51+00:00",
+   "priceObservedAt": "2026-12-22T02:58:44+00:00",
    "marketPct": 0.43,
    "excessPct": -6.09,
    "excessSigma": -1.1
@@ -11217,23 +11196,6 @@
  },
  "alerts": [
   {
-   "kind": "news",
-   "key": "web:https://news.google.com/rss/articles/CBMiaEFVX3lxTFBOaGl2R3RpSVpRNEFHR1phbXNINVZlWkVKMzdmWDY2bmQtSTJpNV9XSUtCd2gtcW5TWGp3dmoxUWNIQjhzOG9DZGtmNERMVkhzV3R1QjJHSVFQRzhZUGhEem9wa0U3cXhQ?oc=5",
-   "headline": "Kursprognose for Austevoll Seafood ASA-aksjen (AUSS/NOK) for 2027 og 2030–2040",
-   "english": null,
-   "lang": "da",
-   "publisher": "Traders Union",
-   "score": 2,
-   "material": 2,
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBOaGl2R3RpSVpRNEFHR1phbXNINVZlWkVKMzdmWDY2bmQtSTJpNV9XSUtCd2gtcW5TWGp3dmoxUWNIQjhzOG9DZGtmNERMVkhzV3R1QjJHSVFQRzhZUGhEem9wa0U3cXhQ?oc=5",
-   "published": "Sun, 20 Dec 2026 03:28:03 GMT",
-   "fresh": true,
-   "identityTier": "named_reference",
-   "identityReviewReason": "named headline reference only; not issuer-confirmed",
-   "ticker": "AUSS.OL",
-   "name": "Austevoll Seafood"
-  },
-  {
    "kind": "short",
    "key": "short:CDLR.OL:2026-12-17:1.97",
    "ticker": "CDLR.OL",
@@ -11258,5 +11220,5 @@
    "fresh": true
   }
  ],
- "alertsTotal": 3
+ "alertsTotal": 2
 }
