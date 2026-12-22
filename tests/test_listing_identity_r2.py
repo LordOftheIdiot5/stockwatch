@@ -136,7 +136,7 @@ class PrivateReviewTests(unittest.TestCase):
         outcome = dict(records={},fingerprint='new',issue='reference_timeout')
         r._checkpoint_turn(pool,state,outcome,self.now)
         self.assertEqual(outcome['visits'],state['visits'])
-        self.assertTrue(outcome['priorityNext'])
+        self.assertFalse(outcome['priorityNext'])
 
     def test_two_types_progress_cross_day_and_private_readback(self):
         from datetime import timedelta
@@ -166,6 +166,27 @@ class PrivateReviewTests(unittest.TestCase):
         self.save("onboarding-registry",dict(signed=True,generation=10,payloadHash="a"*64))
         with self.assertRaises(ValueError):
             r.daily_review(self.store,self.root,self.now,self.fail)
+
+    def test_global_pause_cannot_keep_promoting_a_failing_priority_lookup(self):
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        r = self.r
+        r.daily_review(self.store,self.root,self.now,self.fetch,1)
+        def busy(url):
+            if "esma.europa.eu" in url:
+                raise HTTPError(url,429,"",{"Retry-After":"6000"},None)
+            return self.fetch(url)
+        later = self.now+timedelta(days=1)
+        self.assertEqual(r.daily_review(self.store,self.root,later,busy,1),"deferred")
+        queued = r._read_progress(self.store)[0]["state"]
+        self.assertEqual(queued["rotation"],["unlisted:reetec","a"])
+        self.assertFalse(queued["visits"]["a"])
+        self.assertEqual(r.daily_review(self.store,self.root,later,self.fail,1),"paused")
+        self.assertEqual(r.daily_review(self.store,self.root,later+timedelta(days=1),busy,1),
+                         "checkpoint verified")
+        resumed = r._read_progress(self.store)[0]["state"]
+        self.assertEqual(set(resumed["records"]),{"unlisted:reetec"})
+        self.assertEqual(resumed["rotation"],["a"])
 
     def test_provider_allowlist_and_backoff(self):
         from urllib.error import HTTPError

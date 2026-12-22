@@ -172,7 +172,7 @@ def _provider(url, jobs=None):
 
 
 def _review_turn(pool, state, now):
-    """Plan one group. Every other completed group keeps the oldest queue position."""
+    """Plan one group. Priority attempts must yield to the oldest queue position."""
     from news_universe import pending_until, rotate_ids
     history = state.get("visits", {})
     fifo = rotate_ids(pool, state.get("rotation", []))
@@ -202,7 +202,10 @@ def _checkpoint_turn(pool, state, following, now):
                        "gap": following["records"][key].get("status") not in (
                            "review_registration", "review_exact_listing")}
     following["visits"] = visits
-    following["priorityNext"] = bool(state.get("priorityNext")) ^ bool(finished)
+    # A failed priority attempt moves to the back. Do not promote the same
+    # unvisited group again after the global provider cooldown.
+    following["priorityNext"] = (False if following.get("issue") else
+                                 bool(state.get("priorityNext")) ^ bool(finished))
 
 
 def daily_review(client, root, now, fetch=_provider, batches=5):
