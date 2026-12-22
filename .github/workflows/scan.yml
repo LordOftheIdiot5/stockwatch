@@ -94,6 +94,8 @@ jobs:
 
       - name: Collect news for every tracked listing outside the hourly scan (rotating batch)
         continue-on-error: true
+        env:
+          STOCKWATCH_OFFICIAL_ENRICHMENT: ${{ vars.STOCKWATCH_OFFICIAL_ENRICHMENT }}
         run: python scripts/news_universe.py
 
       - name: Collect original Nasdaq Nordic notices (official bounded RSS)
