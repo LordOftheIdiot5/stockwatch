@@ -371,13 +371,16 @@ class OfficialEvidenceTests(unittest.TestCase):
             root = repo(d)
             index = root / "data/news-universe/index.json"
             unlisted = root / "data/unlisted-news-latest-n41.json"
-            jobs = [("Issuer %d" % i, ["en"]) for i in range(90)]
+            index.parent.mkdir(exist_ok=True)
+            index.write_text(json.dumps({"primarySearch":{"status":"cooldown"}}))
+            jobs = [("Issuer %d" % i, ["en","no"]) for i in range(90)]
             now = datetime.now(timezone.utc)
             with patch.object(nu, "ROOT", root), patch.object(sources,"news",return_value=[]) as provider:
                 sources.news_everywhere(jobs,workers=1)
                 result = nu.run(now,root,web,lambda:[])["index"]
                 p = result["primarySearch"]
-                self.assertEqual((p["attempted"],p["deferred"],p["empty"]),(80,10,80))
+                self.assertEqual((p["attempted"],p["deferred"],p["empty"]),(80,100,80))
+                self.assertEqual(len({x.args[0] for x in provider.call_args_list}),80)
                 self.assertNotIn("Issuer",json.dumps(p))
                 provider.reset_mock()
                 provider.side_effect = HTTPError("",429,"busy",{},None)
@@ -412,6 +415,10 @@ class OfficialEvidenceTests(unittest.TestCase):
                 provider.side_effect=None
                 sources.news_everywhere(jobs,workers=1)
                 self.assertEqual(provider.call_args_list[1].args[0],"Issuer 81")
+                nu.run(now,root,web,lambda:[])
+                provider.reset_mock()
+                sources.news_everywhere(jobs,workers=1)
+                self.assertEqual(provider.call_count,180)
 
     def test_main_scanner_passes_cooldown_without_search_data(self):
         from unittest.mock import patch

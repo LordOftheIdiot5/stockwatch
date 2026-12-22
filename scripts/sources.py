@@ -596,7 +596,11 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
 
     now = datetime.now(timezone.utc)
     gate = NewsGate(now, lambda: datetime.now(timezone.utc))
-    jobs = [(name, locale) for name, locales in queries for locale in locales]
+    # Search one language per issuer before taking second-language turns.
+    # A provider limit early in the scan should not concentrate all work on
+    # a handful of multilingual names. Carry the remaining order across runs.
+    jobs = [(name, locales[i]) for i in range(max((len(l) for _, l in queries), default=0))
+            for name, locales in queries if i < len(locales)]
     out: dict[str, list[dict]] = {name: [] for name, _ in queries}
 
     path = primary_receipt_path()
@@ -645,7 +649,10 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
 
     # Keep a rolling window on scheduled scans. Do not retry a throttled feed
     # or rotate work that never reached the provider.
-    selected = order[:80] if path else order
+    # No catalogue ceiling. Restrict only recovery runs after a provider pause.
+    recovering = path and (previous.get('webResumeAfter') or prior.get("status") in
+                            ("cooldown", "queued", "unavailable") or prior.get("throttled"))
+    selected = order[:80] if recovering else order
     with ThreadPoolExecutor(max_workers=min(workers, 2)) as pool:
         for key, items in zip(selected, pool.map(one, selected)):
             if items is None:
