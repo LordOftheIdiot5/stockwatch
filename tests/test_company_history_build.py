@@ -79,6 +79,15 @@ class CompanyEvidence(unittest.TestCase):
         self.assertEqual(row['lastPublication'],'2025-01-31')
         self.assertEqual(row['lastIssuerReference'],'2025-01-31')
 
+    def test_recent_period_without_publication_stays_queued(self):
+        from datetime import datetime, timedelta, timezone
+        stamp = datetime.now(timezone.utc).date() - timedelta(days=1)
+        self.put('fundamentals',{'companies':{'ALT':dict(self.quarter, asOf=stamp.isoformat())}})
+        row=self.result()['A']
+        self.assertIn('issuerUpdate',row['needs'])
+        self.assertNotIn('lastPublication',row)
+        self.assertEqual(row['lastEvidence'],stamp.isoformat())
+
     def test_period_is_not_a_release_and_per_share_is_not_a_total(self):
         report = dict(self.quarter,metrics={'eps':0,'dividendPerShare':0.1,'netIncome':-20})
         self.put('fundamentals',{'companies':{'ALT':report}})

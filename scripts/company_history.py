@@ -210,7 +210,6 @@ def evidence(data, directory, groups, references, last_issuer, today):
             row['lastPublication'] = max(dated)
         if 'quarter' in row and 'published' not in row['quarter']:
             dated.append(row['quarter']['asOf'])
-            direct.append(row['quarter']['asOf'])
         row['needs'] = []
         if not companies[key].get('sector') and not row.get('activity'):
             row['needs'].append('activity')
