@@ -340,6 +340,51 @@ class OfficialEvidenceTests(unittest.TestCase):
         for prefix in ("(R.C.S.) de Paris sous le numéro ", "(RCS) under number "):
             self.assertEqual(verify(prefix+"812 878 742",lambda url:response,fr)["status"],"review_registration")
 
+    def test_search_throttling_and_delayed_response(self):
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        calls = []
+        def limited(*args):
+            calls.append(args)
+            raise HTTPError("",429,"retry",{"Retry-After":"1800"},None)
+        gate = nu.NewsGate(NOW, lambda: NOW + timedelta(minutes=5))
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d)
+            batch = nu.universe(root)
+            outcomes = {}
+            nu.web_news(batch, limited, NOW, workers=1, outcomes=outcomes, gate=gate)
+            self.assertEqual(len(calls),1)
+            self.assertNotIn("complete",outcomes.values())
+            self.assertIn("deferred",outcomes.values())
+            self.assertEqual(gate.until, NOW+timedelta(minutes=35))
+            result = nu.run(NOW,root,limited,feeds)
+            self.assertTrue(result["index"]["webResumeAfter"])
+            self.assertEqual(nu.run(NOW,root,self.fail,feeds)["batch"],[])
+
+    def test_main_scanner_passes_cooldown_without_search_data(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        import os, sources
+        import unlisted_news_n41 as un
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,
+                {"GITHUB_ACTIONS":"true","GITHUB_RUN_ID":"12","RUNNER_TEMP":d}):
+            root = repo(d)
+            with patch.object(nu, "ROOT", root), patch.object(sources,"news",
+                    side_effect=HTTPError("",503,"busy",{},None)) as provider:
+                queries = [("one",["en"]),("two",["en"])]
+                sources.news_everywhere(queries,workers=1)
+                self.assertEqual(provider.call_count,1)
+                sources.news_everywhere(queries,workers=1)
+                self.assertEqual(provider.call_count,1)
+            now = datetime.now(timezone.utc)
+            deadline = nu.shared_news_pause(root, now)
+            self.assertGreater(deadline,now)
+            self.assertEqual(set(json.loads(nu._runner_pause_path().read_text())),{"until"})
+            reg={"companies":[{"id":"one","aliases":["one"]}]}
+            state = un.collect(reg,{},self.fail,now,shared_pause=deadline)
+            self.assertEqual(state["provider"]["attempted"],0)
+            self.assertNotIn("lastAttempt",state["coverage"]["one"])
+
     def test_expire_retry_and_conflict(self):
         from datetime import timedelta
         from company_history import registry_facts

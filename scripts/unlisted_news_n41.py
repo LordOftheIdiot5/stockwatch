@@ -49,11 +49,13 @@ def candidate(company, raw, now):
             "tier": "named reference", "dateType": "reported publication time"}
 
 
-def collect(registry, prior, fetch, now):
+def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None):
     items, status = [], {}
     from news_universe import rotate_ids, pending_until, retry_time
     provider = prior.get("provider", {})
     resume = pending_until(provider.get("resumeAfter"), now)
+    if shared_pause and shared_pause > now:
+        resume = max(resume or shared_pause, shared_pause)
     blocked = bool(resume)
     failures = provider.get("failures", 0)
     if type(failures) is not int or failures < 0:
@@ -98,7 +100,7 @@ def collect(registry, prior, fetch, now):
                     unavailable = exc.code
                     failures = min(failures + 1, 6)
                     delay = timedelta(minutes=15 * 2 ** (failures - 1))
-                    resume = retry_time(exc, now, delay)
+                    resume = retry_time(exc, clock() if clock else now, delay)
             except Exception:
                 state = "unconfirmed"
         seen, seen_ids = set(), set()
@@ -159,7 +161,10 @@ def main():
         sleep(1)
         return sources.news(*args, **kwargs, strict=True)
 
-    doc = collect(registry, previous, paced_news, datetime.now(timezone.utc))
+    from news_universe import shared_news_pause
+    now = datetime.now(timezone.utc)
+    doc = collect(registry, previous, paced_news, now, shared_pause=shared_news_pause(ROOT, now),
+                  clock=lambda: datetime.now(timezone.utc))
     temp=OUTPUT.with_suffix(".tmp")
     temp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(OUTPUT)

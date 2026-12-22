@@ -588,25 +588,37 @@ def news(query: str, count: int = 25, locale: str = "en", *, strict: bool = Fals
 
 def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
                     workers: int = 12) -> dict[str, list[dict]]:
-    """Every company in every language it is likely to be written about.
-
-    Concurrent because it is otherwise the slowest part of a scan by far: ten
-    companies across eight locales is eighty requests, five seconds together and
-    over a minute in sequence. Google serves these without complaint at this
-    rate; the limit here is politeness, not throughput.
-    """
+    """Run monitored searches while respecting the shared RSS backoff."""
     from concurrent.futures import ThreadPoolExecutor
+    from news_universe import NewsGate, ROOT, shared_news_pause, _runner_pause_path
 
+    now = datetime.now(timezone.utc)
+    gate = NewsGate(now, lambda: datetime.now(timezone.utc))
     jobs = [(name, locale) for name, locales in queries for locale in locales]
     out: dict[str, list[dict]] = {name: [] for name, _ in queries}
 
+    if shared_news_pause(ROOT, now):
+        print("News searches deferred during the provider cooldown")
+        return out
+
     def one(job: tuple[str, str]) -> tuple[str, list[dict]]:
         name, locale = job
-        return name, news(name, count, locale)
+        try:
+            return name, gate.call(strict_news, name, count, locale) or []
+        except Exception:
+            return name, []
+
+    def strict_news(name, limit, locale):
+        return news(name, limit, locale, strict=True)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for name, items in pool.map(one, jobs):
             out[name].extend(items)
+    if gate.until:
+        print("News provider requested a pause", gate.until.isoformat())
+        marker = _runner_pause_path()
+        if marker:
+            marker.write_text(json.dumps({"until":gate.until.isoformat()}), encoding="utf-8")
     return out
 
 

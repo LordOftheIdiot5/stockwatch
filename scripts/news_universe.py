@@ -114,10 +114,56 @@ def pending_until(raw, now):
 
 
 def retry_time(error, now, minimum):
+    # Do not subtract the time spent on earlier requests from a server delay.
+    received = pending_until((error.headers or {}).get("Date"), now)
+    now = received or now
     delay = str((error.headers or {}).get("Retry-After", "")).strip()
     if delay.isascii() and delay.isdigit() and len(delay) <= 9:
         return now + max(minimum, timedelta(seconds=int(delay)))
     return max(now + minimum, pending_until(delay, now) or now)
+
+
+def _runner_pause_path():
+    # The monitored scan precedes N41 in a different process. Share only a
+    # deadline in this job's disposable directory, never in the published tree.
+    run = os.getenv("GITHUB_RUN_ID", "")
+    temp = os.getenv("RUNNER_TEMP")
+    if os.getenv("GITHUB_ACTIONS") == "true" and temp and re.fullmatch(r"[0-9]+", run):
+        return Path(temp) / ("stockwatch-rss-" + run + ".json")
+    return None
+
+
+def shared_news_pause(root, now):
+    data = root / "data"
+    marker = _runner_pause_path()
+    values = [load(data / "unlisted-news-latest-n41.json", {}).get("provider", {}).get("resumeAfter"),
+              load(data / "news-universe/index.json", {}).get("webResumeAfter")]
+    if marker:
+        values.append(load(marker, {}).get("until"))
+    return max((stamp for value in values if (stamp := pending_until(value, now))), default=None)
+
+
+class NewsGate:
+    """Stop queued searches on backpressure. In-flight requests can still finish."""
+    def __init__(self, now, clock=None):
+        from threading import Lock
+        self.lock = Lock()
+        self.until = None
+        self.clock = clock or (lambda: now)
+
+    def call(self, fetch, *args):
+        from urllib.error import HTTPError
+        with self.lock:
+            if self.until:
+                return None
+        try:
+            return fetch(*args)
+        except HTTPError as exc:
+            if exc.code in (403, 429) or 500 <= exc.code < 600:
+                until = retry_time(exc, self.clock(), timedelta(minutes=15))
+                with self.lock:
+                    self.until = max(self.until or until, until)
+            raise
 
 
 def rotate_ids(ids, prior):
@@ -167,9 +213,10 @@ def disclosures(companies: list[dict], feeds: list[dict], now: datetime) -> list
     return out
 
 
-def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes=None) -> list[dict]:
+def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes=None, gate=None) -> list[dict]:
     """Open-web headlines for one batch: home language and English."""
     jobs = []
+    gate = gate or NewsGate(now)
     if outcomes is None:
         outcomes = {}
     for c in batch:
@@ -185,10 +232,15 @@ def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes
             jobs.append((c, phrase, lang))
     out = []
 
+    deferred = object()
+    contacted = set()
+
     def one(job):
         c, phrase, lang = job
         try:
-            result = fetch(phrase, PER_FEED, lang)
+            result = gate.call(fetch, phrase, PER_FEED, lang)
+            if result is None and gate.until:
+                return c, deferred
             if not isinstance(result, list) or not all(isinstance(item, dict) for item in result):
                 raise ValueError("invalid feed")
             return c, result
@@ -198,6 +250,12 @@ def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for c, items in pool.map(one, jobs):
+            if items is deferred:
+                outcomes[c["id"]] = "retry" if c["id"] in contacted else "deferred"
+                continue
+            contacted.add(c["id"])
+            if outcomes[c["id"]] == "deferred":
+                outcomes[c["id"]] = "retry"
             if items is None:
                 outcomes[c["id"]] = "retry"
                 continue
@@ -527,7 +585,7 @@ def review_missing_keys(directory, listings, candidates, lookup):
     return result
 
 
-def official_cycle(directory, prior, now, fetch, budget=10):
+def official_cycle(directory, prior, now, fetch, budget=10, *, clock=None):
     """Rotate all eligible entities. Keep missing keys and collisions in review."""
     from collections import Counter
     from company_history import company_key
@@ -603,7 +661,7 @@ def official_cycle(directory, prior, now, fetch, budget=10):
             facts = official_match(c, target, fetch(official_url(c, target)))
         except HTTPError as exc:
             if exc.code in (403, 429) or 500 <= exc.code < 600:
-                pauses[provider] = retry_time(exc, now, timedelta(hours=1)).isoformat()
+                pauses[provider] = retry_time(exc, clock() if clock else now, timedelta(hours=1)).isoformat()
         except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError):
             continue
         else:
@@ -620,6 +678,7 @@ def official_cycle(directory, prior, now, fetch, budget=10):
 
 def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_feeds=None, batch_size: int = BATCH, *,
         fetch_official=None) -> dict:
+    clock = (lambda: datetime.now(timezone.utc)) if now is None else None
     now = now or datetime.now(timezone.utc)
     out_dir = root / "data" / "news-universe"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -644,8 +703,8 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     batch = [pool[k] for k in order[:max(0, batch_size)]]
     # N41 runs first in the same scan. Honour a shared RSS backoff without
     # consuming listing turns or suppressing independent exchange feeds.
-    web_state = load(root / "data/unlisted-news-latest-n41.json", {}).get("provider", {})
-    web_resume = pending_until(web_state.get("resumeAfter"), now)
+    gate = NewsGate(now, clock)
+    web_resume = shared_news_pause(root, now)
     if web_resume:
         batch = []
     outcomes = {}
@@ -666,7 +725,11 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     successes = sum(v["status"] != "retry" for v in providers.values())
     feed_status = ("retry" if not successes else "partial" if successes < len(providers)
                    else "received" if any(v["count"] for v in providers.values()) else "empty")
-    items = finish(feed_items + web_news(batch, fetch_web, now, outcomes=outcomes))
+    items = finish(feed_items + web_news(batch, fetch_web, now, outcomes=outcomes, gate=gate))
+    web_resume = gate.until or web_resume
+    # Leave entirely skipped listings at the front without changing timestamps.
+    batch = [c for c in batch if outcomes[c["id"]] != "deferred"]
+    rotated = {c["id"] for c in batch}
     added = merge_months(items, out_dir)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     for c in batch:
@@ -692,12 +755,12 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
                 and all(directory.get(k) == registry.get(k) for k in ("generation", "payloadHash"))
                 and directory.get("coverage") == registry.get("companyCoverage")
                 and len(directory["companies"]) == directory["coverage"]["total"]):
-            official = official_cycle(directory, official, now, fetch_official)
+            official = official_cycle(directory, official, now, fetch_official, clock=clock)
     index = {"generated": stamp, "listings": len(companies), "batchSize": batch_size,
              "checkedOnce": sum(1 for c in companies if c["id"] in checked), "months": months,
              "total": sum(m["count"] for m in months), "companiesWithNews7d": len(per_company),
              "checked": checked, "queries": queries, "exchangeFetch": feed_status, "exchangeSources": providers,
-             "rotation": order[len(batch):] + order[:len(batch)],
+             "rotation": [key for key in order if key not in rotated] + [c["id"] for c in batch],
              "sources": ["Oslo NewsWeb", "MFN", "Google News RSS search"]}
     if web_resume:
         index["webResumeAfter"] = web_resume.isoformat()
