@@ -114,6 +114,30 @@ class CompanyEvidence(unittest.TestCase):
         self.assertEqual(row['review'],'missing')
         self.assertEqual(row['sources'][0]['kind'],'ESEF candidate')
 
+    def test_issuer_activity_separate_from_mentions_and_duplicate_urls(self):
+        stamp = '2025-01-01T10:00:00Z'
+        issuer = dict(ticker='ALT', published=stamp, url='https://example.org/report',
+                      category='Contracts', identityTier='issuer_verified')
+        mention = dict(issuer, ticker='A', published='2025-03-01T10:00:00Z',
+                       url='https://example.org/mention', identityTier='named_reference')
+        self.put('news-store/2025-01', {'items': [issuer, dict(issuer, ticker='A'), mention,
+                  dict(issuer, published='2099-01-01', url='https://future.example/'),
+                  dict(issuer, url='https://example.org/other', routine=True)]})
+        self.put('unlisted-news-reviewed-n41', {'items': [dict(company='b', tier='issuer announcement',
+                  date='2025-02-01', category='Products', url='https://example.org/product')]})
+        self.put('unlisted-news-latest-n41', {'items': [dict(company='b', tier='named reference',
+                  date='2025-04-01', category='Funding', url='https://news.google.com/rss/articles/id')]})
+        data = self.archive(self.data, dict(companies=self.rows, generation=3, payloadHash='fixture'))
+        self.assertEqual(data['research']['A']['evidence']['issuer'],
+                         {'latest':'2025-01-01', 'topics':['Contracts'], 'count':1})
+        self.assertEqual(data['research']['A']['evidence']['mention']['latest'], '2025-03-01')
+        private = data['research']['unlisted:b']['evidence']
+        self.assertEqual(private['issuer']['topics'], ['Products'])
+        self.assertEqual(private['mention']['latest'], '2025-04-01')
+        self.assertEqual(data['coverage']['A']['lastEvidence'], '2025-01-01')
+        self.assertEqual(data['coverage']['unlisted:b']['lastEvidence'], '2025-02-01')
+        self.assertNotIn('https://example.org/report', json.dumps(data['research']))
+
     def test_unlisted_identity(self):
         self.rows[1]['name']='Fixture'
         self.put('unlisted-news-reviewed-n41',dict(companies=[dict(id='b',activityEvidence=dict(

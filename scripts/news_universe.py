@@ -140,7 +140,7 @@ def disclosures(companies: list[dict], feeds: list[dict], now: datetime) -> list
         if len(matches) != 1:  # unknown or ambiguous issuer: never guess
             continue
         c, published = matches[0], iso(f.get("published"))
-        if not published or now - datetime.fromisoformat(published.replace("Z", "+00:00")) > timedelta(days=MAX_AGE_DAYS):
+        if not published or not timedelta(0) <= now - datetime.fromisoformat(published.replace("Z", "+00:00")) <= timedelta(days=MAX_AGE_DAYS):
             continue
         title = (f.get("title") or "").strip()
         out.append({"id": item_id(f.get("url"), title), "ticker": c["id"], "name": c["name"], "venue": c["venue"],
@@ -277,8 +277,13 @@ def official_match(company, target, doc):
     from gleif_isin_lei import valid_lei
     kind, key = target
     if kind == "brreg":
-        if (doc.get("organisasjonsnummer") != key or doc.get("organisasjonsform", {}).get("kode")
-                not in ("AS", "ASA") or doc.get("registrertIForetaksregisteret") is not True
+        form = doc.get("organisasjonsform", {}).get("kode")
+        # SÆR includes other statutory entities. Only accept the explicit HF subtype.
+        public_enterprise = (company.get("kind") == "unlisted" and (
+            (form == "SF" and company["name"].upper().endswith(" SF")) or
+            (form == "SÆR" and company["name"].upper().endswith(" HF"))))
+        if (doc.get("organisasjonsnummer") != key or (form not in ("AS", "ASA") and not public_enterprise)
+                or doc.get("registrertIForetaksregisteret") is not True
                 or doc.get("konkurs") is not False or doc.get("underAvvikling") is not False
                 or doc.get("slettedato") or norm(doc["navn"]) != norm(company["name"])):
             return None
@@ -324,6 +329,88 @@ def official_fetch(url):
     if len(payload) > 430000:
         raise ValueError("oversized response")
     return json.loads(payload)
+
+
+def review_missing_keys(directory, listings, candidates, lookup):
+    """Private replay only. Never write these leads into the public scan or the signed registry.
+
+    candidates are dated, exact ESMA/OpenFIGI pairs from listing_identity_batch, or
+    verified registry-isin rows. Independently check the same ISIN at GLEIF. A group
+    member can corroborate an issuer but cannot supply another share class's ISIN.
+    """
+    from collections import defaultdict
+    from exchange_identity import valid_isin
+    from gleif_isin_lei import valid_lei
+    from research_coverage import valid_figi
+    companies = directory["companies"]
+    if len({c["id"] for c in companies}) != len(companies):
+        raise ValueError("duplicate companies")
+    owners, by_id, instruments, known, pairs = (defaultdict(set) for _ in range(5))
+    for c in companies:
+        for lid in c["listingIds"]:
+            owners[lid].add(c["id"])
+        if c.get("isin"):
+            known[c["isin"]].add(c["id"])
+    for row in listings:
+        lid, mic, figi = row["id"], row.get("mic"), row.get("figi")
+        by_id[lid].add((mic, figi, row.get("isin")))
+        instruments[mic, figi].add(lid)
+        if row.get("isin"):
+            known[row["isin"]].update(owners[lid] or {lid})
+    for row in candidates:
+        if row.get("status") not in ("verified", "exact_candidate_join"):
+            continue
+        lid = row["listingId"]
+        mic = row.get("mic") or row.get("registryMic")
+        isin = row.get("isin")
+        pairs[lid].add((mic, row.get("figi"), isin, row.get("lei")))
+        if isin:
+            known[isin].update(owners[lid] or {lid})
+    result = {}
+    paused = False
+    for c in companies:
+        if official_target(c):
+            continue
+        key = c["id"]
+        result[key] = {"status": "needs_identity_review"}
+        if c["kind"] != "listed":
+            continue
+        requested = [lid for lid in c["listingIds"] if pairs.get(lid)]
+        if len(requested) != 1:
+            continue
+        lid = requested[0]
+        if len(pairs[lid]) != 1 or owners[lid] != {key} or len(by_id[lid]) != 1:
+            continue
+        mic, figi, isin, lei = next(iter(pairs[lid]))
+        if (not valid_isin(isin) or not valid_lei(lei) or not valid_figi(figi)
+                or not re.fullmatch(r"[A-Z0-9]{4}", mic or "")
+                or mic != c.get("mic") or known[isin] != {key}
+                or instruments[mic, figi] != {lid}
+                or next(iter(by_id[lid])) not in ((mic, figi, None), (mic, figi, isin))
+                or (lid != key and (mic, figi, isin) not in by_id[lid])):
+            continue
+        result[key] = {"status": "needs_evidence_review"}
+        if paused:
+            result[key] = {"status": "deferred"}
+            continue
+        try:
+            doc = lookup(official_url(c, ("isin", isin)))
+        except (OSError, ValueError):
+            result[key] = {"status": "retry"}
+            paused = True
+            continue
+        if doc["meta"]["pagination"]["total"] != 1 or len(doc["data"]) != 1:
+            continue
+        record = doc["data"][0]
+        attr = record["attributes"]
+        entity = attr["entity"]
+        if (record["id"] != lei or attr.get("lei", lei) != lei or entity.get("category") != "GENERAL"
+                or attr["registration"]["status"] != "ISSUED" or entity["status"] != "ACTIVE"):
+            continue
+        # The identifier remains attached to its exact security, including in review.
+        result[key] = {"status": "review_exact_listing" if key == lid else "review_related_class",
+                       "listingId": lid, "lei": lei, "isin": isin, "mic": mic}
+    return result
 
 
 def official_cycle(directory, prior, now, fetch, budget=10):
@@ -406,7 +493,9 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     if fetch_web is None or fetch_feeds is None:
         import sources  # network access only when actually collecting
         fetch_web = fetch_web or (lambda *args: sources.news(*args, strict=True))
-        fetch_feeds = fetch_feeds or (lambda: sources.newsweb(200) + sources.mfn(120))
+        if fetch_feeds is None:
+            fetch_feeds = {"newsweb": lambda: sources.newsweb(200, strict=True),
+                           "mfn": lambda: sources.mfn(120, strict=True)}
     companies = universe(root)
     index = load(out_dir / "index.json", {})
     # Old "checked" entries also counted failures. Use them only to seed rotation.
@@ -422,13 +511,23 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     batch = [pool[k] for k in order[:max(0, batch_size)]]
     outcomes = {}
     print(f"News universe: {len(companies)} listings outside the hourly scan; searching {len(batch)} this run")
-    try:
-        feed_items = fetch_feeds()
-        feed_status = "received"
-    except (OSError, ValueError):
-        feed_items = []
-        feed_status = "retry"
-    items = finish(disclosures(companies, feed_items, now) + web_news(batch, fetch_web, now, outcomes=outcomes))
+    feeds = fetch_feeds if isinstance(fetch_feeds, dict) else {"combined": fetch_feeds}
+    feed_items, providers = [], {}
+    for provider, collect in feeds.items():
+        try:
+            rows = collect()
+            if not isinstance(rows, list) or not all(isinstance(item, dict) for item in rows):
+                raise ValueError("invalid disclosure response")
+            # Validate this feed independently before combining it with the other one.
+            feed_items.extend(disclosures(companies, rows, now))
+            providers[provider] = {"status": "received" if rows else "empty", "count": len(rows)}
+        except Exception as error:
+            print(f"  ! {provider}: {type(error).__name__}")
+            providers[provider] = {"status": "retry"}
+    successes = sum(v["status"] != "retry" for v in providers.values())
+    feed_status = ("retry" if not successes else "partial" if successes < len(providers)
+                   else "received" if any(v["count"] for v in providers.values()) else "empty")
+    items = finish(feed_items + web_news(batch, fetch_web, now, outcomes=outcomes))
     added = merge_months(items, out_dir)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     for c in batch:
@@ -458,7 +557,7 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     index = {"generated": stamp, "listings": len(companies), "batchSize": batch_size,
              "checkedOnce": sum(1 for c in companies if c["id"] in checked), "months": months,
              "total": sum(m["count"] for m in months), "companiesWithNews7d": len(per_company),
-             "checked": checked, "queries": queries, "exchangeFetch": feed_status,
+             "checked": checked, "queries": queries, "exchangeFetch": feed_status, "exchangeSources": providers,
              "rotation": order[len(batch):] + order[:len(batch)],
              "sources": ["Oslo NewsWeb", "MFN", "Google News RSS search"]}
     if official:

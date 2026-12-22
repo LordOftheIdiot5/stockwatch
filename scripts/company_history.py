@@ -213,6 +213,8 @@ def archive(data, directory):
 
     research = {c['id']: {'topics': {}, 'shared': []} for c in directory['companies']}
     by_url = defaultdict(dict)
+    # No article text or new archive URLs leave this build. One URL counts once per issuer.
+    signals = defaultdict(dict)
     cutoff = datetime.now(timezone.utc)
 
     references = defaultdict(dict)
@@ -235,7 +237,15 @@ def archive(data, directory):
             month = str(date.fromisoformat(stamp[:10]))[:7]
         except ValueError:
             return
-        if valid_link(url) and kind in ('issuer', 'announcement'):
+        if not valid_link(url):
+            return
+        signal = 'issuer' if kind in ('issuer', 'announcement') else 'mention'
+        history = signals[groups[key]]
+        prior = history.get(url)
+        if prior is None or (prior[0] == signal and stamp[:10] < prior[1]) or (
+                signal == 'issuer' and prior[0] == 'mention'):
+            history[url] = (signal, stamp[:10], category)
+        if kind in ('issuer', 'announcement'):
             # Preserve the archive boundary. Never export individual historical article URLs.
             issuer = groups[key]
             if (issuer, url) in seen:
@@ -285,6 +295,18 @@ def archive(data, directory):
         for ref in sorted(row['shared'], key=lambda x: (x['date'], x['url']), reverse=True):
             latest.setdefault(ref['id'], ref)
         row['shared'] = list(latest.values())[:5]
+    for issuer, items in signals.items():
+        categories = research[issuer]['topics']
+        summary = research[issuer]['evidence'] = {}
+        for signal, stamp, category in items.values():
+            group = summary.setdefault(signal, {'count': 0, 'latest': stamp})
+            group['count'] += 1
+            if stamp >= group['latest']:
+                if stamp > group['latest']:
+                    group.pop('topics', None)
+                group['latest'] = stamp
+                if isinstance(category, str) and category in categories:
+                    group['topics'] = sorted(set(group.get('topics', [])) | {category})
     return {'schema':1, 'research':research,
             'coverage':evidence(data, directory, groups, references, last_issuer, cutoff.date()), 'generation':directory['generation'], 'payloadHash':directory['payloadHash'],
             'periods':{c['id']:dict(sorted(periods[c['id']].items())) for c in directory['companies']}}
@@ -301,6 +323,10 @@ def publish(out):
     from company_arrivals import published, read_receipts
     result = archive(data, directory)
     result["addedAt"] = published(read_receipts(), reg, directory)
+    # Preserve the existing reader contract before adding optional archive statistics.
+    if len(json.dumps(result, sort_keys=True, separators=(',', ':'))) + 1 > 1499000:
+        for row in result['research'].values():
+            row.pop('evidence', None)
     # Keep the optional projection within the existing member reader's byte ceiling.
     for depth in (5, 3, 1, 0):
         for row in result['coverage'].values():
