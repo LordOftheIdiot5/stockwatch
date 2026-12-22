@@ -55,6 +55,26 @@ class CompanyEvidence(unittest.TestCase):
     def result(self):
         return self.archive(self.data, dict(companies=self.rows, generation=3, payloadHash='fixture'))['coverage']
 
+    def test_utc_day_of_first_verified_release(self):
+        x=dict(ticker='ALT',url='https://example.org/a',published='2025-02-01T00:40:00+02:00',identityTier='issuer_verified')
+        self.put('news-store/2025-02',{'items':[dict(x,published='2025-02-01T01:40:00Z'),x]})
+        row=self.result()['A']
+        self.assertEqual(row['lastPublication'],'2025-01-31')
+        self.assertEqual(row['lastIssuerReference'],'2025-01-31')
+
+    def test_period_is_not_a_release_and_per_share_is_not_a_total(self):
+        report = dict(self.quarter,metrics={'eps':0,'dividendPerShare':0.1,'netIncome':-20})
+        self.put('fundamentals',{'companies':{'ALT':report}})
+        row = self.result()['A']
+        self.assertNotIn('lastPublication', row)
+        self.assertEqual(row['quarter']['units'],dict(eps='USD/share',dividendPerShare='USD/share',netIncome='USD'))
+        self.put('fundamentals',{'companies':{'ALT':dict(report,published='2025-05-01')}})
+        row = self.result()['A']
+        self.assertEqual(row['lastPublication'],'2025-05-01')
+        self.assertEqual(row['lastEvidence'],'2025-05-01')
+        self.assertEqual(row['quarter']['asOf'],'2025-03-31')
+        self.assertNotIn('lastPublication',self.result()['unlisted:b'])
+
     def test_arrival_and_rebuild(self):
         self.rows.extend(dict(id=str(i), listingIds=[str(i)]) for i in range(610))
         self.assertEqual(len(self.result()),612)
