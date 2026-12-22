@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "provider": {
-    "status": "partial",
-    "attempted": 2,
-    "succeeded": 1,
-    "deferred": 23,
+    "status": "cooldown",
+    "attempted": 0,
+    "succeeded": 0,
+    "deferred": 25,
+    "failures": 2,
     "httpStatus": 429,
-    "resumeAfter": "2026-12-22T08:16:10.368466+00:00",
-    "failures": 2
+    "resumeAfter": "2026-12-22T08:16:10+00:00"
   },
   "rotation": [
     "robco",
@@ -36,7 +36,7 @@
     "wandercraft",
     "1x"
   ],
-  "attemptedAt": "2026-12-22T07:46:07.447915+00:00",
+  "attemptedAt": "2026-12-22T08:07:20.125347+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1443,16 +1443,17 @@
     },
     "wandercraft": {
       "identity": "5143117ca66dfeb2ffdfaf0a0317cc507a1429baaeab713da7ea92d260f4f92a",
-      "status": "named_references_observed",
-      "freshNamedReferences": 2,
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
       "retainedReferences": 3,
       "lastAttempt": "2026-12-22T07:46:07.447915+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T07:46:07.447915+00:00"
+      "lastSuccess": "2026-12-22T07:46:07.447915+00:00",
+      "httpStatus": 429
     },
     "1x": {
       "identity": "d1e9bfe8432c6b3198ccd50bc0cdc525499c3bfe0730f32c749baec2c4e5867d",
-      "status": "provider_http_error",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "lastAttempt": "2026-12-22T07:46:07.447915+00:00",
