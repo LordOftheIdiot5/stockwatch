@@ -13,7 +13,7 @@ function graph(data){
   nodes.set(n.id,n);
  }
  for(const e of data.relationships||[]){
-  if(!e||!e.id||edgeIds.has(e.id)||!nodes.has(e.from)||!nodes.has(e.to)||e.from===e.to||!Object.hasOwn(types,e.type)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false||!validDate(e.disclosedOn)||!validDate(e.reviewedOn)||e.disclosedOn>e.reviewedOn||e.reviewedOn>data.compiledOn||!https(e.sourceUrl)||typeof e.sourceLocator!=='string'||!e.sourceLocator||typeof e.subject!=='string'||!e.subject)continue;
+  if(!e||e.candidate||e.reviewRequired||!e.id||edgeIds.has(e.id)||!nodes.has(e.from)||!nodes.has(e.to)||e.from===e.to||!Object.hasOwn(types,e.type)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false||!validDate(e.disclosedOn)||!validDate(e.reviewedOn)||e.disclosedOn>e.reviewedOn||e.reviewedOn>data.compiledOn||!https(e.sourceUrl)||typeof e.sourceLocator!=='string'||!e.sourceLocator||typeof e.subject!=='string'||!e.subject)continue;
   const a=e.amount;if(a!==null&&(!a||!Number.isSafeInteger(a.value)||a.value<=0||!/^[A-Z]{3}$/.test(a.currency)||!['exact_reported','greater_than','approximate','up_to','range'].includes(a.comparison)||!a.basis))continue;
   if(a?.comparison==='range'&&(!Number.isSafeInteger(a.upperValue)||a.upperValue<=a.value))continue;
   edgeIds.add(e.id);edges.push(e);
