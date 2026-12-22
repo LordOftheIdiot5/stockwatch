@@ -1,55 +1,49 @@
 {
-  "generated": "2026-12-21T12:23:06Z",
+  "generated": "2026-12-22T04:51:03Z",
   "sourceUrl": "https://www.openfigi.com/api/documentation",
   "notice": "Reference records only; not independently verified primary listings or monitored prices. Per-venue results may overlap at issuer or share-class level.",
   "venues": {
     "XOSL": {
-      "status": "ok",
+      "status": "error",
       "records": 1318,
-      "complete": true,
-      "checkedAt": "2026-12-21T12:20:47Z"
+      "errorType": "ValueError"
     },
     "XSTO": {
-      "status": "ok",
+      "status": "error",
       "records": 423,
-      "complete": true,
-      "checkedAt": "2026-12-21T12:21:05Z"
+      "errorType": "ValueError"
     },
     "XCSE": {
-      "status": "ok",
+      "status": "error",
       "records": 117,
-      "complete": true,
-      "checkedAt": "2026-12-21T12:21:12Z"
+      "errorType": "ValueError"
     },
     "XHEL": {
       "status": "ok",
-      "records": 155,
+      "records": 154,
       "complete": true,
-      "checkedAt": "2026-12-21T12:21:20Z"
+      "checkedAt": "2026-12-22T04:50:05Z"
     },
     "XETR": {
       "status": "partial",
       "records": 105,
       "complete": false,
-      "checkedAt": "2026-12-21T12:21:52Z"
+      "checkedAt": "2026-12-22T04:50:37Z"
     },
     "XPAR": {
-      "status": "ok",
+      "status": "error",
       "records": 739,
-      "complete": true,
-      "checkedAt": "2026-12-21T12:22:22Z"
+      "errorType": "ValueError"
     },
     "XAMS": {
-      "status": "ok",
+      "status": "error",
       "records": 123,
-      "complete": true,
-      "checkedAt": "2026-12-21T12:22:29Z"
+      "errorType": "ValueError"
     },
     "XLON": {
-      "status": "partial",
+      "status": "error",
       "records": 474,
-      "complete": false,
-      "checkedAt": "2026-12-21T12:23:02Z"
+      "errorType": "ValueError"
     }
   },
   "records": [
@@ -5413,18 +5407,6 @@
       "venue": "Helsinki",
       "shareClassFIGI": "BBG00BP1ZKD8",
       "compositeFIGI": "BBG00BP1ZKF6",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG0277DM0X5",
-      "name": "RAINMAKER OYJ",
-      "ticker": "RAINMKR",
-      "mic": "XHEL",
-      "venue": "Helsinki",
-      "shareClassFIGI": "BBG01GHDBZ88",
-      "compositeFIGI": "BBG01GHDBZ79",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
