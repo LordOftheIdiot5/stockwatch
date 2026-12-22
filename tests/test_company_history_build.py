@@ -7,6 +7,60 @@ import tempfile
 import unittest
 
 
+class ReviewTests(unittest.TestCase):
+    def test_retained_separate_from_index(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+        try:
+            from company_history import retained_filings
+        finally:
+            sys.path.pop(0)
+        lei = "549300W1OGQF5LZIH349"
+        url = f"https://filings.xbrl.org/filing/{lei}-2025-12-31-ESEF-NO-0"
+        report = dict(issuerLei=lei, identityMatch="exact_isin_mic_figi_to_lei_unreviewed",
+                      periodEnd="2025-12-31", listingIds=["A"],
+                      filings=[dict(url=url,published="2026-03-01")])
+        def run(**overrides):
+            row=dict(id="A",kind="listed",route="review_filing",filings=[])
+            row.update(overrides)
+            return retained_filings([row],dict(companies=[dict(id="A",listingIds=["A"])]),
+                                    [report,report],"2026-03-31")[0]
+        self.assertEqual(len(run()["provisional"]),1)
+        self.assertFalse(run()["filings"])
+        self.assertFalse(run(filings=[dict(url=url)])["provisional"])
+        self.assertFalse(run(kind="unlisted")["provisional"])
+        self.assertEqual(run(lei="213800VGJC18MRKMZC33")["route"],"review_identity")
+        report["filings"][0]["published"]="2025-12-01"
+        self.assertFalse(run()["provisional"])
+
+    def test_filings_backlog(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+        try:
+            from company_history import filing_backlog
+        finally:
+            sys.path.pop(0)
+        a=dict(id="A",kind="listed",mic="XSTO",isin="SE0000108656",listingIds=["a","b"])
+        b=dict(id="B",kind="unlisted",members=["entity:SE:1234567890"],listingIds=[])
+        lei="549300W1OGQF5LZIH349"
+        item=dict(listingIds=["a"],mic="XSTO",isin=a["isin"],lei=lei)
+        def run(companies, links, stale=False):
+            d=dict(companies=companies,generation=1,payloadHash="ok")
+            h=dict(generation=1,payloadHash="bad" if stale else "ok",
+                   coverage={c["id"]:dict(review="missing",needs=["issuerUpdate"]) for c in companies},
+                   research={c["id"]:{} for c in companies})
+            return {r["id"]:r for r in filing_backlog(d,h,links,{lei:[dict(reviewRequired=True)]})}
+        out=run([a,b],[item])
+        self.assertEqual(out["A"]["route"],"review_index")
+        self.assertEqual(out["B"]["route"],"issuer_announcements")
+        self.assertFalse(out["B"]["filings"])
+        with self.assertRaises(ValueError):run([a],[item],True)
+        for link in (dict(item,mic="XOSL"),dict(item,isin="SE0000108657")):
+            self.assertFalse(run([a],[link])["A"]["filings"])
+        self.assertFalse(run([a],[item,dict(item,listingIds=["b"],lei="213800VGJC18MRKMZC33")])["A"]["filings"])
+        self.assertFalse(run([a,dict(a,id="C")],[item])["A"]["filings"])
+        self.assertFalse(run([a,dict(a,id="C",listingIds=["c"])],[item,dict(item,listingIds=["c"])])["A"]["filings"])
+        self.assertEqual(len(run([dict(b,id=str(i)) for i in range(1001)],[])),1001)
+
+
 class IsolatedCompanyBuild(unittest.TestCase):
     def test_runpy_with_no_scripts_on_import_path(self):
         root = Path(__file__).resolve().parents[1]
