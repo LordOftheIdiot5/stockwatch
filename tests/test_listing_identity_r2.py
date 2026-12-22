@@ -135,6 +135,9 @@ class PrivateReviewTests(unittest.TestCase):
                 calls.append(url)
                 raise HTTPError(url,429,"",{"Retry-After":"90000"},None)
             return self.fetch(url)
+        with patch("news_universe.private_research",side_effect=TimeoutError):
+            with self.assertRaises(TimeoutError):
+                self.r.daily_review(self.store,self.root,self.now,limited)
         for hours in (0,1,24):
             self.r.daily_review(self.store,self.root,self.now+timedelta(hours=hours),limited)
         self.assertEqual(len(calls),1)

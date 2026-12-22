@@ -182,6 +182,9 @@ def daily_review(client, root, now, fetch=_provider, batches=5):
             prior["generation"] == directory["generation"] and prior["hash"] != directory["payloadHash"])):
         raise ValueError("review generation rollback")
     state = prior.get("state", {})
+    if prior and prior["generation"] != directory["generation"]:
+        # Carry queue order and service pauses, never re-label previous evidence.
+        state = {k:v for k,v in state.items() if k in ("rotation","resumeAfter","lookupAfter","retrySizes")}
     if pending_until(state.get("resumeAfter"), now):
         return "paused"
     day = now.date().isoformat()
@@ -200,12 +203,16 @@ def daily_review(client, root, now, fetch=_provider, batches=5):
         except HTTPError as exc:
             if exc.code in (429, 503) or (exc.headers or {}).get("Retry-After"):
                 issuer_pauses[company["id"]] = retry_time(exc, now, timedelta(hours=1)).isoformat()
+                prior = {"schema":1,"publicPublication":False,"reviewRequired":True,
+                         "generation":directory["generation"],"hash":directory["payloadHash"],
+                         "checked":now.isoformat(),"state":state,"issuerPauses":dict(issuer_pauses)}
+                etag = _save_progress(client,etag,prior)
             continue
         except (OSError,ValueError):
             continue
         notices[company["id"]] = dict(companyId=company["id"],url=spec[2],country=spec[1],
                                       checked=day,text=text)
-    if not prior:
+    if not state:
         # Start with one private-company group, then alternate with listings.
         from itertools import zip_longest
         ids = [[c["id"] for c in directory["companies"] if c["kind"] == kind and not official_target(c)]
