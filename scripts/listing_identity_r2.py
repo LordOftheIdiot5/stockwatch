@@ -172,7 +172,9 @@ def _provider(url, jobs=None):
 
 
 def daily_review(client, root, now, fetch=_provider, batches=5):
-    from news_universe import official_target, private_research, pending_until
+    from datetime import timedelta
+    from urllib.error import HTTPError
+    from news_universe import official_target, private_research, pending_until, retry_time
     from registry_isin import OPENFIGI
     directory, listings, owners = private_inputs(root)
     prior, etag = _read_progress(client)
@@ -186,13 +188,19 @@ def daily_review(client, root, now, fetch=_provider, batches=5):
     # Fetch only independently approved pages, in memory. An unavailable page
     # never becomes a negative listing decision.
     notices = {}
+    issuer_pauses = {key:until for key,until in prior.get('issuerPauses',{}).items()
+                     if key in ISSUER_PAGES and pending_until(until,now)}
     for company in directory["companies"]:
         spec = ISSUER_PAGES.get(company["id"])
-        if (not spec or company["kind"] != "unlisted" or official_target(company)
+        if (not spec or company['id'] in issuer_pauses or company["kind"] != "unlisted" or official_target(company)
                 or company["name"] != spec[0] or company.get("country") not in (None,spec[1])):
             continue
         try:
             text = fetch(spec[2])
+        except HTTPError as exc:
+            if exc.code in (429, 503) or (exc.headers or {}).get("Retry-After"):
+                issuer_pauses[company["id"]] = retry_time(exc, now, timedelta(hours=1)).isoformat()
+            continue
         except (OSError,ValueError):
             continue
         notices[company["id"]] = dict(companyId=company["id"],url=spec[2],country=spec[1],
@@ -208,14 +216,15 @@ def daily_review(client, root, now, fetch=_provider, batches=5):
         following = private_research(directory,listings,state,now,fetch,
                                      lambda jobs:fetch(OPENFIGI,jobs),
                                      notices=notices,filing_leis=owners)
-        if following == state:
+        if following == state and prior.get("issuerPauses", {}) == issuer_pauses:
             break
         snapshot = {"schema":1,"publicPublication":False,"reviewRequired":True,
                     "generation":directory["generation"],"hash":directory["payloadHash"],
-                    "checked":now.isoformat(),"state":following}
+                    "checked":now.isoformat(),"state":following,"issuerPauses":issuer_pauses}
         etag = _save_progress(client,etag,snapshot)
         state = following
-        result = "verified"
+        prior = snapshot
+        result = "checkpoint verified" if not (issuer_pauses or state.get("lookupAfter")) else "partially deferred"
         if state.get("resumeAfter") or state.get("waitingUntil") or not state["rotation"]:
             if state.get("issue") or state.get("waitingUntil"):
                 result = "deferred"

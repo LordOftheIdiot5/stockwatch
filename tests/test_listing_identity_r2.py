@@ -83,7 +83,7 @@ class PrivateReviewTests(unittest.TestCase):
     def test_two_types_progress_cross_day_and_private_readback(self):
         from datetime import timedelta
         r = self.r
-        self.assertEqual(r.daily_review(self.store,self.root,self.now,self.fetch,1),"verified")
+        self.assertEqual(r.daily_review(self.store,self.root,self.now,self.fetch,1),"checkpoint verified")
         initial,etag = r._read_progress(self.store)
         self.assertEqual(initial["state"]["rotation"],["a"])
         self.assertEqual(initial["state"]["records"]["unlisted:reetec"]["status"],"review_registration")
@@ -125,3 +125,20 @@ class PrivateReviewTests(unittest.TestCase):
         self.assertEqual(r.daily_review(self.store,self.root,self.now,busy),"deferred")
         self.assertEqual(r.daily_review(self.store,self.root,self.now,self.fail),"paused")
         self.assertEqual(r._read_progress(self.store)[0]["state"]["rotation"],["a"])
+
+    def test_issuer_retry_after_persists_without_blocking_listings(self):
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        calls = []
+        def limited(url):
+            if "reetec.no" in url:
+                calls.append(url)
+                raise HTTPError(url,429,"",{"Retry-After":"90000"},None)
+            return self.fetch(url)
+        for hours in (0,1,24):
+            self.r.daily_review(self.store,self.root,self.now+timedelta(hours=hours),limited)
+        self.assertEqual(len(calls),1)
+        state = self.r._read_progress(self.store)[0]["state"]
+        self.assertIn("a",state["records"])
+        self.r.daily_review(self.store,self.root,self.now+timedelta(hours=26),limited)
+        self.assertEqual(len(calls),2)
