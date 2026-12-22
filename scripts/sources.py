@@ -554,6 +554,8 @@ def news(query: str, count: int = 25, locale: str = "en", *, strict: bool = Fals
            + f"&hl={hl}&gl={gl}&ceid={ceid}")
     try:
         root = ET.fromstring(_get(url))
+        if strict and (root.tag != "rss" or root.find("channel") is None):
+            raise ValueError("Invalid news RSS channel")
     except Exception as error:                                   # noqa: BLE001
         print(f"  ! news {query} [{locale}]: {error}")
         if strict:
