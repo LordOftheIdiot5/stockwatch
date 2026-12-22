@@ -58,7 +58,9 @@ def reference_query(mic, names, leis=()):
         return None
     query = 'mic:"' + mic + '" AND (' + " OR ".join(dict.fromkeys(clauses)) + ')'
     return FIRDS + "?" + urllib.parse.urlencode({
-        "q": query, "wt": "json", "rows": 100, "fq": "gnr_cfi_code:E*",
+        "q": query, "wt": "json", "rows": 100,
+        # Keep conflicting current rows visible to the client-side validator.
+        "fq": "gnr_cfi_code:E* AND latest_received_flag:1" if mic == "XCSE" else "gnr_cfi_code:E*",
         "fl": "mic,isin,lei,gnr_cfi_code,status,latest_received_flag,never_published_flag,"
               "publication_date,valid_from_date,mrkt_trdng_trmination_date",
     })
