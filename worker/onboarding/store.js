@@ -192,11 +192,13 @@ export async function setEntitlement(db, capability, grant, { actor, transaction
   return { replayed: false, generation, capability, approved: !!grant };
 }
 
-export async function listCompanies(db, { q = '', limit = 200 } = {}) {
+export async function listCompanies(db, { q = '', limit = 200, offset = 0 } = {}) {
   const term = '%' + String(q).toUpperCase().slice(0, 80) + '%';
-  const companies = (await db.prepare(`SELECT ${COMPANY_COLS} FROM onboarding_companies WHERE name_key LIKE ? OR id LIKE ? ORDER BY admitted_at DESC LIMIT ?`)
-    .bind(term, term, Math.min(500, limit)).all()).results || [];
-  const tasks = (await db.prepare(`SELECT company_id AS companyId,capability,phase,status,attempts,last_success AS lastSuccess,next_eligible AS nextEligible,reason FROM onboarding_tasks`).all()).results || [];
+  const companies = (await db.prepare(`SELECT ${COMPANY_COLS} FROM onboarding_companies WHERE name_key LIKE ? OR id LIKE ? ORDER BY admitted_at DESC,id LIMIT ? OFFSET ?`)
+    .bind(term, term, Math.min(500, limit),offset).all()).results || [];
+  const tasks = (await db.prepare(`SELECT company_id AS companyId,capability,phase,status,attempts,last_success AS lastSuccess,next_eligible AS nextEligible,reason FROM onboarding_tasks
+    WHERE company_id IN (SELECT id FROM onboarding_companies WHERE name_key LIKE ? OR id LIKE ? ORDER BY admitted_at DESC,id LIMIT ? OFFSET ?)`)
+    .bind(term,term,Math.min(500,limit),offset).all()).results || [];
   const byCompany = new Map();
   for (const t of tasks) { if (!byCompany.has(t.companyId)) byCompany.set(t.companyId, []); byCompany.get(t.companyId).push(t); }
   return companies.map(c => ({ ...c, tasks: byCompany.get(c.id) || [] }));
