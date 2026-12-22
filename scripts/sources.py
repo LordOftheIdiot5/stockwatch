@@ -79,7 +79,7 @@ def chart(ticker: str, rng: str = "3mo", interval: str = "1d") -> dict | None:
     }
 
 
-def newsweb(count: int = 100) -> list[dict]:
+def newsweb(count: int = 100, *, strict: bool = False) -> list[dict]:
     """Oslo Børs disclosures. The category matters more than the headline:
     REGULATORY means the company was legally obliged to publish it."""
     url = (
@@ -89,10 +89,14 @@ def newsweb(count: int = 100) -> list[dict]:
     try:
         payload = json.loads(_get(url))
     except Exception as error:                                  # noqa: BLE001
+        if strict:
+            raise
         print(f"  ! newsweb: {error}")
         return []
 
     out = []
+    if strict and not isinstance((payload.get("data") or {}).get("messages"), list):
+        raise ValueError("invalid NewsWeb response")
     for message in (payload.get("data") or {}).get("messages", []):
         categories = message.get("category") or []
         labels = [c.get("category_en", "") for c in categories]
@@ -113,15 +117,19 @@ def newsweb(count: int = 100) -> list[dict]:
     return out
 
 
-def mfn(count: int = 100) -> list[dict]:
+def mfn(count: int = 100, *, strict: bool = False) -> list[dict]:
     """MFN carries Nordic disclosures beyond Oslo - Stockholm especially."""
     try:
         root = ET.fromstring(_get("https://mfn.se/all/a.rss"))
     except Exception as error:                                  # noqa: BLE001
+        if strict:
+            raise
         print(f"  ! mfn: {error}")
         return []
 
     out = []
+    if strict and (root.tag != "rss" or root.find("channel") is None):
+        raise ValueError("invalid MFN feed")
     for item in root.findall(".//item")[:count]:
         title = (item.findtext("title") or "").strip()
         link = (item.findtext("link") or "").strip()

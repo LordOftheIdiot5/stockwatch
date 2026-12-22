@@ -106,6 +106,40 @@ class NewsUniverseTests(unittest.TestCase):
             self.assertNotEqual(result["queries"][key]["attempted"], first["checked"][key])
 
 
+class DisclosureHealthTests(unittest.TestCase):
+    def test_strict_adapters_reject_broken_but_accept_empty_feeds(self):
+        import sources
+        from unittest.mock import patch
+        for adapter, empty in [(sources.newsweb, b'{"data":{"messages":[]}}'),
+                               (sources.mfn, b'<rss><channel/></rss>')]:
+            with patch.object(sources, "_get", side_effect=TimeoutError):
+                with self.assertRaises(TimeoutError):
+                    adapter(strict=True)
+                self.assertEqual(adapter(), [])
+            with patch.object(sources, "_get", return_value=empty):
+                self.assertEqual(adapter(strict=True), [])
+            with patch.object(sources, "_get", return_value=b'<html/>' if adapter is sources.mfn else b'{}'):
+                with self.assertRaises(ValueError):
+                    adapter(strict=True)
+
+    def test_partial_outage_preserves_disclosures(self):
+        def broken():
+            raise TimeoutError
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d)
+            result = nu.run(NOW, root, lambda *args: [], {"mfn": broken, "newsweb": feeds})
+            self.assertEqual(result["index"]["exchangeFetch"], "partial")
+            self.assertEqual(result["index"]["exchangeSources"]["mfn"], {"status":"retry"})
+            self.assertGreater(sum(result["added"].values()), 0)
+            empty = nu.run(NOW, root, web, {"mfn": lambda: [], "newsweb": lambda: []})
+            self.assertEqual(empty["index"]["exchangeFetch"], "empty")
+
+    def test_future_disclosures_excluded(self):
+        with tempfile.TemporaryDirectory() as d:
+            companies = nu.universe(repo(d))
+            self.assertFalse(nu.disclosures(companies, [dict(x, published="2099-12-01") for x in feeds()], NOW))
+
+
 class OfficialEvidenceTests(unittest.TestCase):
     listed = dict(id="eq", listingIds=["eq"], kind="listed", name="Equinor", isin="NO0010096985")
     private = dict(id="unlisted:saga", listingIds=[], kind="unlisted", name="Saga Robotics AS",
@@ -122,6 +156,51 @@ class OfficialEvidenceTests(unittest.TestCase):
             {"id": "OW6OFBNCKXC4US5C7523", "attributes": {"registration": {"status": "ISSUED"},
              "entity": {"legalName": {"name": "EQUINOR ASA"}, "status": "ACTIVE",
                         "category": "GENERAL"}}}]}
+
+    def test_independent_identifier_replay_is_private_and_share_class_specific(self):
+        from copy import deepcopy
+        company = dict(self.listed, isin=None, mic="XOSL")
+        inventory = dict(id="eq", mic="XOSL", figi="BBG000NSV6T3")
+        lead = dict(listingId="eq", mic="XOSL", figi=inventory["figi"], isin=self.listed["isin"],
+                    lei="OW6OFBNCKXC4US5C7523", status="exact_candidate_join")
+        directory = {"companies": [company, dict(id="u", kind="unlisted", listingIds=[])]}
+        unchanged = deepcopy(directory)
+        def outage(_):
+            raise TimeoutError
+        self.assertEqual(nu.review_missing_keys(directory, [inventory], [lead], outage)["eq"],
+                         {"status":"retry"})
+        for malformed in (None, {}, {'meta':{'pagination':{'total':1}},'data':[{}]}):
+            self.assertEqual(nu.review_missing_keys(directory, [inventory], [lead],
+                             lambda url: malformed)['eq'], {'status':'retry'})
+        def run(rows, candidates):
+            return nu.review_missing_keys(directory, rows, candidates, self.registry)
+        result = run([inventory], [lead])
+        self.assertEqual(result["eq"]["status"], "review_exact_listing")
+        self.assertEqual(result["u"]["status"], "needs_identity_review")
+        self.assertEqual(directory, unchanged)
+        for override in (dict(mic="XSTO"), dict(lei="invalid"), dict(status="unresolved"),
+                         dict(figi="BBG000BG96K6")):
+            self.assertNotIn("isin", run([inventory], [dict(lead, **override)])["eq"])
+        self.assertNotIn("isin", run([inventory,dict(inventory,id="other")], [lead])["eq"])
+        self.assertNotIn("isin", run([inventory], [lead,dict(lead,isin="SE0000108656")])["eq"])
+        company["listingIds"] = ["eq","alt"]
+        alt = dict(inventory, id="alt", isin=self.listed["isin"])
+        related = run([alt], [dict(lead, listingId="alt")])["eq"]
+        self.assertEqual((related["status"], related["listingId"]), ("review_related_class","alt"))
+        self.assertIsNone(company["isin"])
+        self.assertNotIn("isin", run([dict(alt, isin=None)], [dict(lead, listingId="alt")])["eq"])
+
+    def test_state_enterprises_require_explicit_forms_and_exact_names(self):
+        for suffix, code in (("SF", "SF"), ("HF", "SÆR")):
+            c = dict(self.private, name="Test " + suffix)
+            doc = dict(self.registry("brreg.no"), navn=c["name"], organisasjonsform={"kode":code})
+            target = nu.official_target(c)
+            self.assertTrue(nu.official_match(c, target, doc))
+            for bad in (dict(doc, navn="Other " + suffix), dict(doc, konkurs=True),
+                        dict(doc, organisasjonsform={"kode":"ENK"}), dict(doc, underAvvikling=True)):
+                self.assertIsNone(nu.official_match(c, target, bad))
+            other = dict(c, name="Other")
+            self.assertIsNone(nu.official_match(other, target, dict(doc, navn="Other")))
 
     def test_exact_issuer_and_private_registration_only(self):
         from company_history import registry_facts

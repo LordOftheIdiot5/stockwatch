@@ -209,10 +209,12 @@ def archive(data, directory):
             if key in groups:
                 raise ValueError('ambiguous issuer history')
             groups[key] = c['id']
-    seen, periods = set(), defaultdict(lambda: defaultdict(int))
+    periods = defaultdict(lambda: defaultdict(int))
 
     research = {c['id']: {'topics': {}, 'shared': []} for c in directory['companies']}
     by_url = defaultdict(dict)
+    # No article text or new archive URLs leave this build. One URL counts once per issuer.
+    signals = defaultdict(dict)
     cutoff = datetime.now(timezone.utc)
 
     references = defaultdict(dict)
@@ -232,32 +234,16 @@ def archive(data, directory):
                 parsed = parsed.replace(tzinfo=timezone.utc)
             if parsed > cutoff:
                 return
-            month = str(date.fromisoformat(stamp[:10]))[:7]
+            date.fromisoformat(stamp[:10])
         except ValueError:
             return
-        if valid_link(url) and kind in ('issuer', 'announcement'):
-            # Preserve the archive boundary. Never export individual historical article URLs.
-            issuer = groups[key]
-            if (issuer, url) in seen:
-                return
-            if kind == 'announcement':
-                entries = references[issuer]
-                entries[url] = min((stamp[:10], 'issuer'), entries.get(url, (stamp[:10], 'issuer')))
-            else:
-                last_issuer[issuer] = max(last_issuer.get(issuer, ''), stamp[:10])
-        token = (groups[key], url)
-        if token not in seen:
-            periods[groups[key]][month] += 1
-            seen.add(token)
-            # Archive membership is evidence for a reference only. Never infer
-            # direction, a contract, a payment or even a shared event.
-            by_url[url][groups[key]] = stamp[:10]
-            if category in ('Contracts', 'Capital & ownership', 'M&A', 'Earnings / results',
-                            'Management', 'Guidance', 'Dividends', 'Partnerships', 'Financing',
-                            'Customers', 'Products', 'Projects', 'Acquisitions', 'Funding',
-                            'Financial results', 'Commercial deployments'):
-                topics = research[groups[key]]['topics']
-                topics[category] = topics.get(category, 0) + 1
+        if not valid_link(url):
+            return
+        # A verified source wins over a mention. Reposts cannot renew its date.
+        history = signals[groups[key]]
+        entry = (kind == 'mention', stamp[:10], kind, category if isinstance(category, str) else '')
+        if url not in history or entry < history[url]:
+            history[url] = entry
 
     for folder in ('news-store','news-universe'):
         for p in sorted((data / folder).glob('????-??.json')):
@@ -273,6 +259,23 @@ def archive(data, directory):
                                    str(x.get('url')).startswith('https://news.google.com/rss/articles/')):
                 include('unlisted:'+str(x.get('company')), x.get('date'), x.get('url'), x.get('category'),
                         'announcement' if f == 'reviewed' and x.get('tier') == 'issuer announcement' else 'mention')
+    # Use the same source and date for the timeline, freshness and topic summary.
+    for issuer, items in signals.items():
+        for url, (_, stamp, kind, category) in items.items():
+            if kind == 'announcement':
+                references[issuer][url] = (stamp, 'issuer')
+            elif kind == 'issuer':
+                last_issuer[issuer] = max(last_issuer.get(issuer, ''), stamp)
+            periods[issuer][stamp[:7]] += 1
+            # A shared reference alone does not establish a relationship.
+            by_url[url][issuer] = stamp
+            if category in ('Contracts', 'Capital & ownership', 'M&A', 'Earnings / results',
+                            'Management', 'Guidance', 'Dividends', 'Partnerships', 'Financing',
+                            'Customers', 'Products', 'Projects', 'Acquisitions', 'Funding',
+                            'Financial results', 'Commercial deployments'):
+                topics = research[issuer]['topics']
+                topics[category] = topics.get(category, 0) + 1
+
     for url, hits in by_url.items():
         # Bound each group and the exported size. Ignore generic mass references.
         if 2 <= len(hits) <= 6:
@@ -285,6 +288,19 @@ def archive(data, directory):
         for ref in sorted(row['shared'], key=lambda x: (x['date'], x['url']), reverse=True):
             latest.setdefault(ref['id'], ref)
         row['shared'] = list(latest.values())[:5]
+    for issuer, items in signals.items():
+        categories = research[issuer]['topics']
+        summary = research[issuer]['evidence'] = {}
+        for mention, stamp, _, category in items.values():
+            signal = 'mention' if mention else 'issuer'
+            group = summary.setdefault(signal, {'count': 0, 'latest': stamp})
+            group['count'] += 1
+            if stamp >= group['latest']:
+                if stamp > group['latest']:
+                    group.pop('topics', None)
+                group['latest'] = stamp
+                if isinstance(category, str) and category in categories:
+                    group['topics'] = sorted(set(group.get('topics', [])) | {category})
     return {'schema':1, 'research':research,
             'coverage':evidence(data, directory, groups, references, last_issuer, cutoff.date()), 'generation':directory['generation'], 'payloadHash':directory['payloadHash'],
             'periods':{c['id']:dict(sorted(periods[c['id']].items())) for c in directory['companies']}}
@@ -301,6 +317,10 @@ def publish(out):
     from company_arrivals import published, read_receipts
     result = archive(data, directory)
     result["addedAt"] = published(read_receipts(), reg, directory)
+    # Preserve the existing reader contract before adding optional archive statistics.
+    if len(json.dumps(result, sort_keys=True, separators=(',', ':'))) + 1 > 1499000:
+        for row in result['research'].values():
+            row.pop('evidence', None)
     # Keep the optional projection within the existing member reader's byte ceiling.
     for depth in (5, 3, 1, 0):
         for row in result['coverage'].values():
