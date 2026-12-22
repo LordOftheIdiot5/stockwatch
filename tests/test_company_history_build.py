@@ -32,5 +32,96 @@ class IsolatedCompanyBuild(unittest.TestCase):
             self.assertFalse((out / "scripts").exists())
 
 
+class CompanyEvidence(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+        self.addCleanup(sys.path.pop, 0)
+        from company_history import archive
+        self.archive = archive
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.data = Path(tmp.name)
+        for k in ('reviewed','latest'):
+            self.put('unlisted-news-'+k+'-n41', {'items': []})
+        self.rows = [{'id':'A','listingIds':['A','ALT']},{'id':'unlisted:b','listingIds':[]}]
+        self.quarter = dict(asOf='2025-03-31',period='Q1 2025 (three months)',currency='USD',
+                            sourceUrl='https://example.org/results',metrics={'netIncome':0})
+
+    def put(self, name, data):
+        p = self.data / (name+'.json')
+        p.parent.mkdir(exist_ok=True)
+        p.write_text(json.dumps(data))
+
+    def result(self):
+        return self.archive(self.data, dict(companies=self.rows, generation=3, payloadHash='fixture'))['coverage']
+
+    def test_arrival_and_rebuild(self):
+        self.rows.extend(dict(id=str(i), listingIds=[str(i)]) for i in range(610))
+        self.assertEqual(len(self.result()),612)
+        self.assertEqual(self.result()['609']['review'],'missing')
+        self.put('fundamentals',{'companies':{'609':self.quarter}})
+        self.assertEqual(self.result()['609']['quarter']['metrics']['netIncome'],0)
+        self.assertEqual(self.result()['609']['review'],'aging')
+        self.assertNotIn('published',self.result()['609']['quarter'])
+
+    def test_ambiguous_and_invalid_reports(self):
+        for bad in [dict(currency='usd'),dict(sourceUrl='http://x'),dict(asOf='2099-01-01'),
+                    dict(metrics={'netIncome':True}),dict(published='2025-02-01')]:
+            self.put('fundamentals',{'companies':{'ALT':dict(self.quarter,**bad)}})
+            self.assertNotIn('quarter',self.result()['A'])
+        self.put('fundamentals',{'companies':{'A':self.quarter,'ALT':dict(self.quarter,currency='EUR')}})
+        self.assertNotIn('quarter',self.result()['A'])
+
+    def test_source_links_exclude_mentions_and_duplicates(self):
+        item = dict(ticker='ALT',url='https://example.org/a',published='2025-01-01',identityTier='issuer_verified')
+        self.put('news-store/2025-01',{'items':[item, item,dict(item,published='2025-01-06',identityTier='named_reference',url='https://example.org/b'),
+                dict(item,url='https://example.org/c',routine=True),dict(item,url='https://x@y.org/')]})
+        self.assertEqual(self.result()['A']['lastIssuerReference'],'2025-01-01')
+        self.assertFalse(self.result()['A']['sources'])
+        self.assertNotIn('https://',json.dumps(self.result()))
+
+    def test_unique_sec_match(self):
+        issuer = dict(issuerCik='0000000001', listingIds=['ALT'], identityMatch='sec_issuer_listing',consolidationVerified=True)
+        item = dict(sourceIssuer=issuer['issuerCik'],sourceAccession='0000000001-25-123456',
+                    sourceFeed='sec_edgar',match='issuer_code',filingDate='2025-01-01',form='10-K',
+                    url='https://www.sec.gov/Archives/edgar/data/1/000000000125123456/0000000001-25-123456-index.htm')
+        self.put('sec-filings',{'items':[item,dict(item,url='https://other.example/')]})
+        self.assertFalse(self.result()['A']['sources'])
+        self.put('fundamentals-sec-v1',{'companies':[issuer]})
+        self.assertEqual(self.result()['A']['sources'][0]['kind'],'SEC 10-K')
+        self.rows.append(dict(id='B',listingIds=['B']))
+        self.put('fundamentals-sec-v1',{'companies':[issuer,dict(issuer,listingIds=['B'])]})
+        self.assertFalse(self.result()['A']['sources'])
+
+    def test_full_venue_symbol_pair(self):
+        self.rows[0]['mic']='XNYS'
+        self.put('sec-companyfacts/index',dict(issuers={'0000000001':{'listingIds':['XNYS:A'],'status':'ok'}}))
+        self.put('sec-filings',{'items':[dict(sourceIssuer='0000000001',sourceAccession='0000000001-25-123456',
+                    sourceFeed='sec_edgar',match='issuer_code',filingDate='2025-01-01',form='10-Q',
+                    url='https://www.sec.gov/Archives/edgar/data/1/000000000125123456/0000000001-25-123456-index.htm')]})
+        self.assertEqual(self.result()['A']['sources'][0]['kind'],'SEC 10-Q')
+        self.rows[0]['mic']='XNAS'
+        self.assertFalse(self.result()['A']['sources'])
+
+    def test_esef_does_not_confirm_identity(self):
+        lei = '12345678901234567890'
+        url = 'https://filings.xbrl.org/filing/'+lei+'-2025-01-01-ESEF-0'
+        self.put('fundamentals-esef-v1',dict(companies=[dict(issuerLei=lei,listingIds=['A'],
+            periodEnd='2025-01-01',identityMatch='exact_isin_mic_figi_to_lei_unreviewed',
+            filings=[dict(url=url,published='2025-03-01')])]))
+        row = self.result()['A']
+        self.assertIn('filingReview',row['needs'])
+        self.assertEqual(row['review'],'missing')
+        self.assertEqual(row['sources'][0]['kind'],'ESEF candidate')
+
+    def test_unlisted_identity(self):
+        self.rows[1]['name']='Fixture'
+        self.put('unlisted-news-reviewed-n41',dict(companies=[dict(id='b',activityEvidence=dict(
+            name='Fixture',label='Industry',date='2025-01-01',url='https://example.org/'))],items=[]))
+        self.assertEqual(self.result()['unlisted:b']['activity']['label'],'Industry')
+        self.rows[1]['name']='Another'
+        self.assertNotIn('activity',self.result()['unlisted:b'])
+
+
 if __name__ == "__main__":
     unittest.main()

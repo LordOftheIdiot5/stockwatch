@@ -2,7 +2,161 @@
 from collections import defaultdict
 from datetime import date, datetime, timezone
 import json
+import re
 from urllib.parse import urlsplit
+
+
+def valid_link(url):
+    if not isinstance(url, str) or len(url) > 1024 or any(ch.isspace() or ch in '\\<>"' for ch in url):
+        return False
+    try:
+        p = urlsplit(url)
+        return bool(p.scheme == 'https' and p.hostname and not p.username and not p.password
+                    and '@' not in p.netloc and p.port in (None, 443))
+    except ValueError:
+        return False
+
+
+def day(raw, today):
+    try:
+        parsed = date.fromisoformat(raw)
+        return parsed if parsed.isoformat() == raw and parsed <= today else None
+    except (ValueError, TypeError):
+        return None
+
+
+def evidence(data, directory, groups, references, last_issuer, today):
+    """Only reuse the public build inputs. Re-evaluate the entire directory on every build."""
+    def read(name):
+        p = data / (name + '.json')
+        return json.loads(p.read_text(encoding='utf8')) if p.is_file() else {}
+
+    companies = {c['id']: c for c in directory['companies']}
+    facts = {key: {} for key in companies}
+    private = read('unlisted-news-reviewed-n41')
+    for card in private.get('companies', []):
+        key = 'unlisted:' + card['id']
+        source = card.get('activityEvidence') or {}
+        if (key in facts and source.get('label') and valid_link(source.get('url'))
+                and day(source.get('date'), today) and source.get('name') == companies[key].get('name')):
+            facts[key]['activity'] = {k: source[k] for k in ('label', 'url', 'date')}
+            milestones = []
+            for item in source.get('milestones', []):
+                if (day(item.get('date'), today) and valid_link(item.get('url')) and
+                        urlsplit(item['url']).hostname == urlsplit(source['url']).hostname and
+                        item.get('category') in ('Funding', 'Products', 'Projects') and
+                        isinstance(item.get('summary'), str) and 0 < len(item['summary']) <= 180):
+                    milestones.append({k: item[k] for k in ('date','category','url','summary')})
+            facts[key]['milestones'] = sorted(milestones, key=lambda x: x['date'], reverse=True)
+
+    # Distinct statement periods must never compete for the same annual slot.
+    allowed = {'revenue', 'operatingIncome', 'adjustedOperatingIncome', 'netIncome',
+               'dividendPerShare', 'eps'}
+    quarters = defaultdict(list)
+    for listing, row in read('fundamentals').get('companies', {}).items():
+        key = groups.get(listing)
+        if key is None or listing not in companies[key]['listingIds'] or not isinstance(row, dict):
+            continue
+        end = day(row.get('asOf'), today)
+        published = day(row.get('published'), today)
+        if (not end or not valid_link(row.get('sourceUrl')) or
+                not re.fullmatch(r'Q[1-4] \d{4} \(three months\)', str(row.get('period'))) or
+                not re.fullmatch('[A-Z]{3}', str(row.get('currency'))) or
+                not isinstance(row.get('metrics'), dict) or
+                ('published' in row and (not published or published < end))):
+            continue
+        metrics = {k: v for k, v in row['metrics'].items() if k in allowed
+                   and type(v) in (float, int) and abs(v) < 2**53}
+        if metrics:
+            item = {k: row[k] for k in ('asOf', 'currency', 'period', 'sourceUrl')}
+            if published:
+                item['published'] = published.isoformat()
+            quarters[key].append(dict(item, metrics=metrics))
+    for key, reports in quarters.items():
+        reports.sort(key=lambda x: x['asOf'], reverse=True)
+        if all(r == reports[0] for r in reports if r['asOf'] == reports[0]['asOf']):
+            facts[key]['quarter'] = reports[0]
+
+    # A ticker alone is ambiguous between venues. Require a reviewed CIK-to-listing mapping.
+    issuers = defaultdict(set)
+    for row in read('fundamentals-sec-v1').get('companies', []):
+        cik = row.get('issuerCik')
+        if (row.get('identityMatch') == 'sec_issuer_listing' and row.get('consolidationVerified') is True
+                and re.fullmatch('[0-9]{10}', str(cik)) and isinstance(row.get('listingIds'), list)):
+            for listing in row['listingIds']:
+                if listing in groups and listing in companies[groups[listing]]['listingIds']:
+                    issuers[cik].add(groups[listing])
+    # The approved facts index also covers issuers without an annual US-GAAP summary.
+    # Join only on a full venue and symbol pair, never a bare ticker or a name.
+    pairs = defaultdict(set)
+    for key, company in companies.items():
+        for listing in company['listingIds']:
+            parts = listing.split(':')
+            pair = ':'.join(parts[-2:]) if len(parts) >= 2 else (company.get('mic') or '') + ':' + listing
+            if re.fullmatch(r'[A-Z0-9]{4}:[A-Z0-9.-]+', pair):
+                pairs[pair].add(key)
+    for cik, info in read('sec-companyfacts/index').get('issuers', {}).items():
+        if re.fullmatch('[0-9]{10}', cik) and info.get('status') == 'ok':
+            for pair in info.get('listingIds') or []:
+                issuers[cik].update(pairs.get(pair, set()))
+    for filing in read('sec-filings').get('items', []):
+        cik = filing.get('sourceIssuer')
+        keys = issuers.get(cik, set())
+        acc = filing.get('sourceAccession')
+        filed = day(filing.get('filingDate'), today)
+        form = filing.get('form')
+        if (len(keys) != 1 or not filed or filing.get('match') != 'issuer_code' or
+                filing.get('sourceFeed') != 'sec_edgar' or not isinstance(acc, str) or
+                not re.fullmatch(r'\d{10}-\d{2}-\d{6}', acc) or
+                form not in ('10-K', '10-Q', '8-K', '20-F', '40-F', '6-K')):
+            continue
+        url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{acc}-index.htm"
+        if filing.get('url') == url:
+            references[next(iter(keys))][url] = (filed.isoformat(), 'SEC ' + form)
+
+    # Keep ESEF links explicitly provisional. They are not confirmed consolidated accounts.
+    for report in read('fundamentals-esef-v1').get('companies', []):
+        lei = report.get('issuerLei')
+        end = day(report.get('periodEnd'), today)
+        if (not end or not isinstance(lei, str) or not re.fullmatch('[A-Z0-9]{20}', lei)
+                or report.get('identityMatch') != 'exact_isin_mic_figi_to_lei_unreviewed'
+                or not isinstance(report.get('listingIds'), list)):
+            continue
+        keys = {groups[lid] for lid in report['listingIds'] if lid in groups and lid in companies[groups[lid]]['listingIds']}
+        if len(keys) != 1:
+            continue
+        for filing in report.get('filings') or []:
+            url = filing.get('url')
+            stamp = day(filing.get('published'), today)
+            if (stamp and stamp >= end and valid_link(url) and url.startswith(
+                    f'https://filings.xbrl.org/filing/{lei}-{end.isoformat()}-')):
+                references[next(iter(keys))][url] = (stamp.isoformat(), 'ESEF candidate')
+
+    for key, row in facts.items():
+        records = sorted(references[key].items(), key=lambda pair: (pair[1][0], pair[0]), reverse=True)
+        dated = [x[1][0] for x in records if x[1][1] != 'ESEF candidate']
+        if row.get('milestones'):
+            dated.extend(x['date'] for x in row['milestones'])
+        if key in last_issuer:
+            row['lastIssuerReference'] = last_issuer[key]
+            dated.append(last_issuer[key])
+        if 'quarter' in row:
+            dated.append(row['quarter']['asOf'])
+        row['needs'] = []
+        if not companies[key].get('sector') and not row.get('activity'):
+            row['needs'].append('activity')
+        if any(x[1][1] == 'ESEF candidate' for x in records):
+            row['needs'].append('filingReview')
+        if not dated or (today - date.fromisoformat(max(dated))).days > 90:
+            row['needs'].append('issuerUpdate')
+        if dated:
+            row['lastEvidence'] = max(dated)
+        row['review'] = ('missing' if not dated else 'aging' if
+                         (today - date.fromisoformat(max(dated))).days > 90 else 'recent')
+        # Limit the preview, never the number of issuers evaluated.
+        row['sources'] = [{'date': stamp, 'kind': kind, 'url': url}
+                          for url, (stamp, kind) in records[:5]]
+    return facts
 
 
 def archive(data, directory):
@@ -18,7 +172,10 @@ def archive(data, directory):
     by_url = defaultdict(dict)
     cutoff = datetime.now(timezone.utc)
 
-    def include(key, stamp, url, category):
+    references = defaultdict(dict)
+    last_issuer = {}
+
+    def include(key, stamp, url, category, kind):
         if key not in groups or not isinstance(url, str) or not isinstance(stamp, str):
             return
         try:
@@ -35,6 +192,16 @@ def archive(data, directory):
             month = str(date.fromisoformat(stamp[:10]))[:7]
         except ValueError:
             return
+        if valid_link(url) and kind in ('issuer', 'announcement'):
+            # Preserve the archive boundary. Never export individual historical article URLs.
+            issuer = groups[key]
+            if (issuer, url) in seen:
+                return
+            if kind == 'announcement':
+                entries = references[issuer]
+                entries[url] = min((stamp[:10], 'issuer'), entries.get(url, (stamp[:10], 'issuer')))
+            else:
+                last_issuer[issuer] = max(last_issuer.get(issuer, ''), stamp[:10])
         token = (groups[key], url)
         if token not in seen:
             periods[groups[key]][month] += 1
@@ -54,13 +221,15 @@ def archive(data, directory):
             for x in json.loads(p.read_text(encoding='utf8'))['items']:
                 if (x.get('identityTier') in ('issuer_verified','named_reference') and
                         not any(x.get(k) for k in ('routine','duplicate','duplicateOf'))):
-                    include(x.get('ticker'), x.get('published'), x.get('url'), x.get('category'))
+                    include(x.get('ticker'), x.get('published'), x.get('url'), x.get('category'),
+                            'issuer' if x['identityTier'] == 'issuer_verified' else 'mention')
     for f in ('reviewed','latest'):
         p = data / ('unlisted-news-' + f + '-n41.json')
         for x in json.loads(p.read_text(encoding='utf8'))['items']:
             if f == 'reviewed' or (x.get('tier') == 'named reference' and
                                    str(x.get('url')).startswith('https://news.google.com/rss/articles/')):
-                include('unlisted:'+str(x.get('company')), x.get('date'), x.get('url'), x.get('category'))
+                include('unlisted:'+str(x.get('company')), x.get('date'), x.get('url'), x.get('category'),
+                        'announcement' if f == 'reviewed' and x.get('tier') == 'issuer announcement' else 'mention')
     for url, hits in by_url.items():
         # Bound each group and the exported size. Ignore generic mass references.
         if 2 <= len(hits) <= 6:
@@ -73,7 +242,8 @@ def archive(data, directory):
         for ref in sorted(row['shared'], key=lambda x: (x['date'], x['url']), reverse=True):
             latest.setdefault(ref['id'], ref)
         row['shared'] = list(latest.values())[:5]
-    return {'schema':1, 'research':research, 'generation':directory['generation'], 'payloadHash':directory['payloadHash'],
+    return {'schema':1, 'research':research,
+            'coverage':evidence(data, directory, groups, references, last_issuer, cutoff.date()), 'generation':directory['generation'], 'payloadHash':directory['payloadHash'],
             'periods':{c['id']:dict(sorted(periods[c['id']].items())) for c in directory['companies']}}
 
 
@@ -88,4 +258,14 @@ def publish(out):
     from company_arrivals import published, read_receipts
     result = archive(data, directory)
     result["addedAt"] = published(read_receipts(), reg, directory)
-    path.write_text(json.dumps(result,sort_keys=True,separators=(',',':'))+'\n',encoding='utf8')
+    # Keep the optional projection within the existing member reader's byte ceiling.
+    for depth in (5, 3, 1, 0):
+        for row in result['coverage'].values():
+            row['sources'] = row['sources'][:depth]
+        payload = json.dumps(result, sort_keys=True, separators=(',', ':')) + '\n'
+        if len(payload) <= 1499000:
+            break
+    else:
+        del result['coverage']
+        payload = json.dumps(result, sort_keys=True, separators=(',', ':')) + '\n'
+    path.write_bytes(payload.encode('utf8'))
