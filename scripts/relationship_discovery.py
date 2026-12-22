@@ -146,6 +146,138 @@ def archived_items(root):
         z=json.loads(p.read_text(encoding="utf8"))
         yield from z.get("items",[])
 
+# Private research only. Never feed these rows to run() or the public graph.
+FI_NS = "http://schemas.fi.se/publika/vardepappersfonder/20200331"
+STAKE = re.compile(r"\b(?:major (?:shareholdings?|holdings?|interests?)|changes? (?:in|of) (?:major )?(?:shareholdings?|ownership)|notification of (?:a )?(?:major )?holdings?|large shareholdings?|crossing of (?:the )?threshold|flagging|flaggemelding|flaggning|flaggningsmeddelande|storaktionærmeddelelse|liputusilmoitus|eierandel|ägarandel)\b")
+VOTES = re.compile(r"\b(?:voting rights|rösträtter|stemmerettigheter|äänioikeudet)\b")
+
+
+def _quarter(value):
+    return day(value) and value[5:] in ("03-31", "06-30", "09-30", "12-31")
+
+
+def _isin(value):
+    if not isinstance(value, str) or not re.fullmatch("[A-Z]{2}[A-Z0-9]{9}[0-9]", value):
+        return False
+    digits = "".join(str(int(c, 36)) for c in value)
+    return sum(sum(map(int, str(int(c)*(1+i%2)))) for i, c in enumerate(digits[::-1])) % 10 == 0
+
+
+def swedish_funds(archive, period):
+    """Read an already obtained FI quarterly ZIP in memory. Do not retain amounts or portfolio weights."""
+    import zipfile
+    import xml.etree.ElementTree as ET
+    from decimal import Decimal
+    if not _quarter(period):
+        raise ValueError("Invalid quarter")
+    seen = set()
+    ns = {"": FI_NS}
+    with zipfile.ZipFile(archive) as z:
+        files = [f for f in z.infolist() if not f.is_dir()]
+        if not files or len(files) > 5000 or sum(f.file_size for f in files) > 512*1024**2:
+            raise ValueError("Invalid archive size")
+        for f in files:
+            if not f.filename.endswith(".xml") or f.file_size > 16*1024**2:
+                raise ValueError("Unexpected report")
+            xml = z.read(f).decode("utf-8-sig")
+            if "<!" in xml or "\x00" in xml:
+                raise ValueError("Unexpected XML declaration")
+            root = ET.fromstring(xml)
+
+            def field(node, path):
+                found = node.findall(path, ns)
+                if len(found) > 1:
+                    raise ValueError("Conflicting fields")
+                return (found[0].text or "").strip() if found else ""
+
+            if (root.tag != "{"+FI_NS+"}VärdepappersfondInnehav" or
+                    field(root, "Rapportinformation/Kvartalsslut") != period or
+                    sum(bool(len(node)) for node in root.findall("Fondinformation", ns)) != 1):
+                raise ValueError("Unexpected report type or date")
+            manager = field(root, "Bolagsinformation/Fondbolag_institutnummer")
+            fund = field(root, "Fondinformation/Fond_institutnummer")
+            name = field(root, "Fondinformation/Fond_namn")
+            if not name or not all(re.fullmatch("[0-9]+", v) for v in (manager, fund)) or fund in seen:
+                raise ValueError("Missing or repeated fund")
+            seen.add(fund)
+            for item in root.iterfind("Fondinformation/FinansiellaInstrument/FinansielltInstrument", ns):
+                isin = field(item, "ISIN-kod_instrument")
+                amount = field(item, "Antal")
+                if (field(item, "Tillgångsslag_enligt_LVF_5_kap") != "ÖverlåtbartVärdepapper" or
+                        not _isin(isin) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", amount)
+                        or Decimal(amount) <= 0):
+                    continue
+                yield dict(period=period, fundId=fund, managerId=manager, fundName=name, isin=isin)
+
+
+def ownership_review(companies, notices, funds, as_of):
+    """Index the whole active directory before filtering for gaps. No network or public writes."""
+    from collections import defaultdict
+    if not day(as_of):
+        raise ValueError("Invalid review date")
+    out, symbols, securities = {}, defaultdict(set), defaultdict(set)
+    for c in companies:
+        key = c["id"]
+        if not key or key in out or c["kind"] not in ("listed", "unlisted"):
+            raise ValueError("Ambiguous directory")
+        out[key] = []
+        if c["kind"] == "unlisted":
+            symbols[key].add(key)
+        else:
+            for ticker in c["listingIds"]:
+                if ticker:
+                    symbols[ticker].add(key)
+            if _isin(c.get("isin")):
+                securities[c["isin"]].add(key)
+
+    by_url = defaultdict(set)
+    for row in notices:
+        if not isinstance(row, dict) or row.get("duplicateOf"):
+            continue
+        direct = (row.get("identityTier") == "issuer_verified" and row.get("type") == "disclosure"
+                  and row.get("match") in ("issuer_code", "source_issuer_name"))
+        named = (row.get("identityTier") == "named_reference"
+                 and row.get("match") in ("name_mentioned", "headline_search"))
+        url = row.get("url")
+        if (not (direct or named) or not isinstance(url, str) or not safe_url(url)
+                or re.search(r"[\s\\\x00-\x1f]", url) or "@" in urlsplit(url).netloc):
+            continue
+        try:
+            stamp = datetime.fromisoformat(row["published"].replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                continue
+            published = stamp.astimezone(timezone.utc).date().isoformat()
+        except (KeyError, AttributeError, ValueError, OverflowError, TypeError):
+            continue
+        if published > as_of:
+            continue
+        title = textnorm(row.get("headline")) + " " + textnorm(row.get("english"))
+        kind = "voting_notice" if VOTES.search(title) else "stake_notice" if STAKE.search(title) else None
+        if not kind or not isinstance(row.get("ticker"), str):
+            continue
+        for key in symbols.get(row["ticker"], ()):
+            by_url[url.split("#")[0]].add((key, published, kind, direct))
+    for url, hits in sorted(by_url.items()):
+        if len({h[:3] for h in hits}) == 1:
+            key, published, kind, direct = max(hits)
+            out[key].append(dict(kind=kind, sourceUrl=url, published=published, reviewRequired=True,
+                                 attribution="issuer" if direct else "mention"))
+
+    positions = defaultdict(list)
+    for row in funds:
+        ids = securities.get(row["isin"], ())
+        if len(ids) == 1 and _quarter(row["period"]) and row["period"] <= as_of:
+            positions[row["period"], row["fundId"], row["isin"]].append(row)
+    for (_, _, isin), hits in sorted(positions.items()):
+        if len(hits) == 1:
+            r = hits[0]
+            key, = securities[isin]
+            out[key].append(dict(kind="fund_position", source="FI", reviewRequired=True, isin=isin,
+                                 fundId=r["fundId"], managerId=r["managerId"],
+                                 fundName=r["fundName"], period=r["period"]))
+    return out
+
+
 def run(root=ROOT):
     graph=json.loads((root/REL).read_text(encoding="utf8"))
     items=list(archived_items(root))
