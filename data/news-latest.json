@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T01:54:02Z",
+  "generated": "2026-12-22T02:21:18Z",
   "items": [
     {
       "id": "ORSTED.CO:7f0082737f55c537ced8ec9fb7acf02ad79d4757c5ba70cdb9cab19fc6040783",
@@ -316,6 +316,31 @@
       "identityReviewReason": "Airbus aircraft/product mention lacks issuer action",
       "identityTier": "review_candidate",
       "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "NVDA:60af87070ba3dd172b42301b2e81aee023d8f80975ca7d6a40dfb4b267f175d5",
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "sector": "Tech & space",
+      "type": "news",
+      "headline": "Anthropic Accused of Undercutting Rivals With Claude Limits",
+      "english": null,
+      "publisher": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOR3Y2bndueGxycm5aRW1OYng0ZEVNZDRrbzU0QlJSWW8wdkNIVTJmMUlfSjBndi1kdnVRNEZZZVBka09MUUJmSGRITWs0TVhIMEFuZWlVbjd4NmVYR0kwbWtuLURQZWlsS1phNXpNNFNkYTEyQm05U3J2TGduU29lVDNTa1g3ZTd6RWlvY01yWFFKeU5id2FfRlZFc21HZU0xdHlUSm94ZjlpSmlRYk5kdzhvX0czemk4RGdr?oc=5",
+      "published": "2026-12-21T22:17:32Z",
+      "lang": "en",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "unverified",
+      "relevance": "review",
+      "identityReviewReason": "no issuer-specific headline reference",
+      "identityTier": "review_candidate",
+      "category": "General",
       "driverVersion": 1,
       "driverTags": [],
       "sourceDomain": "news.google.com",
@@ -2622,47 +2647,22 @@
       "sourceDomain": "news.google.com",
       "priority": "normal",
       "duplicateOf": "NVDA:886296222bcc445db8b6ba7a74ded2b9e903a73f1ffe155948e4d32bd7bf2af7"
-    },
-    {
-      "id": "034020.KS:8751526f4de35f2b9d418fdec0a166322ed738939896f0eaf0060874b12d3d1a",
-      "ticker": "034020.KS",
-      "name": "Doosan Enerbility Co.,",
-      "sector": "Grid & energy",
-      "type": "news",
-      "headline": "Doosan Enerbility Signs KRW23.9 Billion Trademark Rights Contract with Affiliate",
-      "english": null,
-      "publisher": "www.marketscreener.com",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQdWpYNG80VjNaX1NzeDcwTUZVM3dzeTdWUEZ1eTdqYjIzeGdKV0N3QU9Oc1MxOEV1Q0RVcUZiQnp6VjdPYndNTnBaNTc0T0g2NGtRYmpHSFB1d3U1Ym5wdzJfSC14a05mRy1tXzZfZ0MtOHNPNDFjd3BQaUdHUFlPUTFmTHM4c0hUM1A5NkVsc3BfWFhOcXpjTFlVb3pSSGJPMkJjSGRWSjVyWkpzZ1p1TW82Y1h0Qm1RNHJuSUx2TjBCU1pQMGNfRkI5LWVtQQ?oc=5",
-      "published": "2026-12-21T11:14:55Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "review",
-      "identityReviewReason": "no issuer-specific headline reference",
-      "identityTier": "review_candidate",
-      "category": "Contracts",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 6788,
+  "totalStored": 6790,
   "limit": 100,
   "quality": {
-    "total": 6788,
+    "total": 6790,
     "relevant": 4281,
-    "review": 2195,
+    "review": 2197,
     "duplicates": 394,
     "issuerLinked": 560,
     "namedReferences": 4033,
-    "withheldFromIssuerEvents": 2195,
+    "withheldFromIssuerEvents": 2197,
     "identityTiers": {
       "issuer_verified": 560,
       "named_reference": 4033,
-      "review_candidate": 2195
+      "review_candidate": 2197
     },
     "driverClassification": {
       "version": 1,
@@ -2684,7 +2684,7 @@
       "Contracts": 721,
       "Capital & ownership": 31,
       "Management": 276,
-      "General": 4748
+      "General": 4750
     }
   }
 }
