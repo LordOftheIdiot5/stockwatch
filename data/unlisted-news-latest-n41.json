@@ -1,25 +1,15 @@
 {
   "schema": 1,
   "provider": {
-    "status": "cooldown",
-    "attempted": 0,
-    "succeeded": 0,
-    "deferred": 25,
-    "failures": 2,
-    "httpStatus": null,
-    "resumeAfter": "2026-12-22T10:22:01+00:00"
+    "status": "partial",
+    "attempted": 10,
+    "succeeded": 9,
+    "deferred": 15,
+    "httpStatus": 429,
+    "resumeAfter": "2026-12-22T12:06:38.745020+00:00",
+    "failures": 3
   },
   "rotation": [
-    "robco",
-    "lovable",
-    "mistral",
-    "helsing",
-    "monumental",
-    "iceye",
-    "quantum-systems",
-    "alice-bob",
-    "rocsys",
-    "lely",
     "reetec",
     "lkab",
     "sykehusbygg-hf",
@@ -34,9 +24,19 @@
     "exotec",
     "saga",
     "wandercraft",
-    "1x"
+    "1x",
+    "robco",
+    "lovable",
+    "mistral",
+    "helsing",
+    "monumental",
+    "iceye",
+    "quantum-systems",
+    "alice-bob",
+    "rocsys",
+    "lely"
   ],
-  "attemptedAt": "2026-12-22T10:07:07.920402+00:00",
+  "attemptedAt": "2026-12-22T11:06:24.447124+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -716,7 +716,7 @@
       "category": "General",
       "title": "ICEYE-Led Consortium Completes Finland F-35 Space-Based ISR Project Two Years Ahead of Schedule",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZUF1a19jV0x5Q094R0wwQ2E5cGh5NTB6MTlDbDNuY054cjZZT1RDb01Ia3pXTGpaUTNMeWtzLWYyYlNldGlZSXk5Q0ZIekhrRjQ3X21wc0duUmU0MW5uMTNUVkc0enBEUEZXSWdkRHhla3lNdkQweXdDcVNXTS03TUllZl9SRFBHazZUanNKU09pbGhBcXBCREZxSGd5NFVsME9hWHl3Yzk2THhOZDh3ZWotUU0zcVRBTHpvcTYzX2dGY2ZlZ1E?oc=5",
-      "publisher": "SatNews Publishers",
+      "publisher": "satnews.com",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -875,6 +875,94 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-8fa250b9ed323dee3ed0d4fce8687b40a7976d5c5360666233b43b8c4dabc55c",
+      "company": "quantum-systems",
+      "date": "2026-12-22T09:43:25+00:00",
+      "category": "General",
+      "title": "Blackstone Co-Leads $1.2 Billion Funding Round in Quantum Systems",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTjNldThudkNieV9MTmIwVWpmaWZFSlkwR1JRZ3ZBbUNYWmxfOVFNdTR5QlBjOF9EbTc5Vno4NV90TGtEeE16X1pjR25uNWhVZTEzamNBdkNjdWdjdHJLaXB4MHFQVV85a0p4dnBrV3diZUJhVDI2SDBRbEZFeEU5MjZQaXdyNzcyS0NMaWNFdXNRQmlJSFVPNlhqUE10U1RPZm5ibTl0TkFDN0VzaG1VSmdteFctVUlH?oc=5",
+      "publisher": "marketscreener.com",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-01f77b1817c6e2f3ac86e65e0e84023e68be38a416dcddf468e58d4110f0ee04",
+      "company": "quantum-systems",
+      "date": "2026-12-22T09:03:08+00:00",
+      "category": "General",
+      "title": "German drone maker Quantum Systems raises additional capital at $11 billion valuation in Series D extension",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQUWtuV3dnRmNoZm9VN2JZbzFRclgyQ1RSMjhEWE94Mms2cjhoX0haYU5GODItbDdoUVJWa0Y4UVhQLW9KOWt2Zlo2VjNqb2p0TGdGT2Uya1BWNGMtQTJ6RTJ0TXlzTlhGT2J6ODFnYnZBMWNwX2gwdTFxS05oRXNtbl9tV2lhTHhSR2ZvUmt1U1BETC1jQWtvR0lSNGhhY1NaczhUeHQ0ajc2M0l2VXozLXk3a2xybDRTZkxHa1dnUTMwMDJhN2YzMjdfZWppNmtS?oc=5",
+      "publisher": "Defence Industry Europe",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-db9b7e6793180476775454176145716a1130775f447c4796cef662d13d82d5da",
+      "company": "quantum-systems",
+      "date": "2026-12-22T08:53:50+00:00",
+      "category": "General",
+      "title": "Quantum Systems confirms more funding, now at an $11B valuation",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOaDUxbDlaVTRWREhRamJTa3EweTR6RUVTMXJaTW80b083WHNRZHl4aFhxQzc1dHZfa1RSRXozRzBhbEVaakpzcHVmQ3JCdGhSR0J6dExEZGg1bWYtS3VYSm9CYVlmZFB5QV9nOHpCQ3RGV3JlU1NXTHRZUWphVVF4ZEV6X0xZb3FCdmRBSDFjd19nQTA?oc=5",
+      "publisher": "Resilience Media",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-31bdb4145138a2044796cf95e414d1edf45979b916f974eb60b968923cf5a20d",
+      "company": "quantum-systems",
+      "date": "2026-12-22T08:51:12+00:00",
+      "category": "General",
+      "title": "Quantum Systems raises additional Series D capital with €10 billion valuation to become Germany's fourth 'decacorn'",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNSURwZGpXbW9Ob2RoOWV0Zjlrc3hOSW9sODVQOVB2cjJxazU3MU5sXy10bVRUWk1lZXlCYTJWVkZPTWRqMVpTRkUtVFU5QzluelJVMnVueFAySERGWFgtMF9OWDV2TTFybGpmU2tBc0lwNHpLN3FSanRsdEVDU3FTNUJlemsyOU1GR0dYVERTTHhlZS1GV2pSTmc5ZkhCY2lHNmRnd3dJTTJ4aUNJMXhjX1cyZE1HVS1KMUJnRzlORnEzRDAtZ3pEVmY0bklPWTBRT0NiNXBhbjJEZDVySzVOTllpNA?oc=5",
+      "publisher": "EU-Startups",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-1c9afd9716d4341afda275e77c7644dc6b412ba24c1831c57bb59d9247e6b29b",
+      "company": "quantum-systems",
+      "date": "2026-12-22T08:02:32+00:00",
+      "category": "General",
+      "title": "Dronemaker Quantum Systems Extends Round to Hit $11 Billion Value on Path to IPO",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNcFJkRHFYa1VoU1pxeUlCcE54LXp3U0hpUWRHYlBpY0lBbmZoTWlOUGltb0dUdzd6SHVuUnp1c1ZVMVZBNERROFUtSEk5SmdzZnYyRjBjYU80TVZmM0lMMHdhMlZWQV95bFpoV19aenFYUkdBTVlCcy1tRXJPZ3lPX3lZUU5EclF1bG5rQjMtbEFwNUYtUDVPM1FZby1VaWFyTnJPZlVWT0o0WEFLb0NfTDJJUXJESWlOQWF4TUlNSzRPMGozTHNiT213?oc=5",
+      "publisher": "Bloomberg.com",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-93c42333d68889b0ff9e2f61948fca188fd4a164cb5a0d3e1904646b797235b7",
+      "company": "quantum-systems",
+      "date": "2026-12-22T07:46:59+00:00",
+      "category": "General",
+      "title": "Drone maker Quantum Systems says fresh funding values it at $11 billion",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbUpGUGJVZFNVNTZ1VVhLS0ZwWVFMeXdMTW9HVjRWT2JZRUxLR1JqVkZwVFZnblBsV1NIQVRGazcwR3NlZHRiUlg5cTc3d29uWVZFeXNDeGlRWGlDYlpURGFmR3lhOXQ0dEpwdHNZaWZsNEZPTjloeGdOdkx4dDBTb1F2MzdQZjl6UGxjYTZfOG92a3pIZlFKQmlsVlJSTGVRakRLOGsyZmN0WC1USEQ5R0xSQ1JFY2lhd0RBYzlLWV9BSk03WTIzd19B?oc=5",
+      "publisher": "Reuters",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-bf8075a6b0e703f7df58eefc8f41b73417ea3052ded774e2d8277d61a449598e",
+      "company": "quantum-systems",
+      "date": "2026-12-22T07:23:00+00:00",
+      "category": "General",
+      "title": "German drone maker Quantum Systems valued at $11 billion in new funding",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVWhIUFJqbzlXRzJUQWZmS24zakVDT0p4dzVpdVY0MzdEOEJFczBiZEdWNG5xb09iLXh0RVdGcDhwOFVFVzVqY3J6N3FrTWlFZ29YWDc5ZkRuc2NGRWh4dFZZaUl2WE9qN0V3bmlrWmRWLWgxWVlEdjBnRGpfeUhVSGtQWTlNQ01jUDQzVnlHOThDaUFuN2tZZDJ5bWtpajI3Zm8xdXhPWVZzS3pDTm5tbDd6YTk0dHBod29OSzhraWd5NkVLZkFIXzRwRTYtZzNRdEotSG05Zw?oc=5",
+      "publisher": "TradingView",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-878d309efba177a929ceb33671004896ea6a237537cd448079f3700f0eacba0c",
+      "company": "quantum-systems",
+      "date": "2026-12-22T07:15:09+00:00",
+      "category": "General",
+      "title": "Drone Maker Quantum Systems Now Worth $11 Billion",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTkJYdjZtYmZRaTdIS0d6NGtOWTRDTGNHdWQwX3JlRThMNEFUaHRHbWs2NktUNWcwVF9MbmZxald5NE5xNWN1UThLN25abks0X3FqdUYwal9adFFVbnYtN2pNY0NiS3hZWmtSTUZxZFJNVHBUeTBlQnIxZzFYNlpXWQ?oc=5",
+      "publisher": "www.trendingtopics.eu",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-05a1426be324ef048f80fa413e3d9e281c254e591a14c43e07d7e6cc200ae37a",
       "company": "quantum-systems",
       "date": "2026-12-21T23:50:37+00:00",
@@ -948,94 +1036,6 @@
       "title": "Institute For Photonic Quantum Systems Builds A Noise-aware Compiler",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQTnZ2WmRaM0xvWlhLTFJVTWxlWmd2enVZU2JLQ091R1l2eUZyWURnRWlBdlFtZWxEWG82dHRIRFBhN3JwN0Z5cUFieGxYSlRtMzFsR0VMdlVEUVdrd1hJNGNaU0hFYjVHV1g1ekJTRzFVWHYwNHZrVjNnOFpZLVVmSmdsUzZ2VXBjM2RXMzNLTW5iUQ?oc=5",
       "publisher": "Quantum Zeitgeist",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-b2cd16ef3bf04f322850233ad668f5da9d5142c5db70aff1dd0ebcd34cac0eaa",
-      "company": "quantum-systems",
-      "date": "2026-12-17T13:52:00+00:00",
-      "category": "General",
-      "title": "State Department's $61.5M Quantum Systems Drone Deal Reaches Pakistan",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZlhieEc1VmtxYVMzN21PNDdyekExYkp2bUl1elpiNFRBa0Ewc005djRjSmJZenJMWFFGbVdLQ1V1bDlJdHdLZGxXRTdRNUw2VE9nNW1icEZoeGRDV3poTjNvWXZRWVprYU93R0RnUTRIRTBBenhaTjFKczRFRWtVSW1jNjZ6eDE0U3ZVQmkzSzZ5b3Q2?oc=5",
-      "publisher": "DroneXL",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-4fb991fee09b4b4bb16a3e532b917c43ecc021db5cbea9ce730471bf2e27f5e1",
-      "company": "quantum-systems",
-      "date": "2026-12-17T05:07:58+00:00",
-      "category": "General",
-      "title": "VBG-stabilized semiconductor lasers target wavelength access in low-SWaP quantum systems",
-      "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQTmxYVVJpZzFGSXpCRWN5LURLa0x0NG1heGJrZlRKSmF6VXpQdlhLQTNqSGM2M2JJdUk3ckVWdFVHalVWOExtR2N3VzlVSUUyRkRhQTk0dnhJNDFpNnV0eG1NSkRqWWhKc0IzQlFtN19lR1ZWaFNYT1gzcGpFYWNacTlpNEoyeDFZeDJ5R2N3aktVRFBJV0hxTXJGN2ptZmktcVc3RmtqMDBsN3pPVmZCcWhzRzdQaHlKa1Y3RXJrcXlMQVFLNTRxaDhsaWtaa0kwMGxjYnhoc0hDV0RFbzQyR3hrYXJQQ3JrV1BqQk5MdmR0UDZCdjZOS3oxZmZwdGZ3YU13WF9JWGJJM0gtU1E0?oc=5",
-      "publisher": "Laser Focus World",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-c2d327075afcb9f7445cabdbba414df23f2bb3f7d49c85baa0fdf2fd37a97020",
-      "company": "quantum-systems",
-      "date": "2026-12-16T21:27:12+00:00",
-      "category": "General",
-      "title": "Menlo Systems Launches 2.5W Laser For Barium-ion Quantum Systems",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBJdVk5N1JyMERjQjZyYTFoa0NZWEpIRGtScXh5aDg5TFN1dHN3VDZPcVh6bGFUb1VQdTN4eHRTTHBmdGZORXJ4eHF5TzhudFVSMnpnQnd2NDdPS1dab2d0R2RlNGlYLWI0RTRXTFYxcklmUVV1V0UzLQ?oc=5",
-      "publisher": "Quantum Zeitgeist",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-98f91cc4afcf9f34f32a5d0f0bcf5fc0637f94810fbe2789975a821376a13360",
-      "company": "quantum-systems",
-      "date": "2026-12-16T13:02:58+00:00",
-      "category": "General",
-      "title": "Poland Orders Quantum Systems’ Vector AI Reconnaissance Drones",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeEFTMTQxOUhHVnk5Y1NEUVlra0JpcGJlR21aVUhtdllIWWVZOFY3UGlvTzlfcnVrTXBqaUFUS3ZDY092aHJOeWhscnVrYXFOQ25mdjhZX1YxSk5Pd2d3MXJLVFozdEgtZ0p2eTNORGp0R2h1YTI4X1BVSmY1WGljNUt0Q2dqWGhkbF8zVjZQYncxR2V4SUxqSlJNcmtmWUpPWkRZ?oc=5",
-      "publisher": "Defense Mirror",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-765664949a3b98afaeb39fa85e2962d4dc1aa668ceee22a519b748f7c47897d9",
-      "company": "quantum-systems",
-      "date": "2026-12-16T12:00:40+00:00",
-      "category": "General",
-      "title": "Simulation Pools Data Across Time To Model Quantum Systems More Accurately",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNV0dJYWZMd0p3OEVHRzB5eHloWEFnaVhSNnhSTjR5cUJScWNLLWtkLXhjZU1HYTQtcHRZZzVZY3M5N1pGRFJDR3VWTGlaWnJLcG9Sd0FUVFh3WE5FSkZSYjRGVVRrOWg0SFBxa0NOY3E4blFQNjhSVUFqS0NuNHJsaFBPaw?oc=5",
-      "publisher": "Quantum Zeitgeist",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-1bc93eae5a8e5248cdf9cffa01c5d4649af44889353327ec363633c09e46ff4b",
-      "company": "quantum-systems",
-      "date": "2026-12-16T09:56:22+00:00",
-      "category": "General",
-      "title": "Quantum Systems Enters Polish Market With Vector AI",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5WTFk4aDhSTFkzamJrUXRKcURQdldkb2p4RjNvc3JBZ3dsd1p4Y3YxSVZNMmRnUFlpTlQ1UV9helBUSVlWNENrODUxZ3E2dXBBbjliZm5OMW1FNk9pRF96UnRvYnBYV1lKZC12ZWR0Yw?oc=5",
-      "publisher": "Envanter Medya",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-bc7de74389e6a2590b8e757af19f6b75892cfa88f320ce4ec60bdaa933b3d507",
-      "company": "quantum-systems",
-      "date": "2026-12-16T07:06:54+00:00",
-      "category": "General",
-      "title": "Quantum Systems Enters Polish Defence Market With Vector AI",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeUJMWUFuaGdod25uVHg4NWlweGZpY2FpMFJGWHlVbWw3OFY1azNuRS05TEZUNmFkczREVVNUWk03a1RBeWQ0WGNuSG0yZkZMOWcwZ3N6MTltUV9uRHdsSU1WNy1DMXp2TThucy1hVGFaNVpLYUpqM3doUkRhbFVyS25NMFZ5bGt4aXpGODVaY3cwaDg?oc=5",
-      "publisher": "Mena FN",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-93b24eac9454e52ecc30beb8e8bb3b4f85967310ddb96bd0ba2a7aada0ceb7cd",
-      "company": "quantum-systems",
-      "date": "2026-12-15T21:18:36+00:00",
-      "category": "General",
-      "title": "Quantum Systems JV produces 10,000 drones for Ukraine",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObTF3RUh0OTNUdkYyOG0zQVlLMFRjTGxJcDU2dGpGd1RVVnA2VWUwVzk2YmVCMDltY2ZsQUQ5TDRNdS1vN19lVkUtbzkwQ0MybTJxaGsxSXFUUktSREZoMzFPMUVPaDd1VURBX3N3SFpES0ZOMkFYdl9JS1lOOXBYb0hmN3hWRHZtdUQ2UklxcHBscFB2N2pWRmtxeVc3Zw?oc=5",
-      "publisher": "Asia Pacific Defence Reporter",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1378,7 +1378,8 @@
       "retainedReferences": 8,
       "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T02:20:18.373124+00:00",
+      "httpStatus": 429
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
@@ -1387,7 +1388,8 @@
       "retainedReferences": 7,
       "lastAttempt": "2026-12-22T06:04:04.103451+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T06:04:04.103451+00:00"
+      "lastSuccess": "2026-12-22T06:04:04.103451+00:00",
+      "httpStatus": 429
     },
     "sitegeist": {
       "identity": "86439de0c7debde7cd56e7cc491cccdc9b4b69defe4ed3970322a44df3aeb048",
@@ -1396,7 +1398,8 @@
       "retainedReferences": 0,
       "lastAttempt": "2026-12-22T06:04:04.103451+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-22T06:04:04.103451+00:00"
+      "lastSuccess": "2026-12-22T06:04:04.103451+00:00",
+      "httpStatus": 429
     },
     "sit": {
       "identity": "238e8a520d47331a83278e102a7c74fc2683e78ee66b2878aee9b16d64755ae6",
@@ -1405,7 +1408,8 @@
       "retainedReferences": 0,
       "lastAttempt": "2026-12-22T06:04:04.103451+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-22T06:04:04.103451+00:00"
+      "lastSuccess": "2026-12-22T06:04:04.103451+00:00",
+      "httpStatus": 429
     },
     "anybotics": {
       "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
@@ -1414,7 +1418,8 @@
       "retainedReferences": 4,
       "lastAttempt": "2026-12-22T06:04:04.103451+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T06:04:04.103451+00:00"
+      "lastSuccess": "2026-12-22T06:04:04.103451+00:00",
+      "httpStatus": 429
     },
     "exotec": {
       "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
@@ -1423,7 +1428,8 @@
       "retainedReferences": 15,
       "lastAttempt": "2026-12-22T06:04:04.103451+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T06:04:04.103451+00:00"
+      "lastSuccess": "2026-12-22T06:04:04.103451+00:00",
+      "httpStatus": 429
     },
     "saga": {
       "identity": "44c96a8e3fd1201b2574d337c311dd2b83d78e3372ef99e871176e8ec31f1168",
@@ -1432,7 +1438,8 @@
       "retainedReferences": 3,
       "lastAttempt": "2026-12-22T06:04:04.103451+00:00",
       "lastOutcome": "provider_http_error",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T02:20:18.373124+00:00",
+      "httpStatus": 429
     },
     "wandercraft": {
       "identity": "5143117ca66dfeb2ffdfaf0a0317cc507a1429baaeab713da7ea92d260f4f92a",
@@ -1441,7 +1448,8 @@
       "retainedReferences": 3,
       "lastAttempt": "2026-12-22T07:46:07.447915+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T07:46:07.447915+00:00"
+      "lastSuccess": "2026-12-22T07:46:07.447915+00:00",
+      "httpStatus": 429
     },
     "1x": {
       "identity": "d1e9bfe8432c6b3198ccd50bc0cdc525499c3bfe0730f32c749baec2c4e5867d",
@@ -1450,97 +1458,99 @@
       "retainedReferences": 0,
       "lastAttempt": "2026-12-22T07:46:07.447915+00:00",
       "lastOutcome": "provider_http_error",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T02:20:18.373124+00:00",
+      "httpStatus": 429
     },
     "robco": {
       "identity": "ef5c999332b12c742f63f8d5fa3f390b685afb0a4637b4ceaafc3f416521a799",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 2,
-      "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
+      "lastAttempt": "2026-12-22T11:06:24.447124+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T11:06:24.447124+00:00"
     },
     "lovable": {
       "identity": "3826fc9be0215fa7f62734a582ee5a9bdb90d69713860fdf6b84895a269e40f1",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
       "retainedReferences": 3,
-      "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
+      "lastAttempt": "2026-12-22T11:06:24.447124+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T11:06:24.447124+00:00"
     },
     "mistral": {
       "identity": "b7cb7e3595f2daed66a3cb2240baf0cac35da25f0dcf092a4e69f0f1427c0864",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
+      "lastAttempt": "2026-12-22T11:06:24.447124+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T11:06:24.447124+00:00"
     },
     "helsing": {
       "identity": "fa9ed0b5700110d939fd4719256285c4746a9e7f688b2947916b81d4b3e3ebd9",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 1,
-      "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
+      "lastAttempt": "2026-12-22T11:06:24.447124+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T11:06:24.447124+00:00"
     },
     "monumental": {
       "identity": "352f635bfbba16023f569a5e5a56030ea57ca5979d0b5fceecfeaed2682a0561",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
+      "lastAttempt": "2026-12-22T11:06:24.447124+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T11:06:24.447124+00:00"
     },
     "iceye": {
       "identity": "f9090674680d4e488b9c7e5acacb2e1aeed67090931cf3d9a298743aa6d93182",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
+      "lastAttempt": "2026-12-22T11:06:24.447124+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T11:06:24.447124+00:00"
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 10,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
+      "lastAttempt": "2026-12-22T11:06:24.447124+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T11:06:24.447124+00:00"
     },
     "alice-bob": {
       "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
+      "lastAttempt": "2026-12-22T11:06:24.447124+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T11:06:24.447124+00:00"
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
+      "lastAttempt": "2026-12-22T11:06:24.447124+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T11:06:24.447124+00:00"
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "provider_skipped_after_error",
+      "status": "provider_http_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
-      "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastAttempt": "2026-12-22T11:06:24.447124+00:00",
+      "lastOutcome": "provider_http_error",
+      "lastSuccess": "2026-12-22T02:20:18.373124+00:00",
+      "httpStatus": 429
     },
     "reetec": {
       "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
@@ -1549,7 +1559,8 @@
       "retainedReferences": 0,
       "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T02:20:18.373124+00:00",
+      "httpStatus": 429
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
@@ -1558,7 +1569,8 @@
       "retainedReferences": 15,
       "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T02:20:18.373124+00:00",
+      "httpStatus": 429
     },
     "sykehusbygg-hf": {
       "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
@@ -1567,7 +1579,8 @@
       "retainedReferences": 0,
       "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T02:20:18.373124+00:00",
+      "httpStatus": 429
     },
     "bane-nor-sf": {
       "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
@@ -1576,7 +1589,8 @@
       "retainedReferences": 0,
       "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T02:20:18.373124+00:00",
+      "httpStatus": 429
     },
     "consto": {
       "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
@@ -1585,13 +1599,15 @@
       "retainedReferences": 0,
       "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+      "lastSuccess": "2026-12-22T02:20:18.373124+00:00",
+      "httpStatus": 429
     },
     "wayve-technologies": {
       "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
       "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
-      "retainedReferences": 0
+      "retainedReferences": 0,
+      "httpStatus": 429
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."

@@ -1,6 +1,36 @@
 {
-  "generated": "2026-12-22T10:07:27Z",
+  "generated": "2026-12-22T11:06:57Z",
   "items": [
+    {
+      "id": "SOFF.OL:270de4e3a58c60f45b99281c80bddf8d9bab1b8b137bc98aa5655db54c76af09",
+      "ticker": "SOFF.OL",
+      "name": "Solstad Offshore",
+      "sector": "Shipping & offshore",
+      "type": "disclosure",
+      "headline": "Solstad Offshore ASA - Agreement for refinancing of the group's debt and financing of CSV Normand Maximus",
+      "english": null,
+      "publisher": "Oslo NewsWeb",
+      "url": "https://newsweb.oslobors.no/message/689581",
+      "published": "2026-12-22T10:48:10Z",
+      "lang": "no",
+      "regulatory": true,
+      "sourceIssuer": "SOFF",
+      "sourceFeed": "newsweb",
+      "match": "issuer_code",
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: Contracts"
+        }
+      ],
+      "sourceDomain": "newsweb.oslobors.no",
+      "priority": "high"
+    },
     {
       "id": "SAAB-B.ST:055b4a8ab9a239bfa42b048aea14fbdb3fe6e4d996c604cd47bafbc24a7ec2aa",
       "ticker": "SAAB-B.ST",
@@ -2617,61 +2647,31 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "IFX.DE:f27b228a4d2e8eea6c304b5c83904b812fc82adb8a6d9976f4ab2c51a657cf0c",
-      "ticker": "IFX.DE",
-      "name": "Infineon",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "Infineon signs new 200 mm SiC supply agreement with Resonac",
-      "english": null,
-      "publisher": "Evertiq",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPempob1FxbVdGemV6ek9SOGNVVlVCSkVab0FJb2R6Q1REYmtqMnJPcjFudk15WWtRUHktbVJ3Y3A0WDV5QU9fbG0zNVNpdFpVZXN5U0F5TzJ0WDBzeGJDOF9ZVjJmdmQ3bTVXZ0N4NVh2aC1qMmZFNWVBRWRpVE13YUJMaVBvUDJwandxdnVaSUFqNHJPeFE3Zkdwaw?oc=5",
-      "published": "2026-12-21T11:30:00Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Contracts",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "potential",
-          "basis": "headline category: Contracts"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
     }
   ],
-  "totalStored": 6796,
+  "totalStored": 6797,
   "limit": 100,
   "quality": {
-    "total": 6796,
-    "relevant": 4286,
+    "total": 6797,
+    "relevant": 4287,
     "review": 2197,
     "duplicates": 395,
-    "issuerLinked": 560,
+    "issuerLinked": 561,
     "namedReferences": 4039,
     "withheldFromIssuerEvents": 2197,
     "identityTiers": {
-      "issuer_verified": 560,
+      "issuer_verified": 561,
       "named_reference": 4039,
       "review_candidate": 2197
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1321,
+      "classified": 1322,
       "categories": {
         "numbers": 509,
         "prices": 19,
         "operations": 3,
-        "potential": 815,
+        "potential": 816,
         "risk": 17
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -2681,7 +2681,7 @@
       "Dividends": 78,
       "M&A": 285,
       "Guidance": 131,
-      "Contracts": 723,
+      "Contracts": 724,
       "Capital & ownership": 31,
       "Management": 277,
       "General": 4753
