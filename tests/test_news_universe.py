@@ -87,7 +87,169 @@ class NewsUniverseTests(unittest.TestCase):
             self.assertTrue(all(set(x) >= {"ticker", "headline", "url", "published", "identityTier", "category"} for x in latest["items"]))
             index = json.loads((root / "data/news-universe/index.json").read_text(encoding="utf-8"))
             self.assertEqual(index["listings"], 4)
-            self.assertEqual(index["checkedOnce"], 4)
+            self.assertEqual(index["checkedOnce"], 3)
+            self.assertEqual(index["queries"]["registry:XSTO:C"]["status"], "needs_search_alias")
+
+    def test_partial_failure_does_not_refresh_success(self):
+        from datetime import timedelta
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d)
+            first = nu.run(NOW, root, web, feeds, batch_size=10)["index"]
+            def fail(phrase, count, lang):
+                if lang == "no":
+                    raise TimeoutError
+                return []
+            result = nu.run(NOW + timedelta(hours=1), root, fail, feeds, batch_size=10)["index"]
+            key = "registry:XOSL:A"
+            self.assertEqual(result["checked"][key], first["checked"][key])
+            self.assertEqual(result["queries"][key]["status"], "retry")
+            self.assertNotEqual(result["queries"][key]["attempted"], first["checked"][key])
+
+
+class OfficialEvidenceTests(unittest.TestCase):
+    listed = dict(id="eq", listingIds=["eq"], kind="listed", name="Equinor", isin="NO0010096985")
+    private = dict(id="unlisted:saga", listingIds=[], kind="unlisted", name="Saga Robotics AS",
+                   members=["entity:NO:916922140"], country="NO")
+
+    @staticmethod
+    def registry(url):
+        if "brreg.no" in url:
+            return dict(organisasjonsnummer="916922140", organisasjonsform={"kode": "AS"},
+                        registrertIForetaksregisteret=True, konkurs=False, underAvvikling=False,
+                        navn="SAGA ROBOTICS AS", naeringskode1={"kode": "28.300"},
+                        address="must not propagate")
+        return {"meta": {"pagination": {"total": 1}}, "data": [
+            {"id": "OW6OFBNCKXC4US5C7523", "attributes": {"registration": {"status": "ISSUED"},
+             "entity": {"legalName": {"name": "EQUINOR ASA"}, "status": "ACTIVE",
+                        "category": "GENERAL"}}}]}
+
+    def test_exact_issuer_and_private_registration_only(self):
+        from company_history import registry_facts
+        directory = {"companies": [self.listed, self.private,
+                                  dict(id="1x", kind="unlisted", name="1X Technologies")]}
+        result = nu.official_cycle(directory, {}, NOW, self.registry)
+        self.assertNotIn("must not propagate", json.dumps(result))
+        rows = result["records"]
+        self.assertEqual(rows["1x"]["status"], "needs_identity_review")
+        self.assertEqual(registry_facts(self.listed, rows["eq"], NOW.date())["lei"], "OW6OFBNCKXC4US5C7523")
+        row = rows["unlisted:saga"]
+        self.assertEqual(registry_facts(self.private, row, NOW.date())["industryCode"], "28.300")
+        self.assertIsNone(registry_facts(dict(self.private, members=[]), row, NOW.date()))
+        self.assertIsNone(registry_facts(self.private, dict(row, matched="2027-01-01"), NOW.date()))
+
+    def test_collision_and_ambiguous_provider(self):
+        docs = [self.listed, dict(self.listed, id="other")]
+        report = nu.official_cycle({"companies": docs}, {}, NOW, self.fail)
+        self.assertTrue(all(v["status"] == "needs_identity_review" for v in report["records"].values()))
+        data = self.registry("")
+        data["meta"]["pagination"]["total"] = 2
+        self.assertIsNone(nu.official_match(self.listed, nu.official_target(self.listed), data))
+        data["meta"]["pagination"]["total"] = 1
+        data["data"][0]["attributes"]["registration"]["status"] = "LAPSED"
+        self.assertIsNone(nu.official_match(self.listed, nu.official_target(self.listed), data))
+        self.assertIsNone(nu.official_match(self.private, nu.official_target(self.private),
+                                            dict(self.registry("brreg.no"), organisasjonsnummer="000000000")))
+
+    def test_international_registration_requires_name_jurisdiction_and_number(self):
+        c = dict(id="fixture", kind="unlisted", country="FR", name="Example SAS",
+                 members=["entity:FR:812878742"])
+        doc = self.registry("")
+        e = doc["data"][0]["attributes"]["entity"]
+        e.update(legalName={"name": "Example SAS"}, jurisdiction="FR", registeredAs="812 878 742")
+        self.assertTrue(nu.official_match(c, nu.official_target(c), doc))
+        for field, value in (("jurisdiction", "IT"), ("registeredAs", "812878741"),
+                             ("legalName", {"name": "Unrelated SAS"})):
+            old = e[field]
+            e[field] = value
+            self.assertIsNone(nu.official_match(c, nu.official_target(c), doc))
+            e[field] = old
+
+    def test_expire_retry_and_conflict(self):
+        from datetime import timedelta
+        from company_history import registry_facts
+        directory = {"companies": [self.private]}
+        prior = nu.official_cycle(directory, {}, NOW, self.registry)
+        def error(url):
+            raise TimeoutError
+        def cycle(provider, days, c=self.private):
+            return nu.official_cycle({"companies": [c]}, prior, NOW+timedelta(days=days),
+                                     provider)["records"][c["id"]]
+        self.assertEqual(cycle(self.fail, 6)["status"], "matched")
+        retained = cycle(error, 7)
+        self.assertTrue(registry_facts(self.private, retained, NOW.date())["retained"])
+        self.assertEqual(retained["matched"], NOW.date().isoformat())
+        self.assertNotIn("facts", cycle(error, 30))
+        self.assertNotIn("facts", cycle(error, 1, dict(self.private, name="New owner")))
+        self.assertNotIn("facts", cycle(lambda url: dict(self.registry(url), konkurs=True), 8))
+
+    def test_rolling_queue_and_provider_backoff(self):
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        directory = {"companies": [self.listed, self.private]}
+        def limited(url):
+            raise HTTPError(url, 429, "busy", {"Retry-After": "7200"}, None)
+        first = nu.official_cycle(directory, {}, NOW, limited)
+        self.assertEqual(first["records"]["eq"]["status"], "retry")
+        paused = nu.official_cycle(directory, first, NOW+timedelta(hours=1), self.fail)
+        self.assertEqual(paused["rotation"][0], "unlisted:saga")
+        resumed = nu.official_cycle(directory, paused, NOW+timedelta(hours=2), self.registry, 1)
+        self.assertEqual(resumed["records"]["unlisted:saga"]["status"], "matched")
+
+    def test_full_directory_plus_1201_new_entries(self):
+        original = nu.load(ROOT / "data/company-directory-v1.json", {})["companies"]
+        new = [dict(id="new-"+str(i), kind="unlisted", name="Issuer AS", country="NO",
+                    members=["entity:NO:"+str(500000000+i)]) for i in range(1201)]
+        directory = {"companies": original + new}
+        state, seen = {}, set()
+        def visit(url):
+            seen.add(url.rsplit("/", 1)[-1])
+            raise TimeoutError
+        for _ in range((len(directory["companies"])+46)//47):
+            state = json.loads(json.dumps(nu.official_cycle(directory, state, NOW, visit, 47)))
+        self.assertEqual(len(state["records"]), len(directory["companies"]))
+        self.assertTrue(all(c["members"][0].split(":")[-1] in seen for c in new))
+        self.assertFalse(any(row["status"] == "queued" for row in state["records"].values()))
+        self.assertTrue(all(state["records"][c["id"]]["status"] == "retry" for c in new))
+        self.assertTrue(all(state["records"][c["id"]]["attempted"] == NOW.isoformat() for c in new))
+
+    def test_projection_separates_registry_verification_from_issuer_events(self):
+        from collections import defaultdict
+        from company_history import evidence
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d)
+            directory = dict(generation=8, payloadHash="file", companies=[self.listed, self.private])
+            report = nu.official_cycle(directory, {}, NOW, self.registry)
+            path = root/"data/news-universe"
+            path.mkdir()
+            (path/"index.json").write_text(json.dumps({"official":report}))
+            def project(d):
+                return evidence(root/"data", d, {}, defaultdict(dict), {}, NOW.date())
+            rows = project(directory)
+            self.assertTrue(all("registry" in r and "issuerUpdate" in r["needs"] for r in rows.values()))
+            self.assertNotIn("registry", project(dict(directory, payloadHash="older"))["eq"])
+            self.assertNotIn("registry", project(dict(directory, generation=7))["eq"])
+
+    def test_exchange_outage_does_not_skip_other_sources(self):
+        with tempfile.TemporaryDirectory() as d:
+            def failed():
+                raise TimeoutError
+            index = nu.run(NOW, repo(d), web, failed)["index"]
+            self.assertEqual(index["exchangeFetch"], "retry")
+            self.assertGreater(index["checkedOnce"], 0)
+
+    def test_scan_is_opt_in_and_snapshot_bound(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d)
+            signed = dict(generation=8, payloadHash="file", signed=True, companyCoverage={"total": 1})
+            directory = dict(generation=8, payloadHash="file", coverage={"total": 1}, companies=[self.listed])
+            (root/"data/company-directory-v1.json").write_text(json.dumps(directory))
+            path = root/"data/onboarding-registry.json"
+            path.write_text(json.dumps(signed))
+            self.assertNotIn("official", nu.run(NOW, root, web, feeds)["index"])
+            matched = nu.run(NOW, root, web, feeds, fetch_official=self.registry)["index"]["official"]
+            self.assertEqual(matched["records"]["eq"]["status"], "matched")
+            path.write_text(json.dumps(dict(signed, generation=9)))
+            self.assertEqual(nu.run(NOW, root, web, feeds, fetch_official=self.fail)["index"]["official"], matched)
 
 
 if __name__ == "__main__":

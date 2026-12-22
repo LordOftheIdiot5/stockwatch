@@ -15,6 +15,7 @@ from news_quality import has_phrase, norm, topic
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "data/unlisted-news-reviewed-n41.json"
 OUTPUT = ROOT / "data/unlisted-news-latest-n41.json"
+BATCH = 24  # Keep the existing per-run provider volume as the directory grows.
 LIMIT = 15
 DAYS = 30
 
@@ -51,25 +52,41 @@ def candidate(company, raw, now):
 def collect(registry, prior, fetch, now):
     items, status = [], {}
     unavailable = None
-    for company in registry["companies"]:
-        ident = company["id"]
-        old = [x for x in prior.get("items",[]) if x.get("company")==ident
-               and x.get("tier")=="named reference"]
+    from news_universe import rotate_ids
+    companies = {c["id"]: c for c in registry["companies"]}
+    order = rotate_ids(companies, prior.get("rotation", []))
+    attempted = 0
+    by_company = {}
+    for item in prior.get("items", []):
+        if item.get("tier") == "named reference":
+            by_company.setdefault(item.get("company"), []).append(item)
+    for ident in order:
+        company = companies[ident]
+        identity = hashlib.sha256(json.dumps([company.get("onboarding"), company["aliases"]]).encode()).hexdigest()
+        previous = prior.get("coverage", {}).get(ident, {})
+        old = by_company.get(ident, [])
+        if "identity" not in previous:
+            old = [x for x in old if any(has_phrase(x.get("title",""), a) for a in company["aliases"])]
+        elif previous["identity"] != identity:
+            old = []
         rows = []
         error = None
-        try:
-            if unavailable is not None:
-                raise HTTPError("", unavailable, "provider unavailable", {}, None)
-            raw = fetch(company["aliases"][0], count=LIMIT, locale="en")
-            rows = [x for item in raw[:LIMIT] if (x:=candidate(company,item,now))]
-            state = "named_references_observed" if rows else "no_usable_results_or_unconfirmed"
-        except HTTPError as exc:
-            state = "provider_http_error" if unavailable is None else "provider_skipped_after_error"
-            error = exc.code
-            if exc.code in (429, 503):
-                unavailable = exc.code
-        except Exception:
-            state = "unconfirmed"
+        if unavailable is not None:
+            state, error = "provider_skipped_after_error", unavailable
+        elif attempted >= BATCH:
+            state = "queued"
+        else:
+            attempted += 1
+            try:
+                raw = fetch(company["aliases"][0], count=LIMIT, locale="en")
+                rows = [x for item in raw[:LIMIT] if (x:=candidate(company,item,now))]
+                state = "named_references_observed" if rows else "no_usable_results_or_unconfirmed"
+            except HTTPError as exc:
+                state, error = "provider_http_error", exc.code
+                if exc.code in (403, 429, 503):
+                    unavailable = exc.code
+            except Exception:
+                state = "unconfirmed"
         seen = set()
         for item in sorted(rows+old,key=lambda x:x["date"],reverse=True):
             try:
@@ -85,11 +102,15 @@ def collect(registry, prior, fetch, now):
                     break
             except (KeyError, ValueError, TypeError):
                 continue
-        status[ident]={"status":state,"freshNamedReferences":len(rows),
+        status[ident]={"identity":identity,"status":state,"freshNamedReferences":len(rows),
                        "retainedReferences":len(seen)}
+        if state not in ("queued", "provider_skipped_after_error"):
+            status[ident].update(lastAttempt=now.isoformat(), lastOutcome=state)
+        elif previous.get("identity") == identity and previous.get("lastAttempt"):
+            status[ident].update(lastAttempt=previous["lastAttempt"], lastOutcome=previous.get("lastOutcome"))
         if error is not None:
             status[ident]["httpStatus"] = error
-    return {"schema":1,"attemptedAt":now.isoformat(),"items":items,"coverage":status,
+    return {"schema":1, "rotation":order[attempted:]+order[:attempted], "attemptedAt":now.isoformat(),"items":items,"coverage":status,
             "notice":"Open-web headline references only; no verified issuer event, IPO or trading status inferred."}
 
 

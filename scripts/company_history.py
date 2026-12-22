@@ -1,6 +1,7 @@
 """Reindex already public references on every Pages build. Keep raw stories at source."""
 from collections import defaultdict
 from datetime import date, datetime, timezone
+import hashlib
 import json
 import re
 from urllib.parse import urlsplit
@@ -25,6 +26,40 @@ def day(raw, today):
         return None
 
 
+def company_key(company):
+    fields = ("id", "kind", "name", "country", "isin", "members", "mic")
+    return hashlib.sha256(json.dumps([company.get(k) for k in fields]).encode()).hexdigest()
+
+
+def registry_facts(company, record, today):
+    """Registry checks are not new issuer events, market data or evidence of trading."""
+    if not isinstance(record, dict) or record.get("identity") != company_key(company):
+        return None
+    matched = day(record.get("matched"), today)
+    facts = record.get("facts")
+    if (not matched or (today - matched).days >= 30 or not isinstance(facts, dict)
+            or record.get("status") not in ("matched", "retry")):
+        return None
+    org, lei = facts.get("organisation"), facts.get("lei")
+    result = {"checked": matched.isoformat(), "retained": record["status"] == "retry"}
+    if isinstance(org, str) and re.fullmatch(r"[0-9]{9}", org) and (
+            "entity:NO:" + org) in company.get("members", []):
+        result.update(organisation=org, source="Brønnøysundregistrene · NLOD 2.0",
+                      url="https://data.brreg.no/enhetsregisteret/api/enheter/" + org)
+        code = facts.get("industryCode")
+        if isinstance(code, str) and re.fullmatch(r"[0-9]{2}\.[0-9]{3}", code):
+            result["industryCode"] = code
+    elif isinstance(lei, str):
+        from gleif_isin_lei import valid_lei
+        if not valid_lei(lei):
+            return None
+        result.update(lei=lei, source="GLEIF · CC0",
+                      url="https://api.gleif.org/api/v1/lei-records/" + lei)
+    else:
+        return None
+    return result
+
+
 def evidence(data, directory, groups, references, last_issuer, today):
     """Only reuse the public build inputs. Re-evaluate the entire directory on every build."""
     def read(name):
@@ -33,6 +68,14 @@ def evidence(data, directory, groups, references, last_issuer, today):
 
     companies = {c['id']: c for c in directory['companies']}
     facts = {key: {} for key in companies}
+    official = read('news-universe/index').get('official') or {}
+    if (directory.get('payloadHash') and isinstance(official, dict)
+            and all(official.get(k) == directory.get(k) for k in ('generation', 'payloadHash'))
+            and isinstance(official.get('records'), dict)):
+        for key, company in companies.items():
+            entry = registry_facts(company, official['records'].get(key), today)
+            if entry:
+                facts[key]['registry'] = entry
     private = read('unlisted-news-reviewed-n41')
     for card in private.get('companies', []):
         key = 'unlisted:' + card['id']
