@@ -8,6 +8,19 @@ import {universe,companyIndex} from '../sw2/common-v2.js';
 const read=path=>JSON.parse(readFileSync(new URL('../data/'+path+'.json',import.meta.url)));
 const issuersV1=read('company-directory-v1'),onboard=read('onboarding-registry');
 const companies=issuersV1.companies;
+test('pending flags override a disclosed status before any ownership projection',()=>{
+  const abb=companies.find(c=>c.listingIds.includes('ref:XSTO:ABB'));
+  const current=graph(links);
+  assert.ok(holderRows(connections(abb,companies,{},current)).length);
+  for(const flag of ['candidate','reviewRequired']){
+    const mark=e=>({...e,[flag]:true});
+    const flagged=graph({...links,relationships:links.relationships.map(mark)});
+    assert.equal(flagged.edges.length,0);
+    const bypass={...current,edges:current.edges.map(mark)};
+    assert.deepEqual(connections(abb,companies,{},bypass),[]);
+    assert.deepEqual(holderRows(connections(abb,companies,{},flagged)),[]);
+  }
+});
 test('reviewed historical holdings include Investor AB and exclude transactions',()=>{
   const abb=companies.find(c=>c.listingIds.includes('ref:XSTO:ABB'));
   const all=connections(abb,companies,{owners},graph(links));

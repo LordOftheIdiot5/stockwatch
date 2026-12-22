@@ -49,7 +49,7 @@ export function connectionIndex(companies,data,graph){
   }
   if(graph)for(const e of graph.edges){
     const from=graph.nodes.get(e.from),to=graph.nodes.get(e.to);
-    if(!from||!to||!day(e.reviewedOn)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
+    if(!from||!to||e.candidate||e.reviewRequired||!day(e.reviewedOn)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
     emit(resolve(from),resolve(to),from.name,to.name,{title:e.subject,kind:e.type,
       type:e.type.replaceAll('_',' '),status:e.status?.replaceAll('_',' '),at:e.disclosedOn,url:e.sourceUrl,
       detail:e.conditions,locator:e.sourceLocator,
