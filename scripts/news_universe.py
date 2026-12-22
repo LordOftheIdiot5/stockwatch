@@ -104,6 +104,14 @@ def universe(root: Path = ROOT) -> list[dict]:
     return sorted(out, key=lambda c: c["id"])
 
 
+def rotate_ids(ids, prior):
+    """Keep waiters ahead of new arrivals, even during sustained growth."""
+    active = dict.fromkeys(ids)
+    order = dict.fromkeys(key for key in prior if key in active)
+    order.update(active)
+    return list(order)
+
+
 def pick_batch(companies: list[dict], checked: dict, size: int) -> list[dict]:
     """Never-checked companies first, then the longest since last checked."""
     return sorted(companies, key=lambda c: (checked.get(c["id"]) or "", c["id"]))[:size]
@@ -143,13 +151,20 @@ def disclosures(companies: list[dict], feeds: list[dict], now: datetime) -> list
     return out
 
 
-def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8) -> list[dict]:
+def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes=None) -> list[dict]:
     """Open-web headlines for one batch: home language and English."""
     jobs = []
+    if outcomes is None:
+        outcomes = {}
     for c in batch:
         phrase = search_name(c["name"])
         if len(phrase.replace(" ", "")) < 4:
+            # Try the full registered name when stripping its suffix made it ambiguous.
+            phrase = c["name"].strip()
+        if len(norm(phrase).replace(" ", "")) < 4:
+            outcomes[c["id"]] = "needs_search_alias"
             continue  # too short to search without collecting noise
+        outcomes[c["id"]] = "complete"
         for lang in dict.fromkeys([HOME.get(c["venue"], "en"), "en"]):
             jobs.append((c, phrase, lang))
     out = []
@@ -157,18 +172,24 @@ def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8) -> list[
     def one(job):
         c, phrase, lang = job
         try:
-            return c, fetch(phrase, PER_FEED, lang)
+            result = fetch(phrase, PER_FEED, lang)
+            if not isinstance(result, list) or not all(isinstance(item, dict) for item in result):
+                raise ValueError("invalid feed")
+            return c, result
         except Exception as error:  # noqa: BLE001
             print(f"  ! {c['id']} [{lang}]: {type(error).__name__}")
-            return c, []
+            return c, None
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for c, items in pool.map(one, jobs):
+            if items is None:
+                outcomes[c["id"]] = "retry"
+                continue
             for i in items:
                 published = iso(i.get("published"))
                 if not published or i.get("junk"):
                     continue
-                if now - datetime.fromisoformat(published.replace("Z", "+00:00")) > timedelta(days=MAX_AGE_DAYS):
+                if not timedelta(0) <= now - datetime.fromisoformat(published.replace("Z", "+00:00")) <= timedelta(days=MAX_AGE_DAYS):
                     continue
                 title = (i.get("title") or "").strip()
                 out.append({"id": item_id(i.get("url"), title), "ticker": c["id"], "name": c["name"], "venue": c["venue"],
@@ -225,24 +246,198 @@ def write_latest(out_dir: Path, now: datetime) -> list[dict]:
     return items
 
 
-def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_feeds=None, batch_size: int = BATCH) -> dict:
+def official_target(company):
+    """Use only public directory keys. A name match alone never qualifies."""
+    from exchange_identity import valid_isin
+    isin = company.get("isin")
+    if company.get("kind") == "listed" and isinstance(isin, str) and valid_isin(isin):
+        return "isin", isin
+    members = [x for x in company.get("members", []) if x.startswith("entity:")]
+    if len(members) == 1 and re.fullmatch(r"entity:[A-Z]{2}:[A-Za-z0-9.-]{3,48}", members[0]):
+        _, country, key = members[0].split(":")
+        if country == company.get("country"):
+            if country == "NO" and re.fullmatch(r"[0-9]{9}", key):
+                return "brreg", key
+            return "register", members[0]
+    return None
+
+
+def official_url(company, target):
+    from urllib.parse import urlencode
+    kind, key = target
+    if kind == "brreg":
+        return "https://data.brreg.no/enhetsregisteret/api/enheter/" + key
+    field, term = ("isin", key) if kind == "isin" else ("entity.legalName", company["name"])
+    return "https://api.gleif.org/api/v1/lei-records?" + urlencode({
+        "filter[" + field + "]": term, "page[size]": 4})
+
+
+def official_match(company, target, doc):
+    """Keep identifier evidence only, never raw replies, personnel or addresses."""
+    from gleif_isin_lei import valid_lei
+    kind, key = target
+    if kind == "brreg":
+        if (doc.get("organisasjonsnummer") != key or doc.get("organisasjonsform", {}).get("kode")
+                not in ("AS", "ASA") or doc.get("registrertIForetaksregisteret") is not True
+                or doc.get("konkurs") is not False or doc.get("underAvvikling") is not False
+                or doc.get("slettedato") or norm(doc["navn"]) != norm(company["name"])):
+            return None
+        facts = {"organisation": key}
+        code = (doc.get("naeringskode1") or {}).get("kode", "")
+        if re.fullmatch(r"\d{2}\.\d{3}", code):
+            facts["industryCode"] = code
+        return facts
+
+    if doc["meta"]["pagination"]["total"] != 1 or len(doc["data"]) != 1:
+        return None
+    item = doc["data"][0]
+    attr = item["attributes"]
+    entity = attr["entity"]
+    name = entity["legalName"]["name"]
+    if (entity["status"] != "ACTIVE" or attr["registration"]["status"] != "ISSUED"
+            or entity.get("category") != "GENERAL" or not valid_lei(item["id"])
+            or attr.get("lei", item["id"]) != item["id"]):
+        return None
+    if kind == "register":
+        _, country, registration = key.split(":")
+        number = re.sub("[^A-Z0-9]", "", (entity.get("registeredAs") or "").upper())
+        if (entity.get("jurisdiction") != country or number != registration
+                or norm(name) != norm(company["name"])):
+            return None
+    elif not strip_legal(name) or strip_legal(name) != strip_legal(company["name"]):
+        return None
+    return {"lei": item["id"]}
+
+
+def official_fetch(url):
+    from urllib.request import build_opener, HTTPRedirectHandler, Request
+    from time import sleep
+    # Fixed official endpoints. Stop on backpressure instead of retrying within a run.
+    class Direct(HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+    sleep(1.1)
+    request = Request(url, headers={"User-Agent": "StockwatchResearch/1.0 (+https://stocks.nordl.dev/)",
+                                    "Accept": "application/json"})
+    with build_opener(Direct).open(request, timeout=10) as response:
+        payload = response.read(430001)
+    if len(payload) > 430000:
+        raise ValueError("oversized response")
+    return json.loads(payload)
+
+
+def official_cycle(directory, prior, now, fetch, budget=10):
+    """Rotate all eligible entities. Keep missing keys and collisions in review."""
+    from collections import Counter
+    from company_history import company_key
+    from urllib.error import HTTPError
+    companies = {c["id"]: c for c in directory["companies"]}
+    if len(companies) != len(directory["companies"]):
+        raise ValueError("duplicate directory identity")
+    targets = {k: official_target(c) for k, c in companies.items()}
+    counts = Counter(targets.values())
+    today = now.date()
+    states, due = {}, []
+    for key, c in companies.items():
+        identity = company_key(c)
+        record = prior.get("records", {}).get(key, {})
+        if record.get("identity") != identity:
+            record = {}
+        row = states[key] = {"identity": identity, "status": "queued"}
+        if not targets[key] or counts[targets[key]] != 1:
+            row["status"] = "needs_identity_review"
+            continue
+        if record.get("status") in ("retry", "needs_evidence_review", "expired"):
+            row.update(status=record["status"], attempted=record.get("attempted"))
+        if record.get("matched") and isinstance(record.get("facts"), dict):
+            try:
+                age = (today - datetime.fromisoformat(record["matched"]).date()).days
+            except (TypeError, ValueError):
+                age = -1
+            if 0 <= age < 30:
+                row.update(matched=record["matched"], facts=record["facts"], status=record.get("status"),
+                           attempted=record.get("attempted"))
+                if age < 7:
+                    continue
+            elif row["status"] != "retry":
+                row["status"] = "expired"
+        due.append(key)
+    order = rotate_ids(due, prior.get("rotation", []))
+    attempted = 0
+    resume = prior.get("resumeAfter")
+    if iso(resume) and datetime.fromisoformat(iso(resume).replace("Z", "+00:00")) > now:
+        return {**prior, "records": states, "rotation": order, "resumeAfter": resume}
+    resume = None
+    for key in order[:max(0, budget)]:
+        row, c, target = states[key], companies[key], targets[key]
+        attempted += 1
+        row.update(attempted=now.isoformat(), status="retry")
+        try:
+            facts = official_match(c, target, fetch(official_url(c, target)))
+        except HTTPError as exc:
+            if exc.code in (403, 429, 503):
+                delay = (exc.headers or {}).get("Retry-After", "")
+                until = now + timedelta(hours=1)
+                if delay.isdigit() and len(delay) <= 9:
+                    until = max(until, now + timedelta(seconds=int(delay)))
+                elif iso(delay):
+                    until = max(until, datetime.fromisoformat(iso(delay).replace("Z", "+00:00")))
+                resume = until.isoformat()
+                break
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError):
+            continue
+        else:
+            if facts:
+                row.update(status="matched", matched=today.isoformat(), facts=facts)
+            else:
+                row.pop("matched", None)
+                row.pop("facts", None)
+                row["status"] = "needs_evidence_review"
+    return {"records": states, "rotation": order[attempted:], "resumeAfter": resume,
+            "generation": directory.get("generation"), "payloadHash": directory.get("payloadHash"),
+            "attribution": ["Brønnøysundregistrene · NLOD 2.0", "GLEIF · CC0"]}
+
+
+def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_feeds=None, batch_size: int = BATCH, *,
+        fetch_official=None) -> dict:
     now = now or datetime.now(timezone.utc)
     out_dir = root / "data" / "news-universe"
     out_dir.mkdir(parents=True, exist_ok=True)
     if fetch_web is None or fetch_feeds is None:
         import sources  # network access only when actually collecting
-        fetch_web = fetch_web or sources.news
+        fetch_web = fetch_web or (lambda *args: sources.news(*args, strict=True))
         fetch_feeds = fetch_feeds or (lambda: sources.newsweb(200) + sources.mfn(120))
     companies = universe(root)
     index = load(out_dir / "index.json", {})
-    checked = index.get("checked", {})
-    batch = pick_batch(companies, checked, batch_size)
+    # Old "checked" entries also counted failures. Use them only to seed rotation.
+    pool = {c["id"]: c for c in companies}
+    old = index.get("queries", {})
+    keys = {k: hashlib.sha256(json.dumps([c["name"], c["venue"]]).encode()).hexdigest()
+            for k, c in pool.items()}
+    queries = {k: v for k, v in old.items() if k in pool and v.get("identity") == keys[k]}
+    previous = index.get("rotation")
+    if previous is None:
+        previous = [c["id"] for c in pick_batch(companies, index.get("checked", {}), len(pool))]
+    order = rotate_ids(pool, previous)
+    batch = [pool[k] for k in order[:max(0, batch_size)]]
+    outcomes = {}
     print(f"News universe: {len(companies)} listings outside the hourly scan; searching {len(batch)} this run")
-    items = finish(disclosures(companies, fetch_feeds(), now) + web_news(batch, fetch_web, now))
+    try:
+        feed_items = fetch_feeds()
+        feed_status = "received"
+    except (OSError, ValueError):
+        feed_items = []
+        feed_status = "retry"
+    items = finish(disclosures(companies, feed_items, now) + web_news(batch, fetch_web, now, outcomes=outcomes))
     added = merge_months(items, out_dir)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     for c in batch:
-        checked[c["id"]] = stamp
+        key = c["id"]
+        record = queries.setdefault(key, {"identity": keys[key]})
+        record.update(status=outcomes[key], attempted=stamp)
+        if outcomes[key] == "complete":
+            record["success"] = stamp
+    checked = {k: v["success"] for k, v in queries.items() if v.get("success")}
     recent = write_latest(out_dir, now)
     months = []
     for path in sorted(out_dir.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json"), reverse=True):
@@ -250,15 +445,31 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     per_company = {}
     for x in recent:
         per_company[x["ticker"]] = per_company.get(x["ticker"], 0) + 1
+    official = index.get("official", {})
+    if fetch_official is not None:
+        directory = load(root / "data/company-directory-v1.json", {})
+        registry = load(root / "data/onboarding-registry.json", {})
+        # The directory may be one run behind an admission. Never join across snapshots.
+        if (directory.get("payloadHash") and registry.get("signed") is True
+                and all(directory.get(k) == registry.get(k) for k in ("generation", "payloadHash"))
+                and directory.get("coverage") == registry.get("companyCoverage")
+                and len(directory["companies"]) == directory["coverage"]["total"]):
+            official = official_cycle(directory, official, now, fetch_official)
     index = {"generated": stamp, "listings": len(companies), "batchSize": batch_size,
              "checkedOnce": sum(1 for c in companies if c["id"] in checked), "months": months,
              "total": sum(m["count"] for m in months), "companiesWithNews7d": len(per_company),
-             "checked": {c["id"]: checked[c["id"]] for c in companies if c["id"] in checked},
+             "checked": checked, "queries": queries, "exchangeFetch": feed_status,
+             "rotation": order[len(batch):] + order[:len(batch)],
              "sources": ["Oslo NewsWeb", "MFN", "Google News RSS search"]}
-    (out_dir / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    if official:
+        index["official"] = official
+    temp = out_dir / "index.json.tmp"
+    temp.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    temp.replace(out_dir / "index.json")
     print(f"  added {sum(added.values())} items; {index['total']} stored; {index['checkedOnce']} of {len(companies)} listings searched at least once")
     return {"added": added, "batch": [c["id"] for c in batch], "index": index}
 
 
 if __name__ == "__main__":
-    run()
+    # Disabled unless separately activated for the existing scan.
+    run(fetch_official=official_fetch if os.getenv("STOCKWATCH_OFFICIAL_ENRICHMENT") == "1" else None)

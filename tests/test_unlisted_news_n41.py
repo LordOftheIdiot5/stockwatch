@@ -41,6 +41,28 @@ class UnlistedNewsTests(unittest.TestCase):
         self.assertEqual(doc["coverage"]["sit"]["status"],"provider_http_error")
         self.assertEqual(doc["coverage"]["other"]["status"],"provider_skipped_after_error")
         self.assertEqual(doc["coverage"]["other"]["httpStatus"],503)
+    def test_fair_rotation_past_outages_and_new_arrivals(self):
+        reg = {"companies": [{"id": str(i), "aliases": ["Business "+str(i)]} for i in range(600)]}
+        calls = []
+        def limited(name, **kwargs):
+            calls.append(name)
+            raise HTTPError("", 429, "busy", {}, None)
+        doc = n.collect(reg, {}, limited, NOW)
+        for i in range(26):
+            reg["companies"].insert(0, {"id": "extra"+str(i), "aliases": ["New "+str(i)]})
+            doc = n.collect(reg, json.loads(json.dumps(doc)),
+                            lambda name, **kw: calls.append(name) or [], NOW)
+        self.assertEqual(calls[:600], ["Business "+str(i) for i in range(600)])
+        self.assertIn("New 0", calls)
+        self.assertEqual(len(doc["coverage"]), 626)
+
+    def test_changed_alias_drops_previous_references(self):
+        first = n.collect({"companies":[COMP]}, {}, lambda *a, **k:[raw()], NOW)
+        self.assertTrue(first["items"])
+        changed = dict(COMP, aliases=["Another Company"])
+        next_doc = n.collect({"companies":[changed]}, first, lambda *a, **k:[], NOW)
+        self.assertFalse(next_doc["items"])
+
     def test_empty_is_not_verified_no_news(self):
         d=n.collect({"companies":[COMP]}, {}, lambda *a,**k:[],NOW)
         self.assertEqual(d["coverage"]["sit"]["status"],"no_usable_results_or_unconfirmed")
