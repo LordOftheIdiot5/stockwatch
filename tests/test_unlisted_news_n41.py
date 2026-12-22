@@ -25,6 +25,18 @@ class UnlistedNewsTests(unittest.TestCase):
         self.assertEqual(saved["coverage"]["sit"]["status"],"queued")
         self.assertEqual(saved["provider"]["attempted"],0)
 
+    def test_skipped_turn_preserves_consecutive_throttle_count(self):
+        def limit(*args, **kwargs):
+            raise HTTPError("",429,"busy",{},None)
+        reg={"companies":[COMP]}
+        prior=n.collect(reg,{},limit,NOW)
+        wait=n.collect(reg,prior,self.fail,NOW+timedelta(minutes=16),yield_turn=True)
+        self.assertNotIn("resumeAfter",wait["provider"])
+        self.assertEqual(wait["provider"]["failures"],1)
+        later=NOW+timedelta(minutes=20)
+        again=n.collect(reg,wait,limit,later)
+        self.assertEqual(again["provider"]["resumeAfter"],(later+timedelta(minutes=30)).isoformat())
+
     def test_identity_and_safe_url(self):
         self.assertIsNotNone(n.candidate(COMP,raw(),NOW))
         for item in (raw("SIT wins a match"),raw(url="https://evil.example/rss/articles/fixture"),

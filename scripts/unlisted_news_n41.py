@@ -144,6 +144,8 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
         health = "available"
     summary = {"status":health, "attempted":attempted, "succeeded":successful,
                "deferred":len(order)-attempted}
+    if not attempted and failures:
+        summary['failures'] = failures
     if blocked:
         summary.update(httpStatus=unavailable, resumeAfter=resume.isoformat(), failures=failures)
     return {"schema":1, "provider":summary, "rotation":order[attempted:]+order[:attempted], "attemptedAt":now.isoformat(),"items":items,"coverage":status,
