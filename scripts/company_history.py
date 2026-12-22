@@ -209,7 +209,7 @@ def archive(data, directory):
             if key in groups:
                 raise ValueError('ambiguous issuer history')
             groups[key] = c['id']
-    seen, periods = set(), defaultdict(lambda: defaultdict(int))
+    periods = defaultdict(lambda: defaultdict(int))
 
     research = {c['id']: {'topics': {}, 'shared': []} for c in directory['companies']}
     by_url = defaultdict(dict)
@@ -234,40 +234,16 @@ def archive(data, directory):
                 parsed = parsed.replace(tzinfo=timezone.utc)
             if parsed > cutoff:
                 return
-            month = str(date.fromisoformat(stamp[:10]))[:7]
+            date.fromisoformat(stamp[:10])
         except ValueError:
             return
         if not valid_link(url):
             return
-        signal = 'issuer' if kind in ('issuer', 'announcement') else 'mention'
+        # A verified source wins over a mention. Reposts cannot renew its date.
         history = signals[groups[key]]
-        prior = history.get(url)
-        if prior is None or (prior[0] == signal and stamp[:10] < prior[1]) or (
-                signal == 'issuer' and prior[0] == 'mention'):
-            history[url] = (signal, stamp[:10], category)
-        if kind in ('issuer', 'announcement'):
-            # Preserve the archive boundary. Never export individual historical article URLs.
-            issuer = groups[key]
-            if (issuer, url) in seen:
-                return
-            if kind == 'announcement':
-                entries = references[issuer]
-                entries[url] = min((stamp[:10], 'issuer'), entries.get(url, (stamp[:10], 'issuer')))
-            else:
-                last_issuer[issuer] = max(last_issuer.get(issuer, ''), stamp[:10])
-        token = (groups[key], url)
-        if token not in seen:
-            periods[groups[key]][month] += 1
-            seen.add(token)
-            # Archive membership is evidence for a reference only. Never infer
-            # direction, a contract, a payment or even a shared event.
-            by_url[url][groups[key]] = stamp[:10]
-            if category in ('Contracts', 'Capital & ownership', 'M&A', 'Earnings / results',
-                            'Management', 'Guidance', 'Dividends', 'Partnerships', 'Financing',
-                            'Customers', 'Products', 'Projects', 'Acquisitions', 'Funding',
-                            'Financial results', 'Commercial deployments'):
-                topics = research[groups[key]]['topics']
-                topics[category] = topics.get(category, 0) + 1
+        entry = (kind == 'mention', stamp[:10], kind, category if isinstance(category, str) else '')
+        if url not in history or entry < history[url]:
+            history[url] = entry
 
     for folder in ('news-store','news-universe'):
         for p in sorted((data / folder).glob('????-??.json')):
@@ -283,6 +259,23 @@ def archive(data, directory):
                                    str(x.get('url')).startswith('https://news.google.com/rss/articles/')):
                 include('unlisted:'+str(x.get('company')), x.get('date'), x.get('url'), x.get('category'),
                         'announcement' if f == 'reviewed' and x.get('tier') == 'issuer announcement' else 'mention')
+    # Use the same source and date for the timeline, freshness and topic summary.
+    for issuer, items in signals.items():
+        for url, (_, stamp, kind, category) in items.items():
+            if kind == 'announcement':
+                references[issuer][url] = (stamp, 'issuer')
+            elif kind == 'issuer':
+                last_issuer[issuer] = max(last_issuer.get(issuer, ''), stamp)
+            periods[issuer][stamp[:7]] += 1
+            # A shared reference alone does not establish a relationship.
+            by_url[url][issuer] = stamp
+            if category in ('Contracts', 'Capital & ownership', 'M&A', 'Earnings / results',
+                            'Management', 'Guidance', 'Dividends', 'Partnerships', 'Financing',
+                            'Customers', 'Products', 'Projects', 'Acquisitions', 'Funding',
+                            'Financial results', 'Commercial deployments'):
+                topics = research[issuer]['topics']
+                topics[category] = topics.get(category, 0) + 1
+
     for url, hits in by_url.items():
         # Bound each group and the exported size. Ignore generic mass references.
         if 2 <= len(hits) <= 6:
@@ -298,7 +291,8 @@ def archive(data, directory):
     for issuer, items in signals.items():
         categories = research[issuer]['topics']
         summary = research[issuer]['evidence'] = {}
-        for signal, stamp, category in items.values():
+        for mention, stamp, _, category in items.values():
+            signal = 'mention' if mention else 'issuer'
             group = summary.setdefault(signal, {'count': 0, 'latest': stamp})
             group['count'] += 1
             if stamp >= group['latest']:

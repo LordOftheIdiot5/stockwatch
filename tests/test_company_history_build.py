@@ -138,6 +138,22 @@ class CompanyEvidence(unittest.TestCase):
         self.assertEqual(data['coverage']['unlisted:b']['lastEvidence'], '2025-02-01')
         self.assertNotIn('https://example.org/report', json.dumps(data['research']))
 
+    def test_mixed_tier_duplicates_are_order_independent(self):
+        item = dict(ticker='ALT', url='https://example.org/a', published='2025-02-01',
+                    identityTier='issuer_verified', category='Products')
+        rows = [dict(item, identityTier='named_reference', category='Funding', published='2025-01-02'),
+                dict(item, published='2025-03-04'), item]
+        outputs = []
+        for items in (rows, rows[::-1]):
+            self.put('news-store/2025-01', {'items':items})
+            doc = self.archive(self.data, dict(companies=self.rows, generation=3, payloadHash='fixture'))
+            outputs.append(doc)
+            self.assertEqual(doc['coverage']['A']['lastIssuerReference'], '2025-02-01')
+            self.assertEqual(doc['research']['A']['evidence'],
+                             {'issuer':{'count':1,'latest':'2025-02-01','topics':['Products']}})
+            self.assertEqual(doc['periods']['A'], {'2025-02':1})
+        self.assertEqual(*outputs)
+
     def test_unlisted_identity(self):
         self.rows[1]['name']='Fixture'
         self.put('unlisted-news-reviewed-n41',dict(companies=[dict(id='b',activityEvidence=dict(

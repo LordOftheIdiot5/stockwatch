@@ -395,17 +395,17 @@ def review_missing_keys(directory, listings, candidates, lookup):
             continue
         try:
             doc = lookup(official_url(c, ("isin", isin)))
-        except (OSError, ValueError):
+            if doc["meta"]["pagination"]["total"] != 1 or len(doc["data"]) != 1:
+                continue
+            record = doc["data"][0]
+            attr = record["attributes"]
+            entity = attr["entity"]
+            if (record["id"] != lei or attr.get("lei", lei) != lei or entity.get("category") != "GENERAL"
+                    or attr["registration"]["status"] != "ISSUED" or entity["status"] != "ACTIVE"):
+                continue
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError):
             result[key] = {"status": "retry"}
             paused = True
-            continue
-        if doc["meta"]["pagination"]["total"] != 1 or len(doc["data"]) != 1:
-            continue
-        record = doc["data"][0]
-        attr = record["attributes"]
-        entity = attr["entity"]
-        if (record["id"] != lei or attr.get("lei", lei) != lei or entity.get("category") != "GENERAL"
-                or attr["registration"]["status"] != "ISSUED" or entity["status"] != "ACTIVE"):
             continue
         # The identifier remains attached to its exact security, including in review.
         result[key] = {"status": "review_exact_listing" if key == lid else "review_related_class",

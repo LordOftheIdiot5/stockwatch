@@ -169,6 +169,9 @@ class OfficialEvidenceTests(unittest.TestCase):
             raise TimeoutError
         self.assertEqual(nu.review_missing_keys(directory, [inventory], [lead], outage)["eq"],
                          {"status":"retry"})
+        for malformed in (None, {}, {'meta':{'pagination':{'total':1}},'data':[{}]}):
+            self.assertEqual(nu.review_missing_keys(directory, [inventory], [lead],
+                             lambda url: malformed)['eq'], {'status':'retry'})
         def run(rows, candidates):
             return nu.review_missing_keys(directory, rows, candidates, self.registry)
         result = run([inventory], [lead])
