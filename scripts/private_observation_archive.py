@@ -235,6 +235,36 @@ def collect(client,env,root=ROOT,now=None):
         statuses.append(archive_dataset(client,"scanner-observations",obj,observed))
     return statuses
 
+
+def optional_global_review(client, env, root=ROOT):
+    """Run after ordinary archive outputs. Keep the receipt JSON stream unchanged."""
+    ref = "LordOftheIdiot5/stockwatch/.github/workflows/private-observation-archive.yml@refs/heads/main"
+    if (env.get("GITHUB_ACTIONS") != "true" or env.get("GITHUB_WORKFLOW_REF") != ref
+            or env.get("GITHUB_REF") != "refs/heads/main"
+            or env.get("GITHUB_EVENT_NAME") not in ("schedule","workflow_dispatch")):
+        return
+    import signal
+    class BudgetExpired(BaseException):
+        pass
+    def expire(*args):
+        raise BudgetExpired()
+    result = "unavailable"
+    try:
+        from listing_identity_r2 import daily_review
+        old = signal.signal(signal.SIGALRM, expire)
+        try:
+            signal.alarm(165)
+            result = daily_review(client,root,datetime.now(timezone.utc))
+        finally:
+            signal.alarm(0)
+            signal.signal(signal.SIGALRM,old)
+    except BudgetExpired:
+        result = "budget reached"
+    except Exception:
+        # Never put private error strings, identifiers or provider responses in Actions logs.
+        pass
+    print("Private identity review: " + result, file=sys.stderr)
+
 def main():
     try:
         account=configuration(os.environ,smoke_only=True)
@@ -247,7 +277,10 @@ def main():
         rows=collect(client,os.environ)
         for row in rows:
             print(json.dumps(row))
-        return 1 if any(r["storageStatus"]=="failed" for r in rows) else 0
+        if any(r["storageStatus"]=="failed" for r in rows):
+            return 1
+        optional_global_review(client,os.environ)
+        return 0
     except Exception as exc:
         print(json.dumps({"status":"failed","errorType":type(exc).__name__,"publicPublication":False}))
         return 1
