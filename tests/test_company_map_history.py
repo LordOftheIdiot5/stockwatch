@@ -9,6 +9,25 @@ from company_history import archive
 
 
 class MapHistory(unittest.TestCase):
+    def test_private_backlog_scales_and_checks_snapshot(self):
+        from company_history import research_backlog
+        companies=[dict(id=str(n),kind='listed',listingIds=[str(n)]) for n in range(600)]
+        companies.append(dict(id='unlisted:new',kind='unlisted',listingIds=[]))
+        directory=dict(companies=companies,generation=2,payloadHash='active')
+        history=dict(generation=2,payloadHash='active',
+                     coverage={c['id']:dict(needs=['issuerUpdate'],review='missing') for c in companies},
+                     research={c['id']:{} for c in companies})
+        history['coverage']['99']['needs'].append('filingReview')
+        queue=research_backlog(directory,history)
+        self.assertEqual(len(queue),601)
+        self.assertEqual(queue[0]['route'],'review_filing')
+        self.assertIn('issuer_announcements',{q['route'] for q in queue})
+        with self.assertRaises(ValueError):
+            research_backlog(directory,dict(history,generation=1))
+        history['coverage'].pop('0')
+        with self.assertRaises(ValueError):
+            research_backlog(directory,history)
+
     def test_arrival_shared_reference_pause_and_replay(self):
         a = dict(id='A', listingIds=['A','B'])
         b = dict(id='unlisted:fixture', listingIds=[])

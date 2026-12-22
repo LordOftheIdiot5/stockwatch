@@ -55,6 +55,23 @@ class CompanyEvidence(unittest.TestCase):
     def result(self):
         return self.archive(self.data, dict(companies=self.rows, generation=3, payloadHash='fixture'))['coverage']
 
+    def test_relationship_publication_preserves_issuer_gap(self):
+        graph=json.loads((Path(__file__).resolve().parents[1]/'data/company-relationships.json').read_text(encoding='utf8'))
+        graph['entities']=[dict(id='parent', name='Parent', aliases=['Parent'], listingId='ALT'),
+                           dict(id='child', name='Child', aliases=['Child'], profileId='unlisted:b')]
+        e=dict(graph['relationships'][0], **{'from':'parent','to':'child'})
+        graph['relationships']=[e]
+        self.put('company-relationships',graph)
+        rows=self.result()
+        for row in rows.values():
+            self.assertEqual(row['lastEvidence'],e['disclosedOn'])
+            self.assertNotIn('lastIssuerReference',row)
+            self.assertIn('issuerUpdate',row['needs'])
+            self.assertEqual(row['sources'][0]['kind'],'Relationship disclosure')
+        e['candidate']=True
+        self.put('company-relationships',graph)
+        self.assertEqual(self.result()['A']['review'],'missing')
+
     def test_utc_day_of_first_verified_release(self):
         x=dict(ticker='ALT',url='https://example.org/a',published='2025-02-01T00:40:00+02:00',identityTier='issuer_verified')
         self.put('news-store/2025-02',{'items':[dict(x,published='2025-02-01T01:40:00Z'),x]})

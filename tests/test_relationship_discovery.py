@@ -42,6 +42,23 @@ class RelationshipTests(unittest.TestCase):
         self.assertEqual(result[0]["candidateType"],"headline_event")
         self.assertFalse(result[0]["relationshipVerified"])
         self.assertEqual(result[0]["entityIds"],[])
+    def test_current_directory_references(self):
+        from datetime import date
+        snap = date.fromisoformat(self.graph['compiledOn'])
+        abb = dict(id='ABB', listingIds=['ref:XSTO:ABB'])
+        def rows(graph, companies):
+            return list(d.reviewed_references(graph, companies, snap))
+        hits = rows(self.graph, [abb])
+        self.assertTrue(any(x[2]=='2026-10-16' and 'investorab.com/' in x[1] for x in hits))
+        self.assertFalse(rows(self.graph, [abb, dict(id='B', listingIds=[], members=['listing:XSTO:ABB'])]))
+        self.assertFalse(rows(self.graph, []))
+        changed = copy.deepcopy(self.graph)
+        next(e for e in changed['entities'] if e['id']=='abb')['isin']='different'
+        self.assertFalse(rows(changed, [abb]))
+        changed['relationships'][0]['evidenceStatus']='candidate'
+        with self.assertRaises(ValueError):
+            rows(changed, [abb])
+
     def test_fail_closed(self):
         for update in [{"from":"unknown"},{"actualCashFlow":True},{"amount":{"value":0,"currency":"USD","comparison":"exact_reported","basis":"fake"}},{"disclosedOn":"2027-01-01"}]:
             graph=copy.deepcopy(self.graph)

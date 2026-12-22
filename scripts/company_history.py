@@ -175,9 +175,21 @@ def evidence(data, directory, groups, references, last_issuer, today):
                     f'https://filings.xbrl.org/filing/{lei}-{end.isoformat()}-')):
                 references[next(iter(keys))][url] = (stamp.isoformat(), 'ESEF candidate')
 
+    # Relationships are verified publications about a company. The counterparty
+    # may have filed the disclosure, so never treat it as the company's own news.
+    graph = read('company-relationships')
+    if graph:
+        from relationship_discovery import reviewed_references
+        for key, url, stamp in reviewed_references(graph, directory['companies'], today):
+            if not valid_link(url):
+                continue
+            existing = references[key].get(url)
+            if not existing or (existing[1] == 'Relationship disclosure' and stamp < existing[0]):
+                references[key][url] = (stamp, 'Relationship disclosure')
+
     for key, row in facts.items():
         records = sorted(references[key].items(), key=lambda pair: (pair[1][0], pair[0]), reverse=True)
-        dated = [x[1][0] for x in records if x[1][1] != 'ESEF candidate']
+        dated = [x[1][0] for x in records if x[1][1] not in ('ESEF candidate', 'Relationship disclosure')]
         if row.get('milestones'):
             dated.extend(x['date'] for x in row['milestones'])
         if key in last_issuer:
@@ -191,16 +203,20 @@ def evidence(data, directory, groups, references, last_issuer, today):
             report['units'] = {metric: report['currency'] + (
                 '/share' if metric in ('eps', 'dividendPerShare') else '')
                 for metric in report['metrics']}
+        # A counterparty disclosure is evidence, but must not end issuer research.
+        direct = list(dated)
+        dated.extend(x[1][0] for x in records if x[1][1] == 'Relationship disclosure')
         if dated:
             row['lastPublication'] = max(dated)
         if 'quarter' in row and 'published' not in row['quarter']:
             dated.append(row['quarter']['asOf'])
+            direct.append(row['quarter']['asOf'])
         row['needs'] = []
         if not companies[key].get('sector') and not row.get('activity'):
             row['needs'].append('activity')
         if any(x[1][1] == 'ESEF candidate' for x in records):
             row['needs'].append('filingReview')
-        if not dated or (today - date.fromisoformat(max(dated))).days > 90:
+        if not direct or (today - date.fromisoformat(max(direct))).days > 90:
             row['needs'].append('issuerUpdate')
         if dated:
             row['lastEvidence'] = max(dated)
@@ -315,6 +331,34 @@ def archive(data, directory):
     return {'schema':1, 'research':research,
             'coverage':evidence(data, directory, groups, references, last_issuer, cutoff.date()), 'generation':directory['generation'], 'payloadHash':directory['payloadHash'],
             'periods':{c['id']:dict(sorted(periods[c['id']].items())) for c in directory['companies']}}
+
+
+def research_backlog(directory, history):
+    """Private, deterministic work queue. No raw text, contact or public writes."""
+    if (not directory.get("payloadHash") or
+            any(history.get(k) != directory[k] for k in ("generation", "payloadHash"))):
+        raise ValueError("Stale history")
+    companies = directory["companies"]
+    ids = {c["id"] for c in companies}
+    coverage = history["coverage"]
+    if len(ids) != len(companies) or ids != set(coverage):
+        raise ValueError("Incomplete coverage")
+    result = []
+    for c in companies:
+        key = c["id"]
+        row = coverage[key]
+        if "issuerUpdate" not in row["needs"]:
+            continue
+        mentioned = history["research"][key].get("evidence", {}).get("mention", {}).get("latest")
+        # A filing lead is actionable but never a verified account or a news event.
+        route = ("review_filing" if "filingReview" in row["needs"] else
+                 "issuer_announcements" if c["kind"] == "unlisted" else
+                 "exchange_disclosures" if c.get("isin") or row.get("registry") else
+                 "resolve_listing")
+        result.append(dict(id=key, route=route, kind=c["kind"], review=row["review"],
+                           lastEvidence=row.get("lastEvidence"), mention=mentioned))
+    return sorted(result, key=lambda x: (x["review"] != "missing", x["lastEvidence"] or "",
+                                         x["route"] != "review_filing", x["id"]))
 
 
 def publish(out):
