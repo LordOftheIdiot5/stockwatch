@@ -360,6 +360,90 @@ def research_backlog(directory, history):
                                          x["route"] != "review_filing", x["id"]))
 
 
+def filing_backlog(directory, history, links, references):
+    """Keep ambiguous identities and other provisional filing leads separate from the exact joins."""
+    from collections import defaultdict
+    queue = research_backlog(directory, history)
+    companies = {c["id"]: c for c in directory["companies"]}
+    owners, by_listing, by_lei = defaultdict(set), defaultdict(list), defaultdict(set)
+    for key, company in companies.items():
+        for symbol in company["listingIds"]:
+            if symbol:
+                owners[symbol].add(key)
+    for record in links:
+        for symbol in record["listingIds"]:
+            by_listing[symbol].append(record)
+            by_lei[record["lei"]].update(owners.get(symbol, ()))
+    for row in queue:
+        key = row["id"]
+        company = companies[key]
+        row.update(filings=[], reviewRequired=True, previousRoute=row["route"])
+        if company["kind"] != "listed":
+            row["route"] = "issuer_announcements"
+            continue
+        listings = company["listingIds"]
+        candidates = [rec for symbol in listings for rec in by_listing.get(symbol, ())]
+        if not candidates:
+            continue
+        leis = {rec["lei"] for rec in candidates}
+        exact = [rec for rec in candidates if company.get("isin") and company.get("mic")
+                 and (rec["isin"], rec["mic"]) == (company["isin"], company["mic"])]
+        if (len(leis) != 1 or len(exact) != 1 or any(len(owners[s]) != 1 for s in listings)
+                or by_lei[exact[0]["lei"]] != {key}):
+            row["route"] = "review_identity"
+            continue
+        lei = exact[0]["lei"]
+        row.update(lei=lei, sourceDate=exact[0].get("sourceDate"), filings=references.get(lei, []))
+        if row["filings"]:
+            row["route"] = "review_index"
+    return queue
+
+
+def retained_filings(plan, directory, reports, as_of):
+    """Attach existing provisional references separately when live coverage is incomplete."""
+    cutoff = date.fromisoformat(as_of)
+    issuers = defaultdict(set)
+    for company in directory["companies"]:
+        for lid in company["listingIds"]:
+            if lid:
+                issuers[lid].add(company["id"])
+    by_id = {row["id"]: row for row in plan}
+    leads = defaultdict(set)
+    for source in reports:
+        if source.get("identityMatch") != "exact_isin_mic_figi_to_lei_unreviewed":
+            continue
+        keys = set().union(*(issuers.get(lid, set()) for lid in source.get("listingIds", ())))
+        if len(keys) != 1:
+            continue
+        key, = keys
+        row = by_id.get(key)
+        if not row or row.get("kind") != "listed" or row["route"] == "review_identity":
+            continue
+        lei = source.get("issuerLei")
+        period = day(source.get("periodEnd"), cutoff)
+        if not period or not isinstance(lei, str) or not re.fullmatch("[A-Z0-9]{18}[0-9]{2}",lei):
+            continue
+        for filing in source.get("filings", ()):
+            url = filing.get("url")
+            published = day(filing.get("published"), cutoff)
+            if (published and period <= published and isinstance(url, str)
+                    and re.fullmatch(r"https://filings[.]xbrl[.]org/filing/"+lei+"-"+period.isoformat()+"-ESEF-[A-Z]{2}-[0-9]+", url)):
+                leads[key].add((lei, period.isoformat(), published.isoformat(), url))
+    for key, row in by_id.items():
+        row["provisional"] = []
+        ids = {x[0] for x in leads[key]}
+        if row.get("lei"):
+            ids.add(row["lei"])
+        if len(ids) > 1:
+            row.update(route="review_identity", filings=[])
+            continue
+        indexed = {f["url"] for f in row["filings"]}
+        for lei, end, published, url in sorted(leads[key]):
+            if url not in indexed:
+                row["provisional"].append(dict(url=url, period=end, published=published, reviewRequired=True))
+    return plan
+
+
 def publish(out):
     data = out / 'data'
     directory = json.loads((data / 'company-directory-v1.json').read_text(encoding='utf8'))
