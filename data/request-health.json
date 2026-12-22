@@ -1,54 +1,52 @@
 {
-  "generated": "2026-12-22T07:24:52+00:00",
+  "generated": "2026-12-22T07:46:07+00:00",
   "meaning": "HTTP transport-level requests only; success does not establish that a feed returned usable data.",
   "providers": {
     "Yahoo prices": {
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 79.8,
+      "avgLatencyMs": 68.2,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-22T07:24:42+00:00",
-      "lastFailureAt": "2026-12-22T07:24:41+00:00"
+      "lastSuccessAt": "2026-12-22T07:45:59+00:00",
+      "lastFailureAt": "2026-12-22T07:45:59+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 369.4,
+      "avgLatencyMs": 224.6,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-22T07:24:44+00:00",
+      "lastSuccessAt": "2026-12-22T07:46:02+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 938.5,
+      "avgLatencyMs": 508.6,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-22T07:24:45+00:00",
+      "lastSuccessAt": "2026-12-22T07:46:02+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 10,
-      "succeeded": 9,
-      "failed": 1,
-      "avgLatencyMs": 444.2,
-      "errorTypes": {
-        "HTTPError": 1
-      },
-      "lastSuccessAt": "2026-12-22T07:24:47+00:00",
-      "lastFailureAt": "2026-12-22T07:24:47+00:00"
+      "requests": 0,
+      "succeeded": 0,
+      "failed": 0,
+      "avgLatencyMs": null,
+      "errorTypes": {},
+      "lastSuccessAt": null,
+      "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1374.8,
+      "avgLatencyMs": 2059.4,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-22T07:24:43+00:00",
+      "lastSuccessAt": "2026-12-22T07:46:01+00:00",
       "lastFailureAt": null
     }
   }

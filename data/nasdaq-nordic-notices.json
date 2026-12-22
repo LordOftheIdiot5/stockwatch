@@ -1,27 +1,38 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-22T07:25:11Z",
+  "generated": "2026-12-22T07:46:26Z",
   "sourcePage": "https://subscribe.news.eu.nasdaq.com/rss",
   "status": "ok",
   "sources": {
     "nordicInvestorNews": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/nasdaqNordicNews",
       "label": "Nordic investor & press releases",
-      "lastAttempt": "2026-12-22T07:25:11Z",
-      "lastSuccess": "2026-12-22T07:25:11Z",
+      "lastAttempt": "2026-12-22T07:46:26Z",
+      "lastSuccess": "2026-12-22T07:46:26Z",
       "status": "ok",
       "received": 20
     },
     "nordicExchangeNotices": {
       "url": "https://api.news.eu.nasdaq.com/news/rss/mainMarketNotices",
       "label": "Nordic exchange notices",
-      "lastAttempt": "2026-12-22T07:25:11Z",
-      "lastSuccess": "2026-12-22T07:25:11Z",
+      "lastAttempt": "2026-12-22T07:46:26Z",
+      "lastSuccess": "2026-12-22T07:46:26Z",
       "status": "ok",
       "received": 20
     }
   },
   "items": [
+    {
+      "id": "nasdaq:0b8215e86e5d77f364fe1f29a73be043fd2bc477ca052f96c68c020ffe42a449",
+      "title": "Nasdaq Helsinki welcomes Rainmaker to Nasdaq First North",
+      "published": "2026-12-22T07:30:00Z",
+      "url": "https://view.news.eu.nasdaq.com/view?id=b81deb7c83c6c991edcc9939c51291fcf&lang=en&src=rss",
+      "feed": "nordicInvestorNews",
+      "category": "Nordic investor & press releases",
+      "publisher": "Nasdaq Nordic",
+      "issuerMatch": "not_established",
+      "regulatory": null
+    },
     {
       "id": "nasdaq:49348f549d76324d63751882eab9005228f3c038d0f1277edb49c788c0fda519",
       "title": "Nasdaq announces Semi-annual changes to First North 25™ Index",
