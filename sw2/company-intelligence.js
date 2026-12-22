@@ -52,7 +52,8 @@ export function connectionIndex(companies,data,graph){
     if(!from||!to||!day(e.reviewedOn)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
     emit(resolve(from),resolve(to),from.name,to.name,{title:e.subject,kind:e.type,
       type:e.type.replaceAll('_',' '),status:e.status?.replaceAll('_',' '),at:e.disclosedOn,url:e.sourceUrl,
-      detail:e.conditions,locator:e.sourceLocator},e);
+      detail:e.conditions,locator:e.sourceLocator,
+      ...(e.type==='equity_investment'&&e.status==='historical_holding'?{ownershipPercent:e.ownershipPercent,eventOn:e.eventOn}:{})},e);
   }
   const doc=data.owners;
   if(doc?.schemaVersion===1&&day(doc.compiledOn))for(const owner of array(doc.owners)){
@@ -130,9 +131,13 @@ export function holderRows(edges){
   // Only an incoming, dated percentage can describe a holder of this issuer.
   const holders=new Map();
   for(const e of edges){
-    if(e?.outgoing!==false||e.type!=='reported ownership'||e.kind||e.review||!e.other||
+    if(e?.outgoing!==false||e.review||!e.other||
        !source(e.url)||!day(e.at)||!e.locator||e.candidate||e.reviewRequired)continue;
-    const m=/^(\d+(?:\.\d+)?)% as of (\d{4}-\d\d(?:-\d\d)?)$/.exec(e.title);
+    const historical=e.kind==='equity_investment'&&e.status==='historical holding';
+    if(!historical&&(e.kind||e.type!=='reported ownership'))continue;
+    if(historical&&(!share(e.ownershipPercent)||!day(e.eventOn)||
+       e.title!==e.ownershipPercent+'% of share capital on '+e.eventOn))continue;
+    const m=historical?[null,e.ownershipPercent,e.eventOn]:/^(\d+(?:\.\d+)?)% as of (\d{4}-\d\d(?:-\d\d)?)$/.exec(e.title);
     if(!m||!share(+m[1])||!day(m[2].length===7?m[2]+'-01':m[2])||m[2]>e.at)continue;
     const key=e.id||e.other;
     const rows=holders.get(key)||[];
@@ -156,7 +161,7 @@ function ownershipView(edges){
       <circle cx="50" cy="50" r="41" pathLength="100" stroke-dasharray="${r.percent} ${rest}" transform="rotate(-90 50 50)"/>
       <text x="50" y="54" text-anchor="middle">${r.percent}%</text></svg>
       <div><strong>${esc(r.other)}</strong>
-      <p>${r.percent}% reported as of ${esc(r.asOf)}</p>
+      <p>${r.percent}%${r.kind?' of share capital':''} reported as of ${esc(r.asOf)}</p>
       ${rest?'<small>'+rest+'% held by others · breakdown unavailable</small>':''}
       <small>${link(r.url,'Disclosure · '+r.at)} · ${esc(r.locator)}</small></div></div>`;
   }).join('')+'<p class="nk-source">Each ring shows one disclosed stake. Other holders may include funds, companies or individuals.</p>';
@@ -233,7 +238,7 @@ export function intelligence(u,all,d,extra,news){
       <a href="#cp-comparisons"><strong>${comparison.length||'—'}</strong>${bySector?'Sector peers':c.kind==='unlisted'?'Other unlisted':'Market peers'}</a>
     </nav>
     <section class="cp-section" id="cp-ownership" tabindex="-1">
-      <h3>Who owns ${esc(c.name)}?</h3>
+      <h3>Reported shareholders · ${esc(c.name)}</h3>
       ${ownershipView(edges)}
     </section>
     <div id="cp-direct" class="cp-section">

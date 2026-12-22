@@ -8,6 +8,15 @@ import {universe,companyIndex} from '../sw2/common-v2.js';
 const read=path=>JSON.parse(readFileSync(new URL('../data/'+path+'.json',import.meta.url)));
 const issuersV1=read('company-directory-v1'),onboard=read('onboarding-registry');
 const companies=issuersV1.companies;
+test('reviewed historical holdings include Investor AB and exclude transactions',()=>{
+  const abb=companies.find(c=>c.listingIds.includes('ref:XSTO:ABB'));
+  const all=connections(abb,companies,{owners},graph(links));
+  const stake=holderRows(all).find(r=>r.other==='Investor AB');
+  assert.equal(stake.percent,14.6);
+  assert.equal(stake.asOf,'2026-09-30');
+  for(const patch of [{status:'completed at disclosure'},{eventOn:'2026-10-01'},{ownershipPercent:20},{outgoing:true}])
+    assert.deepEqual(holderRows([{...stake,...patch}]),[]);
+});
 test('ownership uses only sourced incoming stakes, with no summing or latest-date conflicts',()=>{
   const list=connections(companies.find(c=>c.id==='WAWI.OL'),companies,{owners},graph(links));
   const [r]=holderRows(list);
