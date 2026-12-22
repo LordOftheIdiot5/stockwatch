@@ -1,78 +1,45 @@
-# ENTSO-E power backup for Nordl One (Finland, Denmark): actual load, generation by type, day-ahead prices.
-# Same run: ENTSO-E Europe grid (load and generation for 39 areas, physical flows on 68 borders), the second source
-# for the Europe grid layer. Every three hours; publishes data/entsoe-power-v1.json and data/entsoe-europe-v1.json,
-# then starts pages.yml to redeploy. Started by the Nordl scheduler
-# (ops/scheduler/jobs.json in nordl.dev); the cron below stays as a fallback. On any other branch, or with
-# probe=true, and on pull requests, it only collects and prints a summary: nothing is written or published.
-# It also collects data/entsoe-open.json when the previous UTC day is still missing after 07:00 UTC: open-data.yml
-# runs only Monday to Friday, so Friday and Saturday would otherwise be lost.
+# One-off, never merged: fetch ENTSO-E delivery days 18 and 19 December 2026 into an artifact. Writes nothing.
 name: ENTSO-E power backup
 on:
-  schedule:
-    - cron: "25 */3 * * *"
   workflow_dispatch:
-    inputs:
-      probe:
-        description: Collect and print a summary only
-        type: boolean
-        default: false
-  pull_request:
-    paths:
-      - scripts/entsoe_power.py
-      - scripts/entsoe_europe.py
-      - tests/test_entsoe_power.py
-      - tests/test_entsoe_europe.py
-      - .github/workflows/entsoe-power.yml
 permissions:
-  actions: write   # start pages.yml after publishing (a GITHUB_TOKEN push starts no workflows)
-  contents: write
-# Keep pending writers when another producer arrives during a long refresh.
+  contents: read
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && 'entsoe-pr-probe' || 'scan' }}
-  cancel-in-progress: false
-  queue: max
+  group: entsoe-oneoff-dec-18-19
 jobs:
-  refresh:
+  recover:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Test
-        run: python -m unittest discover -s tests -p 'test_entsoe_*.py' -v
-      - name: Probe (no output written)
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' && (github.ref != 'refs/heads/main' || inputs.probe)
+      - name: Collect two delivery days (load forecasts and flows only)
         env:
           STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
-        working-directory: scripts
         run: |
-          python entsoe_power.py --probe
-          python entsoe_europe.py --probe
-      - name: Collect
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
-        env:
-          STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
-        working-directory: scripts
-        run: |
-          python entsoe_power.py
-          # The Europe file is a second source: its failure must never hold back the FI/DK backup above.
-          python entsoe_europe.py || echo "::warning::ENTSO-E Europe not refreshed; previous file kept"
-      - name: Collect the shared open file if the previous day is missing
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
-        # Never holds back the files above. The collector stops itself after 10 minutes and writes only at the end.
-        continue-on-error: true
-        timeout-minutes: 12
-        env:
-          STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
-        run: python scripts/entsoe_open.py --if-missing
-      - name: Commit without racing the market scanner
-        id: publish
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python scripts/publish_data.py --mode official
-          # Pages is built and verified only by the reviewed pages.yml release path.
-          gh workflow run pages.yml --ref main
+          mkdir out
+          python - <<'PY'
+          import json, os, sys
+          from datetime import datetime, timezone
+          sys.path.insert(0, "scripts")
+          import entsoe_open as m
+          items = [x for x in m.plan() if x[0]["article"] in ("6.1.b", "12.1.g")]
+          assert len(items) == 21
+          m.plan = lambda: iter(items)
+          token = os.environ["STOCKWATCH_ENTSOE_TOKEN"].strip()
+          for day in (18, 19):
+              doc = m.collect(token, datetime(2026, 12, day + 1, tzinfo=timezone.utc))
+              doc["generated"] = m.stamp(datetime.now(timezone.utc))  # the real retrieval time
+              with open(f"out/2026-12-{day}.json", "w", encoding="utf-8") as f:
+                  json.dump(doc, f, indent=2, allow_nan=False)
+              print(day, {s["id"]: (s["status"], len(s.get("points", []))) for s in doc["series"]})
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: entsoe-2026-12-18-19
+          path: out/
+          retention-days: 7
