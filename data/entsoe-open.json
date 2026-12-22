@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-22T04:51:04.061352Z",
+  "generated": "2026-12-22T12:07:06.977105Z",
   "source": "ENTSO-E Transparency Platform",
   "sourceUrl": "https://transparency.entsoe.eu/",
   "license": "CC BY 4.0",
@@ -10,592 +10,596 @@
   "changes": "Selected Nordic/European areas, normalized UTC, MW and EUR/MWh, explicit reported points only; A03 not expanded. Imbalance prices are settlement prices, not day-ahead prices. Transmission unavailability: latest active revision per event, one week ahead. Not actual load, generation or complete interval coverage.",
   "series": [
     {
+      "article": "6.1.b",
+      "endUtc": "2026-12-22T00:00:00Z",
       "id": "load-forecast:NO1",
       "kind": "day_ahead_load_forecast",
-      "zone": "NO1",
-      "article": "6.1.b",
-      "startUtc": "2026-12-21T00:00:00Z",
-      "endUtc": "2026-12-22T00:00:00Z",
-      "unit": "MW",
       "points": [
         {
-          "startUtc": "2026-12-21T00:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4388.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T00:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T00:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4316.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T00:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T00:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4277.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T00:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T00:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4292.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T00:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T01:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4277.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T01:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T01:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4203.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T01:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T01:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4239.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T01:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T01:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4189.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T01:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T02:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4158.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T02:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T02:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4186.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T02:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T02:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4199.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T02:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T02:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4138.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T02:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T03:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4201.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T03:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T03:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4223.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T03:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T03:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4234.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T03:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T03:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4276.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T03:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T04:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4290.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T04:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T04:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4364.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T04:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T04:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4387.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T04:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T04:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4469.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T04:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T05:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4699.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T05:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T05:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4746.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T05:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T05:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4841.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T05:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T05:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4894.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T05:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T06:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5113.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T06:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T06:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5189.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T06:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T06:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5262.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T06:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T06:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5361.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T06:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T07:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5340.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T07:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T07:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5363.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T07:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T07:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5358.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T07:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T07:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5449.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T07:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T08:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5435.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T08:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T08:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5378.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T08:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T08:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5381.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T08:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T08:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5422.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T08:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T09:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5424.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T09:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T09:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5385.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T09:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T09:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5396.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T09:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T09:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5415.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T09:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T10:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5383.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T10:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T10:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5403.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T10:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T10:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5346.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T10:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T10:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5363.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T10:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T11:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5397.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T11:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T11:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5377.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T11:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T11:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5345.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T11:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T11:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5403.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T11:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T12:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5354.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T12:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T12:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5378.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T12:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T12:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5379.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T12:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T12:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5414.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T12:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T13:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5432.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T13:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T13:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5489.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T13:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T13:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5477.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T13:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T13:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5463.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T13:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T14:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5516.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T14:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T14:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5540.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T14:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T14:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5567.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T14:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T14:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5564.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T14:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T15:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5634.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T15:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T15:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5645.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T15:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T15:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5584.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T15:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T15:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5625.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T15:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T16:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5585.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T16:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T16:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5631.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T16:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T16:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5593.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T16:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T16:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5586.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T16:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T17:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5560.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T17:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T17:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5517.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T17:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T17:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5514.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T17:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T17:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5516.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T17:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T18:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5452.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T18:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T18:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5423.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T18:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T18:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5401.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T18:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T18:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5395.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T18:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T19:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5341.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T19:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T19:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5342.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T19:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T19:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5362.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T19:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T19:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5298.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T19:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T20:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5269.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T20:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T20:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5249.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T20:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T20:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5203.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T20:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T20:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5184.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T20:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T21:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5121.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T21:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T21:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5018.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T21:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T21:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4996.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T21:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T21:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4990.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T21:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T22:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4937.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T22:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T22:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4845.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T22:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T22:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4779.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T22:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T22:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4734.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T22:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T23:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4658.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T23:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T23:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4624.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T23:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T23:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4568.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T23:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T23:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 4572.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T23:45:00Z"
         }
       ],
-      "status": "ok"
+      "startUtc": "2026-12-21T00:00:00Z",
+      "status": "retained",
+      "unit": "MW",
+      "zone": "NO1",
+      "archiveRecovery": {
+        "snapshotDay": "2026-12-22",
+        "status": "retained"
+      }
     },
     {
       "id": "load-forecast:NO2",
@@ -8935,522 +8939,530 @@
       "status": "ok"
     },
     {
+      "article": "12.1.g",
+      "endUtc": "2026-12-22T00:00:00Z",
+      "from": "SE1",
       "id": "flow:SE1:NO4",
       "kind": "physical_flow",
-      "from": "SE1",
-      "to": "NO4",
-      "article": "12.1.g",
-      "startUtc": "2026-12-21T00:00:00Z",
-      "endUtc": "2026-12-22T00:00:00Z",
-      "unit": "MW",
       "points": [
         {
-          "startUtc": "2026-12-21T00:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T00:00:00Z"
         }
       ],
-      "status": "ok"
+      "startUtc": "2026-12-21T00:00:00Z",
+      "status": "retained",
+      "to": "NO4",
+      "unit": "MW",
+      "archiveRecovery": {
+        "snapshotDay": "2026-12-22",
+        "status": "retained"
+      }
     },
     {
+      "article": "12.1.g",
+      "endUtc": "2026-12-22T00:00:00Z",
+      "from": "NO2",
       "id": "flow:NO2:DK1",
       "kind": "physical_flow",
-      "from": "NO2",
-      "to": "DK1",
-      "article": "12.1.g",
-      "startUtc": "2026-12-21T00:00:00Z",
-      "endUtc": "2026-12-22T00:00:00Z",
-      "unit": "MW",
       "points": [
         {
-          "startUtc": "2026-12-21T00:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.75,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T00:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T00:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T00:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T01:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 33.18,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T01:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T01:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 1.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T01:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T01:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 34.83,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T01:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T01:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 150.31,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T01:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T02:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 7.74,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T02:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T02:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T02:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T02:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.31,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T02:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T02:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.25,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T02:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T03:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T03:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T04:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 5.17,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T04:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T04:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 15.97,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T04:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T04:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 171.85,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T04:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T04:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 269.31,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T04:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T05:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 256.36,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T05:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T05:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 471.18,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T05:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T05:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 661.24,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T05:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T05:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 675.69,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T05:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T06:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 628.78,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T06:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T06:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 578.24,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T06:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T06:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 603.42,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T06:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T06:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 615.95,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T06:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T07:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 650.28,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T07:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T07:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 711.66,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T07:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T07:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 759.4,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T07:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T07:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 765.77,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T07:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T08:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 776.88,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T08:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T08:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 792.74,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T08:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T08:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 742.45,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T08:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T08:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 707.19,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T08:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T09:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 698.55,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T09:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T09:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 661.32,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T09:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T09:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 744.93,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T09:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T09:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 789.35,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T09:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T10:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 730.02,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T10:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T10:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 633.17,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T10:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T10:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 639.38,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T10:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T10:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 685.38,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T10:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T11:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 763.86,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T11:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T11:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 733.38,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T11:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T11:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 725.85,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T11:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T11:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 746.44,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T11:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T12:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 781.08,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T12:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T12:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 683.56,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T12:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T12:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 710.14,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T12:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T12:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 735.29,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T12:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T13:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 742.58,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T13:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T13:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 724.45,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T13:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T13:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 722.51,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T13:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T13:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 753.2,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T13:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T14:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 784.94,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T14:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T14:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 726.52,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T14:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T14:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 585.4,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T14:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T14:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 515.47,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T14:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T15:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 578.46,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T15:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T15:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 697.32,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T15:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T15:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 752.23,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T15:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T15:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 757.77,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T15:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T16:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 749.33,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T16:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T16:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 702.07,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T16:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T16:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 787.7,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T16:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T16:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 799.89,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T16:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T17:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 799.92,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T17:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T17:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 787.66,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T17:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T17:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 650.67,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T17:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T17:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 395.03,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T17:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T18:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 359.37,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T18:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T18:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 157.07,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T18:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T18:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 207.03,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T18:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T18:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 303.35,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T18:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T19:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 395.09,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T19:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T19:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 155.76,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T19:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T19:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 15.74,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T19:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T19:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 8.09,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T19:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T20:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 65.42,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T20:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T20:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T20:15:00Z"
         },
         {
-          "startUtc": "2026-12-21T21:30:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.44,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T21:30:00Z"
         },
         {
-          "startUtc": "2026-12-21T21:45:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T21:45:00Z"
         },
         {
-          "startUtc": "2026-12-21T22:00:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.56,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T22:00:00Z"
         },
         {
-          "startUtc": "2026-12-21T22:15:00Z",
-          "resolutionMinutes": 15,
+          "curveType": "A03",
           "mw": 0.0,
-          "curveType": "A03"
+          "resolutionMinutes": 15,
+          "startUtc": "2026-12-21T22:15:00Z"
         }
       ],
-      "status": "ok"
+      "startUtc": "2026-12-21T00:00:00Z",
+      "status": "retained",
+      "to": "DK1",
+      "unit": "MW",
+      "archiveRecovery": {
+        "snapshotDay": "2026-12-22",
+        "status": "retained"
+      }
     },
     {
       "id": "flow:DK1:NO2",
@@ -22497,7 +22509,1353 @@
       "startUtc": "2026-12-21T00:00:00Z",
       "endUtc": "2026-12-22T00:00:00Z",
       "unit": "EUR/MWh",
-      "status": "unavailable"
+      "points": [
+        {
+          "startUtc": "2026-12-21T00:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 169.23,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 169.23,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 163.7,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 163.7,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 162.18,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 162.18,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 162.5,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 162.5,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 161.66,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 161.66,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 146.27,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 146.27,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 161.69,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 161.69,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 163.77,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 163.77,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 162.84,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 162.84,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 162.66,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 162.66,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 160.67,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 160.67,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 159.38,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 159.38,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 153.49,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 153.49,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 140.98,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 140.98,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 137.66,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 137.66,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 162.99,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 162.99,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 160.53,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 160.53,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 95.42,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 95.42,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 125.76,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 125.76,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 181.93,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 181.93,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 170.8,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 170.8,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 186.17,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 186.17,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 195.04,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 195.04,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 145.6,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 145.6,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 178.5,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 178.5,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 172.57,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 172.57,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 143.23,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 143.23,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 183.0,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 183.0,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 149.76,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 149.76,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 219.52,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 219.52,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 218.47,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 218.47,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 218.01,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 218.01,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 224.66,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 224.66,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 220.74,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 220.74,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 168.22,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 168.22,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 167.5,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 167.5,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 220.01,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 220.01,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 218.02,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 218.02,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 214.39,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 214.39,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 214.15,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 214.15,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 216.01,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 216.01,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 192.51,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 192.51,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 172.49,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 172.49,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 211.09,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 211.09,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 211.36,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 211.36,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 206.52,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 206.52,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 142.68,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 142.68,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 208.0,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 208.0,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 220.7,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 220.7,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 223.03,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 223.03,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 226.41,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 226.41,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 222.56,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 222.56,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 222.85,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 222.85,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 193.93,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 193.93,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 139.89,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 139.89,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 229.95,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 229.95,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 220.0,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 220.0,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 226.96,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 226.96,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 230.37,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 230.37,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 136.85,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 136.85,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 95.0,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 95.0,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 137.29,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 137.29,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 137.42,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 137.42,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 229.47,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 229.47,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 226.05,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 226.05,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 195.85,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 195.85,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 169.9,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 169.9,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 127.98,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 127.98,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 233.28,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 233.28,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 225.92,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 225.92,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 187.0,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 187.0,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 150.55,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 150.55,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 178.21,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 178.21,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 135.0,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 135.0,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 158.52,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 158.52,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 211.86,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 211.86,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 214.25,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 214.25,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 149.64,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 149.64,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 197.02,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 197.02,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 190.46,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 190.46,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 196.3,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 196.3,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 189.99,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 189.99,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 176.09,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 176.09,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 166.42,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 166.42,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 183.72,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 183.72,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 174.61,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 174.61,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 128.25,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 128.25,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 155.23,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 155.23,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 174.53,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 174.53,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 163.86,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 163.86,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 157.34,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 157.34,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 152.98,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 152.98,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 145.58,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 145.58,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 518.77,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 518.77,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 193.16,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 193.16,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 189.64,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 189.64,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        }
+      ],
+      "status": "ok"
     },
     {
       "id": "imbalance-price:FI",
@@ -22507,8 +23865,1339 @@
       "startUtc": "2026-12-21T00:00:00Z",
       "endUtc": "2026-12-22T00:00:00Z",
       "unit": "EUR/MWh",
-      "status": "unavailable",
-      "httpStatus": 599
+      "points": [
+        {
+          "startUtc": "2026-12-21T00:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 77.62,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 77.62,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 59.05,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 59.05,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 55.34,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 55.34,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 45.95,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T00:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 45.95,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 49.08,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 49.08,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 50.54,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 50.54,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 39.02,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 39.02,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 60.23,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T01:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 60.23,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 37.84,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 37.84,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 44.12,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 44.12,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 33.3,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 33.3,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 33.61,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T02:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 33.61,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.1,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.1,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 23.2,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 23.2,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.74,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.74,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 27.34,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T03:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 27.34,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 35.39,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 35.39,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.27,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.27,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 25.82,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 25.82,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 27.19,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T04:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 27.19,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.92,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.92,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 20.62,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 20.62,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 19.72,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 19.72,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.78,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T05:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.78,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 29.21,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 29.21,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 31.88,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 31.88,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 31.61,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 31.61,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 31.0,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T06:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 31.0,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 43.23,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 43.23,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 61.0,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 61.0,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 57.49,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 57.49,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 58.97,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T07:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 58.97,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 68.46,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 68.46,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 43.66,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 43.66,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 55.44,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 55.44,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 55.45,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T08:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 55.45,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 56.57,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 56.57,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 53.82,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 53.82,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 52.28,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 52.28,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 51.58,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T09:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 51.58,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 79.07,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 79.07,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 72.24,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 72.24,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 62.27,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 62.27,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 63.99,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T10:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 63.99,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 59.47,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 59.47,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 60.65,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 60.65,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 74.98,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 74.98,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 76.33,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T11:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 76.33,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 63.99,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 63.99,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 63.72,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 63.72,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 79.29,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 79.29,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 90.95,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T12:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 90.95,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 79.03,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 79.03,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 53.74,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 53.74,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 53.11,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 53.11,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 77.15,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T13:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 77.15,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 65.3,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 65.3,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 100.16,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 100.16,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 59.45,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 59.45,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 61.84,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T14:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 61.84,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 60.68,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 60.68,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 47.56,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 47.56,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 55.56,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 55.56,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 61.47,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T15:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 61.47,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 52.42,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 52.42,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 42.33,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 42.33,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 40.55,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 40.55,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 37.9,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T16:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 37.9,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 30.79,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 30.79,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 21.33,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 21.33,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 23.53,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 23.53,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.74,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T17:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.74,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 23.86,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 23.86,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.13,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.13,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 26.87,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 26.87,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 25.48,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T18:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 25.48,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 21.31,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 21.31,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 18.83,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 18.83,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 23.84,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 23.84,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 20.41,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T19:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 20.41,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 24.87,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 24.87,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 21.17,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 21.17,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 20.04,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 20.04,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 11.79,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T20:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 11.79,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 13.19,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 13.19,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 13.63,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 13.63,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 6.43,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 6.43,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 5.94,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T21:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 5.94,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 18.04,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 18.04,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 19.6,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 19.6,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 21.47,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 21.47,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 9.99,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T22:45:00Z",
+          "resolutionMinutes": 15,
+          "price": 9.99,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 18.0,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:00:00Z",
+          "resolutionMinutes": 15,
+          "price": 18.0,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 19.0,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:15:00Z",
+          "resolutionMinutes": 15,
+          "price": 19.0,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.14,
+          "curveType": "A03",
+          "category": "excess_balance"
+        },
+        {
+          "startUtc": "2026-12-21T23:30:00Z",
+          "resolutionMinutes": 15,
+          "price": 22.14,
+          "curveType": "A03",
+          "category": "insufficient_balance"
+        }
+      ],
+      "status": "ok"
     },
     {
       "id": "transmission-unavailability:NO1:SE3",
@@ -22519,8 +25208,7 @@
       "startUtc": "2026-12-21T00:00:00Z",
       "endUtc": "2026-12-29T00:00:00Z",
       "unit": "MW",
-      "status": "unavailable",
-      "httpStatus": 599
+      "status": "skipped_time_budget"
     },
     {
       "id": "transmission-unavailability:NO4:SE1",
@@ -22531,8 +25219,7 @@
       "startUtc": "2026-12-21T00:00:00Z",
       "endUtc": "2026-12-29T00:00:00Z",
       "unit": "MW",
-      "status": "unavailable",
-      "httpStatus": 599
+      "status": "skipped_time_budget"
     },
     {
       "id": "transmission-unavailability:NO2:DK1",
@@ -22543,8 +25230,7 @@
       "startUtc": "2026-12-21T00:00:00Z",
       "endUtc": "2026-12-29T00:00:00Z",
       "unit": "MW",
-      "status": "unavailable",
-      "httpStatus": 599
+      "status": "skipped_time_budget"
     },
     {
       "id": "transmission-unavailability:SE3:FI",
@@ -22555,25 +25241,7 @@
       "startUtc": "2026-12-21T00:00:00Z",
       "endUtc": "2026-12-29T00:00:00Z",
       "unit": "MW",
-      "events": [
-        {
-          "mRID": "vMu9zROXIXGlEzGIJ3TSkA",
-          "revision": 21,
-          "type": "planned",
-          "startUtc": "2026-02-24T23:00:00Z",
-          "endUtc": "2026-12-28T22:59:00Z",
-          "assets": [
-            {
-              "mRID": "46TAC0000000162S",
-              "name": "Operational Security SE3"
-            }
-          ],
-          "minAvailableMw": 200.0,
-          "reasonCode": "A95",
-          "reasonText": "Aggregated Unavailability from NUCS."
-        }
-      ],
-      "status": "ok"
+      "status": "skipped_time_budget"
     },
     {
       "id": "transmission-unavailability:SE4:DK2",
@@ -22630,5 +25298,10 @@
       "unit": "MW",
       "status": "skipped_time_budget"
     }
-  ]
+  ],
+  "archiveRecovery": {
+    "snapshotDay": "2026-12-22",
+    "restoredSeries": 3,
+    "status": "retained"
+  }
 }

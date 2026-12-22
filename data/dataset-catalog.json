@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T11:43:53Z",
+  "generated": "2026-12-22T12:20:38Z",
   "datasets": [
     {
       "name": "European issuer directory",
@@ -50,6 +50,18 @@
       "license": "Original scanner telemetry"
     },
     {
+      "name": "ENTSO-E power backup (Finland, Denmark)",
+      "path": "data/entsoe-power-v1.json",
+      "records": 3042,
+      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
+      "path": "data/entsoe-europe-v1.json",
+      "records": 10673,
+      "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
       "name": "Official macroeconomic and FX observations",
       "path": "data/open-data.json",
       "records": 34,
@@ -64,7 +76,7 @@
     {
       "name": "European common-stock instrument directory",
       "path": "data/instrument-directory.json",
-      "records": 3453,
+      "records": 3452,
       "license": "OpenFIGI open symbology and associated metadata; no quote rights implied"
     },
     {
@@ -76,7 +88,7 @@
     {
       "name": "ENTSO-E open energy reference series",
       "path": "data/entsoe-open.json",
-      "records": 3382,
+      "records": 3585,
       "license": "CC BY 4.0; selected load forecasts, physical flows, imbalance prices and transmission unavailability; ENTSO-E Transparency Platform"
     },
     {
@@ -100,20 +112,8 @@
     {
       "name": "Official industry, assets, filings and mineral research",
       "path": "data/free-research.json",
-      "records": 35474,
+      "records": 35477,
       "license": "Per-dataset source terms; Comtrade preview metadata only"
-    },
-    {
-      "name": "ENTSO-E power backup (Finland, Denmark)",
-      "path": "data/entsoe-power-v1.json",
-      "records": 3042,
-      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
-    },
-    {
-      "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
-      "path": "data/entsoe-europe-v1.json",
-      "records": 10673,
-      "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
     }
   ]
 }
