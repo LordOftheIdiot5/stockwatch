@@ -29,4 +29,16 @@ class ScanScope(unittest.TestCase):
         final=(ROOT/".github/workflows/final-release-check.yml").read_text()
         self.assertIn("'scripts/**'",final)
         self.assertIn("'tests/**'",final)
+    def test_official_enrichment_is_step_local_and_opt_in(self):
+        switch = "STOCKWATCH_OFFICIAL_ENRICHMENT"
+        self.assertEqual(self.text.count(switch), 2)
+        steps = self.text.split("\n      - ")
+        enabled = [s for s in steps if switch in s]
+        self.assertEqual(len(enabled), 1)
+        self.assertIn("        env:\n          STOCKWATCH_OFFICIAL_ENRICHMENT: ${{ vars.STOCKWATCH_OFFICIAL_ENRICHMENT }}\n"
+                      "        run: python scripts/news_universe.py", enabled[0])
+        self.assertIn("        continue-on-error: true", enabled[0])
+        collector = (ROOT / "scripts/news_universe.py").read_text(encoding="utf-8")
+        self.assertIn('if os.getenv("STOCKWATCH_OFFICIAL_ENRICHMENT") == "1" else None', collector)
+
 if __name__=="__main__":unittest.main()
