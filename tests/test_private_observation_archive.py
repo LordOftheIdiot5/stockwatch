@@ -107,5 +107,27 @@ class ArchiveTests(unittest.TestCase):
                 archive.verified_put(client,raw,"test",{},"application/json")
             client.get_object.assert_not_called()
 
+
+class GlobalGateTests(unittest.TestCase):
+    def test_only_main_private_runner_and_no_public_output(self):
+        import io,signal
+        from contextlib import redirect_stdout,redirect_stderr
+        import private_observation_archive as worker
+        env = dict(GITHUB_ACTIONS="true",GITHUB_REF="refs/heads/main",GITHUB_EVENT_NAME="schedule",
+                   GITHUB_WORKFLOW_REF="LordOftheIdiot5/stockwatch/.github/workflows/private-observation-archive.yml@refs/heads/main")
+        out, err = io.StringIO(), io.StringIO()
+        with patch("listing_identity_r2.daily_review",side_effect=RuntimeError("PRIVATE")) as run, \
+                patch.object(signal,"signal"),patch.object(signal,"alarm",create=True), \
+                patch.object(signal,"SIGALRM",14,create=True),redirect_stdout(out),redirect_stderr(err):
+            for delta in (dict(GITHUB_REF="other"),dict(GITHUB_EVENT_NAME="pull_request"),
+                          dict(GITHUB_EVENT_NAME="push"),dict(GITHUB_WORKFLOW_REF="other")):
+                worker.optional_global_review(None,dict(env,**delta))
+            run.assert_not_called()
+            worker.optional_global_review(None,env)
+            run.assert_called_once()
+            self.assertFalse(out.getvalue())
+            self.assertNotIn("PRIVATE",err.getvalue())
+            self.assertIn("unavailable",err.getvalue())
+
 if __name__=="__main__":
     unittest.main()

@@ -24,3 +24,124 @@ class Tests(unittest.TestCase):
         with patch("listing_identity_r2.immutable_put",c.put):
             a=archive(c,S,[R],T,"2026-11-20T12:00:00+00:00");b=archive(c,S,[R],T,"2026-11-20T12:01:00+00:00")
         self.assertTrue(a["readbackVerified"]);self.assertEqual(b["storageStatus"],"already_present");self.assertEqual(len(c.data),3)
+
+
+class ReviewStore:
+    def __init__(self):
+        self.items = {}
+
+    def put_object(self, **args):
+        prior = self.items.get(args["Key"])
+        if prior and args.get("IfMatch") != prior["ETag"]:
+            raise RuntimeError("concurrent write")
+        if not prior and args.get("IfNoneMatch") != "*":
+            raise ValueError("unguarded write")
+        self.items[args["Key"]] = dict(args,ETag=str(len(self.items)))
+
+    def get_object(self, **args):
+        item = self.items.get(args["Key"])
+        if not item:
+            missing = KeyError("missing")
+            missing.response = {"Error":{"Code":"NoSuchKey"}}
+            raise missing
+        return dict(item,Body=io.BytesIO(item["Body"]))
+
+
+class PrivateReviewTests(unittest.TestCase):
+    def setUp(self):
+        import listing_identity_r2 as r
+        from datetime import datetime, timezone
+        from tempfile import TemporaryDirectory
+        self.r = r
+        self.store = ReviewStore()
+        self.now = datetime(2026,12,22,10,tzinfo=timezone.utc)
+        work = TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        (self.root/"data").mkdir()
+        firms = [dict(id="unlisted:reetec",name="REEtec",kind="unlisted",members=[],listingIds=[]),
+                 dict(id="a",name="Examplar",kind="listed",mic="XCSE",listingIds=["a"],members=[])]
+        coverage = dict(listed=1,unlisted=1,total=2,generation=9)
+        self.save("company-directory-v1",dict(companies=firms,coverage=coverage,generation=9,payloadHash="a"*64))
+        self.save("onboarding-registry",dict(signed=True,generation=9,payloadHash="a"*64,companyCoverage=coverage))
+        self.save("listing-coverage-v1",dict(records=[]))
+        self.save("fundamentals-esef-v1",dict(companies=[]))
+
+    def save(self,name,doc):
+        (self.root/"data"/(name+".json")).write_bytes(self.r.encode(doc))
+
+    def fetch(self,url):
+        if "reetec.no" in url:
+            return "REEtec AS Org.nr. 928177165 RAW_PAGE_NOT_STORED"
+        if "brreg.no" in url:
+            return dict(organisasjonsnummer="928177165",navn="REEtec AS",organisasjonsform={"kode":"AS"},
+                        konkurs=False,underAvvikling=False,registrertIForetaksregisteret=True)
+        if "esma.europa.eu" in url:
+            return {"response":{"numFound":0,"docs":[]}}
+        self.fail("unexpected provider")
+
+    def test_two_types_progress_cross_day_and_private_readback(self):
+        from datetime import timedelta
+        r = self.r
+        self.assertEqual(r.daily_review(self.store,self.root,self.now,self.fetch,1),"checkpoint verified")
+        initial,etag = r._read_progress(self.store)
+        self.assertEqual(initial["state"]["rotation"],["a"])
+        self.assertEqual(initial["state"]["records"]["unlisted:reetec"]["status"],"review_registration")
+        r.daily_review(self.store,self.root,self.now+timedelta(days=1),self.fetch,1)
+        later,_ = r._read_progress(self.store)
+        self.assertEqual(later["state"]["records"]["a"]["status"],"needs_listing_identifier")
+        self.assertTrue(all(b"RAW_PAGE_NOT_STORED" not in o["Body"] for o in self.store.items.values()))
+        self.assertFalse(later["publicPublication"])
+        with self.assertRaises(RuntimeError):
+            r._save_progress(self.store,etag,dict(initial,checked="racing"))
+        self.assertEqual(r._read_progress(self.store)[0],later)
+
+    def test_bad_directory_and_corrupt_state_fail_closed(self):
+        r = self.r
+        r.daily_review(self.store,self.root,self.now,self.fetch)
+        self.store.items[r.CHECKPOINT]["Body"] = b"{}"
+        with self.assertRaises(ValueError):
+            r.daily_review(self.store,self.root,self.now,self.fail)
+        self.save("onboarding-registry",dict(signed=False))
+        with self.assertRaises(ValueError):
+            r.daily_review(self.store,self.root,self.now,self.fail)
+        self.save("onboarding-registry",dict(signed=True,generation=10,payloadHash="a"*64))
+        with self.assertRaises(ValueError):
+            r.daily_review(self.store,self.root,self.now,self.fail)
+
+    def test_provider_allowlist_and_backoff(self):
+        from urllib.error import HTTPError
+        r = self.r
+        for url in ("http://api.gleif.org/", "https://api.gleif.org.evil.invalid/",
+                    "https://www.reetec.no/other","https://www.reetec.no/contact?key"):
+            with self.assertRaises(ValueError):
+                r._provider(url)
+            with self.assertRaises(ValueError):
+                r._provider(url,[{}])
+        def busy(url):
+            if "esma.europa.eu" in url:
+                raise HTTPError(url,429,"",{"Retry-After":"6000"},None)
+            return self.fetch(url)
+        self.assertEqual(r.daily_review(self.store,self.root,self.now,busy),"deferred")
+        self.assertEqual(r.daily_review(self.store,self.root,self.now,self.fail),"paused")
+        self.assertEqual(r._read_progress(self.store)[0]["state"]["rotation"],["a"])
+
+    def test_issuer_retry_after_persists_without_blocking_listings(self):
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        calls = []
+        def limited(url):
+            if "reetec.no" in url:
+                calls.append(url)
+                raise HTTPError(url,429,"",{"Retry-After":"90000"},None)
+            return self.fetch(url)
+        with patch("news_universe.private_research",side_effect=TimeoutError):
+            with self.assertRaises(TimeoutError):
+                self.r.daily_review(self.store,self.root,self.now,limited)
+        for hours in (0,1,24):
+            self.r.daily_review(self.store,self.root,self.now+timedelta(hours=hours),limited)
+        self.assertEqual(len(calls),1)
+        state = self.r._read_progress(self.store)[0]["state"]
+        self.assertIn("a",state["records"])
+        self.r.daily_review(self.store,self.root,self.now+timedelta(hours=26),limited)
+        self.assertEqual(len(calls),2)
