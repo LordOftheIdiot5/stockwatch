@@ -171,6 +171,40 @@ def _provider(url, jobs=None):
     return json.loads(raw)
 
 
+def _review_turn(pool, state, now):
+    """Plan one group. Every other completed group keeps the oldest queue position."""
+    from news_universe import pending_until, rotate_ids
+    history = state.get("visits", {})
+    fifo = rotate_ids(pool, state.get("rotation", []))
+    ready = [key for key in fifo if key not in state.get("records", {})
+             and not pending_until(state.get("lookupAfter", {}).get(key), now)]
+    if not ready or not state.get("priorityNext"):
+        return fifo
+    def rank(key):
+        visit = history.get(key, {})
+        stamp = visit.get("day")
+        if not stamp:
+            return (0 if key not in history else 1, "")
+        # A week without a check outranks a recent incomplete result.
+        stale = (now.date() - date.fromisoformat(stamp)).days >= 7
+        return (2 if stale else 3 if visit["gap"] else 4, stamp)
+    first = min(ready, key=rank)
+    return [first] + [k for k in fifo if k != first]
+
+
+def _checkpoint_turn(pool, state, following, now):
+    # Carry scheduling hints only, never evidence, across input generations.
+    visits = {key: state.get("visits", {}).get(key, {}) for key in pool}
+    previous = state.get("records", {}) if state.get("fingerprint") == following["fingerprint"] else {}
+    finished = following["records"].keys() - previous.keys()
+    for key in finished:
+        visits[key] = {"day": now.date().isoformat(),
+                       "gap": following["records"][key].get("status") not in (
+                           "review_registration", "review_exact_listing")}
+    following["visits"] = visits
+    following["priorityNext"] = bool(state.get("priorityNext")) ^ bool(finished)
+
+
 def daily_review(client, root, now, fetch=_provider, batches=5):
     from datetime import timedelta
     from urllib.error import HTTPError
@@ -184,7 +218,7 @@ def daily_review(client, root, now, fetch=_provider, batches=5):
     state = prior.get("state", {})
     if prior and prior["generation"] != directory["generation"]:
         # Carry queue order and service pauses, never re-label previous evidence.
-        state = {k:v for k,v in state.items() if k in ("rotation","resumeAfter","lookupAfter","retrySizes")}
+        state = {k:v for k,v in state.items() if k in ("rotation","resumeAfter","lookupAfter","retrySizes","visits","priorityNext")}
     if pending_until(state.get("resumeAfter"), now):
         return "paused"
     day = now.date().isoformat()
@@ -218,11 +252,14 @@ def daily_review(client, root, now, fetch=_provider, batches=5):
         ids = [[c["id"] for c in directory["companies"] if c["kind"] == kind and not official_target(c)]
                for kind in ("unlisted","listed")]
         state = {"rotation":[key for pair in zip_longest(*ids) for key in pair if key]}
+    pool = [c["id"] for c in directory["companies"] if not official_target(c)]
     result = "idle"
     for _ in range(batches):
-        following = private_research(directory,listings,state,now,fetch,
+        turn = dict(state, rotation=_review_turn(pool, state, now))
+        following = private_research(directory,listings,turn,now,fetch,
                                      lambda jobs:fetch(OPENFIGI,jobs),
                                      notices=notices,filing_leis=owners)
+        _checkpoint_turn(pool, state, following, now)
         if following == state and prior.get("issuerPauses", {}) == issuer_pauses:
             break
         snapshot = {"schema":1,"publicPublication":False,"reviewRequired":True,

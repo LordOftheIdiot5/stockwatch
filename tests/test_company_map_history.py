@@ -28,6 +28,9 @@ class MapHistory(unittest.TestCase):
             def run(companies):
                 return archive(data,dict(companies=companies,generation=2,payloadHash='test'))['research']
             self.assertEqual(run([a])['A']['shared'],[])
+            output=archive(data,dict(companies=[a,b],generation=2,payloadHash='test'))
+            self.assertEqual(output['coverage']['A']['lastPublication'],'2026-01-03')
+            self.assertNotIn('visits', json.dumps(output))
             result=run([a,b])
             self.assertEqual(result,run([a,b]))
             self.assertEqual(set(result),{'A',b['id']})

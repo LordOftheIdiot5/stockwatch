@@ -80,6 +80,64 @@ class PrivateReviewTests(unittest.TestCase):
             return {"response":{"numFound":0,"docs":[]}}
         self.fail("unexpected provider")
 
+    def test_growth_gives_a_new_admission_one_turn_then_resumes_waiters(self):
+        from datetime import timedelta
+        import json
+        r = self.r
+        def add(firm):
+            folder=self.root/"data"
+            d=json.loads((folder/"company-directory-v1.json").read_bytes())
+            revision=d["generation"]+1
+            d.update(generation=revision,payloadHash=str(revision).zfill(64))
+            d["companies"].append(firm)
+            d["coverage"]["generation"]=revision
+            d["coverage"]["total"]+=1
+            d["coverage"][firm["kind"]]+=1
+            self.save("company-directory-v1",d)
+            self.save("onboarding-registry",dict(signed=True,generation=revision,
+                      payloadHash=d["payloadHash"],companyCoverage=d["coverage"]))
+        r.daily_review(self.store,self.root,self.now,self.fetch,1)
+        incoming=dict(id="unlisted:new",name="New",kind="unlisted",members=[],listingIds=[])
+        add(incoming)
+        r.daily_review(self.store,self.root,self.now+timedelta(days=1),self.fetch,1)
+        snapshot,_=r._read_progress(self.store)
+        turn=snapshot["state"]
+        self.assertIn("unlisted:new",turn["records"])
+        self.assertEqual(turn["rotation"][0],"a")
+        self.assertTrue(turn["visits"]["unlisted:new"]["gap"])
+        self.assertNotIn("registration",str(turn["visits"]))
+        add(dict(incoming,id="unlisted:newer",name="Newer"))
+        r.daily_review(self.store,self.root,self.now+timedelta(days=2),self.fetch,1)
+        later,_=r._read_progress(self.store)
+        self.assertEqual(set(later["state"]["records"]),{"a"})
+        self.assertEqual(later["state"]["visits"]["a"]["day"],"2026-12-24")
+
+    def test_new_company_has_a_turn_without_displacing_fifo_forever(self):
+        r = self.r
+        state = dict(rotation=['old','held'],priorityNext=True,visits={'old':{},'held':{},'removed':{}})
+        pool = ['old','new','held']
+        self.assertEqual(r._review_turn(pool,state,self.now),['new','old','held'])
+        outcome = dict(records={'new':{'status':'needs_evidence'}},fingerprint='new',rotation=['old','held'])
+        r._checkpoint_turn(pool,state,outcome,self.now)
+        self.assertTrue(outcome['visits']['new']['gap'])
+        self.assertNotIn('removed',outcome['visits'])
+        self.assertEqual(r._review_turn(pool+['newer'],outcome,self.now)[0],'old')
+
+    def test_stale_then_gap_and_no_visit_on_timeout(self):
+        from datetime import timedelta
+        r = self.r
+        def visit(age,gap):
+            return dict(day=(self.now.date()-timedelta(days=age)).isoformat(),gap=gap)
+        state = dict(priorityNext=True,visits=dict(recent=visit(1,False),gap=visit(1,True),old=visit(8,False)))
+        pool = list(state['visits'])
+        self.assertEqual(r._review_turn(pool,state,self.now)[0],'old')
+        state['lookupAfter']={'old':(self.now+timedelta(hours=1)).isoformat()}
+        self.assertEqual(r._review_turn(pool,state,self.now)[0],'gap')
+        outcome = dict(records={},fingerprint='new',issue='reference_timeout')
+        r._checkpoint_turn(pool,state,outcome,self.now)
+        self.assertEqual(outcome['visits'],state['visits'])
+        self.assertTrue(outcome['priorityNext'])
+
     def test_two_types_progress_cross_day_and_private_readback(self):
         from datetime import timedelta
         r = self.r

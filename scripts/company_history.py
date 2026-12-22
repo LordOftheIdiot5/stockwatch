@@ -184,6 +184,16 @@ def evidence(data, directory, groups, references, last_issuer, today):
             row['lastIssuerReference'] = last_issuer[key]
             dated.append(last_issuer[key])
         if 'quarter' in row:
+            report = row['quarter']
+            if 'published' in report:
+                dated.append(report['published'])
+            # Keep period-only reports available without inventing a news date.
+            report['units'] = {metric: report['currency'] + (
+                '/share' if metric in ('eps', 'dividendPerShare') else '')
+                for metric in report['metrics']}
+        if dated:
+            row['lastPublication'] = max(dated)
+        if 'quarter' in row and 'published' not in row['quarter']:
             dated.append(row['quarter']['asOf'])
         row['needs'] = []
         if not companies[key].get('sector') and not row.get('activity'):
@@ -235,13 +245,14 @@ def archive(data, directory):
             if parsed > cutoff:
                 return
             date.fromisoformat(stamp[:10])
-        except ValueError:
+            stamp = parsed.astimezone(timezone.utc).date().isoformat()
+        except (ValueError, OverflowError):
             return
         if not valid_link(url):
             return
         # A verified source wins over a mention. Reposts cannot renew its date.
         history = signals[groups[key]]
-        entry = (kind == 'mention', stamp[:10], kind, category if isinstance(category, str) else '')
+        entry = (kind == 'mention', stamp, kind, category if isinstance(category, str) else '')
         if url not in history or entry < history[url]:
             history[url] = entry
 
