@@ -1,6 +1,36 @@
 {
-  "generated": "2026-12-22T13:07:05Z",
+  "generated": "2026-12-22T13:51:13Z",
   "items": [
+    {
+      "id": "SBNOR.OL:7c6a14b90cd68bbd1a7c42c8c1941ea4a10e0eea8f5280bdcc0ef4532942cd59",
+      "ticker": "SBNOR.OL",
+      "name": "Sparebanken Norge",
+      "sector": "Banks & insurance",
+      "type": "disclosure",
+      "headline": "Ny rente",
+      "english": "New interest rate",
+      "publisher": "Oslo NewsWeb",
+      "url": "https://newsweb.oslobors.no/message/689683",
+      "published": "2026-12-22T13:09:06Z",
+      "lang": "no",
+      "regulatory": true,
+      "sourceIssuer": "SBNOR",
+      "sourceFeed": "newsweb",
+      "match": "issuer_code",
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "prices",
+          "basis": "headline phrase: rente"
+        }
+      ],
+      "sourceDomain": "newsweb.oslobors.no",
+      "priority": "normal"
+    },
     {
       "id": "TRMED.OL:c6fef50b98d1f3485290bd9897959aaae08a66a839c8b4c1e694412c9e86f0f7",
       "ticker": "TRMED.OL",
@@ -2631,54 +2661,29 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "P911.DE:98e5ec9b421c00f227cac1c03d8bf578f71c5fc03b28572dd6c686b7168bb2ef",
-      "ticker": "P911.DE",
-      "name": "Porsche",
-      "sector": "Luxury",
-      "type": "news",
-      "headline": "Unfall in Sulz: 17-Jähriger ohne Führerschein kracht mit Porsche in Volksbank-Gebäude",
-      "english": "Accident in Sulz: 17-year-old without a driver's license crashes a Porsche into a Volksbank building",
-      "publisher": "Schwarzwälder Bote",
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxORnVpSkxrRjYwbGlnSFh2a0xRX3UzS0JxRi1Cbjk4WWtkUWFCMFV4M0kydmpGbmtlZThCSk9fb0xERG1BZWdVMWhaUW53RzNmdXVfWGNtbWFKNkNER3ZzbF82dTZJNXlJYk5JM2FYeTUwcHVjQm9Ed1JjTk9sRE1RR2lEMzJRNVFuQXkxeEtSVVJpdW5wdXdOSm1BZDhpRXFIbTJQWm1NektacHdhV3hLMFJpMTlBUl8tYWhIR01ia2dWZnItM2otR3hXdmFSVXhRSUdabjBhcXJoMzdTVVRKSHRIUkpPYUpW?oc=5",
-      "published": "2026-12-21T11:48:41Z",
-      "lang": "de",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "review",
-      "identityReviewReason": "Porsche brand mention lacks correct legal issuer",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 6800,
+  "totalStored": 6801,
   "limit": 100,
   "quality": {
-    "total": 6800,
-    "relevant": 4290,
+    "total": 6801,
+    "relevant": 4291,
     "review": 2197,
     "duplicates": 395,
-    "issuerLinked": 564,
+    "issuerLinked": 565,
     "namedReferences": 4039,
     "withheldFromIssuerEvents": 2197,
     "identityTiers": {
-      "issuer_verified": 564,
+      "issuer_verified": 565,
       "named_reference": 4039,
       "review_candidate": 2197
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1324,
+      "classified": 1325,
       "categories": {
         "numbers": 510,
-        "prices": 20,
+        "prices": 21,
         "operations": 4,
         "potential": 816,
         "risk": 17
@@ -2693,7 +2698,7 @@
       "Contracts": 724,
       "Capital & ownership": 31,
       "Management": 277,
-      "General": 4755
+      "General": 4756
     }
   }
 }
