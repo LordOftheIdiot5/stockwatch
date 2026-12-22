@@ -385,6 +385,138 @@ class OfficialEvidenceTests(unittest.TestCase):
             self.assertEqual(state["provider"]["attempted"],0)
             self.assertNotIn("lastAttempt",state["coverage"]["one"])
 
+    def test_international_review_resumes_and_preserves_exact_source_dates(self):
+        import json
+        from urllib.error import HTTPError
+        from datetime import timedelta
+        company = dict(self.listed, isin=None, mic="XOSL")
+        inventory = dict(id="eq", mic="XOSL", figi="BBG000NSV6T3")
+        directory = {"companies": [company, dict(id="u", kind="unlisted", listingIds=[])]}
+        row = dict(mic="XOSL", isin=self.listed["isin"], lei="OW6OFBNCKXC4US5C7523",
+                   status="UNCH", latest_received_flag="1", never_published_flag="0",
+                   gnr_cfi_code="ESVUFR", publication_date="2026-12-05T00:00:00Z",
+                   valid_from_date="2026-11-30T00:00:00Z")
+        def lookup(url):
+            if "esma.europa.eu" in url:
+                return {"response":{"docs":[row],"numFound":1}}
+            return self.registry(url)
+        def mapper(jobs):
+            self.assertEqual(len(jobs),1)
+            self.assertEqual(jobs[0]["idValue"],self.listed["isin"])
+            self.assertEqual(jobs[0]["micCode"],"XOSL")
+            return [{"data":[{"figi":inventory["figi"],"marketSector":"Equity"}]}]
+        def run(state, when, fetch=lookup, **kwargs):
+            return nu.private_research(directory,[inventory],state,when,fetch,mapper,**kwargs)
+        def limited(url):
+            if "gleif.org" in url:
+                raise HTTPError(url,429,"busy",{"Retry-After":"7200"},None)
+            return lookup(url)
+        down = run({},NOW,limited)
+        self.assertEqual(down["records"],{})
+        self.assertEqual(down["rotation"],["u","eq"])
+        paused = run(down,NOW+timedelta(minutes=30),self.fail)
+        self.assertEqual(paused["rotation"],down["rotation"])
+        later = NOW + timedelta(hours=2)
+        replay = run(json.loads(json.dumps(paused)),later)
+        self.assertEqual(replay["records"]["u"]["status"],"needs_issuer_notice")
+        done = run(replay,later)
+        self.assertEqual(done["rotation"],[])
+        result = done["records"]["eq"]
+        self.assertEqual(result["status"],"review_exact_listing")
+        self.assertEqual(result["published"],"2026-12-05")
+        self.assertEqual(len(result["sources"]),3)
+        self.assertEqual(run(done,later,self.fail),done)
+        self.assertIsNone(company["isin"])
+        row.update(never_published_flag="1")
+        self.assertNotIn("isin",run({},NOW)["records"]["eq"])
+        company["name"]="Different"
+        self.assertNotIn("isin",run(done,later)["records"]["eq"])
+
+    def test_equity_discovery_rejects_stale_incomplete_and_conflicting_rows(self):
+        import registry_isin as ref
+        row=dict(mic="XOSL",isin=self.listed["isin"],lei="OW6OFBNCKXC4US5C7523",
+                 latest_received_flag="1",never_published_flag="0",status="NEWT",
+                 gnr_cfi_code="ESVUFR",publication_date="2026-12-06T00:00:00Z",
+                 valid_from_date="2026-12-01T00:00:00Z")
+        def results(*entries):
+            return ref.current_equities({"response":{"numFound":len(entries),"docs":list(entries)}},"XOSL",NOW.date())
+        self.assertEqual(len(results(row)),1)
+        for override in (dict(status="TERM"),dict(valid_from_date="2027-01-01T00:00:00Z"),
+                         dict(publication_date="2026-10-01T00:00:00Z"),dict(lei="invalid"),
+                         dict(mrkt_trdng_trmination_date="2026-12-07")):
+            self.assertFalse(results(row,dict(row,**override)))
+        self.assertFalse(results(dict(row,mic="XSTO")))
+        with self.assertRaises(ValueError):
+            ref.current_equities({"response":{"numFound":2,"docs":[row]}},"XOSL",NOW.date())
+        with self.assertRaises(ValueError):
+            ref.map_equities([row]*11,self.fail)
+        with self.assertRaises(ValueError):
+            ref.map_equities([row],lambda jobs:[])
+        self.assertFalse(ref.map_equities([row],lambda jobs:[{"data":[{},{}]}]))
+
+    def test_private_notice_confirmation_requires_registered_authority_and_unique_owner(self):
+        company = dict(id="a", name="Example", kind="unlisted", members=[],listingIds=[])
+        notice = dict(companyId="a",url="https://example.org/legal",country="DE",authority="RA000123",
+                      text="Example GmbH HRB 123456",legalName="Example GmbH",checked=NOW.date().isoformat())
+        def lookup(url):
+            doc=self.registry(url)
+            doc["data"][0]["attributes"]["entity"].update(legalName={"name":"Example GmbH"},
+                      registeredAs="HRB 123456",registeredAt={"id":"RA000123"},jurisdiction="DE")
+            return doc
+        def verify(**changes):
+            return nu.private_notice_review(company,dict(notice,**changes),lookup,NOW.date())
+        self.assertEqual(verify()["status"],"review_registration")
+        for name in ("Unrelated", "Example AG"):
+            self.assertEqual(nu.private_notice_review(dict(company,name=name),notice,lookup,
+                             NOW.date())["status"],"review_legal_name")
+        alias = dict(company,name="Brand",aliases=["Example GmbH"])
+        self.assertEqual(nu.private_notice_review(alias,notice,lookup,NOW.date())["status"],
+                         "review_registration")
+        state = nu.private_research({"companies":[company,self.listed]},[],{},NOW,lookup,self.fail,
+                                    notices={"a":notice},filing_leis={"eq":"OW6OFBNCKXC4US5C7523"})
+        self.assertEqual(state["records"]["a"]["status"],"identity_conflict")
+        self.assertEqual(verify()["registration"],"DE:HRB123456")
+        for override in (dict(authority="RA000124"),dict(companyId="other"),dict(country="FR"),
+                         dict(checked="2025-01-01"),dict(text="Example GmbH HRB 123456 HRB 299999")):
+            self.assertIsNone(verify(**override))
+        state=nu.private_research({"companies":[company, dict(company,id="b")]},[],{},NOW,lookup,self.fail,
+                                  notices={"a":notice,"b":dict(notice,companyId="b")})
+        self.assertEqual([x["status"] for x in state["records"].values()],["identity_conflict"]*2)
+        self.assertNotIn("Example GmbH",json.dumps(state))
+
+    def test_private_review_growth_bounded_and_no_position_based_ceiling(self):
+        rows = [dict(id=str(i),name="Example "+str(i),kind="unlisted",listingIds=[]) for i in range(630)]
+        state = {}
+        for _ in range(105):
+            state = nu.private_research({"companies":rows},[],state,NOW,self.fail,self.fail)
+        self.assertEqual(len(state["records"]),630)
+        self.assertFalse(state["rotation"])
+        rows.insert(0,dict(rows[0],id="new"))
+        state=nu.private_research({"companies":rows},[],state,NOW,self.fail,self.fail)
+        self.assertIn("new",state["records"])
+        self.assertEqual(len(state["rotation"]),625)
+
+    def test_slow_group_splits_after_deadline_and_keeps_unfinished_companies(self):
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        directory = {"companies":[dict(self.listed,id=str(i), listingIds=[str(i)],
+                                         mic="XOSL", isin=None) for i in range(6)]}
+        def busy(url):
+            raise HTTPError(url,504,"timeout",{},None)
+        state=nu.private_research(directory,[],{},NOW,busy,self.fail)
+        self.assertEqual(len(state["rotation"]),6)
+        self.assertEqual(set(state["retrySizes"].values()),{3})
+        self.assertFalse(state["records"])
+        def empty(url):
+            return {"response":{"numFound":0,"docs":[]}}
+        resume=NOW+timedelta(hours=1)
+        state=nu.private_research(directory,[],state,resume,empty,self.fail)
+        self.assertEqual(len(state["rotation"]),3)
+        state=nu.private_research(directory,[],state,resume,empty,self.fail)
+        self.assertFalse(state["rotation"])
+        self.assertNotIn("retrySizes",state)
+        self.assertTrue(all(v["status"]=="needs_listing_identifier" for v in state["records"].values()))
+
     def test_expire_retry_and_conflict(self):
         from datetime import timedelta
         from company_history import registry_facts
