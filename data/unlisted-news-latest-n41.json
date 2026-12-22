@@ -4,9 +4,9 @@
     "status": "cooldown",
     "attempted": 0,
     "succeeded": 0,
-    "deferred": 24,
+    "deferred": 25,
     "httpStatus": null,
-    "resumeAfter": "2026-12-22T03:28:54+00:00",
+    "resumeAfter": "2026-12-22T05:00:44+00:00",
     "failures": 0
   },
   "rotation": [
@@ -33,9 +33,10 @@
     "sykehusbygg-hf",
     "bane-nor-sf",
     "consto",
-    "neura"
+    "neura",
+    "wayve-technologies"
   ],
-  "attemptedAt": "2026-12-22T03:23:40.977484+00:00",
+  "attemptedAt": "2026-12-22T04:45:57.903493+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1585,6 +1586,12 @@
       "lastAttempt": "2026-12-22T02:20:18.373124+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
       "lastSuccess": "2026-12-22T02:20:18.373124+00:00"
+    },
+    "wayve-technologies": {
+      "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
+      "retainedReferences": 0
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."

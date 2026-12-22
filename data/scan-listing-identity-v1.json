@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-21T05:11:15Z",
+ "generated": "2026-12-22T04:46:19Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -1112,6 +1112,11 @@
    "reason": "venue_not_in_directory"
   },
   {
+   "listingId": "ALAB",
+   "mic": "XNAS",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "APRILA.NOTC",
    "mic": "NOTC",
    "reason": "venue_not_in_directory"
@@ -1277,6 +1282,11 @@
    "reason": "no_directory_record"
   },
   {
+   "listingId": "NET",
+   "mic": "XNYS",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "NVDA",
    "mic": "XNAS",
    "reason": "venue_not_in_directory"
@@ -1332,6 +1342,11 @@
    "reason": "venue_not_in_directory"
   },
   {
+   "listingId": "RKLB",
+   "mic": "XNAS",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "RMDX.XNGM",
    "mic": "XNGM",
    "reason": "venue_not_in_directory"
@@ -1359,6 +1374,11 @@
   {
    "listingId": "SRAIL.SW",
    "mic": "XSWX",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "TEM",
+   "mic": "XNAS",
    "reason": "venue_not_in_directory"
   },
   {
@@ -1403,8 +1423,8 @@
   }
  ],
  "coverage": {
-  "listings": 174,
-  "mic": 174,
+  "listings": 178,
+  "mic": 178,
   "figi": 105
  }
 }
