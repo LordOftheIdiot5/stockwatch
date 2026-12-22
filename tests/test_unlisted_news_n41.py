@@ -14,6 +14,29 @@ def raw(title="Swedish Implant Technology reports funding",url="https://news.goo
     return {"title":title,"url":url,"publisher":"Fixture publisher","published":published}
 
 class UnlistedNewsTests(unittest.TestCase):
+    def test_rotating_turn_retains_unlisted_evidence_and_queue(self):
+        reg={"companies":[COMP]}
+        prior=n.collect(reg,{},lambda *a,**kw:[raw()],NOW)
+        saved=n.collect(reg,prior,self.fail,NOW+timedelta(hours=1),yield_turn=True)
+        self.assertEqual(saved["provider"]["status"],"queued")
+        self.assertEqual(saved["rotation"],prior["rotation"])
+        self.assertEqual(saved["items"],prior["items"])
+        self.assertEqual(saved["coverage"]["sit"]["lastSuccess"],NOW.isoformat())
+        self.assertEqual(saved["coverage"]["sit"]["status"],"queued")
+        self.assertEqual(saved["provider"]["attempted"],0)
+
+    def test_skipped_turn_preserves_consecutive_throttle_count(self):
+        def limit(*args, **kwargs):
+            raise HTTPError("",429,"busy",{},None)
+        reg={"companies":[COMP]}
+        prior=n.collect(reg,{},limit,NOW)
+        wait=n.collect(reg,prior,self.fail,NOW+timedelta(minutes=16),yield_turn=True)
+        self.assertNotIn("resumeAfter",wait["provider"])
+        self.assertEqual(wait["provider"]["failures"],1)
+        later=NOW+timedelta(minutes=20)
+        again=n.collect(reg,wait,limit,later)
+        self.assertEqual(again["provider"]["resumeAfter"],(later+timedelta(minutes=30)).isoformat())
+
     def test_identity_and_safe_url(self):
         self.assertIsNotNone(n.candidate(COMP,raw(),NOW))
         for item in (raw("SIT wins a match"),raw(url="https://evil.example/rss/articles/fixture"),

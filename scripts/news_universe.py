@@ -174,6 +174,42 @@ def rotate_ids(ids, prior):
     return list(order)
 
 
+def first_queue(index):
+    """Normal scan order is primary -> unlisted -> rotating. Yield after a throttle."""
+    first = index.get("nextSearchQueue")
+    return first if first in ("unlisted", "rotating") else "primary"
+
+
+def primary_receipt_path():
+    marker = _runner_pause_path()
+    return marker.with_suffix(".primary.json") if marker else None
+
+
+def attach_search_progress(index, previous, root, gate):
+    """Join the three existing scan steps. A cooldown alone never consumes a turn."""
+    path = primary_receipt_path()
+    receipt = load(path, {}) if path else {}
+    first = first_queue(previous)
+    if not receipt:
+        # Standalone exchange refreshes must not lose a pending recovery turn.
+        for key in ("primarySearch", "nextSearchQueue"):
+            if key in previous:
+                index[key] = previous[key]
+        return
+    index["primarySearch"] = receipt
+    if receipt.get("throttled"):
+        first = "unlisted"
+    elif gate.until:
+        first = "primary"
+    elif receipt.get("status") != "cooldown":
+        unlisted = load(root / "data/unlisted-news-latest-n41.json", {}).get("provider", {})
+        if unlisted.get("attempted") and unlisted.get("resumeAfter") and first != "rotating":
+            first = "rotating"
+        else:
+            first = "primary"
+    index["nextSearchQueue"] = first
+
+
 def pick_batch(companies: list[dict], checked: dict, size: int) -> list[dict]:
     """Never-checked companies first, then the longest since last checked."""
     return sorted(companies, key=lambda c: (checked.get(c["id"]) or "", c["id"]))[:size]
@@ -940,7 +976,7 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     successes = sum(v["status"] != "retry" for v in providers.values())
     feed_status = ("retry" if not successes else "partial" if successes < len(providers)
                    else "received" if any(v["count"] for v in providers.values()) else "empty")
-    items = finish(feed_items + web_news(batch, fetch_web, now, outcomes=outcomes, gate=gate))
+    items = finish(feed_items + web_news(batch, fetch_web, now, workers=2, outcomes=outcomes, gate=gate))
     web_resume = gate.until or web_resume
     # Leave entirely skipped listings at the front without changing timestamps.
     batch = [c for c in batch if outcomes[c["id"]] != "deferred"]
@@ -971,12 +1007,14 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
                 and directory.get("coverage") == registry.get("companyCoverage")
                 and len(directory["companies"]) == directory["coverage"]["total"]):
             official = official_cycle(directory, official, now, fetch_official, clock=clock)
+    previous_index = index
     index = {"generated": stamp, "listings": len(companies), "batchSize": batch_size,
              "checkedOnce": sum(1 for c in companies if c["id"] in checked), "months": months,
              "total": sum(m["count"] for m in months), "companiesWithNews7d": len(per_company),
              "checked": checked, "queries": queries, "exchangeFetch": feed_status, "exchangeSources": providers,
              "rotation": [key for key in order if key not in rotated] + [c["id"] for c in batch],
              "sources": ["Oslo NewsWeb", "MFN", "Google News RSS search"]}
+    attach_search_progress(index, previous_index, root, gate)
     if web_resume:
         index["webResumeAfter"] = web_resume.isoformat()
     if official:

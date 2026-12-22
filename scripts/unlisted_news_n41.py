@@ -49,7 +49,7 @@ def candidate(company, raw, now):
             "tier": "named reference", "dateType": "reported publication time"}
 
 
-def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None):
+def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield_turn=False):
     items, status = [], {}
     from news_universe import rotate_ids, pending_until, retry_time
     provider = prior.get("provider", {})
@@ -82,7 +82,7 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None):
         error = None
         if blocked:
             state, error = "provider_skipped_after_error", unavailable
-        elif attempted >= BATCH:
+        elif yield_turn or attempted >= BATCH:
             state = "queued"
         else:
             attempted += 1
@@ -137,13 +137,15 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None):
     elif successful < attempted:
         health = "partial" if successful else "unavailable"
     elif not attempted:
-        health = "idle"
+        health = "queued" if yield_turn and order else "idle"
     elif provider.get("status") in ("cooldown", "unavailable", "partial"):
         health = "recovered"
     else:
         health = "available"
     summary = {"status":health, "attempted":attempted, "succeeded":successful,
                "deferred":len(order)-attempted}
+    if not attempted and failures:
+        summary['failures'] = failures
     if blocked:
         summary.update(httpStatus=unavailable, resumeAfter=resume.isoformat(), failures=failures)
     return {"schema":1, "provider":summary, "rotation":order[attempted:]+order[:attempted], "attemptedAt":now.isoformat(),"items":items,"coverage":status,
@@ -161,9 +163,12 @@ def main():
         sleep(1)
         return sources.news(*args, **kwargs, strict=True)
 
-    from news_universe import shared_news_pause
+    from news_universe import shared_news_pause, first_queue, load, primary_receipt_path
+    path = primary_receipt_path()
+    turn = first_queue(load(ROOT / 'data/news-universe/index.json', {}))
+    waiting = turn == 'rotating' and path is not None and path.is_file()
     now = datetime.now(timezone.utc)
-    doc = collect(registry, previous, paced_news, now, shared_pause=shared_news_pause(ROOT, now),
+    doc = collect(registry, previous, paced_news, now, yield_turn=waiting, shared_pause=shared_news_pause(ROOT, now),
                   clock=lambda: datetime.now(timezone.utc))
     temp=OUTPUT.with_suffix(".tmp")
     temp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

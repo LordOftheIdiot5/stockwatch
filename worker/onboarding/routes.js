@@ -57,6 +57,69 @@ async function signed(env, payload) {
   return { payload, signature: { alg: 'Ed25519', kid: k.kid, value: b64url(sig), signs: 'canonical JSON of payload (sorted keys)' } };
 }
 
+// Admin reads public snapshots as a whole. No names, selected IDs, cookies or
+// Access headers are forwarded. Only the local registry determines permissions.
+async function readPublished(file) {
+  const res = await fetch('https://stocks.nordl.dev/data/' + file + '.json', {
+    redirect:'error', signal:AbortSignal.timeout(6000)
+  });
+  if (!res.ok) throw Error('unavailable');
+  return res.json();
+}
+
+export function evidenceSummary(directory,history,generation,hash,now=Date.now()) {
+  if (!directory || !history || ![directory,history].every(d=>d.schema===1 &&
+      d.generation===generation && d.payloadHash===hash) ||
+      !Array.isArray(directory.companies) || directory.coverage?.total!==directory.companies.length ||
+      directory.coverage.generation!==generation) return {status:'pending',generation};
+  if(!history.coverage)return {status:'reduced',generation};
+  const seen=new Set(), members=new Set(), totals={recent:0,aging:0,missing:0};
+  const rows=[];
+  const validDay=value=>typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Date.parse(value)<=now && new Date(value).toISOString().slice(0,10)===value;
+  for(const company of directory.companies){
+    const {id,name,kind}=company;
+    if(!id || typeof name!=='string' || seen.has(id) || !['listed','unlisted'].includes(kind) ||
+       !Array.isArray(company.members) || !Object.hasOwn(history.coverage,id)) return {status:'pending',generation};
+    seen.add(id);
+    for(const member of company.members){
+      if(typeof member!=='string'||members.has(member))return {status:'pending',generation};
+      members.add(member);
+    }
+    const facts=history.coverage[id];
+    const date=validDay(facts?.lastEvidence)?facts.lastEvidence:null;
+    const review=!date?'missing':Math.floor((now-Date.parse(date))/86400000)>90?'aging':'recent';
+    totals[review]++;
+    const publication=validDay(facts?.lastPublication)?facts.lastPublication:null;
+    const mention=history.research?.[id]?.evidence?.mention?.latest;
+    const period=date && (!publication || date>publication) ? date : null;
+    rows.push({id,name,kind,members:company.members,review,date,publication,period,
+      mention:validDay(mention)?mention:null,filingReview:facts?.needs?.includes('filingReview')===true});
+  }
+  return {status:'published',generation,totals,rows};
+}
+
+async function coverage(db){
+  try {
+    const [directory,history,unlisted,news]=await Promise.all([
+      readPublished('company-directory-v1'),readPublished('company-history-v1'),
+      readPublished('unlisted-news-latest-n41').catch(()=>null),
+      readPublished('news-universe/index').catch(()=>null)
+    ]);
+    const snapshot=await store.registry(db);
+    const summary=evidenceSummary(directory,history,snapshot.generation,await digest(snapshot));
+    if(summary.status==='published'){
+      // Operational data is dated separately. Do not join provider attempts to identities.
+      const count=x=>Number.isSafeInteger(x)&&x>=0?x:null;
+      const stamp=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))?new Date(x).toISOString():null;
+      summary.news={unlistedAt:stamp(unlisted?.attemptedAt),deferred:count(unlisted?.provider?.deferred),
+        checked:count(unlisted?.provider?.succeeded),at:stamp(news?.generated),
+        resume:stamp(news?.webResumeAfter),primary:count(news?.primarySearch?.succeeded)};
+    }
+    return json(summary);
+  } catch {return json({status:'unavailable'},503)}
+}
+
 // ---- Admin ----
 async function admin(request, env, url) {
   if (!accessConfigured(env)) return json({ error: 'access_not_configured' }, 503);
@@ -71,11 +134,17 @@ async function admin(request, env, url) {
     if (path === '/admin/app.js') return new Response(adminPage.script, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-store' } });
     if (path === '/admin/app.css') return new Response(adminPage.style, { headers: { 'content-type': 'text/css; charset=utf-8', 'cache-control': 'no-store' } });
     try {
+      if (path === '/admin/api/coverage') return coverage(db);
       if (path === '/admin/api/state') {
         const [state, entitlements, audit, sectorList] = await Promise.all([store.readState(db), store.listEntitlements(db), store.recentAudit(db), store.sectors(db)]);
         return json({ you: who.email, state, listingRevision:await store.listingRevision(db), entitlements, audit, sectors: sectorList, capabilities: Object.keys(CAPABILITIES) });
       }
-      if (path === '/admin/api/companies') return json({ companies: await store.listCompanies(db, { q: url.searchParams.get('q') || '' }) });
+      if (path === '/admin/api/companies') {
+        const limit=Number(url.searchParams.get('limit')??200),offset=Number(url.searchParams.get('offset')??0);
+        if(!Number.isSafeInteger(limit)||limit<1||limit>500||!Number.isSafeInteger(offset)||offset<0)
+          return json({error:'invalid_page'},400);
+        return json({companies:await store.listCompanies(db,{q:url.searchParams.get('q')||'',limit,offset})});
+      }
       if (path === '/admin/api/suggestions') { const r = await loadSuggestions(db); return json(r, r.ok ? 200 : 502); }
     } catch (e) { return failure(e); }
     return json({ error: 'not_found' }, 404);
