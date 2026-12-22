@@ -4,6 +4,8 @@
 # then starts pages.yml to redeploy. Started by the Nordl scheduler
 # (ops/scheduler/jobs.json in nordl.dev); the cron below stays as a fallback. On any other branch, or with
 # probe=true, and on pull requests, it only collects and prints a summary: nothing is written or published.
+# It also collects data/entsoe-open.json when the previous UTC day is still missing after 07:00 UTC: open-data.yml
+# runs only Monday to Friday, so Friday and Saturday would otherwise be lost.
 name: ENTSO-E power backup
 on:
   schedule:
@@ -32,7 +34,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -57,6 +59,14 @@ jobs:
           python entsoe_power.py
           # The Europe file is a second source: its failure must never hold back the FI/DK backup above.
           python entsoe_europe.py || echo "::warning::ENTSO-E Europe not refreshed; previous file kept"
+      - name: Collect the shared open file if the previous day is missing
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
+        # Never holds back the files above. The collector stops itself after 10 minutes and writes only at the end.
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
+        run: python scripts/entsoe_open.py --if-missing
       - name: Commit without racing the market scanner
         id: publish
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
