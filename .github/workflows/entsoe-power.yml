@@ -23,23 +23,37 @@ jobs:
         run: |
           mkdir out
           python - <<'PY'
-          import json, os, sys
+          import json, os, sys, time
           from datetime import datetime, timezone
           sys.path.insert(0, "scripts")
           import entsoe_open as m
-          items = [x for x in m.plan() if x[0]["article"] in ("6.1.b", "12.1.g")]
-          assert len(items) == 21
-          m.plan = lambda: iter(items)
+          items = {x[0]["id"]: x for x in m.plan()}
+          want = {18: ["flow:NO4:SE1"], 19: ["load-forecast:SE2", "load-forecast:SE3", "flow:SE1:NO4"]}
           token = os.environ["STOCKWATCH_ENTSOE_TOKEN"].strip()
-          for day in (18, 19):
-              doc = m.collect(token, datetime(2026, 12, day + 1, tzinfo=timezone.utc))
-              doc["generated"] = m.stamp(datetime.now(timezone.utc))  # the real retrieval time
-              with open(f"out/2026-12-{day}.json", "w", encoding="utf-8") as f:
+          docs = {}
+          for attempt in range(5):
+              for day, ids in want.items():
+                  have = {s["id"] for s in docs.get(day, {"series": []})["series"]}
+                  todo = [items[i] for i in ids if i not in have]
+                  if not todo:
+                      continue
+                  m.plan = lambda: iter(todo)
+                  doc = m.collect(token, datetime(2026, 12, day + 1, tzinfo=timezone.utc))
+                  doc["generated"] = m.stamp(datetime.now(timezone.utc))  # the real retrieval time
+                  print(attempt, day, {s["id"]: (s["status"], s.get("httpStatus"), len(s.get("points", []))) for s in doc["series"]}, flush=True)
+                  if any(s.get("httpStatus") in (401, 403, 429) for s in doc["series"]):
+                      sys.exit("provider limit; stopped")
+                  ok = [s for s in doc["series"] if s["status"] == "ok"]
+                  docs[day] = {**doc, "series": docs.get(day, {"series": []})["series"] + ok}
+              if all(len(docs[d]["series"]) == len(i) for d, i in want.items()):
+                  break
+              time.sleep(45)
+          for day, doc in docs.items():
+              with open(f"out/2026-12-{day}-retry.json", "w", encoding="utf-8") as f:
                   json.dump(doc, f, indent=2, allow_nan=False)
-              print(day, {s["id"]: (s["status"], len(s.get("points", []))) for s in doc["series"]})
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: entsoe-2026-12-18-19
+          name: entsoe-2026-12-18-19-retry
           path: out/
           retention-days: 7
