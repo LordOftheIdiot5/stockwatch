@@ -3,11 +3,34 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {arrivals} from '../sw2/company-arrivals.js';
-import {connections} from '../sw2/company-intelligence.js';
+import {connections,holderRows} from '../sw2/company-intelligence.js';
 import {universe,companyIndex} from '../sw2/common-v2.js';
 const read=path=>JSON.parse(readFileSync(new URL('../data/'+path+'.json',import.meta.url)));
 const issuersV1=read('company-directory-v1'),onboard=read('onboarding-registry');
 const companies=issuersV1.companies;
+test('reviewed historical holdings include Investor AB and exclude transactions',()=>{
+  const abb=companies.find(c=>c.listingIds.includes('ref:XSTO:ABB'));
+  const all=connections(abb,companies,{owners},graph(links));
+  const stake=holderRows(all).find(r=>r.other==='Investor AB');
+  assert.equal(stake.percent,14.6);
+  assert.equal(stake.asOf,'2026-09-30');
+  for(const patch of [{status:'completed at disclosure'},{eventOn:'2026-10-01'},{ownershipPercent:20},{outgoing:true}])
+    assert.deepEqual(holderRows([{...stake,...patch}]),[]);
+});
+test('ownership uses only sourced incoming stakes, with no summing or latest-date conflicts',()=>{
+  const list=connections(companies.find(c=>c.id==='WAWI.OL'),companies,{owners},graph(links));
+  const [r]=holderRows(list);
+  assert.equal(r.percent,37.04);
+  assert.equal(r.asOf,'2026-10');
+  assert.match(r.other,/Wilhelmsen/);
+  const old={...r,title:'37.9% as of 2026-09-30'};
+  assert.deepEqual(holderRows([old,r,r]).map(x=>x.percent),[37.04]);
+  assert.equal(holderRows([r,{...r,title:'30% as of 2026-10'}]).length,0);
+  assert.equal(holderRows([r,{...r,id:'another',other:'Other',title:'82% as of 2026-09-30'}]).length,2);
+  for(const patch of [{outgoing:true},{review:true},{type:'equity investment'},{candidate:true},{locator:''},
+    {url:'javascript:void(0)'},{title:'101% as of 2026-09'},{title:'4% as of 2026-02-31'},{title:'4% as of 2030-01'}])
+    assert.deepEqual(holderRows([{...r,...patch}]),[]);
+});
 const {graph}=createRequire(import.meta.url)('../company-network-v84.js');
 const links=read('company-relationships'),owners=read('issuer-investments');
 

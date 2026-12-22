@@ -52,7 +52,8 @@ export function connectionIndex(companies,data,graph){
     if(!from||!to||!day(e.reviewedOn)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
     emit(resolve(from),resolve(to),from.name,to.name,{title:e.subject,kind:e.type,
       type:e.type.replaceAll('_',' '),status:e.status?.replaceAll('_',' '),at:e.disclosedOn,url:e.sourceUrl,
-      detail:e.conditions,locator:e.sourceLocator},e);
+      detail:e.conditions,locator:e.sourceLocator,
+      ...(e.type==='equity_investment'&&e.status==='historical_holding'?{ownershipPercent:e.ownershipPercent,eventOn:e.eventOn}:{})},e);
   }
   const doc=data.owners;
   if(doc?.schemaVersion===1&&day(doc.compiledOn))for(const owner of array(doc.owners)){
@@ -125,6 +126,47 @@ function sectorContext(data,sector){
   }).join('');
 }
 
+export function holderRows(edges){
+  // The graph also includes subsidiaries, investment transactions and funding.
+  // Only an incoming, dated percentage can describe a holder of this issuer.
+  const holders=new Map();
+  for(const e of edges){
+    if(e?.outgoing!==false||e.review||!e.other||
+       !source(e.url)||!day(e.at)||!e.locator||e.candidate||e.reviewRequired)continue;
+    const historical=e.kind==='equity_investment'&&e.status==='historical holding';
+    if(!historical&&(e.kind||e.type!=='reported ownership'))continue;
+    if(historical&&(!share(e.ownershipPercent)||!day(e.eventOn)||
+       e.title!==e.ownershipPercent+'% of share capital on '+e.eventOn))continue;
+    const m=historical?[null,e.ownershipPercent,e.eventOn]:/^(\d+(?:\.\d+)?)% as of (\d{4}-\d\d(?:-\d\d)?)$/.exec(e.title);
+    if(!m||!share(+m[1])||!day(m[2].length===7?m[2]+'-01':m[2])||m[2]>e.at)continue;
+    const key=e.id||e.other;
+    const rows=holders.get(key)||[];
+    rows.push({...e,percent:+m[1],asOf:m[2]});
+    holders.set(key,rows);
+  }
+  const visible=[];
+  for(const rows of holders.values()){
+    const latest=rows.sort((a,b)=>b.asOf.localeCompare(a.asOf))[0];
+    if(!rows.some(r=>r.asOf===latest.asOf&&r.percent!==latest.percent))visible.push(latest);
+  }
+  return visible.sort((a,b)=>b.asOf.localeCompare(a.asOf)||b.percent-a.percent);
+}
+function ownershipView(edges){
+  const rows=holderRows(edges);
+  if(!rows.length)return '<p class="nk-source">No verified shareholder percentage in the available disclosures. A funding announcement alone does not establish a stake.</p>';
+  return rows.map(r=>{
+    const rest=Number((100-r.percent).toFixed(10));
+    return `<div class="cp-stake">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/>
+      <circle cx="50" cy="50" r="41" pathLength="100" stroke-dasharray="${r.percent} ${rest}" transform="rotate(-90 50 50)"/>
+      <text x="50" y="54" text-anchor="middle">${r.percent}%</text></svg>
+      <div><strong>${esc(r.other)}</strong>
+      <p>${r.percent}%${r.kind?' of share capital':''} reported as of ${esc(r.asOf)}</p>
+      ${rest?'<small>'+rest+'% held by others · breakdown unavailable</small>':''}
+      <small>${link(r.url,'Disclosure · '+r.at)} · ${esc(r.locator)}</small></div></div>`;
+  }).join('')+'<p class="nk-source">Each ring shows one disclosed stake. Other holders may include funds, companies or individuals.</p>';
+}
+
 export function intelligence(u,all,d,extra,news){
   const c=u.issuer,edges=extra.links;
   const related=e=>e.id?`<a href="${companyUrl(e.id)}#intelligence-map">${esc(e.other)}</a>`:
@@ -195,12 +237,16 @@ export function intelligence(u,all,d,extra,news){
       <a href="#cp-sources"><strong>${referenceCount||'—'}</strong>References</a>
       <a href="#cp-comparisons"><strong>${comparison.length||'—'}</strong>${bySector?'Sector peers':c.kind==='unlisted'?'Other unlisted':'Market peers'}</a>
     </nav>
+    <section class="cp-section" id="cp-ownership" tabindex="-1">
+      <h3>Reported shareholders · ${esc(c.name)}</h3>
+      ${ownershipView(edges)}
+    </section>
     <div id="cp-direct" class="cp-section">
       <h3>Documented connections</h3>
       ${!d.completeNetwork?'<p role="status">Some relationship sources are unavailable. Connections may be missing.</p>':''}
       ${edges.length?'<p class="nk-source">Arrows follow supply, investment or group direction. Disclosures can be historical or conditional.</p>':
         '<p class="nk-source">No documented counterparty in the available records. Check the references below for developments.</p>'}
-      ${branch(false,'Incoming → '+esc(c.name))}${branch(true,esc(c.name)+' → Outgoing')}
+      ${branch(false,'Incoming → '+esc(c.name)+' · '+edges.filter(e=>!e.outgoing).length)}${branch(true,esc(c.name)+' → Outgoing · '+edges.filter(e=>e.outgoing).length)}
       ${next.length?`<details class="cp-next"><summary>Explore another step</summary>
         <p>These are the counterparties’ own disclosures. They do not establish a direct relationship with ${esc(c.name)}.</p>${next.join('')}</details>`:''}
     </div>

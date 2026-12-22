@@ -1,4 +1,11 @@
 /* Stockwatch company pages (preview). */
+.cp-stake{display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap;margin:1rem 0;padding:1rem;border:1px solid #31485b;border-radius:12px}
+.cp-stake>div{flex:1 1 14rem;min-width:0;overflow-wrap:anywhere}
+.cp-stake svg{margin-inline:auto;width:7.5rem;max-width:100%;fill:none;stroke:#395168;stroke-width:11}
+.cp-stake circle+circle{stroke:#5edbc9}
+.cp-stake text{font-size:13px;font-weight:700;fill:currentColor;stroke:none}
+.cp-stake small{display:block;margin-top:.4rem}
+.cp-stake p{margin:.35rem 0}
 .cp-head{padding:30px 0 12px}
 .cp-head h1{font-size:clamp(28px,2.6vw,40px);font-weight:700;margin:8px 0 8px}
 .cp-head .nk-label a{color:var(--nk-faint)}

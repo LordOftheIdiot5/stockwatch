@@ -50,6 +50,55 @@ def validate(graph):
         ids.add(e["id"])
     return entities
 
+def reviewed_references(graph, companies, today):
+    """Yield only dated relationship sources for unambiguous active endpoints."""
+    from collections import defaultdict
+    entities = validate(graph)
+    if graph["compiledOn"] > today.isoformat():
+        return
+    index = defaultdict(set)
+    by_id = {}
+    for c in companies:
+        if c["id"] in by_id:
+            raise ValueError("Duplicate company")
+        by_id[c["id"]] = c
+        for key in [c["id"], *c.get("members", []), *c["listingIds"]]:
+            if isinstance(key, str) and key:
+                index[key].add(c["id"])
+                if key.startswith("listing:"):
+                    index[key[8:]].add(c["id"])
+                elif re.match(r"^(ref|grid):[A-Z0-9]{4}:", key):
+                    index[key.split(":", 1)[1]].add(c["id"])
+
+    def resolve(node):
+        keys = [node.get(k) for k in ("listingId", "profileId", "memberId") if node.get(k)]
+        keys += [key.split(":", 1)[1] for key in keys if isinstance(key, str)
+                 and re.match(r"^(ref|grid|listing):[A-Z0-9]{4}:", key)]
+        if not keys or any(not isinstance(k, str) or len(index[k]) != 1 for k in keys):
+            return None
+        hits = {next(iter(index[k])) for k in keys}
+        if len(hits) != 1:
+            return None
+        key = hits.pop()
+        c = by_id[key]
+        if node.get("isin") and node["isin"] != c.get("isin"):
+            return None
+        if node.get("memberId") and node["memberId"] not in c.get("members", []):
+            return None
+        return key
+
+    resolved = {eid: resolve(node) for eid, node in entities.items()}
+    for edge in graph["relationships"]:
+        left, right = resolved[edge["from"]], resolved[edge["to"]]
+        if left == right or edge.get("reviewRequired") or edge.get("candidate"):
+            continue
+        if not isinstance(edge["sourceLocator"], str) or not edge["sourceLocator"].strip():
+            continue
+        for key in (left, right):
+            if key:
+                yield key, edge["sourceUrl"], edge["disclosedOn"]
+
+
 def discover(graph,items):
     entities=validate(graph)
     aliases={}
