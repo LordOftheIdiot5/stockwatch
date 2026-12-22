@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T02:20:54Z",
+ "generated": "2026-12-22T02:47:05Z",
  "listings": 382,
  "batchSize": 40,
  "checkedOnce": 106,
@@ -1366,7 +1366,7 @@
   "MFN",
   "Google News RSS search"
  ],
- "webResumeAfter": "2026-12-22T02:35:58.427916+00:00",
+ "webResumeAfter": "2026-12-22T03:01:59+00:00",
  "official": {
   "records": {
    "000660.KS": {
@@ -1668,11 +1668,11 @@
    "EQVA.OL": {
     "identity": "691c57b5250f684184193b08818f664dceca11c05a35e415350c0eedd50a3a76",
     "status": "matched",
-    "attempted": "2026-12-22T02:20:54.008997+00:00",
     "matched": "2026-12-22",
     "facts": {
      "lei": "5967007LIEEXZXH9Q807"
-    }
+    },
+    "attempted": "2026-12-22T02:20:54.008997+00:00"
    },
    "ESGR-B.ST": {
     "identity": "87a1b338132dc8b9466d76cdf03290663ce5fe5ad7c79440d7c1a4bb49ecc9b1",
@@ -1694,11 +1694,11 @@
    "FCX": {
     "identity": "12a3993b1436060652c18c2607fc2019a3c53debb3041de0cf16c97c53c02aeb",
     "status": "matched",
-    "attempted": "2026-12-22T02:20:54.008997+00:00",
     "matched": "2026-12-22",
     "facts": {
      "lei": "549300IRDTHJQ1PVET45"
-    }
+    },
+    "attempted": "2026-12-22T02:20:54.008997+00:00"
    },
    "FM.XTSE": {
     "identity": "fb74bf53670108726c6c4740ad7cca61cb499bb13d3cfdf887827b08dfe47eeb",
@@ -1760,7 +1760,8 @@
    },
    "HOT.DE": {
     "identity": "835a12eb6b817a888c95cc1605850d74dde22c902f66f637caff49128c77f672",
-    "status": "queued"
+    "status": "needs_evidence_review",
+    "attempted": "2026-12-22T02:47:05.018836+00:00"
    },
    "IBAB.BR": {
     "identity": "d0448ab3cf25bfb095efa3698b8a53d0a5de03a8b1c293eb7b92da8815b4495d",
@@ -1800,7 +1801,8 @@
    },
    "KIST.L": {
     "identity": "e7e171e0c0f8fb76307f067f1b0bc5dbcb868c7c93e65edc48987efe3ea869b2",
-    "status": "queued"
+    "status": "needs_evidence_review",
+    "attempted": "2026-12-22T02:47:05.018836+00:00"
    },
    "KLDVK.OL": {
     "identity": "fc49485fb47565eea01e2a758a83af35da26241f1862ffa43da8686886717505",
@@ -1808,7 +1810,8 @@
    },
    "LMGAB.ST": {
     "identity": "467e32d694d054ac332b0cec44ec3461041b967ec6c30d124dcef1398bf42fc7",
-    "status": "queued"
+    "status": "needs_evidence_review",
+    "attempted": "2026-12-22T02:47:05.018836+00:00"
    },
    "LOGI-B.ST": {
     "identity": "b9a2d4c47b9d71f24b1ebef065baa3063dff2bb0d648ae691d718abca7b43060",
@@ -1816,7 +1819,12 @@
    },
    "MGNS.L": {
     "identity": "f715566705d0ea5737a7ae142dabdfc7c14f7804dc0d8920df86020a2c3edc26",
-    "status": "queued"
+    "status": "matched",
+    "attempted": "2026-12-22T02:47:05.018836+00:00",
+    "matched": "2026-12-22",
+    "facts": {
+     "lei": "2138008339ULDGZRB345"
+    }
    },
    "MORROW.ST": {
     "identity": "2f941bd3dd82780733f8af19e4021d4aafa54515d3d923df6a0027b9c909397a",
@@ -1828,7 +1836,8 @@
    },
    "MT.AS": {
     "identity": "c8bb8b861513e092196a27ef2085a5ecdc5bb38b4fcd5c1d945c65ea423dc594",
-    "status": "queued"
+    "status": "needs_evidence_review",
+    "attempted": "2026-12-22T02:47:05.018836+00:00"
    },
    "MTRS.ST": {
     "identity": "71322b5b7d5eca082e57457329b514f9bf6fa23f147d62a3ee402fb183f1b2c9",
@@ -3594,22 +3603,22 @@
    "unlisted:bane-nor-sf": {
     "identity": "c35494acf13bf1b2c4273cb322bcf81077a3c41d99343a3edc029fcfb8f7ef41",
     "status": "matched",
-    "attempted": "2026-12-22T02:20:54.008997+00:00",
     "matched": "2026-12-22",
     "facts": {
      "organisation": "917082308",
      "industryCode": "42.120"
-    }
+    },
+    "attempted": "2026-12-22T02:20:54.008997+00:00"
    },
    "unlisted:consto": {
     "identity": "faf133715908629cb4d1166e34c81cc40da244cd389f7c4a6022f6c7996c2131",
     "status": "matched",
-    "attempted": "2026-12-22T02:20:54.008997+00:00",
     "matched": "2026-12-22",
     "facts": {
      "organisation": "995754606",
      "industryCode": "41.000"
-    }
+    },
+    "attempted": "2026-12-22T02:20:54.008997+00:00"
    },
    "unlisted:exotec": {
     "identity": "3f0f0524dc673454a5d827079fbc2b236f2be2e032e6d7bfdd106e263a5f0948",
@@ -3643,15 +3652,20 @@
    "unlisted:monumental": {
     "identity": "5e1222740f6f41bf7e5463dcbede06d1def1ac073f0c77500d9b9d8cd37fe23c",
     "status": "matched",
-    "attempted": "2026-12-22T02:20:54.008997+00:00",
     "matched": "2026-12-22",
     "facts": {
      "lei": "72450007ECWCMSX6KF62"
-    }
+    },
+    "attempted": "2026-12-22T02:20:54.008997+00:00"
    },
    "unlisted:neura": {
     "identity": "a4f841b7010ac19fc57835d75acf85ff3e91f3f3e4c04e44f9afb7f40c317b08",
-    "status": "queued"
+    "status": "matched",
+    "attempted": "2026-12-22T02:47:05.018836+00:00",
+    "matched": "2026-12-22",
+    "facts": {
+     "lei": "391200XWC0ZC4S27RS08"
+    }
    },
    "unlisted:quantum-systems": {
     "identity": "a74058d9f35eb3afe01ad7a46ab26b2340c1f704fd585cc67af4f6f5a7f07584",
@@ -3671,11 +3685,22 @@
    },
    "unlisted:saga": {
     "identity": "79bc7d15d7f1bae271d1c11ab2041c54a099ca24bebf0ae8015c7818bc029b99",
-    "status": "queued"
+    "status": "matched",
+    "attempted": "2026-12-22T02:47:05.018836+00:00",
+    "matched": "2026-12-22",
+    "facts": {
+     "organisation": "916922140",
+     "industryCode": "28.300"
+    }
    },
    "unlisted:sit": {
     "identity": "30b9f89933441575dc0f5ed589193e282cda7e3526e50a767e045645af095e52",
-    "status": "queued"
+    "status": "matched",
+    "attempted": "2026-12-22T02:47:05.018836+00:00",
+    "matched": "2026-12-22",
+    "facts": {
+     "lei": "636700M0LG4V6BDV3L64"
+    }
    },
    "unlisted:sitegeist": {
     "identity": "e6e43e7e52a03804d0b21a4220068dff295942f0eef0cdc4e63f3007bdee33e0",
@@ -3683,24 +3708,21 @@
    },
    "unlisted:sykehusbygg-hf": {
     "identity": "91a190d885e3ab15956de1f37aa188c6b00d8ebd887f83e42d73fd66ce2608f3",
-    "status": "queued"
+    "status": "matched",
+    "attempted": "2026-12-22T02:47:05.018836+00:00",
+    "matched": "2026-12-22",
+    "facts": {
+     "organisation": "814630722",
+     "industryCode": "86.101"
+    }
    },
    "unlisted:wandercraft": {
     "identity": "ee854c38ee4a0efaa6a30ced76d570f4c2bc30d330bef655432b6df092d1a705",
-    "status": "queued"
+    "status": "needs_evidence_review",
+    "attempted": "2026-12-22T02:47:05.018836+00:00"
    }
   },
   "rotation": [
-   "HOT.DE",
-   "unlisted:neura",
-   "KIST.L",
-   "unlisted:saga",
-   "LMGAB.ST",
-   "unlisted:sit",
-   "MGNS.L",
-   "unlisted:sykehusbygg-hf",
-   "MT.AS",
-   "unlisted:wandercraft",
    "NDA.DE",
    "NHY.OL",
    "NVDA",
@@ -4028,7 +4050,12 @@
    "2727.HK",
    "AHR.XTSX",
    "BHEL.NS",
-   "ELT.XWAR"
+   "ELT.XWAR",
+   "ESGR-B.ST",
+   "unlisted:anybotics",
+   "FM.XTSE",
+   "unlisted:exotec",
+   "GRK.HE"
   ],
   "providerResume": {},
   "nextKind": "listed",
