@@ -108,6 +108,106 @@ class ArchiveTests(unittest.TestCase):
             client.get_object.assert_not_called()
 
 
+class DiscoveryTests(unittest.TestCase):
+    def test_calendar_and_fixed_hosts(self):
+        html = b'<a href="/FondInnehavLista/download?filnamn=Fondinnehav_2026Q3_2026-12-03 13.39.zip">'
+        url, end = archive.fund_release(html, dt.date(2026,12,22))
+        self.assertEqual(end, "2026-09-30")
+        self.assertTrue(url.startswith("https://www.fi.se/FondInnehavLista/"))
+        for bad in (html.replace(b'Q3',b'Q4'),html.replace(b'12-03',b'12-24'),
+                    html.replace(b'/Fond',b'//other/Fond'),html.replace(b'13.39',b'29.90'),
+                    html.replace(b'2026Q3', b'2023Q3')):
+            with self.assertRaises(ValueError):
+                archive.fund_release(bad, dt.date(2026,12,22))
+        for bad in ("http://www.fi.se/", url+"&go=anything", "https://filings.xbrl.org.evil/indexes/filings-2025.json"):
+            with self.assertRaises(ValueError):
+                archive.discovery_fetch(bad)
+
+    def test_bounded_download(self):
+        import subprocess
+        for result in (b"payload302", b"0123456789200", b"503", b"200"):
+            with patch("subprocess.check_output", return_value=result):
+                with self.assertRaises(ValueError):
+                    archive.discovery_fetch(archive.FI_PAGE, 8)
+        with patch("subprocess.check_output", return_value=b"abc200") as run:
+            self.assertEqual(archive.discovery_fetch(archive.FI_PAGE, 8), b"abc")
+            self.assertNotIn("--location", run.call_args.args[0])
+            self.assertIs(run.call_args.kwargs["stderr"],subprocess.DEVNULL)
+
+    def test_readback_required(self):
+        import io
+        from unittest.mock import Mock
+        client=Mock()
+        value={"generation":10,"publicPublication":False}
+        raw=archive.payload(value)
+        with patch("private_observation_archive.immutable_put") as put:
+            client.get_object.return_value={"Body":io.BytesIO(b"wrong")}
+            with self.assertRaises(ValueError):
+                archive.store_discovery(client, value, "2026-12-22")
+            client.get_object.return_value={"Body":io.BytesIO(raw)}
+            archive.store_discovery(client, value, "2026-12-22")
+            self.assertIn("listing-identity/discovery/", put.call_args.args[2])
+            self.assertEqual(put.call_args.args[3]["publicpublication"], "false")
+
+    def test_complete_replay_and_partial_reporting(self):
+        import listing_identity_r2
+        directory, _, _ = listing_identity_r2.private_inputs(archive.ROOT)
+        today=dt.date(2026,12,22)
+        source=b'<a href="/FondInnehavLista/download?filnamn=Fondinnehav_2026Q3_2026-12-03 13.39.zip">'
+        def fetch(url):
+            return source if url==archive.FI_PAGE else b'{"private":"not for retention"}'
+        def review(root,directory,history,*args,**kwargs):
+            from company_history import research_backlog
+            return research_backlog(directory,history)
+        with patch("private_observation_archive.store_discovery") as save, \
+                patch("relationship_discovery.swedish_funds",return_value=[dict(isin="none",period="2026-09-30")]), \
+                patch("esef_filing_index.private_review",side_effect=review):
+            self.assertEqual(archive.discover_private(None,archive.ROOT,today,fetch), "verified")
+            obj=save.call_args.args[1]
+            self.assertEqual(obj["generation"],directory["generation"])
+            self.assertEqual(obj["sources"]["funds"]["period"],"2026-09-30")
+            self.assertNotIn("not for retention",str(obj))
+            self.assertTrue(all(x["reviewRequired"] for x in obj["issuers"].values()))
+            save.side_effect=ValueError("not verified")
+            with self.assertRaisesRegex(ValueError,"not verified"):
+                archive.discover_private(None,archive.ROOT,today,fetch)
+
+    def test_schedule_and_log_isolation(self):
+        import io,signal
+        from contextlib import redirect_stdout,redirect_stderr
+        env = dict(GITHUB_ACTIONS="true",GITHUB_REF="refs/heads/main",GITHUB_EVENT_NAME="schedule",
+                   GITHUB_WORKFLOW_REF="LordOftheIdiot5/stockwatch/.github/workflows/private-observation-archive.yml@refs/heads/main")
+        out, err = io.StringIO(), io.StringIO()
+        with patch("private_observation_archive.discover_private",side_effect=RuntimeError("PRIVATE")) as run, \
+                patch.object(signal,"signal"),patch.object(signal,"alarm",create=True), \
+                patch.object(signal,"SIGALRM",14,create=True),redirect_stdout(out),redirect_stderr(err):
+            for delta in (dict(GITHUB_REF="other"),dict(GITHUB_EVENT_NAME="pull_request"),
+                          dict(GITHUB_EVENT_NAME="push"),dict(GITHUB_WORKFLOW_REF="other"),dict(GITHUB_ACTIONS="false")):
+                archive.optional_discovery(None,dict(env,**delta))
+            run.assert_not_called()
+            for event in ("schedule","workflow_dispatch"):
+                archive.optional_discovery(None,dict(env,GITHUB_EVENT_NAME=event))
+            self.assertEqual(run.call_count,2)
+            self.assertFalse(out.getvalue())
+            self.assertNotIn("PRIVATE",err.getvalue())
+            self.assertIn("unavailable",err.getvalue())
+
+    def test_unavailable_sources_keep_directory_and_no_raw_inputs(self):
+        import company_history
+        import listing_identity_r2
+        directory, _, _ = listing_identity_r2.private_inputs(archive.ROOT)
+        with patch("private_observation_archive.store_discovery") as save:
+            result = archive.discover_private(None, archive.ROOT, dt.date(2026,12,22),
+                                              fetch=lambda url: (_ for _ in ()).throw(TimeoutError("SECRET")))
+            self.assertIn("partial",result)
+            obj=save.call_args.args[1]
+            self.assertFalse(obj["publicPublication"])
+            self.assertEqual(set(obj["issuers"]),{c["id"] for c in directory["companies"]})
+            self.assertNotIn("SECRET",str(obj))
+            self.assertNotIn('"headline"',json.dumps(obj))
+            self.assertEqual(obj["sources"]["funds"]["status"],"unavailable")
+            self.assertEqual(obj["sources"]["filings"]["status"],"unavailable")
+
 class GlobalGateTests(unittest.TestCase):
     def test_only_main_private_runner_and_no_public_output(self):
         import io,signal
