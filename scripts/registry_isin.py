@@ -42,6 +42,80 @@ def _get(url: str, data: bytes | None = None) -> object:
         return json.loads(r.read(4 * 1024 * 1024 + 1))
 
 
+def reference_query(mic, names, leis=()):
+    """Bounded, equity-only FIRDS discovery. Returned names are never evidence."""
+    from gleif_isin_lei import valid_lei
+    if not re.fullmatch(r"[A-Z0-9]{4}", mic) or not 1 <= len(names) <= 6 or len(leis) > 6:
+        raise ValueError("invalid review batch")
+    clauses = []
+    for name in names:
+        words = re.findall(r"[^\W_]+", SUFFIX.sub("", name), flags=re.UNICODE)
+        phrase = " ".join(words[:3])[:72]
+        if len(phrase) >= 3:
+            clauses.append('gnr_full_name:"' + phrase + '"')
+    clauses.extend('lei:"' + code + '"' for code in leis if valid_lei(code))
+    if not clauses:
+        return None
+    query = 'mic:"' + mic + '" AND (' + " OR ".join(dict.fromkeys(clauses)) + ')'
+    return FIRDS + "?" + urllib.parse.urlencode({
+        "q": query, "wt": "json", "rows": 100, "fq": "gnr_cfi_code:E*",
+        "fl": "mic,isin,lei,gnr_cfi_code,status,latest_received_flag,never_published_flag,"
+              "publication_date,valid_from_date,mrkt_trdng_trmination_date",
+    })
+
+
+def current_equities(doc, mic, today):
+    """Return unique dated technical leads only. Never infer trading status."""
+    from gleif_isin_lei import valid_lei
+    response = doc["response"]
+    rows = response["docs"]
+    if (not isinstance(rows, list) or type(response.get("numFound")) is not int
+            or response["numFound"] != len(rows) or response.get("start", 0) != 0):
+        raise ValueError("incomplete reference response")
+    seen, conflict = {}, set()
+    for row in rows:
+        isin = row.get("isin")
+        if row.get("mic") != mic or not valid_isin(isin or "") or row.get("latest_received_flag") != "1":
+            continue
+        if isin in seen:
+            conflict.add(isin)
+        if (row.get("never_published_flag") != "0" or row.get("status") not in ("UNCH", "MODF", "NEWT")
+                or not (row.get("gnr_cfi_code") or "").startswith("E")
+                or not valid_lei(row.get("lei") or "") or row.get("mrkt_trdng_trmination_date")):
+            conflict.add(isin)
+            continue
+        stamp = datetime.fromisoformat(row["publication_date"])
+        valid = datetime.fromisoformat(row["valid_from_date"])
+        if (not stamp.tzinfo or not valid.tzinfo or valid.date() > today
+                or not 0 <= (today - stamp.date()).days <= 14):
+            conflict.add(isin)
+            continue
+        seen[isin] = dict(mic=mic, isin=isin, lei=row["lei"], published=stamp.date().isoformat())
+    return [seen[k] for k in sorted(seen.keys() - conflict)]
+
+
+def map_equities(options, mapping):
+    """Require a complete reply for each micro-batch. Leave collisions unresolved."""
+    from research_coverage import valid_figi
+    if not 1 <= len(options) <= 10:
+        raise ValueError("mapping budget")
+    reply = mapping([dict(idType="ID_ISIN", idValue=row["isin"], micCode=row["mic"],
+                          marketSecDes="Equity") for row in options])
+    if not isinstance(reply, list) or len(reply) != len(options):
+        raise ValueError("incomplete mapping")
+    results = []
+    for option, result in zip(options, reply):
+        if result.get("error") or ("data" not in result and result.get("warning") != "No identifier found."):
+            raise ValueError("mapping unavailable")
+        data = result.get("data", [])
+        if not isinstance(data, list):
+            raise ValueError("invalid mapping")
+        if (len(data) == 1 and data[0].get("marketSector") == "Equity"
+                and valid_figi(data[0].get("figi") or "")):
+            results.append(dict(option, figi=data[0]["figi"], ticker=data[0].get("ticker")))
+    return results
+
+
 def firds(query: str) -> dict[str, dict]:
     url = FIRDS + "?" + urllib.parse.urlencode({"q": query, "wt": "json", "rows": 50, "fq": "gnr_cfi_code:E*"})
     out: dict[str, dict] = {}

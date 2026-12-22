@@ -503,7 +503,7 @@ def official_fetch(url):
     return json.loads(payload)
 
 
-def review_missing_keys(directory, listings, candidates, lookup):
+def review_missing_keys(directory, listings, candidates, lookup, *, propagate_errors=False):
     """Private replay only. Never write these leads into the public scan or the signed registry.
 
     candidates are dated, exact ESMA/OpenFIGI pairs from listing_identity_batch, or
@@ -576,6 +576,8 @@ def review_missing_keys(directory, listings, candidates, lookup):
                     or attr["registration"]["status"] != "ISSUED" or entity["status"] != "ACTIVE"):
                 continue
         except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError):
+            if propagate_errors:
+                raise
             result[key] = {"status": "retry"}
             paused = True
             continue
@@ -583,6 +585,174 @@ def review_missing_keys(directory, listings, candidates, lookup):
         result[key] = {"status": "review_exact_listing" if key == lid else "review_related_class",
                        "listingId": lid, "lei": lei, "isin": isin, "mic": mic}
     return result
+
+
+def private_notice_review(company, notice, lookup, today):
+    """Match a caller-approved issuer notice to a fresh registry response, in memory."""
+    from urllib.parse import urlsplit
+    from gleif_isin_lei import valid_lei
+    page, text = notice["url"], notice["text"]
+    parts = urlsplit(page)
+    if (company.get("kind") != "unlisted" or company.get("members") or
+            notice.get("companyId") != company["id"] or notice.get("checked") != today.isoformat()
+            or parts.scheme != "https" or not parts.hostname or parts.username is not None
+            or parts.port is not None or parts.query or parts.fragment or "\\" in page
+            or not isinstance(text, str) or not 1 <= len(text) <= 200000):
+        return None
+    country = notice["country"]
+    if company.get("country") not in (country, None):
+        return None
+    if country in ("NO", "FR"):
+        row = review_issuer_notice(dict(company, country=country), page, text,
+                                   {company["id"]: page}, lookup, today)
+        if row:
+            row["registration"] = country + ":" + re.search(r"(\d{9})(?:&|$)", row["source"])[1]
+        return row
+    patterns = {"DE": r"\bHRB\s*([0-9]{4,8})\b",
+                "FI": r"\b([0-9]{7}-[0-9])\b",
+                "SE": r"\b([0-9]{6}-[0-9]{4})\b"}
+    if country not in patterns:
+        return None
+    numbers = set(re.findall(patterns[country], text, re.I))
+    legal = notice.get("legalName", "")
+    if (len(numbers) != 1 or not norm(legal) or
+            " " + norm(legal) + " " not in " " + norm(text) + " "):
+        return None
+    number = ("HRB" if country == "DE" else "") + numbers.pop().replace("-", "")
+    # German HRB numbers are local to the registry court.
+    authority = notice.get("authority")
+    if country == "DE" and not re.fullmatch(r"RA[0-9]{6}", authority or ""):
+        return None
+    probe = dict(company, name=legal, country=country, members=[f"entity:{country}:{number}"])
+    target = official_target(probe)
+    doc = lookup(official_url(probe, target))
+    facts = official_match(probe, target, doc)
+    if not facts or not valid_lei(facts["lei"]):
+        return None
+    matches = [r for r in doc["data"] if r["id"] == facts["lei"]]
+    if len(matches) != 1 or (authority and
+            matches[0]["attributes"]["entity"]["registeredAt"]["id"] != authority):
+        return None
+    return {"status": "review_registration", "registration": country + ":" + number,
+            "issuerPage": page, "checked": today.isoformat(), "lei": facts["lei"],
+            "source": "https://api.gleif.org/api/v1/lei-records/" + facts["lei"]}
+
+
+def private_research(directory, listings, prior, now, lookup, mapping, *,
+                     notices=None, filing_leis=None, batch=6):
+    """One private review batch. No enabled providers, write path or listing decisions.
+
+    Supply today's approved notices keyed by company id, never URLs scraped from
+    search results. The caller retains the returned private checkpoint per sweep.
+    """
+    from collections import Counter, defaultdict
+    from urllib.error import HTTPError
+    import registry_isin as ref
+    from research_coverage import valid_figi
+    if type(batch) is not int or not 1 <= batch <= 6 or not now.tzinfo:
+        raise ValueError("invalid batch or clock")
+    today = now.date()
+    companies = directory["companies"]
+    pool = {c["id"]: c for c in companies if not official_target(c)}
+    if len({c["id"] for c in companies}) != len(companies):
+        raise ValueError("duplicate company")
+    notices, filing_leis = notices or {}, filing_leis or {}
+    # Reset old results on a new day or changed source inputs, including collisions.
+    digest = hashlib.sha256(json.dumps([today.isoformat(), directory, listings, filing_leis,
+                                         notices], sort_keys=True).encode()).hexdigest()
+    retained = prior.get("fingerprint") == digest
+    rows = {k: dict(v) for k, v in prior.get("records", {}).items() if retained and k in pool}
+    order = rotate_ids([k for k in pool if k not in rows], prior.get("rotation", []))
+    if not order:
+        return {"fingerprint": digest, "records": rows, "rotation": []}
+    first = pool[order[0]]
+    # A timeout for a broad query should not repeatedly stall the same peers.
+    limits = {k: size for k, size in prior.get("retrySizes", {}).items()
+              if k in pool and type(size) is int and 1 <= size < batch}
+    width = limits.get(order[0], batch)
+    group = [k for k in order if (pool[k]["kind"], pool[k].get("mic")) ==
+             (first["kind"], first.get("mic")) and limits.get(k, batch) == width][:width]
+    group_set = set(group)
+    rotation = [k for k in order if k not in group_set]
+    snapshot = {"fingerprint": digest, "records": rows, "rotation": rotation}
+    if limits:
+        snapshot["retrySizes"] = limits
+    pause = pending_until(prior.get("resumeAfter"), now)
+    if pause:
+        return dict(snapshot, rotation=order, resumeAfter=pause.isoformat())
+    pending = {key: {"status": "needs_evidence", "checked": today.isoformat()} for key in group}
+    try:
+        if first["kind"] == "unlisted":
+            for key in group:
+                if key not in notices:
+                    pending[key]["status"] = "needs_issuer_notice"
+                    continue
+                result = private_notice_review(pool[key], notices[key], lookup, today)
+                if result:
+                    pending[key] = result
+        else:
+            mic = first.get("mic")
+            members = {lid for key in group for lid in pool[key]["listingIds"]}
+            known_leis = sorted({filing_leis[lid] for lid in members if lid in filing_leis})
+            url = ref.reference_query(mic, [pool[k]["name"] for k in group], known_leis[:6]) if mic else None
+            options = ref.current_equities(lookup(url), mic, today) if url else []
+            if len(options) > 30:
+                if len(group) > 1:
+                    return private_research(directory, listings, prior, now, lookup, mapping,
+                                            notices=notices, filing_leis=filing_leis, batch=len(group)//2)
+                raise ValueError("excessive ambiguity")
+            owners = defaultdict(set)
+            for record in listings:
+                if valid_figi(record.get("figi") or ""):
+                    owners[record["figi"], record["mic"]].add(record["id"])
+            identified = {lid for (_, venue), ids in owners.items() if venue == mic and len(ids) == 1 for lid in ids}
+            mapped = []
+            for start in range(0, len(options), 10):
+                for match in ref.map_equities(options[start:start+10], mapping):
+                    ids = owners[match["figi"], mic]
+                    if len(ids) == 1 and ids <= members:
+                        mapped.append(dict(match, listingId=next(iter(ids)), status="exact_candidate_join"))
+            dates = {(m["listingId"], m["isin"]): m["published"] for m in mapped}
+            results = review_missing_keys(directory, listings, mapped, lookup, propagate_errors=True)
+            for key in group:
+                row = results[key]
+                if row["status"] in ("retry", "deferred"):
+                    raise ValueError("incomplete issuer checks")
+                if "isin" in row:
+                    lid = row["listingId"]
+                    if filing_leis.get(lid, row["lei"]) != row["lei"]:
+                        pending[key]["status"] = "conflicting_filing"
+                        continue
+                    pending[key].update(row, published=dates[lid, row["isin"]],
+                                        sources=[ref.FIRDS, ref.OPENFIGI,
+                                                 official_url(pool[key], ("isin", row["isin"]))])
+                elif identified.isdisjoint(pool[key]['listingIds']):
+                    pending[key]["status"] = "needs_listing_identifier"
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as error:
+        # Never mark an interrupted group as checked. Try other waiters first.
+        until = (retry_time(error, now, timedelta(hours=1)) if isinstance(error, HTTPError)
+                 else now + timedelta(minutes=15))
+        if len(group) > 1 and (not isinstance(error, HTTPError) or error.code == 504):
+            limits.update({k: len(group) // 2 for k in group})
+        return dict(snapshot, rotation=rotation + group, resumeAfter=until.isoformat(),
+                    issue=type(error).__name__, retrySizes=limits)
+    for k in group:
+        limits.pop(k, None)
+    if not limits:
+        snapshot.pop("retrySizes", None)
+    rows.update(pending)
+    # A later group can conflict with a prior candidate. Keep both out of the
+    # positive totals, including conflicts with any already registered entity.
+    taken = Counter(m[7:] for c in companies for m in c.get("members", []) if m.startswith("entity:"))
+    taken.update(row["registration"] for row in rows.values() if "registration" in row)
+    securities = Counter(row["isin"] for row in rows.values() if "isin" in row)
+    entities = Counter(row["lei"] for row in rows.values() if row.get("registration") and row.get("lei"))
+    for row in rows.values():
+        if row.get("registration") and entities[row.get("lei")] > 1:
+            row["status"] = "identity_conflict"
+        if taken[row.get("registration")] > 1 or securities[row.get("isin")] > 1:
+            row["status"] = "identity_conflict"
+    return snapshot
 
 
 def official_cycle(directory, prior, now, fetch, budget=10, *, clock=None):
