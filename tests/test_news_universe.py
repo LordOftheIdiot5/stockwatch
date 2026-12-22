@@ -496,6 +496,61 @@ class OfficialEvidenceTests(unittest.TestCase):
         self.assertIn("new",state["records"])
         self.assertEqual(len(state["rotation"]),625)
 
+    def test_copenhagen_uses_small_current_equity_queries(self):
+        from urllib.parse import urlsplit, parse_qs
+        companies = [dict(self.listed, id=str(i), listingIds=[str(i)], name="Example " + str(i),
+                          mic="XCSE", isin=None) for i in range(5)]
+        state, widths = {}, []
+        def empty(url):
+            params = parse_qs(urlsplit(url).query)
+            self.assertIn("latest_received_flag:1", params["fq"][0])
+            self.assertIn('mic:"XCSE"', params["q"][0])
+            widths.append(params["q"][0].count("gnr_full_name:"))
+            return {"response":{"numFound":0, "docs":[]}}
+        for _ in range(3):
+            state = nu.private_research({"companies":companies}, [], state, NOW, empty, self.fail)
+        self.assertEqual(widths, [2,2,1])
+        self.assertEqual(len(state["records"]), 5)
+
+    def test_danish_timeout_only_defers_interrupted_lookup_and_retries_singly(self):
+        import json
+        from urllib.error import HTTPError, URLError
+        from datetime import timedelta
+        directory = {"companies":[dict(self.listed, id=str(i), listingIds=[str(i)],
+                                      mic="XCSE", isin=None) for i in range(3)]}
+        def empty(url):
+            return {"response":{"numFound":0, "docs":[]}}
+        for failure in (HTTPError("test",504,"busy",{},None), TimeoutError(), URLError(TimeoutError())):
+            def slow(url):
+                raise failure
+            state = nu.private_research(directory, [], {}, NOW, slow, self.fail)
+            self.assertEqual(state["records"], {})
+            self.assertNotIn("resumeAfter", state)
+            self.assertEqual(state["retrySizes"], {"0":1,"1":1})
+            state = nu.private_research(directory, [], json.loads(json.dumps(state)), NOW, empty, self.fail)
+            self.assertEqual(set(state["records"]), {"2"})
+            waiting = nu.private_research(directory, [], state, NOW, self.fail, self.fail)
+            self.assertEqual(waiting["rotation"], ["0","1"])
+            self.assertTrue(waiting.get("waitingUntil"))
+            for count in (2,3):
+                waiting = nu.private_research(directory, [], waiting, NOW+timedelta(hours=1), empty, self.fail)
+                self.assertEqual(len(waiting["records"]), count)
+            self.assertFalse(waiting["rotation"])
+            self.assertNotIn("retrySizes", waiting)
+
+    def test_danish_server_cooldown_still_blocks_other_groups(self):
+        from urllib.error import HTTPError
+        from datetime import timedelta
+        directory = {"companies":[dict(self.listed, id=str(i), listingIds=[str(i)],
+                                      mic="XCSE", isin=None) for i in range(3)]}
+        for code in (429,503,504):
+            def limited(url):
+                raise HTTPError(url,code,"busy",{"Retry-After":"7200"},None)
+            state = nu.private_research(directory, [], {}, NOW, limited, self.fail)
+            self.assertEqual(state["resumeAfter"], (NOW+timedelta(hours=2)).isoformat())
+            paused = nu.private_research(directory, [], state, NOW+timedelta(hours=1), self.fail, self.fail)
+            self.assertFalse(paused["records"])
+
     def test_slow_group_splits_after_deadline_and_keeps_unfinished_companies(self):
         from datetime import timedelta
         from urllib.error import HTTPError

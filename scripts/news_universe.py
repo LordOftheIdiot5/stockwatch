@@ -674,21 +674,32 @@ def private_research(directory, listings, prior, now, lookup, mapping, *,
     order = rotate_ids([k for k in pool if k not in rows], prior.get("rotation", []))
     if not order:
         return {"fingerprint": digest, "records": rows, "rotation": []}
-    first = pool[order[0]]
-    # A timeout for a broad query should not repeatedly stall the same peers.
+    # Keep timed-out lookups in the queue, even across a new input generation.
+    delays = {key: deadline.isoformat() for key in order
+              if (deadline := pending_until(prior.get("lookupAfter", {}).get(key), now))}
     limits = {k: size for k, size in prior.get("retrySizes", {}).items()
-              if k in pool and type(size) is int and 1 <= size < batch}
-    width = limits.get(order[0], batch)
-    group = [k for k in order if (pool[k]["kind"], pool[k].get("mic")) ==
-             (first["kind"], first.get("mic")) and limits.get(k, batch) == width][:width]
-    group_set = set(group)
-    rotation = [k for k in order if k not in group_set]
-    snapshot = {"fingerprint": digest, "records": rows, "rotation": rotation}
+              if k in pool and type(size) is int and 1 <= size < 6}
+    snapshot = {"fingerprint": digest, "records": rows, "rotation": order}
     if limits:
         snapshot["retrySizes"] = limits
+    if delays:
+        snapshot["lookupAfter"] = delays
     pause = pending_until(prior.get("resumeAfter"), now)
     if pause:
-        return dict(snapshot, rotation=order, resumeAfter=pause.isoformat())
+        return dict(snapshot, resumeAfter=pause.isoformat())
+    ready = [key for key in order if key not in delays]
+    if not ready:
+        return dict(snapshot, waitingUntil=min(delays.values(), key=datetime.fromisoformat))
+    first = pool[ready[0]]
+    # Copenhagen name queries can time out even with four issuers.
+    cap = min(batch, 2) if first.get("mic") == "XCSE" else batch
+    width = min(cap, limits.get(ready[0], cap))
+    group = [k for k in ready if (pool[k]["kind"], pool[k].get("mic")) ==
+             (first["kind"], first.get("mic")) and min(cap, limits.get(k, cap)) == width][:width]
+    group_set = set(group)
+    rotation = [k for k in order if k not in group_set]
+    snapshot["rotation"] = rotation
+    querying_reference = False
     pending = {key: {"status": "needs_evidence", "checked": today.isoformat()} for key in group}
     try:
         if first["kind"] == "unlisted":
@@ -704,7 +715,9 @@ def private_research(directory, listings, prior, now, lookup, mapping, *,
             members = {lid for key in group for lid in pool[key]["listingIds"]}
             known_leis = sorted({filing_leis[lid] for lid in members if lid in filing_leis})
             url = ref.reference_query(mic, [pool[k]["name"] for k in group], known_leis[:6]) if mic else None
+            querying_reference = True
             options = ref.current_equities(lookup(url), mic, today) if url else []
+            querying_reference = False
             if len(options) > 30:
                 if len(group) > 1:
                     return private_research(directory, listings, prior, now, lookup, mapping,
@@ -743,6 +756,17 @@ def private_research(directory, listings, prior, now, lookup, mapping, *,
                  else now + timedelta(minutes=15))
         if len(group) > 1 and (not isinstance(error, HTTPError) or error.code == 504):
             limits.update({k: len(group) // 2 for k in group})
+        # Only a transient reference lookup timeout without provider instructions
+        # can be isolated. Throttling and downstream failures keep the global pause.
+        from urllib.error import URLError
+        timed_out = (isinstance(error, TimeoutError)
+                     or isinstance(error, URLError) and isinstance(error.reason, TimeoutError)
+                     or isinstance(error, HTTPError) and error.code == 504
+                     and not (error.headers or {}).get("Retry-After"))
+        if querying_reference and timed_out:
+            delays.update({k: until.isoformat() for k in group})
+            return dict(snapshot, rotation=rotation + group, lookupAfter=delays,
+                        issue="reference_timeout", retrySizes=limits)
         return dict(snapshot, rotation=rotation + group, resumeAfter=until.isoformat(),
                     issue=type(error).__name__, retrySizes=limits)
     for k in group:
