@@ -465,6 +465,16 @@ class OfficialEvidenceTests(unittest.TestCase):
             return doc
         def verify(**changes):
             return nu.private_notice_review(company,dict(notice,**changes),lookup,NOW.date())
+        self.assertEqual(verify()["status"],"review_registration")
+        for name in ("Unrelated", "Example AG"):
+            self.assertEqual(nu.private_notice_review(dict(company,name=name),notice,lookup,
+                             NOW.date())["status"],"review_legal_name")
+        alias = dict(company,name="Brand",aliases=["Example GmbH"])
+        self.assertEqual(nu.private_notice_review(alias,notice,lookup,NOW.date())["status"],
+                         "review_registration")
+        state = nu.private_research({"companies":[company,self.listed]},[],{},NOW,lookup,self.fail,
+                                    notices={"a":notice},filing_leis={"eq":"OW6OFBNCKXC4US5C7523"})
+        self.assertEqual(state["records"]["a"]["status"],"identity_conflict")
         self.assertEqual(verify()["registration"],"DE:HRB123456")
         for override in (dict(authority="RA000124"),dict(companyId="other"),dict(country="FR"),
                          dict(checked="2025-01-01"),dict(text="Example GmbH HRB 123456 HRB 299999")):

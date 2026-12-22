@@ -633,7 +633,16 @@ def private_notice_review(company, notice, lookup, today):
     if len(matches) != 1 or (authority and
             matches[0]["attributes"]["entity"]["registeredAt"]["id"] != authority):
         return None
-    return {"status": "review_registration", "registration": country + ":" + number,
+    # Matching an imprint to a registry does not establish a brand relationship.
+    suffixes = {"DE": r" (?:gmbh|se|ag)$", "FI": r" (?:oy|oyj)$",
+                "SE": r" (?:aktiebolag|ab)(?: publ)?$"}
+    def base(value):
+        return re.sub(suffixes[country], "", norm(value)).strip()
+    directory_names = [company["name"], *company.get("aliases", [])]
+    matches_name = any(norm(legal) == norm(value) or base(legal) == norm(value)
+                       for value in directory_names if isinstance(value, str) and norm(value))
+    status = "review_registration" if matches_name else "review_legal_name"
+    return {"status": status, "registration": country + ":" + number,
             "issuerPage": page, "checked": today.isoformat(), "lei": facts["lei"],
             "source": "https://api.gleif.org/api/v1/lei-records/" + facts["lei"]}
 
@@ -746,9 +755,21 @@ def private_research(directory, listings, prior, now, lookup, mapping, *,
     taken = Counter(m[7:] for c in companies for m in c.get("members", []) if m.startswith("entity:"))
     taken.update(row["registration"] for row in rows.values() if "registration" in row)
     securities = Counter(row["isin"] for row in rows.values() if "isin" in row)
-    entities = Counter(row["lei"] for row in rows.values() if row.get("registration") and row.get("lei"))
-    for row in rows.values():
-        if row.get("registration") and entities[row.get("lei")] > 1:
+    entity_owners = defaultdict(set)
+    for c in companies:
+        for lid in c["listingIds"]:
+            if filing_leis.get(lid):
+                entity_owners[filing_leis[lid]].add(c["id"])
+        for member in c.get("members", []):
+            if member.lower().startswith("lei:"):
+                entity_owners[member[4:].upper()].add(c["id"])
+        if c.get("issuerLei"):
+            entity_owners[c["issuerLei"]].add(c["id"])
+    for key, row in rows.items():
+        if row.get("lei"):
+            entity_owners[row["lei"]].add(key)
+    for key, row in rows.items():
+        if row.get("lei") and entity_owners[row["lei"]] != {key}:
             row["status"] = "identity_conflict"
         if taken[row.get("registration")] > 1 or securities[row.get("isin")] > 1:
             row["status"] = "identity_conflict"
