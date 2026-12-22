@@ -319,6 +319,10 @@ test('published evidence is generation-bound, dated and independent of web menti
   const result=evidenceSummary(d,h,12,'abc',now);
   assert.deepEqual(result.totals,{recent:1,aging:1,missing:1});
   assert.equal(result.rows[1].publication,null);
+  assert.equal(result.rows[1].period,'2025-12-01');
+  assert.equal(evidenceSummary(d,base,12,'abc',now).status,'reduced');
+  const mixed={...h,coverage:{...h.coverage,B:{lastEvidence:'2026-03-03',lastPublication:'2025-12-01'}}};
+  assert.equal(evidenceSummary(d,mixed,12,'abc',now).rows[1].period,'2026-03-03');
   assert.equal(result.rows[2].mention,'2026-03-02');
   assert.equal(evidenceSummary(d,h,13,'abc',now).status,'pending');
   assert.equal(evidenceSummary(d,{...h,payloadHash:'old'},12,'abc',now).status,'pending');

@@ -71,7 +71,8 @@ export function evidenceSummary(directory,history,generation,hash,now=Date.now()
   if (!directory || !history || ![directory,history].every(d=>d.schema===1 &&
       d.generation===generation && d.payloadHash===hash) ||
       !Array.isArray(directory.companies) || directory.coverage?.total!==directory.companies.length ||
-      directory.coverage.generation!==generation || !history.coverage) return {status:'pending',generation};
+      directory.coverage.generation!==generation) return {status:'pending',generation};
+  if(!history.coverage)return {status:'reduced',generation};
   const seen=new Set(), members=new Set(), totals={recent:0,aging:0,missing:0};
   const rows=[];
   const validDay=value=>typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
@@ -91,7 +92,8 @@ export function evidenceSummary(directory,history,generation,hash,now=Date.now()
     totals[review]++;
     const publication=validDay(facts?.lastPublication)?facts.lastPublication:null;
     const mention=history.research?.[id]?.evidence?.mention?.latest;
-    rows.push({id,name,kind,members:company.members,review,date,publication,
+    const period=date && (!publication || date>publication) ? date : null;
+    rows.push({id,name,kind,members:company.members,review,date,publication,period,
       mention:validDay(mention)?mention:null,filingReview:facts?.needs?.includes('filingReview')===true});
   }
   return {status:'published',generation,totals,rows};

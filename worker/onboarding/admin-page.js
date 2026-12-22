@@ -108,9 +108,10 @@ function drawCoverage(){
   const li=node("li",null,"cov-item"),a=node("div"),b=node("div"),c=node("div");
   a.append(node("strong",x.name),node("small",x.kind==="listed"?"Listed":"Unlisted"));
   b.append(node("strong",covNames[x.review],"cov-mark "+x.review),
-   node("small",x.publication?"Last publication · "+x.publication:x.date?"Reporting period · "+x.date:"No verified publication date"));
+   node("small",x.publication?"Last publication · "+x.publication:"No verified publication date"));
+  if(x.period)b.append(node("small","Reporting period · "+x.period));
   const advice=x.filingReview?"Filing needs review":x.review==="recent"?"Monitor updates":"Check source coverage";
-  c.append(node("span",advice),node("small",x.mention?"Latest web mention · "+x.mention:"No dated web mention in archive"));
+  c.append(node("span",advice),node("small",x.mention?"Latest web mention · "+x.mention:"No dated web mention in this export"));
   li.append(a,b,c);list.append(li);
  }
  $("cov-count").textContent=Math.min(visible,found.length)+" of "+found.length+" companies";
@@ -126,8 +127,10 @@ async function loadCoverage(generation){
  const r=await api("/admin/api/coverage").catch(()=>null);
  if(v!==coverageVersion||state.state.generation!==generation)return;
  const d=r?.j,ok=r?.ok&&d?.status==="published"&&generation===d.generation;
- const pending=r?.ok&&!ok;
+ const reduced=r?.ok&&d?.status==="reduced"&&generation===d.generation;
+ const pending=r?.ok&&!ok&&!reduced;
  $("cov-status").textContent = ok ? "Registry "+generation+" · Each company counts once, even with multiple listings. Recent means dated evidence within 90 days. Web mentions alone do not count.":
+  reduced?"This publication omits detailed research coverage because of its size. Check the history export.":
   pending?"Waiting for a matching publication. The next registry sync checks this automatically.":"Published coverage unavailable. Retry with Refresh. Source permissions are unchanged.";
  const byMember=new Map();
  if(ok){
