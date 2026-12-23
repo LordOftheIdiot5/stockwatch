@@ -1,17 +1,53 @@
 {
-  "generated": "2026-12-23T17:34:05Z",
+  "generated": "2026-12-23T17:54:28Z",
   "datasets": [
     {
-      "name": "ENTSO-E power backup (Finland, Denmark)",
-      "path": "data/entsoe-power-v1.json",
-      "records": 3136,
-      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+      "name": "European issuer directory",
+      "path": "data/issuer-identities.json",
+      "records": 178,
+      "license": "Original watchlist identities; underlying exchange identifiers subject to source terms"
     },
     {
-      "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
-      "path": "data/entsoe-europe-v1.json",
-      "records": 10568,
-      "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+      "name": "SEC EDGAR filing metadata",
+      "path": "data/sec-filings.json",
+      "records": 506,
+      "license": "Official public filing metadata and source links only"
+    },
+    {
+      "name": "Company driver attention",
+      "path": "data/driver-attention-v1.json",
+      "records": 228,
+      "license": "Derived archive counts and source-linked metadata; not market-wide attention or forecasts"
+    },
+    {
+      "name": "Latest company news",
+      "path": "data/news-latest.json",
+      "records": 100,
+      "license": "Metadata and outbound source links, not reproduced articles"
+    },
+    {
+      "name": "Historical article index",
+      "path": "data/news-store/index.json",
+      "records": 6942,
+      "license": "Git-backed source-linked metadata; inspect original publisher terms"
+    },
+    {
+      "name": "A/B indicator observations",
+      "path": "data/spread-observations.json",
+      "records": 444,
+      "license": "Derived research indicators; no raw historical OHLCV"
+    },
+    {
+      "name": "Freight route definitions",
+      "path": "data/freight-routes.json",
+      "records": 30,
+      "license": "Route metadata only; Baltic benchmark quotes require a redistribution license"
+    },
+    {
+      "name": "Source quality",
+      "path": "data/source-health.json",
+      "records": 178,
+      "license": "Original scanner telemetry"
     },
     {
       "name": "Official macroeconomic and FX observations",
@@ -68,52 +104,22 @@
       "license": "Per-dataset source terms; Comtrade preview metadata only"
     },
     {
-      "name": "European issuer directory",
-      "path": "data/issuer-identities.json",
-      "records": 178,
-      "license": "Original watchlist identities; underlying exchange identifiers subject to source terms"
+      "name": "ENTSO-E power backup (Finland, Denmark)",
+      "path": "data/entsoe-power-v1.json",
+      "records": 3324,
+      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
     },
     {
-      "name": "SEC EDGAR filing metadata",
-      "path": "data/sec-filings.json",
-      "records": 506,
-      "license": "Official public filing metadata and source links only"
+      "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
+      "path": "data/entsoe-europe-v1.json",
+      "records": 10542,
+      "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
     },
     {
-      "name": "Company driver attention",
-      "path": "data/driver-attention-v1.json",
-      "records": 228,
-      "license": "Derived archive counts and source-linked metadata; not market-wide attention or forecasts"
-    },
-    {
-      "name": "Latest company news",
-      "path": "data/news-latest.json",
-      "records": 100,
-      "license": "Metadata and outbound source links, not reproduced articles"
-    },
-    {
-      "name": "Historical article index",
-      "path": "data/news-store/index.json",
-      "records": 6942,
-      "license": "Git-backed source-linked metadata; inspect original publisher terms"
-    },
-    {
-      "name": "A/B indicator observations",
-      "path": "data/spread-observations.json",
-      "records": 444,
-      "license": "Derived research indicators; no raw historical OHLCV"
-    },
-    {
-      "name": "Freight route definitions",
-      "path": "data/freight-routes.json",
-      "records": 30,
-      "license": "Route metadata only; Baltic benchmark quotes require a redistribution license"
-    },
-    {
-      "name": "Source quality",
-      "path": "data/source-health.json",
-      "records": 178,
-      "license": "Original scanner telemetry"
+      "name": "ENTSO-E outages (main power lines)",
+      "path": "data/entsoe-outages-v1.json",
+      "records": 48,
+      "license": "CC BY 4.0"
     }
   ]
 }
