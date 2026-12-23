@@ -1,8 +1,43 @@
 {
   "schema": 1,
   "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
-  "signed": false,
-  "generation": 44,
+  "signed": true,
+  "payloadHash": "241c52365fdbf08e8dba4a903f67bce06076ee58e727426e8727b27052f54971",
+  "kid": "f9c2368b09dafece",
+  "proof": {
+    "fields": {
+      "schema": "stockwatch-company-registry/v1",
+      "registryDigest": "301670289f41735c9ad26ae8b6e1092a0da9a40ab4a91db0bdc98972f1cf6383",
+      "note": "Baseline = frozen 521 benchmark listings. \"added\" lists companies enabled after it; unknown fields are null."
+    },
+    "signature": {
+      "alg": "Ed25519",
+      "kid": "f9c2368b09dafece",
+      "value": "hx_KQl5WvDl9w3Po4XDoIgk7YN8IoHQui5OoXx8iIu2nvyrRmu2hCnv68txXyFo-WGx3GgkTRc8aeLKyOXP2Cw",
+      "signs": "canonical JSON of payload (sorted keys)"
+    }
+  },
+  "listingRevision": {
+    "id": "EIOF-ELLOS-1",
+    "generation": 45,
+    "rows": [
+      {
+        "id": "EIOF.OL",
+        "mic": "XOSL",
+        "name": "Eidesvik Offshore ASA",
+        "isin": "NO0010263023",
+        "sector": "Shipping & offshore"
+      },
+      {
+        "id": "ELLOS.ST",
+        "mic": "XSTO",
+        "name": "Ellos Holding AB",
+        "isin": "SE0028799429",
+        "sector": "Retail"
+      }
+    ]
+  },
+  "generation": 52,
   "added": [
     {
       "id": "entity:CH:CHE193138454",
@@ -51,6 +86,18 @@
       "sector": "Tech & space",
       "status": "enabled",
       "admittedGeneration": 34
+    },
+    {
+      "id": "entity:GB:10924127",
+      "kind": "unlisted",
+      "name": "WAYVE TECHNOLOGIES LTD",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "GB",
+      "sector": "Automotive",
+      "status": "enabled",
+      "admittedGeneration": 52
     },
     {
       "id": "entity:NL:83427007",
@@ -317,6 +364,30 @@
       "admittedGeneration": 10
     },
     {
+      "id": "listing:XNAS:ALAB",
+      "kind": "listed",
+      "name": "Astera Labs, Inc.",
+      "mic": "XNAS",
+      "symbol": "ALAB",
+      "isin": "US04626A1034",
+      "country": "US",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 49
+    },
+    {
+      "id": "listing:XNAS:BSP",
+      "kind": "listed",
+      "name": "Bending Spoons S.p.A.",
+      "mic": "XNAS",
+      "symbol": "BSP",
+      "isin": "IT0005717696",
+      "country": "IT",
+      "sector": "Technology & software",
+      "status": "enabled",
+      "admittedGeneration": 46
+    },
+    {
       "id": "listing:XNAS:CRWV",
       "kind": "listed",
       "name": "CoreWeave, Inc.",
@@ -339,6 +410,30 @@
       "sector": "Tech & space",
       "status": "enabled",
       "admittedGeneration": 21
+    },
+    {
+      "id": "listing:XNAS:RKLB",
+      "kind": "listed",
+      "name": "Rocket Lab Corporation",
+      "mic": "XNAS",
+      "symbol": "RKLB",
+      "isin": "US7731211089",
+      "country": "US",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 48
+    },
+    {
+      "id": "listing:XNAS:TEM",
+      "kind": "listed",
+      "name": "Tempus AI, Inc.",
+      "mic": "XNAS",
+      "symbol": "TEM",
+      "isin": "US88023B1035",
+      "country": "US",
+      "sector": "Pharma & medtech",
+      "status": "enabled",
+      "admittedGeneration": 51
     },
     {
       "id": "listing:XNGM:RMDX",
@@ -375,6 +470,18 @@
       "sector": "Mining & minerals",
       "status": "enabled",
       "admittedGeneration": 38
+    },
+    {
+      "id": "listing:XNYS:NET",
+      "kind": "listed",
+      "name": "Cloudflare, Inc.",
+      "mic": "XNYS",
+      "symbol": "NET",
+      "isin": "US18915M1071",
+      "country": "US",
+      "sector": "Technology & software",
+      "status": "enabled",
+      "admittedGeneration": 50
     },
     {
       "id": "listing:XOSL:EQVA",
@@ -566,5 +673,12 @@
   "baseline": {
     "count": 521,
     "digest": "21bc713b4bf765099a07b5d454a812b05a587894085c8d79af9679c67b92d3f3"
+  },
+  "companyCoverage": {
+    "schema": 1,
+    "generation": 52,
+    "listed": 536,
+    "unlisted": 25,
+    "total": 561
   }
 }

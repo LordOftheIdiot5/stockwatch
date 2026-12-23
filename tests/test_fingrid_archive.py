@@ -1,6 +1,7 @@
 import hashlib
 import json
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timezone
 from io import BytesIO
 
@@ -211,6 +212,14 @@ class DeltaTests(unittest.TestCase):
     def env(self, **extra):
         return dict({"GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "schedule", "FINGRID_ARCHIVE_DELTAS": "on",
                      "C08_MODE": "fingrid-delta"}, **extra)
+
+    def test_only_enabled_main_deltas_use_incremental_resolver(self):
+        for overrides in ({}, {"GITHUB_REF": "refs/heads/other"}, {"C08_MODE": "other"},
+                          {"FINGRID_ARCHIVE_DELTAS": "off"}, {"GITHUB_EVENT_NAME": "pull_request"}):
+            env = self.env(**overrides)
+            with self.subTest(overrides=overrides), patch("d1_archive_canary_cf01.resolve", return_value=("a","b","c","d")) as resolve:
+                a.D1Index(env)
+                resolve.assert_called_once_with(env, incremental=not overrides)
 
     def read(self, commit, month):
         raw = self.files.get(month)

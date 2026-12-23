@@ -26,7 +26,7 @@ def _company_row(entry,fresh,old,today,stamp,prior_stamp):
     partial_same_day=bool(old and valid(fresh,today) and fresh["date"]==old["date"] and valid_move(old) and not valid_move(fresh))
     if not valid(fresh,today) or partial_same_day or (old and (fresh["date"]<old["date"] or fresh["currency"]!=old["currency"])):
         if old:
-            fields=("date","close","currency","exchange","spark","changePct","sigma","volume","medianVolume","rvol","isin","mic")
+            fields=("date","close","previous","sessionComplete","currency","exchange","spark","changePct","sigma","volume","medianVolume","rvol","isin","mic")
             return {**entry,**{k:old[k] for k in fields if k in old},"stories":[],"priceStatus":"retained","priceObservedAt":old.get("priceObservedAt") or prior_stamp,"marketPct":None,"excessPct":None,"excessSigma":None}
         return {**entry,"stories":[],"unavailable":True,"priceStatus":"unavailable","marketPct":None,"excessPct":None,"excessSigma":None}
     return {**fresh,"priceStatus":"reported","priceObservedAt":stamp}
@@ -100,3 +100,20 @@ def context_rows(new,old,key,stamp,prior_stamp,today):
         out.append(preserve_pair_moves(chosen,p,r) if key=="shareClasses" else chosen)
     out.extend(retained(p) for p in prior.values())
     return out
+
+
+def recover_previous(row, seed):
+    """Repair pre-pair scanner observations only from a real, dated adjacent daily bar."""
+    if not seed or row.get("priceStatus") != "retained" or "previous" in row:
+        return
+    if any(row.get(k) != seed.get(k) for k in ("ticker", "name", "exchange", "currency", "isin", "mic", "date", "close")):
+        return
+    previous = seed.get("previous") or {}
+    if (not dated(row.get("date")) or not dated(previous.get("date"))
+            or date.fromisoformat(row["date"]) - date.fromisoformat(previous["date"]) != timedelta(days=1)
+            or not numeric(previous.get("close")) or previous["close"] <= 0):
+        return
+    # Spark and rounded return are independent consistency checks, never the source.
+    if ((row.get("spark") or [])[-2:] == [previous["close"], row["close"]]
+            and round((row["close"] / previous["close"] - 1) * 100, 2) == row.get("changePct")):
+        row["previous"] = dict(previous)

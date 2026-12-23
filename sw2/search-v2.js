@@ -9,6 +9,7 @@ drawer();
 // Reuse the classic engine (it does not mount unless #globalSearch exists).
 const engine=window.StockwatchGlobalSearch;
 const sources={
+ issuersV1:["data/company-directory-v1.json","companies","All tracked companies"],
  gridListings:["data/grid-listing-expansion-v1.json","records","Expansion listings"],
  watchlist:["watchlist.json","tickers","Monitored watchlist"],
  issuers:["data/issuer-identities.json","entities","Issuer identities"],
@@ -26,7 +27,7 @@ if([...kind.options].some(o=>o.value===params.get("kind")))kind.value=params.get
 let rows=[],page=0,ready=false,failed=[];
 const node=(tag,value,cls)=>{const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;};
 function resultHref(r){
- if(r.kind==="Company")return "company-preview.html?q="+encodeURIComponent(r.id);
+ if(r.kind==="Company")return "company-preview.html?id="+encodeURIComponent(r.id);
  if(r.kind==="Instrument")return "directory-v2.html?q="+encodeURIComponent(r.id.split(":").at(-1));
  if(r.kind==="Freight route")return "shipping-v2.html";
  return r.href; // Preserve exact existing news, catalogue and official-research destinations.
@@ -44,7 +45,7 @@ function draw(reset=false){
   title.append(link);card.append(node("small",r.kind,"nk-label"),title,node("p",r.detail));out.append(card);
  }
  if(!matches.length)out.append(node("p",q.value.trim()?"No matching records in available indexes.":"Search by name, identifier, topic or route.","nk-source"));
- $("sr-page").textContent=matches.length?(page*size+1)+"–"+Math.min((page+1)*size,matches.length)+" of "+nf(matches.length):"No results";
+ $("sr-page").textContent=matches.length?(page*size+1)+"–"+Math.min((page+1)*size,matches.length)+" of "+nf(matches.length):q.value.trim()?"No results":"";
  $("sr-prev").disabled=page===0;$("sr-next").disabled=(page+1)*size>=matches.length;
 }
 function save(){const url=new URL(location.href);if(q.value.trim())url.searchParams.set("q",q.value);else url.searchParams.delete("q");if(kind.value!=="all")url.searchParams.set("kind",kind.value);else url.searchParams.delete("kind");history.replaceState(null,"",url);}

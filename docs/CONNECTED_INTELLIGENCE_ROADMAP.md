@@ -91,3 +91,222 @@ This release is measured **only** by newly published, source-dated, authorized p
 - Price coverage of **152/500** is unchanged. This is usable source observation extraction, not source license approval. Euronext delayed terms: https://marketdata.euronext.com/data-reporting-service/trades-file — right to Use freely except distribution; an agreement is necessary if distribution commercially benefits Stockwatch. Private retention must follow the R2 review gate; public publication must follow the display grant; commercial dataset resale is a separate permission.
 - Next: configure a legally reviewed internal retention scope for Euronext and capture two successive completed sessions in private R2; establish separately public website display permission, then add a properly labelled last-eligible-trade importer (never call this exchange's official daily close). Do not promote sources to public based merely on a successful technical parse.
 - Cboe is replacing its legacy delayed download with a new delayed transparency feed; migration parallel-run ends **27 November 2026** (official notice: https://www.cboe.com/europe/equities/notices/182428/release_notes/). Legacy website files may prohibit commercial use independently of the EOD distribution exemption. Check new file source and terms before wiring it to any public price pipeline.
+
+
+## Market Event + Ownership Intelligence and My Companies extension — 2026-12-18
+
+This extends the existing connected-intelligence architecture; it does not create a second collector, source registry, company directory, or dashboard persistence service. Existing public/private rights boundaries remain mandatory. This section is a design/implementation plan, not a claim of shipped functionality.
+
+### A. Market Event Engine (extend existing scanner)
+
+Current foundation: `.github/workflows/scan.yml`, `scripts/sources.py`, `scripts/scan.py`, `scripts/news_quality.py`, existing issuer-code matching, event scoring, deduplication, archives and alerting. Existing NewsWeb and MFN collection limits and schedules remain unchanged until separately approved.
+
+Add deterministic structured event types on the existing disclosure/news records:
+- `major_holder_exit`, `major_holder_increase`, `block_sale`, `accelerated_bookbuild`, `placement`, `rights_issue`, `buyback`;
+- `pdmr_trade`, `pdmr_associated_entity_trade`, `insider_notification_correction`;
+- `bond_at1`, `bond_t2`, `bond_senior`, `capital_adequacy_update`;
+- `analyst_rating_revision`, `analyst_target_revision`, `profit_warning`, `guidance_change`, `takeover`, `trading_halt`, `disclosure_correction`.
+
+Each event must retain raw source ID/URL, source, source issuer code, canonical issuer ID, raw headline/body reference, raw timestamp and timezone, normalized UTC timestamp, exchange-local timestamp, observed/scan timestamp, event date, event type, confidence, source authority, correction relationship, and rights/retention flags. Never overwrite the original announcement when corrected; link versions using `corrects_event_id` / `supersedes_event_id`.
+
+Lifecycle: `observed -> identity_matched -> classified -> corroborated -> updated/corrected -> closed`. Keep source authority separate from event materiality. A classifier must not infer seller, buyer, allocation, beneficial ownership, inside-information possession, motive, or misconduct from matching date/price/venue alone.
+
+### B. Exchange session context
+
+Normalize source timestamps without losing originals. Join to a versioned exchange calendar and classify event timing as pre-market, continuous session, closing auction, post-close, pre-open, opening auction, or market holiday. Display next scheduled trading opportunity where calendar data is verified. Keep placement price distinct from exchange OHLC and distinguish announcement time from transaction execution, allocation, settlement and PDMR notification times.
+
+### C. Ownership Intelligence (new normalized model using existing identity architecture)
+
+Ownership observations require canonical issuer ID; holder legal-entity ID plus LEI/org number when available; holder name and aliases; relationship type (direct, indirect, nominee/custodian, beneficial, associated person/entity, unknown); shares; percentage; share class/ISIN; as-of date; publication date; source and source URL; confidence; rights; and explicit unknown/null states. Do not promote a registered nominee position to beneficial ownership without evidence.
+
+Derived measures: top-1/top-5/top-10 concentration; holder concentration changes between dated snapshots; stake divided by comparable average daily volume; turnover/float metrics only when denominator, period, share class and source are compatible. Structural concentration/liquidity risk is not a prediction that an owner will sell.
+
+### D. Instabank historical acceptance fixture
+
+Use only public, rights-cleared evidence. Test cases include the 16 Dec 2026 Kistefos contemplated secondary block sale, 17 Dec completed sale, 16 Nov 2026 Tier 2 headline correction, and 17 Dec Kaare Berntsen AS corrected PDMR filing. Preserve source-local timestamps and UTC conversions. Assertions: corrected filing links to prior filing; AT1 and Tier 2 remain distinct instruments; placement price is not exchange close; PDMR-associated purchase remains a separate transaction with unknown counterparty/allocation; reported formal mandate timing is attributed to secondary reporting and exact time remains unknown. Include negative tests preventing unsupported causal or misconduct conclusions.
+
+### E. My Companies (upgrade existing watchlist; do not replace)
+
+Existing `overview-watchlist-v99.js` reads browser-local keys `stockwatch-terminal-v31` and `stockwatch-v4-favorites`, max 100, and explicitly stores selections in this browser. Preserve backward-compatible local fallback. Target authenticated account-backed selections using the existing Nordl One account/dashboard persistence contract after inspecting its actual schema and APIs; do not invent a new account database or disturb saved layouts.
+
+Selections use canonical issuer IDs, not ticker strings alone. Support individual companies and sector/category collections; avoid duplicate issuers across multiple listings while allowing explicit listing/share-class selection when needed. Newly admitted canonical companies become selectable automatically. Users can choose widgets and layout per dashboard; saved selections and layouts survive sign-out/sign-in and browser/device changes once account sync is implemented and accepted.
+
+Initial widget catalogue: price/history with source and as-of time; financial performance; ownership/concentration; insider/PDMR activity; analyst revisions; news/filings; material events; market-impact studies; intelligence maps; coverage/freshness. Each widget must show unavailable/stale/rights-restricted states honestly.
+
+### F. Menu and category integration
+
+Current `sw2/menu-v2.js` has six groups: Overview, Markets, Companies, News & filings, Real economy, Data. Existing Real economy already contains Materials, Housing, Shipping, Aviation, Road & Railroads and Medicine. Audit all current routes before adding destinations. Banking and Insurance should use existing sector/category taxonomy and avoid duplicate pages. Infrastructure should reuse existing Road & Railroads, Grid & energy, Materials and relevant telecom/network equipment coverage; create a dedicated page only if inventory confirms a distinct useful workflow. Do not add duplicate menu entries.
+
+### G. Acceptance gates
+
+1. Unit tests for deterministic event types, multilingual aliases, confidence, deduplication, correction linking and source-issuer matching.
+2. Historical replay of Instabank fixtures plus positive and negative controls across unrelated issuers.
+3. Timestamp/session tests across UTC/CET/CEST, auctions, after-hours, weekends and corrections.
+4. Ownership tests for nominee vs beneficial, partial data, nulls, share-class mismatches and incompatible ADV windows.
+5. Existing watchlist localStorage migration/backward-compatibility tests.
+6. Account sync tests against the actual Nordl One contract; verify existing saved dashboards remain intact.
+7. 555-company canonical-directory reconciliation and duplicate issuer/listing tests; newly admitted company availability.
+8. Browser acceptance desktop/mobile, light/dark, empty/error/stale/rights states, navigation and console.
+
+No new schedules, increased polling, new paid sources, credentials, production writes, D1/Worker mutations, deployment, publication, company admission or restricted Sentinel data access are included in this plan. Any such action requires its existing separate approval.
+
+
+### H. Collection, background processing and durable persistence (required architecture)
+
+The Market Event Engine is not complete when a headline is classified in a GitHub Actions workspace. It must have a traceable, idempotent path into durable storage and a read API. Reuse the existing NewsWeb/MFN/SEC collectors, existing scheduled Stockwatch scan, existing authenticated `/api/news/ingest` Worker, existing D1 `news_items` archive and existing private R2 archive/receipt infrastructure. Do not create a parallel collector or duplicate Worker/database.
+
+**Collector layer**
+- Existing source adapters remain responsible for retrieval and source-specific rate/rights limits. Preserve raw source identifiers, original URLs, publication timestamps, source issuer codes and original headline; do not scrape/store publisher article bodies where prohibited.
+- Existing scheduled scan remains the orchestrator for current sources. No new schedule or increased polling is part of this task. A separate Cloudflare Worker consumer/queue is only a future option if measured throughput/latency requires it and owner approval is recorded.
+- Each collector emits a normalized source observation envelope: `observation_id`, `source_id`, `source_record_id`, `canonical_issuer_id` (nullable until matched), `instrument_id` (nullable), `source_published_at_raw`, `source_timezone`, `published_at_utc`, `observed_at_utc`, `retrieved_at_utc`, `source_url`, `raw_headline`, `content_hash`, `rights_policy_id`, `collector_version`, and validation status. Missing identities remain null, never guessed.
+
+**Processing layer**
+- Deterministic normalization and identity matching precede event classification. Event candidates retain classifier version, matched phrase/basis, language, identity tier and confidence category. A headline label is not verification.
+- Corrections create a new immutable version linked to the prior source record/event. Replays are idempotent by stable source + record ID; a better identity match may enrich a record without overwriting original source evidence.
+- Enrichment that requires additional data (ownership percentages, market ADV, exchange calendar) is a separate bounded join to already-authorized datasets. Missing, stale or incompatible denominators remain null with explicit status.
+
+**Storage responsibilities**
+- Git-backed monthly archives remain the durable public-source metadata fallback and reproducible build input; never rely on ephemeral runner files.
+- Existing Stockwatch D1 Worker is the query/index layer for public-eligible news metadata. Its current `/api/news/ingest` contract accepts headline metadata (`news`/`disclosure`), is authenticated with the existing Worker secret, and writes to existing `news_items`; current schema does not yet store structured event fields. Extend the existing table/API through an additive, versioned migration after schema/readback review; preserve existing first-insert payload and idempotent upsert semantics. Do not silently alter the current ingestion contract.
+- Proposed additive D1 entities: `source_observations` (stable source IDs and provenance), `classified_events` (event ID, canonical issuer ID, event type, classifier version, evidence basis, lifecycle and correction links), `event_observation_links` (many-to-many evidence), `ownership_observations` (dated holder/issuer/share-class facts), and bounded indexes by issuer/time/type. Prefer normalized tables and explicit foreign keys; avoid one giant JSON blob and avoid duplicating full headline data already in `news_items`.
+- Existing private R2 remains for rights-cleared immutable source snapshots and large historical evidence where permitted, addressed by content hash and accompanied by manifests/checksums/retention policy. D1 stores searchable metadata, current projections, relationships and pointers, not bulk raw article bodies or an unrestricted market-data warehouse. Existing private archive index infrastructure is separate from the public news D1; do not mix databases or bindings.
+- Public display, private retention, derived analytics and commercial/API redistribution are distinct rights flags. A technically accessible record is not automatically storable or publishable. Restricted Sentinel case material never enters Stockwatch public D1/R2 projections or Nordl One user widgets.
+
+**Background Worker / queue responsibilities**
+- Current scheduled GitHub Actions scan is the collector/orchestrator; current Cloudflare Worker provides authenticated ingestion and read endpoints. Keep those roles distinct: do not move collection into a new Worker merely for architectural fashion.
+- If future measured need justifies asynchronous processing, use one bounded queue consumer to validate envelope, deduplicate, persist immutable observation, classify, write event links and update a rebuildable current projection. Require retry limits, dead-letter/quarantine, replay cursor, backpressure, idempotency keys, per-source budgets and observable freshness. No automatic retries for authorization/rate-limit failures.
+- Worker handlers must enforce authentication on writes, least privilege, payload and batch bounds, schema validation, request timeouts, no secret logging, no public access to private evidence, and explicit 4xx/5xx behavior. Read endpoints expose only public-eligible projections and carry source/observed timestamps plus stale/unavailable status.
+
+**Read path and dashboard**
+- Stockwatch pages and Nordl One widgets consume the same versioned read contract keyed by canonical issuer ID. Public static snapshots remain a last-known-good fallback; account-specific company selections and widget layout are stored separately in the existing Nordl One account/dashboard service, not in Stockwatch public D1.
+- My Companies stores canonical issuer IDs and optional explicit listing/share-class IDs, user sector selections, widget configuration and layout version. It does not copy market/event data into user records. Dashboard reads join user selection to shared public intelligence. New companies become selectable through the canonical directory without rewriting existing dashboards.
+
+**Database and collector acceptance**
+1. Inspect actual Worker bindings, D1 database identity, schema, migrations, existing writer concurrency and current archive receipts before any schema change.
+2. Offline fixtures test schema migration, foreign keys, uniqueness, correction links, null handling, exact source timestamps, rights gating, and replay idempotency.
+3. Test authenticated ingest against a local/isolated D1 fixture; unauthorized, malformed, oversize, duplicate and rate-limited cases must not mutate storage.
+4. Test one approved bounded canary only after separate owner approval: immutable R2 object/manifest first where applicable, D1 write, exact readback, replay with no duplicate rows, health/freshness check and restore/rebuild path. No production write is authorized by this plan.
+5. Verify the existing Git monthly archive still works if D1 is unavailable; the dashboard must show last-known-good with its real observation time, not pretend the latest scan is a fresh source observation.
+6. Measure Worker CPU, D1 rows read/written, storage, egress, query latency, retry volume and archive growth before considering additional queues, schedules or services.
+
+**Current verified baseline versus planned work**
+- Existing: NewsWeb/MFN/SEC collectors; scheduled GitHub Actions orchestration; Git monthly news archives; authenticated Cloudflare Worker `/api/news/ingest`; D1 `news_items` schema and read endpoint; existing private R2 archive/receipt infrastructure.
+- Not yet implemented in this workstream: structured event persistence in D1, normalized source-observation tables, ownership-observation tables, event correction/link tables, event query endpoints, async queue consumer, and account-backed My Companies persistence integration.
+- This distinction is mandatory in status reporting. Do not claim that adding `eventTypes` to a generated news record means those fields have been stored in D1 or exposed through the API.
+
+
+### I. Mandatory onboarding integration — apply intelligence to every new company
+
+The existing onboarding path is already designed to propagate enabled companies into Stockwatch's canonical lists before the normal scan runs. Preserve and extend that path; do not create a second onboarding collector.
+
+Verified current sequence in `.github/workflows/scan.yml`:
+1. `scripts/sync_onboarding_registry.py --commit` runs first and syncs enabled signed-registry entries into the tracked universe.
+2. `scripts/scan.py` collects existing listing prices/news/disclosures for the now-current watchlist.
+3. `scripts/build_research_data.py` merges the scan output with retained records and runs `news_quality.annotate()`, which is where the new event taxonomy attaches to records.
+4. Existing archive ingestion pushes headline metadata to D1 through `scripts/push_archive.py`; this PR extends it to submit structured event rows after news rows are acknowledged.
+
+Therefore every newly enabled company that successfully enters the canonical watchlist is eligible for the same event classification and archive pipeline on the next scan, without a per-company event-engine configuration. This does NOT mean every possible source or dataset is automatically collected: onboarding's 13 research tasks, listed/unlisted distinction, source approvals, rights and capability-specific collector wiring remain controlling. Unlisted companies do not receive market-data tasks. No capability is collected until its source is approved and rights to collect/retain are confirmed.
+
+Acceptance requirements:
+- Add a synthetic offline listed company to a signed-registry fixture, run registry sync, and prove it appears in the watchlist before scan processing.
+- Feed a source-linked disclosure for that new issuer through existing identity matching and annotation; assert event types are attached.
+- Prove the archive uploader emits the event row with canonical source-news ID and ticker; verify news-first then event-second order.
+- Repeat the scan/upload and assert no duplicate news or event rows.
+- Repeat for an unlisted company and assert only its approved unlisted/news capabilities run; no price or market-data assumptions.
+- Verify a paused company is removed only from onboarding-created rows and does not erase unrelated tracked data or historical evidence.
+- Reconcile total enabled registry entries, canonical directory membership, watchlist/unlisted representation and source-capability approvals; preserve nulls and explicit gaps.
+
+The event engine must be a default shared enrichment step for every eligible company, not an optional feature manually switched on one issuer at a time. New event types and future ownership observations should be added to the common schema/processing contract, while source-specific collectors are activated only through existing onboarding approvals.
+
+
+### J. Ownership observations — schema candidate and onboarding boundary
+
+A first additive schema candidate is provided in `database/0008_ownership_observations.sql`, following the repository's existing migration sequence: `0005_company_onboarding.sql` and `0006_onboarding_baseline.sql` already exist on main; event storage is therefore numbered `0007`. Never reuse migration numbers or assume filename order proves production application.
+
+The ownership observation model stores dated source facts rather than a mutable current-owner field. It separates issuer, listing and share-class identity; holder legal-entity identifiers; direct registered, indirect, nominee/custodian, beneficial-owner, associated-entity and unknown roles; shares and/or percentage with optional denominator; as-of date versus publication/retrieval dates; source record and URL; confidence; rights-policy identifier; and supersession links. Nominee positions are never promoted to beneficial ownership without evidence. Unknown values remain null. New snapshots supersede by link and do not overwrite old observations.
+
+Onboarding currently defines 13 capabilities in `worker/onboarding/identity.js`; none is explicitly named ownership. Do not silently add a fourteenth capability or pretend ownership collection is already wired. A future owner-approved change should decide whether ownership belongs under the existing `issuer_identity` capability or warrants a dedicated capability with an approved source/adapter, entitlement, cadence, backfill scope and collector. Until that decision and source rights approval, the schema is offline-only and no ownership collection runs.
+
+Required ownership collector contract once approved: consume only due onboarding tasks with a valid entitlement; retrieve public source records within per-source rate/rights limits; emit one observation per dated holder/security fact; retain source-native holder classification; do not resolve nominees to beneficial owners by name similarity; validate share denominator and share class; store source timestamps separately; submit through the existing authenticated ingestion pattern; produce task receipt and exact count/digest; preserve last-known-good on source outage. Do not introduce a new recurring schedule or source activation in this PR.
+
+Migration acceptance must run `0001_core.sql`, existing onboarding `0005_company_onboarding.sql` and `0006_onboarding_baseline.sql`, then `0007_classified_events.sql` and `0008_ownership_observations.sql` in an offline SQLite fixture. Verify all original tables remain, migration replay is safe, foreign keys and constraints work, nominee/beneficial distinctions survive, null values remain null, and multiple dated snapshots are append-only. Production migrations remain separately approval-gated.
+
+
+### K. CI correction — migration test setup
+
+The first CI run after adding ownership/event schema tests failed because `test_classified_event_schema.py` asserted that onboarding tables and the 521-row baseline existed but its setup initially applied only `0001_core.sql` and the event migration. This was a test-fixture omission, not a production schema failure. Corrected setup now applies, in order: `0001_core.sql`, existing `0005_company_onboarding.sql`, existing `0006_onboarding_baseline.sql`, then `0007_classified_events.sql`; ownership tests additionally apply `0008_ownership_observations.sql`. A follow-up cleanup removed duplicate onboarding migration application from the ownership test setup. The corrected exact head requires a fresh CI run; do not report green until its result is returned.
+
+
+### L. Multilingual classifier and ownership adapter preparation
+
+The event taxonomy remains deterministic and headline-only. Current version 1 is being expanded with Nordic-language aliases (Norwegian, Swedish, Danish and Finnish) and transliterations where source feeds omit diacritics. Keep language-specific phrase dictionaries explicit and versioned; do not translate full publisher text or classify based on inferred sentiment. Every emitted label retains its matched phrase as evidence basis. Unknown language/ambiguous wording should produce no event label rather than a guess. Regression fixtures include positive cases and unrelated/review-only negative controls.
+
+Ownership collector adapter remains preparation-only until an owner-approved source and onboarding capability are selected. Adapter interface proposal:
+- `capability_id`, `source_id`, `adapter_version`, `rights_policy_id`;
+- `collect(task, cursor, issuer_identity)` -> source-native records + next cursor + source timestamps + coverage/status;
+- `normalize(record)` -> one or more immutable `ownership_observations` with exact issuer/listing/share-class and holder role;
+- `validate(observation)` -> schema, identifier, share-class, denominator, date, source-rights and duplicate checks;
+- `receipt(run_id, task_id)` -> counts, as-of range, source digest, cursor and explicit no-data/partial/error reason.
+
+Do not code a live adapter against a guessed source. Candidate sources must first be evaluated for public accessibility, legal entity and holder identifiers, nominee transparency, date semantics, historical coverage, rate limits, terms/retention, and whether the data can lawfully be displayed or redistributed. One source may support only one country or one ownership threshold; coverage gaps must remain explicit. Avoid deriving beneficial ownership from registered holder names alone.
+
+Proposed collector quality gates: exact source fixture replay; identity matching confidence; same-holder alias collision tests; multiple share classes; nominee/custodian preservation; denominator changes; threshold-only filings; corrections and late filings; missing percentages; stale snapshots; pagination/cursor continuity; source outage; rights revocation; idempotent retry; and per-task receipts. Only after these pass should an owner-approved capability entitlement and bounded collection run be considered.
+
+
+### M. Ownership API contract (private candidate, subject to the access controls in section P)
+
+The existing Stockwatch Worker now has code-candidate routes for the ownership schema:
+- `POST /api/ownership/ingest`: requires the existing `NEWS_INGEST_TOKEN`; validates holder role, issuer ID, shares/percentage, denominator, ISO as-of date, source ID/HTTPS URL, rights-policy ID, confidence and timestamps; caps payload size and batch count; deduplicates by immutable observation ID; writes bounded batches to `ownership_observations`.
+- `GET /api/ownership?issuer=<canonical-id>` or `?holder=<entity-id|LEI|exact-name>`: bounded query returning dated observations with source and rights provenance. At least one filter is required.
+
+The API does not resolve nominees to beneficial owners, infer missing percentages, or expose Sentinel/private case records. A source adapter must only submit observations after the relevant onboarding entitlement is active and source rights permit collection and retention. The current generic ingestion token is reused; no new credential or secret is created. Routes are not deployed, and schema is not applied to production.
+
+Worker acceptance now includes auth denial, invalid percentage rejection before DB access, nominee-role/null-preservation, duplicate idempotency and bounded read tests. Exact-head CI is required before any further acceptance claim.
+
+
+### N. Ownership source research — Nordic rights-aware source matrix (18 Dec 2026)
+
+Initial public-source review identifies different legal and access models by country. A source being viewable in a browser is not permission for automated extraction, retention, derived analytics or redistribution.
+
+| Market | Candidate source | Useful coverage | Rights / access gate | Initial engineering decision |
+|---|---|---|---|---|
+| Norway | Oslo Børs/Euronext issuer major-holding announcements; Finanstilsynet guidance | Threshold-crossing changes for regulated-market issuers with Norway as home state | Public issuer disclosures; threshold events, not a complete daily register. Preserve reporting entity, direct/indirect positions, voting rights/instruments and threshold date | First low-risk collector candidate using existing NewsWeb/MFN disclosure feeds; no new endpoint needed |
+| Norway | Euronext Securities Oslo Public Shareholder Portal (aksjeeierregisteret.no) | Daily shareholder snapshots for most covered issuers; BankID and user profile required | Terms say use is for viewing/searching latest register; copying, downloading, transmitting, distribution, derivative works/analyses require prior written consent. Coverage is not universal | DO NOT scrape, automate, backfill, store or derive analytics from portal without written Euronext permission |
+| Norway | Euronext Securities Oslo Top Shareholder Information / Organisational Shareholders | Official daily top-20 (extendable to 200) or all organisational holders | Commercial data products; contact Euronext for contract/licence and redistribution rights | Evaluate as licensed future feed; do not assume existing portal access grants API or storage rights |
+| Sweden | Finansinspektionen Stock Exchange Information / major-holding notices; PDMR register | Publicly disclosed major holdings and manager/related-party trades | Public regulator registers; confirm terms, bulk/API conditions, permitted retention and redistribution before automated collection | Candidate for public-notice collector after rights/endpoint review |
+| Denmark | Issuer announcements distributed through Nasdaq Nordic | Public issuer notices describing received major-holder notifications, e.g. NKT examples | Danish FSA OAM states major-shareholder and manager/related-party filings are not publicly accessible in OAM; public issuer announcement is the usable channel | Collect issuer-published announcement only; never attempt access to non-public OAM submissions |
+| Finland | Issuer announcements / Nasdaq Nordic disclosures under Securities Markets Act Ch. 9 §10 | Public threshold notifications, including direct/indirect holdings and financial instruments | Issuer publishes; publication timing and corrected/supplementary information can vary. Euroclear Finland public shareholder register is office/phone access, previous-day only; no historical information by telephone | Use public issuer notices first; do not automate Euroclear office/phone service or imply historical bulk feed |
+| Nordic cross-border | Licensed company/ownership data vendors (e.g. UC/Enento Business Insight Nordic) | Cross-Nordic ownership trees and direct/indirect relationships | Commercial API; obtain written scope, source provenance, historical depth, beneficial-owner semantics, redistribution and derived-data rights | Evaluate only under existing subscription/approval; no new paid activation in this workstream |
+
+Primary public references reviewed:
+- Finanstilsynet Norway major shareholding rules: https://www.finanstilsynet.no/en/supervision/market-conduct/disclosure-of-major-shareholdings/ (thresholds 5, 10, 15, 20, 25, 1/3, 50, 2/3, 90 for relevant regulated-market issuers; not a complete holder register).
+- Euronext Public Shareholder Portal terms: https://www.aksjeeierregisteret.no/tos/?lang=en (BankID/profile; latest available register; copying, downloading, distributing, publishing or creating derivative analyses prohibited without prior written consent).
+- Euronext Top Shareholder Information: https://www.euronext.com/en/products-services/top-shareholder-information and Organisational Shareholders: https://www.euronext.com/en/products-services/organisational-shareholders (commercial daily structured feeds).
+- Sweden FI Stock Exchange Information: https://www.fi.se/en/our-registers/fis-marknadsregister/stock-exchange-information/; PDMR register: https://www.fi.se/en/our-registers/fis-marknadsregister/pdmr-transactions-register/.
+- Denmark FSA OAM public-access distinction: https://www.finanstilsynet.dk/finansielle-temaer/kapitalmarked/selskabsmeddelelser and https://www.finanstilsynet.dk/finansielle-temaer/kapitalmarked/indberetninger-til-finanstilsynet-via-oam-systemet (major-holder/manager submissions are not public in OAM; issuer announcements and certain short disclosures are public).
+- Finland Euroclear public register: https://www.euroclear.com/finland/en/services/Public_register.html (office/phone query, previous-day only, no historical information via phone); issuer notice example: https://view.news.eu.nasdaq.com/view?id=b6b6d127a00a7d2a9cadbadc20c2d6a12&lang=en.
+- ESMA practical guide to national major-holdings notification publication: https://www.esma.europa.eu/sites/default/files/library/practical_guide_major_holdings_notifications_under_transparency_directive.pdf.
+- UC/Enento Nordic ownership API product: https://developerportal.uc.se/api-products/business-insight-nordic-50/181 (commercial service; requires contract and rights review).
+
+**Recommended staged coverage:** Stage 1: use existing public issuer announcements and existing NewsWeb/MFN feeds for major-holding threshold events and PDMR notifications in supported markets. Stage 2: add public regulator registers where documented machine access and rights are confirmed. Stage 3: consider Euronext/UC licensed daily snapshots if commercial terms and budget are separately approved. Do not promise complete shareholder coverage from public threshold notices; show snapshot dates, thresholds, nominee limitations and coverage gaps.
+
+The ownership observation schema is a storage contract, not an entitlement. Every adapter must be blocked unless source rights permit automated collection, retention, derived analysis and intended user display. A rights-denied source returns an explicit unsupported/permission-required status, never a browser-scraping fallback.
+
+
+### O. Critical collector gap found — ownership notices were filtered as routine
+
+During review of `scripts/scan.py`, found that the existing `ROUTINE` suppression tuple included generic markers `flagging` and `mandatory notification`. The regulated NewsWeb/MFN disclosure loop discarded any matching title before it could enter the company news/filing archive. This risked suppressing precisely the major-holding threshold notices and PDMR transaction notices needed by the ownership intelligence pipeline.
+
+Corrective change in this branch: `is_routine()` now exempts recognized major-holding and PDMR notice phrases (English and Nordic variants) before applying generic routine suppression. Genuine routine buyback tallies, financial calendars and interest-rate fixings remain suppressed. The event taxonomy adds `major_holding_notification`; it is included in the D1 allowlist, Worker validator and archive uploader. It records the disclosure as an event only; it does not fabricate holder quantities/percentages or create an ownership observation from a headline.
+
+Regression coverage: positive cases for English major-holdings, Norwegian flagging, Swedish flaggningsmeddelande, Finnish liputusilmoitus and PDMR notifications; negative controls preserve suppression of actual routine reports. This is a high-priority completeness fix for the ownership collector plan. Exact-head CI is required before acceptance.
+
+### P. SW593 private integration review, 21 December 2026
+
+**Release boundary.** The event and ownership routes remain off unless `MARKET_INTELLIGENCE_ENABLED=1`. No setting or production migration was applied. A separate Owner decision is required for activation, schema changes and any new credential. After activation, ingestion still requires the existing archive credential. GET requests require a separate server-side `MARKET_REVIEW_TOKEN`. An absent or reused credential denies reads. Keep both out of browsers and public dashboards. A source URL or rights label on a row does not grant publication rights.
+
+**Data checks.** Keep the news upload independent of optional event classification. In review, check invalid dates, multilingual batch sizes, conflicting IDs in one submission and replay against the actual SQLite schema. Acknowledgements count accepted input rows. Replaying a previously stored ID keeps its original record. Corrections need a new ID and a reference to the original. Nominee positions do not establish beneficial ownership.
+
+**Integration.** The failed directory proof predates the rebuild in #607. Verify the combined tree against current main, including #591 profiles and the issuer directory test. Do not copy stale directory snapshots from the feature branch. The existing watchlist and My Companies proposal remain separate from this private API. No new issuer is admitted by this change.
+
+**Rollback.** Keep the feature off and continue ordinary news uploads without the event flag. If a later release fails, restore the prior Worker and retain data for review. Do not reverse migrations automatically.

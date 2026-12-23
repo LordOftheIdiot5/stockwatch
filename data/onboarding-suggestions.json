@@ -1,15 +1,16 @@
 {
  "schema": 1,
- "generated": "2026-12-14T05:56:06+00:00",
+ "generated": "2026-12-23T05:56:12+00:00",
  "windowDays": 90,
  "lookups": 0,
- "notice": "Suggestions only: names found in stored news headlines, resolved through GLEIF and OpenFIGI. Nothing is added until the owner approves it in the onboarding admin.",
+ "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. HQ checks verified legal identities, independent listing status and publication rights before admission.",
  "items": [
   {
    "key": "AMPLITUDE ENERGY",
    "name": "Amplitude Energy Limited",
-   "score": 2.0,
-   "articles": 2,
+   "score": 3.0,
+   "articles": 3,
+   "tickerMentioned": false,
    "coMentioned": [
     "DOFG.OL"
    ],
@@ -25,18 +26,61 @@
      "url": "https://newsweb.oslobors.no/message/686559",
      "published": "2026-11-16",
      "ticker": "DOFG.OL"
+    },
+    {
+     "headline": "East Coast Supply Project subsea services",
+     "url": "https://www.dof.com/news-company-disclosures/dof-group-asa---awarded-subsea-surf-services-contract-in-the-apac-region-by-amplitude-energy-limited",
+     "published": "2026-11-16"
     }
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
+    "registrationStatus": "LAPSED",
     "lei": "261700Y30XMDCWR50Z59",
     "legalName": "AMPLITUDE ENERGY LIMITED",
     "country": "AU",
     "registrationNumber": "096 170 295",
-    "checkedAt": "2026-12-13T03:49:45+00:00",
+    "checkedAt": "2026-12-21T08:03:48+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
-    "status": "listed",
-    "isin": "AU0000361909"
+    "status": "needs_human",
+    "isin": "AU0000361909",
+    "reason": "Current LEI registration required"
+   }
+  },
+  {
+   "key": "ADROIT INFOTECH",
+   "name": "Adroit Infotech Limited",
+   "score": 2.0,
+   "articles": 2,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "SAP.DE"
+   ],
+   "evidence": [
+    {
+     "headline": "Adroit Infotech Ltd receives International Multi-Stream SAP BRIM Implementation & Agile Support Contracts | EquityBulls",
+     "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBjTUhNNEhLcGRIMWVvbVF5Yi1qcGF3V29WWFctWkNYc05rQ2VPZHVWc2RDNFJCTmhrd1lV?oc=5",
+     "published": "2026-12-14",
+     "ticker": "SAP.DE"
+    },
+    {
+     "headline": "Adroit Infotech Limited Wins ₹11.48 Crore SAP BRIM Contracts",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcnFSS2tFNGZQM012dTdCdXpxZVAzSC1ZNEp4cTY3RlQ3MWFlUWpHOHFPclhwY0gzT2tFdWt2blFyOWw2NEZ0MWRfUUJKRDBTME9fTDI1ejRGSEhTV01FZURQY0c2a0ZtOGI3M3NxZ0N6b1RhY3pmczBZcFE5YXBaajFEQlJycGNj?oc=5",
+     "published": "2026-12-14",
+     "ticker": "SAP.DE"
+    }
+   ],
+   "firstSeen": "2026-12-14",
+   "resolution": {
+    "registrationStatus": "ISSUED",
+    "lei": "335800S1CIVTP7GWM592",
+    "legalName": "ADROIT INFOTECH LIMITED",
+    "country": "IN",
+    "registrationNumber": "L72300TG1990PLC011129",
+    "checkedAt": "2026-12-16T00:21:58+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/335800S1CIVTP7GWM592",
+    "status": "needs_human",
+    "reason": "identity or status evidence insufficient"
    }
   },
   {
@@ -44,6 +88,7 @@
    "name": "Thule Marine AS",
    "score": 2.0,
    "articles": 2,
+   "tickerMentioned": false,
    "coMentioned": [
     "NOHAL.OL"
    ],
@@ -64,8 +109,8 @@
    "firstSeen": "2026-12-13",
    "resolution": {
     "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
-    "checkedAt": "2026-12-13T03:49:47+00:00"
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:03:50+00:00"
    }
   },
   {
@@ -73,6 +118,7 @@
    "name": "Aerovel Corporation",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "AIR.PA"
    ],
@@ -87,8 +133,8 @@
    "firstSeen": "2026-12-13",
    "resolution": {
     "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
-    "checkedAt": "2026-12-13T03:49:49+00:00"
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:03:52+00:00"
    }
   },
   {
@@ -96,6 +142,7 @@
    "name": "ALSO Holding AG",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "SIE.DE"
    ],
@@ -109,14 +156,16 @@
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
+    "registrationStatus": "ISSUED",
     "lei": "529900ACS8A6PTQI6141",
     "legalName": "ALSO Holding AG",
     "country": "CH",
     "registrationNumber": "CHE100000259",
-    "checkedAt": "2026-12-13T03:49:51+00:00",
+    "checkedAt": "2026-12-16T00:22:02+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/529900ACS8A6PTQI6141",
-    "status": "listed",
-    "isin": "CH0024590272"
+    "status": "needs_human",
+    "isin": "CH0024590272",
+    "reason": "identity or status evidence insufficient"
    }
   },
   {
@@ -124,6 +173,7 @@
    "name": "American Digital Corporation",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "SAP.DE"
    ],
@@ -138,36 +188,92 @@
    "firstSeen": "2026-12-13",
    "resolution": {
     "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
-    "checkedAt": "2026-12-13T03:49:56+00:00"
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:03:54+00:00"
    }
   },
   {
-   "key": "BENDING SPOONS S P A",
-   "name": "Bending Spoons S.p.A.",
+   "key": "AURORA MINERALS",
+   "name": "AuRORA Minerals Ltd.",
    "score": 1.0,
    "articles": 1,
-   "coMentioned": [
-    "RACE.MI"
-   ],
+   "tickerMentioned": false,
+   "coMentioned": [],
    "evidence": [
     {
-     "headline": "Form 4 Bending Spoons S.p.A.: Luca Ferrari (Director, CEO) For: 20 November",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQVhmRVVPQXdiVVk0b2J1OVlEUFg4Vm5OSloyZlF6c1ZBbk1vSlcxWUhLdVJfeXRNbHd2cV9BM3diN0d4NG1kcnljUFdYOGJ1TWxvS2VoVzdPWTJCZEtpNHBGVUxWUmp0TDVDSTViM1ZCSDNrZ3pBbjllLVo3cVlLcG1hQzRwNktQdDFzOWNzNUFMX0FNR0hickY3UTRzX0ZSX3NaankycHVQVlFPaXZseE9ORkRHX29LVlNwWExZZVQxVHhid0tn?oc=5",
-     "published": "2026-11-23",
-     "ticker": "RACE.MI"
+     "headline": "40% interest in the JOY project venture",
+     "url": "https://amarcresources.com/news-releases/amarc-and-freeport-successfully-complete-2026-joy-copper-gold-district-exploration-program/",
+     "published": "2026-11-12"
     }
    ],
-   "firstSeen": "2026-12-13",
+   "firstSeen": "2026-12-21",
    "resolution": {
-    "lei": "8156003EE5CFCCBBEB31",
-    "legalName": "BENDING SPOONS S.P.A.",
-    "country": "IT",
-    "registrationNumber": "08931860962",
-    "checkedAt": "2026-12-13T03:49:59+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/8156003EE5CFCCBBEB31",
-    "status": "listed",
-    "isin": "IT0005717696"
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T05:56:07+00:00"
+   }
+  },
+  {
+   "key": "BREKER VERIFICATION SYSTEMS",
+   "name": "Breker Verification Systems, Inc.",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Proposed acquisition of semiconductor verification software business",
+     "url": "https://news.siemens.com/en-us/siemens-to-acquire-breker-verification-systems/",
+     "published": "2026-11-17"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:03:58+00:00"
+   }
+  },
+  {
+   "key": "BYD ENERGY STORAGE",
+   "name": "BYD Energy Storage",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Aurora No. 12 battery technology cooperation",
+     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
+     "published": "2026-11-13"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:03:59+00:00"
+   }
+  },
+  {
+   "key": "CHINA MERCHANTS HEAVY INDUSTRY JIANGSU",
+   "name": "China Merchants Heavy Industry (Jiangsu) Co., Ltd.",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Aurora class vessel construction",
+     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
+     "published": "2026-11-13"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:04:00+00:00"
    }
   },
   {
@@ -175,6 +281,7 @@
    "name": "Deca Cables Inc.",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "PRY.MI"
    ],
@@ -188,13 +295,85 @@
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
+    "registrationStatus": "LAPSED",
     "lei": "549300MEQXPY90J6FZ63",
     "legalName": "Deca Cables Inc.",
     "country": "CA",
     "registrationNumber": "1311372",
-    "checkedAt": "2026-12-13T03:50:02+00:00",
+    "checkedAt": "2026-12-21T08:04:02+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/549300MEQXPY90J6FZ63",
-    "status": "unlisted"
+    "status": "needs_human",
+    "reason": "Current LEI registration required"
+   }
+  },
+  {
+   "key": "DELTAMARIN",
+   "name": "Deltamarin",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Aurora vessel design partner",
+     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
+     "published": "2026-11-13"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:04:04+00:00"
+   }
+  },
+  {
+   "key": "DNV",
+   "name": "DNV",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Aurora vessel classification partner",
+     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
+     "published": "2026-11-13"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:04:05+00:00"
+   }
+  },
+  {
+   "key": "EVERLLENCE",
+   "name": "Everllence",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": true,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Aurora main engine",
+     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
+     "published": "2026-11-13"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "registrationStatus": "ISSUED",
+    "lei": "5299004CXTCZTR2LD739",
+    "legalName": "Everllence SE",
+    "country": "DE",
+    "registrationNumber": "HRB 22056",
+    "checkedAt": "2026-12-21T08:04:07+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/5299004CXTCZTR2LD739",
+    "status": "needs_human",
+    "ambiguousSecurities": true,
+    "reason": "Multiple or unresolved securities"
    }
   },
   {
@@ -202,6 +381,7 @@
    "name": "Federated Hermes Inc",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": true,
    "coMentioned": [
     "RMS.PA"
    ],
@@ -215,14 +395,41 @@
    ],
    "firstSeen": "2026-12-13",
    "resolution": {
+    "registrationStatus": "ISSUED",
     "lei": "R05X5UQ874RGFF7HHD84",
     "legalName": "FEDERATED HERMES, INC.",
     "country": "US",
     "registrationNumber": "119660",
-    "checkedAt": "2026-12-13T03:50:06+00:00",
+    "checkedAt": "2026-12-21T08:04:09+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/R05X5UQ874RGFF7HHD84",
     "status": "listed",
-    "isin": "US3142111034"
+    "isin": "US3142111034",
+    "reason": "Identity and status matched. Admission requires a fresh HQ check"
+   },
+   "verification": {
+    "matchHash": "83f3433b98b66f11badb1c0f8a5a3f5ddaab816bc3cf0a6e81f4e0846676a144",
+    "asOf": "2026-12-23T02:46:23Z"
+   }
+  },
+  {
+   "key": "FREEPORT MCMORAN MINERAL PROPERTIES CANADA",
+   "name": "Freeport-McMoRan Mineral Properties Canada Inc.",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Wholly owned Canadian subsidiary",
+     "url": "https://amarcresources.com/news-releases/amarc-and-freeport-successfully-complete-2026-joy-copper-gold-district-exploration-program/",
+     "published": "2026-11-12"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T05:56:14+00:00"
    }
   },
   {
@@ -230,6 +437,7 @@
    "name": "Italian Sea Group S.p.A.",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "TISG.MI"
    ],
@@ -244,8 +452,151 @@
    "firstSeen": "2026-12-13",
    "resolution": {
     "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
-    "checkedAt": "2026-12-13T20:27:08+00:00"
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:04:12+00:00"
+   }
+  },
+  {
+   "key": "KISTEFOS",
+   "name": "Kistefos AS",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": true,
+   "coMentioned": [
+    "SOFF.OL"
+   ],
+   "evidence": [
+    {
+     "headline": "Kistefos AS - rullering av terminer i Solstad Offshore ASA",
+     "url": "https://newsweb.oslobors.no/message/689061",
+     "published": "2026-12-15",
+     "ticker": "SOFF.OL"
+    }
+   ],
+   "firstSeen": "2026-12-16",
+   "resolution": {
+    "registrationStatus": "ISSUED",
+    "lei": "5967007LIEEXZXGL1C83",
+    "legalName": "KISTEFOS AS",
+    "country": "NO",
+    "registrationNumber": "951 408 743",
+    "checkedAt": "2026-12-21T08:04:12+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/5967007LIEEXZXGL1C83",
+    "status": "needs_human",
+    "ambiguousSecurities": true,
+    "reason": "Multiple or unresolved securities"
+   }
+  },
+  {
+   "key": "LIFE FLIGHT NETWORK",
+   "name": "Life Flight Network",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "H135 medical helicopter order",
+     "url": "https://www.airbus.com/en/newsroom/press-releases/2026-10-life-flight-network-orders-five-airbus-h135-helicopters",
+     "published": "2026-10-26"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "registrationStatus": "LAPSED",
+    "lei": "549300II4W8JHIDYUF17",
+    "legalName": "Life Flight Network, LLC",
+    "country": "US",
+    "registrationNumber": null,
+    "checkedAt": "2026-12-21T08:04:15+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/549300II4W8JHIDYUF17",
+    "status": "needs_human",
+    "reason": "Current LEI registration required"
+   }
+  },
+  {
+   "key": "LPX",
+   "name": "LPX Inc",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "AIR.PA"
+   ],
+   "evidence": [
+    {
+     "headline": "LPX Inc launches immersive procedural trainer for the Airbus A321XLR",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb05iLVVFemd4OHBaa0tZWUg4Wk5mSTRCcDk1UnozNVJFN2ZreHNLZTNpcXQ5UzJRRG8zNnloVFJYRXVXWDEzejdVSHpLNVBKanNMZXhVM0gwX20zMlE1enV3ZkhZNV9jdXlEa0VWLWlhaVFuV0xGU0tDV3lBcS11NWxROXBCZWQ2c3JDVnV6U21EaWlJMnRuWkNR?oc=5",
+     "published": "2026-12-16",
+     "ticker": "AIR.PA"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "registrationStatus": "LAPSED",
+    "lei": "254900HJIXQ2JOMEXL76",
+    "legalName": "LPX, Inc.",
+    "country": "US",
+    "registrationNumber": "0032490",
+    "checkedAt": "2026-12-21T08:04:17+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/254900HJIXQ2JOMEXL76",
+    "status": "needs_human",
+    "reason": "Current LEI registration required"
+   }
+  },
+  {
+   "key": "TRAFIKVERKET",
+   "name": "Trafikverket",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Norrbotniabanan railway construction in Skellefteå",
+     "url": "https://www.grk.fi/en/grk-to-deliver-a-new-norrbotniabanan-railway-project-in-skelleftea-contract-value-approximately-eur-60-million/",
+     "published": "2026-12-01"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "registrationStatus": "ISSUED",
+    "lei": "549300SZWUZNW051EX70",
+    "legalName": "Trafikverket",
+    "country": "SE",
+    "registrationNumber": "2021006297",
+    "checkedAt": "2026-12-21T05:56:24+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/549300SZWUZNW051EX70",
+    "status": "needs_human",
+    "reason": "identity or status evidence insufficient"
+   }
+  },
+  {
+   "key": "VERBUND",
+   "name": "VERBUND AG",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": true,
+   "coMentioned": [],
+   "evidence": [
+    {
+     "headline": "Spille wind farm equipment, installation and service",
+     "url": "https://www.nordex-online.com/en/2026/11/nordex-group-to-enter-albania-with-84-mw-order-from-verbund/",
+     "published": "2026-11-09"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "registrationStatus": "ISSUED",
+    "lei": "5299006UDSEJCTTEJS30",
+    "legalName": "VERBUND AG",
+    "country": "AT",
+    "registrationNumber": "76023z",
+    "checkedAt": "2026-12-21T08:04:20+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/5299006UDSEJCTTEJS30",
+    "status": "needs_human",
+    "ambiguousSecurities": true,
+    "reason": "Multiple or unresolved securities"
    }
   },
   {
@@ -253,6 +604,7 @@
    "name": "Viettel Equipment Manufacturing Corporation",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": false,
    "coMentioned": [
     "AIR.PA"
    ],
@@ -264,11 +616,11 @@
      "ticker": "AIR.PA"
     }
    ],
-   "firstSeen": "2026-12-13",
+   "firstSeen": "2026-12-21",
    "resolution": {
     "status": "needs_human",
-    "reason": "no single exact match in GLEIF",
-    "checkedAt": "2026-12-13T03:50:11+00:00"
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:04:22+00:00"
    }
   },
   {
@@ -276,6 +628,7 @@
    "name": "Willis Lease Finance Corporation",
    "score": 1.0,
    "articles": 1,
+   "tickerMentioned": true,
    "coMentioned": [
     "AIR.PA"
    ],
@@ -287,16 +640,97 @@
      "ticker": "AIR.PA"
     }
    ],
-   "firstSeen": "2026-12-13",
+   "firstSeen": "2026-12-21",
    "resolution": {
+    "registrationStatus": "LAPSED",
     "lei": "54930023EP1OE5MKWF89",
     "legalName": "WILLIS LEASE FINANCE CORPORATION",
     "country": "US",
     "registrationNumber": "2870540",
-    "checkedAt": "2026-12-13T03:50:13+00:00",
+    "checkedAt": "2026-12-21T08:04:24+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/54930023EP1OE5MKWF89",
-    "status": "listed",
-    "isin": "US9706461053"
+    "status": "needs_human",
+    "ambiguousSecurities": true,
+    "reason": "Current LEI registration required"
+   }
+  },
+  {
+   "key": "CENTREPOINT ALLIANCE",
+   "name": "Centrepoint Alliance Limited",
+   "score": 0.3,
+   "articles": 1,
+   "tickerMentioned": true,
+   "coMentioned": [
+    "CAF.MC"
+   ],
+   "evidence": [
+    {
+     "headline": "How Has Centrepoint Alliance Limited (ASX:CAF) Grown Its Adviser Network and Earnings?",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVzZ6amh6N3BwdXpuTGVLbk9pQXF3cTV0czBCYlRUUFBjaVZJbW4tTWNMN3d5dUxXYlBiaF9IWVM5c0g3WkVpaXc3eWFzY0owX3dfNFR5QjZuY01SUjJhME9hMGZVZks0LVk4QTJ6S21zZTBSbG1uSXNaZ0hwTVc3ZHpfRVVJNHJ0LWVTMTVyQjJQdXpja29XLWpwSzJseUkyck1ISTNoLWlFY2JFOHpOZTE3bjMwWTM2M2pReQ?oc=5",
+     "published": "2026-12-11",
+     "ticker": "CAF.MC"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:04:28+00:00"
+   }
+  },
+  {
+   "key": "DAMPSKIBSSELSKABET NORDEN A S",
+   "name": "Dampskibsselskabet NORDEN A/S",
+   "score": 0.3,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "DNORD.CO"
+   ],
+   "evidence": [
+    {
+     "headline": "Notification of managers’ and closely related parties’ transactions with Dampskibsselskabet NORDEN A/S’ shares",
+     "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQczMyc0xQUTJiOFpucjlPbEhrMXJLb3RnUEFvS2xhc3hYUERCdlhkU2s0SndPNkRLelZybFhPSEsyS0xIM1VBTjdBeldBeF8wUEMyVTRueWlxV3UyaHFYR3ZjVWFpc0JDVFloaFluc2w5LUsydE9ReEkwYzVtN0FreGJVQWhUZk44LV9ENDFQMmlSNTBzMHhSTkotS1BMNXJpbnNjbXh5X0UzS3pMeWRWRl9mbU9HaEZxSDY3NTlncVRJNmtDUGNydlFxNHp4djdleTlNUTBZOG9vXzRSdjBPUzNOVEhsZWkydGNINjdPUmNTOGNnZTRYOTJfMVBqcE91NTZNZ29yWHBPY0E0VE1vZXpUOU5ZRGU5TW04anZidjVMbk0?oc=5",
+     "published": "2026-12-16",
+     "ticker": "DNORD.CO"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "registrationStatus": "ISSUED",
+    "lei": "529900RGXD3CBR3BRU63",
+    "legalName": "DAMPSKIBSSELSKABET NORDEN A/S",
+    "country": "DK",
+    "registrationNumber": "67758919",
+    "checkedAt": "2026-12-17T05:56:04+00:00",
+    "sourceUrl": "https://search.gleif.org/#/record/529900RGXD3CBR3BRU63",
+    "status": "needs_human",
+    "isin": "DK0060083210",
+    "reason": "identity or status evidence insufficient"
+   }
+  },
+  {
+   "key": "DISCOVERY MINING",
+   "name": "Discovery Mining Ltd.",
+   "score": 0.3,
+   "articles": 1,
+   "tickerMentioned": true,
+   "coMentioned": [
+    "DSV.CO"
+   ],
+   "evidence": [
+    {
+     "headline": "Discovery Mining Ltd. (TSX:DSV) to Acquire About 18% of Galleon Gold in All-Share Deal With Sprott Company",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOajhaR19lbkZncTJPNjJKY1QzVmxhbkJNem5QeGNiSC1UUWphTVFiQ1VzakpUZzNyc1N6TVI4eEYwQnJIT1dNYThyejRzcHFwbm9leU5yVEZFVU0yZWdQQW82ak5meXVNOFl1bUlfN1dlYkxwUWo4Y0tqUzh5a2pxVmIxSnVyRlN5cjRFb0w5QWVRSHpfZFJVUlhfbmlZeldyaVVBVnNfUXRzU2ZuWmQ2anZXRm0zUDNISS1zMEQyTm9VQUhvOGtvR0I3aUk?oc=5",
+     "published": "2026-12-10",
+     "ticker": "DSV.CO"
+    }
+   ],
+   "firstSeen": "2026-12-21",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-21T08:04:30+00:00"
    }
   },
   {
@@ -304,6 +738,7 @@
    "name": "Saputo Inc.",
    "score": 0.3,
    "articles": 1,
+   "tickerMentioned": true,
    "coMentioned": [
     "SAP.DE"
    ],
@@ -315,123 +750,263 @@
      "ticker": "SAP.DE"
     }
    ],
-   "firstSeen": "2026-12-13",
+   "firstSeen": "2026-12-21",
    "resolution": {
+    "registrationStatus": "ISSUED",
     "lei": "549300HH4U1DPY0TBT90",
     "legalName": "SAPUTO INC.",
     "country": "CA",
     "registrationNumber": "283373-5",
-    "checkedAt": "2026-12-13T03:50:32+00:00",
+    "checkedAt": "2026-12-16T00:22:17+00:00",
     "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
-    "status": "listed",
-    "isin": "US8029122046"
+    "status": "needs_human",
+    "isin": "US8029122046",
+    "reason": "identity or status evidence insufficient"
    }
   }
  ],
  "resolutions": {
-  "AMPLITUDE ENERGY": {
-   "lei": "261700Y30XMDCWR50Z59",
-   "legalName": "AMPLITUDE ENERGY LIMITED",
-   "country": "AU",
-   "registrationNumber": "096 170 295",
-   "checkedAt": "2026-12-13T03:49:45+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
-   "status": "listed",
-   "isin": "AU0000361909"
-  },
-  "THULE MARINE": {
+  "DISCOVERY MINING": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-13T03:49:47+00:00"
-  },
-  "AEROVEL": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-13T03:49:49+00:00"
-  },
-  "ALSO": {
-   "lei": "529900ACS8A6PTQI6141",
-   "legalName": "ALSO Holding AG",
-   "country": "CH",
-   "registrationNumber": "CHE100000259",
-   "checkedAt": "2026-12-13T03:49:51+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/529900ACS8A6PTQI6141",
-   "status": "listed",
-   "isin": "CH0024590272"
-  },
-  "AMERICAN DIGITAL": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-13T03:49:56+00:00"
-  },
-  "BENDING SPOONS S P A": {
-   "lei": "8156003EE5CFCCBBEB31",
-   "legalName": "BENDING SPOONS S.P.A.",
-   "country": "IT",
-   "registrationNumber": "08931860962",
-   "checkedAt": "2026-12-13T03:49:59+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/8156003EE5CFCCBBEB31",
-   "status": "listed",
-   "isin": "IT0005717696"
-  },
-  "DECA CABLES": {
-   "lei": "549300MEQXPY90J6FZ63",
-   "legalName": "Deca Cables Inc.",
-   "country": "CA",
-   "registrationNumber": "1311372",
-   "checkedAt": "2026-12-13T03:50:02+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/549300MEQXPY90J6FZ63",
-   "status": "unlisted"
-  },
-  "FEDERATED HERMES": {
-   "lei": "R05X5UQ874RGFF7HHD84",
-   "legalName": "FEDERATED HERMES, INC.",
-   "country": "US",
-   "registrationNumber": "119660",
-   "checkedAt": "2026-12-13T03:50:06+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/R05X5UQ874RGFF7HHD84",
-   "status": "listed",
-   "isin": "US3142111034"
-  },
-  "VIETTEL EQUIPMENT MANUFACTURING": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-13T03:50:11+00:00"
-  },
-  "WILLIS LEASE FINANCE": {
-   "lei": "54930023EP1OE5MKWF89",
-   "legalName": "WILLIS LEASE FINANCE CORPORATION",
-   "country": "US",
-   "registrationNumber": "2870540",
-   "checkedAt": "2026-12-13T03:50:13+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/54930023EP1OE5MKWF89",
-   "status": "listed",
-   "isin": "US9706461053"
+   "checkedAt": "2026-12-21T08:04:30+00:00"
   },
   "CENTREPOINT ALLIANCE": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-13T03:50:20+00:00"
+   "checkedAt": "2026-12-21T08:04:28+00:00"
   },
-  "DISCOVERY MINING": {
+  "WILLIS LEASE FINANCE": {
+   "registrationStatus": "LAPSED",
+   "lei": "54930023EP1OE5MKWF89",
+   "legalName": "WILLIS LEASE FINANCE CORPORATION",
+   "country": "US",
+   "registrationNumber": "2870540",
+   "checkedAt": "2026-12-21T08:04:24+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/54930023EP1OE5MKWF89",
+   "status": "needs_human",
+   "ambiguousSecurities": true,
+   "reason": "Incomplete instrument mapping"
+  },
+  "VIETTEL EQUIPMENT MANUFACTURING": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-13T03:50:21+00:00"
+   "checkedAt": "2026-12-21T08:04:22+00:00"
   },
-  "SAPUTO": {
-   "lei": "549300HH4U1DPY0TBT90",
-   "legalName": "SAPUTO INC.",
-   "country": "CA",
-   "registrationNumber": "283373-5",
-   "checkedAt": "2026-12-13T03:50:32+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
-   "status": "listed",
-   "isin": "US8029122046"
+  "VERBUND": {
+   "registrationStatus": "ISSUED",
+   "lei": "5299006UDSEJCTTEJS30",
+   "legalName": "VERBUND AG",
+   "country": "AT",
+   "registrationNumber": "76023z",
+   "checkedAt": "2026-12-21T08:04:20+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/5299006UDSEJCTTEJS30",
+   "status": "needs_human",
+   "ambiguousSecurities": true,
+   "reason": "Multiple share identifiers"
+  },
+  "LPX": {
+   "registrationStatus": "LAPSED",
+   "lei": "254900HJIXQ2JOMEXL76",
+   "legalName": "LPX, Inc.",
+   "country": "US",
+   "registrationNumber": "0032490",
+   "checkedAt": "2026-12-21T08:04:17+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/254900HJIXQ2JOMEXL76",
+   "status": "needs_human",
+   "reason": "Listing status needs independent evidence"
+  },
+  "LIFE FLIGHT NETWORK": {
+   "registrationStatus": "LAPSED",
+   "lei": "549300II4W8JHIDYUF17",
+   "legalName": "Life Flight Network, LLC",
+   "country": "US",
+   "registrationNumber": null,
+   "checkedAt": "2026-12-21T08:04:15+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/549300II4W8JHIDYUF17",
+   "status": "needs_human",
+   "reason": "GLEIF has no registration number"
+  },
+  "KISTEFOS": {
+   "registrationStatus": "ISSUED",
+   "lei": "5967007LIEEXZXGL1C83",
+   "legalName": "KISTEFOS AS",
+   "country": "NO",
+   "registrationNumber": "951 408 743",
+   "checkedAt": "2026-12-21T08:04:12+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/5967007LIEEXZXGL1C83",
+   "status": "needs_human",
+   "ambiguousSecurities": true,
+   "reason": "Incomplete instrument mapping"
   },
   "ITALIAN SEA GROUP S P A": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-13T20:27:08+00:00"
+   "checkedAt": "2026-12-21T08:04:12+00:00"
+  },
+  "FEDERATED HERMES": {
+   "registrationStatus": "ISSUED",
+   "lei": "R05X5UQ874RGFF7HHD84",
+   "legalName": "FEDERATED HERMES, INC.",
+   "country": "US",
+   "registrationNumber": "119660",
+   "checkedAt": "2026-12-21T08:04:09+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/R05X5UQ874RGFF7HHD84",
+   "status": "listed",
+   "isin": "US3142111034"
+  },
+  "EVERLLENCE": {
+   "registrationStatus": "ISSUED",
+   "lei": "5299004CXTCZTR2LD739",
+   "legalName": "Everllence SE",
+   "country": "DE",
+   "registrationNumber": "HRB 22056",
+   "checkedAt": "2026-12-21T08:04:07+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/5299004CXTCZTR2LD739",
+   "status": "needs_human",
+   "ambiguousSecurities": true,
+   "reason": "Incomplete instrument mapping"
+  },
+  "DNV": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:04:05+00:00"
+  },
+  "DELTAMARIN": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:04:04+00:00"
+  },
+  "DECA CABLES": {
+   "registrationStatus": "LAPSED",
+   "lei": "549300MEQXPY90J6FZ63",
+   "legalName": "Deca Cables Inc.",
+   "country": "CA",
+   "registrationNumber": "1311372",
+   "checkedAt": "2026-12-21T08:04:02+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/549300MEQXPY90J6FZ63",
+   "status": "needs_human",
+   "reason": "Listing status needs independent evidence"
+  },
+  "CHINA MERCHANTS HEAVY INDUSTRY JIANGSU": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:04:00+00:00"
+  },
+  "BYD ENERGY STORAGE": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:03:59+00:00"
+  },
+  "BREKER VERIFICATION SYSTEMS": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:03:58+00:00"
+  },
+  "AMERICAN DIGITAL": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:03:54+00:00"
+  },
+  "AEROVEL": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:03:52+00:00"
+  },
+  "THULE MARINE": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:03:50+00:00"
+  },
+  "AMPLITUDE ENERGY": {
+   "registrationStatus": "LAPSED",
+   "lei": "261700Y30XMDCWR50Z59",
+   "legalName": "AMPLITUDE ENERGY LIMITED",
+   "country": "AU",
+   "registrationNumber": "096 170 295",
+   "checkedAt": "2026-12-21T08:03:48+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
+   "status": "listed",
+   "isin": "AU0000361909"
+  },
+  "TRAFIKVERKET": {
+   "registrationStatus": "ISSUED",
+   "lei": "549300SZWUZNW051EX70",
+   "legalName": "Trafikverket",
+   "country": "SE",
+   "registrationNumber": "2021006297",
+   "checkedAt": "2026-12-21T05:56:24+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/549300SZWUZNW051EX70",
+   "status": "needs_human",
+   "reason": "Listing status needs independent evidence"
+  },
+  "FREEPORT MCMORAN MINERAL PROPERTIES CANADA": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T05:56:14+00:00"
+  },
+  "AURORA MINERALS": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T05:56:07+00:00"
+  },
+  "DAMPSKIBSSELSKABET NORDEN A S": {
+   "registrationStatus": "ISSUED",
+   "lei": "529900RGXD3CBR3BRU63",
+   "legalName": "DAMPSKIBSSELSKABET NORDEN A/S",
+   "country": "DK",
+   "registrationNumber": "67758919",
+   "checkedAt": "2026-12-17T05:56:04+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/529900RGXD3CBR3BRU63",
+   "status": "listed",
+   "isin": "DK0060083210"
+  },
+  "SAPUTO": {
+   "registrationStatus": "ISSUED",
+   "lei": "549300HH4U1DPY0TBT90",
+   "legalName": "SAPUTO INC.",
+   "country": "CA",
+   "registrationNumber": "283373-5",
+   "checkedAt": "2026-12-16T00:22:17+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/549300HH4U1DPY0TBT90",
+   "status": "listed",
+   "isin": "US8029122046"
+  },
+  "ALSO": {
+   "registrationStatus": "ISSUED",
+   "lei": "529900ACS8A6PTQI6141",
+   "legalName": "ALSO Holding AG",
+   "country": "CH",
+   "registrationNumber": "CHE100000259",
+   "checkedAt": "2026-12-16T00:22:02+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/529900ACS8A6PTQI6141",
+   "status": "listed",
+   "isin": "CH0024590272"
+  },
+  "ADROIT INFOTECH": {
+   "registrationStatus": "ISSUED",
+   "lei": "335800S1CIVTP7GWM592",
+   "legalName": "ADROIT INFOTECH LIMITED",
+   "country": "IN",
+   "registrationNumber": "L72300TG1990PLC011129",
+   "checkedAt": "2026-12-16T00:21:58+00:00",
+   "sourceUrl": "https://search.gleif.org/#/record/335800S1CIVTP7GWM592",
+   "status": "needs_human",
+   "reason": "Listing status needs independent evidence"
+  },
+  "AARSLEFF HOLDING A S": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-21T08:04:27+00:00"
   }
- }
+ },
+ "cycle": {
+  "date": "2026-12-23",
+  "eligible": 28,
+  "deferred": 0,
+  "after": "",
+  "lookupAfter": ""
+ },
+ "registryPayloadHash": "241c52365fdbf08e8dba4a903f67bce06076ee58e727426e8727b27052f54971",
+ "registryGeneration": 52
 }

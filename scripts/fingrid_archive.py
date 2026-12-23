@@ -168,7 +168,7 @@ def write(env, d1, storage, writer, read=read_pin, now=None, pins=PINS):
     manifest, manifest_sha, payloads, sources = plan(read, pins)
     if not approved(env, manifest_sha):
         raise ValueError("C08 approval gate")
-    if d1.state() != "fingrid-indexed":
+    if d1.state() not in ("fingrid-indexed", "archive-indexed"):
         raise ValueError("D1 schema is not fingrid-indexed; apply 0005 first")
     entries = manifest["objects"]
     client = storage()
@@ -288,7 +288,7 @@ def run_deltas(env, d1, storage, writer, fetcher, head=energy_head, read=read_he
     """fetcher(client) -> fetch(key, max_bytes). d1 needs state(), month_rows(month), insert(), select()."""
     if not deltas_enabled(env):
         raise ValueError("C08d delta gate")
-    if d1.state() != "fingrid-indexed":
+    if d1.state() not in ("fingrid-indexed", "archive-indexed"):
         raise ValueError("D1 schema is not fingrid-indexed")
     now = now or datetime.now(timezone.utc)
     commit = head()
@@ -346,7 +346,7 @@ class D1Index:
     def __init__(self, env):
         from d1_archive_canary_cf01 import api, resolve, execute, q, classify_schema, ROOT, SCHEMA_QUERY
         self.q, self.classify, self.root, self.schema_query = q, classify_schema, ROOT, SCHEMA_QUERY
-        account, ident, read_token, write_token = resolve(env)
+        account, ident, read_token, write_token = resolve(env, incremental=deltas_enabled(env))
         self.read = lambda queries: execute(api, account, ident, read_token, queries)
         self.mutate = lambda queries: execute(api, account, ident, write_token, queries)
 

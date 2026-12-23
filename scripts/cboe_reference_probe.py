@@ -33,3 +33,20 @@ def main():
     if len(raw)>LIMIT:raise ValueError("size limit")
     print("CBOE_REFERENCE "+json.dumps(inspect(raw,expected),sort_keys=True))
 if __name__=="__main__":main()
+
+DXE_URL = "https://accounteu.cboe.com/dxe/market_data/symbol_listing/csv/"
+
+
+def dxe_index(raw, as_of):
+    """Use the EU symbol file only. No RIC, indicative prices or prior close fields."""
+    from collections import Counter
+    from datetime import date
+    if not 0 < len(raw) <= LIMIT:
+        raise ValueError("symbol file size")
+    meta = inspect(raw, set())
+    if meta["warningPresent"] or date.fromisoformat(meta["fileDate"]) != as_of:
+        raise ValueError("unconfirmed DXE reference date")
+    stream = io.StringIO(raw.decode("utf-8-sig"), newline="")
+    stream.readline()
+    return Counter((r["isin"], r["mic"], r["currency"]) for r in csv.DictReader(stream, strict=True)
+                   if r["live"] == "t" and r["asset_class"] == "EQTY" and valid_isin(r["isin"]))

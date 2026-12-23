@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone, date
 from pathlib import Path
 
-from price_freshness import comparison_date, price_quality
+from price_freshness import SESSION_BASIS, comparison_date, price_quality, completed_quality, coverage_date
 from source_entitlements_v102 import validate as validate_entitlements
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,8 +48,16 @@ def build(coverage, signals, health, entitlements):
         raise ValueError("Scanner time must have timezone")
     if signals["generated"] != coverage.get("generated"):
         raise ValueError("Directory snapshot must use exact same scan generation")
-    target = comparison_date(scan_timestamp)
     price_health = health.get("priceFreshness") or {}
+    # Replay old published snapshots with their original comparison rules.
+    if price_health.get("basis") not in (None, SESSION_BASIS):
+        raise ValueError("Unknown price coverage basis")
+    venue_check = price_health.get("basis") == SESSION_BASIS
+    target = coverage_date(signals, scan_timestamp) if venue_check else comparison_date(scan_timestamp)
+
+    def quality_for(row):
+        return completed_quality(row, target, scan_timestamp) if venue_check else price_quality(row, target)
+
     if price_health.get("comparisonDate") != target:
         raise ValueError("Source quality day differs from directory scan day")
 
@@ -110,7 +118,7 @@ def build(coverage, signals, health, entitlements):
                 slot["historyMissing"] += 1
         quality = None
         if group == "monitored":
-            quality = price_quality(quote_by_id[ident], target)
+            quality = quality_for(quote_by_id[ident])
             c["monitored"+quality.capitalize()] += 1
             counts["monitored"+quality.capitalize()] += 1
         reasons = []
@@ -144,7 +152,7 @@ def build(coverage, signals, health, entitlements):
     expected_quality = dict(price_health.get("equities") or {})
     all_quotes = {r.get("ticker"): r for r in signals["companies"] if r.get("ticker")}
     for ident in onboarded:  # the daily health counts every watchlist row, onboarded ones included
-        key = price_quality(all_quotes.get(ident), target)
+        key = quality_for(all_quotes.get(ident))
         if isinstance(expected_quality.get(key), int):
             expected_quality[key] -= 1
     for key in ("comparable", "older", "unconfirmed", "no_volume", "unavailable"):

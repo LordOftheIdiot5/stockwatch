@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-14T02:42:48Z",
+ "generated": "2026-12-22T04:46:19Z",
  "source": "data/instrument-directory.json (OpenFIGI reference records)",
  "notice": "Exchange code from the ticker suffix; FIGI only when one OpenFIGI common-stock record has the same exchange and ticker and a matching company name. No ISIN is inferred here.",
  "matched": [
@@ -205,16 +205,6 @@
    "match": "exact_mic_ticker_and_name"
   },
   {
-   "listingId": "CADLR.OL",
-   "mic": "XOSL",
-   "figi": "BBG00Y3JQ2N2",
-   "compositeFIGI": "BBG006YGRS20",
-   "shareClassFIGI": "BBG006YGRS39",
-   "directoryName": "CADELER A/S",
-   "directoryTicker": "CADLR",
-   "match": "exact_mic_ticker_and_name"
-  },
-  {
    "listingId": "CAMX.ST",
    "mic": "XSTO",
    "figi": "BBG00BH3V452",
@@ -222,6 +212,16 @@
    "shareClassFIGI": "BBG00732K0F7",
    "directoryName": "CAMURUS AB",
    "directoryTicker": "CAMX",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
+   "listingId": "CDLR.OL",
+   "mic": "XOSL",
+   "figi": "BBG02625CTN8",
+   "compositeFIGI": "BBG025BH8089",
+   "shareClassFIGI": "BBG025BH80B5",
+   "directoryName": "CADELER PLC",
+   "directoryTicker": "CDLR",
    "match": "exact_mic_ticker_and_name"
   },
   {
@@ -275,6 +275,16 @@
    "match": "exact_mic_ticker_and_name"
   },
   {
+   "listingId": "EIOF.OL",
+   "mic": "XOSL",
+   "figi": "BBG000CQCPY2",
+   "compositeFIGI": "BBG000CQCPJ9",
+   "shareClassFIGI": "BBG001SM4F28",
+   "directoryName": "EIDESVIK OFFSHORE ASA",
+   "directoryTicker": "EIOF",
+   "match": "exact_mic_ticker_and_name"
+  },
+  {
    "listingId": "EKTA-B.ST",
    "mic": "XSTO",
    "figi": "BBG000BH56D6",
@@ -292,16 +302,6 @@
    "shareClassFIGI": "BBG001S63ND5",
    "directoryName": "ESSILORLUXOTTICA",
    "directoryTicker": "EL",
-   "match": "exact_mic_ticker_and_name"
-  },
-  {
-   "listingId": "ELLOS.ST",
-   "mic": "XSTO",
-   "figi": "BBG023DTM8R2",
-   "compositeFIGI": "BBG023DTM8Q3",
-   "shareClassFIGI": "BBG007K9RXQ2",
-   "directoryName": "ELLOS 3 AB",
-   "directoryTicker": "ELLOS",
    "match": "exact_mic_ticker_and_name"
   },
   {
@@ -1112,6 +1112,11 @@
    "reason": "venue_not_in_directory"
   },
   {
+   "listingId": "ALAB",
+   "mic": "XNAS",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "APRILA.NOTC",
    "mic": "NOTC",
    "reason": "venue_not_in_directory"
@@ -1135,6 +1140,11 @@
    "listingId": "BLUE.ST",
    "mic": "XSTO",
    "reason": "no_directory_record"
+  },
+  {
+   "listingId": "BSP",
+   "mic": "XNAS",
+   "reason": "venue_not_in_directory"
   },
   {
    "listingId": "CAF.MC",
@@ -1162,14 +1172,14 @@
    "reason": "venue_not_in_directory"
   },
   {
-   "listingId": "EIOF.OL",
-   "mic": "XOSL",
-   "reason": "name_mismatch"
-  },
-  {
    "listingId": "ELI.BR",
    "mic": "XBRU",
    "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "ELLOS.ST",
+   "mic": "XSTO",
+   "reason": "name_mismatch"
   },
   {
    "listingId": "ELT.XWAR",
@@ -1272,6 +1282,11 @@
    "reason": "no_directory_record"
   },
   {
+   "listingId": "NET",
+   "mic": "XNYS",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "NVDA",
    "mic": "XNAS",
    "reason": "venue_not_in_directory"
@@ -1327,6 +1342,11 @@
    "reason": "venue_not_in_directory"
   },
   {
+   "listingId": "RKLB",
+   "mic": "XNAS",
+   "reason": "venue_not_in_directory"
+  },
+  {
    "listingId": "RMDX.XNGM",
    "mic": "XNGM",
    "reason": "venue_not_in_directory"
@@ -1354,6 +1374,11 @@
   {
    "listingId": "SRAIL.SW",
    "mic": "XSWX",
+   "reason": "venue_not_in_directory"
+  },
+  {
+   "listingId": "TEM",
+   "mic": "XNAS",
    "reason": "venue_not_in_directory"
   },
   {
@@ -1398,8 +1423,8 @@
   }
  ],
  "coverage": {
-  "listings": 173,
-  "mic": 173,
+  "listings": 178,
+  "mic": 178,
   "figi": 105
  }
 }

@@ -18,6 +18,7 @@ import json
 import os
 import re
 import statistics
+from collections import Counter
 import sys
 import unicodedata
 from datetime import datetime, timezone
@@ -28,9 +29,9 @@ import feed                                                      # noqa: E402
 import sources                                                   # noqa: E402
 import translate as translate_module                              # noqa: E402
 from translate import Translator                                  # noqa: E402
-from last_known import load,company_row,context_rows
+from last_known import load,company_row,context_rows,dated,numeric,recover_previous
 import source_telemetry                                            # noqa: E402
-from price_freshness import comparison_date,price_quality,completed_market_baseline
+from price_freshness import comparison_date,price_quality,market_session_baseline,venue_completed_date,prior_comparison_date
 from news_quality import identity_evidence
 from price_quality_diagnostics import outcome as price_outcome,summarize as price_diagnostics
 from venue_session_probe import SessionProbe
@@ -91,6 +92,20 @@ ROUTINE = (
 
 def is_routine(title: str) -> bool:
     lowered = title.lower()
+    # Ownership-threshold and PDMR notices are material even though their
+    # generic filing labels contain routine markers such as "flagging" or
+    # "mandatory notification". Keep these in the regulated-disclosure feed.
+    ownership_or_pdmr = any(marker in lowered for marker in (
+        "major holding", "major holdings", "notification of major holdings",
+        "major shareholder notification", "flagging notification", "flaggemelding",
+        "melding om flaggepliktig", "flaggningsmeddelande", "storaktionærmeddelelse",
+        "liputusilmoitus", "ilmoitus huomattavasta omistusosuudesta",
+        "primary insider", "pdmr", "person discharging managerial responsibilities",
+        "primærinnsider", "primarinnsider", "primärinsider",
+        "mandatory notification of trade by primary insider",
+    ))
+    if ownership_or_pdmr:
+        return False
     return any(marker in lowered for marker in ROUTINE)
 
 
@@ -115,6 +130,11 @@ def score(bars: list[dict]) -> dict | None:
         return None
 
     latest, prior = bars[-1], bars[-2]
+    # Both prices come from adjacent bars in the very same listing response.
+    # Never reverse-engineer a close from rounded percentages or spark points.
+    if (any(not dated(b.get("date")) or not numeric(b.get("close")) or b["close"] <= 0
+            for b in (latest, prior)) or prior["date"] >= latest["date"]):
+        return None
     history = bars[-(BASELINE_DAYS + 1):-1]
 
     volumes = [b["volume"] for b in history if b["volume"]]
@@ -131,7 +151,8 @@ def score(bars: list[dict]) -> dict | None:
 
     return {
         "date": latest["date"],
-        "close": round(latest["close"], 4),
+        "close": latest["close"],
+        "previous": {"date": prior["date"], "close": prior["close"]},
         "changePct": round(change * 100, 2),
         "sigma": round(z, 2),
         "volume": latest["volume"],
@@ -365,6 +386,35 @@ def filing_entry(item, watchlist):
     return None, None
 
 
+def market_baseline(companies, previous, now):
+    """Headline market move: (median, sample size, session, carried-from).
+
+    While the day's sessions are still open the rows already carry intraday
+    bars, so the last completed session has too few rows of its own. Then the
+    previous scan's baseline is kept when it is for exactly that session,
+    marked with the scan it came from; otherwise the move stays missing.
+    """
+    market, size, session = market_session_baseline(companies, now)
+    days = Counter(venue_completed_date(x.get("exchange"), now) for x in companies if x.get("exchange"))
+    expected = max(days, key=lambda d: (days[d], d)) if days else comparison_date(now)
+    if market is not None and session == expected:
+        return market, size, session, None
+    prior_pct = previous.get("marketPct")
+    if (type(prior_pct) in (int, float) and previous.get("marketComparisonDate") == expected
+            and isinstance(previous.get("marketSampleSize"), int) and previous["marketSampleSize"] >= 10):
+        return prior_pct, previous["marketSampleSize"], expected, previous.get("marketBaselineCarriedFrom") or previous.get("generated")
+    return None, size if session == expected else 0, expected, None
+
+
+def reference_symbols(root):
+    """Only attach reviewed links to unchanged registry records. No quote requests."""
+    rows = load(root / "data" / "listing-coverage-v1.json").get("records", [])
+    known = {r["id"]: r for r in rows}
+    refs = json.loads((root / "scripts" / "reference-symbols.json").read_text(encoding="utf8"))
+    return {r["listingId"]: {k: v for k, v in r.items() if k != "listingId"} for r in refs
+            if all(known.get(r["listingId"], {}).get(k) == r[k] for k in ("name", "mic"))}
+
+
 def main() -> int:
     config = json.loads((ROOT / "watchlist.json").read_text(encoding="utf-8"))
     watchlist = config["tickers"]
@@ -379,6 +429,7 @@ def main() -> int:
     companies: list[dict] = []
     previous=load(OUT_PATH)
     prior={r["ticker"]:r for r in previous.get("companies",[]) if r.get("ticker")}
+    close_seeds=load(ROOT / "scripts" / "previous-close-seeds.json")
     movement_seeds=load(ROOT / "scripts" / "last-valid-movement-seeds.json")
     stamp=now.isoformat(timespec="seconds")
     price_reasons={}
@@ -396,21 +447,34 @@ def main() -> int:
         except Exception as error:
             price_error=True
             print(f"  ! {entry['ticker']}: {type(error).__name__}")
+        if fresh:
+            fresh["sessionComplete"] = fresh["date"] <= venue_completed_date(fresh["exchange"], now)
+            # Keep intraday quotes intact. Record only the date of the independently
+            # checked prior movement, never another price series.
+            if not fresh["sessionComplete"]:
+                prior_day = prior_comparison_date(data["bars"])
+                if prior_day:
+                    fresh["priorComparisonDate"] = prior_day
         chosen=company_row(entry,fresh,prior.get(entry["ticker"]),now.date().isoformat(),stamp,previous.get("generated"),movement_seeds.get(entry["ticker"]))
+        recover_previous(chosen, close_seeds.get(entry["ticker"]))
         companies.append(chosen)
         price_reasons[entry["ticker"]]=price_outcome(entry,data,measured,prior.get(entry["ticker"]),chosen,price_error)
         session_probe.add(entry,data,measured,chosen,price_reasons[entry["ticker"]])
 
     # The market baseline is the watchlist's own median move. If everything is
     # up three percent, a stock up four has moved one - and that is what counts.
-    market, sample_size = completed_market_baseline(companies,now)
+    # Each row counts on the session its own venue has completed (see
+    # price_freshness.VENUE_CLOSE); sessions are never pooled.
+    market, sample_size, market_session, market_carried = market_baseline(companies,previous,now)
     target = comparison_date(now)
-    print(f"  comparable market baseline: {market}, {sample_size} observations on {target}")
+    print(f"  comparable market baseline: {market}, {sample_size} observations on {market_session}")
 
     alerts: list[dict] = []
     for row in companies:
         comparable = price_quality(row,target)=="comparable"
-        eligible = comparable and market is not None
+        # Excess moves only against a baseline from the alert gate's own
+        # session: a row is never compared with another day's median.
+        eligible = comparable and market is not None and market_session == target
         row["marketPct"] = round(market,2) if eligible else None
         row["excessPct"] = round(row["changePct"]-market,2) if eligible else None
         sigma_day = abs(row["changePct"]/row["sigma"]) if row.get("sigma") and row.get("changePct") is not None else 0
@@ -642,10 +706,12 @@ def main() -> int:
         "tickers": len(watchlist),
         "marketPct": round(market, 2) if market is not None else None,
         "marketSampleSize": sample_size,
-        "marketComparisonDate": target,
+        "marketComparisonDate": market_session or target,
+        **({"marketBaselineCarriedFrom": market_carried} if market_carried else {}),
         "priceDiagnostics": {**price_diagnostics(companies,price_reasons,target), "venueSessionProbe": session_probe.result()},
         "languages": sorted({l for _, ls in queries for l in ls}),
         "companies": companies,
+        "referenceSymbols": reference_symbols(ROOT),
         "alerts": sorted(alerts, key=lambda a: (
             not a["fresh"], a["kind"], -(a.get("material") or 0)
         ))[:MAX_ALERTS_SHOWN],
