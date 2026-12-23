@@ -35,7 +35,8 @@ function newsRows(d) {
 }
 function displayLink(u) {
   const mic = u.mic || "";
-  if (["XSTO", "XCSE", "XHEL"].includes(mic) || ["Stockholm", "Copenhagen", "Helsinki"].includes(u.venue)) return DISPLAY + ({ Stockholm: "XSTO", Copenhagen: "XCSE", Helsinki: "XHEL" }[u.venue] || mic);
+  // NASDAQ-PAUSED: the Nasdaq Nordic collector is paused (no observations), so
+  // XSTO/XCSE/XHEL listings link to the combined coverage page instead.
   if (["XOSL", "XPAR", "XAMS", "XBRU", "XMIL", "XDUB", "XLIS"].includes(mic) || ["Oslo", "Paris", "Amsterdam", "Brussels", "Milan", "Irish"].includes(u.venue)) return DISPLAY + "euronext";
   if (u.venue === "London") return DISPLAY + "lseg";
   return DISPLAY + "coverage-expanded";
