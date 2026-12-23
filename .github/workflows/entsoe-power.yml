@@ -6,7 +6,7 @@
 # probe=true, and on pull requests, it only collects and prints a summary: nothing is written or published.
 # It also collects data/entsoe-open.json when the previous UTC day is still missing after 07:00 UTC: open-data.yml
 # runs only Monday to Friday, so Friday and Saturday would otherwise be lost.
-# Every three hours it also refreshes data/entsoe-outages-v1.json (plant units and main lines out of service).
+# Every three hours it also refreshes data/entsoe-outages-v1.json (main power lines out of service).
 name: ENTSO-E power backup
 on:
   schedule:
