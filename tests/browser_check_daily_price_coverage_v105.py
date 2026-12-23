@@ -37,7 +37,7 @@ def main():
                 assert root.locator(".sw105-table tbody tr").count() >= 10
                 assert page.locator("#marketCoverage").count() == 1
                 assert page.locator("#venuePriceEvidence").count() == 1
-                assert page.locator('a[href="data/daily-price-recovery-v105.json"]').count() == 1
+                assert page.locator('a[href="data/daily-price-recovery-v105.json"]').count() == 0  # unpublished operator queue (B6)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
                 assert not errors, errors
                 output = ROOT / "workspace-previews"
