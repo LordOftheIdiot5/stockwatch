@@ -1,25 +1,13 @@
 // Stockwatch overview v2 (preview). Reads the same public data files as the classic overview.
+import { sessionLabel, sessionDate, validSession, selectQuote, eodRows, priceText, priced, companyUrl } from "./common-v2.js?v=2h10";
 const FILES = {
   signals: "data/signals.json", context: "data/context.json", econ: "data/economic-feeds.json",
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",
   catalog: "data/dataset-catalog.json", news: "data/news-latest.json", open: "data/open-data.json",
-  listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", newsU: "data/news-universe/latest.json", ms: "data/marketstack-closes-v1.json", cb: "data/cboe-eod-closes-v1.json",
+  listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", newsU: "data/news-universe/latest.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", us: "data/us-closes-v1.json", no: "data/nordic-closes-v1.json", as: "data/asia-closes-v1.json", ca: "data/canada-closes-v1.json", hr: "data/croatia-closes-v1.json", ni: "data/india-closes-v1.json", cb: "data/cboe-eod-closes-v1.json",
   watch: "watchlist.json", onboard: "data/onboarding-registry.json",
-  coverage: "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2",
 };
 const $ = (id) => document.getElementById(id);
-// End-of-day closes for listings the hourly scan does not price, newest per listing, with their source
-// (same as eodRows in sw2/common-v2.js): Cboe Europe (End of Day Data, Cboe named) and Marketstack.
-function eodRows(d) {
-  const by = new Map();
-  for (const [doc, src] of [[d.ms, "Marketstack"], [d.cb, "Cboe Europe"]]) for (const r of doc?.rows || []) {
-    if (!r || typeof r.listingId !== "string" || !Number.isFinite(r.close)) continue;
-    const o = by.get(r.listingId);
-    if (!o || o.date < r.date) by.set(r.listingId, { ...r, src });
-  }
-  return [...by.values()];
-}
-
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : null);
 const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -28,10 +16,10 @@ const pct = (v, d = 1) => (num(v) === null ? "–" : (v > 0 ? "+" : v < 0 ? "−
 const day = (iso) => { const t = Date.parse(iso); return Number.isNaN(t) ? "" : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); };
 const longDay = (iso) => { const t = Date.parse(iso); return Number.isNaN(t) ? "" : new Date(t).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
-const companyUrl = (t) => "company.html?ticker=" + encodeURIComponent(t);
+
 
 async function load(path) {
-  try { const r = await fetch(path, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch { return null; }
+  try { const r = await fetch(path, { cache: "no-cache", signal: AbortSignal.timeout(path.startsWith("https:") ? 3500 : 15000) }); return r.ok ? await r.json() : null; } catch { return null; }
 }
 
 // Diverging colour: orange (down) – neutral – blue (up), saturating at ±3%.
@@ -55,17 +43,9 @@ const hideTip = () => { tip.hidden = true; };
 /* ---------- hero ---------- */
 // The scan's own comparison date is the last *closed* session; during a trading day most companies
 // already carry today's (delayed) price. Use the newest date that most companies have a price for.
-function sessionDate(s) {
-  const count = new Map();
-  for (const c of s?.companies || []) if (c.date && num(c.changePct) !== null) count.set(c.date, (count.get(c.date) || 0) + 1);
-  const total = [...count.values()].reduce((a, b) => a + b, 0);
-  const dates = [...count].sort((a, b) => b[0].localeCompare(a[0]));
-  const major = dates.find(([, n]) => n >= total * 0.3);
-  return major ? major[0] : s?.marketComparisonDate;
-}
 function compared(s) {
   const date = sessionDate(s);
-  return s.companies.filter((c) => num(c.changePct) !== null && (!date || c.date === date));
+  return date ? s.companies.filter(c => num(c.changePct) !== null && c.date === date && c.priceStatus !== "unavailable") : [];
 }
 function sectorStats(rows) {
   const by = new Map();
@@ -83,66 +63,128 @@ function registryIds(d) {
   }
   return ids;
 }
-// Companies added through admin onboarding: listed ones are watchlist rows the hourly sync marks
-// with "onboarding"; unlisted ones come from the sync's registry snapshot.
-function onboarded(d, ids) {
-  const listed = (d.watch?.tickers || []).filter((x) => typeof x?.ticker === "string" && x.onboarding && !(ids && ids.has(x.ticker)));
-  const unlisted = (d.onboard?.added || []).filter((x) => x?.kind === "unlisted" && x.status === "enabled").length;
-  return { listed, unlisted, n: listed.length + unlisted };
+function trackedCompanies(snapshot) {
+  const c = snapshot?.companyCoverage;
+  if (snapshot?.schema !== 1 || c?.schema !== 1 || !Number.isSafeInteger(snapshot.generation) ||
+      c.generation !== snapshot.generation || ![c.listed,c.unlisted,c.total].every(n => Number.isSafeInteger(n) && n > 0) ||
+      c.listed + c.unlisted !== c.total) return null;
+  return c.total;
 }
 function overviewKpis(d, rows, s) {
-  const ids = registryIds(d);
-  const base = ids === null ? null : ids.size;
-  const added = onboarded(d, ids);
-  const total = base === null ? null : base + added.n;
-  const c = d.coverage;
-  const cov = c && Number.isSafeInteger(c.universe) && c.universe >= 0 && Number.isSafeInteger(c.covered) && c.covered >= 0 && c.covered <= c.universe ? c : null;
-  const priceNote = cov
-    ? total === null ? `${nf(cov.covered)} priced · coverage service: ${nf(cov.universe)} listings; registry unavailable`
-      : cov.universe !== base ? `${nf(cov.covered)} priced · coverage service: ${nf(cov.universe)} listings (different registry count)`
-      : `${nf(cov.covered)} priced by exchange sources`
-    : "Exchange price coverage unavailable";
+  const total = trackedCompanies(d.onboard);
   const h = d.health || {}, nq = h.newsQuality || {};
   const filings = d.sec || d.nasdaq ? (d.sec?.items?.length || 0) + (d.nasdaq?.items?.length || 0) : null;
   const series = d.econ || d.open ? (d.econ?.series?.length || 0) + (d.open?.series?.length || 0) : null;
+  const unusual = rows.some(c => num(c.excessSigma ?? c.sigma) !== null) ? rows.filter((c) => Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 2).length : null;
+  const alerts = s ? s.alertsTotal ?? s.alerts?.length ?? null : null;
+  const stored = nq.total ?? d.news?.totalStored ?? null;
+  const day2 = { freshHours: 26, oldHours: 80 };
+  const filingFeed = [d.sec, d.nasdaq].filter((x) => x?.generated).sort((a, b) => String(b.generated).localeCompare(String(a.generated)))[0];
   const kpis = [
-    ["Companies tracked", nf(total), added.n ? `${priceNote} · ${nf(added.n)} added through onboarding` : priceNote],
-    ["Unusual moves", nf(s ? rows.filter((c) => Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 2).length : null), "2σ or more today"],
-    ["Signals", nf(s ? s.alertsTotal ?? s.alerts?.length ?? 0 : null), "price and news alerts"],
-    ["News stored", nf(nq.total ?? d.news?.totalStored ?? null), `${nf(nq.issuerLinked ?? null)} linked to the issuer`],
-    ["Filings & notices", nf(filings), "SEC EDGAR + Nasdaq Nordic"],
-    ["Economic series", nf(series), "EIA, FRED, World Bank and more"],
+    ["Companies tracked", nf(total), total === null ? "Company directory unavailable" : "Listed and unlisted companies worldwide",
+      kpiSpec("Companies tracked", total, "SW-LISTING-IDENTITY", "Stockwatch company directory", d.onboard, day2,
+        "Includes reviewed unlisted profiles. Linked share classes count once per company.",
+        ["Listing registry and unlisted profiles", "Reviewed company links", "This card"])],
+    ["Unusual moves", nf(unusual), sessionDate(s) ? "2σ or more · " + day(sessionDate(s)) : "No comparable session",
+      kpiSpec("Unusual moves", unusual, "SW-SCAN-YAHOO", "Hourly price scan (end-of-session prices)", s, day2, "Companies whose latest move is at least 2σ from their own normal day.", SCAN_LINEAGE)],
+    ["Signals", nf(alerts), "price and news alerts",
+      kpiSpec("Signals", alerts, "SW-SCAN-YAHOO", "Hourly price scan plus company news", s, day2, "Price and news alerts raised by the hourly scan.", SCAN_LINEAGE)],
+    ["News stored", nf(stored), `${nf(nq.issuerLinked ?? null)} linked to the issuer`,
+      kpiSpec("News stored", stored, "SW-NEWS", "Company news and disclosure metadata (Oslo NewsWeb, MFN, news feeds)", d.news, { freshHours: 3, oldHours: 26 },
+        "Headlines and disclosures stored as metadata with outbound links; article text is not republished.", ["Publisher feeds and exchange disclosure services", "Issuer matching, duplicate and routine filtering", "news-latest.json", "This card"])],
+    ["Filings & notices", nf(filings), "SEC EDGAR + Nasdaq Nordic",
+      kpiSpec("Filings & notices", filings, "SW-SEC", "SEC EDGAR and Nasdaq Nordic company notices", filingFeed, { freshHours: 26, oldHours: 72 },
+        "SEC filings index items plus Nasdaq Nordic company notices.", ["SEC EDGAR filings index; Nasdaq Nordic notices", "Stockwatch collectors", "sec-filings.json and nasdaq-nordic-notices.json", "This card"])],
+    ["Economic series", nf(series), "EIA, FRED, World Bank and more",
+      kpiSpec("Economic series", series, "SW-OFFICIAL-MACRO", "Official statistics (EIA, FRED, ECB, Eurostat, World Bank and more)", d.econ, { freshHours: 26, oldHours: 72 },
+        "Number of official economic series in the published feeds; attribution per series.", ["Official statistics APIs", "Stockwatch open-data job (weekdays) with dated archive", "economic-feeds.json and open-data.json", "This card"])],
   ];
   $("sw2-kpis").innerHTML = kpis.map(([l, v, m]) => `<div class="sw2-kpi"><p class="nk-label">${esc(l)}</p><p class="nk-value">${v}</p><p class="nk-source">${esc(m)}</p></div>`).join("");
+  [...$("sw2-kpis").children].forEach((node, i) => kitFoot(node, kpis[i][3]));
 }
+/* Kit v2.1 card contract: freshness chip + Data button (source, terms, register permissions, archive, lineage). */
+const KIT_SOURCES = "kit/v2/sources.json";
+const SCAN_LINEAGE = ["Exchange closing prices via the hourly price scan", "Per-company change, sigma and volume ratio", "signals.json", "This card"];
+function kitFoot(node, spec) {
+  if (!node || !spec || !window.NordlCards) return;
+  const f = document.createElement("div");
+  f.className = "sw2-kpi-foot";
+  f.append(spec.observedAt ? window.NordlCards.freshChip(spec) : document.createElement("span"), window.NordlCards.dataButton(spec, { sourcesUrl: KIT_SOURCES }));
+  node.append(f);
+}
+function kpiSpec(label, value, sourceId, source, feed, fresh, note, lineage) {
+  return { label, value: typeof value === "number" ? value : NaN, unit: "", digits: 0, observedAt: feed?.generated, collectedAt: feed?.generated, fresh,
+    data: { sourceId, source, sourceUrl: "https://stocks.nordl.dev/", note, lineage } };
+}
+function renderSession(rows, session) {
+  const board = $("session-board");
+  if (!rows.length) {
+    board.innerHTML = '<p class="sw2-empty">No comparable session prices. <a href="health-v2.html">Check data health →</a></p>';
+    return;
+  }
+  const ranked = [...rows].sort((a, b) => b.changePct - a.changePct);
+  function side(title, dir, list) {
+    return `<div class="session-side" data-side="${dir}"><h2>${title}</h2>` +
+      (list.slice(0, 3).map(c => `<a data-move href="${companyUrl(c.ticker)}">
+        <span>${esc(c.name || c.ticker)}<small>${esc(c.ticker)}${c.priceStatus === "retained" && !priced(c) ? " · retained" : ""}</small><small class="session-pair">${esc(priceText(c))}</small></span>
+        <b>${esc(pct(c.changePct, 2))}</b></a>`).join("") || '<p class="nk-source">None in this scan</p>') + "</div>";
+  }
+  board.innerHTML = `<div class="session-title"><span class="nk-label">Largest changes · ${esc(day(session))}</span><a href="stocks-v2.html">All stocks →</a></div>` +
+    side("Gainers", "up", ranked.filter(c => c.changePct > 0)) +
+    side("Decliners", "down", ranked.filter(c => c.changePct < 0).reverse());
+}
+
 function renderHero(d) {
   const s = Array.isArray(d.signals?.companies) ? d.signals : null;
   const rows = s ? compared(s) : [];
+  const session = sessionDate(s);
   overviewKpis(d, rows, s);
-  if (!s) { $("sw2-headline").textContent = "Market data is not available right now"; return; }
-  const med = median(rows.map((c) => c.changePct));
-  const secs = sectorStats(rows).filter((x) => x.n >= 3);
-  const top = [...rows].sort((a, b) => Math.abs(b.excessSigma ?? b.sigma ?? 0) - Math.abs(a.excessSigma ?? a.sigma ?? 0))[0];
-  const session = sessionDate(s), when = day(session);
-  $("sw2-date").textContent = (session > (s.marketComparisonDate || "") ? "Latest prices, session not yet closed · " : "Market close · ") + longDay(session);
-  if (secs.length >= 2 && top) {
-    const best = secs[0], worst = secs[secs.length - 1];
-    $("sw2-headline").textContent = `${best.sector} led on ${when} (${pct(best.med)}), ${worst.sector} lagged (${pct(worst.med)})`;
-    const sig = num(top.excessSigma ?? top.sigma);
-    $("sw2-lede").innerHTML = `The median company in the hourly scan moved <b>${esc(pct(med, 2))}</b>. The most unusual move was <a href="${companyUrl(top.ticker)}">${esc(top.name)}</a> at ${esc(pct(top.changePct))}`
-      + (sig !== null ? `, ${esc(Math.abs(sig).toFixed(1))}σ from its normal day` : "")
-      + (num(top.rvol) !== null ? ` on ${esc(top.rvol.toFixed(1))}× its usual volume.` : ".");
-  }
-  const up = rows.filter((c) => c.changePct > 0).length, down = rows.filter((c) => c.changePct < 0).length;
-  const flat = rows.length - up - down, w = (n) => (rows.length ? (n / rows.length) * 100 : 0).toFixed(2);
-  $("sw2-breadth").innerHTML = `<p class="nk-label">Breadth · ${nf(rows.length)} companies in the hourly scan</p>`
-    + `<div class="sw2-bar" role="img" aria-label="${up} up, ${flat} unchanged, ${down} down"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
-    + `<div class="sw2-bar-l"><span><b>${up}</b> up</span><span><b>${flat}</b> unchanged</span><span><b>${down}</b> down</span></div>`;
-
+  renderSession(rows, session);
   const fresh = $("sw2-fresh");
-  const age = (Date.now() - Date.parse(s.generated)) / 36e5;
-  fresh.dataset.fresh = age < 26 ? "fresh" : "old";
-  fresh.lastElementChild.textContent = "Updated " + new Date(s.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+  const stamp = Date.parse(s?.generated);
+  if (!rows.length) {
+    $("sw2-date").textContent = "Session unavailable";
+    $("sw2-headline").textContent = "No comparable prices for this session";
+    $("sw2-lede").textContent = "Check the latest company releases and market data below.";
+    fresh.lastElementChild.textContent = "Price scan unavailable";
+    return;
+  }
+  const up = rows.filter(c => c.changePct > 0).length, down = rows.filter(c => c.changePct < 0).length;
+  const flat = rows.length - up - down;
+  const w = n => (n / rows.length * 100).toFixed(2);
+  const med = median(rows.map(c => c.changePct));
+  const secs = sectorStats(rows).filter(x => x.n >= 3);
+  const retained = rows.filter(c => c.priceStatus === "retained").length;
+  const sameDay = session === new Date().toISOString().slice(0,10);
+  const label = validSession(s.marketComparisonDate) ? sessionLabel(s, session) : "Price scan · " + longDay(session);
+  $("sw2-date").textContent = sameDay ? label : "Last available · " + longDay(session);
+  $("sw2-headline").textContent = down > up ? `${down} of ${rows.length} stocks fell` :
+    up > down ? `${up} of ${rows.length} stocks rose` : "Equal numbers rose and fell";
+  const lead = secs[0], lag = secs.at(-1);
+  $("sw2-lede").innerHTML = `Median move <b>${esc(pct(med, 2))}</b>.` +
+    (secs.length >= 2 && lead.med !== lag.med ?
+      ` By sector, <b>${esc(lead.sector)}</b> led (${pct(lead.med)}) and <b>${esc(lag.sector)}</b> lagged (${pct(lag.med)}).` : "");
+  $("sw2-breadth").innerHTML = `<div class="sw2-bar" role="img" aria-label="${up} up, ${flat} unchanged, ${down} down"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
+    + `<div class="sw2-bar-l"><span><b>${up}</b> up</span><span><b>${flat}</b> unchanged</span><span><b>${down}</b> down</span></div>`
+    + `<p class="nk-source">${rows.length} of ${s.companies.length} scanned stocks have comparable changes${retained ? ", including "+retained+" retained readings" : ""}. <a href="#data">Coverage →</a></p>`;
+  kitFoot($("sw2-breadth"), { label: "Breadth", value: up, unit: "up of " + rows.length, digits: 0, observedAt: s.generated, collectedAt: s.generated, fresh: { freshHours: 26, oldHours: 80 },
+    data: { sourceId: "SW-SCAN-YAHOO", source: "Hourly price scan (end-of-session prices)", sourceUrl: "https://stocks.nordl.dev/",
+      note: `${up} up, ${flat} unchanged, ${down} down; ${sessionLabel(s, session)}.`, lineage: SCAN_LINEAGE } });
+
+  fresh.dataset.fresh = sameDay && Date.now() >= stamp && Date.now() - stamp < 3 * 36e5 ? "fresh" : "old";
+  fresh.lastElementChild.textContent = Number.isFinite(stamp) ? "Scan " + new Date(stamp).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" : "Scan time unknown";
+}
+
+function latestCard(label, target, text, time, source) {
+  const a = document.createElement("a");
+  a.href = target;
+  if (safeUrl(target)) { a.target="_blank"; a.rel="noopener noreferrer"; }
+  const meta = document.createElement("small");
+  meta.textContent = [label+" ↗", source, day(time)].filter(Boolean).join(" · ");
+  const title = document.createElement("span");
+  title.textContent = text;
+  a.append(meta, title);
+  $("session-latest").append(a);
 }
 
 /* ---------- news: the hourly scan's archive plus every other tracked listing ---------- */
@@ -152,9 +194,10 @@ function allNews(d) {
   for (const x of d.news?.items || []) rows.push({ ...x, scope: "scan" });
   for (const x of d.newsU?.items || []) rows.push({ ...x, scope: "universe" });
   const seen = new Set();
-  return rows.filter((x) => x.url && !seen.has(x.url) && seen.add(x.url))
-    .filter((x) => x.identityTier !== "review_candidate" && !x.routine && !x.duplicate && !x.duplicateOf)
-    .sort((a, b) => String(b.published).localeCompare(String(a.published)));
+  return rows.filter(x => safeUrl(x.url) && (x.english || x.headline) && Date.parse(x.published) <= Date.now())
+    .filter(x => x.identityTier !== "review_candidate" && !x.routine && !x.duplicate && !x.duplicateOf)
+    .sort((a,b) => Date.parse(b.published) - Date.parse(a.published))
+    .filter(x => !seen.has(x.url) && seen.add(x.url));
 }
 function newsCounts(d) {
   const cut = Date.now() - 24 * 36e5, m = new Map();
@@ -166,9 +209,16 @@ function renderNewsToday(d) {
   const all = allNews(d), box = $("sw2-news-list"), chips = $("sw2-news-types");
   const day1 = all.filter((x) => Date.parse(x.published) >= Date.now() - 24 * 36e5);
   const pool = day1.length >= 8 ? day1 : all.filter((x) => Date.parse(x.published) >= Date.now() - 72 * 36e5);
-  document.querySelectorAll("[data-news-badge]").forEach((b) => { b.textContent = day1.length ? nf(day1.length) : ""; });
+  document.querySelectorAll("[data-news-badge]").forEach((b) => { b.textContent = day1.length ? nf(day1.length) : ""; b.title = "Headlines and disclosures in the last 24 hours"; });
   const companies = new Set(pool.map((x) => x.ticker)).size;
   $("sw2-news-note").textContent = `${nf(pool.length)} headlines and disclosures about ${nf(companies)} companies in the last ${day1.length >= 8 ? "24 hours" : "3 days"}, newest first. Weak name matches, routine notices and duplicates are hidden.`;
+  const reports = pool.filter(x => x.type !== "disclosure");
+  const latest = reports.find(x => x.english || x.lang === "en") || reports[0];
+  if (latest) latestCard("Company news", latest.url, latest.english || latest.headline, latest.published, latest.publisher);
+  if (!Array.isArray(d.news?.items) && !Array.isArray(d.newsU?.items)) {
+    $("sw2-news-note").textContent = "News feeds unavailable. Check data health for coverage.";
+    return;
+  }
   let type = "all";
   const draw = () => {
     const rows = pool.filter((x) => type === "all" || (type === "disclosure" ? x.type === "disclosure" : x.category === type)).slice(0, 12);
@@ -225,18 +275,20 @@ function buildUniverse(d) {
   const out = [], seen = new Set();
   for (const r of d.listing?.records || []) {
     if (seen.has(r.id)) continue; seen.add(r.id);
-    out.push({ id: r.id, name: titleCase(r.name || r.id), venue: r.venue, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null });
+    out.push({ id: r.id, mic: r.mic, isin: r.isin, name: titleCase(r.name || r.id), venue: r.venue, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null });
   }
   for (const r of d.grid?.records || []) {
     if (seen.has(r.id)) continue; seen.add(r.id);
-    out.push({ id: r.id, name: r.name || r.id, venue: MIC_VENUE[r.mic] || r.market || r.mic, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null, symbol: r.symbol });
+    out.push({ id: r.id, mic: r.mic, isin: r.isin, name: r.name || r.id, venue: MIC_VENUE[r.mic] || r.market || r.mic, sector: r.sector, news: r.newsRecords || 0, c: sig.get(r.id) || null, symbol: r.symbol });
   }
-  for (const x of onboarded(d, seen).listed) {
-    if (seen.has(x.ticker)) continue; seen.add(x.ticker);
-    out.push({ id: x.ticker, name: x.name || x.ticker, venue: x.exchange || MIC_VENUE[x.mic] || x.mic, sector: x.sector, news: 0, c: sig.get(x.ticker) || null });
+  for (const x of d.watch?.tickers || []) {
+    if (!x?.onboarding || typeof x.ticker !== "string" || seen.has(x.ticker)) continue; seen.add(x.ticker);
+    out.push({ id: x.ticker, mic:x.mic, isin:x.isin, name: x.name || x.ticker, venue: x.exchange || MIC_VENUE[x.mic] || x.mic, sector: x.sector, news: 0, c: sig.get(x.ticker) || null });
   }
+  const revisions=new Map((d.onboard?.listingRevision?.rows||[]).map(r=>[r.id,r]));
+  for(const u of out) if(revisions.has(u.id))Object.assign(u,revisions.get(u.id));
   const ms = new Map(eodRows(d).map((r) => [r.listingId, r]));
-  for (const u of out) if (!u.c && ms.has(u.id)) u.ms = ms.get(u.id);
+  for (const u of out) selectQuote(u, ms.get(u.id));
   // Scan-only symbols are fallback context when the complete registry is unavailable.
   // They must never silently increase the admitted listing count or map universe.
   if (registryIds(d) === null) for (const [t, c] of sig) if (!seen.has(t)) out.push({ id: t, name: c.name, venue: c.exchange, sector: c.sector, news: 0, c });
@@ -257,7 +309,7 @@ function renderMap(d) {
   svg.setAttribute("role", "img");
   stage.appendChild(svg);
 
-  const move = (u) => (u.c && u.c.date === date ? u.c.changePct : null);
+  const move = u => date && u.c?.date === date && u.c.priceStatus !== "unavailable" ? num(u.c.changePct) : null;
   const sigOf = (u) => Math.abs(u.c?.excessSigma ?? u.c?.sigma ?? 0);
 
   function layout() {
@@ -393,11 +445,11 @@ function renderMap(d) {
   }
   function tipFor(u) {
     const c = u.c;
-    if (c) return `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)} · ${esc(c.sector)}<br><span class="m">${esc(nf(c.close, 2))} ${esc(c.currency)} · ${esc(pct(c.changePct, 2))}</span>`
+    if (c) return `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)} · ${esc(c.sector)}<br><span class="m">${esc(priceText(c))} · ${esc(pct(c.changePct, 2))}</span>`
       + (num(c.excessSigma ?? c.sigma) !== null ? `<br>${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move · volume ${esc(nf(c.rvol, 1))}× usual` : "")
       + (c.date !== date ? `<br>Last price ${esc(day(c.date))}` : "") + newsLine(u) + "<br><em>Click to open the company</em>";
-    const msLine = u.ms ? `<br><span class="m">${esc(nf(u.ms.close, 2))} ${esc(u.ms.currency || "")}</span> last close ${esc(day(u.ms.date))} (${esc(u.ms.src)}, end of day)` + (u.ms.previous ? `<br>${esc(pct((u.ms.close / u.ms.previous.close - 1) * 100))} since ${esc(day(u.ms.previous.date))}` : "") : "";
-    return `<strong>${esc(u.name)}</strong>${esc(u.venue || "")}${u.sector ? " · " + esc(u.sector) : ""}${msLine || "<br>Tracked. Its price is on the exchange display, not in the hourly scan."}`
+    const msLine = u.ms ? `<br><span class="m">${esc(priceText(u.ms))}</span>` + (u.ms.previous ? `<br>${esc(pct((u.ms.close / u.ms.previous.close - 1) * 100))} since ${esc(day(u.ms.previous.date))}` : "") : "";
+    return `<strong>${esc(u.name)}</strong>${esc(u.venue || "")}${u.sector ? " · " + esc(u.sector) : ""}${msLine || "<br>No comparable price in the hourly scan."}`
       + newsLine(u) + (u.news ? `<br>${esc(nf(u.news))} news items stored` : "") + "<br><em>Click to open the company</em>";
   }
   const newsLine = (u) => { const n = newsToday.get(u.id); return n ? `<br><b>${n} news item${n > 1 ? "s" : ""} in the last 24 hours</b>` : ""; };
@@ -556,70 +608,63 @@ function renderMap(d) {
   layout();
 }
 
-/* ---------- count-up for the key numbers ---------- */
-function countUp(root) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  root.querySelectorAll(".nk-value").forEach((el) => {
-    const node = el.firstChild; if (!node || node.nodeType !== 3) return;
-    const m = node.textContent.match(/^([+−-]?)([\d,]+)(\.\d+)?(%?)$/); if (!m) return;
-    const target = Number((m[2] + (m[3] || "")).replace(/,/g, "")), dec = m[3] ? m[3].length - 1 : 0, t0 = performance.now();
-    const step = (t) => { const k = Math.min(1, (t - t0) / 1100), e = 1 - (1 - k) ** 3; node.textContent = m[1] + (target * e).toLocaleString("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[4]; if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  });
-}
-
 /* ---------- heatmap ---------- */
 function renderHeat(d) {
   const s = d.signals, box = $("sw2-heat");
-  if (!s) { box.innerHTML = '<p class="sw2-empty">Prices are not available right now.</p>'; return; }
+  if (!s?.companies?.length) { box.innerHTML = '<p class="sw2-empty">Prices are not available right now.</p>'; return; }
   const date = sessionDate(s);
+  const comparable = c => date && c.date === date && num(c.changePct) !== null && c.priceStatus !== "unavailable";
+  const missing = c => "No comparable change" +
+    (validSession(c.date) && num(c.close) !== null ? " · last price " + longDay(c.date) : " · price unavailable");
   const by = new Map();
   for (const c of s.companies) { if (!by.has(c.sector)) by.set(c.sector, []); by.get(c.sector).push(c); }
   const groups = [...by].map(([sector, list]) => {
-    const live = list.filter((c) => num(c.changePct) !== null && c.date === date);
+    const live = list.filter(comparable);
     return { sector, list: list.sort((a, b) => (b.changePct ?? -99) - (a.changePct ?? -99)), med: median(live.map((c) => c.changePct)) };
   }).sort((a, b) => b.list.length - a.list.length);
   box.innerHTML = groups.map((g) => `<div class="sw2-sector${g.list.length >= 12 ? " sw2-sector--wide" : ""}"><div class="sw2-sector-head"><h3>${esc(g.sector)}</h3><span>${esc(pct(g.med))} · ${g.list.length}</span></div><div class="sw2-tiles">`
     + g.list.map((c) => {
-      const stale = c.date !== date;
-      return `<a class="sw2-tile" href="${companyUrl(c.ticker)}" data-t="${esc(c.ticker)}"${stale ? " data-stale" : ""} style="background-color:${moveColor(stale ? null : c.changePct)}" aria-label="${esc(c.name)} ${esc(pct(c.changePct, 2))}${stale ? ", last price " + esc(day(c.date)) : ""}"><b>${esc(c.ticker.split(".")[0])}</b><span>${esc(pct(c.changePct))}</span></a>`;
+      const stale = !comparable(c);
+      return `<a class="sw2-tile" href="${companyUrl(c.ticker)}" data-t="${esc(c.ticker)}"${stale ? " data-stale" : ""} style="background-color:${moveColor(stale ? null : c.changePct)}" aria-label="${esc(c.name)} ${esc(stale ? missing(c) : pct(c.changePct, 2))}"><b>${esc(c.ticker.split(".")[0])}</b><span>${stale ? "–" : esc(pct(c.changePct))}</span></a>`;
     }).join("") + "</div></div>").join("");
   const byT = new Map(s.companies.map((c) => [c.ticker, c]));
-  const tipFor = (c) => `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)}<br><span class="m">${esc(nf(c.close, 2))} ${esc(c.currency)} · ${esc(pct(c.changePct, 2))}</span>`
+  const tipFor = (c) => !comparable(c) ? `<strong>${esc(c.name)}</strong>${esc(missing(c))}` :
+    `<strong>${esc(c.name)}</strong>${esc(c.ticker)} · ${esc(c.exchange)}<br><span class="m">${esc(priceText(c))} · ${esc(pct(c.changePct, 2))}</span>`
     + (num(c.excessSigma ?? c.sigma) !== null ? `<br>${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move · volume ${esc(nf(c.rvol, 1))}× usual` : "")
-    + (c.date !== date ? `<br>Last price ${esc(day(c.date))} (no trade since)` : "");
+    + (c.priceStatus === "retained" ? "<br>Retained reading" : "");
   box.addEventListener("pointermove", (e) => { const a = e.target.closest(".sw2-tile"); if (!a) return hideTip(); showTip(tipFor(byT.get(a.dataset.t)), e.clientX, e.clientY); });
   box.addEventListener("pointerleave", hideTip);
   box.addEventListener("focusin", (e) => { const a = e.target.closest(".sw2-tile"); if (!a) return; const r = a.getBoundingClientRect(); showTip(tipFor(byT.get(a.dataset.t)), r.left, r.bottom); });
   box.addEventListener("focusout", hideTip);
   const rows = [...s.companies].sort((a, b) => (b.changePct ?? -99) - (a.changePct ?? -99));
-  $("sw2-heat-table").innerHTML = `<div class="sw2-table-wrap"><table><thead><tr><th>Company</th><th>Sector</th><th>Exchange</th><th class="n">Close</th><th class="n">Change</th><th class="n">σ</th><th>Date</th></tr></thead><tbody>`
-    + rows.map((c) => `<tr><td><a href="${companyUrl(c.ticker)}">${esc(c.name)}</a></td><td>${esc(c.sector)}</td><td>${esc(c.exchange)}</td><td class="n">${esc(nf(c.close, 2))} ${esc(c.currency)}</td><td class="n">${esc(pct(c.changePct, 2))}</td><td class="n">${esc(nf(c.excessSigma ?? c.sigma, 1))}</td><td>${esc(c.date)}</td></tr>`).join("")
+  $("sw2-heat-table").innerHTML = `<div class="sw2-table-wrap"><table><thead><tr><th>Company</th><th>Sector</th><th>Exchange</th><th class="n">Latest and previous close</th><th class="n">Change</th><th class="n">σ</th><th>Date</th></tr></thead><tbody>`
+    + rows.map((c) => `<tr><td><a href="${companyUrl(c.ticker)}">${esc(c.name)}</a></td><td>${esc(c.sector)}</td><td>${esc(c.exchange)}</td><td class="n">${esc(priceText(c))}</td><td class="n">${esc(pct(c.changePct, 2))}</td><td class="n">${esc(nf(c.excessSigma ?? c.sigma, 1))}</td><td>${esc(c.date)}</td></tr>`).join("")
     + "</tbody></table></div>";
 }
 
 /* ---------- movers ---------- */
 function reasonFor(c, alerts) {
-  const st = (c.stories || [])[0] || alerts.find((a) => a.kind === "news" && a.ticker === c.ticker);
+  const visible = x => x.identityTier !== "review_candidate" && !x.routine && !x.duplicate && !x.duplicateOf && Date.parse(x.published) <= Date.now();
+  const st = (c.stories || []).find(visible) || alerts.find(a => a.kind === "news" && a.ticker === c.ticker && visible(a));
   if (st) {
     const text = st.english || st.headline;
     const u = safeUrl(st.url);
     const lang = st.english || !st.lang || st.lang === "en" ? "" : ` (${st.lang})`;
-    return `<p class="why">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>` : esc(text)}${esc(lang)} <span class="meta">· ${esc(st.publisher || "")}</span></p>`;
+    return `<p class="why">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>` : esc(text)}${esc(lang)} <span class="meta">· ${esc(st.publisher || "")} · ${esc(day(st.published))}</span></p>`;
   }
   return `<p class="why none">No company news found yet${num(c.rvol) !== null ? ` · volume ${esc(c.rvol.toFixed(1))}× usual` : ""}.</p>`;
 }
 function renderMovers(d) {
   const s = d.signals, box = $("sw2-movers");
   if (!s) { box.innerHTML = '<li class="sw2-empty">Not available right now.</li>'; return; }
-  const rows = compared(s).filter((c) => !c.thin || Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 3)
+  const rows = compared(s).filter(c => num(c.excessSigma ?? c.sigma) !== null && (!c.thin || Math.abs(c.excessSigma ?? c.sigma) >= 3))
     .sort((a, b) => Math.abs(b.excessSigma ?? b.sigma ?? 0) - Math.abs(a.excessSigma ?? a.sigma ?? 0)).slice(0, 8);
   box.innerHTML = rows.map((c) => {
     const dir = c.changePct >= 0 ? "up" : "down", sig = c.excessSigma ?? c.sigma;
     return `<li class="sw2-mover"><span class="sw2-arrow" data-dir="${dir}" aria-label="${dir}">${dir === "up" ? "▲" : "▼"}</span>`
-      + `<div><a class="name" href="${companyUrl(c.ticker)}">${esc(c.name)}</a><div class="meta">${esc(c.ticker)} · ${esc(c.sector)}</div></div>`
+      + `<div><a class="name" href="${companyUrl(c.ticker)}">${esc(c.name)}</a><div class="meta">${esc(c.ticker)} · ${esc(c.sector)}</div><div class="meta">${esc(priceText(c))}</div></div>`
       + `<div class="num">${esc(pct(c.changePct, 2))}<small>${esc(nf(Math.abs(sig ?? 0), 1))}σ</small></div>${reasonFor(c, s.alerts || [])}</li>`;
-  }).join("") || '<li class="sw2-empty">No unusual moves today.</li>';
+  }).join("") || '<li class="sw2-empty">No ranked moves for this session.</li>';
 }
 
 /* ---------- filings ---------- */
@@ -627,10 +672,13 @@ function renderFilings(d) {
   const items = [];
   for (const f of d.sec?.items || []) items.push({ t: f.published, title: `${f.name}: ${f.headline}`, url: f.url, src: "SEC EDGAR", chip: f.form, ticker: f.ticker });
   for (const f of d.nasdaq?.items || []) items.push({ t: f.published, title: f.title, url: f.url, src: "Nasdaq Nordic", chip: f.category === "Nordic exchange notices" ? "Exchange notice" : "Company release" });
-  for (const f of d.news?.items || []) if (f.type === "disclosure") items.push({ t: f.published, title: `${f.name}: ${f.english || f.headline}`, url: f.url, src: f.publisher, chip: "Disclosure", ticker: f.ticker });
+  for (const f of allNews(d)) if (f.type === "disclosure" && f.identityTier === "issuer_verified") items.push({ t: f.published, title: `${f.name}: ${f.english || f.headline}`, url: f.url, src: f.publisher, chip: "Disclosure", ticker: f.ticker });
   const seen = new Set();
-  const list = items.filter((x) => safeUrl(x.url) && !seen.has(x.url) && seen.add(x.url))
-    .sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 9);
+  const list = items.filter(x => safeUrl(x.url) && x.title && Date.parse(x.t) <= Date.now())
+    .sort((a,b) => Date.parse(b.t) - Date.parse(a.t))
+    .filter(x => !seen.has(x.url) && seen.add(x.url)).slice(0, 9);
+  const release = list.find(x => x.chip !== "Exchange notice") || list[0];
+  if (release) latestCard("Filing or notice", release.url, release.title, release.t, release.src);
   $("sw2-filings").innerHTML = list.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><span class="meta">${x.chip ? `<span class="nk-chip">${esc(x.chip)}</span>` : ""}${esc(x.src)} · ${esc(day(x.t))}${x.ticker ? ` · <a href="${companyUrl(x.ticker)}">${esc(x.ticker)}</a>` : ""}</span></li>`).join("")
     || '<li class="sw2-empty">No filings available right now.</li>';
 }
@@ -685,7 +733,7 @@ function renderComm(d) {
   box.innerHTML = rows.map((x) => {
     const p = num(x.yearPosition);
     return `<div class="sw2-comm"><h3>${esc(x.name)}</h3><div class="px">${esc(nf(x.last, x.last >= 1000 ? 0 : 2))}<small>${esc(x.unit || "")}</small></div>`
-      + `<div class="chg">${esc(pct(x.changePct, 2))} today · ${esc(pct(x.monthPct))} 1m</div>`
+      + `<div class="chg">${esc(pct(x.changePct, 2))} · ${esc(day(x.date) || "Date unknown")}${x.observationStatus === "retained" ? " · retained" : ""} · ${esc(pct(x.monthPct))} 1m</div>`
       + (p !== null ? `<div class="sw2-range" role="img" aria-label="At ${p}% of its one-year range"><i style="left:${Math.min(100, Math.max(0, p))}%"></i></div><div class="sw2-range-l"><span>${esc(nf(x.yearLow, x.yearLow >= 1000 ? 0 : 2))}</span><span>1-year range</span><span>${esc(nf(x.yearHigh, x.yearHigh >= 1000 ? 0 : 2))}</span></div>` : "")
       + (x.proxy ? `<span class="sw2-proxy">ETF proxy · ${esc(x.ticker)}</span>` : "") + "</div>";
   }).join("") || '<p class="sw2-empty">Commodity prices are not available right now.</p>';
@@ -695,9 +743,9 @@ function renderComm(d) {
 function renderData(d) {
   const h = d.health || {}, nq = h.newsQuality || {}, pf = h.priceFreshness || {};
   const cov = [
-    ["Prices compared today", `${nf(pf.equities?.comparable)}<small> / ${nf(pf.total)}</small>`, pf.status === "coverage_ok" ? "Coverage OK" : "Coverage check needed"],
+    ["Coverage audit · " + (day(pf.comparisonDate) || "Date unknown"), `${nf(pf.equities?.comparable)}<small> / ${nf(pf.total)}</small>`, "Strict completed-session check · " + (pf.status === "coverage_ok" ? "coverage OK" : "see data health")],
     ["Articles in the archive", nf(nq.total), `${nf(nq.issuerLinked)} issuer-confirmed · ${nf(nq.duplicates)} duplicates removed`],
-    ["SEC filings tracked", nf(d.sec?.items?.length), `${nf(Object.keys(d.sec?.issuers || {}).length)} US issuers`],
+    ["SEC filings tracked", nf(d.sec?.items?.length), `${nf(d.sec?.issuers ? Object.keys(d.sec.issuers).length : null)} US issuers`],
     ["Exchange notices", nf(d.nasdaq?.items?.length), "Nasdaq Nordic RSS"],
   ];
   $("sw2-coverage").innerHTML = cov.map(([l, v, m]) => `<div class="sw2-kpi"><p class="nk-label">${esc(l)}</p><p class="nk-value">${v}</p><p class="nk-source">${esc(m)}</p></div>`).join("");
@@ -721,6 +769,7 @@ async function main() {
   for (const [fn, f] of [["hero", renderHero], ["map", renderMap], ["news", renderNewsToday], ["heat", renderHeat], ["movers", renderMovers], ["filings", renderFilings], ["macro", renderMacro], ["comm", renderComm], ["data", renderData]]) {
     try { f(d); } catch (err) { console.error("Stockwatch overview section failed:", fn, err); }
   }
-  countUp($("sw2-kpis"));
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && target.matches(".sw2-section, .sw2-map") && document.activeElement === document.body) target.scrollIntoView({behavior:"instant"});
 }
 main();

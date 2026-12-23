@@ -45,6 +45,21 @@ def lei(lei_id, name, country, reg=None, isins=()):
 
 
 class Mentions(unittest.TestCase):
+    def test_joined_heading_is_not_an_issuer(self):
+        self.assertIsNone(f.clean("ContractsAirbus SE"))
+        self.assertEqual(f.clean("Airbus SE")[0], "Airbus SE")
+
+    def test_rating_headline_is_not_an_issuer(self):
+        self.assertIsNone(f.clean("Broker Europe Upgrades Example AB"))
+        self.assertEqual(f.clean("Example AB"), ("Example AB","EXAMPLE"))
+
+    def test_leading_legal_match_carries_registration_status(self):
+        rec = lei("fixture","Example AB","SE","123456")
+        rec["record"]["attributes"]["registration"] = {"status":"LAPSED"}
+        found = f.resolve(FakeNet({"Example":rec}), {"name":"Example AB","key":"EXAMPLE"}, IDX)
+        self.assertEqual(found["registrationStatus"],"LAPSED")
+        self.assertEqual(found["status"],"needs_human")
+
     def test_finds_untracked_counterparty_and_skips_tracked_names(self):
         items = [item("DOF Group ASA – Awarded subsea contract by Amplitude Energy Limited"),
                  item("Orsted A/S : Ørsted wins a prize", ticker="ORSTED.CO", name="Ørsted"),
@@ -69,7 +84,7 @@ class Mentions(unittest.TestCase):
 
 
 class Build(unittest.TestCase):
-    def test_resolves_listed_and_unlisted_and_caches(self):
+    def test_resolves_listed_and_holds_unknown_including_legacy_cache(self):
         net = FakeNet({"Amplitude Energy Limited": lei("LEI1", "Amplitude Energy Limited", "AU", isins=["AU0000361909"]),
                        "Thule Marine AS": lei("LEI2", "Thule Marine AS", "NO", reg="912345678")})
         items = [item("DOF awarded contract by Amplitude Energy Limited"), item("DOF completes merger with Thule Marine AS")]
@@ -77,11 +92,15 @@ class Build(unittest.TestCase):
         res = {x["name"]: x["resolution"] for x in doc["items"]}
         self.assertEqual(res["Amplitude Energy Limited"]["status"], "listed")
         self.assertEqual(res["Amplitude Energy Limited"]["isin"], "AU0000361909")
-        self.assertEqual(res["Thule Marine AS"]["status"], "unlisted")
+        self.assertEqual(res["Thule Marine AS"]["status"], "needs_human")
+        # Simulate an older cache that inferred unlisted from an empty mapping.
+        doc["resolutions"]["THULE MARINE"]["status"] = "unlisted"
         self.assertEqual(res["Thule Marine AS"]["registrationNumber"], "912345678")
         self.assertTrue(res["Thule Marine AS"]["sourceUrl"].startswith("https://search.gleif.org/"))
         again = FakeNet({})
         doc2 = f.build(items, IDX, doc, again, 90, 25, today=date(2026, 12, 13))
+        self.assertEqual(doc2["resolutions"]["THULE MARINE"]["status"], "needs_human")
+        self.assertFalse(any(x["resolution"]["status"] == "unlisted" for x in doc2["items"]))
         self.assertEqual(again.calls, [])  # fresh answers come from the cache
         self.assertEqual(doc2["items"][0]["firstSeen"], doc["items"][0]["firstSeen"])
 
@@ -115,3 +134,158 @@ class Tagged(unittest.TestCase):
         items = [item("Amarc Resources Ltd. (TSXV:AHR): DOF partnership", ticker="DOFG.OL", name="DOF")]
         doc = f.build(items, IDX, None, net, 90, 25, today=date(2026, 12, 13))
         self.assertEqual(doc["items"][0]["resolution"]["status"], "needs_human")
+
+class IntakeSafety(unittest.TestCase):
+    def test_exact_listing_reference_suppresses_renamed_counterparty_only(self):
+        data = {"entities": [{"id":"a","name":"DOF"}, {"id":"b","name":"Different Brand","listingId":"ref:XSTO:ATCO A"}],
+                "relationships":[{"from":"a","to":"b","disclosedOn":"2026-12-10","subject":"deal",
+                                  "sourceUrl":"https://example.test/record","evidenceStatus":"issuer_disclosed"}]}
+        self.assertEqual(len(f.counterparties(data, IDX, "2026-11-01")), 1)
+        self.assertEqual(f.counterparties(data, dict(IDX, listing_ids={"ref:XSTO:ATCO A"}), "2026-11-01"), [])
+
+    def test_incomplete_identity_and_share_checks_never_mean_unlisted(self):
+        with self.assertRaises(ValueError):
+            f.complete_rows({"data": [], "meta":{"pagination":{"total":1}}}, 100)
+        with self.assertRaises(ValueError):
+            f.complete_rows({"data": [1], "links":{"next":"next-page"}}, 50)
+        from unittest.mock import Mock
+        for reply in [[], [{}], [{"warning":"No identifier found"}], [{"error":"limit"}]]:
+            net = Mock()
+            net.call.return_value = reply
+            with self.assertRaises(ValueError):
+                f.equity_isins(net, ["AU0000361909"])
+        with self.assertRaises(ValueError):
+            f.equity_isins(net, ["AU0000361909"]*31)
+
+    def test_unmatched_security_is_a_review_item_not_an_outage_or_unlisted(self):
+        class Missing(FakeNet):
+            def call(self, url, body=None):
+                if url == f.OPENFIGI:
+                    return [{"warning":"No identifier found."}]
+                return super().call(url, body)
+        net = Missing({"Firm":lei("fixture", "Firm AS", "NO", "123456789", ["NO0000000000"])})
+        result = f.resolve(net, {"key":"FIRM","name":"Firm AS"}, IDX)
+        self.assertEqual((result["status"], result["lei"]), ("needs_human", "fixture"))
+        self.assertTrue(result["ambiguousSecurities"])
+
+    def test_issuer_hint_narrows_search_but_does_not_confirm_exchange(self):
+        rec = lei("ID", "FEDERATED HERMES, INC.", "US", "123456", ["US0000000000"])
+        entity = rec["record"]["attributes"]["entity"]
+        entity["jurisdiction"] = "US-PA"
+        net = FakeNet({"Federated Hermes":rec})
+        lead = {"key":"FEDERATED HERMES","name":"Federated Hermes Inc",
+                "evidence":[{"headline":"Federated Hermes Inc (NYSE:FHI) News"}]}
+        result = f.resolve(net, lead, IDX)
+        self.assertIn("US-PA", net.calls[0])
+        self.assertEqual(result["status"], "listed")
+        self.assertNotIn("verification", result)
+        entity["jurisdiction"] = "US-NY"
+        self.assertNotIn("lei", f.resolve(net, lead, IDX))
+
+    def test_retry_older_misses_and_hold_future_or_malformed_cache(self):
+        at = f.datetime.now(f.timezone.utc)
+        for t in [(at - f.timedelta(days=4)).isoformat(), (at + f.timedelta(days=1)).isoformat(), None]:
+            self.assertTrue(f.stale({"status":"needs_human","checkedAt":t}))
+
+    def test_only_the_current_verifier_can_supply_a_receipt(self):
+        from unittest.mock import patch, Mock
+        import json
+        for kind in ("listed", "unlisted", "needs_human"):
+            row = {"key":"A", "resolution":{"status":"listed"}, "verification":{"matchHash":"stale"}}
+            current = {"key":"A", "status":kind, "reason":"checked"}
+            if kind != "needs_human":
+                current["verification"] = {"matchHash":"current", "asOf":"2026-12-17T05:30:00Z"}
+            answer = {"generation":47,"mode":"review","payloadHash":"hash","decisions":[current]}
+            with patch("sync_onboarding_registry.fetch_registry", return_value={}), \
+                 patch.object(f.subprocess, "run", return_value=Mock(returncode=0, stdout=json.dumps(answer))):
+                result = f.review_queue({"items":[row]})
+            self.assertEqual(result["registryPayloadHash"], "hash")
+            self.assertEqual(row.get("verification"), current.get("verification"))
+            self.assertEqual(row["resolution"]["status"], kind)
+
+class ExpandedDiscovery(unittest.TestCase):
+    def build(self, news, budget=0, prior=None):
+        return f.build(news, IDX, prior, FakeNet({}), 90, budget, today=date(2026,12,15))
+
+    def test_capacity_is_distinct_from_network_budget(self):
+        news = [item(f"DOF signs with Partner{n:02} Limited") for n in range(60)]
+        doc = self.build(news, 100)
+        self.assertEqual((len(doc["items"]),doc["lookups"]), (50,25))
+        self.assertEqual(doc["items"][-1]["key"],"PARTNER49")
+        again = self.build(news[::-1], 25, doc)
+        self.assertEqual([x["key"] for x in doc["items"]],[x["key"] for x in again["items"]])
+        self.assertEqual(len(again["resolutions"]),50)
+        self.assertEqual(again["items"][-1]["resolution"]["status"],"needs_human")
+
+    def test_retry_cannot_starve_new_lead_and_replaces_withdrawn_evidence(self):
+        news = [item(f"DOF signs with Partner{n} Ltd") for n in range(4)]
+        old = {"resolutions": {"PARTNER0":dict(status="error",checkedAt="2026-01-02T00:00:00Z"),
+                               "PARTNER1":dict(status="listed",isin="old",checkedAt="2026-01-01T00:00:00Z")}}
+        res = self.build(news, 2, old)["resolutions"]
+        self.assertEqual(res["PARTNER2"]["status"],"needs_human")
+        self.assertNotIn("isin",res["PARTNER1"])
+        self.assertNotIn("PARTNER3",res)
+
+    def test_foreign_suffix_and_tag_only_supply_review_leads(self):
+        news = [item("Kaihatsu Co., Ltd. (TSE:1234) announces results"),
+                item("DOF partners with Horizon Pte. Ltd."),item("DOF signs with Horizon Pte. Ltd."),
+                item("DOF signs with Airbus Pty Ltd"),item("DOF signs with Solstice Berhad")]
+        rows=self.build(news)["items"]
+        self.assertEqual({x["name"] for x in rows},{"Kaihatsu Co., Ltd.","Horizon Pte. Ltd.","Solstice Berhad"})
+        self.assertTrue(all(x["resolution"]["status"]=="pending" for x in rows))
+        self.assertTrue(next(x for x in rows if x["name"].startswith("Kaihatsu"))["tickerMentioned"])
+
+    def test_japan_legal_translation_and_check_digit(self):
+        rec = lei("fixture", "株式会社試験", "JP", "0100-01-000001")
+        entity = rec["record"]["attributes"]["entity"]
+        entity.update(registeredAt={"id":"RA000412"},
+                      otherNames=[{"type":"ALTERNATIVE_LANGUAGE_LEGAL_NAME","name":"Example Corporation"}])
+        run = lambda: f.resolve(FakeNet({"Example":rec}), {"name":"Example Corporation","key":"EXAMPLE"}, IDX)
+        res=run()
+        self.assertEqual(res["nativeLegalName"], "株式会社試験")
+        self.assertEqual(res["registrationNumber"],"6010001000001")
+        self.assertEqual(res["status"],"needs_human")
+        for change in ({"registeredAt":{"id":"other"}},{"registeredAs":"0100-01-00000X"},
+                       {"otherNames":[{"type":"TRADING_OR_OPERATING_NAME","name":"Example Corporation"}]}):
+            old = entity.copy()
+            entity.update(change)
+            self.assertNotIn("lei", run())
+            entity.update(old)
+
+    def test_rotation_covers_large_population_and_preserves_a_same_day_replay(self):
+        from datetime import timedelta
+        news = [item(f"DOF signs with Partner{n:03} Limited") for n in range(187)]
+        seen, looked = set(), set()
+        prior = None
+        for day in range(10):
+            when = date(2026,12,15) + timedelta(days=day)
+            doc = f.build(news[::-1], IDX, prior, FakeNet({}), 90, 25, today=when)
+            keys = {x["key"] for x in doc["items"]}
+            self.assertEqual((len(keys), doc["cycle"]["deferred"]), (50,137))
+            self.assertLessEqual(doc["lookups"],25)
+            replay = f.build(news, IDX, doc, FakeNet({}), 90, 0, today=when)
+            self.assertEqual(keys, {x["key"] for x in replay["items"]})
+            seen.update(keys)
+            looked.update(doc["resolutions"])
+            prior = doc
+        self.assertEqual(len(seen),187)
+        self.assertEqual(len(looked),187)
+
+    def test_official_response_rejoins_page_and_removed_names_expire(self):
+        news = [item(f"DOF signs with Partner{n:03} Limited") for n in range(120)]
+        old = self.build(news)
+        old["resolutions"]["PARTNER119"] = dict(lei="official",status="needs_human",registrationNumber="123")
+        doc = f.build(news[1:], IDX, old, FakeNet({}), 90, 0, today=date(2026,12,16), official_leis={"official"})
+        keys = {x["key"] for x in doc["items"]}
+        self.assertIn("PARTNER119",keys)
+        self.assertNotIn("PARTNER000",keys)
+        self.assertEqual(doc["cycle"]["eligible"],119)
+        self.assertFalse(any(x.get("verification") for x in doc["items"]))
+        empty = f.build(news,IDX,doc,FakeNet({}),90,0,today=date(2027,8,1))
+        self.assertEqual((empty["items"],empty["resolutions"]),([],{}))
+
+    def test_international_forms_are_only_candidates(self):
+        names = ["Example Energia S.A.B. de C.V.", "Grid Labs Sp. z o.o.", "Hikari K.K.", "Rete Verde S.r.l."]
+        doc = self.build([item("DOF partners with " + name) for name in names])
+        self.assertEqual({x["name"] for x in doc["items"]},set(names))
+        self.assertTrue(all(x["resolution"]["status"]=="pending" for x in doc["items"]))

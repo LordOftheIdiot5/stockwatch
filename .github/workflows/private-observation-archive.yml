@@ -37,6 +37,10 @@ on:
       - 'tests/test_private_observation_archive.py'
       - 'scripts/fingrid_archive.py'
       - 'tests/test_fingrid_archive.py'
+      - 'scripts/mining_archive.py'
+      - 'tests/test_mining_archive.py'
+      - 'docs/nordl-schema/0006_archive_objects.sql'
+      - 'deploy/cloudflare-migration/schema_guard.py'
       - '.github/workflows/private-observation-archive.yml'
 permissions:
   contents: read
@@ -56,6 +60,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_private_observation_archive.py
       - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_c07_canary.py
       - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_archive.py
+      - run: python -m unittest discover -s tests -p test_mining_archive.py
       - run: python tests/test_statistical_archive_n85.py
       - run: python tests/test_archive_run_receipt_cf01.py
       - uses: actions/setup-node@v4

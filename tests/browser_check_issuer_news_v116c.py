@@ -47,7 +47,8 @@ def main():
                         page.locator('.sw-overview-news .sw-panel-hd').wait_for(timeout=30000)
                         rail=page.locator('.sw-overview-news')
                         assert 'Verified issuer disclosures' in rail.inner_text()
-                        titles=rail.locator('.sw-brief h4').all_inner_texts()
+                        # Keep source whitespace. innerText collapses repeated spaces in real titles.
+                        titles=rail.locator('.sw-brief h4').all_text_contents()
                         assert len(titles)<=4,(width,titles)
                         assert all(x.strip() in allowed for x in titles),(width,titles,allowed)
                         if not verified:

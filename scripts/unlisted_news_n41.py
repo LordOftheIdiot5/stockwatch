@@ -15,6 +15,7 @@ from news_quality import has_phrase, norm, topic
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "data/unlisted-news-reviewed-n41.json"
 OUTPUT = ROOT / "data/unlisted-news-latest-n41.json"
+BATCH = 24  # Keep the existing per-run provider volume as the directory grows.
 LIMIT = 15
 DAYS = 30
 
@@ -48,48 +49,106 @@ def candidate(company, raw, now):
             "tier": "named reference", "dateType": "reported publication time"}
 
 
-def collect(registry, prior, fetch, now):
+def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield_turn=False):
     items, status = [], {}
-    unavailable = None
-    for company in registry["companies"]:
-        ident = company["id"]
-        old = [x for x in prior.get("items",[]) if x.get("company")==ident
-               and x.get("tier")=="named reference"]
+    from news_universe import rotate_ids, pending_until, retry_time
+    provider = prior.get("provider", {})
+    resume = pending_until(provider.get("resumeAfter"), now)
+    if shared_pause and shared_pause > now:
+        resume = max(resume or shared_pause, shared_pause)
+    blocked = bool(resume)
+    failures = provider.get("failures", 0)
+    if type(failures) is not int or failures < 0:
+        failures = 0
+    unavailable = provider.get("httpStatus") if blocked else None
+    successful = 0
+    companies = {c["id"]: c for c in registry["companies"]}
+    order = rotate_ids(companies, prior.get("rotation", []))
+    attempted = 0
+    by_company = {}
+    for item in prior.get("items", []):
+        if item.get("tier") == "named reference":
+            by_company.setdefault(item.get("company"), []).append(item)
+    for ident in order:
+        company = companies[ident]
+        identity = hashlib.sha256(json.dumps([company.get("onboarding"), company["aliases"]]).encode()).hexdigest()
+        previous = prior.get("coverage", {}).get(ident, {})
+        old = by_company.get(ident, [])
+        if "identity" not in previous:
+            old = [x for x in old if any(has_phrase(x.get("title",""), a) for a in company["aliases"])]
+        elif previous["identity"] != identity:
+            old = []
         rows = []
         error = None
-        try:
-            if unavailable is not None:
-                raise HTTPError("", unavailable, "provider unavailable", {}, None)
-            raw = fetch(company["aliases"][0], count=LIMIT, locale="en")
-            rows = [x for item in raw[:LIMIT] if (x:=candidate(company,item,now))]
-            state = "named_references_observed" if rows else "no_usable_results_or_unconfirmed"
-        except HTTPError as exc:
-            state = "provider_http_error" if unavailable is None else "provider_skipped_after_error"
-            error = exc.code
-            if exc.code in (429, 503):
-                unavailable = exc.code
-        except Exception:
-            state = "unconfirmed"
-        seen = set()
+        if blocked:
+            state, error = "provider_skipped_after_error", unavailable
+        elif yield_turn or attempted >= BATCH:
+            state = "queued"
+        else:
+            attempted += 1
+            try:
+                raw = fetch(company["aliases"][0], count=LIMIT, locale="en")
+                if not isinstance(raw, list) or not all(isinstance(item, dict) for item in raw):
+                    raise ValueError("Invalid results")
+                rows = [x for item in raw[:LIMIT] if (x:=candidate(company,item,now))]
+                successful += 1
+                state = "named_references_observed" if rows else "no_usable_results_or_unconfirmed"
+            except HTTPError as exc:
+                state, error = "provider_http_error", exc.code
+                if exc.code in (403, 429) or 500 <= exc.code < 600:
+                    blocked = True
+                    unavailable = exc.code
+                    failures = min(failures + 1, 6)
+                    delay = timedelta(minutes=15 * 2 ** (failures - 1))
+                    resume = retry_time(exc, clock() if clock else now, delay)
+            except Exception:
+                state = "unconfirmed"
+        seen, seen_ids = set(), set()
+        fresh_ids = {row["id"] for row in rows}
         for item in sorted(rows+old,key=lambda x:x["date"],reverse=True):
             try:
                 stamp=datetime.fromisoformat(item["date"])
                 if stamp.tzinfo is None or not now-timedelta(days=DAYS)<=stamp<=now:
                     continue
                 key=norm(item["title"])
-                if not key or key in seen:
+                if not key or key in seen or item["id"] in seen_ids:
                     continue
                 seen.add(key)
+                seen_ids.add(item["id"])
                 items.append(item)
                 if len(seen)>=LIMIT:
                     break
             except (KeyError, ValueError, TypeError):
                 continue
-        status[ident]={"status":state,"freshNamedReferences":len(rows),
+        status[ident]={"identity":identity,"status":state,"freshNamedReferences":len(seen_ids & fresh_ids),
                        "retainedReferences":len(seen)}
+        if state not in ("queued", "provider_skipped_after_error"):
+            status[ident].update(lastAttempt=now.isoformat(), lastOutcome=state)
+        elif previous.get("identity") == identity and previous.get("lastAttempt"):
+            status[ident].update(lastAttempt=previous["lastAttempt"], lastOutcome=previous.get("lastOutcome"))
+        if state in ("named_references_observed", "no_usable_results_or_unconfirmed"):
+            status[ident]["lastSuccess"] = now.isoformat()
+        elif previous.get("identity") == identity and previous.get("lastSuccess"):
+            status[ident]["lastSuccess"] = previous["lastSuccess"]
         if error is not None:
             status[ident]["httpStatus"] = error
-    return {"schema":1,"attemptedAt":now.isoformat(),"items":items,"coverage":status,
+    if blocked and not attempted:
+        health = "cooldown"
+    elif successful < attempted:
+        health = "partial" if successful else "unavailable"
+    elif not attempted:
+        health = "queued" if yield_turn and order else "idle"
+    elif provider.get("status") in ("cooldown", "unavailable", "partial"):
+        health = "recovered"
+    else:
+        health = "available"
+    summary = {"status":health, "attempted":attempted, "succeeded":successful,
+               "deferred":len(order)-attempted}
+    if not attempted and failures:
+        summary['failures'] = failures
+    if blocked:
+        summary.update(httpStatus=unavailable, resumeAfter=resume.isoformat(), failures=failures)
+    return {"schema":1, "provider":summary, "rotation":order[attempted:]+order[:attempted], "attemptedAt":now.isoformat(),"items":items,"coverage":status,
             "notice":"Open-web headline references only; no verified issuer event, IPO or trading status inferred."}
 
 
@@ -97,11 +156,25 @@ def main():
     import sources
     registry=json.loads(SEED.read_text(encoding="utf-8"))
     previous=json.loads(OUTPUT.read_text(encoding="utf-8"))
-    doc=collect(registry,previous,lambda *a,**k: sources.news(*a,**k,strict=True),datetime.now(timezone.utc))
+    from time import sleep
+
+    def paced_news(*args, **kwargs):
+        # Avoid a burst of back-to-back searches when service returns.
+        sleep(1)
+        return sources.news(*args, **kwargs, strict=True)
+
+    from news_universe import shared_news_pause, first_queue, load, primary_receipt_path
+    path = primary_receipt_path()
+    turn = first_queue(load(ROOT / 'data/news-universe/index.json', {}))
+    waiting = turn == 'rotating' and path is not None and path.is_file()
+    now = datetime.now(timezone.utc)
+    doc = collect(registry, previous, paced_news, now, yield_turn=waiting, shared_pause=shared_news_pause(ROOT, now),
+                  clock=lambda: datetime.now(timezone.utc))
     temp=OUTPUT.with_suffix(".tmp")
     temp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(OUTPUT)
-    print(json.dumps({"attemptedAt":doc["attemptedAt"],"coverage":doc["coverage"],"count":len(doc["items"])}))
+    print(json.dumps({"attemptedAt":doc["attemptedAt"], "provider":doc["provider"],
+                      "count":len(doc["items"])}))
 
 
 if __name__=="__main__":

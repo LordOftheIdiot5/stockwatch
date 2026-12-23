@@ -10,6 +10,7 @@ EXPANSION = (ROOT / 'deploy/cloudflare-migration/port-throughput-d1-fixture.sql'
 
 SOURCE = (ROOT / 'deploy/cloudflare-migration/port-source-schema-migration.review.sql').read_text(encoding='utf-8')
 FINGRID = (ROOT / 'docs/nordl-schema/0005_fingrid_archive.sql').read_text(encoding='utf-8')
+ARCHIVE = (ROOT / 'docs/nordl-schema/0006_archive_objects.sql').read_text(encoding='utf-8')
 
 class GuardTests(unittest.TestCase):
     def setUp(self):
@@ -99,8 +100,34 @@ class GuardTests(unittest.TestCase):
             self.assertEqual(fingerprint(a.execute(QUERY)), fingerprint(b.execute(QUERY)))
         self.assertIn('return "fingrid-indexed"', js)
 
+    def test_archive_indexed(self):
+        self.db.executescript(LEGACY + EXPANSION + SOURCE + FINGRID + ARCHIVE)
+        self.assertEqual(self.state(), 'archive-indexed')
+        self.assertEqual(require_stable('archive-indexed', 'archive-indexed'), 'archive-indexed')
+        with self.assertRaises(ValueError): require_stable('fingrid-indexed', 'archive-indexed')
+        with self.assertRaises(ValueError): require_stable('archive-indexed', 'fingrid-indexed')
+
+    def test_archive_without_fingrid_is_rejected(self):
+        self.db.executescript(LEGACY + EXPANSION + SOURCE + ARCHIVE)
+        with self.assertRaises(ValueError): self.state()
+
+    def test_archive_modified_is_rejected(self):
+        self.db.executescript(LEGACY + EXPANSION + SOURCE + FINGRID + ARCHIVE.replace('268435456', '268435457'))
+        with self.assertRaises(ValueError): self.state()
+
+    def test_archive_js_schema_parity(self):
+        js = (ROOT / 'deploy/cloudflare-migration/port-throughput-storage-schema.mjs').read_text(encoding='utf-8')
+        block = js.split('export const ARCHIVE_SCHEMA=[', 1)[1].split('];', 1)[0]
+        statements = json.loads('[' + block + ']')
+        with sqlite3.connect(':memory:') as a, sqlite3.connect(':memory:') as b:
+            a.row_factory = b.row_factory = sqlite3.Row
+            a.executescript(ARCHIVE)
+            b.executescript(';\n'.join(statements) + ';')
+            self.assertEqual(fingerprint(a.execute(QUERY)), fingerprint(b.execute(QUERY)))
+        self.assertIn('return "archive-indexed"', js)
+
     def test_transitions(self):
-        for state in ('legacy', 'expanded', 'source-checked', 'fingrid-indexed'):
+        for state in ('legacy', 'expanded', 'source-checked', 'fingrid-indexed', 'archive-indexed'):
             self.assertEqual(require_stable(state, state), state)
         self.assertEqual(require_stable('empty', 'legacy', initial_creation=True), 'legacy')
         for before, after in [('legacy','expanded'), ('expanded','source-checked'), ('source-checked','expanded'), ('expanded','legacy'), ('empty','legacy'), ('empty','empty')]:

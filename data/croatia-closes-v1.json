@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 1,
+ "source": "Zagreb Stock Exchange",
+ "sourceUrl": "https://zse.hr/",
+ "notice": "Closing (last) price for the date shown, from the Zagreb Stock Exchange (source: Zagreb Stock Exchange). Collected once a day for Croatian listings no other Stockwatch source prices. Not a live quote.",
+ "generated": "2026-12-22T21:37:14Z",
+ "session": "2026-12-22",
+ "rows": [
+  {
+   "listingId": "grid:XZAG:KODT",
+   "mic": "XZAG",
+   "isin": "HRKODTRA0007",
+   "currency": "EUR",
+   "date": "2026-12-22",
+   "open": 4900.0,
+   "high": 4900.0,
+   "low": 4880.0,
+   "close": 4880.0,
+   "volume": 15.0,
+   "sourceUrl": "https://zse.hr/en/papir/310?isin=HRKODTRA0007",
+   "previous": {
+    "date": "2026-12-21",
+    "close": 4890.0
+   },
+   "changePct": -0.2
+  },
+  {
+   "listingId": "grid:XZAG:KODT2",
+   "mic": "XZAG",
+   "isin": "HRKODTPA0009",
+   "currency": "EUR",
+   "date": "2026-12-22",
+   "open": 4780.0,
+   "high": 4790.0,
+   "low": 4770.0,
+   "close": 4770.0,
+   "volume": 10.0,
+   "sourceUrl": "https://zse.hr/en/papir/310?isin=HRKODTPA0009",
+   "previous": {
+    "date": "2026-12-21",
+    "close": 4750.0
+   },
+   "changePct": 0.42
+  },
+  {
+   "listingId": "grid:XZAG:KOEI",
+   "mic": "XZAG",
+   "isin": "HRKOEIRA0009",
+   "currency": "EUR",
+   "date": "2026-12-22",
+   "open": 1158.0,
+   "high": 1160.0,
+   "low": 1146.0,
+   "close": 1148.0,
+   "volume": 597.0,
+   "sourceUrl": "https://zse.hr/en/papir/310?isin=HRKOEIRA0009",
+   "previous": {
+    "date": "2026-12-21",
+    "close": 1150.0
+   },
+   "changePct": -0.17
+  }
+ ],
+ "coverage": {
+  "listings": 3,
+  "retained": 0
+ }
+}

@@ -57,6 +57,23 @@ def fingrid_indexed(root):
     return result
 
 
+def archive_indexed(root):
+    """P01: Fingrid-indexed schema plus the shared archive object index (0006), exactly."""
+    root = Path(root)
+    with closing(sqlite3.connect(':memory:')) as db:
+        db.row_factory = sqlite3.Row
+        for name in ('docs/nordl-schema/0004_archive_verification.sql',
+                     'deploy/cloudflare-migration/port-throughput-d1-fixture.sql',
+                     'deploy/cloudflare-migration/port-source-schema-migration.review.sql',
+                     'docs/nordl-schema/0005_fingrid_archive.sql',
+                     'docs/nordl-schema/0006_archive_objects.sql'):
+            db.executescript((root / name).read_text(encoding='utf-8'))
+        result = fingerprint(db.execute(QUERY))
+    if len(result) != 12 or not set(fingrid_indexed(root)) < set(result):
+        raise ValueError('unexpected archive index schema definitions')
+    return result
+
+
 def classify(rows, root):
     actual = fingerprint(rows)
     legacy, expanded, source_checked = expected(root)
@@ -70,6 +87,8 @@ def classify(rows, root):
         return 'source-checked'
     if actual == fingrid_indexed(root):
         return 'fingrid-indexed'
+    if actual == archive_indexed(root):
+        return 'archive-indexed'
     raise ValueError('unexpected existing schema')
 
 
@@ -78,6 +97,6 @@ def require_stable(before, after, *, initial_creation=False):
     if initial_creation:
         if (before, after) != ('empty', 'legacy'):
             raise ValueError('unexpected initial schema transition')
-    elif before not in ('legacy', 'expanded', 'source-checked', 'fingrid-indexed') or after != before:
+    elif before not in ('legacy', 'expanded', 'source-checked', 'fingrid-indexed', 'archive-indexed') or after != before:
         raise ValueError('unexpected schema transition')
     return after

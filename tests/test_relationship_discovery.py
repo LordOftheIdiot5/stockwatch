@@ -9,8 +9,12 @@ class RelationshipTests(unittest.TestCase):
     def story(self,headline,**extra):
         return {"id":"test","headline":headline,"published":"2026-11-17T12:00:00Z","url":"https://example.com/test",**extra}
     def test_actual_seed(self):
-        self.assertEqual(len(d.validate(self.graph)),40)
-        self.assertEqual(len(self.graph["relationships"]),34)
+        self.assertEqual(len(d.validate(self.graph)),len(self.graph["entities"]))
+        self.assertGreaterEqual(len(self.graph["relationships"]),83)
+        for e in self.graph["relationships"]:
+            if e.get("status")=="historical_holding" and "ownershipPercent" in e:
+                self.assertTrue(0 < e["ownershipPercent"] <= 100)
+                self.assertIn(e["eventOn"], e["subject"])
         self.assertTrue(all(x["actualCashFlow"] is False for x in self.graph["relationships"]))
         order=next(x for x in self.graph["relationships"] if x["id"]=="singulus-spacex-line")
         self.assertEqual(order["amount"]["comparison"],"greater_than")
@@ -38,9 +42,96 @@ class RelationshipTests(unittest.TestCase):
         self.assertEqual(result[0]["candidateType"],"headline_event")
         self.assertFalse(result[0]["relationshipVerified"])
         self.assertEqual(result[0]["entityIds"],[])
+    def test_current_directory_references(self):
+        from datetime import date
+        snap = date.fromisoformat(self.graph['compiledOn'])
+        abb = dict(id='ABB', listingIds=['ref:XSTO:ABB'])
+        def rows(graph, companies):
+            return list(d.reviewed_references(graph, companies, snap))
+        hits = rows(self.graph, [abb])
+        self.assertTrue(any(x[2]=='2026-10-16' and 'investorab.com/' in x[1] for x in hits))
+        self.assertFalse(rows(self.graph, [abb, dict(id='B', listingIds=[], members=['listing:XSTO:ABB'])]))
+        self.assertFalse(rows(self.graph, []))
+        changed = copy.deepcopy(self.graph)
+        next(e for e in changed['entities'] if e['id']=='abb')['isin']='different'
+        self.assertFalse(rows(changed, [abb]))
+        changed['relationships'][0]['evidenceStatus']='candidate'
+        with self.assertRaises(ValueError):
+            rows(changed, [abb])
+
     def test_fail_closed(self):
         for update in [{"from":"unknown"},{"actualCashFlow":True},{"amount":{"value":0,"currency":"USD","comparison":"exact_reported","basis":"fake"}},{"disclosedOn":"2027-01-01"}]:
             graph=copy.deepcopy(self.graph)
             graph["relationships"][0].update(update)
             with self.assertRaises(ValueError):d.validate(graph)
+class PrivateOwnershipTests(unittest.TestCase):
+    def setUp(self):
+        self.c = dict(id="A", kind="listed", listingIds=["STO:A"], isin="SE0000108656")
+        self.u = dict(id="unlisted:b", kind="unlisted", listingIds=[], isin=None)
+        self.row = dict(ticker="STO:A", identityTier="issuer_verified", match="issuer_code",
+                        type="disclosure", published="2025-03-11T00:00:00Z",
+                        url="https://example.org/1", headline="Major shareholding notification")
+
+    def leads(self, rows, companies=None):
+        return d.ownership_review(companies or [self.c, self.u], rows, [], "2025-06-30")
+
+    def test_scoped_dated_dedup(self):
+        seen = self.leads([self.row]*2 + [dict(self.row, ticker=self.u["id"],
+                        url="https://example.org/2", headline="Change in voting rights")])
+        self.assertEqual(len(seen["A"]), 1)
+        self.assertEqual(seen[self.u["id"]][0]["kind"], "voting_notice")
+        self.assertNotIn("headline", str(seen))
+        self.assertNotIn("Major", str(seen))
+
+    def test_exclusions(self):
+        for key, value in (("ticker","A"), ("url","http://example.org"), ("published","2030-01-01T00:00:00Z"),
+                           ("published","2025-02-31"), ("duplicateOf","x"), ("match","unverified"),
+                           ("headline","Annual general meeting of Nordic Holdings"),
+                           ("identityTier","review_candidate"), ("url","https://@example.org")):
+            self.assertFalse(self.leads([dict(self.row, **{key:value})])["A"], key)
+        self.assertFalse(self.leads([self.row], [self.c,dict(self.c,id="B")])["A"])
+
+    def test_unlimited_and_conflicts(self):
+        companies = [self.c]+[dict(self.u,id=f"unlisted:{n}") for n in range(1200)]
+        self.assertEqual(len(self.leads([], companies)),1201)
+        self.assertFalse(self.leads([self.row,dict(self.row,ticker=self.u["id"])])["A"])
+        with self.assertRaises(ValueError):
+            self.leads([], [self.c, self.c])
+
+    def test_fund(self):
+        import io, zipfile
+        def report(*docs):
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf,"w") as z:
+                for i, doc in enumerate(docs):
+                    z.writestr(str(i)+".xml",doc)
+            buf.seek(0)
+            return list(d.swedish_funds(buf,"2025-03-31"))
+        xml = f"""<VärdepappersfondInnehav xmlns="{d.FI_NS}">
+        <Rapportinformation><Kvartalsslut>2025-03-31</Kvartalsslut></Rapportinformation>
+        <Bolagsinformation><Fondbolag_institutnummer>41</Fondbolag_institutnummer></Bolagsinformation>
+        <Fondinformation><Fond_institutnummer>30</Fond_institutnummer><Fond_namn>Fund</Fond_namn>
+        <FinansiellaInstrument><FinansielltInstrument>
+        <Tillgångsslag_enligt_LVF_5_kap>ÖverlåtbartVärdepapper</Tillgångsslag_enligt_LVF_5_kap>
+        <ISIN-kod_instrument>SE0000108656</ISIN-kod_instrument><Antal>8</Antal>
+        <Andel_av_fondförmögenhet_instrument>5</Andel_av_fondförmögenhet_instrument>
+        </FinansielltInstrument></FinansiellaInstrument></Fondinformation></VärdepappersfondInnehav>"""
+        def run(companies, rows):
+            return d.ownership_review(companies, [], rows,"2025-06-30")["A"]
+        position = report(xml)
+        # FI appends a second, empty Fund Information element in published XML.
+        self.assertEqual(position,report(xml.replace("</Fondinformation>","</Fondinformation><Fondinformation/>")))
+        good = run([self.c],position)
+        self.assertEqual(good[0]["fundId"],"30")
+        self.assertTrue(good[0]["reviewRequired"])
+        self.assertNotIn("percent",str(good).lower())
+        self.assertFalse(run([self.c,dict(self.c,id="B")],position))
+        self.assertFalse(run([self.c],position*2))
+        self.assertFalse(run([dict(self.c,kind="unlisted")],position))
+        for bad in (xml.replace("ÖverlåtbartVärdepapper","Derivat"),xml.replace(">8<",">0<"),
+                    xml.replace("8656","8657")):
+            self.assertFalse(report(bad))
+        for docs in ((xml,xml),(xml.replace("03-31","06-30"),),("<!DOCTYPE x>"+xml,)):
+            with self.assertRaises(ValueError):report(*docs)
+
 if __name__=="__main__":unittest.main()

@@ -711,12 +711,15 @@
     },
     {
       "ticker": "EIOF.OL",
-      "name": "Eiendomsspar",
-      "sector": "Property",
+      "name": "Eidesvik Offshore ASA",
+      "sector": "Shipping & offshore",
       "exchange": "Oslo",
       "annualVolPct": 33.9,
       "medianVolume": 13459,
-      "thin": true
+      "thin": true,
+      "mic": "XOSL",
+      "isin": "NO0010263023",
+      "securityEvidence": "https://live.euronext.com/en/products/equities/company-news/2026-04-23-eiof-approval-annual-and-sustainability-reports-2025"
     },
     {
       "ticker": "FABG.ST",
@@ -784,11 +787,14 @@
     },
     {
       "ticker": "ELLOS.ST",
-      "name": "Ellos",
+      "name": "Ellos Holding AB",
       "sector": "Retail",
       "exchange": "Stockholm",
       "annualVolPct": 30.5,
-      "medianVolume": 31639
+      "medianVolume": 31639,
+      "mic": "XSTO",
+      "isin": "SE0028799429",
+      "securityEvidence": "https://view.news.eu.nasdaq.com/view?id=bc31a5bba8687e3059e086de87972b53c&lang=en"
     },
     {
       "ticker": "NELLY.ST",
@@ -815,12 +821,12 @@
       "medianVolume": 273241
     },
     {
-      "ticker": "CADLR.OL",
+      "ticker": "CDLR.OL",
       "name": "Cadeler",
       "sector": "Shipping & offshore",
       "exchange": "Oslo",
-      "annualVolPct": 35.5,
-      "medianVolume": 429296
+      "annualVolPct": 40.4,
+      "medianVolume": 462046
     },
     {
       "ticker": "DOFG.OL",
@@ -1452,6 +1458,51 @@
       "isin": "PLELEKT00016",
       "onboarding": "listing:XWAR:ELT",
       "priceSource": "not yet approved for this venue"
+    },
+    {
+      "ticker": "BSP",
+      "name": "Bending Spoons S.p.A.",
+      "sector": "Technology & software",
+      "exchange": "Nasdaq US",
+      "mic": "XNAS",
+      "isin": "IT0005717696",
+      "onboarding": "listing:XNAS:BSP"
+    },
+    {
+      "ticker": "ALAB",
+      "name": "Astera Labs,",
+      "sector": "Tech & space",
+      "exchange": "Nasdaq US",
+      "mic": "XNAS",
+      "isin": "US04626A1034",
+      "onboarding": "listing:XNAS:ALAB"
+    },
+    {
+      "ticker": "RKLB",
+      "name": "Rocket Lab",
+      "sector": "Tech & space",
+      "exchange": "Nasdaq US",
+      "mic": "XNAS",
+      "isin": "US7731211089",
+      "onboarding": "listing:XNAS:RKLB"
+    },
+    {
+      "ticker": "TEM",
+      "name": "Tempus AI,",
+      "sector": "Pharma & medtech",
+      "exchange": "Nasdaq US",
+      "mic": "XNAS",
+      "isin": "US88023B1035",
+      "onboarding": "listing:XNAS:TEM"
+    },
+    {
+      "ticker": "NET",
+      "name": "Cloudflare,",
+      "sector": "Technology & software",
+      "exchange": "NYSE",
+      "mic": "XNYS",
+      "isin": "US18915M1071",
+      "onboarding": "listing:XNYS:NET"
     }
   ]
 }

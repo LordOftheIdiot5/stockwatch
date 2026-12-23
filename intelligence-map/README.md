@@ -18,6 +18,13 @@ V13 Nordl intelligence map (package `Nordl-Map-V13-Preview.zip`, SHA256
   date labels now use each quote's own date. Every other renderer file is byte-identical to the
   package's SHA256SUMS.
 
+- `oil-layer.js` (full workspace only, maintained here like `live.js`) reads Nordl Energy's public
+  `https://energy.nordl.dev/data/oil-summary-v1.json`. It draws tanker transits through ten chokepoints and
+  exports from the Gulf and bypass terminals (IMF PortWatch, AIS-based estimates, about a week behind) on the
+  flat atlas, at PortWatch's own published positions, and adds an "Oil routes" panel with EIA Brent and WTI. No
+  company is linked to a route: the only link to companies is the existing "Energy producers" sector filter.
+  If the file cannot be read, the layer stays off and the panel says so.
+
 Still from the V13 snapshot: documented relationships (34), mineral features, facilities and briefing
 activity. Connecting them to live sources is follow-up work.
 

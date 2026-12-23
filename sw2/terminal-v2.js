@@ -28,9 +28,9 @@ const big = (v) => (Math.abs(v) >= 1e9 ? nf(v / 1e9, 1) + " bn" : Math.abs(v) >=
 function setupCompanies(all, news, date) {
   const byId = new Map(all.map((u) => [u.id, u]));
   const priced = all.filter((u) => u.c && (u.c.spark || []).length >= 5);
-  state.co = state.co.filter((id) => byId.get(id)?.c).slice(0, MAX);
+  state.co = state.co.filter((id) => byId.has(id)).slice(0, MAX);
   if (!state.co.length) {
-    const fav = [...favorites.get()].filter((id) => byId.get(id)?.c);
+    const fav = [...favorites.get()].filter((id) => byId.has(id));
     state.co = (fav.length >= 2 ? fav : priced.filter((u) => u.c.date === date).sort((a, b) => Math.abs(b.c.changePct || 0) - Math.abs(a.c.changePct || 0)).map((u) => u.id)).slice(0, 2);
   }
   const input = $("tm-co-add"), list = $("tm-co-results");
@@ -38,8 +38,8 @@ function setupCompanies(all, news, date) {
   const add = (u) => { if (!u || state.co.includes(u.id)) return; if (state.co.length >= MAX) state.co.shift(); state.co.push(u.id); input.value = ""; hits = []; list.hidden = true; draw(); };
   input.addEventListener("input", () => {
     const q = norm(input.value.trim());
-    hits = q ? priced.filter((u) => !state.co.includes(u.id) && (norm(u.name).includes(q) || norm(u.id).includes(q) || norm(u.c.ticker).includes(q))).slice(0, 8) : [];
-    list.innerHTML = hits.map((u, i) => `<li role="option" data-i="${i}"><b>${esc(u.name)}</b><span>${esc(u.venue || "")}</span></li>`).join("") || (q ? '<li class="none">No priced company matches. Only companies in the hourly scan have a price history.</li>' : "");
+    hits = q ? all.filter((u) => !state.co.includes(u.id) && (norm(u.name).includes(q) || norm(u.issuer?.aliases?.join(" ")).includes(q) || norm(u.id).includes(q) || norm(u.c?.ticker).includes(q))).slice(0, 8) : [];
+    list.innerHTML = hits.map((u, i) => `<li role="option" data-i="${i}"><b>${esc(u.name)}</b><span>${esc(u.venue || "")}</span></li>`).join("") || (q ? '<li class="none">No company matches. Only companies in the hourly scan have a price history.</li>' : "");
     list.hidden = !q;
   });
   list.addEventListener("mousedown", (e) => e.preventDefault());
@@ -49,33 +49,33 @@ function setupCompanies(all, news, date) {
   $("tm-co-fill").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     let ids = [];
-    if (b.dataset.f === "fav") ids = [...favorites.get()].filter((id) => byId.get(id)?.c);
+    if (b.dataset.f === "fav") ids = [...favorites.get()].filter((id) => byId.has(id));
     if (b.dataset.f === "movers") ids = priced.filter((u) => u.c.date === date).sort((a, c) => Math.abs(c.c.changePct || 0) - Math.abs(a.c.changePct || 0)).map((u) => u.id);
     if (b.dataset.f === "sector") { const s = byId.get(state.co[0])?.sector; ids = [state.co[0], ...priced.filter((u) => u.sector === s && u.id !== state.co[0]).sort((a, c) => (c.c.volume || 0) - (a.c.volume || 0)).map((u) => u.id)].filter(Boolean); }
-    $("tm-co-note").textContent = ids.length ? "" : b.dataset.f === "fav" ? "Your watchlist has no companies with a scan price yet. Press ★ on Stocks & sectors to save some." : "";
+    $("tm-co-note").textContent = ids.length ? "" : b.dataset.f === "fav" ? "Your watchlist has no saved companies. Press ★ on Stocks & sectors to save some." : "";
     if (ids.length) { state.co = ids.slice(0, MAX); draw(); }
   });
 
   function draw() {
     const us = state.co.map((id) => byId.get(id)).filter(Boolean);
     chips($("tm-co-chips"), us.map((u) => ({ id: u.id, name: u.name })), (id) => { state.co = state.co.filter((x) => x !== id); draw(); });
-    const n = Math.max(0, ...us.map((u) => u.c.spark.length));
+    const n = Math.max(0, ...us.map((u) => u.c?.spark?.length || 0));
     const labels = Array.from({ length: n }, (_, i) => (i === n - 1 ? "Latest close" : `${n - 1 - i} trading days earlier`));
-    const series = us.map((u) => { const s = u.c.spark, pad = n - s.length, b = s.find((v) => num(v) !== null && v > 0); return { name: u.name, values: [...Array(pad).fill(null), ...s.map((v) => (b && num(v) !== null ? (v / b) * 100 : null))] }; });
-    if (us.length) multiChart($("tm-co-chart"), labels, series, { unit: "(first close = 100)", base: 100 });
-    else $("tm-co-chart").innerHTML = '<p class="sw2-empty">Add a company above to start.</p>';
+    const series = us.map((u) => { const s = u.c?.spark || [], pad = n - s.length, b = s.find((v) => num(v) !== null && v > 0); return { name: u.name, values: [...Array(pad).fill(null), ...s.map((v) => (b && num(v) !== null ? (v / b) * 100 : null))] }; });
+    if (n > 1) multiChart($("tm-co-chart"), labels, series, { unit: "(first close = 100)", base: 100 });
+    else $("tm-co-chart").innerHTML = '<p class="sw2-empty">Price charts require at least two eligible closes. Other figures appear below.</p>';
     $("tm-co-rows").innerHTML = us.map((u, i) => {
-      const c = u.c, s = c.spark.filter((v) => num(v) !== null), live = c.date === date;
+      const c = u.c || {}, s = (c.spark || []).filter((v) => num(v) !== null), live = c.date === date;
       const ch30 = s.length >= 2 ? (s.at(-1) / s[0] - 1) * 100 : null;
       const rets = s.slice(1).map((v, k) => Math.log(v / s[k])).filter(Number.isFinite);
       const mean = rets.reduce((a, b) => a + b, 0) / (rets.length || 1);
       const swing = rets.length > 2 ? Math.sqrt(rets.reduce((a, b) => a + (b - mean) ** 2, 0) / (rets.length - 1)) * 100 : null;
       const rev = fundRevenue(u.fund), sig = c.excessSigma ?? c.sigma;
       return `<tr><td><i class="tm-sw" style="background:${SERIES_COLORS[i]}"></i><a href="${companyUrl(u.id)}">${esc(u.name)}</a><span>${esc(c.ticker)} · ${esc(u.venue || c.exchange || "")}</span></td>`
-        + `<td class="n">${nf(c.close, 2)}<small>${esc(c.currency || "")}</small></td><td class="n">${live ? esc(pct(c.changePct, 2)) : `<span class="muted">${esc(day(c.date))}</span>`}</td><td class="n">${esc(pct(ch30, 1))}</td>`
+        + `<td class="n">${nf(c.close, 2)}<small>${esc(c.currency || "")}</small></td><td class="n">${live ? esc(pct(c.changePct, 2)) : `<span class="muted">${esc(day(c.date) || (u.kind==="unlisted"?"N/A":"–"))}</span>`}</td><td class="n">${esc(pct(ch30, 1))}</td>`
         + `<td class="n hide-s">${s.length ? `${nf(Math.min(...s), 2)} – ${nf(Math.max(...s), 2)}` : "–"}</td><td class="n hide-s">${swing === null ? "–" : "±" + swing.toFixed(1) + "%"}</td>`
         + `<td class="n hide-m">${live && num(sig) !== null ? Math.abs(sig).toFixed(1) : "–"}</td><td class="n hide-m">${live && num(c.rvol) !== null ? c.rvol.toFixed(1) + "×" : "–"}</td><td class="n hide-m">${nf(news.get(u.id) || 0)}</td>`
-        + `<td class="n hide-s">${rev ? `${big(rev.v)}<small>${esc(rev.cur)} · ${esc(rev.year)}</small>` : '<span class="muted">not filed</span>'}</td></tr>`;
+        + `<td class="n hide-s">${rev ? `${big(rev.v)}<small>${esc(rev.cur)} · ${esc(rev.year)}</small>` : '<span class="muted">unavailable</span>'}</td></tr>`;
     }).join("");
     saveUrl();
   }
@@ -139,13 +139,13 @@ function setupTabs() {
 async function main() {
   drawer();
   const d = await loadAll({ signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json",
-    news: "data/news-latest.json", newsU: "data/news-universe/latest.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json",
+    privateNews: "data/unlisted-news-latest-n41.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json",
     econ: "data/economic-feeds.json", open: "data/open-data.json" });
   fresh($("pg-fresh"), d.signals?.generated);
-  const date = sessionDate(d.signals), all = universe(d);
+  const date = sessionDate(d.signals), all = universe(d,true);
   $("tm-date").textContent = "Research terminal · prices to " + longDay(date);
   const news = new Map(), cut = Date.now() - 7 * 864e5;
-  for (const x of [...(d.news?.items || []), ...(d.newsU?.items || [])]) if (Date.parse(x.published) >= cut && x.identityTier !== "review_candidate") news.set(x.ticker, (news.get(x.ticker) || 0) + 1);
+  for (const x of [...(d.news?.items || []), ...(d.newsU?.items || []), ...(d.privateNews?.items || []).filter(r=>r.tier==="named reference").map(x=>({ticker:"unlisted:"+x.company,published:x.date}))]) if (Date.parse(x.published) >= cut && x.identityTier !== "review_candidate") news.set(x.ticker, (news.get(x.ticker) || 0) + 1);
   setupTabs();
   setupCompanies(all, news, date);
   setupEconomy(d);

@@ -50,9 +50,11 @@ permissions:
   contents: write
   pages: write
   id-token: write
+# Keep pending writers when another producer arrives during a long refresh.
 concurrency:
   group: scan
   cancel-in-progress: false
+  queue: max
 jobs:
   refresh:
     runs-on: ubuntu-24.04

@@ -103,6 +103,10 @@ test('Access: signed, right audience/issuer, unexpired and allow-listed email on
   assert.equal(page.status, 200);
   assert.match(page.res.headers.get('content-security-policy'), /frame-ancestors 'none'/);
   assert.match(page.j, /Company onboarding/);
+  // Generic advertising selectors must not hide the protected admin shell.
+  assert.doesNotMatch(page.j, /class="[^"]*\bad-/);
+  assert.match(page.j, /<main class="sw-admin-main"/);
+  assert.match(page.j, /Review two listing corrections/);
 });
 
 test('duplicate check against the frozen 521 baseline', async () => {
@@ -301,4 +305,129 @@ test('Suggested companies: signed-in only, read-only, drops companies added sinc
     const none = await call(env, '/admin/api/suggestions');
     assert.deepEqual([none.status, none.j.error], [502, 'no_suggestions_yet']);
   } finally { globalThis.fetch = realFetch; }
+});
+
+test('published evidence is generation-bound, dated and independent of web mentions', async () => {
+  const {evidenceSummary}=await import('../worker/onboarding/routes.js');
+  const base={schema:1,generation:12,payloadHash:'abc'};
+  const d={...base,coverage:{generation:12,total:3},companies:['A','B','C'].map((id,i)=>
+    ({id,name:id,kind:i?'unlisted':'listed',members:['key:'+id]}))};
+  const h={...base,coverage:{A:{lastPublication:'2026-03-03',lastEvidence:'2026-03-03'},
+    B:{lastEvidence:'2025-12-01'},C:{lastEvidence:'2030-01-01'}},
+    research:{C:{evidence:{mention:{latest:'2026-03-02'}}}}};
+  const now=Date.parse('2026-03-04');
+  const result=evidenceSummary(d,h,12,'abc',now);
+  assert.deepEqual(result.totals,{recent:1,aging:1,missing:1});
+  assert.equal(result.rows[1].publication,null);
+  assert.equal(result.rows[1].period,'2025-12-01');
+  assert.equal(evidenceSummary(d,base,12,'abc',now).status,'reduced');
+  const mixed={...h,coverage:{...h.coverage,B:{lastEvidence:'2026-03-03',lastPublication:'2025-12-01'}}};
+  assert.equal(evidenceSummary(d,mixed,12,'abc',now).rows[1].period,'2026-03-03');
+  assert.equal(result.rows[2].mention,'2026-03-02');
+  assert.equal(evidenceSummary(d,h,13,'abc',now).status,'pending');
+  assert.equal(evidenceSummary(d,{...h,payloadHash:'old'},12,'abc',now).status,'pending');
+  d.companies[2].members=['key:B'];
+  assert.equal(evidenceSummary(d,h,12,'abc',now).status,'pending');
+});
+
+test('coverage is signed-in only and never grants, queues or forwards identity', async () => {
+  const {db}=freshDb(),env=envFor(db),path='/admin/api/coverage';
+  assert.equal((await call(env,path,{token:null})).status,403);
+  const old=globalThis.fetch;
+  const {digest}=await import('../worker/onboarding/identity.js');
+  const reg=(await call(env,'/api/registry')).j.payload;
+  const base={schema:1,generation:reg.generation,payloadHash:await digest(reg)};
+  let mode='ok',loads=0;
+  globalThis.fetch=async (url,options)=>{
+    if(!url.startsWith('https://stocks.nordl.dev/data/'))return old(url,options);
+    loads++;
+    assert.equal(options.headers,undefined);
+    assert.equal(options.redirect,'error');
+    if(mode==='down')throw Error('offline');
+    if(url.endsWith('/company-directory-v1.json'))return Response.json({...base,coverage:{generation:0,total:1},
+      companies:[{id:'XYZ',name:'Example',kind:'unlisted',members:['entity:test']}]});
+    if(url.endsWith('/company-history-v1.json'))return Response.json({...base,coverage:{XYZ:{needs:['issuerUpdate']}}});
+    if(url.endsWith('/unlisted-news-latest-n41.json'))return Response.json({attemptedAt:'2026-12-12T10:00:00Z',provider:{succeeded:0,deferred:25}});
+    return new Response('unavailable',{status:503});
+  };
+  try {
+    const result=await call(env,path);
+    assert.equal(result.j.status,'published');
+    assert.equal(result.j.totals.missing,1);
+    assert.equal(result.j.news.deferred,25);
+    assert.equal(result.j.news.primary,null);
+    assert.equal(loads,4);
+    mode='down';
+    assert.equal((await call(env,path)).status,503);
+    assert.equal(await gen(env),0);
+    const s=await call(env,'/admin/api/state');
+    assert.deepEqual(s.j.entitlements,[]);
+    const page=await call(env,'/admin');
+    assert.match(page.j,/Automatic research/);
+    assert.match(page.j,/<details[^>]*><summary>Advanced/);
+    const js=await call(env,'/admin/app.js');
+    assert.doesNotMatch(js.j,/nothing is collected/);
+    assert.doesNotThrow(()=>new Function(js.j));
+  } finally {globalThis.fetch=old}
+});
+
+test('added company controls page beyond the first batch and reject unsafe offsets', async () => {
+  const {db}=freshDb(),env=envFor(db);
+  const a=await call(env,'/admin/api/companies',{method:'POST',body:{company:NEW_LISTED,enable:true,transactionId:tx(),expectedGeneration:0}});
+  assert.equal(a.status,200);
+  const page='/admin/api/companies?limit=1&offset=';
+  assert.equal((await call(env,page+'0')).j.companies[0].tasks.length,13);
+  assert.deepEqual((await call(env,page+'1')).j.companies,[]);
+  for(const off of ['-1','1.2','Infinity','NaN'])assert.equal((await call(env,page+off)).status,400);
+  assert.equal((await call(env,'/admin/api/companies?limit=501')).status,400);
+});
+
+const revisePath = '/admin/api/listing-revision';
+const revisionRequest = () => ({method:'POST',body:{transactionId:tx(),expectedGeneration:0,revision:'EIOF-ELLOS-1'}});
+test('listing revision is signed once, survives additions and does not change the frozen benchmark or rights', async () => {
+  const {db,sqlite} = freshDb(), env=envFor(db);
+  const prior=(await call(env,'/api/registry')).j.payload, opts=revisionRequest();
+  assert.equal(prior.listingRevision,undefined);
+  const result=await call(env,revisePath,opts);
+  assert.equal(result.status,200);
+  assert.equal(result.j.generation,1);
+  assert.equal((await call(env,revisePath,opts)).j.replayed,true);
+  assert.equal((await call(env,revisePath,revisionRequest())).status,409);
+  const later=revisionRequest(); later.body.expectedGeneration=1;
+  assert.equal((await call(env,revisePath,later)).status,409);
+  assert.equal(sqlite.prepare("SELECT count(*) AS n FROM onboarding_audit").get().n,1);
+  assert.equal(sqlite.prepare("SELECT name FROM onboarding_baseline WHERE id='EIOF.OL'").get().name,'Eiendomsspar');
+  for(const table of ['onboarding_companies','onboarding_tasks','onboarding_entitlements'])
+    assert.equal(sqlite.prepare('SELECT count(*) AS n FROM '+table).get().n,0);
+  const signed=(await call(env,'/api/registry',{token:null})).j;
+  const pin=(await call(env,'/api/registry/public-key',{token:null})).j;
+  const {verifyRegistry}=await import('../scripts/verify_onboarding_registry.mjs');
+  assert.equal((await verifyRegistry(signed,pin,prior)).generation,1);
+  const rev=signed.payload.listingRevision;
+  assert.equal(rev.generation,1);
+  assert.deepEqual(rev.rows.map(r=>r.isin),['NO0010263023','SE0028799429']);
+  assert.deepEqual(signed.payload.baseline,prior.baseline);
+  const check=await call(env,'/admin/api/check',{method:'POST',body:{company:{...NEW_LISTED,isin:rev.rows[0].isin}}});
+  assert.ok(check.j.hard.some(r=>r.id==='EIOF.OL' && r.name==='Eidesvik Offshore ASA'));
+  const added=await call(env,'/admin/api/companies',{method:'POST',body:{company:NEW_LISTED,enable:true,expectedGeneration:1,transactionId:tx()}});
+  assert.equal(added.status,200);
+  assert.deepEqual((await call(env,'/api/registry')).j.payload.listingRevision,rev);
+  rev.rows[0].name='Incorrect';
+  await assert.rejects(verifyRegistry(signed,pin,prior));
+});
+
+test('revision rejects unauthorized, unreviewed, conflicting or changed input without writes', async () => {
+  const {db,sqlite}=freshDb(), env=envFor(db);
+  for (const o of [{token:null},{origin:'https://example.invalid'}])
+    assert.equal((await call(env,revisePath,{...revisionRequest(),...o})).status,403);
+  const bad=revisionRequest(); bad.body.revision='other';
+  assert.equal((await call(env,revisePath,bad)).status,400);
+  assert.equal((await call({...env,REGISTRY_SIGNING_KEY:''},revisePath,revisionRequest())).status,503);
+  sqlite.exec("UPDATE onboarding_baseline SET name='not reviewed' WHERE id='ELLOS.ST'");
+  assert.equal((await call(env,revisePath,revisionRequest())).status,409);
+  assert.equal(await gen(env),0);
+  sqlite.exec("UPDATE onboarding_baseline SET name='Ellos' WHERE id='ELLOS.ST'");
+  sqlite.exec("UPDATE onboarding_baseline SET isin='NO0010263023' WHERE id='ELLOS.ST'");
+  assert.equal((await call(env,revisePath,revisionRequest())).status,409);
+  assert.equal(await gen(env),0);
 });
