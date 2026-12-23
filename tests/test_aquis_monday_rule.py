@@ -1,4 +1,4 @@
-"""Aquis Monday rule: Friday's trades on a Monday are expected, not a failure."""
+"""Aquis weekend rule: a batch that only the weekend made too old is expected, not a failure."""
 import sys
 import unittest
 from datetime import datetime, timezone
@@ -17,15 +17,22 @@ MONDAY_1310 = datetime(2026, 12, 14, 13, 10, tzinfo=timezone.utc)
 
 
 class WeekendGap(unittest.TestCase):
-    def test_monday_with_friday_batch(self):
-        self.assertTrue(a.weekend_gap(["2026-12-11"], MONDAY_0620))
-        self.assertTrue(a.weekend_gap(["2026-12-11"], MONDAY_1310))
+    def test_batches_seen_in_the_runs_of_14_15_21_and_22_december(self):
+        at = lambda day, hour: datetime(2026, 12, day, hour, 25, tzinfo=timezone.utc)
+        for dates, now in ((["2026-12-10"], at(14, 6)), (["2026-12-11"], at(14, 13)), (["2026-12-11"], at(15, 2)),
+                           (["2026-12-11"], at(15, 6)), (["2026-12-17"], at(21, 6)), (["2026-12-18"], at(21, 21)),
+                           (["2026-12-18"], at(22, 6))):
+            self.assertTrue(a.weekend_gap(dates, now), (dates, now))
 
     def test_not_a_gap(self):
         self.assertFalse(a.weekend_gap([], MONDAY_0620))
-        # An older batch on Monday is a real stale source.
-        self.assertFalse(a.weekend_gap(["2026-12-10"], MONDAY_0620))
-        self.assertFalse(a.weekend_gap(["2026-12-11", "2026-12-10"], MONDAY_0620))
+        # An older batch on Monday is a real stale source, and so is Thursday's after the file should have moved on.
+        self.assertFalse(a.weekend_gap(["2026-12-09"], MONDAY_0620))
+        self.assertFalse(a.weekend_gap(["2026-12-11", "2026-12-09"], MONDAY_0620))
+        self.assertFalse(a.weekend_gap(["2026-12-10"], MONDAY_1310))
+        # Tuesday: Friday's trades are expected in the morning only, Thursday's never.
+        self.assertFalse(a.weekend_gap(["2026-12-11"], datetime(2026, 12, 15, 13, 15, tzinfo=timezone.utc)))
+        self.assertFalse(a.weekend_gap(["2026-12-10"], datetime(2026, 12, 15, 6, 25, tzinfo=timezone.utc)))
         # Any other weekday keeps failing on an expired batch.
         self.assertFalse(a.weekend_gap(["2026-12-14"], datetime(2026, 12, 16, 13, 10, tzinfo=timezone.utc)))
 

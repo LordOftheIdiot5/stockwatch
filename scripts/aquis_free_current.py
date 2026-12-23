@@ -40,12 +40,19 @@ def project(rows,known,now):
         raise ValueError("no candidates")
     return {"schemaVersion":1,"source":"Aquis EU public post-trade transparency","sourceTerms":TERMS,"scope":SCOPE,"checkedAt":now.isoformat(),"rows":sorted(out,key=lambda r:r["listingId"])}
 def weekend_gap(dates,now):
-    """Monday runs read the previous-day file, i.e. Friday's trades (~58 h old),
-    past the reviewed 48 h display rule. That is expected, not a source failure
-    (same reasoning as #564 for Euronext): keep the receipt, publish nothing."""
-    if now.weekday()!=0 or not dates:return False
-    friday=(now.date()-timedelta(days=3)).isoformat()
-    return all(d==friday for d in dates)
+    """True when only the weekend made the batch older than the 48 h display rule.
+    That is expected, not a source failure (same reasoning as #564 for Euronext):
+    keep the receipt, publish nothing. Observed in the runs of 10-23 December: the
+    file holds the previous trading day from late morning UTC, and still the one
+    before it at 06:25. So Monday morning reads Thursday, Monday afternoon and
+    Tuesday morning read Friday. Exchange holidays are not known here: they fail."""
+    if now.weekday()>1 or not dates:return False
+    monday=now.date()-timedelta(days=now.weekday())
+    thursday,friday=[(monday-timedelta(days=n)).isoformat() for n in (4,3)]
+    morning=now.hour<12
+    if now.weekday()==0:allowed={thursday,friday} if morning else {friday}
+    else:allowed={friday} if morning else set()
+    return set(dates)<=allowed
 def publish(snapshot,env):
     if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"} or env.get("STOCKWATCH_AQUIS_FREE_DISPLAY_DISABLED")=="true":raise ValueError("trusted current display only")
     import boto3
