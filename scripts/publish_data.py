@@ -24,6 +24,7 @@ OFFICIAL = frozenset({
     "data/entsoe-open.json",
     "data/entsoe-power-v1.json",
     "data/entsoe-europe-v1.json",
+    "data/entsoe-outages-v1.json",
     "data/economic-feeds.json",
     "data/shipping-open.json",
     "data/shipping-ports.json",
