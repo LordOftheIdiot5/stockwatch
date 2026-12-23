@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-23T02:46:58Z",
+  "generated": "2026-12-23T06:07:34Z",
   "windowStart": "2026-12-09",
   "windowEnd": "2026-12-22",
   "notice": "Counts are from this retained rolling archive, not comprehensive monitoring. Zero means no matching retained records, not no news. No attention, sentiment, hype, upside or price-impact score.",
@@ -3949,7 +3949,7 @@
         {
           "date": "2026-12-21",
           "issuer": 0,
-          "media": 1
+          "media": 2
         },
         {
           "date": "2026-12-22",
@@ -4039,7 +4039,7 @@
           "topic": "Transactions"
         }
       ],
-      "observedRecords": 36,
+      "observedRecords": 37,
       "latestRecord": "2026-12-22T11:11:30Z",
       "topicCounts": {
         "numbers": 1,
@@ -4054,7 +4054,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 4
+        "media": 5
       }
     },
     "BONEX.ST": {
@@ -5109,7 +5109,7 @@
         {
           "date": "2026-12-22",
           "issuer": 0,
-          "media": 3
+          "media": 4
         }
       ],
       "potential": [
@@ -5138,7 +5138,7 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 23,
+      "observedRecords": 24,
       "latestRecord": "2026-12-22T19:07:31Z",
       "topicCounts": {
         "numbers": 0,
@@ -5153,7 +5153,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 14
+        "media": 15
       }
     },
     "DNORD.CO": {
@@ -11629,7 +11629,7 @@
         {
           "date": "2026-12-22",
           "issuer": 0,
-          "media": 3
+          "media": 4
         }
       ],
       "potential": [
@@ -11638,6 +11638,14 @@
           "published": "2026-12-22T15:25:26Z",
           "headline": "Nordex lands its largest ever North American wind order as US sales keep climbing",
           "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcjBqMkhHV0wxS0tJRW5hb1BjMWtYeEtEX1FBd2xHQXR3M3JrTGczXzYtRW1ya2xiSGJ6NnhmRWVjc0JEd0xxVUg0bXExRWI3SjhCNnpUVlJqb1loU1I3RF9iYVdIOVpyZGp5Rnc3VXRLdWtnQTAyR3k3Q1hpVXp0OGZFd0drX3NiOUc4aGVJODUzZDBrbmJhS05YTTFpY1lHajlFd1lRWENnOHhRWkxfZmxFbWdPUHJ5bjU1SmNaZFVOZ2pUMktVV2kwbVRIdVln?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
+        {
+          "id": "NDX1.DE:8eb42009e67f16995e6dab61cf8fd283361690a45472094bbb2d61c8aae9185e",
+          "published": "2026-12-22T07:16:45Z",
+          "headline": "Nordex säkrar 550 MW i USA-order – bolagets största NA-projekt",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUjhza2R2QzNlVmZWdUtQTzNuTGc0OEJ5UE1iZlEzbGUyU2RtdHNVT2FQb3I0ampQUXRJTFcyUHNYWUI3WmpqbW9RdndzYkFQZEtiSl8wVklqRDVqUjNubFlEMGZqSDhFMlpNZGdOd0dMUENkODByaERPcEdsTUVDWlNpb3pYRGUyNmZCMURlSFd2ODNKZmFwZlhKdFVVNldMMmlVWDlYb2E1UHk2TWVzYUFqNmhiMDg3YW0w?oc=5",
           "evidence": "named_reference",
           "topic": "Contracts / agreements"
         },
@@ -11784,23 +11792,15 @@
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMnhVdDktZmluMG1Vc29DQ3c0ZllOakdTZFhwZFhnWWJyaFlXUHk0Z3ZmZHBVZkkzSzcwOUI5WVl0ajR1MERudi13UFhDNGlrOWFwenRYZ1lKU1R1M2VJazFWQmkyWmZUczdwNGlxME1oZFY5Z2h1Wkh0MjgyaS14YmNJVFpadUJMOXJENGtyWmJ0X0M1MTg5V1BNcURMbnBMdEstejEzZzk0U3BZaENQRg?oc=5",
           "evidence": "named_reference",
           "topic": "Contracts / agreements"
-        },
-        {
-          "id": "NDX1.DE:780bdab0cdf5923758f7b07baff8e4b0ba54a737291b766033bf4657b8448312",
-          "published": "2026-12-07T06:55:01Z",
-          "headline": "Nordex vinner 68 MW-order för repowering i Niedersachsen",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVkZPVmVjR1RfWVFTSUxNVlJ4c2JCQzdTNTJrNXZ6MWNmUHpIWU1YUjhiS0tDMWpXNnVudzJ2blZWVHU5dVdpUVhKd0pCNnBCSlNyWFFFTnllWXhidWdhbkNveUxBdnBjV3RnUnZzVHVVS21jeFZha05nUTZBN01ncW1iRVU5aXNzdWdLb3N4cHFRWWxvaHp1MFhDVC1TQzZYbHZhVmZ5OGt6dms5ajh0TUFCaWZzZw?oc=5",
-          "evidence": "named_reference",
-          "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 117,
+      "observedRecords": 118,
       "latestRecord": "2026-12-22T17:04:38Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 12,
+        "potential": 13,
         "risk": 0
       },
       "prior7": {
@@ -11809,7 +11809,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 25
+        "media": 26
       }
     },
     "NELLY.ST": {
@@ -11883,12 +11883,12 @@
         {
           "date": "2026-12-22",
           "issuer": 0,
-          "media": 0
+          "media": 1
         }
       ],
       "potential": [],
-      "observedRecords": 14,
-      "latestRecord": "2026-12-17T10:43:29Z",
+      "observedRecords": 15,
+      "latestRecord": "2026-12-22T10:56:38Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -11902,7 +11902,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 1
+        "media": 2
       }
     },
     "NET": {
@@ -13233,8 +13233,8 @@
           "topic": "Transactions"
         }
       ],
-      "observedRecords": 157,
-      "latestRecord": "2026-12-22T19:44:22Z",
+      "observedRecords": 159,
+      "latestRecord": "2026-12-23T04:21:39Z",
       "topicCounts": {
         "numbers": 4,
         "prices": 0,
@@ -16280,10 +16280,18 @@
         {
           "date": "2026-12-22",
           "issuer": 0,
-          "media": 4
+          "media": 5
         }
       ],
       "potential": [
+        {
+          "id": "SAAB-B.ST:8821e224821f03e08dabc2cea8adef13ba8ab4df39b53f9d2c75459675988e42",
+          "published": "2026-12-22T20:34:42Z",
+          "headline": "Saab får ny Gripen-order",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NOXFKZmx0a1d2WUR2UEVVVllYcVM0WF9SUWFITURlUjljMVN0d0pzZFU2RGoxX04yUG9mOG9qaUExTFZfXzVwbktzRFhKRkZQOXZfLUZpalpEYW9tTzEzM0hLRk9sQkV0WmxUSy13?oc=5",
+          "evidence": "named_reference",
+          "topic": "Contracts / agreements"
+        },
         {
           "id": "SAAB-B.ST:055b4a8ab9a239bfa42b048aea14fbdb3fe6e4d996c604cd47bafbc24a7ec2aa",
           "published": "2026-12-22T04:26:07Z",
@@ -16435,23 +16443,15 @@
           "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQNU5Wa0lCSnBwd0JDYW05UnRCZ09PNXZfRzhhWGVBNVRYMGNZWTFieVZNR1FtSnp0YjlveUprUGN2amNmd05lM0NFRkxrNlRFcE5xaXA1b0FrMVZnNEVxWll5X0JaTE9wWUJDeVZsbC13MjFlUWVuTkd2X2lrdF9BdDJrdTY2YjdvNXlYWm1HN0FLRnlYR0FmT1BqN2xaeHdRdF8tZDlLZHE0Z0hEZWhTMjB3bU1vVU5IVGxoY25Yb3FpM2lPRGc?oc=5",
           "evidence": "named_reference",
           "topic": "Contracts / agreements"
-        },
-        {
-          "id": "SAAB-B.ST:a40eff3caec32a5665656cd7d9b794f5d095bbb53a99324e56110ebe04da76d1",
-          "published": "2026-12-17T16:18:16Z",
-          "headline": "Saab kan få Globaleye-order i december",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9Tc2gzS2pzeURrazJQVEdYNVVSSTlDS1B5OHcyaHItajZzQUxGUkxoQzhidFNfaDVjcjVhSHNMR1JyTzQzN1JSS0J3MVU5VVhXU3RKcENueUk3YzBfRXNvTEVnMVZSMWdVX05kYk5tMVp4UQ?oc=5",
-          "evidence": "named_reference",
-          "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 143,
-      "latestRecord": "2026-12-22T13:11:53Z",
+      "observedRecords": 144,
+      "latestRecord": "2026-12-22T20:34:42Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
         "operations": 0,
-        "potential": 24,
+        "potential": 25,
         "risk": 1
       },
       "prior7": {
@@ -16460,7 +16460,7 @@
       },
       "recent7": {
         "issuer": 0,
-        "media": 47
+        "media": 48
       }
     },
     "SALM.OL": {
@@ -17206,7 +17206,7 @@
         {
           "date": "2026-12-22",
           "issuer": 1,
-          "media": 0
+          "media": 1
         }
       ],
       "potential": [
@@ -17259,8 +17259,8 @@
           "topic": "Other potential-related topic"
         }
       ],
-      "observedRecords": 31,
-      "latestRecord": "2026-12-22T16:27:04Z",
+      "observedRecords": 32,
+      "latestRecord": "2026-12-22T18:01:59Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -17274,7 +17274,7 @@
       },
       "recent7": {
         "issuer": 1,
-        "media": 1
+        "media": 2
       }
     },
     "SHT-B.ST": {
@@ -19521,8 +19521,8 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 14,
-      "latestRecord": "2026-12-22T12:58:31Z",
+      "observedRecords": 15,
+      "latestRecord": "2026-12-23T06:00:17Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
@@ -20106,8 +20106,8 @@
           "topic": "Contracts / agreements"
         }
       ],
-      "observedRecords": 44,
-      "latestRecord": "2026-12-21T13:39:11Z",
+      "observedRecords": 45,
+      "latestRecord": "2026-12-23T06:00:06Z",
       "topicCounts": {
         "numbers": 0,
         "prices": 0,
