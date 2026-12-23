@@ -3,7 +3,6 @@ import json
 import sys
 import tempfile
 import unittest
-import unittest.mock
 import urllib.error
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -59,28 +58,7 @@ def collect(plants=None, lines=None, **kw):
     return m.collect("token", kw.pop("now", NOW), kw.pop("reader", reader_for(plants, lines)), **kw)
 
 
-class LinesOnlyTest(unittest.TestCase):
-    """The owner chose lines only on 23 Dec 2026."""
-
-    def test_plants_are_off_never_asked_and_dropped_from_an_older_file(self):
-        self.assertIs(m.PLANTS, False)
-        self.assertEqual({p["documentType"] for _, p in m.plan()}, {"A78"})
-        with unittest.mock.patch.object(m, "PLANTS", True):
-            before = collect({FR: message()}, {(FR, ES): message("A78", "l1")})
-        self.assertEqual({o["what"] for o in before["outages"]}, {"plant", "line"})
-        after = collect(lines={(FR, ES): message("A78", "l1")}, previous=before, now=NOW + timedelta(hours=1))
-        self.assertEqual([s["id"] for s in after["sources"]], ["entsoe-lines"])
-        self.assertEqual({o["what"] for o in after["outages"]}, {"line"})
-        self.assertEqual({q["what"] for q in after["queries"]}, {"line"})
-        self.assertNotIn("GRAVELINES", json.dumps(after))
-
-
 class OutageTest(unittest.TestCase):
-    def setUp(self):  # the plant part stays tested, for the day the owner allows it
-        switch = unittest.mock.patch.object(m, "PLANTS", True)
-        switch.start()
-        self.addCleanup(switch.stop)
-
     def test_plant_unit(self):
         doc = collect({FR: zipped(message(points=((1, 0), (100, 300))))})
         (o,) = doc["outages"]
