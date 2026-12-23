@@ -16,7 +16,12 @@ const registry=extract('referenceCatalogRows','function screenMetric(');
 const licensedRows=extract('licensedReferenceRows','function licensedReferenceCount(');
 const signals=read('data/signals.json'),context=read('data/context.json');
 const live=new Map(signals.companies.map(r=>[r.ticker,r]));
-const monitored=read('watchlist.json').tickers.map(w=>live.has(w.ticker)?{...w,...live.get(w.ticker)}:{...w,unavailable:true});
+const monitored=read('watchlist.json').tickers.map(w=>{
+ const quote=live.get(w.ticker);
+ // A retained quote for a different issuer cannot supply an identity or price.
+ if(!quote || (w.securityEvidence && ['name','mic','isin'].some(k=>quote[k]!==w[k])))return {...w,unavailable:true};
+ return {...w,...quote};
+});
 const base=universe(monitored,read('data/research-targets.json'),read('data/research-coverage.json'));
 const rows=[...base,...registry(read('data/research-expansion.json')).map(r=>({...r,expandedReference:true}))];
 const licensed=licensedRows(read('data/licensed-price-coverage.json'),rows);

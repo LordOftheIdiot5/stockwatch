@@ -159,4 +159,8 @@ def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
           sum(x.get("status")=="ok" for x in result["issuers"].values()),"successful issuers")
     return result
 
-if __name__=="__main__":build()
+if __name__=="__main__":
+    sec=build()
+    # Independent reference-only gate, sharing the daily SEC budget and contact.
+    from directory_authorities import refresh
+    refresh(sec,get)

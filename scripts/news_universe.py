@@ -104,6 +104,112 @@ def universe(root: Path = ROOT) -> list[dict]:
     return sorted(out, key=lambda c: c["id"])
 
 
+def pending_until(raw, now):
+    stamp = iso(raw)
+    if stamp:
+        until = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        if until > now:
+            return until
+    return None
+
+
+def retry_time(error, now, minimum):
+    # Do not subtract the time spent on earlier requests from a server delay.
+    received = pending_until((error.headers or {}).get("Date"), now)
+    now = received or now
+    delay = str((error.headers or {}).get("Retry-After", "")).strip()
+    if delay.isascii() and delay.isdigit() and len(delay) <= 9:
+        return now + max(minimum, timedelta(seconds=int(delay)))
+    return max(now + minimum, pending_until(delay, now) or now)
+
+
+def _runner_pause_path():
+    # The monitored scan precedes N41 in a different process. Share only a
+    # deadline in this job's disposable directory, never in the published tree.
+    run = os.getenv("GITHUB_RUN_ID", "")
+    temp = os.getenv("RUNNER_TEMP")
+    if os.getenv("GITHUB_ACTIONS") == "true" and temp and re.fullmatch(r"[0-9]+", run):
+        return Path(temp) / ("stockwatch-rss-" + run + ".json")
+    return None
+
+
+def shared_news_pause(root, now):
+    data = root / "data"
+    marker = _runner_pause_path()
+    values = [load(data / "unlisted-news-latest-n41.json", {}).get("provider", {}).get("resumeAfter"),
+              load(data / "news-universe/index.json", {}).get("webResumeAfter")]
+    if marker:
+        values.append(load(marker, {}).get("until"))
+    return max((stamp for value in values if (stamp := pending_until(value, now))), default=None)
+
+
+class NewsGate:
+    """Stop queued searches on backpressure. In-flight requests can still finish."""
+    def __init__(self, now, clock=None):
+        from threading import Lock
+        self.lock = Lock()
+        self.until = None
+        self.clock = clock or (lambda: now)
+
+    def call(self, fetch, *args):
+        from urllib.error import HTTPError
+        with self.lock:
+            if self.until:
+                return None
+        try:
+            return fetch(*args)
+        except HTTPError as exc:
+            if exc.code in (403, 429) or 500 <= exc.code < 600:
+                until = retry_time(exc, self.clock(), timedelta(minutes=15))
+                with self.lock:
+                    self.until = max(self.until or until, until)
+            raise
+
+
+def rotate_ids(ids, prior):
+    """Keep waiters ahead of new arrivals, even during sustained growth."""
+    active = dict.fromkeys(ids)
+    order = dict.fromkeys(key for key in prior if key in active)
+    order.update(active)
+    return list(order)
+
+
+def first_queue(index):
+    """Normal scan order is primary -> unlisted -> rotating. Yield after a throttle."""
+    first = index.get("nextSearchQueue")
+    return first if first in ("unlisted", "rotating") else "primary"
+
+
+def primary_receipt_path():
+    marker = _runner_pause_path()
+    return marker.with_suffix(".primary.json") if marker else None
+
+
+def attach_search_progress(index, previous, root, gate):
+    """Join the three existing scan steps. A cooldown alone never consumes a turn."""
+    path = primary_receipt_path()
+    receipt = load(path, {}) if path else {}
+    first = first_queue(previous)
+    if not receipt:
+        # Standalone exchange refreshes must not lose a pending recovery turn.
+        for key in ("primarySearch", "nextSearchQueue"):
+            if key in previous:
+                index[key] = previous[key]
+        return
+    index["primarySearch"] = receipt
+    if receipt.get("throttled"):
+        first = "unlisted"
+    elif gate.until:
+        first = "primary"
+    elif receipt.get("status") != "cooldown":
+        unlisted = load(root / "data/unlisted-news-latest-n41.json", {}).get("provider", {})
+        if unlisted.get("attempted") and unlisted.get("resumeAfter") and first != "rotating":
+            first = "rotating"
+        else:
+            first = "primary"
+    index["nextSearchQueue"] = first
+
+
 def pick_batch(companies: list[dict], checked: dict, size: int) -> list[dict]:
     """Never-checked companies first, then the longest since last checked."""
     return sorted(companies, key=lambda c: (checked.get(c["id"]) or "", c["id"]))[:size]
@@ -132,7 +238,7 @@ def disclosures(companies: list[dict], feeds: list[dict], now: datetime) -> list
         if len(matches) != 1:  # unknown or ambiguous issuer: never guess
             continue
         c, published = matches[0], iso(f.get("published"))
-        if not published or now - datetime.fromisoformat(published.replace("Z", "+00:00")) > timedelta(days=MAX_AGE_DAYS):
+        if not published or not timedelta(0) <= now - datetime.fromisoformat(published.replace("Z", "+00:00")) <= timedelta(days=MAX_AGE_DAYS):
             continue
         title = (f.get("title") or "").strip()
         out.append({"id": item_id(f.get("url"), title), "ticker": c["id"], "name": c["name"], "venue": c["venue"],
@@ -143,32 +249,57 @@ def disclosures(companies: list[dict], feeds: list[dict], now: datetime) -> list
     return out
 
 
-def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8) -> list[dict]:
+def web_news(batch: list[dict], fetch, now: datetime, workers: int = 8, outcomes=None, gate=None) -> list[dict]:
     """Open-web headlines for one batch: home language and English."""
     jobs = []
+    gate = gate or NewsGate(now)
+    if outcomes is None:
+        outcomes = {}
     for c in batch:
         phrase = search_name(c["name"])
         if len(phrase.replace(" ", "")) < 4:
+            # Try the full registered name when stripping its suffix made it ambiguous.
+            phrase = c["name"].strip()
+        if len(norm(phrase).replace(" ", "")) < 4:
+            outcomes[c["id"]] = "needs_search_alias"
             continue  # too short to search without collecting noise
+        outcomes[c["id"]] = "complete"
         for lang in dict.fromkeys([HOME.get(c["venue"], "en"), "en"]):
             jobs.append((c, phrase, lang))
     out = []
 
+    deferred = object()
+    contacted = set()
+
     def one(job):
         c, phrase, lang = job
         try:
-            return c, fetch(phrase, PER_FEED, lang)
+            result = gate.call(fetch, phrase, PER_FEED, lang)
+            if result is None and gate.until:
+                return c, deferred
+            if not isinstance(result, list) or not all(isinstance(item, dict) for item in result):
+                raise ValueError("invalid feed")
+            return c, result
         except Exception as error:  # noqa: BLE001
             print(f"  ! {c['id']} [{lang}]: {type(error).__name__}")
-            return c, []
+            return c, None
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for c, items in pool.map(one, jobs):
+            if items is deferred:
+                outcomes[c["id"]] = "retry" if c["id"] in contacted else "deferred"
+                continue
+            contacted.add(c["id"])
+            if outcomes[c["id"]] == "deferred":
+                outcomes[c["id"]] = "retry"
+            if items is None:
+                outcomes[c["id"]] = "retry"
+                continue
             for i in items:
                 published = iso(i.get("published"))
                 if not published or i.get("junk"):
                     continue
-                if now - datetime.fromisoformat(published.replace("Z", "+00:00")) > timedelta(days=MAX_AGE_DAYS):
+                if not timedelta(0) <= now - datetime.fromisoformat(published.replace("Z", "+00:00")) <= timedelta(days=MAX_AGE_DAYS):
                     continue
                 title = (i.get("title") or "").strip()
                 out.append({"id": item_id(i.get("url"), title), "ticker": c["id"], "name": c["name"], "venue": c["venue"],
@@ -225,24 +356,640 @@ def write_latest(out_dir: Path, now: datetime) -> list[dict]:
     return items
 
 
-def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_feeds=None, batch_size: int = BATCH) -> dict:
+def official_target(company):
+    """Use only public directory keys. A name match alone never qualifies."""
+    from exchange_identity import valid_isin
+    isin = company.get("isin")
+    if company.get("kind") == "listed" and isinstance(isin, str) and valid_isin(isin):
+        return "isin", isin
+    members = [x for x in company.get("members", []) if x.startswith("entity:")]
+    if len(members) == 1 and re.fullmatch(r"entity:[A-Z]{2}:[A-Za-z0-9.-]{3,48}", members[0]):
+        _, country, key = members[0].split(":")
+        if country == company.get("country"):
+            if country == "NO" and re.fullmatch(r"[0-9]{9}", key):
+                return "brreg", key
+            return "register", members[0]
+    return None
+
+
+def official_url(company, target):
+    from urllib.parse import urlencode
+    kind, key = target
+    if kind == "brreg":
+        return "https://data.brreg.no/enhetsregisteret/api/enheter/" + key
+    field, term = ("isin", key) if kind == "isin" else ("entity.legalName", company["name"])
+    return "https://api.gleif.org/api/v1/lei-records?" + urlencode({
+        "filter[" + field + "]": term, "page[size]": 4})
+
+
+def official_match(company, target, doc):
+    """Keep identifier evidence only, never raw replies, personnel or addresses."""
+    from gleif_isin_lei import valid_lei
+    kind, key = target
+    if kind == "brreg":
+        form = doc.get("organisasjonsform", {}).get("kode")
+        # SÆR includes other statutory entities. Only accept the explicit HF subtype.
+        public_enterprise = (company.get("kind") == "unlisted" and (
+            (form == "SF" and company["name"].upper().endswith(" SF")) or
+            (form == "SÆR" and company["name"].upper().endswith(" HF"))))
+        if (doc.get("organisasjonsnummer") != key or (form not in ("AS", "ASA") and not public_enterprise)
+                or doc.get("registrertIForetaksregisteret") is not True
+                or doc.get("konkurs") is not False or doc.get("underAvvikling") is not False
+                or doc.get("slettedato") or norm(doc["navn"]) != norm(company["name"])):
+            return None
+        facts = {"organisation": key}
+        code = (doc.get("naeringskode1") or {}).get("kode", "")
+        if re.fullmatch(r"\d{2}\.\d{3}", code):
+            facts["industryCode"] = code
+        return facts
+
+    total = doc["meta"]["pagination"]["total"]
+    records = doc["data"]
+    if type(total) is not int or not isinstance(records, list) or not 1 <= total == len(records):
+        return None
+    if kind == "register":
+        # A substring query can return several organisations. Require the complete
+        # response and a unique registration before checking name and status.
+        _, country, registration = key.split(":")
+        records = [row for row in records if
+                   row["attributes"]["entity"].get("jurisdiction") == country and
+                   re.sub("[^A-Z0-9]", "", (row["attributes"]["entity"].get("registeredAs") or "").upper())
+                   == registration]
+    if len(records) != 1:
+        return None
+    item = records[0]
+    attr = item["attributes"]
+    entity = attr["entity"]
+    name = entity["legalName"]["name"]
+    if (entity["status"] != "ACTIVE" or attr["registration"]["status"] != "ISSUED"
+            or entity.get("category") != "GENERAL" or not valid_lei(item["id"])
+            or attr.get("lei", item["id"]) != item["id"]):
+        return None
+    expected = company["name"]
+    if kind == "register":
+        # Swedish AB (publ) is a legal form marker, never listing evidence.
+        if country == "SE":
+            suffix = re.compile(r"(\bAB)\s+\(publ\)$", re.I)
+            name, expected = suffix.sub(r"\1", name), suffix.sub(r"\1", expected)
+        if not norm(expected) or norm(name) != norm(expected):
+            return None
+    else:
+        # Keep the country-specific form out of generic news-name matching.
+        if (company.get("country") == "PL" and company.get("mic") == "XWAR" and
+                key == company.get("isin") and key.startswith("PL") and
+                re.search(r"(?i)\sS\.?A\.?$", expected)):
+            name = re.sub(r"(?i)\s+spółka\s+akcyjna$", " SA", name)
+        if not strip_legal(name) or strip_legal(name) != strip_legal(expected):
+            return None
+    return {"lei": item["id"]}
+
+
+def french_register_review(company, doc, today):
+    """Private SIREN evidence only. No listing inference, admission or live feed."""
+    target = official_target(company)
+    if not target or target[0] != "register" or not re.fullmatch(r"entity:FR:[0-9]{9}", target[1]):
+        return None
+    if not isinstance(doc, dict) or doc.get("total_results") != 1:
+        return None
+    rows = doc.get("results")
+    if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+        return None
+    row = rows[0]
+    number = target[1].split(":")[-1]
+    if (row.get("siren") != number or row.get("etat_administratif") != "A" or
+            row.get("nature_juridique") != "5710" or not isinstance(row.get("nom_raison_sociale"), str)):
+        return None
+    name = norm(row["nom_raison_sociale"])
+    if not name or norm(company["name"]) not in (name, name + " sas"):
+        return None
+    try:
+        updated = datetime.fromisoformat(row["date_mise_a_jour"]).date()
+    except (ValueError, KeyError, TypeError):
+        return None
+    if updated > today:
+        return None
+    return {"status": "review_registration", "updated": updated.isoformat(),
+            "source": "https://recherche-entreprises.api.gouv.fr/search?q=" + number + "&minimal=true"}
+
+
+def review_issuer_notice(company, page, text, approved_pages, lookup, today):
+    """Private replay only. Never fetch the notice or write an inferred identity.
+
+    The caller must independently verify each issuer page and check for other
+    owners in the full directory. Only query fixed government endpoints.
+    """
+    from urllib.parse import urlsplit
+    if (company.get("kind") != "unlisted" or company.get("members") or
+            not company.get("id") or not isinstance(page, str) or not page or
+            approved_pages.get(company["id"]) != page or not isinstance(text, str)
+            or len(text) > 200000 or not isinstance(company.get("name"), str)):
+        return None
+    try:
+        parts = urlsplit(page)
+        if (parts.scheme != "https" or not parts.hostname or parts.username is not None
+                or parts.port is not None or parts.query or parts.fragment or "\\" in page):
+            return None
+    except ValueError:
+        return None
+    # Reject multiple identities even when a name could disambiguate them.
+    labels = {"NO": r"org\.?\s*(?:no|nr|nummer)\.?|organisasjonsnummer",
+              "FR": r"siren|r\.?c\.?s\.?\)?(?: de [\w -]+? sous le numéro| under number)?"}
+    hits = set()
+    for country, label in labels.items():
+        pattern = rf"\b(?:{label})\s*[:.]?\s*(?:NO\s*)?([0-9]{{3}}\s*[0-9]{{3}}\s*[0-9]{{3}})\b"
+        hits.update((country, "".join(m.split())) for m in re.findall(pattern, text, re.I))
+    if len(hits) != 1:
+        return None
+    country, number = hits.pop()
+    if company.get("country") not in (None, country):
+        return None
+    name = company["name"]
+    if country == "NO" and not name.upper().endswith((" AS", " ASA")):
+        name += " AS"
+    probe = dict(company, name=name, country=country, members=[f"entity:{country}:{number}"])
+    target = official_target(probe)
+    if not target:
+        return None
+    source = (official_url(probe, target) if country == "NO" else
+              "https://recherche-entreprises.api.gouv.fr/search?q=" + number + "&minimal=true")
+    doc = lookup(source)
+    if country == "FR":
+        review = french_register_review(probe, doc, today)
+    else:
+        review = {"status": "review_registration"} if official_match(probe, target, doc) else None
+    if not review:
+        return None
+    return dict(review, issuerPage=page, source=source, checked=today.isoformat())
+
+
+def official_fetch(url):
+    from urllib.request import build_opener, HTTPRedirectHandler, Request
+    from time import sleep
+    # Fixed official endpoints. Stop on backpressure instead of retrying within a run.
+    class Direct(HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+    sleep(1.1)
+    request = Request(url, headers={"User-Agent": "StockwatchResearch/1.0 (+https://stocks.nordl.dev/)",
+                                    "Accept": "application/json"})
+    with build_opener(Direct).open(request, timeout=10) as response:
+        payload = response.read(430001)
+    if len(payload) > 430000:
+        raise ValueError("oversized response")
+    return json.loads(payload)
+
+
+def review_missing_keys(directory, listings, candidates, lookup, *, propagate_errors=False):
+    """Private replay only. Never write these leads into the public scan or the signed registry.
+
+    candidates are dated, exact ESMA/OpenFIGI pairs from listing_identity_batch, or
+    verified registry-isin rows. Independently check the same ISIN at GLEIF. A group
+    member can corroborate an issuer but cannot supply another share class's ISIN.
+    """
+    from collections import defaultdict
+    from exchange_identity import valid_isin
+    from gleif_isin_lei import valid_lei
+    from research_coverage import valid_figi
+    companies = directory["companies"]
+    if len({c["id"] for c in companies}) != len(companies):
+        raise ValueError("duplicate companies")
+    owners, by_id, instruments, known, pairs = (defaultdict(set) for _ in range(5))
+    for c in companies:
+        for lid in c["listingIds"]:
+            owners[lid].add(c["id"])
+        if c.get("isin"):
+            known[c["isin"]].add(c["id"])
+    for row in listings:
+        lid, mic, figi = row["id"], row.get("mic"), row.get("figi")
+        by_id[lid].add((mic, figi, row.get("isin")))
+        instruments[mic, figi].add(lid)
+        if row.get("isin"):
+            known[row["isin"]].update(owners[lid] or {lid})
+    for row in candidates:
+        if row.get("status") not in ("verified", "exact_candidate_join"):
+            continue
+        lid = row["listingId"]
+        mic = row.get("mic") or row.get("registryMic")
+        isin = row.get("isin")
+        pairs[lid].add((mic, row.get("figi"), isin, row.get("lei")))
+        if isin:
+            known[isin].update(owners[lid] or {lid})
+    result = {}
+    paused = False
+    for c in companies:
+        if official_target(c):
+            continue
+        key = c["id"]
+        result[key] = {"status": "needs_identity_review"}
+        if c["kind"] != "listed":
+            continue
+        requested = [lid for lid in c["listingIds"] if pairs.get(lid)]
+        if len(requested) != 1:
+            continue
+        lid = requested[0]
+        if len(pairs[lid]) != 1 or owners[lid] != {key} or len(by_id[lid]) != 1:
+            continue
+        mic, figi, isin, lei = next(iter(pairs[lid]))
+        if (not valid_isin(isin) or not valid_lei(lei) or not valid_figi(figi)
+                or not re.fullmatch(r"[A-Z0-9]{4}", mic or "")
+                or mic != c.get("mic") or known[isin] != {key}
+                or instruments[mic, figi] != {lid}
+                or next(iter(by_id[lid])) not in ((mic, figi, None), (mic, figi, isin))
+                or (lid != key and (mic, figi, isin) not in by_id[lid])):
+            continue
+        result[key] = {"status": "needs_evidence_review"}
+        if paused:
+            result[key] = {"status": "deferred"}
+            continue
+        try:
+            doc = lookup(official_url(c, ("isin", isin)))
+            if doc["meta"]["pagination"]["total"] != 1 or len(doc["data"]) != 1:
+                continue
+            record = doc["data"][0]
+            attr = record["attributes"]
+            entity = attr["entity"]
+            if (record["id"] != lei or attr.get("lei", lei) != lei or entity.get("category") != "GENERAL"
+                    or attr["registration"]["status"] != "ISSUED" or entity["status"] != "ACTIVE"):
+                continue
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError):
+            if propagate_errors:
+                raise
+            result[key] = {"status": "retry"}
+            paused = True
+            continue
+        # The identifier remains attached to its exact security, including in review.
+        result[key] = {"status": "review_exact_listing" if key == lid else "review_related_class",
+                       "listingId": lid, "lei": lei, "isin": isin, "mic": mic}
+    return result
+
+
+def private_notice_review(company, notice, lookup, today):
+    """Match a caller-approved issuer notice to a fresh registry response, in memory."""
+    from urllib.parse import urlsplit
+    from gleif_isin_lei import valid_lei
+    page, text = notice["url"], notice["text"]
+    parts = urlsplit(page)
+    if (company.get("kind") != "unlisted" or company.get("members") or
+            notice.get("companyId") != company["id"] or notice.get("checked") != today.isoformat()
+            or parts.scheme != "https" or not parts.hostname or parts.username is not None
+            or parts.port is not None or parts.query or parts.fragment or "\\" in page
+            or not isinstance(text, str) or not 1 <= len(text) <= 200000):
+        return None
+    country = notice["country"]
+    if company.get("country") not in (country, None):
+        return None
+    if country in ("NO", "FR"):
+        row = review_issuer_notice(dict(company, country=country), page, text,
+                                   {company["id"]: page}, lookup, today)
+        if row:
+            row["registration"] = country + ":" + re.search(r"(\d{9})(?:&|$)", row["source"])[1]
+        return row
+    patterns = {"DE": r"\bHRB\s*([0-9]{4,8})\b",
+                "FI": r"\b([0-9]{7}-[0-9])\b",
+                "SE": r"\b([0-9]{6}-[0-9]{4})\b"}
+    if country not in patterns:
+        return None
+    numbers = set(re.findall(patterns[country], text, re.I))
+    legal = notice.get("legalName", "")
+    if (len(numbers) != 1 or not norm(legal) or
+            " " + norm(legal) + " " not in " " + norm(text) + " "):
+        return None
+    number = ("HRB" if country == "DE" else "") + numbers.pop().replace("-", "")
+    # German HRB numbers are local to the registry court.
+    authority = notice.get("authority")
+    if country == "DE" and not re.fullmatch(r"RA[0-9]{6}", authority or ""):
+        return None
+    probe = dict(company, name=legal, country=country, members=[f"entity:{country}:{number}"])
+    target = official_target(probe)
+    doc = lookup(official_url(probe, target))
+    facts = official_match(probe, target, doc)
+    if not facts or not valid_lei(facts["lei"]):
+        return None
+    matches = [r for r in doc["data"] if r["id"] == facts["lei"]]
+    if len(matches) != 1 or (authority and
+            matches[0]["attributes"]["entity"]["registeredAt"]["id"] != authority):
+        return None
+    # Matching an imprint to a registry does not establish a brand relationship.
+    suffixes = {"DE": r" (?:gmbh|se|ag)$", "FI": r" (?:oy|oyj)$",
+                "SE": r" (?:aktiebolag|ab)(?: publ)?$"}
+    def base(value):
+        return re.sub(suffixes[country], "", norm(value)).strip()
+    directory_names = [company["name"], *company.get("aliases", [])]
+    matches_name = any(norm(legal) == norm(value) or base(legal) == norm(value)
+                       for value in directory_names if isinstance(value, str) and norm(value))
+    status = "review_registration" if matches_name else "review_legal_name"
+    return {"status": status, "registration": country + ":" + number,
+            "issuerPage": page, "checked": today.isoformat(), "lei": facts["lei"],
+            "source": "https://api.gleif.org/api/v1/lei-records/" + facts["lei"]}
+
+
+def private_research(directory, listings, prior, now, lookup, mapping, *,
+                     notices=None, filing_leis=None, batch=6):
+    """One private review batch. No enabled providers, write path or listing decisions.
+
+    Supply today's approved notices keyed by company id, never URLs scraped from
+    search results. The caller retains the returned private checkpoint per sweep.
+    """
+    from collections import Counter, defaultdict
+    from urllib.error import HTTPError
+    import registry_isin as ref
+    from research_coverage import valid_figi
+    if type(batch) is not int or not 1 <= batch <= 6 or not now.tzinfo:
+        raise ValueError("invalid batch or clock")
+    today = now.date()
+    companies = directory["companies"]
+    pool = {c["id"]: c for c in companies if not official_target(c)}
+    if len({c["id"] for c in companies}) != len(companies):
+        raise ValueError("duplicate company")
+    notices, filing_leis = notices or {}, filing_leis or {}
+    # Reset old results on a new day or changed source inputs, including collisions.
+    digest = hashlib.sha256(json.dumps([today.isoformat(), directory, listings, filing_leis,
+                                         notices], sort_keys=True).encode()).hexdigest()
+    retained = prior.get("fingerprint") == digest
+    rows = {k: dict(v) for k, v in prior.get("records", {}).items() if retained and k in pool}
+    order = rotate_ids([k for k in pool if k not in rows], prior.get("rotation", []))
+    if not order:
+        return {"fingerprint": digest, "records": rows, "rotation": []}
+    # Keep timed-out lookups in the queue, even across a new input generation.
+    delays = {key: deadline.isoformat() for key in order
+              if (deadline := pending_until(prior.get("lookupAfter", {}).get(key), now))}
+    limits = {k: size for k, size in prior.get("retrySizes", {}).items()
+              if k in pool and type(size) is int and 1 <= size < 6}
+    snapshot = {"fingerprint": digest, "records": rows, "rotation": order}
+    if limits:
+        snapshot["retrySizes"] = limits
+    if delays:
+        snapshot["lookupAfter"] = delays
+    pause = pending_until(prior.get("resumeAfter"), now)
+    if pause:
+        return dict(snapshot, resumeAfter=pause.isoformat())
+    ready = [key for key in order if key not in delays]
+    if not ready:
+        return dict(snapshot, waitingUntil=min(delays.values(), key=datetime.fromisoformat))
+    first = pool[ready[0]]
+    # Copenhagen name queries can time out even with four issuers.
+    cap = min(batch, 2) if first.get("mic") == "XCSE" else batch
+    width = min(cap, limits.get(ready[0], cap))
+    group = [k for k in ready if (pool[k]["kind"], pool[k].get("mic")) ==
+             (first["kind"], first.get("mic")) and min(cap, limits.get(k, cap)) == width][:width]
+    group_set = set(group)
+    rotation = [k for k in order if k not in group_set]
+    snapshot["rotation"] = rotation
+    querying_reference = False
+    pending = {key: {"status": "needs_evidence", "checked": today.isoformat()} for key in group}
+    try:
+        if first["kind"] == "unlisted":
+            for key in group:
+                if key not in notices:
+                    pending[key]["status"] = "needs_issuer_notice"
+                    continue
+                result = private_notice_review(pool[key], notices[key], lookup, today)
+                if result:
+                    pending[key] = result
+        else:
+            mic = first.get("mic")
+            members = {lid for key in group for lid in pool[key]["listingIds"]}
+            known_leis = sorted({filing_leis[lid] for lid in members if lid in filing_leis})
+            url = ref.reference_query(mic, [pool[k]["name"] for k in group], known_leis[:6]) if mic else None
+            querying_reference = True
+            options = ref.current_equities(lookup(url), mic, today) if url else []
+            querying_reference = False
+            if len(options) > 30:
+                if len(group) > 1:
+                    return private_research(directory, listings, prior, now, lookup, mapping,
+                                            notices=notices, filing_leis=filing_leis, batch=len(group)//2)
+                raise ValueError("excessive ambiguity")
+            owners = defaultdict(set)
+            for record in listings:
+                if valid_figi(record.get("figi") or ""):
+                    owners[record["figi"], record["mic"]].add(record["id"])
+            identified = {lid for (_, venue), ids in owners.items() if venue == mic and len(ids) == 1 for lid in ids}
+            mapped = []
+            for start in range(0, len(options), 10):
+                for match in ref.map_equities(options[start:start+10], mapping):
+                    ids = owners[match["figi"], mic]
+                    if len(ids) == 1 and ids <= members:
+                        mapped.append(dict(match, listingId=next(iter(ids)), status="exact_candidate_join"))
+            dates = {(m["listingId"], m["isin"]): m["published"] for m in mapped}
+            results = review_missing_keys(directory, listings, mapped, lookup, propagate_errors=True)
+            for key in group:
+                row = results[key]
+                if row["status"] in ("retry", "deferred"):
+                    raise ValueError("incomplete issuer checks")
+                if "isin" in row:
+                    lid = row["listingId"]
+                    if filing_leis.get(lid, row["lei"]) != row["lei"]:
+                        pending[key]["status"] = "conflicting_filing"
+                        continue
+                    pending[key].update(row, published=dates[lid, row["isin"]],
+                                        sources=[ref.FIRDS, ref.OPENFIGI,
+                                                 official_url(pool[key], ("isin", row["isin"]))])
+                elif identified.isdisjoint(pool[key]['listingIds']):
+                    pending[key]["status"] = "needs_listing_identifier"
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as error:
+        # Never mark an interrupted group as checked. Try other waiters first.
+        until = (retry_time(error, now, timedelta(hours=1)) if isinstance(error, HTTPError)
+                 else now + timedelta(minutes=15))
+        if len(group) > 1 and (not isinstance(error, HTTPError) or error.code == 504):
+            limits.update({k: len(group) // 2 for k in group})
+        # Only a transient reference lookup timeout without provider instructions
+        # can be isolated. Throttling and downstream failures keep the global pause.
+        from urllib.error import URLError
+        timed_out = (isinstance(error, TimeoutError)
+                     or isinstance(error, URLError) and isinstance(error.reason, TimeoutError)
+                     or isinstance(error, HTTPError) and error.code == 504
+                     and not (error.headers or {}).get("Retry-After"))
+        if querying_reference and timed_out:
+            delays.update({k: until.isoformat() for k in group})
+            return dict(snapshot, rotation=rotation + group, lookupAfter=delays,
+                        issue="reference_timeout", retrySizes=limits)
+        return dict(snapshot, rotation=rotation + group, resumeAfter=until.isoformat(),
+                    issue=type(error).__name__, retrySizes=limits)
+    for k in group:
+        limits.pop(k, None)
+    if not limits:
+        snapshot.pop("retrySizes", None)
+    rows.update(pending)
+    # A later group can conflict with a prior candidate. Keep both out of the
+    # positive totals, including conflicts with any already registered entity.
+    taken = Counter(m[7:] for c in companies for m in c.get("members", []) if m.startswith("entity:"))
+    taken.update(row["registration"] for row in rows.values() if "registration" in row)
+    securities = Counter(row["isin"] for row in rows.values() if "isin" in row)
+    entity_owners = defaultdict(set)
+    for c in companies:
+        for lid in c["listingIds"]:
+            if filing_leis.get(lid):
+                entity_owners[filing_leis[lid]].add(c["id"])
+        for member in c.get("members", []):
+            if member.lower().startswith("lei:"):
+                entity_owners[member[4:].upper()].add(c["id"])
+        if c.get("issuerLei"):
+            entity_owners[c["issuerLei"]].add(c["id"])
+    for key, row in rows.items():
+        if row.get("lei"):
+            entity_owners[row["lei"]].add(key)
+    for key, row in rows.items():
+        if row.get("lei") and entity_owners[row["lei"]] != {key}:
+            row["status"] = "identity_conflict"
+        if taken[row.get("registration")] > 1 or securities[row.get("isin")] > 1:
+            row["status"] = "identity_conflict"
+    return snapshot
+
+
+def official_cycle(directory, prior, now, fetch, budget=10, *, clock=None):
+    """Rotate all eligible entities. Keep missing keys and collisions in review."""
+    from collections import Counter
+    from company_history import company_key
+    from urllib.error import HTTPError
+    companies = {c["id"]: c for c in directory["companies"]}
+    if len(companies) != len(directory["companies"]):
+        raise ValueError("duplicate directory identity")
+    targets = {k: official_target(c) for k, c in companies.items()}
+    counts = Counter(targets.values())
+    today = now.date()
+    states, due = {}, []
+    for key, c in companies.items():
+        identity = company_key(c)
+        record = prior.get("records", {}).get(key, {})
+        if record.get("identity") != identity:
+            record = {}
+        row = states[key] = {"identity": identity, "status": "queued"}
+        if not targets[key] or counts[targets[key]] != 1:
+            row["status"] = "needs_identity_review"
+            continue
+        if record.get("status") in ("retry", "needs_evidence_review", "expired"):
+            row.update(status=record["status"], attempted=record.get("attempted"))
+        if record.get("matched") and isinstance(record.get("facts"), dict):
+            try:
+                age = (today - datetime.fromisoformat(record["matched"]).date()).days
+            except (TypeError, ValueError):
+                age = -1
+            if 0 <= age < 30:
+                row.update(matched=record["matched"], facts=record["facts"], status=record.get("status"),
+                           attempted=record.get("attempted"))
+                if age < 7:
+                    continue
+            elif row["status"] != "retry":
+                row["status"] = "expired"
+        due.append(key)
+    # Preserve FIFO within both groups. Alternate the first turn even with budget=1.
+    from collections import deque
+    turn = "unlisted" if prior.get("nextKind") == "unlisted" else "listed"
+    backlog = set(prior.get("rotation", []))
+    fifo = rotate_ids(due, prior.get("rotation", []))
+    # Migrate the old listing-first queue once. Keep turns already assigned
+    # ahead of retries and new arrivals, even as the directory keeps growing.
+    order = [k for k in fifo if k in backlog and "nextKind" in prior]
+    assigned = set(order)
+    waiting = {kind: deque() for kind in ("listed", "unlisted")}
+    for key in fifo:
+        if key not in assigned:
+            waiting[companies[key]["kind"]].append(key)
+    queues = (waiting[turn], waiting["listed" if turn == "unlisted" else "unlisted"])
+    while any(queues):
+        for queue in queues:
+            if queue:
+                order.append(queue.popleft())
+
+    old = prior.get("providerResume", {})
+    pauses = {}
+    for provider in ("gleif", "brreg"):
+        until = pending_until(old.get(provider, prior.get("resumeAfter")), now)
+        if until:
+            pauses[provider] = until.isoformat()
+    remaining = []
+    attempted = 0
+    for key in order:
+        row, c, target = states[key], companies[key], targets[key]
+        provider = "brreg" if target[0] == "brreg" else "gleif"
+        if provider in pauses or attempted >= budget:
+            remaining.append(key)
+            continue
+        attempted += 1
+        turn = "listed" if c["kind"] == "unlisted" else "unlisted"
+        row.update(attempted=now.isoformat(), status="retry")
+        try:
+            facts = official_match(c, target, fetch(official_url(c, target)))
+        except HTTPError as exc:
+            if exc.code in (403, 429) or 500 <= exc.code < 600:
+                pauses[provider] = retry_time(exc, clock() if clock else now, timedelta(hours=1)).isoformat()
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError):
+            continue
+        else:
+            if facts:
+                row.update(status="matched", matched=today.isoformat(), facts=facts)
+            else:
+                row.pop("matched", None)
+                row.pop("facts", None)
+                row["status"] = "needs_evidence_review"
+    return {"records": states, "rotation": remaining, "providerResume": pauses, "nextKind": turn,
+            "generation": directory.get("generation"), "payloadHash": directory.get("payloadHash"),
+            "attribution": ["Brønnøysundregistrene · NLOD 2.0", "GLEIF · CC0"]}
+
+
+def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_feeds=None, batch_size: int = BATCH, *,
+        fetch_official=None) -> dict:
+    clock = (lambda: datetime.now(timezone.utc)) if now is None else None
     now = now or datetime.now(timezone.utc)
     out_dir = root / "data" / "news-universe"
     out_dir.mkdir(parents=True, exist_ok=True)
     if fetch_web is None or fetch_feeds is None:
         import sources  # network access only when actually collecting
-        fetch_web = fetch_web or sources.news
-        fetch_feeds = fetch_feeds or (lambda: sources.newsweb(200) + sources.mfn(120))
+        fetch_web = fetch_web or (lambda *args: sources.news(*args, strict=True))
+        if fetch_feeds is None:
+            fetch_feeds = {"newsweb": lambda: sources.newsweb(200, strict=True),
+                           "mfn": lambda: sources.mfn(120, strict=True)}
     companies = universe(root)
     index = load(out_dir / "index.json", {})
-    checked = index.get("checked", {})
-    batch = pick_batch(companies, checked, batch_size)
+    # Old "checked" entries also counted failures. Use them only to seed rotation.
+    pool = {c["id"]: c for c in companies}
+    old = index.get("queries", {})
+    keys = {k: hashlib.sha256(json.dumps([c["name"], c["venue"]]).encode()).hexdigest()
+            for k, c in pool.items()}
+    queries = {k: v for k, v in old.items() if k in pool and v.get("identity") == keys[k]}
+    previous = index.get("rotation")
+    if previous is None:
+        previous = [c["id"] for c in pick_batch(companies, index.get("checked", {}), len(pool))]
+    order = rotate_ids(pool, previous)
+    batch = [pool[k] for k in order[:max(0, batch_size)]]
+    # N41 runs first in the same scan. Honour a shared RSS backoff without
+    # consuming listing turns or suppressing independent exchange feeds.
+    gate = NewsGate(now, clock)
+    web_resume = shared_news_pause(root, now)
+    if web_resume:
+        batch = []
+    outcomes = {}
     print(f"News universe: {len(companies)} listings outside the hourly scan; searching {len(batch)} this run")
-    items = finish(disclosures(companies, fetch_feeds(), now) + web_news(batch, fetch_web, now))
+    feeds = fetch_feeds if isinstance(fetch_feeds, dict) else {"combined": fetch_feeds}
+    feed_items, providers = [], {}
+    for provider, collect in feeds.items():
+        try:
+            rows = collect()
+            if not isinstance(rows, list) or not all(isinstance(item, dict) for item in rows):
+                raise ValueError("invalid disclosure response")
+            # Validate this feed independently before combining it with the other one.
+            feed_items.extend(disclosures(companies, rows, now))
+            providers[provider] = {"status": "received" if rows else "empty", "count": len(rows)}
+        except Exception as error:
+            print(f"  ! {provider}: {type(error).__name__}")
+            providers[provider] = {"status": "retry"}
+    successes = sum(v["status"] != "retry" for v in providers.values())
+    feed_status = ("retry" if not successes else "partial" if successes < len(providers)
+                   else "received" if any(v["count"] for v in providers.values()) else "empty")
+    items = finish(feed_items + web_news(batch, fetch_web, now, workers=2, outcomes=outcomes, gate=gate))
+    web_resume = gate.until or web_resume
+    # Leave entirely skipped listings at the front without changing timestamps.
+    batch = [c for c in batch if outcomes[c["id"]] != "deferred"]
+    rotated = {c["id"] for c in batch}
     added = merge_months(items, out_dir)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     for c in batch:
-        checked[c["id"]] = stamp
+        key = c["id"]
+        record = queries.setdefault(key, {"identity": keys[key]})
+        record.update(status=outcomes[key], attempted=stamp)
+        if outcomes[key] == "complete":
+            record["success"] = stamp
+    checked = {k: v["success"] for k, v in queries.items() if v.get("success")}
     recent = write_latest(out_dir, now)
     months = []
     for path in sorted(out_dir.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json"), reverse=True):
@@ -250,15 +997,35 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     per_company = {}
     for x in recent:
         per_company[x["ticker"]] = per_company.get(x["ticker"], 0) + 1
+    official = index.get("official", {})
+    if fetch_official is not None:
+        directory = load(root / "data/company-directory-v1.json", {})
+        registry = load(root / "data/onboarding-registry.json", {})
+        # The directory may be one run behind an admission. Never join across snapshots.
+        if (directory.get("payloadHash") and registry.get("signed") is True
+                and all(directory.get(k) == registry.get(k) for k in ("generation", "payloadHash"))
+                and directory.get("coverage") == registry.get("companyCoverage")
+                and len(directory["companies"]) == directory["coverage"]["total"]):
+            official = official_cycle(directory, official, now, fetch_official, clock=clock)
+    previous_index = index
     index = {"generated": stamp, "listings": len(companies), "batchSize": batch_size,
              "checkedOnce": sum(1 for c in companies if c["id"] in checked), "months": months,
              "total": sum(m["count"] for m in months), "companiesWithNews7d": len(per_company),
-             "checked": {c["id"]: checked[c["id"]] for c in companies if c["id"] in checked},
+             "checked": checked, "queries": queries, "exchangeFetch": feed_status, "exchangeSources": providers,
+             "rotation": [key for key in order if key not in rotated] + [c["id"] for c in batch],
              "sources": ["Oslo NewsWeb", "MFN", "Google News RSS search"]}
-    (out_dir / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    attach_search_progress(index, previous_index, root, gate)
+    if web_resume:
+        index["webResumeAfter"] = web_resume.isoformat()
+    if official:
+        index["official"] = official
+    temp = out_dir / "index.json.tmp"
+    temp.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    temp.replace(out_dir / "index.json")
     print(f"  added {sum(added.values())} items; {index['total']} stored; {index['checkedOnce']} of {len(companies)} listings searched at least once")
     return {"added": added, "batch": [c["id"] for c in batch], "index": index}
 
 
 if __name__ == "__main__":
-    run()
+    # Disabled unless separately activated for the existing scan.
+    run(fetch_official=official_fetch if os.getenv("STOCKWATCH_OFFICIAL_ENRICHMENT") == "1" else None)

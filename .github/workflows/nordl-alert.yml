@@ -1,0 +1,48 @@
+# Relays an alert from the Nordl scheduler (Cloudflare Worker) to the owner's Telegram chat, using this
+# repository's existing TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets, so the secrets stay in one place.
+# Started only by workflow_dispatch from a token holder. The text is visible in this public run log, so
+# senders put only operational facts in it (feed names, ages), never data or secrets.
+name: Nordl alert relay
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: Alert text (plain, at most 3500 characters)
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: nordl-alert
+  cancel-in-progress: false
+jobs:
+  send:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Send to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_TEXT: ${{ inputs.text }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+          if not token or not chat:
+              raise SystemExit("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID repository secret")
+          text = os.environ.get("ALERT_TEXT", "").strip()[:3500]
+          if not text:
+              raise SystemExit("Empty alert text")
+          body = json.dumps({"chat_id": chat, "text": text, "disable_web_page_preview": True}).encode()
+          req = urllib.request.Request("https://api.telegram.org/bot" + token + "/sendMessage", data=body,
+                                       headers={"Content-Type": "application/json"})
+          try:
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  ok = json.load(r).get("ok")
+          except Exception as e:
+              raise SystemExit("Telegram send failed: " + type(e).__name__)
+          if not ok:
+              raise SystemExit("Telegram refused the message")
+          print("sent", len(text), "characters")
+          PY

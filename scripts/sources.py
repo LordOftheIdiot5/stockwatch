@@ -79,7 +79,7 @@ def chart(ticker: str, rng: str = "3mo", interval: str = "1d") -> dict | None:
     }
 
 
-def newsweb(count: int = 100) -> list[dict]:
+def newsweb(count: int = 100, *, strict: bool = False) -> list[dict]:
     """Oslo Børs disclosures. The category matters more than the headline:
     REGULATORY means the company was legally obliged to publish it."""
     url = (
@@ -89,10 +89,14 @@ def newsweb(count: int = 100) -> list[dict]:
     try:
         payload = json.loads(_get(url))
     except Exception as error:                                  # noqa: BLE001
+        if strict:
+            raise
         print(f"  ! newsweb: {error}")
         return []
 
     out = []
+    if strict and not isinstance((payload.get("data") or {}).get("messages"), list):
+        raise ValueError("invalid NewsWeb response")
     for message in (payload.get("data") or {}).get("messages", []):
         categories = message.get("category") or []
         labels = [c.get("category_en", "") for c in categories]
@@ -113,15 +117,19 @@ def newsweb(count: int = 100) -> list[dict]:
     return out
 
 
-def mfn(count: int = 100) -> list[dict]:
+def mfn(count: int = 100, *, strict: bool = False) -> list[dict]:
     """MFN carries Nordic disclosures beyond Oslo - Stockholm especially."""
     try:
         root = ET.fromstring(_get("https://mfn.se/all/a.rss"))
     except Exception as error:                                  # noqa: BLE001
+        if strict:
+            raise
         print(f"  ! mfn: {error}")
         return []
 
     out = []
+    if strict and (root.tag != "rss" or root.find("channel") is None):
+        raise ValueError("invalid MFN feed")
     for item in root.findall(".//item")[:count]:
         title = (item.findtext("title") or "").strip()
         link = (item.findtext("link") or "").strip()
@@ -546,6 +554,8 @@ def news(query: str, count: int = 25, locale: str = "en", *, strict: bool = Fals
            + f"&hl={hl}&gl={gl}&ceid={ceid}")
     try:
         root = ET.fromstring(_get(url))
+        if strict and (root.tag != "rss" or root.find("channel") is None):
+            raise ValueError("Invalid news RSS channel")
     except Exception as error:                                   # noqa: BLE001
         print(f"  ! news {query} [{locale}]: {error}")
         if strict:
@@ -578,25 +588,87 @@ def news(query: str, count: int = 25, locale: str = "en", *, strict: bool = Fals
 
 def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
                     workers: int = 12) -> dict[str, list[dict]]:
-    """Every company in every language it is likely to be written about.
-
-    Concurrent because it is otherwise the slowest part of a scan by far: ten
-    companies across eight locales is eighty requests, five seconds together and
-    over a minute in sequence. Google serves these without complaint at this
-    rate; the limit here is politeness, not throughput.
-    """
+    """Run monitored searches while respecting the shared RSS backoff."""
     from concurrent.futures import ThreadPoolExecutor
+    import hashlib
+    from news_universe import (NewsGate, ROOT, shared_news_pause, _runner_pause_path,
+                               first_queue, load, primary_receipt_path, rotate_ids)
 
-    jobs = [(name, locale) for name, locales in queries for locale in locales]
+    now = datetime.now(timezone.utc)
+    gate = NewsGate(now, lambda: datetime.now(timezone.utc))
+    # Search one language per issuer before taking second-language turns.
+    # A provider limit early in the scan should not concentrate all work on
+    # a handful of multilingual names. Carry the remaining order across runs.
+    jobs = [(name, locales[i]) for i in range(max((len(l) for _, l in queries), default=0))
+            for name, locales in queries if i < len(locales)]
     out: dict[str, list[dict]] = {name: [] for name, _ in queries}
 
-    def one(job: tuple[str, str]) -> tuple[str, list[dict]]:
-        name, locale = job
-        return name, news(name, count, locale)
+    path = primary_receipt_path()
+    previous = load(ROOT / "data/news-universe/index.json", {}) if path else {}
+    prior = previous.get("primarySearch", {})
+    # Opaque keys keep search phrases out of the public progress record.
+    lookup = {hashlib.sha256(json.dumps(job).encode()).hexdigest(): job for job in jobs}
+    order = rotate_ids(lookup, prior.get("rotation", []))
+    attempted, successful, nonempty = [], 0, 0
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        for name, items in pool.map(one, jobs):
-            out[name].extend(items)
+    def report(status):
+        if not path:
+            return
+        consumed = set(attempted)
+        record = {"status": status, "at": now.isoformat(), "throttled": bool(gate.until),
+                  "attempted": len(attempted), "succeeded": successful,
+                  "empty": successful - nonempty, "deferred": len(order) - len(attempted),
+                  "rotation": [key for key in order if key not in consumed] + attempted}
+        if successful:
+            record["lastSuccess"] = now.isoformat()
+        elif prior.get("lastSuccess"):
+            record["lastSuccess"] = prior["lastSuccess"]
+        path.write_text(json.dumps(record), encoding="utf-8")
+
+    if shared_news_pause(ROOT, now):
+        report('cooldown')
+        print("News searches deferred during the provider cooldown")
+        return out
+
+    if path and first_queue(previous) != "primary":
+        report("queued")
+        return out
+
+    def one(key):
+        name, locale = lookup[key]
+        try:
+            return gate.call(strict_news, name, count, locale)
+        except Exception:
+            return False
+
+    def strict_news(name, limit, locale):
+        result = news(name, limit, locale, strict=True)
+        if not isinstance(result, list) or not all(isinstance(item, dict) for item in result):
+            raise ValueError("Invalid news response")
+        return result
+
+    # Keep a rolling window on scheduled scans. Do not retry a throttled feed
+    # or rotate work that never reached the provider.
+    # No catalogue ceiling. Restrict only recovery runs after a provider pause.
+    recovering = path and (previous.get('webResumeAfter') or prior.get("status") in
+                            ("cooldown", "queued", "unavailable") or prior.get("throttled"))
+    selected = order[:80] if recovering else order
+    with ThreadPoolExecutor(max_workers=min(workers, 2)) as pool:
+        for key, items in zip(selected, pool.map(one, selected)):
+            if items is None:
+                continue
+            attempted.append(key)
+            if items is not False:
+                successful += 1
+                nonempty += bool(items)
+                out[lookup[key][0]].extend(items)
+    report("idle" if not attempted else "unavailable" if not successful else
+           "partial" if successful < len(attempted) or len(attempted) < len(order) else "complete")
+    if gate.until:
+        print("News provider requested a pause", gate.until.isoformat())
+        marker = _runner_pause_path()
+        if marker:
+            marker.write_text(json.dumps({"until":gate.until.isoformat()}), encoding="utf-8")
     return out
 
 

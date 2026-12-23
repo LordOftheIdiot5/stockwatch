@@ -11,6 +11,7 @@ import io
 import json
 import os
 import re
+import sys
 import threading
 import time
 import zipfile
@@ -48,6 +49,7 @@ OUTAGE_RES = {**RES,"PT1M":1}
 OUTAGE_LONGEST = timedelta(days=5*366)
 REQUEST_SECONDS = 45     # hard wall-clock limit per request
 RUN_SECONDS = 600        # whole collector budget; outages are planned last, so only they are skipped
+CATCH_UP_HOUR = 7        # UTC; the weekday run (04:40) has normally published by then
 IMBALANCE_CATEGORY = {"A04":"excess_balance","A05":"insufficient_balance"}
 OUTAGE_TYPE = {"A53":"planned","A54":"forced"}
 INACTIVE_DOC = {"A09","A13"}  # cancelled, withdrawn
@@ -399,8 +401,32 @@ def collect(token, now=None, reader=read):
             "changes":"Selected Nordic/European areas, normalized UTC, MW and EUR/MWh, explicit reported points only; A03 not expanded. Imbalance prices are settlement prices, not day-ahead prices. Transmission unavailability: latest active revision per event, one week ahead. Not actual load, generation or complete interval coverage.",
             "series":rows}
 
-def build(root=ROOT):
-    doc=collect(os.getenv("STOCKWATCH_ENTSOE_TOKEN","").strip())
+def reported(doc, day=None):
+    """True when a load forecast or flow was reported (for that UTC delivery day)."""
+    return any(s.get("status")=="ok" and s.get("points") and s.get("article") in ("6.1.b","12.1.g")
+               and (day is None or s.get("startUtc","")[:10]==day) for s in doc["series"])
+
+def missing(root, now):
+    """Yesterday is still not collected after CATCH_UP_HOUR: a weekend, or a failed weekday run."""
+    if now.hour<CATCH_UP_HOUR:
+        return False
+    path=root/PATH
+    yesterday=(now-timedelta(days=1)).strftime("%Y-%m-%d")
+    return not path.exists() or not reported(json.loads(path.read_text(encoding="utf-8")),yesterday)
+
+def catch_up(root=ROOT, now=None):
+    """For the hourly job: collect only a missing day, and never replace the file with an empty one."""
+    now=now or datetime.now(timezone.utc)
+    if not missing(root,now):
+        print("ENTSO-E open: previous day already collected, or before",CATCH_UP_HOUR,"UTC; no request made")
+        return None
+    return build(root,now,keep_if_empty=True)
+
+def build(root=ROOT, now=None, keep_if_empty=False):
+    doc=collect(os.getenv("STOCKWATCH_ENTSOE_TOKEN","").strip(),now)
+    if keep_if_empty and not reported(doc):
+        print("ENTSO-E open: nothing reported; previous file kept")
+        return None
     path=root/PATH
     path.parent.mkdir(exist_ok=True,parents=True)
     path.write_text(json.dumps(doc,indent=2,allow_nan=False)+"\n",encoding="utf-8")
@@ -416,4 +442,4 @@ def build(root=ROOT):
     return doc
 
 if __name__=="__main__":
-    build()
+    catch_up() if "--if-missing" in sys.argv[1:] else build()

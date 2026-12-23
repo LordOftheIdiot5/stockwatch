@@ -1,6 +1,6 @@
 """N58 rendered production checks; append findings to the existing incident report."""
 import argparse, functools, http.server, json, re, threading, math, hashlib
-from urllib.parse import urlparse,parse_qs
+from urllib.parse import urlparse,parse_qs,quote
 from pathlib import Path
 from datetime import datetime,timezone,date,timedelta
 from playwright.sync_api import sync_playwright
@@ -119,7 +119,7 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
             if not local:
                 pages.insert(0,("energy-home",energy_base))
                 pages.extend([("leivro-products",leivro_base+"products/"),("leivro-pc",leivro_base+"no/pc-bygger/"),("stocks-delayed",stock_base+"terminal.html?research=prices"),("nordl-briefing",nordl_base+"intelligence/"),("energy-renewables",energy_base+"solar-wind.html"),("leivro-detail",leivro_base+"products/detail/?id=pc%3Aofficial%3Aamd-ryzen-7-7800x3d"),("stocks-company",stock_base+"company.html?ticker=grid%3AXETR%3AENR")])
-            for name,url in pages:
+            for name,page_url in pages:
                 for width in ((1440,390) if name.startswith("leivro-") or name in ("stocks-delayed","nordl-briefing","energy-renewables","stocks-company") else (1920,1440,390)):
                     page=browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")
                     errors=[];page.on("pageerror",lambda e:errors.append(str(e)[:160]))
@@ -127,7 +127,8 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                     if name=="energy-renewables":
                         page.on("response",lambda r:source_responses.update({r.url.split("?")[0].rsplit("/",1)[-1]:r}) if r.url.split("?")[0].rsplit("/",1)[-1] in ("energinet-v1.json","fingrid-v1.json","us-grid-v1.json") else None)
                     try:
-                        response=page.goto(url,wait_until="domcontentloaded",timeout=35000)
+                        assert (name,page_url) in pages,"Viewport navigation target changed"
+                        response=page.goto(page_url,wait_until="domcontentloaded",timeout=35000)
                         assert response and response.ok,"Page did not return success"
                         info={"page":name,"width":width}
                         if name=="energy-home":
@@ -248,8 +249,12 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             for entry,markets in searches.items():
                                 assert set(markets)=={"NO","SE"},"Incorrect regional search scope"
                                 for market,host in (("NO","www.prisjakt.no"),("SE","www.prisjakt.nu")):
-                                    u=urlparse(markets[market])
-                                    assert u.scheme=="https" and u.hostname==host and not u.query and not u.fragment and u.path.startswith("/s/"),"Unexpected purchase search URL"
+                                    # Leivro #212 uses one encoded search term on the regional host.
+                                    search_url=markets[market]
+                                    terms=parse_qs(urlparse(search_url).query,keep_blank_values=True).get("search",[])
+                                    assert len(terms)==1 and terms[0].strip(),"Missing or repeated search term"
+                                    expected_url=f"https://{host}/search?search="+quote(terms[0],safe="")
+                                    assert search_url==expected_url,"Unexpected purchase search URL"
                             panel=page.locator("#lv27-detail .lv27-purchase-panel")
                             assert panel.locator("a[data-purchase-market]").count()==2,"Missing product detail retailer search links"
                             for market,href in searches[ident].items():
@@ -373,7 +378,7 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             for section in ("daily","weekly","us-grid","grid","gaps"):
                                 assert page.locator("#"+section).count()==1,"Missing report section: "+section
                             assert page.locator('meta[name=robots]').get_attribute("content")=="noindex","Report indexing guard missing"
-                            stamp=re.search(r"Briefing date (\d{4}-\d{2}-\d{2})",page.locator("header").inner_text())
+                            stamp=re.search(r"Briefing date (\d{4}-\d{2}-\d{2})",page.locator("main header.ic-header").inner_text())
                             assert stamp,"Report date missing"
                             today=datetime.now(timezone.utc)
                             age=(today.date()-date.fromisoformat(stamp.group(1))).days

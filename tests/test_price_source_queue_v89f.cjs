@@ -25,3 +25,19 @@ test('separate checksum-valid ISIN/MIC pairs from candidate FIGI/MIC and incompl
  assert.equal(validISIN('NO0010096985'),true);
  assert.equal(validISIN('NO0010096986'),false);
 });
+
+test('Oslo notice retires only AKVA from its effective date and keeps the inventory auditable',()=>{
+ const s=sample(),row=Object.assign(s.records[1],{id:'registry:XOSL:BBG000QBN055',figi:'BBG000QBN055',isin:null});
+ s.generated='2026-12-14T23:59:59Z';
+ assert.equal(build(s).queues.euronext.missing,1);
+ s.generated='2026-12-15T00:00:00Z';
+ const q=build(s);
+ assert.equal(q.missingPrice,2);
+ assert.equal(q.queues.euronext.missing,0);
+ assert.equal(q.excludedListings[0].id,row.id);
+ assert.equal(q.missingPrice+q.excludedListings.length,s.summary.missingPrice);
+ assert.equal(s.records.length,4);
+ for(const change of [{mic:'XOAS'},{isin:'NO0010096985'},{figi:'wrong'},{priceStatus:'scanner'},{id:'new'}]){
+   assert.throws(()=>build({...s,records:s.records.map(r=>r===row?{...row,...change}:r)}),/retired/);
+ }
+});
