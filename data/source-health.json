@@ -1,41 +1,41 @@
 {
-  "generated": "2026-12-23T16:29:06Z",
-  "latestScan": "2026-12-23T16:28:22+00:00",
-  "scanAgeHours": 0.01,
-  "contextAgeHours": 0.01,
+  "generated": "2026-12-23T17:06:51Z",
+  "latestScan": "2026-12-23T17:05:55+00:00",
+  "scanAgeHours": 0.02,
+  "contextAgeHours": 0.02,
   "priceFreshness": {
-    "comparisonDate": "2026-12-22",
+    "comparisonDate": "2026-12-23",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 96,
-      "older": 1,
+      "comparable": 154,
+      "older": 3,
       "no_volume": 1,
-      "unconfirmed": 75,
+      "unconfirmed": 15,
       "unavailable": 5
     },
     "total": 178,
-    "comparablePairs": 9,
+    "comparablePairs": 12,
     "reportedPairs": 12,
     "fromPriorSession": {
-      "equities": 94,
-      "pairs": 9
+      "equities": 0,
+      "pairs": 0
     },
     "status": "degraded",
     "method": "Most common completed weekday at scan time. Newer intraday readings use independently checked prior bars for coverage only. Unknown venues use 22:00 UTC. Holidays are not modelled."
   },
   "priceEvidence": {
-    "comparisonDate": "2026-12-22",
+    "comparisonDate": "2026-12-23",
     "tracked": 178,
     "priced": 173,
     "micProvided": 42,
     "micMissing": 136,
     "ageCalendarDays": {
-      "targetDate": 3,
-      "oneDay": 0,
+      "targetDate": 169,
+      "oneDay": 3,
       "twoToThreeDays": 0,
       "fourToSevenDays": 0,
       "eightPlusDays": 1,
-      "unknownOrFuture": 169
+      "unknownOrFuture": 0
     },
     "byExchange": [
       {
@@ -54,12 +54,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 2,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 2
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -80,12 +80,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 2,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 2
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -99,19 +99,19 @@
         "retainedTargetDate": 0,
         "micProvided": 0,
         "quality": {
-          "comparable": 0,
-          "unconfirmed": 11,
+          "comparable": 11,
+          "unconfirmed": 0,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 11,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 11
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -148,7 +148,7 @@
         "priced": 3,
         "reported": 0,
         "retained": 3,
-        "retainedTargetDate": 0,
+        "retainedTargetDate": 3,
         "micProvided": 2,
         "quality": {
           "comparable": 0,
@@ -158,12 +158,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 3,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 3
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 3,
         "providerCurrencyMismatch": 0
@@ -184,12 +184,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 2,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 2
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -210,12 +210,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 1,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 1
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -226,7 +226,7 @@
         "priced": 3,
         "reported": 0,
         "retained": 3,
-        "retainedTargetDate": 0,
+        "retainedTargetDate": 3,
         "micProvided": 3,
         "quality": {
           "comparable": 0,
@@ -236,12 +236,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 3,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 3
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 3,
         "providerCurrencyMismatch": 0
@@ -262,12 +262,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 3,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 3
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -288,12 +288,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 3,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 3
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -314,12 +314,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 1,
-          "oneDay": 0,
+          "targetDate": 6,
+          "oneDay": 1,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 6
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -333,19 +333,19 @@
         "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
-          "comparable": 0,
-          "unconfirmed": 1,
+          "comparable": 1,
+          "unconfirmed": 0,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 1,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 1
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -366,12 +366,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 2,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 2
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -392,12 +392,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 6,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 6
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -437,19 +437,19 @@
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
-          "comparable": 0,
-          "unconfirmed": 46,
+          "comparable": 46,
+          "unconfirmed": 0,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 46,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 46
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -470,12 +470,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 10,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 10
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -489,19 +489,19 @@
         "retainedTargetDate": 0,
         "micProvided": 2,
         "quality": {
-          "comparable": 0,
-          "unconfirmed": 2,
+          "comparable": 2,
+          "unconfirmed": 0,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 2,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 2
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -515,19 +515,19 @@
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
-          "comparable": 42,
+          "comparable": 41,
           "unconfirmed": 0,
-          "older": 1,
+          "older": 2,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 1,
-          "oneDay": 0,
+          "targetDate": 41,
+          "oneDay": 1,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 1,
-          "unknownOrFuture": 41
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 1
@@ -548,12 +548,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 1,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 1
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -564,7 +564,7 @@
         "priced": 1,
         "reported": 0,
         "retained": 1,
-        "retainedTargetDate": 0,
+        "retainedTargetDate": 1,
         "micProvided": 1,
         "quality": {
           "comparable": 0,
@@ -574,12 +574,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 1,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 1
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 1,
         "providerCurrencyMismatch": 0
@@ -600,12 +600,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 0,
+          "targetDate": 3,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 3
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -619,19 +619,19 @@
         "retainedTargetDate": 0,
         "micProvided": 3,
         "quality": {
-          "comparable": 21,
+          "comparable": 20,
           "unconfirmed": 0,
-          "older": 0,
+          "older": 1,
           "no_volume": 0,
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 1,
-          "oneDay": 0,
+          "targetDate": 20,
+          "oneDay": 1,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 20
+          "unknownOrFuture": 0
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -1605,29 +1605,29 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 84.5,
+      "avgLatencyMs": 125.0,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-23T16:28:38+00:00",
-      "lastFailureAt": "2026-12-23T16:28:38+00:00"
+      "lastSuccessAt": "2026-12-23T17:06:18+00:00",
+      "lastFailureAt": "2026-12-23T17:06:18+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 428.6,
+      "avgLatencyMs": 585.8,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-23T16:28:40+00:00",
+      "lastSuccessAt": "2026-12-23T17:06:21+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1003.0,
+      "avgLatencyMs": 794.6,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-23T16:28:41+00:00",
+      "lastSuccessAt": "2026-12-23T17:06:22+00:00",
       "lastFailureAt": null
     },
     "Google News": {
@@ -1643,9 +1643,9 @@
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1462.5,
+      "avgLatencyMs": 1873.2,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-23T16:28:40+00:00",
+      "lastSuccessAt": "2026-12-23T17:06:20+00:00",
       "lastFailureAt": null
     }
   },
