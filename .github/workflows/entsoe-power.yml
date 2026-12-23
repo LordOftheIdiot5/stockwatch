@@ -6,6 +6,7 @@
 # probe=true, and on pull requests, it only collects and prints a summary: nothing is written or published.
 # It also collects data/entsoe-open.json when the previous UTC day is still missing after 07:00 UTC: open-data.yml
 # runs only Monday to Friday, so Friday and Saturday would otherwise be lost.
+# Every three hours it also refreshes data/entsoe-outages-v1.json (plant units and main lines out of service).
 name: ENTSO-E power backup
 on:
   schedule:
@@ -20,8 +21,10 @@ on:
     paths:
       - scripts/entsoe_power.py
       - scripts/entsoe_europe.py
+      - scripts/entsoe_outages.py
       - tests/test_entsoe_power.py
       - tests/test_entsoe_europe.py
+      - tests/test_entsoe_outages.py
       - .github/workflows/entsoe-power.yml
 permissions:
   actions: write   # start pages.yml after publishing (a GITHUB_TOKEN push starts no workflows)
@@ -32,9 +35,28 @@ concurrency:
   cancel-in-progress: false
   queue: max
 jobs:
+  # Pull requests only: one real collection kept as a review file. Nothing is published.
+  outage-probe:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Collect once
+        env:
+          STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
+        run: python scripts/entsoe_outages.py --probe "$RUNNER_TEMP/entsoe-outages-v1.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: entsoe-outages-probe
+          path: ${{ runner.temp }}/entsoe-outages-v1.json
+          retention-days: 7
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -67,6 +89,14 @@ jobs:
         env:
           STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
         run: python scripts/entsoe_open.py --if-missing
+      - name: Refresh outages older than three hours
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
+        # Stops itself after 5 minutes and never holds back the files above.
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
+        run: python scripts/entsoe_outages.py
       - name: Commit without racing the market scanner
         id: publish
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
