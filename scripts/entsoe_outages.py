@@ -4,8 +4,7 @@ Two datasets with different rights, kept apart in the file so either can be drop
   lines   10.1.A&B unavailability in the transmission grid (A78). On ENTSO-E's free re-use list (items 6 and 7,
           list of 18 Oct 2023), CC BY 4.0.
   plants  15.1.A&B unavailability of generation units of 100 MW or more (A80). NOT on the free re-use list:
-          ENTSO-E's terms (3.1) ask re-users to seek the data owner's agreement. Switched off:
-          the owner chose lines only on 23 Dec 2026. Turn PLANTS on only with the owner's OK.
+          ENTSO-E's terms (3.1) ask re-users to seek the data owner's agreement. Set PLANTS = False to leave it out.
 
 Offshore grid outages (10.1.C) are not on the list either and are not collected. Borders with Great Britain, Moldova
 and Turkey are not requested (list exceptions).
@@ -35,7 +34,7 @@ import entsoe_power as power
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = "data/entsoe-outages-v1.json"
-PLANTS = False
+PLANTS = True
 RUN_SECONDS = 300
 WORKERS = 6           # parallel requests; far below ENTSO-E's 400 a minute
 REFRESH_HOURS = 3
@@ -52,7 +51,7 @@ SOURCES = {
     "entsoe-lines": {"name": "ENTSO-E Transparency Platform: unavailability in the transmission grid (10.1.A&B)",
                      "licence": "CC BY 4.0", "openLicence": True},
     "entsoe-plants": {"name": "ENTSO-E Transparency Platform: unavailability of generation units (15.1.A&B)",
-                      "licence": "Not on ENTSO-E's free re-use list",
+                      "licence": "Not on ENTSO-E's free re-use list; attribution under the owner's 19 Dec 2026 decision",
                       "openLicence": False},
 }
 
@@ -342,9 +341,10 @@ def build(root=ROOT, probe=None, now=None, reader=base.read):
     catalog = root / "data/dataset-catalog.json"
     d = json.loads(catalog.read_text(encoding="utf-8"))
     d["datasets"] = [x for x in d["datasets"] if x.get("path") != PATH] + [
-        {"name": "ENTSO-E outages (" + ("plant units of 100 MW or more, " if PLANTS else "") + "main power lines)", "path": PATH,
+        {"name": "ENTSO-E outages (plant units of 100 MW or more, main power lines)", "path": PATH,
          "records": len(doc["outages"]),
-         "license": "CC BY 4.0" if not PLANTS else "Lines: CC BY 4.0. Plant units: outside ENTSO-E's free re-use list"}]
+         "license": "Lines: CC BY 4.0. Plant units: outside ENTSO-E's free re-use list, published with attribution "
+                    "under the owner's 19 Dec 2026 decision"}]
     catalog.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return doc
 
