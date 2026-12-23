@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T07:05:39+00:00",
+ "generated": "2026-12-23T08:06:40+00:00",
  "tickers": 178,
  "marketPct": 0.66,
  "marketSampleSize": 164,
@@ -8,9 +8,8 @@
  "priceDiagnostics": {
   "comparisonDate": "2026-12-22",
   "outcomes": {
-   "provider_older_session": 159,
-   "reported": 11,
-   "insufficient_history": 2,
+   "provider_older_session": 109,
+   "reported": 63,
    "currency_mismatch": 1,
    "no_usable_chart": 5
   },
@@ -22,7 +21,7 @@
     "provider_older_session": 2
    },
    "Copenhagen": {
-    "provider_older_session": 11
+    "reported": 11
    },
    "Euronext NOTC": {
     "no_usable_chart": 1
@@ -31,7 +30,7 @@
     "reported": 3
    },
    "Helsinki": {
-    "provider_older_session": 2
+    "reported": 2
    },
    "Irish": {
     "provider_older_session": 1
@@ -62,8 +61,7 @@
     "no_usable_chart": 1
    },
    "Oslo": {
-    "provider_older_session": 45,
-    "insufficient_history": 1
+    "provider_older_session": 46
    },
    "Paris": {
     "provider_older_session": 10
@@ -72,10 +70,9 @@
     "provider_older_session": 2
    },
    "Stockholm": {
-    "provider_older_session": 40,
-    "insufficient_history": 1,
-    "currency_mismatch": 1,
-    "reported": 1
+    "reported": 40,
+    "provider_older_session": 2,
+    "currency_mismatch": 1
    },
    "Swiss": {
     "provider_older_session": 1
@@ -100,24 +97,24 @@
     "no_usable_chart": 1
    }
   },
-  "retainedTargetDateObservedAfterCutoff": 157,
+  "retainedTargetDateObservedAfterCutoff": 108,
   "notice": "Diagnostic counts only; retained observations remain excluded from fresh-price alerts. Cutoff is a conservative UTC heuristic, not exchange certification.",
   "venueSessionProbe": {
    "comparisonDate": "2026-12-22",
    "tracked": 178,
    "counts": {
     "chartUnavailable": 5,
-    "barBeforeTarget": 163,
-    "barOnTarget": 2,
-    "barAfterTarget": 8,
+    "barBeforeTarget": 113,
+    "barOnTarget": 0,
+    "barAfterTarget": 60,
     "invalidTimestamp": 0,
     "localDateDiffersUtc": 0,
-    "localDateBeforeTarget": 163,
-    "localDateOnTarget": 2,
-    "localDateAfterTarget": 8,
+    "localDateBeforeTarget": 113,
+    "localDateOnTarget": 0,
+    "localDateAfterTarget": 60,
     "unknownExchangeTimezone": 0,
-    "barOlderThanRetained": 159,
-    "retainedTargetDateDespiteOlderBar": 159,
+    "barOlderThanRetained": 109,
+    "retainedTargetDateDespiteOlderBar": 109,
     "sameProviderRecovery": 0,
     "currencyMismatch": 1
    },
@@ -169,21 +166,21 @@
     {
      "name": "Copenhagen",
      "tracked": 11,
-     "providerUtcEarliest": "2026-12-21",
-     "providerUtcLatest": "2026-12-21",
+     "providerUtcEarliest": "2026-12-23",
+     "providerUtcLatest": "2026-12-23",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 11,
+      "barBeforeTarget": 0,
       "barOnTarget": 0,
-      "barAfterTarget": 0,
+      "barAfterTarget": 11,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 11,
+      "localDateBeforeTarget": 0,
       "localDateOnTarget": 0,
-      "localDateAfterTarget": 0,
+      "localDateAfterTarget": 11,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 11,
-      "retainedTargetDateDespiteOlderBar": 11,
+      "barOlderThanRetained": 0,
+      "retainedTargetDateDespiteOlderBar": 0,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -257,21 +254,21 @@
     {
      "name": "Helsinki",
      "tracked": 2,
-     "providerUtcEarliest": "2026-12-21",
-     "providerUtcLatest": "2026-12-21",
+     "providerUtcEarliest": "2026-12-23",
+     "providerUtcLatest": "2026-12-23",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 2,
+      "barBeforeTarget": 0,
       "barOnTarget": 0,
-      "barAfterTarget": 0,
+      "barAfterTarget": 2,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 2,
+      "localDateBeforeTarget": 0,
       "localDateOnTarget": 0,
-      "localDateAfterTarget": 0,
+      "localDateAfterTarget": 2,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 2,
-      "retainedTargetDateDespiteOlderBar": 2,
+      "barOlderThanRetained": 0,
+      "retainedTargetDateDespiteOlderBar": 0,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -456,20 +453,20 @@
      "name": "Oslo",
      "tracked": 46,
      "providerUtcEarliest": "2026-12-21",
-     "providerUtcLatest": "2026-12-22",
+     "providerUtcLatest": "2026-12-21",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 45,
-      "barOnTarget": 1,
+      "barBeforeTarget": 46,
+      "barOnTarget": 0,
       "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 45,
-      "localDateOnTarget": 1,
+      "localDateBeforeTarget": 46,
+      "localDateOnTarget": 0,
       "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 45,
-      "retainedTargetDateDespiteOlderBar": 45,
+      "barOlderThanRetained": 46,
+      "retainedTargetDateDespiteOlderBar": 46,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
      }
@@ -544,20 +541,20 @@
      "name": "Stockholm",
      "tracked": 43,
      "providerUtcEarliest": "2026-12-21",
-     "providerUtcLatest": "2026-12-22",
+     "providerUtcLatest": "2026-12-23",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 42,
-      "barOnTarget": 1,
-      "barAfterTarget": 0,
+      "barBeforeTarget": 4,
+      "barOnTarget": 0,
+      "barAfterTarget": 39,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 42,
-      "localDateOnTarget": 1,
-      "localDateAfterTarget": 0,
+      "localDateBeforeTarget": 4,
+      "localDateOnTarget": 0,
+      "localDateAfterTarget": 39,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 40,
-      "retainedTargetDateDespiteOlderBar": 40,
+      "barOlderThanRetained": 2,
+      "retainedTargetDateDespiteOlderBar": 2,
       "sameProviderRecovery": 0,
       "currencyMismatch": 1
      }
@@ -1317,16 +1314,8 @@
    "name": "Avanza",
    "sector": "Banks & insurance",
    "exchange": "Stockholm",
-   "annualVolPct": 26.8,
-   "medianVolume": 227706,
-   "date": "2026-12-22",
-   "close": 382.6000061035156,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 378.79998779296875
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     378.6,
     380.0,
@@ -1357,15 +1346,23 @@
     374.0,
     377.4,
     378.8,
-    382.6
+    384.6
    ],
-   "changePct": 1.0,
-   "sigma": 0.69,
-   "volume": 172953,
-   "rvol": 0.76,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 384.6000061035156,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 378.79998779296875
+   },
+   "changePct": 1.53,
+   "sigma": 1.05,
+   "volume": 1113,
+   "medianVolume": 227706,
+   "rvol": 0.0,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1375,16 +1372,8 @@
    "name": "Avarda",
    "sector": "Banks & insurance",
    "exchange": "Stockholm",
-   "annualVolPct": 35,
-   "medianVolume": 77752,
-   "date": "2026-12-22",
-   "close": 221.0,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 220.5
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     233.5,
     233.5,
@@ -1415,15 +1404,23 @@
     231.5,
     232.0,
     220.5,
-    221.0
+    221.5
    ],
-   "changePct": 0.23,
-   "sigma": 0.11,
-   "volume": 55683,
-   "rvol": 0.72,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 221.5,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 220.5
+   },
+   "changePct": 0.45,
+   "sigma": 0.23,
+   "volume": 4144,
+   "medianVolume": 77752,
+   "rvol": 0.05,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1491,16 +1488,8 @@
    "name": "Hoist Finance",
    "sector": "Banks & insurance",
    "exchange": "Stockholm",
-   "annualVolPct": 48.1,
-   "medianVolume": 103944,
-   "date": "2026-12-22",
-   "close": 196.10000610351562,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 192.0
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     208.2,
     204.6,
@@ -1531,15 +1520,23 @@
     188.0,
     190.8,
     192.0,
-    196.1
+    199.7
    ],
-   "changePct": 2.14,
-   "sigma": 1.78,
-   "volume": 77432,
-   "rvol": 0.74,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 199.6999969482422,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 192.0
+   },
+   "changePct": 4.01,
+   "sigma": 3.35,
+   "volume": 6977,
+   "medianVolume": 103944,
+   "rvol": 0.07,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1607,16 +1604,8 @@
    "name": "Investor AB",
    "sector": "Banks & insurance",
    "exchange": "Stockholm",
-   "annualVolPct": 18.7,
-   "medianVolume": 2674022,
-   "date": "2026-12-22",
-   "close": 420.79998779296875,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 418.04998779296875
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     435.25,
     436.05,
@@ -1647,15 +1636,23 @@
     411.35,
     415.75,
     418.05,
-    420.8
+    424.2
    ],
-   "changePct": 0.66,
-   "sigma": 0.72,
-   "volume": 2639005,
-   "rvol": 0.99,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 424.20001220703125,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 418.04998779296875
+   },
+   "changePct": 1.47,
+   "sigma": 1.62,
+   "volume": 172432,
+   "medianVolume": 2674022,
+   "rvol": 0.06,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1665,16 +1662,8 @@
    "name": "Morrow bank",
    "sector": "Banks & insurance",
    "exchange": "Stockholm",
-   "annualVolPct": 34.8,
-   "medianVolume": 589418,
-   "date": "2026-12-22",
-   "close": 18.079999923706055,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 17.940000534057617
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     16.46,
     17.58,
@@ -1705,15 +1694,23 @@
     18.0,
     18.08,
     17.94,
-    18.08
+    18.18
    ],
-   "changePct": 0.78,
-   "sigma": 0.45,
-   "volume": 407454,
-   "rvol": 0.69,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 18.18000030517578,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 17.940000534057617
+   },
+   "changePct": 1.34,
+   "sigma": 0.78,
+   "volume": 3045,
+   "medianVolume": 589418,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1723,16 +1720,8 @@
    "name": "NOBA",
    "sector": "Banks & insurance",
    "exchange": "Stockholm",
-   "annualVolPct": 36.8,
-   "medianVolume": 680999,
-   "date": "2026-12-22",
-   "close": 98.5,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 98.0999984741211
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     95.4,
     94.4,
@@ -1763,15 +1752,23 @@
     98.8,
     98.1,
     98.1,
-    98.5
+    99.7
    ],
-   "changePct": 0.41,
-   "sigma": 0.21,
-   "volume": 318129,
-   "rvol": 0.47,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 99.69999694824219,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 98.0999984741211
+   },
+   "changePct": 1.63,
+   "sigma": 0.85,
+   "volume": 7438,
+   "medianVolume": 680999,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1839,16 +1836,8 @@
    "name": "Qliro",
    "sector": "Banks & insurance",
    "exchange": "Stockholm",
-   "annualVolPct": 34.8,
-   "medianVolume": 35227,
-   "date": "2026-12-22",
-   "close": 23.200000762939453,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 23.200000762939453
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     23.4,
     23.5,
@@ -1881,13 +1870,21 @@
     23.2,
     23.2
    ],
+   "stories": [],
+   "date": "2026-12-23",
+   "close": 23.200000762939453,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 23.200000762939453
+   },
    "changePct": 0.0,
    "sigma": 0.0,
-   "volume": 21683,
-   "rvol": 0.62,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "volume": 2090,
+   "medianVolume": 35227,
+   "rvol": 0.06,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2013,16 +2010,8 @@
    "name": "Tryg",
    "sector": "Banks & insurance",
    "exchange": "Copenhagen",
-   "annualVolPct": 15.4,
-   "medianVolume": 751679,
-   "date": "2026-12-22",
-   "close": 174.39999389648438,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 172.39999389648438
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": false,
    "spark": [
     163.7,
     165.3,
@@ -2053,15 +2042,23 @@
     170.4,
     170.6,
     172.4,
-    174.4
+    174.2
    ],
-   "changePct": 1.16,
-   "sigma": 1.37,
-   "volume": 452642,
-   "rvol": 0.6,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 174.1999969482422,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 172.39999389648438
+   },
+   "changePct": 1.04,
+   "sigma": 1.23,
+   "volume": 7790,
+   "medianVolume": 751679,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2517,17 +2514,8 @@
    "name": "Railcare",
    "sector": "Construction",
    "exchange": "Stockholm",
-   "annualVolPct": 35.2,
-   "medianVolume": 14275,
-   "thin": true,
-   "date": "2026-12-22",
-   "close": 33.79999923706055,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 33.0
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": true,
    "spark": [
     32.3,
     32.2,
@@ -2558,15 +2546,23 @@
     34.2,
     33.0,
     33.0,
-    33.8
+    34.0
    ],
-   "changePct": 2.42,
-   "sigma": 1.23,
-   "volume": 16016,
-   "rvol": 1.12,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 34.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 33.0
+   },
+   "changePct": 3.03,
+   "sigma": 1.54,
+   "volume": 72,
+   "medianVolume": 14275,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2635,16 +2631,8 @@
    "name": "Skanska",
    "sector": "Construction",
    "exchange": "Stockholm",
-   "annualVolPct": 21.3,
-   "medianVolume": 850605,
-   "date": "2026-12-22",
-   "close": 326.20001220703125,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 322.29998779296875
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     305.0,
     305.3,
@@ -2675,15 +2663,23 @@
     316.2,
     317.5,
     322.3,
-    326.2
+    329.2
    ],
-   "changePct": 1.21,
-   "sigma": 1.38,
-   "volume": 758071,
-   "rvol": 0.89,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 329.20001220703125,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 322.29998779296875
+   },
+   "changePct": 2.14,
+   "sigma": 2.44,
+   "volume": 20986,
+   "medianVolume": 850605,
+   "rvol": 0.02,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2753,17 +2749,8 @@
    "name": "GRK Infra",
    "sector": "Construction",
    "exchange": "Helsinki",
-   "mic": "XHEL",
-   "isin": "FI4000517966",
-   "onboarding": "listing:XHEL:GRK",
-   "date": "2026-12-22",
-   "close": 20.549999237060547,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 20.5
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     20.5,
     20.7,
@@ -2794,16 +2781,25 @@
     20.15,
     20.3,
     20.5,
-    20.55
+    20.75
    ],
-   "changePct": 0.24,
-   "sigma": 0.12,
-   "volume": 17744,
-   "medianVolume": 40631,
-   "rvol": 0.44,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T20:18:26+00:00",
+   "isin": "FI4000517966",
+   "mic": "XHEL",
+   "date": "2026-12-23",
+   "close": 20.75,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 20.5
+   },
+   "changePct": 1.22,
+   "sigma": 0.6,
+   "volume": 1022,
+   "medianVolume": 40631,
+   "rvol": 0.03,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3053,17 +3049,8 @@
    "name": "Peab",
    "sector": "Construction",
    "exchange": "Stockholm",
-   "mic": "XSTO",
-   "isin": "SE0000106205",
-   "onboarding": "listing:XSTO:PEAB-B",
-   "date": "2026-12-22",
-   "close": 105.0,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 104.4000015258789
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     99.15,
     99.1,
@@ -3094,16 +3081,25 @@
     103.0,
     103.6,
     104.4,
-    105.0
+    105.7
    ],
-   "changePct": 0.57,
-   "sigma": 0.53,
-   "volume": 282028,
-   "medianVolume": 341077,
-   "rvol": 0.83,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "isin": "SE0000106205",
+   "mic": "XSTO",
+   "date": "2026-12-23",
+   "close": 105.69999694824219,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 104.4000015258789
+   },
+   "changePct": 1.25,
+   "sigma": 1.14,
+   "volume": 5010,
+   "medianVolume": 341077,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3113,17 +3109,8 @@
    "name": "Linjemontage i Grästorp",
    "sector": "Construction",
    "exchange": "Stockholm",
-   "mic": "XSTO",
-   "isin": "SE0030361606",
-   "onboarding": "listing:XSTO:LMGAB",
-   "date": "2026-12-22",
-   "close": 65.0999984741211,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 62.5
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     47.6,
     47.78,
@@ -3154,16 +3141,25 @@
     61.95,
     63.5,
     62.5,
-    65.1
+    65.75
    ],
-   "changePct": 4.16,
-   "sigma": 0.97,
-   "volume": 100556,
-   "medianVolume": 73871,
-   "rvol": 1.36,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T20:18:26+00:00",
+   "isin": "SE0030361606",
+   "mic": "XSTO",
+   "date": "2026-12-23",
+   "close": 65.75,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 62.5
+   },
+   "changePct": 5.2,
+   "sigma": 1.21,
+   "volume": 62,
+   "medianVolume": 73871,
+   "rvol": 0.0,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3528,16 +3524,8 @@
    "name": "NKT A/S",
    "sector": "Grid & energy",
    "exchange": "Copenhagen",
-   "annualVolPct": 33.3,
-   "medianVolume": 190742,
-   "date": "2026-12-22",
-   "close": 773.0,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 769.0
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": false,
    "spark": [
     885.0,
     871.5,
@@ -3570,13 +3558,21 @@
     769.0,
     773.0
    ],
+   "stories": [],
+   "date": "2026-12-23",
+   "close": 773.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 769.0
+   },
    "changePct": 0.52,
    "sigma": 0.22,
-   "volume": 165941,
-   "rvol": 0.87,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "volume": 5451,
+   "medianVolume": 190742,
+   "rvol": 0.03,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3644,16 +3640,8 @@
    "name": "Nibe Industrier",
    "sector": "Grid & energy",
    "exchange": "Stockholm",
-   "annualVolPct": 39.1,
-   "medianVolume": 4680747,
-   "date": "2026-12-22",
-   "close": 41.68000030517578,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 42.04999923706055
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     44.74,
     45.18,
@@ -3684,15 +3672,23 @@
     41.91,
     42.39,
     42.05,
-    41.68
+    42.0
    ],
-   "changePct": -0.88,
-   "sigma": -0.56,
-   "volume": 3840054,
-   "rvol": 0.82,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 42.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 42.04999923706055
+   },
+   "changePct": -0.12,
+   "sigma": -0.08,
+   "volume": 1449088,
+   "medianVolume": 4680747,
+   "rvol": 0.31,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3808,7 +3804,7 @@
    "rvol": 0.6,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4000,16 +3996,8 @@
    "name": "Vestas",
    "sector": "Grid & energy",
    "exchange": "Copenhagen",
-   "annualVolPct": 44.6,
-   "medianVolume": 3712556,
-   "date": "2026-12-22",
-   "close": 166.3000030517578,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 163.9499969482422
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": false,
    "spark": [
     191.05,
     198.25,
@@ -4040,15 +4028,23 @@
     168.35,
     165.3,
     163.95,
-    166.3
+    167.1
    ],
-   "changePct": 1.43,
-   "sigma": 0.26,
-   "volume": 1765835,
-   "rvol": 0.48,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 167.10000610351562,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 163.9499969482422
+   },
+   "changePct": 1.92,
+   "sigma": 0.35,
+   "volume": 63850,
+   "medianVolume": 3712556,
+   "rvol": 0.02,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4183,16 +4179,8 @@
    "name": "Ørsted",
    "sector": "Grid & energy",
    "exchange": "Copenhagen",
-   "annualVolPct": 31,
-   "medianVolume": 1241026,
-   "date": "2026-12-22",
-   "close": 155.14999389648438,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 153.8000030517578
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": false,
    "spark": [
     143.7,
     143.45,
@@ -4225,13 +4213,21 @@
     153.8,
     155.15
    ],
+   "stories": [],
+   "date": "2026-12-23",
+   "close": 155.14999389648438,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 153.8000030517578
+   },
    "changePct": 0.88,
    "sigma": 0.48,
-   "volume": 645781,
-   "rvol": 0.52,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "volume": 9997,
+   "medianVolume": 1241026,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4346,12 +4342,12 @@
    },
    "changePct": 7.71,
    "sigma": 1.73,
-   "volume": 6159986,
+   "volume": 6258560,
    "medianVolume": 2058928,
-   "rvol": 2.99,
+   "rvol": 3.04,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4393,26 +4389,26 @@
     454.75,
     452.4,
     447.55,
-    449.65
+    449.0
    ],
    "stories": [],
    "isin": "INE257A01026",
    "mic": "XNSE",
    "date": "2026-12-23",
-   "close": 449.6499938964844,
+   "close": 449.0,
    "previous": {
     "date": "2026-12-22",
     "close": 447.54998779296875
    },
-   "changePct": 0.47,
-   "sigma": 0.32,
-   "volume": 2413518,
+   "changePct": 0.32,
+   "sigma": 0.22,
+   "volume": 3159015,
    "medianVolume": 7564067,
-   "rvol": 0.32,
+   "rvol": 0.42,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-22",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4574,26 +4570,26 @@
     14.34,
     14.57,
     14.36,
-    14.42
+    14.46
    ],
    "stories": [],
    "isin": "CNE100000304",
    "mic": "XHKG",
    "date": "2026-12-23",
-   "close": 14.420000076293945,
+   "close": 14.460000038146973,
    "previous": {
     "date": "2026-12-22",
     "close": 14.359999656677246
    },
-   "changePct": 0.42,
-   "sigma": 0.18,
-   "volume": 2068740,
+   "changePct": 0.7,
+   "sigma": 0.29,
+   "volume": 2300140,
    "medianVolume": 2509972,
-   "rvol": 0.82,
+   "rvol": 0.92,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-22",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4635,26 +4631,26 @@
     2.045,
     2.075,
     2.05,
-    2.095
+    2.1
    ],
    "stories": [],
    "isin": "CNE100000437",
    "mic": "XHKG",
    "date": "2026-12-23",
-   "close": 2.0950000286102295,
+   "close": 2.0999999046325684,
    "previous": {
     "date": "2026-12-22",
     "close": 2.049999952316284
    },
-   "changePct": 2.2,
-   "sigma": 0.98,
-   "volume": 16536732,
+   "changePct": 2.44,
+   "sigma": 1.09,
+   "volume": 17384732,
    "medianVolume": 11001005,
-   "rvol": 1.5,
+   "rvol": 1.58,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-22",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4738,16 +4734,8 @@
    "name": "Boliden",
    "sector": "Industry & defence",
    "exchange": "Stockholm",
-   "annualVolPct": 54.6,
-   "medianVolume": 1832039,
-   "date": "2026-12-22",
-   "close": 443.29998779296875,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 444.6000061035156
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     521.8,
     509.4,
@@ -4778,15 +4766,23 @@
     442.3,
     441.3,
     444.6,
-    443.3
+    447.0
    ],
-   "changePct": -0.29,
-   "sigma": -0.13,
-   "volume": 1056659,
-   "rvol": 0.58,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 447.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 444.6000061035156
+   },
+   "changePct": 0.54,
+   "sigma": 0.25,
+   "volume": 29478,
+   "medianVolume": 1832039,
+   "rvol": 0.02,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4912,16 +4908,8 @@
    "name": "Konecranes",
    "sector": "Industry & defence",
    "exchange": "Helsinki",
-   "annualVolPct": 41.5,
-   "medianVolume": 281029,
-   "date": "2026-12-22",
-   "close": 30.760000228881836,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 30.399999618530273
-   },
-   "sessionComplete": true,
    "currency": "EUR",
+   "thin": false,
    "spark": [
     29.7,
     29.72,
@@ -4952,15 +4940,23 @@
     29.38,
     29.58,
     30.4,
-    30.76
+    31.2
    ],
-   "changePct": 1.18,
-   "sigma": 0.77,
-   "volume": 203874,
-   "rvol": 0.73,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T20:18:26+00:00",
+   "date": "2026-12-23",
+   "close": 31.200000762939453,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 30.399999618530273
+   },
+   "changePct": 2.63,
+   "sigma": 1.72,
+   "volume": 6912,
+   "medianVolume": 281029,
+   "rvol": 0.02,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5028,17 +5024,8 @@
    "name": "Per Aarsleff Holding",
    "sector": "Industry & defence",
    "exchange": "Copenhagen",
-   "annualVolPct": 31.6,
-   "medianVolume": 26291,
-   "thin": true,
-   "date": "2026-12-22",
-   "close": 718.0,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 707.0
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": true,
    "spark": [
     716.0,
     722.0,
@@ -5069,15 +5056,23 @@
     715.0,
     712.0,
     707.0,
-    718.0
+    720.0
    ],
-   "changePct": 1.56,
-   "sigma": 1.01,
-   "volume": 27232,
-   "rvol": 1.04,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 720.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 707.0
+   },
+   "changePct": 1.84,
+   "sigma": 1.2,
+   "volume": 340,
+   "medianVolume": 26291,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5087,16 +5082,8 @@
    "name": "Saab",
    "sector": "Industry & defence",
    "exchange": "Stockholm",
-   "annualVolPct": 42,
-   "medianVolume": 1472403,
-   "date": "2026-12-22",
-   "close": 740.7000122070312,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 735.0
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     641.4,
     620.3,
@@ -5127,15 +5114,23 @@
     704.5,
     710.9,
     735.0,
-    740.7
+    747.0
    ],
-   "changePct": 0.78,
-   "sigma": 0.43,
-   "volume": 1123105,
-   "rvol": 0.76,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 747.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 735.0
+   },
+   "changePct": 1.63,
+   "sigma": 0.91,
+   "volume": 58906,
+   "medianVolume": 1472403,
+   "rvol": 0.04,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5320,16 +5315,8 @@
    "name": "Munters",
    "sector": "Industry & defence",
    "exchange": "Stockholm",
-   "annualVolPct": 42.3,
-   "medianVolume": 758184,
-   "date": "2026-12-22",
-   "close": 135.60000610351562,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 135.75
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     136.75,
     137.1,
@@ -5360,15 +5347,23 @@
     134.65,
     135.4,
     135.75,
-    135.6
+    136.7
    ],
-   "changePct": -0.11,
-   "sigma": -0.05,
-   "volume": 650717,
-   "rvol": 0.86,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 136.6999969482422,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 135.75
+   },
+   "changePct": 0.7,
+   "sigma": 0.29,
+   "volume": 140748,
+   "medianVolume": 758184,
+   "rvol": 0.19,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5878,24 +5873,24 @@
     32.9,
     33.34,
     32.9,
-    33.72
+    33.66
    ],
    "stories": [],
    "date": "2026-12-23",
-   "close": 33.720001220703125,
+   "close": 33.65999984741211,
    "previous": {
     "date": "2026-12-22",
     "close": 32.900001525878906
    },
-   "changePct": 2.49,
-   "sigma": 1.26,
-   "volume": 418100,
+   "changePct": 2.31,
+   "sigma": 1.17,
+   "volume": 484312,
    "medianVolume": 1156598,
-   "rvol": 0.36,
+   "rvol": 0.42,
    "sessionComplete": false,
    "priorComparisonDate": "2026-12-22",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6011,7 +6006,7 @@
    "rvol": 0,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "lastValidMovement": {
     "ticker": "TISG.MI",
     "name": "The Italian Sea Group",
@@ -6609,18 +6604,10 @@
   {
    "ticker": "EMBRAC-B.ST",
    "name": "Embracer",
-   "exchange": "Stockholm",
-   "annualVolPct": 39.3,
-   "medianVolume": 495329,
    "sector": "Original ten",
-   "date": "2026-12-22",
-   "close": 106.69999694824219,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 105.25
-   },
-   "sessionComplete": true,
+   "exchange": "Stockholm",
    "currency": "SEK",
+   "thin": false,
    "spark": [
     101.0,
     100.85,
@@ -6651,15 +6638,23 @@
     103.0,
     104.8,
     105.25,
-    106.7
+    107.3
    ],
-   "changePct": 1.38,
-   "sigma": 0.78,
-   "volume": 378309,
-   "rvol": 0.76,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 107.30000305175781,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 105.25
+   },
+   "changePct": 1.95,
+   "sigma": 1.1,
+   "volume": 12632,
+   "medianVolume": 495329,
+   "rvol": 0.03,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6783,18 +6778,10 @@
   {
    "ticker": "SAND.ST",
    "name": "Sandvik",
-   "exchange": "Stockholm",
-   "annualVolPct": 37.6,
-   "medianVolume": 2089687,
    "sector": "Original ten",
-   "date": "2026-12-22",
-   "close": 344.5,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 344.70001220703125
-   },
-   "sessionComplete": true,
+   "exchange": "Stockholm",
    "currency": "SEK",
+   "thin": false,
    "spark": [
     373.7,
     369.3,
@@ -6825,15 +6812,23 @@
     340.4,
     341.9,
     344.7,
-    344.5
+    349.0
    ],
-   "changePct": -0.06,
-   "sigma": -0.04,
-   "volume": 958127,
-   "rvol": 0.46,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 349.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 344.70001220703125
+   },
+   "changePct": 1.25,
+   "sigma": 0.91,
+   "volume": 59946,
+   "medianVolume": 2089687,
+   "rvol": 0.03,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6899,18 +6894,10 @@
   {
    "ticker": "VOLV-B.ST",
    "name": "Volvo B",
-   "exchange": "Stockholm",
-   "annualVolPct": 28.2,
-   "medianVolume": 2891346,
    "sector": "Original ten",
-   "date": "2026-12-22",
-   "close": 348.0,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 340.8999938964844
-   },
-   "sessionComplete": true,
+   "exchange": "Stockholm",
    "currency": "SEK",
+   "thin": false,
    "spark": [
     323.1,
     324.0,
@@ -6941,15 +6928,23 @@
     330.3,
     335.1,
     340.9,
-    348.0
+    353.0
    ],
-   "changePct": 2.08,
-   "sigma": 1.44,
-   "volume": 2327758,
-   "rvol": 0.81,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 353.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 340.8999938964844
+   },
+   "changePct": 3.55,
+   "sigma": 2.45,
+   "volume": 213628,
+   "medianVolume": 2891346,
+   "rvol": 0.07,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7107,16 +7102,8 @@
    "name": "Bonesupport",
    "sector": "Pharma & medtech",
    "exchange": "Stockholm",
-   "annualVolPct": 49.5,
-   "medianVolume": 202532,
-   "date": "2026-12-22",
-   "close": 299.0,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 283.6000061035156
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     320.4,
     316.8,
@@ -7147,15 +7134,23 @@
     332.2,
     324.6,
     283.6,
-    299.0
+    303.0
    ],
-   "changePct": 5.43,
-   "sigma": 1.48,
-   "volume": 379394,
-   "rvol": 1.87,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 303.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 283.6000061035156
+   },
+   "changePct": 6.84,
+   "sigma": 1.87,
+   "volume": 11176,
+   "medianVolume": 202532,
+   "rvol": 0.06,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7165,16 +7160,8 @@
    "name": "Camurus",
    "sector": "Pharma & medtech",
    "exchange": "Stockholm",
-   "annualVolPct": 44.8,
-   "medianVolume": 142691,
-   "date": "2026-12-22",
-   "close": 829.5,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 819.5
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     737.0,
     739.0,
@@ -7205,15 +7192,23 @@
     824.0,
     826.0,
     819.5,
-    829.5
+    832.5
    ],
-   "changePct": 1.22,
-   "sigma": 0.88,
-   "volume": 55110,
-   "rvol": 0.39,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 832.5,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 819.5
+   },
+   "changePct": 1.59,
+   "sigma": 1.14,
+   "volume": 2600,
+   "medianVolume": 142691,
+   "rvol": 0.02,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7340,16 +7335,8 @@
    "name": "Genmab",
    "sector": "Pharma & medtech",
    "exchange": "Copenhagen",
-   "annualVolPct": 33.1,
-   "medianVolume": 129321,
-   "date": "2026-12-22",
-   "close": 3693.0,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 3696.0
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": false,
    "spark": [
     3561.0,
     3530.0,
@@ -7380,15 +7367,23 @@
     3639.0,
     3636.0,
     3696.0,
-    3693.0
+    3676.0
    ],
-   "changePct": -0.08,
-   "sigma": -0.03,
-   "volume": 50318,
-   "rvol": 0.39,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 3676.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 3696.0
+   },
+   "changePct": -0.54,
+   "sigma": -0.19,
+   "volume": 1454,
+   "medianVolume": 129321,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7398,16 +7393,8 @@
    "name": "Gubra",
    "sector": "Pharma & medtech",
    "exchange": "Copenhagen",
-   "annualVolPct": 51.7,
-   "medianVolume": 55751,
-   "date": "2026-12-22",
-   "close": 306.3999938964844,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 313.20001220703125
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": false,
    "spark": [
     297.2,
     303.6,
@@ -7438,15 +7425,23 @@
     304.6,
     301.6,
     313.2,
-    306.4
+    307.8
    ],
-   "changePct": -2.17,
-   "sigma": -0.83,
-   "volume": 47639,
-   "rvol": 0.85,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 307.79998779296875,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 313.20001220703125
+   },
+   "changePct": -1.72,
+   "sigma": -0.66,
+   "volume": 3370,
+   "medianVolume": 55751,
+   "rvol": 0.06,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7456,16 +7451,8 @@
    "name": "Novo Nordisk",
    "sector": "Pharma & medtech",
    "exchange": "Copenhagen",
-   "annualVolPct": 35.7,
-   "medianVolume": 4077814,
-   "date": "2026-12-22",
-   "close": 273.45001220703125,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 269.6000061035156
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": false,
    "spark": [
     272.7,
     275.75,
@@ -7496,15 +7483,23 @@
     279.2,
     272.95,
     269.6,
-    273.45
+    272.3
    ],
-   "changePct": 1.43,
-   "sigma": 1.15,
-   "volume": 3539958,
-   "rvol": 0.87,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 272.29998779296875,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 269.6000061035156
+   },
+   "changePct": 1.0,
+   "sigma": 0.81,
+   "volume": 212223,
+   "medianVolume": 4077814,
+   "rvol": 0.05,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7572,16 +7567,8 @@
    "name": "Pila Pharma",
    "sector": "Pharma & medtech",
    "exchange": "Stockholm",
-   "annualVolPct": 98.4,
-   "medianVolume": 26070,
-   "date": "2026-12-22",
-   "close": 1.2699999809265137,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 1.4049999713897705
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     1.53,
     1.7,
@@ -7612,15 +7599,23 @@
     1.41,
     1.4,
     1.405,
-    1.27
+    1.24
    ],
-   "changePct": -9.61,
-   "sigma": -2.0,
-   "volume": 79109,
-   "rvol": 3.03,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 1.2400000095367432,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 1.4049999713897705
+   },
+   "changePct": -11.74,
+   "sigma": -2.45,
+   "volume": 2889,
+   "medianVolume": 26070,
+   "rvol": 0.11,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7630,16 +7625,8 @@
    "name": "Sobi",
    "sector": "Pharma & medtech",
    "exchange": "Stockholm",
-   "annualVolPct": 26.5,
-   "medianVolume": 578458,
-   "date": "2026-12-22",
-   "close": 512.5,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 510.0
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     485.6,
     487.0,
@@ -7670,15 +7657,23 @@
     511.5,
     513.5,
     510.0,
-    512.5
+    513.5
    ],
-   "changePct": 0.49,
-   "sigma": 0.35,
-   "volume": 216351,
-   "rvol": 0.37,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 513.5,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 510.0
+   },
+   "changePct": 0.69,
+   "sigma": 0.5,
+   "volume": 4952,
+   "medianVolume": 578458,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7688,16 +7683,8 @@
    "name": "Vicore Pharma",
    "sector": "Pharma & medtech",
    "exchange": "Stockholm",
-   "annualVolPct": 59.4,
-   "medianVolume": 1030443,
-   "date": "2026-12-22",
-   "close": 11.100000381469727,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 10.779999732971191
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     11.22,
     10.98,
@@ -7728,15 +7715,23 @@
     11.44,
     10.9,
     10.78,
-    11.1
+    11.36
    ],
-   "changePct": 2.97,
-   "sigma": 1.06,
-   "volume": 1258782,
-   "rvol": 1.22,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 11.359999656677246,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 10.779999732971191
+   },
+   "changePct": 5.38,
+   "sigma": 1.92,
+   "volume": 29451,
+   "medianVolume": 1030443,
+   "rvol": 0.03,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7746,16 +7741,8 @@
    "name": "Zealand Pharma",
    "sector": "Pharma & medtech",
    "exchange": "Copenhagen",
-   "annualVolPct": 80.3,
-   "medianVolume": 349557,
-   "date": "2026-12-22",
-   "close": 230.5,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 230.10000610351562
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": false,
    "spark": [
     245.1,
     241.1,
@@ -7786,15 +7773,23 @@
     231.0,
     230.9,
     230.1,
-    230.5
+    229.8
    ],
-   "changePct": 0.17,
-   "sigma": 0.1,
-   "volume": 335442,
-   "rvol": 0.96,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 229.8000030517578,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 230.10000610351562
+   },
+   "changePct": -0.13,
+   "sigma": -0.07,
+   "volume": 14403,
+   "medianVolume": 349557,
+   "rvol": 0.04,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7804,16 +7799,8 @@
    "name": "Hansa Biopharma",
    "sector": "Pharma & medtech",
    "exchange": "Stockholm",
-   "annualVolPct": 69.4,
-   "medianVolume": 1072581,
-   "date": "2026-12-22",
-   "close": 30.280000686645508,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 30.200000762939453
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     44.76,
     46.28,
@@ -7844,15 +7831,23 @@
     33.32,
     32.86,
     30.2,
-    30.28
+    30.46
    ],
-   "changePct": 0.26,
-   "sigma": 0.04,
-   "volume": 1446473,
-   "rvol": 1.35,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 30.459999084472656,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 30.200000762939453
+   },
+   "changePct": 0.86,
+   "sigma": 0.13,
+   "volume": 21270,
+   "medianVolume": 1072581,
+   "rvol": 0.02,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7862,16 +7857,8 @@
    "name": "Nanexa",
    "sector": "Pharma & medtech",
    "exchange": "Stockholm",
-   "annualVolPct": 74.8,
-   "medianVolume": 420372,
-   "date": "2026-12-22",
-   "close": 9.920000076293945,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 9.899999618530273
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     10.0,
     9.92,
@@ -7904,13 +7891,21 @@
     9.9,
     9.92
    ],
+   "stories": [],
+   "date": "2026-12-23",
+   "close": 9.920000076293945,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 9.899999618530273
+   },
    "changePct": 0.2,
    "sigma": 0.09,
-   "volume": 195667,
-   "rvol": 0.47,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "volume": 2515,
+   "medianVolume": 420372,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7978,16 +7973,8 @@
    "name": "Elekta",
    "sector": "Pharma & medtech",
    "exchange": "Stockholm",
-   "annualVolPct": 35.7,
-   "medianVolume": 1222774,
-   "date": "2026-12-22",
-   "close": 60.25,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 59.25
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     61.95,
     61.55,
@@ -8018,15 +8005,23 @@
     58.45,
     58.85,
     59.25,
-    60.25
+    60.9
    ],
-   "changePct": 1.69,
-   "sigma": 1.28,
-   "volume": 1147584,
-   "rvol": 0.94,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 60.900001525878906,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 59.25
+   },
+   "changePct": 2.78,
+   "sigma": 2.12,
+   "volume": 9251,
+   "medianVolume": 1222774,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8156,16 +8151,8 @@
    "name": "Balder",
    "sector": "Property",
    "exchange": "Stockholm",
-   "annualVolPct": 27.7,
-   "medianVolume": 1943718,
-   "date": "2026-12-22",
-   "close": 57.380001068115234,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 56.900001525878906
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     53.0,
     52.82,
@@ -8196,15 +8183,23 @@
     57.22,
     57.22,
     56.9,
-    57.38
+    57.64
    ],
-   "changePct": 0.84,
-   "sigma": 0.63,
-   "volume": 1783616,
-   "rvol": 0.92,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 57.63999938964844,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 56.900001525878906
+   },
+   "changePct": 1.3,
+   "sigma": 0.97,
+   "volume": 27051,
+   "medianVolume": 1943718,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8214,16 +8209,8 @@
    "name": "Fabege",
    "sector": "Property",
    "exchange": "Stockholm",
-   "annualVolPct": 18.2,
-   "medianVolume": 381902,
-   "date": "2026-12-22",
-   "close": 73.0,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 72.4000015258789
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     66.65,
     66.8,
@@ -8256,13 +8243,21 @@
     72.4,
     73.0
    ],
+   "stories": [],
+   "date": "2026-12-23",
+   "close": 73.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 72.4000015258789
+   },
    "changePct": 0.83,
    "sigma": 0.45,
-   "volume": 163682,
-   "rvol": 0.43,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "volume": 1130,
+   "medianVolume": 381902,
+   "rvol": 0.0,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8330,16 +8325,8 @@
    "name": "Heba Fastigheter",
    "sector": "Property",
    "exchange": "Stockholm",
-   "annualVolPct": 21.3,
-   "medianVolume": 247144,
-   "date": "2026-12-22",
-   "close": 28.200000762939453,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 27.649999618530273
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     23.6,
     24.05,
@@ -8372,13 +8359,21 @@
     27.65,
     28.2
    ],
+   "stories": [],
+   "date": "2026-12-23",
+   "close": 28.200000762939453,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 27.649999618530273
+   },
    "changePct": 1.99,
    "sigma": 1.37,
-   "volume": 199442,
-   "rvol": 0.81,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "volume": 1862,
+   "medianVolume": 247144,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8388,16 +8383,8 @@
    "name": "Logistea",
    "sector": "Property",
    "exchange": "Stockholm",
-   "annualVolPct": 25,
-   "medianVolume": 982123,
-   "date": "2026-12-22",
-   "close": 17.079999923706055,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 16.8799991607666
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     14.74,
     14.76,
@@ -8428,15 +8415,23 @@
     16.88,
     17.0,
     16.88,
-    17.08
+    17.18
    ],
-   "changePct": 1.18,
-   "sigma": 0.98,
-   "volume": 1117408,
-   "rvol": 1.14,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 17.18000030517578,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 16.8799991607666
+   },
+   "changePct": 1.78,
+   "sigma": 1.47,
+   "volume": 15837,
+   "medianVolume": 982123,
+   "rvol": 0.02,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8562,16 +8557,8 @@
    "name": "Byggmax",
    "sector": "Retail",
    "exchange": "Stockholm",
-   "annualVolPct": 28.6,
-   "medianVolume": 144635,
-   "date": "2026-12-22",
-   "close": 65.5,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 64.5
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     65.6,
     65.3,
@@ -8602,15 +8589,23 @@
     66.6,
     67.1,
     64.5,
-    65.5
+    66.2
    ],
-   "changePct": 1.55,
-   "sigma": 1.23,
-   "volume": 129258,
-   "rvol": 0.89,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 66.19999694824219,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 64.5
+   },
+   "changePct": 2.64,
+   "sigma": 2.09,
+   "volume": 1625,
+   "medianVolume": 144635,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8620,16 +8615,8 @@
    "name": "Cheffelo",
    "sector": "Retail",
    "exchange": "Stockholm",
-   "annualVolPct": 46,
-   "medianVolume": 51909,
-   "date": "2026-12-22",
-   "close": 79.0,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 79.0
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     85.3,
     86.4,
@@ -8660,15 +8647,23 @@
     78.8,
     78.8,
     79.0,
-    79.0
+    78.9
    ],
-   "changePct": 0.0,
-   "sigma": 0.0,
-   "volume": 18066,
-   "rvol": 0.35,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 78.9000015258789,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 79.0
+   },
+   "changePct": -0.13,
+   "sigma": -0.09,
+   "volume": 2344,
+   "medianVolume": 51909,
+   "rvol": 0.05,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8678,19 +8673,8 @@
    "name": "Ellos Holding AB",
    "sector": "Retail",
    "exchange": "Stockholm",
-   "annualVolPct": 30.5,
-   "medianVolume": 4317,
-   "mic": "XSTO",
-   "isin": "SE0028799429",
-   "securityEvidence": "https://view.news.eu.nasdaq.com/view?id=bc31a5bba8687e3059e086de87972b53c&lang=en",
-   "date": "2026-12-22",
-   "close": 72.5,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 72.69999694824219
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     61.0,
     62.9,
@@ -8723,13 +8707,23 @@
     72.7,
     72.5
    ],
+   "stories": [],
+   "isin": "SE0028799429",
+   "mic": "XSTO",
+   "date": "2026-12-23",
+   "close": 72.5,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 72.69999694824219
+   },
    "changePct": -0.28,
    "sigma": -0.1,
-   "volume": 1384,
-   "rvol": 0.32,
-   "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "volume": 7,
+   "medianVolume": 4317,
+   "rvol": 0.0,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8739,16 +8733,8 @@
    "name": "Nelly",
    "sector": "Retail",
    "exchange": "Stockholm",
-   "annualVolPct": 71.9,
-   "medianVolume": 110191,
-   "date": "2026-12-22",
-   "close": 35.0,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 34.47999954223633
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     33.16,
     32.88,
@@ -8779,15 +8765,23 @@
     31.3,
     33.16,
     34.48,
-    35.0
+    35.26
    ],
-   "changePct": 1.51,
-   "sigma": 0.58,
-   "volume": 146001,
-   "rvol": 1.32,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 35.2599983215332,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 34.47999954223633
+   },
+   "changePct": 2.26,
+   "sigma": 0.88,
+   "volume": 3869,
+   "medianVolume": 110191,
+   "rvol": 0.04,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9107,16 +9101,8 @@
    "name": "DSV",
    "sector": "Shipping & offshore",
    "exchange": "Copenhagen",
-   "annualVolPct": 36.8,
-   "medianVolume": 322477,
-   "date": "2026-12-22",
-   "close": 1410.5,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 1400.0
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": false,
    "spark": [
     1468.0,
     1476.5,
@@ -9147,15 +9133,23 @@
     1389.5,
     1400.5,
     1400.0,
-    1410.5
+    1426.5
    ],
-   "changePct": 0.75,
-   "sigma": 0.56,
-   "volume": 238183,
-   "rvol": 0.74,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 1426.5,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 1400.0
+   },
+   "changePct": 1.89,
+   "sigma": 1.42,
+   "volume": 7681,
+   "medianVolume": 322477,
+   "rvol": 0.02,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9647,16 +9641,8 @@
    "name": "D/S Norden",
    "sector": "Shipping & offshore",
    "exchange": "Copenhagen",
-   "annualVolPct": 38.7,
-   "medianVolume": 46954,
-   "date": "2026-12-22",
-   "close": 381.3999938964844,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 377.20001220703125
-   },
-   "sessionComplete": true,
    "currency": "DKK",
+   "thin": false,
    "spark": [
     361.0,
     362.6,
@@ -9687,15 +9673,23 @@
     354.8,
     367.4,
     377.2,
-    381.4
+    383.4
    ],
-   "changePct": 1.11,
-   "sigma": 0.48,
-   "volume": 50153,
-   "rvol": 1.07,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 383.3999938964844,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 377.20001220703125
+   },
+   "changePct": 1.64,
+   "sigma": 0.71,
+   "volume": 2339,
+   "medianVolume": 46954,
+   "rvol": 0.05,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9831,16 +9825,8 @@
    "name": "AAC Clyde Space",
    "sector": "Tech & space",
    "exchange": "Stockholm",
-   "annualVolPct": 58.5,
-   "medianVolume": 17487,
-   "date": "2026-12-22",
-   "close": 91.5,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 91.5
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     107.0,
     101.4,
@@ -9871,15 +9857,23 @@
     90.0,
     89.7,
     91.5,
-    91.5
+    92.0
    ],
-   "changePct": 0.0,
-   "sigma": 0.0,
-   "volume": 15769,
-   "rvol": 0.9,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 92.0,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 91.5
+   },
+   "changePct": 0.55,
+   "sigma": 0.16,
+   "volume": 2334,
+   "medianVolume": 17487,
+   "rvol": 0.13,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9955,16 +9949,8 @@
    "name": "Gomspace",
    "sector": "Tech & space",
    "exchange": "Stockholm",
-   "annualVolPct": 55.9,
-   "medianVolume": 279850,
-   "date": "2026-12-22",
-   "close": 12.930000305175781,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 13.199999809265137
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     13.59,
     14.16,
@@ -9995,15 +9981,23 @@
     13.34,
     12.9,
     13.2,
-    12.93
+    13.09
    ],
-   "changePct": -2.05,
-   "sigma": -0.61,
-   "volume": 210275,
-   "rvol": 0.75,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 13.09000015258789,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 13.199999809265137
+   },
+   "changePct": -0.83,
+   "sigma": -0.25,
+   "volume": 1773,
+   "medianVolume": 279850,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10072,16 +10066,8 @@
    "name": "Mycronic",
    "sector": "Tech & space",
    "exchange": "Stockholm",
-   "annualVolPct": 42.4,
-   "medianVolume": 250488,
-   "date": "2026-12-22",
-   "close": 304.6000061035156,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 313.6000061035156
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     302.4,
     296.8,
@@ -10112,15 +10098,23 @@
     316.4,
     315.6,
     313.6,
-    304.6
+    304.2
    ],
-   "changePct": -2.87,
-   "sigma": -1.26,
-   "volume": 236414,
-   "rvol": 0.94,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 304.20001220703125,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 313.6000061035156
+   },
+   "changePct": -3.0,
+   "sigma": -1.32,
+   "volume": 3499,
+   "medianVolume": 250488,
+   "rvol": 0.01,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10130,16 +10124,8 @@
    "name": "Ovzon",
    "sector": "Tech & space",
    "exchange": "Stockholm",
-   "annualVolPct": 53.2,
-   "medianVolume": 572372,
-   "date": "2026-12-22",
-   "close": 39.08000183105469,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 39.29999923706055
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     38.58,
     37.78,
@@ -10170,15 +10156,23 @@
     37.42,
     38.98,
     39.3,
-    39.08
+    39.4
    ],
-   "changePct": -0.56,
-   "sigma": -0.23,
-   "volume": 630697,
-   "rvol": 1.1,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 39.400001525878906,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 39.29999923706055
+   },
+   "changePct": 0.25,
+   "sigma": 0.1,
+   "volume": 33646,
+   "medianVolume": 572372,
+   "rvol": 0.06,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10352,7 +10346,7 @@
    "rvol": 1.39,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10478,16 +10472,8 @@
    "name": "BeammWave",
    "sector": "Tech & space",
    "exchange": "Stockholm",
-   "annualVolPct": 88.4,
-   "medianVolume": 64750,
-   "date": "2026-12-22",
-   "close": 16.100000381469727,
-   "previous": {
-    "date": "2026-12-21",
-    "close": 16.299999237060547
-   },
-   "sessionComplete": true,
    "currency": "SEK",
+   "thin": false,
    "spark": [
     18.9,
     18.52,
@@ -10518,15 +10504,23 @@
     16.72,
     16.66,
     16.3,
-    16.1
+    16.58
    ],
-   "changePct": -1.23,
-   "sigma": -0.46,
-   "volume": 84477,
-   "rvol": 1.3,
    "stories": [],
-   "priceStatus": "retained",
-   "priceObservedAt": "2026-12-22T22:49:31+00:00",
+   "date": "2026-12-23",
+   "close": 16.579999923706055,
+   "previous": {
+    "date": "2026-12-21",
+    "close": 16.299999237060547
+   },
+   "changePct": 1.72,
+   "sigma": 0.64,
+   "volume": 5648,
+   "medianVolume": 64750,
+   "rvol": 0.09,
+   "sessionComplete": false,
+   "priceStatus": "reported",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10597,12 +10591,12 @@
    },
    "changePct": -0.42,
    "sigma": -0.1,
-   "volume": 1837455,
+   "volume": 1861631,
    "medianVolume": 3326646,
-   "rvol": 0.55,
+   "rvol": 0.56,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10657,12 +10651,12 @@
    },
    "changePct": 1.06,
    "sigma": 0.32,
-   "volume": 16991979,
+   "volume": 17174454,
    "medianVolume": 16615352,
-   "rvol": 1.02,
+   "rvol": 1.03,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10842,7 +10836,7 @@
    "rvol": 0.81,
    "sessionComplete": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-23T07:05:39+00:00",
+   "priceObservedAt": "2026-12-23T08:06:40+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
