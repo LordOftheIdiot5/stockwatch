@@ -10,7 +10,8 @@ Offshore grid outages (10.1.C) are not on the list either and are not collected.
 and Turkey are not requested (list exceptions).
 
 energy.nordl.dev reads the published file and matches units to its own plant files. Reuses the bounded request and
-XML guards of entsoe_open; runs inside the existing entsoe-power.yml job, at most every REFRESH_HOURS. The newest
+XML guards of entsoe_open; runs inside the existing hourly entsoe-power.yml job. Each query is repeated at most
+every REFRESH_HOURS; one that failed or did not fit in the time budget is tried again by the next run. The newest
 version of each message wins; withdrawn and cancelled messages are removed. No token or raw response is written.
 """
 from collections import Counter
@@ -88,6 +89,13 @@ def number(text):
 def available(ts, at):
     """MW still available at `at`: the value of the reported block that covers it, or None if no block does."""
     found = None
+    whole = [p for p in ts.findall("Available_Period") if len(p.findall("Point")) == 1]
+    for p in whole:  # one value for the whole period: true whatever the resolution (P1M, P1Y, clock changes)
+        a, b = (base.parse_time(p.findtext("timeInterval/" + k) or "") for k in ("start", "end"))
+        value = number(p.findtext("Point/quantity"))
+        if a <= at < b and value is not None:
+            found = value if found is None else min(found, value)
+        ts.remove(p)
     for a, minutes, count, p in base.periods(ts, "Available_Period", RESOLUTIONS, LONGEST):
         if not a <= at < a + timedelta(minutes=minutes * count):
             continue
@@ -163,13 +171,15 @@ def plan():
                                               "in_Domain": europe.AREAS[dst]}
 
 
-def fetch(params, token, now, reader):
+def fetch(params, token, now, reader, late=lambda: False):
     """Every page of one query. A full last page means more messages exist than we read: an error, not a short list."""
     start = now.replace(minute=0, second=0, microsecond=0)
     messages, skipped = {}, Counter()
     for page in range(MAX_PAGES):
+        if page and late():
+            raise ValueError("time_budget")
         query = {**params, "offset": str(page * PAGE)} if page else params
-        raw = power._read_retry(reader, query, token, start, start + AHEAD)
+        raw = reader(query, token, start, start + AHEAD)  # no retry: the next hourly run asks again
         found, missed = parse(raw, params["documentType"], now)
         skipped += missed
         for mrid, m in found.items():
@@ -193,21 +203,31 @@ def _kept(previous, now):
     return out
 
 
+def fresh(q, now):
+    """Fetched within REFRESH_HOURS (less a margin for the hourly job starting a little early)."""
+    fetched = datetime.fromisoformat(q["fetchedAt"].replace("Z", "+00:00"))
+    return now - fetched < timedelta(hours=REFRESH_HOURS) - timedelta(minutes=15)
+
+
 def collect(token, now=None, reader=base.read, clock=base.clock, previous=None, workers=WORKERS):
     now = now or datetime.now(timezone.utc)
     jobs, carried = list(plan()), _kept(previous, now)
-    order = sorted(range(len(jobs)), key=lambda i: (carried.get(jobs[i][0], {}).get("fetchedAt") or "", i))
+    # Tried longest ago goes first, so a query that keeps failing cannot hold back the others.
+    tried = {(q["what"], q["key"]): q.get("triedAt") or "" for q in (previous or {}).get("queries", [])}
+    order = sorted(range(len(jobs)), key=lambda i: (tried.get(jobs[i][0], ""), i))
     deadline, state, lock = clock() + RUN_SECONDS, {"blocked": False}, threading.Lock()
 
     def run(i):
         key, params = jobs[i]
+        if key in carried and fresh(carried[key], now):
+            return i, {"status": "fresh"}
         with lock:
             blocked, late = state["blocked"], bool(token) and clock() > deadline
         if not token or blocked or late:
             return i, {"status": "awaiting_token" if not token else "skipped_provider_limit" if blocked
                        else "skipped_time_budget"}
         try:
-            messages, skipped = fetch(params, token, now, reader)
+            messages, skipped = fetch(params, token, now, reader, lambda: clock() > deadline)
             row = {"status": "ok", "fetchedAt": base.stamp(now), "messages": messages}
             return i, {**row, "skipped": dict(skipped)} if skipped else row
         except urllib.error.HTTPError as e:
@@ -243,12 +263,15 @@ def collect(token, now=None, reader=base.read, clock=base.clock, previous=None, 
                                   ("id", "source", "what", "query", "message", "revision", "zone", "from", "to")})
         else:
             messages = {}
+        asked = result["status"] in ("ok", "unavailable")
+        q["triedAt"] = base.stamp(now) if asked else tried.get(key) or None
         queries.append(q)
         for mrid, m in messages.items():
             if (what, mrid) not in latest or m["revision"] > latest[(what, mrid)][0]["revision"]:
                 latest[(what, mrid)] = (m, name)
 
     outages, small = [], 0
+    complete = sum(q["status"] == "ok" for q in queries)
     for (what, mrid), (m, name) in sorted(latest.items()):
         if not m["active"]:
             continue
@@ -278,20 +301,18 @@ def collect(token, now=None, reader=base.read, clock=base.clock, previous=None, 
                        "or for its start if later. Plants: mwOut = mwTotal - mwAvailable, only reductions of "
                        f"{LARGE_MW} MW or more. Lines: ENTSO-E reports the capacity left on the border, not the "
                        "capacity lost, so mwOut is null. One unit can have several messages: do not add them up.",
-            "okQueries": sum(r["status"] == "ok" for r in results.values()), "leftOutPlantMessages": small,
+            "okQueries": sum(r["status"] == "ok" for r in results.values()), "coveredQueries": complete,
+            "leftOutPlantMessages": small,
             "queries": queries, "outages": outages}
 
 
 def due(previous, now):
-    try:
-        last = datetime.fromisoformat(previous["generated"].replace("Z", "+00:00"))
-    except (KeyError, TypeError, ValueError, AttributeError):
-        return True
-    return now - last >= timedelta(hours=REFRESH_HOURS) - timedelta(minutes=15)
+    kept = _kept(previous, now)
+    return any(key not in kept or not fresh(kept[key], now) for key, _ in plan())
 
 
 def report(doc):
-    print("ENTSO-E outages:", doc["okQueries"], "of", len(doc["queries"]), "queries ok;",
+    print("ENTSO-E outages:", doc["okQueries"], "of", len(doc["queries"]), "queries ok now,", doc["coveredQueries"], "covered;",
           dict(Counter(o["what"] + "/" + o["kind"] for o in doc["outages"])),
           "plant messages under", LARGE_MW, "MW or without capacity:", doc["leftOutPlantMessages"])
     print("  status:", dict(Counter((q["what"], q["status"], q.get("reason", "")) for q in doc["queries"])))
@@ -306,7 +327,7 @@ def build(root=ROOT, probe=None, now=None, reader=base.read):
     except (OSError, ValueError):
         previous = None
     if not probe and not due(previous, now):
-        print("ENTSO-E outages: refreshed less than", REFRESH_HOURS, "hours ago; no request made")
+        print("ENTSO-E outages: every query is less than", REFRESH_HOURS, "hours old; no request made")
         return None
     doc = collect(os.getenv("STOCKWATCH_ENTSOE_TOKEN", "").strip(), now, reader, previous=previous)
     report(doc)

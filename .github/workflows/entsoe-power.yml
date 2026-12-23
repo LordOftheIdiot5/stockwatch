@@ -35,6 +35,25 @@ concurrency:
   cancel-in-progress: false
   queue: max
 jobs:
+  # Pull requests only: one real collection kept as a review file. Nothing is published.
+  outage-probe:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Collect once
+        env:
+          STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
+        run: python scripts/entsoe_outages.py --probe "$RUNNER_TEMP/entsoe-outages-v1.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: entsoe-outages-probe
+          path: ${{ runner.temp }}/entsoe-outages-v1.json
+          retention-days: 7
   refresh:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -53,14 +72,6 @@ jobs:
         run: |
           python entsoe_power.py --probe
           python entsoe_europe.py --probe
-          python entsoe_outages.py --probe "$RUNNER_TEMP/entsoe-outages-v1.json"
-      - name: Keep the outage probe for review
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: entsoe-outages-probe
-          path: ${{ runner.temp }}/entsoe-outages-v1.json
-          retention-days: 7
       - name: Collect
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
         env:
@@ -78,7 +89,7 @@ jobs:
         env:
           STOCKWATCH_ENTSOE_TOKEN: ${{ secrets.STOCKWATCH_ENTSOE_TOKEN }}
         run: python scripts/entsoe_open.py --if-missing
-      - name: Refresh outages, at most every three hours
+      - name: Refresh outages older than three hours
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.probe
         # Stops itself after 5 minutes and never holds back the files above.
         continue-on-error: true

@@ -93,6 +93,43 @@ class OutageTest(unittest.TestCase):
         self.assertEqual((o["from"], o["to"], o["mwOut"], o["mwAvailable"], o["kind"]), ("FR", "ES", None, 1200.0, "planned"))
         self.assertEqual(o["assets"], [{"eic": "10T-1", "name": "Line A"}])
 
+    def test_one_value_holds_for_the_whole_period_at_any_resolution(self):
+        doc = collect({FR: message(points=((1, 100),)).replace(b"PT60M", b"P1Y")})
+        self.assertEqual(doc["outages"][0]["mwOut"], 800.0)
+
+    def test_next_run_asks_only_for_what_is_missing_or_old(self):
+        def flaky(params, *a):
+            if params.get("biddingZone_Domain") == FR:
+                raise TimeoutError()
+            return ACK
+        first = collect(reader=flaky)
+        self.assertEqual(first["coveredQueries"], len(first["queries"]) - 1)
+        self.assertTrue(m.due(first, NOW + timedelta(hours=1)))
+        calls = []
+
+        def second(params, *a):
+            calls.append(params)
+            return message() if params.get("biddingZone_Domain") == FR else ACK
+        doc = collect(reader=second, previous=first, now=NOW + timedelta(hours=1))
+        self.assertEqual([c["biddingZone_Domain"] for c in calls], [FR])
+        self.assertEqual((doc["coveredQueries"], len(doc["outages"])), (len(doc["queries"]), 1))
+        self.assertFalse(m.due(doc, NOW + timedelta(hours=1, minutes=30)))
+
+    def test_a_query_that_keeps_failing_goes_last(self):
+        def stuck(params, *a):
+            raise TimeoutError()
+        ticks = iter([0] * 4)
+        first = collect(reader=stuck, workers=1, clock=lambda: next(ticks, m.RUN_SECONDS + 1))
+        failed = [q["key"] for q in first["queries"] if q["status"] == "unavailable"]
+        self.assertEqual(failed, ["AL", "AT", "BA"])
+        asked = []
+
+        def note(params, *a):
+            asked.append(params)
+            return ACK
+        collect(reader=note, workers=1, previous=first, now=NOW + timedelta(hours=1))
+        self.assertEqual([p["biddingZone_Domain"] for p in asked[-3:]], [m.europe.AREAS[k] for k in failed])
+
     def test_one_bad_message_does_not_lose_the_rest(self):
         doc = collect({FR: zipped(message(mrid="bad", business="B99"), message())})
         self.assertEqual([o["message"] for o in doc["outages"]], ["m1"])
@@ -108,6 +145,19 @@ class OutageTest(unittest.TestCase):
         self.assertEqual(len(collect(reader=paged)["outages"]), m.PAGE + 1)
         doc = collect(reader=lambda p, *a: full if p.get("biddingZone_Domain") == FR else ACK)
         self.assertEqual(next(q for q in doc["queries"] if q["key"] == "FR")["reason"], "too_many_messages")
+
+    def test_time_limit_also_stops_a_long_answer(self):
+        full = zipped(*[message(mrid=f"a{i}") for i in range(m.PAGE)])
+        ticks = iter([0, 1])  # deadline set, query started; after that the budget is spent
+        calls = []
+
+        def paged(params, *a):
+            calls.append(1)
+            return full
+        doc = collect(reader=paged, workers=1, clock=lambda: next(ticks, m.RUN_SECONDS + 1))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(doc["queries"][0]["reason"], "time_budget")
+        self.assertEqual(doc["outages"], [])
 
     def test_failed_query_keeps_recent_rows_then_drops_them(self):
         first = collect({FR: message()})
