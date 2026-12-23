@@ -58,3 +58,15 @@ class UnlistedNewsTests(unittest.TestCase):
         manifest=json.loads((ROOT/"scripts/public-pages-manifest-v122.json").read_text())
         for path in (n.SEED,n.OUTPUT):self.assertIn(path.relative_to(ROOT).as_posix(),manifest["files"])
 if __name__=="__main__":unittest.main()
+
+
+class DynamicUnlistedTests(unittest.TestCase):
+    def test_new_company_rotates_without_increasing_budget(self):
+        reg=n.merge_directory({'companies':[COMP]},{'companies':[{'id':'unlisted:sit','kind':'unlisted','name':'Swedish Implant Technology'},{'id':'entity:NO:123','kind':'unlisted','name':'Example Robotics AS'},{'id':'listed','kind':'listed','name':'Listed AB'}]})
+        self.assertEqual(len(reg['companies']),2)
+        calls=[]
+        def fetch(*a,**k): calls.append(a[0]);return []
+        a=n.collect(reg,{},fetch,NOW,budget=1)
+        b=n.collect(reg,a,fetch,NOW,budget=1)
+        self.assertEqual(set(calls),{'Swedish Implant Technology','Example Robotics AS'})
+        self.assertEqual(len(calls),2)

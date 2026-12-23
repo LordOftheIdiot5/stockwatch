@@ -307,16 +307,42 @@ def counterparties(dataset, idx, since):
     return leads
 
 
-def build(items, idx, prior, net, days, max_lookups, today=None, relationships=None):
+def expansion_leads(expansion, instruments, idx):
+    """Reference-only candidates; never evidence of an active listing or rights."""
+    refs = {}
+    for r in instruments.get("records", []):
+        refs.setdefault((r.get("figi"), r.get("mic")), []).append(r)
+    # Include the broader retained reference universe, not just the historical expansion.
+    seen = set()
+    for r in [*expansion.get("records", []), *instruments.get("records", [])]:
+        identity = (r.get("figi"), r.get("mic"))
+        if identity in seen:
+            continue
+        seen.add(identity)
+        key = name_key(r.get("name") or "")
+        matches = refs.get((r.get("figi"), r.get("mic")), [])
+        if (not key or key in idx["keys"] or len(matches) != 1 or
+                r.get("securityType") != "Common Stock" or not r.get("figi") or
+                any(r.get(k) != matches[0].get(k) for k in ("name", "ticker", "securityType", "shareClassFIGI"))):
+            continue
+        yield dict(key=key, name=r["name"], tagged=True, url="https://www.openfigi.com/api/documentation",
+                   published=(r.get("sourceObservedAt") or "")[:10], headline="Instrument reference lead: " + r["figi"], referenceOnly=True)
+
+
+def build(items, idx, prior, net, days, max_lookups, today=None, relationships=None, expansion=None, instruments=None):
     today = today or datetime.now(timezone.utc).date()
     since = (today - timedelta(days=days)).isoformat()
     cache = dict((prior or {}).get("resolutions") or {})
     cache = {k: unknown_listing(v) if v.get("status") == "unlisted" else v for k, v in cache.items()}
     first_seen = {x["key"]: x.get("firstSeen") for x in (prior or {}).get("items", [])}
     found = mentions(items, idx, since)
-    for lead in counterparties(relationships or {}, idx, since):
+    for lead in [*counterparties(relationships or {}, idx, since), *expansion_leads(expansion or {}, instruments or {}, idx)]:
         f = found.setdefault(lead['key'], dict(key=lead['key'],name=lead['name'],score=0.0,articles=set(),
                                                coMentioned=set(),evidence=[],tagged=False))
+        if not lead.get("referenceOnly"):
+            f["directDiscovery"] = True
+        elif not f["articles"]:
+            f["referenceOnly"] = True
         f['tagged'] |= lead['tagged']
         if lead['url'] not in f['articles']:
             f['articles'].add(lead['url'])
@@ -325,7 +351,9 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
                 f['evidence'].append({k:lead[k] for k in ('headline','url','published')})
     ranked = sorted(found.values(), key=lambda f: (-f["score"], -len(f["articles"]), f["key"]))
     lookups = 0
-    for f in ranked:
+    # Resolve never-attempted leads first, then oldest cached attempts.
+    lookup_order = sorted(ranked, key=lambda f: ((cache.get(f["key"]) or {}).get("checkedAt") or "", bool(f.get("referenceOnly") and not f.get("directDiscovery")), -f["score"], f["key"]))
+    for f in lookup_order:
         if f["score"] < 0.3 or not stale(cache.get(f["key"])):
             continue
         if lookups >= max_lookups:
@@ -333,7 +361,13 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
         cache[f["key"]] = resolve(net, f, idx)
         lookups += 1
     out = []
-    for f in ranked:
+    # Rotate the review shortlist independently of the lookup budget.
+    # Prefer legal-identity evidence, then leads least recently shown.
+    shown = dict((prior or {}).get("lastShown") or {})
+    def review_priority(f):
+        r = cache.get(f["key"]) or {}
+        return (not bool(r.get("lei") and r.get("registrationNumber")), shown.get(f["key"], ""), -f["score"], f["key"])
+    for f in sorted(ranked, key=review_priority):
         res = cache.get(f["key"]) or {"status": "pending"}
         if res.get("status") == "tracked":
             continue
@@ -345,11 +379,14 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
                     "firstSeen": first_seen.get(f["key"]) or today.isoformat(), "resolution": res})
         if len(out) >= MAX_ITEMS:
             break
+    for row in out:
+        shown[row["key"]] = today.isoformat()
+    shown = {k: v for k, v in shown.items() if k in found}
     keep = {k: v for k, v in cache.items() if k in found}
     return {"schema": 1, "generated": now_iso(), "windowDays": days, "lookups": lookups,
             "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. "
                       "HQ checks verified legal identities, independent listing status and publication rights before admission.",
-            "items": out, "resolutions": keep}
+            "items": out, "resolutions": keep, "lastShown": shown}
 
 
 def news_items(days):
@@ -391,7 +428,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     prior = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
     doc = build(news_items(a.days), tracked_index(), prior, Net(offline=a.offline), a.days, a.max_lookups,
-                relationships=read("data/company-relationships.json", {}))
+                relationships=read("data/company-relationships.json", {}),
+                expansion=read("data/research-expansion.json", {}), instruments=read("data/instrument-directory.json", {}))
     if a.commit or a.verify:
         if a.offline:
             ap.error("verified discovery requires the signed registry")

@@ -48,21 +48,44 @@ def candidate(company, raw, now):
             "tier": "named reference", "dateType": "reported publication time"}
 
 
-def collect(registry, prior, fetch, now):
+def merge_directory(registry, directory):
+    rows = list(registry["companies"])
+    seen = {c["id"] for c in rows}
+    names = {norm(a) for c in rows for a in c["aliases"]}
+    for c in directory.get("companies", []):
+        name, ident = c.get("name"), c.get("id")
+        if c.get("kind") != "unlisted" or not ident or not name or len(norm(name)) < 4:
+            continue
+        if ident in seen or ident.removeprefix("unlisted:") in seen or norm(name) in names:
+            continue
+        rows.append({"id": ident, "aliases": [name], "onboarding": True})
+        seen.add(ident)
+        names.add(norm(name))
+    return dict(registry, companies=rows)
+
+
+def collect(registry, prior, fetch, now, budget=None):
     items, status = [], {}
     unavailable = None
-    for company in registry["companies"]:
+    checked = dict(prior.get("lastChecked", {}))
+    ordered = sorted(registry["companies"], key=lambda c: (checked.get(c["id"], ""), c["id"])) if budget is not None else registry["companies"]
+    selected = {c["id"] for c in ordered[:budget]} if budget is not None else {c["id"] for c in ordered}
+    for company in ordered:
         ident = company["id"]
         old = [x for x in prior.get("items",[]) if x.get("company")==ident
                and x.get("tier")=="named reference"]
         rows = []
         error = None
         try:
-            if unavailable is not None:
+            if ident not in selected:
+                state = "rotation_pending"
+            elif unavailable is not None:
                 raise HTTPError("", unavailable, "provider unavailable", {}, None)
-            raw = fetch(company["aliases"][0], count=LIMIT, locale="en")
-            rows = [x for item in raw[:LIMIT] if (x:=candidate(company,item,now))]
-            state = "named_references_observed" if rows else "no_usable_results_or_unconfirmed"
+            else:
+                checked[ident] = now.isoformat()
+                raw = fetch(company["aliases"][0], count=LIMIT, locale="en")
+                rows = [x for item in raw[:LIMIT] if (x:=candidate(company,item,now))]
+                state = "named_references_observed" if rows else "no_usable_results_or_unconfirmed"
         except HTTPError as exc:
             state = "provider_http_error" if unavailable is None else "provider_skipped_after_error"
             error = exc.code
@@ -89,7 +112,7 @@ def collect(registry, prior, fetch, now):
                        "retainedReferences":len(seen)}
         if error is not None:
             status[ident]["httpStatus"] = error
-    return {"schema":1,"attemptedAt":now.isoformat(),"items":items,"coverage":status,
+    return {"schema":1,"attemptedAt":now.isoformat(),"items":items,"coverage":status,"lastChecked":checked,
             "notice":"Open-web headline references only; no verified issuer event, IPO or trading status inferred."}
 
 
@@ -97,7 +120,9 @@ def main():
     import sources
     registry=json.loads(SEED.read_text(encoding="utf-8"))
     previous=json.loads(OUTPUT.read_text(encoding="utf-8"))
-    doc=collect(registry,previous,lambda *a,**k: sources.news(*a,**k,strict=True),datetime.now(timezone.utc))
+    budget=len(registry["companies"])
+    registry=merge_directory(registry,json.loads((ROOT / "data/company-directory-v1.json").read_text(encoding="utf-8")))
+    doc=collect(registry,previous,lambda *a,**k: sources.news(*a,**k,strict=True),datetime.now(timezone.utc),budget=budget)
     temp=OUTPUT.with_suffix(".tmp")
     temp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(OUTPUT)

@@ -101,6 +101,16 @@ def universe(root: Path = ROOT) -> list[dict]:
             continue
         seen.add(r["id"])
         out.append({"id": r["id"], "name": r.get("name") or r["id"], "venue": MIC_VENUE.get(r.get("mic"), r.get("market")), "sector": r.get("sector")})
+    # Add admitted listings missing from the legacy inventories, preserving archive IDs.
+    directory = load(root / "data/company-directory-v1.json", {})
+    for c in directory.get("companies", []):
+        if c.get("kind") != "listed" or not c.get("name"):
+            continue
+        for ident in c.get("listingIds", []):
+            if not ident or ident in seen or ident in watch:
+                continue
+            seen.add(ident)
+            out.append({"id": ident, "name": c["name"], "venue": MIC_VENUE.get(c.get("mic")), "sector": c.get("sector")})
     return sorted(out, key=lambda c: c["id"])
 
 

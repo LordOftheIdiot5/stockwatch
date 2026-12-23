@@ -92,3 +92,14 @@ class NewsUniverseTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DynamicDirectoryTests(unittest.TestCase):
+    def test_new_listed_company_enters_rotation_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=repo(d)
+            (root/'data/company-directory-v1.json').write_text(json.dumps({'companies':[{'id':'new','kind':'listed','name':'Example AB','listingIds':['listing:XSTO:EX','EQNR.OL'],'mic':'XSTO'},{'id':'private','kind':'unlisted','name':'Private AB','listingIds':[]}]}))
+            rows=nu.universe(root)
+            self.assertEqual(sum(c['id']=='listing:XSTO:EX' for c in rows),1)
+            self.assertNotIn('EQNR.OL',[c['id'] for c in rows])
+            self.assertEqual(nu.pick_batch(rows,{c['id']:'2026-12-07' for c in rows if c['id']!='listing:XSTO:EX'},1)[0]['id'],'listing:XSTO:EX')

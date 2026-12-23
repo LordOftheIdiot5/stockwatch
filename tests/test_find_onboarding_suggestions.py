@@ -130,3 +130,40 @@ class Tagged(unittest.TestCase):
         items = [item("Amarc Resources Ltd. (TSXV:AHR): DOF partnership", ticker="DOFG.OL", name="DOF")]
         doc = f.build(items, IDX, None, net, 90, 25, today=date(2026, 12, 13))
         self.assertEqual(doc["items"][0]["resolution"]["status"], "needs_human")
+
+
+class Rotation(unittest.TestCase):
+    def test_equal_evidence_candidates_rotate(self):
+        from unittest.mock import patch
+        def leads():
+            return {f"LEAD {i:02}":dict(key=f"LEAD {i:02}",name=f"Lead {i:02}",score=1,articles={str(i)},coMentioned=set(),evidence=[],tagged=False) for i in range(50)}
+        with patch.object(f,"mentions",side_effect=lambda *args:leads()):
+            a=f.build([],IDX,None,None,90,0,today=date(2026,12,17))
+            b=f.build([],IDX,a,None,90,0,today=date(2026,12,18))
+        self.assertEqual(len(a["items"]),25)
+        self.assertEqual(len(b["items"]),25)
+        self.assertFalse({x["key"] for x in a["items"]}&{x["key"] for x in b["items"]})
+
+
+class Expansion(unittest.TestCase):
+    def test_exact_reference_only_and_no_tracked_or_ambiguous(self):
+        row=dict(name="Example AB",figi="FIGI1",mic="XSTO",ticker="EX",securityType="Common Stock",shareClassFIGI="CLASS1")
+        def leads(r, refs):
+            return list(f.expansion_leads({"records":[r]},{"records":refs},IDX))
+        self.assertEqual(len(leads(row,[row])),1)
+        self.assertTrue(leads(row,[row])[0]["tagged"])
+        self.assertFalse(leads(row,[]))
+        self.assertFalse(leads(row,[row,row]))
+        self.assertFalse(leads(row,[dict(row,ticker="OTHER")]))
+        self.assertFalse(leads(dict(row,name="DOF"),[dict(row,name="DOF")]))
+
+
+class MixedSources(unittest.TestCase):
+    def test_direct_lead_precedes_reference_only_at_equal_age(self):
+        from unittest.mock import patch
+        row=dict(name="Aardvark AB",figi="FIGI1",mic="XSTO",ticker="AA",securityType="Common Stock",shareClassFIGI="CLASS1")
+        lead=dict(key="ZEBRA",name="Zebra AB",tagged=False,url="https://example.test/disclosure",published="2026-12-17",headline="Contract")
+        with patch.object(f,"counterparties",return_value=[lead]), patch.object(f,"resolve",return_value={"status":"needs_human"}) as resolve:
+            result=f.build([],IDX,None,None,90,1,today=date(2026,12,18),instruments={"records":[row]})
+        self.assertEqual(result["lookups"],1)
+        self.assertEqual(resolve.call_args.args[1]["key"],"ZEBRA")
