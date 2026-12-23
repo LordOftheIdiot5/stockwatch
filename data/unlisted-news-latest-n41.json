@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "provider": {
-    "status": "partial",
-    "attempted": 12,
-    "succeeded": 11,
-    "deferred": 13,
+    "status": "cooldown",
+    "attempted": 0,
+    "succeeded": 0,
+    "deferred": 25,
+    "failures": 3,
     "httpStatus": 429,
-    "resumeAfter": "2026-12-23T13:09:50.545706+00:00",
-    "failures": 3
+    "resumeAfter": "2026-12-23T13:09:50+00:00"
   },
   "rotation": [
     "agile",
@@ -36,7 +36,7 @@
     "neura",
     "wayve-technologies"
   ],
-  "attemptedAt": "2026-12-23T12:09:33.196947+00:00",
+  "attemptedAt": "2026-12-23T13:06:08.335425+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1351,12 +1351,13 @@
   "coverage": {
     "neura": {
       "identity": "416f12e5c96be810f2f7b310b53ebf68b7825652ac27d3d87ef53e55062ee5d5",
-      "status": "named_references_observed",
-      "freshNamedReferences": 6,
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
       "retainedReferences": 8,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
@@ -1490,97 +1491,107 @@
     },
     "iceye": {
       "identity": "f9090674680d4e488b9c7e5acacb2e1aeed67090931cf3d9a298743aa6d93182",
-      "status": "named_references_observed",
-      "freshNamedReferences": 3,
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
       "retainedReferences": 15,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "named_references_observed",
-      "freshNamedReferences": 10,
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
       "retainedReferences": 15,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "alice-bob": {
       "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "named_references_observed",
-      "freshNamedReferences": 6,
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
       "retainedReferences": 15,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "reetec": {
       "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
       "retainedReferences": 13,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "sykehusbygg-hf": {
       "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "bane-nor-sf": {
       "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "consto": {
       "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
-      "status": "no_usable_results_or_unconfirmed",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-23T12:09:33.196947+00:00"
+      "lastSuccess": "2026-12-23T12:09:33.196947+00:00",
+      "httpStatus": 429
     },
     "wayve-technologies": {
       "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
-      "status": "provider_http_error",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "lastAttempt": "2026-12-23T12:09:33.196947+00:00",
