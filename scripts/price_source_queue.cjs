@@ -14,11 +14,24 @@ function validISIN(value){
  return sum%10===0;
 }
 function validMIC(value){return typeof value==='string'&&/^[A-Z0-9]{4}$/.test(value)}
+const retiredOslo={id:'registry:XOSL:BBG000QBN055',effective:'2026-12-15',reason:'delisted',
+ source:'https://newsweb.oslobors.no/message/688789'};
 function build(inventory){
+ const excludedListings=[];
  if(!Array.isArray(inventory.records)||inventory.records.length!==inventory.summary?.listings)throw Error('Invalid coverage inventory');
  const ids=new Set(),queues=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,{...v,missing:0,readiness:{isinMic:0,figiMicWithoutISIN:0,otherIdentity:0},records:[]}]));
  for(const row of inventory.records){
   if(!row.id||ids.has(row.id))throw Error('Missing or duplicate listing ID');ids.add(row.id);
+  if(row.id===retiredOslo.id||row.figi==='BBG000QBN055'||(row.mic==='XOSL'&&row.isin==='NO0003097503')){
+   const at=Date.parse(inventory.generated);
+   if(!Number.isFinite(at))throw Error('Missing date for retired listing');
+   if(at>=Date.parse(retiredOslo.effective)){
+    if(row.id!==retiredOslo.id||row.figi!=='BBG000QBN055'||row.mic!=='XOSL'||row.venue!=='Oslo'||
+       (row.isin&&row.isin!=='NO0003097503')||row.priceStatus!=='missing')throw Error('Review retired Oslo listing');
+    excludedListings.push({...retiredOslo});
+    continue;
+   }
+  }
   if(row.priceStatus!=='missing')continue;
   const group=Object.keys(groups).find(k=>groups[k].venues.includes(row.venue))||'other';
   const q=queues[group];q.missing++;
@@ -29,8 +42,9 @@ function build(inventory){
     next:exact?'review_provider_mapping_and_rights':figiOnly?'resolve_exact_isin_for_figi_and_mic':'complete_identity_evidence',
     collectionEnabled:false,publicDisplayApproved:false,historicalRetentionApproved:false,commercialExportApproved:false});
  }
- if(Object.values(queues).reduce((n,q)=>n+q.missing,0)!==inventory.summary.missingPrice)throw Error('Missing-price denominator mismatch');
- return {schemaVersion:1,generated:inventory.generated,missingPrice:inventory.summary.missingPrice,queues,alternative,
+ const missingPrice=Object.values(queues).reduce((n,q)=>n+q.missing,0);
+ if(missingPrice+excludedListings.length!==inventory.summary.missingPrice)throw Error('Missing-price denominator mismatch');
+ return {schemaVersion:1,generated:inventory.generated,missingPrice,excludedListings,queues,alternative,
  notice:'Candidate source routing only; no new prices collected. Coverage and venue access are not guaranteed. Missing rows are UI listing IDs, not deduplicated securities. All new source activation remains disabled pending exact mapping, access and rights review.'};
 }
 function write(inventory,root){const out=build(inventory),dest=path.join(root,'data/price-source-queue-v1.json');fs.writeFileSync(dest+'.tmp',JSON.stringify(out,null,2)+'\n');fs.renameSync(dest+'.tmp',dest);console.log('PRICE_SOURCE_QUEUE '+JSON.stringify(Object.fromEntries(Object.entries(out.queues).map(([k,v])=>[k,v.missing]))));return out}

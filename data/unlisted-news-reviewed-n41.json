@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed": "2026-11-26",
+  "reviewed": "2026-12-22",
   "companies": [
     {
       "id": "neura",
@@ -56,7 +56,27 @@
       "aliases": [
         "1X Technologies",
         "1X Robotics"
-      ]
+      ],
+      "activityEvidence": {
+        "name": "1X Technologies",
+        "label": "Humanoid robotics",
+        "date": "2024-08-30",
+        "url": "https://www.1x.tech/discover/announcement-1x-unveils-neo-beta-a-humanoid-robot-for-the-home",
+        "milestones": [
+          {
+            "date": "2024-01-13",
+            "category": "Funding",
+            "url": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding",
+            "summary": "1X reports a $100 million Series B round"
+          },
+          {
+            "date": "2024-08-30",
+            "category": "Products",
+            "url": "https://www.1x.tech/discover/announcement-1x-unveils-neo-beta-a-humanoid-robot-for-the-home",
+            "summary": "1X introduces the NEO Beta home robot prototype"
+          }
+        ]
+      }
     },
     {
       "id": "robco",
@@ -167,6 +187,17 @@
       "name": "Consto",
       "country": "NO",
       "sector": "Construction"
+    },
+    {
+      "id": "wayve-technologies",
+      "aliases": [
+        "WAYVE TECHNOLOGIES",
+        "WAYVE TECHNOLOGIES LTD"
+      ],
+      "onboarding": "entity:GB:10924127",
+      "name": "WAYVE TECHNOLOGIES",
+      "country": "GB",
+      "sector": "Automotive"
     }
   ],
   "items": [

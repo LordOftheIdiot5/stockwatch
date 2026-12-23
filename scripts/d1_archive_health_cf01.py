@@ -26,7 +26,7 @@ def health(env,plan,inventory=fetch,call=api):
         if any(not x["sql"].startswith("SELECT ") for x in queries):raise ValueError("read only")
         return execute(call,account,ident,token,queries)
     schema_state=classify_schema(query([q(SCHEMA_QUERY)])[0]["results"],ROOT)
-    if schema_state not in {"legacy","expanded","source-checked","fingrid-indexed"}:raise ValueError("schema mismatch")
+    if schema_state not in {"legacy","expanded","source-checked","fingrid-indexed","archive-indexed"}:raise ValueError("schema mismatch")
     current=readback(query,plan)
     # Count only a bounded recent sample (max 31 runs, max 65 rows per selected receipt).
     # Never call COUNT(*) over the growing archive history on routine monitoring.

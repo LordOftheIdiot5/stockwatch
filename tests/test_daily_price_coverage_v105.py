@@ -47,9 +47,13 @@ class TestDailyPriceCoverageV105(unittest.TestCase):
     def test_heuristic_session_quality_is_not_certified_exchange_eod(self):
         score, queue = self.make()
         self.assertEqual(score["comparisonDate"], self.health["priceFreshness"]["comparisonDate"])
-        from price_freshness import price_quality
+        from price_freshness import SESSION_BASIS, completed_quality, price_quality
+        from datetime import datetime
+        at = datetime.fromisoformat(self.signals["generated"].replace("Z","+00:00"))
+        classify = completed_quality if self.health["priceFreshness"].get("basis")==SESSION_BASIS else None
         quotes = {r.get("ticker"): r for r in self.signals["companies"]}
-        onboarded = sum(price_quality(quotes.get(t), score["comparisonDate"]) == "comparable"
+        onboarded = sum((classify(quotes.get(t), score["comparisonDate"], at) if classify else
+                         price_quality(quotes.get(t), score["comparisonDate"])) == "comparable"
                         for t in self.coverage.get("onboardingExcluded") or [])
         self.assertEqual(score["summary"]["monitoredComparableHeuristic"],
                          self.health["priceFreshness"]["equities"]["comparable"] - onboarded)

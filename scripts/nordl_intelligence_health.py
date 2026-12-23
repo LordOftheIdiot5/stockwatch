@@ -56,10 +56,19 @@ def audit(get=fetch,now=None):
                 return
             require(s.get("status")=="ok" and s.get("retainedRuns",0)>=1,"Source monitor archive unavailable")
             rows=s["rows"];require(len(rows)>=3 and len({r["id"] for r in rows})==len(rows),"Source coverage incomplete")
-            require(all(r["status"] in ("baseline","changed","unchanged","unavailable") for r in rows),"Invalid source status")
+            # Sentinel distinguishes an explicit publisher refusal from a transient outage.
+            known=("baseline","changed","unchanged","unavailable")
+            require(all(r["status"] in known or
+                        (kind=="sentinel" and r["status"]=="blocked" and r.get("http")==403)
+                        for r in rows),"Invalid source status")
+            if kind=="sentinel":
+                m["sourcesBlocked"]=sum(r["status"]=="blocked" for r in rows)
             days=age(s["checkedAt"])
             m.update({"sourceMonitor":"ok","sourceMonitorAgeDays":round(days,2),"sourceMonitorReports":s["retainedRuns"],"sourcesUnavailable":sum(r["status"]=="unavailable" for r in rows),"sourcesChanged":sum(r["status"]=="changed" for r in rows)})
             if days>9:issue(kind+"_source_monitor_stale","warning","Weekly source-monitor report older than nine days")
+            if m.get("sourcesBlocked"):
+                issue(kind+"_source_monitor_blocked","warning",
+                      f'{m["sourcesBlocked"]} official source checks blocked by publishers (HTTP 403)')
             if m["sourcesUnavailable"]:issue(kind+"_source_monitor_failures","warning","One or more official source probes unavailable")
         check(kind+"_source_monitor",monitor)
         def dataset():

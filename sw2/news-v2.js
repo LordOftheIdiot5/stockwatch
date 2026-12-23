@@ -36,8 +36,9 @@ async function loadMonth(month) {
   loadedMonths.add(month);
   const [a, b] = await Promise.all([load(`data/news-store/${month}.json`), load(`data/news-universe/${month}.json`)]);
   const add = [...(a?.items || []).map((x) => normalise(x, "scan")), ...(b?.items || []).map((x) => normalise(x, "universe"))];
-  const have = new Set(state.rows.map((x) => x.url));
-  for (const x of add) if (x.url && x.published && !have.has(x.url)) { have.add(x.url); state.rows.push(x); }
+  const key=x=>JSON.stringify([x.ticker,x.url]);
+  const have = new Set(state.rows.map(key));
+  for (const x of add) if (x.url && x.published && !have.has(key(x))) { have.add(key(x)); state.rows.push(x); }
   state.rows.sort((p, q) => String(q.published).localeCompare(String(p.published)));
 }
 function periodRange() {
@@ -59,7 +60,7 @@ function matches(x, [from, to], ignoreType = false) {
   if (!state.weak && x.tier === "review_candidate") return false;
   if (!state.routine && x.routine) return false;
   if (x.duplicate) return false;
-  if (state.company && x.ticker !== state.company) return false;
+  if (state.company && x.ticker !== state.company && !state.related?.includes(x.ticker)) return false;
   if (state.venue && x.venue !== state.venue) return false;
   if (state.sector && x.sector !== state.sector) return false;
   if (!ignoreType && state.type !== "all" && (state.type === "disclosure" ? x.type !== "disclosure" : x.category !== state.type || x.type === "disclosure")) return false;
@@ -131,7 +132,11 @@ async function main() {
   const per = $("nw-period");
   per.innerHTML = `<option value="24h">Last 24 hours</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option>`
     + months.map((m) => `<option value="${m}">${new Date(m + "-01T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })} (archive)</option>`).join("");
-  per.value = state.company ? "30d" : "7d";
+  if(state.company && params.get("issuer")==="1"){
+    const d=await load("data/company-directory-v1.json");
+    state.related=d?.companies?.find(r=>r.listingIds.includes(state.company))?.listingIds;
+  }
+  per.value = months.includes(params.get("month"))?params.get("month"):state.company ? "30d" : "7d";
   state.period = per.value;
   $("nw-q").value = state.q;
   await ensurePeriod();
@@ -154,7 +159,7 @@ async function main() {
   $("nw-routine").addEventListener("change", (e) => { state.routine = e.target.checked; render(); });
   $("nw-filters").addEventListener("submit", (e) => e.preventDefault());
   $("nw-types").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; state.type = b.dataset.k; state.shown = PAGE; render(); });
-  $("nw-top").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; state.company = b.dataset.t; state.shown = PAGE; render(); scrollTo({ top: 0 }); });
+  $("nw-top").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; state.related = null; state.company = b.dataset.t; state.shown = PAGE; render(); scrollTo({ top: 0 }); });
   $("nw-more").addEventListener("click", () => { state.shown += PAGE; render(); });
 }
 main();

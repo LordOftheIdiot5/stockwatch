@@ -32,6 +32,12 @@ test("bundled private Worker denies HTTP, leaves disabled canary inert, verifies
   for(const sql of migration.replace(/^--.*$/gm,"").split(/;\s*(?=CREATE |$)/).map(s=>s.trim()).filter(Boolean))await db.prepare(sql).run();
   assert.equal((await call("/status")).status,"ordinary-receipt-missing");
   assert.equal((await call("/source-check")).status,"disabled");
+  for(const file of ["0005_fingrid_archive.sql","0006_archive_objects.sql"]){
+   const ddl=readFileSync(new URL("../../docs/nordl-schema/"+file,import.meta.url),"utf8");
+   for(const sql of ddl.replace(/^--.*$/gm,"").split(/;\s*(?=CREATE |$)/).map(s=>s.trim()).filter(Boolean))await db.prepare(sql).run();
+   assert.equal((await call("/status")).status,"ordinary-receipt-missing",file);
+   assert.equal((await call("/source-check")).status,"disabled");
+  }
   const f=makeStorageFixture(await proposePortCanary(snapshot));const row=[...f.plan.run];row[4]="2026-12-08T19:22:02.258966+00:00";
   await db.prepare("INSERT INTO nordl_archive_verification_runs VALUES (?,?,?,?,?,?,?,?,?,?)").bind(...row).run();
   const status=await call("/status");assert.equal(status.status,"pre-expansion-receipt");assert.equal(status.canaryEnabled,false);
@@ -63,5 +69,24 @@ test("native R2 immutable claim arbitrates concurrent calls and never retries in
   assert.equal(retry.status,"claim-already-exists-review-required");
   assert.equal((await bucket.list()).objects.length,2);
   console.log("CF_PORT_ONE_SHOT_NATIVE "+JSON.stringify({concurrentInvocations:4,executions,duplicateClaimsRejected:3,interruptedClaimPreserved:true,unapprovedRejected:true,productionWrites:0}));
+ }finally{await mf.dispose();}
+});
+
+test("miner bridge uses atomic R2 creation and prohibits writes in recovery",async()=>{
+ const {operation}=await import("../../scripts/mining_bindings.cjs");
+ const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:"export default {}",r2Buckets:["ARCHIVE"]}));
+ try{
+  const env=await mf.getBindings();
+  const sha=(await import("node:crypto")).createHash("sha256").update("abc").digest("hex");
+  const key="archive/crypto-mining-revenue/v1/source/2026-12-05/"+sha+".csv";
+  const input={op:"create",key,data:"YWJj",ctype:"text/csv"};
+  await assert.rejects(operation(env,input,false));
+  await assert.rejects(operation(env,{...input,data:"eHl6"},true));
+  assert.equal(await operation(env,input,true),true);
+  assert.equal(await operation(env,input,true),false);
+  assert.equal(await operation(env,{op:"get",key},false),"YWJj");
+  await env.ARCHIVE.put(key,"other");
+  assert.equal(await operation(env,input,true),false);
+  assert.equal(await (await env.ARCHIVE.get(key)).text(),"other");
  }finally{await mf.dispose();}
 });

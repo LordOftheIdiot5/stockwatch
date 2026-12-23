@@ -6,3 +6,18 @@ test('invalid or future price dates cannot count as available',()=>{const i=inv(
 test('duplicated IDs fail closed',()=>{const i=inv();i.records[1]=i.records[0];assert.throws(()=>build(i,data()),/Duplicate/)});
 
 test('registry editorial sector candidates are distinguished from existing categories',()=>{const d=data(),i=inv();d.expansion.records.push({mic:'XSTO',figi:'BBG000000001',sector:'Materials',sectorStatus:'editorial_candidate'});i.records.push({id:'registry:XSTO:BBG000000001',name:'Gamma',venue:'Stockholm',status:'missing'});i.total++;const v=build(i,d);assert.equal(v.summary.sector,2);assert.equal(v.summary.sectorEditorialCandidates,1);assert.equal(v.records[2].sectorStatus,'editorial_candidate');assert.equal(v.summary.priced,1);});
+
+test('reviewed listings exclude legacy news and reject stale identity files',()=>{
+ const d=data(),i=inv(),w=d.watchlist.tickers[0];
+ Object.assign(w,{name:'Alpha Holding AB',isin:'NO0000000001',mic:'XOSL',securityEvidence:'https://example.invalid/security'});
+ d.issuer.entities.push({...w,evidence:w.securityEvidence});
+ Object.assign(i.records[0],{name:w.name,isin:w.isin,mic:w.mic});
+ assert.equal(build(i,d).records[0].newsRecords,0);
+ d.news[0].name=w.name;
+ assert.equal(build(i,d).records[0].newsRecords,1);
+ d.scanIdentity={matched:[{listingId:w.ticker,directoryName:'ALPHA 3 AB',figi:'BBG000000001'}]};
+ assert.throws(()=>build(i,d),/Stale issuer/);
+ d.scanIdentity.matched=[];
+ d.issuer.entities[0].name='Former name';
+ assert.throws(()=>build(i,d),/Stale issuer/);
+});

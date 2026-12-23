@@ -38,13 +38,34 @@ try:
                 assert page.locator("#sw2-drawer a[href='medicine-v2.html']").count()==1
                 page.locator(".sw2-menu").click()
             page.screenshot(path=str(OUT/f"batch4-research-firstfold-{width}.png"))
-            r=next(x for x in coverage["records"] if x.get("currentCandidate"))
-            page.locator("#targetQuery").fill(r["currentCandidate"]["figi"])
-            assert page.locator("#targetRows button").count()>=1
-            page.locator("#targetRows button[data-target='"+r["id"]+"']").click()
-            assert r["currentCandidate"]["figi"] in page.locator("#targetDetail").inner_text()
-            assert "unverified" in page.locator("#targetDetail").inner_text()
-            assert "No connected quote feed" in page.locator("#targetDetail").inner_text()
+            # A failed provider refresh keeps older, unverified candidates separately.
+            # Exercise each state in the actual snapshot without inventing a live mapping.
+            states={}
+            for r in coverage["records"]:
+                state="current" if r.get("currentCandidate") else "retained" if r.get("lastCandidate") else "missing"
+                states.setdefault(state,r)
+            assert states
+            for state,r in states.items():
+                mapping=r.get("currentCandidate") or r.get("lastCandidate")
+                query=mapping["figi"] if mapping else r["isin"]
+                assert query
+                page.locator("#targetQuery").fill(query)
+                button=page.locator("#targetRows button[data-target='"+r["id"]+"']")
+                assert button.count()==1
+                row=button.locator("xpath=ancestor::tr").inner_text()
+                button.click()
+                detail=page.locator("#targetDetail").inner_text()
+                assert "No connected quote feed" in detail
+                if mapping:
+                    assert mapping["figi"] in detail and mapping["figi"] in row
+                    assert "unverified" in detail and "unverified" in row
+                    if state=="retained":
+                        assert "Retained" in row and "Earlier candidate retained" in detail
+                        assert "Current mapping candidate" not in detail
+                    else:
+                        assert "Current mapping candidate" in detail
+                else:
+                    assert "No candidate" in row and "No candidate available" in detail
             page.locator("#targetQuery").fill("no-such-reference-xyz")
             assert "No matches" in page.locator("#targetRows").inner_text()
             page.locator("#targetQuery").fill("")

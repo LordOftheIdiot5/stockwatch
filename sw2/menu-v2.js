@@ -15,7 +15,7 @@
     ["Overview", [["Today", "index.html"], ["Intelligence map", "intelligence-map/"], ["Market workspace", "workspace-v2.html"], ["Research terminal", "terminal-v2.html"]]],
     ["Markets", [["Sector heatmap", "index.html#heatmap"], ["Stocks & sectors", "stocks-v2.html"], ["Unlisted companies", "unlisted.html"], ["A/B share spreads", "spreads.html"], ["Short positions", "shorts.html"]]],
     ["Companies", [["All companies", "company-preview.html"], ["Instrument directory", "directory.html"], ["Compare companies", "terminal-v2.html?tab=co"], ["Intelligence graph", "intelligence.html"], ["Investment themes", "investment-themes.html"], ["Opportunity radar", "investment-themes.html#theme-opportunity-radar"]]],
-    ["News & filings", [["News today", "index.html#news", "badge"], ["All news", "news-preview.html"], ["News & filings desk", "news.html"], ["Earnings calendar", "calendar.html"], ["Intelligence briefings", "briefings-v2.html"]]],
+    ["News & filings", [["Latest news", "index.html#news", "badge"], ["All news", "news-preview.html"], ["News & filings desk", "news.html"], ["Earnings calendar", "calendar.html"], ["Intelligence briefings", "briefings-v2.html"]]],
     ["Real economy", [["Macro", "index.html#economy"], ["Commodities", "commodities-v2.html"], ["Materials", "materials-v2.html"], ["Housing", "housing-v2.html"], ["Shipping & freight", "shipping-v2.html"], ["Aviation & air freight", "aviation-v2.html"], ["Road & Railroads", "road-rail-v2.html"], ["Medicine", "medicine-v2.html"]]],
     ["Data", [["Coverage & datasets", "index.html#data"], ["Search", "search.html"], ["Data products", "data-products.html"], ["Research methodology", "research.html"], ["Data health", "health.html"], ["About Stockwatch", "welcome.html"]]],
   ];
@@ -94,7 +94,76 @@
     }).join("");
     nav.querySelectorAll("a").forEach(function (a) { if (!a.className.trim()) a.removeAttribute("class"); else a.className = a.className.replace(/^\s+/, ""); });
   });
-  if (fresh.length) return;
+  // The page modules copy the desktop links into the phone drawer.
+  // Delegate events so both menus stay usable even after the copy.
+  function menuTools() {
+    var button=document.querySelector(".sw2-menu"), drawer=document.getElementById("sw2-drawer");
+    var selector=".sw2-nav, .sw2-drawer";
+    function filter(input) {
+      var nav=input.closest(selector), query=input.value.trim().toLowerCase(), count=0;
+      nav.querySelectorAll(".nk-side-group").forEach(function(group){
+        var any=false, section=group.querySelector(".nk-side-title").textContent.toLowerCase();
+        group.querySelectorAll("a").forEach(function(a){
+          var label=a.querySelector("span").textContent.toLowerCase();
+          a.hidden=!(section+" "+label).includes(query);
+          if(!a.hidden){count++;any=true;}
+        });
+        group.hidden=!any;
+      });
+      nav.querySelector(".menu-feedback").textContent=count?"":"No matching tools. Try another name.";
+    }
+    function reset(nav) {
+      var input=nav.querySelector(".menu-filter input");
+      if(input){input.value="";filter(input);}
+    }
+    function highlight() {
+      if(page!=="index.html" && page!=="terminal-v2.html")return;
+      var key=page;
+      if(page==="index.html" && ["#news","#heatmap","#economy","#data"].includes(location.hash))key+=location.hash;
+      if(page==="terminal-v2.html" && new URLSearchParams(location.search).get("tab")==="co")key+="?tab=co";
+      document.querySelectorAll(".sw2-nav a,.sw2-drawer a").forEach(function(a){
+        var active=a.getAttribute("href")===key;
+        a.classList.toggle("active",active);
+        if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+      });
+    }
+    fresh.forEach(function(nav){
+      nav.insertAdjacentHTML("afterbegin",'<div class="menu-filter"><input type="search" placeholder="Find a menu item…" aria-label="Filter menu items"><span class="menu-feedback" role="status"></span></div>');
+    });
+    document.addEventListener("input",function(e){if(e.target.matches(".menu-filter input"))filter(e.target);});
+    document.addEventListener("keydown",function(e){
+      if(e.key!=="Escape")return;
+      if(e.target.matches(".menu-filter input") && e.target.value){
+        e.preventDefault();reset(e.target.closest(selector));return;
+      }
+      if(button && drawer && !drawer.hidden){
+        drawer.hidden=true;button.setAttribute("aria-expanded","false");reset(drawer);button.focus();
+      }
+    });
+    if(drawer)drawer.addEventListener("click",function(e){
+      if(!e.target.closest("a"))return;
+      drawer.hidden=true;button?.setAttribute("aria-expanded","false");reset(drawer);
+    });
+    highlight();
+    window.addEventListener("hashchange",highlight);
+    window.addEventListener("popstate",highlight);
+  }
+  // Counts refer to unique companies, regardless of available prices.
+  if (typeof fetch==="function") fetch("data/onboarding-registry.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
+    const c=d?.companyCoverage;
+    if(!d?.signed||!c||c.generation!==d.generation||!Number.isSafeInteger(c.total)||c.listed+c.unlisted!==c.total)return;
+    document.querySelectorAll('a[href="company-preview.html"]').forEach(a=>{
+      if(a.textContent.trim()==="All companies")a.append(" · "+c.total.toLocaleString("en-GB"));
+    });
+    const archive=document.getElementById("br-status");
+    if(archive){
+      const a=document.createElement("a");a.href="company-preview.html";a.className="sw2-more";
+      a.textContent="Current directory · "+c.listed+" listed + "+c.unlisted+" unlisted = "+c.total+" companies →";
+      archive.before(a);
+    }
+  }).catch(()=>{});
+
+  if (fresh.length) { menuTools(); return; }
 
   document.documentElement.classList.add("sw2m-on");
   // Classic sidebar: new logo in front of the old one (kept, hidden: v4.js reads it) and the grouped links in classic markup.

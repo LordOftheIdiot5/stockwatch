@@ -1,5 +1,6 @@
 import io
 import json
+import tempfile
 import time
 import unittest.mock
 import zipfile
@@ -138,3 +139,36 @@ class UnavailabilityTests(unittest.TestCase):
         with unittest.mock.patch.object(m.urllib.request,"build_opener",return_value=Hang()), \
              unittest.mock.patch.object(m,"REQUEST_SECONDS",0.2):
             with self.assertRaises(TimeoutError):m.read(IMB_PARAM,"TOKEN",START,END)
+
+def ok_doc(day,status="ok",article="6.1.b"):
+    return {"series":[{"id":"load-forecast:NO1","article":article,"status":status,"startUtc":day+"T00:00:00Z","points":[{"mw":1}]}]}
+
+class CatchUpTests(unittest.TestCase):
+    SUNDAY=datetime(2026,12,20,7,31,tzinfo=timezone.utc)
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup)
+        self.root=Path(tmp.name);(self.root/"data").mkdir()
+        self.path=self.root/m.PATH
+        (self.root/"data/dataset-catalog.json").write_text('{"datasets":[]}',encoding="utf-8")
+    def run_with(self,doc,now=SUNDAY):
+        with unittest.mock.patch.object(m,"collect",return_value=doc) as c:
+            m.catch_up(self.root,now)
+        return c
+    def store(self,doc):self.path.write_text(json.dumps(doc),encoding="utf-8")
+    def test_missing_weekend_day_is_collected_once(self):
+        self.store(ok_doc("2026-12-17"))
+        c=self.run_with(ok_doc("2026-12-19"));c.assert_called_once()
+        self.assertEqual(c.call_args.args[1],self.SUNDAY)
+        self.assertEqual(json.loads(self.path.read_text(encoding="utf-8")),ok_doc("2026-12-19"))
+        self.run_with(None,self.SUNDAY+timedelta(hours=1)).assert_not_called()
+    def test_waits_for_the_weekday_run(self):
+        self.store(ok_doc("2026-12-17"))
+        self.run_with(None,self.SUNDAY.replace(hour=6)).assert_not_called()
+    def test_retained_or_other_kinds_do_not_count_as_collected(self):
+        for doc in (ok_doc("2026-12-19",status="retained"),ok_doc("2026-12-19",article="17.1.g")):
+            self.store(doc)
+            self.assertTrue(m.missing(self.root,self.SUNDAY))
+    def test_empty_result_keeps_the_previous_file(self):
+        self.store(ok_doc("2026-12-17"))
+        self.run_with(ok_doc("2026-12-19",status="unavailable")).assert_called_once()
+        self.assertEqual(json.loads(self.path.read_text(encoding="utf-8")),ok_doc("2026-12-17"))
