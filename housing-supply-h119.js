@@ -6,15 +6,19 @@ if(!$("h119-series"))return;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
 const svg=(tag,attrs,text)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!=null)n.textContent=text;return n};
 const countries={AT:"Austria",BE:"Belgium",BG:"Bulgaria",CH:"Switzerland",CY:"Cyprus",CZ:"Czechia",DE:"Germany",DK:"Denmark",EE:"Estonia",EL:"Greece",ES:"Spain",FI:"Finland",FR:"France",HR:"Croatia",HU:"Hungary",IE:"Ireland",IS:"Iceland",IT:"Italy",LI:"Liechtenstein",LT:"Lithuania",LU:"Luxembourg",LV:"Latvia",MT:"Malta",NL:"Netherlands",NO:"Norway",PL:"Poland",PT:"Portugal",RO:"Romania",SE:"Sweden",SI:"Slovenia",SK:"Slovakia"};
+const hash=/^[0-9a-f]{64}$/,isDate=s=>typeof s==="string"&&/^20\d\d-\d\d-\d\dT/.test(s)&&Number.isFinite(Date.parse(s));
+const receipt=d=>hash.test(d.sourceSha256)&&hash.test(d.normalizedSha256)&&isDate(d.retrievedAt);
+// The files are renewed once a month (scripts/housing_refresh.py). After 45 days without a renewal the page says so.
+const renewed=d=>{const days=Math.floor((Date.now()-Date.parse(d.retrievedAt))/86400000),on=new Date(d.retrievedAt).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});return days>45?"Out of date: last renewed "+on+".":"Last renewed "+on+"."};
 const configs=[
- {id:"rents",title:"Rental payments",dataset:"prc_hicp_minr",count:5989,groups:30,frequency:12,basis:"2025 = 100",sha:"6c018c0fd6296906354a96239f3bb12643b2987ff9a54ea8238a94faf0f942e1",normalized:"a05f5622ede36bc291aff3262278b31ba77ebaf7eebcc060fb674f8926f757aa",scope:"HICP actual rental payments for housing. National price index, not asking rents or an amount in currency."},
- {id:"permits",title:"Building permits",dataset:"sts_cobp_q",count:1862,groups:28,frequency:4,basis:"2021 = 100",sha:"cfe2f5e0285788267deafff3bf28975b9d9d8d349a0b143d93b5cd5bdd37be49",normalized:"503112784b7e485f4fb2c9b5761d653825b18134d9b438a167a60709db5c9599",scope:"Residential building permits for dwellings, excluding community residences, unadjusted. National index, not counts, starts or completions."}
+ {id:"rents",title:"Rental payments",dataset:"prc_hicp_minr",groups:28,frequency:12,basis:"2025 = 100",scope:"HICP actual rental payments for housing. National price index, not asking rents or an amount in currency."},
+ {id:"permits",title:"Building permits",dataset:"sts_cobp_q",groups:26,frequency:4,basis:"2021 = 100",scope:"Residential building permits for dwellings, excluding community residences, unadjusted. National index, not counts, starts or completions."}
 ];
 const period=(p,c)=>Number(p.slice(0,4))*c.frequency+Number(p.slice(c.frequency===12?5:6))-1;
 const fmt=v=>v.toLocaleString("en-GB",{maximumFractionDigits:2});
 const signed=v=>(v>0?"+":"")+fmt(v)+"%";
 function validate(d,c){
- if(d.schemaVersion!==1||d.source!=="Eurostat"||d.dataset!==c.dataset||d.publication!=="public_statistical_projection"||d.sourceSha256!==c.sha||d.normalizedSha256!==c.normalized||d.observationCount!==c.count||!d.retrievedAt?.startsWith("2026-12-05")||!Array.isArray(d.series)||d.series.length!==c.groups||d.sourceDataBrowser!=="https://ec.europa.eu/eurostat/databrowser/view/"+c.dataset+"/default/table?lang=en")throw Error("receipt");
+ if(d.schemaVersion!==1||d.source!=="Eurostat"||d.dataset!==c.dataset||d.publication!=="public_statistical_projection"||!receipt(d)||!Array.isArray(d.series)||d.series.length<c.groups||d.sourceDataBrowser!=="https://ec.europa.eu/eurostat/databrowser/view/"+c.dataset+"/default/table?lang=en")throw Error("receipt");
  const seen=new Set(),out=[];let total=0;
  for(const s of d.series){
   if(!Object.hasOwn(countries,s.geo)||seen.has(s.geo)||!Array.isArray(s.observations)||!s.observations.length)throw Error("geography");
@@ -22,12 +26,12 @@ function validate(d,c){
   const rows=s.observations.map(r=>{
    if(!Array.isArray(r)||r.length!==3)throw Error("observation shape");
    const [date,value,flag]=r;
-   if(typeof date!=="string"||!(c.frequency===12?/^20\d\d-(0[1-9]|1[0-2])$/:/^20\d\d-Q[1-4]$/).test(date)||date<"2010"||date>(c.frequency===12?"2026-10":"2026-Q3")||typeof value!=="number"||!Number.isFinite(value)||value<0||(c.frequency===12&&value===0)||typeof flag!=="string")throw Error("observation");
+   if(typeof date!=="string"||!(c.frequency===12?/^20\d\d-(0[1-9]|1[0-2])$/:/^20\d\d-Q[1-4]$/).test(date)||date<"2010"||Number(date.slice(0,4))>Number(d.retrievedAt.slice(0,4))||typeof value!=="number"||!Number.isFinite(value)||value<0||(c.frequency===12&&value===0)||typeof flag!=="string")throw Error("observation");
    const t=period(date,c);if(t<=prev)throw Error("order");prev=t;total++;return {date,t,value,flag};
   });
-  out.push({id:c.id+":"+s.geo,c,geo:s.geo,rows});
+  out.push({id:c.id+":"+s.geo,c,geo:s.geo,rows,renewed:renewed(d),accessed:d.retrievedAt.slice(0,10)});
  }
- if(total!==c.count)throw Error("count");
+ if(total!==d.observationCount)throw Error("count");
  return out;
 }
 let all=[];
@@ -41,7 +45,7 @@ function render(){
  $("h119-yoy").textContent=change(1);$("h119-five").textContent=change(5);
  $("h119-scope").textContent=c.scope+" Changes compare the exact matching month or quarter; a missing comparison stays unavailable.";
  $("h119-period").textContent=rows[0].date+" – "+end.date+" · "+rows.length+" observations · "+(end.t-rows[0].t+1-rows.length)+" missing periods within displayed interval.";
- $("h119-source").replaceChildren(el("span","Source: Eurostat, "),Object.assign(el("a",c.dataset),{href:"https://ec.europa.eu/eurostat/databrowser/view/"+c.dataset+"/default/table?lang=en"}),el("span",", accessed 2026-12-05. Selected national series normalized by Nordl; Eurostat is not responsible for this adaptation. "),Object.assign(el("a","Reuse policy"),{href:"https://ec.europa.eu/eurostat/help/copyright-notice"}));
+ $("h119-source").replaceChildren(el("strong",s.renewed+" "),el("span","Source: Eurostat, "),Object.assign(el("a",c.dataset),{href:"https://ec.europa.eu/eurostat/databrowser/view/"+c.dataset+"/default/table?lang=en"}),el("span",", accessed "+s.accessed+". Selected national series normalized by Nordl; Eurostat is not responsible for this adaptation. "),Object.assign(el("a","Reuse policy"),{href:"https://ec.europa.eu/eurostat/help/copyright-notice"}));
  const low=Math.min(...rows.map(r=>r.value)),high=Math.max(...rows.map(r=>r.value)),pad=Math.max(1,(high-low)*.08),min=Math.max(0,low-pad),max=high+pad;
  const x=t=>60+550*(t-rows[0].t)/Math.max(1,end.t-rows[0].t),y=v=>216-188*(v-min)/(max-min||1);
  chart.replaceChildren();chart.setAttribute("aria-label",countries[s.geo]+" "+c.title+" index, "+rows[0].date+" to "+end.date);

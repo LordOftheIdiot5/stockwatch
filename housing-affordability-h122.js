@@ -6,25 +6,30 @@ if(!$("h122-country"))return;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
 const svg=(tag,attrs,text)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!=null)n.textContent=text;return n};
 const countries={AT:"Austria",BE:"Belgium",BG:"Bulgaria",CH:"Switzerland",CY:"Cyprus",CZ:"Czechia",DE:"Germany",DK:"Denmark",EE:"Estonia",EL:"Greece",ES:"Spain",FI:"Finland",FR:"France",HR:"Croatia",HU:"Hungary",IE:"Ireland",IS:"Iceland",IT:"Italy",LI:"Liechtenstein",LT:"Lithuania",LU:"Luxembourg",LV:"Latvia",MT:"Malta",NL:"Netherlands",NO:"Norway",PL:"Poland",PT:"Portugal",RO:"Romania",SE:"Sweden",SI:"Slovenia",SK:"Slovakia"};
+const hash=/^[0-9a-f]{64}$/,isDate=s=>typeof s==="string"&&/^20\d\d-\d\d-\d\dT/.test(s)&&Number.isFinite(Date.parse(s));
+const receipt=d=>hash.test(d.sourceSha256)&&hash.test(d.normalizedSha256)&&isDate(d.retrievedAt);
+// The files are renewed once a month (scripts/housing_refresh.py). After 45 days without a renewal the page says so.
+const renewed=d=>{const days=Math.floor((Date.now()-Date.parse(d.retrievedAt))/86400000),on=new Date(d.retrievedAt).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});return days>45?"Out of date: last renewed "+on+".":"Last renewed "+on+"."};
 const configs=[
- {id:"income",count:474,dataset:"ilc_di03",sha:"cdbf52fc6f8ed721182634b6bd0f12e8c9d06dbd8204ecf709ef8a228d2f2f6f",norm:"bf0e499fc2ff89fe25293c000084fc230fe48d79d0f2f91f71652560e1c220bb",title:"Median disposable income",unit:"EUR",scope:"Annual median equivalised disposable net income in EUR per equivalised person. Survey year, not gross wages, household total or purchasing-power-adjusted income."},
- {id:"overburden",count:473,dataset:"ilc_lvho07a",sha:"94fa7d6983a7fa850ef4b11b122eb0f82c2ba1b436a216a39598118c18cacab2",norm:"c831b0b9b673ddd1010100645a1402cd3b41f2b6dc87685f40ae82bf5c4bec6c",title:"Housing-cost overburden",unit:"%",scope:"Share of people living in households whose housing costs net of allowances exceed 40% of disposable household income net of allowances. All ages and income groups."}
+ {id:"income",dataset:"ilc_di03",title:"Median disposable income",unit:"EUR",scope:"Annual median equivalised disposable net income in EUR per equivalised person. Survey year, not gross wages, household total or purchasing-power-adjusted income."},
+ {id:"overburden",dataset:"ilc_lvho07a",title:"Housing-cost overburden",unit:"%",scope:"Share of people living in households whose housing costs net of allowances exceed 40% of disposable household income net of allowances. All ages and income groups."}
 ];
 const fmt=(v,c)=>c.id==="income"?new Intl.NumberFormat("en-GB",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(v):v.toLocaleString("en-GB",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
 const breakFlag=f=>f.toLowerCase().includes("b");
 function validate(d,c){
- if(d.schemaVersion!==1||d.source!=="Eurostat"||d.dataset!==c.dataset||d.publication!=="public_statistical_projection"||d.sourceSha256!==c.sha||d.normalizedSha256!==c.norm||!d.retrievedAt?.startsWith("2026-12-05")||!Array.isArray(d.series)||d.series.length!==30||d.sourceDataBrowser!=="https://ec.europa.eu/eurostat/databrowser/view/"+c.dataset+"/default/table?lang=en")throw Error("receipt");
+ if(d.schemaVersion!==1||d.source!=="Eurostat"||d.dataset!==c.dataset||d.publication!=="public_statistical_projection"||!receipt(d)||!Array.isArray(d.series)||d.series.length<28||d.sourceDataBrowser!=="https://ec.europa.eu/eurostat/databrowser/view/"+c.dataset+"/default/table?lang=en")throw Error("receipt");
  const out=new Map();let total=0;
  for(const s of d.series){
   if(!Object.hasOwn(countries,s.geo)||out.has(s.geo)||!Array.isArray(s.observations)||!s.observations.length)throw Error("series");
   let prev=0;const rows=s.observations.map(r=>{
    if(!Array.isArray(r)||r.length!==3)throw Error("row shape");
    const [date,value,flag]=r,t=Number(date);
-   if(typeof date!=="string"||!/^20\d\d$/.test(date)||t<2010||t>2025||t<=prev||typeof value!=="number"||!Number.isFinite(value)||(c.id==="income"?value<=0||value>1000000:value<0||value>100)||typeof flag!=="string")throw Error("observation");
+   if(typeof date!=="string"||!/^20\d\d$/.test(date)||t<2010||t>Number(d.retrievedAt.slice(0,4))||t<=prev||typeof value!=="number"||!Number.isFinite(value)||(c.id==="income"?value<=0||value>1000000:value<0||value>100)||typeof flag!=="string")throw Error("observation");
    prev=t;total++;return {date,t,value,flag};
   });out.set(s.geo,rows);
  }
- if(total!==c.count||total!==d.observationCount)throw Error("count");
+ if(total!==d.observationCount)throw Error("count");
+ $("h122-"+c.id+"-renewed").textContent=d.retrievedAt.slice(0,10)+". "+renewed(d);
  return out;
 }
 const data=new Map(),select=$("h122-country"),range=$("h122-range");

@@ -1,0 +1,72 @@
+name: Housing files renewal
+# Reads rents, building permits, income, income burden and completed homes again and commits what changed.
+# Started by hand. The monthly schedule waits for the owner's yes; it would be:
+#   schedule:
+#     - cron: '20 9 19 * *'   (the 19th: Eurostat publishes rents around the 17th)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/housing_*.py'
+      - 'data/housing-rents-h119.json'
+      - 'data/housing-permits-h119.json'
+      - 'data/housing-income-h122.json'
+      - 'data/housing-overburden-h122.json'
+      - 'data/housing-completions-*-h125.json'
+      - 'housing-*.js'
+      - 'tests/test_housing_refresh.py'
+      - '.github/workflows/housing-renewal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: housing-renewal-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_housing_refresh.py
+      # Not before a renewal: files that are too old must not stop their own renewal, which checks them at the end.
+      - name: No committed file is too old
+        if: github.event_name == 'pull_request'
+        run: python scripts/housing_refresh.py --check
+  renew:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the sources again
+        id: renew
+        continue-on-error: true
+        run: python scripts/housing_refresh.py
+      - name: Commit the renewed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/housing-*-h119.json data/housing-*-h122.json data/housing-*-h125.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Renew the housing files"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then break; fi
+            git pull --rebase origin main
+          done
+          gh workflow run pages.yml --ref main
+      - name: Fail when a source failed or a file is too old
+        if: steps.renew.outcome == 'failure'
+        run: exit 1
