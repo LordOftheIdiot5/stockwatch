@@ -57,7 +57,14 @@ def summarize(x,path,outer):
         providers=outer.get("sources")
         provider=x.get("provider")
         if isinstance(providers,dict) and isinstance(providers.get(provider),dict):
-            status=providers[provider].get("status")
+            info=providers[provider]
+            status=info.get("status")
+            if provider=="eia" and status in ("ok","stale","partial_error") and isinstance(info.get("staleSeries"),list):
+                code=key.removeprefix("eia:")
+                if any(err.get("series")==code for err in info.get("errors",[])):
+                    status="error"
+                else:
+                    status="stale" if code in info["staleSeries"] else "ok"
         elif isinstance(outer.get("source"),dict):
             status=outer["source"].get("status")
     return {"id":key,"label":txt(x.get("title") or x.get("label")) or key,
