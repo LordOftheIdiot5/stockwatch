@@ -1,0 +1,19 @@
+{
+ "schemaVersion": 1,
+ "source": "NSE",
+ "sourceUrl": "https://www.nseindia.com/",
+ "notice": "Every end-of-day close as published for its date, not adjusted for splits or dividends. Official closing price for the date shown, from NSE's daily market file (source: National Stock Exchange of India). Collected once a day for Indian listings no other Stockwatch source prices. Not a live quote.",
+ "month": "2026-12",
+ "columns": ["listingId","open","high","low","close"],
+ "changed": [],
+ "listings": {
+  "grid:XNSE:CGPOWER": ["XNSE","INR"]
+ },
+ "days": {
+  "2026-12-18": [["grid:XNSE:CGPOWER",819.6,821.0,802.0,802.0]],
+  "2026-12-21": [["grid:XNSE:CGPOWER",808.95,823.35,799.3,803.3]],
+  "2026-12-22": [["grid:XNSE:CGPOWER",803.0,803.0,782.95,790.1]],
+  "2026-12-23": [["grid:XNSE:CGPOWER",788.9,792.5,780.2,790.0]],
+  "2026-12-24": [["grid:XNSE:CGPOWER",792.5,797.35,774.25,777.9]]
+ }
+}
