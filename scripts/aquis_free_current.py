@@ -39,6 +39,20 @@ def project(rows,known,now):
         if expired and expired==len(seen):raise ExpiredCandidates(expired,dates)
         raise ValueError("no candidates")
     return {"schemaVersion":1,"source":"Aquis EU public post-trade transparency","sourceTerms":TERMS,"scope":SCOPE,"checkedAt":now.isoformat(),"rows":sorted(out,key=lambda r:r["listingId"])}
+def weekend_gap(dates,now):
+    """True when only the weekend made the batch older than the 48 h display rule.
+    That is expected, not a source failure (same reasoning as #564 for Euronext):
+    keep the receipt, publish nothing. Observed in the runs of 10-23 December: the
+    file holds the previous trading day from late morning UTC, and still the one
+    before it at 06:25. So Monday morning reads Thursday, Monday afternoon and
+    Tuesday morning read Friday. Exchange holidays are not known here: they fail."""
+    if now.weekday()>1 or not dates:return False
+    monday=now.date()-timedelta(days=now.weekday())
+    thursday,friday=[(monday-timedelta(days=n)).isoformat() for n in (4,3)]
+    morning=now.hour<12
+    if now.weekday()==0:allowed={thursday,friday} if morning else {friday}
+    else:allowed={friday} if morning else set()
+    return set(dates)<=allowed
 def publish(snapshot,env):
     if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"} or env.get("STOCKWATCH_AQUIS_FREE_DISPLAY_DISABLED")=="true":raise ValueError("trusted current display only")
     import boto3
@@ -86,8 +100,9 @@ def main():
     print("AQUIS_SPLITS "+json.dumps(summary,sort_keys=True),flush=True)
     try:snapshot=project(rows,known,now)
     except ExpiredCandidates as exc:
-        print("AQUIS_CURRENT "+json.dumps({"status":"expired_source_batch","candidateListings":exc.count,"sourceDates":exc.dates,"eligible":0,"snapshotReadback":False,"publicWebsiteReadback":False,"publicationAccepted":False,"maximumTradeAgeHours":48,"reviewOnly":args.review_only}),flush=True)
-        if args.review_only:return
+        gap=weekend_gap(exc.dates,now)
+        print("AQUIS_CURRENT "+json.dumps({"status":"expired_source_batch","candidateListings":exc.count,"sourceDates":exc.dates,"eligible":0,"snapshotReadback":False,"publicWebsiteReadback":False,"publicationAccepted":False,"maximumTradeAgeHours":48,"reviewOnly":args.review_only,"weekendGap":gap}),flush=True)
+        if args.review_only or gap:return
         raise
     if args.publish:publish(snapshot,os.environ)
     print("AQUIS_CURRENT "+json.dumps({"rows":len(snapshot["rows"]),"additionalToInventory":sum(not known[r["listingId"]].get("priceDate") for r in snapshot["rows"]),"sourceDate":snapshot["rows"][0]["date"],"snapshotReadback":args.publish,"publicWebsiteReadback":False,"officialClose":False,"fullCorrectionLedgerVerified":False}))

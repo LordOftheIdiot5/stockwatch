@@ -42,9 +42,21 @@ def full(name):
     # No legal suffix removal, token guessing or fuzzy joins.
     return ''.join(c for c in unicodedata.normalize('NFKC',str(name)).upper() if c.isalnum())
 
+def sec_candidate(r):
+    # Canadian federal filers need domestic securities plus independent US venue proof.
+    isin=r.get('isin')
+    return isinstance(isin,str) and (
+        (r.get('country')=='US' and isin.startswith('US')) or
+        (r.get('country')=='CA' and isin.startswith('CA') and
+         isinstance(r.get('registrationNumber'),str) and
+         bool(re.fullmatch(r'[0-9]{6,7}-[0-9]',r['registrationNumber']))))
+
 def eligible(doc,now):
     rows=[]
-    for item in doc.get('items',[])[:25]:
+    items=doc.get('items',[])
+    if not isinstance(items,list) or len(items)>50:
+        raise ValueError('invalid discovery window')
+    for item in items:
         r=doc.get('resolutions',{}).get(item.get('key')) or {}
         try:
             age=now-datetime.fromisoformat(r['checkedAt'].replace('Z','+00:00'))
@@ -55,7 +67,7 @@ def eligible(doc,now):
                 and not r.get('ambiguousSecurities')):
             continue
         if r.get('status')=='listed' and r.get('isin') and (r['lei'] in BRIDGES or
-                (r['country']=='US' and r['isin'].startswith('US'))):
+                sec_candidate(r)):
             rows.append(r)
         elif (r.get('status')=='needs_human' and r['country']=='JP' and not r.get('isin')
               and item.get('tickerMentioned') is False and re.fullmatch('[0-9]{13}',r['registrationNumber'])):
@@ -83,6 +95,19 @@ def sec_record(r,pin,payload,now):
                (now.date()-timedelta(days=180)).isoformat()<=d<=now.date().isoformat()
                for f,d in zip(forms,dates)):
         return None
+    extra={}
+    if r['country']=='CA':
+        if not sec_candidate(r) or payload.get('stateOfIncorporation')!='Z4':
+            return None
+        for form,day in zip(forms,dates):
+            if form not in ('6-K','40-F'):
+                continue
+            if (isinstance(day,str) and re.fullmatch('[0-9]{4}-[0-9]{2}-[0-9]{2}',day) and
+                    timedelta(0)<=now.date()-datetime.fromisoformat(day).date()<=timedelta(days=180)):
+                extra=dict(incorporation='Z4',foreignForm=form,foreignDate=day)
+                break
+        if not extra:
+            return None
     sic=str(payload.get('sic',''))
     if not re.fullmatch(r'[0-9]{4}',sic):
         return None
@@ -91,11 +116,11 @@ def sec_record(r,pin,payload,now):
         return None
     return dict(**project(r,now),sourceUrl=SEC+'/submissions/CIK'+pin['cik']+'.json',
                 listingStatus='listed',securityType='equity',mic=pin['mic'],symbol=pin['symbol'],
-                isin=pin['isin'],sector=sector,cik=pin['cik'],sic=sic,
+                isin=pin['isin'],sector=sector,cik=pin['cik'],sic=sic,**extra,
                 evidence=[pin[k] for k in ('certificate','registration','security') if k in pin] or [INDEX])
 
 def us_pin(r,index):
-    if r['country']!='US' or not r['isin'].startswith('US'):
+    if not sec_candidate(r):
         return None
     if index.get('fields')!=['cik','name','ticker','exchange']:
         return None
@@ -108,6 +133,22 @@ def us_pin(r,index):
         return None
     return dict(**{k:r[k] for k in ('country','registrationNumber','isin','legalName')},
                 mic=mic,symbol=ticker,cik=str(cik).zfill(10))
+
+def jp_names(r,row):
+    if not full(row[7]) or full(row[7])!=full(r['legalName']):
+        return False
+    if not any(k in r for k in ('nativeLegalName','registeredAs','registrationAuthority')):
+        return True
+    # Bilingual GLEIF records must match *both* official names and
+    # the complete registration including the NTA check digit.
+    base=r.get('registeredAs') or ''
+    if (r.get('registrationAuthority')!='RA000412' or not re.fullmatch('[0-9]{4}-[0-9]{2}-[0-9]{6}',base)
+            or not r.get('nativeLegalName') or not full(row[6]) or full(row[6])!=full(r['nativeLegalName'])):
+        return False
+    base=base.replace('-','')
+    digit=9-sum(int(n)*(1+i%2) for i,n in enumerate(reversed(base)))%9
+    return str(digit)+base==row[12]
+
 
 def jp_records(raw,candidates,now):
     # EDINET code list only. Ignore all natural persons, addresses, funds,
@@ -139,10 +180,11 @@ def jp_records(raw,candidates,now):
         row=rows[0]
         if (row[1]!='内国法人・組合' or row[2]!='非上場' or row[11].strip()
             or not re.fullmatch('E[0-9]{5}',row[0]) or not row[10].strip()
-            or not full(row[7]) or full(row[7])!=full(r['legalName'])):
+            or not jp_names(r,row)):
             continue
         result.append(dict(**project(r,now),listingStatus='unlisted',sourceUrl=LIST,edinet=row[0],
-                           sector=unicodedata.normalize('NFKC',row[10]).strip(),sourceDate=published.isoformat()))
+                           sector=unicodedata.normalize('NFKC',row[10]).strip(),sourceDate=published.isoformat(),
+                           **({'registeredAs':r['registeredAs']} if 'registeredAs' in r else {})))
     return result
 
 def download(url,agent):
@@ -158,7 +200,7 @@ def download(url,agent):
 def us_match(isin,symbol,net):
     # Confirm the SEC symbol in memory. Publish no OpenFIGI payload or identifiers.
     from find_onboarding_suggestions import OPENFIGI
-    if not re.fullmatch(r'US[A-Z0-9]{9}[0-9]',isin):
+    if not re.fullmatch(r'(?:US|CA)[A-Z0-9]{9}[0-9]',isin):
         return False
     result=net.call(OPENFIGI,[dict(idType='ID_ISIN',idValue=isin,marketSecDes='Equity',exchCode='US')])
     if not isinstance(result,list) or len(result)!=1:
@@ -166,6 +208,17 @@ def us_match(isin,symbol,net):
     listings=result[0].get('data') or []
     return (len(listings)==1 and listings[0].get('ticker')==symbol and
             listings[0].get('securityType2')=='Common Stock' and listings[0].get('exchCode')=='US')
+
+
+def sec_batch(rows,now):
+    # Rotate the existing four checks across eligible issuers. Duplicated
+    # identities wait for resolution rather than occupying multiple slots.
+    pool=[x for x in rows if x['country']!='JP']
+    pool=sorted((r for r in pool if sum(x['lei']==r['lei'] for x in pool)==1),key=lambda r:r['lei'])
+    if len(pool)<=4:
+        return pool
+    offset=(now.date().toordinal()*4)%len(pool)
+    return (pool[offset:]+pool[:offset])[:4]
 
 
 def collect(rows,now,agent,fetch,get=download,pause=time.sleep,net=None):
@@ -182,7 +235,7 @@ def collect(rows,now,agent,fetch,get=download,pause=time.sleep,net=None):
     if not agent or '@' not in agent:
         return feeds
     index=None
-    for r in [x for x in rows if x['country']!='JP'][:4]:
+    for r in sec_batch(rows,now):
         try:
             pin=BRIDGES.get(r['lei'])
             if not pin:

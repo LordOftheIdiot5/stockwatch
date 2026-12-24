@@ -1,0 +1,61 @@
+name: Euronext official closes (unpriced listings)
+on:
+  pull_request:
+    paths:
+      - 'scripts/euronext_closes.py'
+      - 'scripts/registry_isin.py'
+      - 'tests/test_euronext_closes.py'
+      - '.github/workflows/euronext-closes.yml'
+  schedule:
+    - cron: '30 17 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: euronext-closes
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_euronext_closes.py -v
+  collect:
+    # One public historical-price request per unpriced Euronext listing; commits
+    # data/euronext-closes-v1.json only when it changes. No secrets.
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect official closes
+        run: cd scripts && python euronext_closes.py --write
+      - name: Commit when the closes changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/euronext-closes-v1.json
+          if git diff --cached --quiet; then echo "No change in Euronext closes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish Euronext official closes"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then break; fi
+            git pull --rebase origin main
+          done
+          gh workflow run pages.yml --ref main

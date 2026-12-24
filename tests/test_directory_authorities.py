@@ -95,4 +95,62 @@ class SourceTests(unittest.TestCase):
         self.assertNotIn('test@example.invalid',json.dumps(rights))
         self.assertEqual(da.collect([],NOW,None,fetch,get),[])
 
+    def test_canadian_cross_listing_requires_same_security_federal_filing_and_us_common_stock(self):
+        r=dict(JP,country='CA',registrationNumber='123456-7',isin='CA7800871021',status='listed')
+        index=dict(fields=['cik','name','ticker','exchange'],data=[[123,r['legalName'],'EX','NYSE']])
+        payload=dict(SEC,name=r['legalName'],cik='123',tickers=['EX'],exchanges=['NYSE'],stateOfIncorporation='Z4')
+        class Net:
+            def call(self,url,queries):
+                self.query=queries[0]
+                return [dict(data=[self.stock])]
+        net=Net()
+        net.stock=dict(ticker='EX',exchCode='US',securityType2='Common Stock')
+        def check(candidate=r,filing=payload):
+            rows=da.eligible(dict(items=[dict(key='a')],resolutions={'a':candidate}),NOW)
+            return da.collect(rows,NOW,'a@example.invalid',lambda *args:filing,
+                              lambda *args:json.dumps(index),lambda _:None,net)
+        record=check()[0]['records'][0]
+        self.assertEqual((record['incorporation'],record['foreignForm'],record['foreignDate']),('Z4','6-K','2026-10-28'))
+        self.assertEqual(net.query['idValue'],r['isin'])
+        self.assertEqual(net.query['exchCode'],'US')
+        for change in (dict(isin='US0378331005'),dict(registrationNumber='123-4'),dict(country='GB')):
+            self.assertFalse(check(dict(r,**change)))
+        for change in (dict(stateOfIncorporation='A6'),dict(stateOfIncorporation=None),
+                       dict(filings={'recent':dict(form=['6-K','10-Q'],filingDate=['2020-01-01','2026-10-28'])})):
+            self.assertFalse(check(filing=dict(payload,**change)))
+        net.stock['securityType2']='Depositary Receipt'
+        self.assertFalse(check())
+
+    def test_includes_last_but_never_truncates(self):
+        items=[dict(key=str(i),tickerMentioned=False) for i in range(50)]
+        doc=dict(items=items,resolutions={'49':JP,'25':BSP})
+        self.assertEqual(da.eligible(doc,NOW),[BSP,JP])
+        items.append(dict(key='50'))
+        with self.assertRaises(ValueError): da.eligible(doc,NOW)
+
+    def test_all_eligible_issuers_get_a_turn(self):
+        rows=[dict(BSP,lei=str(i)) for i in range(50)]
+        seen=set()
+        for day in range(14):
+            batch=da.sec_batch(rows,NOW+da.timedelta(days=day))
+            self.assertEqual(len(batch),4)
+            self.assertEqual(batch,da.sec_batch(rows[::-1],NOW+da.timedelta(days=day)))
+            seen.update(r['lei'] for r in batch)
+        self.assertEqual(len(seen),50)
+        self.assertFalse(da.sec_batch([JP,BSP,BSP],NOW))
+
+    def test_bilingual_issuer_checks_native_and_translated_names_and_number(self):
+        r=dict(JP,registrationNumber='6010001000001',registeredAs='0100-01-000001',
+               registrationAuthority='RA000412',nativeLegalName='株式会社試験')
+        row=ROW.copy()
+        row[6]=r['nativeLegalName']
+        row[12]=r['registrationNumber']
+        def read(r): return da.jp_records(edinet([row]),[r],NOW)
+        self.assertEqual(read(r)[0]['registeredAs'],r['registeredAs'])
+        for change in (dict(nativeLegalName='株式会社別'),dict(registrationAuthority='other'),
+                       dict(registeredAs='0100-01-000002'),dict(legalName='Other Inc')):
+            self.assertFalse(read(dict(r,**change)))
+        row[12]='7010001000001'
+        self.assertFalse(read(dict(r,registrationNumber=row[12])))
+
 if __name__=='__main__':unittest.main()

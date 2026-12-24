@@ -31,7 +31,7 @@ import translate as translate_module                              # noqa: E402
 from translate import Translator                                  # noqa: E402
 from last_known import load,company_row,context_rows,dated,numeric,recover_previous
 import source_telemetry                                            # noqa: E402
-from price_freshness import comparison_date,price_quality,market_session_baseline,venue_completed_date
+from price_freshness import comparison_date,price_quality,market_session_baseline,venue_completed_date,prior_comparison_date
 from news_quality import identity_evidence
 from price_quality_diagnostics import outcome as price_outcome,summarize as price_diagnostics
 from venue_session_probe import SessionProbe
@@ -92,6 +92,20 @@ ROUTINE = (
 
 def is_routine(title: str) -> bool:
     lowered = title.lower()
+    # Ownership-threshold and PDMR notices are material even though their
+    # generic filing labels contain routine markers such as "flagging" or
+    # "mandatory notification". Keep these in the regulated-disclosure feed.
+    ownership_or_pdmr = any(marker in lowered for marker in (
+        "major holding", "major holdings", "notification of major holdings",
+        "major shareholder notification", "flagging notification", "flaggemelding",
+        "melding om flaggepliktig", "flaggningsmeddelande", "storaktionærmeddelelse",
+        "liputusilmoitus", "ilmoitus huomattavasta omistusosuudesta",
+        "primary insider", "pdmr", "person discharging managerial responsibilities",
+        "primærinnsider", "primarinnsider", "primärinsider",
+        "mandatory notification of trade by primary insider",
+    ))
+    if ownership_or_pdmr:
+        return False
     return any(marker in lowered for marker in ROUTINE)
 
 
@@ -435,6 +449,12 @@ def main() -> int:
             print(f"  ! {entry['ticker']}: {type(error).__name__}")
         if fresh:
             fresh["sessionComplete"] = fresh["date"] <= venue_completed_date(fresh["exchange"], now)
+            # Keep intraday quotes intact. Record only the date of the independently
+            # checked prior movement, never another price series.
+            if not fresh["sessionComplete"]:
+                prior_day = prior_comparison_date(data["bars"])
+                if prior_day:
+                    fresh["priorComparisonDate"] = prior_day
         chosen=company_row(entry,fresh,prior.get(entry["ticker"]),now.date().isoformat(),stamp,previous.get("generated"),movement_seeds.get(entry["ticker"]))
         recover_previous(chosen, close_seeds.get(entry["ticker"]))
         companies.append(chosen)

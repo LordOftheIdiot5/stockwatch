@@ -34,10 +34,8 @@ function render(data){
  const note=text('p','Existing hourly/frequent sources, heatmap and graphs are preserved. A/B pair references ('+integer(s.pairOnly)+') are not complete daily series. Official EOD verification remains separate.','sw-meta');
  const controls=text('div','','sw105-venue-head');
  append(controls,text('h3','Daily coverage by exchange'));
- const link=document.createElement('a');
- link.href='data/daily-price-recovery-v105.json';link.className='sw-textlink';
- link.textContent='Inspect price and identity recovery queue';
- controls.append(link);
+ // The recovery queue is an internal operator work queue: it stays off the
+ // public site (public-pages manifest excludedReview), so it is not linked.
  const wrap=text('div','','sw105-table-wrap');
  const table=document.createElement('table');
  table.className='sw105-table';

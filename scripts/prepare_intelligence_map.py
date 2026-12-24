@@ -84,11 +84,11 @@ def patch_map_js(src: str) -> str:
     return out
 
 
-def loader_tag() -> str:
-    return f'<script src="live.js" data-scripts="{" ".join(SCRIPTS)}"></script>'
+def loader_tag(extra=()) -> str:
+    return f'<script src="live.js" data-scripts="{" ".join(SCRIPTS + list(extra))}"></script>'
 
 
-def common(html: str) -> str:
+def common(html: str, extra=()) -> str:
     html = re.sub(r'<meta (?:name="robots" content="noindex,nofollow"|content="noindex,nofollow" name="robots")/?>',
                   '<meta name="robots" content="noindex">', html, count=1)
     html = re.sub(r'<span class="preview-pill">.*?</span>', "", html, count=1)
@@ -96,13 +96,14 @@ def common(html: str) -> str:
     html = html.replace('href="index.html"', 'href="/"').replace('href="intelligence-map.html', 'href="/intelligence-map/')
     tags = "".join(f'<script src="{s}"></script>' for s in SCRIPTS)
     assert html.count(tags) == 1, "renderer script order changed"
-    html = html.replace(tags, loader_tag())
+    html = html.replace(tags, loader_tag(extra))
     assert html.count('<meta name="robots" content="noindex">') == 1 and "Private review" not in html
     return html
 
 
 def full_page(src: str) -> str:
-    html = common(src)
+    # oil-layer.js (maintained here, like live.js): Nordl Energy's oil routes layer, full workspace only.
+    html = common(src, extra=["oil-layer.js"])
     return re.sub(r"<title>.*?</title>", "<title>Intelligence map · Stockwatch</title>", html, count=1)
 
 

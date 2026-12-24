@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generation": 45,
-  "payloadHash": "a9d463e42534ac45c27e57877909c80746339720da61a2483d90e607d7642c5a",
+  "generation": 52,
+  "payloadHash": "241c52365fdbf08e8dba4a903f67bce06076ee58e727426e8727b27052f54971",
   "coverage": {
     "schema": 1,
-    "generation": 45,
-    "listed": 531,
-    "unlisted": 24,
-    "total": 555
+    "generation": 52,
+    "listed": 536,
+    "unlisted": 25,
+    "total": 561
   },
   "companies": [
     {
@@ -284,6 +284,27 @@
       "sector": "Original ten",
       "mic": "XOSL",
       "isin": null
+    },
+    {
+      "id": "ALAB",
+      "name": "Astera Labs, Inc.",
+      "kind": "listed",
+      "listingIds": [
+        "ALAB"
+      ],
+      "members": [
+        "listing:XNAS:ALAB"
+      ],
+      "profile": "company-preview.html?id=ALAB",
+      "aliases": [
+        "Astera Labs,",
+        "ALAB",
+        "US04626A1034"
+      ],
+      "country": "US",
+      "sector": "Tech & space",
+      "mic": "XNAS",
+      "isin": "US04626A1034"
     },
     {
       "id": "ALO.PA",
@@ -652,21 +673,24 @@
       "isin": null
     },
     {
-      "id": "CADLR.OL",
-      "name": "Cadeler",
+      "id": "BSP",
+      "name": "Bending Spoons S.p.A.",
       "kind": "listed",
       "listingIds": [
-        "CADLR.OL"
+        "BSP"
       ],
-      "members": [],
-      "profile": "company-preview.html?id=CADLR.OL",
+      "members": [
+        "listing:XNAS:BSP"
+      ],
+      "profile": "company-preview.html?id=BSP",
       "aliases": [
-        "BBG00Y3JQ2N2"
+        "BSP",
+        "IT0005717696"
       ],
-      "country": null,
-      "sector": "Shipping & offshore",
-      "mic": "XOSL",
-      "isin": null
+      "country": "IT",
+      "sector": "Technology & software",
+      "mic": "XNAS",
+      "isin": "IT0005717696"
     },
     {
       "id": "CAF.MC",
@@ -698,6 +722,23 @@
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
+      "isin": null
+    },
+    {
+      "id": "CDLR.OL",
+      "name": "Cadeler",
+      "kind": "listed",
+      "listingIds": [
+        "CDLR.OL"
+      ],
+      "members": [],
+      "profile": "company-preview.html?id=CDLR.OL",
+      "aliases": [
+        "BBG02625CTN8"
+      ],
+      "country": null,
+      "sector": "Shipping & offshore",
+      "mic": "XOSL",
       "isin": null
     },
     {
@@ -1451,6 +1492,7 @@
       "profile": "company-preview.html?id=INVE-B.ST",
       "aliases": [
         "INVESTOR AB-A SHS",
+        "SE0015811955",
         "BBG000BG96K6",
         "BBG000BG97S6"
       ],
@@ -1791,6 +1833,27 @@
       "sector": "Retail",
       "mic": "XSTO",
       "isin": null
+    },
+    {
+      "id": "NET",
+      "name": "Cloudflare, Inc.",
+      "kind": "listed",
+      "listingIds": [
+        "NET"
+      ],
+      "members": [
+        "listing:XNYS:NET"
+      ],
+      "profile": "company-preview.html?id=NET",
+      "aliases": [
+        "Cloudflare,",
+        "NET",
+        "US18915M1071"
+      ],
+      "country": "US",
+      "sector": "Technology & software",
+      "mic": "XNYS",
+      "isin": "US18915M1071"
     },
     {
       "id": "NEX.PA",
@@ -2302,6 +2365,27 @@
       "isin": null
     },
     {
+      "id": "RKLB",
+      "name": "Rocket Lab Corporation",
+      "kind": "listed",
+      "listingIds": [
+        "RKLB"
+      ],
+      "members": [
+        "listing:XNAS:RKLB"
+      ],
+      "profile": "company-preview.html?id=RKLB",
+      "aliases": [
+        "Rocket Lab",
+        "RKLB",
+        "US7731211089"
+      ],
+      "country": "US",
+      "sector": "Tech & space",
+      "mic": "XNAS",
+      "isin": "US7731211089"
+    },
+    {
       "id": "RMDX.XNGM",
       "name": "Railway Metrics and Dynamics Sweden AB",
       "kind": "listed",
@@ -2676,6 +2760,27 @@
       "isin": null
     },
     {
+      "id": "TEM",
+      "name": "Tempus AI, Inc.",
+      "kind": "listed",
+      "listingIds": [
+        "TEM"
+      ],
+      "members": [
+        "listing:XNAS:TEM"
+      ],
+      "profile": "company-preview.html?id=TEM",
+      "aliases": [
+        "Tempus AI,",
+        "TEM",
+        "US88023B1035"
+      ],
+      "country": "US",
+      "sector": "Pharma & medtech",
+      "mic": "XNAS",
+      "isin": "US88023B1035"
+    },
+    {
       "id": "TISG.MI",
       "name": "The Italian Sea Group",
       "kind": "listed",
@@ -2866,6 +2971,7 @@
       "profile": "company-preview.html?id=VOLV-B.ST",
       "aliases": [
         "VOLVO AB-A SHS",
+        "SE0000115420",
         "BBG000BCH127",
         "BBG000BCH2F1"
       ],
@@ -3435,6 +3541,7 @@
       "profile": "company-preview.html?id=ref%3AXCSE%3ACARL%20B",
       "aliases": [
         "CARLSBERG-A",
+        "DK0010181676",
         "BBG000BLV7S0"
       ],
       "country": null,
@@ -4518,12 +4625,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BCZ3D1",
       "aliases": [
+        "DK0060655629",
         "BBG000BCZ3D1"
       ],
       "country": null,
       "sector": "Shipping & offshore",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060655629"
     },
     {
       "id": "registry:XCSE:BBG000BF7FM8",
@@ -4535,12 +4643,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BF7FM8",
       "aliases": [
+        "DK0010218189",
         "BBG000BF7FM8"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010218189"
     },
     {
       "id": "registry:XCSE:BBG000BHJC57",
@@ -4552,12 +4661,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BHJC57",
       "aliases": [
+        "DK0010263722",
         "BBG000BHJC57"
       ],
       "country": null,
       "sector": "Consumer discretionary",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010263722"
     },
     {
       "id": "registry:XCSE:BBG000BJKJ65",
@@ -4569,12 +4679,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BJKJ65",
       "aliases": [
+        "DK0015250344",
         "BBG000BJKJ65"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0015250344"
     },
     {
       "id": "registry:XCSE:BBG000BMC7B7",
@@ -4586,12 +4697,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BMC7B7",
       "aliases": [
+        "DK0010201102",
         "BBG000BMC7B7"
       ],
       "country": null,
       "sector": "Aviation",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010201102"
     },
     {
       "id": "registry:XCSE:BBG000BMDJS2",
@@ -4603,12 +4715,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BMDJS2",
       "aliases": [
+        "DK0060634707",
         "BBG000BMDJS2"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060634707"
     },
     {
       "id": "registry:XCSE:BBG000BML0M0",
@@ -4637,12 +4750,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BP3TK2",
       "aliases": [
+        "DK0060946788",
         "BBG000BP3TK2"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060946788"
     },
     {
       "id": "registry:XCSE:BBG000BP5D70",
@@ -4654,12 +4768,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BP5D70",
       "aliases": [
+        "DK0010268366",
         "BBG000BP5D70"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010268366"
     },
     {
       "id": "registry:XCSE:BBG000BPGN94",
@@ -4671,12 +4786,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BPGN94",
       "aliases": [
+        "DK0060136273",
         "BBG000BPGN94"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060136273"
     },
     {
       "id": "registry:XCSE:BBG000BPKNV4",
@@ -4688,12 +4804,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BPKNV4",
       "aliases": [
+        "DK0010158500",
         "BBG000BPKNV4"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010158500"
     },
     {
       "id": "registry:XCSE:BBG000BPRYC4",
@@ -4705,12 +4822,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BPRYC4",
       "aliases": [
+        "DK0010230630",
         "BBG000BPRYC4"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010230630"
     },
     {
       "id": "registry:XCSE:BBG000BPT4R2",
@@ -4722,12 +4840,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BPT4R2",
       "aliases": [
+        "DK0060014751",
         "BBG000BPT4R2"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060014751"
     },
     {
       "id": "registry:XCSE:BBG000BPV293",
@@ -4756,12 +4875,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BPXMP9",
       "aliases": [
+        "DK0061686714",
         "BBG000BPXMP9"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0061686714"
     },
     {
       "id": "registry:XCSE:BBG000BPY7N3",
@@ -4773,12 +4893,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BPY7N3",
       "aliases": [
+        "DK0010307958",
         "BBG000BPY7N3"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010307958"
     },
     {
       "id": "registry:XCSE:BBG000BPYCP0",
@@ -4790,12 +4911,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BPYCP0",
       "aliases": [
+        "DK0060726743",
         "BBG000BPYCP0"
       ],
       "country": null,
       "sector": "Consumer discretionary",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060726743"
     },
     {
       "id": "registry:XCSE:BBG000BPZTF3",
@@ -4807,12 +4929,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BPZTF3",
       "aliases": [
+        "DK0060000107",
         "BBG000BPZTF3"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060000107"
     },
     {
       "id": "registry:XCSE:BBG000BQL700",
@@ -4824,12 +4947,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BQL700",
       "aliases": [
+        "DK0060854669",
         "BBG000BQL700"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060854669"
     },
     {
       "id": "registry:XCSE:BBG000BQLJC1",
@@ -4841,12 +4965,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BQLJC1",
       "aliases": [
+        "DK0060485019",
         "BBG000BQLJC1"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060485019"
     },
     {
       "id": "registry:XCSE:BBG000BQLLZ1",
@@ -4858,12 +4983,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BQLLZ1",
       "aliases": [
+        "DK0011048619",
         "BBG000BQLLZ1"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0011048619"
     },
     {
       "id": "registry:XCSE:BBG000BQNGS8",
@@ -4877,13 +5003,15 @@
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BQNGS8",
       "aliases": [
         "ROCKWOOL A/S-B SHS",
+        "DK0063855168",
         "BBG000BQNKQ1",
+        "DK0063855085",
         "BBG000BQNGS8"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0063855085"
     },
     {
       "id": "registry:XCSE:BBG000BQV273",
@@ -4895,12 +5023,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BQV273",
       "aliases": [
+        "DK0010295922",
         "BBG000BQV273"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010295922"
     },
     {
       "id": "registry:XCSE:BBG000BQXR76",
@@ -4912,12 +5041,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BQXR76",
       "aliases": [
+        "DK0010311471",
         "BBG000BQXR76"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010311471"
     },
     {
       "id": "registry:XCSE:BBG000BQYT35",
@@ -4929,12 +5059,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BQYT35",
       "aliases": [
+        "MT0002400118",
         "BBG000BQYT35"
       ],
       "country": null,
       "sector": "Industrial investments",
       "mic": "XCSE",
-      "isin": null
+      "isin": "MT0002400118"
     },
     {
       "id": "registry:XCSE:BBG000BSFT05",
@@ -4946,12 +5077,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BSFT05",
       "aliases": [
+        "DK0010218429",
         "BBG000BSFT05"
       ],
       "country": null,
       "sector": "Consumer durables",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010218429"
     },
     {
       "id": "registry:XCSE:BBG000BSFVW5",
@@ -4963,12 +5095,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BSFVW5",
       "aliases": [
+        "DK0010234467",
         "BBG000BSFVW5"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010234467"
     },
     {
       "id": "registry:XCSE:BBG000BTV3M8",
@@ -4980,12 +5113,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BTV3M8",
       "aliases": [
+        "DK0010305077",
         "BBG000BTV3M8"
       ],
       "country": null,
       "sector": "Grid & energy",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010305077"
     },
     {
       "id": "registry:XCSE:BBG000BVCGV5",
@@ -4997,12 +5131,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BVCGV5",
       "aliases": [
+        "DK0010271584",
         "BBG000BVCGV5"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010271584"
     },
     {
       "id": "registry:XCSE:BBG000BVGZ03",
@@ -5014,12 +5149,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BVGZ03",
       "aliases": [
+        "DK0010272632",
         "BBG000BVGZ03"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010272632"
     },
     {
       "id": "registry:XCSE:BBG000BW3GZ9",
@@ -5031,12 +5167,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BW3GZ9",
       "aliases": [
+        "DK0010274844",
         "BBG000BW3GZ9"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010274844"
     },
     {
       "id": "registry:XCSE:BBG000BWGYL1",
@@ -5048,12 +5185,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BWGYL1",
       "aliases": [
+        "DK0015202451",
         "BBG000BWGYL1"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0015202451"
     },
     {
       "id": "registry:XCSE:BBG000BX7097",
@@ -5065,12 +5203,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BX7097",
       "aliases": [
+        "DK0060520377",
         "BBG000BX7097"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060520377"
     },
     {
       "id": "registry:XCSE:BBG000BZVM24",
@@ -5082,12 +5221,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000BZVM24",
       "aliases": [
+        "DK0010253921",
         "BBG000BZVM24"
       ],
       "country": null,
       "sector": "Industrial investments",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010253921"
     },
     {
       "id": "registry:XCSE:BBG000C7VJK2",
@@ -5099,12 +5239,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000C7VJK2",
       "aliases": [
+        "DK0060868966",
         "BBG000C7VJK2"
       ],
       "country": null,
       "sector": "Consumer discretionary",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060868966"
     },
     {
       "id": "registry:XCSE:BBG000D1FH35",
@@ -5118,13 +5259,15 @@
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000D1FH35",
       "aliases": [
         "H LUNDBECK A/S-A SHS",
+        "DK0061804697",
         "BBG017ZL93Y5",
+        "DK0061804770",
         "BBG000D1FH35"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0061804770"
     },
     {
       "id": "registry:XCSE:BBG000FBNG52",
@@ -5136,12 +5279,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000FBNG52",
       "aliases": [
+        "DK0061802139",
         "BBG000FBNG52"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0061802139"
     },
     {
       "id": "registry:XCSE:BBG000FX2HV6",
@@ -5153,12 +5297,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000FX2HV6",
       "aliases": [
+        "DK0015998017",
         "BBG000FX2HV6"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0015998017"
     },
     {
       "id": "registry:XCSE:BBG000J940M0",
@@ -5170,12 +5315,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000J940M0",
       "aliases": [
+        "DK0060738599",
         "BBG000J940M0"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060738599"
     },
     {
       "id": "registry:XCSE:BBG000JLF3C6",
@@ -5187,12 +5333,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000JLF3C6",
       "aliases": [
+        "DK0010270347",
         "BBG000JLF3C6"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0010270347"
     },
     {
       "id": "registry:XCSE:BBG000L8FL50",
@@ -5204,12 +5351,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000L8FL50",
       "aliases": [
+        "DK0061282464",
         "BBG000L8FL50"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0061282464"
     },
     {
       "id": "registry:XCSE:BBG000MPYVS3",
@@ -5238,12 +5386,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000MR2JK9",
       "aliases": [
+        "DK0060030286",
         "BBG000MR2JK9"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060030286"
     },
     {
       "id": "registry:XCSE:BBG000PRFV16",
@@ -5255,12 +5404,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000PRFV16",
       "aliases": [
+        "DK0061155009",
         "BBG000PRFV16"
       ],
       "country": null,
       "sector": null,
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0061155009"
     },
     {
       "id": "registry:XCSE:BBG000QGTYF3",
@@ -5272,12 +5422,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000QGTYF3",
       "aliases": [
+        "DK0060056166",
         "BBG000QGTYF3"
       ],
       "country": null,
       "sector": "Food & agriculture",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060056166"
     },
     {
       "id": "registry:XCSE:BBG000R59D46",
@@ -5289,12 +5440,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000R59D46",
       "aliases": [
+        "DK0060055861",
         "BBG000R59D46"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060055861"
     },
     {
       "id": "registry:XCSE:BBG000RWJ6F9",
@@ -5306,12 +5458,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG000RWJ6F9",
       "aliases": [
+        "DK0060093524",
         "BBG000RWJ6F9"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060093524"
     },
     {
       "id": "registry:XCSE:BBG0016S3JL1",
@@ -5323,12 +5476,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG0016S3JL1",
       "aliases": [
+        "DK0060252690",
         "BBG0016S3JL1"
       ],
       "country": null,
       "sector": "Luxury",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060252690"
     },
     {
       "id": "registry:XCSE:BBG001J78T81",
@@ -5340,12 +5494,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG001J78T81",
       "aliases": [
+        "DK0060542181",
         "BBG001J78T81"
       ],
       "country": null,
       "sector": "Business services",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060542181"
     },
     {
       "id": "registry:XCSE:BBG001QV4B38",
@@ -5357,12 +5512,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG001QV4B38",
       "aliases": [
+        "DK0060299063",
         "BBG001QV4B38"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060299063"
     },
     {
       "id": "registry:XCSE:BBG002H90GX5",
@@ -5374,12 +5530,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG002H90GX5",
       "aliases": [
+        "DK0060696300",
         "BBG002H90GX5"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060696300"
     },
     {
       "id": "registry:XCSE:BBG004N14X79",
@@ -5391,12 +5548,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG004N14X79",
       "aliases": [
+        "DK0060497295",
         "BBG004N14X79"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060497295"
     },
     {
       "id": "registry:XCSE:BBG00J25X0C4",
@@ -5425,12 +5583,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG00J3LJP75",
       "aliases": [
+        "DK0060915478",
         "BBG00J3LJP75"
       ],
       "country": null,
       "sector": "Consumer durables",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060915478"
     },
     {
       "id": "registry:XCSE:BBG00KW6K3S7",
@@ -5442,12 +5601,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXCSE%3ABBG00KW6K3S7",
       "aliases": [
+        "DK0060952919",
         "BBG00KW6K3S7"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XCSE",
-      "isin": null
+      "isin": "DK0060952919"
     },
     {
       "id": "registry:XCSE:BBG022QL7GQ7",
@@ -5493,12 +5653,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BBS332",
       "aliases": [
+        "FI0009000251",
         "BBG000BBS332"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009000251"
     },
     {
       "id": "registry:XHEL:BBG000BG9FS8",
@@ -5512,13 +5673,15 @@
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BG9FS8",
       "aliases": [
         "KESKO OYJ-B SHS",
+        "FI0009000202",
         "BBG000BNP2B2",
+        "FI0009007900",
         "BBG000BG9FS8"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009007900"
     },
     {
       "id": "registry:XHEL:BBG000BHLW05",
@@ -5530,12 +5693,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BHLW05",
       "aliases": [
+        "FI0009006548",
         "BBG000BHLW05"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009006548"
     },
     {
       "id": "registry:XHEL:BBG000BJK6G2",
@@ -5547,12 +5711,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BJK6G2",
       "aliases": [
+        "FI0009008452",
         "BBG000BJK6G2"
       ],
       "country": null,
       "sector": "Business services",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009008452"
     },
     {
       "id": "registry:XHEL:BBG000BP8HG8",
@@ -5564,12 +5729,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BP8HG8",
       "aliases": [
+        "FI0009006308",
         "BBG000BP8HG8"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009006308"
     },
     {
       "id": "registry:XHEL:BBG000BQ5Z60",
@@ -5581,12 +5747,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BQ5Z60",
       "aliases": [
+        "FI0009002422",
         "BBG000BQ5Z60"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009002422"
     },
     {
       "id": "registry:XHEL:BBG000BR6NM6",
@@ -5600,13 +5767,15 @@
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BR6NM6",
       "aliases": [
         "ALANDSBANKEN-B",
+        "FI0009001127",
         "BBG000BR6Q58",
+        "FI0009000103",
         "BBG000BR6NM6"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009000103"
     },
     {
       "id": "registry:XHEL:BBG000BRJ6J3",
@@ -5618,12 +5787,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BRJ6J3",
       "aliases": [
+        "FI0009900559",
         "BBG000BRJ6J3"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009900559"
     },
     {
       "id": "registry:XHEL:BBG000BRP553",
@@ -5635,12 +5805,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BRP553",
       "aliases": [
+        "FI4000369947",
         "BBG000BRP553"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000369947"
     },
     {
       "id": "registry:XHEL:BBG000BRP820",
@@ -5652,12 +5823,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BRP820",
       "aliases": [
+        "FI4000567029",
         "BBG000BRP820"
       ],
       "country": null,
       "sector": "Aviation",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000567029"
     },
     {
       "id": "registry:XHEL:BBG000BRPNR0",
@@ -5669,12 +5841,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BRPNR0",
       "aliases": [
+        "FI0009013114",
         "BBG000BRPNR0"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009013114"
     },
     {
       "id": "registry:XHEL:BBG000BRSG56",
@@ -5686,12 +5859,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BRSG56",
       "aliases": [
+        "FI0009007546",
         "BBG000BRSG56"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009007546"
     },
     {
       "id": "registry:XHEL:BBG000BS1PK6",
@@ -5703,12 +5877,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BS1PK6",
       "aliases": [
+        "FI0009000277",
         "BBG000BS1PK6"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009000277"
     },
     {
       "id": "registry:XHEL:BBG000BS78B8",
@@ -5720,12 +5895,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BS78B8",
       "aliases": [
+        "FI0009900682",
         "BBG000BS78B8"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009900682"
     },
     {
       "id": "registry:XHEL:BBG000BSTFH2",
@@ -5737,12 +5913,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BSTFH2",
       "aliases": [
+        "FI0009007264",
         "BBG000BSTFH2"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009007264"
     },
     {
       "id": "registry:XHEL:BBG000BT9744",
@@ -5754,12 +5931,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BT9744",
       "aliases": [
+        "FI0009007660",
         "BBG000BT9744"
       ],
       "country": null,
       "sector": "Consumer discretionary",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009007660"
     },
     {
       "id": "registry:XHEL:BBG000BTGTP5",
@@ -5771,12 +5949,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BTGTP5",
       "aliases": [
+        "FI0009000400",
         "BBG000BTGTP5"
       ],
       "country": null,
       "sector": "Consumer durables",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009000400"
     },
     {
       "id": "registry:XHEL:BBG000BTHTD7",
@@ -5788,12 +5967,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BTHTD7",
       "aliases": [
+        "FI0009004824",
         "BBG000BTHTD7"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009004824"
     },
     {
       "id": "registry:XHEL:BBG000BTHVC3",
@@ -5805,12 +5985,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BTHVC3",
       "aliases": [
+        "FI0009003503",
         "BBG000BTHVC3"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009003503"
     },
     {
       "id": "registry:XHEL:BBG000BVB4G0",
@@ -5822,12 +6003,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BVB4G0",
       "aliases": [
+        "FI0009007694",
         "BBG000BVB4G0"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009007694"
     },
     {
       "id": "registry:XHEL:BBG000BVF0D7",
@@ -5839,12 +6021,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BVF0D7",
       "aliases": [
+        "FI0009000459",
         "BBG000BVF0D7"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009000459"
     },
     {
       "id": "registry:XHEL:BBG000BVMKC6",
@@ -5856,12 +6039,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BVMKC6",
       "aliases": [
+        "FI0009006407",
         "BBG000BVMKC6"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009006407"
     },
     {
       "id": "registry:XHEL:BBG000BVRSS7",
@@ -5873,12 +6057,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BVRSS7",
       "aliases": [
+        "FI0009009617",
         "BBG000BVRSS7"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009009617"
     },
     {
       "id": "registry:XHEL:BBG000BVTW60",
@@ -5892,6 +6077,7 @@
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000BVTW60",
       "aliases": [
         "METSA BOARD OYJ-B",
+        "FI0009000665",
         "BBG000BVTV99",
         "BBG000BVTW60"
       ],
@@ -5910,12 +6096,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000C04J45",
       "aliases": [
+        "FI0009009377",
         "BBG000C04J45"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009009377"
     },
     {
       "id": "registry:XHEL:BBG000C1W4X3",
@@ -5927,12 +6114,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000C1W4X3",
       "aliases": [
+        "FI0009007983",
         "BBG000C1W4X3"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009007983"
     },
     {
       "id": "registry:XHEL:BBG000C2LXW0",
@@ -5944,12 +6132,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000C2LXW0",
       "aliases": [
+        "FI0009008072",
         "BBG000C2LXW0"
       ],
       "country": null,
       "sector": "Industrial investments",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009008072"
     },
     {
       "id": "registry:XHEL:BBG000C3VXP5",
@@ -5961,12 +6150,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000C3VXP5",
       "aliases": [
+        "FI4000571013",
         "BBG000C3VXP5"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000571013"
     },
     {
       "id": "registry:XHEL:BBG000C3VY91",
@@ -5978,12 +6168,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000C3VY91",
       "aliases": [
+        "FI0009013403",
         "BBG000C3VY91"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009013403"
     },
     {
       "id": "registry:XHEL:BBG000CJJ7D4",
@@ -5995,12 +6186,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000CJJ7D4",
       "aliases": [
+        "FI0009008650",
         "BBG000CJJ7D4"
       ],
       "country": null,
       "sector": "Construction",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009008650"
     },
     {
       "id": "registry:XHEL:BBG000CLNN58",
@@ -6012,12 +6204,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000CLNN58",
       "aliases": [
+        "FI0009010912",
         "BBG000CLNN58"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009010912"
     },
     {
       "id": "registry:XHEL:BBG000CNBSS1",
@@ -6029,12 +6222,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000CNBSS1",
       "aliases": [
+        "FI4000058870",
         "BBG000CNBSS1"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000058870"
     },
     {
       "id": "registry:XHEL:BBG000D80VY1",
@@ -6046,12 +6240,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000D80VY1",
       "aliases": [
+        "FI0009007991",
         "BBG000D80VY1"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009007991"
     },
     {
       "id": "registry:XHEL:BBG000F092P1",
@@ -6063,12 +6258,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000F092P1",
       "aliases": [
+        "FI0009007884",
         "BBG000F092P1"
       ],
       "country": null,
       "sector": "Telecommunications",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009007884"
     },
     {
       "id": "registry:XHEL:BBG000F93KK3",
@@ -6080,12 +6276,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000F93KK3",
       "aliases": [
+        "FI0009005318",
         "BBG000F93KK3"
       ],
       "country": null,
       "sector": "Automotive",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009005318"
     },
     {
       "id": "registry:XHEL:BBG000FZV3X8",
@@ -6097,12 +6294,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000FZV3X8",
       "aliases": [
+        "FI0009800098",
         "BBG000FZV3X8"
       ],
       "country": null,
       "sector": "Mining & minerals",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009800098"
     },
     {
       "id": "registry:XHEL:BBG000GZ1YQ0",
@@ -6114,12 +6312,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000GZ1YQ0",
       "aliases": [
+        "FI4000476783",
         "BBG000GZ1YQ0"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000476783"
     },
     {
       "id": "registry:XHEL:BBG000H8LKZ7",
@@ -6131,12 +6330,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000H8LKZ7",
       "aliases": [
+        "FI4000570890",
         "BBG000H8LKZ7"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000570890"
     },
     {
       "id": "registry:XHEL:BBG000HC1YX2",
@@ -6148,12 +6348,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000HC1YX2",
       "aliases": [
+        "FI0009900468",
         "BBG000HC1YX2"
       ],
       "country": null,
       "sector": "Business services",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009900468"
     },
     {
       "id": "registry:XHEL:BBG000HZ94H7",
@@ -6165,12 +6366,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000HZ94H7",
       "aliases": [
+        "FI0009005078",
         "BBG000HZ94H7"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009005078"
     },
     {
       "id": "registry:XHEL:BBG000KGTCV9",
@@ -6182,12 +6384,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000KGTCV9",
       "aliases": [
+        "FI0009010862",
         "BBG000KGTCV9"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009010862"
     },
     {
       "id": "registry:XHEL:BBG000LXHMD2",
@@ -6199,12 +6402,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000LXHMD2",
       "aliases": [
+        "FI0009900401",
         "BBG000LXHMD2"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009900401"
     },
     {
       "id": "registry:XHEL:BBG000LXHPB7",
@@ -6216,12 +6420,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000LXHPB7",
       "aliases": [
+        "FI0009900385",
         "BBG000LXHPB7"
       ],
       "country": null,
       "sector": "Consumer durables",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009900385"
     },
     {
       "id": "registry:XHEL:BBG000LXHS49",
@@ -6233,12 +6438,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000LXHS49",
       "aliases": [
+        "FI0009004741",
         "BBG000LXHS49"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009004741"
     },
     {
       "id": "registry:XHEL:BBG000PPF018",
@@ -6270,12 +6476,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG000R0F1T9",
       "aliases": [
+        "FI0009014575",
         "BBG000R0F1T9"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI0009014575"
     },
     {
       "id": "registry:XHEL:BBG003569DH8",
@@ -6287,12 +6494,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG003569DH8",
       "aliases": [
+        "SE0001057910",
         "BBG003569DH8"
       ],
       "country": null,
       "sector": "Mining & minerals",
       "mic": "XHEL",
-      "isin": null
+      "isin": "SE0001057910"
     },
     {
       "id": "registry:XHEL:BBG005PTLS84",
@@ -6304,12 +6512,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG005PTLS84",
       "aliases": [
+        "FI4000074984",
         "BBG005PTLS84"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000074984"
     },
     {
       "id": "registry:XHEL:BBG0067FH3V6",
@@ -6321,12 +6530,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG0067FH3V6",
       "aliases": [
+        "FI4000049812",
         "BBG0067FH3V6"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000049812"
     },
     {
       "id": "registry:XHEL:BBG007FHQVZ5",
@@ -6338,12 +6548,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG007FHQVZ5",
       "aliases": [
+        "FI4000081427",
         "BBG007FHQVZ5"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000081427"
     },
     {
       "id": "registry:XHEL:BBG0087C7WG3",
@@ -6355,12 +6566,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG0087C7WG3",
       "aliases": [
+        "FI4000123195",
         "BBG0087C7WG3"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000123195"
     },
     {
       "id": "registry:XHEL:BBG008MSHNN2",
@@ -6372,12 +6584,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG008MSHNN2",
       "aliases": [
+        "FI4000092556",
         "BBG008MSHNN2"
       ],
       "country": null,
       "sector": "Healthcare services",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000092556"
     },
     {
       "id": "registry:XHEL:BBG00BGK37G7",
@@ -6389,12 +6602,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG00BGK37G7",
       "aliases": [
+        "FI4000178256",
         "BBG00BGK37G7"
       ],
       "country": null,
       "sector": "Construction",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000178256"
     },
     {
       "id": "registry:XHEL:BBG00BP1ZKG5",
@@ -6406,12 +6620,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG00BP1ZKG5",
       "aliases": [
+        "FI4000198031",
         "BBG00BP1ZKG5"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000198031"
     },
     {
       "id": "registry:XHEL:BBG00CP8KSB2",
@@ -6423,12 +6638,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG00CP8KSB2",
       "aliases": [
+        "FI4000197934",
         "BBG00CP8KSB2"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000197934"
     },
     {
       "id": "registry:XHEL:BBG00GPW2ZW1",
@@ -6440,12 +6656,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG00GPW2ZW1",
       "aliases": [
+        "FI4000251897",
         "BBG00GPW2ZW1"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000251897"
     },
     {
       "id": "registry:XHEL:BBG00HPYQLQ7",
@@ -6457,12 +6674,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG00HPYQLQ7",
       "aliases": [
+        "FI4000252127",
         "BBG00HPYQLQ7"
       ],
       "country": null,
       "sector": "Healthcare services",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000252127"
     },
     {
       "id": "registry:XHEL:BBG00J5HF4Z2",
@@ -6474,12 +6692,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG00J5HF4Z2",
       "aliases": [
+        "FI4000283130",
         "BBG00J5HF4Z2"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000283130"
     },
     {
       "id": "registry:XHEL:BBG00K60SBR4",
@@ -6491,12 +6710,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG00K60SBR4",
       "aliases": [
+        "FI4000292438",
         "BBG00K60SBR4"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000292438"
     },
     {
       "id": "registry:XHEL:BBG00K84H3D9",
@@ -6508,12 +6728,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG00K84H3D9",
       "aliases": [
+        "FI4000306873",
         "BBG00K84H3D9"
       ],
       "country": null,
       "sector": "Consumer durables",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000306873"
     },
     {
       "id": "registry:XHEL:BBG00MNZLFQ3",
@@ -6525,12 +6746,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG00MNZLFQ3",
       "aliases": [
+        "FI4000306733",
         "BBG00MNZLFQ3"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000306733"
     },
     {
       "id": "registry:XHEL:BBG00RHC2WZ4",
@@ -6559,12 +6781,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG00ZKTRNY9",
       "aliases": [
+        "FI4000490875",
         "BBG00ZKTRNY9"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000490875"
     },
     {
       "id": "registry:XHEL:BBG00ZN82D08",
@@ -6593,12 +6816,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG0113LH864",
       "aliases": [
+        "FI4000496716",
         "BBG0113LH864"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000496716"
     },
     {
       "id": "registry:XHEL:BBG013PLGN91",
@@ -6610,12 +6834,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG013PLGN91",
       "aliases": [
+        "FI4000513593",
         "BBG013PLGN91"
       ],
       "country": null,
       "sector": "Grid & energy",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000513593"
     },
     {
       "id": "registry:XHEL:BBG013YQWRR3",
@@ -6627,12 +6852,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG013YQWRR3",
       "aliases": [
+        "FI4000512488",
         "BBG013YQWRR3"
       ],
       "country": null,
       "sector": "Environmental services",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000512488"
     },
     {
       "id": "registry:XHEL:BBG016GBNLR2",
@@ -6661,12 +6887,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG018K8P2W4",
       "aliases": [
+        "FI4000519236",
         "BBG018K8P2W4"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000519236"
     },
     {
       "id": "registry:XHEL:BBG01BTQ2173",
@@ -6678,12 +6905,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG01BTQ2173",
       "aliases": [
+        "FI4000508023",
         "BBG01BTQ2173"
       ],
       "country": null,
       "sector": "Mining & minerals",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000508023"
     },
     {
       "id": "registry:XHEL:BBG01JJWZV45",
@@ -6695,12 +6923,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG01JJWZV45",
       "aliases": [
+        "FI4000552526",
         "BBG01JJWZV45"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000552526"
     },
     {
       "id": "registry:XHEL:BBG01MC17LC7",
@@ -6712,12 +6941,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG01MC17LC7",
       "aliases": [
+        "FI4000571054",
         "BBG01MC17LC7"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000571054"
     },
     {
       "id": "registry:XHEL:BBG020MDWY68",
@@ -6729,12 +6959,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG020MDWY68",
       "aliases": [
+        "FI4000598156",
         "BBG020MDWY68"
       ],
       "country": null,
       "sector": "Business services",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000598156"
     },
     {
       "id": "registry:XHEL:BBG02101XZH0",
@@ -6746,12 +6977,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG02101XZH0",
       "aliases": [
+        "FI4000586409",
         "BBG02101XZH0"
       ],
       "country": null,
       "sector": "Industrial investments",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000586409"
     },
     {
       "id": "registry:XHEL:BBG025PS7QP5",
@@ -6763,12 +6995,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXHEL%3ABBG025PS7QP5",
       "aliases": [
+        "FI4000609672",
         "BBG025PS7QP5"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XHEL",
-      "isin": null
+      "isin": "FI4000609672"
     },
     {
       "id": "registry:XOSL:BBG000BDCGZ1",
@@ -6780,12 +7013,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000BDCGZ1",
       "aliases": [
+        "NO0004822503",
         "BBG000BDCGZ1"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0004822503"
     },
     {
       "id": "registry:XOSL:BBG000BGKF87",
@@ -6797,12 +7031,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000BGKF87",
       "aliases": [
+        "NO0003572802",
         "BBG000BGKF87"
       ],
       "country": null,
       "sector": "Industrial investments",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0003572802"
     },
     {
       "id": "registry:XOSL:BBG000BK0DQ5",
@@ -6814,12 +7049,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000BK0DQ5",
       "aliases": [
+        "NO0010631567",
         "BBG000BK0DQ5"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010631567"
     },
     {
       "id": "registry:XOSL:BBG000BPVNF0",
@@ -6831,12 +7067,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000BPVNF0",
       "aliases": [
+        "NO0010215684",
         "BBG000BPVNF0"
       ],
       "country": null,
       "sector": "Shipping & offshore",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010215684"
     },
     {
       "id": "registry:XOSL:BBG000C33229",
@@ -6882,12 +7119,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000CDWVS3",
       "aliases": [
+        "NO0010360266",
         "BBG000CDWVS3"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010360266"
     },
     {
       "id": "registry:XOSL:BBG000CHFBZ9",
@@ -6899,12 +7137,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000CHFBZ9",
       "aliases": [
+        "NO0003087603",
         "BBG000CHFBZ9"
       ],
       "country": null,
       "sector": "Construction",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0003087603"
     },
     {
       "id": "registry:XOSL:BBG000CHPTC4",
@@ -6916,12 +7155,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000CHPTC4",
       "aliases": [
+        "NO0003079709",
         "BBG000CHPTC4"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0003079709"
     },
     {
       "id": "registry:XOSL:BBG000CJSQG9",
@@ -6933,12 +7173,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000CJSQG9",
       "aliases": [
+        "NO0003067902",
         "BBG000CJSQG9"
       ],
       "country": null,
       "sector": "Grid & energy",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0003067902"
     },
     {
       "id": "registry:XOSL:BBG000GWRJ37",
@@ -6950,12 +7191,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000GWRJ37",
       "aliases": [
+        "NO0006390400",
         "BBG000GWRJ37"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0006390400"
     },
     {
       "id": "registry:XOSL:BBG000GZMBS5",
@@ -6967,12 +7209,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000GZMBS5",
       "aliases": [
+        "NO0012555459",
         "BBG000GZMBS5"
       ],
       "country": null,
       "sector": "Construction",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0012555459"
     },
     {
       "id": "registry:XOSL:BBG000JSQ5T6",
@@ -6984,12 +7227,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000JSQ5T6",
       "aliases": [
+        "NO0010014632",
         "BBG000JSQ5T6"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010014632"
     },
     {
       "id": "registry:XOSL:BBG000LW1W12",
@@ -7001,12 +7245,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG000LW1W12",
       "aliases": [
+        "NO0012953720",
         "BBG000LW1W12"
       ],
       "country": null,
       "sector": "Shipping & offshore",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0012953720"
     },
     {
       "id": "registry:XOSL:BBG000QBN055",
@@ -7023,7 +7268,17 @@
       "country": null,
       "sector": "Aquaculture",
       "mic": "XOSL",
-      "isin": null
+      "isin": null,
+      "listingEvents": [
+        {
+          "listingId": "registry:XOSL:BBG000QBN055",
+          "status": "delisted",
+          "mic": "XOSL",
+          "effective": "2026-12-15",
+          "lastTradingDay": "2026-12-14",
+          "source": "https://newsweb.oslobors.no/message/688789"
+        }
+      ]
     },
     {
       "id": "registry:XOSL:BBG0029P0143",
@@ -7035,12 +7290,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG0029P0143",
       "aliases": [
+        "NO0010598683",
         "BBG0029P0143"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010598683"
     },
     {
       "id": "registry:XOSL:BBG003CC3287",
@@ -7052,12 +7308,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG003CC3287",
       "aliases": [
+        "NO0010657505",
         "BBG003CC3287"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010657505"
     },
     {
       "id": "registry:XOSL:BBG006FCV2Q6",
@@ -7069,12 +7326,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG006FCV2Q6",
       "aliases": [
+        "NO0010716582",
         "BBG006FCV2Q6"
       ],
       "country": null,
       "sector": "Shipping & offshore",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010716582"
     },
     {
       "id": "registry:XOSL:BBG007P8KLP3",
@@ -7086,12 +7344,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG007P8KLP3",
       "aliases": [
+        "NO0010633951",
         "BBG007P8KLP3"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010633951"
     },
     {
       "id": "registry:XOSL:BBG008NN03P2",
@@ -7103,12 +7362,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG008NN03P2",
       "aliases": [
+        "NO0010734338",
         "BBG008NN03P2"
       ],
       "country": null,
       "sector": "Construction",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010734338"
     },
     {
       "id": "registry:XOSL:BBG0099WSVD7",
@@ -7120,12 +7380,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG0099WSVD7",
       "aliases": [
+        "NO0010735343",
         "BBG0099WSVD7"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010735343"
     },
     {
       "id": "registry:XOSL:BBG00B45YNW6",
@@ -7137,12 +7398,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00B45YNW6",
       "aliases": [
+        "NO0010743545",
         "BBG00B45YNW6"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010743545"
     },
     {
       "id": "registry:XOSL:BBG00BVLQCB7",
@@ -7154,12 +7416,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00BVLQCB7",
       "aliases": [
+        "NO0010672181",
         "BBG00BVLQCB7"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010672181"
     },
     {
       "id": "registry:XOSL:BBG00HJ3SKM6",
@@ -7171,12 +7434,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00HJ3SKM6",
       "aliases": [
+        "NO0010609662",
         "BBG00HJ3SKM6"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010609662"
     },
     {
       "id": "registry:XOSL:BBG00K64JXC4",
@@ -7188,12 +7452,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00K64JXC4",
       "aliases": [
+        "NO0010816093",
         "BBG00K64JXC4"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010816093"
     },
     {
       "id": "registry:XOSL:BBG00LYL0PB1",
@@ -7205,12 +7470,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00LYL0PB1",
       "aliases": [
+        "NO0012535832",
         "BBG00LYL0PB1"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0012535832"
     },
     {
       "id": "registry:XOSL:BBG00P35HCT3",
@@ -7222,12 +7488,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00P35HCT3",
       "aliases": [
+        "NO0010856511",
         "BBG00P35HCT3"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010856511"
     },
     {
       "id": "registry:XOSL:BBG00P4FBY63",
@@ -7239,12 +7506,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00P4FBY63",
       "aliases": [
+        "NO0010816895",
         "BBG00P4FBY63"
       ],
       "country": null,
       "sector": "Energy producers",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010816895"
     },
     {
       "id": "registry:XOSL:BBG00WYWVWB4",
@@ -7256,12 +7524,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00WYWVWB4",
       "aliases": [
+        "NO0010890965",
         "BBG00WYWVWB4"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010890965"
     },
     {
       "id": "registry:XOSL:BBG00XNPBYR0",
@@ -7273,12 +7542,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00XNPBYR0",
       "aliases": [
+        "NO0010872468",
         "BBG00XNPBYR0"
       ],
       "country": null,
       "sector": "Environmental services",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010872468"
     },
     {
       "id": "registry:XOSL:BBG00Z431YY8",
@@ -7290,12 +7560,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00Z431YY8",
       "aliases": [
+        "NO0010078850",
         "BBG00Z431YY8"
       ],
       "country": null,
       "sector": "Environmental services",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010078850"
     },
     {
       "id": "registry:XOSL:BBG00Z5NB325",
@@ -7324,12 +7595,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00ZDZZ350",
       "aliases": [
+        "NO0010923121",
         "BBG00ZDZZ350"
       ],
       "country": null,
       "sector": "Environmental services",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010923121"
     },
     {
       "id": "registry:XOSL:BBG00ZRYSWB5",
@@ -7341,12 +7613,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG00ZRYSWB5",
       "aliases": [
+        "NO0010951577",
         "BBG00ZRYSWB5"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0010951577"
     },
     {
       "id": "registry:XOSL:BBG011C7K335",
@@ -7358,12 +7631,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG011C7K335",
       "aliases": [
+        "NO0011002586",
         "BBG011C7K335"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0011002586"
     },
     {
       "id": "registry:XOSL:BBG01BYCXZY9",
@@ -7375,12 +7649,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG01BYCXZY9",
       "aliases": [
+        "NO0013698431",
         "BBG01BYCXZY9"
       ],
       "country": null,
       "sector": "Grid & energy",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0013698431"
     },
     {
       "id": "registry:XOSL:BBG01N74YYH2",
@@ -7392,12 +7667,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXOSL%3ABBG01N74YYH2",
       "aliases": [
+        "NO0013219535",
         "BBG01N74YYH2"
       ],
       "country": null,
       "sector": "Grid & energy",
       "mic": "XOSL",
-      "isin": null
+      "isin": "NO0013219535"
     },
     {
       "id": "registry:XSTO:BBG000BB48H2",
@@ -7411,13 +7687,15 @@
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BB48H2",
       "aliases": [
         "HUSQVARNA AB-A SHS",
+        "SE0001662222",
         "BBG000BB28Z4",
+        "SE0001662230",
         "BBG000BB48H2"
       ],
       "country": null,
       "sector": "Consumer durables",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0001662230"
     },
     {
       "id": "registry:XSTO:BBG000BBZWR4",
@@ -7429,12 +7707,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BBZWR4",
       "aliases": [
+        "SE0020356970",
         "BBG000BBZWR4"
       ],
       "country": null,
       "sector": "Consumer discretionary",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0020356970"
     },
     {
       "id": "registry:XSTO:BBG000BC0YZ7",
@@ -7448,6 +7727,7 @@
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BC0YZ7",
       "aliases": [
         "ELECTROLUX AB-B",
+        "SE0016589188",
         "BBG000BC1188",
         "BBG000BC0YZ7"
       ],
@@ -7483,12 +7763,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BDSFG7",
       "aliases": [
+        "SE0000170375",
         "BBG000BDSFG7"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000170375"
     },
     {
       "id": "registry:XSTO:BBG000BF1X54",
@@ -7500,12 +7781,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BF1X54",
       "aliases": [
+        "SE0008321608",
         "BBG000BF1X54"
       ],
       "country": null,
       "sector": "Industrial investments",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0008321608"
     },
     {
       "id": "registry:XSTO:BBG000BGD8Q1",
@@ -7519,13 +7801,15 @@
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BGD8Q1",
       "aliases": [
         "SSAB AB-A SHARES",
+        "SE0000171100",
         "BBG006X0TY67",
+        "SE0000120669",
         "BBG000BGD8Q1"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000120669"
     },
     {
       "id": "registry:XSTO:BBG000BGK0K6",
@@ -7554,12 +7838,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BGRY70",
       "aliases": [
+        "SE0007100581",
         "BBG000BGRY70"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0007100581"
     },
     {
       "id": "registry:XSTO:BBG000BGX3S8",
@@ -7571,12 +7856,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BGX3S8",
       "aliases": [
+        "SE0017769995",
         "BBG000BGX3S8"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0017769995"
     },
     {
       "id": "registry:XSTO:BBG000BHFT09",
@@ -7588,12 +7874,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BHFT09",
       "aliases": [
+        "SE0000115107",
         "BBG000BHFT09"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000115107"
     },
     {
       "id": "registry:XSTO:BBG000BHPFZ0",
@@ -7605,12 +7892,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BHPFZ0",
       "aliases": [
+        "SE0000188518",
         "BBG000BHPFZ0"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000188518"
     },
     {
       "id": "registry:XSTO:BBG000BHRPV0",
@@ -7624,13 +7912,15 @@
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BHRPV0",
       "aliases": [
         "RATOS AB-B SHS",
+        "SE0000111940",
         "BBG000BF20X4",
+        "SE0000191090",
         "BBG000BHRPV0"
       ],
       "country": null,
       "sector": "Industrial investments",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000191090"
     },
     {
       "id": "registry:XSTO:BBG000BHRR37",
@@ -7642,12 +7932,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BHRR37",
       "aliases": [
+        "SE0005999836",
         "BBG000BHRR37"
       ],
       "country": null,
       "sector": "Construction",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0005999836"
     },
     {
       "id": "registry:XSTO:BBG000BHRWB7",
@@ -7659,12 +7950,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BHRWB7",
       "aliases": [
+        "SE0000122657",
         "BBG000BHRWB7"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000122657"
     },
     {
       "id": "registry:XSTO:BBG000BHYWQ3",
@@ -7676,12 +7968,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BHYWQ3",
       "aliases": [
+        "SE0002626861",
         "BBG000BHYWQ3"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0002626861"
     },
     {
       "id": "registry:XSTO:BBG000BJ94K5",
@@ -7693,12 +7986,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BJ94K5",
       "aliases": [
+        "SE0015949748",
         "BBG000BJ94K5"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0015949748"
     },
     {
       "id": "registry:XSTO:BBG000BK7GN4",
@@ -7710,12 +8004,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BK7GN4",
       "aliases": [
+        "SE0011090547",
         "BBG000BK7GN4"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0011090547"
     },
     {
       "id": "registry:XSTO:BBG000BM0LT0",
@@ -7744,12 +8039,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BMQJ99",
       "aliases": [
+        "SE0001824004",
         "BBG000BMQJ99"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0001824004"
     },
     {
       "id": "registry:XSTO:BBG000BQ6VS4",
@@ -7763,13 +8059,15 @@
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BQ6VS4",
       "aliases": [
         "HOLMEN AB-B SHARES",
+        "SE0011090018",
         "BBG000BPMSL2",
+        "SE0011090000",
         "BBG000BQ6VS4"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0011090000"
     },
     {
       "id": "registry:XSTO:BBG000BQG7Y9",
@@ -7781,12 +8079,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BQG7Y9",
       "aliases": [
+        "SE0000396061",
         "BBG000BQG7Y9"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000396061"
     },
     {
       "id": "registry:XSTO:BBG000BRF9X5",
@@ -7798,12 +8097,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BRF9X5",
       "aliases": [
+        "SE0009697220",
         "BBG000BRF9X5"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0009697220"
     },
     {
       "id": "registry:XSTO:BBG000BRTH80",
@@ -7815,12 +8115,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BRTH80",
       "aliases": [
+        "SE0012257970",
         "BBG000BRTH80"
       ],
       "country": null,
       "sector": "Industrial investments",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0012257970"
     },
     {
       "id": "registry:XSTO:BBG000BRX5Y2",
@@ -7832,12 +8133,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BRX5Y2",
       "aliases": [
+        "SE0000379190",
         "BBG000BRX5Y2"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000379190"
     },
     {
       "id": "registry:XSTO:BBG000BS1TV6",
@@ -7849,12 +8151,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BS1TV6",
       "aliases": [
+        "SE0022419784",
         "BBG000BS1TV6"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0022419784"
     },
     {
       "id": "registry:XSTO:BBG000BTT7H8",
@@ -7866,12 +8169,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BTT7H8",
       "aliases": [
+        "SE0000806994",
         "BBG000BTT7H8"
       ],
       "country": null,
       "sector": "Construction",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000806994"
     },
     {
       "id": "registry:XSTO:BBG000BV5823",
@@ -7883,12 +8187,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BV5823",
       "aliases": [
+        "SE0001852419",
         "BBG000BV5823"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0001852419"
     },
     {
       "id": "registry:XSTO:BBG000BVGQJ3",
@@ -7900,12 +8205,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BVGQJ3",
       "aliases": [
+        "SE0000418923",
         "BBG000BVGQJ3"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000418923"
     },
     {
       "id": "registry:XSTO:BBG000BY26C3",
@@ -7917,12 +8223,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BY26C3",
       "aliases": [
+        "SE0000567752",
         "BBG000BY26C3"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000567752"
     },
     {
       "id": "registry:XSTO:BBG000BZ1ZH2",
@@ -7934,12 +8241,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000BZ1ZH2",
       "aliases": [
+        "SE0000862997",
         "BBG000BZ1ZH2"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000862997"
     },
     {
       "id": "registry:XSTO:BBG000C2P138",
@@ -7951,12 +8259,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000C2P138",
       "aliases": [
+        "SE0000584948",
         "BBG000C2P138"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000584948"
     },
     {
       "id": "registry:XSTO:BBG000CBWT57",
@@ -7968,12 +8277,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000CBWT57",
       "aliases": [
+        "SE0000391716",
         "BBG000CBWT57"
       ],
       "country": null,
       "sector": "Industrial investments",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000391716"
     },
     {
       "id": "registry:XSTO:BBG000CC2CD6",
@@ -7985,12 +8295,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000CC2CD6",
       "aliases": [
+        "SE0006993770",
         "BBG000CC2CD6"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0006993770"
     },
     {
       "id": "registry:XSTO:BBG000CDZP94",
@@ -8002,12 +8313,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000CDZP94",
       "aliases": [
+        "SE0007074281",
         "BBG000CDZP94"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0007074281"
     },
     {
       "id": "registry:XSTO:BBG000CLKT12",
@@ -8019,12 +8331,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000CLKT12",
       "aliases": [
+        "SE0002110064",
         "BBG000CLKT12"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0002110064"
     },
     {
       "id": "registry:XSTO:BBG000CQN8Q7",
@@ -8036,12 +8349,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000CQN8Q7",
       "aliases": [
+        "SE0000671711",
         "BBG000CQN8Q7"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000671711"
     },
     {
       "id": "registry:XSTO:BBG000CT59T6",
@@ -8053,12 +8367,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000CT59T6",
       "aliases": [
+        "SE0016609499",
         "BBG000CT59T6"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0016609499"
     },
     {
       "id": "registry:XSTO:BBG000D22JB4",
@@ -8070,12 +8385,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000D22JB4",
       "aliases": [
+        "SE0014990966",
         "BBG000D22JB4"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0014990966"
     },
     {
       "id": "registry:XSTO:BBG000D22MJ9",
@@ -8087,12 +8403,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000D22MJ9",
       "aliases": [
+        "SE0014781795",
         "BBG000D22MJ9"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0014781795"
     },
     {
       "id": "registry:XSTO:BBG000DBNNQ6",
@@ -8104,12 +8421,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000DBNNQ6",
       "aliases": [
+        "SE0000936478",
         "BBG000DBNNQ6"
       ],
       "country": null,
       "sector": "Banks & insurance",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000936478"
     },
     {
       "id": "registry:XSTO:BBG000DQ7TV2",
@@ -8138,12 +8456,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000F8R023",
       "aliases": [
+        "SE0002402701",
         "BBG000F8R023"
       ],
       "country": null,
       "sector": "Business services",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0002402701"
     },
     {
       "id": "registry:XSTO:BBG000FF9BP8",
@@ -8155,12 +8474,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000FF9BP8",
       "aliases": [
+        "SE0022062196",
         "BBG000FF9BP8"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0022062196"
     },
     {
       "id": "registry:XSTO:BBG000GMMB77",
@@ -8172,12 +8492,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000GMMB77",
       "aliases": [
+        "SE0001664707",
         "BBG000GMMB77"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0001664707"
     },
     {
       "id": "registry:XSTO:BBG000GY6VC9",
@@ -8189,12 +8510,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000GY6VC9",
       "aliases": [
+        "SE0022726485",
         "BBG000GY6VC9"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0022726485"
     },
     {
       "id": "registry:XSTO:BBG000HL0165",
@@ -8206,12 +8528,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000HL0165",
       "aliases": [
+        "SE0011337708",
         "BBG000HL0165"
       ],
       "country": null,
       "sector": "Consumer staples",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0011337708"
     },
     {
       "id": "registry:XSTO:BBG000LCKCM6",
@@ -8223,12 +8546,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000LCKCM6",
       "aliases": [
+        "SE0000202624",
         "BBG000LCKCM6"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000202624"
     },
     {
       "id": "registry:XSTO:BBG000LKHWQ4",
@@ -8240,12 +8564,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000LKHWQ4",
       "aliases": [
+        "SE0000683484",
         "BBG000LKHWQ4"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000683484"
     },
     {
       "id": "registry:XSTO:BBG000M3HZX6",
@@ -8257,12 +8582,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000M3HZX6",
       "aliases": [
+        "SE0000667925",
         "BBG000M3HZX6"
       ],
       "country": null,
       "sector": "Telecommunications",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000667925"
     },
     {
       "id": "registry:XSTO:BBG000PKP8L9",
@@ -8274,12 +8600,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000PKP8L9",
       "aliases": [
+        "SE0001634262",
         "BBG000PKP8L9"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0001634262"
     },
     {
       "id": "registry:XSTO:BBG000PL0745",
@@ -8291,12 +8618,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000PL0745",
       "aliases": [
+        "SE0000123671",
         "BBG000PL0745"
       ],
       "country": null,
       "sector": "Construction",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0000123671"
     },
     {
       "id": "registry:XSTO:BBG000QB05C1",
@@ -8308,12 +8636,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG000QB05C1",
       "aliases": [
+        "SE0001515552",
         "BBG000QB05C1"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0001515552"
     },
     {
       "id": "registry:XSTO:BBG00193BR09",
@@ -8325,12 +8654,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00193BR09",
       "aliases": [
+        "SE0006543344",
         "BBG00193BR09"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0006543344"
     },
     {
       "id": "registry:XSTO:BBG001PJBHW3",
@@ -8342,12 +8672,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG001PJBHW3",
       "aliases": [
+        "SE0003849223",
         "BBG001PJBHW3"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0003849223"
     },
     {
       "id": "registry:XSTO:BBG002HB9BH0",
@@ -8359,12 +8690,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG002HB9BH0",
       "aliases": [
+        "SE0015949201",
         "BBG002HB9BH0"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0015949201"
     },
     {
       "id": "registry:XSTO:BBG0035ZSQZ4",
@@ -8393,12 +8725,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG005HH07P9",
       "aliases": [
+        "SE0005497732",
         "BBG005HH07P9"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0005497732"
     },
     {
       "id": "registry:XSTO:BBG0060MG5G1",
@@ -8410,12 +8743,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG0060MG5G1",
       "aliases": [
+        "SE0025010671",
         "BBG0060MG5G1"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0025010671"
     },
     {
       "id": "registry:XSTO:BBG0077PSKF0",
@@ -8427,12 +8761,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG0077PSKF0",
       "aliases": [
+        "SE0006288015",
         "BBG0077PSKF0"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0006288015"
     },
     {
       "id": "registry:XSTO:BBG007NFV689",
@@ -8444,12 +8779,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG007NFV689",
       "aliases": [
+        "SE0006342333",
         "BBG007NFV689"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0006342333"
     },
     {
       "id": "registry:XSTO:BBG0088M4LQ6",
@@ -8461,12 +8797,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG0088M4LQ6",
       "aliases": [
+        "SE0012673267",
         "BBG0088M4LQ6"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0012673267"
     },
     {
       "id": "registry:XSTO:BBG008GYC6L0",
@@ -8495,12 +8832,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG009BVVJC0",
       "aliases": [
+        "SE0007158829",
         "BBG009BVVJC0"
       ],
       "country": null,
       "sector": "Business services",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0007158829"
     },
     {
       "id": "registry:XSTO:BBG009CB8V14",
@@ -8512,12 +8850,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG009CB8V14",
       "aliases": [
+        "SE0007158910",
         "BBG009CB8V14"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0007158910"
     },
     {
       "id": "registry:XSTO:BBG00B0DSW69",
@@ -8529,12 +8868,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00B0DSW69",
       "aliases": [
+        "SE0016101844",
         "BBG00B0DSW69"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0016101844"
     },
     {
       "id": "registry:XSTO:BBG00B2GTWX9",
@@ -8546,12 +8886,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00B2GTWX9",
       "aliases": [
+        "SE0007491303",
         "BBG00B2GTWX9"
       ],
       "country": null,
       "sector": "Construction",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0007491303"
     },
     {
       "id": "registry:XSTO:BBG00BDZ85J3",
@@ -8563,12 +8904,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00BDZ85J3",
       "aliases": [
+        "SE0007691613",
         "BBG00BDZ85J3"
       ],
       "country": null,
       "sector": "Consumer durables",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0007691613"
     },
     {
       "id": "registry:XSTO:BBG00CDXJ7Y3",
@@ -8580,12 +8922,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00CDXJ7Y3",
       "aliases": [
+        "SE0014401378",
         "BBG00CDXJ7Y3"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0014401378"
     },
     {
       "id": "registry:XSTO:BBG00CTZF2G6",
@@ -8597,12 +8940,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00CTZF2G6",
       "aliases": [
+        "SE0008294953",
         "BBG00CTZF2G6"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0008294953"
     },
     {
       "id": "registry:XSTO:BBG00D0Q4DZ2",
@@ -8614,12 +8958,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00D0Q4DZ2",
       "aliases": [
+        "SE0007897079",
         "BBG00D0Q4DZ2"
       ],
       "country": null,
       "sector": "Business services",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0007897079"
     },
     {
       "id": "registry:XSTO:BBG00D1P2JY3",
@@ -8631,12 +8976,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00D1P2JY3",
       "aliases": [
+        "SE0008374383",
         "BBG00D1P2JY3"
       ],
       "country": null,
       "sector": null,
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0008374383"
     },
     {
       "id": "registry:XSTO:BBG00F5R5G37",
@@ -8648,12 +8994,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00F5R5G37",
       "aliases": [
+        "SE0031315098",
         "BBG00F5R5G37"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0031315098"
     },
     {
       "id": "registry:XSTO:BBG00F6NXGJ7",
@@ -8665,12 +9012,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00F6NXGJ7",
       "aliases": [
+        "SE0009161052",
         "BBG00F6NXGJ7"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0009161052"
     },
     {
       "id": "registry:XSTO:BBG00G6Q7WG5",
@@ -8682,12 +9030,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00G6Q7WG5",
       "aliases": [
+        "SE0009216278",
         "BBG00G6Q7WG5"
       ],
       "country": null,
       "sector": "Consumer durables",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0009216278"
     },
     {
       "id": "registry:XSTO:BBG00G90FCF5",
@@ -8699,12 +9048,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00G90FCF5",
       "aliases": [
+        "SE0009663826",
         "BBG00G90FCF5"
       ],
       "country": null,
       "sector": "Healthcare services",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0009663826"
     },
     {
       "id": "registry:XSTO:BBG00GBNWL72",
@@ -8716,12 +9066,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00GBNWL72",
       "aliases": [
+        "SE0009269467",
         "BBG00GBNWL72"
       ],
       "country": null,
       "sector": "Consumer discretionary",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0009269467"
     },
     {
       "id": "registry:XSTO:BBG00GM92TM0",
@@ -8733,12 +9084,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00GM92TM0",
       "aliases": [
+        "SE0017483506",
         "BBG00GM92TM0"
       ],
       "country": null,
       "sector": "Construction",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0017483506"
     },
     {
       "id": "registry:XSTO:BBG00GNN0V81",
@@ -8750,12 +9102,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00GNN0V81",
       "aliases": [
+        "SE0009888738",
         "BBG00GNN0V81"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0009888738"
     },
     {
       "id": "registry:XSTO:BBG00GV10D71",
@@ -8769,6 +9122,7 @@
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00GV10D71",
       "aliases": [
         "ESSITY AKTIEBOLAG-B",
+        "SE0009922164",
         "BBG00GV10DH0",
         "BBG00GV10D71"
       ],
@@ -8787,12 +9141,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00GVM2L02",
       "aliases": [
+        "SE0018013658",
         "BBG00GVM2L02"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0018013658"
     },
     {
       "id": "registry:XSTO:BBG00HVQ6XD7",
@@ -8804,12 +9159,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00HVQ6XD7",
       "aliases": [
+        "SE0010323311",
         "BBG00HVQ6XD7"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0010323311"
     },
     {
       "id": "registry:XSTO:BBG00J5L6CQ5",
@@ -8821,12 +9177,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00J5L6CQ5",
       "aliases": [
+        "SE0010520106",
         "BBG00J5L6CQ5"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0010520106"
     },
     {
       "id": "registry:XSTO:BBG00J6JF3J7",
@@ -8838,12 +9195,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00J6JF3J7",
       "aliases": [
+        "SE0010468116",
         "BBG00J6JF3J7"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0010468116"
     },
     {
       "id": "registry:XSTO:BBG00K665G31",
@@ -8855,12 +9213,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00K665G31",
       "aliases": [
+        "SE0010832204",
         "BBG00K665G31"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0010832204"
     },
     {
       "id": "registry:XSTO:BBG00KB13LB8",
@@ -8872,12 +9231,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00KB13LB8",
       "aliases": [
+        "SE0010948588",
         "BBG00KB13LB8"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0010948588"
     },
     {
       "id": "registry:XSTO:BBG00KXBQPV6",
@@ -8889,12 +9249,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00KXBQPV6",
       "aliases": [
+        "SE0017160773",
         "BBG00KXBQPV6"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0017160773"
     },
     {
       "id": "registry:XSTO:BBG00MJLWLZ4",
@@ -8906,12 +9267,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00MJLWLZ4",
       "aliases": [
+        "SE0025420714",
         "BBG00MJLWLZ4"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0025420714"
     },
     {
       "id": "registry:XSTO:BBG00NKG5HL5",
@@ -8923,12 +9285,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00NKG5HL5",
       "aliases": [
+        "SE0012324226",
         "BBG00NKG5HL5"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0012324226"
     },
     {
       "id": "registry:XSTO:BBG00S8Y04V2",
@@ -8940,12 +9303,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00S8Y04V2",
       "aliases": [
+        "SE0013747870",
         "BBG00S8Y04V2"
       ],
       "country": null,
       "sector": "Consumer durables",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0013747870"
     },
     {
       "id": "registry:XSTO:BBG00VPLYPT3",
@@ -8957,12 +9321,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00VPLYPT3",
       "aliases": [
+        "SE0014428835",
         "BBG00VPLYPT3"
       ],
       "country": null,
       "sector": "Industrial investments",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0014428835"
     },
     {
       "id": "registry:XSTO:BBG00YCNW1R4",
@@ -8974,12 +9339,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00YCNW1R4",
       "aliases": [
+        "SE0015221684",
         "BBG00YCNW1R4"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0015221684"
     },
     {
       "id": "registry:XSTO:BBG00ZL78BL7",
@@ -8991,12 +9357,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00ZL78BL7",
       "aliases": [
+        "SE0015657788",
         "BBG00ZL78BL7"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0015657788"
     },
     {
       "id": "registry:XSTO:BBG00ZYVMKP0",
@@ -9008,12 +9375,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG00ZYVMKP0",
       "aliases": [
+        "SE0015671995",
         "BBG00ZYVMKP0"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0015671995"
     },
     {
       "id": "registry:XSTO:BBG0118K5KK1",
@@ -9025,12 +9393,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG0118K5KK1",
       "aliases": [
+        "SE0015961404",
         "BBG0118K5KK1"
       ],
       "country": null,
       "sector": "Technology & software",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0015961404"
     },
     {
       "id": "registry:XSTO:BBG0118T7X95",
@@ -9042,12 +9411,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG0118T7X95",
       "aliases": [
+        "SE0015962485",
         "BBG0118T7X95"
       ],
       "country": null,
       "sector": "Consumer discretionary",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0015962485"
     },
     {
       "id": "registry:XSTO:BBG011BZQT95",
@@ -9059,12 +9429,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG011BZQT95",
       "aliases": [
+        "SE0015960935",
         "BBG011BZQT95"
       ],
       "country": null,
       "sector": "Media & entertainment",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0015960935"
     },
     {
       "id": "registry:XSTO:BBG012Q9GH92",
@@ -9093,12 +9464,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG01836R8F1",
       "aliases": [
+        "SE0017769847",
         "BBG01836R8F1"
       ],
       "country": null,
       "sector": "Industry & defence",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0017769847"
     },
     {
       "id": "registry:XSTO:BBG019CG5BR1",
@@ -9110,12 +9482,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG019CG5BR1",
       "aliases": [
+        "SE0017615644",
         "BBG019CG5BR1"
       ],
       "country": null,
       "sector": "Materials",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0017615644"
     },
     {
       "id": "registry:XSTO:BBG01N36R6V4",
@@ -9127,12 +9500,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG01N36R6V4",
       "aliases": [
+        "SE0022062055",
         "BBG01N36R6V4"
       ],
       "country": null,
       "sector": "Property",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0022062055"
     },
     {
       "id": "registry:XSTO:BBG01R0WBNP8",
@@ -9144,12 +9518,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG01R0WBNP8",
       "aliases": [
+        "SE0023313762",
         "BBG01R0WBNP8"
       ],
       "country": null,
       "sector": "Retail",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0023313762"
     },
     {
       "id": "registry:XSTO:BBG01SNLMLD0",
@@ -9161,12 +9536,13 @@
       "members": [],
       "profile": "company-preview.html?id=registry%3AXSTO%3ABBG01SNLMLD0",
       "aliases": [
+        "SE0024171458",
         "BBG01SNLMLD0"
       ],
       "country": null,
       "sector": "Pharma & medtech",
       "mic": "XSTO",
-      "isin": null
+      "isin": "SE0024171458"
     },
     {
       "id": "unlisted:1x",
@@ -9529,6 +9905,24 @@
       "sector": "Pharma & medtech",
       "mic": null,
       "isin": null
+    },
+    {
+      "id": "unlisted:wayve-technologies",
+      "name": "WAYVE TECHNOLOGIES LTD",
+      "kind": "unlisted",
+      "listingIds": [],
+      "members": [
+        "entity:GB:10924127"
+      ],
+      "profile": "company-preview.html?id=unlisted%3Awayve-technologies",
+      "aliases": [
+        "WAYVE TECHNOLOGIES"
+      ],
+      "country": "GB",
+      "sector": "Automotive",
+      "mic": null,
+      "isin": null
     }
-  ]
+  ],
+  "listingEventsVersion": 1
 }

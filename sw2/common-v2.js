@@ -140,7 +140,7 @@ export function quoteLink(u) {
 
 export function eodRows(d) {
   const by = new Map();
-  for (const [doc, src] of [[d.ms, "Marketstack"], [d.cb, "Cboe Europe"]]) for (const r of doc?.rows || []) {
+  for (const [doc, src] of [[d.ms, "Marketstack"], [d.en, "Euronext"], [d.us, "Tiingo"], [d.no, "EODHD"], [d.as, "Naver Finance"], [d.ca, "TMX Money"], [d.hr, "Zagreb Stock Exchange"], [d.ni, "NSE"], [d.cb, "Cboe Europe"]]) for (const r of doc?.rows || []) {
     if (!priced(r) || typeof r.listingId !== "string" || (src === "Cboe Europe" && r.date !== doc.session)) continue;
     const o = by.get(r.listingId);
     if (!o || o.date < r.date) by.set(r.listingId, { ...r, src, previous: priorClose(r) });
@@ -164,6 +164,20 @@ export function eodRows(d) {
 /** One line on where an end-of-day close comes from. */
 export const eodNote = (r) => r?.reference
   ? "Individual daily observation from the Stockwatch share-class feed (Yahoo Finance). It may change during trading."
+  : r?.src === "NSE"
+  ? "Official closing price from NSE (source: National Stock Exchange of India). Collected once a day. Not a live quote."
+  : r?.src === "Zagreb Stock Exchange"
+  ? "Closing price from the Zagreb Stock Exchange (source: Zagreb Stock Exchange). Collected once a day. Not a live quote."
+  : r?.src === "TMX Money"
+  ? "End-of-day close from TMX Money (source: TMX Group). Collected once a day. Not a live quote."
+  : r?.src === "Naver Finance"
+  ? "End-of-day close from Naver Finance (source: Naver Finance). Collected once a day. Not a live quote."
+  : r?.src === "EODHD"
+  ? "End-of-day close from EODHD (source: EODHD). Collected once a day. Not a live quote."
+  : r?.src === "Tiingo"
+  ? "End-of-day close from Tiingo (source: Tiingo). Collected once a day. Not a live quote."
+  : r?.src === "Euronext"
+  ? "Official closing price from Euronext (source: Euronext). Collected once a day. Not a live quote."
   : r?.src === "Cboe Europe"
   ? "End-of-day close on Cboe Europe (source: Cboe Europe). Cboe's close for this listing, not the primary exchange's official close. Not a live quote."
   : "End-of-day close from Marketstack. This listing is refreshed about every 3–4 weeks (free plan), so the close can be weeks old. Not a live quote.";

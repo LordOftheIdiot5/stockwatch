@@ -1,12 +1,422 @@
 {
  "schemaVersion": 1,
  "dataset": "esef-annual-fundamentals",
- "asOf": "2026-12-16",
- "generated": "2026-12-16T00:30:36Z",
+ "asOf": "2026-12-24",
+ "generated": "2026-12-24T02:57:48Z",
  "source": "https://filings.xbrl.org/",
  "sourceTerms": "filings.xbrl.org (XBRL International): its About page states there are no restrictions on how the data can be used.",
  "notice": "Annual figures as tagged by each company in its ESEF annual report (IFRS), taken from filings.xbrl.org. Only facts without extra dimensions are used, and a figure is kept only when every version of the report agrees. Whether a figure is the group (consolidated) total is not independently verified. The listing-to-company match is an exact ISIN, market and FIGI join to the issuer's LEI, not reviewed by a person. Not investment advice.",
  "companies": [
+  {
+   "listingIds": [
+    "ref:XAMS:ASM"
+   ],
+   "issuerLei": "7245001I22ND6ZFHX623",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "5337000000.0",
+    "cash": "1026900000.0",
+    "equity": "4005800000.0",
+    "liabilities": "1331300000.0",
+    "operatingCashFlow": "1060900000.0",
+    "operatingIncome": "938000000.0",
+    "parentNetIncome": "723700000.0",
+    "revenueFromContracts": "3173200000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/7245001I22ND6ZFHX623-2025-12-31-ESEF-NL-0",
+     "published": "2026-03-13",
+     "available": "2026-03-13"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XAMS:BESI"
+   ],
+   "issuerLei": "7245007A1YFLI2GNYX06",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "1113747000.0",
+    "cash": "372986000.0",
+    "equity": "416397000.0",
+    "netIncome": "131641000.0",
+    "operatingCashFlow": "178141000.0",
+    "operatingIncome": "173056000.0",
+    "parentEquity": "416397000.0",
+    "revenueFromContracts": "591331000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/7245007A1YFLI2GNYX06-2025-12-31-ESEF-NL-0",
+     "published": "2026-02-27",
+     "available": "2026-02-27"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XAMS:INGA"
+   ],
+   "issuerLei": "549300NYKK9MWM7GGW15",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "1054405000000.0",
+    "cash": "54148000000.0",
+    "equity": "50953000000.0",
+    "liabilities": "1003452000000.0",
+    "netIncome": "6602000000.0",
+    "operatingCashFlow": "-6380000000.0",
+    "parentEquity": "49698000000.0",
+    "parentNetIncome": "6327000000.0",
+    "revenue": "23035000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/549300NYKK9MWM7GGW15-2025-12-31-ESEF-NL-0",
+     "published": "2026-02-26",
+     "available": "2026-02-26"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XCSE:DANSKE"
+   ],
+   "issuerLei": "MAES062Z21O4RZ2U7M96",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "DKK",
+   "metrics": {
+    "assets": "3753911000000.0",
+    "cash": "250326000000.0",
+    "equity": "181162000000.0",
+    "insuranceRevenue": "6210000000.0",
+    "liabilities": "3572749000000.0",
+    "netIncome": "23037000000.0",
+    "operatingCashFlow": "22555000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/MAES062Z21O4RZ2U7M96-2025-12-31-ESEF-NO-0",
+     "published": "2026-02-05",
+     "available": "2026-02-05"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XHEL:FORTUM"
+   ],
+   "issuerLei": "635400IUIZZIUJSAMF76",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "16444000000.0",
+    "cash": "2903000000.0",
+    "equity": "8620000000.0",
+    "liabilities": "7824000000.0",
+    "netIncome": "763000000.0",
+    "operatingIncome": "939000000.0",
+    "parentEquity": "8539000000.0",
+    "revenue": "4989000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/635400IUIZZIUJSAMF76-2025-12-31-ESEF-FI-0",
+     "published": "2026-02-12",
+     "available": "2026-02-12"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XHEL:NESTE"
+   ],
+   "issuerLei": "5493009GY1X8GQ66AM14",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "15749000000.0",
+    "cash": "1367000000.0",
+    "equity": "7314000000.0",
+    "liabilities": "8435000000.0",
+    "netIncome": "144000000.0",
+    "operatingCashFlow": "1747000000.0",
+    "operatingIncome": "503000000.0",
+    "parentEquity": "7314000000.0",
+    "parentNetIncome": "144000000.0",
+    "revenue": "19016000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/5493009GY1X8GQ66AM14-2025-12-31-ESEF-FI-0",
+     "published": "2026-03-03",
+     "available": "2026-03-03"
+    },
+    {
+     "url": "https://filings.xbrl.org/filing/5493009GY1X8GQ66AM14-2025-12-31-ESEF-FI-1",
+     "published": "2026-03-03",
+     "available": "2026-03-03"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XHEL:NOKIA"
+   ],
+   "issuerLei": "549300A0JPRWG1KI7U06",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "37597000000.0",
+    "cash": "5462000000.0",
+    "equity": "21058000000.0",
+    "liabilities": "16539000000.0",
+    "netIncome": "660000000.0",
+    "operatingCashFlow": "2071000000.0",
+    "operatingIncome": "885000000.0",
+    "parentEquity": "20967000000.0",
+    "parentNetIncome": "651000000.0",
+    "revenueFromContracts": "19889000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/549300A0JPRWG1KI7U06-2025-12-31-ESEF-FI-0",
+     "published": "2026-03-05",
+     "available": "2026-03-05"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XHEL:SAMPO"
+   ],
+   "issuerLei": "743700UF3RL386WIDA22",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "25723000000.0",
+    "cash": "1319000000.0",
+    "equity": "8092000000.0",
+    "insuranceRevenue": "10272000000.0",
+    "liabilities": "17631000000.0",
+    "netIncome": "1998000000.0",
+    "operatingCashFlow": "1759000000.0",
+    "parentNetIncome": "1998000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/743700UF3RL386WIDA22-2025-12-31-ESEF-FI-0",
+     "published": "2026-03-18",
+     "available": "2026-03-18"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XHEL:STERV"
+   ],
+   "issuerLei": "7437000ZP669LKUTZ738",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "19059000000.0",
+    "cash": "1212000000.0",
+    "equity": "10649000000.0",
+    "liabilities": "8410000000.0",
+    "netIncome": "686000000.0",
+    "operatingCashFlow": "645000000.0",
+    "operatingIncome": "942000000.0",
+    "parentEquity": "10796000000.0",
+    "parentNetIncome": "695000000.0",
+    "revenue": "9326000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/7437000ZP669LKUTZ738-2025-12-31-ESEF-FI-0",
+     "published": "2026-02-12",
+     "available": "2026-02-12"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XHEL:UPM"
+   ],
+   "issuerLei": "213800EC6PW5VU4J9U64",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "17532000000.0",
+    "cash": "715000000.0",
+    "equity": "10335000000.0",
+    "liabilities": "7197000000.0",
+    "netIncome": "491000000.0",
+    "operatingCashFlow": "1405000000.0",
+    "operatingIncome": "749000000.0",
+    "parentEquity": "10001000000.0",
+    "parentNetIncome": "480000000.0",
+    "revenueFromContracts": "9656000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/213800EC6PW5VU4J9U64-2025-12-31-ESEF-FI-0",
+     "published": "2026-03-04",
+     "available": "2026-03-04"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XPAR:SAN"
+   ],
+   "issuerLei": "549300E9PC51EN656011",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "126805000000.0",
+    "cash": "7657000000.0",
+    "equity": "71710000000.0",
+    "netIncome": "7851000000.0",
+    "operatingCashFlow": "10750000000.0",
+    "operatingIncome": "6344000000.0",
+    "parentEquity": "71376000000.0",
+    "parentNetIncome": "7813000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/549300E9PC51EN656011-2025-12-31-ESEF-FR-0",
+     "published": "2026-02-17",
+     "available": "2026-02-17"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XPAR:SU"
+   ],
+   "issuerLei": "969500A1YF1XUYYXS284",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "62504000000.0",
+    "cash": "4634000000.0",
+    "equity": "24455000000.0",
+    "netIncome": "4351000000.0",
+    "operatingCashFlow": "6131000000.0",
+    "operatingIncome": "6699000000.0",
+    "parentEquity": "24199000000.0",
+    "parentNetIncome": "4163000000.0",
+    "revenueFromContracts": "40152000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/969500A1YF1XUYYXS284-2025-12-31-ESEF-FR-0",
+     "published": "2026-03-27",
+     "available": "2026-03-27"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XSTO:ALFA"
+   ],
+   "issuerLei": "549300UCKT2UK88AG251",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "SEK",
+   "metrics": {
+    "assets": "98161000000.0",
+    "cash": "7124000000.0",
+    "equity": "43753000000.0",
+    "liabilities": "54408000000.0",
+    "netIncome": "8322000000.0",
+    "operatingCashFlow": "9166000000.0",
+    "operatingIncome": "11749000000.0",
+    "parentEquity": "43409000000.0",
+    "parentNetIncome": "8272000000.0",
+    "revenue": "69674000000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/549300UCKT2UK88AG251-2025-12-31-ESEF-SE-0",
+     "published": "2026-03-25",
+     "available": "2026-03-25"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "ref:XSTO:EQT"
+   ],
+   "issuerLei": "213800U7P9GOIRKCTB34",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "11368000000.0",
+    "cash": "978600000.0",
+    "equity": "7513900000.0",
+    "liabilities": "3854100000.0",
+    "netIncome": "727800000.0",
+    "operatingCashFlow": "430300000.0",
+    "operatingIncome": "952800000.0",
+    "parentEquity": "7513900000.0",
+    "parentNetIncome": "727800000.0",
+    "revenue": "2632400000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/213800U7P9GOIRKCTB34-2025-12-31-ESEF-SE-0",
+     "published": "2026-03-23",
+     "available": "2026-03-23"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
   {
    "listingIds": [
     "registry:XCSE:BBG000BCZ3D1"
@@ -147,6 +557,11 @@
      "url": "https://filings.xbrl.org/filing/5299008W2A69WX355710-2026-09-30-ESEF-DK-0",
      "published": null,
      "available": "2026-11-11"
+    },
+    {
+     "url": "https://filings.xbrl.org/filing/5299008W2A69WX355710-2026-09-30-ESEF-DK-1",
+     "published": null,
+     "available": "2026-12-08"
     }
    ],
    "consolidationVerified": false,
@@ -1509,6 +1924,41 @@
     },
     {
      "url": "https://filings.xbrl.org/filing/743700TU2S3DXWGU7H32-2025-12-31-ESEF-FI-1",
+     "published": "2026-03-04",
+     "available": "2026-03-04"
+    }
+   ],
+   "consolidationVerified": false,
+   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
+  },
+  {
+   "listingIds": [
+    "registry:XHEL:BBG000F93KK3"
+   ],
+   "issuerLei": "743700YQIO8Y4L4WKR40",
+   "periodStart": "2025-01-01",
+   "periodEnd": "2025-12-31",
+   "currency": "EUR",
+   "metrics": {
+    "assets": "2313800000.0",
+    "cash": "146900000.0",
+    "equity": "1164200000.0",
+    "liabilities": "1149500000.0",
+    "netIncome": "-15000000.0",
+    "operatingCashFlow": "146200000.0",
+    "operatingIncome": "35800000.0",
+    "parentEquity": "1164200000.0",
+    "parentNetIncome": "-15000000.0",
+    "revenue": "1373600000.0"
+   },
+   "filings": [
+    {
+     "url": "https://filings.xbrl.org/filing/743700YQIO8Y4L4WKR40-2025-12-31-ESEF-FI-0",
+     "published": "2026-03-04",
+     "available": "2026-03-04"
+    },
+    {
+     "url": "https://filings.xbrl.org/filing/743700YQIO8Y4L4WKR40-2025-12-31-ESEF-FI-1",
      "published": "2026-03-04",
      "available": "2026-03-04"
     }
@@ -4911,33 +5361,6 @@
   },
   {
    "listingIds": [
-    "registry:XSTO:BBG00F5R5G37"
-   ],
-   "issuerLei": "549300E15VI0MB7LXV19",
-   "periodStart": "2025-01-01",
-   "periodEnd": "2025-12-31",
-   "currency": "SEK",
-   "metrics": {
-    "assets": "110603000.0",
-    "cash": "62198000.0",
-    "equity": "6859000.0",
-    "netIncome": "-51350000.0",
-    "operatingCashFlow": "-155985000.0",
-    "operatingIncome": "-105826000.0",
-    "revenueFromContracts": "514000.0"
-   },
-   "filings": [
-    {
-     "url": "https://filings.xbrl.org/filing/549300E15VI0MB7LXV19-2025-12-31-ESEF-SE-0",
-     "published": "2026-03-26",
-     "available": "2026-03-26"
-    }
-   ],
-   "consolidationVerified": false,
-   "identityMatch": "exact_isin_mic_figi_to_lei_unreviewed"
-  },
-  {
-   "listingIds": [
     "registry:XSTO:BBG00F6NXGJ7"
    ],
    "issuerLei": "549300LJX28T6OM8DT95",
@@ -5730,12 +6153,12 @@
   }
  ],
  "coverage": {
-  "companies": 194,
-  "listings": 200,
-  "storedIssuers": 194,
+  "companies": 208,
+  "listings": 214,
+  "storedIssuers": 208,
   "periodEndYears": {
-   "2026": 14,
-   "2025": 180
+   "2025": 194,
+   "2026": 14
   }
  }
 }
