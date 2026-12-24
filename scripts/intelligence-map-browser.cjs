@@ -3,7 +3,9 @@
    - Today: globe view by default, live closes loaded, every existing Today section still present and below
      the map, the Market moves view still draws its dots, no page errors, no horizontal overflow.
    - /intelligence-map/: live note, newest admitted company found by search.
-   - Menu: "Intelligence map" on the Today page and on another page. */
+   - Menu: "Intelligence map" on the Today page and on another page.
+   The map gets the published signals.json as it looks during trading: every dated close marked "reported". At night,
+   on weekends and on holidays most are "retained", and the result would depend on when the check runs. */
 const {chromium} = require("playwright"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path");
 const BASE = (process.argv[2] || "http://127.0.0.1:8768").replace(/\/$/, ""), SHOTS = process.argv[3] || "";
 const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
@@ -13,9 +15,19 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
   try {
     const reg = await (await fetch(BASE + "/data/onboarding-registry.json")).json();
     const newest = reg.added.filter(c => c.status === "enabled").sort((a, b) => b.admittedGeneration - a.admittedGeneration)[0];
+    const signals = await (await fetch(BASE + "/data/signals.json")).json();
+    const closes = signals.companies.filter(c => c.priceStatus === "reported" || c.priceStatus === "retained");
+    closes.forEach(c => { c.priceStatus = "reported"; });
+    assert.ok(closes.length >= 20, "too few dated closes in the published file: " + closes.length);
+    const trading = p => p.route("**/data/signals.json*", r => {
+      // only the map's own request; the rest of the page keeps the published file
+      if (new URL(r.request().frame().url()).pathname.startsWith("/intelligence-map/")) return r.fulfill({json: signals});
+      return r.continue();
+    });
     for (const width of [1440, 390]) {
       const page = await browser.newPage({viewport: {width, height: 900}}), errors = [];
       page.on("pageerror", e => errors.push(String(e)));
+      await trading(page);
       await page.goto(BASE + "/", {waitUntil: "load"});
       await page.evaluate(() => { try { localStorage.removeItem("sw2-map-view"); } catch (e) {} });
       await page.goto(BASE + "/", {waitUntil: "load"});
@@ -48,6 +60,7 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
 
       const map = await browser.newPage({viewport: {width, height: 900}}), mapErrors = [];
       map.on("pageerror", e => mapErrors.push(String(e)));
+      await trading(map);
       await map.goto(BASE + "/intelligence-map/", {waitUntil: "load"});
       await map.waitForFunction(() => window.NORDL_MAP_READY === true && document.querySelector(".nordl-live-note"), null, {timeout: 30000});
       await map.waitForTimeout(800);
