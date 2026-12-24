@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T19:15:59Z",
+  "generated": "2026-12-24T19:43:24Z",
   "datasets": [
     {
       "name": "European issuer directory",
@@ -110,12 +110,6 @@
       "license": "Outside ENTSO-E's free re-use list; published with attribution under the owner's 19 Dec 2026 decision"
     },
     {
-      "name": "ENTSO-E outages (plant units of 100 MW or more, main power lines)",
-      "path": "data/entsoe-outages-v1.json",
-      "records": 376,
-      "license": "Lines: CC BY 4.0. Plant units: outside ENTSO-E's free re-use list, published with attribution under the owner's 19 Dec 2026 decision"
-    },
-    {
       "name": "ENTSO-E power backup (Finland, Denmark)",
       "path": "data/entsoe-power-v1.json",
       "records": 3328,
@@ -124,8 +118,14 @@
     {
       "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
       "path": "data/entsoe-europe-v1.json",
-      "records": 10122,
+      "records": 10375,
       "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "ENTSO-E outages (plant units of 100 MW or more, main power lines)",
+      "path": "data/entsoe-outages-v1.json",
+      "records": 373,
+      "license": "Lines: CC BY 4.0. Plant units: outside ENTSO-E's free re-use list, published with attribution under the owner's 19 Dec 2026 decision"
     }
   ]
 }
