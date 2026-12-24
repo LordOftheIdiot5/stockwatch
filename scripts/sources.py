@@ -740,6 +740,7 @@ def short_positions() -> dict[str, dict]:
             "holders": len(positions),
             "largest": (positions[0].get("positionHolder") if positions else None),
             "largestPercent": (positions[0].get("shortPercent") if positions else None),
+            "largestDate": ((positions[0].get("date") or "")[:10] or None if positions else None),
         }
     return out
 

@@ -295,31 +295,54 @@ def eurostat():
             result.append(x)
     return result
 
+def verified_isins(root=ROOT):
+    """Our listings by ISIN, from the two files where the ISIN itself was checked.
+
+    A followed listing wins over a directory listing with the same ISIN.
+    """
+    def read(name, field):
+        try:
+            return json.loads((root/"data"/name).read_text(encoding="utf8")).get(field) or []
+        except FileNotFoundError:
+            return []
+    rows = [(x.get("isin"), x.get("ticker"), x.get("name")) for x in read("issuer-identities.json", "entities")]
+    rows += [(x.get("isin"), x.get("listingId"), x.get("registryName"))
+             for x in read("registry-isin-v1.json", "records") if x.get("status") == "verified"]
+    known = {}
+    for isin, listing, name in rows:
+        isin = str(isin or "").upper()
+        if listing and re.fullmatch("[A-Z]{2}[A-Z0-9]{10}", isin):
+            known.setdefault(isin, {"listingId": listing, "name": name or listing})
+    return known
+
 def public_shorts(root=ROOT):
     url = "https://ssr.finanstilsynet.no/api/v2/instruments"
     data = fetch_json(url, max_bytes=12000000)
     if not isinstance(data, list):
         raise ValueError("invalid_ssr_payload")
-    directory = json.loads((root/"data/issuer-identities.json").read_text(encoding="utf8"))
-    known = {str(x.get("isin") or "").upper(): x for x in directory.get("entities", [])
-             if re.fullmatch("[A-Z]{2}[A-Z0-9]{10}", str(x.get("isin") or "").upper())}
+    known = verified_isins(root)
     rows = []
     for item in data:
         isin = str(item.get("isin") or "").upper()
         if isin not in known:
             continue
-        events = [e for e in item.get("events") or []
-                  if isinstance(e, dict) and isinstance(e.get("date"), str)
-                  and isinstance(e.get("shortPercent"), (int, float))]
+        events = sorted((e for e in item.get("events") or []
+                         if isinstance(e, dict) and isinstance(e.get("date"), str)
+                         and isinstance(e.get("shortPercent"), (int, float))), key=lambda e:e["date"])
         if not events:
             continue
-        last = max(events, key=lambda e:e["date"])
-        rows.append({"ticker": known[isin]["ticker"], "isin": isin,
-                     "date": last["date"], "publicShortPercent": last["shortPercent"],
-                     "sourceUrl": url, "license": META["finanstilsynet"][1]})
-    return {"trackedInRegister": len(data), "matchedByVerifiedIsin": rows,
+        last = events[-1]
+        holders = sorted(last.get("activePositions") or [], key=lambda h:-(h.get("shortPercent") or 0))
+        top = holders[0] if holders else {}
+        rows.append({**known[isin], "isin": isin, "percent": last["shortPercent"],
+                     "previous": events[-2]["shortPercent"] if len(events) > 1 else None,
+                     "date": last["date"][:10], "holders": len(holders),
+                     "largest": top.get("positionHolder"), "largestPercent": top.get("shortPercent"),
+                     "largestDate": (top.get("date") or "")[:10] or None})
+    return {"trackedInRegister": len(data),
+            "matchedByVerifiedIsin": sorted(rows, key=lambda r:r["listingId"]),
             "note": "Only public ≥0.5% positions; absence is not zero short interest.",
-            "sourceUrl": url}
+            "sourceUrl": url, "license": META["finanstilsynet"][1]}
 
 def gleif_candidate(name):
     url = ("https://api.gleif.org/api/v1/lei-records?" +
@@ -436,9 +459,10 @@ def build(root=ROOT, mode="auto", now=None):
             values = action()
             if provider == "finanstilsynet":
                 shorts = values
-                count = len(values.get("matchedByVerifiedIsin") or [])
-                # A successful registry call is valid even with no ISIN crossmatches.
-                count = count or values.get("trackedInRegister", 0)
+                # A successful registry call is valid even with no ISIN crossmatches,
+                # but the number of matches is kept apart so that zero is seen.
+                status["matched"] = len(values.get("matchedByVerifiedIsin") or [])
+                count = status["matched"] or values.get("trackedInRegister", 0)
             else:
                 for item in values:
                     if item:
