@@ -32,9 +32,10 @@ class IntelligenceHealthTests(unittest.TestCase):
         return audit(get,datetime(2026,12,4,12,tzinfo=timezone.utc))
     def test_sentinel_blocked_is_distinct_from_unavailable(self):
         d=self.fixture()
-        rows=d["sentinel","api/source-monitor"]["rows"]
+        rows=d["sentinel","source-monitor.json"]["rows"]
         rows[0].update(status="blocked",http=403)
         rows[1].update(status="unavailable",http=503)
+        self.sync_monitor(d,"sentinel")
         report=self.run_audit(d)
         self.assertEqual(report["status"],"degraded")
         metrics=report["metrics"]["sentinel"]
@@ -47,7 +48,8 @@ class IntelligenceHealthTests(unittest.TestCase):
                                  ("sentinel","unexpected",403),("crypto","blocked",403)]:
             with self.subTest(kind=kind,status=status,http=http):
                 d=self.fixture()
-                d[kind,"api/source-monitor"]["rows"][0].update(status=status,http=http)
+                d[kind,"source-monitor.json"]["rows"][0].update(status=status,http=http)
+                self.sync_monitor(d,kind)
                 self.assertEqual(self.run_audit(d)["status"],"critical")
 
     def test_baselines_and_known_gap(self):
