@@ -8,7 +8,7 @@ V13 Nordl intelligence map (package `Nordl-Map-V13-Preview.zip`, SHA256
 - `globe.html`: the **Globe** view on the Today page. The earlier Europe map (30-session replay, 2σ
   pulses, news rings) is still there as **Market moves · Europe**.
 - `live.js` reads this site's own data before the renderer starts:
-  - `data/signals.json` gives dated closes from the hourly scan (reported prices only), which replace the
+  - `data/signals.json` gives dated closes from the hourly scan (a price saved by an earlier scan keeps its own date; from another day it is shown as the last saved price, without a change), which replace the
     snapshot quotes;
   - `data/onboarding-registry.json` gives every enabled company admitted through onboarding. A new
     admission appears after the next hourly scan, with no deploy. Placement uses the exchange only;
