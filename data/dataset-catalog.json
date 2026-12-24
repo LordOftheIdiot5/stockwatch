@@ -1,78 +1,6 @@
 {
-  "generated": "2026-12-24T09:14:23Z",
+  "generated": "2026-12-24T09:38:33Z",
   "datasets": [
-    {
-      "name": "ENTSO-E power backup (Finland, Denmark)",
-      "path": "data/entsoe-power-v1.json",
-      "records": 256,
-      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
-    },
-    {
-      "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
-      "path": "data/entsoe-europe-v1.json",
-      "records": 10519,
-      "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
-    },
-    {
-      "name": "ENTSO-E outages (plant units of 100 MW or more, main power lines)",
-      "path": "data/entsoe-outages-v1.json",
-      "records": 364,
-      "license": "Lines: CC BY 4.0. Plant units: outside ENTSO-E's free re-use list, published with attribution under the owner's 19 Dec 2026 decision"
-    },
-    {
-      "name": "Official macroeconomic and FX observations",
-      "path": "data/open-data.json",
-      "records": 34,
-      "license": "Attributed per original source and series; official-source exception policies apply"
-    },
-    {
-      "name": "OpenFIGI instrument identity candidates",
-      "path": "data/registered-source-status.json",
-      "records": 112,
-      "license": "OpenFIGI reference symbology only; matches unverified, ENTSO-E observations withheld"
-    },
-    {
-      "name": "European common-stock instrument directory",
-      "path": "data/instrument-directory.json",
-      "records": 3451,
-      "license": "OpenFIGI open symbology and associated metadata; no quote rights implied"
-    },
-    {
-      "name": "European research targets and observed OpenFIGI mapping evidence",
-      "path": "data/research-coverage.json",
-      "records": 75,
-      "license": "OpenFIGI reference metadata and Stockwatch research selections; no market price rights implied"
-    },
-    {
-      "name": "ENTSO-E open energy reference series",
-      "path": "data/entsoe-open.json",
-      "records": 599,
-      "license": "CC BY 4.0; selected load forecasts, physical flows, imbalance prices and transmission unavailability; ENTSO-E Transparency Platform"
-    },
-    {
-      "name": "USDA weekly ocean-grain freight cost indices",
-      "path": "data/shipping-open.json",
-      "records": 326,
-      "license": "USDA AMS source-attributed index observations; not commercial freight quotes"
-    },
-    {
-      "name": "World Bank annual container-port traffic (TEU)",
-      "path": "data/shipping-ports.json",
-      "records": 225,
-      "license": "CC BY 4.0 — World Bank WDI / UNCTAD-origin indicator; attribution required"
-    },
-    {
-      "name": "UNCTAD monthly liner shipping connectivity",
-      "path": "data/shipping-connectivity.json",
-      "records": 1582,
-      "license": "CC BY 3.0 IGO — United Nations Trade and Development Data Hub (UNCTADstat)"
-    },
-    {
-      "name": "Official industry, assets, filings and mineral research",
-      "path": "data/free-research.json",
-      "records": 35483,
-      "license": "Per-dataset source terms; Comtrade preview metadata only"
-    },
     {
       "name": "European issuer directory",
       "path": "data/issuer-identities.json",
@@ -120,6 +48,84 @@
       "path": "data/source-health.json",
       "records": 178,
       "license": "Original scanner telemetry"
+    },
+    {
+      "name": "Official macroeconomic and FX observations",
+      "path": "data/open-data.json",
+      "records": 34,
+      "license": "Attributed per original source and series; official-source exception policies apply"
+    },
+    {
+      "name": "OpenFIGI instrument identity candidates",
+      "path": "data/registered-source-status.json",
+      "records": 112,
+      "license": "OpenFIGI reference symbology only; matches unverified, ENTSO-E observations withheld"
+    },
+    {
+      "name": "European common-stock instrument directory",
+      "path": "data/instrument-directory.json",
+      "records": 3451,
+      "license": "OpenFIGI open symbology and associated metadata; no quote rights implied"
+    },
+    {
+      "name": "European research targets and observed OpenFIGI mapping evidence",
+      "path": "data/research-coverage.json",
+      "records": 75,
+      "license": "OpenFIGI reference metadata and Stockwatch research selections; no market price rights implied"
+    },
+    {
+      "name": "ENTSO-E open energy reference series",
+      "path": "data/entsoe-open.json",
+      "records": 2426,
+      "license": "CC BY 4.0; selected load forecasts, physical flows, imbalance prices and transmission unavailability; ENTSO-E Transparency Platform"
+    },
+    {
+      "name": "USDA weekly ocean-grain freight cost indices",
+      "path": "data/shipping-open.json",
+      "records": 326,
+      "license": "USDA AMS source-attributed index observations; not commercial freight quotes"
+    },
+    {
+      "name": "World Bank annual container-port traffic (TEU)",
+      "path": "data/shipping-ports.json",
+      "records": 225,
+      "license": "CC BY 4.0 — World Bank WDI / UNCTAD-origin indicator; attribution required"
+    },
+    {
+      "name": "UNCTAD monthly liner shipping connectivity",
+      "path": "data/shipping-connectivity.json",
+      "records": 1582,
+      "license": "CC BY 3.0 IGO — United Nations Trade and Development Data Hub (UNCTADstat)"
+    },
+    {
+      "name": "Official industry, assets, filings and mineral research",
+      "path": "data/free-research.json",
+      "records": 35482,
+      "license": "Per-dataset source terms; Comtrade preview metadata only"
+    },
+    {
+      "name": "ENTSO-E power backup (Finland, Denmark)",
+      "path": "data/entsoe-power-v1.json",
+      "records": 2680,
+      "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
+      "path": "data/entsoe-europe-v1.json",
+      "records": 10569,
+      "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "ENTSO-E day-ahead prices, European bidding zones",
+      "path": "data/entsoe-prices-v1.json",
+      "records": 864,
+      "license": "Outside ENTSO-E's free re-use list; published with attribution under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "ENTSO-E outages (plant units of 100 MW or more, main power lines)",
+      "path": "data/entsoe-outages-v1.json",
+      "records": 362,
+      "license": "Lines: CC BY 4.0. Plant units: outside ENTSO-E's free re-use list, published with attribution under the owner's 19 Dec 2026 decision"
     }
   ]
 }
