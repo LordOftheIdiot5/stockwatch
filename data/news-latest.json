@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T04:20:29Z",
+  "generated": "2026-12-24T06:06:54Z",
   "items": [
     {
       "id": "SAP.DE:316da6663c9482af3a2908f70fa783f670f6dc9ae0d9c3444d5125edc228e6b4",
@@ -461,6 +461,31 @@
       "identityReviewReason": "no issuer-specific headline reference",
       "identityTier": "review_candidate",
       "category": "Guidance",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "EN.PA:c07aa83d900c03b805f545790c3074d4651208fe67e86a31e088d878c1410735",
+      "ticker": "EN.PA",
+      "name": "Bouygues",
+      "sector": "Construction",
+      "type": "news",
+      "headline": "Orange, SFR et Bouygues Telecom : l’UFC-Que Choisir pointe une facture très salée pour de nombreux Français après l’extinction de la 2G",
+      "english": "Orange, SFR and Bouygues Telecom: UFC-Que Choisir highlights a very hefty bill for many French people after the shutdown of 2G",
+      "publisher": "Univers Freebox",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQZUVscldIeUpaMzhxTFB4TjBUX291azZmTU1UTlNNaVFXejNLbVk0blVUQmNkUS1EeC1sVnptam9tblM1aHZYNWFJTTFDUnNMLWl1VUppNHFUY29XUTVabS0xb3RfUVVSaUxVS1dsUnV2R3ZjZUMzU0JEcE9na2V4ZnFRa2pib3JNb3lHZXZxcWx2XzdFU0JJWk9YRTB5OWgtQ1JCZWs3TldDeVd2bW14TmFjUTdIWWt4VWYyaFFtYWY2ZnJ0ZUJYbnl1Y1NoYWhqVUc2cjlUUFEzalFIN0x5UldBeXFzU1Y1TzZlU3Rzd1Y5VFpNRVJPNElBV0g3WGJSSVRybjNITdIBjAJBVV95cUxPclBpb2NSdzljbDFaTFoxdjRZaENkODJkQXFDQ0d6OUxZd19UeWNiRWczdlhIZG5XOFM1bEZ5eVp1c0NpMXJ5ZFhtY2xNVnNsanZDUEM1Q1dJblJpWmpvUC1fYXNQVDZ0RE1SUDdGOXlROVlWWUsxT3BEcUJfVmdRSGF6d1lJUHFnb3ctYnY5VUdHWWxuQzFfUlRGUXk1ejBOSjVyRmdDMFR4dVZiWTVicUJZMkY0SmxESFlIYlh0amF4NnZTczI5cUNoby1XOVA5TzF3MDNJVXBJNmtYenJES0hmWmRVR3FYTjRlR2Z4eW5MbkZDNUJWd3I0eDUwallvc3h5MXpIVk9MWk9I?oc=5",
+      "published": "2026-12-23T15:36:35Z",
+      "lang": "fr",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
+      "category": "General",
       "driverVersion": 1,
       "driverTags": [],
       "sourceDomain": "news.google.com",
@@ -2580,51 +2605,21 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "SAAB-B.ST:8821e224821f03e08dabc2cea8adef13ba8ab4df39b53f9d2c75459675988e42",
-      "ticker": "SAAB-B.ST",
-      "name": "Saab",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "Saab får ny Gripen-order",
-      "english": null,
-      "publisher": "Affärsvärlden",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NOXFKZmx0a1d2WUR2UEVVVllYcVM0WF9SUWFITURlUjljMVN0d0pzZFU2RGoxX04yUG9mOG9qaUExTFZfXzVwbktzRFhKRkZQOXZfLUZpalpEYW9tTzEzM0hLRk9sQkV0WmxUSy13?oc=5",
-      "published": "2026-12-22T20:34:42Z",
-      "lang": "sv",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Contracts",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "potential",
-          "basis": "headline category: Contracts"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
     }
   ],
-  "totalStored": 7039,
+  "totalStored": 7041,
   "limit": 100,
   "quality": {
-    "total": 7039,
-    "relevant": 4455,
+    "total": 7041,
+    "relevant": 4457,
     "review": 2264,
     "duplicates": 402,
     "issuerLinked": 569,
-    "namedReferences": 4206,
+    "namedReferences": 4208,
     "withheldFromIssuerEvents": 2264,
     "identityTiers": {
       "issuer_verified": 569,
-      "named_reference": 4206,
+      "named_reference": 4208,
       "review_candidate": 2264
     },
     "driverClassification": {
@@ -2647,7 +2642,7 @@
       "Contracts": 767,
       "Capital & ownership": 31,
       "Management": 287,
-      "General": 4913
+      "General": 4915
     }
   }
 }

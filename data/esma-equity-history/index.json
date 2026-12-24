@@ -8,9 +8,8 @@
   "currentStateEstablished": false,
   "deltaReplayComplete": false,
   "eligiblePairs": 308,
-  "errorType": "TimeoutError",
-  "lastAttempt": "2026-12-24T04:20:31+00:00",
-  "lastSuccess": "2026-12-23T02:48:55+00:00",
+  "lastAttempt": "2026-12-24T06:06:58+00:00",
+  "lastSuccess": "2026-12-24T06:06:58+00:00",
   "matchedPairs": 286,
   "notice": "Selected and normalized ESMA FIRDS reference facts. Original data is available free of charge from ESMA; ESMA does not endorse Nordl. Third-party rights and any stated exceptions remain applicable. Weekly snapshot evidence only; subsequent modifications, cancellations and terminations not applied.",
   "pendingUpdateSets": [
@@ -44,6 +43,20 @@
     },
     {
       "complete": true,
+      "date": "2026-12-23",
+      "expectedParts": 4,
+      "foundParts": 4,
+      "type": "DLTINS"
+    },
+    {
+      "complete": true,
+      "date": "2026-12-24",
+      "expectedParts": 4,
+      "foundParts": 4,
+      "type": "DLTINS"
+    },
+    {
+      "complete": true,
       "date": "2026-12-19",
       "expectedParts": 2,
       "foundParts": 2,
@@ -51,14 +64,14 @@
     }
   ],
   "schemaVersion": 1,
-  "snapshot": "data/esma-equity-history/2026-12-19-a1b7f768e5b3f38a70285d9a7db76e33e4942c6fc54944f2436c09794be14a96.json",
-  "snapshotSha256": "a1b7f768e5b3f38a70285d9a7db76e33e4942c6fc54944f2436c09794be14a96",
+  "snapshot": "data/esma-equity-history/2026-12-19-95885eebd3789f4194ff40e7daa56b7c1f9636817f9f730965b14d8354554b2d.json",
+  "snapshotSha256": "95885eebd3789f4194ff40e7daa56b7c1f9636817f9f730965b14d8354554b2d",
   "source": "ESMA FIRDS",
   "sourceDate": "2026-12-19",
   "sourceRights": "https://registers.esma.europa.eu/publication/legalNoticePage",
   "sourceRows": 710646,
   "sourceUrl": "https://www.esma.europa.eu/document/firds-instructions-access-and-download-full-and-delta-reference-data-files",
-  "status": "retained_after_error",
+  "status": "ok",
   "transformation": "Exact ISIN/MIC subset, normalized fields; separate GLEIF comparison",
   "unmatchedPairs": 22
 }
