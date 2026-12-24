@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-24T09:14:11Z",
-  "latestScan": "2026-12-24T09:13:18+00:00",
-  "scanAgeHours": 0.01,
-  "contextAgeHours": 0.01,
+  "generated": "2026-12-24T09:40:06Z",
+  "latestScan": "2026-12-24T09:39:11+00:00",
+  "scanAgeHours": 0.02,
+  "contextAgeHours": 0.02,
   "priceFreshness": {
     "comparisonDate": "2026-12-23",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 164,
+      "comparable": 162,
       "older": 1,
       "no_volume": 1,
-      "unconfirmed": 7,
+      "unconfirmed": 9,
       "unavailable": 5
     },
     "total": 178,
@@ -432,13 +432,13 @@
         "name": "Oslo",
         "tracked": 46,
         "priced": 46,
-        "reported": 46,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 45,
+        "retained": 1,
+        "retainedTargetDate": 1,
         "micProvided": 4,
         "quality": {
-          "comparable": 46,
-          "unconfirmed": 0,
+          "comparable": 45,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -510,13 +510,13 @@
         "name": "Stockholm",
         "tracked": 43,
         "priced": 43,
-        "reported": 42,
-        "retained": 1,
-        "retainedTargetDate": 0,
+        "reported": 41,
+        "retained": 2,
+        "retainedTargetDate": 1,
         "micProvided": 4,
         "quality": {
-          "comparable": 42,
-          "unconfirmed": 0,
+          "comparable": 41,
+          "unconfirmed": 1,
           "older": 1,
           "no_volume": 0,
           "unavailable": 0
@@ -720,7 +720,8 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-23",
     "outcomes": {
-      "reported": 172,
+      "reported": 170,
+      "insufficient_history": 2,
       "currency_mismatch": 1,
       "no_usable_chart": 5
     },
@@ -771,7 +772,8 @@
         "no_usable_chart": 1
       },
       "Oslo": {
-        "reported": 46
+        "reported": 45,
+        "insufficient_history": 1
       },
       "Paris": {
         "reported": 10
@@ -780,7 +782,8 @@
         "reported": 2
       },
       "Stockholm": {
-        "reported": 42,
+        "reported": 41,
+        "insufficient_history": 1,
         "currency_mismatch": 1
       },
       "Swiss": {
@@ -805,7 +808,7 @@
         "no_usable_chart": 1
       }
     },
-    "retainedTargetDateObservedAfterCutoff": 0,
+    "retainedTargetDateObservedAfterCutoff": 2,
     "notice": "Diagnostic counts only; retained observations remain excluded from fresh-price alerts. Cutoff is a conservative UTC heuristic, not exchange certification.",
     "venueSessionProbe": {
       "comparisonDate": "2026-12-23",
@@ -1604,29 +1607,29 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 70.4,
+      "avgLatencyMs": 69.8,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-24T09:13:31+00:00",
-      "lastFailureAt": "2026-12-24T09:13:31+00:00"
+      "lastSuccessAt": "2026-12-24T09:39:24+00:00",
+      "lastFailureAt": "2026-12-24T09:39:24+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 477.0,
+      "avgLatencyMs": 484.5,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T09:13:34+00:00",
+      "lastSuccessAt": "2026-12-24T09:39:27+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1191.7,
+      "avgLatencyMs": 1580.7,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T09:13:35+00:00",
+      "lastSuccessAt": "2026-12-24T09:39:29+00:00",
       "lastFailureAt": null
     },
     "Google News": {
@@ -1642,9 +1645,9 @@
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1653.5,
+      "avgLatencyMs": 2318.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T09:13:33+00:00",
+      "lastSuccessAt": "2026-12-24T09:39:27+00:00",
       "lastFailureAt": null
     }
   },
