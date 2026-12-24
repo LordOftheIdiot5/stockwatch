@@ -1,5 +1,6 @@
 /* Stockwatch Intelligence map: read this site's live data, then start the V13 renderer.
-   - data/signals.json: the hourly scan's dated closes (priceStatus "reported" only).
+   - data/signals.json: the hourly scan's dated closes. A company the last scan did not read again
+     ("retained", most of them at night and on weekends) keeps its saved price with its own date.
    - data/onboarding-registry.json: companies admitted through onboarding; new admissions appear after
      the next hourly scan, with no deploy. Placement uses the exchange only; unlisted stay "Unlocated".
    If a file cannot be read or fails its checks, the renderer keeps its snapshot for that part and the
@@ -20,17 +21,28 @@
     });
   }
 
+  // A saved price that was not read again. A finished close from the session the page compares, or a newer one, keeps its
+  // change. A price from an earlier day, or saved before the session had finished, is a past price without a change.
+  function keep(p, session, complete) {
+    p.kept = true;
+    p.unfinished = complete === false || (p.date > session && complete !== true);
+    if (p.date < session || p.unfinished) { p.past = true; p.change = null; }
+  }
+
   function prices(s) {
-    var out = {}, n = 0;
+    var out = {}, n = 0, kept = 0, session = String(s && s.marketComparisonDate || "");
     (s && Array.isArray(s.companies) ? s.companies : []).forEach(function (c) {
-      if (!c || c.priceStatus !== "reported" || typeof c.ticker !== "string") return;
-      if (typeof c.close !== "number" || !isFinite(c.close) || typeof c.changePct !== "number" || !isFinite(c.changePct)) return;
+      if (!c || (c.priceStatus !== "reported" && c.priceStatus !== "retained") || typeof c.ticker !== "string") return;
+      if (typeof c.close !== "number" || !isFinite(c.close) || c.close <= 0) return;
+      var change = typeof c.changePct === "number" && isFinite(c.changePct) ? c.changePct : null;
+      if (change === null && c.priceStatus === "reported") return;
       if (!DAY.test(String(c.date || ""))) return;
-      out[c.ticker] = { close: c.close, change: c.changePct, currency: String(c.currency || ""), date: c.date };
+      out[c.ticker] = { close: c.close, change: change, currency: String(c.currency || ""), date: c.date };
+      if (c.priceStatus === "retained") { keep(out[c.ticker], session, c.sessionComplete); kept++; }
       n++;
     });
     if (n < 20) throw new Error("too few dated closes");
-    return { generated: String(s.generated || ""), date: String(s.marketComparisonDate || ""), count: n, prices: out, extra: {} };
+    return { generated: String(s.generated || ""), date: session, count: n, kept: kept, prices: out, extra: {} };
   }
 
   // End-of-day closes for listings the hourly scan does not price: Cboe Europe (CEUX order-book close,
@@ -38,14 +50,18 @@
   // weeks). The scan always wins; each close keeps its own date and source.
   function fill(p, doc, src) {
     if (!p || !doc || !Array.isArray(doc.rows)) return;
-    var n = 0;
-    doc.rows.forEach(function (r) {
-      if (!r || typeof r.listingId !== "string" || p.prices[r.listingId]) return;
+    var n = 0, saved = Array.isArray(doc.retained) ? doc.retained : [];
+    doc.rows.concat(saved).forEach(function (r, i) {
+      if (!r || typeof r.listingId !== "string") return;
+      var have = p.prices[r.listingId];
+      if (have && !(have.past && !have.src && String(r.date) > have.date)) return;   // only a newer close replaces a past price
       if (typeof r.close !== "number" || !isFinite(r.close) || r.close <= 0 || !DAY.test(String(r.date || ""))) return;
       var ch = typeof r.changePct === "number" && isFinite(r.changePct) ? r.changePct : null;
       if (ch === null && r.previous && typeof r.previous.close === "number" && r.previous.close > 0 && String(r.previous.date) < r.date)
         ch = Math.round((r.close / r.previous.close - 1) * 10000) / 100;
       p.prices[r.listingId] = { close: r.close, change: ch, currency: String(r.currency || ""), date: r.date, src: src };
+      if (i >= doc.rows.length) keep(p.prices[r.listingId], p.date, true);
+      if (have) { p.kept--; p.count--; }
       n++;
     });
     p.extra[src] = n;
@@ -80,7 +96,8 @@
                                            : " from " + k + " end-of-day closes"));
     });
     el.textContent = (p ? "Live: dated closes for " + p.count + " companies: " + (p.count - extra) + " from the Stockwatch hourly scan of " +
-                          p.generated.slice(0, 16).replace("T", " ") + " UTC" + (more.length ? "; " + more.join("; ") : "") + "."
+                          p.generated.slice(0, 16).replace("T", " ") + " UTC" +
+                          (p.kept ? " (" + p.kept + " of them saved by an earlier scan)" : "") + (more.length ? "; " + more.join("; ") : "") + "."
                         : "Live prices could not be read; quotes below are the snapshot's.") + " " +
                      (r ? "Companies: onboarding registry generation " + r.generation + "."
                         : window.NORDL_REGISTRY_LIVE ? "Companies: registry from the last site build (generation " + window.NORDL_REGISTRY_LIVE.generation + ")."

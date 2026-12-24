@@ -33,10 +33,11 @@ HOOK = r"""
 ;(()=>{const L=window.NORDL_REGISTRY_LIVE;if(!L||!Array.isArray(L.additions))return;const have=new Set(DATA.records.map(r=>r.id));for(const r of L.additions){if(!r||typeof r.id!=='string'||have.has(r.id))continue;DATA.records.push({id:r.id,name:String(r.name||r.id),venue:String(r.venue||'Unlocated'),sector:String(r.sector||''),kind:r.kind==='unlisted'?'unlisted':'listed',cohort:'onboarding registry'});have.add(r.id)}})();
 // 2. Dated closes replace the snapshot quotes: the hourly scan (data/signals.json) first, then Cboe Europe
 //    end-of-day closes and Marketstack closes for listings the scan does not price. src names a non-scan
-//    source; change is null until that source has two closes.
-;(()=>{const L=window.NORDL_PRICES_LIVE;if(!L||!L.prices||typeof L.prices!=='object')return;const P={};for(const [k,p] of Object.entries(L.prices)){if(p&&Number.isFinite(p.close)&&(p.change===null||Number.isFinite(p.change))&&/^\d{4}-\d{2}-\d{2}$/.test(String(p.date)))P[k]={close:p.close,change:p.change,currency:String(p.currency||''),date:p.date,src:String(p.src||'')}}if(Object.keys(P).length>=20)DATA.prices=P})();
-const NORDL_MOVE={cls:p=>p.change===null?'muted':p.change>=0?'up':'down',txt:p=>p.change===null?'Change after next close':(p.change>=0?'+':'')+p.change.toFixed(2)+'%',when:p=>p.date+(p.src?' '+p.src:'')+' close'};
-const NORDL_CLOSES_LABEL=(()=>{const c={};for(const p of Object.values(DATA.prices))c[p.date]=(c[p.date]||0)+1;const d=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];if(!d)return 'Dated closes';const t=new Date(d+'T00:00:00Z');return t.getUTCDate()+' '+t.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})+' closes'})();
+//    source; change is null until that source has two closes. past marks a saved price from another day (or an
+//    unfinished session): shown with its date, never with a change and never counted as the session's close.
+;(()=>{const L=window.NORDL_PRICES_LIVE;if(!L||!L.prices||typeof L.prices!=='object')return;const P={};for(const [k,p] of Object.entries(L.prices)){if(p&&Number.isFinite(p.close)&&(p.change===null||Number.isFinite(p.change))&&/^\d{4}-\d{2}-\d{2}$/.test(String(p.date)))P[k]={close:p.close,change:p.change,currency:String(p.currency||''),date:p.date,src:String(p.src||''),...(p.kept?{kept:true}:{}),...(p.past?{past:true,unfinished:!!p.unfinished}:{})}}if(Object.keys(P).length>=20)DATA.prices=P})();
+const NORDL_MOVE={cls:p=>p.change===null?'muted':p.change>=0?'up':'down',txt:p=>p.past?'Last saved price':p.change===null?'Change after next close':(p.change>=0?'+':'')+p.change.toFixed(2)+'%',when:p=>p.date+(p.src?' '+p.src:'')+(p.unfinished?', before the session closed':' close')};
+const NORDL_CLOSES_LABEL=(()=>{const c={};for(const p of Object.values(DATA.prices))if(!p.past)c[p.date]=(c[p.date]||0)+1;const d=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];if(!d)return 'Dated closes';const t=new Date(d+'T00:00:00Z');return t.getUTCDate()+' '+t.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})+' closes'})();
 """
 
 # Hard-coded snapshot dates in the package text, replaced by the date each quote carries.
@@ -53,6 +54,11 @@ LABELS = [
      "<div class=\"mono ${NORDL_MOVE.cls(p)}\">${esc(NORDL_MOVE.txt(p))} <span class=\"muted\"> · ${esc(NORDL_MOVE.when(p))}</span>"),
     ("<div class=\"${p.change>=0?'up':'down'} mono\">${p.change>=0?'+':''}${p.change.toFixed(2)}% <span class=\"muted\"> · ${esc(p.date)} close</span>",
      "<div class=\"${NORDL_MOVE.cls(p)} mono\">${esc(NORDL_MOVE.txt(p))} <span class=\"muted\"> · ${esc(NORDL_MOVE.when(p))}</span>"),
+    # A saved price from another day is not one of the session's closes.
+    ("const v=items.map(r=>DATA.prices[r.id]).filter(Boolean);",
+     "const v=items.map(r=>DATA.prices[r.id]).filter(p=>p&&!p.past);"),
+    ("DATA.prices[r.id].currency+' '+DATA.prices[r.id].close+' · '+moveLabel(DATA.prices[r.id].change)",
+     "DATA.prices[r.id].currency+' '+DATA.prices[r.id].close+' · '+(DATA.prices[r.id].past?'last saved '+DATA.prices[r.id].date:moveLabel(DATA.prices[r.id].change))"),
     ("const a=v.map(p=>p.change).sort((a,b)=>a-b);", "const a=v.map(p=>p.change).filter(Number.isFinite).sort((a,b)=>a-b);"),
 ]
 

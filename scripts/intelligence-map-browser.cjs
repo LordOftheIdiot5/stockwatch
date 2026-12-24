@@ -4,8 +4,9 @@
      the map, the Market moves view still draws its dots, no page errors, no horizontal overflow.
    - /intelligence-map/: live note, newest admitted company found by search.
    - Menu: "Intelligence map" on the Today page and on another page.
-   The map gets the published signals.json as it looks during trading: every dated close marked "reported". At night,
-   on weekends and on holidays most are "retained", and the result would depend on when the check runs. */
+   These get the published signals.json as it looks during trading: every dated close marked "reported".
+   - Night (1200 + 390): every close "retained", as at night, on weekends and on holidays. The map still uses them, and
+     a price from another day, from the scan or from Cboe, is shown with its date and without a change. */
 const {chromium} = require("playwright"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path");
 const BASE = (process.argv[2] || "http://127.0.0.1:8768").replace(/\/$/, ""), SHOTS = process.argv[3] || "";
 const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
@@ -83,6 +84,39 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
       assert.deepEqual(mapErrors, [], "map page errors");
       out.push({width, ...layout, movesDots: dots, newest: newest.name, mapFound: found, otherMenu});
       await Promise.all([page.close(), map.close(), other.close()]);
+    }
+    const night = structuredClone(signals), session = night.marketComparisonDate;
+    night.companies.forEach(c => { if (c.priceStatus === "reported") c.priceStatus = "retained"; });
+    const same = night.companies.find(c => c.priceStatus === "retained" && c.date === session && c.changePct && c.sessionComplete !== false);
+    const old = night.companies.find(c => c.priceStatus === "retained" && c !== same);
+    Object.assign(old, {date: "2026-11-19", close: 1.13, changePct: -2.42});
+    const cboe = await (await fetch(BASE + "/data/cboe-eod-closes-v1.json")).json();
+    for (const width of [1200, 390]) {
+      const map = await browser.newPage({viewport: {width, height: 900}}), errors = [];
+      map.on("pageerror", e => errors.push(String(e)));
+      await map.route("**/data/signals.json*", r => r.fulfill({json: night}));
+      await map.goto(BASE + "/intelligence-map/", {waitUntil: "load"});
+      await map.waitForFunction(() => window.NORDL_MAP_READY === true && document.querySelector(".nordl-live-note"), null, {timeout: 30000});
+      const got = await map.evaluate(() => window.NORDL_PRICES_LIVE && {prices: DATA.prices, ids: DATA.records.map(r => r.id)});
+      assert.ok(got, "at night the map fell back to its built-in snapshot prices");
+      assert.equal(got.prices[same.ticker].change, same.changePct, "the session's own close keeps its change");
+      const kept = (cboe.retained || []).find(r => got.ids.includes(r.listingId) && r.date !== session && !night.companies.some(c => c.ticker === r.listingId && c.close));
+      const seen = [];
+      for (const [id, when] of [[old.ticker, old.date], ...(kept ? [[kept.listingId, kept.date + " Cboe"]] : [])]) {
+        assert.equal(got.prices[id] && got.prices[id].change, null, "a past price has no change: " + id);
+        const text = await map.evaluate(x => { state.selected = x; renderDetail(); return [...document.querySelectorAll(".price")].map(e => e.parentElement.textContent).join(" "); }, id);
+        assert.match(text, /Last saved price/, id + ": " + text.slice(0, 200));
+        assert.ok(text.includes(when + " close"), "date missing: " + text.slice(0, 200));
+        assert.ok(!/\d\.\d\d%/.test(text), "a past price must not show a change: " + text.slice(0, 200));
+        seen.push(id);
+      }
+      const label = await map.evaluate(() => [NORDL_CLOSES_LABEL, quoteStats(DATA.records).n, Object.values(DATA.prices).filter(p => p.past).length]);
+      assert.ok(label[2] >= 1, "no past prices");
+      assert.ok(!(await map.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), "map overflow at night");
+      if (SHOTS) { await map.locator(".price").first().scrollIntoViewIfNeeded().catch(() => {}); await map.screenshot({path: path.join(SHOTS, `map-night-${width}.png`)}); }
+      assert.deepEqual(errors, [], "map page errors at night");
+      out.push({night: width, label, past: seen, note: (await map.locator(".nordl-live-note").textContent()).slice(0, 330)});
+      await map.close();
     }
   } finally { await browser.close(); }
   console.log("STOCKWATCH_MAP_BROWSER " + JSON.stringify(out));
