@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "provider": {
-    "status": "queued",
-    "attempted": 0,
-    "succeeded": 0,
-    "deferred": 25,
-    "failures": 1
+    "status": "available",
+    "attempted": 24,
+    "succeeded": 24,
+    "deferred": 1
   },
   "rotation": [
+    "sit",
     "anybotics",
     "exotec",
     "saga",
@@ -31,10 +31,9 @@
     "neura",
     "wayve-technologies",
     "agile",
-    "sitegeist",
-    "sit"
+    "sitegeist"
   ],
-  "attemptedAt": "2026-12-24T09:39:34.364858+00:00",
+  "attemptedAt": "2026-12-24T10:06:44.304432+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1261,30 +1260,30 @@
   "coverage": {
     "neura": {
       "identity": "416f12e5c96be810f2f7b310b53ebf68b7825652ac27d3d87ef53e55062ee5d5",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 6,
       "retainedReferences": 8,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
       "retainedReferences": 7,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "sitegeist": {
       "identity": "86439de0c7debde7cd56e7cc491cccdc9b4b69defe4ed3970322a44df3aeb048",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "sit": {
       "identity": "238e8a520d47331a83278e102a7c74fc2683e78ee66b2878aee9b16d64755ae6",
@@ -1297,192 +1296,192 @@
     },
     "anybotics": {
       "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
       "retainedReferences": 4,
-      "lastAttempt": "2026-12-24T07:06:39.638664+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T07:06:39.638664+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "exotec": {
       "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 8,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-24T07:06:39.638664+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T07:06:39.638664+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "saga": {
       "identity": "44c96a8e3fd1201b2574d337c311dd2b83d78e3372ef99e871176e8ec31f1168",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
       "retainedReferences": 3,
-      "lastAttempt": "2026-12-24T07:06:39.638664+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T07:06:39.638664+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "wandercraft": {
       "identity": "5143117ca66dfeb2ffdfaf0a0317cc507a1429baaeab713da7ea92d260f4f92a",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
       "retainedReferences": 4,
-      "lastAttempt": "2026-12-24T07:06:39.638664+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T07:06:39.638664+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "1x": {
       "identity": "d1e9bfe8432c6b3198ccd50bc0cdc525499c3bfe0730f32c749baec2c4e5867d",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T07:06:39.638664+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T07:06:39.638664+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "robco": {
       "identity": "ef5c999332b12c742f63f8d5fa3f390b685afb0a4637b4ceaafc3f416521a799",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 2,
-      "lastAttempt": "2026-12-24T07:06:39.638664+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T07:06:39.638664+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "lovable": {
       "identity": "3826fc9be0215fa7f62734a582ee5a9bdb90d69713860fdf6b84895a269e40f1",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
       "retainedReferences": 3,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "mistral": {
       "identity": "b7cb7e3595f2daed66a3cb2240baf0cac35da25f0dcf092a4e69f0f1427c0864",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 4,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "helsing": {
       "identity": "fa9ed0b5700110d939fd4719256285c4746a9e7f688b2947916b81d4b3e3ebd9",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "monumental": {
       "identity": "352f635bfbba16023f569a5e5a56030ea57ca5979d0b5fceecfeaed2682a0561",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "iceye": {
       "identity": "f9090674680d4e488b9c7e5acacb2e1aeed67090931cf3d9a298743aa6d93182",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 6,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 7,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "alice-bob": {
       "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "reetec": {
       "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
-      "status": "queued",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 5,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "sykehusbygg-hf": {
       "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "bane-nor-sf": {
       "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "consto": {
       "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     },
     "wayve-technologies": {
       "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
-      "status": "queued",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-24T08:07:31.912683+00:00",
+      "lastAttempt": "2026-12-24T10:06:44.304432+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-24T08:07:31.912683+00:00"
+      "lastSuccess": "2026-12-24T10:06:44.304432+00:00"
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
