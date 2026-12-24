@@ -139,9 +139,15 @@ def eia_history(series_id):
         "Source: U.S. Energy Information Administration (EIA); attribution required")
     item.update(sourceReleaseDate=released,acquisition="official_daily_history")
     return item
-def eia_due(period):
+EIA_CHECK_HISTORY_DAYS=7
+# EIA publishes these daily prices once a week, on Wednesday through Tuesday.
+# Just before a release the newest price is 8 days old, or 9 when the release
+# is picked up after midnight UTC. Only older readings are really behind.
+EIA_STALE_AFTER_DAYS=9
+def eia_age(period):
     # A trading day is dated at midnight UTC in the dashboard.
-    return (datetime.now(timezone.utc).date()-date.fromisoformat(period)).days>=7
+    return (datetime.now(timezone.utc).date()-date.fromisoformat(period)).days
+
 
 def newest_eia(key,series_id,prior=None):
     try:
@@ -153,7 +159,7 @@ def newest_eia(key,series_id,prior=None):
         item=eia_history(series_id)
         item["freshnessCheck"]={"status":"history_after_transport_error","errorType":type(err).__name__}
     else:
-        if eia_due(item["period"]):
+        if eia_age(item["period"])>=EIA_CHECK_HISTORY_DAYS:
             try:
                 fallback=eia_history(series_id)
                 if fallback["period"]>item["period"]:
@@ -207,7 +213,7 @@ def build(root=ROOT):
                 record=stored.get('eia:'+code)
                 if record is None:continue
                 try:
-                    if eia_due(record['period']):stale.append(code)
+                    if eia_age(record['period'])>EIA_STALE_AFTER_DAYS:stale.append(code)
                 except (KeyError,ValueError,TypeError):
                     stale.append(code)
             if stale:

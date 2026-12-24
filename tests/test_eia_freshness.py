@@ -39,15 +39,15 @@ class FreshnessTests(unittest.TestCase):
         self.enterContext(patch.object(m.urllib.request, 'urlopen', side_effect=AssertionError('network')))
 
     def test_equal_vintages_then_new_release_and_repeat(self):
-        with patch.object(m, 'eia', side_effect=lambda _, k: sample(k, 8)), \
-             patch.object(m, 'eia_history', side_effect=lambda k: sample(k, 8, True)) as mirror:
+        with patch.object(m, 'eia', side_effect=lambda _, k: sample(k, 10)), \
+             patch.object(m, 'eia_history', side_effect=lambda k: sample(k, 10, True)) as mirror:
             first = m.build(self.root)
             self.assertEqual(mirror.call_count, 5)
             self.assertEqual(first['sources']['eia']['status'], 'stale')
             self.assertEqual(first['sources']['eia']['records'], 5)
             for s in first['series']:
                 self.assertEqual(s['freshnessCheck']['status'], 'history_not_newer')
-                self.assertEqual(s['freshnessCheck']['historyPeriod'], '2026-12-08')
+                self.assertEqual(s['freshnessCheck']['historyPeriod'], '2026-12-06')
             mirror.side_effect = lambda k: sample(k, 1, True)
             second = m.build(self.root)
             self.assertEqual(second['sources']['eia']['status'], 'ok')
@@ -56,8 +56,19 @@ class FreshnessTests(unittest.TestCase):
             self.assertEqual(json.loads((self.root/'data/economic-feeds.json').read_text()),second)
             self.assertNotIn('never-print', json.dumps(second))
 
+    def test_normal_weekly_wait_is_not_stale_but_history_is_checked(self):
+        for age,checks,status in [(6,0,'ok'),(7,5,'ok'),(8,5,'ok'),(9,5,'ok'),(10,5,'stale')]:
+            with self.subTest(age=age), \
+                 patch.object(m, 'eia', side_effect=lambda _, k: sample(k, age)), \
+                 patch.object(m, 'eia_history', side_effect=lambda k: sample(k, age, True)) as history:
+                (self.root/'data/economic-feeds.json').unlink(missing_ok=True)
+                out = m.build(self.root)
+                self.assertEqual(history.call_count, checks)
+                self.assertEqual(out['sources']['eia']['status'], status)
+                self.assertEqual(len(out['sources']['eia']['staleSeries']), 5 if status=='stale' else 0)
+
     def test_mixed_results_do_not_label_other_series_stale(self):
-        with patch.object(m, 'eia', side_effect=lambda _, k: sample(k, 7 if k=='RWTC' else 1)), \
+        with patch.object(m, 'eia', side_effect=lambda _, k: sample(k, 10 if k=='RWTC' else 1)), \
              patch.object(m, 'eia_history', side_effect=TimeoutError('never-print')) as h:
             out = m.build(self.root)
             h.assert_called_once_with('RWTC')
@@ -105,11 +116,11 @@ class FreshnessTests(unittest.TestCase):
         def response(_,code):
             if code=='RNGWHHD':
                 raise HTTPError('never-print',429,'slow down',{},None)
-            return sample(code,8 if code=='RWTC' else 1)
+            return sample(code,10 if code=='RWTC' else 1)
         with patch.object(m,'eia',side_effect=lambda _, k: sample(k,1)):
             m.build(self.root)
         with patch.object(m,'eia',side_effect=response), \
-             patch.object(m,'eia_history',return_value=sample('RWTC',8,True)) as history:
+             patch.object(m,'eia_history',return_value=sample('RWTC',10,True)) as history:
             # First drop the recent WTI fixture, leaving the other four intact.
             path=self.root/'data/economic-feeds.json'
             old=json.loads(path.read_text())
