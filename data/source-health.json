@@ -1,23 +1,23 @@
 {
-  "generated": "2026-12-24T10:07:50Z",
-  "latestScan": "2026-12-24T10:05:56+00:00",
-  "scanAgeHours": 0.03,
-  "contextAgeHours": 0.03,
+  "generated": "2026-12-24T11:11:22Z",
+  "latestScan": "2026-12-24T11:10:25+00:00",
+  "scanAgeHours": 0.02,
+  "contextAgeHours": 0.02,
   "priceFreshness": {
     "comparisonDate": "2026-12-23",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 164,
+      "comparable": 161,
       "older": 1,
       "no_volume": 1,
-      "unconfirmed": 7,
+      "unconfirmed": 10,
       "unavailable": 5
     },
     "total": 178,
     "comparablePairs": 12,
     "reportedPairs": 12,
     "fromPriorSession": {
-      "equities": 22,
+      "equities": 21,
       "pairs": 0
     },
     "status": "coverage_ok",
@@ -333,8 +333,8 @@
         "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
-          "comparable": 1,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -432,13 +432,13 @@
         "name": "Oslo",
         "tracked": 46,
         "priced": 46,
-        "reported": 46,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 45,
+        "retained": 1,
+        "retainedTargetDate": 1,
         "micProvided": 4,
         "quality": {
-          "comparable": 46,
-          "unconfirmed": 0,
+          "comparable": 45,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -510,13 +510,13 @@
         "name": "Stockholm",
         "tracked": 43,
         "priced": 43,
-        "reported": 42,
-        "retained": 1,
-        "retainedTargetDate": 0,
+        "reported": 41,
+        "retained": 2,
+        "retainedTargetDate": 1,
         "micProvided": 4,
         "quality": {
-          "comparable": 42,
-          "unconfirmed": 0,
+          "comparable": 41,
+          "unconfirmed": 1,
           "older": 1,
           "no_volume": 0,
           "unavailable": 0
@@ -720,7 +720,8 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-23",
     "outcomes": {
-      "reported": 172,
+      "reported": 170,
+      "insufficient_history": 2,
       "currency_mismatch": 1,
       "no_usable_chart": 5
     },
@@ -771,7 +772,8 @@
         "no_usable_chart": 1
       },
       "Oslo": {
-        "reported": 46
+        "reported": 45,
+        "insufficient_history": 1
       },
       "Paris": {
         "reported": 10
@@ -780,7 +782,8 @@
         "reported": 2
       },
       "Stockholm": {
-        "reported": 42,
+        "reported": 41,
+        "insufficient_history": 1,
         "currency_mismatch": 1
       },
       "Swiss": {
@@ -805,7 +808,7 @@
         "no_usable_chart": 1
       }
     },
-    "retainedTargetDateObservedAfterCutoff": 0,
+    "retainedTargetDateObservedAfterCutoff": 2,
     "notice": "Diagnostic counts only; retained observations remain excluded from fresh-price alerts. Cutoff is a conservative UTC heuristic, not exchange certification.",
     "venueSessionProbe": {
       "comparisonDate": "2026-12-23",
@@ -1590,13 +1593,13 @@
       "missing": 1
     }
   ],
-  "storedStories": 8,
+  "storedStories": 3,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
     "Oslo NewsWeb": "requests_ok",
     "MFN filings": "requests_ok",
-    "Google News": "requests_ok",
+    "Google News": "request_errors",
     "Finanstilsynet shorts": "requests_ok"
   },
   "sourceRequests": {
@@ -1604,71 +1607,73 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 115.3,
+      "avgLatencyMs": 69.4,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-24T10:06:17+00:00",
-      "lastFailureAt": "2026-12-24T10:06:16+00:00"
+      "lastSuccessAt": "2026-12-24T11:10:38+00:00",
+      "lastFailureAt": "2026-12-24T11:10:38+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 509.4,
+      "avgLatencyMs": 427.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T10:06:19+00:00",
+      "lastSuccessAt": "2026-12-24T11:10:42+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 987.9,
+      "avgLatencyMs": 1528.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T10:06:20+00:00",
+      "lastSuccessAt": "2026-12-24T11:10:44+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 80,
-      "succeeded": 80,
-      "failed": 0,
-      "avgLatencyMs": 309.3,
-      "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T10:06:33+00:00",
-      "lastFailureAt": null
+      "requests": 98,
+      "succeeded": 97,
+      "failed": 1,
+      "avgLatencyMs": 260.4,
+      "errorTypes": {
+        "HTTPError": 1
+      },
+      "lastSuccessAt": "2026-12-24T11:10:56+00:00",
+      "lastFailureAt": "2026-12-24T11:10:56+00:00"
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1900.7,
+      "avgLatencyMs": 3590.1,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T10:06:19+00:00",
+      "lastSuccessAt": "2026-12-24T11:10:42+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 7052,
-    "relevant": 4466,
+    "total": 7054,
+    "relevant": 4468,
     "review": 2265,
     "duplicates": 403,
     "issuerLinked": 569,
-    "namedReferences": 4218,
+    "namedReferences": 4220,
     "withheldFromIssuerEvents": 2265,
     "identityTiers": {
       "issuer_verified": 569,
-      "named_reference": 4218,
+      "named_reference": 4220,
       "review_candidate": 2265
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1382,
+      "classified": 1383,
       "categories": {
         "numbers": 519,
         "prices": 21,
         "operations": 4,
-        "potential": 865,
+        "potential": 866,
         "risk": 19
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -1678,10 +1683,10 @@
       "Dividends": 80,
       "M&A": 296,
       "Guidance": 137,
-      "Contracts": 769,
+      "Contracts": 770,
       "Capital & ownership": 31,
       "Management": 287,
-      "General": 4923
+      "General": 4924
     }
   },
   "secFilings": {
