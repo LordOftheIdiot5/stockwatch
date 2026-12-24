@@ -27,7 +27,7 @@ def main():
                         errors=[]
                         page.on('pageerror',lambda err:errors.append(str(err)))
                         try:
-                            page.goto('http://127.0.0.1:'+str(server.server_port)+'/index.html',
+                            page.goto('http://127.0.0.1:'+str(server.server_port)+'/workspace.html',
                                 wait_until='domcontentloaded',timeout=30000)
                             page.locator('.sw110e-world .sw110e-map-legend').wait_for(timeout=30000)
                             page.locator('.sw116c-overview-grid').wait_for(timeout=30000)

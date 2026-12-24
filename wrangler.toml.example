@@ -8,3 +8,16 @@ workers_dev = true
 binding = "DB"
 database_name = "stockwatch-research"
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# ---- Company onboarding (worker/onboarding). Off until ONBOARDING_ENABLED = "1". ----
+# Admin address protected by Cloudflare Access (one level under nordl.dev so the free
+# Universal SSL certificate covers it; admin.stocks.nordl.dev would not be covered).
+# routes = [{ pattern = "stocks-admin.nordl.dev", custom_domain = true }]
+[vars]
+ONBOARDING_ENABLED = "0"
+ACCESS_TEAM_DOMAIN = "damp-flower-1199.cloudflareaccess.com"
+ACCESS_AUD = "REPLACE_WITH_THE_ACCESS_APPLICATION_AUD_TAG"
+ADMIN_EMAILS = "REPLACE_WITH_YOUR_EMAIL"
+# Secrets (wrangler secret put ...), never in this file:
+#   COLLECTOR_TOKEN       random 40+ characters, given to the GitHub collectors
+#   REGISTRY_SIGNING_KEY  Ed25519 private key as JWK JSON (node scripts/onboarding_signing_key.mjs)

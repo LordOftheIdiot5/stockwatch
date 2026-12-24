@@ -90,6 +90,48 @@ class ESEFTests(unittest.TestCase):
         self.assertEqual(r["acceptedListings"],2)
         self.assertEqual(r["newOrUpdatedIssuers"],0)
         self.assertEqual(r["skips"]["already_acquired"],1)
+    def test_other_revenue_elements_are_kept_separately(self):
+        d=report();del d["facts"]["d"]
+        d["facts"]["r"]=fact("RevenueFromContractsWithCustomers",75)
+        r=m.extract(d,F)
+        self.assertEqual(r["metrics"]["revenueFromContracts"],"75")
+        self.assertNotIn("revenue",r["metrics"])
+        d["facts"]["d"]=fact("Revenue",80);d["facts"]["i"]=fact("InsuranceRevenue",5)
+        r=m.extract(d,F)  # different totals under different elements never conflict
+        self.assertEqual((r["metrics"]["revenue"],r["metrics"]["revenueFromContracts"],r["metrics"]["insuranceRevenue"]),("80","75","5"))
+        self.assertEqual(r["conflictingFacts"],0)
+    def test_profiles_from_an_older_extraction_are_read_once_more(self):
+        a={"fxo_id":LEI+"-2025-12-31-ESEF-FI-0","period_end":END,"published":"2026-03-02",
+           "json_url":"/example.json","error_count":0}
+        doc={"included":[{"type":"entity","id":"1","attributes":{"identifier":LEI}}],
+             "data":[{"type":"filing","attributes":a,"relationships":{"entity":{"data":{"id":"1"}}}}]}
+        def first(url,limit):return doc if "/indexes/" in url else report()
+        prior=m.collect({LEI:["a"]},date(2026,12,1),fetcher=first)
+        old={**prior,"profiles":[{k:v for k,v in p.items() if k!="extractionVersion"} for p in prior["profiles"]]}
+        fetched=[]
+        def second(url,limit):
+            fetched.append(url)
+            return doc if "/indexes/" in url else report()
+        r=m.collect({LEI:["a"]},date(2026,12,2),fetcher=second,prior=old)
+        self.assertTrue(any("/indexes/" not in u for u in fetched))
+        self.assertEqual(r["skips"]["re_extracted"],1)
+        self.assertEqual(r["profiles"][0]["extractionVersion"],m.EXTRACTION_VERSION)
+        def third(url,limit):
+            if "/indexes/" not in url:raise AssertionError("read again after upgrade")
+            return doc
+        r=m.collect({LEI:["a"]},date(2026,12,3),fetcher=third,prior=r)
+        self.assertEqual(r["skips"]["already_acquired"],1)
+    def test_failed_reextraction_keeps_the_stored_profile(self):
+        a={"fxo_id":LEI+"-2025-12-31-ESEF-FI-0","period_end":END,"published":"2026-03-02",
+           "json_url":"/example.json","error_count":0}
+        doc={"included":[{"type":"entity","id":"1","attributes":{"identifier":LEI}}],
+             "data":[{"type":"filing","attributes":a,"relationships":{"entity":{"data":{"id":"1"}}}}]}
+        prior=m.collect({LEI:["a"]},date(2026,12,1),fetcher=lambda u,l:doc if "/indexes/" in u else report())
+        old={**prior,"profiles":[{k:v for k,v in p.items() if k!="extractionVersion"} for p in prior["profiles"]]}
+        broken=report();broken["facts"]["h"]=fact("Assets",99,"2026-01-01T00:00:00")
+        r=m.collect({LEI:["a"]},date(2026,12,2),fetcher=lambda u,l:doc if "/indexes/" in u else broken,prior=old)
+        self.assertEqual(r["acceptedIssuers"],1)
+        self.assertEqual(r["profiles"][0]["metrics"],old["profiles"][0]["metrics"])
     def test_429_stops_and_records_hold(self):
         a={"fxo_id":LEI+"-2025-12-31-ESEF-FI-0","period_end":END,"published":"2026-03-02",
            "json_url":"/example.json","error_count":0}

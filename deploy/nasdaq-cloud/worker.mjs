@@ -6,11 +6,17 @@ import {expandedTargets} from "../nasdaq-common/reference.mjs";
 import {marketOpen,snapshot,mergeCurrent} from "./csv.mjs";
 import {script} from "./browser.mjs";
 import {REVISION,permit,browserFailure} from "./browser-policy.mjs";
+import {connectivityProbe,PROBE_KEY} from "./connectivity.mjs";
 const STATUS="cloud-collector-status";
 export async function collect(env,now=Date.now()){
  if(!marketOpen(now))return {status:"outside_market_window"};
  const prior=await env.NASDAQ_CURRENT.get(STATUS,{type:"json"});
- if(!permit(prior))return {status:"paused"};
+ let connectivity=null;
+ if(prior?.paused){try{connectivity=await env.NASDAQ_CURRENT.get(PROBE_KEY,{type:"json"});}catch{connectivity=null;}}
+ if(!permit(prior,connectivity)){
+  try{await connectivityProbe(env,prior);}catch{console.log("NASDAQ_CONNECTIVITY receipt_unavailable");}
+  return {status:"paused"};
+ }
  const started=Date.now();let response,session,detail={status:"browser_error"},browserMs=null;
  const receipt=()=>({revision:REVISION,checkedAt:new Date().toISOString(),elapsedMs:Date.now()-started,...(browserMs===null?{}:{browserMs})});
  try{

@@ -1,0 +1,47 @@
+name: CF01 archive index live receipt rehearsal
+on:
+  pull_request:
+    paths:
+      - 'scripts/archive_index_rehearsal_cf01.py'
+      - 'scripts/nordl-archive-index-rehearsal-cf01.mjs'
+      - 'scripts/nordl-archive-index-cf01.mjs'
+      - 'docs/nordl-schema/0004_archive_verification.sql'
+      - 'tests/test_archive_index_rehearsal_cf01.py'
+      - '.github/workflows/archive-index-rehearsal-cf01.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/archive_index_rehearsal_cf01.py'
+      - 'scripts/nordl-archive-index-rehearsal-cf01.mjs'
+      - 'scripts/nordl-archive-index-cf01.mjs'
+      - 'docs/nordl-schema/0004_archive_verification.sql'
+      - 'tests/test_archive_index_rehearsal_cf01.py'
+      - '.github/workflows/archive-index-rehearsal-cf01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python tests/test_archive_index_rehearsal_cf01.py
+      - name: Read current production receipt and rehearse locally
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: |
+          python -m pip install 'boto3>=1.40,<2'
+          python scripts/archive_index_rehearsal_cf01.py

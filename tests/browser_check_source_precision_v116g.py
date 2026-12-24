@@ -31,7 +31,7 @@ def main():
                         errors=[]
                         page.on('pageerror',lambda e:errors.append(str(e)))
                         try:
-                            response=page.goto(f'http://127.0.0.1:{server.server_port}/index.html',
+                            response=page.goto(f'http://127.0.0.1:{server.server_port}/workspace.html',
                                 wait_until='domcontentloaded',timeout=30000)
                             source=page.locator('details.sw96-source-status')
                             source.wait_for(timeout=30000)

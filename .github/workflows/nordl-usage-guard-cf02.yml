@@ -1,0 +1,19 @@
+name: CF02 paid usage guard acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/nordl_usage_guard_cf02.py'
+      - 'tests/test_nordl_usage_guard_cf02.py'
+      - 'docs/CF02-PAID-USAGE-POLICY.md'
+      - '.github/workflows/nordl-usage-guard-cf02.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tests/test_nordl_usage_guard_cf02.py

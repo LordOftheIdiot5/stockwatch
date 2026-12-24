@@ -11,6 +11,16 @@ with sync_playwright() as pw:
             errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.goto((root/"briefing.html").as_uri())
+            recovery=page.locator("#price-recovery")
+            assert recovery.count()==1
+            page.get_by_role("link",name="Price recovery",exact=True).focus()
+            page.keyboard.press("Enter")
+            assert page.evaluate("location.hash")=="#price-recovery"
+            if recovery.locator("table").count():
+                assert recovery.locator("caption").count()==1
+                assert recovery.locator("th[scope=col]").count()==4
+                assert recovery.locator("tbody th:not([scope=row])").count()==0
+            assert recovery.get_by_role("link").count()==1
             graph=page.locator("#evidence-graph")
             assert graph.locator(".graph-story").count()==5
             assert graph.locator('[data-link-status="unresolved"]').count()==2

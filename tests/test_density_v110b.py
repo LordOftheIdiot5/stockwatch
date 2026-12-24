@@ -4,7 +4,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 class DensityTests(unittest.TestCase):
  def test_routes_load_compact_assets(self):
-  for p in ('index','company','stocks','terminal','news','calendar','spreads','shipping','commodities','intelligence','compare','health'):
+  for p in ('workspace','company','stocks','terminal','news','calendar','spreads','shipping','commodities','intelligence','compare','health'):
    t=(ROOT/(p+'.html')).read_text()
    self.assertIn('workspace-density-v110b.css?v=110b',t)
    self.assertIn('workspace-density-v110b.js?v=110b',t)

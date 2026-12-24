@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 class V98ParityTests(TestCase):
  def test_chart_breadth_news_order_and_source_truth(self):
   js=(ROOT/"v4.js").read_text(encoding="utf8")
-  html=(ROOT/"index.html").read_text(encoding="utf8")
+  html=(ROOT/"workspace.html").read_text(encoding="utf8")
   css=(ROOT/"overview-parity-v98.css").read_text(encoding="utf8")
   for marker in ("rail.append(breadth,filings)","primary.append(rail)","sw98-primary","sw98-market-secondary","panelHeader('Sector heatmap'","Source freshness","snapshot.append(heading,metrics)"):
    self.assertIn(marker,js)

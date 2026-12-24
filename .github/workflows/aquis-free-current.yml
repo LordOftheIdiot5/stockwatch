@@ -55,6 +55,8 @@ jobs:
         run: |
           if [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ] && [ "$STOCKWATCH_AQUIS_FREE_DISPLAY_DISABLED" != true ]; then
             python scripts/aquis_free_current.py --publish
+          elif [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            python scripts/aquis_free_current.py --review-only
           else
             python scripts/aquis_free_current.py
           fi

@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/euronext_price_stage.py'
+      - 'tests/test_euronext_daily_receipt.py'
       - 'scripts/euronext-internal-daily-policy.json'
       - 'scripts/euronext-free-display-policy.json'
       - 'scripts/euronext_free_display.py'

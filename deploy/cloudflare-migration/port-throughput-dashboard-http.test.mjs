@@ -1,0 +1,16 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {PORT_DASHBOARD_PATH,portDashboardResponse} from "./port-throughput-dashboard-http.mjs";
+const data=JSON.parse(readFileSync(new URL("../../data/shipping-ports.json",import.meta.url),"utf8"));
+const url="https://stocks.nordl.dev"+PORT_DASHBOARD_PATH;
+const request=(suffix="",init)=>new Request(url+suffix,init);
+const valid=()=>({mode:"verified-archive",data,storageWrites:0});
+const options={enabled:true,read:async()=>valid()};
+test("unrelated route is untouched",async()=>assert.equal(await portDashboardResponse(new Request("https://stocks.nordl.dev/api/news"),options),null));
+test("disabled path never reads",async()=>{const r=await portDashboardResponse(request(),{read:async()=>assert.fail("unexpected read")});assert.equal(r.status,404);assert.equal(r.headers.get("cache-control"),"no-store");});
+test("methods, queries and credentials rejected before read",async()=>{for(const [req,status] of [[request("",{method:"POST"}),405],[request("?key=private"),400],[request("",{headers:{Authorization:"Bearer test"}}),400],[request("",{headers:{Cookie:"session=test"}}),400]]){const r=await portDashboardResponse(req,{enabled:true,read:async()=>assert.fail("unexpected read")});assert.equal(r.status,status);assert.equal(r.headers.get("cache-control"),"no-store");}});
+test("only projection returned; no internal index or receipt",async()=>{const r=await portDashboardResponse(request(),{enabled:true,read:async()=>({...valid(),reason:"internal",index:{private:true}})});assert.equal(r.status,200);assert.deepEqual(await r.json(),data);assert.equal(r.headers.get("cache-control"),"public, max-age=300, s-maxage=900");assert.equal(r.headers.get("x-nordl-data-mode"),"verified-archive");});
+test("HEAD uses same verification but has no body",async()=>{const r=await portDashboardResponse(request("",{method:"HEAD"}),options);assert.equal(r.status,200);assert.equal(await r.text(),"");});
+test("fallback never cached and dates stay unchanged",async()=>{const prior=structuredClone(data);prior.source.status="fallback";const r=await portDashboardResponse(request(),{enabled:true,read:async()=>({mode:"static-fallback",data:prior,storageWrites:0})});assert.equal(r.status,200);assert.equal(r.headers.get("cache-control"),"no-store");assert.equal((await r.json()).source.lastSuccessAt,data.source.lastSuccessAt);});
+test("malformed, mutating and failed reads return sanitized 503",async()=>{for(const read of [async()=>null,async()=>({...valid(),storageWrites:1}),async()=>({...valid(),mode:"static-fallback"}),async()=>{throw Error("private details")}]){const r=await portDashboardResponse(request(),{enabled:true,read});assert.equal(r.status,503);assert.deepEqual(await r.json(),{error:"dataset_unavailable"});assert.equal(r.headers.get("cache-control"),"no-store");}});

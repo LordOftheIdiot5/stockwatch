@@ -6,7 +6,8 @@ PAGES='index stocks news calendar compare spreads shipping commodities shorts he
 class V4Structure(unittest.TestCase):
  def test_pages_have_shared_navigation_and_correct_scripts(self):
   for name in PAGES:
-   html=(ROOT/(name+'.html')).read_text(encoding='utf-8')
+   # The classic overview now lives at workspace.html; index.html is the new front page.
+   html=(ROOT/(('workspace' if name=='index' else name)+'.html')).read_text(encoding='utf-8')
    self.assertIn('class="sw-layout"',html,name)
    for target in PAGES:self.assertIn('href="'+target+'.html"',html,name)
    self.assertRegex(html,r'src="v4\.js(?:\?[^"]*)?"',name)

@@ -19,7 +19,7 @@ localStorage.setItem('stockwatch-v4-favorites',JSON.stringify(['AFISH.OL']));"""
      else:
       page.add_init_script("""localStorage.removeItem('stockwatch-terminal-v31');localStorage.removeItem('stockwatch-v4-favorites');""")
      errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-     page.goto(f"http://127.0.0.1:{server.server_port}/index.html",wait_until="domcontentloaded",timeout=30000)
+     page.goto(f"http://127.0.0.1:{server.server_port}/workspace.html",wait_until="domcontentloaded",timeout=30000)
      page.locator("#overviewWatchlist").wait_for(timeout=30000)
      assert page.locator("#overviewWatchTitle").inner_text()=="My watchlist"
      if preset=="empty":

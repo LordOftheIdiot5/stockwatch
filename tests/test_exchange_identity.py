@@ -31,9 +31,12 @@ class ExchangeIdentityTests(unittest.TestCase):
     self.assertEqual(a,[]);self.assertEqual(c["ambiguous_figi"],1)
  def test_universe(self):
     rows=m.universe()
-    self.assertEqual(len(rows),500)
+    # 500 curated listings plus whatever the onboarding admin added (rows marked "onboarding").
+    import json,pathlib
+    added=sum(1 for t in json.loads((pathlib.Path(__file__).resolve().parents[1]/"watchlist.json").read_text(encoding="utf-8"))["tickers"] if t.get("onboarding"))
+    self.assertEqual(len(rows),500+added)
     hydro=[r for r in rows if r.get("isin")=="NO0005052605" and r.get("mic")=="XOSL"]
     self.assertEqual(len(hydro),1)
     self.assertEqual(hydro[0]["id"],"NHY.OL")
-    self.assertEqual(len({r["id"] for r in rows}),500)
+    self.assertEqual(len({r["id"] for r in rows}),500+added)
 if __name__=="__main__":unittest.main()

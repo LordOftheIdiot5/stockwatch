@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 TARGETS={
- "Overview":"index.html",
+ "Overview":"workspace.html",
  "Company":"company.html?ticker=NHY.OL",
  "News":"news.html",
  "Data products":"data-products.html",

@@ -4,7 +4,7 @@ const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const safe=x=>{try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const groups={
 'instrument-reference':{kind:'Listing references',fields:['figi','shareClassFIGI','compositeFIGI','ticker','mic','name','securityType'],route:'directory.html'},
-'energy-spot':{kind:'Dated observations',keys:['eia:RBRTE','eia:RWTC'],fields:['seriesId','date','value','unit','sourceUrl','license'],route:'commodities.html'},
+'energy-spot':{kind:'Dated observations',keys:['eia:RBRTE','eia:RWTC','eia:RNGWHHD','eia:EER_EPD2F_PF4_Y35NY_DPG','eia:EER_EPMRU_PF4_Y35NY_DPG'],fields:['seriesId','date','value','unit','sourceUrl','license'],route:'commodities.html'},
 'fx':{kind:'Dated reference observations',prefix:'fx:',fields:['seriesId','date','value','unit','sourceUrl','license'],route:'commodities.html'},
 'rates':{kind:'Dated observations',prefix:'fred:',fields:['seriesId','date','value','unit','sourceUrl','license'],route:'terminal.html'},
 'trade':{kind:'Dated statistical observations',prefixes:['NE.EXP.','NY.GDP.','NE.IMP.'],fields:['indicatorId','country','date','value','unit','sourceUrl'],route:'terminal.html?research=official'},

@@ -19,13 +19,19 @@ def main():
                     ctx.add_init_script("if (!localStorage.getItem('stockwatch-theme')) localStorage.setItem('stockwatch-theme',"+json.dumps(theme)+")")
                     page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                     page.goto(base+"commodities.html",wait_until="domcontentloaded")
-                    nav=page.locator('.sw-side a[href="materials.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="materials.html"]')
+                    nav=page.locator('.sw-side a[href="materials-v2.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="materials-v2.html"]')
                     if width<=1050:page.locator(".sw-mobile-more summary").click()
                     nav.wait_for(state="visible");nav.click()
-                    page.wait_for_url("**/materials.html")
+                    page.wait_for_url("**/materials-v2.html")
+                    page.wait_for_function("document.querySelector('#re-status').textContent.startsWith('Existing public source snapshots loaded')")
+                    assert page.locator(".sw2-nav a[href='materials-v2.html'][aria-current='page']").count()==1
+                    # Keep every classic feature and theme regression assertion below.
+                    rollback=page.locator(".sw2-side-foot a[href='materials.html']")
+                    assert rollback.count()>0
+                    page.goto(base+"materials.html",wait_until="domcontentloaded")
                     assert page.locator("body").get_attribute("data-theme")==theme
-                    assert page.locator(".sw-side a[href='materials.html'][aria-current='page']").count()==1
-                    assert page.locator(".sw-mobile-drawer a[href='materials.html'][aria-current='page']").count()==1
+                    assert page.locator(".sw-side a[href='materials-v2.html'][aria-current='page']").count()==1
+                    assert page.locator(".sw-mobile-drawer a[href='materials-v2.html'][aria-current='page']").count()==1
                     assert page.locator(".mat-module h3").all_text_contents()==["Global mineral atlas","Individual mine profiles","Processing intelligence","Commodity trade"]
                     assert page.locator(".mat-thumb svg").count()==4
                     assert page.locator(".mat-thumb > span").all_text_contents()==["Illustration"]*4

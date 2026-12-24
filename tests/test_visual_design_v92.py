@@ -9,7 +9,7 @@ PAGES=("terminal","stocks","news","shipping","commodities",
 class V92DesignTests(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.index=(ROOT/"index.html").read_text(encoding="utf-8")
+        cls.index=(ROOT/"workspace.html").read_text(encoding="utf-8")
         cls.js=(ROOT/"v4.js").read_text(encoding="utf-8")
         cls.css=(ROOT/"overview-design-v92.css").read_text(encoding="utf-8")
         cls.category=(ROOT/"category-design-v92.css").read_text(encoding="utf-8")

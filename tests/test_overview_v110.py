@@ -18,7 +18,7 @@ class V110Tests(unittest.TestCase):
   self.assertIn('displayUniverse.filter(displayObservation)',js)
   self.assertIn('marketHeatData(displayUniverse)',js)
  def test_protect_all_existing_market_sources(self):
-  html=(ROOT/'index.html').read_text()
+  html=(ROOT/'workspace.html').read_text()
   js=(ROOT/'v4.js').read_text()
   for text in ('global-market-pulse.js','heatmap-experience-v93.js',
                'overview-watchlist-v99.js','overview-target-v110.css'):

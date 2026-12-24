@@ -8,7 +8,7 @@ CATEGORIES=("shipping","commodities","news","spreads","health")
 class HeatmapUXV93Tests(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.index=(ROOT/"index.html").read_text(encoding="utf-8")
+        cls.index=(ROOT/"workspace.html").read_text(encoding="utf-8")
         cls.stocks=(ROOT/"stocks.html").read_text(encoding="utf-8")
         cls.js=(ROOT/"heatmap-experience-v93.js").read_text(encoding="utf-8")
         cls.css=(ROOT/"heatmap-experience-v93.css").read_text(encoding="utf-8")

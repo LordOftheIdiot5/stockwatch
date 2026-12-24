@@ -13,7 +13,7 @@ def main():
             page=b.new_page(viewport={"width":width,"height":900})
             page.add_init_script(f"localStorage.setItem('stockwatch-theme','{theme}')")
             errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-            page.goto(base+"/index.html")
+            page.goto(base+"/workspace.html")
             page.locator("#workspaceCoverage").wait_for(timeout=20000)
             assert "500" in page.locator(".sw-ws-cover-number").inner_text()
             assert page.locator('.sw-heat-cell.no-data').count()==0

@@ -3,6 +3,7 @@ import json,re
 from html.parser import HTMLParser
 from urllib.request import Request,urlopen
 URL="https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage"
+COVERAGE_HEADLINE=re.compile(r"Combined dated coverage: (\d+) / (\d+) · (\d+) unique additional listings from current Nasdaq/Euronext(?:/Aquis(?:/Cboe)?)?(?:/LSEG)?(?:/TRADEcho)?(?:/Marketstack)? snapshots beyond (\d+) existing dated listings\. Not a completed-session freshness count\.")
 class Audit(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True);self.par=None;self.parts=[];self.tables=[];self.table=None;self.row=None;self.cell=None;self.total=None
@@ -17,8 +18,10 @@ class Audit(HTMLParser):
     def handle_endtag(self,t):
         if t=="p" and self.par is not None:
             v=" ".join("".join(self.par).split())
-            m=re.fullmatch(r"Combined dated coverage: (\d+) / (\d+) · (\d+) unique additional listings from current Nasdaq/Euronext/Aquis(?:/Cboe)?(?:/LSEG)?(?:/TRADEcho)? snapshots beyond (\d+) existing dated listings\. Not a completed-session freshness count\.",v)
-            if m:self.total=tuple(map(int,m.groups()))
+            m=COVERAGE_HEADLINE.fullmatch(v)
+            if m:
+                if self.total is not None:raise ValueError("duplicate coverage headline")
+                self.total=tuple(map(int,m.groups()))
             self.par=None
         if t in ("td","th") and self.cell is not None:self.row.append("".join(self.cell).strip());self.cell=None
         if t=="tr" and self.row is not None:self.table.append(self.row);self.row=None
@@ -29,7 +32,7 @@ def load():
         raw=r.read(1024*1024+1)
     if len(raw)>1024*1024:raise ValueError("coverage bound")
     p=Audit();p.feed(raw.decode());p.close()
-    if not p.total or len(p.tables)!=3:raise ValueError("coverage contract")
+    if not p.total or len(p.tables)!=3 or not all(p.tables):raise ValueError("coverage contract")
     total,universe,added,baseline=p.total
     if universe!=500 or total!=baseline+added or not 0<=total<=universe:raise ValueError("coverage count")
     rows=[dict(zip(("mic","total","covered","remaining","mapped","unmapped"),[x[0],*map(int,x[1:])])) for x in p.tables[0][1:]]

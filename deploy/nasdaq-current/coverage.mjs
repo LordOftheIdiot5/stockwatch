@@ -6,8 +6,10 @@ export function coverageReport(inventory,groups,targets,now){
  if(ids.size!==inventory.length)throw Error("duplicate inventory");
  const mapped=new Set(targets.map(r=>r.listingId));
  const sets=Object.fromEntries(Object.entries(groups).map(([k,rows])=>[k,new Set(rows.filter(r=>ids.has(r.listingId)).map(r=>r.listingId))]));
- const baseline=new Set(inventory.filter(r=>day(r.priceDate)&&r.priceDate<=new Date(now).toISOString().slice(0,10)).map(r=>r.id));
- const all=new Set([...baseline,...Object.values(sets).flatMap(s=>[...s])]);
+ const checkedAt=new Date(now).toISOString(),today=checkedAt.slice(0,10);
+ const baseline=new Set(inventory.filter(r=>day(r.priceDate)&&r.priceDate<=today).map(r=>r.id));
+ const multiplicity=new Map(),all=new Set(baseline);
+ for(const rows of Object.values(sets))for(const id of rows){all.add(id);multiplicity.set(id,(multiplicity.get(id)||0)+1);}
  const by=new Map(),missing=[];
  for(const r of inventory){
   const mic=r.mic||"Unknown",x=by.get(mic)||{mic,total:0,priced:0,baseline:0,missing:0,missingMapped:0,missingUnmapped:0};
@@ -18,9 +20,12 @@ export function coverageReport(inventory,groups,targets,now){
    missing.push({id:r.id,name:r.name||r.id,mic,identity:identity?"ISIN mapping available":"Exact ISIN mapping needed"});
   }by.set(mic,x)
  }
- const sourceCounts=Object.entries(sets).map(([source,rows])=>({source,observations:rows.size,additionalToBaseline:[...rows].filter(i=>!baseline.has(i)).length,
-   exclusive:[...rows].filter(i=>!baseline.has(i)&&Object.entries(sets).every(([other,s])=>other===source||!s.has(i))).length}));
- return {universe:ids.size,combined:all.size,baseline:baseline.size,additional:all.size-baseline.size,remaining:ids.size-all.size,checkedAt:new Date(now).toISOString(),
+ const sourceCounts=Object.entries(sets).map(([source,rows])=>{
+  let additionalToBaseline=0,exclusive=0;
+  for(const id of rows)if(!baseline.has(id)){additionalToBaseline++;if(multiplicity.get(id)===1)exclusive++;}
+  return {source,observations:rows.size,additionalToBaseline,exclusive};
+ });
+ return {universe:ids.size,combined:all.size,baseline:baseline.size,additional:all.size-baseline.size,remaining:ids.size-all.size,checkedAt,
  byVenue:[...by.values()].sort((a,b)=>b.missing-a.missing||a.mic.localeCompare(b.mic)),missing:missing.sort((a,b)=>a.mic.localeCompare(b.mic)||a.name.localeCompare(b.name)),sourceCounts}
 }
 export function coverageHtml(d){

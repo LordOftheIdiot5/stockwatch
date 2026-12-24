@@ -29,7 +29,7 @@ def main():
                     page.add_init_script(f"localStorage.setItem('stockwatch-theme','{theme}')")
                     problems=[]
                     page.on("pageerror",lambda error: problems.append(str(error)))
-                    page.goto(f"http://127.0.0.1:{server.server_port}/index.html",
+                    page.goto(f"http://127.0.0.1:{server.server_port}/workspace.html",
                               wait_until="domcontentloaded",timeout=25000)
                     page.wait_for_timeout(1200)
                     results=page.evaluate("""() => {

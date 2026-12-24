@@ -1,0 +1,684 @@
+{
+  "schema": 1,
+  "source": "https://stockwatch-research-api.gauchovidar.workers.dev/api/registry",
+  "signed": true,
+  "payloadHash": "241c52365fdbf08e8dba4a903f67bce06076ee58e727426e8727b27052f54971",
+  "kid": "f9c2368b09dafece",
+  "proof": {
+    "fields": {
+      "schema": "stockwatch-company-registry/v1",
+      "registryDigest": "301670289f41735c9ad26ae8b6e1092a0da9a40ab4a91db0bdc98972f1cf6383",
+      "note": "Baseline = frozen 521 benchmark listings. \"added\" lists companies enabled after it; unknown fields are null."
+    },
+    "signature": {
+      "alg": "Ed25519",
+      "kid": "f9c2368b09dafece",
+      "value": "hx_KQl5WvDl9w3Po4XDoIgk7YN8IoHQui5OoXx8iIu2nvyrRmu2hCnv68txXyFo-WGx3GgkTRc8aeLKyOXP2Cw",
+      "signs": "canonical JSON of payload (sorted keys)"
+    }
+  },
+  "listingRevision": {
+    "id": "EIOF-ELLOS-1",
+    "generation": 45,
+    "rows": [
+      {
+        "id": "EIOF.OL",
+        "mic": "XOSL",
+        "name": "Eidesvik Offshore ASA",
+        "isin": "NO0010263023",
+        "sector": "Shipping & offshore"
+      },
+      {
+        "id": "ELLOS.ST",
+        "mic": "XSTO",
+        "name": "Ellos Holding AB",
+        "isin": "SE0028799429",
+        "sector": "Retail"
+      }
+    ]
+  },
+  "generation": 52,
+  "added": [
+    {
+      "id": "entity:CH:CHE193138454",
+      "kind": "unlisted",
+      "name": "ANYbotics AG",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "CH",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 27
+    },
+    {
+      "id": "entity:DE:HRB768826",
+      "kind": "unlisted",
+      "name": "NEURA Robotics GmbH",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "DE",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 5
+    },
+    {
+      "id": "entity:FR:788627198",
+      "kind": "unlisted",
+      "name": "Wandercraft SAS",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "FR",
+      "sector": "Pharma & medtech",
+      "status": "enabled",
+      "admittedGeneration": 28
+    },
+    {
+      "id": "entity:FR:812878742",
+      "kind": "unlisted",
+      "name": "Exotec SAS",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "FR",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 34
+    },
+    {
+      "id": "entity:GB:10924127",
+      "kind": "unlisted",
+      "name": "WAYVE TECHNOLOGIES LTD",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "GB",
+      "sector": "Automotive",
+      "status": "enabled",
+      "admittedGeneration": 52
+    },
+    {
+      "id": "entity:NL:83427007",
+      "kind": "unlisted",
+      "name": "Monumental B.V.",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NL",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 36
+    },
+    {
+      "id": "entity:NO:814630722",
+      "kind": "unlisted",
+      "name": "Sykehusbygg HF",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NO",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 30
+    },
+    {
+      "id": "entity:NO:916922140",
+      "kind": "unlisted",
+      "name": "Saga Robotics AS",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NO",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 26
+    },
+    {
+      "id": "entity:NO:917082308",
+      "kind": "unlisted",
+      "name": "Bane NOR SF",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NO",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 29
+    },
+    {
+      "id": "entity:NO:995754606",
+      "kind": "unlisted",
+      "name": "Consto AS",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "NO",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 35
+    },
+    {
+      "id": "entity:SE:5594914367",
+      "kind": "unlisted",
+      "name": "SIT Swedish Implant Technology AB",
+      "mic": null,
+      "symbol": null,
+      "isin": null,
+      "country": "SE",
+      "sector": "Pharma & medtech",
+      "status": "enabled",
+      "admittedGeneration": 4
+    },
+    {
+      "id": "listing:FNSE:ESGR-B",
+      "kind": "listed",
+      "name": "ES Energy Save Holding AB",
+      "mic": "FNSE",
+      "symbol": "ESGR B",
+      "isin": "SE0014428447",
+      "country": "SE",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 1
+    },
+    {
+      "id": "listing:NOTC:APRILA",
+      "kind": "listed",
+      "name": "Aprila Bank ASA",
+      "mic": "NOTC",
+      "symbol": "APRILA",
+      "isin": "NO0010816473",
+      "country": "NO",
+      "sector": "Banks & insurance",
+      "status": "enabled",
+      "admittedGeneration": 2
+    },
+    {
+      "id": "listing:XAMS:MT",
+      "kind": "listed",
+      "name": "ArcelorMittal SA",
+      "mic": "XAMS",
+      "symbol": "MT",
+      "isin": "LU1598757687",
+      "country": "LU",
+      "sector": "Mining & minerals",
+      "status": "enabled",
+      "admittedGeneration": 14
+    },
+    {
+      "id": "listing:XETR:HOT",
+      "kind": "listed",
+      "name": "HOCHTIEF AG",
+      "mic": "XETR",
+      "symbol": "HOT",
+      "isin": "DE0006070006",
+      "country": "DE",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 7
+    },
+    {
+      "id": "listing:XETR:NDA",
+      "kind": "listed",
+      "name": "Aurubis AG",
+      "mic": "XETR",
+      "symbol": "NDA",
+      "isin": "DE0006766504",
+      "country": "DE",
+      "sector": "Mining & minerals",
+      "status": "enabled",
+      "admittedGeneration": 37
+    },
+    {
+      "id": "listing:XETR:PTP",
+      "kind": "listed",
+      "name": "Pentixapharm Holding AG",
+      "mic": "XETR",
+      "symbol": "PTP",
+      "isin": "DE000A40AEG0",
+      "country": "DE",
+      "sector": "Pharma & medtech",
+      "status": "enabled",
+      "admittedGeneration": 16
+    },
+    {
+      "id": "listing:XHEL:GRK",
+      "kind": "listed",
+      "name": "GRK Infra Oyj",
+      "mic": "XHEL",
+      "symbol": "GRK",
+      "isin": "FI4000517966",
+      "country": "FI",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 6
+    },
+    {
+      "id": "listing:XHKG:1072",
+      "kind": "listed",
+      "name": "Dongfang Electric Corporation Limited",
+      "mic": "XHKG",
+      "symbol": "1072",
+      "isin": "CNE100000304",
+      "country": "CN",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 33
+    },
+    {
+      "id": "listing:XHKG:2727",
+      "kind": "listed",
+      "name": "Shanghai Electric Group Company Limited",
+      "mic": "XHKG",
+      "symbol": "2727",
+      "isin": "CNE100000437",
+      "country": "CN",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 32
+    },
+    {
+      "id": "listing:XKRX:000660",
+      "kind": "listed",
+      "name": "SK hynix Inc.",
+      "mic": "XKRX",
+      "symbol": "000660",
+      "isin": "KR7000660001",
+      "country": "KR",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 25
+    },
+    {
+      "id": "listing:XKRX:005930",
+      "kind": "listed",
+      "name": "Samsung Electronics Co., Ltd.",
+      "mic": "XKRX",
+      "symbol": "005930",
+      "isin": "KR7005930003",
+      "country": "KR",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 24
+    },
+    {
+      "id": "listing:XKRX:034020",
+      "kind": "listed",
+      "name": "Doosan Enerbility Co., Ltd.",
+      "mic": "XKRX",
+      "symbol": "034020",
+      "isin": "KR7034020008",
+      "country": "KR",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 19
+    },
+    {
+      "id": "listing:XLON:BBY",
+      "kind": "listed",
+      "name": "Balfour Beatty plc",
+      "mic": "XLON",
+      "symbol": "BBY",
+      "isin": "GB0000961622",
+      "country": "GB",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 12
+    },
+    {
+      "id": "listing:XLON:KIST",
+      "kind": "listed",
+      "name": "Kistos Holdings plc",
+      "mic": "XLON",
+      "symbol": "KIST",
+      "isin": "GB00BP7NQJ77",
+      "country": "GB",
+      "sector": "Energy producers",
+      "status": "enabled",
+      "admittedGeneration": 44
+    },
+    {
+      "id": "listing:XLON:MGNS",
+      "kind": "listed",
+      "name": "Morgan Sindall Group plc",
+      "mic": "XLON",
+      "symbol": "MGNS",
+      "isin": "GB0008085614",
+      "country": "GB",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 11
+    },
+    {
+      "id": "listing:XMAD:ENO",
+      "kind": "listed",
+      "name": "Elecnor SA",
+      "mic": "XMAD",
+      "symbol": "ENO",
+      "isin": "ES0129743318",
+      "country": "ES",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 10
+    },
+    {
+      "id": "listing:XNAS:ALAB",
+      "kind": "listed",
+      "name": "Astera Labs, Inc.",
+      "mic": "XNAS",
+      "symbol": "ALAB",
+      "isin": "US04626A1034",
+      "country": "US",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 49
+    },
+    {
+      "id": "listing:XNAS:BSP",
+      "kind": "listed",
+      "name": "Bending Spoons S.p.A.",
+      "mic": "XNAS",
+      "symbol": "BSP",
+      "isin": "IT0005717696",
+      "country": "IT",
+      "sector": "Technology & software",
+      "status": "enabled",
+      "admittedGeneration": 46
+    },
+    {
+      "id": "listing:XNAS:CRWV",
+      "kind": "listed",
+      "name": "CoreWeave, Inc.",
+      "mic": "XNAS",
+      "symbol": "CRWV",
+      "isin": "US21873S1087",
+      "country": "US",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 22
+    },
+    {
+      "id": "listing:XNAS:NVDA",
+      "kind": "listed",
+      "name": "NVIDIA Corporation",
+      "mic": "XNAS",
+      "symbol": "NVDA",
+      "isin": "US67066G1040",
+      "country": "US",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 21
+    },
+    {
+      "id": "listing:XNAS:RKLB",
+      "kind": "listed",
+      "name": "Rocket Lab Corporation",
+      "mic": "XNAS",
+      "symbol": "RKLB",
+      "isin": "US7731211089",
+      "country": "US",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 48
+    },
+    {
+      "id": "listing:XNAS:TEM",
+      "kind": "listed",
+      "name": "Tempus AI, Inc.",
+      "mic": "XNAS",
+      "symbol": "TEM",
+      "isin": "US88023B1035",
+      "country": "US",
+      "sector": "Pharma & medtech",
+      "status": "enabled",
+      "admittedGeneration": 51
+    },
+    {
+      "id": "listing:XNGM:RMDX",
+      "kind": "listed",
+      "name": "Railway Metrics and Dynamics Sweden AB",
+      "mic": "XNGM",
+      "symbol": "RMDX",
+      "isin": "SE0011451921",
+      "country": "SE",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 3
+    },
+    {
+      "id": "listing:XNSE:BHEL",
+      "kind": "listed",
+      "name": "Bharat Heavy Electricals Limited",
+      "mic": "XNSE",
+      "symbol": "BHEL",
+      "isin": "INE257A01026",
+      "country": "IN",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 20
+    },
+    {
+      "id": "listing:XNYS:FCX",
+      "kind": "listed",
+      "name": "Freeport-McMoRan Inc.",
+      "mic": "XNYS",
+      "symbol": "FCX",
+      "isin": "US35671D8570",
+      "country": "US",
+      "sector": "Mining & minerals",
+      "status": "enabled",
+      "admittedGeneration": 38
+    },
+    {
+      "id": "listing:XNYS:NET",
+      "kind": "listed",
+      "name": "Cloudflare, Inc.",
+      "mic": "XNYS",
+      "symbol": "NET",
+      "isin": "US18915M1071",
+      "country": "US",
+      "sector": "Technology & software",
+      "status": "enabled",
+      "admittedGeneration": 50
+    },
+    {
+      "id": "listing:XOSL:EQVA",
+      "kind": "listed",
+      "name": "EQVA ASA",
+      "mic": "XOSL",
+      "symbol": "EQVA",
+      "isin": "NO0010708605",
+      "country": "NO",
+      "sector": "Industry & defence",
+      "status": "enabled",
+      "admittedGeneration": 43
+    },
+    {
+      "id": "listing:XOSL:OET",
+      "kind": "listed",
+      "name": "Okeanis Eco Tankers Corp.",
+      "mic": "XOSL",
+      "symbol": "OET",
+      "isin": "MHY641771016",
+      "country": "MH",
+      "sector": "Shipping & offshore",
+      "status": "enabled",
+      "admittedGeneration": 42
+    },
+    {
+      "id": "listing:XPAR:EN",
+      "kind": "listed",
+      "name": "Bouygues SA",
+      "mic": "XPAR",
+      "symbol": "EN",
+      "isin": "FR0000120503",
+      "country": "FR",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 8
+    },
+    {
+      "id": "listing:XPRA:CEZ",
+      "kind": "listed",
+      "name": "ČEZ, a. s.",
+      "mic": "XPRA",
+      "symbol": "CEZ",
+      "isin": "CZ0005112300",
+      "country": "CZ",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 17
+    },
+    {
+      "id": "listing:XPRA:DSPW",
+      "kind": "listed",
+      "name": "Doosan Škoda Power a.s.",
+      "mic": "XPRA",
+      "symbol": "DSPW",
+      "isin": "CZ1008000310",
+      "country": "CZ",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 18
+    },
+    {
+      "id": "listing:XSTO:LMGAB",
+      "kind": "listed",
+      "name": "Linjemontage i Grästorp AB",
+      "mic": "XSTO",
+      "symbol": "LMGAB",
+      "isin": "SE0030361606",
+      "country": "SE",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 31
+    },
+    {
+      "id": "listing:XSTO:PEAB-B",
+      "kind": "listed",
+      "name": "Peab AB",
+      "mic": "XSTO",
+      "symbol": "PEAB B",
+      "isin": "SE0000106205",
+      "country": "SE",
+      "sector": "Construction",
+      "status": "enabled",
+      "admittedGeneration": 9
+    },
+    {
+      "id": "listing:XSWX:SRAIL",
+      "kind": "listed",
+      "name": "Stadler Rail AG",
+      "mic": "XSWX",
+      "symbol": "SRAIL",
+      "isin": "CH0002178181",
+      "country": "CH",
+      "sector": "Industry & defence",
+      "status": "enabled",
+      "admittedGeneration": 15
+    },
+    {
+      "id": "listing:XTAI:2330",
+      "kind": "listed",
+      "name": "Taiwan Semiconductor Manufacturing Company Limited",
+      "mic": "XTAI",
+      "symbol": "2330",
+      "isin": "TW0002330008",
+      "country": "TW",
+      "sector": "Tech & space",
+      "status": "enabled",
+      "admittedGeneration": 23
+    },
+    {
+      "id": "listing:XTSE:FM",
+      "kind": "listed",
+      "name": "First Quantum Minerals Ltd.",
+      "mic": "XTSE",
+      "symbol": "FM",
+      "isin": "CA3359341052",
+      "country": "CA",
+      "sector": "Mining & minerals",
+      "status": "enabled",
+      "admittedGeneration": 39
+    },
+    {
+      "id": "listing:XTSX:AHR",
+      "kind": "listed",
+      "name": "Amarc Resources Ltd.",
+      "mic": "XTSX",
+      "symbol": "AHR",
+      "isin": "CA0229121094",
+      "country": "CA",
+      "sector": "Mining & minerals",
+      "status": "enabled",
+      "admittedGeneration": 41
+    },
+    {
+      "id": "listing:XWAR:ELT",
+      "kind": "listed",
+      "name": "Elektrotim S.A.",
+      "mic": "XWAR",
+      "symbol": "ELT",
+      "isin": "PLELEKT00016",
+      "country": "PL",
+      "sector": "Grid & energy",
+      "status": "enabled",
+      "admittedGeneration": 40
+    },
+    {
+      "id": "listing:XWBO:VOE",
+      "kind": "listed",
+      "name": "voestalpine AG",
+      "mic": "XWBO",
+      "symbol": "VOE",
+      "isin": "AT0000937503",
+      "country": "AT",
+      "sector": "Mining & minerals",
+      "status": "enabled",
+      "admittedGeneration": 13
+    }
+  ],
+  "links": [
+    {
+      "registry": "entity:CH:CHE193138454",
+      "existing": "anybotics"
+    },
+    {
+      "registry": "entity:DE:HRB768826",
+      "existing": "neura"
+    },
+    {
+      "registry": "entity:FR:788627198",
+      "existing": "wandercraft"
+    },
+    {
+      "registry": "entity:FR:812878742",
+      "existing": "exotec"
+    },
+    {
+      "registry": "entity:NL:83427007",
+      "existing": "monumental"
+    },
+    {
+      "registry": "entity:NO:916922140",
+      "existing": "saga"
+    },
+    {
+      "registry": "entity:SE:5594914367",
+      "existing": "sit"
+    }
+  ],
+  "baseline": {
+    "count": 521,
+    "digest": "21bc713b4bf765099a07b5d454a812b05a587894085c8d79af9679c67b92d3f3"
+  },
+  "companyCoverage": {
+    "schema": 1,
+    "generation": 52,
+    "listed": 536,
+    "unlisted": 25,
+    "total": 561
+  }
+}

@@ -66,6 +66,40 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"mandatory condition"):stage(ziprows([],fields),{PAIR:["ID"]})
     def test_ambiguous_listing_rejected(self):
         with self.assertRaisesRegex(ValueError,"ambiguous"):stage(ziprows([]),{PAIR:["A","B"]})
+    def test_empty_market_does_not_discard_valid_market(self):
+        from unittest.mock import patch
+        from euronext_last_trade_r2 import checked
+        from euronext_free_display import project
+        from datetime import datetime,timezone
+        valid=ziprows([trade("1","2026-11-19T15:00:00Z","123.45")])
+        bad=list(A);bad[2]="CANC"
+        par=("FR0000120271","XPAR")
+        row=trade("2","2026-11-19T15:00:00Z","99",tuple(bad),"EUR")
+        row.update(MifidInstrumentID=par[0],Venue=par[1])
+        files=iter([valid,ziprows([row])])
+        calls=[]
+        def retain(quotes,markets):
+            self.assertEqual(list(checked(quotes,markets)),["OSL"])
+            calls.append("retain")
+            return {"publicPublication":False,"readbackVerified":True,"retainedObservations":1}
+        def display(quotes,markets):
+            doc=project(quotes,markets,[{"id":"ID","mic":"XOSL"}],datetime(2026,11,20,12,tzinfo=timezone.utc))
+            self.assertEqual(len(doc["rows"]),1)
+            calls.append("display")
+            return {"currentDisplayRows":1}
+        with patch("euronext_price_stage.joined",return_value=({"OSL":{PAIR:["ID"]},"PAR":{par:["P"]}},2,0)),patch("builtins.print"):
+            result=inspect({},[],fetch=lambda url:next(files),retain=retain,display=display)
+        self.assertEqual(calls,["retain","display"])
+        self.assertEqual(result["emptyMarketsExcludedFromStorage"],["PAR"])
+        self.assertEqual(result["markets"][1]["quarantined"]["blocked"],1)
+        self.assertEqual(result["retainedPrivateDatedObservations"],1)
+    def test_all_empty_markets_never_call_storage_or_display(self):
+        from unittest.mock import patch,Mock
+        retain=Mock();display=Mock()
+        with patch("euronext_price_stage.joined",return_value=({"OSL":{PAIR:["ID"]}},1,0)),patch("builtins.print"):
+            with self.assertRaisesRegex(ValueError,"No bounded derived observations"):
+                inspect({},[],fetch=lambda url:ziprows([]),retain=retain,display=display)
+        retain.assert_not_called();display.assert_not_called()
     def test_no_raw_or_price_data_leaked_from_summary(self):
         from unittest.mock import patch
         from euronext_price_stage import inspect

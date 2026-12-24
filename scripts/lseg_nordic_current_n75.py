@@ -4,11 +4,24 @@ from datetime import datetime,timezone,timedelta
 from decimal import Decimal
 from urllib.parse import urlencode
 from lseg_nordic_daily_review_n75 import discover,targets_for,CCY
-from lseg_nordic_eligible_n75 import eligible
+from lseg_nordic_eligible_n75 import eligible,read_eceu,ECEU_COMPRESSED_LIMIT,ECEU_DECOMPRESSED_LIMIT
 from lseg_source_review_n75 import ROOT,API,read,safe_signed
 from lseg_current_n75 import publish,storage_client,SOURCE,SCOPE
 from lseg_public_readback_n75 import fetch,Rows
 KEY="lseg-nordic-current/v1/latest.json"
+# Only locally defined, fixed validation categories are exported. Never log
+# exception text from HTTP, storage, signed URLs, or external payloads.
+FAILURE_REASONS=frozenset({"cohort","stable cohort identity missing","row scope","price","timestamp","prior size","prior length","prior scope","session regression","prior check time","duplicate prior identity","coverage","display contract","display mismatch","cohort schema","trusted publication only","unexpected source response","source size","empty source","compressed source exceeds limit","download host","unknown source","decompressed bounds","decompressed size limit","decompressed line limit","decompression limit","header","schema","trading system absent","missing price field absent","row bounds"})
+STAGES=frozenset({"initialization","public_readback","identity","inventory","download_link","download","parse","snapshot","publication_guard","storage","prior_read","merge","publish"})
+_stage="initialization"
+def stage(name):
+    global _stage
+    if name not in STAGES:raise ValueError("invalid stage")
+    _stage=name
+def failure_metadata(exc,name):
+    kind=type(exc).__name__
+    if kind not in {"ValueError","TypeError","KeyError","HTTPError","URLError","TimeoutError","OSError","BadGzipFile","UnicodeDecodeError","ClientError","JSONDecodeError","Error","SystemExit"}:kind="other"
+    return {"stage":name if name in STAGES else "unknown","type":kind,"reason":str(exc) if type(exc) is ValueError and str(exc) in FAILURE_REASONS else "unclassified"}
 def cohort(inv,extra,ids):
     if not 1<=len(ids)<=30 or len(set(ids))!=len(ids):raise ValueError("cohort")
     targets=targets_for(inv,extra,set(ids))
@@ -80,11 +93,13 @@ def public_readback():
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--publish-current",action="store_true");parser.add_argument("--readback",action="store_true");a=parser.parse_args()
     if a.readback:
+        stage("public_readback")
         for i in range(12):
             try:print("N75_TRADECHO_PUBLIC "+json.dumps(public_readback()),flush=True);return
             except (OSError,ValueError,TypeError,KeyError):
                 if i==11:raise SystemExit("public Nordic readback unavailable")
                 time.sleep(10)
+    stage("identity")
     from aquis_daily_recovery import private_records
     now=datetime.now(timezone.utc)
     inv=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
@@ -92,17 +107,30 @@ def main():
     config=json.loads((ROOT/"deploy/nasdaq-current/lseg-nordic-targets.json").read_text())
     if config["schemaVersion"]!=1:raise ValueError("cohort schema")
     targets=cohort(inv,fixed+private_records(now),config["listingIds"])
+    stage("inventory")
     day,name,key=discover(json.loads(read(API+"files",16*1024*1024)),now)["ECEU"]
+    stage("download_link")
     u=json.loads(read(API+"download?"+urlencode({"fileName":key}),65536))["result"]["preSignedUrl"]
     selected=[]
-    report=eligible(read(safe_signed(u),64*1024*1024),targets,"ECEU",day,now,selected)
+    stage("download")
+    raw=read_eceu(u)
+    print("N75_TRADECHO_DOWNLOAD "+json.dumps({"compressedBytes":len(raw),"limitBytes":ECEU_COMPRESSED_LIMIT}),flush=True)
+    stage("parse")
+    report=eligible(raw,targets,"ECEU",day,now,selected,max_decompressed_bytes=ECEU_DECOMPRESSED_LIMIT)
+    stage("snapshot")
     doc=snapshot(selected,targets,inv,day,now)
     print("N75_TRADECHO_REVIEW "+json.dumps({"targets":len(targets),"eligible":len(doc["rows"]),"session":str(day),"blocked":len(report["blockedListings"]),"ambiguous":len(report["ambiguousListings"])}),flush=True)
     if a.publish_current:
+        stage("publication_guard")
         if os.environ.get("GITHUB_REF")!="refs/heads/main" or os.environ.get("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"} or os.environ.get("STOCKWATCH_LSEG_DISABLED")=="true":raise ValueError("trusted publication only")
+        stage("storage")
         client=storage_client(os.environ)
-        doc,retained=merge_current(doc,read_previous(client),report,targets,inv,now)
+        stage("prior_read")
+        prior=read_previous(client)
+        stage("merge")
+        doc,retained=merge_current(doc,prior,report,targets,inv,now)
+        stage("publish")
         print("N75_TRADECHO_CURRENT "+json.dumps(publish(doc,os.environ,key=KEY,client=client)|{"retainedPrior":retained,"withheldMatched":len(set(report["matchedListings"])-set(report["eligibleListings"]))}),flush=True)
 if __name__=="__main__":
     try:main()
-    except Exception as e:print("N75_TRADECHO_FAILURE "+type(e).__name__,flush=True);raise SystemExit(1)
+    except Exception as e:print("N75_TRADECHO_FAILURE "+json.dumps(failure_metadata(e,_stage),sort_keys=True),flush=True);raise SystemExit(1)

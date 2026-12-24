@@ -15,6 +15,16 @@ class Free(unittest.TestCase):
  def test_expiry_duplicate_and_identity(self):
   for rows,now in [([ROW],NOW+timedelta(days=2)),([ROW,ROW],NOW),([dict(ROW,currency="SEK")],NOW),([dict(ROW,executionMic="AQEA")],NOW)]:
    with self.assertRaises(ValueError):a.project(rows,{ID:{"mic":"XHEL"}},now)
+ def test_expired_review_is_distinct_from_invalid_source(self):
+  monday=NOW+timedelta(days=5)
+  with self.assertRaises(a.ExpiredCandidates) as exc:a.project([ROW],{ID:{"mic":"XHEL"}},monday)
+  self.assertEqual(exc.exception.count,1)
+  self.assertEqual(exc.exception.dates,["2026-12-01"])
+  for bad in (dict(ROW,price="0"),dict(ROW,publicationTime="2026-12-01T14:00:00+00:00")):
+   with self.assertRaises(ValueError) as failure:a.project([bad],{ID:{"mic":"XHEL"}},monday)
+   self.assertNotIsInstance(failure.exception,a.ExpiredCandidates)
+  with self.assertRaises(ValueError) as failure:a.project([],{ID:{"mic":"XHEL"}},monday)
+  self.assertNotIsInstance(failure.exception,a.ExpiredCandidates)
  def test_no_pr_write(self):
   with self.assertRaises(ValueError):a.publish({},{"GITHUB_REF":"refs/pull/1/merge","GITHUB_EVENT_NAME":"pull_request"})
  def test_optional_eu_splits(self):

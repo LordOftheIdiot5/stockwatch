@@ -1,0 +1,3 @@
+# A03-07 approved commercial evidence consumer
+
+Separate follow-up of merged #542; 47 exact lead-approved records, source blob 000110a7ab6488da6fb910259394cfddeb2a4bf8. 40 Medicine and 7 Road/Rail; existing 53/21/150/131 rows retained. Read-only typed observation/tariff/event tables and source links; no cross-vintage comparisons, current retail price, commercial availability or inferred supplier relationship. Future cross-site consumer should use versioned approved projection, explicit source rights and release allowlist; private investigation data must never enter public projection. New public manifest paths are candidate-only pending CI and lead release GO. No source collection or production deployment of this follow-up. Native/browser acceptance pending.

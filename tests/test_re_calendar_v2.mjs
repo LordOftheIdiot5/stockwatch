@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {period,normalized,aligned} from "../sw2/re-calendar-v2.mjs";
+const s=(history,frequency,unit="index")=>({history,frequency,unit});
+test("canonical monthly, quarterly and annual dates",()=>{assert.equal(period("2026M01").key,"2026-01");assert.equal(period("2026Q2").key,"2026-Q2");assert.equal(period("2026-02-01","monthly").key,"2026-02");assert.equal(period("2026-12-31","annual").key,"2026");assert.equal(period("2026-02-30"),null);assert.equal(period("2026-13"),null);});
+test("missing periods remain null; real zero retained",()=>{const r=aligned([s([["2025M01",100],["2025-03",0]])]);assert.deepEqual(r.labels,["2025-01","2025-02","2025-03"]);assert.deepEqual(r.values,[[100,null,0]]);});
+test("conflicting equivalent periods excluded",()=>{assert.deepEqual(normalized([["2025M01",10],["2025-01",20],["2025-02",30]]).points,[["2025-02",30]]);});
+test("quarterly gaps and exact same-period rebasing",()=>{const r=aligned([s([["2025Q1",10],["2025Q3",15]]),s([["2025-Q1",20],["2025-Q3",30]])],0,{indexed:true});assert.deepEqual(r.values,[[100,null,150],[100,null,150]]);assert.equal(r.base,"2025-Q1");});
+test("incompatible cadence and units rejected",()=>{assert.ok(aligned([s([["2025",1]]),s([["2025-01",1]])]).error);assert.ok(aligned([s([["2025",1]],"annual","USD"),s([["2025",1]],"annual","EUR")]).error);});
+test("monthly one year window and negative rates",()=>{const r=aligned([s([["2024-01",1],["2025-02",-1],["2026-02",2]],"monthly","percent")],1);assert.equal(r.labels[0],"2025-02");assert.equal(r.values[0][0],-1);assert.equal(r.values[0].at(-1),2);});
+test("weekly missing observation and incompatible weekday",()=>{const r=aligned([s([["2026-01-07",1],["2026-01-21",3]],"weekly")]);assert.deepEqual(r.values,[[1,null,3]]);assert.ok(aligned([s([["2026-01-07",1]],"weekly"),s([["2026-01-08",1]],"weekly")]).error);});

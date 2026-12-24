@@ -29,3 +29,6 @@ A private R2 archive is **not** a website display grant. Public price publicatio
 - `STOCKWATCH_R2_RETENTION_APPROVED` false: general private source retention not approved; leave archiving disabled.
 - `STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED` false: specific derived Euronext observation retention not approved; leave archiving disabled.
 - Other `EURONEXT_STAGE_FAILED` errors: check source connectivity, authentication or scoped R2 write/readback. Never disable the approvals to work around failures or log raw quotes.
+
+## CF01g — market isolation (2026-12-07)
+Trusted production run 47920541246 confirmed 54 dated Dec4 observations (OSL50, AMS4), PAR zero with five quarantined sessions. The existing strict archive validator rejected the batch at retention (`Missing source data for a scope`). Keep all source markets and quarantine counts in the acquisition receipt; pass only markets with derived observations to strict archive/display validators, reconcile counts to actual MICs, never accept an entirely empty batch, and emit retention readback before display. The existing 48-hour trade/24-hour snapshot gates still apply: Dec4 observations are too old for Dec7 display. Do not refresh dates, relax conditions or infer new rights. No public recovery claimed until a fresh eligible session and public readback.

@@ -16,8 +16,14 @@ test('Existing official Norway/EU quarterly series are dated, rights labelled an
  const byCode=Object.fromEntries(r.series.map(x=>[x.countryCode,x]));
  for(const [code,period,value] of [['NO','2026-Q2',1161],['SE','2026-Q2',12166],['DK','2026-Q2',6041],['EU27_2020','2026-Q1',100229]]){
   const x=byCode[code];assert.ok(x);
-  assert.equal(x.period,period);assert.equal(x.value,value);assert.equal(x.unit,'thousand tonnes');
-  assert.equal(x.frequency,'quarterly');assert.ok(x.history.length>=3);
+  // Historical baseline remains exact; later source observations may advance the latest period.
+  const baseline=x.history.find(v=>v.period===period);assert.ok(baseline,code);assert.equal(baseline.value,value);
+  assert.equal(x.unit,'thousand tonnes');assert.equal(x.frequency,'quarterly');assert.ok(x.history.length>=3);
+  assert.ok(x.history.every(v=>/^\d{4}-Q[1-4]$/.test(v.period)&&Number.isFinite(v.value)&&v.value>=0));
+  assert.equal(new Set(x.history.map(v=>v.period)).size,x.history.length);
+  const latest=x.history.slice().sort((a,b)=>a.period.localeCompare(b.period)).at(-1);
+  assert.equal(x.period,latest.period);assert.equal(x.value,latest.value);assert.ok(x.period>=period);
+  if(code==='DK'&&x.period==='2026-Q3')assert.equal(x.value,5680);
  }
 });
 test('Norwegian container traffic comes from attributed annual World Bank series, not a charter rate',()=>{

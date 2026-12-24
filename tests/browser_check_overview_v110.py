@@ -17,7 +17,7 @@ def main():
      page=browser.new_page(viewport={'width':width,'height':900})
      page.add_init_script("localStorage.setItem('stockwatch-theme',"+json.dumps(theme)+")")
      errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-     page.goto(f'http://127.0.0.1:{server.server_port}/index.html',
+     page.goto(f'http://127.0.0.1:{server.server_port}/workspace.html',
        wait_until='domcontentloaded',timeout=30000)
      page.locator('#overviewMacroSeries').wait_for(timeout=30000)
      control=page.locator('#workspaceCoverage')

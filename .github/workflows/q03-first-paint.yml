@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'index.html'
+      - 'workspace.html'
       - 'global-market-pulse.js'
       - 'brand/nordl-foundation-v1.css'
       - 'tests/browser_check_q03_first_paint.py'

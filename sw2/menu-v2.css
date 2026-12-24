@@ -1,0 +1,8 @@
+/* Stockwatch menu v2 on classic pages: only the new logo and the news badge need styles;
+   the links keep the classic sidebar and drawer styling (classic markup). */
+.sw-side .sw2m-logo{display:block;margin:18px 16px 14px;padding:0;background:none;border:0}
+.sw-side .sw2m-logo img{display:block;width:100%;max-width:196px;height:auto}
+.sw-side.sw2m-side > .sw-logo[hidden]{display:none!important}
+.sw-link .sw2-badge,.sw-mobile-drawer-link .sw2-badge{display:inline-block;min-width:22px;margin-left:auto;padding:2px 7px;border-radius:999px;background:#132a3d;color:#6ca8ff;font:600 11px "JetBrains Mono",monospace;text-align:center}
+.sw2-badge:empty{display:none}
+@media (max-width:1050px){.sw-side .sw2m-logo{margin:10px 14px;max-width:180px}}

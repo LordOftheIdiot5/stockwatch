@@ -30,6 +30,26 @@ class IntelligenceHealthTests(unittest.TestCase):
                 if url.startswith(host):return json.dumps(d[k,url.removeprefix(host)]),{}
             raise ValueError("Unexpected URL")
         return audit(get,datetime(2026,12,4,12,tzinfo=timezone.utc))
+    def test_sentinel_blocked_is_distinct_from_unavailable(self):
+        d=self.fixture()
+        rows=d["sentinel","api/source-monitor"]["rows"]
+        rows[0].update(status="blocked",http=403)
+        rows[1].update(status="unavailable",http=503)
+        report=self.run_audit(d)
+        self.assertEqual(report["status"],"degraded")
+        metrics=report["metrics"]["sentinel"]
+        self.assertEqual((metrics["sourcesBlocked"],metrics["sourcesUnavailable"]),(1,1))
+        self.assertEqual({i["code"] for i in report["issues"]},{"sentinel_source_monitor_blocked","sentinel_source_monitor_failures"})
+        self.assertTrue(all(i["severity"]=="warning" for i in report["issues"]))
+
+    def test_blocked_requires_sentinel_403_and_unknowns_still_fail(self):
+        for kind,status,http in [("sentinel","blocked",200),("sentinel","blocked",None),
+                                 ("sentinel","unexpected",403),("crypto","blocked",403)]:
+            with self.subTest(kind=kind,status=status,http=http):
+                d=self.fixture()
+                d[kind,"api/source-monitor"]["rows"][0].update(status=status,http=http)
+                self.assertEqual(self.run_audit(d)["status"],"critical")
+
     def test_baselines_and_known_gap(self):
         a=self.run_audit(self.fixture());self.assertEqual(a["status"],"ok");self.assertEqual(len(a["checks"]),7);self.assertIn("knownCoverageGap",a["metrics"]["crypto"])
     def test_regression_detected(self):

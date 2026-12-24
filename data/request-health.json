@@ -1,50 +1,54 @@
 {
-  "generated": "2026-12-05T18:37:59+00:00",
+  "generated": "2026-12-24T02:49:31+00:00",
   "meaning": "HTTP transport-level requests only; success does not establish that a feed returned usable data.",
   "providers": {
     "Yahoo prices": {
-      "requests": 139,
-      "succeeded": 139,
-      "failed": 0,
-      "avgLatencyMs": 74.3,
-      "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T18:37:25+00:00",
-      "lastFailureAt": null
+      "requests": 178,
+      "succeeded": 173,
+      "failed": 5,
+      "avgLatencyMs": 121.0,
+      "errorTypes": {
+        "HTTPError": 5
+      },
+      "lastSuccessAt": "2026-12-24T02:48:47+00:00",
+      "lastFailureAt": "2026-12-24T02:48:46+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 507.4,
+      "avgLatencyMs": 449.0,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T18:37:28+00:00",
+      "lastSuccessAt": "2026-12-24T02:48:49+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1591.3,
+      "avgLatencyMs": 1456.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T18:37:30+00:00",
+      "lastSuccessAt": "2026-12-24T02:48:51+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 598,
-      "succeeded": 598,
-      "failed": 0,
-      "avgLatencyMs": 321.4,
-      "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T18:37:46+00:00",
-      "lastFailureAt": null
+      "requests": 46,
+      "succeeded": 44,
+      "failed": 2,
+      "avgLatencyMs": 395.6,
+      "errorTypes": {
+        "HTTPError": 2
+      },
+      "lastSuccessAt": "2026-12-24T02:49:00+00:00",
+      "lastFailureAt": "2026-12-24T02:49:00+00:00"
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 2252.6,
+      "avgLatencyMs": 1903.0,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-05T18:37:27+00:00",
+      "lastSuccessAt": "2026-12-24T02:48:49+00:00",
       "lastFailureAt": null
     }
   }

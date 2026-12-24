@@ -50,20 +50,22 @@ permissions:
   contents: write
   pages: write
   id-token: write
+# Keep pending writers when another producer arrives during a long refresh.
 concurrency:
   group: scan
   cancel-in-progress: false
+  queue: max
 jobs:
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install UNCTAD bulk archive decoder
-        run: python -m pip install py7zr==1.1.4 defusedxml==0.7.1
+        run: python -m pip install py7zr==1.1.4 defusedxml==0.7.1 openpyxl==3.1.5
       - name: Test official source integration
         run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Validate registered connector contracts

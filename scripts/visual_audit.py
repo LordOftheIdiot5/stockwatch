@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
-    "overview": "index.html",
+    "overview": "workspace.html",
     "stocks": "stocks.html",
     "company": "company.html?ticker=VOLV-B.ST",
     "terminal": "terminal.html",

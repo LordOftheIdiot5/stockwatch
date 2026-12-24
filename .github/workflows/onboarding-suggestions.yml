@@ -1,0 +1,42 @@
+name: Onboarding suggestions
+# Finds companies named in stored news that Stockwatch does not track yet, resolves them through
+# GLEIF and OpenFIGI (free, no keys) and commits data/onboarding-suggestions.json for the admin's
+# "Suggested companies" list. It never admits a company: the owner approves each one in the admin.
+# Daily at 05:50 UTC (owner approved 13 Dec 2026); nordl.dev ops/scheduler starts it on time and
+# the next scan publishes the file. Pull requests only run the tests and a three-lookup dry run.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/find_onboarding_suggestions.py'
+      - 'scripts/onboarding_verifier.mjs'
+      - 'scripts/onboarding_evidence.json'
+      - 'scripts/verify_onboarding_registry.mjs'
+      - 'scripts/onboarding_registry_public.json'
+      - 'tests/test_onboarding_verifier.mjs'
+      - 'tests/test_find_onboarding_suggestions.py'
+      - '.github/workflows/onboarding-suggestions.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '50 5 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: onboarding-suggestions
+jobs:
+  suggest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_find_onboarding_suggestions.py' -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/test_onboarding_verifier.mjs
+      - name: Find and verify suggestions against the signed registry
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        run: python scripts/find_onboarding_suggestions.py ${{ github.event_name != 'pull_request' && '--commit' || '--verify --max-lookups 3' }}

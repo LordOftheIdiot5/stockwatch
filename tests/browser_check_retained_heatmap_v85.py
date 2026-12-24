@@ -27,7 +27,7 @@ try:
             errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
             selector=".sw-heat-cell.positive,.sw-heat-cell.negative,.sw-heat-cell.flat"
-            page.goto(base+"index.html")
+            page.goto(base+"workspace.html")
             page.locator("#workspaceHeatmap .sw-heat-cell").first.wait_for()
             assert page.locator(".sw-overview-coverage").count()==0
             assert page.locator("#overviewEvents").get_attribute("open") is not None

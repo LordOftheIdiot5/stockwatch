@@ -5,17 +5,42 @@ on:
     paths:
       - 'scripts/private_observation_archive.py'
       - 'scripts/statistical_archive_n85.py'
+      - 'scripts/archive_run_receipt_cf01.py'
+      - 'scripts/d1_archive_canary_cf01.py'
+      - 'tests/test_d1_archive_canary_cf01.py'
+      - 'tests/test_archive_run_receipt_cf01.py'
       - 'tests/test_statistical_archive_n85.py'
       - '.github/workflows/private-observation-archive.yml'
   schedule:
     - cron: '45 23 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        required: true
+        default: ordinary
+        options: [ordinary, fingrid-c07, fingrid-c08, fingrid-delta]
+      approval_sha:
+        description: Exact reviewed payload/manifest SHA-256; required for fingrid-c07 and fingrid-c08 only
+        type: string
+        required: false
+        default: ''
   pull_request:
     paths:
+      - 'scripts/d1_archive_canary_cf01.py'
+      - 'tests/test_d1_archive_canary_cf01.py'
       - 'scripts/private_observation_archive.py'
       - 'scripts/statistical_archive_n85.py'
+      - 'scripts/archive_run_receipt_cf01.py'
+      - 'tests/test_archive_run_receipt_cf01.py'
       - 'tests/test_statistical_archive_n85.py'
       - 'tests/test_private_observation_archive.py'
+      - 'scripts/fingrid_archive.py'
+      - 'tests/test_fingrid_archive.py'
+      - 'scripts/mining_archive.py'
+      - 'tests/test_mining_archive.py'
+      - 'docs/nordl-schema/0006_archive_objects.sql'
+      - 'deploy/cloudflare-migration/schema_guard.py'
       - '.github/workflows/private-observation-archive.yml'
 permissions:
   contents: read
@@ -24,6 +49,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
+    if: github.event_name != 'workflow_dispatch' || inputs.mode == 'ordinary'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -32,29 +58,47 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_private_observation_archive.py
+      - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_c07_canary.py
+      - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_archive.py
+      - run: python -m unittest discover -s tests -p test_mining_archive.py
       - run: python tests/test_statistical_archive_n85.py
+      - run: python tests/test_archive_run_receipt_cf01.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python tests/test_d1_archive_canary_cf01.py
+      - run: python -B deploy/cloudflare-migration/test_schema_guard.py
+      - run: python -B deploy/cloudflare-migration/test_canary_schema_integration.py
   archive:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'ordinary')
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    concurrency:
+      group: cf01-private-d1-canary
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install 'boto3>=1.40,<2'
       - name: Store immutable private observation objects
+        id: observations
         env:
           STOCKWATCH_SCANNER_RETENTION_APPROVED: ${{ vars.STOCKWATCH_SCANNER_RETENTION_APPROVED }}
           STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
-        run: python scripts/private_observation_archive.py
+        run: |
+          set -o pipefail
+          python scripts/private_observation_archive.py | tee "$RUNNER_TEMP/cf01-observations.jsonl"
       - name: Archive reviewed housing and mineral statistical snapshots
+        id: statistics
         if: always() && !cancelled()
         env:
           STOCKWATCH_SCANNER_RETENTION_APPROVED: ${{ vars.STOCKWATCH_SCANNER_RETENTION_APPROVED }}
@@ -62,4 +106,131 @@ jobs:
           STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
-        run: python scripts/statistical_archive_n85.py
+        run: |
+          set -o pipefail
+          python scripts/statistical_archive_n85.py | tee "$RUNNER_TEMP/cf01-statistics.jsonl"
+      - name: Preserve complete private archive verification receipt
+        id: receipt
+        if: steps.observations.outcome == 'success' && steps.statistics.outcome == 'success'
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: |
+          export ARCHIVE_REVISION="$(git rev-parse HEAD)"
+          python scripts/archive_run_receipt_cf01.py --observations "$RUNNER_TEMP/cf01-observations.jsonl" --statistics "$RUNNER_TEMP/cf01-statistics.jsonl"
+      - uses: actions/setup-node@v4
+        if: steps.receipt.outcome == 'success'
+        with:
+          node-version: '24'
+      - name: Index only this successfully verified archive receipt in dedicated D1
+        if: steps.receipt.outcome == 'success'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          CLOUDFLARE_D1_READ_TOKEN: ${{ secrets.CLOUDFLARE_D1_READ_TOKEN }}
+          CLOUDFLARE_D1_WRITE_TOKEN: ${{ secrets.CLOUDFLARE_D1_WRITE_TOKEN }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: |
+          export ARCHIVE_REVISION="$(git rev-parse HEAD)"
+          python scripts/d1_archive_canary_cf01.py --incremental
+
+  fingrid-c07:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'fingrid-c07' && inputs.approval_sha == '0f69f7bae97806579ccc0b4aaa78385e5d507dc5ed5869a3137931e1dcec3985' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: cf01-private-d1-canary
+      cancel-in-progress: false
+    env:
+      C07_MODE: ${{ inputs.mode }}
+      C07_APPROVAL: ${{ inputs.approval_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_c07_canary.py
+      - run: python scripts/fingrid_c07_canary.py prepare "$RUNNER_TEMP/fingrid-c07.json"
+      - run: pip install 'boto3>=1.40,<2'
+      - name: Store exactly one approved private canary and verify bytes
+        env:
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/fingrid_c07_canary.py write "$RUNNER_TEMP/fingrid-c07.json"
+
+  fingrid-c08:
+    # C08 baseline: content-addressed Fingrid archive objects + D1 index. Owner-gated, first attempt only.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'fingrid-c08' && inputs.approval_sha == '854808b70b2b0d60db4628bd4b3c502823e0925b8782b0e22486c917b821858e' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: cf01-private-d1-canary
+      cancel-in-progress: false
+    env:
+      C08_MODE: ${{ inputs.mode }}
+      C08_APPROVAL: ${{ inputs.approval_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_archive.py
+      - run: python -B deploy/cloudflare-migration/test_schema_guard.py
+      - name: Rebuild the exact manifest from pinned public Energy blobs (no credentials)
+        run: python scripts/fingrid_archive.py plan > "$RUNNER_TEMP/fingrid-c08-plan.json"
+      - run: pip install 'boto3>=1.40,<2'
+      - name: Create-only R2 objects, full readback, D1 index rows, completeness proof
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          CLOUDFLARE_D1_READ_TOKEN: ${{ secrets.CLOUDFLARE_D1_READ_TOKEN }}
+          CLOUDFLARE_D1_WRITE_TOKEN: ${{ secrets.CLOUDFLARE_D1_WRITE_TOKEN }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: PYTHONPATH=scripts python scripts/fingrid_archive.py write
+
+  fingrid-delta:
+    # C08d: append new Fingrid revisions to the permanent private archive. Off until the repository
+    # variable FINGRID_ARCHIVE_DELTAS is 'on' (owner switch; set it to anything else to stop).
+    if: github.ref == 'refs/heads/main' && vars.FINGRID_ARCHIVE_DELTAS == 'on' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'fingrid-delta'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: cf01-private-d1-canary
+      cancel-in-progress: false
+    env:
+      C08_MODE: fingrid-delta
+      FINGRID_ARCHIVE_DELTAS: ${{ vars.FINGRID_ARCHIVE_DELTAS }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=scripts python -m unittest discover -s tests -p test_fingrid_archive.py
+      - run: pip install 'boto3>=1.40,<2'
+      - name: Append new revisions (create-only R2 delta, D1 row, R2 rebuild proof)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          CLOUDFLARE_D1_READ_TOKEN: ${{ secrets.CLOUDFLARE_D1_READ_TOKEN }}
+          CLOUDFLARE_D1_WRITE_TOKEN: ${{ secrets.CLOUDFLARE_D1_WRITE_TOKEN }}
+          STOCKWATCH_R2_BUCKET: ${{ vars.STOCKWATCH_R2_BUCKET }}
+          STOCKWATCH_R2_ACCOUNT_ID: ${{ secrets.STOCKWATCH_R2_ACCOUNT_ID }}
+          STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
+          STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
+        run: PYTHONPATH=scripts python scripts/fingrid_archive.py delta

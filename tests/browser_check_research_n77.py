@@ -34,8 +34,13 @@ def main():
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"materials overflow")
                     if width in (390,1440,2560):page.screenshot(path=str(OUT/f"materials-{width}-{theme}.png"),animations="disabled")
                     if width<=1050:page.locator(".sw-mobile-more summary").click()
-                    nav=page.locator('.sw-side a[href="real-estate.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="real-estate.html"]')
-                    nav.click();page.wait_for_url("**/real-estate.html")
+                    nav=page.locator('.sw-side a[href="housing-v2.html"]') if width>1050 else page.locator('.sw-mobile-drawer a[href="housing-v2.html"]')
+                    nav.click();page.wait_for_url("**/housing-v2.html")
+                    page.wait_for_function("document.querySelector('#re-status').textContent.startsWith('Existing public source snapshots loaded')")
+                    assert page.locator(".sw2-nav a[href='housing-v2.html'][aria-current='page']").count()==1
+                    assert page.locator(".sw2-side-foot a[href='real-estate.html']").count()==1
+                    # Continue all original classic research assertions on the retained route.
+                    page.goto(base+"real-estate.html",wait_until="domcontentloaded")
                     page.locator("#rs-body tr").first.wait_for()
                     assert page.locator("#rs-summary strong").first.inner_text()=="33,474"
                     assert page.locator("#housing-overview-heading").bounding_box()["y"]<600

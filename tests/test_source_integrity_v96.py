@@ -8,7 +8,7 @@ class V96IntegrityTests(TestCase):
     def setUpClass(cls):
         cls.overview=(ROOT/"v4.js").read_text(encoding="utf-8")
         cls.calendar=(ROOT/"research.js").read_text(encoding="utf-8")
-        cls.index=(ROOT/"index.html").read_text(encoding="utf-8")
+        cls.index=(ROOT/"workspace.html").read_text(encoding="utf-8")
         cls.calendarhtml=(ROOT/"calendar.html").read_text(encoding="utf-8")
         cls.css=(ROOT/"freshness-v96.css").read_text(encoding="utf-8")
         cls.scan=(ROOT/".github/workflows/scan.yml").read_text(encoding="utf-8")

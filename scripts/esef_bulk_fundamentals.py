@@ -28,6 +28,10 @@ IFRS=re.compile(r"https?://xbrl\.ifrs\.org/taxonomy/\d{4}-\d{2}-\d{2}/ifrs-full/
 LEI_NS={"http://standards.iso.org/iso/17442","https://standards.iso.org/iso/17442"}
 FIELDS={
     "Revenue":("revenue","duration"),
+    # Many issuers tag turnover only under the IFRS 15 or IFRS 17 element. Kept as their own
+    # metrics, never merged into "revenue", so two different totals can never conflict.
+    "RevenueFromContractsWithCustomers":("revenueFromContracts","duration"),
+    "InsuranceRevenue":("insuranceRevenue","duration"),
     "ProfitLoss":("netIncome","duration"),
     "ProfitLossAttributableToOwnersOfParent":("parentNetIncome","duration"),
     "ProfitLossFromOperatingActivities":("operatingIncome","duration"),
@@ -39,6 +43,8 @@ FIELDS={
     "CashFlowsFromUsedInOperatingActivities":("operatingCashFlow","duration"),
     "PurchaseOfPropertyPlantAndEquipment":("ppePurchases","duration"),
 }
+# Bumped when FIELDS change: stored profiles from an older extraction are read again once.
+EXTRACTION_VERSION=2
 def iso_day(v):
     if not isinstance(v,str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",v):
         raise ValueError("date shape")
@@ -223,7 +229,8 @@ def combine(versions,filings,listings):
             "periodStart":base["periodStart"],"currency":base["currency"],"metrics":metrics,
             "sourceFilings":[{k:f[k] for k in ("sourceUrl","jsonUrl","published","availableDate")} for f in filings],
             "scope":"undimensioned_issuer_annual_facts_consolidation_unconfirmed",
-            "valuationStatus":"review_and_price_required","publication":"private_review_only"}
+            "valuationStatus":"review_and_price_required","publication":"private_review_only",
+            "extractionVersion":EXTRACTION_VERSION}
 def collect(issuers,as_of,max_issuers=60,fetcher=fetch,prior=None,pace_seconds=4):
     prior=prior or {}
     if prior.get("runStatus")=="access_denied":
@@ -245,8 +252,10 @@ def collect(issuers,as_of,max_issuers=60,fetcher=fetch,prior=None,pace_seconds=4
         candidates={f["jsonUrl"]:f for f in filings if f["periodEnd"]==newest}
         selected=sorted(candidates.values(),key=lambda f:f["filingId"])
         signature=hashlib.sha256(json.dumps(selected,sort_keys=True).encode()).hexdigest()
-        if lei in profiles and profiles[lei]["periodEnd"]==newest and {f["jsonUrl"] for f in profiles[lei]["sourceFilings"]}==set(candidates):
+        if (lei in profiles and profiles[lei]["periodEnd"]==newest and {f["jsonUrl"] for f in profiles[lei]["sourceFilings"]}==set(candidates)
+            and profiles[lei].get("extractionVersion")==EXTRACTION_VERSION):
             counts["already_acquired"]+=1;continue
+        if lei in profiles and profiles[lei]["periodEnd"]==newest:counts["re_extracted"]+=1
         if outcomes.get(lei)=={"signature":signature,"status":"review_required"}:
             counts["already_review_required"]+=1;continue
         if attempted>=max_issuers:break

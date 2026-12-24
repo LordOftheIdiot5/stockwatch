@@ -26,6 +26,7 @@ UA = "StockwatchResearch/1.0 (+https://stocks.nordl.dev; public official data)"
 COUNTRIES = ("NO", "SE", "DK", "FI", "DE", "FR", "GB", "US", "CN")
 META = {
  "norges_bank": ("Norges Bank", "NLOD 2.0", "https://www.norges-bank.no/en/topics/Statistics/open-data/"),
+ "ssb": ("Statistics Norway (SSB)", "CC BY 4.0", "https://www.ssb.no/en/api"),
  "ecb": ("European Central Bank", "ECB statistics free reuse, attribution; third-party exceptions", "https://data.ecb.europa.eu/help/api/data-examples"),
  "world_bank": ("World Bank WDI", "CC BY 4.0, subject to indicator-level third-party exceptions", "https://data.worldbank.org/summary-terms-of-use"),
  "eurostat": ("Eurostat", "Eurostat reuse policy; dataset exceptions apply", "https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-introduction"),
@@ -58,8 +59,11 @@ def get_bytes(url, max_bytes=4000000, timeout=20):
 def fetch_json(url, max_bytes=4000000):
     return json.loads(get_bytes(url, max_bytes=max_bytes).decode("utf-8-sig"))
 
-def parse_csv_series(raw, limit=130):
-    """Return only explicitly dated, numeric SDMX observations."""
+def parse_csv_series(raw, limit=130, allow_zero=False):
+    """Return only explicitly dated, numeric SDMX observations.
+
+    UNIT_MULT (Norges Bank quotes SEK, DKK and JPY per 100) is applied, so every
+    value is per one unit of the base currency."""
     text = raw.decode("utf-8-sig")
     lines = [line for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
     if not lines:
@@ -75,12 +79,18 @@ def parse_csv_series(raw, limit=130):
         row = {str(k).strip().upper(): v for k, v in row.items() if k is not None}
         period = (row.get("TIME_PERIOD") or row.get("TIME PERIOD") or row.get("TIME") or "").strip()
         value = row.get("OBS_VALUE") or row.get("OBS VALUE")
+        if re.fullmatch(r"\d{1,3}(,\d{3})+(\.\d+)?", str(value or "").strip()):
+            value = str(value).strip().replace(",", "")  # locale=en thousands separator, e.g. CHF per 100
+        mult = (row.get("UNIT_MULT") or "0").strip() or "0"
+        if not re.fullmatch(r"\d", mult):
+            continue
         if not re.fullmatch(r"20\d\d-\d\d-\d\d", period or ""):
             continue
         try:
             number = float(str(value).strip())
-            if not math.isfinite(number) or number <= 0:
+            if not math.isfinite(number) or number < 0 or (number == 0 and not allow_zero):
                 continue
+            number = number / (10 ** int(mult))
         except (TypeError, ValueError):
             continue
         out[period] = round(number, 7)
@@ -190,6 +200,64 @@ def fx_norges(currency):
     points = parse_csv_series(get_bytes(url))
     return obs("norges_bank", "fx:" + currency + "/NOK", currency + "/NOK reference rate",
                "NO", "NOK per " + currency, points, url, "business_day")
+
+NOK_FX = ("USD", "EUR", "SEK", "DKK", "GBP", "CHF", "JPY")
+
+def policy_rate_norges():
+    """Norges Bank key policy rate (sight deposit rate), business daily."""
+    url = ("https://data.norges-bank.no/api/data/IR/B.KPRA.SD.R?format=csvfile&locale=en&startPeriod="
+           + (datetime.now(timezone.utc)-timedelta(days=400)).strftime("%Y-%m-%d"))
+    points = parse_csv_series(get_bytes(url), limit=400, allow_zero=True)
+    return obs("norges_bank", "policy_rate:NO", "Norges Bank policy rate", "NO", "percent",
+               points, url, "business_day")
+
+SSB_CPI = "https://data.ssb.no/api/pxwebapi/v2/tables/14700/data"
+SSB_CPI_CONTENTS = {"KpiIndMnd": ("cpi:NO", "Norway consumer price index (CPI)", "index 2025=100"),
+                    "Tolvmanedersendring": ("cpi_yoy:NO", "Norway CPI 12-month rate", "percent")}
+
+def parse_ssb_cpi(payload, limit=37):
+    """Decode SSB JSON-stat2 for table 14700, total CPI (group 00), by month."""
+    if not isinstance(payload, dict) or payload.get("class") != "dataset":
+        raise ValueError("invalid_ssb_payload")
+    ids, sizes, values = payload.get("id"), payload.get("size"), payload.get("value")
+    if ids != ["VareTjenesteGrp", "ContentsCode", "Tid"] or not isinstance(sizes, list) \
+            or len(sizes) != 3 or not isinstance(values, list):
+        raise ValueError("invalid_ssb_dimensions")
+    dims = payload.get("dimension") or {}
+    def order(name):
+        index = ((dims.get(name) or {}).get("category") or {}).get("index")
+        if not isinstance(index, dict):
+            raise ValueError("invalid_ssb_index")
+        return {i: code for code, i in index.items()}
+    groups, contents, months = order("VareTjenesteGrp"), order("ContentsCode"), order("Tid")
+    if list(groups.values()) != ["00"] or len(values) != sizes[0] * sizes[1] * sizes[2] \
+            or (sizes[1], sizes[2]) != (len(contents), len(months)):
+        raise ValueError("invalid_ssb_shape")
+    out = {code: {} for code in SSB_CPI_CONTENTS}
+    for c, code in contents.items():
+        if code not in SSB_CPI_CONTENTS:
+            raise ValueError("unexpected_ssb_content")
+        for t, month in months.items():
+            m = re.fullmatch(r"(20\d\d)M(0[1-9]|1[0-2])", str(month))
+            value = values[c * sizes[2] + t]
+            if not m or value is None:
+                continue
+            try:
+                number = float(value)
+            except (TypeError, ValueError):
+                continue
+            if not math.isfinite(number) or abs(number) > 1000 or (code == "KpiIndMnd" and number <= 0):
+                continue
+            out[code][m.group(1) + "-" + m.group(2) + "-01"] = round(number, 4)
+    return {code: [{"date": d, "value": v} for d, v in sorted(rows.items())[-limit:]] for code, rows in out.items()}
+
+def cpi_ssb():
+    url = (SSB_CPI + "?lang=en&outputFormat=json-stat2&valueCodes[VareTjenesteGrp]=00"
+           "&valueCodes[ContentsCode]=KpiIndMnd,Tolvmanedersendring&valueCodes[Tid]=top(37)")
+    rows = parse_ssb_cpi(fetch_json(url))
+    source = "https://www.ssb.no/en/statbank/table/14700"
+    return [obs("ssb", key, label, "NO", unit, rows[code], source, "monthly")
+            for code, (key, label, unit) in SSB_CPI_CONTENTS.items()]
 
 def fx_ecb():
     url = ("https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A"
@@ -353,7 +421,8 @@ def build(root=ROOT, mode="auto", now=None):
         statuses.setdefault(provider, {"id":provider, "name":name, "license":license, "documentation":url,
                                        "status":"not_checked", "lastSuccessAt":None})
     tasks = [
-        ("norges_bank", lambda:[fx_norges("USD"),fx_norges("EUR")]),
+        ("norges_bank", lambda:[fx_norges(c) for c in NOK_FX]+[policy_rate_norges()]),
+        ("ssb", cpi_ssb),
         ("ecb", lambda:[fx_ecb()]),
         ("world_bank", world_bank),
         ("eurostat", eurostat),

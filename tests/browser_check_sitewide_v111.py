@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 ROUTES={
- "overview":"index.html",
+ "overview":"workspace.html",
  "terminal":"terminal.html",
  "stocks":"stocks.html",
  "company":"company.html?ticker=NHY.OL",

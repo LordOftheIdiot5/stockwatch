@@ -7,7 +7,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-PAGES=("index","stocks","terminal","news","shipping","commodities",
+PAGES=("workspace","stocks","terminal","news","shipping","commodities",
        "spreads","compare","calendar","shorts","health")
 WIDTHS={"mobile":390,"tablet":768,"desktop":1440,"wide":1920}
 def main():
@@ -30,7 +30,7 @@ def main():
                         try:
                             response=page.goto(f"http://127.0.0.1:{server.server_port}/{name}.html",
                                 wait_until="domcontentloaded",timeout=25000)
-                            if name=="index":
+                            if name=="workspace":
                                 page.locator(".sw92-focus-grid").wait_for(timeout=25000)
                                 page.locator("#overviewMacro").wait_for(timeout=10000)
                             else:
@@ -67,7 +67,7 @@ def main():
                             assert row["isFullWidth"],row
                             assert row["documentWidth"]<=width+2,row
                             assert not row["anyInternalGoals"],row
-                            if name=="index":assert row["focusBeforeHeatmap"],row
+                            if name=="workspace":assert row["focusBeforeHeatmap"],row
                             assert not exceptions,exceptions
                         finally:
                             page.close()

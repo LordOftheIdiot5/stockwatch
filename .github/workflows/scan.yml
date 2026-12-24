@@ -8,6 +8,12 @@ on:
     paths:
       - 'watchlist.json'
       - 'scripts/**'
+      # Isolated source-review programs have their own PR/manual acceptance.
+      # A change in another runtime file still triggers the existing scanner.
+      - '!scripts/nordl_eia_monthly_cf02.py'
+      - '!scripts/nordl_usgs_history_cf02.py'
+      - '!scripts/nordl_usgs_normalize_cf02.py'
+      - '!scripts/nordl_usgs_vintage_cf02.py'
       - '.github/workflows/scan.yml'
   # Hourly across European market hours. Cron is UTC and does not know about
   # daylight saving, so the window is deliberately wide: 06:00-17:00 UTC covers
@@ -28,9 +34,11 @@ permissions:
   pages: write
   id-token: write
 
+# Keep pending writers when another producer arrives during a long refresh.
 concurrency:
   group: scan
   cancel-in-progress: false
+  queue: max
 
 jobs:
   scan:
@@ -61,6 +69,13 @@ jobs:
       - name: Test Cloudflare D1 Worker API
         run: node --test tests/test_worker.mjs tests/test_final_js.mjs
 
+      - name: Bring companies added in the onboarding admin onto the site
+        # Copies enabled companies from the public registry (/api/registry) into watchlist.json
+        # and the unlisted list, then commits them, so this scan and every page pick them up.
+        # Registry unreachable = the site keeps its current lists.
+        continue-on-error: true
+        run: python scripts/sync_onboarding_registry.py --commit
+
       - name: Scan
         id: scan
         env:
@@ -77,6 +92,12 @@ jobs:
         continue-on-error: true
         run: python scripts/unlisted_news_n41.py
 
+      - name: Collect news for every tracked listing outside the hourly scan (rotating batch)
+        continue-on-error: true
+        env:
+          STOCKWATCH_OFFICIAL_ENRICHMENT: ${{ vars.STOCKWATCH_OFFICIAL_ENRICHMENT }}
+        run: python scripts/news_universe.py
+
       - name: Collect original Nasdaq Nordic notices (official bounded RSS)
         continue-on-error: true
         run: python scripts/nasdaq_nordic_notices.py
@@ -92,6 +113,10 @@ jobs:
         env:
           STOCKWATCH_SEC_USER_AGENT: ${{ vars.STOCKWATCH_SEC_USER_AGENT }}
         run: python scripts/sec_companyfacts.py
+
+      - name: Latest annual US-GAAP figures for tracked SEC filers (from stored company facts)
+        continue-on-error: true
+        run: python scripts/sec_public_fundamentals.py
 
       - name: Reuse Nordl Energy hydro context (daily)
         continue-on-error: true
@@ -119,8 +144,17 @@ jobs:
 
       - name: Build historical catalyst evidence index
         run: python scripts/catalyst_evidence.py
+      - name: Exchange code and FIGI for hourly-scan listings (offline, exact directory match)
+        continue-on-error: true
+        run: python scripts/scan_listing_identity.py
+
       - name: Build listing coverage inventory
         run: node scripts/audit_listing_coverage.cjs --write
+
+      # Keep the company directory in step with the refreshed coverage (for example when OpenFIGI withdraws
+      # a FIGI). Without this the committed directory drifts and test_issuer_directory blocks every scan.
+      - name: Rebuild company directory from the refreshed coverage
+        run: python scripts/company_directory.py --write
 
       # Audit all 500 exact UI listing IDs after the inventory updates.
       # This is evidence/triage only: it cannot add quotes or alter current

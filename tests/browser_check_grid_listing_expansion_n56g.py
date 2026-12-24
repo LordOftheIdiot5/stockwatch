@@ -15,7 +15,7 @@ with sync_playwright() as p:
   page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(URL) else route.abort())
   errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
   page.goto(URL+"stocks.html?coverage=all&q=KON%C4%8CAR",wait_until="domcontentloaded")
-  page.wait_for_function("document.getElementById('stockCount')?.textContent.includes('of 521 research listings')")
+  page.wait_for_function("/^3 of [0-9]+ research listings/.test(document.getElementById('stockCount')?.textContent||'')")  # total grows with admissions
   assert page.locator("#stocksRows tr").count()==3
   assert page.locator("#stocksRows").get_by_text("Quote not connected",exact=True).count()==3
   page.screenshot(path=str(OUT/f"stocks-{width}.png"))
@@ -26,8 +26,12 @@ with sync_playwright() as p:
   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
   page.screenshot(path=str(OUT/f"profile-{width}.png"))
   page.goto(URL+"search.html?q=koncar&kind=Company",wait_until="domcontentloaded")
-  page.wait_for_function("document.querySelectorAll('.gs-result').length >= 3")
-  assert page.locator(".gs-result a[href*='grid%3AXZAG%3A']").count()==3
+  # Search lists companies: KODT and KODT2 are two share classes of one company, and both identifiers find it.
+  page.wait_for_function("document.querySelectorAll('.gs-result').length >= 2")
+  assert page.locator(".gs-result a[href*='grid%3AXZAG%3A']").count()==2
+  page.goto(URL+"search.html?q=grid:XZAG:KODT2&kind=Company",wait_until="domcontentloaded")
+  page.wait_for_function("document.querySelectorAll('.gs-result').length === 1")
+  assert page.locator(".gs-result a[href$='grid%3AXZAG%3AKODT']").count()==1
   assert not errors,errors
   page.close()
  browser.close()

@@ -34,7 +34,7 @@ jobs:
           d=json.load(open('production-health.json'))
           rows=d['metrics']['browserMeasurements']
           print(json.dumps(d,indent=2))
-          assert len(rows)==23,(len(rows),d['issues'])
+          assert len(rows)==26,(len(rows),d['issues'])  # 23 + the new front page at 1920, 1440 and 390
           for name in ('leivro-products','leivro-pc','stocks-delayed','nordl-briefing','energy-renewables','leivro-detail','stocks-company'):
               assert {r['width'] for r in rows if r['page']==name}=={390,1440},name
           assert all(r.get('cboeRows',1)>0 for r in rows)

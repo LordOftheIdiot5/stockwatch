@@ -1,0 +1,36 @@
+/* Stockwatch news page (preview), on top of nordl-kit v1 and stockwatch-v2.css. */
+.nw-head{padding:30px 0 10px}
+.nw-head h1{font-size:clamp(26px,2.4vw,36px);font-weight:700;margin:8px 0 8px}
+.nw-company{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 16px;border:1px solid var(--nk-line-2);border-radius:14px;background:var(--nk-surface)}
+.nw-company b{font:600 18px var(--nk-head);color:var(--nk-text)}
+.nw-company span{font:500 12.5px var(--nk-mono);color:var(--nk-faint)}
+.nw-company a{font:600 13px var(--nk-head)}
+.nw-filters{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding:14px 0;background:var(--nk-ground);border-bottom:1px solid var(--nk-line)}
+.nw-filters label{display:flex;flex-direction:column;gap:4px;font:600 11px var(--nk-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--nk-faint)}
+.nw-filters select,.nw-filters input[type=search]{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--nk-line-2);background:#0b1422;color:var(--nk-text);font:500 14px var(--nk-body-font);text-transform:none;letter-spacing:0}
+.nw-q{flex:1 1 300px}
+.nw-q input{width:100%}
+.nw-filters .nw-check{flex-direction:row;align-items:center;gap:8px;min-height:40px;font:500 13px var(--nk-body-font);text-transform:none;letter-spacing:0;color:var(--nk-body)}
+.nw-check input{width:18px;height:18px;accent-color:var(--nk-accent)}
+.nw-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,3vw,48px);margin-top:8px}
+.nw-count{font:500 13px var(--nk-mono);color:var(--nk-faint);margin:14px 0 4px}
+.nw-day{margin:22px 0 4px;font:600 12px var(--nk-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--nk-muted)}
+.nw-item{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--nk-line)}
+.nw-item .co{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nw-item .co a{font:600 13.5px var(--nk-head);color:var(--nk-text);overflow:hidden;text-overflow:ellipsis}
+.nw-item .co span{font:500 11.5px var(--nk-mono);color:var(--nk-faint)}
+.nw-item .hl{color:var(--nk-text);font-weight:500;line-height:1.4}
+.nw-item .hl:hover{color:var(--nk-accent)}
+.nw-item .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 12px var(--nk-mono);color:var(--nk-faint)}
+.nw-item .nk-chip{padding:3px 7px;font-size:10.5px}
+.nw-item .lang{padding:2px 5px;border-radius:4px;border:1px solid var(--nk-line-2);font-size:10.5px}
+.nw-item .weak{color:var(--nk-old)}
+.nw-more{margin:18px 0}
+.nw-rail{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:12px}
+.nw-top{list-style:none;margin:0;padding:0}
+.nw-top button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:36px;padding:0 8px;border:0;border-top:1px solid var(--nk-line);background:transparent;color:var(--nk-body);font:500 13.5px var(--nk-body-font);text-align:left;cursor:pointer}
+.nw-top button:hover{color:var(--nk-text);background:#132037}
+.nw-top b{font:600 12.5px var(--nk-mono);color:var(--nk-text)}
+@media (max-width:1180px){.nw-body{grid-template-columns:1fr}.nw-rail{position:static}}
+@media (max-width:640px){.nw-item{grid-template-columns:1fr}.nw-item .meta{grid-column:1}.nw-filters{position:static}}
+.nw-company[hidden]{display:none}

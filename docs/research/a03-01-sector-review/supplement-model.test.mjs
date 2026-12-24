@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {ssbReview,medicalSupplement} from './supplement-model.mjs';
+const H={publicationAuthorized:false};
+const old=Array.from({length:110},(_,i)=>({id:'r'+i,source:'s',scope:'x',metric:'m',period:'2025',value:i,unit:'km',status:'observed',priceBasis:null,...H}));
+const baseline={observations:[...old,{status:'budget'}]};
+const ssb=()=>({...H,kind:'ssb_road_rail_public_projection_candidate',schemaVersion:1,sources:{s:{...H,publisher:'Statistics Norway',license:'CC BY 4.0',attribution:'Statistics Norway'}},observations:[...old.map(r=>({...r,periodFrequency:'year',origin:'retained_reverified'})),...Array.from({length:40},(_,i)=>({...old[i],id:'new'+i,period:'2026-Q1',periodFrequency:'quarter',origin:'new_official_quarter'}))]});
+const model={projects:[{id:'p',sector:'medicine'},{id:'r',sector:'road_rail'}]};
+const med=()=>({...H,schemaVersion:'A01-19-overlay-1',parent:'db971046c9567a6e2304fd050a1aa4fb8f3920f6',prices:[{...H,amount:1,currentPriceEligible:false}],reimbursementEvents:[],geography:[{...H,projectId:'p',mapEligible:false,latitude:null,longitude:null}],projectMilestones:[{...H,projectId:'p'}],procurements:[],events:[],candidates:[],findings:[]});
+test('exact observed subset and 40 additions',()=>{const r=ssbReview(ssb(),baseline);assert.equal(r.retained,110);assert.equal(r.additional,40);assert.equal(r.publicationAuthorized,false);});
+test('retained value change blocked',()=>{const p=ssb();p.observations[0].value=-1;assert.throws(()=>ssbReview(p,baseline));});
+test('budget or duplicate blocked',()=>{for(const change of [r=>r.status='budget',r=>r.id='r0']){const p=ssb();change(p.observations[1]);assert.throws(()=>ssbReview(p,baseline));}});
+test('source license or attribution absent blocked',()=>{for(const k of ['license','attribution']){const p=ssb();delete p.sources.s[k];assert.throws(()=>ssbReview(p,baseline));}});
+test('wrong coverage or nonquarter additions rejected',()=>{let p=ssb();p.observations.pop();assert.throws(()=>ssbReview(p,baseline));p=ssb();p.observations[149].periodFrequency='year';assert.throws(()=>ssbReview(p,baseline));});
+test('medical project joins and null location retained',()=>assert.equal(medicalSupplement(med(),model).geography[0].latitude,null));
+test('no current price or fabricated location',()=>{let p=med();p.prices[0].currentPriceEligible=true;assert.throws(()=>medicalSupplement(p,model));p=med();p.geography[0].latitude=60;assert.throws(()=>medicalSupplement(p,model));});
+test('foreign project, duplicate or missing geography rejected',()=>{for(const g of [[],[{...med().geography[0],projectId:'r'}],[med().geography[0],med().geography[0]]])assert.throws(()=>medicalSupplement({...med(),geography:g},model));});
+test('unheld evidence and unknown milestone rejected',()=>{let p=med();p.events=[{publicationAuthorized:true}];assert.throws(()=>medicalSupplement(p,model));p=med();p.projectMilestones[0].projectId='r';assert.throws(()=>medicalSupplement(p,model));});

@@ -68,7 +68,7 @@ with sync_playwright() as p:
             page.wait_for_function("document.querySelectorAll('#n55-results article').length >= 28")
             assert page.locator("#n55-results article").count()==28
             assert page.locator("#n55-results").get_by_text("KONČAR Distribution and Special Transformers — preferred",exact=True).count()==1
-            assert page.locator("a[href='investment-themes.html'][aria-current='page']").count()>=1
+            assert page.locator("a[href='themes-v2.html#theme-sectors'][aria-current='page']").count()>=1
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             assert page.locator("body").get_attribute("data-theme")==theme
             page.screenshot(path=str(OUT/f"theme-{width}-{theme}.png"),full_page=True)
@@ -79,7 +79,7 @@ with sync_playwright() as p:
             assert page.locator("#n55-results article").count()>=3
             page.locator("#n55-search").fill("no-such-company-xyz")
             assert page.locator("#n55-results article").count()==0
-            radar_href="investment-themes.html#theme-opportunity-radar"
+            radar_href="themes-v2.html#theme-opportunity-radar"
             radar_links=page.locator('.sw-links a[href="'+radar_href+'"], .sw-mobile-drawer a[href="'+radar_href+'"]')
             assert radar_links.count()>=2
             if width==390:
@@ -87,6 +87,11 @@ with sync_playwright() as p:
                 page.locator('.sw-mobile-drawer a[href="'+radar_href+'"]').click()
             else:
                 page.locator('.sw-links a[href="'+radar_href+'"]').click()
+            page.wait_for_url("**/themes-v2.html#theme-opportunity-radar")
+            page.locator("#theme-opportunity-radar").wait_for(state="visible")
+            assert page.locator('.sw2-nav a[href="'+radar_href+'"][aria-current="location"]').count()==1
+            # Continue every legacy research assertion on the retained classic route.
+            page.goto(URL+"investment-themes.html#theme-opportunity-radar",wait_until="domcontentloaded")
             page.wait_for_function("location.hash === '#theme-opportunity-radar' && document.querySelectorAll('.sw-links a[aria-current=location]').length === 1 && document.querySelectorAll('.sw-mobile-drawer a[aria-current=location]').length === 1")
             assert page.locator('.sw-links a[href="'+radar_href+'"][aria-current="location"]').count()==1
             assert page.locator('.sw-mobile-drawer a[href="'+radar_href+'"][aria-current="location"]').count()==1

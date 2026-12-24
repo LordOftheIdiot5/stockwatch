@@ -12,7 +12,7 @@ def main():
      page=b.new_page(viewport={"width":width,"height":900})
      page.add_init_script(f"localStorage.setItem('stockwatch-theme','{theme}')")
      errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-     page.goto(f"http://127.0.0.1:{server.server_port}/index.html")
+     page.goto(f"http://127.0.0.1:{server.server_port}/workspace.html")
      page.locator("#workspaceHeatmap .sw-heat-cell").first.wait_for(timeout=25000)
      assert "Market overview" in page.locator(".sw-overview-head").inner_text()
      # V92: source-backed history now sits above the heatmap, not in hidden

@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {inspectPortArchive} from "./port-throughput-r2.mjs";
+import {reviewRecurringPort} from "./port-throughput-recurring-review.mjs";
+import {FIRST} from "./port-throughput-first-promotion.mjs";
+const s=JSON.parse(readFileSync(new URL("../../data/shipping-ports.json",import.meta.url),"utf8"));
+const rows=s.series.flatMap(s=>s.history.map(p=>({indicator:{id:"IS.SHP.GOOD.TU"},countryiso3code:s.countryCode,date:p.date.slice(0,4),value:p.value})));
+const checkedAt="2026-12-09T04:00:00.000Z",encode=r=>new TextEncoder().encode(JSON.stringify([{pages:1},r]));
+const c=await inspectPortArchive(s,encode(rows),FIRST.indexedAt);
+assert.equal(c.contentSha256,FIRST.contentSha);
+const current={pointer:{contentSha:c.contentSha256,generation:1,approvedAt:"2026-12-09T03:00:00.000Z"},version:{sha:c.contentSha256,doc:JSON.parse(new TextDecoder().decode(c.bytes)),index:{content_sha:c.contentSha256,object_key:c.objectKey,dataset:c.plan.index.dataset,source_url:c.plan.index.sourceUrl,license:c.plan.index.license,first_indexed_check:FIRST.indexedAt,observations:225,series:15,through_date:"2024-12-31"}}};
+function response(url,r){return {status:200,url,redirected:false,headers:new Headers({"content-type":"application/json"}),body:new Response(encode(r)).body};}
+const run=(r=rows,extra={})=>reviewRecurringPort({enabled:true,checkedAt,readCurrent:async()=>structuredClone(current),fetcher:async url=>response(url,r),...extra});
+test("disabled or missing current does not fetch",async()=>{for(const r of [await run(rows,{enabled:false,readCurrent:()=>assert.fail("read"),fetcher:()=>assert.fail("fetch")}),await run(rows,{readCurrent:async()=>null,fetcher:()=>assert.fail("fetch")})])assert.equal(r.providerRequests,0);});
+test("same digest no new version despite different source ordering",async()=>{const r=await run([...rows].reverse());assert.equal(r.status,"unchanged");assert.equal(r.candidateSha,FIRST.contentSha);assert.equal(r.newVersionRequired,false);assert.equal(r.productionWrites,0);});
+test("new observation review, no write",async()=>{const r=await run([...rows,{...rows[0],date:"2025"}]);assert.equal(r.status,"addition-review");assert.equal(r.additions,1);assert.equal(r.observations,226);assert.equal(r.newVersionRequired,true);assert.equal(r.productionWrites,0);});
+test("historical revision review, no write",async()=>{const r=await run(rows.map((p,i)=>i===0?{...p,value:p.value+1}:p));assert.equal(r.status,"revision-review");assert.equal(r.revisions,1);assert.equal(r.newVersionRequired,true);assert.equal(r.pointerWrites,0);});
+test("missing history retains current",async()=>{const r=await run(rows.slice(1));assert.equal(r.status,"retain-last-good");assert.equal(r.missing,1);assert.equal(r.newVersionRequired,false);});
+test("provider failure one call, no retry",async()=>{let calls=0;const r=await run(rows,{fetcher:async()=>{calls++;throw Error("network");}});assert.equal(calls,1);assert.equal(r.status,"retain-last-good");assert.equal(r.newVersionRequired,false);});
+test("later baseline is archive version, not bundled static",async()=>{const revised=rows.map((p,i)=>i===0?{...p,value:p.value+1}:p);const next=await inspectPortArchive(s,encode(revised),FIRST.indexedAt);const v=structuredClone(current);v.pointer.contentSha=next.contentSha256;v.pointer.generation=2;v.version.sha=next.contentSha256;v.version.doc=JSON.parse(new TextDecoder().decode(next.bytes));v.version.index.content_sha=next.contentSha256;v.version.index.object_key=next.objectKey;const r=await run(revised,{readCurrent:async()=>v});assert.equal(r.status,"unchanged");assert.equal(r.currentGeneration,2);assert.equal(r.candidateSha,next.contentSha256);});

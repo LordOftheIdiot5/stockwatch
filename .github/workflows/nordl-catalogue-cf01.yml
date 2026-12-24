@@ -1,0 +1,23 @@
+name: CF01 cross-platform catalogue contract
+on:
+  pull_request:
+    paths:
+      - 'docs/nordl-catalogue-v1.json'
+      - 'scripts/nordl_catalogue_cf01.py'
+      - 'tests/test_nordl_catalogue_cf01.py'
+      - '.github/workflows/nordl-catalogue-cf01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_nordl_catalogue_cf01.py

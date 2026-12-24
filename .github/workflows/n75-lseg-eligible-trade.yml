@@ -3,12 +3,14 @@ on:
   pull_request:
     paths:
       - 'scripts/lseg_*n75.py'
+      - 'deploy/nasdaq-current/lseg-nordic-targets.json'
       - 'tests/test_lseg_*n75.py'
       - '.github/workflows/n75-lseg-eligible-trade.yml'
   push:
     branches: [main]
     paths:
       - 'scripts/lseg_*n75.py'
+      - 'deploy/nasdaq-current/lseg-nordic-targets.json'
       - 'tests/test_lseg_*n75.py'
       - '.github/workflows/n75-lseg-eligible-trade.yml'
   workflow_dispatch:

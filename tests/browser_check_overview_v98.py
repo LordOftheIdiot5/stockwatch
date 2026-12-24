@@ -15,7 +15,7 @@ def main():
      page=b.new_page(viewport={"width":width,"height":900})
      page.add_init_script(f"localStorage.setItem('stockwatch-theme','{theme}')")
      errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-     page.goto(f"http://127.0.0.1:{server.server_port}/index.html",wait_until="domcontentloaded",timeout=30000)
+     page.goto(f"http://127.0.0.1:{server.server_port}/workspace.html",wait_until="domcontentloaded",timeout=30000)
      page.locator("#overviewMacroSeries").wait_for(timeout=30000)
      chart=page.locator(".sw98-primary .sw92-focus-chart")
      rail=page.locator(".sw98-intelligence-rail")

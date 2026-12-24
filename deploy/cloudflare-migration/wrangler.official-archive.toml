@@ -1,0 +1,22 @@
+# Dedicated private Worker. First deployment is inert: no cron, public route, caller or approval.
+name = "nordl-official-archive"
+main = "official-archive-worker.mjs"
+compatibility_date = "2026-11-20"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
+[vars]
+PORT_CANARY_ENABLED = "0"
+PORT_FIRST_POINTER_ENABLED = "0"
+PORT_RESEARCH_READ_ENABLED = "0"
+PORT_SOURCE_CHECK_ENABLED = "0"
+PORT_SOURCE_DIAGNOSTIC_ENABLED = "0"
+[limits]
+cpu_ms = 1000
+[[r2_buckets]]
+binding = "ARCHIVE"
+bucket_name = "stockwatch-private-market-history"
+[[d1_databases]]
+binding = "INDEX"
+database_name = "nordl-private-research-index"
+database_id = "9a645cce-930c-4dfa-8db9-c674d9862e3b"

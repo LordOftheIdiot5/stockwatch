@@ -94,7 +94,10 @@ def eligible_series(kind,r):
     if kind=="unctad-connectivity":
         return key.startswith("unctad:lsci-monthly:") and host_is(url,"unctadstat.unctad.org") and "CC BY 3.0 IGO" in r["license"]
     if kind=="official-energy-macro":
-        return (key in ("eia:RBRTE","eia:RWTC") and host_is(url,"www.eia.gov") and r.get("provider")=="eia") or (key in {"fred:PCU483111483111","fred:WPU301301","fred:WPU301302","fred:WPU1017","fred:WPU0652"} and host_is(url,"fred.stlouisfed.org") and "public domain" in r["license"])
+        # EIA STEO Table 2 attributes Brent/WTI/Henry Hub spot prices to Refinitiv.
+        # Publicly accessible EIA tables do not establish third-party retention rights.
+        # Keep the existing approved BLS series; preserve old archives unchanged.
+        return key in {"fred:PCU483111483111","fred:WPU301301","fred:WPU301302","fred:WPU1017","fred:WPU0652"} and host_is(url,"fred.stlouisfed.org") and "public domain" in r["license"]
     if kind=="official-fx-macro":
         return (key in ("fx:EUR/NOK","fx:USD/NOK") and host_is(url,"data.norges-bank.no") and r["license"]=="NLOD 2.0") or (key=="fx:EUR/USD" and host_is(url,"data-api.ecb.europa.eu") and r.get("provider")=="ecb") or (key.startswith("hicp_yoy:") and host_is(url,"ec.europa.eu") and r.get("provider")=="eurostat") or (key.split(":")[0] in ("NE.EXP.GNFS.ZS","NY.GDP.MKTP.KD.ZG") and host_is(url,"api.worldbank.org") and "CC BY 4.0" in r["license"])
     return False
@@ -232,6 +235,181 @@ def collect(client,env,root=ROOT,now=None):
         statuses.append(archive_dataset(client,"scanner-observations",obj,observed))
     return statuses
 
+
+FI_PAGE = "https://www.fi.se/sv/vara-register/fondinnehav/fondinnehav-per-kvartal/"
+FI_PATH = r"/FondInnehavLista/download\?filnamn=Fondinnehav_([0-9]{4})Q([1-4])_([0-9]{4}-[0-9]{2}-[0-9]{2})(?: |%20)([0-9]{2}\.[0-9]{2})\.zip"
+
+
+def discovery_fetch(url, limit=None):
+    """Only constructed provider URLs. No redirects, user configuration or credentials."""
+    import subprocess
+    if url == FI_PAGE:
+        maximum = 1500000
+    elif re.fullmatch(r"https://www\.fi\.se"+FI_PATH,url):
+        maximum = 16*1024**2
+    elif re.fullmatch(r"https://filings\.xbrl\.org/indexes/filings-[0-9]{4}\.json",url):
+        maximum = 64*1024**2
+    else:
+        raise ValueError("Unapproved discovery URL")
+    size = maximum if limit is None else min(limit, maximum)
+    raw = subprocess.check_output([
+        "curl", "--disable", "--silent", "--fail", "--proto", "=https",
+        "--ipv4","--connect-timeout","45","--max-time","85","--max-filesize",str(size),
+        "--user-agent","Nordl Stockwatch (+https://stocks.nordl.dev/)",
+        "--write-out","%{http_code}",url], timeout=90, stderr=subprocess.DEVNULL,
+        env={k:os.environ[k] for k in ("PATH","SystemRoot","WINDIR") if k in os.environ})
+    if raw[-3:] != b"200" or not 0 < len(raw)-3 <= size:
+        raise ValueError("Unavailable discovery source")
+    return raw[:-3]
+
+
+def fund_release(page, today):
+    from calendar import monthrange
+    releases = []
+    for m in re.finditer(r'href=["\']('+FI_PATH+r')["\']', page.decode("utf-8")):
+        path, year, quarter, stamp, clock = m.groups()
+        try:
+            revised = datetime.strptime(stamp+" "+clock,"%Y-%m-%d %H.%M")
+            month = 3*int(quarter)
+            end = date(int(year), month, monthrange(int(year), month)[1])
+        except ValueError:
+            continue
+        if end <= revised.date() <= today and (today-end).days <= 200:
+            releases.append((end, revised, path.replace(" ", "%20")))
+    if not releases:
+        raise ValueError("No current fund report")
+    end, _, path = max(releases)
+    return "https://www.fi.se"+path, end.isoformat()
+
+
+def store_discovery(client, result, day):
+    """A failed refresh never replaces a previously verified snapshot."""
+    raw = payload(result)
+    digest = hashlib.sha256(raw).hexdigest()
+    key = f"listing-identity/discovery/v1/{day}/{digest}.json"
+    immutable_put(client,raw,key,{"publicpublication":"false"},"application/json")
+    stream = client.get_object(Bucket=BUCKET, Key=key)["Body"]
+    try:
+        if stream.read(len(raw)+1) != raw:
+            raise ValueError("Private discovery readback mismatch")
+    finally:
+        stream.close()
+
+
+def discover_private(client, root, today, fetch=discovery_fetch):
+    import io
+    from company_history import archive, research_backlog, retained_filings
+    from esef_filing_index import private_review
+    from listing_identity_r2 import private_inputs
+    from relationship_discovery import ownership_review, swedish_funds
+
+    directory, _, _ = private_inputs(root)
+    data = root/"data"
+    history = archive(data, directory)
+    backlog = research_backlog(directory, history)
+    as_of = today.isoformat()
+    sources = {"funds":{"status":"unavailable"}, "filings":{"status":"unavailable"}}
+    positions = []
+    try:
+        url, period = fund_release(fetch(FI_PAGE), today)
+        raw = fetch(url)
+        # Consume the entire report before using a single position.
+        candidates = list(swedish_funds(io.BytesIO(raw), period))
+        if not candidates:
+            raise ValueError("Empty holdings")
+        sources["funds"] = dict(status="ok", url=url, period=period,
+                                sha256=hashlib.sha256(raw).hexdigest())
+        positions = candidates
+    except Exception:
+        pass
+
+    def notices():
+        for folder in ("news-store", "news-universe"):
+            for p in sorted((data/folder).glob("????-??.json")):
+                for r in json.loads(p.read_bytes())["items"]:
+                    if not r.get("routine") and not r.get("duplicate"):
+                        yield r
+
+    ownership = ownership_review(directory["companies"], notices(), positions, as_of)
+    retained = json.loads((data/"fundamentals-esef-v1.json").read_bytes())["companies"]
+    year = today.year-1
+    url = f"https://filings.xbrl.org/indexes/filings-{year}.json"
+    try:
+        raw = fetch(url)
+        plan = private_review(root, directory, history, json.loads(raw), year, as_of, retained=retained)
+        sources["filings"] = dict(status="ok", url=url, year=year, sha256=hashlib.sha256(raw).hexdigest())
+    except Exception:
+        for r in backlog:
+            r.update(filings=[], reviewRequired=True)
+        plan = retained_filings(backlog, directory, retained, as_of)
+    work = {r["id"]:r for r in plan}
+    if set(work) != {r["id"] for r in backlog} or set(ownership) != set(history["coverage"]):
+        raise ValueError("Incomplete discovery")
+    results = {key:dict(reviewRequired=True, positions=rows, filingReview=work.get(key))
+               for key, rows in ownership.items()}
+    snapshot = dict(schema=1, asOf=as_of, generation=directory["generation"],
+                    payloadHash=directory["payloadHash"], publicPublication=False,
+                    sources=sources, issuers=results)
+    store_discovery(client, snapshot, as_of)
+    complete = all(x["status"]=="ok" for x in sources.values())
+    return "verified" if complete else "partial"
+
+
+def optional_discovery(client, env, root=ROOT):
+    if not private_review_allowed(env):
+        return
+    import signal
+    class BudgetExpired(BaseException):
+        pass
+    def expire(*args):
+        raise BudgetExpired()
+    result = "unavailable"
+    try:
+        old = signal.signal(signal.SIGALRM, expire)
+        try:
+            signal.alarm(210)
+            result = discover_private(client, root, datetime.now(timezone.utc).date())
+        finally:
+            signal.alarm(0)
+            signal.signal(signal.SIGALRM, old)
+    except (Exception, BudgetExpired):
+        pass
+    print("Private fund and filing review: "+result, file=sys.stderr)
+
+
+def private_review_allowed(env):
+    ref = "LordOftheIdiot5/stockwatch/.github/workflows/private-observation-archive.yml@refs/heads/main"
+    return (env.get("GITHUB_ACTIONS") == "true" and env.get("GITHUB_WORKFLOW_REF") == ref
+            and env.get("GITHUB_REF") == "refs/heads/main"
+            and env.get("GITHUB_EVENT_NAME") in ("schedule","workflow_dispatch"))
+
+
+def optional_global_review(client, env, root=ROOT):
+    """Run after ordinary archive outputs. Keep the receipt JSON stream unchanged."""
+    if not private_review_allowed(env):
+        return
+    import signal
+    class BudgetExpired(BaseException):
+        pass
+    def expire(*args):
+        raise BudgetExpired()
+    result = "unavailable"
+    try:
+        from listing_identity_r2 import daily_review
+        old = signal.signal(signal.SIGALRM, expire)
+        try:
+            signal.alarm(165)
+            result = daily_review(client,root,datetime.now(timezone.utc))
+        finally:
+            signal.alarm(0)
+            signal.signal(signal.SIGALRM,old)
+    except BudgetExpired:
+        result = "budget reached"
+    except Exception:
+        # Never put private error strings, identifiers or provider responses in Actions logs.
+        pass
+    print("Private identity review: " + result, file=sys.stderr)
+
 def main():
     try:
         account=configuration(os.environ,smoke_only=True)
@@ -244,7 +422,11 @@ def main():
         rows=collect(client,os.environ)
         for row in rows:
             print(json.dumps(row))
-        return 1 if any(r["storageStatus"]=="failed" for r in rows) else 0
+        if any(r["storageStatus"]=="failed" for r in rows):
+            return 1
+        optional_global_review(client,os.environ)
+        optional_discovery(client,os.environ)
+        return 0
     except Exception as exc:
         print(json.dumps({"status":"failed","errorType":type(exc).__name__,"publicPublication":False}))
         return 1

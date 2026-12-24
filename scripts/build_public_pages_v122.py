@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ def build(root, out, manifest):
         raise ValueError("Output must not already exist")
     paths = set(manifest["files"])
     patterns = [re.compile(p) for p in manifest["patterns"]]
-    for folder in ("data/news-store", "data/sec-companyfacts"):
+    for folder in ("data/news-store", "data/sec-companyfacts", "data/news-universe"):
         d = root / folder
         if d.is_symlink():
             raise ValueError("Symlinked source directory")
@@ -40,6 +41,19 @@ def build(root, out, manifest):
         dest = out / rel
         dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(root / rel,dest)
+    for rel in manifest.get("derived", []):
+        if rel != "data/company-history-v1.json" or rel in paths:
+            raise ValueError("Unexpected generated artifact")
+        # runpy callers need the builder's own sibling modules, independent of
+        # the caller's working directory and the directory being published.
+        original_path = sys.path[:]
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        try:
+            from company_history import publish
+            publish(out)
+        finally:
+            sys.path[:] = original_path
+        paths.add(rel)
     (out / ".nojekyll").touch()
     actual = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
     if actual != paths | {".nojekyll"}:

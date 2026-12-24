@@ -2,7 +2,7 @@ import json
 import sys
 import unittest
 from urllib.error import HTTPError
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
@@ -14,6 +14,29 @@ def raw(title="Swedish Implant Technology reports funding",url="https://news.goo
     return {"title":title,"url":url,"publisher":"Fixture publisher","published":published}
 
 class UnlistedNewsTests(unittest.TestCase):
+    def test_rotating_turn_retains_unlisted_evidence_and_queue(self):
+        reg={"companies":[COMP]}
+        prior=n.collect(reg,{},lambda *a,**kw:[raw()],NOW)
+        saved=n.collect(reg,prior,self.fail,NOW+timedelta(hours=1),yield_turn=True)
+        self.assertEqual(saved["provider"]["status"],"queued")
+        self.assertEqual(saved["rotation"],prior["rotation"])
+        self.assertEqual(saved["items"],prior["items"])
+        self.assertEqual(saved["coverage"]["sit"]["lastSuccess"],NOW.isoformat())
+        self.assertEqual(saved["coverage"]["sit"]["status"],"queued")
+        self.assertEqual(saved["provider"]["attempted"],0)
+
+    def test_skipped_turn_preserves_consecutive_throttle_count(self):
+        def limit(*args, **kwargs):
+            raise HTTPError("",429,"busy",{},None)
+        reg={"companies":[COMP]}
+        prior=n.collect(reg,{},limit,NOW)
+        wait=n.collect(reg,prior,self.fail,NOW+timedelta(minutes=16),yield_turn=True)
+        self.assertNotIn("resumeAfter",wait["provider"])
+        self.assertEqual(wait["provider"]["failures"],1)
+        later=NOW+timedelta(minutes=20)
+        again=n.collect(reg,wait,limit,later)
+        self.assertEqual(again["provider"]["resumeAfter"],(later+timedelta(minutes=30)).isoformat())
+
     def test_identity_and_safe_url(self):
         self.assertIsNotNone(n.candidate(COMP,raw(),NOW))
         for item in (raw("SIT wins a match"),raw(url="https://evil.example/rss/articles/fixture"),
@@ -41,6 +64,73 @@ class UnlistedNewsTests(unittest.TestCase):
         self.assertEqual(doc["coverage"]["sit"]["status"],"provider_http_error")
         self.assertEqual(doc["coverage"]["other"]["status"],"provider_skipped_after_error")
         self.assertEqual(doc["coverage"]["other"]["httpStatus"],503)
+    def test_fair_rotation_past_outages_and_new_arrivals(self):
+        reg = {"companies": [{"id": str(i), "aliases": ["Business "+str(i)]} for i in range(600)]}
+        calls = []
+        def limited(name, **kwargs):
+            calls.append(name)
+            raise HTTPError("", 429, "busy", {}, None)
+        doc = n.collect(reg, {}, limited, NOW)
+        for i in range(26):
+            reg["companies"].insert(0, {"id": "extra"+str(i), "aliases": ["New "+str(i)]})
+            doc = n.collect(reg, json.loads(json.dumps(doc)),
+                            lambda name, **kw: calls.append(name) or [], NOW+timedelta(hours=2))
+        self.assertEqual(calls[:600], ["Business "+str(i) for i in range(600)])
+        self.assertIn("New 0", calls)
+        self.assertEqual(len(doc["coverage"]), 626)
+
+    def test_cooldown_and_first_recovered_request(self):
+        reg={"companies":[COMP,{"id":"other","aliases":["Other company"]}]}
+        first=n.collect(reg,{},lambda *a,**kw:[raw()],NOW)
+        def fail(*a,**kw):
+            raise HTTPError("",503,"busy",{"Retry-After":"7200"},None)
+        down=n.collect(reg,first,fail,NOW+timedelta(minutes=1))
+        paused=n.collect(reg,down,self.fail,NOW+timedelta(hours=1))
+        self.assertEqual(paused["rotation"],down["rotation"])
+        self.assertEqual(paused["items"],first["items"])
+        self.assertEqual(paused["provider"]["attempted"],0)
+        self.assertEqual(paused["coverage"]["sit"]["lastSuccess"],NOW.isoformat())
+        calls=[]
+        healed=n.collect(reg,paused,lambda name,**kw:calls.append(name) or [],NOW+timedelta(hours=3))
+        self.assertEqual(calls,["Other company","Swedish Implant Technology"])
+        self.assertEqual(healed["provider"]["status"],"recovered")
+        self.assertEqual(healed["coverage"]["sit"]["freshNamedReferences"],0)
+        self.assertEqual(healed["items"],first["items"])
+        self.assertEqual(healed["coverage"]["sit"]["lastSuccess"],(NOW+timedelta(hours=3)).isoformat())
+
+    def test_malformed_rss_and_duplicate_results(self):
+        import sources
+        from unittest.mock import patch
+        with patch.object(sources,"_get",return_value=b"<html/>"):
+            with self.assertRaises(ValueError):
+                sources.news("Test",strict=True)
+        with patch.object(sources,"_get",return_value=b"<rss><channel/></rss>"):
+            self.assertEqual(sources.news("Test",strict=True),[])
+        result=n.collect({"companies":[COMP]}, {},lambda *a,**kw:[raw(),raw()], NOW)
+        self.assertEqual(result["coverage"]["sit"]["freshNamedReferences"],1)
+
+    def test_partial_overload_then_timeout(self):
+        reg={"companies":[COMP,{"id":"other","aliases":["Other company"]}]}
+        def fetch(name, **kw):
+            if name=="Other company":
+                raise HTTPError("",429,"retry",{"Retry-After":"Thu, 26 Nov 2026 18:00:00 GMT"},None)
+            return [raw()]
+        result=n.collect(reg,{},fetch,NOW)
+        self.assertEqual(result["provider"]["status"],"partial")
+        paused=n.collect(reg,result,self.fail,NOW+timedelta(hours=23))
+        self.assertEqual(paused["provider"]["attempted"],0)
+        def timeout(*a,**kw): raise TimeoutError()
+        again=n.collect(reg,paused,timeout,NOW+timedelta(days=1))
+        self.assertEqual(again["provider"]["status"],"unavailable")
+        self.assertEqual(again["coverage"]["sit"]["lastSuccess"],NOW.isoformat())
+
+    def test_changed_alias_drops_previous_references(self):
+        first = n.collect({"companies":[COMP]}, {}, lambda *a, **k:[raw()], NOW)
+        self.assertTrue(first["items"])
+        changed = dict(COMP, aliases=["Another Company"])
+        next_doc = n.collect({"companies":[changed]}, first, lambda *a, **k:[], NOW)
+        self.assertFalse(next_doc["items"])
+
     def test_empty_is_not_verified_no_news(self):
         d=n.collect({"companies":[COMP]}, {}, lambda *a,**k:[],NOW)
         self.assertEqual(d["coverage"]["sit"]["status"],"no_usable_results_or_unconfirmed")
@@ -51,7 +141,7 @@ class UnlistedNewsTests(unittest.TestCase):
         self.assertIsNone(n.candidate(company,raw("Monumental Sports announces new deal"),NOW))
     def test_reviewed_seed_covers_all_companies_and_assets(self):
         d=json.loads(n.SEED.read_text(encoding="utf-8"))
-        self.assertEqual({x["id"] for x in d["companies"]},{x["company"] for x in d["items"]})
+        self.assertEqual({x["id"] for x in d["companies"] if not x.get("onboarding")},{x["company"] for x in d["items"]})  # onboarded cards wait for approved sources
         self.assertEqual(len(d["items"]),29)
         self.assertEqual(len({x["id"] for x in d["items"]}),29)
         self.assertTrue(all(x["url"].startswith("https://") and x["date"]<=d["reviewed"] for x in d["items"]))

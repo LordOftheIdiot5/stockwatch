@@ -1,55 +1,55 @@
 {
-  "generated": "2026-12-04T15:12:43Z",
+  "generated": "2026-12-23T17:17:57Z",
   "sourceUrl": "https://www.openfigi.com/api/documentation",
   "notice": "Reference records only; not independently verified primary listings or monitored prices. Per-venue results may overlap at issuer or share-class level.",
   "venues": {
     "XOSL": {
       "status": "ok",
-      "records": 1323,
+      "records": 1318,
       "complete": true,
-      "checkedAt": "2026-12-04T15:10:24Z"
+      "checkedAt": "2026-12-23T17:15:36Z"
     },
     "XSTO": {
       "status": "ok",
-      "records": 421,
+      "records": 423,
       "complete": true,
-      "checkedAt": "2026-12-04T15:10:43Z"
+      "checkedAt": "2026-12-23T17:15:54Z"
     },
     "XCSE": {
       "status": "ok",
-      "records": 116,
+      "records": 117,
       "complete": true,
-      "checkedAt": "2026-12-04T15:10:50Z"
+      "checkedAt": "2026-12-23T17:16:02Z"
     },
     "XHEL": {
       "status": "ok",
-      "records": 154,
+      "records": 153,
       "complete": true,
-      "checkedAt": "2026-12-04T15:10:57Z"
+      "checkedAt": "2026-12-23T17:16:09Z"
     },
     "XETR": {
       "status": "partial",
       "records": 105,
       "complete": false,
-      "checkedAt": "2026-12-04T15:11:30Z"
+      "checkedAt": "2026-12-23T17:16:41Z"
     },
     "XPAR": {
       "status": "ok",
-      "records": 742,
+      "records": 738,
       "complete": true,
-      "checkedAt": "2026-12-04T15:12:00Z"
+      "checkedAt": "2026-12-23T17:17:11Z"
     },
     "XAMS": {
       "status": "ok",
-      "records": 124,
+      "records": 123,
       "complete": true,
-      "checkedAt": "2026-12-04T15:12:07Z"
+      "checkedAt": "2026-12-23T17:17:18Z"
     },
     "XLON": {
       "status": "partial",
-      "records": 474,
+      "records": 475,
       "complete": false,
-      "checkedAt": "2026-12-04T15:12:40Z"
+      "checkedAt": "2026-12-23T17:17:53Z"
     }
   },
   "records": [
@@ -822,13 +822,13 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG000BGG9X8",
-      "name": "HAL TRUST",
+      "figi": "BBG0277BX5T1",
+      "name": "HAL HOLDING NV",
       "ticker": "HAL",
       "mic": "XAMS",
       "venue": "Amsterdam",
-      "shareClassFIGI": "BBG001S74827",
-      "compositeFIGI": "BBG000BGG9J4",
+      "shareClassFIGI": "BBG0277BX5X6",
+      "compositeFIGI": "BBG0277BX5S2",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -1518,18 +1518,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG0171XM8Q9",
-      "name": "YOUNITED FINANCIAL",
-      "ticker": "YOUNI",
-      "mic": "XAMS",
-      "venue": "Amsterdam",
-      "shareClassFIGI": "BBG0171XM8Z9",
-      "compositeFIGI": "BBG0171XM8P0",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG0221YZL11",
       "name": "ZIGGO GROUP",
       "ticker": "2653521D",
@@ -1933,6 +1921,18 @@
       "venue": "Copenhagen",
       "shareClassFIGI": "BBG001S97T06",
       "compositeFIGI": "BBG000BPGMM1",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG0113GJNR7",
+      "name": "DONKEYREPUBLIC HOLDING A/S",
+      "ticker": "DONKEY",
+      "mic": "XCSE",
+      "venue": "Copenhagen",
+      "shareClassFIGI": "BBG00MNP0C21",
+      "compositeFIGI": "BBG00MNP0BZ7",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -4122,18 +4122,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG000BFQRT4",
-      "name": "UMT UNITED MOBILITY TECHNOLO",
-      "ticker": "WAI",
-      "mic": "XETR",
-      "venue": "XETRA",
-      "shareClassFIGI": "BBG001SGM9M3",
-      "compositeFIGI": "BBG000BFQQQ9",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG000BFN8J0",
       "name": "UNICREDIT SPA",
       "ticker": "CRIN",
@@ -4189,6 +4177,18 @@
       "venue": "XETRA",
       "shareClassFIGI": "BBG001S6VJH9",
       "compositeFIGI": "BBG000BF82S0",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG000BFQRT4",
+      "name": "WAYDEAR AG",
+      "ticker": "WAI",
+      "mic": "XETR",
+      "venue": "XETRA",
+      "shareClassFIGI": "BBG001SGM9M3",
+      "compositeFIGI": "BBG000BFQQQ9",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -4446,18 +4446,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG000C2NHW3",
-      "name": "DOVRE GROUP OYJ",
-      "ticker": "DOV1V",
-      "mic": "XHEL",
-      "venue": "Helsinki",
-      "shareClassFIGI": "BBG001SDBGH2",
-      "compositeFIGI": "BBG000C2NHN3",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG020MDWY68",
       "name": "EASOR OYJ",
       "ticker": "EASOR",
@@ -4573,6 +4561,18 @@
       "venue": "Helsinki",
       "shareClassFIGI": "BBG001S688B5",
       "compositeFIGI": "BBG000BXBH59",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG027F1HK73",
+      "name": "ESL SHIPPING OY",
+      "ticker": "ESLSHIP",
+      "mic": "XHEL",
+      "venue": "Helsinki",
+      "shareClassFIGI": "BBG001TRFV47",
+      "compositeFIGI": "BBG001BP6KQ0",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -5317,18 +5317,6 @@
       "venue": "Helsinki",
       "shareClassFIGI": "BBG001S7CZ28",
       "compositeFIGI": "BBG000BQ5YP2",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG005DJDGL9",
-      "name": "OVARO KIINTEISTOSIJOITUS OYJ",
-      "ticker": "OVARO",
-      "mic": "XHEL",
-      "venue": "Helsinki",
-      "shareClassFIGI": "BBG005DJDGJ2",
-      "compositeFIGI": "BBG005DJDGK0",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -9282,6 +9270,18 @@
       "quoteStatus": "not_connected"
     },
     {
+      "figi": "BBG000C0WFS6",
+      "name": "LIECHTENSTEIN LANDESBANK",
+      "ticker": "LLB1",
+      "mic": "XLON",
+      "venue": "London",
+      "shareClassFIGI": "BBG001S7BYR5",
+      "compositeFIGI": "BBG000C0W660",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
       "figi": "BBG000BZTG75",
       "name": "LIONTRUST ASSET MANAGEMENT",
       "ticker": "LIO",
@@ -11730,30 +11730,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG00JDY7NN6",
-      "name": "2020 BULKERS LTD",
-      "ticker": "2020",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG00JDY7NQ3",
-      "compositeFIGI": "BBG00JDY7NM7",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG00PQ158S0",
-      "name": "2020 BULKERS LTD",
-      "ticker": "2020NOK",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG00JDY7NQ3",
-      "compositeFIGI": "BBG00PQ158D6",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG00PQ0CB70",
       "name": "24 IANUARIE SA PLOIESTI",
       "ticker": "IANYRON",
@@ -12198,6 +12174,30 @@
       "quoteStatus": "not_connected"
     },
     {
+      "figi": "BBG00JDY7NN6",
+      "name": "AHTS GROUP LTD",
+      "ticker": "AHTS",
+      "mic": "XOSL",
+      "venue": "Oslo",
+      "shareClassFIGI": "BBG00JDY7NQ3",
+      "compositeFIGI": "BBG00JDY7NM7",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG00PQ158S0",
+      "name": "AHTS GROUP LTD",
+      "ticker": "2020NOK",
+      "mic": "XOSL",
+      "venue": "Oslo",
+      "shareClassFIGI": "BBG00JDY7NQ3",
+      "compositeFIGI": "BBG00PQ158D6",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
       "figi": "BBG00YXMPRF7",
       "name": "AIRBOSS OF AMERICA CORP",
       "ticker": "BOSGBP",
@@ -12337,18 +12337,6 @@
       "venue": "Oslo",
       "shareClassFIGI": "BBG00MJ2HRR9",
       "compositeFIGI": "BBG00MJ2HRP1",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG000QBN055",
-      "name": "AKVA GROUP ASA",
-      "ticker": "AKVA",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG001SS0FL8",
-      "compositeFIGI": "BBG000QBMZ40",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -12769,18 +12757,6 @@
       "venue": "Oslo",
       "shareClassFIGI": "BBG001STSJ29",
       "compositeFIGI": "BBG000V2Z252",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG006NG2DB2",
-      "name": "AQUALIS ASA",
-      "ticker": "AQUA",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG006NG2D95",
-      "compositeFIGI": "BBG006NG2D86",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -14113,18 +14089,6 @@
       "venue": "Oslo",
       "shareClassFIGI": "BBG001T8R3K0",
       "compositeFIGI": "BBG00PPZD9B3",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG00Y3JQ2N2",
-      "name": "CADELER A/S",
-      "ticker": "CADLR",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG006YGRS39",
-      "compositeFIGI": "BBG006YGRS20",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -18366,18 +18330,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG00XPQ1Z03",
-      "name": "HYDROGENPRO ASA",
-      "ticker": "HYPRO",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG00XPQ1Z21",
-      "compositeFIGI": "BBG00XPQ1YZ8",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG00PQ24WG9",
       "name": "HYENERGY SA",
       "ticker": "IGNPLN",
@@ -19081,18 +19033,6 @@
       "venue": "Oslo",
       "shareClassFIGI": "BBG001SC8LV1",
       "compositeFIGI": "BBG00PQ2BFV1",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG016K6M3S8",
-      "name": "JACKTEL AS",
-      "ticker": "JACK",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG004LNPPP7",
-      "compositeFIGI": "BBG004LNPPN9",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -21858,18 +21798,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG00ZSJDYW6",
-      "name": "NORSE ATLANTIC ASA",
-      "ticker": "NORSE",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG00ZSJDZ08",
-      "compositeFIGI": "BBG00ZSJDYV7",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG000C34KL7",
       "name": "NORSK HYDRO ASA",
       "ticker": "NHY",
@@ -23557,6 +23485,18 @@
       "venue": "Oslo",
       "shareClassFIGI": "BBG001STDRJ9",
       "compositeFIGI": "BBG00PQ25862",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG027LCFJN9",
+      "name": "REJLERS AB",
+      "ticker": "MUREJ",
+      "mic": "XOSL",
+      "venue": "Oslo",
+      "shareClassFIGI": "BBG001SLF012",
+      "compositeFIGI": "BBG027LCFJM0",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -25602,18 +25542,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG00PPXZWD1",
-      "name": "SYSCO CORP",
-      "ticker": "SYYCHF",
-      "mic": "XOSL",
-      "venue": "Oslo",
-      "shareClassFIGI": "BBG001S5WJS8",
-      "compositeFIGI": "BBG00PPXZW05",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG00PQ1Q7P2",
       "name": "SZAR SA",
       "ticker": "SZRPLN",
@@ -26173,6 +26101,18 @@
       "venue": "Oslo",
       "shareClassFIGI": "BBG001SGS9J1",
       "compositeFIGI": "BBG00PQ25XZ5",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG027KMJZB1",
+      "name": "TORM PLC-A",
+      "ticker": "2704483D",
+      "mic": "XOSL",
+      "venue": "Oslo",
+      "shareClassFIGI": "BBG00CJZ1L61",
+      "compositeFIGI": "BBG027KMJZ94",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -28074,18 +28014,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG00HPSV0B6",
-      "name": "ALVEEN SA",
-      "ticker": "MLALV",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG00HPSV0D4",
-      "compositeFIGI": "BBG00HPSV099",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG011JD3W85",
       "name": "AMA CORP PLC",
       "ticker": "ALAMA",
@@ -28938,18 +28866,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG01YYPDBF6",
-      "name": "BOUYGUES NV26",
-      "ticker": "ENNV",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG01YYPDC37",
-      "compositeFIGI": "BBG01YYPDBD8",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG000BBXV34",
       "name": "BOUYGUES SA",
       "ticker": "EN",
@@ -28957,6 +28873,18 @@
       "venue": "Paris",
       "shareClassFIGI": "BBG001S5YH82",
       "compositeFIGI": "BBG000BBXSY7",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG0277M72R5",
+      "name": "BOUYGUES SA-NV27",
+      "ticker": "ENNV",
+      "mic": "XPAR",
+      "venue": "Paris",
+      "shareClassFIGI": "BBG0277M7393",
+      "compositeFIGI": "BBG0277M72Q6",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -29353,6 +29281,18 @@
       "venue": "Paris",
       "shareClassFIGI": "BBG001SCZ467",
       "compositeFIGI": "BBG000KL47P3",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG0278W14L0",
+      "name": "CIE DE SAINT-GOBAIN SA-NV27",
+      "ticker": "SGONV",
+      "mic": "XPAR",
+      "venue": "Paris",
+      "shareClassFIGI": "BBG0278W14Z5",
+      "compositeFIGI": "BBG0278W14H5",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -32778,18 +32718,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG000BQRW45",
-      "name": "LEXIBOOK LINGUISTIC ELECTRON",
-      "ticker": "ALLEX",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG001S9Q5C4",
-      "compositeFIGI": "BBG000BQRVZ3",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG0179PVTV6",
       "name": "LHYFE SAS",
       "ticker": "ALHYF",
@@ -33445,18 +33373,6 @@
       "venue": "Paris",
       "shareClassFIGI": "BBG00RMRSDY0",
       "compositeFIGI": "BBG00RMRSDX1",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG0118H8ZX8",
-      "name": "NAM R SA",
-      "ticker": "ALNMR",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG01184MZM3",
-      "compositeFIGI": "BBG01184MZL4",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -34398,18 +34314,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG005P8LG22",
-      "name": "QUANTUM GENOMICS SAS-REGR",
-      "ticker": "ALQGC",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG005P8LG40",
-      "compositeFIGI": "BBG005P8LG13",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG000QWK454",
       "name": "QWAMPLIFY SA",
       "ticker": "ALQWA",
@@ -35034,18 +34938,6 @@
       "quoteStatus": "not_connected"
     },
     {
-      "figi": "BBG014GVFH00",
-      "name": "SIPARIO MOVIES",
-      "ticker": "ALIE",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG00PQ6VLY4",
-      "compositeFIGI": "BBG014GVFGZ4",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
       "figi": "BBG001M8F339",
       "name": "SIRIUS MEDIA",
       "ticker": "ALSRS",
@@ -35149,18 +35041,6 @@
       "venue": "Paris",
       "shareClassFIGI": "BBG001SDX029",
       "compositeFIGI": "BBG000BQGN92",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG000LBJ279",
-      "name": "SOCIETE FERMIERE DU CASINO",
-      "ticker": "FCMC",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG001SDJ267",
-      "compositeFIGI": "BBG000LBJ1J8",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -35521,6 +35401,30 @@
       "venue": "Paris",
       "shareClassFIGI": "BBG001S69N94",
       "compositeFIGI": "BBG000BCFVJ5",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG01YYNKYC6",
+      "name": "TELEVISION FRANCAISE 1 NV26",
+      "ticker": "2701690D",
+      "mic": "XPAR",
+      "venue": "Paris",
+      "shareClassFIGI": "BBG01YYNKYF3",
+      "compositeFIGI": "BBG01YYNKYB7",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG0277M1MP9",
+      "name": "TELEVISION FRANCAISE-NV27",
+      "ticker": "TFINV",
+      "mic": "XPAR",
+      "venue": "Paris",
+      "shareClassFIGI": "BBG0277M1N40",
+      "compositeFIGI": "BBG0277M1MM2",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -36020,7 +35924,7 @@
     {
       "figi": "BBG000QLTZ50",
       "name": "VANTIVA SA",
-      "ticker": "VANTI",
+      "ticker": "ALVAN",
       "mic": "XPAR",
       "venue": "Paris",
       "shareClassFIGI": "BBG001SDDCH9",
@@ -36085,18 +35989,6 @@
       "venue": "Paris",
       "shareClassFIGI": "BBG01H2Y6TD0",
       "compositeFIGI": "BBG01H2Y6TC1",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG000M9L2Y0",
-      "name": "VERGNET",
-      "ticker": "ALVER",
-      "mic": "XPAR",
-      "venue": "Paris",
-      "shareClassFIGI": "BBG001SQ9795",
-      "compositeFIGI": "BBG000M9L2F1",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -37208,7 +37100,7 @@
     {
       "figi": "BBG026BW7334",
       "name": "BIOINVENT I-BTA",
-      "ticker": "2693299D",
+      "ticker": "BINVBTA",
       "mic": "XSTO",
       "venue": "Stockholm",
       "shareClassFIGI": "BBG026BW7398",
@@ -37316,7 +37208,7 @@
     {
       "figi": "BBG026HB09V7",
       "name": "BOULE DIAGNOSTICS AB-BTA",
-      "ticker": "2694648D",
+      "ticker": "BOULBTA",
       "mic": "XSTO",
       "venue": "Stockholm",
       "shareClassFIGI": "BBG026HB0B06",
@@ -38095,7 +37987,7 @@
     },
     {
       "figi": "BBG00163NSF1",
-      "name": "EPISURF MEDICAL AB-B SHS",
+      "name": "EPISURF AB",
       "ticker": "EPISB",
       "mic": "XSTO",
       "venue": "Stockholm",
@@ -38334,6 +38226,18 @@
       "quoteStatus": "not_connected"
     },
     {
+      "figi": "BBG012WX36L6",
+      "name": "FLAT CAPITAL AB-B",
+      "ticker": "FLATB",
+      "mic": "XSTO",
+      "venue": "Stockholm",
+      "shareClassFIGI": "BBG012WX36Q1",
+      "compositeFIGI": "BBG012WX36K7",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
       "figi": "BBG00DZ9N1N0",
       "name": "FLERIE AB",
       "ticker": "FLERIE",
@@ -38456,7 +38360,7 @@
     {
       "figi": "BBG026SV79N3",
       "name": "GREEN LAND - BTA",
-      "ticker": "2697631D",
+      "ticker": "GREENBTA",
       "mic": "XSTO",
       "venue": "Stockholm",
       "shareClassFIGI": "BBG026SV79S8",
@@ -39282,6 +39186,18 @@
       "quoteStatus": "not_connected"
     },
     {
+      "figi": "BBG01TZGMJ50",
+      "name": "LOGISTRI FASTIGHETS AB-B SHS",
+      "ticker": "LOGISTB",
+      "mic": "XSTO",
+      "venue": "Stockholm",
+      "shareClassFIGI": "BBG01TZGMJH7",
+      "compositeFIGI": "BBG01TZGMJ41",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
       "figi": "BBG000C6XDZ9",
       "name": "LOOMIS AB",
       "ticker": "LOOMIS",
@@ -39715,8 +39631,8 @@
     },
     {
       "figi": "BBG012VJL656",
-      "name": "NETEL HOLDING AB",
-      "ticker": "NETEL",
+      "name": "NETELINFRA HOLDING AB",
+      "ticker": "NINFRA",
       "mic": "XSTO",
       "venue": "Stockholm",
       "shareClassFIGI": "BBG012VJL692",
@@ -39949,18 +39865,6 @@
       "venue": "Stockholm",
       "shareClassFIGI": "BBG001SPP3S7",
       "compositeFIGI": "BBG000R0CC90",
-      "securityType": "Common Stock",
-      "source": "OpenFIGI",
-      "quoteStatus": "not_connected"
-    },
-    {
-      "figi": "BBG025PNR0T7",
-      "name": "OREXO AB-BTA",
-      "ticker": "ORXBTA",
-      "mic": "XSTO",
-      "venue": "Stockholm",
-      "shareClassFIGI": "BBG025PNR268",
-      "compositeFIGI": "BBG025PNR0Q0",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"
@@ -41281,6 +41185,18 @@
       "venue": "Stockholm",
       "shareClassFIGI": "BBG01XMJNCW3",
       "compositeFIGI": "BBG01XMJNCQ0",
+      "securityType": "Common Stock",
+      "source": "OpenFIGI",
+      "quoteStatus": "not_connected"
+    },
+    {
+      "figi": "BBG00P2Y4NV8",
+      "name": "VERTISEIT AB",
+      "ticker": "VERTB",
+      "mic": "XSTO",
+      "venue": "Stockholm",
+      "shareClassFIGI": "BBG00P2Y4NZ4",
+      "compositeFIGI": "BBG00P2Y4NT1",
       "securityType": "Common Stock",
       "source": "OpenFIGI",
       "quoteStatus": "not_connected"

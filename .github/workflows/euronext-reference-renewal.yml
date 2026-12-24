@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/euronext_reference_refresh.py'
       - 'tests/test_euronext_reference_refresh.py'
+      - 'tests/test_euronext_daily_receipt.py'
       - '.github/workflows/euronext-reference-renewal.yml'
   push:
     branches: [main]
@@ -51,11 +52,10 @@ jobs:
           STOCKWATCH_R2_ACCESS_KEY_ID: ${{ secrets.STOCKWATCH_R2_ACCESS_KEY_ID }}
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
           STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED: ${{ vars.STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED }}
-          STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED: ${{ vars.STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED }}
+        # Private retention only. This weekly run lands on Monday 03:40 UTC, when
+        # Friday's last trades are ~58 h old, past the reviewed 48 h free-display
+        # limit, so publishing would always find no eligible rows and fail.
+        # The current display is owned by euronext-price-stage.yml (Tue-Sat).
         run: |
-          if [ "$STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED" = "true" ]; then
-            python scripts/euronext_daily_receipt.py --retain-internal-daily
-          else
-            python scripts/euronext_daily_receipt.py --retain-internal-daily --publish-free-current
-          fi
+          python scripts/euronext_daily_receipt.py --retain-internal-daily
           python scripts/live_coverage_readback_n51.py

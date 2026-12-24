@@ -27,7 +27,7 @@ def main():
             page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
             page.add_init_script(f"localStorage.setItem('stockwatch-theme',{json.dumps(theme)})")
             errors=[];page.on('pageerror',lambda err:errors.append(str(err)))
-            page.goto(base+'/index.html',wait_until='domcontentloaded')
+            page.goto(base+'/workspace.html',wait_until='domcontentloaded')
             page.locator('#workspaceHeatmap').wait_for(timeout=20000)
             assert page.locator('.sw-ws-module').count()==9
             assert page.locator('body').get_attribute('data-theme')==theme

@@ -711,12 +711,15 @@
     },
     {
       "ticker": "EIOF.OL",
-      "name": "Eiendomsspar",
-      "sector": "Property",
+      "name": "Eidesvik Offshore ASA",
+      "sector": "Shipping & offshore",
       "exchange": "Oslo",
       "annualVolPct": 33.9,
       "medianVolume": 13459,
-      "thin": true
+      "thin": true,
+      "mic": "XOSL",
+      "isin": "NO0010263023",
+      "securityEvidence": "https://live.euronext.com/en/products/equities/company-news/2026-04-23-eiof-approval-annual-and-sustainability-reports-2025"
     },
     {
       "ticker": "FABG.ST",
@@ -784,11 +787,14 @@
     },
     {
       "ticker": "ELLOS.ST",
-      "name": "Ellos",
+      "name": "Ellos Holding AB",
       "sector": "Retail",
       "exchange": "Stockholm",
       "annualVolPct": 30.5,
-      "medianVolume": 31639
+      "medianVolume": 31639,
+      "mic": "XSTO",
+      "isin": "SE0028799429",
+      "securityEvidence": "https://view.news.eu.nasdaq.com/view?id=bc31a5bba8687e3059e086de87972b53c&lang=en"
     },
     {
       "ticker": "NELLY.ST",
@@ -815,12 +821,12 @@
       "medianVolume": 273241
     },
     {
-      "ticker": "CADLR.OL",
+      "ticker": "CDLR.OL",
       "name": "Cadeler",
       "sector": "Shipping & offshore",
       "exchange": "Oslo",
-      "annualVolPct": 35.5,
-      "medianVolume": 429296
+      "annualVolPct": 40.4,
+      "medianVolume": 462046
     },
     {
       "ticker": "DOFG.OL",
@@ -1141,6 +1147,362 @@
       "mic": "XOSL",
       "isin": "NO0005052605",
       "thin": true
+    },
+    {
+      "ticker": "ESGR-B.ST",
+      "name": "ES Energy Save",
+      "sector": "Grid & energy",
+      "exchange": "Stockholm",
+      "mic": "FNSE",
+      "isin": "SE0014428447",
+      "onboarding": "listing:FNSE:ESGR-B"
+    },
+    {
+      "ticker": "APRILA.NOTC",
+      "name": "Aprila Bank",
+      "sector": "Banks & insurance",
+      "exchange": "Euronext NOTC",
+      "mic": "NOTC",
+      "isin": "NO0010816473",
+      "onboarding": "listing:NOTC:APRILA",
+      "priceSource": "not yet approved for this venue"
+    },
+    {
+      "ticker": "RMDX.XNGM",
+      "name": "Railway Metrics and Dynamics Sweden",
+      "sector": "Tech & space",
+      "exchange": "Nordic Growth Market",
+      "mic": "XNGM",
+      "isin": "SE0011451921",
+      "onboarding": "listing:XNGM:RMDX",
+      "priceSource": "not yet approved for this venue"
+    },
+    {
+      "ticker": "MT.AS",
+      "name": "ArcelorMittal",
+      "sector": "Mining & minerals",
+      "exchange": "Amsterdam",
+      "mic": "XAMS",
+      "isin": "LU1598757687",
+      "onboarding": "listing:XAMS:MT"
+    },
+    {
+      "ticker": "HOT.DE",
+      "name": "HOCHTIEF",
+      "sector": "Construction",
+      "exchange": "XETRA",
+      "mic": "XETR",
+      "isin": "DE0006070006",
+      "onboarding": "listing:XETR:HOT"
+    },
+    {
+      "ticker": "PTP.DE",
+      "name": "Pentixapharm",
+      "sector": "Pharma & medtech",
+      "exchange": "XETRA",
+      "mic": "XETR",
+      "isin": "DE000A40AEG0",
+      "onboarding": "listing:XETR:PTP"
+    },
+    {
+      "ticker": "GRK.HE",
+      "name": "GRK Infra",
+      "sector": "Construction",
+      "exchange": "Helsinki",
+      "mic": "XHEL",
+      "isin": "FI4000517966",
+      "onboarding": "listing:XHEL:GRK"
+    },
+    {
+      "ticker": "000660.KS",
+      "name": "SK hynix",
+      "sector": "Tech & space",
+      "exchange": "Korea",
+      "mic": "XKRX",
+      "isin": "KR7000660001",
+      "onboarding": "listing:XKRX:000660"
+    },
+    {
+      "ticker": "005930.KS",
+      "name": "Samsung Electronics Co.,",
+      "sector": "Tech & space",
+      "exchange": "Korea",
+      "mic": "XKRX",
+      "isin": "KR7005930003",
+      "onboarding": "listing:XKRX:005930"
+    },
+    {
+      "ticker": "034020.KS",
+      "name": "Doosan Enerbility Co.,",
+      "sector": "Grid & energy",
+      "exchange": "Korea",
+      "mic": "XKRX",
+      "isin": "KR7034020008",
+      "onboarding": "listing:XKRX:034020"
+    },
+    {
+      "ticker": "BBY.L",
+      "name": "Balfour Beatty",
+      "sector": "Construction",
+      "exchange": "London",
+      "mic": "XLON",
+      "isin": "GB0000961622",
+      "onboarding": "listing:XLON:BBY"
+    },
+    {
+      "ticker": "MGNS.L",
+      "name": "Morgan Sindall",
+      "sector": "Construction",
+      "exchange": "London",
+      "mic": "XLON",
+      "isin": "GB0008085614",
+      "onboarding": "listing:XLON:MGNS"
+    },
+    {
+      "ticker": "ENO.MC",
+      "name": "Elecnor",
+      "sector": "Construction",
+      "exchange": "MCE",
+      "mic": "XMAD",
+      "isin": "ES0129743318",
+      "onboarding": "listing:XMAD:ENO"
+    },
+    {
+      "ticker": "CRWV",
+      "name": "CoreWeave,",
+      "sector": "Tech & space",
+      "exchange": "Nasdaq US",
+      "mic": "XNAS",
+      "isin": "US21873S1087",
+      "onboarding": "listing:XNAS:CRWV"
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "sector": "Tech & space",
+      "exchange": "Nasdaq US",
+      "mic": "XNAS",
+      "isin": "US67066G1040",
+      "onboarding": "listing:XNAS:NVDA"
+    },
+    {
+      "ticker": "BHEL.NS",
+      "name": "Bharat Heavy Electricals",
+      "sector": "Grid & energy",
+      "exchange": "NSE India",
+      "mic": "XNSE",
+      "isin": "INE257A01026",
+      "onboarding": "listing:XNSE:BHEL"
+    },
+    {
+      "ticker": "EN.PA",
+      "name": "Bouygues",
+      "sector": "Construction",
+      "exchange": "Paris",
+      "mic": "XPAR",
+      "isin": "FR0000120503",
+      "onboarding": "listing:XPAR:EN"
+    },
+    {
+      "ticker": "CEZ.PR",
+      "name": "ČEZ, a. s.",
+      "sector": "Grid & energy",
+      "exchange": "Prague",
+      "mic": "XPRA",
+      "isin": "CZ0005112300",
+      "onboarding": "listing:XPRA:CEZ"
+    },
+    {
+      "ticker": "DSPW.PR",
+      "name": "Doosan Škoda Power a.s.",
+      "sector": "Grid & energy",
+      "exchange": "Prague",
+      "mic": "XPRA",
+      "isin": "CZ1008000310",
+      "onboarding": "listing:XPRA:DSPW"
+    },
+    {
+      "ticker": "PEAB-B.ST",
+      "name": "Peab",
+      "sector": "Construction",
+      "exchange": "Stockholm",
+      "mic": "XSTO",
+      "isin": "SE0000106205",
+      "onboarding": "listing:XSTO:PEAB-B"
+    },
+    {
+      "ticker": "SRAIL.SW",
+      "name": "Stadler Rail",
+      "sector": "Industry & defence",
+      "exchange": "SIX Swiss",
+      "mic": "XSWX",
+      "isin": "CH0002178181",
+      "onboarding": "listing:XSWX:SRAIL"
+    },
+    {
+      "ticker": "2330.TW",
+      "name": "Taiwan Semiconductor Manufacturing",
+      "sector": "Tech & space",
+      "exchange": "Taiwan",
+      "mic": "XTAI",
+      "isin": "TW0002330008",
+      "onboarding": "listing:XTAI:2330"
+    },
+    {
+      "ticker": "VOE.VI",
+      "name": "voestalpine",
+      "sector": "Mining & minerals",
+      "exchange": "Vienna",
+      "mic": "XWBO",
+      "isin": "AT0000937503",
+      "onboarding": "listing:XWBO:VOE"
+    },
+    {
+      "ticker": "LMGAB.ST",
+      "name": "Linjemontage i Grästorp",
+      "sector": "Construction",
+      "exchange": "Stockholm",
+      "mic": "XSTO",
+      "isin": "SE0030361606",
+      "onboarding": "listing:XSTO:LMGAB"
+    },
+    {
+      "ticker": "1072.HK",
+      "name": "Dongfang Electric",
+      "sector": "Grid & energy",
+      "exchange": "HKSE",
+      "mic": "XHKG",
+      "isin": "CNE100000304",
+      "onboarding": "listing:XHKG:1072"
+    },
+    {
+      "ticker": "2727.HK",
+      "name": "Shanghai Electric",
+      "sector": "Grid & energy",
+      "exchange": "HKSE",
+      "mic": "XHKG",
+      "isin": "CNE100000437",
+      "onboarding": "listing:XHKG:2727"
+    },
+    {
+      "ticker": "NDA.DE",
+      "name": "Aurubis",
+      "sector": "Mining & minerals",
+      "exchange": "XETRA",
+      "mic": "XETR",
+      "isin": "DE0006766504",
+      "onboarding": "listing:XETR:NDA"
+    },
+    {
+      "ticker": "KIST.L",
+      "name": "Kistos",
+      "sector": "Energy producers",
+      "exchange": "London",
+      "mic": "XLON",
+      "isin": "GB00BP7NQJ77",
+      "onboarding": "listing:XLON:KIST"
+    },
+    {
+      "ticker": "FCX",
+      "name": "Freeport-McMoRan",
+      "sector": "Mining & minerals",
+      "exchange": "NYSE",
+      "mic": "XNYS",
+      "isin": "US35671D8570",
+      "onboarding": "listing:XNYS:FCX"
+    },
+    {
+      "ticker": "EQVA.OL",
+      "name": "EQVA",
+      "sector": "Industry & defence",
+      "exchange": "Oslo",
+      "mic": "XOSL",
+      "isin": "NO0010708605",
+      "onboarding": "listing:XOSL:EQVA"
+    },
+    {
+      "ticker": "OET.OL",
+      "name": "Okeanis Eco Tankers",
+      "sector": "Shipping & offshore",
+      "exchange": "Oslo",
+      "mic": "XOSL",
+      "isin": "MHY641771016",
+      "onboarding": "listing:XOSL:OET"
+    },
+    {
+      "ticker": "FM.XTSE",
+      "name": "First Quantum Minerals",
+      "sector": "Mining & minerals",
+      "exchange": "XTSE",
+      "mic": "XTSE",
+      "isin": "CA3359341052",
+      "onboarding": "listing:XTSE:FM",
+      "priceSource": "not yet approved for this venue"
+    },
+    {
+      "ticker": "AHR.XTSX",
+      "name": "Amarc Resources",
+      "sector": "Mining & minerals",
+      "exchange": "XTSX",
+      "mic": "XTSX",
+      "isin": "CA0229121094",
+      "onboarding": "listing:XTSX:AHR",
+      "priceSource": "not yet approved for this venue"
+    },
+    {
+      "ticker": "ELT.XWAR",
+      "name": "Elektrotim S.A.",
+      "sector": "Grid & energy",
+      "exchange": "XWAR",
+      "mic": "XWAR",
+      "isin": "PLELEKT00016",
+      "onboarding": "listing:XWAR:ELT",
+      "priceSource": "not yet approved for this venue"
+    },
+    {
+      "ticker": "BSP",
+      "name": "Bending Spoons S.p.A.",
+      "sector": "Technology & software",
+      "exchange": "Nasdaq US",
+      "mic": "XNAS",
+      "isin": "IT0005717696",
+      "onboarding": "listing:XNAS:BSP"
+    },
+    {
+      "ticker": "ALAB",
+      "name": "Astera Labs,",
+      "sector": "Tech & space",
+      "exchange": "Nasdaq US",
+      "mic": "XNAS",
+      "isin": "US04626A1034",
+      "onboarding": "listing:XNAS:ALAB"
+    },
+    {
+      "ticker": "RKLB",
+      "name": "Rocket Lab",
+      "sector": "Tech & space",
+      "exchange": "Nasdaq US",
+      "mic": "XNAS",
+      "isin": "US7731211089",
+      "onboarding": "listing:XNAS:RKLB"
+    },
+    {
+      "ticker": "TEM",
+      "name": "Tempus AI,",
+      "sector": "Pharma & medtech",
+      "exchange": "Nasdaq US",
+      "mic": "XNAS",
+      "isin": "US88023B1035",
+      "onboarding": "listing:XNAS:TEM"
+    },
+    {
+      "ticker": "NET",
+      "name": "Cloudflare,",
+      "sector": "Technology & software",
+      "exchange": "NYSE",
+      "mic": "XNYS",
+      "isin": "US18915M1071",
+      "onboarding": "listing:XNYS:NET"
     }
   ]
 }

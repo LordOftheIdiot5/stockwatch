@@ -1,0 +1,47 @@
+name: Intelligence map (Today globe)
+# Pull requests touching the Today page, the menu or the Intelligence map: the globe loads live closes and
+# admitted companies, every Today section stays below the map, the market-moves map still draws, and the
+# menu links the full map. Read-only; no secrets.
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'sw2/menu-v2.js'
+      - 'sw2/stockwatch-v2.css'
+      - 'sw2/stockwatch-v2.js'
+      - 'intelligence-map/**'
+      - 'scripts/prepare_intelligence_map.py'
+      - 'scripts/intelligence-map-browser.cjs'
+      - '.github/workflows/intelligence-map.yml'
+      - 'scripts/public-pages-manifest-v122.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Browser acceptance on the published artifact
+        # Serve exactly what Pages would publish (public-pages-manifest-v122.json), so a file missing from
+        # the manifest fails here instead of in production.
+        run: |
+          python3 scripts/build_public_pages_v122.py --out "$RUNNER_TEMP/public"
+          python3 -m http.server 8768 --bind 127.0.0.1 --directory "$RUNNER_TEMP/public" >/tmp/sw-map.log 2>&1 &
+          sleep 1
+          mkdir -p "$RUNNER_TEMP/map-shots"
+          node scripts/intelligence-map-browser.cjs http://127.0.0.1:8768 "$RUNNER_TEMP/map-shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intelligence-map-shots
+          path: ${{ runner.temp }}/map-shots/
+          if-no-files-found: ignore

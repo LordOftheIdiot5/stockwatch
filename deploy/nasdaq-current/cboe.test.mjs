@@ -18,3 +18,20 @@ test("four-source summary and clear alternate venue",()=>{
 });
 
 test("reviewed expanded identities accept only matching CEUX observations",()=>{const identity={id:"grid:XETR:ENR",name:"Siemens Energy",mic:"XETR",isin:"DE000ENER6Y0"};const r={...row,listingId:identity.id,mic:"XETR",isin:identity.isin};assert.equal(validateCboe({...doc,rows:[r]},[identity],[],now).length,1);assert.equal(validateCboe({...doc,rows:[{...r,isin:"DE0005190003"}]},[identity],[],now).length,0);assert.equal(validateCboe({...doc,rows:[r]},[],[],now).length,0)});
+
+test("Friday verification bridges weekend and Monday within existing source-date cap",()=>{
+ const friday={...doc,date:"2026-12-03",checkedAt:"2026-12-04T06:25:00Z",rows:[{...row,date:"2026-12-03"}]};
+ for(const at of ["2026-12-05T13:00:00Z","2026-12-06T12:39:00Z","2026-12-07T06:25:00Z","2026-12-07T12:25:00Z"]){
+  const rows=validateCboe(friday,inv,[],Date.parse(at));assert.equal(rows.length,1,at);assert.equal(rows[0].date,"2026-12-03");
+ }
+ assert.deepEqual(validateCboe(friday,inv,[],Date.parse("2026-12-07T12:25:00.001Z")),[]);
+ assert.deepEqual(validateCboe(friday,inv,[],Date.parse("2026-12-08T00:00:00Z")),[]);
+ const old={...friday,date:"2026-12-02",rows:[{...row,date:"2026-12-02"}]};
+ assert.deepEqual(validateCboe(old,inv,[],Date.parse("2026-12-07T00:00:00Z")),[]);
+ assert.deepEqual(validateCboe(friday,inv,[],Date.parse("2026-12-04T06:24:59Z")),[]);
+ assert.match(cboeHtml(validateCboe(friday,inv,[],Date.parse("2026-12-06T12:39:00Z")),{combined:1,universe:1,additional:1,baseline:0}),/last-known aggregate/);
+});
+test("ordinary weekday verification still expires after 30 hours",()=>{
+ assert.equal(validateCboe(doc,inv,[],Date.parse("2026-12-04T12:25:00Z")).length,1);
+ assert.deepEqual(validateCboe(doc,inv,[],Date.parse("2026-12-04T12:25:00.001Z")),[]);
+});
