@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T22:28:19Z",
+ "generated": "2026-12-24T02:49:32Z",
  "listings": 382,
  "batchSize": 40,
  "checkedOnce": 372,
@@ -2677,7 +2677,7 @@
  "exchangeSources": {
   "newsweb": {
    "status": "received",
-   "count": 57
+   "count": 1
   },
   "mfn": {
    "status": "received",
@@ -3075,59 +3075,13 @@
  ],
  "primarySearch": {
   "status": "partial",
-  "at": "2026-12-23T22:26:43.403036+00:00",
-  "throttled": false,
-  "attempted": 80,
-  "succeeded": 80,
-  "empty": 3,
-  "deferred": 683,
+  "at": "2026-12-24T02:48:51.339032+00:00",
+  "throttled": true,
+  "attempted": 46,
+  "succeeded": 44,
+  "empty": 4,
+  "deferred": 717,
   "rotation": [
-   "f6a2c1d36c508f2c4af62044a647682bd5614bf392d3516308b84f41c6a0b330",
-   "c141caaf74dde425db9fbc63b2918f37e5b5a0264fafeefa1ea9304977f98e19",
-   "09c75a50edc4f12314ce596d427f1fc9ce24d2ca591da3262ca3dfb2e45549ff",
-   "39af2483b0ba9281a1677ff30bb724dc92778d14d05d737435eec67b12791c6a",
-   "778c1bb6488ce542b6cbab36ee50ad81fe8dd33f7282be4e77bdd02e91acee83",
-   "ee84cc7fdebbc0aee77682385df89043e06084be072098f0e6d714937060cc58",
-   "f99f8b755f1c2531c674bf069ade53858f2e616522123f1e49c19f07bd347fd8",
-   "072d2cd9b6b86df48fae026274bcf3c22a19251d64a2e6d034313aee8722152c",
-   "4eb7494af303fae4b6544370b27658fcd0b79cdc613687b64b4f1225c0e2fa66",
-   "50ba26ccd4b2185f3c7e9b3488e88eb6c55dae0cbd4a1519b345e590ac0ccc37",
-   "6100ae3fd3bb0cb0bb34b264eabd65b4845ede88d9caee470e63e1098d46d5e4",
-   "a31c3b3c7bb35ee8edb2d2211176bf49d73b8364cf93de0147e7d57734f915aa",
-   "79f135016d3a22b80bca0eed99286aa3437e8d9d59a54c15418e382743813766",
-   "9051d95e1e93f39c55ea34031c3c5537aba851e300ed19b6aa6851fa359f6aa1",
-   "831c815a0bc426f596be893dc88d72d0bc11321d3b29e75eaae1fbe832b42d9e",
-   "0fd5cc0929743e914009e71221d7f832b5a7287d4e78a8de23147c49273a48d1",
-   "07ef3b15e47afe3038d4b2f245cad11ca36a620aafeec136f4acd5680adba8b3",
-   "59b43083054e6e5c4d0010ab28a2371e9adb77e47d6b1b9b4513b1077f555dc2",
-   "47e6c1634f7307ad2bb67a113c93e7b95c195622ebfca20288d23ad9db2a445a",
-   "f7637d95495cb416078fb5a87035e2843f3f77edde52f04d459e4354ec8660a0",
-   "dac3d51c5d9d13d2897050d5a90d5f5935f21e4b04cda355052612cb294b7349",
-   "d3a048fa4eaed9b51546c550928e400eb5247773b9b3dce29b2abdd44abe31bc",
-   "07ec87fa7e743cb95b950f48d4ea302518065e4a99dd84606b41398e2d38eadd",
-   "c4d2d31d4d3ae6c59d75238e0b31b2ca9dfcce8fa54d08136c5babe638e0229f",
-   "43bfe76dcbf8cc2b224d7ebb548a5bbb6aa4c9479bb14d9656d87788b2e72904",
-   "c82c401121de64c1d8323cc2756e68e54fcf106fe63bfa2db6e88e222df93799",
-   "0fc657274b62a71a9449c3866391179472aebb9c43adb286a22f39f8686e29ac",
-   "5aec68a884d16ba276d99e6c4a90bf1abcf6868bc6e6cb34e9d7f1e126ec359c",
-   "0d487c969cc1f2a9b2b5a264bdfd238fdc0e8e0474a189897fa0d4070b1551f1",
-   "69d3e8bb996881d8d0bd534f581c5169b4214cc2db66f491e706100be9dc0470",
-   "1451dac0450424a5975bf4084fcd3a4e9e980428927cfd0bd46452724e5bc6af",
-   "b62b504ebc98c78b67e01cad88f7b9494b3663a1a7aa22e95d15346f560f1ac5",
-   "896dba10e4726e1a532041fee86acd5268988ae7bfe07fa79dd06b9992760d23",
-   "4c461b93e6dd2370b0dd7112dc7d0ee46a48001ce8de5b24ae275129adf278cc",
-   "de1547ef8df366ca0673ed58995d40c3942e85bb96826ae92b37bc1050edb331",
-   "96419ef96dc9eb09cca4e9b3f666ea9d3fc32fb7c3df283a1556a7c2ed14eff6",
-   "6ed9e4d7372edcb1c38911934eb765ba414fa8dec87b02d620331f955d2df68f",
-   "3519c25e1668971cfdd085b66e040a0cb00fb3ab5c762999117aa712fadb50e8",
-   "16d9fde7002d9620c9e19993f387d3b17a31b8ae8ef5044d9c94e656b27cf53b",
-   "e1b959208a7853f2d8bbdec542eedab35700d59004bf4861c651d5210adfc699",
-   "e5b5636dc4f6ac6078cca04183d4873ae00f56798d8793a2968b40560822d600",
-   "a8ddf4cab3eb459a5d3816885f4e4be51f9e41c9915f6b90e00b2321327ad78b",
-   "1aecafa6bfda4c5b0f66935b78bf01e6cda97159db014dadeac54797c93904a9",
-   "15586d5a93830598d8760d1db49c179588d1888ef29fb62af3ce12e48bf37070",
-   "c921b3ca920060ee83ad28fa948c5c0fbd80db490b3ca038fb8b12a1460dea7e",
-   "27a1d3b243b5b392ba4e1b9fae0e8c5e26c51f2f4476da2a37e883a3fb5f5a85",
    "ae757551a4e81d8492ac9efa5b7748a9e5b9e0dfd390b9d6777a752bd961abac",
    "3e6c5bdd4e6b67a2d6443716e6f816b7c068c3136304be0063cb39f30e0580ff",
    "767b015ff23329c54ed45e14bf59c5ea6c225bc3bb1453bf0f9e9faddd1e950f",
@@ -3844,11 +3798,58 @@
    "48f3e914e817de036e7ee661af849377ca5be97c1f5df6d78f154623afa5a54d",
    "9f1395f1b55d67d9d41ba006db84a506d5bb7a12d20153a3dd0dae5554056422",
    "3965c43125f29d0a318fc4bbd6f5f4ad95e3f66cd7eaba2382144f2532d77f20",
-   "2026f47cecd8a1a515277ee4e21dcec55ca8688f0b79930ce0c4aa5b7ce51685"
+   "2026f47cecd8a1a515277ee4e21dcec55ca8688f0b79930ce0c4aa5b7ce51685",
+   "f6a2c1d36c508f2c4af62044a647682bd5614bf392d3516308b84f41c6a0b330",
+   "c141caaf74dde425db9fbc63b2918f37e5b5a0264fafeefa1ea9304977f98e19",
+   "09c75a50edc4f12314ce596d427f1fc9ce24d2ca591da3262ca3dfb2e45549ff",
+   "39af2483b0ba9281a1677ff30bb724dc92778d14d05d737435eec67b12791c6a",
+   "778c1bb6488ce542b6cbab36ee50ad81fe8dd33f7282be4e77bdd02e91acee83",
+   "ee84cc7fdebbc0aee77682385df89043e06084be072098f0e6d714937060cc58",
+   "f99f8b755f1c2531c674bf069ade53858f2e616522123f1e49c19f07bd347fd8",
+   "072d2cd9b6b86df48fae026274bcf3c22a19251d64a2e6d034313aee8722152c",
+   "4eb7494af303fae4b6544370b27658fcd0b79cdc613687b64b4f1225c0e2fa66",
+   "50ba26ccd4b2185f3c7e9b3488e88eb6c55dae0cbd4a1519b345e590ac0ccc37",
+   "6100ae3fd3bb0cb0bb34b264eabd65b4845ede88d9caee470e63e1098d46d5e4",
+   "a31c3b3c7bb35ee8edb2d2211176bf49d73b8364cf93de0147e7d57734f915aa",
+   "79f135016d3a22b80bca0eed99286aa3437e8d9d59a54c15418e382743813766",
+   "9051d95e1e93f39c55ea34031c3c5537aba851e300ed19b6aa6851fa359f6aa1",
+   "831c815a0bc426f596be893dc88d72d0bc11321d3b29e75eaae1fbe832b42d9e",
+   "0fd5cc0929743e914009e71221d7f832b5a7287d4e78a8de23147c49273a48d1",
+   "07ef3b15e47afe3038d4b2f245cad11ca36a620aafeec136f4acd5680adba8b3",
+   "59b43083054e6e5c4d0010ab28a2371e9adb77e47d6b1b9b4513b1077f555dc2",
+   "47e6c1634f7307ad2bb67a113c93e7b95c195622ebfca20288d23ad9db2a445a",
+   "f7637d95495cb416078fb5a87035e2843f3f77edde52f04d459e4354ec8660a0",
+   "dac3d51c5d9d13d2897050d5a90d5f5935f21e4b04cda355052612cb294b7349",
+   "d3a048fa4eaed9b51546c550928e400eb5247773b9b3dce29b2abdd44abe31bc",
+   "07ec87fa7e743cb95b950f48d4ea302518065e4a99dd84606b41398e2d38eadd",
+   "c4d2d31d4d3ae6c59d75238e0b31b2ca9dfcce8fa54d08136c5babe638e0229f",
+   "43bfe76dcbf8cc2b224d7ebb548a5bbb6aa4c9479bb14d9656d87788b2e72904",
+   "c82c401121de64c1d8323cc2756e68e54fcf106fe63bfa2db6e88e222df93799",
+   "0fc657274b62a71a9449c3866391179472aebb9c43adb286a22f39f8686e29ac",
+   "5aec68a884d16ba276d99e6c4a90bf1abcf6868bc6e6cb34e9d7f1e126ec359c",
+   "0d487c969cc1f2a9b2b5a264bdfd238fdc0e8e0474a189897fa0d4070b1551f1",
+   "69d3e8bb996881d8d0bd534f581c5169b4214cc2db66f491e706100be9dc0470",
+   "1451dac0450424a5975bf4084fcd3a4e9e980428927cfd0bd46452724e5bc6af",
+   "b62b504ebc98c78b67e01cad88f7b9494b3663a1a7aa22e95d15346f560f1ac5",
+   "896dba10e4726e1a532041fee86acd5268988ae7bfe07fa79dd06b9992760d23",
+   "4c461b93e6dd2370b0dd7112dc7d0ee46a48001ce8de5b24ae275129adf278cc",
+   "de1547ef8df366ca0673ed58995d40c3942e85bb96826ae92b37bc1050edb331",
+   "96419ef96dc9eb09cca4e9b3f666ea9d3fc32fb7c3df283a1556a7c2ed14eff6",
+   "6ed9e4d7372edcb1c38911934eb765ba414fa8dec87b02d620331f955d2df68f",
+   "3519c25e1668971cfdd085b66e040a0cb00fb3ab5c762999117aa712fadb50e8",
+   "16d9fde7002d9620c9e19993f387d3b17a31b8ae8ef5044d9c94e656b27cf53b",
+   "e1b959208a7853f2d8bbdec542eedab35700d59004bf4861c651d5210adfc699",
+   "e5b5636dc4f6ac6078cca04183d4873ae00f56798d8793a2968b40560822d600",
+   "a8ddf4cab3eb459a5d3816885f4e4be51f9e41c9915f6b90e00b2321327ad78b",
+   "1aecafa6bfda4c5b0f66935b78bf01e6cda97159db014dadeac54797c93904a9",
+   "15586d5a93830598d8760d1db49c179588d1888ef29fb62af3ce12e48bf37070",
+   "c921b3ca920060ee83ad28fa948c5c0fbd80db490b3ca038fb8b12a1460dea7e",
+   "27a1d3b243b5b392ba4e1b9fae0e8c5e26c51f2f4476da2a37e883a3fb5f5a85"
   ],
-  "lastSuccess": "2026-12-23T22:26:43.403036+00:00"
+  "lastSuccess": "2026-12-24T02:48:51.339032+00:00"
  },
- "nextSearchQueue": "primary",
+ "nextSearchQueue": "unlisted",
+ "webResumeAfter": "2026-12-24T03:04:00+00:00",
  "official": {
   "records": {
    "000660.KS": {
@@ -5938,37 +5939,37 @@
    "registry:XHEL:BBG00CP8KSB2": {
     "identity": "95aa81bbd90db2dc149eac5870789e34cfa572deeb374f0fff8a780c8ecc33cf",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-22T14:06:16.784863+00:00"
+    "attempted": "2026-12-24T02:49:32.055845+00:00"
    },
    "registry:XHEL:BBG00GPW2ZW1": {
     "identity": "7bac0955ef6116a0c9245e387cc6f62cc5eb10154973bbbdd72d433c3d98ed68",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-22T14:06:16.784863+00:00"
+    "attempted": "2026-12-24T02:49:32.055845+00:00"
    },
    "registry:XHEL:BBG00HPYQLQ7": {
     "identity": "8ca72855ec1bdbad1ab4c367d9c355c140ac7ab23ee937c698e4f071a359e0d9",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-22T14:06:16.784863+00:00"
+    "attempted": "2026-12-24T02:49:32.055845+00:00"
    },
    "registry:XHEL:BBG00J5HF4Z2": {
     "identity": "ad6bbcc9ad77a7245b314529a1846cbe895dbdfd5b1ed47f9568189ce37ebdb4",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-22T14:06:16.784863+00:00"
+    "attempted": "2026-12-24T02:49:32.055845+00:00"
    },
    "registry:XHEL:BBG00K60SBR4": {
     "identity": "9d3bd88e5577d300d8435a962b7a2a009d68bae0c74d90ce4195f5ba9445e756",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-22T14:06:16.784863+00:00"
+    "attempted": "2026-12-24T02:49:32.055845+00:00"
    },
    "registry:XHEL:BBG00K84H3D9": {
     "identity": "ec569d300bd6bc93c87f731db6d8eb72ab88e1e713afbee23c76df4a464f266e",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-22T14:06:16.784863+00:00"
+    "attempted": "2026-12-24T02:49:32.055845+00:00"
    },
    "registry:XHEL:BBG00MNZLFQ3": {
     "identity": "96ced02f6712ad21e0eba48e4f9288023581e15f226be854c501c933265149ac",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-22T15:07:03.177497+00:00"
+    "attempted": "2026-12-24T02:49:32.055845+00:00"
    },
    "registry:XHEL:BBG00RHC2WZ4": {
     "identity": "105e1212ca7010e80f7e3f5c030d180fb58d35bc2ae4f098dce0848acf2e58cf",
@@ -5977,7 +5978,7 @@
    "registry:XHEL:BBG00ZKTRNY9": {
     "identity": "bb7b4fcec21025782702982cbc25c852a9b9c6cbca9446ee6d54c82d6a04bb6b",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-22T15:07:03.177497+00:00"
+    "attempted": "2026-12-24T02:49:32.055845+00:00"
    },
    "registry:XHEL:BBG00ZN82D08": {
     "identity": "f6f864bfafe55780a83cb9d4d1b2fe2156082ee84009a73578bfcae052dc0e9d",
@@ -5986,12 +5987,12 @@
    "registry:XHEL:BBG0113LH864": {
     "identity": "35e5690230dc61b3e8adb150d1e04a5c99c8d0e8ce71a5ccaf0d078be4677de5",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-22T15:07:03.177497+00:00"
+    "attempted": "2026-12-24T02:49:32.055845+00:00"
    },
    "registry:XHEL:BBG013PLGN91": {
     "identity": "0a7cc5d26b16f6671660eba56b3516f268caa656da3ff5202bdaed56ccd2d07e",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-22T15:07:03.177497+00:00"
+    "attempted": "2026-12-24T02:49:32.055845+00:00"
    },
    "registry:XHEL:BBG013YQWRR3": {
     "identity": "c430adc45c68cc54d9b935e2b35db70bea8f9bed586790e7008c1990600ee993",
@@ -7241,16 +7242,6 @@
    }
   },
   "rotation": [
-   "registry:XHEL:BBG00CP8KSB2",
-   "registry:XHEL:BBG00GPW2ZW1",
-   "registry:XHEL:BBG00HPYQLQ7",
-   "registry:XHEL:BBG00J5HF4Z2",
-   "registry:XHEL:BBG00K60SBR4",
-   "registry:XHEL:BBG00K84H3D9",
-   "registry:XHEL:BBG00MNZLFQ3",
-   "registry:XHEL:BBG00ZKTRNY9",
-   "registry:XHEL:BBG0113LH864",
-   "registry:XHEL:BBG013PLGN91",
    "registry:XHEL:BBG013YQWRR3",
    "registry:XHEL:BBG018K8P2W4",
    "registry:XHEL:BBG01BTQ2173",
@@ -7400,7 +7391,17 @@
    "registry:XHEL:BBG000HC1YX2",
    "registry:XHEL:BBG000HZ94H7",
    "registry:XHEL:BBG000KGTCV9",
-   "registry:XHEL:BBG000LXHMD2"
+   "registry:XHEL:BBG000LXHMD2",
+   "registry:XHEL:BBG000LXHPB7",
+   "registry:XHEL:BBG000LXHS49",
+   "registry:XHEL:BBG000R0F1T9",
+   "registry:XHEL:BBG005PTLS84",
+   "registry:XHEL:BBG0067FH3V6",
+   "registry:XHEL:BBG007FHQVZ5",
+   "registry:XHEL:BBG0087C7WG3",
+   "registry:XHEL:BBG008MSHNN2",
+   "registry:XHEL:BBG00BGK37G7",
+   "registry:XHEL:BBG00BP1ZKG5"
   ],
   "providerResume": {},
   "nextKind": "unlisted",
