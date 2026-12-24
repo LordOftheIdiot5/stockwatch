@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-24T17:07:18Z",
-  "latestScan": "2026-12-24T17:05:55+00:00",
-  "scanAgeHours": 0.02,
-  "contextAgeHours": 0.02,
+  "generated": "2026-12-24T19:55:27Z",
+  "latestScan": "2026-12-24T19:53:19+00:00",
+  "scanAgeHours": 0.04,
+  "contextAgeHours": 0.04,
   "priceFreshness": {
     "comparisonDate": "2026-12-24",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 22,
+      "comparable": 21,
       "older": 135,
       "no_volume": 1,
-      "unconfirmed": 15,
+      "unconfirmed": 16,
       "unavailable": 5
     },
     "total": 178,
@@ -328,13 +328,13 @@
         "name": "NSE",
         "tracked": 1,
         "priced": 1,
-        "reported": 1,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 0,
+        "retained": 1,
+        "retainedTargetDate": 1,
         "micProvided": 1,
         "quality": {
-          "comparable": 1,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -347,7 +347,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 0
         },
-        "providerOlderSession": 0,
+        "providerOlderSession": 1,
         "providerCurrencyMismatch": 0
       },
       {
@@ -720,8 +720,8 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-23",
     "outcomes": {
-      "reported": 163,
-      "provider_older_session": 7,
+      "reported": 162,
+      "provider_older_session": 8,
       "insufficient_history": 2,
       "currency_mismatch": 1,
       "no_usable_chart": 5
@@ -761,7 +761,7 @@
         "reported": 7
       },
       "NSE": {
-        "reported": 1
+        "provider_older_session": 1
       },
       "NYSE": {
         "reported": 2
@@ -817,15 +817,15 @@
       "counts": {
         "chartUnavailable": 5,
         "barBeforeTarget": 0,
-        "barOnTarget": 143,
-        "barAfterTarget": 30,
+        "barOnTarget": 144,
+        "barAfterTarget": 29,
         "invalidTimestamp": 0,
         "localDateDiffersUtc": 0,
         "localDateBeforeTarget": 0,
-        "localDateOnTarget": 143,
-        "localDateAfterTarget": 30,
+        "localDateOnTarget": 144,
+        "localDateAfterTarget": 29,
         "unknownExchangeTimezone": 0,
-        "barOlderThanRetained": 7,
+        "barOlderThanRetained": 8,
         "retainedTargetDateDespiteOlderBar": 0,
         "sameProviderRecovery": 0,
         "currencyMismatch": 1
@@ -1076,20 +1076,20 @@
         {
           "name": "NSE India",
           "tracked": 1,
-          "providerUtcEarliest": "2026-12-24",
-          "providerUtcLatest": "2026-12-24",
+          "providerUtcEarliest": "2026-12-23",
+          "providerUtcLatest": "2026-12-23",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 0,
-            "barAfterTarget": 1,
+            "barOnTarget": 1,
+            "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 0,
-            "localDateAfterTarget": 1,
+            "localDateOnTarget": 1,
+            "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 0,
+            "barOlderThanRetained": 1,
             "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
@@ -1594,13 +1594,13 @@
       "missing": 1
     }
   ],
-  "storedStories": 0,
+  "storedStories": 5,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
     "Oslo NewsWeb": "requests_ok",
     "MFN filings": "requests_ok",
-    "Google News": "not_observed",
+    "Google News": "requests_ok",
     "Finanstilsynet shorts": "requests_ok"
   },
   "sourceRequests": {
@@ -1608,61 +1608,61 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 78.2,
+      "avgLatencyMs": 126.8,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-24T17:06:09+00:00",
-      "lastFailureAt": "2026-12-24T17:06:09+00:00"
+      "lastSuccessAt": "2026-12-24T19:53:42+00:00",
+      "lastFailureAt": "2026-12-24T19:53:42+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 548.9,
+      "avgLatencyMs": 474.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T17:06:13+00:00",
+      "lastSuccessAt": "2026-12-24T19:53:45+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1814.3,
+      "avgLatencyMs": 1630.5,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T17:06:14+00:00",
+      "lastSuccessAt": "2026-12-24T19:53:47+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 0,
-      "succeeded": 0,
+      "requests": 80,
+      "succeeded": 80,
       "failed": 0,
-      "avgLatencyMs": null,
+      "avgLatencyMs": 464.5,
       "errorTypes": {},
-      "lastSuccessAt": null,
+      "lastSuccessAt": "2026-12-24T19:54:05+00:00",
       "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 2461.7,
+      "avgLatencyMs": 2144.3,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T17:06:12+00:00",
+      "lastSuccessAt": "2026-12-24T19:53:44+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 7054,
-    "relevant": 4468,
+    "total": 7055,
+    "relevant": 4469,
     "review": 2265,
     "duplicates": 403,
     "issuerLinked": 569,
-    "namedReferences": 4220,
+    "namedReferences": 4221,
     "withheldFromIssuerEvents": 2265,
     "identityTiers": {
       "issuer_verified": 569,
-      "named_reference": 4220,
+      "named_reference": 4221,
       "review_candidate": 2265
     },
     "driverClassification": {
@@ -1685,7 +1685,7 @@
       "Contracts": 770,
       "Capital & ownership": 31,
       "Management": 287,
-      "General": 4924
+      "General": 4925
     }
   },
   "secFilings": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T17:07:18Z",
+  "generated": "2026-12-24T19:55:27Z",
   "items": [
     {
       "id": "ALO.PA:6ead707c8371c296bae2bada1b54fabddb10ab9d7283ea586161b110c4da0d1b",
@@ -225,6 +225,31 @@
       "relevance": "review",
       "identityReviewReason": "no issuer-specific headline reference",
       "identityTier": "review_candidate",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "news.google.com",
+      "priority": "normal"
+    },
+    {
+      "id": "SAND.ST:74d0c3764cf7d04f5ef5bcf334fc5da48bd2657acc3118f0f294d538f91140d8",
+      "ticker": "SAND.ST",
+      "name": "Sandvik",
+      "sector": "Original ten",
+      "type": "news",
+      "headline": "Sandvik imponerte: – Hadde jeg kjørt ut, hadde jeg likevel vært fornøyd",
+      "english": null,
+      "publisher": "NRK",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTzR4cGJDYkdoamtHTUtNZHhuWmhfWkJwOVM2Y1hzUVBROUptLVVOTGRHR2pYamVfUUpjU1NtVFBXdjFUQXR0Mzc2bG1oZnJyMTJDY2NJQkJjUXBuc20xM1hnM3VETUlKdWI0cEp2LUlDOVZqc1M3QzJlckZ5N3hlNm1BNkJPZDU2TlV0ZEliS2ZwUGU2b3lLN0s3UGtvSlhlMHpxRURB?oc=5",
+      "published": "2026-12-23T17:28:44Z",
+      "lang": "no",
+      "regulatory": false,
+      "sourceIssuer": null,
+      "sourceFeed": null,
+      "match": "name_mentioned",
+      "relevance": "mentioned",
+      "identityReviewReason": "named headline reference only; not issuer-confirmed",
+      "identityTier": "named_reference",
       "category": "General",
       "driverVersion": 1,
       "driverTags": [],
@@ -2574,46 +2599,21 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "high"
-    },
-    {
-      "id": "PEAB-B.ST:7488209ac3f8a8d42da050f5cdc8368586a9b85e4b69be26cb106293d40876cb",
-      "ticker": "PEAB-B.ST",
-      "name": "Peab",
-      "sector": "Construction",
-      "type": "news",
-      "headline": "Peab: Får byggekontrakt på 210 millioner i Larvik",
-      "english": null,
-      "publisher": "Tungt",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOV0wtXzRPZDN2ZzlKR3NzakdRbXFGa0x0bUZreUNNOGpPX092RzhnZS1XTkV5VEhkeldacFBsbXYxd0d2ZDctX2xpYUZ1bE5tdjRlMFlKT185Uksyb0J0TGZDZlNRb2hYN0R6cHIxeWkzQUJhMmZjNS00TjdEaHc2Vldjd2xiNWRxUUdaSEhkWk1nN2Jq?oc=5",
-      "published": "2026-12-23T03:06:29Z",
-      "lang": "da",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 7054,
+  "totalStored": 7055,
   "limit": 100,
   "quality": {
-    "total": 7054,
-    "relevant": 4468,
+    "total": 7055,
+    "relevant": 4469,
     "review": 2265,
     "duplicates": 403,
     "issuerLinked": 569,
-    "namedReferences": 4220,
+    "namedReferences": 4221,
     "withheldFromIssuerEvents": 2265,
     "identityTiers": {
       "issuer_verified": 569,
-      "named_reference": 4220,
+      "named_reference": 4221,
       "review_candidate": 2265
     },
     "driverClassification": {
@@ -2636,7 +2636,7 @@
       "Contracts": 770,
       "Capital & ownership": 31,
       "Management": 287,
-      "General": 4924
+      "General": 4925
     }
   }
 }
