@@ -3,7 +3,7 @@
  "source": "EODHD",
  "sourceUrl": "https://eodhd.com/",
  "notice": "End-of-day close for the date shown, from EODHD (source: EODHD). Collected once a day for Nasdaq Nordic listings no other Stockwatch source prices. Not a live quote.",
- "generated": "2026-12-23T23:30:21Z",
+ "generated": "2026-12-24T18:51:13Z",
  "session": "2026-12-23",
  "rows": [
   {
@@ -22,25 +22,6 @@
    "previous": {
     "date": "2026-12-22",
     "close": 14.7
-   },
-   "changePct": 0.0
-  },
-  {
-   "listingId": "registry:XCSE:BBG000BX7097",
-   "mic": "XCSE",
-   "isin": "DK0060520377",
-   "symbol": "FYNBK.CO",
-   "currency": "DKK",
-   "date": "2026-12-23",
-   "open": 198.0,
-   "high": 199.0,
-   "low": 196.5,
-   "close": 196.5,
-   "volume": 2108,
-   "sourceUrl": "https://eodhd.com/financial-summary/FYNBK.CO",
-   "previous": {
-    "date": "2026-12-22",
-    "close": 196.5
    },
    "changePct": 0.0
   },
@@ -69,18 +50,18 @@
    "isin": "DK0060093524",
    "symbol": "GERHSP.CO",
    "currency": "DKK",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "open": 60.0,
    "high": 60.0,
    "low": 60.0,
    "close": 60.0,
-   "volume": 1245,
+   "volume": 0,
    "sourceUrl": "https://eodhd.com/financial-summary/GERHSP.CO",
    "previous": {
-    "date": "2026-12-21",
-    "close": 62.0
+    "date": "2026-12-22",
+    "close": 60.0
    },
-   "changePct": -3.23
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XHEL:BBG000HC1YX2",
@@ -202,37 +183,18 @@
    "isin": "SE0000122657",
    "symbol": "HAKI-A.ST",
    "currency": "SEK",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "open": 19.0,
    "high": 19.0,
    "low": 19.0,
    "close": 19.0,
-   "volume": 660,
+   "volume": 0,
    "sourceUrl": "https://eodhd.com/financial-summary/HAKI-A.ST",
    "previous": {
-    "date": "2026-12-21",
-    "close": 19.6
-   },
-   "changePct": -3.06
-  },
-  {
-   "listingId": "registry:XSTO:BBG005HH07P9",
-   "mic": "XSTO",
-   "isin": "SE0005497732",
-   "symbol": "EQL.ST",
-   "currency": "SEK",
-   "date": "2026-12-23",
-   "open": 24.1,
-   "high": 26.0,
-   "low": 24.05,
-   "close": 26.0,
-   "volume": 16656,
-   "sourceUrl": "https://eodhd.com/financial-summary/EQL.ST",
-   "previous": {
     "date": "2026-12-22",
-    "close": 25.0
+    "close": 19.0
    },
-   "changePct": 4.0
+   "changePct": 0.0
   },
   {
    "listingId": "registry:XSTO:BBG00NKG5HL5",
@@ -274,7 +236,7 @@
   }
  ],
  "coverage": {
-  "listings": 14,
+  "listings": 12,
   "retained": 0
  }
 }
