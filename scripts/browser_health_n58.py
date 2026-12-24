@@ -368,7 +368,8 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             host=page.locator("#budget-build-overview")
                             host.wait_for(timeout=15000)
                             count=host.locator("ul.n57k-build-list>li").count()
-                            assert count==7,"Generated configuration incomplete"
+                            # Seven selected parts plus the CPU cooler row Leivro added on 2026-12-21.
+                            assert count==8,f"Generated configuration incomplete ({count} rows, expected 8)"
                             assert all(page.locator("#budget-part-"+c).input_value() for c in ("cpu","motherboard","ram","gpu","storage","psu","case")),"Missing selected component"
                             assert host.locator(":scope > strong").count()==0,"Unquoted total shown"
                             page.wait_for_function("()=>{const el=document.querySelector('#budget-build-overview');const r=el.getBoundingClientRect();return document.activeElement===el && r.top>=50 && r.top<180}",timeout=10000)

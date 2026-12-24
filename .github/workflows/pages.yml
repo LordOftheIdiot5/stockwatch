@@ -3,6 +3,10 @@ name: Deploy dashboard
 on:
   push:
     branches: [main]
+    # These private operational records cannot enter the public Pages artifact.
+    paths-ignore:
+      - 'docs/NORDL-EXECUTION-LOG.md'
+      - 'docs/NORDL-M00-*.md'
   workflow_dispatch:
 
 permissions:
