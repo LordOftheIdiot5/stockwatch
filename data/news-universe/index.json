@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T08:07:24Z",
+ "generated": "2026-12-25T09:07:06Z",
  "listings": 382,
  "batchSize": 40,
  "checkedOnce": 374,
@@ -14,7 +14,7 @@
   }
  ],
  "total": 24422,
- "companiesWithNews7d": 290,
+ "companiesWithNews7d": 289,
  "checked": {
   "registry:XHEL:BBG000BR6NM6": "2026-12-24T10:07:16Z",
   "registry:XHEL:BBG000BR6Q58": "2026-12-24T10:07:16Z",
@@ -3078,44 +3078,14 @@
   "Google News RSS search"
  ],
  "primarySearch": {
-  "status": "queued",
-  "at": "2026-12-25T08:06:40.496855+00:00",
-  "throttled": false,
-  "attempted": 0,
-  "succeeded": 0,
-  "empty": 0,
-  "deferred": 763,
+  "status": "partial",
+  "at": "2026-12-25T09:06:40.607738+00:00",
+  "throttled": true,
+  "attempted": 30,
+  "succeeded": 29,
+  "empty": 1,
+  "deferred": 733,
   "rotation": [
-   "ec42316cf23f949cb5e536b3845108692aa74e61775b7b8cd22723448c7256b8",
-   "fe8c9fa317a29b3d5aadbc2ca81c3c5743d6d0bd70dbd5e97c9419575742a2f2",
-   "15a32fefa9d374179ce544c6d11c1064b29fc604fe4585b923b917b1d7f9233d",
-   "0af147526659763ceee3a251b4c5f86b4d25e2498a25fce197b77c6a5dae08b2",
-   "75caed63a42f501ffaaa2b81c696e1959fa294918a3457b4664bbd1061987323",
-   "4e34b7653acc57ccbd0de8afe3a3a4500925c149cd23d2ed18fe1b990065aef2",
-   "3b4a31fed69d6109b31ab1fbd8126c0585224a7478c32a4bed82b4d6674185e1",
-   "01494982c2329c2036d11e0dcf8f3a56c9fc07c986cbaa585a56996fd7c0009d",
-   "8cf3859b1914a6b6f9bb36208e1fb67b71296d37052f53e6dd2dd029b8693d4b",
-   "8d5c9c2dad78a190b5c8143917a630de5e67ef3216d12cccf17a4c6946f12913",
-   "1069be2297131279cbe0bb40b8573c49d8c94a5ec1530349112141478363fbc6",
-   "164001180bca55c41eca5af4be0099cac93fb1bd9a821788ec08a137f988202a",
-   "34b09883bc490be211aad29022a99e7e36d261c65d45b0951267ea80c70c7ee0",
-   "0cd47b07a8ed2c90a682f62e43c957e05ce7742cc885f9caff9d93f79186d0a6",
-   "c217951140c284275740cf83fed35fb3d434903b331afc56ec50c317fb04cab4",
-   "212d31beab13e3a6e0603cfe314a2f9ef15e99bf034fcd317e5b26be201cf163",
-   "78781971003ccab809dc08084956715de8a6cda5a8f893fbda124119a635f0d0",
-   "aef0847f7054a31eb81732fa57af0d729e1d467d9bcf9c4b311b29b4347565ba",
-   "06cc21aa66afbbad4c59a88d83de10eeca1971986641c65c9a126a8a474b6efb",
-   "28c9db3490eb7e1f318c2b4f8744fac29040cba41fd68e3fcf58ae5c7831ab21",
-   "6acda449a9ea510fb5e9cf40546d677ae7e6e65bed3d01fe903ef7ac3e9eb97c",
-   "aad3fe935445f613bd3b9c88c04d39fdb3d787c88160654745097a969db2cbdb",
-   "f03c9eb81f8e7a6408c729071171cf9e6b4eb0630eab90f6ad77f8c89b48db01",
-   "727d2918f806e84bc00617c635b8afe1f715861142298b6ac091bdf90be63b30",
-   "a07d460e320ed4cdb64121f2efeda6c9e53f99f962b40e8d70d358916ec4b06e",
-   "e6d1b52f2d5f08e5704c61b68d78c64b3ace7c731b125e744ec274cbfc993d2d",
-   "f6ef3a3785bb4dc5cbf1cf8fcb7a44715276ef9b6379ca11e14bfbf7ec67b936",
-   "10467f311479cf4b5f1a4e8ccf103ce6c36168e73b64f5d27c2881ca0252ffee",
-   "d8fe4b2082ffaedd12447c935716a39da21f3a9ef511a4dcd5235de9431edc00",
-   "a14eb67a35302256a72b3edb930bb5dce8ad1f218c85921405d92bc7079d43f8",
    "ceac3bc9ba148867321e1eeae82e5305de83a88d7f11f0079a29adcf00b691cc",
    "b0a97257450ef2cce436c1f72465050112f348d1643ba57ef9e44f28a6cacef8",
    "d5550f2795431e00e3a1e0ac63c0bdbd0ffc4c1c048fb993fba816126d3eaeff",
@@ -3848,11 +3818,42 @@
    "5eeecb427257e86c019fe1e34cb068cd6a6d4d96b145c7a0b90ff1e2923e063a",
    "8afde16ec294ec16dcad1ce727245133981c264949ba2e4a79a354dc89deea9d",
    "0147f713fb1961c7a96b01624381455d9f4706344a1a915b7f1e7d81ec8d0bfd",
-   "18154473b4c3f5618207080dc4f3777615528661abe57bb1b2156e8121e6089d"
+   "18154473b4c3f5618207080dc4f3777615528661abe57bb1b2156e8121e6089d",
+   "ec42316cf23f949cb5e536b3845108692aa74e61775b7b8cd22723448c7256b8",
+   "fe8c9fa317a29b3d5aadbc2ca81c3c5743d6d0bd70dbd5e97c9419575742a2f2",
+   "15a32fefa9d374179ce544c6d11c1064b29fc604fe4585b923b917b1d7f9233d",
+   "0af147526659763ceee3a251b4c5f86b4d25e2498a25fce197b77c6a5dae08b2",
+   "75caed63a42f501ffaaa2b81c696e1959fa294918a3457b4664bbd1061987323",
+   "4e34b7653acc57ccbd0de8afe3a3a4500925c149cd23d2ed18fe1b990065aef2",
+   "3b4a31fed69d6109b31ab1fbd8126c0585224a7478c32a4bed82b4d6674185e1",
+   "01494982c2329c2036d11e0dcf8f3a56c9fc07c986cbaa585a56996fd7c0009d",
+   "8cf3859b1914a6b6f9bb36208e1fb67b71296d37052f53e6dd2dd029b8693d4b",
+   "8d5c9c2dad78a190b5c8143917a630de5e67ef3216d12cccf17a4c6946f12913",
+   "1069be2297131279cbe0bb40b8573c49d8c94a5ec1530349112141478363fbc6",
+   "164001180bca55c41eca5af4be0099cac93fb1bd9a821788ec08a137f988202a",
+   "34b09883bc490be211aad29022a99e7e36d261c65d45b0951267ea80c70c7ee0",
+   "0cd47b07a8ed2c90a682f62e43c957e05ce7742cc885f9caff9d93f79186d0a6",
+   "c217951140c284275740cf83fed35fb3d434903b331afc56ec50c317fb04cab4",
+   "212d31beab13e3a6e0603cfe314a2f9ef15e99bf034fcd317e5b26be201cf163",
+   "78781971003ccab809dc08084956715de8a6cda5a8f893fbda124119a635f0d0",
+   "aef0847f7054a31eb81732fa57af0d729e1d467d9bcf9c4b311b29b4347565ba",
+   "06cc21aa66afbbad4c59a88d83de10eeca1971986641c65c9a126a8a474b6efb",
+   "28c9db3490eb7e1f318c2b4f8744fac29040cba41fd68e3fcf58ae5c7831ab21",
+   "6acda449a9ea510fb5e9cf40546d677ae7e6e65bed3d01fe903ef7ac3e9eb97c",
+   "aad3fe935445f613bd3b9c88c04d39fdb3d787c88160654745097a969db2cbdb",
+   "f03c9eb81f8e7a6408c729071171cf9e6b4eb0630eab90f6ad77f8c89b48db01",
+   "727d2918f806e84bc00617c635b8afe1f715861142298b6ac091bdf90be63b30",
+   "a07d460e320ed4cdb64121f2efeda6c9e53f99f962b40e8d70d358916ec4b06e",
+   "e6d1b52f2d5f08e5704c61b68d78c64b3ace7c731b125e744ec274cbfc993d2d",
+   "f6ef3a3785bb4dc5cbf1cf8fcb7a44715276ef9b6379ca11e14bfbf7ec67b936",
+   "10467f311479cf4b5f1a4e8ccf103ce6c36168e73b64f5d27c2881ca0252ffee",
+   "d8fe4b2082ffaedd12447c935716a39da21f3a9ef511a4dcd5235de9431edc00",
+   "a14eb67a35302256a72b3edb930bb5dce8ad1f218c85921405d92bc7079d43f8"
   ],
-  "lastSuccess": "2026-12-25T07:05:57.352728+00:00"
+  "lastSuccess": "2026-12-25T09:06:40.607738+00:00"
  },
- "nextSearchQueue": "primary",
+ "nextSearchQueue": "unlisted",
+ "webResumeAfter": "2026-12-25T09:21:46+00:00",
  "official": {
   "records": {
    "000660.KS": {
@@ -4894,27 +4895,27 @@
    "ref:XETR:BMW": {
     "identity": "957004aa6c3262cf5a2af42264a3f5d796e258475ca78336246b28514fcb1fea",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T13:07:25.376251+00:00"
+    "attempted": "2026-12-25T09:07:06.333866+00:00"
    },
    "ref:XETR:DBK": {
     "identity": "9546a0e22dda881b0bf3f3b949523f0ed9505316f026de05eaa119a2572e57b8",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T13:07:25.376251+00:00"
+    "attempted": "2026-12-25T09:07:06.333866+00:00"
    },
    "ref:XETR:MBG": {
     "identity": "04c7d3257befd259c7fd62ebb81423f5a9f1bef2a854167c50bcb9e71761fabc",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T13:07:25.376251+00:00"
+    "attempted": "2026-12-25T09:07:06.333866+00:00"
    },
    "ref:XETR:RHM": {
     "identity": "874fc13e6f98ac52a589f8e0a1725c1edf22b76ccfde7e78d4d14e6755c583a8",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T13:07:25.376251+00:00"
+    "attempted": "2026-12-25T09:07:06.333866+00:00"
    },
    "ref:XETR:RWE": {
     "identity": "cf1725725a575a4f662bd17b2e80b43996c4f1a5d3499318d82686b4ad607748",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T13:07:25.376251+00:00"
+    "attempted": "2026-12-25T09:07:06.333866+00:00"
    },
    "ref:XHEL:FORTUM": {
     "identity": "6f25f9b3c5f80e9a412fa7851c840daafc15a327fb5a41073ac0d9e644eb974c",
@@ -4939,7 +4940,7 @@
    "ref:XHEL:STE A": {
     "identity": "b90b25150a9d04789c2e9e9db8d51f438a69a5b4eb549a78082229e704cabbe9",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T13:07:25.376251+00:00"
+    "attempted": "2026-12-25T09:07:06.333866+00:00"
    },
    "ref:XHEL:UPM": {
     "identity": "c5b2e017fa8f9689e14e3906cc969be1c28d3de39f8b0be8fa740af329f593d1",
@@ -4961,12 +4962,12 @@
    "ref:XLON:BP/": {
     "identity": "42acc4bd87e767d1b38e2f1a7a87fb5eff763b8d01e2240ca2463648a689d319",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T13:07:25.376251+00:00"
+    "attempted": "2026-12-25T09:07:06.333866+00:00"
    },
    "ref:XLON:HSBA": {
     "identity": "8f8db07309268ae0a64454f9a62ec4cfc1d8d9bd1e4ce0e52e22649c5b19e966",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T13:07:25.376251+00:00"
+    "attempted": "2026-12-25T09:07:06.333866+00:00"
    },
    "ref:XLON:RIO": {
     "identity": "2e7958a519e98a93b6111b5cffe5b09c34be824d8ac943da02b49d2ecdffdb8d",
@@ -4980,7 +4981,7 @@
    "ref:XLON:RR/": {
     "identity": "bbc90b84ba8c31aec7f3dfcd2d9b853d60eff9374e3f4d4fd907a3c49fa58d11",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T13:07:25.376251+00:00"
+    "attempted": "2026-12-25T09:07:06.333866+00:00"
    },
    "ref:XLON:SHEL": {
     "identity": "9c93b4a5537cb30c21f5b257fa8abf81791669912f05edfb506c8c11c54adc26",
@@ -5012,7 +5013,7 @@
    "ref:XOSL:BWLPG": {
     "identity": "2cb7174dddefc5ce73c602d405090ef5b1f78369e7707f29d6e9ae381f8e2a12",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T13:07:25.376251+00:00"
+    "attempted": "2026-12-25T09:07:06.333866+00:00"
    },
    "ref:XOSL:DNB": {
     "identity": "618965cf7b141b0188c6d6ca4e4849664991c863388e6b0ff11e49da31860366",
@@ -7245,16 +7246,6 @@
    }
   },
   "rotation": [
-   "ref:XETR:BMW",
-   "ref:XETR:DBK",
-   "ref:XETR:MBG",
-   "ref:XETR:RHM",
-   "ref:XETR:RWE",
-   "ref:XHEL:STE A",
-   "ref:XLON:BP/",
-   "ref:XLON:HSBA",
-   "ref:XLON:RR/",
-   "ref:XOSL:BWLPG",
    "ref:XPAR:MC",
    "ref:XSWX:ROP",
    "ref:XSWX:UBSG",
@@ -7404,7 +7395,17 @@
    "grid:XNAS:POWL",
    "grid:XNSE:CGPOWER",
    "grid:XNYS:ETN",
-   "grid:XNYS:GEV"
+   "grid:XNYS:GEV",
+   "RKLB",
+   "grid:XNYS:HUBB",
+   "grid:XNYS:VRT",
+   "grid:XSHG:600089",
+   "grid:XSWX:RSGN",
+   "grid:XTKS:6501",
+   "grid:XTKS:6503",
+   "grid:XTSE:HPS.A",
+   "grid:XZAG:KODT",
+   "grid:XZAG:KOEI"
   ],
   "providerResume": {},
   "nextKind": "unlisted",
