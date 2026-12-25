@@ -355,6 +355,20 @@ def brreg_candidate(name):
             "sourceUrl": "https://data.brreg.no/enhetsregisteret/api/enheter/" + org,
             "verified": False, "match": "unique_normalized_exact_name_candidate"}
 
+def for_current_names(previous, watchlist):
+    """Drop suggestions that were searched under a name the listing no longer has.
+
+    Their lookups go too, so the weekly run searches again with the right name.
+    """
+    names = {x.get("ticker"): x.get("name") for x in watchlist.get("tickers") or []}
+    old = previous.get("identityCandidates") or []
+    stale = {(x.get("ticker"), x.get("provider")) for x in old
+             if names.get(x.get("ticker")) and x.get("searchedName")
+             and x["searchedName"] != names[x["ticker"]]}
+    def keep(rows):
+        return [x for x in rows or [] if (x.get("ticker"), x.get("provider")) not in stale]
+    return {**previous, "identityCandidates": keep(old), "identityLookups": keep(previous.get("identityLookups"))}
+
 def identity_candidates(previous, watchlist, limit=12):
     old = previous.get("identityCandidates") or []
     lookups = previous.get("identityLookups") or []
@@ -452,10 +466,12 @@ def build(root=ROOT, mode="auto", now=None):
             status.update(status="error", error=type(error).__name__)
             if isinstance(error, urllib.error.HTTPError):
                 status["httpStatus"] = int(error.code)
+    watchlist = root/"watchlist.json"
+    directory = json.loads(watchlist.read_text(encoding="utf8")) if mode == "weekly" or watchlist.exists() else {}
+    previous = for_current_names(previous, directory)
     candidates = previous.get("identityCandidates") or []
     lookups = previous.get("identityLookups") or []
     if mode == "weekly":
-        directory = json.loads((root/"watchlist.json").read_text(encoding="utf8"))
         candidates, lookups, attempted, errors = identity_candidates(previous, directory)
         for provider in ("gleif", "brreg"):
             status = statuses[provider]

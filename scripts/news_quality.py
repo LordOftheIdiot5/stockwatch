@@ -87,12 +87,20 @@ MISFILED = {('EIOF.OL', 'Eiendomsspar'): {'name': 'Eidesvik Offshore ASA', 'sect
                                          'others': ('Eiendomsspar', 'Victoria Eiendom')}}
 
 
+# Same company, new ticker: Cadeler A/S became Cadeler plc, and Oslo lists it as CDLR (OpenFIGI BBG02625CTN8).
+# The name is part of the rule, so a later company on the old ticker never inherits these stories.
+RENAMED = {('CADLR.OL', 'Cadeler'): 'CDLR.OL'}
+
+
 def refile(item):
     """Give a misfiled story its right company; the story, its id and its link stay.
 
     Only the exchange's own issuer code moves a story to the listed company, never the ticker alone.
     Every other story was found by the wrong name, so it comes off the listing (ticker None).
     """
+    today = RENAMED.get((item.get('ticker'), item.get('name')))
+    if today:
+        return dict(item, ticker=today)
     wrong = MISFILED.get((item.get('ticker'), item.get('name')))
     if not wrong:
         return item
