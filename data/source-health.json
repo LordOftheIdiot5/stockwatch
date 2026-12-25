@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-24T22:27:21Z",
-  "latestScan": "2026-12-24T22:26:25+00:00",
-  "scanAgeHours": 0.02,
-  "contextAgeHours": 0.02,
+  "generated": "2026-12-25T02:52:29Z",
+  "latestScan": "2026-12-25T02:50:04+00:00",
+  "scanAgeHours": 0.04,
+  "contextAgeHours": 0.04,
   "priceFreshness": {
     "comparisonDate": "2026-12-24",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 33,
+      "comparable": 13,
       "older": 135,
       "no_volume": 1,
-      "unconfirmed": 4,
+      "unconfirmed": 24,
       "unavailable": 5
     },
     "total": 178,
@@ -42,13 +42,13 @@
         "name": "Amsterdam",
         "tracked": 2,
         "priced": 2,
-        "reported": 2,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 0,
+        "retained": 2,
+        "retainedTargetDate": 2,
         "micProvided": 1,
         "quality": {
-          "comparable": 2,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 2,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -61,20 +61,20 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 0
         },
-        "providerOlderSession": 0,
+        "providerOlderSession": 2,
         "providerCurrencyMismatch": 0
       },
       {
         "name": "Brussels",
         "tracked": 2,
         "priced": 2,
-        "reported": 2,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 0,
+        "retained": 2,
+        "retainedTargetDate": 2,
         "micProvided": 0,
         "quality": {
-          "comparable": 2,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 2,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -87,7 +87,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 0
         },
-        "providerOlderSession": 0,
+        "providerOlderSession": 2,
         "providerCurrencyMismatch": 0
       },
       {
@@ -198,13 +198,13 @@
         "name": "Irish",
         "tracked": 1,
         "priced": 1,
-        "reported": 1,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 0,
+        "retained": 1,
+        "retainedTargetDate": 1,
         "micProvided": 0,
         "quality": {
-          "comparable": 1,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -217,7 +217,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 0
         },
-        "providerOlderSession": 0,
+        "providerOlderSession": 1,
         "providerCurrencyMismatch": 0
       },
       {
@@ -250,13 +250,13 @@
         "name": "LSE",
         "tracked": 3,
         "priced": 3,
-        "reported": 3,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 0,
+        "retained": 3,
+        "retainedTargetDate": 3,
         "micProvided": 3,
         "quality": {
-          "comparable": 3,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 3,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -269,20 +269,20 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 0
         },
-        "providerOlderSession": 0,
+        "providerOlderSession": 3,
         "providerCurrencyMismatch": 0
       },
       {
         "name": "MCE",
         "tracked": 3,
         "priced": 3,
-        "reported": 3,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 0,
+        "retained": 3,
+        "retainedTargetDate": 3,
         "micProvided": 1,
         "quality": {
-          "comparable": 3,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 3,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -295,7 +295,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 0
         },
-        "providerOlderSession": 0,
+        "providerOlderSession": 3,
         "providerCurrencyMismatch": 0
       },
       {
@@ -328,13 +328,13 @@
         "name": "NSE",
         "tracked": 1,
         "priced": 1,
-        "reported": 0,
-        "retained": 1,
-        "retainedTargetDate": 1,
+        "reported": 1,
+        "retained": 0,
+        "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
-          "comparable": 0,
-          "unconfirmed": 1,
+          "comparable": 1,
+          "unconfirmed": 0,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -347,7 +347,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 0
         },
-        "providerOlderSession": 1,
+        "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
       },
       {
@@ -432,8 +432,8 @@
         "name": "Oslo",
         "tracked": 46,
         "priced": 46,
-        "reported": 45,
-        "retained": 1,
+        "reported": 46,
+        "retained": 0,
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
@@ -458,13 +458,13 @@
         "name": "Paris",
         "tracked": 10,
         "priced": 10,
-        "reported": 10,
-        "retained": 0,
-        "retainedTargetDate": 0,
+        "reported": 0,
+        "retained": 10,
+        "retainedTargetDate": 10,
         "micProvided": 1,
         "quality": {
-          "comparable": 10,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 10,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -477,7 +477,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 0
         },
-        "providerOlderSession": 0,
+        "providerOlderSession": 10,
         "providerCurrencyMismatch": 0
       },
       {
@@ -510,8 +510,8 @@
         "name": "Stockholm",
         "tracked": 43,
         "priced": 43,
-        "reported": 41,
-        "retained": 2,
+        "reported": 42,
+        "retained": 1,
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
@@ -720,19 +720,18 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-24",
     "outcomes": {
-      "reported": 166,
+      "reported": 148,
+      "provider_older_session": 21,
       "partial_same_session": 3,
-      "insufficient_history": 2,
       "currency_mismatch": 1,
-      "no_usable_chart": 5,
-      "provider_older_session": 1
+      "no_usable_chart": 5
     },
     "byExchange": {
       "Amsterdam": {
-        "reported": 2
+        "provider_older_session": 2
       },
       "Brussels": {
-        "reported": 2
+        "provider_older_session": 2
       },
       "Copenhagen": {
         "reported": 11
@@ -747,22 +746,22 @@
         "reported": 2
       },
       "Irish": {
-        "reported": 1
+        "provider_older_session": 1
       },
       "KSE": {
         "reported": 3
       },
       "LSE": {
-        "reported": 3
+        "provider_older_session": 3
       },
       "MCE": {
-        "reported": 3
+        "provider_older_session": 3
       },
       "Milan": {
         "reported": 7
       },
       "NSE": {
-        "provider_older_session": 1
+        "reported": 1
       },
       "NYSE": {
         "reported": 2
@@ -774,18 +773,16 @@
         "no_usable_chart": 1
       },
       "Oslo": {
-        "reported": 45,
-        "insufficient_history": 1
+        "reported": 46
       },
       "Paris": {
-        "reported": 10
+        "provider_older_session": 10
       },
       "Prague": {
         "reported": 2
       },
       "Stockholm": {
-        "reported": 41,
-        "insufficient_history": 1,
+        "reported": 42,
         "currency_mismatch": 1
       },
       "Swiss": {
@@ -810,24 +807,24 @@
         "no_usable_chart": 1
       }
     },
-    "retainedTargetDateObservedAfterCutoff": 0,
+    "retainedTargetDateObservedAfterCutoff": 21,
     "notice": "Diagnostic counts only; retained observations remain excluded from fresh-price alerts. Cutoff is a conservative UTC heuristic, not exchange certification.",
     "venueSessionProbe": {
       "comparisonDate": "2026-12-24",
       "tracked": 178,
       "counts": {
         "chartUnavailable": 5,
-        "barBeforeTarget": 137,
-        "barOnTarget": 36,
+        "barBeforeTarget": 157,
+        "barOnTarget": 16,
         "barAfterTarget": 0,
         "invalidTimestamp": 0,
         "localDateDiffersUtc": 0,
-        "localDateBeforeTarget": 137,
-        "localDateOnTarget": 36,
+        "localDateBeforeTarget": 157,
+        "localDateOnTarget": 16,
         "localDateAfterTarget": 0,
         "unknownExchangeTimezone": 0,
-        "barOlderThanRetained": 1,
-        "retainedTargetDateDespiteOlderBar": 1,
+        "barOlderThanRetained": 21,
+        "retainedTargetDateDespiteOlderBar": 21,
         "sameProviderRecovery": 0,
         "currencyMismatch": 1
       },
@@ -835,21 +832,21 @@
         {
           "name": "Amsterdam",
           "tracked": 2,
-          "providerUtcEarliest": "2026-12-24",
-          "providerUtcLatest": "2026-12-24",
+          "providerUtcEarliest": "2026-12-23",
+          "providerUtcLatest": "2026-12-23",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 0,
-            "barOnTarget": 2,
+            "barBeforeTarget": 2,
+            "barOnTarget": 0,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 0,
-            "localDateOnTarget": 2,
+            "localDateBeforeTarget": 2,
+            "localDateOnTarget": 0,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 0,
-            "retainedTargetDateDespiteOlderBar": 0,
+            "barOlderThanRetained": 2,
+            "retainedTargetDateDespiteOlderBar": 2,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -857,21 +854,21 @@
         {
           "name": "Brussels",
           "tracked": 2,
-          "providerUtcEarliest": "2026-12-24",
-          "providerUtcLatest": "2026-12-24",
+          "providerUtcEarliest": "2026-12-23",
+          "providerUtcLatest": "2026-12-23",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 0,
-            "barOnTarget": 2,
+            "barBeforeTarget": 2,
+            "barOnTarget": 0,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 0,
-            "localDateOnTarget": 2,
+            "localDateBeforeTarget": 2,
+            "localDateOnTarget": 0,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 0,
-            "retainedTargetDateDespiteOlderBar": 0,
+            "barOlderThanRetained": 2,
+            "retainedTargetDateDespiteOlderBar": 2,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -901,21 +898,21 @@
         {
           "name": "Dublin",
           "tracked": 1,
-          "providerUtcEarliest": "2026-12-24",
-          "providerUtcLatest": "2026-12-24",
+          "providerUtcEarliest": "2026-12-23",
+          "providerUtcLatest": "2026-12-23",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 0,
-            "barOnTarget": 1,
+            "barBeforeTarget": 1,
+            "barOnTarget": 0,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 0,
-            "localDateOnTarget": 1,
+            "localDateBeforeTarget": 1,
+            "localDateOnTarget": 0,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 0,
-            "retainedTargetDateDespiteOlderBar": 0,
+            "barOlderThanRetained": 1,
+            "retainedTargetDateDespiteOlderBar": 1,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -1011,21 +1008,21 @@
         {
           "name": "London",
           "tracked": 3,
-          "providerUtcEarliest": "2026-12-24",
-          "providerUtcLatest": "2026-12-24",
+          "providerUtcEarliest": "2026-12-23",
+          "providerUtcLatest": "2026-12-23",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 0,
-            "barOnTarget": 3,
+            "barBeforeTarget": 3,
+            "barOnTarget": 0,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 0,
-            "localDateOnTarget": 3,
+            "localDateBeforeTarget": 3,
+            "localDateOnTarget": 0,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 0,
-            "retainedTargetDateDespiteOlderBar": 0,
+            "barOlderThanRetained": 3,
+            "retainedTargetDateDespiteOlderBar": 3,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -1033,21 +1030,21 @@
         {
           "name": "MCE",
           "tracked": 3,
-          "providerUtcEarliest": "2026-12-24",
-          "providerUtcLatest": "2026-12-24",
+          "providerUtcEarliest": "2026-12-23",
+          "providerUtcLatest": "2026-12-23",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 0,
-            "barOnTarget": 3,
+            "barBeforeTarget": 3,
+            "barOnTarget": 0,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 0,
-            "localDateOnTarget": 3,
+            "localDateBeforeTarget": 3,
+            "localDateOnTarget": 0,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 0,
-            "retainedTargetDateDespiteOlderBar": 0,
+            "barOlderThanRetained": 3,
+            "retainedTargetDateDespiteOlderBar": 3,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -1077,21 +1074,21 @@
         {
           "name": "NSE India",
           "tracked": 1,
-          "providerUtcEarliest": "2026-12-23",
-          "providerUtcLatest": "2026-12-23",
+          "providerUtcEarliest": "2026-12-24",
+          "providerUtcLatest": "2026-12-24",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 1,
-            "barOnTarget": 0,
+            "barBeforeTarget": 0,
+            "barOnTarget": 1,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 1,
-            "localDateOnTarget": 0,
+            "localDateBeforeTarget": 0,
+            "localDateOnTarget": 1,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 1,
-            "retainedTargetDateDespiteOlderBar": 1,
+            "barOlderThanRetained": 0,
+            "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -1187,21 +1184,21 @@
         {
           "name": "Paris",
           "tracked": 10,
-          "providerUtcEarliest": "2026-12-24",
-          "providerUtcLatest": "2026-12-24",
+          "providerUtcEarliest": "2026-12-23",
+          "providerUtcLatest": "2026-12-23",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 0,
-            "barOnTarget": 10,
+            "barBeforeTarget": 10,
+            "barOnTarget": 0,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 0,
-            "localDateOnTarget": 10,
+            "localDateBeforeTarget": 10,
+            "localDateOnTarget": 0,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 0,
-            "retainedTargetDateDespiteOlderBar": 0,
+            "barOlderThanRetained": 10,
+            "retainedTargetDateDespiteOlderBar": 10,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -1595,13 +1592,13 @@
       "missing": 1
     }
   ],
-  "storedStories": 11,
+  "storedStories": 0,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
     "Oslo NewsWeb": "requests_ok",
     "MFN filings": "requests_ok",
-    "Google News": "request_errors",
+    "Google News": "not_observed",
     "Finanstilsynet shorts": "requests_ok"
   },
   "sourceRequests": {
@@ -1609,49 +1606,47 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 69.5,
+      "avgLatencyMs": 193.3,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-24T22:26:38+00:00",
-      "lastFailureAt": "2026-12-24T22:26:38+00:00"
+      "lastSuccessAt": "2026-12-25T02:50:39+00:00",
+      "lastFailureAt": "2026-12-25T02:50:38+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 402.5,
+      "avgLatencyMs": 491.7,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T22:26:42+00:00",
+      "lastSuccessAt": "2026-12-25T02:50:41+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1651.7,
+      "avgLatencyMs": 1495.5,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T22:26:43+00:00",
+      "lastSuccessAt": "2026-12-25T02:50:42+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 59,
-      "succeeded": 57,
-      "failed": 2,
-      "avgLatencyMs": 348.0,
-      "errorTypes": {
-        "HTTPError": 2
-      },
-      "lastSuccessAt": "2026-12-24T22:26:53+00:00",
-      "lastFailureAt": "2026-12-24T22:26:54+00:00"
+      "requests": 0,
+      "succeeded": 0,
+      "failed": 0,
+      "avgLatencyMs": null,
+      "errorTypes": {},
+      "lastSuccessAt": null,
+      "lastFailureAt": null
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 2758.3,
+      "avgLatencyMs": 1651.4,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-24T22:26:41+00:00",
+      "lastSuccessAt": "2026-12-25T02:50:40+00:00",
       "lastFailureAt": null
     }
   },
@@ -1697,397 +1692,397 @@
       "0001045810": {
         "ticker": "NVDA",
         "records": 12,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000002488": {
         "ticker": "AMD",
         "records": 11,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001730168": {
         "ticker": "AVGO",
         "records": 10,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000789019": {
         "ticker": "MSFT",
         "records": 10,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000320193": {
         "ticker": "AAPL",
         "records": 6,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001652044": {
         "ticker": "GOOGL",
         "records": 11,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001018724": {
         "ticker": "AMZN",
         "records": 10,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001326801": {
         "ticker": "META",
         "records": 10,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001341439": {
         "ticker": "ORCL",
         "records": 10,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000723125": {
         "ticker": "MU",
         "records": 9,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000050863": {
         "ticker": "INTC",
         "records": 5,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001596532": {
         "ticker": "ANET",
         "records": 5,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001571996": {
         "ticker": "DELL",
         "records": 15,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001375365": {
         "ticker": "SMCI",
         "records": 12,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001321655": {
         "ticker": "PLTR",
         "records": 5,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0002115436": {
         "ticker": "XOM",
         "records": 8,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000093410": {
         "ticker": "CVX",
         "records": 8,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001163165": {
         "ticker": "COP",
         "records": 6,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000087347": {
         "ticker": "SLB",
         "records": 8,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000003570": {
         "ticker": "LNG",
         "records": 13,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001692819": {
         "ticker": "VST",
         "records": 14,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001868275": {
         "ticker": "CEG",
         "records": 10,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000753308": {
         "ticker": "NEE",
         "records": 18,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000018230": {
         "ticker": "CAT",
         "records": 7,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000315189": {
         "ticker": "DE",
         "records": 10,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000040545": {
         "ticker": "GE",
         "records": 8,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001996810": {
         "ticker": "GEV",
         "records": 5,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000773840": {
         "ticker": "HON",
         "records": 12,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000936468": {
         "ticker": "LMT",
         "records": 5,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000101829": {
         "ticker": "RTX",
         "records": 5,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001133421": {
         "ticker": "NOC",
         "records": 6,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000100885": {
         "ticker": "UNP",
         "records": 5,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001090727": {
         "ticker": "UPS",
         "records": 9,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001048911": {
         "ticker": "FDX",
         "records": 16,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000019617": {
         "ticker": "JPM",
         "records": 17,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000070858": {
         "ticker": "BAC",
         "records": 8,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000886982": {
         "ticker": "GS",
         "records": 11,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000895421": {
         "ticker": "MS",
         "records": 6,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0002012383": {
         "ticker": "BLK",
         "records": 5,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001403161": {
         "ticker": "V",
         "records": 8,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001141391": {
         "ticker": "MA",
         "records": 7,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000104169": {
         "ticker": "WMT",
         "records": 8,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000909832": {
         "ticker": "COST",
         "records": 10,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000354950": {
         "ticker": "HD",
         "records": 9,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000080424": {
         "ticker": "PG",
         "records": 13,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001318605": {
         "ticker": "TSLA",
         "records": 9,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000200406": {
         "ticker": "JNJ",
         "records": 10,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000059478": {
         "ticker": "LLY",
         "records": 5,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000731766": {
         "ticker": "UNH",
         "records": 8,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001551152": {
         "ticker": "ABBV",
         "records": 12,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001551182": {
         "ticker": "ETN",
         "records": 7,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000048898": {
         "ticker": "HUBB",
         "records": 7,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001050915": {
         "ticker": "PWR",
         "records": 7,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000080420": {
         "ticker": "POWL",
         "records": 6,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0001674101": {
         "ticker": "VRT",
         "records": 12,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       },
       "0000764065": {
         "ticker": "CLF",
         "records": 7,
-        "lastAttempt": "2026-12-24T02:49:52Z",
+        "lastAttempt": "2026-12-25T02:51:25Z",
         "status": "ok",
-        "lastSuccess": "2026-12-24T02:49:52Z"
+        "lastSuccess": "2026-12-25T02:51:25Z"
       }
     },
-    "lastAttempt": "2026-12-24T02:49:52Z"
+    "lastAttempt": "2026-12-25T02:51:25Z"
   },
   "freightRoutes": {
     "cataloged": 30,
