@@ -3,7 +3,7 @@
  "source": "Zagreb Stock Exchange",
  "sourceUrl": "https://zse.hr/",
  "notice": "Closing (last) price for the date shown, from the Zagreb Stock Exchange (source: Zagreb Stock Exchange). Collected once a day for Croatian listings no other Stockwatch source prices. Not a live quote.",
- "generated": "2026-12-25T16:36:19Z",
+ "generated": "2026-12-25T21:24:54Z",
  "session": "2026-12-23",
  "rows": [
   {
@@ -22,7 +22,8 @@
     "date": "2026-12-22",
     "close": 4880.0
    },
-   "changePct": 0.61
+   "changePct": 0.61,
+   "priceStatus": "retained"
   },
   {
    "listingId": "grid:XZAG:KODT2",
@@ -40,7 +41,8 @@
     "date": "2026-12-22",
     "close": 4770.0
    },
-   "changePct": 0.42
+   "changePct": 0.42,
+   "priceStatus": "retained"
   },
   {
    "listingId": "grid:XZAG:KOEI",
@@ -58,11 +60,12 @@
     "date": "2026-12-22",
     "close": 1148.0
    },
-   "changePct": -0.17
+   "changePct": -0.17,
+   "priceStatus": "retained"
   }
  ],
  "coverage": {
   "listings": 3,
-  "retained": 0
+  "retained": 3
  }
 }
