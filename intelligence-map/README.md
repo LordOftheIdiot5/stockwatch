@@ -7,6 +7,9 @@ V13 Nordl intelligence map (package `Nordl-Map-V13-Preview.zip`, SHA256
 - `/intelligence-map/`: the full workspace, in the menu as **Intelligence map**.
 - `globe.html`: the **Globe** view on the Today page. The earlier Europe map (30-session replay, 2σ
   pulses, news rings) is still there as **Market moves · Europe**.
+- `live.js`, `map.js` and `globe.js` are the same files on nordl.dev. `live.js`'s `NORDL_PRICE_RECORD` matches a scan
+  ticker (`NVDA`) to its listing (`listing:XNAS:NVDA`) only when exchange, ticker ending and currency agree;
+  `scripts/map-prices.test.mjs` fails, with the names, when a published price reaches no company.
 - `live.js` reads this site's own data before the renderer starts:
   - `data/signals.json` gives dated closes from the hourly scan (a price saved by an earlier scan keeps its own date; from another day it is shown as the last saved price, without a change), which replace the
     snapshot quotes;
