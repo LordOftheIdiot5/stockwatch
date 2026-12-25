@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-25T10:08:19Z",
-  "latestScan": "2026-12-25T10:06:37+00:00",
-  "scanAgeHours": 0.03,
-  "contextAgeHours": 0.03,
+  "generated": "2026-12-25T11:08:29Z",
+  "latestScan": "2026-12-25T11:07:45+00:00",
+  "scanAgeHours": 0.01,
+  "contextAgeHours": 0.01,
   "priceFreshness": {
     "comparisonDate": "2026-12-24",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 30,
+      "comparable": 29,
       "older": 135,
       "no_volume": 1,
-      "unconfirmed": 7,
+      "unconfirmed": 8,
       "unavailable": 5
     },
     "total": 178,
@@ -333,8 +333,8 @@
         "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
-          "comparable": 1,
-          "unconfirmed": 0,
+          "comparable": 0,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -1605,29 +1605,29 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 169.1,
+      "avgLatencyMs": 69.8,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-25T10:07:08+00:00",
-      "lastFailureAt": "2026-12-25T10:07:07+00:00"
+      "lastSuccessAt": "2026-12-25T11:07:58+00:00",
+      "lastFailureAt": "2026-12-25T11:07:58+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 435.4,
+      "avgLatencyMs": 228.0,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-25T10:07:10+00:00",
+      "lastSuccessAt": "2026-12-25T11:08:01+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1274.5,
+      "avgLatencyMs": 1014.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-25T10:07:12+00:00",
+      "lastSuccessAt": "2026-12-25T11:08:02+00:00",
       "lastFailureAt": null
     },
     "Google News": {
@@ -1643,9 +1643,9 @@
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1753.8,
+      "avgLatencyMs": 1983.1,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-25T10:07:10+00:00",
+      "lastSuccessAt": "2026-12-25T11:08:00+00:00",
       "lastFailureAt": null
     }
   },
