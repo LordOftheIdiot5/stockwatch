@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T05:51:27Z",
+ "generated": "2026-12-25T06:05:42Z",
  "listings": 382,
  "batchSize": 40,
  "checkedOnce": 374,
@@ -3078,13 +3078,13 @@
   "Google News RSS search"
  ],
  "primarySearch": {
-  "status": "partial",
-  "at": "2026-12-25T05:50:13.578428+00:00",
+  "status": "cooldown",
+  "at": "2026-12-25T06:05:37.445517+00:00",
   "throttled": false,
-  "attempted": 80,
-  "succeeded": 80,
-  "empty": 3,
-  "deferred": 683,
+  "attempted": 0,
+  "succeeded": 0,
+  "empty": 0,
+  "deferred": 763,
   "rotation": [
    "8afde16ec294ec16dcad1ce727245133981c264949ba2e4a79a354dc89deea9d",
    "0147f713fb1961c7a96b01624381455d9f4706344a1a915b7f1e7d81ec8d0bfd",
@@ -3859,22 +3859,22 @@
    "000660.KS": {
     "identity": "ef1500bdd0da6f4819e55ae6687de4d9255449049ac26b4af6fadb6210820e62",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T09:39:34.459148+00:00"
+    "attempted": "2026-12-25T06:05:42.624103+00:00"
    },
    "005930.KS": {
     "identity": "967bb82c4131e91268dda58350f5d9d1cf6073c8eb1a1d073e8402000c65e0fe",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T09:39:34.459148+00:00"
+    "attempted": "2026-12-25T06:05:42.624103+00:00"
    },
    "034020.KS": {
     "identity": "d1bc6682e5ed3d9ebc8dfa6374d313c9b7743de2aae3d121e7bfc05281722c61",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T09:39:34.459148+00:00"
+    "attempted": "2026-12-25T06:05:42.624103+00:00"
    },
    "1072.HK": {
     "identity": "600557b3391623438b43df16ba2a18793c419fd85a6eb465f204d8ad8327648b",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T09:39:34.459148+00:00"
+    "attempted": "2026-12-25T06:05:42.624103+00:00"
    },
    "1913.HK": {
     "identity": "1293d1acfaab7d5ccf6659ee71ecc82104cd83172707cfe17f13607cf58608a7",
@@ -3887,12 +3887,12 @@
    "2330.TW": {
     "identity": "5af360f421fa0ba6ec032db38a880e8b6a1e594f0a4aebae80d8fbf84b64ec18",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T09:39:34.459148+00:00"
+    "attempted": "2026-12-25T06:05:42.624103+00:00"
    },
    "2727.HK": {
     "identity": "ed35aa6863d67acadad51e18832862e4f369e238ea4dbec09bf729e29772f8d3",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T09:39:34.459148+00:00"
+    "attempted": "2026-12-25T06:05:42.624103+00:00"
    },
    "4DS.DE": {
     "identity": "3f8b242402f236caa32792d62ed2908d79556449935ed902f6f612406f670b16",
@@ -6982,12 +6982,12 @@
    "registry:XSTO:BBG00NKG5HL5": {
     "identity": "f8eb6d4b0355d0ec1b7d6d71fa3df3762e605619aba84ebfa0090d895ce285cf",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T09:39:34.459148+00:00"
+    "attempted": "2026-12-25T06:05:42.624103+00:00"
    },
    "registry:XSTO:BBG00S8Y04V2": {
     "identity": "4ef1b055f3e174c1bd4e4cfc1c7001752cee8defd6eb62d180b2fde952c1c06f",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T09:39:34.459148+00:00"
+    "attempted": "2026-12-25T06:05:42.624103+00:00"
    },
    "registry:XSTO:BBG00VPLYPT3": {
     "identity": "059020026df46ed6af49fae9613e4a113afc0e29953568f3ded216af107114e8",
@@ -7001,7 +7001,7 @@
    "registry:XSTO:BBG00YCNW1R4": {
     "identity": "e7df34b18f4eab29f061341f0e1a55d0e6c22a39d37fb33944a528a80b8912f7",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T09:39:34.459148+00:00"
+    "attempted": "2026-12-25T06:05:42.624103+00:00"
    },
    "registry:XSTO:BBG00ZL78BL7": {
     "identity": "68878b5393055e29d289551dab7bc96b0f2f898111539d5e5e62007e8753d483",
@@ -7112,7 +7112,7 @@
    "unlisted:anybotics": {
     "identity": "c9b17b53dec3ac939814465a049806052ef875ff96917dfa74a8d688909deb72",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-24T09:39:34.459148+00:00"
+    "attempted": "2026-12-25T06:05:42.624103+00:00"
    },
    "unlisted:bane-nor-sf": {
     "identity": "c35494acf13bf1b2c4273cb322bcf81077a3c41d99343a3edc029fcfb8f7ef41",
@@ -7246,16 +7246,6 @@
    }
   },
   "rotation": [
-   "unlisted:anybotics",
-   "000660.KS",
-   "005930.KS",
-   "034020.KS",
-   "1072.HK",
-   "2330.TW",
-   "2727.HK",
-   "registry:XSTO:BBG00NKG5HL5",
-   "registry:XSTO:BBG00S8Y04V2",
-   "registry:XSTO:BBG00YCNW1R4",
    "unlisted:exotec",
    "AHR.XTSX",
    "unlisted:wandercraft",
@@ -7405,7 +7395,17 @@
    "registry:XSTO:BBG000CBWT57",
    "registry:XSTO:BBG000CT59T6",
    "registry:XSTO:BBG000D22JB4",
-   "registry:XSTO:BBG000D22MJ9"
+   "registry:XSTO:BBG000D22MJ9",
+   "registry:XSTO:BBG000GY6VC9",
+   "registry:XSTO:BBG000LCKCM6",
+   "registry:XSTO:BBG000M3HZX6",
+   "registry:XSTO:BBG000QB05C1",
+   "registry:XSTO:BBG002HB9BH0",
+   "registry:XSTO:BBG00CDXJ7Y3",
+   "registry:XSTO:BBG00F6NXGJ7",
+   "registry:XSTO:BBG00GVM2L02",
+   "registry:XSTO:BBG00J6JF3J7",
+   "registry:XSTO:BBG00K665G31"
   ],
   "providerResume": {},
   "nextKind": "unlisted",

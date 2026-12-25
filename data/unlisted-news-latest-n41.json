@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "provider": {
-    "status": "partial",
-    "attempted": 3,
-    "succeeded": 2,
-    "deferred": 22,
+    "status": "cooldown",
+    "attempted": 0,
+    "succeeded": 0,
+    "deferred": 25,
+    "failures": 2,
     "httpStatus": 429,
-    "resumeAfter": "2026-12-25T06:21:27.435667+00:00",
-    "failures": 2
+    "resumeAfter": "2026-12-25T06:21:27+00:00"
   },
   "rotation": [
     "wandercraft",
@@ -36,7 +36,7 @@
     "exotec",
     "saga"
   ],
-  "attemptedAt": "2026-12-25T05:51:22.830416+00:00",
+  "attemptedAt": "2026-12-25T06:05:42.559027+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1303,25 +1303,27 @@
     },
     "anybotics": {
       "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
-      "status": "named_references_observed",
-      "freshNamedReferences": 1,
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
       "retainedReferences": 4,
       "lastAttempt": "2026-12-25T05:51:22.830416+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-25T05:51:22.830416+00:00"
+      "lastSuccess": "2026-12-25T05:51:22.830416+00:00",
+      "httpStatus": 429
     },
     "exotec": {
       "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
-      "status": "named_references_observed",
-      "freshNamedReferences": 6,
+      "status": "provider_skipped_after_error",
+      "freshNamedReferences": 0,
       "retainedReferences": 15,
       "lastAttempt": "2026-12-25T05:51:22.830416+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-25T05:51:22.830416+00:00"
+      "lastSuccess": "2026-12-25T05:51:22.830416+00:00",
+      "httpStatus": 429
     },
     "saga": {
       "identity": "44c96a8e3fd1201b2574d337c311dd2b83d78e3372ef99e871176e8ec31f1168",
-      "status": "provider_http_error",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 3,
       "lastAttempt": "2026-12-25T05:51:22.830416+00:00",
