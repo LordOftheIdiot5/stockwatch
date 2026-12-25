@@ -44,8 +44,8 @@ def load_items(root=ROOT, *, backfill=False, now=None):
                 continue
             if not backfill and when < now - timedelta(days=7):
                 continue
-            # The database needs a ticker; a story without a listing stays in the Git archive only.
-            if not item.get('id') or not item.get('ticker') or not str(item.get('url', '')).startswith('https://'):
+            # The database needs a ticker; a story taken off its listing stays in the Git archive only.
+            if not item.get('id') or item.get('ticker', '-') is None or not str(item.get('url', '')).startswith('https://'):
                 continue
             item.pop('eventTypes', None)
             item.pop('eventTaxonomyVersion', None)
