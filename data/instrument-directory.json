@@ -1,55 +1,53 @@
 {
-  "generated": "2026-12-24T11:59:55Z",
+  "generated": "2026-12-25T04:49:55Z",
   "sourceUrl": "https://www.openfigi.com/api/documentation",
   "notice": "Reference records only; not independently verified primary listings or monitored prices. Per-venue results may overlap at issuer or share-class level.",
   "venues": {
     "XOSL": {
-      "status": "ok",
+      "status": "error",
       "records": 1318,
-      "complete": true,
-      "checkedAt": "2026-12-24T11:57:37Z"
+      "errorType": "ValueError"
     },
     "XSTO": {
-      "status": "ok",
+      "status": "error",
       "records": 423,
-      "complete": true,
-      "checkedAt": "2026-12-24T11:57:55Z"
+      "errorType": "ValueError"
     },
     "XCSE": {
       "status": "ok",
       "records": 117,
       "complete": true,
-      "checkedAt": "2026-12-24T11:58:02Z"
+      "checkedAt": "2026-12-25T04:48:03Z"
     },
     "XHEL": {
       "status": "ok",
       "records": 153,
       "complete": true,
-      "checkedAt": "2026-12-24T11:58:10Z"
+      "checkedAt": "2026-12-25T04:48:10Z"
     },
     "XETR": {
       "status": "partial",
       "records": 105,
       "complete": false,
-      "checkedAt": "2026-12-24T11:58:42Z"
+      "checkedAt": "2026-12-25T04:48:42Z"
     },
     "XPAR": {
       "status": "ok",
       "records": 737,
       "complete": true,
-      "checkedAt": "2026-12-24T11:59:12Z"
+      "checkedAt": "2026-12-25T04:49:10Z"
     },
     "XAMS": {
       "status": "ok",
       "records": 123,
       "complete": true,
-      "checkedAt": "2026-12-24T11:59:19Z"
+      "checkedAt": "2026-12-25T04:49:17Z"
     },
     "XLON": {
       "status": "partial",
       "records": 475,
       "complete": false,
-      "checkedAt": "2026-12-24T11:59:52Z"
+      "checkedAt": "2026-12-25T04:49:51Z"
     }
   },
   "records": [
