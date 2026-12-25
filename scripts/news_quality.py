@@ -80,12 +80,37 @@ ISSUER_CONTEXT = {
 }
 
 
+# News stored while a listing carried another company's name. scripts/resolve.py once gave "Eiendomsspar", a property
+# company without a listing here, the ticker of Eidesvik Offshore.
+MISFILED = {('EIOF.OL', 'Eiendomsspar'): {'name': 'Eidesvik Offshore ASA', 'sector': 'Shipping & offshore',
+                                         'feed': 'newsweb', 'issuer': 'EIOF',
+                                         'others': ('Eiendomsspar', 'Victoria Eiendom')}}
+
+
+def refile(item):
+    """Give a misfiled story its right company; the story, its id and its link stay.
+
+    Only the exchange's own issuer code moves a story to the listed company, never the ticker alone.
+    Every other story was found by the wrong name, so it comes off the listing (ticker None).
+    """
+    wrong = MISFILED.get((item.get('ticker'), item.get('name')))
+    if not wrong:
+        return item
+    if (item.get('type') == 'disclosure' and item.get('match') == 'issuer_code'
+            and item.get('sourceFeed') == wrong['feed'] and item.get('sourceIssuer') == wrong['issuer']):
+        return dict(item, name=wrong['name'], sector=wrong['sector'])
+    named = next((n for n in wrong['others'] if has_phrase(item.get('headline'), n)), '')
+    return dict(item, ticker=None, name=named, match='unverified')
+
+
 def identity_evidence(item):
     """Return issuer-evidence tier and a reviewable reason; never guess bodies."""
     # Check the original evidence before the generic disclosure fast path.
     # Retained records have the old company label. Never transfer them by ticker.
     listed = {'EIOF.OL': 'Eidesvik Offshore ASA', 'ELLOS.ST': 'Ellos Holding AB'}
     symbol = item.get('ticker')
+    if 'ticker' in item and not symbol:
+        return 'review', 'company has no listing here'
     if symbol in listed:
         legal = listed[symbol]
         if item.get('name') != legal:
@@ -142,7 +167,7 @@ def annotate(items):
     """
     out = []
     for item in items:
-        x = dict(item)
+        x = dict(refile(item))
         x['relevance'], x['identityReviewReason'] = identity_evidence(x)
         x['identityTier'] = ('issuer_verified' if x['relevance']=='strong' else
                              'named_reference' if x['relevance']=='mentioned' else 'review_candidate')
