@@ -1,4 +1,4 @@
-/* Stockwatch Intelligence map: read this site's live data, then start the V13 renderer.
+/* Intelligence map (the same file on Stockwatch and nordl.dev): read Stockwatch's live data, then start the V13 renderer.
    - data/signals.json: the hourly scan's dated closes. A company the last scan did not read again
      ("retained", most of them at night and on weekends) keeps its saved price with its own date.
    - data/onboarding-registry.json: companies admitted through onboarding; new admissions appear after
@@ -13,6 +13,34 @@
   var ID = /^(listing:[A-Z0-9]{4}:[A-Z0-9.\-]{1,20}|entity:[A-Z]{2}:[A-Z0-9]{1,40})$/;
   var EXTRA_VENUES = { XHKG: "HKSE" };
   var DAY = /^\d{4}-\d{2}-\d{2}$/;
+  var OLD_DAYS = 5;   // a close this many days older than the compared session is past; fewer can be a long weekend
+
+  // The scan names a listing by its ticker (NVDA, HOT.DE); a company admitted through onboarding is
+  // "listing:<exchange>:<symbol>" on the map (listing:XNAS:NVDA). Ticker ending and currency per exchange:
+  var MARKETS = {
+    XNAS: ["", "USD"], XNYS: ["", "USD"], XOSL: [".OL", "NOK"], XSTO: [".ST", "SEK"], FNSE: [".ST", "SEK"],
+    XNGM: [".ST", "SEK"], XCSE: [".CO", "DKK"], XHEL: [".HE", "EUR"], XETR: [".DE", "EUR"], XPAR: [".PA", "EUR"],
+    XAMS: [".AS", "EUR"], XBRU: [".BR", "EUR"], XMAD: [".MC", "EUR"], XMIL: [".MI", "EUR"], XWBO: [".VI", "EUR"],
+    XLON: [".L", "GBP", "GBp"], XSWX: [".SW", "CHF"], XPRA: [".PR", "CZK"], XWAR: [".WA", "PLN"],
+    XHKG: [".HK", "HKD"], XKRX: [".KS", "KRW"], XTAI: [".TW", "TWD"], XNSE: [".NS", "INR"], XTKS: [".T", "JPY"],
+    XTSE: [".TO", "CAD"], XTSX: [".V", "CAD"], NOTC: [".NOTC", "NOK"]
+  };
+  // One company whose ticker changed after the map's snapshot: the same Oslo listing under its new ticker.
+  var RENAMED = { "CDLR.OL": { id: "CADLR.OL", currency: "NOK" } };
+
+  // The map record a price belongs to, or null. has(id) says whether the map has that record. Exchange, ticker ending and
+  // currency must all agree: the same ticker on another exchange can be another company, so a ticker alone never matches.
+  window.NORDL_PRICE_RECORD = function (ticker, mic, currency, has) {
+    if (has(ticker)) return ticker;
+    var moved = Object.prototype.hasOwnProperty.call(RENAMED, ticker) ? RENAMED[ticker] : null;
+    if (moved) return moved.currency === currency && has(moved.id) ? moved.id : null;
+    var m = Object.prototype.hasOwnProperty.call(MARKETS, mic) ? MARKETS[mic] : null;
+    if (!m || m.indexOf(currency, 1) < 0) return null;
+    var end = ticker.slice(-mic.length - 1) === "." + mic ? "." + mic : m[0], cut = ticker.length - end.length;
+    if (end ? cut < 1 || ticker.slice(cut) !== end : ticker.indexOf(".") >= 0) return null;
+    var id = "listing:" + mic + ":" + ticker.slice(0, cut);
+    return has(id) ? id : null;
+  };
 
   function get(name) {
     return fetch(base + name, { cache: "no-cache" }).then(function (r) {
@@ -29,6 +57,11 @@
     if (p.date < session || p.unfinished) { p.past = true; p.change = null; }
   }
 
+  // Any source: a close well before the compared session is a past price without a change.
+  function age(p, session) {
+    if (DAY.test(session) && (Date.parse(session) - Date.parse(p.date)) / 864e5 >= OLD_DAYS) { p.past = true; p.change = null; }
+  }
+
   function prices(s) {
     var out = {}, n = 0, kept = 0, session = String(s && s.marketComparisonDate || "");
     (s && Array.isArray(s.companies) ? s.companies : []).forEach(function (c) {
@@ -37,7 +70,8 @@
       var change = typeof c.changePct === "number" && isFinite(c.changePct) ? c.changePct : null;
       if (change === null && c.priceStatus === "reported") return;
       if (!DAY.test(String(c.date || ""))) return;
-      out[c.ticker] = { close: c.close, change: change, currency: String(c.currency || ""), date: c.date };
+      out[c.ticker] = { close: c.close, change: change, currency: String(c.currency || ""), date: c.date, mic: String(c.mic || "") };
+      age(out[c.ticker], session);
       if (c.priceStatus === "retained") { keep(out[c.ticker], session, c.sessionComplete); kept++; }
       n++;
     });
@@ -59,7 +93,8 @@
       var ch = typeof r.changePct === "number" && isFinite(r.changePct) ? r.changePct : null;
       if (ch === null && r.previous && typeof r.previous.close === "number" && r.previous.close > 0 && String(r.previous.date) < r.date)
         ch = Math.round((r.close / r.previous.close - 1) * 10000) / 100;
-      p.prices[r.listingId] = { close: r.close, change: ch, currency: String(r.currency || ""), date: r.date, src: src };
+      p.prices[r.listingId] = { close: r.close, change: ch, currency: String(r.currency || ""), date: r.date, src: src, mic: String(r.mic || "") };
+      age(p.prices[r.listingId], p.date);
       if (i >= doc.rows.length) keep(p.prices[r.listingId], p.date, true);
       if (have) { p.kept--; p.count--; }
       n++;

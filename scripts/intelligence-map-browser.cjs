@@ -65,6 +65,8 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
       await map.goto(BASE + "/intelligence-map/", {waitUntil: "load"});
       await map.waitForFunction(() => window.NORDL_MAP_READY === true && document.querySelector(".nordl-live-note"), null, {timeout: 30000});
       await map.waitForTimeout(800);
+      const lost = await map.evaluate(() => window.NORDL_UNPLACED);
+      assert.deepEqual(lost, [], "prices that reach no company on the map: " + lost);
       const q = newest.name.split(/\s+/)[0];
       await map.fill("#search", q);
       await map.waitForTimeout(500);
@@ -87,8 +89,8 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
     }
     const night = structuredClone(signals), session = night.marketComparisonDate;
     night.companies.forEach(c => { if (c.priceStatus === "reported") c.priceStatus = "retained"; });
-    const same = night.companies.find(c => c.priceStatus === "retained" && c.date === session && c.changePct && c.sessionComplete !== false);
-    const old = night.companies.find(c => c.priceStatus === "retained" && c !== same);
+    const same = night.companies.find(c => c.priceStatus === "retained" && !c.mic && c.date === session && c.changePct && c.sessionComplete !== false);
+    const old = night.companies.find(c => c.priceStatus === "retained" && !c.mic && c !== same);
     Object.assign(old, {date: "2026-11-19", close: 1.13, changePct: -2.42});
     const cboe = await (await fetch(BASE + "/data/cboe-eod-closes-v1.json")).json();
     for (const width of [1200, 390]) {

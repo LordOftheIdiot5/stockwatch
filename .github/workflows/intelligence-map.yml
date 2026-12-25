@@ -12,6 +12,7 @@ on:
       - 'intelligence-map/**'
       - 'scripts/prepare_intelligence_map.py'
       - 'scripts/intelligence-map-browser.cjs'
+      - 'scripts/map-prices.test.mjs'
       - '.github/workflows/intelligence-map.yml'
       - 'scripts/public-pages-manifest-v122.json'
   workflow_dispatch:
@@ -26,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Every price reaches its company on the map
+        run: MAP_DATA=data node --test scripts/map-prices.test.mjs
       - name: Install Playwright Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1
