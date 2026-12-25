@@ -1,4 +1,4 @@
-// Every price must reach its company on the Intelligence map. The same test runs on Stockwatch and nordl.dev.
+// Every price must reach its company on the Intelligence map, and that company must be the right one. The same test runs on Stockwatch and nordl.dev.
 //   node --test scripts/map-prices.test.mjs
 // MAP_DATA=<folder or https address with signals.json, onboarding-registry.json and the close files>
 //   checks those published files instead of the small examples below.
@@ -14,6 +14,38 @@ const LIVE = fs.readFileSync(path.join(map, "live.js"), "utf8");
 // map.js up to the page itself: the snapshot, the company and price hooks and their labels.
 const MAP = fs.readFileSync(path.join(map, "map.js"), "utf8").split("\nconst $=id=>")[0];
 const FILES = ["signals.json", "onboarding-registry.json", "cboe-eod-closes-v1.json", "marketstack-closes-v1.json"];
+const NAMES = ["company-directory-v1.json", "instrument-directory.json"];   // names by ISIN, and by FIGI or exchange and ticker
+
+// Real names that share no word: map record -> the other name. Add one only after checking that it is the same company.
+const SAME_COMPANY = { "ref:XETR:BMW": ["BAYERISCHE MOTOREN WERKE AG"], "ref:XSTO:HM B": ["HENNES & MAURITZ AB-B SHS"],
+  "ref:XSTO:SEB A": ["SKANDINAVISKA ENSKILDA BAN-A"], "ref:XSTO:SEB C": ["SKANDINAVISKA ENSKILDA BAN-C"] };
+const GENERIC = new Set("a ab ag as asa b bv c co company corp corporation d group holding holdings inc limited ltd nv of oy oyj p plc publ s sa se sh shs spa the and aktiebolag".split(" "));
+const words = s => new Set(String(s).toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").replace(/ł/g, "l").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+  .replace(/[./]/g, "").split(/[^a-z0-9]+/).filter(w => w && !GENERIC.has(w)));
+const same = (id, a, b) => { const w = words(b); return (SAME_COMPANY[id] || []).includes(b) || [...words(a)].some(x => w.has(x)); };
+
+// Prices whose company has another name in the source than on the map, as "ticker: source name / map name".
+function wrongNames(r, files) {
+  const wrong = new Set(), has = x => Object.hasOwn(r.names, x), byIsin = {}, byListing = {}, count = { scan: 0, isin: 0, figi: 0 };
+  const check = (kind, row, ticker, name) => {
+    const id = r.find(ticker, String(row.mic || ""), String(row.currency || ""), has);
+    if (!id || !name) return;
+    count[kind]++;
+    if (!same(id, r.names[id], name)) wrong.add(`${ticker}: ${name} / ${r.names[id]}`);
+  };
+  const scan = files["signals.json"].companies;
+  for (const c of scan) if (typeof c.close === "number") check("scan", c, c.ticker, c.name);
+  for (const c of [...(files["company-directory-v1.json"]?.companies || []), ...scan]) if (c.isin) (byIsin[c.isin] ??= new Set()).add(c.name);
+  for (const x of files["instrument-directory.json"]?.records || []) { byListing[x.figi] = x.name; byListing[x.mic + ":" + x.ticker.replace(/[ /]/g, "")] = x.name; }
+  for (const f of ["cboe-eod-closes-v1.json", "marketstack-closes-v1.json"]) {
+    for (const row of [...(files[f]?.rows || []), ...(files[f]?.retained || [])]) {
+      for (const name of byIsin[row.inventoryIsin || row.isin] || []) check("isin", row, row.listingId, name);
+      const [kind, mic, code = ""] = row.listingId.split(":");
+      check("figi", row, row.listingId, kind === "registry" ? byListing[code] : kind === "ref" ? byListing[mic + ":" + code.replace(/[ /]/g, "")] : null);
+    }
+  }
+  return { wrong: [...wrong].sort(), count };
+}
 
 async function run(files) {
   const window = {};
@@ -24,7 +56,7 @@ async function run(files) {
   const box = vm.createContext({ window, document, fetch, Event: class {}, console });
   vm.runInContext(LIVE, box);
   await done;
-  vm.runInContext(MAP + "\n;globalThis.out={prices:DATA.prices,ids:DATA.records.map(r=>r.id),move:NORDL_MOVE};", box);
+  vm.runInContext(MAP + "\n;globalThis.out={prices:DATA.prices,ids:DATA.records.map(r=>r.id),names:Object.fromEntries(DATA.records.map(r=>[r.id,r.name])),move:NORDL_MOVE};", box);
   return { ...box.out, lost: [...(window.NORDL_UNPLACED || ["the live prices were not used"])], find: window.NORDL_PRICE_RECORD };
 }
 
@@ -71,9 +103,19 @@ test("an older close never looks like today's", async () => {
   assert.equal(say("listing:XPAR:EN"), "Last saved price · 2026-12-01 Cboe close");
 });
 
+test("a price under another company's name is found, by name and by ISIN", async () => {
+  const cboe = (listingId, inventoryIsin) => ({ listingId, mic: "XOSL", currency: "NOK", close: 9, changePct: 1, date: SESSION, inventoryIsin });
+  const files = example([row("EIOF.OL", "NOK", undefined, { name: "Eiendomsspar" }), row("NVDA", "USD", "XNAS", { name: "NVIDIA" })],
+    { "cboe-eod-closes-v1.json": { rows: [cboe("ref:XOSL:DNB", "NO1"), cboe("ref:XOSL:EQNR", "NO2"), cboe("ref:XOSL:TEL")] },
+      "company-directory-v1.json": { companies: [{ name: "Mowi ASA", isin: "NO1" }, { name: "EQUINOR ASA", isin: "NO2" }] },
+      "instrument-directory.json": { records: [{ figi: "F1", mic: "XOSL", ticker: "TEL", name: "TELIA CO AB" }] } });
+  assert.deepEqual(wrongNames(await run(files), files).wrong,
+    ["EIOF.OL: Eiendomsspar / Eidesvik Offshore ASA", "ref:XOSL:DNB: Mowi ASA / DNB Bank", "ref:XOSL:TEL: TELIA CO AB / Telenor"]);
+});
+
 test("published data: every price reaches a company", { skip: process.env.MAP_DATA ? false : "MAP_DATA not set" }, async () => {
   const from = process.env.MAP_DATA.replace(/\/$/, ""), files = {};
-  await Promise.all(FILES.map(async f => {
+  await Promise.all([...FILES, ...NAMES].map(async f => {
     if (from.startsWith("https://")) {
       const r = await fetch(from + "/" + f);
       assert.ok(r.ok, f + " " + r.status);
@@ -83,4 +125,11 @@ test("published data: every price reaches a company", { skip: process.env.MAP_DA
   const r = await run(files);
   console.log("prices on the map: " + Object.keys(r.prices).length);
   assert.deepEqual(r.lost, [], "prices that reach no company on the map: " + r.lost.join(", "));
+  const { wrong, count } = wrongNames(r, files);
+  console.log("names compared: " + JSON.stringify(count));
+  assert.ok(count.scan > 100, "too few names compared");
+  assert.deepEqual(wrong, [], "prices under another company's name (source / map): " + wrong.join("; "));
+  // corrections the Stockwatch registry has published for companies already on the map
+  const fixed = (files["onboarding-registry.json"].listingRevision?.rows || []).filter(x => r.names[x.id] && !same(x.id, r.names[x.id], x.name));
+  assert.deepEqual(fixed.map(x => `${x.id}: ${x.name} / ${r.names[x.id]}`), [], "names corrected in the registry but not on the map");
 });
