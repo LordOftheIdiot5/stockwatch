@@ -83,8 +83,9 @@ function render() {
     if (d !== last) { html += `<h2 class="nw-day">${esc(dayLabel(x.published))}</h2>`; last = d; }
     const u = safeUrl(x.url), text = x.english || x.headline, lang = x.english || !x.lang || x.lang === "en" ? "" : x.lang.toUpperCase();
     const cat = x.type === "disclosure" ? "Filing" : x.category !== "General" ? x.category.replace(" / results", "") : "";
-    const companyLink = "company-preview.html?id=" + encodeURIComponent(x.ticker);
-    html += `<article class="nw-item"><div class="co"><a href="${companyLink}">${esc(x.name)}</a><span>${esc(x.venue || "")}${x.sector ? " · " + esc(x.sector) : ""}</span></div>`
+    // A story about a company without a listing here has no company page to open.
+    const company = x.ticker ? `<a href="company-preview.html?id=${encodeURIComponent(x.ticker)}">${esc(x.name)}</a>` : `<span>${esc(x.name)}</span>`;
+    html += `<article class="nw-item"><div class="co">${company}<span>${esc(x.venue || "")}${x.sector ? " · " + esc(x.sector) : ""}</span></div>`
       + `<a class="hl" href="${esc(u || "#")}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
       + `<div class="meta">${cat ? `<span class="nk-chip">${esc(cat)}</span>` : ""}${lang ? `<span class="lang">${esc(lang)}</span>` : ""}${esc(x.publisher || "")} · ${esc(timeLabel(x.published))}`
       + `${x.tier === "review_candidate" ? '<span class="weak">weak name match</span>' : ""}${x.routine ? "<span>routine notice</span>" : ""}</div></article>`;
@@ -94,7 +95,7 @@ function render() {
   $("nw-more").textContent = `Show more (${nf(rows.length - state.shown)} left)`;
   // Most covered companies in this view.
   const count = new Map();
-  for (const x of rows) { const c = count.get(x.ticker) || { name: x.name, n: 0 }; c.n++; count.set(x.ticker, c); }
+  for (const x of rows) if (x.ticker) { const c = count.get(x.ticker) || { name: x.name, n: 0 }; c.n++; count.set(x.ticker, c); }
   $("nw-top").innerHTML = [...count].sort((a, b) => b[1].n - a[1].n).slice(0, 15)
     .map(([t, c]) => `<li><button type="button" data-t="${esc(t)}"><span>${esc(c.name)}</span><b>${nf(c.n)}</b></button></li>`).join("") || '<li class="sw2-empty">No companies in this view.</li>';
   renderCompany();

@@ -59,14 +59,15 @@ THIN_BELOW = 20_000
 MIN_BARS = 25
 
 # Yahoo's search does not index every small Nordic listing: "Balder" never
-# returns BALD-B.ST, and Eiendomsspar returns nothing at all. These are the
-# symbols search cannot reach, and none of them is trusted on my say-so - each
-# is fetched like any other candidate and dropped if no real bars come back.
+# returns BALD-B.ST. These are the symbols search cannot reach, and none of them
+# is trusted on my say-so - each is fetched like any other candidate and dropped
+# if no real bars come back, or if the exchange lists another company there.
+# (Eiendomsspar stood here as EIOF.OL, which is Eidesvik Offshore: real bars,
+# wrong company. It has no listing to follow.)
 OVERRIDES = {
     "balder": "BALD-B.ST",
     "austevoll seafood": "AUSS.OL",
     "caf": "CAF.MC",
-    "eiendomsspar": "EIOF.OL",
     "heba fastigheter": "HEBA-B.ST",
     "daldrup & söhne": "4DS.DE",
     "formycon": "FYB.DE",
@@ -94,6 +95,31 @@ OVERRIDES = {
     # The carmaker, not the family holding company that owns part of VW.
     "porsche": "P911.DE",
 }
+
+
+DIRECTORY = Path(__file__).resolve().parents[1] / "data" / "instrument-directory.json"
+DIRECTORY_MIC = {".OL": "XOSL", ".ST": "XSTO", ".CO": "XCSE", ".HE": "XHEL",
+                 ".DE": "XETR", ".PA": "XPAR", ".AS": "XAMS"}
+
+
+def listed_as(symbol: str) -> str | None:
+    """The name the reference directory has for a symbol, or None if it has none."""
+    code, _, suffix = symbol.rpartition(".")
+    mic = DIRECTORY_MIC.get("." + suffix)
+    if not mic or not DIRECTORY.exists():
+        return None
+    wanted = "".join(c for c in code if c.isalnum())
+    for row in json.loads(DIRECTORY.read_text(encoding="utf-8")).get("records", []):
+        if row.get("mic") == mic and "".join(c for c in str(row.get("ticker")) if c.isalnum()) == wanted:
+            return row.get("name")
+    return None
+
+
+def names_differ(name: str, listed: str | None) -> bool:
+    """True when the listed name shares no word with the name, nor has it as initials."""
+    from news_quality import norm
+    a, b = norm(name).split(), norm(listed or "").split()
+    return bool(b) and not set(a) & set(b) and not "".join(w[0] for w in b).startswith("".join(a))
 
 
 def search(name: str, limit: int = 12) -> list[dict]:
@@ -193,6 +219,9 @@ def measure(symbol: str) -> dict | None:
 def resolve(name: str) -> dict:
     """One name to one verified listing, with a reason when there is not one."""
     override = OVERRIDES.get(name.lower().strip())
+    if override and names_differ(name, listed_as(override)):
+        print(f"  ! override {name} -> {override} is listed as {listed_as(override)}", file=sys.stderr)
+        override = None
     if override:
         measured = measure(override)
         if measured:
