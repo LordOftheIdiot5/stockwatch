@@ -302,6 +302,12 @@ function priceSeries(docs){
  }
  return [...merged.values()].map(x=>x.s);
 }
+// The seven housing files are renewed once a month; after 45 days without a renewal the card says so.
+function renewedNote(x){
+ const at=Date.parse(x.retrievedAt);if(!Number.isFinite(at))return "Renewal date unknown.";
+ const on=new Date(at).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+ return (Date.now()-at)/86400000>=46?"Out of date: last renewed "+on+".":"Last renewed "+on+".";
+}
 async function housing(){
  const names=["housing-n77","housing-norway-n77","housing-denmark-n80","housing-sweden-n79","housing-netherlands-n85","housing-finland-h110","housing-history-h109","housing-uk-h93-compact","housing-uk-n78","housing-mortgage-h113","housing-mortgage-h114","housing-rents-h119","housing-permits-h119","housing-income-h122","housing-overburden-h122","housing-completions-no-h125","housing-completions-se-h125","housing-completions-fi-h125","housing-geography-n77"];
  const d=await loadChecked({...listings,...Object.fromEntries(names.map(n=>[n,"data/"+n+".json"]))});
@@ -346,7 +352,7 @@ async function housing(){
   if(!preferred)return "";co.value=preferred.source;filter(preferred);return "Selected "+preferred.city+" · "+preferred.segment+" · "+preferred.unit;
  }});
  root.insertBefore(housingMap,c);
- for(const [key,title,unit] of [["housing-rents-h119","Rental market","Source rent index"],["housing-permits-h119","Residential building permits","Source permits index"],["housing-income-h122","Household income","EUR/equivalised person"],["housing-overburden-h122","Housing cost overburden","percent"],["housing-completions-no-h125","Completed dwellings · Norway","dwellings"],["housing-completions-se-h125","Completed dwellings · Sweden","dwellings"],["housing-completions-fi-h125","Completed dwellings · Finland","dwellings"]]){const x=d[key];seriesCard(title,x?.scope||"Source snapshot unavailable.",arr(x?.series).map(s=>({label:(s.geoName||s.geo)+(s.buildingName?" · "+s.buildingName:""),history:s.observations,frequency:x.frequency,unit:x.unit||unit,url:x.sourceDataBrowser||x.sourceUrl,provider:x.source})));}
+ for(const [key,title,unit] of [["housing-rents-h119","Rental market","Source rent index"],["housing-permits-h119","Residential building permits","Source permits index"],["housing-income-h122","Household income","EUR/equivalised person"],["housing-overburden-h122","Housing cost overburden","percent"],["housing-completions-no-h125","Completed dwellings · Norway","dwellings"],["housing-completions-se-h125","Completed dwellings · Sweden","dwellings"],["housing-completions-fi-h125","Completed dwellings · Finland","dwellings"]]){const x=d[key];seriesCard(title,x?.scope?renewedNote(x)+" "+x.scope:"Source snapshot unavailable.",arr(x?.series).map(s=>({label:(s.geoName||s.geo)+(s.buildingName?" · "+s.buildingName:""),history:s.observations,frequency:x.frequency,unit:x.unit||unit,url:x.sourceDataBrowser||x.sourceUrl,provider:x.source})));}
  companyList(d,/real estate|property|construction|building|homebuild/i,"Listed housing and construction research");
  companyEvidence(d,[],["skanska-land","fastpartner"]);
 }

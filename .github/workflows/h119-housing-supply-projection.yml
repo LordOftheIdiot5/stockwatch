@@ -1,17 +1,8 @@
 name: H119 exact housing supply projection
+# By hand only: it compares with the answers of 5 December 2026, whose stored copies expire on 4 January 2027.
+# The files are now renewed and checked by housing-renewal.yml.
 on:
-  pull_request:
-    paths:
-      - 'scripts/housing_supply_projection_h119.py'
-      - '.github/workflows/h119-housing-supply-projection.yml'
-      - 'data/housing-rents-h119.json'
-      - 'data/housing-permits-h119.json'
-      - 'housing-supply-h119.js'
-      - 'housing-financing-h116.css'
-      - 'real-estate.html'
-      - 'tests/browser_check_research_n77.py'
-      - 'scripts/public-pages-manifest-v122.json'
-      - 'scripts/verify_pages_release.py'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read

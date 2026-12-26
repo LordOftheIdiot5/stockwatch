@@ -4,7 +4,16 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"visual-audit"/"research-n77"
+def housing(name):return json.loads((ROOT/"data"/f"housing-{name}.json").read_text(encoding="utf-8"))
+def obs(doc,geo,building=None):return next(s["observations"] for s in doc["series"] if s["geo"]==geo and s.get("building")==building)
+def number(v):return f"{v:,.2f}".rstrip("0").rstrip(".")
 def main():
+    rents,permits,income,burden=(housing(n) for n in ("rents-h119","permits-h119","income-h122","overburden-h122"))
+    fi,no,se=(housing(f"completions-{c}-h125") for c in ("fi","no","se"))
+    counts={"supply":rents["observationCount"]+permits["observationCount"],"homes":income["observationCount"]+burden["observationCount"],"built":sum(d["observationCount"] for d in (fi,no,se))}
+    euro=lambda g:f"€{obs(income,g)[-1][1]:,.0f}"
+    share=lambda g:f"{obs(burden,g)[-1][1]:.1f}%"
+    last=lambda d,g,b:f"{obs(d,g,b)[-1][1]:,}"
     OUT.mkdir(parents=True,exist_ok=True)
     s=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
     threading.Thread(target=s.serve_forever,daemon=True).start()
@@ -198,34 +207,36 @@ def main():
                     assert "800" in page.locator("#mort-output").inner_text()
                     page.locator("#h119-type").select_option("rents")
                     page.locator("#h119-series").select_option("rents:NO")
-                    assert page.locator("#h119-status").inner_text().startswith("7,851 observed index values")
-                    assert page.locator("#h119-latest").inner_text()=="104.9"
-                    assert "2026-10" in page.locator("#h119-date").inner_text()
+                    assert page.locator("#h119-status").inner_text().startswith(f"{counts['supply']:,} observed index values")
+                    assert page.locator("#h119-latest").inner_text()==number(obs(rents,"NO")[-1][1])
+                    assert obs(rents,"NO")[-1][0] in page.locator("#h119-date").inner_text()
                     page.locator("#h119-range").select_option("1")
                     assert page.locator("#h119-chart circle").count()==13
                     page.locator("#h119-range").select_option("5")
                     assert page.locator("#h119-chart circle").count()==61
                     page.locator("#h119-type").select_option("permits")
                     assert page.locator("#h119-series").input_value()=="permits:NO"
-                    assert page.locator("#h119-latest").inner_text()=="66.8"
-                    assert "2026-Q3" in page.locator("#h119-date").inner_text()
+                    assert page.locator("#h119-latest").inner_text()==number(obs(permits,"NO")[-1][1])
+                    assert "ast renewed" in page.locator("#h119-source").inner_text()
+                    assert obs(permits,"NO")[-1][0] in page.locator("#h119-date").inner_text()
                     page.locator("#h119-range").select_option("10")
                     assert page.locator("#h119-chart circle").count()>0
                     assert "2021 = 100" in page.locator("#h119-date").inner_text()
                     if width in (390,1440,2560):page.locator("#h119-workspace").screenshot(path=str(OUT/f"housing-supply-{width}-{theme}.png"))
                     page.locator("#h122-country").select_option("NO")
-                    assert page.locator("#h122-status").inner_text().startswith("947 observed annual values")
-                    assert page.locator("#h122-income-latest").inner_text()=="€41,923"
-                    assert page.locator("#h122-overburden-latest").inner_text()=="13.5%"
-                    assert "2025" in page.locator("#h122-aligned").inner_text()
+                    assert page.locator("#h122-status").inner_text().startswith(f"{counts['homes']:,} observed annual values")
+                    assert page.locator("#h122-income-latest").inner_text()==euro("NO")
+                    assert page.locator("#h122-overburden-latest").inner_text()==share("NO")
+                    assert "ast renewed" in page.locator("#h122-income-renewed").inner_text()
+                    assert obs(burden,"NO")[-1][0] in page.locator("#h122-aligned").inner_text()
                     assert page.locator("#h122-income-change").inner_text()=="Unavailable"
                     assert page.locator("#h122-overburden-change").inner_text()=="Unavailable"
                     page.locator("#h122-range").select_option("5")
                     assert page.locator("#h122-income-chart circle").count()==6
                     assert page.locator("#h122-overburden-chart circle").count()==6
                     page.locator("#h122-country").select_option("FI")
-                    assert page.locator("#h122-income-latest").inner_text()=="€29,740"
-                    assert page.locator("#h122-overburden-latest").inner_text()=="4.7%"
+                    assert page.locator("#h122-income-latest").inner_text()==euro("FI")
+                    assert page.locator("#h122-overburden-latest").inner_text()==share("FI")
                     page.locator("#h122-country").select_option("DK")
                     assert "source flag b" in page.locator("#h122-overburden-date").inner_text()
                     assert page.locator("#h122-overburden-change").inner_text()=="Unavailable"
@@ -234,29 +245,30 @@ def main():
                     assert "2020" in page.locator("#h122-aligned").inner_text()
                     if width in (390,1440,2560):page.locator("#h122-workspace").screenshot(path=str(OUT/f"housing-affordability-{width}-{theme}.png"))
                     page.locator("#h125-country").select_option("NO")
-                    assert page.locator("#h125-status").inner_text().startswith("4,304 observed completion counts")
+                    assert page.locator("#h125-status").inner_text().startswith(f"{counts['built']:,} observed completion counts")
                     assert page.locator("#h125-geo option").count()==1
                     assert page.locator("#h125-building option").count()==21
-                    assert page.locator("#h125-latest").inner_text()=="3,261"
+                    assert page.locator("#h125-latest").inner_text()==last(no,"0","111")
                     assert "annual" in page.locator("#h125-date").inner_text()
                     page.locator("#h125-range").select_option("5")
                     assert page.locator("#h125-chart circle").count()==6
                     page.locator("#h125-building").select_option("124")
-                    assert page.locator("#h125-latest").inner_text()=="0"
+                    assert page.locator("#h125-latest").inner_text()==last(no,"0","124")
                     page.locator("#h125-country").select_option("FI")
                     assert page.locator("#h125-geo option").count()==20
-                    assert page.locator("#h125-latest").inner_text()=="2,485"
-                    assert "2025-12" in page.locator("#h125-date").inner_text()
+                    assert page.locator("#h125-latest").inner_text()==last(fi,"SSS","SSS")
+                    assert "ast renewed" in page.locator("#h125-source").inner_text()
+                    assert obs(fi,"SSS","SSS")[-1][0].replace("M","-") in page.locator("#h125-date").inner_text()
                     assert page.locator("#h125-chart circle").count()==61
                     page.locator("#h125-range").select_option("max")
-                    assert page.locator("#h125-chart circle").count()==192
+                    assert page.locator("#h125-chart circle").count()==len(obs(fi,"SSS","SSS"))
                     page.locator("#h125-geo").select_option("MK01")
-                    assert page.locator("#h125-latest").inner_text()=="829"
+                    assert page.locator("#h125-latest").inner_text()==last(fi,"MK01","SSS")
                     page.locator("#h125-country").select_option("SE")
-                    assert page.locator("#h125-latest").inner_text()=="25,792"
-                    assert page.locator("#h125-chart circle").count()==16
+                    assert page.locator("#h125-latest").inner_text()==last(se,"00","FLERBO")
+                    assert page.locator("#h125-chart circle").count()==len(obs(se,"00","FLERBO"))
                     page.locator("#h125-geo").select_option("1480")
-                    assert page.locator("#h125-latest").inner_text()=="1,993"
+                    assert page.locator("#h125-latest").inner_text()==last(se,"1480","FLERBO")
                     assert "correction" in page.locator("#h125-scope").inner_text()
                     if width in (390,1440,2560):page.locator("#h125-workspace").screenshot(path=str(OUT/f"housing-completions-{width}-{theme}.png"))
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),(width,theme,"housing overflow")
@@ -266,9 +278,9 @@ def main():
             page=b.new_page();page.route("**/data/housing-n77.json*",lambda route:route.abort())
             page.goto(base+"real-estate.html");page.get_by_text("Reviewed snapshot unavailable.",exact=False).wait_for();assert page.locator("#rs-body tr").count()==0;page.close()
             page=b.new_page();page.route("**/data/housing-mortgage-h113.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#mort-data-series").select_option("NO:2");assert "465 verified observations" in page.locator("#mort-data-status").inner_text();assert "Unavailable:" in page.locator("#mort-data-status").inner_text();assert page.locator("#mort-data-series option").count()==3;page.close()
-            page=b.new_page();page.route("**/data/housing-rents-h119.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#h119-series").select_option("permits:NO");assert "1,862 observed index values" in page.locator("#h119-status").inner_text();assert "Unavailable: Rental payments" in page.locator("#h119-status").inner_text();assert page.locator("#h119-type option").count()==1;page.close()
-            page=b.new_page();page.route("**/data/housing-income-h122.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#h122-country").select_option("NO");assert "473 observed annual values" in page.locator("#h122-status").inner_text();assert "Unavailable: Median disposable income" in page.locator("#h122-status").inner_text();assert page.locator("#h122-income-latest").inner_text()=="Unavailable";assert page.locator("#h122-overburden-latest").inner_text()=="13.5%";page.close()
-            page=b.new_page();page.route("**/data/housing-completions-fi-h125.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#h125-country").select_option("NO");assert "464 observed completion counts" in page.locator("#h125-status").inner_text();assert "Unavailable: Finland" in page.locator("#h125-status").inner_text();assert page.locator("#h125-latest").inner_text()=="3,261";assert page.locator("#h125-country option").count()==2;page.close()
+            page=b.new_page();page.route("**/data/housing-rents-h119.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#h119-series").select_option("permits:NO");assert f"{permits['observationCount']:,} observed index values" in page.locator("#h119-status").inner_text();assert "Unavailable: Rental payments" in page.locator("#h119-status").inner_text();assert page.locator("#h119-type option").count()==1;page.close()
+            page=b.new_page();page.route("**/data/housing-income-h122.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#h122-country").select_option("NO");assert f"{burden['observationCount']:,} observed annual values" in page.locator("#h122-status").inner_text();assert "Unavailable: Median disposable income" in page.locator("#h122-status").inner_text();assert page.locator("#h122-income-latest").inner_text()=="Unavailable";assert page.locator("#h122-overburden-latest").inner_text()==share("NO");page.close()
+            page=b.new_page();page.route("**/data/housing-completions-fi-h125.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.locator("#h125-country").select_option("NO");assert f"{no['observationCount']+se['observationCount']:,} observed completion counts" in page.locator("#h125-status").inner_text();assert "Unavailable: Finland" in page.locator("#h125-status").inner_text();assert page.locator("#h125-latest").inner_text()==last(no,"0","111");assert page.locator("#h125-country option").count()==2;page.close()
             page=b.new_page();page.route("**/data/housing-completions-*-h125.json*",lambda route:route.abort());page.goto(base+"real-estate.html");page.get_by_text("Completion statistics unavailable.",exact=False).wait_for();assert page.locator("#h125-country").is_disabled();assert page.locator("#h125-chart circle").count()==0;page.close();b.close()
     finally:s.shutdown();s.server_close()
     print("N77_RESEARCH_BROWSER "+json.dumps({"views":28,"actualMineralRows":479,"actualHousingRows":33474,"sourceFailureFallback":True}))
