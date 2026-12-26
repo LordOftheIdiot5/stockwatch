@@ -8,75 +8,33 @@
   "currentStateEstablished": false,
   "deltaReplayComplete": false,
   "eligiblePairs": 308,
-  "lastAttempt": "2026-12-25T02:55:04+00:00",
-  "lastSuccess": "2026-12-25T02:55:04+00:00",
+  "lastAttempt": "2026-12-26T02:31:22+00:00",
+  "lastSuccess": "2026-12-26T02:31:22+00:00",
   "matchedPairs": 286,
   "notice": "Selected and normalized ESMA FIRDS reference facts. Original data is available free of charge from ESMA; ESMA does not endorse Nordl. Third-party rights and any stated exceptions remain applicable. Weekly snapshot evidence only; subsequent modifications, cancellations and terminations not applied.",
   "pendingUpdateSets": [
     {
       "complete": true,
-      "date": "2026-12-19",
-      "expectedParts": 4,
-      "foundParts": 4,
-      "type": "DLTINS"
-    },
-    {
-      "complete": true,
-      "date": "2026-12-20",
-      "expectedParts": 2,
-      "foundParts": 2,
-      "type": "DLTINS"
-    },
-    {
-      "complete": true,
-      "date": "2026-12-21",
+      "date": "2026-12-26",
       "expectedParts": 1,
       "foundParts": 1,
       "type": "DLTINS"
     },
     {
       "complete": true,
-      "date": "2026-12-22",
-      "expectedParts": 4,
-      "foundParts": 4,
-      "type": "DLTINS"
-    },
-    {
-      "complete": true,
-      "date": "2026-12-23",
-      "expectedParts": 4,
-      "foundParts": 4,
-      "type": "DLTINS"
-    },
-    {
-      "complete": true,
-      "date": "2026-12-24",
-      "expectedParts": 4,
-      "foundParts": 4,
-      "type": "DLTINS"
-    },
-    {
-      "complete": true,
-      "date": "2026-12-25",
-      "expectedParts": 1,
-      "foundParts": 1,
-      "type": "DLTINS"
-    },
-    {
-      "complete": true,
-      "date": "2026-12-19",
+      "date": "2026-12-26",
       "expectedParts": 2,
       "foundParts": 2,
       "type": "FULCAN"
     }
   ],
   "schemaVersion": 1,
-  "snapshot": "data/esma-equity-history/2026-12-19-0ad4795c56bfccaf8726124219ed70bb922a7ec3a74808f29a57a9866895a9ea.json",
-  "snapshotSha256": "0ad4795c56bfccaf8726124219ed70bb922a7ec3a74808f29a57a9866895a9ea",
+  "snapshot": "data/esma-equity-history/2026-12-26-d6cb2e653a976b8eadfa7848ac39f6556e98bd8ccd5d5cc8054289e43b232b55.json",
+  "snapshotSha256": "d6cb2e653a976b8eadfa7848ac39f6556e98bd8ccd5d5cc8054289e43b232b55",
   "source": "ESMA FIRDS",
-  "sourceDate": "2026-12-19",
+  "sourceDate": "2026-12-26",
   "sourceRights": "https://registers.esma.europa.eu/publication/legalNoticePage",
-  "sourceRows": 710646,
+  "sourceRows": 688517,
   "sourceUrl": "https://www.esma.europa.eu/document/firds-instructions-access-and-download-full-and-delta-reference-data-files",
   "status": "ok",
   "transformation": "Exact ISIN/MIC subset, normalized fields; separate GLEIF comparison",
