@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T06:44:12Z",
+  "generated": "2026-12-26T07:58:07Z",
   "datasets": [
     {
       "name": "European issuer directory",
@@ -74,12 +74,6 @@
       "license": "OpenFIGI reference metadata and Stockwatch research selections; no market price rights implied"
     },
     {
-      "name": "ENTSO-E open energy reference series",
-      "path": "data/entsoe-open.json",
-      "records": 3051,
-      "license": "CC BY 4.0; selected load forecasts, physical flows, imbalance prices and transmission unavailability; ENTSO-E Transparency Platform"
-    },
-    {
       "name": "USDA weekly ocean-grain freight cost indices",
       "path": "data/shipping-open.json",
       "records": 326,
@@ -112,19 +106,25 @@
     {
       "name": "ENTSO-E power backup (Finland, Denmark)",
       "path": "data/entsoe-power-v1.json",
-      "records": 3044,
+      "records": 3042,
       "license": "CC BY 4.0 attribution; outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
     },
     {
       "name": "ENTSO-E Europe grid (load, generation by type, cross-border physical flows)",
       "path": "data/entsoe-europe-v1.json",
-      "records": 10481,
+      "records": 10465,
       "license": "CC BY 4.0 attribution; 6.1.A and 16.1.B&C outside ENTSO-E's free re-use list, published under the owner's 19 Dec 2026 decision"
+    },
+    {
+      "name": "ENTSO-E open energy reference series",
+      "path": "data/entsoe-open.json",
+      "records": 3524,
+      "license": "CC BY 4.0; selected load forecasts, physical flows, imbalance prices and transmission unavailability; ENTSO-E Transparency Platform"
     },
     {
       "name": "ENTSO-E outages (plant units of 100 MW or more, main power lines)",
       "path": "data/entsoe-outages-v1.json",
-      "records": 391,
+      "records": 396,
       "license": "Lines: CC BY 4.0. Plant units: outside ENTSO-E's free re-use list, published with attribution under the owner's 19 Dec 2026 decision"
     }
   ]
