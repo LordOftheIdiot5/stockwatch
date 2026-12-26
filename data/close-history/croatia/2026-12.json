@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "source": "Zagreb Stock Exchange",
+ "sourceUrl": "https://zse.hr/",
+ "notice": "Every end-of-day close as published for its date, not adjusted for splits or dividends. Closing (last) price for the date shown, from the Zagreb Stock Exchange (source: Zagreb Stock Exchange). Collected once a day for Croatian listings no other Stockwatch source prices. Not a live quote.",
+ "month": "2026-12",
+ "columns": ["listingId","open","high","low","close"],
+ "changed": [],
+ "listings": {
+  "grid:XZAG:KODT": ["XZAG","EUR"],
+  "grid:XZAG:KODT2": ["XZAG","EUR"],
+  "grid:XZAG:KOEI": ["XZAG","EUR"]
+ },
+ "days": {
+  "2026-12-18": [["grid:XZAG:KODT",4890.0,4900.0,4870.0,4890.0],["grid:XZAG:KODT2",4770.0,4780.0,4740.0,4780.0],["grid:XZAG:KOEI",1178.0,1184.0,1170.0,1176.0]],
+  "2026-12-21": [["grid:XZAG:KODT",4920.0,4920.0,4890.0,4890.0],["grid:XZAG:KODT2",4740.0,4750.0,4740.0,4750.0],["grid:XZAG:KOEI",1176.0,1176.0,1148.0,1150.0]],
+  "2026-12-22": [["grid:XZAG:KODT",4900.0,4900.0,4880.0,4880.0],["grid:XZAG:KODT2",4780.0,4790.0,4770.0,4770.0],["grid:XZAG:KOEI",1158.0,1160.0,1146.0,1148.0]],
+  "2026-12-23": [["grid:XZAG:KODT",4920.0,4960.0,4880.0,4910.0],["grid:XZAG:KODT2",4740.0,4820.0,4740.0,4790.0],["grid:XZAG:KOEI",1158.0,1158.0,1144.0,1146.0]]
+ }
+}
