@@ -511,7 +511,9 @@ def main() -> int:
         row["short"] = {"percent": found["percent"], "previous": found["previous"],
                         "date": found["date"], "holders": found["holders"],
                         "largest": found.get("largest"),
-                        "largestPercent": found.get("largestPercent")}
+                        "largestPercent": found.get("largestPercent"),
+                        "largestDate": found.get("largestDate"),
+                        "isin": found.get("isin")}
         if found["previous"] is None:
             continue
         change = found["percent"] - found["previous"]
