@@ -1,0 +1,6 @@
+# SEC financial observation boundary follow-up — 2026-12-10
+A02-02-04 / A02-02-01 / A02-02-08. Narrow rules for Assets (instant) and Revenues (duration) independently confirmed in SEC-rendered taxonomy detail pages:
+- https://www.sec.gov/Archives/edgar/data/885975/000119312515179374/R78.htm
+- https://www.sec.gov/Archives/edgar/data/1045450/000104545020000019/R71.htm
+Official FASB 2025 base schema directory https://xbrl.fasb.org/us-gaap/2025/elts/ located, but full XSD retrieval failed; do not claim all concept or historical taxonomy definitions verified. Remaining supported concepts require source-vintage review. No network taxonomy resolution at runtime.
+Shared strict snapshot validator now also gates filing-history aggregation, including before cutoff filtering. Legitimate distinct accessions remain separate; malformed future rows fail closed without leaking their data. Filing-date cutoff is not point-in-time historical acquisition evidence. New tests and existing whole retained corpus acceptance pending; no raw observations changed, no provider ingestion or new schedules.

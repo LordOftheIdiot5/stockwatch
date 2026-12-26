@@ -9,6 +9,9 @@ from sec_filings import CIK, EXCHANGES, ACCESSION, iso, load_seeds
 ROOT=Path(__file__).resolve().parents[1]
 DOCS="https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
 TAGS={"RevenueFromContractWithCustomerExcludingAssessedTax":"USD","Revenues":"USD","SalesRevenueNet":"USD","NetIncomeLoss":"USD","OperatingIncomeLoss":"USD","Assets":"USD","Liabilities":"USD","StockholdersEquity":"USD","CashAndCashEquivalentsAtCarryingValue":"USD","NetCashProvidedByUsedInOperatingActivities":"USD","PaymentsToAcquirePropertyPlantAndEquipment":"USD","EarningsPerShareDiluted":"USD/shares","CommonStockSharesOutstanding":"shares","LongTermDebtCurrent":"USD","LongTermDebtNoncurrent":"USD"}
+# A02-04: structural period contract for the existing supported subset.
+# Full taxonomy-version and semantic provenance remain separate.
+PERIOD_TYPES={"RevenueFromContractWithCustomerExcludingAssessedTax":"duration","Revenues":"duration","SalesRevenueNet":"duration","NetIncomeLoss":"duration","OperatingIncomeLoss":"duration","Assets":"instant","Liabilities":"instant","StockholdersEquity":"instant","CashAndCashEquivalentsAtCarryingValue":"instant","NetCashProvidedByUsedInOperatingActivities":"duration","PaymentsToAcquirePropertyPlantAndEquipment":"duration","EarningsPerShareDiluted":"duration","CommonStockSharesOutstanding":"instant","LongTermDebtCurrent":"instant","LongTermDebtNoncurrent":"instant"}
 FORMS={"10-K","10-Q","20-F","40-F","10-K/A","10-Q/A","20-F/A","40-F/A"}
 MAX_BYTES=32*1024*1024
 def day(s):
@@ -23,6 +26,24 @@ def get(cik,agent):
         raw=res.read(MAX_BYTES+1)
     if len(raw)>MAX_BYTES:raise ValueError("response_too_large")
     return json.loads(raw)
+def validate_accessions(records):
+    """Per issuer, reject conflicting document metadata, never choose a preferred row."""
+    seen={}
+    for r in records.values():
+        acc=r["accession"]
+        metadata=(r["filed"],r["form"],r["sourceUrl"])
+        if acc in seen and seen[acc]!=metadata:
+            raise ValueError("accession_metadata_conflict")
+        seen[acc]=metadata
+    return len(seen)
+
+def merge_records(prior,new):
+    if any(k in prior and prior[k]!=v for k,v in new.items()):
+        raise ValueError("prior_fact_conflict")
+    combined={**prior,**new}
+    validate_accessions(combined)
+    return combined
+
 def parse(cik,payload,today):
     if str(payload.get("cik","")).zfill(10)!=cik:raise ValueError("cik_mismatch")
     taxonomy=payload.get("facts",{}).get("us-gaap",{})
@@ -30,16 +51,22 @@ def parse(cik,payload,today):
     for tag,unit in TAGS.items():
         for x in taxonomy.get(tag,{}).get("units",{}).get(unit,[]):
             end, filed=day(x.get("end")),day(x.get("filed"))
-            start=day(x.get("start")) if x.get("start") else None
+            raw_start=x.get("start")
+            start=day(raw_start) if raw_start is not None else None
             acc=x.get("accn","");value=x.get("val")
             if not end or not filed or not end<=filed<=today or end<today-timedelta(days=365*6):continue
-            if x.get("start") and (not start or start>end):continue
+            if PERIOD_TYPES[tag]=="instant":
+                if raw_start is not None:continue
+            elif not start or start>end:continue
             if x.get("form") not in FORMS or not isinstance(acc,str) or not ACCESSION.fullmatch(acc):continue
-            if type(value) not in (int,float) or not math.isfinite(value):continue
+            if type(value) not in (int,float):continue
+            if type(value) is int and abs(value)>9007199254740991:continue
+            if not math.isfinite(value) or (type(value) is float and value.is_integer() and abs(value)>9007199254740991):continue
             key="|".join([tag,unit,str(start or ""),str(end),acc])
             row={"tag":tag,"unit":unit,"start":str(start) if start else None,"end":str(end),"filed":str(filed),"accession":acc,"form":x["form"],"value":value,"sourceUrl":f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-','')}/{acc}-index.htm"}
             if key in records and records[key]!=row:raise ValueError("conflicting_fact")
             records[key]=row
+    validate_accessions(records)
     return records
 def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
     now=now or datetime.now(timezone.utc);out=root/"data/sec-companyfacts";out.mkdir(parents=True,exist_ok=True)
@@ -64,9 +91,10 @@ def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
             try:
                 new=parse(cik,fetch(cik,agent),now.date())
                 if not new:raise ValueError("no_selected_facts")
-                if any(k in records and records[k]!=v for k,v in new.items()):raise ValueError("prior_fact_conflict")
-                records={**records,**new};last=iso(now)
-                write(dest,{"cik":cik,"taxonomy":"us-gaap","lastSuccess":last,"records":records,"notice":"As-filed facts; multiple fiscal periods and filing revisions retained. Not normalized standalone quarterly results."})
+                combined=merge_records(records,new)
+                collected_at=iso(now)
+                write(dest,{"cik":cik,"taxonomy":"us-gaap","lastSuccess":collected_at,"records":combined,"notice":"As-filed facts; multiple fiscal periods and filing revisions retained. Not normalized standalone quarterly results."})
+                records,last=combined,collected_at
                 state="ok"
             except Exception as e:
                 state="error:"+type(e).__name__
