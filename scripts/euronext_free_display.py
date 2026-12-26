@@ -26,11 +26,24 @@ def approved(policy,env):
     if env.get("STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED")=="true":
         raise ValueError("current display disabled")
     return True
+class ExpiredDisplayCandidates(ValueError):
+    """Every candidate passed scope/identity/timing/price; only age excluded it."""
+    def __init__(self,dates):
+        super().__init__("no eligible current display observations")
+        self.dates=sorted(dates)
+
+def christmas_hold(dates,now):
+    # Official Euronext 2026 business-day calendar: 24 Dec half day
+    # or closed by venue; 25 Dec all closed; 26?27 weekend.
+    # Never accept older batches or extend the 48 h display age.
+    return (now.date().isoformat() in {"2026-12-25","2026-12-26","2026-12-27"}
+            and bool(dates) and set(dates)<={"2026-12-23","2026-12-24"})
+
 def project(quotes,markets,inventory,now):
     checked(quotes,markets)
     records={r["id"]:r for r in inventory}
     if len(records)!=len(inventory):raise ValueError("duplicate inventory")
-    out=[]; seen=set()
+    out=[]; seen=set(); expired=[]
     for q in quotes:
         ident=q["listingId"]; mic=q["mic"]
         if ident in seen:raise ValueError("duplicate latest quote")
@@ -40,13 +53,17 @@ def project(quotes,markets,inventory,now):
         trade=ts(q["lastTradeAt"]);pub=ts(q["lastPublicationAt"])
         local=trade.astimezone(ZoneInfo(ZONES[mic])).date()
         if str(local)!=q["date"] or local>=now.astimezone(ZoneInfo(ZONES[mic])).date():continue
-        if not trade<=pub<=now-timedelta(minutes=15) or now-trade>timedelta(hours=48):continue
+        if not trade<=pub<=now-timedelta(minutes=15):continue
         price=str(Decimal(q["lastTradePrice"]))
         if not re.fullmatch(r"\d{1,12}(?:\.\d{1,12})?",price) or Decimal(price)<=0:raise ValueError("price")
+        if now-trade>timedelta(hours=48):
+            expired.append(q["date"]);continue
         out.append({"listingId":ident,"mic":mic,"currency":q["currency"],"price":price,
             "date":q["date"],"tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),
             "kind":CLASSIFICATION,"officialClose":False})
-    if not out:raise ValueError("no eligible current display observations")
+    if not out:
+        if expired and len(expired)==len(quotes):raise ExpiredDisplayCandidates(expired)
+        raise ValueError("no eligible current display observations")
     return {"schemaVersion":1,"source":"Euronext","sourceTerms":TERMS,
         "scope":"free_noncommercial_current_display","checkedAt":now.isoformat(),
         "maxTradeAgeHours":48,"maxSnapshotAgeHours":24,

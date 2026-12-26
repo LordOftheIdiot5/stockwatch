@@ -25,6 +25,20 @@ class Free(unittest.TestCase):
    self.assertNotIsInstance(failure.exception,a.ExpiredCandidates)
   with self.assertRaises(ValueError) as failure:a.project([],{ID:{"mic":"XHEL"}},monday)
   self.assertNotIsInstance(failure.exception,a.ExpiredCandidates)
+ def test_nordic_holiday_is_narrow_and_never_accepts_corrupt_source(self):
+  from unittest.mock import patch
+  known={ID:{"mic":"XHEL"}}
+  mapping={("FI0009000681","EUR"):{"listingId":ID,"mic":"XHEL"}}
+  now=datetime(2026,12,25,12,tzinfo=timezone.utc)
+  summary={"tradeDate":"2026-12-24","candidateListings":0}
+  with patch.object(a,"native_daily_candidates",return_value=([],summary)):
+   with self.assertRaises(a.NordicHolidayHold):a.collect_splits(mapping,known,now,lambda url:b"data")
+   with self.assertRaisesRegex(ValueError,"Nordic source has no candidates"):
+    a.collect_splits(mapping,known,now+timedelta(days=3),lambda url:b"data")
+  for bad in (dict(summary,tradeDate="2026-12-23"),dict(summary,invalidTimestamps=1)):
+   with patch.object(a,"native_daily_candidates",return_value=([],bad)):
+    with self.assertRaisesRegex(ValueError,"Nordic source has no candidates"):
+     a.collect_splits(mapping,known,now,lambda url:b"data")
  def test_no_pr_write(self):
   with self.assertRaises(ValueError):a.publish({},{"GITHUB_REF":"refs/pull/1/merge","GITHUB_EVENT_NAME":"pull_request"})
  def test_optional_eu_splits(self):

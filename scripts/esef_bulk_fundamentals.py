@@ -384,6 +384,18 @@ def coverage_review(state,issuers,inventory):
             "exclusions":dict(counts),"sourceRunStatus":state.get("runStatus"),"retryNotBefore":state.get("retryNotBefore"),
             "readbackVerified":True,"publicPublication":False,"consolidationVerified":False}
 
+def hold_receipt(prior,today,reason):
+    """Report only the verified prior private state; never call a hold a new acquisition."""
+    if reason not in {"source_hold","daily_attempt_already_recorded","completed_today","source_response_hold"}:
+        raise ValueError("hold reason")
+    as_of=iso_day(prior["asOf"])
+    accepted=prior["acceptedIssuers"]
+    if as_of>today or type(accepted) is not int or accepted<0:raise ValueError("hold evidence")
+    status=prior.get("runStatus")
+    return {"reason":reason,"checkedAt":today.isoformat(),"priorAsOf":as_of.isoformat(),
+            "priorAcceptedIssuers":accepted,"priorRunStatus":status if status in {"evaluated","rate_limited","rate_limit_cooldown","access_denied"} else "unknown",
+            "priorReadbackVerified":True,"newAcquisition":False,"publicPublication":False}
+
 def main():
     import os
     import boto3
@@ -412,14 +424,17 @@ def main():
         return
     today=datetime.now(timezone.utc).date()
     if prior.get("runStatus")=="access_denied" or (prior.get("retryNotBefore") and iso_day(prior["retryNotBefore"])>today):
-        print("ESEF_HOLD source_hold",flush=True)
+        print("ESEF_HOLD "+json.dumps(hold_receipt(prior,today,"source_hold")),flush=True)
         return
-    if prior.get("asOf")==today.isoformat() or not claim_day(client,today):
-        print("ESEF_HOLD daily_attempt_already_recorded",flush=True)
+    if prior.get("asOf")==today.isoformat():
+        print("ESEF_HOLD "+json.dumps(hold_receipt(prior,today,"completed_today")),flush=True)
+        return
+    if not claim_day(client,today):
+        print("ESEF_HOLD "+json.dumps(hold_receipt(prior,today,"daily_attempt_already_recorded")),flush=True)
         return
     result=collect(reference_issuers(client),today,a.max_issuers,prior=prior)
     if result["runStatus"] in ("rate_limit_cooldown","access_denied") and not result.get("attemptedIssuers"):
-        print("ESEF_HOLD "+json.dumps({"runStatus":result["runStatus"],"retryNotBefore":result.get("retryNotBefore")}),flush=True)
+        print("ESEF_HOLD "+json.dumps(hold_receipt(prior,today,"source_response_hold")|{"runStatus":result["runStatus"],"retryNotBefore":result.get("retryNotBefore")}),flush=True)
         return
     if not result["acceptedIssuers"]:raise ValueError("no usable annual fundamentals")
     key=archive(client,result)
