@@ -20,6 +20,21 @@ class ExpiredCandidates(ValueError):
         self.count=count
         self.dates=sorted(dates)
 
+class NordicHolidayHold(ValueError):
+    """Validated source batch dated on an officially closed Nordic session."""
+    def __init__(self,source_date):
+        super().__init__("Nordic market closed; no current publication")
+        self.source_date=source_date
+
+def nordic_holiday_hold(summary,now):
+    # Aquis Markets 2026 Trading Calendar (updated 25 Nov 2025).
+    # All four OTH Nordic markets closed 24 and 25 December 2026.
+    # Restrict to this verified window; no assumption about future calendars.
+    return (now.date().isoformat() in {"2026-12-25","2026-12-26","2026-12-27"}
+            and summary.get("tradeDate")=="2026-12-24"
+            and summary.get("candidateListings")==0
+            and not any(summary.get(k,0) for k in ("invalidTimestamps","invalidPriceOrQuantity","conflictingTradeReferences","ambiguousLatestListings")))
+
 def project(rows,known,now):
     if now.tzinfo is None or now.utcoffset()!=timedelta(0):raise ValueError("UTC required")
     out=[];seen=set();expired=0;dates=set()
@@ -79,7 +94,9 @@ def collect_splits(mapping,known,now,fetch=acquire):
             if split=="OTH":date=summary["tradeDate"]
             elif summary["tradeDate"]!=date:raise ValueError("split session mismatch")
             if any(r["listingId"] in seen or r["mic"] not in mics for r in quotes):raise ValueError("split identity conflict")
-            if split=="OTH" and not quotes:raise ValueError("Nordic source has no candidates")
+            if split=="OTH" and not quotes:
+                if nordic_holiday_hold(summary,now):raise NordicHolidayHold(summary["tradeDate"])
+                raise ValueError("Nordic source has no candidates")
             seen.update(r["listingId"] for r in quotes);rows.extend(quotes)
             stats[split]={"status":"ok","bytes":size,"mapped":len(subset),"rows":len(quotes),"tradeDate":summary["tradeDate"],"missingBaseline":sum(not known[r["listingId"]].get("priceDate") for r in quotes)}
         except (ValueError,OSError,ArithmeticError) as exc:
@@ -96,7 +113,10 @@ def main():
     inv=load(inv)
     fixed=json.loads((ROOT/"scripts/nasdaq_official_csv_targets.json").read_text())["records"]
     mapping,known=targets(inv,fixed,private_records(now))
-    rows,summary=collect_splits(mapping,known,now)
+    try:rows,summary=collect_splits(mapping,known,now)
+    except NordicHolidayHold as exc:
+        print("AQUIS_CURRENT "+json.dumps({"status":"market_closed_no_publication","sourceDate":exc.source_date,"eligible":0,"snapshotReadback":False,"publicationAccepted":False,"publicWebsiteReadback":False}),flush=True)
+        return
     print("AQUIS_SPLITS "+json.dumps(summary,sort_keys=True),flush=True)
     try:snapshot=project(rows,known,now)
     except ExpiredCandidates as exc:

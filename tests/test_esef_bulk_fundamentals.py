@@ -162,6 +162,16 @@ class ESEFTests(unittest.TestCase):
         self.assertEqual(m.reconcile_references(inv,[{"group":"euronext","records":[a]}]),{})
         self.assertEqual(m.reconcile_references(inv,[{"group":"nordic","records":[a|{"pricePublicationAllowed":True}]}]),{})
 
+    def test_hold_preserves_prior_evidence_without_claiming_new_data(self):
+        prior={"asOf":"2026-12-24","acceptedIssuers":5,"runStatus":"evaluated","profiles":[{"private":"not logged"}]}
+        hold=m.hold_receipt(prior,date(2026,12,26),"daily_attempt_already_recorded")
+        self.assertEqual(hold["priorAsOf"],"2026-12-24")
+        self.assertTrue(hold["priorReadbackVerified"])
+        self.assertFalse(hold["newAcquisition"])
+        self.assertFalse(hold["publicPublication"])
+        self.assertNotIn("profiles",hold)
+        with self.assertRaises(ValueError):m.hold_receipt(prior,date(2026,12,23),"source_hold")
+
     def test_persistent_daily_claim(self):
         day=date(2026,12,2)
         with patch.object(m,"immutable_put",side_effect=["created","already_present"]) as put:

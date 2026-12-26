@@ -46,9 +46,16 @@ jobs:
           hits=set(result["matchedListingIds"])
           print("OSLO_SEGMENT_MATCH "+json.dumps({"targets":len(rows),"matched":len(hits),"byMic":{mic:sum(r["id"] in hits for r in rows if r["mic"]==mic) for mic in ("XOSL","MERK","XOAS")},"observationDates":result["matchedTradingDates"],"quotesPublished":0}))
           from euronext_price_stage import stage
-          from euronext_free_display import project
+          from euronext_free_display import project,ExpiredDisplayCandidates,christmas_hold
           staged,stats=stage(raw,expected)
-          snapshot=project(staged,[{"market":"OSL","sourceSha256":hashlib.sha256(raw).hexdigest(),"eligibleListings":len(rows)}],base,datetime.now(timezone.utc))
+          now=datetime.now(timezone.utc)
+          try:
+              snapshot=project(staged,[{"market":"OSL","sourceSha256":hashlib.sha256(raw).hexdigest(),"eligibleListings":len(rows)}],base,now)
+          except ExpiredDisplayCandidates as exc:
+              if not christmas_hold(exc.dates,now):raise
+              assert staged and hits,"No verified Oslo observations"
+              print("OSLO_SEGMENT_HOLIDAY_HOLD "+json.dumps({"targets":len(rows),"staged":len(staged),"eligible":0,"dates":exc.dates,"published":0}))
+              sys.exit(0)
           print("OSLO_SEGMENT_ELIGIBILITY "+json.dumps({"targets":len(rows),"staged":len(staged),"eligible":len(snapshot["rows"]),"byMic":dict(Counter(r["mic"] for r in snapshot["rows"])),"dates":dict(Counter(r["date"] for r in snapshot["rows"])),"quarantined":stats["quarantined"],"published":0}))
           assert snapshot["rows"],"No eligible Oslo observations"
           PY

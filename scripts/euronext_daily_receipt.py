@@ -65,6 +65,16 @@ def retain_internal(client,quotes,markets):
         raise ValueError("more than one daily observation per listing")
     return archive(client,quotes,markets)
 
+def display_current_or_holiday_hold(client,quotes,markets,inventory,now):
+    from euronext_free_display import project,publish_current,ExpiredDisplayCandidates,christmas_hold
+    try:snapshot=project(quotes,markets,inventory,now)
+    except ExpiredDisplayCandidates as exc:
+        if not christmas_hold(exc.dates,now):raise
+        return {"displayStatus":"holiday_expired_no_publication","sourceDates":exc.dates,
+                "displaySnapshotReadbackVerified":False,"currentDisplayRows":0,
+                "publicWebsiteReadbackVerified":False,"publicationAccepted":False}
+    return publish_current(client,snapshot)
+
 def main():
     import boto3
     from botocore.config import Config
@@ -105,7 +115,7 @@ def main():
         retain=lambda quotes,markets:retain_internal(client,quotes,markets)
     display=None
     if args.publish_free_current:
-        display=lambda quotes,markets:publish_current(client,project(quotes,markets,inventory,datetime.now(timezone.utc)))
+        display=lambda quotes,markets:display_current_or_holiday_hold(client,quotes,markets,inventory,datetime.now(timezone.utc))
     result=inspect(queue,ids,retain=retain,latest_only=True,display=display)
     if not result["ephemeralDatedObservations"]:raise ValueError("no daily observations")
 if __name__=="__main__":

@@ -59,3 +59,26 @@ class WeeklyRenewal(unittest.TestCase):
         self.assertIn("cron: '40 3 * * 1'",wf)
         self.assertIn("euronext_daily_receipt.py --retain-internal-daily",wf)
         self.assertNotIn("--publish-free-current",wf)
+
+class ChristmasHold(unittest.TestCase):
+    def test_expired_valid_batch_holds_without_storage_write(self):
+        from datetime import datetime,timezone
+        from unittest.mock import Mock
+        import euronext_free_display as d
+        from euronext_daily_receipt import display_current_or_holiday_hold
+        q={"listingId":"ref:XOSL:EXAMPLE","mic":"XOSL","currency":"NOK","date":"2026-12-23",
+           "lastTradePrice":"10.25","lastTradeAt":"2026-12-23T15:25:00+00:00",
+           "lastPublicationAt":"2026-12-23T15:25:01+00:00","observedEligibleTrades":1,
+           "classification":d.CLASSIFICATION,"officialClose":False,"publicPublicationAllowed":False,
+           "historicalRetentionApproved":False}
+        markets=[{"market":"OSL","sourceSha256":"a"*64,"eligibleListings":1}]
+        inv=[{"id":q["listingId"],"mic":"XOSL","priceDate":None}]
+        now=datetime(2026,12,26,13,tzinfo=timezone.utc)
+        client=Mock()
+        hold=display_current_or_holiday_hold(client,[q],markets,inv,now)
+        self.assertEqual(hold["displayStatus"],"holiday_expired_no_publication")
+        self.assertFalse(hold["publicationAccepted"])
+        client.put_object.assert_not_called()
+        for bad,when in (([],now),([q],datetime(2026,12,28,13,tzinfo=timezone.utc)),([dict(q,lastTradePrice="0")],now)):
+            with self.assertRaises(ValueError):display_current_or_holiday_hold(client,bad,markets,inv,when)
+        client.put_object.assert_not_called()
