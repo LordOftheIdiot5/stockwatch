@@ -2,6 +2,34 @@
    No provider calls. No fabricated locations, values or geographic routes. */
 (()=>{'use strict';
 const wrap=$('map').parentElement, flat=$('map'), toolbar=document.querySelector('.toolbar');
+// A compact first view. All original controls remain available from the keyboard.
+if(HOME || matchMedia('(max-width:760px)').matches) {
+ const style=document.createElement('style');
+ style.textContent=[
+  'body.nordl-simple .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
+  'body.nordl-simple .toolbar .searchwrap{flex:1 1 130px;min-width:0}',
+  'body.nordl-simple .toolbar .searchwrap input{width:100%;min-height:44px}',
+  '.map-options{min-height:44px;padding:0 12px;color:#dcfff8;background:#103b40;border:1px solid #347574;border-radius:9px;cursor:pointer}',
+  'body.nordl-simple .toolbar>:not(.searchwrap,.map-options),body.nordl-simple .flow-controls,body.nordl-simple .market-head,body.nordl-simple .work>.panel>.panelhead{display:none!important}',
+  'body.nordl-simple .mapwrap.globe-mode{height:clamp(340px,51vw,650px)}',
+  '.directory-note{font-size:12px;line-height:1.55;color:#bed3e5;padding:6px 4px 10px}'
+ ].join(' ');
+ document.head.append(style);
+ const button=document.createElement('button');
+ button.type='button';button.className='map-options';
+ const setOpen=open=>{
+   button.textContent=open?'Hide filters':'Filters';
+   button.setAttribute('aria-expanded',String(open));
+   document.body.classList.toggle('nordl-simple',!open);
+ };
+ button.onclick=()=>setOpen(button.getAttribute('aria-expanded')!=='true');
+ toolbar.querySelector('.searchwrap').after(button);
+ setOpen(false);
+ const note=document.createElement('div');
+ note.className='directory-note';
+ note.textContent=countLabel+' · '+edges.length+' relationships · '+evidenceLabel+'. Exchange locations only.';
+ toolbar.after(note);
+}
 const mode=document.createElement('select');mode.id='projectionMode';mode.setAttribute('aria-label','Map projection');mode.innerHTML='<option value="globe">3D globe</option><option value="flat">Flat atlas</option>';toolbar.insertBefore(mode,$('basemap'));
 const stage=document.createElement('div');stage.id='globeStage';stage.innerHTML='<canvas id="globeCanvas" aria-hidden="true"></canvas><svg id="globeOverlay" role="group" aria-label="Rotatable globe, exchange clusters and disclosed relationships"></svg><div class="globe-caption"><span class="globe-tag">HISTORICAL IMAGERY · REAL SUN POSITION</span><span id="globeHint">Drag to rotate · scroll to zoom</span></div><div id="globeEvidence" class="globe-evidence" hidden></div>';
 wrap.insertBefore(stage,flat);const overlay=$('globeOverlay'), canvas=$('globeCanvas');
@@ -24,7 +52,7 @@ function amountText(a){if(!a)return 'Not disclosed in retained evidence';const [
 function anchorStatus(e){const a=byId.get(entities[e.source].key),c=byId.get(entities[e.target].key);const from=a&&cityOf(a),to=c&&cityOf(c);if(!cities[from]||!cities[to])return {label:'Location unavailable',from,to};if(from===to)return {label:'Same exchange · no geographic arc',from,to};return {label:'Exchange proxy · arc eligible',from,to};}
 function linkedToSelected(e){return hasSelection&&(entities[e.source].key===state.selected||entities[e.target].key===state.selected)}
 function viewRelationship(e){const a=anchorStatus(e);if(!cities[a.from]||!cities[a.to])return;const v=pointOn(world(...cities[a.from]),world(...cities[a.to]),.5);go(Math.atan2(v[1],v[0])/D,Math.asin(clamp(v[2],-1,1))/D,1.05);}
-function sourceRow(e){const m=metaFor(e),a=anchorStatus(e),[label,c]=KIND[kind(e)],amount=m?.amount;return `<article class="v8-evidence-row" style="--edge-color:${c}"><div class="v8-evidence-type"><span>${esc(label)}</span><span>${esc(e.date)}</span></div><div class="v8-parties"><button data-edge-company="${esc(entities[e.source].key)}">${esc(name(e.source))}</button><span>→</span><button data-edge-company="${esc(entities[e.target].key)}">${esc(name(e.target))}</button></div><h4>${esc(e.subject)}</h4><div class="v8-meta"><span>Disclosure status</span><b>${esc(title(e.status))}</b><span>Reported value</span><b>${esc(amountText(amount))}</b>${amount?`<span>Value basis</span><b>${esc(title(amount[3]))}</b>`:''}<span>Location status</span><b>${esc(a.label)}</b></div><p class="subnote">${esc(m?.locator||'Original retained disclosure')} · Reported evidence, not verified realized cash flow.</p><div class="v8-evidence-actions"><a target="_blank" rel="noopener noreferrer" href="${esc(e.url)}">Original disclosure ↗</a>${cities[a.from]&&cities[a.to]?`<button data-edge-view="${e.id}">View endpoints</button>`:''}</div></article>`}
+function sourceRow(e){const m=metaFor(e),a=anchorStatus(e),[label,c]=KIND[kind(e)],amount=m?.amount;return `<article class="v8-evidence-row" style="--edge-color:${c}"><div class="v8-evidence-type"><span>${esc(label)}</span><span>${esc(e.date)}</span></div><div class="v8-parties"><button data-edge-company="${esc(entities[e.source].key)}">${esc(name(e.source))}</button><span>→</span><button data-edge-company="${esc(entities[e.target].key)}">${esc(name(e.target))}</button></div><h4>${esc(e.subject)}</h4>${e.conditions?'<p>'+esc(e.conditions)+'</p>':''}<div class="v8-meta"><span>Disclosure status</span><b>${esc(title(e.status))}</b><span>Reported value</span><b>${esc(amountText(amount))}</b>${amount?`<span>Value basis</span><b>${esc(title(amount[3]))}</b>`:''}<span>Location status</span><b>${esc(a.label)}</b></div><p class="subnote">${esc(e.locator||m?.locator||'Original retained disclosure')} · Reported evidence, not verified realized cash flow.</p><div class="v8-evidence-actions"><a target="_blank" rel="noopener noreferrer" href="${esc(e.url)}">Original disclosure ↗</a>${cities[a.from]&&cities[a.to]?`<button data-edge-view="${e.id}">View endpoints</button>`:''}</div></article>`}
 const ledger=!HOME?document.createElement('section'):null;if(ledger){ledger.className='panel v8-ledger';ledger.innerHTML='<div class="panelhead"><div><div class="label">Source-linked intelligence</div><h2>Relationship evidence</h2></div><span id="v8LedgerCount" class="muted"></span></div><div class="v8-ledger-controls"><input id="edgeSearch" type="search" placeholder="Filter counterparties, products or disclosures…" aria-label="Search relationship evidence"><button id="allEvidence">All retained evidence</button></div><div id="v8LedgerRows" class="v8-ledger-rows"></div><p class="subnote v8-ledger-foot">One disclosure reference per row; multiple references may concern the same companies. Unknown locations stay in the evidence list. Values are not summed or used as weights.</p>';document.querySelector('#materialPanel').before(ledger);$('edgeSearch').oninput=renderLedger;$('allEvidence').onclick=()=>{state.flowScope='all';state.links=true;$('flowScope').value='all';$('links').setAttribute('aria-pressed','true');typeFilter=direction='all';kindSelect.value=dirSelect.value='all';$('edgeSearch').value='';drawMap();};ledger.addEventListener('click',ev=>{let b=ev.target.closest('[data-evidence-id]');if(!b)return;const e=edges.find(x=>x.id===Number(b.dataset.evidenceId));if(!e)return;lastEvidenceTrigger=b;if(!isGlobe)setMode('globe');showEvidence([e]);stage.scrollIntoView({block:'start',behavior:'instant'});});}
 let ledgerCache='';function renderLedger(){if(!ledger)return;const q=$('edgeSearch').value.trim().toLowerCase(),list=edges.filter(scoped).filter(e=>[name(e.source),name(e.target),e.subject,e.status,e.date].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||a.id-b.id);const k=list.map(e=>e.id).join(',');if(k===ledgerCache&&$('v8LedgerRows').children.length)return;ledgerCache=k;$('v8LedgerCount').textContent=`${list.length} of ${edges.length} references`;$('v8LedgerRows').innerHTML=list.length?list.map(e=>{const [label,c]=KIND[kind(e)];return `<button class="v8-ledger-row" data-evidence-id="${e.id}" style="--edge-color:${c}"><span class="v8-row-dot"></span><span><b>${esc(name(e.source))} → ${esc(name(e.target))}</b><small>${esc(e.subject)}</small></span><span class="v8-row-tail"><small>${esc(label)}</small><small>${esc(e.date)} · ${esc(anchorStatus(e).label)}</small></span><span aria-hidden="true">›</span></button>`}).join(''):'<p class="muted">No matching disclosed relationships. Adjust the filters or choose All retained evidence.</p>';}
 

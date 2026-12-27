@@ -43,7 +43,8 @@
   };
 
   function get(name) {
-    return fetch(base + name, { cache: "no-cache" }).then(function (r) {
+    return fetch(base + name, { cache: "no-cache",
+      signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined }).then(function (r) {
       if (!r.ok) throw new Error(name + " " + r.status);
       return r.json();
     });
@@ -118,6 +119,100 @@
     return { source: "data/onboarding-registry.json", generation: g.generation, signed: !!g.signed, additions: adds };
   }
 
+  // Match a company by its published identifiers only. Preserve the map key for
+  // registered listings so stored deep links and the price matcher keep working.
+  function directory(data, d, registry, raw) {
+    if (!registry || raw.signed !== true || d?.schema !== 1 || !Number.isSafeInteger(d.generation) ||
+        d.generation !== registry.generation || d.coverage?.generation !== d.generation ||
+        !/^[a-f0-9]{64}$/.test(d.payloadHash) || raw.payloadHash !== d.payloadHash ||
+        !Array.isArray(d.companies) || !d.companies.length || d.companies.length !== d.coverage.total) return;
+    const previous = new Map(data.records.map(r => [r.id, r]));
+    const active = new Set(registry.additions.map(r => r.id));
+    const records = [], ids = new Map(), companies = new Set(), used = new Set();
+    const valid = k => typeof k === 'string' && /^[A-Za-z0-9][A-Za-z0-9_:. /&-]{0,150}$/.test(k)
+      && !Object.hasOwn(Object.prototype,k);
+    let unlisted = 0;
+    for (const c of d.companies) {
+      if (!valid(c?.id) || companies.has(c.id) || typeof c.name !== 'string' || !c.name.trim() ||
+          !Array.isArray(c.members) || !Array.isArray(c.listingIds) ||
+          c.members.some(k => !active.has(k) || used.has(k))) return;
+      companies.add(c.id);
+      for (const key of c.members) used.add(key);
+      const privateCompany = c.kind === 'unlisted';
+      if (privateCompany) {
+        if (c.listingIds.length) return;
+        unlisted++;
+      } else if (c.kind !== 'listed' || !c.listingIds.includes(c.id)) return;
+      for (const listing of privateCompany ? [c.id] : c.listingIds) {
+        if (!valid(listing)) return;
+        // Multiple share classes may have different venues. Keep each listing
+        // key as published instead of assigning the first member's exchange.
+        const single = c.listingIds.length <= 1;
+        const member = single && listing === c.id && c.members.length === 1 ? c.members[0] : null;
+        const key = member || listing;
+        const old = previous.get(key) || previous.get(listing === 'CDLR.OL' ? 'CADLR.OL' : listing);
+        for (const alias of new Set([key, listing, ...(single && listing === c.id ? c.members : [])])) {
+          if (ids.has(alias)) return;
+          ids.set(alias, key);
+        }
+        records.push({id:key, company:c.id, listing, name:listing === c.id ? c.name : old?.name || c.name,
+          kind:c.kind, cohort:'published directory', sector:c.sector || old?.sector || 'Unclassified',
+          venue:privateCompany ? 'Unlocated' : old?.venue || (c.mic && listing === c.id ? EXTRA_VENUES[c.mic] || c.mic : 'Unlocated')});
+      }
+    }
+    if (used.size !== active.size || unlisted !== d.coverage.unlisted ||
+        companies.size - unlisted !== d.coverage.listed) return;
+    if (ids.has('CDLR.OL') && !ids.has('CADLR.OL')) ids.set('CADLR.OL', ids.get('CDLR.OL'));
+    data.records = records;
+    data.directory = {ids, total:companies.size, unlisted, generation:d.generation};
+  }
+
+  // This public feed carries reviewed disclosures. Never infer the absence
+  // of a holding from a missing row or draw a private lead as a transaction.
+  function disclosures(data, graph) {
+    const day = value => typeof value === 'string' && DAY.test(value) &&
+      Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
+    const safe = row => row && !row.candidate && !row.private && !row.pending && !row.needsReview &&
+      !row.reviewRequired && !row.privateLead && !row.unverified && !row.restricted && !row.reviewOnly && row.approved !== false &&
+      row.reviewed !== false && row.public !== false && (!row.visibility || row.visibility === 'public');
+    if (!safe(graph) || graph.schemaVersion !== 1 || !day(graph.compiledOn) ||
+        graph.compiledOn < '2026-11-18' || !Array.isArray(graph.entities) ||
+        !Array.isArray(graph.relationships) || !graph.relationships.length) return;
+    const ids = data.directory?.ids || new Map(data.records.map(r => [r.id,r.id]));
+    const entities = Object.create(null), edges = [], keys = new Set(), seen = new Set();
+    for (const row of graph.entities) {
+      if (!safe(row) || typeof row.id !== 'string' || !/^[a-z0-9-]+$/.test(row.id) || entities[row.id] ||
+          typeof row.name !== 'string' || !row.name.trim()) return;
+      const matches = new Set([row.memberId, row.profileId, row.listingId, 'listing:'+row.listingId]
+        .map(k => ids.get(k)).filter(Boolean));
+      if (matches.size > 1) return;
+      const listing = [...matches][0] || null;
+      if (listing && keys.has(listing)) return;
+      if (listing) keys.add(listing);
+      entities[row.id] = {id:row.id, name:row.name, listing};
+    }
+    // Existing spotlights reference these IDs. Reject incomplete graph downloads.
+    if (Object.keys(data.entities).some(id => !entities[id])) return;
+    const types = new Set(['service_contract','supplies','supply_contract','partnership','acquisition',
+      'asset_transfer','equity_investment','financing','debt_repayment','arrangement']);
+    for (const row of graph.relationships) {
+      if (!types.has(row?.type)) return;
+      if (!safe(row) || row.evidenceStatus !== 'issuer_disclosed' || row.actualCashFlow !== false ||
+          !entities[row.from] || !entities[row.to] || row.from === row.to ||
+          !day(row.disclosedOn) || !day(row.reviewedOn) || row.disclosedOn > row.reviewedOn ||
+          row.reviewedOn > graph.compiledOn || !/^https:\/\/[^/\s]+\/\S+$/i.test(row.sourceUrl) ||
+          ![row.id,row.status,row.type,row.subject,row.sourceLocator].every(x=>typeof x==='string' && x.trim()) ||
+          seen.has(row.id)) return;
+      seen.add(row.id);
+      edges.push({id:edges.length, source:row.from, target:row.to, type:row.type, subject:row.subject,
+        status:row.status, date:row.disclosedOn, url:row.sourceUrl, locator:row.sourceLocator,
+        conditions:typeof row.conditions === 'string' ? row.conditions : ''});
+    }
+    data.edges = edges;
+    data.entities = entities;
+    data.compiled = graph.compiledOn;
+  }
+
   function note(p, r) {
     var foot = document.querySelector(".sourcefoot details");
     if (!foot) return;
@@ -155,15 +250,22 @@
 
   Promise.all([
     get("signals.json").then(prices).catch(function () { return null; }),
-    get("onboarding-registry.json").then(registry).catch(function () { return null; }),
+    get("onboarding-registry.json").then(raw => ({raw, parsed:registry(raw)})).catch(function () { return null; }),
     get("cboe-eod-closes-v1.json").catch(function () { return null; }),
-    get("marketstack-closes-v1.json").catch(function () { return null; })
+    get("marketstack-closes-v1.json").catch(function () { return null; }),
+    get("company-directory-v1.json").catch(() => null),
+    get("company-relationships.json").catch(() => null)
   ]).then(function (r) {
     fill(r[0], r[2], "Cboe");
     fill(r[0], r[3], "Marketstack");
     if (r[0]) window.NORDL_PRICES_LIVE = r[0];
-    if (r[1]) window.NORDL_REGISTRY_LIVE = r[1];
+    const pair = r[1];
+    if (pair) window.NORDL_REGISTRY_LIVE = pair.parsed;
+    window.NORDL_SYNC_MAP = data => {
+      if (pair && r[4]) directory(data, r[4], pair.parsed, pair.raw);
+      if (r[5]) disclosures(data, r[5]);
+    };
     start();
-    note(r[0], r[1]);
+    note(r[0], pair?.parsed);
   });
 })();

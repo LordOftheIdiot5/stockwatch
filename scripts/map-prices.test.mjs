@@ -14,7 +14,7 @@ const LIVE = fs.readFileSync(path.join(map, "live.js"), "utf8");
 // map.js up to the page itself: the snapshot, the company and price hooks and their labels.
 const MAP = fs.readFileSync(path.join(map, "map.js"), "utf8").split("\nconst $=id=>")[0];
 const FILES = ["signals.json", "onboarding-registry.json", "cboe-eod-closes-v1.json", "marketstack-closes-v1.json"];
-const NAMES = ["company-directory-v1.json", "instrument-directory.json"];   // names by ISIN, and by FIGI or exchange and ticker
+const NAMES = ["company-relationships.json", "company-directory-v1.json", "instrument-directory.json"];   // names by ISIN, and by FIGI or exchange and ticker
 
 // Real names that share no word: map record -> the other name. Add one only after checking that it is the same company.
 const SAME_COMPANY = { "ref:XETR:BMW": ["BAYERISCHE MOTOREN WERKE AG"], "ref:XSTO:HM B": ["HENNES & MAURITZ AB-B SHS"],
@@ -56,7 +56,7 @@ async function run(files) {
   const box = vm.createContext({ window, document, fetch, Event: class {}, console });
   vm.runInContext(LIVE, box);
   await done;
-  vm.runInContext(MAP + "\n;globalThis.out={prices:DATA.prices,ids:DATA.records.map(r=>r.id),names:Object.fromEntries(DATA.records.map(r=>[r.id,r.name])),move:NORDL_MOVE};", box);
+  vm.runInContext(MAP + "\n;globalThis.out={prices:DATA.prices,ids:DATA.records.map(r=>r.id),names:Object.fromEntries(DATA.records.map(r=>[r.id,r.name])),move:NORDL_MOVE,dir:DATA.directory,entities:DATA.entities,edges:DATA.edges,compiled:DATA.compiled};", box);
   return { ...box.out, lost: [...(window.NORDL_UNPLACED || ["the live prices were not used"])], find: window.NORDL_PRICE_RECORD };
 }
 
@@ -123,6 +123,20 @@ test("published data: every price reaches a company", { skip: process.env.MAP_DA
     } else files[f] = JSON.parse(fs.readFileSync(path.join(from, f), "utf8"));
   }));
   const r = await run(files);
+  const directory = files["company-directory-v1.json"];
+  const graph = files["company-relationships.json"];
+  assert.equal(r.dir?.total,directory.companies.length);
+  assert.equal(r.dir.unlisted,directory.coverage.unlisted);
+  assert.equal(r.ids.length,directory.companies.reduce((n,c)=>n+(c.listingIds.length||1),0));
+  assert.equal(new Set(r.ids).size,r.ids.length);
+  assert.equal(r.compiled,graph.compiledOn);
+  assert.equal(r.edges.length,graph.relationships.length);
+  assert.equal(r.dir.ids.get("AHR.XTSX"), "listing:XTSX:AHR");
+  assert.equal(r.dir.ids.get("CADLR.OL"),"CDLR.OL");
+  assert.ok(r.ids.includes("unlisted:1x"));
+  assert.equal(r.entities.cadeler.listing,"CDLR.OL");
+  assert.equal(r.entities.equinor.listing,"ref:XOSL:EQNR");
+  console.log("directory",r.dir.total,r.ids.length,"records",r.edges.length,"disclosures");
   console.log("prices on the map: " + Object.keys(r.prices).length);
   assert.deepEqual(r.lost, [], "prices that reach no company on the map: " + r.lost.join(", "));
   const { wrong, count } = wrongNames(r, files);
@@ -132,4 +146,45 @@ test("published data: every price reaches a company", { skip: process.env.MAP_DA
   // corrections the Stockwatch registry has published for companies already on the map
   const fixed = (files["onboarding-registry.json"].listingRevision?.rows || []).filter(x => r.names[x.id] && !same(x.id, r.names[x.id], x.name));
   assert.deepEqual(fixed.map(x => `${x.id}: ${x.name} / ${r.names[x.id]}`), [], "names corrected in the registry but not on the map");
+});
+
+function sampleDirectory(){
+  const payloadHash = "a".repeat(64);
+  return example([],{
+    "onboarding-registry.json":{schema:1,generation:7,signed:true,payloadHash,added:[added("listing:XNYS:NET","XNYS")]},
+    "company-directory-v1.json":{schema:1,generation:7,payloadHash,coverage:{generation:7,total:2,listed:1,unlisted:1},
+      companies:[{id:"NET",kind:"listed",name:"New issuer",listingIds:["NET","NET-B"],members:["listing:XNYS:NET"]},
+        {id:"unlisted:example",name:"Private issuer",kind:"unlisted",members:[],listingIds:[]}]}
+  });
+}
+test("a new admission, two share classes and a private issuer retain distinct counts",async()=>{
+  const r=await run(sampleDirectory());
+  assert.equal(r.dir.total,2);
+  assert.equal(r.dir.unlisted,1);
+  assert.equal(r.ids.length,3);
+  assert.equal(r.dir.ids.get("NET"),"NET");
+  assert.equal(r.dir.ids.get("NET-B"),"NET-B");
+  assert.equal(r.dir.ids.has("listing:XNYS:NET"),false);
+  assert.ok(r.ids.includes("unlisted:example"));
+});
+test("reject stale, mismatched, duplicate and disabled membership before using a directory",async()=>{
+  for(const change of [d=>d.generation--,d=>d.payloadHash="b".repeat(64),d=>d.companies[0].listingIds.push("NET"),
+    (d,r)=>r.added[0].status="paused",d=>d.coverage.total++,d=>d.companies[1].members.push("entity:GB:0")]){
+    const files=sampleDirectory();
+    change(files["company-directory-v1.json"],files["onboarding-registry.json"]);
+    const r=await run(files);
+    assert.equal(r.dir,undefined);
+    assert.ok(!r.ids.includes("unlisted:example"));
+  }
+});
+test("private, unreviewed and invalid evidence never enters the public dataset",async()=>{
+  const graph=await run(example([]));
+  const entities=Object.values(graph.entities);
+  const edge={id:"test",from:"nvidia",to:"tsmc",type:"partnership",subject:"Reviewed",status:"historical",
+    evidenceStatus:"issuer_disclosed",actualCashFlow:false,sourceLocator:"Test",sourceUrl:"https://example.org/disclosure",
+    disclosedOn:"2026-10-10",reviewedOn:"2026-12-01"};
+  const read=changes=>run(example([],{"company-relationships.json":{schemaVersion:1,compiledOn:"2026-12-01",entities,relationships:[{...edge,...changes}]}}));
+  assert.equal((await read({})).compiled,"2026-12-01");
+  for(const bad of [{to:"absent"},{type:"unknown"},{candidate:true},{reviewRequired:true},{private:true},{pending:true},{sourceUrl:"javascript:void(0)"},{reviewedOn:"2026-02-31"},{evidenceStatus:"lead"}])
+    assert.equal((await read(bad)).compiled,undefined);
 });

@@ -89,9 +89,18 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
     }
     const night = structuredClone(signals), session = night.marketComparisonDate;
     night.companies.forEach(c => { if (c.priceStatus === "reported") c.priceStatus = "retained"; });
-    const same = night.companies.find(c => c.priceStatus === "retained" && !c.mic && c.date === session && c.changePct && c.sessionComplete !== false);
-    const old = night.companies.find(c => c.priceStatus === "retained" && !c.mic && c !== same);
-    Object.assign(old, {date: "2026-11-19", close: 1.13, changePct: -2.42});
+    // A holiday comparison date may have no reported closes at all. Build
+    // both scenarios in this browser fixture only, keeping real map identities.
+    assert.match(session, /^\d{4}-\d{2}-\d{2}$/);
+    const retained = night.companies.filter(c => c.priceStatus === "retained" && !c.mic && c.close > 0);
+    const same = retained.find(c => c.date === session && Number.isFinite(c.changePct) && c.sessionComplete !== false)
+      || retained.find(c => Number.isFinite(c.changePct) && c.sessionComplete !== false);
+    assert.ok(same, "expected a dated completed price for the overnight scenario");
+    const old = retained.find(c => c.ticker !== same.ticker);
+    assert.ok(old, "expected a second distinct company to check a past close");
+    Object.assign(same, {date: session, sessionComplete: true, changePct: same.changePct || 1.25});
+    const earlier = new Date(Date.parse(session) - 7 * 86400000).toISOString().slice(0, 10);
+    Object.assign(old, {date: earlier, close: 1.13, changePct: -2.42});
     const cboe = await (await fetch(BASE + "/data/cboe-eod-closes-v1.json")).json();
     for (const width of [1200, 390]) {
       const map = await browser.newPage({viewport: {width, height: 900}}), errors = [];
@@ -106,7 +115,9 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
       const seen = [];
       for (const [id, when] of [[old.ticker, old.date], ...(kept ? [[kept.listingId, kept.date + " Cboe"]] : [])]) {
         assert.equal(got.prices[id] && got.prices[id].change, null, "a past price has no change: " + id);
-        const text = await map.evaluate(x => { state.selected = x; renderDetail(); return [...document.querySelectorAll(".price")].map(e => e.parentElement.textContent).join(" "); }, id);
+        const text = await map.evaluate(x => { state.selected = x; renderDetail(); // Related companies can have valid returns. Inspect the selected company's own quote and change line.
+          const price = document.querySelector("#detail .price");
+          return price.textContent + " " + price.nextElementSibling.textContent; }, id);
         assert.match(text, /Last saved price/, id + ": " + text.slice(0, 200));
         assert.ok(text.includes(when + " close"), "date missing: " + text.slice(0, 200));
         assert.ok(!/\d\.\d\d%/.test(text), "a past price must not show a change: " + text.slice(0, 200));
