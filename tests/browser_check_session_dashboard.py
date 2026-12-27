@@ -37,6 +37,17 @@ def run(browser, width):
         page.evaluate("document.documentElement.style.zoom='200%'")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         page.evaluate("document.documentElement.style.zoom=''")
+    assert page.locator(".sw2-top form[role=search]").count() == 1
+    assert page.locator(".sw2-top-logo").is_visible()
+    assert page.locator(".market-primary").is_visible() == (width > 760)
+    assert page.locator("#sw2-fresh").is_visible()
+    assert "Price date" in page.locator("#sw2-breadth .sw2-kpi-foot").inner_text()
+    if width <= 760:
+        assert page.locator("#session-board a[data-move]:visible").count() <= 2
+    for theme in ["light", "dark"]:
+        page.locator(".market-mode").click()
+        assert page.locator("html").get_attribute("data-theme") == theme
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     nav = page.locator(".sw2-nav")
     drawer = page.locator("#sw2-drawer")
     menu = page.locator(".sw2-menu")
@@ -78,6 +89,8 @@ def source_states(browser):
     assert "Last available" in page.text_content("#sw2-date")
     assert "2 of 4" in page.inner_text("#sw2-breadth")
     assert "Older" not in page.inner_text("#session-board")
+    assert "3 March 2025" in page.inner_text("#sw2-breadth") or "3 Mar 2025" in page.inner_text("#sw2-breadth")
+    assert "Fresh" not in page.inner_text("#sw2-breadth")
     missing = page.locator('#sw2-heat a[data-t="D"]')
     assert "price unavailable" in missing.get_attribute("aria-label")
     missing.focus()
