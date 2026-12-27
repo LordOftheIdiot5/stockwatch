@@ -1,6 +1,31 @@
 {
-  "generated": "2026-12-27T16:14:33Z",
+  "generated": "2026-12-27T19:25:40Z",
   "items": [
+    {
+      "id": "FRO.OL:55816bc421813b3dd392abf941a448d9f9695f8f832a8ea261c8c7482667780b",
+      "ticker": "FRO.OL",
+      "name": "Frontline",
+      "sector": "Shipping & offshore",
+      "type": "disclosure",
+      "headline": "FRO - Notification of trade",
+      "english": null,
+      "publisher": "Oslo NewsWeb",
+      "url": "https://newsweb.oslobors.no/message/689775",
+      "published": "2026-12-27T17:00:00Z",
+      "lang": "no",
+      "regulatory": true,
+      "sourceIssuer": "FRO",
+      "sourceFeed": "newsweb",
+      "match": "issuer_code",
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "General",
+      "driverVersion": 1,
+      "driverTags": [],
+      "sourceDomain": "newsweb.oslobors.no",
+      "priority": "normal"
+    },
     {
       "id": "AFG.OL:34c6edd89b9ab865510d068e6d8636bed5390a2678098246ba1644183761ea79",
       "ticker": "AFG.OL",
@@ -2565,45 +2590,20 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "SAND.ST:36f7d056e863fb478cf512dde201a3d6027c055ce0342c8b6cf87698ccffcd8b",
-      "ticker": "SAND.ST",
-      "name": "Sandvik",
-      "sector": "Original ten",
-      "type": "news",
-      "headline": "Nesten for Braathen – slått av franskmann",
-      "english": null,
-      "publisher": "NRK",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQbWdJX09mSUtWSndfLVRMWlJRQWMyWmkxUGxxQUMzWjY1WXVzb21HbXk0Tm53YVNtRUw2VVZvT0Zfbm9TMnFtTkdleFhBZmw2ZDVNemRrVHVHb3ZDOUZ0bjJGWGVlN1lPazNLbUE5QjNmT0hZeHVGMm1JbllBc2VKYzd4bmRZQQ?oc=5",
-      "published": "2026-12-23T17:28:44Z",
-      "lang": "no",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "unverified",
-      "relevance": "review",
-      "identityReviewReason": "no issuer-specific headline reference",
-      "identityTier": "review_candidate",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 7150,
+  "totalStored": 7151,
   "limit": 100,
   "quality": {
-    "total": 7150,
-    "relevant": 4540,
+    "total": 7151,
+    "relevant": 4541,
     "review": 2288,
     "duplicates": 404,
-    "issuerLinked": 573,
+    "issuerLinked": 574,
     "namedReferences": 4289,
     "withheldFromIssuerEvents": 2288,
     "identityTiers": {
-      "issuer_verified": 573,
+      "issuer_verified": 574,
       "named_reference": 4289,
       "review_candidate": 2288
     },
@@ -2627,7 +2627,7 @@
       "Contracts": 777,
       "Capital & ownership": 31,
       "Management": 290,
-      "General": 4998
+      "General": 4999
     }
   }
 }

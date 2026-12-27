@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-27T16:14:33Z",
-  "latestScan": "2026-12-27T16:12:47+00:00",
-  "scanAgeHours": 0.03,
-  "contextAgeHours": 0.03,
+  "generated": "2026-12-27T19:25:40Z",
+  "latestScan": "2026-12-27T19:24:40+00:00",
+  "scanAgeHours": 0.02,
+  "contextAgeHours": 0.02,
   "priceFreshness": {
     "comparisonDate": "2026-12-25",
     "basis": "venue-majority-v1",
@@ -432,8 +432,8 @@
         "name": "Oslo",
         "tracked": 46,
         "priced": 46,
-        "reported": 45,
-        "retained": 1,
+        "reported": 46,
+        "retained": 0,
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
@@ -510,8 +510,8 @@
         "name": "Stockholm",
         "tracked": 43,
         "priced": 43,
-        "reported": 41,
-        "retained": 2,
+        "reported": 42,
+        "retained": 1,
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
@@ -720,9 +720,8 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-25",
     "outcomes": {
-      "reported": 167,
+      "reported": 169,
       "partial_same_session": 3,
-      "insufficient_history": 2,
       "currency_mismatch": 1,
       "no_usable_chart": 5
     },
@@ -773,8 +772,7 @@
         "no_usable_chart": 1
       },
       "Oslo": {
-        "reported": 45,
-        "insufficient_history": 1
+        "reported": 46
       },
       "Paris": {
         "reported": 10
@@ -783,8 +781,7 @@
         "reported": 2
       },
       "Stockholm": {
-        "reported": 41,
-        "insufficient_history": 1,
+        "reported": 42,
         "currency_mismatch": 1
       },
       "Swiss": {
@@ -1594,13 +1591,13 @@
       "missing": 1
     }
   ],
-  "storedStories": 3,
+  "storedStories": 1,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
     "Oslo NewsWeb": "requests_ok",
     "MFN filings": "requests_ok",
-    "Google News": "requests_ok",
+    "Google News": "request_errors",
     "Finanstilsynet shorts": "requests_ok"
   },
   "sourceRequests": {
@@ -1608,60 +1605,62 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 70.9,
+      "avgLatencyMs": 87.6,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-27T16:13:01+00:00",
-      "lastFailureAt": "2026-12-27T16:13:01+00:00"
+      "lastSuccessAt": "2026-12-27T19:24:56+00:00",
+      "lastFailureAt": "2026-12-27T19:24:56+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 593.8,
+      "avgLatencyMs": 461.2,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-27T16:13:04+00:00",
+      "lastSuccessAt": "2026-12-27T19:24:58+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1459.0,
+      "avgLatencyMs": 788.0,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-27T16:13:05+00:00",
+      "lastSuccessAt": "2026-12-27T19:24:59+00:00",
       "lastFailureAt": null
     },
     "Google News": {
-      "requests": 80,
-      "succeeded": 80,
-      "failed": 0,
-      "avgLatencyMs": 338.0,
-      "errorTypes": {},
-      "lastSuccessAt": "2026-12-27T16:13:19+00:00",
-      "lastFailureAt": null
+      "requests": 59,
+      "succeeded": 58,
+      "failed": 1,
+      "avgLatencyMs": 395.5,
+      "errorTypes": {
+        "HTTPError": 1
+      },
+      "lastSuccessAt": "2026-12-27T19:25:11+00:00",
+      "lastFailureAt": "2026-12-27T19:25:11+00:00"
     },
     "Finanstilsynet shorts": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 2442.6,
+      "avgLatencyMs": 1621.1,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-27T16:13:03+00:00",
+      "lastSuccessAt": "2026-12-27T19:24:58+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 7150,
-    "relevant": 4540,
+    "total": 7151,
+    "relevant": 4541,
     "review": 2288,
     "duplicates": 404,
-    "issuerLinked": 573,
+    "issuerLinked": 574,
     "namedReferences": 4289,
     "withheldFromIssuerEvents": 2288,
     "identityTiers": {
-      "issuer_verified": 573,
+      "issuer_verified": 574,
       "named_reference": 4289,
       "review_candidate": 2288
     },
@@ -1685,7 +1684,7 @@
       "Contracts": 777,
       "Capital & ownership": 31,
       "Management": 290,
-      "General": 4998
+      "General": 4999
     }
   },
   "secFilings": {
