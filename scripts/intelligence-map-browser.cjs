@@ -85,6 +85,8 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
       assert.deepEqual(errors, [], "Today page errors");
       assert.deepEqual(mapErrors, [], "map page errors");
       out.push({width, ...layout, movesDots: dots, newest: newest.name, mapFound: found, otherMenu});
+
+      await checkIssuerFocus(map, BASE);
       await Promise.all([page.close(), map.close(), other.close()]);
     }
     const night = structuredClone(signals), session = night.marketComparisonDate;
@@ -134,3 +136,23 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
   } finally { await browser.close(); }
   console.log("STOCKWATCH_MAP_BROWSER " + JSON.stringify(out));
 })().catch(e => { console.error(e); process.exit(1); });
+
+async function checkIssuerFocus(page,root) {
+  async function visit(id) {
+    await page.goto(root+'/intelligence-map/?company='+encodeURIComponent(id));
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+  }
+  await visit('listing:XNAS:NVDA');
+  await page.waitForSelector('#companyLens strong');
+  assert.match(await page.locator('#companyLens strong').innerText(),/NVIDIA/i);
+  await page.evaluate(()=>{const el=document.getElementById('edgeDirection');el.value='incoming';el.dispatchEvent(new Event('change'))});
+  assert.match(await page.locator('#companyLens').innerText(),/0 outgoing/);
+  const links=await page.locator('#detail .edgecard').count();
+  assert.ok(links>0);
+  assert.equal(await page.locator('#spotCount').textContent(),String(links));
+  assert.equal(await page.locator('#companyMarkerMode').inputValue(),'links');
+  assert.equal(await page.locator('#v8LedgerRows [data-evidence-id]').count(),links);
+  await visit('missing:never-select-a-default');
+  assert.match(await page.locator('#companyLens').innerText(),/Company unavailable/);
+  assert.equal(await page.locator('#detail .companytitle,#network g,#briefs .brief').count(),0);
+}
