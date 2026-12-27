@@ -36,6 +36,19 @@ def reader(params, token, start, end):
     return flow_doc(out, into, [(1, 1000 if big else 200), (2, 900 if big else 300)])
 
 
+def blocks(*periods, curve="A03"):
+    """One flow, AT to DE-LU, as ENTSO-E sends it: (start, end, resolution, values) per period."""
+    at, de = m.AREAS["AT"], m.AREAS["DE-LU"]
+    body = "".join(period(*p) for p in periods)
+    raw = (f'<Publication_MarketDocument xmlns="urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3"><type>A11</type>'
+           f"<TimeSeries><in_Domain.mRID>{de}</in_Domain.mRID><out_Domain.mRID>{at}</out_Domain.mRID>"
+           f"<quantity_Measure_Unit.name>MAW</quantity_Measure_Unit.name><curveType>{curve}</curveType>{body}</TimeSeries>"
+           "</Publication_MarketDocument>").encode()
+    start, end = datetime(2026, 12, 20, 10, tzinfo=timezone.utc), datetime(2026, 12, 21, 10, tzinfo=timezone.utc)
+    parsed = m.parse_flow(raw, {"documentType": "A11", "out_Domain": at, "in_Domain": de}, start, end)
+    return [[h[8:13], v] for h, v in m.hourly(parsed["points"])]
+
+
 class Clock:
     def __init__(self):
         self.t = 0.0
@@ -61,6 +74,29 @@ class EntsoeEuropeTest(unittest.TestCase):
                ["2026-12-21T08:30:00Z", 15, 30.0], ["2026-12-21T08:45:00Z", 15, 40.0],
                ["2026-12-21T09:00:00Z", 15, 10.0], ["2026-12-21T09:30:00Z", 15, 10.0]]
         self.assertEqual(m.hourly(pts), [["2026-12-21T08:00:00Z", 25.0]])
+
+    def test_a_flow_that_does_not_change_keeps_its_hours(self):
+        # 15-minute values: 400 for five quarters, then 0 until the period ends
+        self.assertEqual(blocks(("2026-12-20T10:00Z", "2026-12-20T13:00Z", "PT15M", [(1, 400), (6, 0)])),
+                         [["20T10", 400], ["20T11", 100], ["20T12", 0]])
+
+    def test_nothing_is_filled_after_a_period_or_between_two(self):
+        got = blocks(("2026-12-20T10:00Z", "2026-12-20T12:00Z", "PT60M", [(1, 400)]),
+                     ("2026-12-20T15:00Z", "2026-12-20T16:00Z", "PT60M", [(1, 90)]))
+        self.assertEqual(got, [["20T10", 400], ["20T11", 400], ["20T15", 90]])   # 12, 13, 14 and all after 16 stay missing
+
+    def test_a_period_that_ends_inside_an_hour_does_not_give_that_hour(self):
+        self.assertEqual(blocks(("2026-12-20T10:00Z", "2026-12-20T11:30Z", "PT15M", [(1, 400)])), [["20T10", 400]])
+
+    def test_a_gap_in_a_curve_that_lists_every_interval_stays_a_gap(self):
+        self.assertEqual(blocks(("2026-12-20T10:00Z", "2026-12-20T13:00Z", "PT60M", [(1, 400), (3, 200)]), curve="A01"),
+                         [["20T10", 400], ["20T12", 200]])
+
+    def test_a_flow_is_never_negative_and_two_answers_for_one_hour_are_refused(self):
+        with self.assertRaises(ValueError):
+            blocks(("2026-12-20T10:00Z", "2026-12-20T11:00Z", "PT60M", [(1, -5)]))
+        with self.assertRaises(ValueError):
+            blocks(*[("2026-12-20T10:00Z", "2026-12-20T11:00Z", "PT60M", [(1, v)]) for v in (5, 6)])
 
     def test_collect_areas_flows_and_net(self):
         doc = m.collect("token", NOW, reader=reader, clock=Clock())

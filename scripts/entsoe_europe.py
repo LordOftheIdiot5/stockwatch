@@ -7,11 +7,12 @@ entsoe_power.py is; kept in its own file so that file's FI/DK1/DK2 backup contra
 
 Reuses the bounded request, XML and period guards of entsoe_open and the load/generation parsers of entsoe_power.
 Hourly values are means of complete hours only: an hour missing any reported interval stays out, nothing is
-interpolated. Flow directions are kept apart; the net is given only for hours where both directions were reported.
-No token or raw response is ever written to the output.
+interpolated. A value that ENTSO-E leaves out because it equals the one before it (curve type A03) is a reported value
+and counts, inside the period it was sent in; a gap between two periods stays a gap. Flow directions are kept apart;
+the net is given only for hours where both directions were reported. No token or raw response is ever written to the output.
 """
 from datetime import datetime, timedelta, timezone
-from decimal import InvalidOperation
+from decimal import Decimal, InvalidOperation
 import argparse
 import json
 import os
@@ -85,14 +86,26 @@ def hourly(points):
 
 
 def parse_flow(raw, params, start, end):
-    """entsoe_open.parse, but ENTSO-E's acknowledgement ("no matching data") is no data, not an error."""
-    if base.xml_root(raw).tag == "Acknowledgement_MarketDocument":
-        raise base.NoData()
-    return base.parse(raw, params, start, end)
-
-
-def flow_points(rows):
-    return [[r["startUtc"], r["resolutionMinutes"], r["mw"]] for r in rows]
+    """Physical flow in one direction. Repeated values are read as for load and prices (entsoe_power._points).
+    Not entsoe_open.parse: that keeps only the points ENTSO-E wrote out, so a steady flow lost its hours."""
+    rows = {}
+    for root in base.roots(raw, "Publication_MarketDocument", params["documentType"]):
+        series = root.findall("TimeSeries")
+        if not series or len(series) > 30:
+            raise ValueError("series")
+        for ts in series:
+            if any(ts.findtext(k + ".mRID") != params[k.replace(".", "_")] for k in ("in_Domain", "out_Domain")):
+                raise ValueError("wrong_direction")
+            if ts.findtext("quantity_Measure_Unit.name") != "MAW":
+                raise ValueError("not_mw")
+            power._curve_ok(ts)
+            for k, v in power._points(ts, "quantity", start, end, Decimal(0), Decimal(100000)).items():
+                if k in rows and rows[k][2] != v[2]:
+                    raise ValueError("overlap")
+                rows[k] = v
+    if not rows or len(rows) > power.MAX_POINTS:
+        raise ValueError("no_or_excess_points")
+    return {"points": [rows[k] for k in sorted(rows)]}
 
 
 def plan(now):
@@ -110,8 +123,6 @@ def plan(now):
 
 
 def project(kind, parsed):
-    if kind == "load":
-        return {"hourly": hourly(parsed["points"])}
     if kind == "generation":
         types = {}
         for code, t in parsed["types"].items():
@@ -119,7 +130,7 @@ def project(kind, parsed):
             if rows:
                 types[code] = {"name": t["name"], "hourly": rows}
         return {"types": types}
-    return {"hourly": hourly(flow_points(parsed))}
+    return {"hourly": hourly(parsed["points"])}
 
 
 def _previous_rows(previous, now):
@@ -220,7 +231,9 @@ def collect(token, now=None, reader=base.read, clock=base.clock, previous=None, 
                        "endUtc": base.stamp(now.replace(minute=0, second=0, microsecond=0))},
             "units": "MW",
             "changes": "UTC hour-start means of complete hours only (every reported interval present); gaps stay "
-                       "gaps. Generation by ENTSO-E production type (psr code). Flows: aToB and bToA are physical "
+                       "gaps. A value that holds until the next one (curve type A03) counts for every interval it "
+                       "holds, inside its own period. Generation by ENTSO-E production type (psr code). Flows: aToB "
+                       "and bToA are physical "
                        "flows as reported (12.1.G, MW, non-negative); netAToB = aToB - bToA where both were reported.",
             "okSeries": ok, "carriedSeries": kept, "areas": areas, "flows": flows}
 
