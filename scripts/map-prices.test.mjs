@@ -162,7 +162,9 @@ test("a new admission, two share classes and a private issuer retain distinct co
   assert.equal(r.dir.total,2);
   assert.equal(r.dir.unlisted,1);
   assert.equal(r.ids.length,3);
-  assert.equal(r.dir.ids.get("NET"),"listing:XNYS:NET");
+  assert.equal(r.dir.ids.get("NET"),"NET");
+  assert.equal(r.dir.ids.get("NET-B"),"NET-B");
+  assert.equal(r.dir.ids.has("listing:XNYS:NET"),false);
   assert.ok(r.ids.includes("unlisted:example"));
 });
 test("reject stale, mismatched, duplicate and disabled membership before using a directory",async()=>{
@@ -183,6 +185,6 @@ test("private, unreviewed and invalid evidence never enters the public dataset",
     disclosedOn:"2026-10-10",reviewedOn:"2026-12-01"};
   const read=changes=>run(example([],{"company-relationships.json":{schemaVersion:1,compiledOn:"2026-12-01",entities,relationships:[{...edge,...changes}]}}));
   assert.equal((await read({})).compiled,"2026-12-01");
-  for(const bad of [{to:"absent"},{candidate:true},{reviewRequired:true},{private:true},{pending:true},{sourceUrl:"javascript:void(0)"},{reviewedOn:"2026-02-31"},{evidenceStatus:"lead"}])
+  for(const bad of [{to:"absent"},{type:"unknown"},{candidate:true},{reviewRequired:true},{private:true},{pending:true},{sourceUrl:"javascript:void(0)"},{reviewedOn:"2026-02-31"},{evidenceStatus:"lead"}])
     assert.equal((await read(bad)).compiled,undefined);
 });

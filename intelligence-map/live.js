@@ -145,10 +145,13 @@
       } else if (c.kind !== 'listed' || !c.listingIds.includes(c.id)) return;
       for (const listing of privateCompany ? [c.id] : c.listingIds) {
         if (!valid(listing)) return;
-        const member = listing === c.id && c.members.length === 1 ? c.members[0] : null;
+        // Multiple share classes may have different venues. Keep each listing
+        // key as published instead of assigning the first member's exchange.
+        const single = c.listingIds.length <= 1;
+        const member = single && listing === c.id && c.members.length === 1 ? c.members[0] : null;
         const key = member || listing;
         const old = previous.get(key) || previous.get(listing === 'CDLR.OL' ? 'CADLR.OL' : listing);
-        for (const alias of new Set([key, listing, ...(listing === c.id ? c.members : [])])) {
+        for (const alias of new Set([key, listing, ...(single && listing === c.id ? c.members : [])])) {
           if (ids.has(alias)) return;
           ids.set(alias, key);
         }
@@ -190,7 +193,10 @@
     }
     // Existing spotlights reference these IDs. Reject incomplete graph downloads.
     if (Object.keys(data.entities).some(id => !entities[id])) return;
+    const types = new Set(['service_contract','supplies','supply_contract','partnership','acquisition',
+      'asset_transfer','equity_investment','financing','debt_repayment','arrangement']);
     for (const row of graph.relationships) {
+      if (!types.has(row?.type)) return;
       if (!safe(row) || row.evidenceStatus !== 'issuer_disclosed' || row.actualCashFlow !== false ||
           !entities[row.from] || !entities[row.to] || row.from === row.to ||
           !day(row.disclosedOn) || !day(row.reviewedOn) || row.disclosedOn > row.reviewedOn ||
