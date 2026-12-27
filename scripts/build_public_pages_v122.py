@@ -42,15 +42,18 @@ def build(root, out, manifest):
         dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(root / rel,dest)
     for rel in manifest.get("derived", []):
-        if rel != "data/company-history-v1.json" or rel in paths:
+        if rel not in ("data/company-history-v1.json", "data/company-intelligence-v1.json") or rel in paths:
             raise ValueError("Unexpected generated artifact")
         # runpy callers need the builder's own sibling modules, independent of
         # the caller's working directory and the directory being published.
         original_path = sys.path[:]
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         try:
-            from company_history import publish
-            publish(out)
+            from company_history import publish, publish_intelligence
+            if rel == "data/company-history-v1.json":
+                publish(out)
+            else:
+                publish_intelligence(out)
         finally:
             sys.path[:] = original_path
         paths.add(rel)

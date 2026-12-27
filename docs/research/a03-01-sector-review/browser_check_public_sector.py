@@ -22,11 +22,14 @@ def run_public_sector(browser,base):
         page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
         for path,sectors in (("road-rail-v2.html",{"Construction"}),("medicine-v2.html",{"Pharma & medtech","Healthcare services"})):
             page.goto(base+"index.html")
-            if width!=1440:
-                page.locator(".sw2-menu").click()
-                nav="#sw2-drawer"
-            else:nav=".sw2-nav"
-            page.locator(nav+" a[href='"+path+"']").click()
+            # All tools is the visible entry point at every homepage width.
+            toggle=page.locator('.sw2-menu')
+            assert toggle.is_visible()
+            drawer=page.locator('#sw2-drawer')
+            if not drawer.is_visible():
+                toggle.click()
+            assert drawer.locator('a:visible').count()==34
+            drawer.locator("a[href='"+path+"']").click()
             page.wait_for_url(base+path)
             page.locator("#sp-list tbody tr").first.wait_for()
             expected=len({r["id"] for r in rows if r.get("sector") in sectors})

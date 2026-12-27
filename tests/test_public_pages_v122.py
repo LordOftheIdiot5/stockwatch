@@ -13,6 +13,28 @@ class PublicPagesTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             out=Path(d)/"public"
             build(ROOT,out,json.loads(MANIFEST.read_text()))
+            import hashlib
+            feed=out/"data/company-intelligence-v1.json"
+            self.assertLessEqual(feed.stat().st_size,1_499_000)
+            doc=json.loads(feed.read_bytes())
+            history=json.loads((out/"data/company-history-v1.json").read_bytes())
+            self.assertEqual(doc["schema"],1)
+            for field in ("generation","payloadHash"):
+                self.assertEqual(doc[field],history[field])
+            self.assertEqual(doc["truncated"],len(doc["items"])<doc["eligible"])
+            self.assertEqual(len(doc["items"]),len({r["id"] for r in doc["items"]}))
+            sources={}
+            for name,meta in doc["inputs"].items():
+                if meta["status"]=="available":
+                    payload=(out/"data"/name).read_bytes()
+                    self.assertEqual(hashlib.sha256(payload).hexdigest(),meta["sha256"])
+                    sources[name]=json.loads(payload)["items"]
+            for row in doc["items"]:
+                self.assertIn(row["companyId"],history["periods"])
+                self.assertEqual(set(row),{"id","companyId","kind","published","topic","file","row"})
+                self.assertIn(row["kind"],("named_mention","issuer_disclosure"))
+                source=sources[row["file"]][row["row"]]
+                self.assertNotEqual(source.get("identityTier"),"review_candidate")
             for p in PATHS:
                 self.assertEqual((out/p).read_bytes(),(ROOT/p).read_bytes(),p)
             for p in ("docs","tests","database","deploy","worker",".github","scripts/nordl-private-storage-v122.mjs","data/seen.json"):
@@ -20,6 +42,11 @@ class PublicPagesTest(unittest.TestCase):
             for p in EXCLUDED_PATHS:
                 self.assertFalse((out/p).exists(),p)
             self.assertEqual([p.name for p in (out/"scripts").iterdir()],["maritime-pulse-v121.mjs"])
+    def test_unknown_derived_file_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError,"Unexpected generated artifact"):
+                build(ROOT,Path(d)/"public",dict(files=[],patterns=[],derived=["data/internal.json"]))
+
     def test_every_pages_upload_uses_isolated_artifact(self):
         # Scan-generated data commits have a separate deploy job. Never let
         # another workflow bypass the publication manifest.

@@ -8,7 +8,9 @@ const link=(url,title)=>`<a href="${esc(url)}" target="_blank" rel="noopener nor
 const date=stamp=>Number.isFinite(Date.parse(stamp))&&Date.parse(stamp)<=Date.now();
 const day=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&date(x)&&new Date(x).toISOString().slice(0,10)===x;
 const array=x=>Array.isArray(x)?x:[];
-const eligible=x=>x&&!x.status&&!x.evidenceStatus&&!x.reviewRequired&&!x.candidate;
+export const confirmed=x=>!!x&&!x.reviewRequired&&!x.candidate&&!x.private&&!x.reviewOnly&&!x.duplicate&&!x.duplicateOf&&
+  !['private','review','review_only','pending','rejected','unverified'].includes(x.status)&&x.identityTier!=='review_candidate';
+const eligible=x=>confirmed(x)&&!x.status&&!x.evidenceStatus&&!x.reviewRequired&&!x.candidate;
 const share=x=>Number.isFinite(x)&&x>0&&x<=100;
 
 // Resolve each endpoint once against the active issuer projection. Ambiguous keys
@@ -47,16 +49,16 @@ export function connectionIndex(companies,data,graph){
     if(from)rows.get(from.id).push({...edge,outgoing:true,other:right,id:to?.id,entity:record?.to});
     if(to)rows.get(to.id).push({...edge,outgoing:false,other:left,id:from?.id,entity:record?.from});
   }
-  if(graph)for(const e of graph.edges){
+  if(graph&&(!data.links||confirmed(data.links)))for(const e of graph.edges){
     const from=graph.nodes.get(e.from),to=graph.nodes.get(e.to);
-    if(!from||!to||e.candidate||e.reviewRequired||!day(e.reviewedOn)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
+    if(!confirmed(from)||!confirmed(to)||!confirmed(e)||!day(e.reviewedOn)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
     emit(resolve(from),resolve(to),from.name,to.name,{title:e.subject,kind:e.type,
       type:e.type.replaceAll('_',' '),status:e.status?.replaceAll('_',' '),at:e.disclosedOn,url:e.sourceUrl,
       detail:e.conditions,locator:e.sourceLocator,
       ...(e.type==='equity_investment'&&e.status==='historical_holding'?{ownershipPercent:e.ownershipPercent,eventOn:e.eventOn}:{})},e);
   }
   const doc=data.owners;
-  if(doc?.schemaVersion===1&&day(doc.compiledOn))for(const owner of array(doc.owners)){
+  if(confirmed(doc)&&doc.schemaVersion===1&&day(doc.compiledOn))for(const owner of array(doc.owners)){
     if(!eligible(owner))continue;
     const from=lookup(...array(owner.listingTickers));
     for(const item of array(owner.investments)){
@@ -73,13 +75,13 @@ export function connectionIndex(companies,data,graph){
         type:'reported ownership',at:x.publishedOn,url:x.sourceUrl,locator:x.sourceLocator});
     }
   }
-  if(data.subsidiaries?.schemaVersion===1)for(const r of array(data.subsidiaries.links)){
+  if(confirmed(data.subsidiaries)&&data.subsidiaries.schemaVersion===1)for(const r of array(data.subsidiaries.links)){
     if(!eligible(r)||!day(r.asOf)||r.asOf>r.reviewedOn||!share(r.sharePct)||!r.orgNumber||!source(r.identitySource))continue;
     emit(lookup(r.ticker),undefined,r.parent,r.subsidiary,{title:r.sharePct+'% as of '+r.asOf,
       type:'reported ownership',at:r.reviewedOn,url:r.ownershipSource,review:true,locator:r.sourceLocator});
   }
   const registry=data.gridRegistry;
-  if(registry?.schemaVersion===1&&day(registry.reviewed)){
+  if(confirmed(registry)&&registry.schemaVersion===1&&day(registry.reviewed)){
     for(const r of array(registry.records)){
       if(!eligible(r)||r.sameIssuerAs||!r.relatedGroupId)continue;
       const parent=lookup(r.relatedGroupId),child=lookup(r.id);
@@ -131,7 +133,7 @@ export function holderRows(edges){
   // Only an incoming, dated percentage can describe a holder of this issuer.
   const holders=new Map();
   for(const e of edges){
-    if(e?.outgoing!==false||e.review||!e.other||
+    if(!confirmed(e)||e.outgoing!==false||e.review||!e.other||
        !source(e.url)||!day(e.at)||!e.locator||e.candidate||e.reviewRequired)continue;
     const historical=e.kind==='equity_investment'&&e.status==='historical holding';
     if(!historical&&(e.kind||e.type!=='reported ownership'))continue;
@@ -193,11 +195,15 @@ export function intelligence(u,all,d,extra,news){
   const leads=researchLeads(news);
   const topics=Object.entries(extra.research?.topics||{}).filter(([,n])=>Number.isSafeInteger(n)&&n>0)
     .sort(([a,x],[b,y])=>y-x||a.localeCompare(b));
-  const reviewed=news.filter(x=>['issuer_verified','reviewed'].includes(x.identityTier)&&source(x.url)&&date(x.published)&&x.headline);
-  const observations=[...extra.ops,...extra.events.map(x=>({date:x.date,title:x.title||x.type,url:x.sourceUrl}))]
-    .filter(x=>x.title&&date(x.date)&&source(x.url)).sort((a,b)=>b.date.localeCompare(a.date));
+  const dated=x=>typeof x==='string'&&day(x.slice(0,10))&&date(x);
+  const reviewed=news.filter(x=>confirmed(x)&&x.dateType!=='offer deadline'&&dated(x.published)&&['issuer_verified','reviewed'].includes(x.identityTier)&&source(x.url)&&date(x.published)&&x.headline);
+  const observations=[...extra.ops.filter(confirmed),...extra.events.filter(confirmed).map(x=>({date:x.date,title:x.title||x.type,url:x.sourceUrl}))]
+    .filter(x=>x.title&&dated(x.date)&&source(x.url)).sort((a,b)=>b.date.localeCompare(a.date));
+  reviewed.sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
   const lead=reviewed[0],fact=observations[0],edge=edges[0];
-  const filing=u.fund?.filings?.find(f=>source(f.url)&&(!f.published||date(f.published)));
+  const filing=confirmed(u.fund)&&array(u.fund.filings)
+    .filter(f=>confirmed(f)&&source(f.url)&&(!f.published||dated(f.published)))
+    .sort((a,b)=>(Date.parse(b.published)||0)-(Date.parse(a.published)||0))[0];
   const annual=filing&&date(u.fund.periodEnd);
   const close=u.c||u.ms;
   const price=close&&Number.isFinite(close.close)&&date(close.date)&&close.currency;
@@ -216,15 +222,29 @@ export function intelligence(u,all,d,extra,news){
     .map(p=>({p,common:topics.map(([name])=>name).filter(name=>d.history.research[p.id]?.topics?.[name]>0)}))
     .sort((a,b)=>b.common.length-a.common.length||Number(b.p.venue===anchor.venue)-Number(a.p.venue===anchor.venue)||a.p.name.localeCompare(b.p.name));
   const referenceCount=Object.values(extra.periods||{}).reduce((a,b)=>a+b,0);
+  // Keep the reporting period, last price and actual disclosure dates distinct.
+  const updates=[
+    lead&&[lead.published,lead.identityTier==='issuer_verified'?'Issuer update':'Reviewed reference',lead.url,lead.english||lead.headline],
+    annual&&dated(filing.published)&&[filing.published,'Annual filing',filing.url,'Financial year ending '+u.fund.periodEnd],
+    ...edges.filter(e=>!e.review&&confirmed(e)&&dated(e.at)&&source(e.url)&&e.title)
+      .map(e=>[e.at,'Disclosed relationship',e.url,e.other+' · '+e.title+(e.status?' ('+e.status+')':'')])
+  ].filter(Boolean).sort((a,b)=>Date.parse(b[0])-Date.parse(a[0]));
+  const latest=updates[0];
+  const highlight=`<section class="cp-spot" aria-label="Latest supported company update">
+    <div>${latest?`<p class="nk-label">${esc(latest[1])} · <time datetime="${esc(latest[0])}">${esc(latest[0].slice(0,10))}</time></p>
+      <h2>${link(latest[2],latest[3])}</h2>`:
+      '<p class="nk-label">Company updates</p><p>No dated, reviewed update available. <a href="#cp-news-h">Check news coverage</a></p>'}</div>
+    <a class="cp-globe" href="intelligence-map/?company=${encodeURIComponent(c.id)}">Open on intelligence map →</a>
+  </section>`;
   const brief=`<section class="nk-card cp-summary" id="company-brief" tabindex="-1">
     <h2>Company brief</h2>
     <p>${esc(c.name)} · ${esc([c.kind==='listed'?'Listed':'Unlisted',c.mic,c.country,c.sector].filter(Boolean).join(' · '))}</p>
-    ${lead?`<div><small>Latest reviewed reference · ${esc(longDay(lead.published))}</small>${link(lead.url,lead.english||lead.headline)}</div>`:''}
-    ${fact?`<div><small>Operating data or event · ${esc(fact.date)}</small>${link(fact.url,fact.title)}</div>`:''}
+    ${lead&&latest?.[2]!==lead.url?`<div><small>Latest reviewed reference · ${esc(longDay(lead.published))}</small>${link(lead.url,lead.english||lead.headline)}</div>`:''}
+    ${fact?`<div><small>Operating period or event · ${esc(fact.date)}</small>${link(fact.url,fact.title)}</div>`:''}
     ${edge?`<div><small>${esc(edge.type)} · ${stamp(edge)}</small>${related(edge)} · ${link(edge.url,edge.title)}</div>`:''}
     ${annual?`<div><small>Annual report · year to ${esc(u.fund.periodEnd)}</small>${link(filing.url,u.fund.kind==='sec'?'SEC filing':'ESEF filing')} · <a href="#cp-annual">Reported figures</a></div>`:''}
     ${price?`<div><small>${close.priceStatus==="retained"?"Retained price":"Price observation"} · ${esc(close.date)}</small><a href="#cp-price-detail">${esc(close.close)} ${esc(close.currency)} · Price details</a></div>`:''}
-    ${referenceCount?`<a href="#cp-history">${referenceCount} archived references across share classes</a>`:''}
+    ${referenceCount?`<a href="#cp-history">${referenceCount} archived reference${referenceCount===1?"":"s"}${c.listingIds?.length>1?" across share classes":""}</a>`:''}
     ${!lead&&!edge&&!fact&&!annual?'<p>No reviewed update in the loaded sources. Named mentions below may need verification.</p>':''}
     <div class="cp-actions"><a href="#intelligence-map">Explore connections ↓</a><a href="#cp-news-h">News and filings</a>
     <a href="briefings-v2.html">Daily and weekly reports</a></div>
@@ -280,5 +300,5 @@ export function intelligence(u,all,d,extra,news){
     </div>
     <a href="#company-brief">Back to brief ↑</a>
   </section>`;
-  return {brief,map};
+  return {brief,map,highlight};
 }

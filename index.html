@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v2/nordl-kit.css?v=2.1">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=session2d">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=brand3">
 </head>
-<body>
+<body class="market-home">
 <a class="sw2-skip" href="#main">Skip to content</a>
 <div class="sw2-shell">
   <aside class="sw2-side" aria-label="Stockwatch">
@@ -66,17 +66,27 @@
 
   <main id="main" class="sw2-main">
     <header class="sw2-top">
-      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">All tools</button>
       <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
+      <nav class="market-primary" aria-label="Market shortcuts">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="stocks-v2.html">Markets</a>
+        <a href="company-preview.html">Companies</a>
+        <a href="intelligence-map/">Intelligence map</a>
+        <a href="news-desk-v2.html">News &amp; filings</a>
+      </nav>
+      <button type="button" class="market-mode" hidden>Light</button>
       <p class="sw2-preview"><a href="workspace-v2.html">Market workspace ↗</a></p>
-      <span class="nk-fresh" data-fresh="archive" id="sw2-fresh"><span class="nk-dot"></span><span>Loading data…</span></span>
+
     </header>
-    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="All research tools"></nav>
 
     <section id="today" class="sw2-hero session-overview" aria-labelledby="sw2-headline">
       <div class="sw2-hero-grid">
         <div class="sw2-hero-text">
-          <p class="nk-label" id="sw2-date">Today</p>
+          <div class="market-session"><p class="nk-label" id="sw2-date">Market session</p>
+            <span class="nk-fresh" data-fresh="archive" id="sw2-fresh"><span class="nk-dot"></span><span>Loading data…</span></span>
+          </div>
           <h1 id="sw2-headline">Nordic and European listed companies, in one view</h1>
           <p class="sw2-lede" id="sw2-lede">Prices, company news, filings, commodities and the real economy, collected from public and official sources every hour on weekdays.</p>
           <div class="sw2-breadth" id="sw2-breadth"></div>
@@ -101,7 +111,7 @@
             </div>
             <div class="sw2-find">
               <label class="sw2-sr" for="sw2-search">Find a company</label>
-              <input id="sw2-search" type="search" placeholder="Find a company…" autocomplete="off" aria-controls="sw2-results" aria-expanded="false">
+              <input id="sw2-search" type="search" placeholder="Locate on this map…" autocomplete="off" aria-controls="sw2-results" aria-expanded="false">
               <ul id="sw2-results" class="sw2-results" role="listbox" hidden></ul>
             </div>
             <button type="button" class="sw2-play" id="sw2-play" aria-pressed="false" title="Replay the last 30 trading sessions of the hourly-scan companies">▶ Last 30 sessions</button>
@@ -194,8 +204,8 @@ var grid=g.closest(".sw2-hero-grid");function show(v){var moves=v==="moves";g.hi
 bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});var saved=null;try{saved=localStorage.getItem("sw2-map-view")}catch(e){}show(location.hash==="#moves"?"moves":saved==="moves"?"moves":"globe");
 function set(h){if(typeof h==="number"&&h>0)f.style.height=Math.max(420,Math.min(4000,Math.ceil(h)))+"px"}function measure(){try{set(f.contentDocument.documentElement.scrollHeight)}catch(e){}}
 window.addEventListener("message",function(e){if(e.origin===location.origin&&e.source===f.contentWindow&&e.data)set(e.data.nordlGlobeHeight)});f.addEventListener("load",measure);measure()})();</script>
-<script src="sw2/menu-v2.js?v=session2d"></script>
+<script src="sw2/menu-v2.js?v=brand3"></script>
 <script src="kit/v2/nordl-cards.js?v=2.1"></script>
-<script type="module" src="sw2/stockwatch-v2.js?v=2h10"></script>
+<script type="module" src="sw2/stockwatch-v2.js?v=brand3"></script>
 </body>
 </html>

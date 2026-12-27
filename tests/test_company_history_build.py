@@ -263,5 +263,119 @@ class CompanyEvidence(unittest.TestCase):
         self.assertNotIn('activity',self.result()['unlisted:b'])
 
 
+class IntelligenceTests(unittest.TestCase):
+    def setUp(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.data = Path(self.temp.name) / "data"
+        self.data.mkdir()
+        with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "scripts"), *sys.path]):
+            import company_history
+        self.module = company_history
+        self.now = datetime(2026, 1, 3, 10, tzinfo=timezone.utc)
+        self.directory = dict(generation=7, payloadHash="test", coverage=dict(total=2,generation=7,listed=1,unlisted=1), companies=[
+            dict(id="A", kind="listed", listingIds=["A", "B"]),
+            dict(id="unlisted:x", kind="unlisted", listingIds=[])])
+        self.base = dict(ticker="A", identityTier="issuer_verified", type="disclosure",
+                         published="2025-12-30T12:00:00Z", url="https://example.org/1",
+                         headline="Do not copy", category="Do not copy")
+
+    def write(self, name, obj):
+        path = self.data / (name + ".json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(obj), encoding="utf-8")
+
+    def result(self, *rows):
+        self.write("news-store/2025-12", dict(items=list(rows)))
+        return self.module.intelligence(self.data, self.directory, self.now)
+
+    def test_share_class_and_month_rollover(self):
+        other = dict(self.base, ticker="B", identityTier="named_reference", type="news",
+                     published="2026-01-02T00:00:00+01:00", url=self.base["url"]+"#copy")
+        self.write("news-universe/2026-01", dict(items=[other, dict(other, url="https://example.org/2")]))
+        feed = self.result(self.base, dict(self.base, ticker="B"))
+        self.assertEqual([(x["companyId"], x["kind"], x["published"]) for x in feed["items"]],
+                         [("A", "named_mention", "2026-01-01T23:00:00Z"),
+                          ("A", "issuer_disclosure", self.base["published"])])
+        self.assertNotIn("Do not copy", json.dumps(feed))
+        self.assertNotIn("example.org", json.dumps(feed))
+        self.assertEqual(feed["inputs"]["unlisted-news-latest-n41.json"]["status"], "unavailable")
+
+    def test_unlisted_and_deadlines(self):
+        row = dict(company="x", tier="issuer announcement", dateType="announcement date",
+                   date="2026-01-01", url="https://example.org/company")
+        self.write("unlisted-news-reviewed-n41", dict(reviewed="2026-01-03",items=[row,dict(row, dateType="offer deadline",
+                   url="https://example.org/deadline"),dict(row, company="X")]))
+        self.write("unlisted-news-latest-n41", dict(items=[dict(row,tier="named reference",
+                   dateType="reported publication time",url="https://news.google.com/rss/articles/xyz")]))
+        feed = self.result(dict(self.base, ticker="unlisted:x"), dict(self.base, ticker="a"))
+        self.assertEqual({x["kind"] for x in feed["items"]}, {"issuer_disclosure","named_mention"})
+        self.assertEqual([x["companyId"] for x in feed["items"]], ["unlisted:x"]*2)
+
+    def test_conflicting_flags_fail_closed(self):
+        for flag in [dict(private=True),dict(reviewOnly=True),dict(identityTier="review_candidate"),
+                     dict(reviewRequired=True),dict(reviewStatus="pending"),dict(publishable=False),
+                     dict(visibility="internal"),dict(candidate=True),dict(privateLead=True),
+                     dict(pending=True),dict(reviewed=False),dict(review="unreviewed"),dict(unverified=True)]:
+            other = dict(self.base, ticker="B", **flag)
+            with self.subTest(flag=flag):
+                for pair in [(self.base, other), (other, self.base)]:
+                    self.assertFalse(self.result(*pair)["items"])
+
+    def test_restrictions_across_archives(self):
+        self.write("news-universe/2026-01", dict(items=[dict(self.base, reviewOnly=True)]))
+        self.assertFalse(self.result(self.base)["items"])
+        self.write("unlisted-news-reviewed-n41", dict(reviewed=False,items=[]))
+        self.assertEqual(self.result()["inputs"]["unlisted-news-reviewed-n41.json"]["status"],"unavailable")
+
+    def test_future_review_date_is_relative_to_replay(self):
+        self.write("unlisted-news-reviewed-n41", dict(reviewed="2026-01-04",items=[]))
+        self.assertEqual(self.result()["inputs"]["unlisted-news-reviewed-n41.json"]["status"],"unavailable")
+
+    def test_bad_directory_shapes(self):
+        for ids in ["AB", ["B"], ["A", "unlisted:x"], [], ["A", None]]:
+            self.directory["companies"][0]["listingIds"] = ids
+            with self.assertRaises(ValueError):
+                self.result(self.base)
+
+    def test_byte_budget_reports_truncation(self):
+        from unittest.mock import patch
+        self.write("company-directory-v1", self.directory)
+        self.write("onboarding-registry", dict(signed=True,generation=7,payloadHash="test",
+                                                 companyCoverage=self.directory["coverage"]))
+        real = self.result(*(dict(self.base,url="https://example.org/"+str(n)) for n in range(25)))
+        with patch.object(self.module, "intelligence", return_value=real), patch.object(
+                self.module, "INTELLIGENCE_LIMIT", 2000):
+            self.module.publish_intelligence(self.data.parent)
+        payload = (self.data/"company-intelligence-v1.json").read_bytes()
+        feed = json.loads(payload)
+        self.assertLessEqual(len(payload),2000)
+        self.assertTrue(feed["truncated"])
+        self.assertEqual(feed["eligible"],25)
+        self.assertGreater(len(feed["items"]),0)
+
+    def test_invalid_stale_and_future(self):
+        for patch in [dict(published="2025-12-27"),dict(published="2026-01-03T11:00:00Z"),
+                      dict(published="2026-01-03T09:00:00"),dict(published="2025-12-32"),
+                      dict(duplicate=True),dict(routine=True),dict(type="news"),dict(url="http://example.org"),
+                      dict(url="https://user@example.org"),dict(url="https://example.org:8080/a")]:
+            with self.subTest(patch=patch):
+                self.assertFalse(self.result(dict(self.base, **patch))["items"])
+
+    def test_mixed_generations_and_ambiguous_mappings(self):
+        self.write("company-directory-v1", self.directory)
+        for replacement in [dict(generation=8),dict(payloadHash="other"),dict(signed=False)]:
+            reg = dict(signed=True,generation=7,payloadHash="test",companyCoverage=self.directory["coverage"])
+            self.write("onboarding-registry", {**reg, **replacement})
+            with self.assertRaises(ValueError):
+                self.module.publish_intelligence(self.data.parent)
+            self.assertFalse((self.data / "company-intelligence-v1.json").exists())
+        self.directory["companies"][0]["listingIds"].append("B")
+        with self.assertRaises(ValueError):
+            self.result(self.base)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 """Reindex already public references on every Pages build. Keep raw stories at source."""
 from collections import defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 import re
@@ -444,13 +444,201 @@ def retained_filings(plan, directory, reports, as_of):
     return plan
 
 
-def publish(out):
+INTELLIGENCE_LIMIT = 1_499_000
+_FEED_TOPICS = frozenset((
+    'Contracts', 'Capital & ownership', 'M&A', 'Earnings / results', 'Management',
+    'Guidance', 'Dividends', 'Partnerships', 'Financing', 'Customers', 'Products',
+    'Projects', 'Acquisitions', 'Funding', 'Financial results', 'Commercial deployments',
+))
+
+
+def _instant(value):
+    """Only explicit UTC offsets or a calendar day. Never assume local time."""
+    if not isinstance(value, str) or not re.fullmatch(
+            r'\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d))?', value):
+        return None
+    try:
+        dt = datetime.fromisoformat(value)
+        return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except (ValueError, OverflowError):
+        return None
+
+
+def _excluded(row, *, review_date=None):
+    # A positive identity tag must never override a separate restriction.
+    flags = ('reviewRequired', 'requiresReview', 'reviewOnly', 'candidate', 'private',
+             'privateOnly', 'restricted', 'pendingReview', 'needsReview', 'blocked',
+             'privateLead', 'pending', 'unverified', 'reviewCandidate', 'requiresApproval')
+    reviewed = row.get('reviewed', True)
+    if reviewed is not True and not (review_date and day(reviewed, review_date)):
+        return True
+    if row.get('review', True) is not True and row.get('review') not in ('verified', 'approved', 'reviewed'):
+        return True
+    return (any(row.get(k, False) is not False for k in flags)
+            or any(row.get(k, True) is not True for k in ('public', 'publishable', 'approved'))
+            or row.get('visibility', 'public') != 'public'
+            or any(k in row and row[k] not in ('approved', 'verified', 'reviewed', 'public', 'published')
+                   for k in ('status', 'reviewStatus', 'publicationStatus', 'reviewState')))
+
+
+def _kind(row, origin):
+    if origin == 'listed':
+        if row.get('identityTier') == 'issuer_verified' and row.get('type') == 'disclosure':
+            return 'issuer_disclosure'
+        if row.get('identityTier') == 'named_reference':
+            return 'named_mention'
+    elif origin == 'reviewed':
+        if (row.get('tier'), row.get('dateType')) in (
+                ('issuer announcement', 'announcement date'), ('issuer publication', 'publication date')):
+            return 'issuer_disclosure'
+    elif (row.get('tier') == 'named reference' and row.get('dateType') == 'reported publication time'
+          and row['url'].startswith('https://news.google.com/rss/articles/')):
+        return 'named_mention'
+    return None
+
+
+def intelligence(data, directory, now):
+    """Public evidence pointers for the last seven UTC dates. No article text or URLs."""
+    by_key, companies = {}, set()
+    for c in directory['companies']:
+        issuer = c['id']
+        listed = c['kind'] == 'listed'
+        ids = c['listingIds']
+        if (not isinstance(issuer, str) or not issuer.strip() or issuer in companies
+                or c['kind'] not in ('listed', 'unlisted') or not isinstance(ids, list)
+                or listed != bool(ids) or (listed and issuer not in ids)
+                or listed == issuer.startswith('unlisted:')):
+            raise ValueError('inconsistent intelligence directory')
+        companies.add(issuer)
+        for key in c['listingIds'] or [issuer]:
+            if (not isinstance(key, str) or not key.strip() or key in by_key
+                    or (listed and key.startswith('unlisted:'))):
+                raise ValueError('ambiguous intelligence mapping')
+            by_key[key] = (issuer, listed)
+
+    first = now.date() - timedelta(days=6)
+    months = sorted({first.isoformat()[:7], now.date().isoformat()[:7]})
+    found, withheld, inputs = {}, set(), {}
+
+    def add(row, origin, rel, pos):
+        listed = origin == 'listed'
+        raw = row.get('ticker' if listed else 'company')
+        if not isinstance(raw, str):
+            return
+        target = by_key.get(raw if listed else 'unlisted:' + raw)
+        url = row.get('url')
+        if not target or target[1] != listed or not valid_link(url) or any(ord(a) < 32 for a in url):
+            return
+        issuer = target[0]
+        u = urlsplit(url)
+        key = (issuer, u._replace(netloc=u.hostname, fragment='').geturl())
+        kind = _kind(row, origin)
+        if (_excluded(row) or row.get('identityTier') == 'review_candidate'
+                or (not listed and 'identityTier' in row and
+                    row['identityTier'] not in (('reviewed', 'issuer_verified') if origin == 'reviewed'
+                                                else ('named_reference',)))):
+            withheld.add(key)
+            return
+        if not kind or any(row.get(k) for k in ('routine', 'duplicate', 'duplicateOf')):
+            return
+        raw_stamp = row.get('published' if listed else 'date')
+        dt = _instant(raw_stamp)
+        if not dt or dt > now:
+            return
+        stamp = dt.date().isoformat() if len(raw_stamp) == 10 else dt.isoformat().replace('+00:00', 'Z')
+        topic = row.get('category')
+        if not isinstance(topic, str) or topic not in _FEED_TOPICS:
+            topic = 'Other'
+        # Preserve the earliest evidence within a tier. Prefer issuer sources to references.
+        value = (kind == 'named_mention', dt, rel, pos, stamp, kind, topic)
+        if key not in found or value < found[key]:
+            found[key] = value
+
+    def consume(rel, origin, clock=None):
+        path = data / rel
+        if not path.exists():
+            inputs[rel] = {'status': 'unavailable'}
+            return
+        payload = path.read_bytes()
+        doc = json.loads(payload)
+        if _excluded(doc, review_date=now.date() if origin == "reviewed" else None) or not isinstance(doc.get('items'), list):
+            inputs[rel] = {'status': 'unavailable'}
+            return
+        if origin != 'listed':
+            clock = doc.get('reviewed' if origin == 'reviewed' else 'attemptedAt')
+        dt = _instant(clock)
+        inputs[rel] = {'status': 'available', 'sha256': hashlib.sha256(payload).hexdigest(),
+                       'sourceDate': dt.date().isoformat() if dt and dt <= now else None}
+        for pos, row in enumerate(doc['items']):
+            if isinstance(row, dict):
+                add(row, origin, rel, pos)
+
+    for folder in ('news-store', 'news-universe'):
+        index = data / folder / 'index.json'
+        generated = json.loads(index.read_bytes()).get('generated') if index.exists() else None
+        for month in months:
+            consume(folder + '/' + month + '.json', 'listed', generated)
+    for origin in ('reviewed', 'latest'):
+        consume('unlisted-news-' + origin + '-n41.json', origin)
+
+    items = []
+    for key, (_, dt, rel, pos, stamp, kind, topic) in sorted(
+            found.items(), key=lambda pair: (pair[1][1], pair[0]), reverse=True):
+        if key in withheld or dt.date() < first:
+            continue
+        uid = hashlib.sha256(json.dumps(key, separators=(',', ':')).encode()).hexdigest()[:32]
+        items.append({'id': uid, 'companyId': key[0], 'kind': kind, 'published': stamp,
+                      'topic': topic, 'file': rel, 'row': pos})
+    return {'schema': 1, 'generation': directory['generation'], 'payloadHash': directory['payloadHash'],
+            'fromDate': first.isoformat(), 'throughDate': now.date().isoformat(),
+            'inputs': inputs, 'eligible': len(items), 'truncated': False, 'items': items,
+            'notice': 'UTC dates. Named mentions do not confirm events or links. '
+                      'Source dates mark index generation, review or attempt, not publication. '
+                      'Match directory generation and payloadHash. Resolve zero-based rows under data/ '
+                      'only against matching input SHA-256.'}
+
+
+def publish_intelligence(out):
     data = out / 'data'
+    directory, reg = _directory(data)
+    coverage = directory["coverage"]
+    listed = sum(c["kind"] == "listed" for c in directory["companies"])
+    if (reg.get("signed") is not True or type(reg["generation"]) is not int
+            or coverage.get("generation") != reg["generation"] or not reg["payloadHash"]
+            or coverage.get("listed") != listed or coverage.get("unlisted") != coverage["total"] - listed):
+        raise ValueError("intelligence registry inconsistent or unsigned")
+    result = intelligence(data, directory, datetime.now(timezone.utc))
+    # Bound transfer size, not company selection. Report any omitted tail explicitly.
+    def encode():
+        return (json.dumps(result, sort_keys=True, separators=(',', ':')) + '\n').encode()
+    payload = encode()
+    if len(payload) > INTELLIGENCE_LIMIT:
+        result['truncated'] = True
+        items, result['items'] = result['items'], []
+        used = len(encode())
+        for item in items:
+            used += len(json.dumps(item, separators=(',', ':'))) + bool(result['items'])
+            if used > INTELLIGENCE_LIMIT:
+                break
+            result['items'].append(item)
+        payload = encode()
+        if len(payload) > INTELLIGENCE_LIMIT:
+            raise ValueError('intelligence metadata too large')
+    (data / 'company-intelligence-v1.json').write_bytes(payload)
+
+
+def _directory(data):
     directory = json.loads((data / 'company-directory-v1.json').read_text(encoding='utf8'))
     reg = json.loads((data / 'onboarding-registry.json').read_text(encoding='utf8'))
     if (directory['generation'] != reg['generation'] or directory['payloadHash'] != reg['payloadHash']
             or directory['coverage'] != reg['companyCoverage'] or len(directory['companies']) != directory['coverage']['total']):
         raise ValueError('company directory out of sync')
+    return directory, reg
+
+
+def publish(out):
+    data = out / 'data'
+    directory, reg = _directory(data)
     path = data / 'company-history-v1.json'
     from company_arrivals import published, read_receipts
     result = archive(data, directory)

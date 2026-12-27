@@ -12,6 +12,18 @@ base=f"http://127.0.0.1:{server.server_port}/"
 def menu(page,selector):
     links=page.locator(selector+" a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
     assert len(links)==34 and set(links)==expected,(selector,links)
+def all_tools(page):
+    # The market homepage uses its drawer at every width. Classic pages
+    # retain their desktop sidebar and phone menu.
+    menu(page,".sw2-nav")
+    toggle=page.locator(".sw2-menu")
+    assert toggle.is_visible()
+    if page.locator("#sw2-drawer").is_hidden():
+        toggle.click()
+    drawer="#sw2-drawer"
+    menu(page,drawer)
+    assert page.locator(drawer+" a:visible").count()==len(expected)
+    return drawer
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch()
@@ -22,12 +34,7 @@ try:
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.goto(base+"index.html")
             for dest,(classic,ready) in routes.items():
-                menu(page,".sw2-nav")
-                if width==375:
-                    if page.locator("#sw2-drawer").is_hidden():page.locator(".sw2-menu").click()
-                    menu(page,"#sw2-drawer")
-                    nav="#sw2-drawer"
-                else:nav=".sw2-nav"
+                nav=all_tools(page)
                 page.locator(nav+" a[href='"+dest+"']").click()
                 page.wait_for_url(base+dest)
                 page.locator(ready).first.wait_for(state="attached")
@@ -44,10 +51,7 @@ try:
                     page.locator("#sw2-drawer a[href='index.html']").click()
                 else:page.locator(".sw2-nav a[href='index.html']").click()
                 page.wait_for_url(base+"index.html")
-            if width==375:
-                if page.locator("#sw2-drawer").is_hidden():page.locator(".sw2-menu").click()
-                nav="#sw2-drawer"
-            else:nav=".sw2-nav"
+            nav=all_tools(page)
             page.locator(nav+" a[href='aviation-v2.html']").click()
             page.wait_for_url(base+"aviation-v2.html")
             menu(page,".sw2-nav")

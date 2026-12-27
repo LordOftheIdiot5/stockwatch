@@ -109,7 +109,13 @@ function kitFoot(node, spec) {
   if (!node || !spec || !window.NordlCards) return;
   const f = document.createElement("div");
   f.className = "sw2-kpi-foot";
-  f.append(spec.observedAt ? window.NordlCards.freshChip(spec) : document.createElement("span"), window.NordlCards.dataButton(spec, { sourcesUrl: KIT_SOURCES }));
+  const chip = node.id === "sw2-breadth" ? document.createElement("span") :
+    spec.observedAt ? window.NordlCards.freshChip(spec) : document.createElement("span");
+  if (node.id === "sw2-breadth") {
+    chip.className = "nk-source";
+    chip.textContent = "Price date · " + longDay(spec.observedAt);
+  }
+  f.append(chip, window.NordlCards.dataButton(spec, { sourcesUrl: KIT_SOURCES }));
   node.append(f);
 }
 function kpiSpec(label, value, sourceId, source, feed, fresh, note, lineage) {
@@ -167,12 +173,12 @@ function renderHero(d) {
   $("sw2-breadth").innerHTML = `<div class="sw2-bar" role="img" aria-label="${up} up, ${flat} unchanged, ${down} down"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
     + `<div class="sw2-bar-l"><span><b>${up}</b> up</span><span><b>${flat}</b> unchanged</span><span><b>${down}</b> down</span></div>`
     + `<p class="nk-source">${rows.length} of ${s.companies.length} scanned stocks have comparable changes${retained ? ", including "+retained+" retained readings" : ""}. <a href="#data">Coverage →</a></p>`;
-  kitFoot($("sw2-breadth"), { label: "Breadth", value: up, unit: "up of " + rows.length, digits: 0, observedAt: s.generated, collectedAt: s.generated, fresh: { freshHours: 26, oldHours: 80 },
+  kitFoot($("sw2-breadth"), { label: "Breadth", value: up, unit: "up of " + rows.length, digits: 0, observedAt: session, collectedAt: s.generated, fresh: { freshHours: 26, oldHours: 80 },
     data: { sourceId: "SW-SCAN-YAHOO", source: "Hourly price scan (end-of-session prices)", sourceUrl: "https://stocks.nordl.dev/",
       note: `${up} up, ${flat} unchanged, ${down} down; ${sessionLabel(s, session)}.`, lineage: SCAN_LINEAGE } });
 
-  fresh.dataset.fresh = sameDay && Date.now() >= stamp && Date.now() - stamp < 3 * 36e5 ? "fresh" : "old";
-  fresh.lastElementChild.textContent = Number.isFinite(stamp) ? "Scan " + new Date(stamp).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" : "Scan time unknown";
+  fresh.dataset.fresh = Date.now() >= stamp && Date.now() - stamp < 3 * 36e5 ? "fresh" : "old";
+  fresh.lastElementChild.textContent = Number.isFinite(stamp) && stamp <= Date.now() ? "Scan " + new Date(stamp).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" : "Scan time unknown";
 }
 
 function latestCard(label, target, text, time, source) {
@@ -757,6 +763,13 @@ function renderData(d) {
 function setupDrawer() {
   const btn = document.querySelector(".sw2-menu"), drawer = $("sw2-drawer");
   drawer.innerHTML = document.querySelector(".sw2-nav").innerHTML;
+  drawer.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+  document.addEventListener("click", event => {
+    if (!drawer.hidden && !drawer.contains(event.target) && !btn.contains(event.target)) {
+      drawer.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
   btn.addEventListener("click", () => { const open = drawer.hidden; drawer.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
   drawer.addEventListener("click", (e) => { if (e.target.closest("a")) { drawer.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
 }
