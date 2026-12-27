@@ -87,6 +87,25 @@
     else if(page==="themes-v2.html")current=location.hash==="#theme-sectors"?"themes-v2.html#theme-sectors":"themes-v2.html#theme-opportunity-radar";
     else if(MENU.some(function(g){return g[1].some(function(l){return l[1]===page;});}))current=page;
     globalSearch();
+    const mode = document.querySelector(".market-mode");
+    if (mode) {
+      function theme(light) {
+        document.documentElement.dataset.theme = light ? "light" : "dark";
+        mode.textContent = light ? "Dark" : "Light";
+        mode.setAttribute("aria-label", "Switch to " + mode.textContent.toLowerCase() + " theme");
+        mode.hidden = false;
+      }
+      let saved;
+      try { saved = localStorage.getItem("nordl.theme"); } catch {}
+      theme(saved === "light");
+      mode.onclick = function () {
+        theme(document.documentElement.dataset.theme !== "light");
+        try { localStorage.setItem("nordl.theme", document.documentElement.dataset.theme); } catch {}
+      };
+      const box = document.querySelector(".sw2-global-search input");
+      box.placeholder = "Company, ticker or news";
+      box.setAttribute("aria-label", "Search by company, ticker or news");
+    }
   }
   fresh.forEach(function (nav) {
     nav.innerHTML = MENU.map(function (g) {
