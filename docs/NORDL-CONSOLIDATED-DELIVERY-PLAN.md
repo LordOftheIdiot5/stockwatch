@@ -144,3 +144,30 @@ Follow [Stockwatch new-design rebuild handoff](STOCKWATCH-NEW-DESIGN-REBUILD.md)
 
 ### Owner-approved 2026-12-08 — daily/weekly intelligence and one-click company onboarding
 Owner requests all findings and proposed improvements from the 2026-12-08 dataset review be incorporated in their best existing phases, then continue. This refines M00–M12, not an additional project or replacement sequence. Authoritative detailed acceptance and work packages: [Nordl briefing and company onboarding](NORDL-BRIEFING-COMPANY-ONBOARDING.md). Use existing N48 briefing workflow (configured 06:45 UTC daily) and existing source/identity/financial adapters; do not activate another schedule, new domain, paid external API or unbounded acquisition. Owner's Workers Paid $5 minimum subscription decision: use included account-wide capacity only, 60% review / 75% restrict / 80% suspend optional expansion, pending verified telemetry. #504 is the local preflight candidate, not operational billing enforcement. Preserve explicit owner approval for production merges, rights review and private/public boundaries. Finish/reconcile pending gates first; implementation order in linked specification. No new application capability deployed by this documentation change.
+
+### 2026-12-27 · Stockwatch product roadmap after #653 and #654
+
+**Resume here for Stockwatch.** This is the delivery sequence within M00–M12. Keep the [rebuild checklist](STOCKWATCH-NEW-DESIGN-REBUILD.md), [dated route register](NORDL-M00-INITIAL-INVENTORY.md#stockwatch-route-review) and [execution log](NORDL-EXECUTION-LOG.md) together. The original 29-entry snapshot is historical. Check the current menu, public manifest, open PRs, directory generation and deployment before each batch. The first three tasks below have coding approval only. Track signed acceptance, merge and live verification independently. All later rows are planned.
+
+| Task | Responsibility and deliverable | Acceptance evidence |
+|---|---|---|
+| BRAND5 · M00/M08 | Product and QA. Inventory pages, menu states, archive paths and content defects | Manifest and drawer reconciliation, phone and desktop results, named destination for each issue |
+| DATA1 · M03 | Data engineering. Reconcile issuers, securities, saved observations and session breadth | Reproducible counts, source dates, gaps and missing-input tests using existing approved files |
+| MAP3 · M11 | Visualization. Start with the Stockwatch globe and a readable company network | Synchronized filters, company context, dated evidence and honest unmapped states at both widths. Verify the separate hub copy before porting |
+| BRAND6 | Design. Shared top navigation, search, dark default, optional light, keyboard and account handoff | No loss of deep links, focus or selected company. Shared tokens and tested screen sizes |
+| BRAND7 | Markets. Rebuild screener, comparisons, sectors, prices, financials and workspace | Date-aligned comparisons, signed movers and clear denominators, readable narrow layouts |
+| BRAND8 | Publishing. Rebuild news, research, sectors outside markets and remaining routes | All destinations pass the content checklist. Keep classic routes as fallbacks until replacements pass |
+| DATA2 | Market coverage. Investigate missing share classes, regional closes and history | Reconcile existing PRs including #642. Exact venue, class, currency, dates and rights before adding a price |
+| DATA3 | Company research. Run enrichment on admission and revisit gaps for listed and unlisted firms | Deduplicate aliases and classes, follow source permissions, track each missing field, no fixed directory ceiling |
+| DATA4 | Operations. Collector and fallback reliability | Last successful collection and observation dates, retry and restore tests, no competing writers |
+| MAP4 | Graph. Explore customers, suppliers, finance and subsidiaries | Trace each directional connection to dated evidence. Preserve unknown location and identity |
+| MAP5 | Ownership. Follow major holders and funds | Distinguish nominee, custodian, beneficial owner and historical stake. Never assign undisclosed remainder to retail |
+| MAP6 | Geography. Facilities, exposure and history | Source each location and event. Distinguish exchange anchors from operations, support time filtering |
+| NEWS1 | Newsroom. Combine approved company news, filings and cross-platform context | Deduplicate reports and show source time, publication status and full attribution |
+| NEWS2 | Events. Explain what changed and affected companies | Separate facts, reports and implications. Require evidence for each connection |
+| ONE9 | Nordl One. Native details, profiles, map and news | Retain selected issuer through approved sign-in. Test entitlements and no private data in URLs |
+| ONE10 | Personalization. Briefs, watchlists and alerts | User-selected interests, evidence links, opt-in and safe empty states |
+| API1 | Platform. Versioned intelligence access for customers and their agents | Scoped revocable access, data-use rights, audit and isolation tests before launch |
+| QA1 | Independent review. End-to-end regressions and operational checks | Record tested SHA, source dates, affected routes, screenshots, failure modes, rollback and production receipt |
+
+Run QA throughout. Repair misleading dates and broken routes before visual polish. Sequence the design work with coverage and mapping so each company has one consistent identity. Keep published URLs, account boundaries and existing collectors. Merge, deployment, source grants, provider checks, recurring collection, registry writes and additional costs each stay subject to the applicable Owner decision. No task here grants those permissions.
