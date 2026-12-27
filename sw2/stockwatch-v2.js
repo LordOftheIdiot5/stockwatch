@@ -1,11 +1,11 @@
 // Stockwatch overview v2 (preview). Reads the same public data files as the classic overview.
-import { sessionLabel, sessionDate, validSession, selectQuote, eodRows, priceText, priced, companyUrl } from "./common-v2.js?v=2h10";
+import { universe, companyIndex, sessionLabel, sessionDate, validSession, selectQuote, eodRows, priceText, priced, companyUrl } from "./common-v2.js?v=2h10";
 const FILES = {
   signals: "data/signals.json", context: "data/context.json", econ: "data/economic-feeds.json",
   health: "data/source-health.json", sec: "data/sec-filings.json", nasdaq: "data/nasdaq-nordic-notices.json",
   catalog: "data/dataset-catalog.json", news: "data/news-latest.json", open: "data/open-data.json",
   listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", newsU: "data/news-universe/latest.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", us: "data/us-closes-v1.json", no: "data/nordic-closes-v1.json", as: "data/asia-closes-v1.json", ca: "data/canada-closes-v1.json", hr: "data/croatia-closes-v1.json", ni: "data/india-closes-v1.json", cb: "data/cboe-eod-closes-v1.json",
-  watch: "watchlist.json", onboard: "data/onboarding-registry.json",
+  issuersV1: "data/company-directory-v1.json", watch: "watchlist.json", onboard: "data/onboarding-registry.json",
 };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -31,7 +31,7 @@ function moveColor(p) {
 }
 
 /* ---------- tooltip ---------- */
-const tip = $("sw2-tip");
+const tip = typeof document === "undefined" ? null : $("sw2-tip");
 function showTip(html, x, y) {
   tip.innerHTML = html; tip.hidden = false;
   const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -140,6 +140,87 @@ function renderSession(rows, session) {
     side("Decliners", "down", ranked.filter(c => c.changePct < 0).reverse());
 }
 
+// The issuer directory, quote inventory and breadth sample count different things.
+// Share the screener's validated joins with the read-only CLI audit.
+const endOfDay = ["ms","en","us","no","as","ca","hr","ni","cb"];
+export const priceFiles = Object.fromEntries(
+  ["issuersV1","onboard","watch","listing","grid","signals","context",...endOfDay].map(k => [k, FILES[k]])
+);
+
+export function priceScope(d) {
+  if (d.onboard?.signed !== true || !/^[0-9a-f]{64}$/i.test(d.onboard.payloadHash) ||
+      !Number.isSafeInteger(d.onboard.generation) || !Array.isArray(d.watch?.tickers)) return null;
+  const directory = companyIndex(d);
+  const scanned = d.signals?.companies;
+  if (!directory || !Array.isArray(scanned) || !scanned.length ||
+      !Array.isArray(d.listing?.records) || !Array.isArray(d.grid?.records) ||
+      !Array.isArray(d.context?.shareClasses) || endOfDay.some(k => !Array.isArray(d[k]?.rows)) ||
+      !Array.isArray(d.cb.retained)) return null;
+  const listed = directory.filter(r => r.kind === "listed");
+  const ids = new Set(listed.flatMap(row => row.listingIds));
+  const baseline = [...d.listing.records, ...d.grid.records].map(r => r.id);
+  if (!baseline.length || baseline.length !== d.onboard.baseline?.count) return null;
+  const expected = [...baseline, ...d.watch.tickers.filter(r => r.onboarding).map(r => r.ticker)];
+  const exact = rows => new Set(rows).size === rows.length && rows.every(id => ids.has(id));
+  const watchIds = new Set(d.watch.tickers.map(r => r.ticker));
+  const scanIds = scanned.map(r => r.ticker);
+  if (ids.size !== expected.length || !exact(expected) || !exact(scanIds) ||
+      watchIds.size !== d.watch.tickers.length || watchIds.size !== scanIds.length ||
+      !scanIds.every(id => watchIds.has(id))) return null;
+  const quotes = universe(d);
+  const issuers = new Set(), missing = [], sources = new Map(), dates = new Map();
+  let retained = 0;
+  for (const row of quotes) {
+    const quote = row.c || row.ms;
+    if (!priced(quote)) {
+      missing.push({id: row.id, company: row.issuer.id, name: row.name});
+      continue;
+    }
+    issuers.add(row.issuer.id);
+    const source = row.c ? "Scan" : quote.src || "Other end-of-day";
+    sources.set(source, (sources.get(source) || 0) + 1);
+    dates.set(quote.date, (dates.get(quote.date) || 0) + 1);
+    if (quote.priceStatus === "retained") retained++;
+  }
+  const session = sessionDate(d.signals);
+  const changes = compared(d.signals);
+  const otherDates = new Map();
+  let noChangeData = 0;
+  for (const c of scanned) {
+    if (!validSession(c.date) || num(c.changePct) === null || c.priceStatus === "unavailable") noChangeData++;
+    else if (c.date !== session) otherDates.set(c.date, (otherDates.get(c.date) || 0) + 1);
+  }
+  return {
+    generation: d.issuersV1.generation, scannedAt: d.signals.generated,
+    companies: directory.length, listed: listed.length, unlisted: directory.length - listed.length,
+    pricedCompanies: issuers.size, listings: quotes.length, dated: quotes.length - missing.length, retained,
+    sources: Object.fromEntries(sources), dates: Object.fromEntries(dates), missing,
+    noPricedClass: listed.filter(c => !issuers.has(c.id)).map(c => c.id),
+    session, scanned: scanned.length, comparable: changes.length, noChangeData,
+    otherDates: Object.fromEntries([...otherDates].sort(([a],[b]) => b.localeCompare(a))),
+    up: changes.filter(c => c.changePct > 0).length,
+    down: changes.filter(c => c.changePct < 0).length,
+    flat: changes.filter(c => c.changePct === 0).length
+  };
+}
+
+function coverageNote(d) {
+  let a;
+  try { a = priceScope(d); } catch { /* The scan can still stand alone during a partial refresh. */ }
+  if (!a) return '<p class="nk-source">Full price coverage unavailable · <a href="health-v2.html">Data health →</a></p>';
+  const outside = Object.entries(a.otherDates).map(([date,n]) => nf(n) + " on " + longDay(date));
+  if (a.noChangeData) outside.push(nf(a.noChangeData) + " without a comparable change");
+  const cells = [
+    ["Companies tracked", nf(a.companies), nf(a.listed) + " listed and " + nf(a.unlisted) + " unlisted"],
+    ["Listed companies with a price", nf(a.pricedCompanies) + " of " + nf(a.listed), "At least one priced share class per company"],
+    ["Listings with dated prices", nf(a.dated) + " of " + nf(a.listings), nf(a.retained) + " retained from previous readings · " + nf(a.missing.length) + " without a price"],
+    ["Changes in the headline", nf(a.comparable) + " of " + nf(a.scanned), a.session ? "Scanned listings · " + longDay(a.session) : "No comparable session"]
+  ];
+  return `<section id="price-scope" aria-label="Price coverage">
+    <div class="sw2-coverage">${cells.map(([label,value,note]) => `<div class="sw2-kpi"><p class="nk-label">${esc(label)}</p><p class="nk-value">${esc(value)}</p><p class="nk-source">${esc(note)}</p></div>`).join("")}</div>
+    <p class="nk-source">The headline uses the latest trading date with at least 30% of dated scan changes, or the reference session if none qualifies.${outside.length ? " Outside that sample — " + esc(outside.join(", ")) + "." : ""} <a href="stocks-v2.html">View listings and dates →</a></p></section>`;
+}
+
 function renderHero(d) {
   const s = Array.isArray(d.signals?.companies) ? d.signals : null;
   const rows = s ? compared(s) : [];
@@ -172,7 +253,7 @@ function renderHero(d) {
       ` By sector, <b>${esc(lead.sector)}</b> led (${pct(lead.med)}) and <b>${esc(lag.sector)}</b> lagged (${pct(lag.med)}).` : "");
   $("sw2-breadth").innerHTML = `<div class="sw2-bar" role="img" aria-label="${up} up, ${flat} unchanged, ${down} down"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
     + `<div class="sw2-bar-l"><span><b>${up}</b> up</span><span><b>${flat}</b> unchanged</span><span><b>${down}</b> down</span></div>`
-    + `<p class="nk-source">${rows.length} of ${s.companies.length} scanned stocks have comparable changes${retained ? ", including "+retained+" retained readings" : ""}. <a href="#data">Coverage →</a></p>`;
+    + `<p class="nk-source">${retained ? rows.length+" of "+s.companies.length+" scanned · "+nf(retained)+" retained reading"+(retained === 1 ? "" : "s")+" · " : ""}<a href="#data">How we count →</a></p>`;
   kitFoot($("sw2-breadth"), { label: "Breadth", value: up, unit: "up of " + rows.length, digits: 0, observedAt: session, collectedAt: s.generated, fresh: { freshHours: 26, oldHours: 80 },
     data: { sourceId: "SW-SCAN-YAHOO", source: "Hourly price scan (end-of-session prices)", sourceUrl: "https://stocks.nordl.dev/",
       note: `${up} up, ${flat} unchanged, ${down} down; ${sessionLabel(s, session)}.`, lineage: SCAN_LINEAGE } });
@@ -748,6 +829,7 @@ function renderComm(d) {
 /* ---------- data and coverage ---------- */
 function renderData(d) {
   const h = d.health || {}, nq = h.newsQuality || {}, pf = h.priceFreshness || {};
+  $("sw2-coverage").insertAdjacentHTML("beforebegin", coverageNote(d));
   const cov = [
     ["Coverage audit · " + (day(pf.comparisonDate) || "Date unknown"), `${nf(pf.equities?.comparable)}<small> / ${nf(pf.total)}</small>`, "Strict completed-session check · " + (pf.status === "coverage_ok" ? "coverage OK" : "see data health")],
     ["Articles in the archive", nf(nq.total), `${nf(nq.issuerLinked)} issuer-confirmed · ${nf(nq.duplicates)} duplicates removed`],
@@ -785,4 +867,4 @@ async function main() {
   const target = document.getElementById(location.hash.slice(1));
   if (target && target.matches(".sw2-section, .sw2-map") && document.activeElement === document.body) target.scrollIntoView({behavior:"instant"});
 }
-main();
+if (typeof document !== "undefined") main();
