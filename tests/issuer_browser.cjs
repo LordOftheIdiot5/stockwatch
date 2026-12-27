@@ -56,6 +56,31 @@ const origin="https://stocks.nordl.dev/";
  assert.ok((await page.locator('#st-rows').textContent()).includes('N/A'));
  await visit(first.profile);
  assert.equal(await page.locator("#cp-title").textContent(),first.name);
+ for(const id of ["ref:XOSL:EQNR","unlisted:1x"]){
+   await visit("company-preview.html?id="+encodeURIComponent(id));
+   assert.ok(await page.locator(".cp-spot").isVisible());
+   assert.equal(new URL(await page.locator(".cp-globe").evaluate(a=>a.href)).searchParams.get("company"),id);
+   assert.ok(await page.locator("#cp-ownership").count());
+   assert.ok(await page.locator("#cp-price-detail").count());
+ }
+ await visit(first.profile);
+ const blocked=await page.evaluate(async()=>{
+   const {intelligence,holderRows,connectionIndex}=await import("./sw2/company-intelligence.js?v=brand4");
+   const issuer={id:"A",kind:"listed",name:"Control",listingIds:["A"]}, u={id:"A",issuer};
+   const url="https://example.org/update";
+   const extra={links:[],ops:[{date:"2025-02-01",title:"Period only",url}],events:[]};
+   const news=[{identityTier:"issuer_verified",headline:"Verified",published:"2025-01-01",url},
+     {identityTier:"reviewed",headline:"Later private",published:"2025-03-01",url,private:true}];
+   const {highlight}=intelligence(u,[u],{},extra,news);
+   const item={targetName:"Issuer",targetTicker:"A",ownership:[{asOf:"2025-01-01",precision:"day",
+       percent:5,sourceUrl:url,sourceLocator:"p3",publishedOn:"2025-02-01"}]};
+   const owner={name:"Fund",listingTickers:["B"],investments:[item]};
+   const links=()=>connectionIndex([issuer],{owners:{schemaVersion:1,compiledOn:"2025-03-01",owners:[owner]}},null).get("A");
+   const allowed=holderRows(links()).length;
+   item.reviewOnly=true;
+   return [highlight.includes("Verified"),!highlight.includes("Later private"),!highlight.includes("Period only"),allowed,links().length];
+ });
+ assert.deepEqual(blocked,[true,true,true,1,0]);
  const group=page.locator('.cp-groups a').last();
  const destination=await group.getAttribute('href');
  await visit(destination);
@@ -111,6 +136,10 @@ const origin="https://stocks.nordl.dev/";
     await import("./sw2/company-v2.js?case="+encodeURIComponent(id));
     for(let i=0;i<50&&!document.querySelector("#cp-save");i++)await new Promise(r=>setTimeout(r,10));
     const q=s=>document.querySelector(s),caps=[...document.querySelectorAll("[data-capability]")],button=q("#cp-save");
+    const mapLink=q(".cp-globe");
+    if(!mapLink||new URL(mapLink.href).searchParams.get("company")!==row.id)throw Error("wrong issuer map "+id);
+    if(row.kind==="unlisted"&&q("#company-brief").textContent.includes("across share classes"))throw Error("unlisted share classes");
+    if(q(".cp-spot time")&&!(Date.parse(q(".cp-spot time").dateTime)<=Date.now()))throw Error("invalid date "+id);
     if(!q("#company-brief")||!q("#intelligence-map")||!q(".cp-groups a")||!q('#cp-view a[href="#company-brief"]')||
        !q('#cp-view a[href="#intelligence-map"]')||!q(".cp-hub").textContent.includes(row.name))throw Error("map or brief "+id);
     if(q(".cp-lanes a")===null||!q("#cp-direct")||!q("#cp-sources")||!q("#cp-comparisons"))throw Error("map navigation "+id);
