@@ -1,5 +1,5 @@
 import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=2h4";
-import { intelligence, connectionIndex } from "./company-intelligence.js?v=sw78";
+import { intelligence, connectionIndex, confirmed } from "./company-intelligence.js?v=brand4";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
@@ -26,7 +26,7 @@ function newsRows(d) {
   for (const src of [unlistedNews(d), d.news?.items || [], d.newsU?.items || [], d.monthA?.items || [], d.monthB?.items || [], d.prevA?.items || [], d.prevB?.items || []])
     for (const x of src) {
       const key = JSON.stringify([x.ticker,x.url]);
-      if (x.url && !seen.has(key) && x.identityTier!=="review_candidate" && !x.routine && !x.duplicate && !x.duplicateOf) {
+      if (confirmed(x) && x.url && !seen.has(key) && x.identityTier!=="review_candidate" && !x.routine && !x.duplicate && !x.duplicateOf) {
         seen.add(key); rows.push(x);
       }
     }
@@ -188,16 +188,16 @@ function renderCompany(u, all, news, d) {
   const actions=`<nav class="cp-actions" aria-label="Company tools">
     <button class="nk-button" id="cp-save" type="button"></button>
     <a class="sw2-more" href="#company-brief">Company brief</a>
-    <a class="sw2-more" href="#intelligence-map">Intelligence map</a> <a class="sw2-more" href="#cp-ownership">Ownership</a>
+    <a class="sw2-more" href="#intelligence-map">Connections</a> <a class="sw2-more" href="#cp-ownership">Ownership</a>
     <a class="sw2-more" href="workspace-v2.html">My watchlist</a>
     <a class="sw2-more" href="terminal-v2.html?tab=co&amp;c=${encodeURIComponent(u.id)}">Compare</a>
-    <a class="sw2-more" href="briefings-v2.html">Daily and weekly briefings</a>
+    <a class="sw2-more" href="briefings-v2.html">Briefings</a>
     ${related.length>1 ? "Share classes "+related.map(t=>`<a href="?id=${encodeURIComponent(t)}" ${t===u.id?'aria-current="page"':""}>${esc(shareName(shares.get(t)||{id:t}))}</a>`).join(" ") : ""}
     </nav>`;
   const credit=unlisted&&u.issuer?.country==="JP"&&u.issuer?.members?.length
     ? '<p class="nk-source">Listing status adapted by Nordl from <a href="https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip">Japan FSA EDINET</a> · <a href="https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0">PDL 1.0</a></p>' : "";
   const periods=Object.entries(extra.periods||{}).reverse();
-  const archive=`<div id="cp-history" class="nk-card"><p class="nk-label">Company reference history</p><p class="nk-source">Reviewed and named references across share classes. Named mentions may require verification.</p>
+  const archive=`<div id="cp-history" class="nk-card"><p class="nk-label">Company reference history</p><p class="nk-source">Reviewed and named references${related.length>1?" across share classes":""}. Named mentions may require verification.</p>
     <div class="cp-actions">${periods.map(([m,n])=>`<a class="sw2-more" href="${newsHref}&amp;month=${esc(m)}&amp;issuer=1">${esc(m)} · ${nf(n)}</a>`).join("") || (extra.periods?"No retained references yet.":"History index unavailable.")}</div></div>`;
   const factsList=[...extra.ops,...extra.events.map(r=>({date:r.date,title:r.title||r.type,url:r.sourceUrl}))].filter(r=>safeUrl(r.url));
   const research=`<div class="nk-card"><p class="nk-label">Operations and events</p><ul class="cp-peers">${factsList.map(r=>`<li><a href="${esc(r.url)}" rel="noopener noreferrer" target="_blank">${esc(r.title)} ↗</a><span>${esc(r.date)}</span></li>`).join("") || "<li>No source-linked observations available.</li>"}</ul>
@@ -230,8 +230,8 @@ function renderCompany(u, all, news, d) {
   const econCard=econ?`<div class="nk-card cp-econ"><p class="nk-label">Industrial economics exposure</p>${econ.segments.length?econ.segments.map(x=>`<p class="nk-source">${esc(x.segment)}</p><p class="nk-meaning">${esc(x.label)}${x.status==="blocked"?" · waiting for data":""}</p>`).join(""):`<p class="nk-meaning">${esc(econ.gaps.join(" ")||"No benchmark model yet.")}</p>`}
     <p class="nk-source">${esc(d.econ.notice)}</p>${econ.segments.some(x=>x.status!=="blocked")?`<a class="sw2-more" href="${esc(d.econ.energy_link.replace("{id}",encodeURIComponent(econId)))}">Benchmark economics on Energy →</a>`:""}</div>`:"";
   const peers = all.filter((x) => x.issuer?.id !== u.issuer?.id && x.sector && x.sector === u.sector).sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || a.name.localeCompare(b.name)).slice(0, 12);
-  const {brief,map}=intelligence(u,all,d,extra,mine);
-  $("cp-view").innerHTML = `${actions}<div class="cp-grid">
+  const {brief,map,highlight}=intelligence(u,all,d,extra,mine);
+  $("cp-view").innerHTML = `${highlight}${actions}<div class="cp-grid">
       <div class="cp-main">
         ${brief}
         ${priceCard}
@@ -282,11 +282,16 @@ async function main() {
     $("cp-title").textContent="Company directory is updating";
     $("cp-lede").textContent="Please reload to get a consistent directory and company count.";return;
   }
+  // Filter raw parents before the public view models discard their review flags.
+  if(d.metrics)d.metrics={...d.metrics,companies:confirmed(d.metrics)?(d.metrics.companies||[]).filter(confirmed).map(company=>({
+    ...company,series:company.series.filter(confirmed).map(series=>({...series,observations:series.observations.filter(confirmed)}))
+  })):[]};
+  if(d.events)d.events={...d.events,items:confirmed(d.events)?(d.events.items||[]).filter(confirmed):[]};
   const all=universe(d,true), news=newsRows(d);
   d.securities=all;
   const issuers=all.filter(u=>u.id===u.issuer.id);
-  const graph=Array.isArray(d.links?.entities)&&Array.isArray(d.links?.relationships)?
-    globalThis.StockwatchRelationships?.graph(d.links):null;
+  const graph=confirmed(d.links)&&Array.isArray(d.links?.entities)&&Array.isArray(d.links?.relationships)?
+    globalThis.StockwatchRelationships?.graph({...d.links,relationships:d.links.relationships.filter(confirmed)}):null;
   d.completeNetwork=!!graph?.nodes.size&&graph.edges.length===d.links.relationships.length&&
     d.owners?.schemaVersion===1&&Array.isArray(d.owners.owners)&&d.gridRegistry?.schemaVersion===1&&
     Array.isArray(d.gridRegistry.records)&&Array.isArray(d.gridRegistry.operatingEntities)&&
@@ -294,12 +299,13 @@ async function main() {
   d.network=connectionIndex(issuers.map(u=>u.issuer),d,graph);
   for (const f of d.sec?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = { ...f, kind: "sec" }; }
   for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u && !u.fund) u.fund = f; }
-  const f = $("cp-fresh"); if (d.signals?.generated) { f.dataset.fresh = Date.now() - Date.parse(d.signals.generated) < 3 * 36e5 ? "fresh" : "old"; f.lastElementChild.textContent = "Updated " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
+  const f = $("cp-fresh"); if (Date.parse(d.signals?.generated)<=Date.now()) { f.dataset.fresh = Date.now() - Date.parse(d.signals.generated) < 3 * 36e5 ? "fresh" : "old"; f.lastElementChild.textContent = "Market scan " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
   const u = id && all.find((x) => x.id === id || x.c?.ticker === id);
   if (id && !u) { $("cp-title").textContent = "Company not found"; $("cp-lede").innerHTML = `We do not track “${esc(id)}”. <a href="company-preview.html">See all companies</a>.`; return; }
   u ? renderCompany(u, issuers, news, d) : renderList(issuers, news, d);
 }
 const btn = document.querySelector(".sw2-menu"), drawer = $("sw2-drawer");
 drawer.innerHTML = document.querySelector(".sw2-nav").innerHTML;
+drawer.querySelectorAll("[id]").forEach(node=>node.removeAttribute("id"));
 btn.addEventListener("click", () => { const open = drawer.hidden; drawer.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
 main();

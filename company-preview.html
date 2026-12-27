@@ -11,11 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=brand3">
 <link rel="stylesheet" href="sw2/news-v2.css?v=n01">
-<link rel="stylesheet" href="sw2/company-v2.css?v=c04">
+<link rel="stylesheet" href="sw2/company-v2.css?v=brand4">
 </head>
-<body>
+<body class="market-home company-page">
 <a class="sw2-skip" href="#main">Skip to content</a>
 <div class="sw2-shell">
   <aside class="sw2-side" aria-label="Stockwatch">
@@ -65,12 +65,22 @@
 
   <main id="main" class="sw2-main">
     <header class="sw2-top">
-      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
+      <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">All tools</button>
       <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
-      <p class="sw2-preview">Preview of the new company pages · <a href="company.html">classic company page</a></p>
-      <span class="nk-fresh" data-fresh="archive" id="cp-fresh"><span class="nk-dot"></span><span>Loading…</span></span>
+      <nav class="market-primary" hidden aria-label="Market shortcuts">
+        <a href="index.html">Overview</a>
+        <a href="stocks-v2.html">Markets</a>
+        <a href="company-preview.html" aria-current="page">Companies</a>
+        <a href="intelligence-map/">Intelligence map</a>
+        <a href="news-desk-v2.html">News &amp; filings</a>
+      </nav>
+      <button type="button" class="market-mode" hidden>Light</button>
     </header>
-    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
+    <div class="cp-context">
+      <a href="company.html">Classic company page</a>
+      <span class="nk-fresh" data-fresh="archive" id="cp-fresh"><span class="nk-dot"></span><span>Scan date unavailable</span></span>
+    </div>
+    <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="All research tools"></nav>
 
     <section class="cp-head" id="cp-head" aria-labelledby="cp-title">
       <p class="nk-label" id="cp-label">Companies</p>
@@ -85,8 +95,8 @@
     </footer>
   </main>
 </div>
-<script src="sw2/menu-v2.js?v=intelmap01"></script>
+<script src="sw2/menu-v2.js?v=brand3"></script>
 <script src="company-network-v84.js?v=84c-news"></script>
-<script type="module" src="sw2/company-v2.js?v=2h10-intel591"></script>
+<script type="module" src="sw2/company-v2.js?v=brand4"></script>
 </body>
 </html>
