@@ -144,3 +144,37 @@ Follow [Stockwatch new-design rebuild handoff](STOCKWATCH-NEW-DESIGN-REBUILD.md)
 
 ### Owner-approved 2026-12-08 — daily/weekly intelligence and one-click company onboarding
 Owner requests all findings and proposed improvements from the 2026-12-08 dataset review be incorporated in their best existing phases, then continue. This refines M00–M12, not an additional project or replacement sequence. Authoritative detailed acceptance and work packages: [Nordl briefing and company onboarding](NORDL-BRIEFING-COMPANY-ONBOARDING.md). Use existing N48 briefing workflow (configured 06:45 UTC daily) and existing source/identity/financial adapters; do not activate another schedule, new domain, paid external API or unbounded acquisition. Owner's Workers Paid $5 minimum subscription decision: use included account-wide capacity only, 60% review / 75% restrict / 80% suspend optional expansion, pending verified telemetry. #504 is the local preflight candidate, not operational billing enforcement. Preserve explicit owner approval for production merges, rights review and private/public boundaries. Finish/reconcile pending gates first; implementation order in linked specification. No new application capability deployed by this documentation change.
+
+### Nordl Live (B01) and visual standard v2 — owner direction 2026-12-13
+
+Owner endorsed B01: a 24/7 global intelligence observatory on the existing infrastructure ("collect once, store
+once, reuse everywhere"), with a much higher visual standard across all Nordl pages: cinematic 3D Earth, Home
+Assistant-style energy dashboards, mission-control and market boards. Inventory and source dispositions:
+[NORDL-LIVE-B01-INVENTORY.md](NORDL-LIVE-B01-INVENTORY.md).
+
+**State on 13 Dec 2026.** B01 pilot merged as nordl.dev#32 (`nordl.dev/live/`): WebGL Earth with real sun position
+and NASA imagery, Nordic power room, European movers, EIA commodities; reads only published JSON. Same day merged:
+nordl.dev#31 (homepage live tiles), energy#164/#165, stockwatch#558–#561, nordl-sentinel#116, scheduler +1 job.
+
+**Visual gaps found in the owner's 13 Dec screenshots (not yet fixed):**
+1. The Intelligence-map globe on nordl.dev and Stockwatch sits on a flat bright-blue panel with diagnostic text and
+   many dropdowns above it. Target: the B01 Earth look (space background, atmosphere, day/night, stars) with the
+   existing overlays, and controls folded into one compact bar.
+2. Energy overview: the map is a short box with empty space below it, and the whole terminal is a narrow column on
+   wide screens. Target: full-width layout from 1600 px, map as tall as the readings column.
+3. All sites: small type and low contrast in panels on large screens; numbers should read at a glance
+   (Home Assistant standard: one large value, unit, time, source).
+
+**Sequence (each step its own PR; owner OK before merge, schedules, deploys or spending):**
+1. V2-1 Shared Earth: move B01's renderer into a shared component and use it for the nordl.dev and Stockwatch globes
+   (keep their data, legends and fallbacks). Static acceptance + screenshots at 390/1440/1920/2560.
+2. V2-2 Energy wide layout and tall map (energy repo, G08).
+3. V2-3 Typography/contrast pass on nordl.dev, Stockwatch overview, Energy overview, Sentinel and Crypto first folds.
+4. B01-2 New free feeds (owner OK first): USGS earthquakes, NOAA SWPC, NASA EONET, CelesTrak elements, through the
+   existing scheduler and R2; Earth and space scenes use them.
+5. B01-3 Minerals board from World Bank Pink Sheet (monthly) and USGS MCS (annual), plus ECB FX.
+6. B01-4 Acceptance: owner GPU browser + OBS recording at 1920×1080, 24 h endurance, per-source video rights review.
+   No broadcast before that.
+
+**Backlog to triage (13 Dec):** 62 open PRs in nordl-sentinel, 48 in stockwatch, 6 energy, 5 crypto, mostly earlier
+agent work. Close or merge in batches with the owner before starting new lanes in those repos.
