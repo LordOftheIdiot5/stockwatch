@@ -5,8 +5,8 @@ Published with attribution under the owner's data-use decision of 19 Dec 2026, a
 Finland and Denmark; 12.1.D is outside ENTSO-E's free re-use list.
 
 A day-ahead price is set once, so a zone is asked only while a day is missing: today's, and tomorrow's once the
-market has published it. Only complete market days (midnight to midnight, Brussels time) are kept. Nothing is
-interpolated or copied from another day. No token or raw response is ever written to the output.
+market has published it. Only complete market days (midnight to midnight, Brussels time; Cyprus by its own clock) are
+kept. Nothing is interpolated or copied from another day. No token or raw response is ever written to the output.
 """
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, time, timedelta, timezone
@@ -37,14 +37,17 @@ ITALY = {"IT-North": "10Y1001A1001A73I", "IT-Centre-North": "10Y1001A1001A70O", 
          "IT-Sardinia": "10Y1001A1001A74G"}
 # BA has no day-ahead market. NO1, NO3-NO5, SE1 and SE2 have their own price source on energy.nordl.dev.
 LEFT_OUT = {"IT", "BA", "NO1", "NO3", "NO4", "NO5", "SE1", "SE2"}
-ZONES = {**{z: eic for z, eic in europe.AREAS.items() if z not in LEFT_OUT}, **ITALY}
+# Prices only: Kosovo trades on ALPEX together with Albania, Cyprus has had its own half-hourly market since October 2025.
+PRICE_ONLY = {"XK": "10Y1001C--00100H", "CY": "10YCY-1001A0003J"}
+ZONES = {**{z: eic for z, eic in europe.AREAS.items() if z not in LEFT_OUT}, **ITALY, **PRICE_ONLY}
+OWN_CLOCK = {"CY": ZoneInfo("Asia/Nicosia")}  # every other market day runs from midnight to midnight in Brussels
 RIGHTS = ("ENTSO-E 12.1.D is outside ENTSO-E's free re-use list. Published with attribution under the Nordl owner's "
           "data-use decision of 19 Dec 2026.")
 
 
-def bounds(day):
-    """The market day in UTC: 23 or 25 hours long when the clock changes."""
-    return tuple(datetime.combine(d, time.min, MARKET).astimezone(timezone.utc) for d in (day, day + timedelta(days=1)))
+def bounds(day, zone=None):
+    """The zone's market day in UTC: 23 or 25 hours long when the clock changes."""
+    return tuple(datetime.combine(d, time.min, OWN_CLOCK.get(zone, MARKET)).astimezone(timezone.utc) for d in (day, day + timedelta(days=1)))
 
 
 def wanted(now):
@@ -52,9 +55,9 @@ def wanted(now):
     return [local.date()] + ([local.date() + timedelta(days=1)] if local.time() >= TOMORROW_FROM else [])
 
 
-def full_day(points, day):
+def full_day(points, day, zone=None):
     """The day's prices if every interval was reported at one resolution, else None."""
-    start, end = bounds(day)
+    start, end = bounds(day, zone)
     rows = [p for p in points if base.stamp(start) <= p[0] < base.stamp(end)]
     if not rows or len({p[1] for p in rows}) != 1:
         return None
@@ -77,7 +80,6 @@ def collect(token, now=None, reader=base.read, clock=base.clock, previous=None, 
     now = now or datetime.now(timezone.utc)
     kept, want = _kept(previous, now), wanted(now)
     deadline, state, lock = clock() + RUN_SECONDS, {"blocked": False}, threading.Lock()
-    start, end = bounds(want[0])[0], bounds(want[0] + timedelta(days=1))[1]
 
     def run(zone):
         days = dict(kept.get(zone, {}))
@@ -90,6 +92,7 @@ def collect(token, now=None, reader=base.read, clock=base.clock, previous=None, 
             return zone, {"status": "awaiting_token" if not token else "skipped_provider_limit" if blocked
                           else "skipped_time_budget", "days": days}
         eic = ZONES[zone]
+        start, end = bounds(want[0], zone)[0], bounds(want[0] + timedelta(days=1), zone)[1]
         params = {"documentType": "A44", "in_Domain": eic, "out_Domain": eic, "contract_MarketAgreement.type": "A01"}
         try:
             points = power.parse_price(reader(params, token, start, end), params, start, end)["points"]
@@ -105,7 +108,7 @@ def collect(token, now=None, reader=base.read, clock=base.clock, previous=None, 
         except (InvalidOperation, ET.ParseError, OSError) as e:
             return zone, {"status": "unavailable", "reason": type(e).__name__, "days": days}
         for d in missing:
-            day = full_day(points, d)
+            day = full_day(points, d, zone)
             if day:
                 days[d.isoformat()] = {**day, "fetchedAt": base.stamp(now)}
         left = [d.isoformat() for d in want if d.isoformat() not in days]
@@ -119,7 +122,8 @@ def collect(token, now=None, reader=base.read, clock=base.clock, previous=None, 
             "changes": "UTC. Complete market days only, at the finest resolution reported; prices[i] starts at startUtc + "
                        "i * resolutionMinutes. ENTSO-E's compressed curves are written out: a value holds to the next "
                        "point in its period.",
-            "zones": {z: {"eic": ZONES[z], **zones[z]} for z in ZONES}}
+            "zones": {z: {"eic": ZONES[z], **({"marketTimezone": OWN_CLOCK[z].key} if z in OWN_CLOCK else {}), **zones[z]}
+                      for z in ZONES}}
 
 
 def due(previous, now):

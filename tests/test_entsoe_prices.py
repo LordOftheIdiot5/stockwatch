@@ -19,7 +19,7 @@ def xml(eic, days, minutes=60, price=50.0, drop=None, seq=None):
     """One A44 answer with a full TimeSeries per day; drop leaves out that position."""
     out = ""
     for n, d in enumerate(days):
-        a, b = ep.bounds(d)
+        a, b = ep.bounds(d, next((z for z, e in ep.ZONES.items() if e == eic), None))
         count = int((b - a).total_seconds() // (minutes * 60))
         pts = "".join(f"<Point><position>{i}</position><price.amount>{price + n * 100 + i}</price.amount></Point>"
                       for i in range(1, count + 1) if i != drop)
@@ -55,6 +55,22 @@ class Prices(unittest.TestCase):
         self.assertEqual(len(set(ep.ZONES.values())), len(ep.ZONES))
         self.assertTrue({"FR", "PT", "EE", "CZ", "GR", "IT-North", "IT-Sicily", "DE-LU"} <= set(ep.ZONES))
         self.assertFalse({"IT", "BA", "NO1"} & set(ep.ZONES))
+
+    def test_kosovo_and_cyprus(self):
+        self.assertEqual((ep.ZONES["XK"], ep.ZONES["CY"]), ("10Y1001C--00100H", "10YCY-1001A0003J"))
+        doc = self.collect(MORNING, Reader([TODAY], minutes=30))
+        cy, xk = doc["zones"]["CY"], doc["zones"]["XK"]
+        day = cy["days"]["2026-12-24"]
+        # Midnight in Nicosia is an hour before midnight in Brussels.
+        self.assertEqual((day["startUtc"], day["resolutionMinutes"], len(day["prices"])), ("2026-12-23T22:00:00Z", 30, 48))
+        self.assertEqual(xk["days"]["2026-12-24"]["startUtc"], "2026-12-23T23:00:00Z")
+        self.assertEqual(cy["marketTimezone"], "Asia/Nicosia")
+        self.assertNotIn("marketTimezone", xk)
+        # The day that changes the clock, and a Cyprus day with a hole in it.
+        a, b = ep.bounds(date(2026, 3, 29), "CY")
+        self.assertEqual((a.isoformat(), b - a), ("2026-03-28T22:00:00+00:00", timedelta(hours=23)))
+        doc = self.collect(MORNING, Reader([TODAY], minutes=30, drop=7))
+        self.assertEqual((doc["zones"]["CY"]["status"], doc["zones"]["CY"]["days"]), ("incomplete", {}))
 
     def test_tomorrow_is_asked_only_after_publication_and_then_never_again(self):
         self.assertEqual(ep.wanted(MORNING), [TODAY])
