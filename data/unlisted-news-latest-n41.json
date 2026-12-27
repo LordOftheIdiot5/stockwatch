@@ -1,15 +1,13 @@
 {
   "schema": 1,
   "provider": {
-    "status": "cooldown",
-    "attempted": 0,
-    "succeeded": 0,
-    "deferred": 25,
-    "httpStatus": null,
-    "resumeAfter": "2026-12-27T19:40:11+00:00",
-    "failures": 0
+    "status": "recovered",
+    "attempted": 24,
+    "succeeded": 24,
+    "deferred": 1
   },
   "rotation": [
+    "bane-nor-sf",
     "consto",
     "neura",
     "wayve-technologies",
@@ -33,10 +31,9 @@
     "lely",
     "reetec",
     "lkab",
-    "sykehusbygg-hf",
-    "bane-nor-sf"
+    "sykehusbygg-hf"
   ],
-  "attemptedAt": "2026-12-27T19:25:21.494703+00:00",
+  "attemptedAt": "2026-12-27T19:46:13.984753+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -468,6 +465,39 @@
       "dateType": "reported publication time"
     },
     {
+      "id": "web-ac72a511d42ea1e4ce1b9034ce7b6c9b201f4998b868a1e6ecc11929b4b9becc",
+      "company": "mistral",
+      "date": "2026-12-27T18:50:05+00:00",
+      "category": "General",
+      "title": "A Cyberattack Hit Mistral AI’s Assistant. What It Means for Users’ Files and Chats",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQzYydE14VDdNZUZObnV5R19LcDRPSk1qamtDUkJya2RPQ1oxRGNObGR0Uk5yZXZHc0diMGlraVlBMXdMUE1WaXRTN3E1M05ORU12a1VNVGZ5RFY5X29KQ3NxOVp5b1BLaE1mb2M5WTh2S2xFRTlodEJIRUI1NmdJcEJ5Q1kwbWlteGZBYWdrbXNNNWhzTS1fODMxckphbVBTVHNUMEs0YVJlVGV6UG8yRXMzazdxaWYxWEtiaHRhdw?oc=5",
+      "publisher": "Around Prague",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-f27dee853f7613e089a64e9a41ac9a69f4dc9fe842d6ade820bd508569fcaed3",
+      "company": "mistral",
+      "date": "2026-12-27T16:30:20+00:00",
+      "category": "General",
+      "title": "Mistral AI tells users an intruder got into Vibe workspaces, may have exposed code, files and passwords",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbnd0aXY3Vmg5QnBNR2doQlpYUVZWQlFjQXVLdlVURFJxQzJZSDJGQjR5dFR3OF9LZDhsMG9aeF81elIteWIyNFZ3OF9LSDdOMHphNTFFZ25rRmJhVjM0Ukt5NHltU0pMQ0FPdWk2U3ZCUTlFYWpOQzJYcGhCcXNMNVd1djQxbUE?oc=5",
+      "publisher": "CASRAI",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
+      "id": "web-e49f4e8abf7074c10b6a5c1a0c3a737cf1b11571c30f985a027d756f2082c460",
+      "company": "mistral",
+      "date": "2026-12-27T15:58:19+00:00",
+      "category": "General",
+      "title": "Mistral AI warns some Vibe users of an intrusion in early November",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQclhWcWtENkN6TU02VFpIM2FLLV9Fck4yaGRwMVVRYWMtNDNxN0JIZUVVSU9Gb1RaMkFEVm1FUmppZHhjTUlCaU55VS1seGQyYXpOV2hoaDFldnlYVm5reVFZam1JYUNzbGxhS1FPZ1FHeEpDRUxKUlVkS0g0bXdYVTRfei1DZVpiMDA5Sk5vZmMtaFhpd1BZOHlHRlNCZ2s?oc=5",
+      "publisher": "ActuIA",
+      "tier": "named reference",
+      "dateType": "reported publication time"
+    },
+    {
       "id": "web-083ca66af3906bb119be3a134593a4e598e92084da2547eba42f4f14854f10ea",
       "company": "mistral",
       "date": "2026-12-27T14:26:05+00:00",
@@ -596,39 +626,6 @@
       "title": "Mistral AI launches Mistral Discovery to build open AI tools for science",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9mM2F1bEktMTZiSXpmZDg2NXJCZkR5a1dpWGRrVnpZaUxjSng0YzBsZk00QmhKdWVVYkdiUXJWM05Gd1ZkUVBQWlZLdno2aUxzTW5pemJZYWJkb1Q1aUdFRUZ4bWNaQTFPa2FOWHQ2TFdSUldMNGRfRFlCSVJkQQ?oc=5",
       "publisher": "Crypto Briefing",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-4e666ea19838112406f8fcb31013d9afac8b98bd63cc7d3464c68c8f67d62f77",
-      "company": "mistral",
-      "date": "2026-12-22T03:05:05+00:00",
-      "category": "General",
-      "title": "Mistral AI Advises to Specify Rather Than Load Prompts",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQTlJmTjB0dmc5UldrZzJPWHBnNDMta2V5cjFrOERGYWRkMTlJWnY3QVQxUUhnek1kUEoyYlRieE5TQjdJcHVrWnRhRThVdGMwRWZqa0h6LXdObWU0RzAwLVdWTXFRaWZMRklFWWZBMVpZNXJjZ0x1YlhhMHl3YTZSZHVuSGRDWFZaWVhNWUpIc3FxNUR1YmdobkRPdVV6QQ?oc=5",
-      "publisher": "Brief IA",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-3b6fb7262a626abc1bb724100753121559da396576dacf1beabca0dca408203e",
-      "company": "mistral",
-      "date": "2026-12-21T21:19:23+00:00",
-      "category": "General",
-      "title": "Mistral AI introduces Voxtral 3.1 multilingual transcription and speech models",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPaVhTQUhYX3FrZmFSRkdqclJOVmJyRjYzM3E2SGtKSjdhSERILVA5ZEVCdG5xcGJUUGpKSnhrSzVRUEU5OUNmdE1qc0pHdzhzTC1QT1ZIQ0NIWEFOeHhPUWEwaFdfY0JFR2xob1BVTllsd0hHZURZY3h0S2xhZHM3OXc5cw?oc=5",
-      "publisher": "Crypto Briefing",
-      "tier": "named reference",
-      "dateType": "reported publication time"
-    },
-    {
-      "id": "web-2208cbfbc3d51b13906a7db78b226ff092bee6f3d1e4ea52e4369dcbc8eb4066",
-      "company": "mistral",
-      "date": "2026-12-21T14:01:26+00:00",
-      "category": "General",
-      "title": "Mistral AI previews Mistral 5 Nano and Flash open-weight models",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMlZJdnlvb1hxMF9yZVBxaHh3UTBVZ0h5dVU3WjJZSjlBR2xVX2R2V0tUeUVsUjM3eTh0TjFhTzFJbXFyRHNTRlBON0E4SldVV3c1bjZjajBXUmhMN1JULUp6aUNhV0R4Z2hZWjlvRDloaHE0TUtnRWJTbnJTWGVkSU1qcDlBa3BKRkFpSGNzTmk1THliRVNwbG9xdHZCZXRt?oc=5",
-      "publisher": "The Paypers",
       "tier": "named reference",
       "dateType": "reported publication time"
     },
@@ -1175,205 +1172,205 @@
   "coverage": {
     "neura": {
       "identity": "416f12e5c96be810f2f7b310b53ebf68b7825652ac27d3d87ef53e55062ee5d5",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
       "retainedReferences": 5,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "agile": {
       "identity": "f611a65552a41c24b937a55266d804a09fcb7816f3ac78435458e0c44f4a1345",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 6,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "sitegeist": {
       "identity": "86439de0c7debde7cd56e7cc491cccdc9b4b69defe4ed3970322a44df3aeb048",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "sit": {
       "identity": "238e8a520d47331a83278e102a7c74fc2683e78ee66b2878aee9b16d64755ae6",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "anybotics": {
       "identity": "59082d1c36466c79352c374adf9ac3851de3f7f73d480be4c4dc10d4425bc3fd",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
       "retainedReferences": 3,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "exotec": {
       "identity": "170d2a1e564014ce1d54190c4aa3a00a0ec90bfab51c702c7ba15a0d6e723056",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
       "retainedReferences": 13,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "saga": {
       "identity": "44c96a8e3fd1201b2574d337c311dd2b83d78e3372ef99e871176e8ec31f1168",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
       "retainedReferences": 3,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "wandercraft": {
       "identity": "5143117ca66dfeb2ffdfaf0a0317cc507a1429baaeab713da7ea92d260f4f92a",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
       "retainedReferences": 5,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "1x": {
       "identity": "d1e9bfe8432c6b3198ccd50bc0cdc525499c3bfe0730f32c749baec2c4e5867d",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "robco": {
       "identity": "ef5c999332b12c742f63f8d5fa3f390b685afb0a4637b4ceaafc3f416521a799",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 1,
       "retainedReferences": 2,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "lovable": {
       "identity": "3826fc9be0215fa7f62734a582ee5a9bdb90d69713860fdf6b84895a269e40f1",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 2,
       "retainedReferences": 2,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "mistral": {
       "identity": "b7cb7e3595f2daed66a3cb2240baf0cac35da25f0dcf092a4e69f0f1427c0864",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 6,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "helsing": {
       "identity": "fa9ed0b5700110d939fd4719256285c4746a9e7f688b2947916b81d4b3e3ebd9",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "monumental": {
       "identity": "352f635bfbba16023f569a5e5a56030ea57ca5979d0b5fceecfeaed2682a0561",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "iceye": {
       "identity": "f9090674680d4e488b9c7e5acacb2e1aeed67090931cf3d9a298743aa6d93182",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 5,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "quantum-systems": {
       "identity": "a7797e35da7b75418dd2175a96cde3a4dd7f8d8bb80a8fee41f47dcdc49f1dd7",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "alice-bob": {
       "identity": "0fb8c21f16168c22605411ba8251c97e5960ff372515ece4399b141e5f9448c0",
-      "status": "provider_skipped_after_error",
-      "freshNamedReferences": 0,
+      "status": "named_references_observed",
+      "freshNamedReferences": 3,
       "retainedReferences": 15,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "named_references_observed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "rocsys": {
       "identity": "e98a75b6fde9fa48fdeac3b558dbfbe94d0e8a2366f3d0c558c6bd7aa8757efa",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "lely": {
       "identity": "7a63678cb39ffb362b43bafe49523d4ad01000fff599378c50223007bf13d45b",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "reetec": {
       "identity": "530208466cd15677fca9f11784e140e0115ef302ce5601b68bbdf6136fc28200",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "lkab": {
       "identity": "188b914baeb53a5d365b37d1bb26da13c3517c9c3ed3d9ed0e698b7c539c5862",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 4,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "sykehusbygg-hf": {
       "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "bane-nor-sf": {
       "identity": "d1ad13887283955e5d770395154927a320593929e98bddd30755441ee94aafe8",
-      "status": "provider_skipped_after_error",
+      "status": "queued",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
@@ -1382,21 +1379,21 @@
     },
     "consto": {
       "identity": "1ae0b09b8e18cab7a13ba11650998fc7d12aa5dfd0342e51a816b3bc13658924",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T15:59:23.712076+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T15:59:23.712076+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     },
     "wayve-technologies": {
       "identity": "cd1c44475ceeed05672287e1b1576550c6bcdc4a76fe23e897e514f3eba614e2",
-      "status": "provider_skipped_after_error",
+      "status": "no_usable_results_or_unconfirmed",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
-      "lastAttempt": "2026-12-27T16:13:24.655730+00:00",
+      "lastAttempt": "2026-12-27T19:46:13.984753+00:00",
       "lastOutcome": "no_usable_results_or_unconfirmed",
-      "lastSuccess": "2026-12-27T16:13:24.655730+00:00"
+      "lastSuccess": "2026-12-27T19:46:13.984753+00:00"
     }
   },
   "notice": "Open-web headline references only; no verified issuer event, IPO or trading status inferred."
