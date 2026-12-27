@@ -79,3 +79,14 @@ radial-gradient(1px 1px at 113px 171px,#fff 50%,transparent 51%);background-size
 .globe-caption{text-shadow:0 1px 6px #000,0 0 2px #000}
 .globe-mode .controls{top:auto;align-items:flex-end}
 @media(max-width:720px){.home .toolbar .searchwrap{flex:1 1 100%}}
+
+.company-lens:not([hidden]){display:grid;gap:7px;margin:6px 12px 10px;padding:12px;border:1px solid #34716e;border-radius:10px;background:#10292e;color:#effffe;font-size:13px;overflow-wrap:anywhere}
+.company-lens strong{font-size:16px;line-height:1.28}
+.company-lens small{color:#c1d9df;line-height:1.45}
+.company-lens button{justify-self:start;min-height:44px;background:#74e6d3;color:#092023;border:0;border-radius:7px;padding:6px 12px;font-weight:700;cursor:pointer}
+.company-lens button:focus-visible{outline:2px solid white;outline-offset:2px}
+.company-lens .lens-counts{display:flex;flex-wrap:wrap;gap:6px 13px;font-variant-numeric:tabular-nums}
+#companyFeedTitle,#networkCount{overflow-wrap:anywhere}
+
+#companyLens:not([hidden])+#detail .companytitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#focusTitle{overflow-wrap:anywhere}
