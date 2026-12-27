@@ -60,14 +60,23 @@ class Clock:
 
 class EntsoeEuropeTest(unittest.TestCase):
     def test_plan_covers_every_area_and_border_once(self):
-        borders = {tuple(sorted(b)) for b in m.BORDERS}
-        self.assertEqual(len(borders), len(m.BORDERS))
+        borders = {tuple(sorted(b)) for b in m.BORDERS + m.MORE_BORDERS}
+        self.assertEqual(len(borders), len(m.BORDERS + m.MORE_BORDERS))
         self.assertTrue(all(a in m.AREAS and b in m.AREAS for a, b in m.BORDERS))
         self.assertFalse([b for b in m.BORDERS if b[0][:2] == b[1][:2] and b[0][:2] in ("NO", "SE", "DK")])
         jobs = list(m.plan(NOW))
-        self.assertEqual(len(jobs), 2 * len(m.AREAS) + 2 * len(m.BORDERS))
+        self.assertEqual(len(jobs), 2 * len(m.AREAS) + 2 * len(m.BORDERS + m.MORE_BORDERS))
         (_, start, end) = (None, *jobs[0][3])
         self.assertEqual((start.isoformat(), end.isoformat()), ("2026-12-20T10:00:00+00:00", "2026-12-21T10:00:00+00:00"))
+
+    def test_the_border_areas_are_asked_for_flows_only(self):
+        self.assertFalse(set(m.BORDER_AREAS) & set(m.AREAS))
+        self.assertEqual(len(set(m.EIC.values())), len(m.EIC))
+        asked = [(meta, params) for meta, params, _, _ in m.plan(NOW)]
+        self.assertFalse([meta for meta, _ in asked if meta[0] == "area" and meta[1] in m.BORDER_AREAS])
+        for a in m.BORDER_AREAS:
+            both = {(p["out_Domain"], p["in_Domain"]) for meta, p in asked if meta[0] == "flow" and a in meta[1].split(">")}
+            self.assertTrue(both and both == {(y, x) for x, y in both}, a)
 
     def test_hourly_keeps_complete_hours_only(self):
         pts = [["2026-12-21T08:00:00Z", 15, 10.0], ["2026-12-21T08:15:00Z", 15, 20.0],
@@ -115,7 +124,7 @@ class EntsoeEuropeTest(unittest.TestCase):
         self.assertEqual(fr_es["aToB"]["status"], "no_data")
         self.assertNotIn("netAToB", fr_es)  # never a net from one direction
         self.assertNotIn("token", json.dumps(doc))
-        self.assertEqual(doc["okSeries"], 2 * len(m.AREAS) + 2 * len(m.BORDERS) - 1)
+        self.assertEqual(doc["okSeries"], 2 * len(m.AREAS) + 2 * len(m.BORDERS + m.MORE_BORDERS) - 1)
 
     def test_no_token_and_provider_block(self):
         doc = m.collect("", NOW, reader=reader, clock=Clock())
