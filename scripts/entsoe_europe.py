@@ -46,6 +46,13 @@ AREAS = {
     "SE4": "10Y1001A1001A47J", "SI": "10YSI-ELES-----O", "SK": "10YSK-SEPS-----K",
 }
 
+# Areas of which only the borders are read (MORE_BORDERS), not demand or generation.
+BORDER_AREAS = {
+    "MD": "10Y1001A1001A990", "MT": "10Y1001A1001A93C", "TR": "10YTR-TEIAS----W", "UA": "10Y1001C--00003F",
+    "XK": "10Y1001C--00100H",
+}
+EIC = {**AREAS, **BORDER_AREAS}
+
 # Borders between different countries (entsoe-py's neighbour table, limited to AREAS). Internal splits such as
 # NO1-NO2 or DK1-DK2 are left to Statnett and Energinet.
 BORDERS = (
@@ -59,6 +66,11 @@ BORDERS = (
     ("DK1", "SE3"), ("RO", "BG"), ("LT", "LV"), ("LT", "SE4"), ("BG", "GR"), ("BG", "MK"), ("SE3", "FI"),
     ("SE3", "NO1"), ("LV", "EE"), ("BA", "HR"), ("EE", "FI"), ("DK2", "SE4"), ("FI", "NO4"), ("FI", "SE1"),
     ("NO4", "SE1"), ("NO4", "SE2"), ("NO3", "SE2"), ("MK", "GR"), ("GR", "AL"),
+)
+# Borders with BORDER_AREAS. A list of their own: entsoe_outages.py asks for the lines on BORDERS.
+MORE_BORDERS = (
+    ("PL", "UA"), ("SK", "UA"), ("HU", "UA"), ("RO", "UA"), ("MD", "UA"), ("RO", "MD"), ("BG", "TR"), ("GR", "TR"),
+    ("RS", "XK"), ("ME", "XK"), ("MK", "XK"), ("AL", "XK"), ("IT", "MT"),
 )
 RIGHTS = ("ENTSO-E 6.1.A, 16.1.B&C and 12.1.G are published here with attribution under the Nordl owner's data-use "
           "decision of 19 Dec 2026 (6.1.A and 16.1.B&C are outside ENTSO-E's free re-use list).")
@@ -116,10 +128,10 @@ def plan(now):
             power.parse_load, window
         yield ("area", area, "generation"), {"documentType": "A75", "processType": "A16", "in_Domain": eic}, \
             power.parse_generation, window
-    for a, b in BORDERS:
+    for a, b in BORDERS + MORE_BORDERS:
         for src, dst in ((a, b), (b, a)):
-            yield ("flow", a + ">" + b, src + ">" + dst), {"documentType": "A11", "out_Domain": AREAS[src],
-                                                          "in_Domain": AREAS[dst]}, parse_flow, window
+            yield ("flow", a + ">" + b, src + ">" + dst), {"documentType": "A11", "out_Domain": EIC[src],
+                                                          "in_Domain": EIC[dst]}, parse_flow, window
 
 
 def project(kind, parsed):
