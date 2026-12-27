@@ -417,6 +417,48 @@ html[data-theme=light] .market-home :is(.sw2-play,.sw2-zoom button,.sw2-chips bu
 html[data-theme=light] .market-home .sw2-results li:is([aria-selected=true],:hover){background:#dcecff;color:#123664;border-color:#075aa7}
 html[data-theme=light] .market-home :is(.sw2-tip,.sw2-results,.sw2-find) :is(b,strong,small){color:#293f59}
 
+
+/* Research pages keep their classic return link and dated source status
+   outside the tool drawer, including at the narrowest mobile width. */
+.research-context{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;order:7;flex-basis:100%}
+.research-page .sw2-top .research-context .sw2-preview{display:block;order:0;width:auto;padding:0;overflow-wrap:anywhere}
+.research-context .nk-fresh{white-space:normal;line-height:1.4}
+.research-context .sw2-home{margin-left:auto;color:var(--nk-accent)}
+.research-page .sw2-top .sw2-global-search{min-width:min(100%,260px)}
+.research-page .sw2-top .sw2-menu{white-space:nowrap}
+.research-page .sw2-top .sw2-global-search input::placeholder{color:var(--nk-muted)}
+.research-page .sw2-drawer .nk-side-group a[aria-current]{color:var(--nk-accent)}
+.research-page .sw2-drawer .nk-side-group a{min-height:44px}
+.research-page .sw2-more{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .research-context{gap:4px 12px}
+ .research-context .sw2-home,.research-page .sw2-top .nk-fresh{margin-left:0}
+ .research-page .sw2-top{gap:8px}
+ .research-page .sw2-drawer{grid-template-columns:1fr}
+ .research-page .menu-filter input{font-size:16px}
+}
+@media(max-width:360px){.research-page .sw2-top .sw2-top-logo img{width:94px}}
+/* Some specialist panels predate the theme tokens. Scope their surfaces
+   to research pages, leaving charts and the data colours intact. */
+html[data-theme=light] .research-page{
+ color-scheme:light;--nk-side:#e8f0fa;--nk-up:#075aa7;--nk-down:#9a4005;
+ --nk-stocks:#075aa7;--nk-energy:#895000;--nk-leivro:#146331;--nk-sentinel:#6343b7;--nk-crypto:#994400}
+html[data-theme=light] .research-page .sw2-main{--sw-card:var(--nk-surface);--sw-panel:var(--nk-surface-2)}
+html[data-theme=light] .research-page :is(input:not([type=checkbox],[type=radio]),select,option,
+ .re-layout button,.re-controls button,.nd-panel button,.nd-specialists button,.rm-panel .pager button,
+ .ca-jump,.dp-jump,.dh-jump,.ig-jump,.nd-jump,.rm-jump,.ab-jump,.ul-jump){
+ background:var(--nk-surface);color:var(--nk-text);border-color:var(--nk-line-2)}
+html[data-theme=light] .research-page input::placeholder{color:var(--nk-muted)}
+html[data-theme=light] .research-page :is(th,.ab-panel .tile,.ab-panel.trust>div,#dataPortal .metric,
+ .dpi-kpis article,#dataPortal .tile,#app>.panel,#app>.notice,.dh-kpis article,.dh-panel .stat,.sw105-stat,
+ .sw-v97-summary>div,.nd-panel .panel,.nd-specialists>section,.nd-specialists>details,.rm-panel .tile,
+ .rm-panel .metric,.rm-panel .trust>div,.n57-theme-tabs,.n55-grid article,.n91-sector-grid article,
+ .ul-event,.ul-company,.ul-handoff){background:var(--nk-surface-2)}
+html[data-theme=light] .research-page :is(.dpi-statuses [data-state=ok],.pill.good){color:var(--nk-fresh)}
+html[data-theme=light] .research-page :is(.dpi-statuses [data-state=stale],.dpi-statuses [data-state=unavailable],.pill.warn,.star.on,.star:hover){color:var(--nk-old)}
+html[data-theme=light] .research-page .st-sectors button[aria-pressed=true]{color:var(--nk-text);background:#dcecff}
+html[data-theme=light] .research-page :is(.n57-theme-tabs a[aria-current=true],.nw-top button:hover){color:var(--nk-accent-ink);background:var(--nk-accent)}
+
 @media(max-width:440px){
  .market-home .sw2-kpi-foot{flex-wrap:wrap}
  .market-home .nk-fresh,.market-home .nkc-fresh-text{white-space:normal;overflow-wrap:anywhere;min-width:0}

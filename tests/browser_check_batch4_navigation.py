@@ -24,6 +24,53 @@ def all_tools(page):
     menu(page,drawer)
     assert page.locator(drawer+" a:visible").count()==len(expected)
     return drawer
+def check_research_pages(page, width):
+    pages={url.split("#")[0].split("?")[0] for url in expected
+           if "-v2.html" in url or url=="news-preview.html"}
+    assert len(pages)==25
+    for dest in sorted(pages):
+        page.goto(base+dest)
+        assert page.locator(".market-primary a").count()==5,dest
+        assert page.locator(".market-primary").is_visible()==(width>760),dest
+        assert page.locator(".sw2-side").is_hidden()
+        assert page.locator(".sw2-global-search input:visible").count()==1
+        assert page.locator(".sw2-global-search").get_attribute("action")=="search-v2.html"
+        assert page.locator(".market-mode:visible").count()==1
+        assert page.locator("html").get_attribute("data-theme")=="dark"
+        page.locator(".market-mode").click()
+        assert page.locator("html").get_attribute("data-theme")=="light"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),dest
+        assert page.locator(".sw2-top").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),dest
+        assert page.locator(".research-context .sw2-home:visible").count()==1
+        for href in page.locator(".sw2-side-foot a").evaluate_all("aa=>aa.map(a=>a.getAttribute('href'))"):
+            assert page.locator(f".research-context a[href='{href}']:visible").count()==1,(dest,href)
+        toggle=page.locator(".sw2-menu")
+        toggle.press("Enter")
+        field=page.locator("#sw2-drawer .menu-filter input")
+        assert field.evaluate("e=>document.activeElement===e"),dest
+        assert toggle.get_attribute("aria-expanded")=="true"
+        drawer=all_tools(page)
+        assert page.locator(drawer+" a[aria-current]").count()==1,dest
+        field.fill("heatmap")
+        assert page.locator(drawer+" a:visible").count()==1
+        field.press("Escape")
+        assert page.locator(drawer+" a:visible").count()==34
+        field.press("Escape")
+        assert toggle.evaluate("e=>document.activeElement===e")
+        assert toggle.get_attribute("aria-expanded")=="false"
+        if dest=="stocks-v2.html":
+            page.locator("#st-rows tr").first.wait_for()
+            page.screenshot(path=str(OUT/f"stocks-light-{width}.png"))
+            page.locator(".sw2-top-logo").click()
+            page.wait_for_url(base+"index.html")
+            # The homepage globe loads scripts in sequence, even after window.load.
+            page.wait_for_function("document.querySelector('#sw2-globe-frame')?.contentWindow?.NORDL_MAP_READY === true")
+            assert page.locator("html").get_attribute("data-theme")=="light"
+            page.goto(base+dest)
+            assert page.locator("html").get_attribute("data-theme")=="light"
+        page.locator(".market-mode").click()
+        assert page.locator("html").get_attribute("data-theme")=="dark"
+    print(f"25 research pages, 34 destinations, {width}px passed",flush=True)
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch()
@@ -32,7 +79,10 @@ try:
             page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
             errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
+            check_research_pages(page,width)
             page.goto(base+"index.html")
+            # The homepage globe loads scripts in sequence, even after window.load.
+            page.wait_for_function("document.querySelector('#sw2-globe-frame')?.contentWindow?.NORDL_MAP_READY === true")
             for dest,(classic,ready) in routes.items():
                 nav=all_tools(page)
                 page.locator(nav+" a[href='"+dest+"']").click()
@@ -46,11 +96,11 @@ try:
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),dest
                 page.evaluate("scrollTo(0,0)")
                 page.screenshot(path=str(OUT/f"batch4-integrated-{dest.replace('.html','')}-{width}.png"))
-                if width==375:
-                    if page.locator("#sw2-drawer").is_hidden():page.locator(".sw2-menu").click()
-                    page.locator("#sw2-drawer a[href='index.html']").click()
-                else:page.locator(".sw2-nav a[href='index.html']").click()
+                nav=all_tools(page)
+                page.locator(nav+" a[href='index.html']").click()
                 page.wait_for_url(base+"index.html")
+                # The homepage globe loads scripts in sequence, even after window.load.
+                page.wait_for_function("document.querySelector('#sw2-globe-frame')?.contentWindow?.NORDL_MAP_READY === true")
             nav=all_tools(page)
             page.locator(nav+" a[href='aviation-v2.html']").click()
             page.wait_for_url(base+"aviation-v2.html")
