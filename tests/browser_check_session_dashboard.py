@@ -88,6 +88,7 @@ def source_states(browser):
     page.locator("#sw2-breadth .sw2-bar").wait_for()
     assert "Last available" in page.text_content("#sw2-date")
     assert "2 of 4" in page.inner_text("#sw2-breadth")
+    assert page.locator("#move-search").is_hidden()
     assert "Older" not in page.inner_text("#session-board")
     assert "3 March 2025" in page.inner_text("#sw2-breadth") or "3 Mar 2025" in page.inner_text("#sw2-breadth")
     assert "Fresh" not in page.inner_text("#sw2-breadth")
@@ -112,10 +113,97 @@ def source_states(browser):
     print("PASS closed session, retained prices, missing dates and independent filings")
     page.close()
 
+def move_evidence(browser):
+    """Use a fixed scan, independent of today's order, prices and archive."""
+    page = browser.new_page(viewport={"width": 390, "height": 900}, reduced_motion="reduce")
+    page.set_default_timeout(12000)
+    page.clock.set_fixed_time("2025-03-05T05:30:00Z")
+    errors, requests = [], []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    def quote(code, pct, **overrides):
+        row = dict(ticker=code+".OL", name=code, sector="Health", exchange="Oslo",
+                   date="2025-03-03", changePct=pct, close=100+pct, currency="NOK",
+                   thin=False, priceObservedAt="2025-03-04T18:12:00Z",
+                   previous=dict(date="2025-02-28", close=100), priceStatus="reported", sessionComplete=True)
+        return {**row, **overrides}
+    rows = [quote("A", -9, volume=600, medianVolume=200, rvol=3),
+            quote("B", 5), quote("C", 1), quote("D", 2),
+            quote("OLD", 11, date="2025-02-28", previous=dict(date="2025-02-27", close=100)),
+            quote("KEPT", 12, priceStatus="retained"), quote("OPEN", 13, sessionComplete=False),
+            quote("THIN", 19, thin=True), quote("FX", 6, currency="EUR"),
+            quote("FORECAST", 18, priceObservedAt="2025-03-20T18:12:00Z"),
+            quote("STALE", 15, previous=dict(date="2025-02-20",close=100)),
+            quote("MIXED", 8, previous=dict(date="2025-02-27", close=100)),
+            quote("DUP", 14), quote("DUP", 14), quote("BAD", 19, close=107)]
+    scan = dict(companies=rows, generated="2025-03-04T18:12:00Z", marketComparisonDate="2025-03-03")
+    watch = [dict(ticker=r["ticker"],name=r["name"],sector=r["sector"],exchange=r["exchange"]) for r in rows]
+    valid = dict(ticker="B.OL", name="B", sourceIssuer="B", publisher="Oslo NewsWeb",
+                 type="disclosure", sourceFeed="newsweb", sourceDomain="newsweb.oslobors.no",
+                 identityTier="issuer_verified", match="issuer_code", relevance="strong",
+                 url="https://newsweb.oslobors.no/message/12345", published="2025-03-03T06:00:17Z",
+                 headline="Company update")
+    # Any leak would displace B with the larger move A.
+    invalid = [dict(valid, ticker="A.OL", name="A", sourceIssuer="A") | change for change in (
+        dict(sourceIssuer="B"), dict(ticker="C.OL"), dict(name="Other"), dict(sourceDomain="example.org"),
+        dict(published="2025-03-02T06:00:00Z"), dict(published="2025-03-03T15:25:01Z"),
+        dict(published="2025-03-03"), dict(duplicate=True), dict(routine=True), dict(private=True),
+        dict(reviewOnly=True), dict(reviewStatus="pending"), dict(publishable=False),
+        dict(identityTier="review_candidate"), dict(url="https://newsweb.oslobors.no.example.org/message/12345"))]
+    page.route("**/data/signals.json", lambda r: r.fulfill(json=scan))
+    page.route("**/watchlist.json", lambda r: r.fulfill(json={"tickers":watch}))
+    page.route("**/data/news-latest.json", lambda r: r.fulfill(json={"items":invalid}))
+    def monthly(route):
+        requests.append(route.request.url)
+        if len(requests) == 1:
+            route.fulfill(status=503, body="Unavailable")
+        else:
+            route.fulfill(json=dict(month="2025-03", items=invalid+[valid]))
+    page.route("**/data/news-store/*.json", monthly)
+    page.goto(ROOT, wait_until="domcontentloaded")
+    button, title = page.locator("#move-search"), page.locator("#sw2-headline")
+    button.wait_for()
+    assert title.inner_text() == "A −9.00%" or title.inner_text() == "A -9.00%"
+    assert "11.00 percentage points below the median (+2.00%) of 3 sector peers" in page.inner_text("#sw2-lede")
+    assert "3.00×" in page.inner_text("#sw2-lede")
+    assert not requests
+    button.click()
+    page.get_by_text("Oslo archive unavailable.").wait_for()
+    assert title.inner_text().startswith("A ")
+    button.click()
+    page.locator("#move-update a").wait_for()
+    assert title.inner_text() == "B +5.00%"
+    assert "Volume comparison unavailable" in page.inner_text("#sw2-lede")
+    assert "06:00 UTC" in page.inner_text("#move-update")
+    assert page.locator("#move-update a").get_attribute("href") == valid["url"]
+    button.click()
+    assert title.inner_text().startswith("A ") and not page.inner_text("#move-update")
+    button.click()
+    assert title.inner_text() == "B +5.00%"
+    assert requests == [ROOT+"data/news-store/2025-03.json"]*2
+    # A mixed cohort is not a sector. A disclosure for B must never replace A on load.
+    for row in rows+watch:
+        row["sector"] = "Original ten"
+    page.route("**/data/news-latest.json", lambda r: r.fulfill(json={"items":[valid]}))
+    page.reload(wait_until="domcontentloaded")
+    button.wait_for()
+    assert title.inner_text().startswith("A ") and "3 other stocks" in page.inner_text("#sw2-lede")
+    button.click()
+    assert title.inner_text() == "B +5.00%" and len(requests) == 2
+    page.clock.set_fixed_time("2025-03-16T05:30:00Z")
+    page.reload(wait_until="domcontentloaded")
+    page.locator("#sw2-breadth .sw2-bar").wait_for()
+    assert title.inner_text() == "Market breadth" and button.is_hidden()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    assert not errors, errors
+    page.close()
+    print("PASS relative move sample, verified disclosure, archive retry and toggle")
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(args=["--enable-unsafe-swiftshader"])
         for width in (390, 1440):
             run(browser, width)
         source_states(browser)
+        move_evidence(browser)
         browser.close()
