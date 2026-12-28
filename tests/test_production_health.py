@@ -83,3 +83,67 @@ class HealthTests(unittest.TestCase):
         self.assertIn("github.event.workflow_run.conclusion == 'success'",workflow)
         self.assertIn("python -m unittest discover -s tests -p 'test_production_health.py' -v",workflow)
         self.assertIn("python -m unittest discover -s tests -p 'test_nordl_intelligence_health.py' -v",workflow)
+
+from browser_health_n58 import check_inventory,viewport_failure,grouped_issues
+from unittest.mock import MagicMock
+
+
+class RenewablesChecks(unittest.TestCase):
+    def page(self,opened=False):
+        page=MagicMock()
+        controls={}
+        page.locator.side_effect=lambda selector:controls.setdefault(selector,MagicMock())
+        inventory=page.locator("#renew-inventory[open]")
+        inventory.count.return_value=int(opened)
+        click=page.locator("#renew-inventory > summary").click
+        click.side_effect=lambda **kw:setattr(inventory.count,"return_value",1)
+        def ready(*args,**kw):
+            self.assertEqual(inventory.count(),1)
+            self.assertEqual(kw["timeout"],20000)
+        page.wait_for_function.side_effect=ready
+        page.evaluate.return_value={"schema_version":1,"sources":[
+            {"id":name,"release":"r1","scope":"local","rows":[{"technology":t,"records":7} for t in ("Solar","Wind")]}
+            for name in ("wri","eia","repd")]}
+        page.locator("#enNav a[href='solar-wind.html'][aria-current='page']").count.return_value=1
+        page.locator("#renew-chart .renew-bar").count.return_value=1
+        page.locator("#renew-rows tr").count.return_value=1
+        page.locator("#renew-kpis article").first.locator("strong").inner_text.return_value="7"
+        page.locator("#renew-stage").input_value.return_value="operating"
+        page.locator("#enMenu").get_attribute.return_value="true"
+        return page
+
+    def test_inventory_must_open_before_six_source_matches(self):
+        for width in (390,1440):
+            for opened in (False,True):
+                page=self.page(opened)
+                info={}
+                check_inventory(page,width,info,{})
+                self.assertEqual(len(info["sourceCounts"]),6)
+                self.assertEqual(page.locator("#renew-inventory > summary").click.call_count,int(not opened))
+                self.assertEqual(page.locator("#enMenu").click.call_count,int(width==390))
+
+    def test_failed_inventory_steps(self):
+        for step,exc in (("inventory-open",AssertionError),("inventory-ready",TimeoutError),
+                         ("inventory-validate",OSError),("inventory-validate",AssertionError),
+                         ("inventory-controls",AssertionError)):
+            page=self.page()
+            if step=="inventory-open":page.locator("#renew-inventory > summary").click.side_effect=None
+            elif step=="inventory-ready":page.wait_for_function.side_effect=TimeoutError()
+            elif exc is OSError:page.evaluate.side_effect=OSError()
+            elif step=="inventory-validate":page.evaluate.return_value["sources"].pop()
+            else:page.locator("#renew-rows tr").count.return_value=0
+            diag={}
+            with self.assertRaises(exc):check_inventory(page,390,{},diag)
+            self.assertEqual(diag["stage"],step)
+
+    def test_failed_widths_and_script_errors_are_preserved_without_raw_messages(self):
+        issues=[]
+        for width,error in ((1440,TimeoutError("secret")), (390,None)):
+            diag=viewport_failure({"width":width,"stage":"inventory-ready"},
+                {"solar-wind-v1.json":MagicMock(status=503)},["secret"],error)
+            self.assertEqual(diag["inventoryHttp"],503)
+            self.assertEqual(diag["jsErrors"],1)
+            self.assertEqual(diag["reason"],"timeout" if error else "javascript")
+            self.assertNotIn("secret",json.dumps(diag))
+            issues.append(dict(code="energy-renewables_render",message=str(width)))
+        self.assertEqual(grouped_issues(issues)[0]["message"],"1440 / 390")
