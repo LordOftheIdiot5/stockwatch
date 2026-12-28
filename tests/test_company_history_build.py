@@ -109,6 +109,36 @@ class CompanyEvidence(unittest.TestCase):
     def result(self):
         return self.archive(self.data, dict(companies=self.rows, generation=3, payloadHash='fixture'))['coverage']
 
+    def test_missing_fields_are_per_company_and_recomputed_with_each_build(self):
+        self.rows[0].update(kind='listed', sector='Industrials', aliases=['AA','A'])
+        self.rows[1].update(kind='unlisted')
+        missing = self.result()
+        self.assertEqual(set(missing), {'A','unlisted:b'})
+        self.assertEqual(set(missing['A']['needs']), {'registry','quarter','issuerUpdate'})
+        self.assertEqual(set(missing['unlisted:b']['needs']), {'activity','registry','issuerUpdate'})
+        self.put('fundamentals', {'companies': {'ALT': self.quarter}})
+        refreshed = self.result()
+        self.assertNotIn('quarter', refreshed['A']['needs'])
+        self.assertIn('registry', refreshed['A']['needs'])
+        self.assertEqual(refreshed['A']['quarter']['metrics']['netIncome'], 0)
+        self.put('fundamentals', {'companies': {}})
+        self.assertIn('quarter', self.result()['A']['needs'])
+
+    def test_boolean_and_wrong_snapshot_generation_cannot_publish_registry_facts(self):
+        from datetime import datetime, timezone
+        from company_history import company_key
+        self.rows[1].update(kind='unlisted', members=['entity:NO:916922140'])
+        row = dict(identity=company_key(self.rows[1]), status='retry',
+                   matched=datetime.now(timezone.utc).date().isoformat(),
+                   facts=dict(organisation='916922140'))
+        for gen, digest, valid in ((1,'fixture',True), (True,'fixture',False), (1,'other',False)):
+            self.put('news-universe/index',dict(official=dict(generation=gen, payloadHash=digest,
+                                                       records={'unlisted:b':row})))
+            result = self.archive(self.data, dict(companies=self.rows, generation=1, payloadHash='fixture'))
+            facts = result['coverage']['unlisted:b']
+            self.assertEqual('registry' in facts,valid)
+            self.assertIn('registryRetry' if valid else 'registry', facts['needs'])
+
     def test_relationship_publication_preserves_issuer_gap(self):
         graph=json.loads((Path(__file__).resolve().parents[1]/'data/company-relationships.json').read_text(encoding='utf8'))
         graph['entities']=[dict(id='parent', name='Parent', aliases=['Parent'], listingId='ALT'),

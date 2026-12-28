@@ -12,6 +12,30 @@ export const confirmed=x=>!!x&&!x.reviewRequired&&!x.candidate&&!x.private&&!x.r
   !['private','review','review_only','pending','rejected','unverified'].includes(x.status)&&x.identityTier!=='review_candidate';
 const eligible=x=>confirmed(x)&&!x.status&&!x.evidenceStatus&&!x.reviewRequired&&!x.candidate;
 const share=x=>Number.isFinite(x)&&x>0&&x<=100;
+const nonblank=x=>typeof x==='string'&&!!x.trim();
+// A named party can be an intermediary. Only a source locating its capacity
+// in the same disclosure can support a role label. Never classify by name.
+const capacities=new Map([
+  ['nominee','Nominee · underlying holder unknown'],
+  ['custodian','Custodian · underlying holder unknown'],
+  ['beneficial_owner','Reported beneficial owner'],
+  ['fund','Named investment fund']
+]);
+function issuerBasis(x){
+  return !['shareClass','classId','classSpecific','votingRights','votingPercent','votingPower']
+    .some(k=>x[k]!=null)&&['ownershipBasis','stakeBasis','basis'].every(k=>x[k]==null||x[k]==='share_capital');
+}
+function capacity(row){
+  const role=capacities.get(row.holderRole);
+  return role&&nonblank(row.holderRoleLocator)?
+    {capacity:role,capacityLocator:row.holderRoleLocator}:{};
+}
+const publicRecord=x=>confirmed(x)&&typeof x==='object'&&!Array.isArray(x)&&
+  ['pending','privateLead','needsReview','requiresReview','unverified','restricted','blocked',
+   'reviewCandidate','pendingReview','requiresApproval'].every(k=>!(k in x)||x[k]===false)&&
+  ['approved','public','reviewed','publishable'].every(k=>!(k in x)||x[k]===true)&&
+  (!('visibility' in x)||x.visibility==='public');
+const stakeEligible=x=>publicRecord(x)&&eligible(x);
 
 // Resolve each endpoint once against the active issuer projection. Ambiguous keys
 // stay unlinked, including when two different key types point at different issuers.
@@ -38,41 +62,63 @@ export function issuerResolver(companies){
   return {lookup,resolve};
 }
 
+function disclosedPosition(item,owner,doc){
+  const history=array(item.ownership).filter(x=>stakeEligible(x)&&day(x.publishedOn)&&x.publishedOn<=doc.compiledOn&&
+    source(x.sourceUrl)&&typeof x.sourceLocator==='string'&&x.sourceLocator.trim()&&
+    (owner.id!=='wilh-wilhelmsen-holding'||new URL(x.sourceUrl).hostname==='www.wilhelmsen.com')&&
+    typeof x.asOf==='string'&&(x.precision==='day'?day(x.asOf):x.precision==='month'&&
+      /^\d{4}-\d\d$/.test(x.asOf)&&day(x.asOf+'-01'))&&x.asOf<=x.publishedOn)
+    .sort((a,b)=>b.asOf.localeCompare(a.asOf)||b.publishedOn.localeCompare(a.publishedOn));
+  const x=history[0];
+  if(history.length!==item.ownership?.length||!x||!share(x.percent)||!issuerBasis(x)||history.some(y=>
+    (x.asOf.startsWith(y.asOf)||y.asOf.startsWith(x.asOf))&&
+    (y.percent!==x.percent||!issuerBasis(y)||capacity(y).capacity!==capacity(x).capacity)))return;
+  return x;
+}
+
+// A partial snapshot can still provide valid disclosures, but its gaps
+// must stay visible and no restricted branch is used to infer a position.
+export function ownershipSourcesReady(data,graph){
+  const g=data?.links,doc=data?.owners;
+  return !!graph?.nodes?.size&&publicRecord(g)&&g.schemaVersion===1&&day(g.compiledOn)&&
+    Array.isArray(g.entities)&&graph.nodes.size===g.entities.length&&g.entities.every(publicRecord)&&
+    Array.isArray(g.relationships)&&g.relationships.length>0&&graph.edges?.length===g.relationships.length&&
+    g.relationships.every(e=>publicRecord(e)&&nonblank(e.sourceLocator)&&e.evidenceStatus==='issuer_disclosed')&&
+    publicRecord(doc)&&doc.schemaVersion===1&&day(doc.compiledOn)&&
+    Array.isArray(doc.owners)&&doc.owners.length>0&&doc.owners.every(o=>stakeEligible(o)&&nonblank(o.name)&&
+      Array.isArray(o.investments)&&o.investments.length>0&&o.investments.every(item=>
+        stakeEligible(item)&&issuerBasis(item)&&nonblank(item.targetName)&&disclosedPosition(item,o,doc)));
+}
+
 export function connectionIndex(companies,data,graph){
   const {lookup,resolve}=issuerResolver(companies);
   const rows=new Map(companies.map(c=>[c.id,[]])),seen=new Set();
   function emit(from,to,left,right,edge,record){
     if((!from&&!to)||from===to||!left||!right||!source(edge.url)||!day(edge.at))return;
-    const token=JSON.stringify([from?.id||left,to?.id||right,edge.type,edge.title,edge.url,edge.at]);
+    const token=JSON.stringify([from?.id||left,to?.id||right,edge.type,edge.title,edge.url,edge.at,edge.capacity]);
     if(seen.has(token))return;
     seen.add(token);
     if(from)rows.get(from.id).push({...edge,outgoing:true,other:right,id:to?.id,entity:record?.to});
     if(to)rows.get(to.id).push({...edge,outgoing:false,other:left,id:from?.id,entity:record?.from});
   }
-  if(graph&&(!data.links||confirmed(data.links)))for(const e of graph.edges){
+  if(graph&&(!data.links||publicRecord(data.links)))for(const e of graph.edges){
     const from=graph.nodes.get(e.from),to=graph.nodes.get(e.to);
-    if(!confirmed(from)||!confirmed(to)||!confirmed(e)||!day(e.reviewedOn)||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
+    if(!publicRecord(from)||!publicRecord(to)||!publicRecord(e)||!day(e.reviewedOn)||e.reviewedOn<e.disclosedOn||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
     emit(resolve(from),resolve(to),from.name,to.name,{title:e.subject,kind:e.type,
       type:e.type.replaceAll('_',' '),status:e.status?.replaceAll('_',' '),at:e.disclosedOn,url:e.sourceUrl,
       detail:e.conditions,locator:e.sourceLocator,
-      ...(e.type==='equity_investment'&&e.status==='historical_holding'?{ownershipPercent:e.ownershipPercent,eventOn:e.eventOn}:{})},e);
+      ...(e.type==='equity_investment'&&e.status==='historical_holding'&&issuerBasis(e)?{ownershipPercent:e.ownershipPercent,eventOn:e.eventOn,...capacity(e)}:{})},e);
   }
   const doc=data.owners;
-  if(confirmed(doc)&&doc.schemaVersion===1&&day(doc.compiledOn))for(const owner of array(doc.owners)){
-    if(!eligible(owner))continue;
+  if(publicRecord(doc)&&doc.schemaVersion===1&&day(doc.compiledOn))for(const owner of array(doc.owners)){
+    if(!stakeEligible(owner)||!nonblank(owner.name))continue;
     const from=lookup(...array(owner.listingTickers));
     for(const item of array(owner.investments)){
-      if(!eligible(item))continue;
-      const history=array(item.ownership).filter(x=>eligible(x)&&day(x.publishedOn)&&x.publishedOn<=doc.compiledOn&&
-        source(x.sourceUrl)&&typeof x.sourceLocator==='string'&&x.sourceLocator.trim()&&
-        (owner.id!=='wilh-wilhelmsen-holding'||new URL(x.sourceUrl).hostname==='www.wilhelmsen.com')&&
-        typeof x.asOf==='string'&&(x.precision==='day'?day(x.asOf):x.precision==='month'&&
-          /^\d{4}-\d\d$/.test(x.asOf)&&day(x.asOf+'-01'))&&x.asOf<=x.publishedOn)
-        .sort((a,b)=>b.asOf.localeCompare(a.asOf)||b.publishedOn.localeCompare(a.publishedOn));
-      const x=history[0];
-      if(!x||!share(x.percent)||history.some(y=>y.asOf===x.asOf&&y.publishedOn===x.publishedOn&&y.percent!==x.percent))continue;
+      if(!stakeEligible(item)||!nonblank(item.targetName)||!issuerBasis(item))continue;
+      const x=disclosedPosition(item,owner,doc);
+      if(!x)continue;
       emit(from,lookup(item.targetTicker),owner.name,item.targetName,{title:x.percent+'% as of '+x.asOf,
-        type:'reported ownership',at:x.publishedOn,url:x.sourceUrl,locator:x.sourceLocator});
+        type:'reported ownership',at:x.publishedOn,url:x.sourceUrl,locator:x.sourceLocator,...capacity(x)});
     }
   }
   if(confirmed(data.subsidiaries)&&data.subsidiaries.schemaVersion===1)for(const r of array(data.subsidiaries.links)){
@@ -128,13 +174,13 @@ function sectorContext(data,sector){
   }).join('');
 }
 
-export function holderRows(edges){
+export function holderRows(edges,outgoing=false){
   // The graph also includes subsidiaries, investment transactions and funding.
   // Only an incoming, dated percentage can describe a holder of this issuer.
   const holders=new Map();
   for(const e of edges){
-    if(!confirmed(e)||e.outgoing!==false||e.review||!e.other||
-       !source(e.url)||!day(e.at)||!e.locator||e.candidate||e.reviewRequired)continue;
+    if(!publicRecord(e)||!issuerBasis(e)||e.outgoing!==outgoing||e.review||!nonblank(e.other)||
+       !nonblank(e.url)||!source(e.url)||!day(e.at)||!nonblank(e.locator)||e.candidate||e.reviewRequired)continue;
     const historical=e.kind==='equity_investment'&&e.status==='historical holding';
     if(!historical&&(e.kind||e.type!=='reported ownership'))continue;
     if(historical&&(!share(e.ownershipPercent)||!day(e.eventOn)||
@@ -149,24 +195,42 @@ export function holderRows(edges){
   const visible=[];
   for(const rows of holders.values()){
     const latest=rows.sort((a,b)=>b.asOf.localeCompare(a.asOf))[0];
-    if(!rows.some(r=>r.asOf===latest.asOf&&r.percent!==latest.percent))visible.push(latest);
+    // A month-precision report cannot be sequenced against a day inside
+    // that month. Do not select one of two incompatible stake descriptions.
+    if(!rows.some(r=>(r.asOf.startsWith(latest.asOf)||latest.asOf.startsWith(r.asOf))&&
+      (r.percent!==latest.percent||r.capacity!==latest.capacity||r.kind!==latest.kind)))visible.push(latest);
   }
   return visible.sort((a,b)=>b.asOf.localeCompare(a.asOf)||b.percent-a.percent);
 }
-function ownershipView(edges){
-  const rows=holderRows(edges);
-  if(!rows.length)return '<p class="nk-source">No verified shareholder percentage in the available disclosures. A funding announcement alone does not establish a stake.</p>';
-  return rows.map(r=>{
-    const rest=Number((100-r.percent).toFixed(10));
-    return `<div class="cp-stake">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/>
-      <circle cx="50" cy="50" r="41" pathLength="100" stroke-dasharray="${r.percent} ${rest}" transform="rotate(-90 50 50)"/>
+function ownershipView(edges,issuer,complete){
+  const rows=holderRows(edges),portfolio=holderRows(edges,true);
+  const party=r=>r.id?`<a class="cp-holder" href="${companyUrl(r.id)}#cp-ownership">${esc(r.other)} →</a>`:
+    `<strong>${esc(r.other)}</strong><small>Profile match unavailable</small>`;
+  const receipt=r=>`<small>${link(r.url,'Disclosed '+r.at)} · ${esc(r.locator)}</small>`;
+  const basis=r=>r.kind?'of issuer share capital':'reported interest · basis unspecified';
+  const warning=complete?'':'<p role="status">Ownership sources incomplete. Some disclosures may be missing.</p>';
+  const holdings=rows.map(r=>`<article class="cp-stake">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/>
+      <circle cx="50" cy="50" r="41" pathLength="100" stroke-dasharray="${r.percent} ${Number((100-r.percent).toFixed(10))}" transform="rotate(-90 50 50)"/>
       <text x="50" y="54" text-anchor="middle">${r.percent}%</text></svg>
-      <div><strong>${esc(r.other)}</strong>
-      <p>${r.percent}%${r.kind?' of share capital':''} reported as of ${esc(r.asOf)}</p>
-      ${rest?'<small>'+rest+'% held by others · breakdown unavailable</small>':''}
-      <small>${link(r.url,'Disclosure · '+r.at)} · ${esc(r.locator)}</small></div></div>`;
-  }).join('')+'<p class="nk-source">Each ring shows one disclosed stake. Other holders may include funds, companies or individuals.</p>';
+    <div>${party(r)}
+      <small>${esc(r.capacity||'Reported holder · role unspecified')}${r.capacityLocator?' · '+esc(r.capacityLocator):''}</small>
+      <p><b>${r.percent}%</b> ${basis(r)}<br>As of <time>${esc(r.asOf)}</time></p>
+      ${receipt(r)}
+    </div></article>`).join('');
+  const outgoing=portfolio.length?`<details class="cp-portfolio">
+    <summary>Stakes reported by ${esc(issuer.name)} · ${portfolio.length}</summary>
+    <p class="nk-source">Historical positions in other companies. Current holdings may differ.</p>
+    <ul>${portfolio.map(r=>`<li>${party(r)}
+      <p>${r.percent}% ${basis(r)} · as of ${esc(r.asOf)}</p>${receipt(r)}</li>`).join('')}</ul></details>`:'';
+  const multi=issuer.listingIds?.length>1;
+  return warning+(holdings?`<p class="nk-source">Dated disclosures only. ${multi?'These figures cover the issuer across listings. Individual classes and voting rights may differ.':'Current stakes and voting rights may differ.'}</p>
+    ${holdings}<p class="nk-source">Each ring shows one reported stake. The remainder is unclassified. Separate disclosures can overlap.</p>`:
+    '<p class="nk-source">No verified shareholder percentage in the available disclosures. A financing or share issue alone cannot establish a holding.</p>')+
+    outgoing+`<details class="cp-holder-guide"><summary>Funds and ownership roles</summary>
+      <p>Only explicitly named funds and beneficial owners are labelled as such. Nominees and custodians may hold shares for someone else. Unspecified means the filing data here does not establish that role.</p>
+      <p>These are individual disclosures. They cannot establish a retail share or a complete register of owners.</p>
+    </details>`;
 }
 
 export function intelligence(u,all,d,extra,news){
@@ -258,8 +322,8 @@ export function intelligence(u,all,d,extra,news){
       <a href="#cp-comparisons"><strong>${comparison.length||'—'}</strong>${bySector?'Sector peers':c.kind==='unlisted'?'Other unlisted':'Market peers'}</a>
     </nav>
     <section class="cp-section" id="cp-ownership" tabindex="-1">
-      <h3>Reported shareholders · ${esc(c.name)}</h3>
-      ${ownershipView(edges)}
+      <h3>Reported shareholders · ${c.listingIds?.length>1?'Across all listings':esc(c.name)}</h3>
+      ${ownershipView(edges,c,d.completeOwnership)}
     </section>
     <div id="cp-direct" class="cp-section">
       <h3>Documented connections</h3>

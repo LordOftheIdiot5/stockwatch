@@ -158,3 +158,21 @@ body.intel.nordl-simple .mapwrap.globe-mode{height:clamp(420px,55vh,700px)}
  .intel .toolbar select,.intel .toolbar button{min-height:44px;max-width:100%}
  body.intel.nordl-simple .mapwrap.globe-mode{height:clamp(340px,50vh,430px)}
 }
+
+/* Issuer roles and separate dated subsidiary evidence */
+.intel .company-lens{grid-template-columns:minmax(0,1fr)}
+.intel .company-lens .lens-counts[hidden]{display:none}
+.intel .issuer-role{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-weight:650;font-size:13px}
+.intel #issuerRole{min-height:44px;width:100%;padding:0 8px;border:1px solid #599691;border-radius:7px;background:#0a2127;color:#e8fffb;font-size:16px}
+.intel #groupEvidence{border-top:1px solid #346062}
+.intel #groupEvidence article{border-inline-start:3px solid #88b8ff;padding-inline-start:12px}
+.intel #groupEvidence article p{margin:4px 0}
+.intel :is(#groupEvidence,.terms) summary{cursor:pointer;min-height:44px;line-height:1.4;padding:11px 0;color:#78f3dc;font-weight:600;font-size:13px}
+.intel :is(.terms,#groupEvidence) p{font-size:13px;margin:0 0 8px;line-height:1.45;overflow-wrap:anywhere}
+.intel :is(#issuerRole,.terms summary,#groupEvidence summary,.trace-row a):focus-visible{outline:2px solid #7af2d8;outline-offset:-2px}
+.intel .trace-row{padding:6px 0;overflow-wrap:anywhere;border-bottom:1px solid #29444f}
+.intel .trace-row .brief{width:100%;border:0}
+.intel .trace-row>a{color:#7fe9dc;display:flex;align-items:center;font-size:13px;min-height:44px;padding-inline:8px}
+#mapLoadNotice{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:12px;padding:12px;color:#ffddab;background:#31281c;border:1px solid #ffca7e;border-radius:8px}
+#mapLoadNotice button{border:0;cursor:pointer;background:#ffddab;color:#191510;padding:8px 14px;border-radius:6px;min-height:44px}
+.map-unavailable :is(.toolbar,.summary,.layout,.work,.v8-ledger,#inspector,.mapwrap,#companyLens,#examples,.searchwrap,.bottom){display:none!important}

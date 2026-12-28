@@ -1,4 +1,4 @@
-import {drawer} from "./common-v2.js";
+import {companyIndex, companyUrl, drawer} from "./common-v2.js";
 // Preserve classic research desk behavior with stricter issuer-evidence labels.
 // The original research.js and its classic route remain unchanged.
 const $=id=>document.getElementById(id);
@@ -102,3 +102,197 @@ async function start(){
  for(const id of ["newsGroups","archivedResults","d1Results"]){const el=$(id);if(el){el.setAttribute("role","region");el.setAttribute("aria-label",id==="newsGroups"?"Filtered news":id==="d1Results"?"Persistent archive query results":"Monthly archive results");}}
 }
 start().catch(()=>{$("nd-status").textContent="News desk sources unavailable; specialist source sections remain separate.";});
+
+// Seven-day public references. Resolve only the source file and zero-based row
+// selected by scripts/company_history.py. The regular news desk is independent.
+const dayMs = 86400000;
+function instant(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d\d-\d\d(?:T(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d))?$/.test(value)) return NaN;
+  const calendar = value.slice(0,10), t = Date.parse(calendar);
+  return Number.isFinite(t) && new Date(t).toISOString().slice(0,10) === calendar ? Date.parse(value) : NaN;
+}
+function allowed(record, reviewedOn) {
+  if (!record || typeof record !== "object" || Array.isArray(record)) return false;
+  const denied = ["reviewRequired","requiresReview","reviewOnly","candidate","private","privateOnly","restricted",
+    "pendingReview","needsReview","blocked","privateLead","pending","unverified","reviewCandidate","requiresApproval"];
+  if (denied.some(k => k in record && record[k] !== false)) return false;
+  if (["public","publishable","approved"].some(k => k in record && record[k] !== true)) return false;
+  if ("reviewed" in record && record.reviewed !== true && !(reviewedOn && record.reviewed === reviewedOn)) return false;
+  if ("review" in record && ![true,"verified","approved","reviewed"].includes(record.review)) return false;
+  if ("visibility" in record && record.visibility !== "public") return false;
+  return ["status","reviewStatus","publicationStatus","reviewState"].every(k => !(k in record) ||
+    ["approved","verified","reviewed","public","published"].includes(record[k]));
+}
+
+async function digest(bytes) {
+  const sha = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(sha), b => b.toString(16).padStart(2, "0")).join("");
+}
+async function publicData(file, expected) {
+  const response = await fetch("data/" + file, {mode:"same-origin", credentials:"omit", redirect:"error", cache:"no-store"});
+  if (!response.ok) throw Error("Source unavailable");
+  if (expected === undefined) return response.json();
+  const bytes = await response.arrayBuffer();
+  if (await digest(bytes) !== expected) throw Error("Source changed");
+  return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+}
+
+function validateIndex(feed, directory, registry) {
+  const companies = companyIndex({issuersV1:directory,onboard:registry});
+  const end = instant(feed?.throughDate), begin = instant(feed?.fromDate);
+  const today = Math.floor(Date.now()/dayMs)*dayMs;
+  if (!companies || !allowed(feed) || !allowed(directory) || registry.signed !== true ||
+      !Number.isSafeInteger(feed.generation) || feed.generation !== directory.generation ||
+      feed.payloadHash !== directory.payloadHash || !/^[a-f0-9]{64}$/.test(feed.payloadHash) ||
+      feed.schema !== 1 || !Array.isArray(feed.items) || !Number.isSafeInteger(feed.eligible) ||
+      typeof feed.truncated !== "boolean" || feed.eligible < feed.items.length ||
+      (!feed.truncated && feed.eligible !== feed.items.length) || !feed.inputs ||
+      end - begin !== 6*dayMs || feed.throughDate.length !== 10 || feed.fromDate.length !== 10 ||
+      end > today || end < today-dayMs) throw Error("Outdated or inconsistent index");
+  const byListing = new Map();
+  for (const company of companies) {
+    if (!allowed(company) || (company.kind === "listed") === company.id.startsWith("unlisted:")) throw Error("Ambiguous issuer");
+    for (const key of company.listingIds.length ? company.listingIds : [company.id]) {
+      if (typeof key !== "string" || !key.trim() || key.startsWith("unlisted:") !== (company.kind === "unlisted")) throw Error("Invalid listing");
+      byListing.set(key, company);
+    }
+  }
+  const withheld = new Set(feed.items.filter(p => p && !allowed(p)).map(p => p.id));
+  return {byListing, begin, end, withheld};
+}
+
+function sourceKind(row, file) {
+  if (file.startsWith("news-")) {
+    if (row.identityTier === "issuer_verified" && row.type === "disclosure") return "issuer_disclosure";
+    if (row.identityTier === "named_reference") return "named_mention";
+  } else if (file === "unlisted-news-reviewed-n41.json") {
+    if ("identityTier" in row && !["reviewed","issuer_verified"].includes(row.identityTier)) return null;
+    if ((row.tier === "issuer announcement" && row.dateType === "announcement date") ||
+        (row.tier === "issuer publication" && row.dateType === "publication date")) return "issuer_disclosure";
+  } else if (row.tier === "named reference" && row.dateType === "reported publication time" &&
+      (!("identityTier" in row) || row.identityTier === "named_reference") &&
+      row.url.startsWith("https://news.google.com/rss/articles/")) return "named_mention";
+  return null;
+}
+
+async function verifyStory(index, pointer, row) {
+  if (index.withheld.has(pointer.id) || !allowed(pointer) || !allowed(row) || row.routine || row.duplicate || row.duplicateOf ||
+      row.relevance === "review" || typeof row.url !== "string" || row.url.length > 1024 ||
+      /[\s\\<>"\x00-\x1f]/.test(row.url) || !validLink(row.url)) return null;
+  const listed = pointer.file.startsWith("news-"), raw = listed ? row.ticker : row.company;
+  if (typeof raw !== "string") return null;
+  const company = index.byListing.get(listed ? raw : "unlisted:" + raw);
+  const kind = sourceKind(row, pointer.file);
+  const published = instant(listed ? row.published : row.date);
+  if (!company || company.id !== pointer.companyId || !kind || kind !== pointer.kind ||
+      published !== instant(pointer.published) || published < index.begin ||
+      published >= index.end + dayMs || published > Date.now()) return null;
+  const link = new URL(row.url);
+  if (link.port || !/^https:\/\/[^@/?#]+(?:[/?#]|$)/i.test(row.url)) return null;
+  // Match the publisher's ASCII-escaped [issuer, source] key, ignoring URL fragments.
+  const source = row.url.replace(/^https:\/\/[^/?#]+/i, "https://" + link.hostname).split("#")[0];
+  const key = JSON.stringify([company.id,source]).replace(/[^\x20-\x7e]/g,
+    ch => "\\u"+ch.charCodeAt(0).toString(16).padStart(4,"0"));
+  if ((await digest(new TextEncoder().encode(key))).slice(0,32) !== pointer.id) return null;
+  const title = listed ? row.headline : row.title;
+  if (typeof title !== "string" || !title.trim()) return null;
+  return {id:pointer.id, company, kind, published, title, source:link.href, publisher:row.publisher || link.hostname};
+}
+
+// This separate link is editorial navigation, never attribution for the headline.
+function sectorContext(context, sector) {
+  if (!sector || context?.schemaVersion !== 1 || !allowed(context) || !Array.isArray(context.rules)) return "";
+  const routes = new Map([
+    ["Maritime markets", "shipping.html"],
+    ["Oil and energy markets", "commodities.html"],
+    ["Power system context", "commodities.html"],
+    ["Interest-rate context", "commodities.html"],
+    ["Trade and macro context", "commodities.html"]
+  ]);
+  const rule = context.rules.find(r => allowed(r) && Array.isArray(r.sectors) && r.sectors.includes(sector) &&
+    routes.has(r.label) && routes.get(r.label) === r.href);
+  if (!rule) return "";
+  return `<aside class="nd-context">Nordl sector research · ${esc(sector)} · <a href="${rule.href}">${esc(rule.label)}</a></aside>`;
+}
+
+async function startBrief() {
+  const [feed, directory, registry] = await Promise.all(["company-intelligence-v1.json","company-directory-v1.json",
+    "onboarding-registry.json"].map(file => publicData(file)));
+  const index = validateIndex(feed, directory, registry);
+  const context = await publicData("intelligence-context.json").catch(() => null);
+  const failures = new Set();
+  const sources = new Map([
+    ["Monitored filings and news", ["news-store"]],
+    ["Wider reporting", ["news-universe"]],
+    ["Unlisted companies", ["unlisted-news-reviewed-n41.json","unlisted-news-latest-n41.json"]]
+  ]);
+  const stories = new Map(), periods = [...new Set([feed.fromDate.slice(0,7), feed.throughDate.slice(0,7)])];
+  const status = $("briefStatus"), query = $("briefQuery"), kind = $("briefKind"), more = $("briefMore");
+  let shown = 4;
+  function draw() {
+    const filter = query.value.trim().toLowerCase();
+    const rows = [...stories.values()].filter(x => (!kind.value || x.kind === kind.value) &&
+      [x.company.name, x.company.id, x.title].some(v => v.toLowerCase().includes(filter)))
+      .sort((a,b) => b.published-a.published || a.id.localeCompare(b.id));
+    $("briefControls").hidden = !stories.size;
+    $("briefCount").textContent = stories.size ? `${rows.length} matching items · ${new Set(rows.map(x=>x.company.id)).size} companies in loaded sources` : "";
+    $("briefResults").innerHTML = rows.slice(0,shown).map(x =>
+      `<article class="nd-story" data-kind="${x.kind}"><div><a href="${companyUrl(x.company.id)}">${esc(x.company.name)}</a>` +
+      `<small>${esc(date(x.published))} · UTC</small></div><div><h3><a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a></h3>` +
+      `<small>${x.kind === "issuer_disclosure" ? "Issuer disclosure" : "Reported mention"} · ${esc(x.publisher)}</small></div>${sectorContext(context,x.company.sector)}</article>`).join("");
+    more.hidden = shown >= rows.length;
+  }
+  $("briefDates").textContent = feed.fromDate + " to " + feed.throughDate + " UTC";
+  query.addEventListener("input", () => { shown = 4; draw(); });
+  kind.addEventListener("change", () => { shown = 4; draw(); });
+  more.addEventListener("click", () => { shown += 8; draw(); });
+  for (const [label,paths] of sources) {
+    const files = paths.flatMap(path => path.startsWith("news-") ? periods.map(m => path+"/"+m+".json") : [path]);
+    const pointers = feed.items.filter(p => p && files.includes(p.file));
+    if (!pointers.length) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Check " + label.toLowerCase();
+    $("briefSources").append(button);
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      button.textContent = label + " · checking…";
+      let failed = false;
+      const verified = new Set();
+      for (const file of files) {
+        const batch = pointers.filter(p => p.file === file);
+        if (!batch.length) continue;
+        try {
+          const {status: availability, ...info} = feed.inputs[file];
+          if (availability !== "available" || !allowed(info) || !/^[a-f0-9]{64}$/.test(info.sha256) ||
+              !Number.isFinite(instant(info.sourceDate)) || instant(info.sourceDate) < index.begin || instant(info.sourceDate) > index.end) throw Error();
+          const doc = await publicData(file, info.sha256);
+          const review = file === "unlisted-news-reviewed-n41.json" ? info.sourceDate : undefined;
+          if (!allowed(doc, review) || !Array.isArray(doc.items)) throw Error();
+          for (const p of batch) {
+            if (!Number.isSafeInteger(p.row) || p.row < 0) { failed = true; continue; }
+            const result = await verifyStory(index, p, doc.items[p.row]);
+            if (result) {
+              if (!stories.has(result.id)) stories.set(result.id, result);
+              verified.add(result.id);
+            }
+            else failed = true;
+          }
+        } catch { failed = true; }
+      }
+      if (failed) failures.add(label);
+      else failures.delete(label);
+      button.textContent = label + (failed ? verified.size ? " · partial, retry" : " · unavailable, retry" : " · checked");
+      button.disabled = !failed;
+      status.textContent = failures.size ? "Some references could not be verified and are hidden. The monitored archive remains separate." :
+        "Showing checked sources only." + (feed.truncated ? " The published index is partial." : "");
+      draw();
+    });
+  }
+  $("briefActions").hidden = !$("briefSources").childElementCount;
+  status.textContent = $("briefActions").hidden ? "No references available in this index." :
+    "Choose a source to read the matching headlines." + (feed.truncated ? " The published index is partial." : "");
+}
+startBrief().catch(() => {
+  $("briefStatus").textContent = "Weekly references unavailable or out of date. Use the monitored archive below.";
+});

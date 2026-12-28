@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
 <link rel="stylesheet" href="sw2/news-v2.css?v=n01">
 <link rel="stylesheet" href="sw2/company-v2.css?v=c01">
-<link rel="stylesheet" href="sw2/news-desk-v2.css?v=nd02">
+<link rel="stylesheet" href="sw2/news-desk-v2.css?v=news1">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -73,7 +73,35 @@
     </header>
     <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
 
-    <section class="pg-head"><p class="nk-label">News &amp; filings / monitored-company desk</p><h1>News &amp; filings research</h1><p class="sw2-lede">Read the latest monitored-company headlines and original issuer disclosures. Filter by evidence confidence, event topic, company driver or date; search older retained records without treating a headline as confirmed issuer evidence.</p><p class="nk-source">This desk uses the hourly scanner and its retained archive. <a href="news-preview.html">All tracked-company news ↗</a> is the separate expanded coverage workspace.</p></section>
+    <section class="pg-head">
+      <p class="nk-label">Stockwatch / News desk</p>
+      <h1>News &amp; filings research</h1>
+      <p class="sw2-lede">Read company disclosures alongside attributed reporting. A mention alone does not confirm an event.</p>
+      <p class="nk-source"><a href="#app">Search monitored news ↓</a> · <a href="news-preview.html">All tracked-company news →</a></p>
+    </section>
+    <section class="nk-card nd-brief" id="companyEvidence" aria-labelledby="briefTitle">
+      <p class="nk-label" id="briefDates">Seven UTC dates</p>
+      <h2 id="briefTitle">Company intelligence</h2>
+      <p id="briefStatus" role="status">Checking the news index…</p>
+      <div id="briefActions" hidden>
+        <p class="nk-source">Monthly archives can be large. Load each source to verify the original links.</p>
+        <div class="nd-actions" id="briefSources"></div>
+      </div>
+      <div class="nd-actions" id="briefControls" hidden>
+        <label>Evidence
+          <select id="briefKind">
+            <option value="">All verified sources</option>
+            <option value="issuer_disclosure">Issuer disclosures</option>
+            <option value="named_mention">Reported mentions</option>
+          </select>
+        </label>
+        <label>Company or headline<input type="search" id="briefQuery" autocomplete="off"></label>
+      </div>
+      <p class="nk-source" id="briefCount" role="status"></p>
+      <div id="briefResults"></div>
+      <button id="briefMore" type="button" class="nk-button nk-button--ghost" hidden>Show more</button>
+    </section>
+    <h2>Monitored archive</h2>
     <div class="nd-kpis"><article class="nk-card"><span class="nk-label">Latest snapshot records</span><strong id="nd-latest">—</strong></article><article class="nk-card"><span class="nk-label">Stored archive records</span><strong id="nd-total">—</strong></article><article class="nk-card"><span class="nk-label">Issuer-verified archive records</span><strong id="nd-verified">—</strong></article><article class="nk-card"><span class="nk-label">Identity review candidates</span><strong id="nd-review">—</strong></article></div>
     <p id="nd-status" class="nk-source" role="status">Loading retained source metadata…</p>
     <nav class="nd-jump" aria-label="News research sections"><a href="#app">Latest &amp; archive search</a><a href="#nasdaqNordicNotices">Nasdaq notices</a><a href="#grid-issuer-news">Grid company filings</a><a href="#catalystPanel">Catalyst evidence</a><a href="#d1Search">Permanent D1 archive</a><a href="#archiveMonth">Monthly archive</a></nav>
@@ -89,6 +117,6 @@
 <script src="grid-news-init-n57d.js" defer></script>
 <script src="catalyst-evidence-v1.js?v=89d" defer></script>
 <script src="nasdaq-notices-v100.js?v=100a" defer></script>
-<script type="module" src="sw2/news-desk-v2.js?v=nd07"></script>
+<script type="module" src="sw2/news-desk-v2.js?v=news1"></script>
 </body>
 </html>
