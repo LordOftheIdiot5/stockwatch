@@ -157,9 +157,38 @@ export function ownershipSourcesReady(data,graph,companies){
 // Presentation labels never authorize themselves. Retain the source-bound
 // role separately, so a caller cannot inject it through an object spread.
 const roleEvidence=new WeakMap();
-const identityOf=e=>JSON.stringify([e.id,e.entity,e.other,e.title,e.url,e.at,e.locator,e.outgoing]);
-function remember(edge){
+const identityOf=e=>JSON.stringify([e.id,e.entity,e.other,e.title,e.url,e.at,e.locator,e.outgoing,e.kind,e.type,e.status,e.detail]);
+// This schema has no buyer or developer field. Stronger labels apply only
+// to the reviewed parties and citation, never to a whole category of awards.
+const airbus=['airbus','Airbus SE','AIR.PA'];
+const orderRole='Supplier → customer at order date';
+const receipts=new Map([
+  ['airbus-mea-a321xlr',{role:orderRole,from:airbus,to:['middle-east-airlines','Middle East Airlines',null],
+    disclosedOn:'2019-06-17',status:'historical_reported_order',subject:'Firm order for four A321XLR aircraft',
+    sourceLocator:'Issuer aircraft order announcement',
+    sourceUrl:'https://www.airbus.com/en/newsroom/press-releases/2019-06-middle-east-airlines-orders-four-airbus-a321xlrs'}],
+  ['airbus-life-flight-h135',{role:orderRole,from:airbus,to:['life-flight','Life Flight Network',null],
+    disclosedOn:'2026-10-26',status:'reported_order',subject:'H135 medical helicopter order',
+    sourceLocator:'Original issuer announcement',
+    sourceUrl:'https://www.airbus.com/en/newsroom/press-releases/2026-10-life-flight-network-orders-five-airbus-h135-helicopters'}],
+  ['nkt-to-orsted-2023-03-31',{role:'Supplier → project developer',from:['nkt','NKT A/S','NKT.CO'],to:['orsted','Ørsted','ORSTED.CO'],
+    disclosedOn:'2023-03-31',status:'project_supply_award',subject:'Export cables for the Ørsted-led Hornsea 3 project',
+    sourceLocator:'NKT announcement 11, Hornsea 3 project developer and award',
+    sourceUrl:'https://www.nkt.com/news-press-releases/nkt-awarded-supply-contract-for-the-hornsea-3-offshore-wind-farm-in-the-uk'}]
+]);
+const commercialEvidence=new WeakMap();
+function commercialRole(record,nodes){
+  const receipt=receipts.get(record?.id);
+  if(!receipt||record.type!=='supply_contract')return;
+  const {role,from,to,...fields}=receipt;
+  const matches=(node,[id,name,listing])=>node?.id===id&&node.name===name&&node.listingId===listing&&
+    !node.profileId&&!node.memberId&&!node.isin&&!node.cik;
+  if(matches(nodes.get(record.from),from)&&matches(nodes.get(record.to),to)&&
+     Object.entries(fields).every(([key,value])=>record[key]===value))return role;
+}
+function remember(edge,role){
   const {capacity,capacityLocator,...row}=edge;
+  if(role)commercialEvidence.set(row,{role,identity:identityOf(row)});
   if(capacity)roleEvidence.set(row,{capacity,capacityLocator,identity:identityOf(row)});
   return row;
 }
@@ -172,8 +201,9 @@ export function connectionIndex(companies,data,graph){
     const token=JSON.stringify([from?.id||left,to?.id||right,edge.type,edge.title,edge.url,edge.at,edge.capacity]);
     if(seen.has(token))return;
     seen.add(token);
-    if(from)rows.get(from.id).push(remember({...edge,outgoing:true,other:right,id:to?.id,entity:record?.to}));
-    if(to)rows.get(to.id).push(remember({...edge,outgoing:false,other:left,id:from?.id,entity:record?.from}));
+    const role=record&&commercialRole(record,graph.nodes);
+    if(from)rows.get(from.id).push(remember({...edge,outgoing:true,other:right,id:to?.id,entity:record?.to},role));
+    if(to)rows.get(to.id).push(remember({...edge,outgoing:false,other:left,id:from?.id,entity:record?.from},role));
   }
   graph=checkedGraph(data,graph);
   if(graph)for(const e of graph.edges){
@@ -285,6 +315,7 @@ function ownershipView(edges,issuer,complete){
   const party=r=>r.id?`<a class="cp-holder" href="${companyUrl(r.id)}#cp-ownership">${esc(r.other)} →</a>`:
     `<strong>${esc(r.other)}</strong><small>Profile match unavailable</small>`;
   const receipt=r=>`<small>${link(r.url,'Disclosed '+r.at)} · ${esc(r.locator)}</small>`;
+  const role=r=>`${esc(r.capacity||'Reported holder · role unspecified')}${r.capacityLocator?' · '+esc(r.capacityLocator):''}`;
   const basis=r=>r.kind?'of issuer share capital':'reported interest · basis unspecified';
   const warning=complete?'':'<p role="status">Ownership sources incomplete. Some disclosures may be missing.</p>';
   const holdings=rows.map(r=>`<article class="cp-stake">
@@ -292,7 +323,7 @@ function ownershipView(edges,issuer,complete){
       <circle cx="50" cy="50" r="41" pathLength="100" stroke-dasharray="${r.percent} ${Number((100-r.percent).toFixed(10))}" transform="rotate(-90 50 50)"/>
       <text x="50" y="54" text-anchor="middle">${r.percent}%</text></svg>
     <div>${party(r)}
-      <small>${esc(r.capacity||'Reported holder · role unspecified')}${r.capacityLocator?' · '+esc(r.capacityLocator):''}</small>
+      <small>${role(r)}</small>
       <p><b>${r.percent}%</b> ${basis(r)}<br>As of <time>${esc(r.asOf)}</time></p>
       ${receipt(r)}
     </div></article>`).join('');
@@ -300,6 +331,7 @@ function ownershipView(edges,issuer,complete){
     <summary>Stakes reported by ${esc(issuer.name)} · ${portfolio.length}</summary>
     <p class="nk-source">Historical positions in other companies. Current holdings may differ.</p>
     <ul>${portfolio.map(r=>`<li>${party(r)}
+      <small>Holder · ${esc(issuer.name)} · ${role(r)}</small>
       <p>${r.percent}% ${basis(r)} · as of ${esc(r.asOf)}</p>${receipt(r)}</li>`).join('')}</ul></details>`:'';
   const multi=issuer.listingIds?.length>1;
   return warning+(holdings?`<p class="nk-source">Dated disclosures only. ${multi?'These figures cover the issuer across listings. Individual classes and voting rights may differ.':'Current stakes and voting rights may differ.'}</p>
@@ -311,14 +343,35 @@ function ownershipView(edges,issuer,complete){
     </details>`;
 }
 
+function directionLabel(e){
+  if(e.kind==='supplies')return 'Reported supplier → named counterparty';
+  if(e.kind==='service_contract')return 'Service provider → named counterparty';
+  if(e.kind==='supply_contract'){
+    if(e.status==='reported cooperation')return 'Cooperation partners';
+    const proof=commercialEvidence.get(e);
+    if(proof?.identity===identityOf(e))return proof.role;
+    return 'Supplier → named counterparty';
+  }
+  if(e.status==='historical holding'||e.type==='reported ownership')return 'Reported holder → company';
+  return '';
+}
+
 export function intelligence(u,all,d,extra,news){
   const c=u.issuer,edges=extra.links;
   const related=e=>e.id?`<a href="${companyUrl(e.id)}#intelligence-map">${esc(e.other)}</a>`:
     e.entity?`<a href="intelligence-v2.html?entity=${encodeURIComponent(e.entity)}#ig-network">${esc(e.other)}</a>`:esc(e.other);
   const stamp=e=>(e.review?'Reviewed ':'Disclosed ')+esc(e.at);
-  const line=e=>`<li><div><strong>${related(e)}</strong><small>${esc(e.type)} · ${stamp(e)}</small></div>
-    <div>${link(e.url,e.title)}${e.status?`<small>${esc(e.status)}</small>`:''}
-    ${e.detail||e.locator?`<details><summary>Source details</summary>${esc(e.detail)} <small>${esc(e.locator)}</small></details>`:''}</div></li>`;
+  const direction=(e,local)=>e.outgoing?local+' → '+related(e):related(e)+' → '+local;
+  const evidence=(e,localEdges=edges)=>{
+    const role=directionLabel(e);
+    // Compare against the entire local portfolio, even for a filtered second hop.
+    const holding=roleEvidence.has(e)&&holderRows(localEdges,e.outgoing).find(r=>identityOf(r)===identityOf(e));
+    const capacity=holding?.capacity?`<small>Holder · ${esc(holding.capacity)} · ${esc(holding.capacityLocator)}</small>`:'';
+    return `${role?`<small>${role}</small>`:''}${capacity}<small>${esc(e.type)} · ${stamp(e)}${e.status?' · '+esc(e.status):''}</small>`;
+  };
+  const citation=e=>`${link(e.url,e.title)}${e.locator?`<small>${esc(e.locator)}</small>`:''}${e.detail?`<small>${esc(e.detail)}</small>`:''}`;
+  const line=e=>`<li><div><strong>${direction(e,esc(c.name))}</strong>${evidence(e)}</div>
+    <div>${citation(e)}</div></li>`;
   const branch=(out,title)=>{
     const part=edges.filter(e=>e.outgoing===out);
     return part.length?`<div class="cp-branch"><h3>${title}</h3><ul>${part.map(line).join('')}</ul></div>`:'';
@@ -330,8 +383,8 @@ export function intelligence(u,all,d,extra,news){
     const paths=d.network.get(id).filter(e=>e.id&&e.id!==c.id&&!direct.has(e.id));
     if(!paths.length)continue;
     const via=related({id,other:names.get(id)});
-    next.push(`<h4>Via ${via}</h4>${paths.map(e=>`<p>${e.outgoing?via:related(e)} → ${e.outgoing?related(e):via}
-      · ${link(e.url,e.title)}<small>${esc(e.type)} · ${stamp(e)}</small></p>`).join('')}`);
+    next.push(`<h4>Via ${via}</h4>${paths.map(e=>`<p><strong>${direction(e,via)}</strong>
+      ${evidence(e,d.network.get(id))}${citation(e)}</p>`).join('')}`);
   }
   const shared=array(extra.research?.shared).filter(r=>r.id!==c.id&&names.has(r.id)&&source(r.url)&&day(r.date));
   const leads=researchLeads(news);
@@ -406,7 +459,7 @@ export function intelligence(u,all,d,extra,news){
     <div id="cp-direct" class="cp-section">
       <h3>Documented connections</h3>
       ${!d.completeNetwork?'<p role="status">Some relationship sources are unavailable. Connections may be missing.</p>':''}
-      ${edges.length?'<p class="nk-source">Arrows follow supply, investment or group direction. Disclosures can be historical or conditional.</p>':
+      ${edges.length?'<p class="nk-source">Arrows follow the disclosure. Historical and conditional agreements do not establish current deliveries or revenue.</p>':
         '<p class="nk-source">No documented counterparty in the available records. Check the references below for developments.</p>'}
       ${branch(false,'Incoming → '+esc(c.name)+' · '+edges.filter(e=>!e.outgoing).length)}${branch(true,esc(c.name)+' → Outgoing · '+edges.filter(e=>e.outgoing).length)}
       ${next.length?`<details class="cp-next"><summary>Explore another step</summary>

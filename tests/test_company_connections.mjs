@@ -420,6 +420,105 @@ test('a missing profile preserves the cited disclosure without inventing a link'
   assert.ok(full.get('WWI.OL').some(e=>e.other.includes('Hyundai Glovis')&&!e.id));
 });
 
+function renderMap(id,network,complete=true){
+  const c=companies.find(x=>x.id===id);
+  return maps.intelligence({...c,issuer:c},companies,{network,completeOwnership:complete,completeNetwork:complete},
+    {links:network.get(id),ops:[],events:[]},[]).map;
+}
+const directSection=html=>html.split('id="cp-direct"')[1].split('id="cp-sources"')[0].split('class="cp-next"')[0];
+const plain=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+
+test('both endpoints show the original direction, disclosure and conditions for opposing contracts',()=>{
+  const network=maps.connectionIndex(companies,inputs,graph(links));
+  for(const id of ['CRWV','NVDA']){
+    const rows=directSection(renderMap(id,network)).split('</li>').map(plain);
+    const capacity=rows.find(x=>x.includes('Conditional purchase'));
+    assert.match(capacity,/CoreWeave.* → NVIDIA.*Service provider → named counterparty/);
+    assert.match(capacity,/Disclosed 2025-09-15 · conditional commitment/);
+    assert.match(capacity,/Form 8-K, Item 1.01.*not realized revenue/);
+    assert.match(rows.find(x=>x.includes('NVIDIA GPU supply')),/NVIDIA.* → CoreWeave.*Reported supplier/);
+  }
+  for(const id of ['000660.KS','NVDA']){
+    const html=directSection(renderMap(id,network));
+    assert.match(plain(html),/SK hynix.* → NVIDIA.*Memory components/i);
+    assert.ok(html.includes(network.get('000660.KS').find(e=>e.id==='NVDA').url));
+    assert.match(html,/FY2026 Form 10-K, Item 1, Manufacturing/);
+  }
+});
+
+test('only cited orders label customers and project awards preserve the actual counterparty',()=>{
+  const network=maps.connectionIndex(companies,inputs,graph(links));
+  const html=directSection(renderMap('AIR.PA',network));
+  assert.match(plain(html),/Middle East Airlines.*customer at order date.*2019-06-17.*historical reported order.*Historical 2019 order/);
+  assert.match(plain(html),/Life Flight Network.*customer at order date.*2026-10-26/);
+  const doc=structuredClone(links);
+  for(const e of doc.relationships.filter(e=>e.from==='airbus'))e.sourceUrl='https://example.org/unrelated';
+  assert.doesNotMatch(directSection(renderMap('AIR.PA',maps.connectionIndex(companies,{links:doc},graph(doc)))),/customer/i);
+  for(const change of [
+    (node,e)=>node.name='Other party',(node,e)=>node.listingId='NVDA',
+    (node,e)=>e.sourceLocator='Another note',(node,e)=>e.subject='Different order'
+  ]){
+    const altered=structuredClone(links);
+    change(altered.entities.find(n=>n.id==='life-flight'),altered.relationships.find(e=>e.to==='life-flight'));
+    const idx=maps.connectionIndex(companies,{links:altered},graph(altered));
+    assert.equal(directSection(renderMap('AIR.PA',idx)).match(/customer at order date/g)?.length,1);
+  }
+  doc.relationships.find(e=>e.from==='nkt').id='unrelated-award';
+  const unrelated=maps.connectionIndex(companies,{links:doc},graph(doc));
+  assert.doesNotMatch(directSection(renderMap('NKT.CO',unrelated)),/Supplier → project developer/);
+  const award=directSection(renderMap('NKT.CO',network));
+  assert.match(award,/Supplier → project developer.*project supply award/s);
+  assert.match(award,/legal purchasing entity and realized sales are not established/);
+  assert.doesNotMatch(award,/customer/i);
+  assert.match(plain(directSection(renderMap('unlisted:consto',network))),/Consto.* → Aibel AS.*Service provider/);
+});
+
+test('a second step retains its own counterparty, disclosure and limits without a parent contract',()=>{
+  const network=maps.connectionIndex(companies,inputs,graph(links));
+  const html=renderMap('034020.KS',network);
+  assert.doesNotMatch(directSection(html),/CEZ.PR/);
+  const indirect=html.split('class="cp-next"')[1].split('id="cp-sources"')[0];
+  assert.match(plain(indirect),/do not establish a direct relationship.*Škoda Power.* → ČEZ.*Disclosed 2025-09-10 · award announced/);
+  assert.match(indirect,/Joint press release, tender result and service scope.*no exact contract amount/s);
+  assert.ok(indirect.includes(network.get('DSPW.PR').find(e=>e.id==='CEZ.PR').url));
+});
+
+test('each portfolio labels the reporting holder, retaining conflicts and unmatched evidence safely',()=>{
+  for(const [role,label] of [['fund','Named investment fund'],['nominee','Nominee · underlying holder unknown'],
+    ['custodian','Custodian · underlying holder unknown'],['beneficial_owner','Reported beneficial owner']]){
+    const doc=structuredClone(links),item=doc.relationships.find(x=>x.from==='investor'&&x.to==='abb');
+    Object.assign(item,{holderRole:role,holderRoleLocator:'Note <2>'});
+    const index=()=>maps.connectionIndex(companies,{links:doc},graph(doc));
+    const network=index();
+    for(const id of ['INVE-B.ST','ref:XSTO:ABB']){
+      const chart=renderMap(id,network).split('id="cp-ownership"')[1].split('id="cp-direct"')[0];
+      assert.ok(chart.includes((id==='INVE-B.ST'?'Holder · Investor AB · ':'')+label+' · Note &lt;2&gt;'),id);
+    }
+    doc.relationships.push({...item,id:'conflicting-role',holderRole:role==='fund'?'custodian':'fund',holderRoleLocator:'Note 3'});
+    const via=companies.find(c=>c.listingIds.includes('ref:XSTO:ERIC B')).id;
+    const secondHop=idx=>renderMap(via,idx).split('class="cp-next"')[1].split('id="cp-sources"')[0];
+    assert.ok(secondHop(network).includes(label+' · Note &lt;2&gt;'));
+    const conflict=index();
+    assert.doesNotMatch(secondHop(conflict),/Note &lt;2&gt;|Note 3/);
+    for(const [id,out] of [['INVE-B.ST',true],['ref:XSTO:ABB',false]])
+      assert.ok(!holderRows(conflict.get(id),out).some(r=>r.percent===14.6));
+  }
+  const portfolio=renderMap('WWI.OL',maps.connectionIndex(companies,inputs,graph(links))).split('class="cp-portfolio"')[1];
+  assert.match(portfolio,/Hyundai Glovis.*Profile match unavailable.*role unspecified/s);
+});
+
+test('graph, loader and renderer share the MAP7 version and old graphs cannot claim full coverage',()=>{
+  const asset=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+  assert.match(asset('company-preview.html'),/company-network-v84\.js\?v=map7".*sw2\/company-v2\.js\?v=map7"/s);
+  assert.match(asset('sw2/company-v2.js'),/company-intelligence\.js\?v=map7"/);
+  const {nodes,edges}=graph(links),stale={nodes,edges};
+  assert.equal(maps.ownershipSourcesReady(inputs,stale,companies),false);
+  const network=maps.connectionIndex(companies,inputs,stale);
+  assert.match(renderMap('NVDA',network,false),/Some relationship sources are unavailable/);
+  assert.equal(network.get('000660.KS').some(e=>e.id==='NVDA'),false);
+  assert.ok(holderRows(network.get('WAWI.OL')).some(e=>e.id==='WWI.OL'));
+});
+
 test('a named mention is not a verified directory identity even with matching listing keys',()=>{
   const abb=companies.find(c=>c.id==='ref:XSTO:ABB');
   const mention={...abb,identityTier:'named_reference'};
