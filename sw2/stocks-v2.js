@@ -1,20 +1,20 @@
 // Stocks & sectors (new design): one screener over every tracked listing.
 import {arrivals} from "./company-arrivals.js";
-import { companyIndex, quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js?v=2h10";
+import { companyIndex, quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, comparisonSample, sessionLabel, universe, favorites, spark, drawer, fresh } from "./common-v2.js?v=2h10";
 
 const PAGE = 150;
 const state = { q: "", venue: "", sector: "", cov: "", quick: "", sort: "move", dir: "desc", shown: PAGE };
 
-function value(u, key, date, news) {
-  const c = u.c, live = c && c.date === date;
+function value(u, key, sample, news) {
+  const c = u.c, live = sample.includes(c);
   switch (key) {
     case "name": return u.name.toLowerCase();
     case "venue": return (u.venue || "").toLowerCase();
     case "sector": return (u.sector || "").toLowerCase();
     case "price": return c ? c.close : u.ms ? u.ms.close : null;
     case "move": return live ? c.changePct : null;
-    case "sigma": return live ? Math.abs(c.excessSigma ?? c.sigma ?? 0) : null;
-    case "rvol": return live ? c.rvol : null;
+    case "sigma": return live && num(c.excessSigma ?? c.sigma) !== null ? Math.abs(c.excessSigma ?? c.sigma) : null;
+    case "rvol": return live ? num(c.rvol) : null;
     case "news": return news.get(u.id) || 0;
     default: return null;
   }
@@ -31,16 +31,37 @@ async function main() {
     $("st-count").textContent="Company count unavailable.";
     return;
   }
-  const all = universe(d,true), date = sessionDate(d.signals), added = arrivals(d);
+  const all = universe(d,true), sample = comparisonSample(d.signals), added = arrivals(d);
   const recent=$("st-quick").querySelector('[data-q="new"]');
   recent.disabled=!added;
   if(!added)recent.textContent="Addition dates unavailable";
   const listed=all.filter(u=>u.kind!=="unlisted");
   const news = new Map(), cut = Date.now() - 7 * 864e5;
   for (const x of [...(d.news?.items || []), ...(d.newsU?.items || [])]) if (Date.parse(x.published) >= cut && x.identityTier !== "review_candidate") news.set(x.ticker, (news.get(x.ticker) || 0) + 1);
-  $("st-date").textContent = sessionLabel(d.signals, date);
+  $("st-date").textContent = sessionLabel(d.signals, sample.date);
   const nMs = all.filter((u) => u.ms).length;
-  $("st-lede").textContent = `${nf(d.issuersV1.coverage.total)} companies · ${nf(listed.length)} listings across ${nf(new Set(listed.map((u) => u.venue).filter(Boolean)).size)} exchanges and ${nf(d.issuersV1.coverage.unlisted)} unlisted companies. ${nf(all.filter((u) => u.c).length)} have a daily price from the hourly scan${nMs ? `, ${nf(nMs)} a separate dated price` : ""}; follow the links for other prices.`;
+  const compared = listed.filter(u => sample.includes(u.c)).length;
+  const summary = compared ? `${nf(compared)} listings compared from ${sample.previous} to ${sample.date}.`
+    : "No shared pair of closing dates available.";
+  $("st-lede").textContent = `${summary} Sector moves are medians of those listings. ${nf(d.issuersV1.coverage.total)} companies overall, including ${nf(d.issuersV1.coverage.unlisted)} unlisted. ${nf(listed.length)} listings across ${nf(new Set(listed.map(u => u.venue).filter(Boolean)).size)} exchanges.`;
+  if (nMs) $("st-lede").textContent += ` ${nf(nMs)} separate end-of-day quotes are shown outside the comparison.`;
+  document.querySelector(".st-table th:nth-child(9)").textContent = "Recent prices";
+
+  // Compact layouts hide some table headers. Keep signed ordering accessible
+  // without a horizontal hunt for the Change column.
+  const order = document.createElement("div");
+  order.className = "sw2-chips";
+  order.setAttribute("role", "group");
+  order.setAttribute("aria-label", "Order by signed change");
+  order.innerHTML = '<button type="button" data-move="desc">Gainers first</button><button type="button" data-move="asc">Decliners first</button>';
+  $("st-count").before(order);
+  order.addEventListener("click", event => {
+    const button = event.target.closest("[data-move]");
+    if (!button) return;
+    state.sort = "move";
+    state.dir = button.dataset.move;
+    draw();
+  });
 
   const params = new URLSearchParams(location.search);
   state.sector = params.get("sector") || ""; state.venue = params.get("venue") || ""; state.q = params.get("q") || "";
@@ -49,18 +70,24 @@ async function main() {
   opts($("st-sector"), [...new Set(all.map((u) => u.sector).filter(Boolean))].sort());
   $("st-venue").value = state.venue; $("st-sector").value = state.sector; $("st-q").value = state.q;
 
-  // Sector cards: median move of today's priced companies, listing count.
+  // The numerator and denominator both count listings, including distinct share classes.
   const bySector = new Map();
-  for (const u of all) { if (!u.sector) continue; if (!bySector.has(u.sector)) bySector.set(u.sector, []); bySector.get(u.sector).push(u); }
-  const sectors = [...bySector].map(([s, us]) => ({ s, n: new Set(us.map(u=>u.issuer.id)).size, med: median(us.filter((u) => u.c && u.c.date === date && num(u.c.changePct) !== null).map((u) => u.c.changePct)) }))
-    .sort((a, b) => b.n - a.n).slice(0, 18);
-  const drawSectors = () => { $("st-sectors").innerHTML = sectors.map((x) => `<button type="button" data-s="${esc(x.s)}" aria-pressed="${x.s === state.sector}">${esc(x.s)}<b style="color:${x.med === null ? "var(--nk-faint)" : x.med >= 0 ? "var(--nk-up)" : "var(--nk-down)"}">${x.med === null ? "–" : esc(pct(x.med))}</b><span>${x.n} ${x.n===1?"company":"companies"}</span></button>`).join(""); };
+  for (const u of listed) {
+    if (!u.sector) continue;
+    if (!bySector.has(u.sector)) bySector.set(u.sector, []);
+    bySector.get(u.sector).push(u);
+  }
+  const sectors = [...bySector].map(([s, us]) => {
+    const changes = us.filter(u => sample.includes(u.c)).map(u => u.c.changePct);
+    return { s, n: us.length, eligible: changes.length, med: median(changes) };
+  }).sort((a,b) => b.n - a.n).slice(0,18);
+  const drawSectors = () => { $("st-sectors").innerHTML = sectors.map((x) => `<button type="button" data-s="${esc(x.s)}" aria-pressed="${x.s === state.sector}">${esc(x.s)}<b style="color:${x.med === null ? "var(--nk-faint)" : x.med >= 0 ? "var(--nk-up)" : "var(--nk-down)"}">${x.med === null ? "–" : esc(pct(x.med))}</b><span>${x.eligible}/${x.n} listings</span></button>`).join(""); };
 
   const quick = {
     new: (u) => added?.has(u.issuer.id),
-    move3: (u) => Math.abs(value(u, "move", date, news) ?? 0) >= 3,
-    sigma2: (u) => (value(u, "sigma", date, news) ?? 0) >= 2,
-    vol: (u) => (value(u, "rvol", date, news) ?? 0) >= 2.5,
+    move3: (u) => Math.abs(value(u, "move", sample, news) ?? 0) >= 3,
+    sigma2: (u) => (value(u, "sigma", sample, news) ?? 0) >= 2,
+    vol: (u) => (value(u, "rvol", sample, news) ?? 0) >= 2.5,
     news: (u) => (news.get(u.id) || 0) > 0,
     fund: (u) => !!u.fund,
     fav: (u) => favorites.get().has(u.id),
@@ -74,31 +101,42 @@ async function main() {
     const dir = state.dir === "asc" ? 1 : -1;
     if(state.sort==="added")rows.sort((a,b)=>added.get(b.issuer.id)-added.get(a.issuer.id)||a.name.localeCompare(b.name));
     else rows.sort((a, b) => {
-      const x = value(a, state.sort, date, news), y = value(b, state.sort, date, news);
+      const x = value(a, state.sort, sample, news), y = value(b, state.sort, sample, news);
       if (x === null && y === null) return a.name.localeCompare(b.name);
       if (x === null) return 1; if (y === null) return -1;
-      if (state.sort === "move") return dir * (Math.abs(y) - Math.abs(x)) * -1 || 0;
+      if (state.sort === "price") {
+        const qa = a.c || a.ms, qb = b.c || b.ms;
+        const group = q => [q.currency, q.date, q.src || "scan"].join("/");
+        if (group(qa) !== group(qb)) return group(qa).localeCompare(group(qb));
+      }
       return (x < y ? -1 : x > y ? 1 : 0) * dir;
     });
     const companies=new Set(rows.map(r=>r.issuer.id)).size;
     const unlisted=rows.filter(u=>u.kind==="unlisted").length;
-    $("st-count").textContent = `${nf(companies)} ${companies===1?"company":"companies"} · ${nf(rows.length-unlisted)} listings · ${nf(unlisted)} unlisted`;
+    $("st-count").textContent = `${nf(companies)} ${companies===1?"company":"companies"} · ${nf(rows.length-unlisted)} listings · ${nf(unlisted)} unlisted${state.sort === "price" ? " · Prices grouped by currency, date and source" : ""}`;
     const favs = favorites.get();
     $("st-rows").innerHTML = rows.slice(0, state.shown).map((u) => {
-      const c = u.c, live = c && c.date === date, move = live ? c.changePct : null;
+      const c = u.c, live = sample.includes(c), move = live ? c.changePct : null;
       const price = u.kind==="unlisted" ? '<span class="muted">N/A</span>' : !c && !u.ms && quoteLink(u)
         ? `<a href="${esc(quoteLink(u))}" target="_blank" rel="noopener noreferrer">View price ↗<small style="display:block">Yahoo · ${esc(u.quoteSymbol)}</small></a>`
         : priceCell(c || u.ms);
       return `<tr><td><button type="button" class="star${favs.has(u.id) ? " on" : ""}" data-fav="${esc(u.id)}" aria-pressed="${favs.has(u.id)}" aria-label="${favs.has(u.id) ? "Remove" : "Add"} ${esc(u.name)} ${favs.has(u.id) ? "from" : "to"} the watchlist">★</button></td>`
         + `<td><a href="${companyUrl(u.id)}">${esc(u.name)}</a><span>${esc(c?.ticker || u.symbol || (u.kind==="unlisted"?"Unlisted":u.id))}</span>${added?.has(u.issuer.id)?`<span class="cp-added">New · ${esc(day(new Date(added.get(u.issuer.id)).toISOString()))}</span>`:""}</td><td>${esc(u.venue || "")}</td><td class="hide-s">${esc(u.sector || "")}</td>`
-        + `<td class="n">${price}</td><td class="n">${move !== null ? `<b class="${move >= 0 ? "up" : "down"}" style="background:${moveColor(move)};padding:2px 6px;border-radius:4px;color:#fff">${esc(pct(move, 2))}</b>` : c ? `<span class="muted">${esc(day(c.date))}</span>` : ""}</td>`
+        + `<td class="n">${price}</td><td class="n">${move !== null ? `<b class="${move >= 0 ? "up" : "down"}" style="background:${moveColor(move)};padding:2px 6px;border-radius:4px;color:#fff">${esc(pct(move, 2))}</b>` : `<span class="muted">${u.kind === "unlisted" ? "N/A" : "–"}</span>`}</td>`
         + `<td class="n hide-s">${live && num(c.excessSigma ?? c.sigma) !== null ? esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1)) : ""}</td>`
         + `<td class="n hide-s">${live && num(c.rvol) !== null ? esc(c.rvol.toFixed(1)) + "×" : ""}</td>`
         + `<td class="hide-m">${c ? spark(c.spark, 110, 28) : ""}</td><td class="n hide-s">${news.get(u.id) ? nf(news.get(u.id)) : ""}</td></tr>`;
     }).join("") || '<tr><td colspan="10" class="sw2-empty">Nothing matches these filters.</td></tr>';
     $("st-more").hidden = rows.length <= state.shown;
     $("st-more").textContent = `Show more (${nf(Math.max(0,rows.length - state.shown))} left)`;
-    document.querySelectorAll(".st-table th button").forEach((b) => { if (b.dataset.sort === state.sort) b.dataset.dir = state.dir; else delete b.dataset.dir; });
+    order.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(state.sort === "move" && state.dir === b.dataset.move)));
+    document.querySelectorAll(".st-table th button").forEach(b => {
+      if (b.dataset.sort === state.sort) b.dataset.dir = state.dir;
+      else delete b.dataset.dir;
+      const th = b.closest("th");
+      if (b.dataset.sort === state.sort) th.setAttribute("aria-sort", state.dir === "asc" ? "ascending" : "descending");
+      else th.removeAttribute("aria-sort");
+    });
     const url = new URL(location.href);
     for (const [k, v] of [["sector", state.sector], ["venue", state.venue], ["q", state.q]]) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
     history.replaceState(null, "", url);

@@ -45,6 +45,98 @@ export function priorClose(r) {
   return priced(r) && validSession(p?.date) && p.date < r.date && Number.isFinite(p.close) && p.close > 0 &&
     (!p.currency || p.currency === r.currency) ? p : null;
 }
+// Only compare completed, reported closes on the same listing. Published
+// changes are rounded to two decimal places. A stale percentage must not
+// survive a newer quote or be compared against a different price source.
+export function closePair(r) {
+  const prior = priorClose(r);
+  if (!prior || r.sessionComplete !== true || r.priceStatus !== "reported" || num(r.changePct) === null ||
+      !r.ticker || prior.sessionComplete === false || (prior.priceStatus != null && prior.priceStatus !== "reported")) return null;
+  if (["ticker", "listingId", "isin", "mic", "exchange", "shareClass"].some(key => prior[key] && prior[key] !== r[key])) return null;
+  const source = r.source || r.src, previousSource = prior.source || prior.src;
+  if (source && previousSource && source !== previousSource) return null;
+  const change = 100 * (r.close / prior.close - 1);
+  return Math.abs(change - r.changePct) <= 0.005001 ? prior : null;
+}
+
+export function comparisonSample(signals) {
+  const scan = Array.isArray(signals?.companies) ? signals.companies : [];
+  const dates = new Map(), tickers = new Set(), duplicates = new Set();
+  for (const r of scan) {
+    if (tickers.has(r?.ticker)) duplicates.add(r?.ticker);
+    tickers.add(r?.ticker);
+  }
+  for (const r of scan) {
+    const prior = closePair(r);
+    if (!prior || duplicates.has(r.ticker)) continue;
+    const key = r.date + "/" + prior.date;
+    if (!dates.has(key)) dates.set(key, []);
+    dates.get(key).push(r);
+  }
+  // Prefer the latest common interval with substantial scan coverage.
+  const rows = [...dates].sort(([a],[b]) => b.localeCompare(a))
+    .find(([,group]) => group.length >= scan.length * 0.3)?.[1] || [];
+  const eligible = new Set(rows);
+  return { rows, date: rows[0]?.date || null, previous: rows[0]?.previous.date || null,
+    total: scan.length, includes: r => eligible.has(r) };
+}
+
+// Keep the cursor in the input, including when a touch or pointer selects a hit.
+export function bindPicker(input, list, find, add, empty) {
+  let hits = [], position = -1;
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-controls", list.id);
+  input.setAttribute("aria-autocomplete", "list");
+  list.setAttribute("role", "listbox");
+  function close() {
+    position = -1;
+    list.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+  }
+  function search() {
+    close();
+    const q = norm(input.value.trim());
+    if (!q) return;
+    hits = find(q);
+    list.innerHTML = hits.map((u, i) => `<li role="option" aria-selected="false" id="${list.id}-${i}" data-i="${i}"><b>${esc(u.name)}</b><span>${esc(u.venue)}</span></li>`).join("") ||
+      `<li class="none" role="presentation">${esc(empty)}</li>`;
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  }
+  function select(index) {
+    if (list.hidden || !hits[index]) return;
+    add(hits[index]);
+    input.value = "";
+    close();
+  }
+  input.addEventListener("input", search);
+  input.addEventListener("blur", close);
+  input.addEventListener("keydown", e => {
+    if (e.isComposing) return;
+    if (e.key === "Escape" && !list.hidden) { e.preventDefault(); close(); return; }
+    if (e.key === "Enter" && !list.hidden) { e.preventDefault(); select(Math.max(0, position)); return; }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    if (list.hidden) search();
+    if (list.hidden || !hits.length) return;
+    e.preventDefault();
+    position = e.key === "ArrowDown" ? (position + 1) % hits.length : (position <= 0 ? hits.length - 1 : position - 1);
+    [...list.children].forEach((li,i) => {
+      li.setAttribute("aria-selected", String(i === position));
+      li.style.outline = i === position ? "2px solid currentColor" : "";
+      li.style.outlineOffset = "-2px";
+    });
+    input.setAttribute("aria-activedescendant", list.children[position].id);
+    list.children[position].scrollIntoView({ block: "nearest" });
+  });
+  list.addEventListener("mousedown", e => e.preventDefault());
+  list.addEventListener("click", e => {
+    const item = e.target.closest("li[data-i]");
+    if (item) select(Number(item.dataset.i));
+  });
+  close();
+}
+
 // Some scan prices are binary32 values expanded to JavaScript doubles.
 // Use the shortest decimal that converts back to the identical source value.
 function displayPrice(n) {
@@ -321,7 +413,9 @@ export function multiChart(host, labels, series, { unit = "", base = null } = {}
     + `<svg class="sw2-line sw2-multi" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map((s) => s.name).join(", "))}: ${esc(labels[0])} to ${esc(labels.at(-1))}">`
     + ticks.map((t) => `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${P.l - 6}" y="${y(t) + 4}" text-anchor="end">${esc(fmt(t))}</text>`).join("")
     + (base !== null ? `<line class="base" x1="${P.l}" x2="${W - P.r}" y1="${y(base)}" y2="${y(base)}"/>` : "")
-    + `<text class="ax" x="${P.l}" y="${H - 8}">${esc(labels[0])}</text><text class="ax" x="${x(mid)}" y="${H - 8}" text-anchor="middle">${esc(labels[mid])}</text><text class="ax" x="${W - P.r}" y="${H - 8}" text-anchor="end">${esc(labels.at(-1))}</text>`
+    + `<text class="ax" x="${P.l}" y="${H - 8}">${esc(labels[0])}</text>`
+    + (labels.length > 2 ? `<text class="ax" x="${x(mid)}" y="${H - 8}" text-anchor="middle">${esc(labels[mid])}</text>` : "")
+    + `<text class="ax" x="${W - P.r}" y="${H - 8}" text-anchor="end">${esc(labels.at(-1))}</text>`
     + series.map((s, i) => `<path class="ml" style="stroke:${SERIES_COLORS[i]}" d="${path(s.values)}"/>`).join("")
     + `<line class="cross" y1="${P.t}" y2="${H - P.b}" visibility="hidden"/>`
     + series.map((s, i) => `<circle class="pt" data-i="${i}" r="4.5" style="fill:${SERIES_COLORS[i]}" visibility="hidden"/>`).join("")
