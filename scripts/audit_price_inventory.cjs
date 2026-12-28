@@ -2,6 +2,18 @@
    Emits JSON to stdout; does not publish new prices, call vendors or modify datasets. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
+// --directory audits the same public projection as the screener. No network.
+if (process.argv.includes('--directory')) {
+  (async () => {
+    const {priceFiles, priceScope} = await import('../sw2/stockwatch-v2.js');
+    const data = Object.fromEntries(Object.entries(priceFiles).map(([key,file]) =>
+      [key,JSON.parse(fs.readFileSync(path.join(__dirname,'..',file),'utf8'))]));
+    const report = priceScope(data);
+    if (!report) throw new Error('Incomplete or mismatched price inputs');
+    console.log(JSON.stringify(report,null,2));
+  })().catch(error => { console.error(error.message); process.exitCode = 1; });
+  return;
+}
 const root=path.resolve(__dirname,'..');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const S=require('../screener-v51.js');
