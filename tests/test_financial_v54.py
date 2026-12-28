@@ -318,6 +318,89 @@ class EsefHistoryTests(unittest.TestCase):
                              (190,18,1676,0))
 
 
+class SecAnnualTests(unittest.TestCase):
+    def setUp(self):
+        self.cik = "0000000123"
+        stamp = "2026-02-10T12:00:00Z"
+        self.rows = {}
+        self.doc = dict(cik=self.cik, taxonomy="us-gaap", lastSuccess=stamp, records=self.rows)
+        self.meta = dict(listingIds=["A","B"], status="ok", lastSuccess=stamp,
+                         records=4, path=f"data/sec-companyfacts/{self.cik}.json")
+        self.index = dict(schemaVersion=1, lastAttempt=stamp, issuers={self.cik:self.meta},
+                          sourceUrl="https://www.sec.gov/search-filings/edgar-application-programming-interfaces")
+        self.add()
+
+    def add(self, n=1, form="10-K", change=0, years=(2024,2025)):
+        acc = f"0000000123-26-{n:06d}"
+        url = f"https://www.sec.gov/Archives/edgar/data/123/{acc.replace('-', '')}/{acc}-index.htm"
+        for y in years:
+            end = f"{y}-12-31"
+            for tag, start, v in [("NetIncomeLoss", f"{y}-01-01", -y+change), ("Assets", None, y*10)]:
+                key = "|".join([tag, "USD", start or "", end, acc])
+                self.rows[key] = dict(tag=tag, unit="USD", start=start, end=end, filed="2026-02-09",
+                                      accession=acc, form=form, value=v, sourceUrl=url)
+        self.meta["records"] = len(self.rows)
+
+    def audit(self, cutoff="2026-02-10"):
+        from financial_history import sec_annual_coverage
+        out = sec_annual_coverage(as_of=cutoff, index=self.index, documents={self.cik:self.doc})
+        self.assertTrue(all(type(v) is int and v >= 0 for v in out.values()))
+        return out
+
+    def test_comparatives_are_not_backdated_or_multiplied_by_listing(self):
+        self.add(2)
+        out = self.audit()
+        self.assertEqual((out["issuers"],out["pairs"],out["facts"],out["earlier_observations"]), (1,1,4,0))
+        self.assertEqual(self.audit("2026-02-09")["unavailable"],1)
+        self.meta["listingIds"].append("A")
+        self.assertEqual(self.audit()["pairs"],0)
+
+    def test_no_mixed_accession_or_gap(self):
+        self.rows.clear()
+        self.add(years=(2024,))
+        self.add(2,years=(2025,))
+        self.assertEqual(self.audit()["pairs"],0)
+        self.rows.clear()
+        self.add(years=(2023,2025))
+        self.assertEqual(self.audit()["pairs"],0)
+
+    def test_conflict_and_amendment(self):
+        self.add(2,change=1)
+        self.assertEqual((self.audit()["pairs"],self.audit()["conflicts"]),(0,2))
+        self.add(2,form="10-K/A")
+        self.assertEqual((self.audit()["pairs"],self.audit()["revised"]),(0,2))
+
+    def test_provenance_and_observation(self):
+        row = next(iter(self.rows.values()))
+        for k, v in dict(sourceUrl="https://www.sec.gov/other", filed="2026-02-11", value=True,
+                         unit="EUR", form="10-Q", accession="bad", start="2024-03-01").items():
+            old, row[k] = row[k], v
+            self.assertEqual(self.audit()["pairs"],0,k)
+            row[k] = old
+        self.doc["lastSuccess"] = "2026-02-08T12:00:00Z"
+        self.assertEqual(self.audit()["unavailable"],1)
+
+    def test_contradictory_form_on_same_accession(self):
+        key, row = next(iter(self.rows.items()))
+        self.rows[key.replace("NetIncomeLoss","Revenues")] = dict(row,form="10-Q",tag="Revenues")
+        self.meta["records"] += 1
+        self.assertEqual(self.audit()["unavailable"],1)
+
+    def test_retained_sec_inventory(self):
+        from financial_history import sec_annual_coverage
+        folder = ROOT/"data/sec-companyfacts"
+        index = json.loads((folder/"index.json").read_bytes())
+        docs = {p.stem:json.loads(p.read_bytes()) for p in folder.glob("[0-9]"*10+".json")}
+        out = sec_annual_coverage(as_of=index["lastAttempt"][:10],index=index,documents=docs)
+        self.assertEqual(out["issuers"]+out["unavailable"],len(index["issuers"]))
+        self.assertLessEqual(out["pairs"],out["periods"])
+        self.assertEqual(out["earlier_observations"],0)
+        self.assertEqual(out["facts"],2*out["periods"])
+        if index["lastAttempt"] == "2026-12-28T02:53:16Z":
+            self.assertEqual([out[k] for k in ("issuers","facts","pairs","issuers_with_pairs",
+                             "withheld","conflicts","revised","unavailable")],[56,580,231,53,36,17,1,0])
+
+
 class V54(unittest.TestCase):
     def test_revision_and_no_merge(self):
         with tempfile.TemporaryDirectory() as tmp:

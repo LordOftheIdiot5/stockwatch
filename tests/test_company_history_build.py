@@ -106,7 +106,8 @@ class SyncEvidence(unittest.TestCase):
     def snapshot(self):
         self.put("unlisted-news-latest-n41",self.latest)
         self.put("news-universe/index",self.index)
-        return self.module.sync_evidence(self.data,self.directory,self.reg,self.history,self.now)
+        return self.module.sync_evidence(self.data,self.directory,self.reg,self.history,self.now,
+                                         primary_receipt=getattr(self,"receipt",None))
 
     def test_exact_classes_no_alias_or_inferred_success(self):
         rows=self.snapshot()
@@ -120,6 +121,57 @@ class SyncEvidence(unittest.TestCase):
         self.assertEqual(rows["unlisted:b"]["unlisted"]["status"],"no_usable_results")
         self.assertEqual(rows["unlisted:b"]["unlisted"]["freshNamedReferences"],0)
         self.assertNotIn("never copy",json.dumps(rows))
+
+    def primary(self,codes,stamp=None):
+        import sources
+        stamp=stamp or self.at
+        entry=dict(ticker="A",name="Alpha",onboarding="listing:XHEL:A",locales=["en","no"])
+        self.put("../watchlist",dict(tickers=[entry]))
+        self.put("signals",dict(generated=stamp,companies=[dict(ticker="A",name="Alpha")]))
+        scope,jobs=sources._primary_roster([entry],[],stamp,self.reg)
+        record=dict(at=stamp,rotation=jobs["A"],outcomes=codes,deferred=codes.count("D"),
+                    empty=codes.count("E"),succeeded=codes.count("E")+codes.count("N"),
+                    attempted=2-codes.count("D"),scanScope=sources._job_key([scope,jobs["A"],codes]))
+        record["status"]=("queued" if codes=="DD" else "unavailable" if codes=="FF" else
+                          "complete" if record["succeeded"]==2 else "partial")
+        self.receipt=record
+        return self.snapshot()
+
+    def test_listing_and_company_results_are_distinct(self):
+        for codes,state in (("EE","empty"),("EN","nonempty"),("FF","failed"),
+                            ("DE","partial"),("EF","partial"),("DD","deferred")):
+            rows=self.primary(codes)
+            self.assertEqual(rows["A"]["primary"]["A"]["search"],state)
+            self.assertEqual(rows["A"]["search"],"complete" if codes in ("EE","EN") else "partial")
+            self.assertEqual(rows["unlisted:b"]["search"],"no_usable_results")
+            self.assertNotIn("Alpha",json.dumps(rows))
+        self.query["status"]="needs_search_alias"
+        self.assertEqual(self.primary("EE")["A"]["search"],"partial")
+        self.card.update(aliases=[],name="Beta")
+        self.put("unlisted-news-reviewed-n41",dict(companies=[self.card]))
+        self.assertEqual(self.snapshot()["unlisted:b"]["search"],"needs_search_alias")
+
+    def test_primary_receipt_stale_tampered_and_missing(self):
+        rows=self.primary("EE","2026-12-20T09:00:00Z")
+        self.assertEqual(rows["A"]["primary"]["A"]["search"],"stale")
+        for change in (dict(at="2026-12-29T00:00:00Z"),dict(outcomes="bad"),dict(private=True)):
+            self.primary("EE")
+            self.receipt.update(change)
+            self.assertNotIn("search",self.snapshot()["A"]["primary"]["A"])
+        self.primary("EE")
+        self.put("signals",dict(generated=self.at,companies=[dict(ticker="A",name="Alpha",onboarding="wrong")]))
+        self.assertNotIn("search",self.snapshot()["A"]["primary"]["A"])
+
+    def test_search_falls_back_without_dropping_prior_sync(self):
+        legacy=self.module.with_sync(self.history,self.snapshot())
+        rows=self.primary("EE")
+        self.assertEqual(self.module.with_sync(self.history,rows),legacy)
+        self.assertEqual(self.module.with_sync(self.history,rows,len(legacy)),legacy)
+        self.index["primarySearch"]=self.receipt
+        self.receipt=None
+        self.assertNotIn("search",self.snapshot()["A"])
+        self.assertEqual(rows["A"]["primary"]["A"]["search"],"empty")
+
 
     def test_previous_success_cannot_turn_a_deferral_into_a_zero(self):
         self.outcome["status"]="provider_skipped_after_error"

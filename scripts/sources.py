@@ -360,6 +360,75 @@ def home_language(ticker: str) -> str:
     return HOME_LANGUAGE.get(suffix.upper(), "en")
 
 
+def primary_locales(entry, extra):
+    if entry.get("locales"):
+        return list(entry["locales"])
+    return sorted({home_language(entry["ticker"]), "en"} | set(extra))
+
+
+def _job_key(job):
+    import hashlib
+    return hashlib.sha256(json.dumps(job).encode()).hexdigest()
+
+
+def _primary_roster(entries, extra, stamp, registry):
+    """Bind opaque jobs to the exact scan, signed admission and listing identities."""
+    if (not isinstance(registry, dict) or registry.get("signed") is not True
+            or type(registry.get("generation")) is not int or not registry.get("payloadHash")
+            or not isinstance(entries, list) or not entries or not isinstance(extra, list)):
+        return None, {}
+    roster, jobs = {}, {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return None, {}
+        ticker, name = entry.get("ticker"), entry.get("name")
+        requested = entry.get("locales") or extra
+        if (not isinstance(ticker,str) or not ticker.strip() or ticker in roster
+                or not isinstance(name,str) or not name.strip() or not isinstance(requested,list)
+                or any(not isinstance(loc,str) or loc not in LOCALES for loc in requested)):
+            return None, {}
+        locales = sorted(set(primary_locales(entry, extra)))
+        roster[ticker] = [name, entry.get("onboarding"), entry.get("isin"), entry.get("mic"), locales]
+        jobs[ticker] = [_job_key((name, loc)) for loc in locales]
+    scope = _job_key(["primary-v1", stamp, registry["generation"], registry["payloadHash"], sorted(roster.items())])
+    return scope, jobs
+
+
+def primary_search_states(record, entries, extra, stamp, registry):
+    """A successful response need not contain any relevant company stories."""
+    if not isinstance(record,dict) or not isinstance(record.get("outcomes"),str):
+        return {}
+    codes, order = record["outcomes"], record.get("rotation")
+    if (not isinstance(order,list) or not 0 < len(codes) == len(order) <= 65536
+            or any(c not in "DEFN" for c in codes) or not all(isinstance(k,str) for k in order)
+            or len(set(order)) != len(order)):
+        return {}
+    scope, jobs = _primary_roster(entries, extra, stamp, registry)
+    if not scope or _job_key([scope,order,codes]) != record.get("scanScope") or set(order) != {k for keys in jobs.values() for k in keys}:
+        return {}
+    deferred, empty = codes.count("D"), codes.count("E")
+    totals = dict(deferred=deferred,attempted=len(order)-deferred,empty=empty,succeeded=empty+codes.count("N"))
+    status = record.get("status")
+    expected = ("unavailable" if not totals["succeeded"] else
+                "complete" if totals["succeeded"] == len(order) else "partial")
+    if ((status != expected if totals["attempted"] else status not in ("cooldown","queued","idle"))
+            or any(type(record.get(k)) is not int or record[k]!=v for k,v in totals.items())
+            or not codes.startswith("D"*deferred)
+            or record.get("status") in ("cooldown","queued") and totals["attempted"]):
+        return {}
+    results = dict(zip(order,codes))
+    def state(keys):
+        values = {results[k] for k in keys}
+        if values == {"D"}:
+            return "cooldown" if record.get("status")=="cooldown" else "deferred"
+        if values == {"F"}:
+            return "failed"
+        if values <= {"N","E"}:
+            return "nonempty" if "N" in values else "empty"
+        return "partial"
+    return {ticker:state(keys) for ticker,keys in jobs.items()}
+
+
 # Google's locale is where a story was served, not what language it is in. The
 # Danish feed carries Norwegian papers, the Norwegian feed carries English wires.
 # Translating Norwegian as Danish mostly works - they are that close - but the
@@ -556,8 +625,8 @@ def news(query: str, count: int = 25, locale: str = "en", *, strict: bool = Fals
         root = ET.fromstring(_get(url))
         if strict and (root.tag != "rss" or root.find("channel") is None):
             raise ValueError("Invalid news RSS channel")
-    except Exception as error:                                   # noqa: BLE001
-        print(f"  ! news {query} [{locale}]: {error}")
+    except Exception:  # Keep provider errors and query text out of logs.
+        print("  ! news request failed")
         if strict:
             raise
         return []
@@ -587,10 +656,9 @@ def news(query: str, count: int = 25, locale: str = "en", *, strict: bool = Fals
 
 
 def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
-                    workers: int = 12) -> dict[str, list[dict]]:
+                    workers: int = 12, *, scan_scope=None, audit=None) -> dict[str, list[dict]]:
     """Run monitored searches while respecting the shared RSS backoff."""
     from concurrent.futures import ThreadPoolExecutor
-    import hashlib
     from news_universe import (NewsGate, ROOT, shared_news_pause, _runner_pause_path,
                                first_queue, load, primary_receipt_path, rotate_ids)
 
@@ -607,18 +675,29 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
     previous = load(ROOT / "data/news-universe/index.json", {}) if path else {}
     prior = previous.get("primarySearch", {})
     # Opaque keys keep search phrases out of the public progress record.
-    lookup = {hashlib.sha256(json.dumps(job).encode()).hexdigest(): job for job in jobs}
+    lookup = {_job_key(job): job for job in jobs}
     order = rotate_ids(lookup, prior.get("rotation", []))
     attempted, successful, nonempty = [], 0, 0
+    outcomes = {}
+    if audit is not None:
+        audit.clear()
 
     def report(status):
-        if not path:
+        if not path and audit is None:
             return
         consumed = set(attempted)
         record = {"status": status, "at": now.isoformat(), "throttled": bool(gate.until),
                   "attempted": len(attempted), "succeeded": successful,
                   "empty": successful - nonempty, "deferred": len(order) - len(attempted),
                   "rotation": [key for key in order if key not in consumed] + attempted}
+        # The normal receipt is published. Keep every per-job outcome in memory only.
+        if audit is not None and scan_scope and 0 < len(order) <= 65536:
+            scope, roster = _primary_roster(*scan_scope, load(ROOT/"data/onboarding-registry.json", {}))
+            if scope and set(lookup)=={k for keys in roster.values() for k in keys}:
+                codes = "".join(outcomes.get(k, "D") for k in record["rotation"])
+                audit.update(record, scanScope=_job_key([scope,record["rotation"],codes]), outcomes=codes)
+        if not path:
+            return
         if successful:
             record["lastSuccess"] = now.isoformat()
         elif prior.get("lastSuccess"):
@@ -658,6 +737,7 @@ def news_everywhere(queries: list[tuple[str, list[str]]], count: int = 40,
             if items is None:
                 continue
             attempted.append(key)
+            outcomes[key] = "F" if items is False else "N" if items else "E"
             if items is not False:
                 successful += 1
                 nonempty += bool(items)

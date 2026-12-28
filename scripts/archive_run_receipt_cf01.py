@@ -32,6 +32,16 @@ def build(observation_rows,statistic_rows,run_id,attempt,revision,now):
             # Scanner may have multiple distinct market-date partitions. Never
             # copy prices, keys, private identities or unreviewed fields.
             day=row.get("day")
+            if ident=="scanner-observations":
+                if any(k in row for k in ("series","observations","sourceDate","throughDate")):
+                    raise ValueError("unexpected scanner fields")
+                if status in STORED:
+                    if (not isinstance(day,str) or type(row.get("records")) is not int
+                            or not 0 < row["records"] <= 1_000_000):
+                        raise ValueError("invalid scanner count or partition")
+                elif (any(k in row for k in ("day","bytes","records"))
+                      or row.get("readbackVerified",False) is not False):
+                    raise ValueError("unstored scanner evidence")
             key=(ident,day if ident=="scanner-observations" else None)
             if key in seen:raise ValueError("duplicate receipt")
             seen.add(key)
@@ -57,6 +67,11 @@ def build(observation_rows,statistic_rows,run_id,attempt,revision,now):
                 item["readbackVerified"]=False
             else:raise ValueError("failed or unknown archive status")
             rows.append(item)
+    scanner = [r for r in rows if r["dataset"]=="scanner-observations"]
+    if len(scanner)>1 and any(r["status"] not in STORED for r in scanner):
+        raise ValueError("inconsistent scanner retention")
+    if len(rows)>64:
+        raise ValueError("archive index row bound")
     if {r["dataset"] for r in rows}!=OBSERVATIONS|STATISTICS|{"scanner-observations"}:raise ValueError("incomplete archive receipt")
     stored=[r for r in rows if r["status"] in STORED]
     return {"schemaVersion":1,"scope":"private_archive_verification_metadata","runId":run_id,"attempt":attempt,"revision":revision,"checkedAt":now.isoformat(),
@@ -121,6 +136,22 @@ def promote_pointer(client,doc):
     if read_pointer(client)!=proposed:raise ValueError("pointer readback mismatch")
     return "updated"
 
+def verify_scanner_counts(doc, root):
+    """Reconcile this checkout before writing a new receipt. Legacy receipts stay immutable."""
+    from collections import Counter
+    from private_observation_archive import scanner_observations
+    scanner = [r for r in doc["datasets"] if r["dataset"]=="scanner-observations"]
+    if len(scanner)==1 and scanner[0]["status"]=="permission_pending":
+        return
+    snapshot = json.loads((root/"data/signals.json").read_bytes())
+    expected = Counter(r["date"] for r in scanner_observations(snapshot))
+    if not expected and len(scanner)==1 and scanner[0]["status"]=="no_valid_observations":
+        return
+    actual = {r["day"]:r["records"] for r in scanner if r["status"] in STORED}
+    if not expected or len(actual)!=len(scanner) or actual!=dict(expected):
+        raise ValueError("scanner partition mismatch")
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--observations",required=True,type=Path)
@@ -131,6 +162,7 @@ def main():
     for path in (args.observations,args.statistics):
         if path.stat().st_size>128*1024:raise ValueError("receipt input bound")
     doc=build(parse_lines(args.observations.read_text()),parse_lines(args.statistics.read_text(),True),env["GITHUB_RUN_ID"],env["GITHUB_RUN_ATTEMPT"],env["ARCHIVE_REVISION"],datetime.now(timezone.utc))
+    verify_scanner_counts(doc,Path(__file__).resolve().parents[1])
     client=storage_client(env)
     receipt=store(client,doc)
     print("CF01_ARCHIVE_VERIFICATION "+json.dumps(receipt,sort_keys=True),flush=True)

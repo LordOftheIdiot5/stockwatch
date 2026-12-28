@@ -5,12 +5,21 @@ from datetime import datetime,timezone,timedelta
 from decimal import Decimal
 from zoneinfo import ZoneInfo
 from urllib.parse import urlencode,unquote
-from urllib.error import HTTPError
+from price_freshness import YEAR_END_CUTOFF,venue_completed_date
 from lseg_source_review_n75 import ROOT,API,read,safe_signed,valid_isin,positive_price
 LONDON=ZoneInfo("Europe/London")
 def timestamp(v):
     if not re.fullmatch(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d{1,9})?(?:Z|\+00:00)",v):raise ValueError("UTC timestamp")
     return datetime.fromisoformat(v.replace("Z","+00:00"))
+def expected_day(now):
+    # This workflow also runs before the market opens. Only the most recent
+    # completed cash session can supply its existing 16:25–16:45 sample.
+    if now.tzinfo is None:raise ValueError("clock")
+    return datetime.fromisoformat(venue_completed_date("LSE",now)).date()
+
+def short_session(day):
+    return YEAR_END_CUTOFF.get(("LSE",day),(16,40)) < (16,25)
+
 def choose_window(doc,now):
     rows=doc["result"]["initialPayloadResponse"]["fileDetails"]["LSE Post-Trade Documents"]
     if not isinstance(rows,list) or len(rows)>10000:raise ValueError("inventory bounds")
@@ -27,6 +36,7 @@ def choose_window(doc,now):
         files[stamp]=(name,key)
     if not files:raise ValueError("no offered window")
     session=max(x.astimezone(LONDON).date() for x in files)
+    if session!=expected_day(now) or short_session(session):raise ValueError("window session")
     selected=[(s,*files[s]) for s in sorted(files) if s.astimezone(LONDON).date()==session]
     if len(selected)>21:raise ValueError("window bounds")
     return session,selected
@@ -85,25 +95,52 @@ def review(batches,targets,session,now,selected_rows=None):
             trade,pub,value=max(last,key=lambda v:v[1])
             selected_rows.append({"listingId":ident,"isin":next(k for k,v in targets.items() if v==ident),"mic":"XLON","currency":"GBP","price":format(value,"f"),"date":str(session),"tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),"kind":"observed_xlon_sampled_last_trade","officialClose":False})
     return {"session":str(session),"counts":dict(counts),"eligibleListings":sorted(eligible),"eligibleCount":len(eligible),"blockedListings":sorted(blocked),"ambiguousListings":sorted(ambiguous),"officialClose":False,"completeCorrectionLedger":False,"priceValuesExported":0,"publicPublication":False}
+def run(now,publish_current=False):
+    stage="targets"
+    try:
+        records=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
+        targets={r["isin"]:r["id"] for r in records if r.get("mic")=="XLON" and not r.get("priceDate")}
+        if len(targets)!=6 or not all(valid_isin(i) for i in targets):raise ValueError("target cohort")
+        stage="calendar"
+        day=expected_day(now)
+        if short_session(day):
+            # There was no normal late window. Never substitute a prior day.
+            print("N75_LSEG_HOLD "+json.dumps({"session":str(day),"reason":"short_session_no_window",
+                "publicPublication":False,"publicationAccepted":False}),flush=True)
+            return
+        stage="inventory_download"
+        raw=read(API+"files",16*1024*1024)
+        stage="inventory_validation"
+        session,files=choose_window(json.loads(raw),now)
+        def batches():
+            nonlocal stage
+            for _,name,key in files:
+                stage="download_url"
+                url=json.loads(read(API+"download?"+urlencode({"fileName":key}),65536))["result"]["preSignedUrl"]
+                checked=safe_signed(url)
+                stage="file_download"
+                batch=read(checked,32*1024*1024)
+                stage="trade_validation"
+                yield batch
+        rows=[]
+        result=review(batches(),targets,session,now,rows)
+        stage="snapshot_validation"
+        from lseg_current_n75 import snapshot,publish
+        doc=snapshot(rows,targets,session,now,len(files))
+        if publish_current:
+            if not rows:raise ValueError("empty eligible snapshot")
+            stage="storage"
+            print("N75_LSEG_CURRENT "+json.dumps(publish(doc,os.environ)),flush=True)
+        print("N75_LSEG_ELIGIBLE "+json.dumps(result|{"files":len(files),"window":"16:25–16:45 Europe/London","expectedMinuteSlots":21,"targets":len(targets)}),flush=True)
+    except Exception as exc:
+        known={"target cohort","no offered window","window session","inventory bounds","duplicate minute",
+               "file key","header","header schema","row bounds","empty eligible snapshot","readback mismatch"}
+        reason=str(exc) if type(exc) is ValueError and str(exc) in known else "unclassified"
+        print("N75_LSEG_ELIGIBILITY_FAILED "+json.dumps({"stage":stage,"reason":reason}),flush=True)
+        raise SystemExit(1) from None
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--publish-current",action="store_true");args=parser.parse_args()
-    now=datetime.now(timezone.utc)
-    records=json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"]
-    targets={r["isin"]:r["id"] for r in records if r.get("mic")=="XLON" and not r.get("priceDate")}
-    if len(targets)!=6 or not all(valid_isin(i) for i in targets):raise ValueError("target cohort")
-    session,files=choose_window(json.loads(read(API+"files",16*1024*1024)),now)
-    def batches():
-        for _,name,key in files:
-            url=json.loads(read(API+"download?"+urlencode({"fileName":key}),65536))["result"]["preSignedUrl"]
-            yield read(safe_signed(url),32*1024*1024)
-    rows=[]
-    result=review(batches(),targets,session,now,rows)
-    from lseg_current_n75 import snapshot,publish
-    doc=snapshot(rows,targets,session,now,len(files))
-    if args.publish_current:
-        print("N75_LSEG_CURRENT "+json.dumps(publish(doc,os.environ)),flush=True)
-    print("N75_LSEG_ELIGIBLE "+json.dumps(result|{"files":len(files),"window":"16:25–16:45 Europe/London","expectedMinuteSlots":21,"targets":len(targets)}),flush=True)
-if __name__=="__main__":
-    try:main()
-    except HTTPError as e:print("N75_LSEG_HTTP "+str(e.code),flush=True);raise SystemExit(1)
-    except Exception as e:print("N75_LSEG_ELIGIBILITY_FAILED "+type(e).__name__,flush=True);raise SystemExit(1)
+    run(datetime.now(timezone.utc),args.publish_current)
+
+if __name__=="__main__":main()

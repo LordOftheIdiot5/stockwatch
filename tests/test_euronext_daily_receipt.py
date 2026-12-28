@@ -82,3 +82,43 @@ class ChristmasHold(unittest.TestCase):
         for bad,when in (([],now),([q],datetime(2026,12,28,13,tzinfo=timezone.utc)),([dict(q,lastTradePrice="0")],now)):
             with self.assertRaises(ValueError):display_current_or_holiday_hold(client,bad,markets,inv,when)
         client.put_object.assert_not_called()
+
+class DailyDiagnostics(unittest.TestCase):
+    def test_closed_observations_and_late_open_sessions_never_write(self):
+        import euronext_daily_receipt as m
+        from unittest.mock import Mock,patch
+        from datetime import datetime,timezone
+        import euronext_free_display as display
+        client=Mock()
+        now=datetime(2026,12,26,13,tzinfo=timezone.utc)
+        for mic,day in (("XOSL","2026-12-24"),("XPAR","2026-12-25"),("XMIL","2027-01-01")):
+            with self.assertRaisesRegex(ValueError,"closed source session"):
+                m.check_dates([{"mic":mic,"date":day}])
+        with patch.object(display,"project",side_effect=display.ExpiredDisplayCandidates(["2026-12-23"])):
+            with self.assertRaises(display.ExpiredDisplayCandidates):
+                m.display_current_or_holiday_hold(client,[{"mic":"XPAR","date":"2026-12-23"}],[],[],now)
+        client.put_object.assert_not_called()
+
+    def test_failure_stages_without_private_details(self):
+        import euronext_daily_receipt as m
+        import io
+        from unittest.mock import Mock,patch
+        from contextlib import redirect_stdout
+        def fail(*args):raise ValueError("private-fixture")
+        for expected in ("acquisition","source_sessions","private_storage","observations"):
+            store=Mock(side_effect=fail)
+            def inspect(*args,retain,**kwargs):
+                if expected=="acquisition":fail()
+                if expected=="observations":return {"ephemeralDatedObservations":0}
+                day="2026-12-24" if expected=="source_sessions" else "2026-12-23"
+                retain([{"mic":"XOSL","date":day}],[])
+            def daily(stage):
+                m.process({},[],store,None,[],False,stage)
+            output=io.StringIO()
+            with patch.object(m,"inspect",side_effect=inspect),patch.object(m,"daily",side_effect=daily), \
+                    redirect_stdout(output),self.assertRaises(SystemExit) as failure:
+                m.main()
+            self.assertEqual(failure.exception.code,1)
+            self.assertIn('"stage": "'+expected+'"',output.getvalue())
+            self.assertNotIn("private-fixture",output.getvalue())
+            self.assertEqual(store.call_count,int(expected=="private_storage"))

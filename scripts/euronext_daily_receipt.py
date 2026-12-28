@@ -3,9 +3,10 @@ No repeated OpenFIGI/ESMA discovery; no public quote export.
 Private daily derived retention uses an explicit narrow reviewed policy; broader archive controls are unchanged.
 """
 import argparse,json,os
-from datetime import datetime,timezone
+from datetime import date,datetime,timezone
 from collections import Counter
-from euronext_price_stage import inspect
+from euronext_price_stage import inspect,stage_failure
+from price_freshness import previous_session,session_day
 from expanded_euronext_coverage import joined
 from esef_bulk_fundamentals import read_reference,iso_day
 from exchange_identity import valid_isin
@@ -65,17 +66,31 @@ def retain_internal(client,quotes,markets):
         raise ValueError("more than one daily observation per listing")
     return archive(client,quotes,markets)
 
-def display_current_or_holiday_hold(client,quotes,markets,inventory,now):
+VENUES={"XOSL":"Oslo","XOAS":"Oslo","MERK":"Oslo","XPAR":"Paris","XAMS":"Amsterdam",
+        "XBRU":"Brussels","XDUB":"Irish","XLIS":"Lisbon","XMIL":"Milan"}
+
+def check_dates(quotes):
+    for q in quotes:
+        if not session_day(VENUES[q["mic"]],date.fromisoformat(q["date"])):
+            raise ValueError("closed source session")
+
+def display_current_or_holiday_hold(client,quotes,markets,inventory,now,stage=None):
     from euronext_free_display import project,publish_current,ExpiredDisplayCandidates,christmas_hold
+    check_dates(quotes)
     try:snapshot=project(quotes,markets,inventory,now)
     except ExpiredDisplayCandidates as exc:
-        if not christmas_hold(exc.dates,now):raise
+        # Preserve the approved holiday exception only for the latest
+        # trading day per venue. An older missing open day is still an error.
+        if not christmas_hold(exc.dates,now) or any(
+            previous_session(VENUES[q["mic"]],now.date()).isoformat()!=q["date"]
+            for q in quotes):raise
         return {"displayStatus":"holiday_expired_no_publication","sourceDates":exc.dates,
                 "displaySnapshotReadbackVerified":False,"currentDisplayRows":0,
                 "publicWebsiteReadbackVerified":False,"publicationAccepted":False}
+    if stage:stage("display_storage")
     return publish_current(client,snapshot)
 
-def main():
+def daily(stage):
     import boto3
     from botocore.config import Config
     p=argparse.ArgumentParser(description=__doc__)
@@ -96,15 +111,19 @@ def main():
         account=internal_daily_policy(policy,os.environ)
     else:
         account=configuration(os.environ,smoke_only=not args.retain_private)
+    stage("storage_setup")
     client=boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",region_name="auto",
         aws_access_key_id=os.environ["STOCKWATCH_R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["STOCKWATCH_R2_SECRET_ACCESS_KEY"],
         config=Config(signature_version="s3v4",connect_timeout=15,read_timeout=45,retries={"max_attempts":2}))
     from euronext_reference_refresh import current_reference
+    stage("reference_readback")
     doc=current_reference(client,RECEIPT_SHA,datetime.now(timezone.utc))
+    stage("listing_inventory")
     queue=json.loads((ROOT/"data/price-source-queue-v1.json").read_text())
     from oslo_source_identities_n59c import load,daily_queue
     inventory=load(json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"])
     queue=daily_queue(queue,inventory)
+    stage("identity_join")
     ids=candidates_for_queue(queue,doc,datetime.now(timezone.utc).date())
     print("EURONEXT_DAILY_REFERENCE "+json.dumps({"referenceReadbackVerified":True,"newIdentityCandidates":len(ids),"sourceDate":doc["sourceDate"],"publicPublication":False}),flush=True)
     retain=None
@@ -113,13 +132,36 @@ def main():
         retain=archive_live
     elif args.retain_internal_daily:
         retain=lambda quotes,markets:retain_internal(client,quotes,markets)
-    display=None
-    if args.publish_free_current:
-        display=lambda quotes,markets:display_current_or_holiday_hold(client,quotes,markets,inventory,datetime.now(timezone.utc))
-    result=inspect(queue,ids,retain=retain,latest_only=True,display=display)
+    process(queue,ids,retain,client,inventory,args.publish_free_current,stage)
+
+def process(queue,ids,retain,client,inventory,publish,stage):
+    def store(quotes,markets):
+        stage("source_sessions")
+        check_dates(quotes)
+        stage("private_storage")
+        receipt=retain(quotes,markets)
+        stage("private_readback")
+        return receipt
+    def display(quotes,markets):
+        stage("display_validation")
+        return display_current_or_holiday_hold(client,quotes,markets,inventory,datetime.now(timezone.utc),stage)
+    stage("acquisition")
+    result=inspect(queue,ids,retain=store if retain else None,latest_only=True,display=display if publish else None)
+    stage("observations")
     if not result["ephemeralDatedObservations"]:raise ValueError("no daily observations")
-if __name__=="__main__":
-    try:main()
-    except Exception as e:
-        print("EURONEXT_DAILY_FAILED "+type(e).__name__,flush=True)
+
+def main():
+    current="policy"
+    def stage(value):
+        nonlocal current
+        current=value
+    try:daily(stage)
+    except Exception as exc:
+        known={"closed source session","reference scope or age","duplicate listing ID","duplicate reference listing",
+               "reviewed FIGI key conflict","reference identity changed","reference ISIN conflict",
+               "no daily observations","market receipt count mismatch"}
+        reason=str(exc) if type(exc) is ValueError and str(exc) in known else stage_failure(exc,"display")["reason"]
+        print("EURONEXT_DAILY_FAILED "+json.dumps({"stage":current,"reason":reason}),flush=True)
         raise SystemExit(1) from None
+
+if __name__=="__main__":main()
