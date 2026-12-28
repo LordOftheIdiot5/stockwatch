@@ -1,4 +1,4 @@
-"""Official Euronext closing prices for tracked listings that no other source prices.
+"""Official Euronext closing prices for unpriced listings and overdue exact matches.
 
 Source: Euronext's public historical-price download for one ISIN on one Euronext venue (Oslo Bors,
 Euronext Expand and Growth Oslo, Paris, Amsterdam, Brussels, Lisbon, Milan). One request per
@@ -7,7 +7,8 @@ rule (collected data shown with attribution); Euronext is named as the source on
 
 Targets are chosen at run time: every tracked listing (reviewed inventory, grid expansion and
 onboarded companies) on a Euronext venue with an exact ISIN (inventory, onboarding, or the
-FIGI-verified data/registry-isin-v1.json) and no price from the hourly scan or Cboe.
+FIGI-verified data/registry-isin-v1.json) without a usable scanner quote.
+Exact overdue retained Cboe listings use spare requests only.
 A listing whose request fails keeps its previous row (with its own date) for up to 30 days.
 
     python scripts/euronext_closes.py --write
@@ -39,7 +40,7 @@ VENUES = {"XOSL": "NOK", "XOAS": "NOK", "MERK": "NOK", "XPAR": "EUR", "XAMS": "E
 OSLO_SEGMENTS = ("XOSL", "XOAS", "MERK")
 RETAIN_DAYS = 30
 NOTICE = ("Official closing price from Euronext for the date shown (source: Euronext). Collected once a day for "
-          "listings no other Stockwatch source prices. Not a live quote.")
+          "missing or overdue listings. Not a live quote.")
 
 
 def parse(text: str, isin: str) -> list[dict]:
@@ -50,7 +51,7 @@ def parse(text: str, isin: str) -> list[dict]:
     head = [h.strip('"') for h in lines[3].split(";")]
     if head[:6] != ["Date", "Open", "High", "Low", "Last", "Close"]:
         raise ValueError("unexpected Euronext columns")
-    rows = []
+    rows = {}
     for line in lines[4:]:
         f = line.split(";")
         if len(f) < 6:
@@ -60,11 +61,13 @@ def parse(text: str, isin: str) -> list[dict]:
             o, h, lo, c = (Decimal(f[i]) for i in (1, 2, 3, 5))
         except (ValueError, InvalidOperation):
             continue
-        if c <= 0 or not lo <= c <= h or not lo <= o <= h:
+        if not all(p.is_finite() and 0 < p <= 10**12 for p in (o, h, lo, c)) or not lo <= c <= h or not lo <= o <= h:
             continue
-        rows.append({"date": day.isoformat(), "open": float(o), "high": float(h), "low": float(lo), "close": float(c)})
-    rows.sort(key=lambda r: r["date"], reverse=True)
-    return rows
+        row = {"date": day.isoformat(), "open": float(o), "high": float(h), "low": float(lo), "close": float(c)}
+        if day in rows and rows[day] != row:
+            return []
+        rows[day] = row
+    return [rows[day] for day in sorted(rows, reverse=True)]
 
 
 def fetch(isin: str, mic: str, today: date) -> list[dict]:
@@ -90,11 +93,144 @@ def targets(inventory: dict[str, dict], registry: dict[str, dict], priced: set[s
         mic = r.get("mic")
         reg = registry.get(lid) or {}
         isin = r.get("isin") or reg.get("isin")
-        if mic not in VENUES or not valid_isin(isin or ""):
+        if (mic not in VENUES or not valid_isin(isin or "")
+                or reg.get("isin", isin) != isin or reg.get("registryMic", mic) != mic
+                or reg.get("currency", VENUES[mic]) != VENUES[mic]
+                or r.get("currency", VENUES[mic]) != VENUES[mic]
+                or (r.get("figi") and reg.get("figi", r["figi"]) != r["figi"])):
             continue
         tries = OSLO_SEGMENTS if lid.startswith("registry:XOSL:") else (mic,)
-        out.append({"listingId": lid, "isin": isin, "mics": list(tries), "currency": reg.get("currency")})
+        out.append({"listingId": lid, "isin": isin, "mics": list(tries), "currency": VENUES[mic]})
     return out
+
+
+# Recovery is opt-in for these two EOD jobs. Other callers still use the
+# original priced_elsewhere() gate. A secondary-market close is not an
+# official primary close, and a holiday does not make it overdue.
+RECOVERY_VENUES = {"XOSL": "Oslo", "XCSE": "Copenhagen", "XHEL": "Helsinki", "XSTO": "Stockholm"}
+RECOVERY_BUDGET = 8
+
+
+def _day(value):
+    try:
+        parsed = date.fromisoformat(value)
+        return parsed if parsed.isoformat() == value else None
+    except (ValueError, TypeError):
+        return None
+
+
+def _bar(row):
+    values = [row.get(k) for k in ("open", "high", "low", "close")]
+    return (all(type(v) in (int, float) and 0 < v <= 1e12 for v in values)
+            and values[2] <= min(values[0], values[3]) <= max(values[0], values[3]) <= values[1])
+
+
+def plan(candidates, inventory, priced, now, *, signals, cboe, directory):
+    """Keep missing listings first. Use only exact retained Cboe observations for fallback."""
+    from collections import Counter
+    from price_freshness import session_day, venue_completed_date
+
+    scanned = {r["ticker"] for r in signals["companies"] if r.get("priceStatus") != "unavailable"
+               and type(r.get("close")) in (int, float) and r["close"] > 0}
+    excluded = {event["listingId"] for c in directory["companies"] for event in c.get("listingEvents", [])
+                if event.get("status") != "active"}
+    member = Counter(i for c in directory["companies"] if c.get("kind") == "listed" for i in c["listingIds"])
+    listed = {c["id"]: c for c in directory["companies"] if c.get("kind") == "listed"}
+    retained = {r["listingId"]: r for r in cboe.get("retained", [])}
+    frequency = Counter(r["listingId"] for group in ("rows", "retained") for r in cboe.get(group, []))
+    exact = Counter((t["isin"], inventory[t["listingId"]]["mic"]) for t in candidates)
+    session = _day(cboe.get("session"))
+    out = []
+    for t in candidates:
+        lid = t["listingId"]
+        item = inventory[lid]
+        mic = item["mic"]
+        if (lid in scanned or lid in excluded or member[lid] != 1 or exact[t["isin"], mic] != 1
+                or item.get("id", lid) != lid):
+            continue
+        venue = RECOVERY_VENUES.get(mic)
+        if lid not in priced and not frequency[lid]:
+            target = dict(t, mic=mic)
+            if "mics" in t:
+                target["mics"] = [mic]
+            if venue:
+                target["through"] = venue_completed_date(venue, now)
+            out.append(target)
+            continue
+        row = retained.get(lid)
+        if not venue or not row or frequency[lid] != 1 or not session or session > now.date():
+            continue
+        seen = _day(row.get("date"))
+        currency = t["currency"]
+        issuer = listed.get(lid, {})
+        if (cboe.get("schemaVersion") != 1 or cboe.get("source") != "Cboe Europe"
+                or not seen or seen > session or not session_day(venue, seen) or not _bar(row)
+                or row.get("inventoryIsin") != t["isin"] or item.get("isin") != t["isin"]
+                or (issuer and (issuer.get("isin") != t["isin"] or issuer.get("mic") != mic))
+                or row.get("mic") != mic or row.get("currency") != currency):
+            continue
+        latest = venue_completed_date(venue, now)
+        if row["date"] >= latest:
+            continue
+        target = dict(t, recoveryAfter=row["date"], through=latest, mic=mic)
+        if "mics" in t:
+            target["mics"] = [mic]
+        out.append(target)
+    return out
+
+
+def planned_targets(inventory, registry, priced, now, select, root=ROOT):
+    def read(name):
+        return json.loads((root / "data" / name).read_text(encoding="utf-8"))
+
+    return plan(select(inventory, registry, set()), inventory, priced, now,
+                signals=read("signals.json"), cboe=read("cboe-eod-closes-v1.json"),
+                directory=read("company-directory-v1.json"))
+
+
+def eligible_bars(t, bars):
+    """Never promote an incomplete session or compare against a known closed day."""
+    if not bars or "through" not in t:
+        return bars
+    from price_freshness import session_day
+    valid = [r for r in bars if _day(r.get("date")) and r["date"] <= t["through"]
+             and session_day(RECOVERY_VENUES[t["mic"]], _day(r["date"])) and _bar(r)]
+    return valid if valid and valid[0]["date"] > t.get("recoveryAfter", "") else []
+
+
+def ordered_recovery(want, today):
+    """Eight supplemental requests at most, with a rotating slot even when older symbols fail."""
+    regular = [t for t in want if "recoveryAfter" not in t]
+    stale = sorted((t for t in want if "recoveryAfter" in t),
+                   key=lambda t: (t["recoveryAfter"], t["listingId"]))
+    if len(stale) <= RECOVERY_BUDGET:
+        return regular + stale
+    slot = (today.toordinal() // 7 * 5 + today.weekday()) % len(stale)
+    rotating = stale.pop(slot)
+    return regular + stale[:RECOVERY_BUDGET - 1] + [rotating]
+
+
+def previous_rows(want, previous, today):
+    rows = {}
+    known = {t["listingId"]: t for t in want}
+    if not previous:
+        return rows
+    if previous.get("source") != "Euronext" or previous.get("schemaVersion") != 1:
+        raise ValueError("unexpected Euronext snapshot")
+    for r in previous["rows"]:
+        lid = r["listingId"]
+        target = known.get(lid)
+        if not target:
+            continue
+        stored = _day(r.get("date"))
+        if (lid in rows or not stored or not 0 <= (today - stored).days <= RETAIN_DAYS
+                or r.get("isin") != target["isin"] or r.get("mic") not in target["mics"]
+                or r.get("currency") != target["currency"] or not _bar(r) or not eligible_bars(target, [r])):
+            if lid in rows:
+                raise ValueError("duplicate saved Euronext listing")
+            continue
+        rows[lid] = r
+    return rows
 
 
 def collect(want: list[dict], today: date, fetcher=fetch, pause: float = 0.5) -> tuple[list[dict], list[str]]:
@@ -110,7 +246,8 @@ def collect(want: list[dict], today: date, fetcher=fetch, pause: float = 0.5) ->
             if got:
                 mic = m
                 break
-        if not got or got[0]["date"] > today.isoformat():
+        got = eligible_bars(t, got) if mic == t.get("mic", mic) else []
+        if not got or got[0]["date"] > today.isoformat() or not _bar(got[0]):
             failed.append(t["listingId"])
             continue
         last = got[0]
@@ -149,6 +286,23 @@ def priced_elsewhere(root: Path = ROOT) -> set[str]:
     return out
 
 
+def refresh(want, previous, today, fetcher=fetch, pause=0.5):
+    old = previous_rows(want, previous, today)
+    due = [t for t in want if "through" not in t or old.get(t["listingId"], {}).get("date", "") < t["through"]]
+    ordered = ordered_recovery(due, today)
+    fresh, failed = collect(ordered, today, fetcher, pause)
+    by = {lid: row | {"priceStatus": "retained"} for lid, row in old.items()}
+    for row in fresh:
+        lid = row["listingId"]
+        prior = old.get(lid)
+        if prior and (prior["date"] > row["date"] or (prior["date"] == row["date"] and
+                any(prior[k] != row[k] for k in ("open", "high", "low", "close")))):
+            failed.append(lid)
+            continue
+        by[lid] = row
+    return sorted(by.values(), key=lambda r: r["listingId"]), failed
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
@@ -156,11 +310,11 @@ def main() -> None:
     from cboe_public import tracked
     from registry_isin import isin_map
     now = datetime.now(timezone.utc)
-    want = targets(tracked(), isin_map(), priced_elsewhere())
-    rows, failed = collect(want, now.date())
+    want = planned_targets(tracked(), isin_map(), priced_elsewhere(), now, targets)
     previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
-    doc = document(merge(rows, previous, failed, now.date()), now)
-    print("EURONEXT_CLOSES " + json.dumps({"targets": len(want), "priced": len(rows), "failed": failed}), flush=True)
+    rows, failed = refresh(want, previous, now.date())
+    doc = document(rows, now)
+    print("EURONEXT_CLOSES " + json.dumps({"targets": len(want), "priced": len(rows) - doc["coverage"]["retained"], "failed": failed}), flush=True)
     if args.write and doc["rows"]:
         OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 

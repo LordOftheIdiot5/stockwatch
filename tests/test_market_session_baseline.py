@@ -48,6 +48,18 @@ class MarketSessionBaseline(unittest.TestCase):
         rows = [row("Stockholm", "2026-12-14", 2.0)] * 12 + [row("NYSE", "2026-12-11", -9.0)] * 11
         self.assertEqual(market_session_baseline(rows, now), (2.0, 12, "2026-12-14"))
 
+    def test_january_us_holiday_and_europe_are_separate(self):
+        at=datetime(2027,1,18,23,tzinfo=timezone.utc)
+        us=("NYSE","NasdaqGS","NasdaqGM","NasdaqCM")
+        for venue in us:
+            self.assertEqual(venue_completed_date(venue,at),"2027-01-15")
+        rows=[row(v,"2027-01-18",99) for v in us]*6
+        rows.extend([row("Oslo","2027-01-18",3)]*10)
+        rows.extend([row("NYSE","2027-01-15",1)]*9)
+        self.assertEqual(market_session_baseline(rows,at),(3,10,"2027-01-18"))
+        self.assertEqual(venue_completed_date("NYSE",at.replace(day=19,hour=21,minute=9)),"2027-01-15")
+        self.assertEqual(venue_completed_date("NYSE",at.replace(day=19,hour=21,minute=10)),"2027-01-19")
+
     def test_intraday_bars_do_not_count(self):
         now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
         rows = [row("Stockholm", "2026-12-14", 3.0)] * 100 + [row("Oslo", "2026-12-11", 1.0)] * 2

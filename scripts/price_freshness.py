@@ -28,7 +28,8 @@ def price_quality(row, target):
     return "older" if day<target else "comparable"
 
 SESSION_BASIS = "venue-majority-v1"
-CALENDAR_VERSION = "cash-dec2026-v1"
+DECEMBER_VERSION = "cash-dec2026-v1"
+CALENDAR_VERSION = "cash-dec2026-jan2027-v2"
 PAIR_VENUES = {"ST":"Stockholm", "OL":"Oslo", "CO":"Copenhagen", "HE":"Helsinki"}
 # Reviewed regular cash-equity sessions only. Never extend these dates to
 # another year, a derivatives market or another venue in the same country.
@@ -53,9 +54,51 @@ EARLY_CUTOFF = {**{(v,24):(13,10) for v in US_EQUITIES},
                 ("XETRA",30):(15,0), ("Irish",24):(12,35), ("Irish",31):(12,35)}
 
 
-def session_day(exchange, day):
-    return day.weekday()<5 and not (day.year==2026 and day.month==12 and
-                                     day.day in CLOSED_DAYS.get(exchange, ()))
+# Keep version 1's December tables unchanged for replay of published scans.
+# Cash equities only. These additions expire after January 2027.
+# https://www.londonstockexchange.com/en/resources/markets-products/business-days
+# https://www.cashmarket.deutsche-boerse.com/resource/blob/4481272/0b9e7b9077d51d574b42224af5f425c9/data/deutsche-Boerse-Handelskalender-2026.pdf
+# https://www.cashmarket.deutsche-boerse.com/resource/blob/5674438/fb6e22c77930acea97641cf7d65ef78a/data/deutsche-boerse-trading-calendar-2027.pdf
+# https://www.nyse.com/markets/hours-calendars
+# https://www.nasdaq.com/market-activity/stock-market-holiday-schedule
+# Nordic and Euronext calendars above also list their January 2027 holidays.
+DECEMBER_ADDITIONS = {"LSE":{25,28}, "Frankfurt":{24,25,31}}
+JANUARY_CLOSED = {
+    **{v:{1} for v in ("LSE","XETRA","Frankfurt","Oslo","Milan","Irish","Amsterdam",
+                       "Brussels","Lisbon","Paris","Copenhagen")},
+    "Stockholm":{1,6}, "Helsinki":{1,6},
+    **{v:{1,18} for v in US_EQUITIES},
+}
+# LSE starts closing at 12:30 London time. Allow 30 min before comparison.
+# Frankfurt Dec 30 and Stockholm Jan 5 use the end of post-trading.
+YEAR_END_CUTOFF = {
+    ("LSE",date(2026,12,24)):(13,0), ("LSE",date(2026,12,31)):(13,0),
+    ("Frankfurt",date(2026,12,30)):(15,0), ("Stockholm",date(2027,1,5)):(13,30),
+}
+
+
+def _calendar_version(calendar):
+    if calendar is True:
+        return CALENDAR_VERSION
+    if calendar is False:
+        return None
+    if calendar not in (DECEMBER_VERSION,CALENDAR_VERSION):
+        raise ValueError("Unknown venue calendar version")
+    return calendar
+
+
+def session_day(exchange, day, *, calendar=True):
+    version = _calendar_version(calendar)
+    if day.weekday()>=5:
+        return False
+    if version and (day.year, day.month)==(2026,12):
+        if day.day in CLOSED_DAYS.get(exchange, ()):
+            return False
+        if version==CALENDAR_VERSION and day.day in DECEMBER_ADDITIONS.get(exchange, ()):
+            return False
+    if version==CALENDAR_VERSION and (day.year, day.month)==(2027,1):
+        return day.day not in JANUARY_CLOSED.get(exchange, ())
+    return True
 
 
 def previous_session(exchange, day):
@@ -69,13 +112,28 @@ def pair_venue(symbol):
     return PAIR_VENUES.get(str(symbol).rpartition(".")[2]) if "." in str(symbol) else None
 
 
-def calendar_enabled(snapshot):
-    # Replay pre-calendar published scans by their original weekday rule.
-    # Fresh inputs without a serialized diagnostics envelope use current rules.
-    version=snapshot.get("venueCalendar")
-    if version is not None and version!=CALENDAR_VERSION:
+def snapshot_calendar(snapshot):
+    # A serialized pre-calendar scan must keep the weekday estimate. The
+    # scanner also passes fresh inputs before its diagnostics envelope exists.
+    if "venueCalendar" not in snapshot:
+        return False if "priceDiagnostics" in snapshot else CALENDAR_VERSION
+    version=snapshot["venueCalendar"]
+    if not isinstance(version,str):
         raise ValueError("Unknown venue calendar version")
-    return version==CALENDAR_VERSION or "priceDiagnostics" not in snapshot
+    return _calendar_version(version)
+
+
+def calendar_enabled(snapshot):
+    return bool(snapshot_calendar(snapshot))
+
+
+def calendar_span(version):
+    version = _calendar_version(version)
+    if version == DECEMBER_VERSION:
+        return "December 2026"
+    if version == CALENDAR_VERSION:
+        return "December 2026 and January 2027"
+    return ""
 
 
 def scan_clock(snapshot, now):
@@ -93,7 +151,7 @@ def coverage_date(snapshot, now):
     """Same venue majority as the scanner, without trusting a supplied comparison date."""
     from collections import Counter
     at = scan_clock(snapshot, now)
-    calendar=calendar_enabled(snapshot)
+    calendar=snapshot_calendar(snapshot)
     days = Counter(venue_completed_date(r["exchange"], at, calendar=calendar)
                    for r in snapshot.get("companies", []) if r.get("exchange"))
     return max(days, key=lambda d: (days[d], d)) if days else comparison_date(at)
@@ -131,7 +189,7 @@ def completed_quality(row, target, at, *, calendar=True):
         previous = row.get("previous")
         if (number(row.get("volume")) and row["volume"]>0 and number(row.get("close")) and row["close"]>0
                 and intraday_for(row.get("date"),target,at)
-                and session_day(row.get("exchange") if calendar else None,date.fromisoformat(row["date"]))
+                and session_day(row.get("exchange"),date.fromisoformat(row["date"]),calendar=calendar)
                 and row.get("priorComparisonDate") == target and isinstance(previous, dict)
                 and previous.get("date") == target and number(previous.get("close")) and previous["close"] > 0
                 and row.get("exchange") in VENUE_CLOSE and venue_completed_date(row["exchange"],at,calendar=calendar) == target
@@ -162,13 +220,13 @@ def pair_complete(p, target, at, *, calendar=True):
                 return False
     venue=pair_venue(p.get("a"))
     return bool(venue and venue==pair_venue(p.get("b")) and p["a"]!=p["b"]
-                and venue_completed_date(venue,at,calendar=calendar)==target and session_day(venue if calendar else None,date.fromisoformat(day)))
+                and venue_completed_date(venue,at,calendar=calendar)==target and session_day(venue,date.fromisoformat(day),calendar=calendar))
 
 
 def coverage(snapshot,watchlist,context,now):
     at = scan_clock(snapshot, now)
     target = coverage_date(snapshot, now)
-    calendar=calendar_enabled(snapshot)
+    calendar=snapshot_calendar(snapshot)
     rows={x["ticker"]:x for x in snapshot.get("companies",[]) if x.get("ticker")}
     counts={k:0 for k in ("comparable","older","no_volume","unconfirmed","unavailable")}
     for entry in watchlist.get("tickers",[]):
@@ -184,9 +242,9 @@ def coverage(snapshot,watchlist,context,now):
             "comparablePairs":eligible,"reportedPairs":len(pairs),
             "fromPriorSession":{"equities":prior_equities,"pairs":prior_pairs},
             "status":"unknown" if not total else "degraded" if stale or counts["comparable"]<total*.9 or eligible<len(pairs) else "coverage_ok",
-            "calendarVersion":CALENDAR_VERSION if calendar_enabled(snapshot) else None,
-            "method":("Venue-majority comparison with limited December 2026 equity calendar exceptions. "
-                      if calendar_enabled(snapshot) else "Venue-majority weekday estimate. ")+
+            "calendarVersion":calendar or None,
+            "method":(f"Venue-majority comparison with limited {calendar_span(calendar)} equity calendar exceptions. "
+                      if calendar else "Venue-majority weekday estimate. ")+
                      "Unknown venues use 22:00 UTC. Prior bars count for coverage only."}
 
 
@@ -241,6 +299,7 @@ VENUE_CLOSE = {
 
 def venue_completed_date(exchange, now, *, calendar=True):
     """Latest scheduled local close estimate. Unknown venues retain the UTC fallback."""
+    version = _calendar_version(calendar)
     spec = VENUE_CLOSE.get(exchange or "")
     if not spec:
         return comparison_date(now)
@@ -250,9 +309,11 @@ def venue_completed_date(exchange, now, *, calendar=True):
     day = local.date()
     if calendar and (day.year,day.month)==(2026,12):
         hour,minute=EARLY_CUTOFF.get((exchange,day.day),(hour,minute))
+    if version == CALENDAR_VERSION:
+        hour,minute=YEAR_END_CUTOFF.get((exchange,day),(hour,minute))
     if (local.hour, local.minute) < (hour, minute):
         day -= timedelta(days=1)
-    while not session_day(exchange if calendar else None,day):
+    while not session_day(exchange,day,calendar=calendar):
         day -= timedelta(days=1)
     return day.isoformat()
 

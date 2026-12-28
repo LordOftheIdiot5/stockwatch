@@ -3,7 +3,7 @@ from pathlib import Path
 from contextlib import closing
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
-from financial_history import build,filing,identity,audit_history,snapshot_coverage
+from financial_history import build,filing,identity,audit_history,snapshot_coverage,esef_history_coverage
 
 class HistoryAuditTests(unittest.TestCase):
     def setUp(self):
@@ -222,6 +222,101 @@ class HistoryAuditTests(unittest.TestCase):
         self.assertEqual(result["listing_days"], result["parent_days"]+result["previous_days"])
         self.assertGreater(result["retained"], 0)
         self.assertGreater(result["previous_days"], 0)
+
+class EsefHistoryTests(unittest.TestCase):
+    def annual(self, year=2025, lei="00000000000000000195", **changes):
+        end, stamp = f"{year}-12-31", f"{year+1}-03-01"
+        receipt = dict(url=f"https://filings.xbrl.org/filing/{lei}-{end}-ESEF-SE-0",
+                       published=stamp, available=stamp)
+        row = dict(issuerLei=lei, periodStart=f"{year}-01-01", periodEnd=end, listingIds=["A"],
+                   metrics={"assets": "500", "equity": "220", "netIncome": "-5", "revenue": "20"},
+                   currency="SEK", filings=[receipt])
+        return dict(row, **changes)
+
+    def audit(self, *rows, cutoff="2026-06-30"):
+        return esef_history_coverage(as_of=cutoff, statements=rows)
+
+    def test_classes_and_copies(self):
+        row = self.annual()
+        other = dict(row, listingIds=["A", "B"], metrics=dict(row["metrics"], equity=220))
+        r = self.audit(row, other, row)
+        self.assertEqual((r["issuers"], r["issuer_periods"], r["listing_references"]), (1, 1, 2))
+        self.assertEqual((r["reported_facts"], r["filing_receipts"], r["adjacent_period_pairs"]), (4, 1, 0))
+        self.assertEqual(self.audit(row, self.annual(lei="00000000000000000292"))["issuer_periods"], 0)
+
+    def test_adjacent_same_tag_only(self):
+        first, last = self.annual(2024), self.annual()
+        last["metrics"].pop("revenue")
+        last["metrics"]["revenueFromContracts"] = "15"
+        r = self.audit(last, first)
+        self.assertEqual((r["adjacent_period_pairs"], r["shared_tags"], r["reviewed_pairs"]), (1, 3, 0))
+        for row in (first,last):
+            row.update(identityMatch="reviewed",consolidationVerified=True)
+        self.assertEqual(self.audit(first,last)["reviewed_pairs"],1)
+        self.assertEqual(self.audit(first, dict(last, currency="EUR"))["currency_changes"], 1)
+        for change in ("2025-01-02", "2024-12-31"):
+            self.assertEqual(self.audit(first, dict(last, periodStart=change))["adjacent_period_pairs"], 0)
+        self.assertEqual(self.audit(self.annual(2023), last)["gaps"], 1)
+
+    def test_bound_receipts(self):
+        row = self.annual()
+        f = row["filings"][0]
+        for url in [f["url"].replace("2025", "2024"), f["url"]+"?x",
+                    f["url"].replace(row["issuerLei"], "00000000000000000292"),
+                    f["url"].replace("xbrl.org", "xbrl.org.example")]:
+            self.assertEqual(self.audit(dict(row, filings=[dict(f, url=url)]))["issuer_periods"], 0)
+        for patch in [dict(available=None), dict(published=None), dict(published="2026-03-05"),
+                      dict(published="2025-12-30"), dict(available="2026-07-01")]:
+            self.assertEqual(self.audit(dict(row,filings=[dict(f,**patch)]))["issuer_periods"],0)
+
+    def test_amendment_never_backfills_or_creates_a_year(self):
+        row = self.annual()
+        f = row["filings"][0]
+        late = dict(f, url=f["url"][:-1]+"1", published="2026-06-29", available="2026-07-01")
+        newer = dict(row, filings=[f, late])
+        before = self.audit(row, newer)
+        self.assertEqual((before["reported_facts"], before["withheld_rows"]), (4, 1))
+        after = self.audit(row, newer, cutoff="2026-07-01")
+        self.assertEqual((after["reported_facts"], after["revised_periods"], after["filing_receipts"]), (4, 1, 2))
+        conflict = dict(newer, metrics=dict(newer["metrics"], equity="7"))
+        for order in ((row,conflict),(conflict,row)):
+            r = self.audit(*order, cutoff="2026-07-01")
+            self.assertEqual((r["issuer_periods"], r["conflicting_periods"]), (0, 1))
+
+    def test_no_malformed_or_partial_facts(self):
+        with self.assertRaises(ValueError):
+            self.audit(cutoff="2026-02-29")
+        row = self.annual()
+        for patch in [dict(currency="eur"), dict(periodStart="2025-04-01"), dict(amended=True),
+                      dict(unit="USD"),dict(scale=3),dict(metrics={"assets": 1}),
+                      dict(metrics=dict(row["metrics"], invented=1))]:
+            self.assertEqual(self.audit(dict(row, **patch))["issuer_periods"], 0)
+        for flag in ("amended","restated","withdrawn"):
+            filing = dict(row["filings"][0], **{flag:True})
+            self.assertEqual(self.audit(dict(row,filings=[filing]))["issuer_periods"],0)
+        for bad in [True, None, "NaN", "1_0", "Infinity", "1e20"]:
+            broken = dict(row, metrics=dict(row["metrics"], assets=bad))
+            self.assertEqual(self.audit(broken)["issuer_periods"], 0)
+
+    def test_unusable_units_and_amendments(self):
+        valid = self.annual()
+        for change in (dict(scale=False),dict(segment="X"),dict(dimensions=["X"]),dict(amended=True)):
+            bad = dict(valid, **change)
+            r = self.audit(bad)
+            self.assertEqual((r["withheld_rows"], r["conflicting_periods"]), (1, 0))
+            self.assertEqual(self.audit(valid,bad)["conflicting_periods"],1)
+
+    def test_public_snapshot_aggregate(self):
+        doc = json.loads((ROOT / "data/fundamentals-esef-v1.json").read_bytes())
+        r = esef_history_coverage(as_of=doc["asOf"], statements=doc["companies"])
+        self.assertTrue(all(type(x) is int and x >= 0 for x in r.values()))
+        self.assertGreater(r["issuer_periods"], 0)
+        self.assertGreaterEqual(r["reported_facts"], 3 * r["issuer_periods"])
+        self.assertLessEqual(r["adjacent_period_pairs"], r["issuer_periods"] - r["issuers"])
+        if doc.get("generated")=="2026-12-27T09:18:53Z":
+            self.assertEqual((r["issuer_periods"],r["withheld_rows"],r["reported_facts"],r["adjacent_period_pairs"]),
+                             (190,18,1676,0))
+
 
 class V54(unittest.TestCase):
     def test_revision_and_no_merge(self):

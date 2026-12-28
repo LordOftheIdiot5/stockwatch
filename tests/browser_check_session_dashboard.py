@@ -151,9 +151,9 @@ def source_states(browser):
     print("PASS closed session, retained prices, missing dates and independent filings")
     page.close()
 
-def move_evidence(browser):
+def move_evidence(browser, width=390):
     """Use a fixed scan, independent of today's order, prices and archive."""
-    page = browser.new_page(viewport={"width": 390, "height": 900}, reduced_motion="reduce")
+    page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
     page.set_default_timeout(12000)
     page.clock.set_fixed_time("2025-03-05T05:30:00Z")
     errors, requests = [], []
@@ -171,8 +171,19 @@ def move_evidence(browser):
             quote("THIN", 19, thin=True), quote("FX", 6, currency="EUR"),
             quote("FORECAST", 18, priceObservedAt="2025-03-20T18:12:00Z"),
             quote("STALE", 15, previous=dict(date="2025-02-20",close=100)),
-            quote("MIXED", 8, previous=dict(date="2025-02-27", close=100)),
+            quote("MIXED", 25, previous=dict(date="2025-02-27", close=100)),
             quote("DUP", 14), quote("DUP", 14), quote("BAD", 19, close=107)]
+    rows.extend([quote("ZERO",22,volume=0),quote("NOCMP",20,comparisonEligible=False),
+                 quote("OTHER",17,previous=dict(date="2025-02-28",close=100,ticker="B.OL")),
+                 quote("ALT",8),quote("E1",6),quote("E2",7)])
+    aliases={"A.OL":["ALT.OL"],"E1.OL":["E2.OL"]}
+    ids=sorted({r["ticker"] for r in rows}-{"ALT.OL","E2.OL"})
+    directory=[dict(id=t,name=t,kind="listed",aliases=[],listingIds=[t]+aliases.get(t,[])) for t in ids]
+    registry=dict(signed=True,generation=1,payloadHash="a"*64,
+                  companyCoverage=dict(generation=1,total=len(ids),listed=len(ids),unlisted=0))
+    page.route("**/data/company-directory-v1.json",lambda r:r.fulfill(json=dict(
+        schema=1,generation=1,payloadHash="a"*64,companies=directory)))
+    page.route("**/data/onboarding-registry.json",lambda r:r.fulfill(json=registry))
     scan = dict(companies=rows, generated="2025-03-04T18:12:00Z", marketComparisonDate="2025-03-03")
     watch = [dict(ticker=r["ticker"],name=r["name"],sector=r["sector"],exchange=r["exchange"]) for r in rows]
     valid = dict(ticker="B.OL", name="B", sourceIssuer="B", publisher="Oslo NewsWeb",
@@ -180,6 +191,7 @@ def move_evidence(browser):
                  identityTier="issuer_verified", match="issuer_code", relevance="strong",
                  url="https://newsweb.oslobors.no/message/12345", published="2025-03-03T06:00:17Z",
                  headline="Company update")
+    assert page.viewport_size["width"] == width
     # Any leak would displace B with the larger move A.
     invalid = [dict(valid, ticker="A.OL", name="A", sourceIssuer="A") | change for change in (
         dict(sourceIssuer="B"), dict(ticker="C.OL"), dict(name="Other"), dict(sourceDomain="example.org"),
@@ -189,19 +201,29 @@ def move_evidence(browser):
         dict(identityTier="review_candidate"), dict(url="https://newsweb.oslobors.no.example.org/message/12345"))]
     page.route("**/data/signals.json", lambda r: r.fulfill(json=scan))
     page.route("**/watchlist.json", lambda r: r.fulfill(json={"tickers":watch}))
+    # Keep each negative control independent of the valid message identity.
+    for index, notice in enumerate(invalid):
+        if notice["url"]==valid["url"]:
+            notice["url"]="https://newsweb.oslobors.no/message/"+str(21000+index)
+    conflict=dict(valid,ticker="A.OL",name="A",sourceIssuer="A",url="https://newsweb.oslobors.no/message/88888")
+    restricted=dict(conflict,url="https://newsweb.oslobors.no/message/77777")
+    invalid.extend([conflict,dict(conflict,headline="Contradictory copy"),
+                    restricted,dict(restricted,privateOnly=True)])
     page.route("**/data/news-latest.json", lambda r: r.fulfill(json={"items":invalid}))
     def monthly(route):
         requests.append(route.request.url)
         if len(requests) == 1:
             route.fulfill(status=503, body="Unavailable")
         else:
-            route.fulfill(json=dict(month="2025-03", items=invalid+[valid]))
+            route.fulfill(json=dict(month="2025-03", items=[conflict,restricted,valid]))
     page.route("**/data/news-store/*.json", monthly)
     page.goto(ROOT, wait_until="domcontentloaded")
     button, title = page.locator("#move-search"), page.locator("#sw2-headline")
     button.wait_for()
     assert title.inner_text() == "A −9.00%" or title.inner_text() == "A -9.00%"
     assert "11.00 percentage points below the median (+2.00%) of 3 sector peers" in page.inner_text("#sw2-lede")
+    assert "No verified explanation" in page.inner_text("#sw2-lede")
+    assert "1 incomplete reading excluded" in page.inner_text("#sw2-lede")
     assert "3.00×" in page.inner_text("#sw2-lede")
     assert not requests
     button.click()
@@ -218,6 +240,9 @@ def move_evidence(browser):
     button.click()
     assert title.inner_text() == "B +5.00%"
     assert requests == [ROOT+"data/news-store/2025-03.json"]*2
+    assert "Cause unconfirmed" in page.inner_text("#move-update") and "Completed sessions" in page.inner_text("#sw2-lede")
+    assert "2025-02-28 to 2025-03-03" in page.inner_text("#sw2-lede")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     # A mixed cohort is not a sector. A disclosure for B must never replace A on load.
     for row in rows+watch:
         row["sector"] = "Original ten"
@@ -227,6 +252,11 @@ def move_evidence(browser):
     assert title.inner_text().startswith("A ") and "3 other stocks" in page.inner_text("#sw2-lede")
     button.click()
     assert title.inner_text() == "B +5.00%" and len(requests) == 2
+    for r in rows:
+        if r["ticker"]=="D.OL":r["comparisonEligible"]=False
+    page.reload(wait_until="domcontentloaded")
+    button.wait_for()
+    assert "Too few matching stocks" in page.inner_text("#sw2-lede")
     page.clock.set_fixed_time("2025-03-16T05:30:00Z")
     page.reload(wait_until="domcontentloaded")
     page.locator("#sw2-breadth .sw2-bar").wait_for()
@@ -244,5 +274,6 @@ if __name__ == "__main__":
             run(browser, width)
         responsive_wire(browser)
         source_states(browser)
-        move_evidence(browser)
+        for width in (320,390,1440):
+            move_evidence(browser,width)
         browser.close()

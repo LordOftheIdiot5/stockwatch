@@ -193,4 +193,109 @@ class PrivateOwnershipTests(unittest.TestCase):
         for docs in ((xml,xml),(xml.replace("03-31","06-30"),),("<!DOCTYPE x>"+xml,)):
             with self.assertRaises(ValueError):report(*docs)
 
+
+class PrivateCommercialTests(unittest.TestCase):
+    def setUp(self):
+        self.company = dict(id="A.OL", name="A", kind="listed", listingIds=["A.OL"],
+                            isin="SE0000108656", mic="XOSL")
+        self.notice = dict(id="n1", ticker="A.OL", name="A", sourceIssuer="A", sourceFeed="newsweb",
+                           publisher="Oslo NewsWeb", sourceDomain="newsweb.oslobors.no",
+                           identityTier="issuer_verified", match="issuer_code", relevance="strong",
+                           type="disclosure", published="2026-12-28T12:00:00Z",
+                           url="https://newsweb.oslobors.no/message/123456", headline="Supplier contract")
+
+    def leads(self, *notices, companies=None, **kwargs):
+        return d.commercial_review(companies or [self.company], notices, "2026-12-28", **kwargs)["A.OL"]
+
+    def test_topics_never_assign_a_role_or_amount(self):
+        for title, topics in (("New supplier selected", ["supply"]), ("Customer order", ["customer"]),
+                              ("Signed credit facility", ["financing"]), ("Contract awarded", ["contract"]),
+                              ("Loan repaid", ["repayment"]), ("Bond redemption", ["repayment"]),
+                              ("Repayment of existing financing", ["repayment"]),
+                              ("Redeem outstanding bond and secure new bank financing", ["financing","repayment"]),
+                              ("New loan and repayment of existing financing", ["financing","repayment"]),
+                              ("Repay debt and secure new financing", ["financing","repayment"])):
+            row = dict(self.notice, headline=title, amount=100, counterparty="proposed")
+            before = copy.deepcopy(row)
+            item, = self.leads(row)
+            self.assertEqual(row, before)
+            self.assertEqual(item, dict(routeId="A.OL", sourceIssuer="A", sourceUrl=self.notice["url"],
+                published="2026-12-28T12:00:00+00:00", available=None, topics=topics,
+                reviewRequired=True, relationshipVerified=False))
+        for title in ("Acme and Nord shareholders meet", "Redemption of preference shares"):
+            self.assertFalse(self.leads(dict(self.notice, headline=title)))
+
+    def test_exact_public_issuer_and_review_flags(self):
+        for delta in (dict(ticker="A"), dict(ticker="a.ol"), dict(identityTier="named_reference"),
+                      dict(issuerId="B"), dict(listingId="B.OL"), dict(isin="SE0000171100"),
+                      dict(mic="XHEL"), dict(ticker=[]), dict(match="source_issuer_name"), dict(type="news"),
+                      dict(relevance=None), dict(routine=True), dict(duplicateOf="n0"), dict(name="Other"),
+                      dict(sourceIssuer="B"), dict(sourceIssuer=None), dict(sourceFeed="other"),
+                      dict(publisher="News"), dict(sourceDomain="example.org"),
+                      dict(privateOnly=True), dict(publishable=False), dict(reviewRequired=True)):
+            self.assertFalse(self.leads(dict(self.notice, **delta)), delta)
+        self.assertFalse(self.leads(self.notice, companies=[self.company,dict(self.company,id="B")]))
+        for patch in (dict(blocked=True), dict(mic="XHEL"), dict(listingIds=[])):
+            self.assertFalse(self.leads(self.notice, companies=[dict(self.company,**patch)]))
+        with self.assertRaises(ValueError):
+            self.leads(self.notice, companies=[self.company,self.company])
+
+    def test_utc_cutoff_and_unavailable_evidence(self):
+        late = dict(self.notice,published="2026-12-28T23:01:00-01:00",ticker="other")
+        for delta in (dict(published="2026-12-28"),dict(published="2026-12-28T02:00:00"),
+                      dict(published="bad"),dict(available=None),dict(available="2026-12-28T11:59:00Z"),
+                      dict(available="2026-12-29T00:00:00Z")):
+            self.assertFalse(self.leads(dict(self.notice,**delta)))
+        self.assertFalse(self.leads(late))
+        self.assertEqual(self.leads(late,self.notice),self.leads(self.notice))
+        boundary = dict(self.notice,published="2026-12-29T00:59:59+01:00")
+        self.assertTrue(self.leads(boundary))
+        with self.assertRaises(ValueError):
+            d.commercial_review([],[],"2026-02-29")
+
+    def test_reject_unsafe_sources(self):
+        for url in (None, [], "https://example.org/message/123456", "https://@newsweb.oslobors.no/message/123456",
+                    "https://newsweb.oslobors.no.example.org/message/123456", "https://newsweb.oslobors.no/",
+                    "http://newsweb.oslobors.no/message/123456", self.notice["url"]+"?x=1",
+                    self.notice["url"]+"\n", self.notice["url"]+"/other"):
+            self.assertFalse(self.leads(dict(self.notice,url=url)),url)
+
+    def test_conflicting_duplicates_both_orders(self):
+        row = self.notice
+        duplicate = dict(row,url="https://NEWSWEB.OSLOBORS.NO:443/message/123456#copy",id="n2")
+        self.assertEqual(self.leads(row,row,duplicate), self.leads(row))
+        self.assertEqual(self.leads(duplicate,row), self.leads(row))
+        for delta in (dict(headline="Supplier contract cancelled"),dict(headline="Financing secured"),
+                      dict(ticker="unmatched"),dict(mic="XHEL"),dict(privateOnly=True),
+                      dict(published="2026-12-28T11:00:00Z"),dict(match="name_mentioned"),
+                      dict(url="https://newsweb.oslobors.no/message/987654",id=row["id"])):
+            conflict = dict(duplicate,**delta)
+            self.assertFalse(self.leads(row,conflict),delta)
+            self.assertFalse(self.leads(conflict,row),delta)
+
+    def test_full_stored_archive_and_unnamed_cadeler_customer(self):
+        def load(path):
+            return json.loads((d.ROOT/"data"/path).read_text(encoding="utf8"))
+        directory = load("company-directory-v1.json")["companies"]
+        listings = load("listing-coverage-v1.json")["records"]
+        archive = list(d.archived_items(d.ROOT))
+        self.assertEqual(len(archive), load("news-store/index.json")["total"])
+        def scan(items):
+            return d.commercial_review(directory, items, "2026-12-28", listings=listings)
+        result = scan(archive)
+        self.assertEqual(result, scan(reversed(archive)))
+        self.assertEqual(set(result), {c["id"] for c in directory})
+        leads = [item for group in result.values() for item in group]
+        self.assertEqual(len(leads),len({r["sourceUrl"] for r in leads}))
+        for lead in leads:
+            self.assertTrue(lead["reviewRequired"])
+            self.assertFalse(lead["relationshipVerified"])
+            self.assertEqual(set(lead), {"routeId","sourceIssuer","sourceUrl","published","available",
+                                         "topics","reviewRequired","relationshipVerified"})
+        cadeler, = [r for r in result["CDLR.OL"] if r["sourceUrl"]=="https://newsweb.oslobors.no/message/689784"]
+        self.assertEqual(cadeler["topics"], ["customer","contract"])
+        self.assertEqual(cadeler["published"], "2026-12-28T07:00:00+00:00")
+        self.assertNotIn("counterparty",cadeler)
+        self.assertNotIn("Cadeler",str(cadeler))
+
 if __name__=="__main__":unittest.main()

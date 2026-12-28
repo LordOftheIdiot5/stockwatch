@@ -87,6 +87,15 @@ class Recovery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"busts without trades"):
             self.native_candidates('{{"msgType_":6},"securityId_":7,"tradeRef_":2}')
 
+    def test_only_clean_definition_batches_yield_empty_evidence(self):
+        with self.assertRaises(a.DefinitionsOnly) as caught:
+            self.native_candidates()
+        self.assertEqual(caught.exception.count,1)
+        for bad in ["malformed", '{{"msgType_":8},"securityId_":7,"isin_":"BAD"}',
+                    '{{"msgType_":6},"securityId_":7,"tradeRef_":2}']:
+            with self.assertRaises(ValueError) as err:self.native_candidates(bad)
+            self.assertNotIsInstance(err.exception,a.DefinitionsOnly)
+
     def test_native_conflicting_dates_and_corruption(self):
         valid=self.native_trade()
         for bad,reason in [(self.native_trade(2).replace("20261201","20261130"),"mixed trade dates"),

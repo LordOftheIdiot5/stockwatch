@@ -36,3 +36,32 @@ class PriceEvidenceTests(unittest.TestCase):
         self.assertEqual(age_bucket({"date":"2026-11-18"},"2026-11-20"),"twoToThreeDays")
         self.assertEqual(age_bucket({"date":"2026-11-21"},"2026-11-20"),"unknownOrFuture")
         self.assertEqual(age_bucket({"date":"bad"},"2026-11-20"),"unknownOrFuture")
+
+    def test_calendar_at_scan_is_used_for_quality_and_text(self):
+        import price_freshness as freshness
+        at = datetime(2026, 12, 28, 18, tzinfo=timezone.utc)
+        cases = [({"priceDiagnostics": {}}, "28", "without holiday"),
+                 ({"venueCalendar": "cash-dec2026-v1"}, "28", "December 2026")]
+        if hasattr(freshness, "snapshot_calendar"):
+            cases.extend([({"venueCalendar": "cash-dec2026-jan2027-v2"}, "24", "January 2027"),
+                          ({}, "24", "January 2027")])
+        for settings, day, label in cases:
+            with self.subTest(settings=settings):
+                row = {"ticker": "A", "exchange": "LSE", "close": 100, "volume": 30,
+                       "date": "2026-12-" + day, "changePct": 1, "priceStatus": "reported"}
+                out = build(dict(settings, companies=[row]), {"tickers": [{"ticker": "A"}]}, at)
+                self.assertEqual(out["comparisonDate"], row["date"])
+                self.assertEqual(out["byExchange"][0]["quality"]["comparable"], 1)
+                self.assertIn(label, out["method"])
+                if day == "28":
+                    self.assertNotIn("January 2027", out["method"])
+
+    def test_weekday_scan_preserves_legacy_quality_on_oslo_holiday(self):
+        row = {"ticker":"A", "exchange":"Oslo", "close":100, "changePct":2, "volume":50,
+               "date":"2026-12-24", "priceStatus":"reported"}
+        at = datetime(2026, 12, 24, 19, tzinfo=timezone.utc)
+        result = build({"companies":[row], "priceDiagnostics":{}}, {"tickers":[{"ticker":"A"}]}, at)
+        self.assertEqual(result["comparisonDate"], row["date"])
+        self.assertEqual(result["byExchange"][0]["quality"]["comparable"], 1)
+        with self.assertRaises(ValueError):
+            build({"companies":[row], "venueCalendar":"unknown"}, {"tickers":[{"ticker":"A"}]}, at)

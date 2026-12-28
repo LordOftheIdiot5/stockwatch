@@ -6,7 +6,7 @@ supplied by the existing watchlist/scanner; no MIC is guessed from a suffix.
 """
 from collections import Counter
 from datetime import date
-from price_freshness import coverage_date, completed_quality, scan_clock, number
+import price_freshness as freshness
 
 QUALITY = ("comparable", "unconfirmed", "older", "no_volume", "unavailable")
 AGE = ("targetDate", "oneDay", "twoToThreeDays", "fourToSevenDays", "eightPlusDays", "unknownOrFuture")
@@ -34,8 +34,14 @@ def age_bucket(row, target):
 
 
 def build(snapshot, watchlist, now):
-    at = scan_clock(snapshot, now)
-    target = coverage_date(snapshot, now)
+    at = freshness.scan_clock(snapshot, now)
+    calendar = getattr(freshness, "snapshot_calendar", freshness.calendar_enabled)(snapshot)
+    target = freshness.coverage_date(snapshot, now)
+    if calendar:
+        span = freshness.calendar_span(calendar) if hasattr(freshness, "calendar_span") else "December 2026"
+        method = f"Selected venue holidays and early closes apply in {span}. Other dates use weekdays."
+    else:
+        method = "This archived scan uses weekdays without holiday adjustments."
     by_ticker = {r["ticker"]: r for r in snapshot.get("companies", []) if r.get("ticker")}
     diag = (snapshot.get("priceDiagnostics") or {}).get("byExchange") or {}
     grouped = {}
@@ -53,9 +59,9 @@ def build(snapshot, watchlist, now):
         if (row or entry).get("mic") or entry.get("mic"):
             bucket["micProvided"] += 1
             mic_provided += 1
-        status = completed_quality(row, target, at)
+        status = freshness.completed_quality(row, target, at, calendar=calendar)
         bucket["quality"][status] += 1
-        if row and number(row.get("close")) and row["close"] > 0:
+        if row and freshness.number(row.get("close")) and row["close"] > 0:
             bucket["priced"] += 1
             row_status = row.get("priceStatus")
             if row_status in ("reported", "retained"):
@@ -85,9 +91,9 @@ def build(snapshot, watchlist, now):
         "micMissing": total - mic_provided,
         "ageCalendarDays": {key: global_ages[key] for key in AGE},
         "byExchange": result,
-        "method": ("Most common completed weekday at scan time with per-venue close checks; "
-                   "unknown venues use 22:00 UTC. Holidays are not modelled. "
+        "method": ("The comparison date uses the most common completed session at scan time. "
+                   f"Each venue is checked separately. Unknown venues use 22:00 UTC. {method} "
                    "Calendar-day ages refer to retained quote dates, not the age of provider HTTP responses. "
-                   "MICs are counted only when explicitly supplied; no implied venue certification. "
+                   "MICs are counted only when supplied. Venue identity is not certified. "
                    "Source outcomes describe the current provider response versus retained data.")
     }

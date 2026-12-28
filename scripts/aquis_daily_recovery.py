@@ -289,6 +289,13 @@ def native_review(raw,mapping,known):
         "exactIdentityTradeMatches":len(matches),"missingBaselineTradeMatches":sum(not known[i].get("priceDate") for i in matches),
         "validatedPrices":0,"publicPublication":False}
 
+class DefinitionsOnly(ValueError):
+    """Well-formed definitions without any trades or cancellations. Undated."""
+    def __init__(self,count):
+        super().__init__("prior batch contains definitions only; no verified trade date")
+        self.count=count
+
+
 def native_daily_candidates(raw,mapping,known,now):
     """Review candidates only, not primary closes or licensed history.
 
@@ -362,7 +369,7 @@ def native_daily_candidates(raw,mapping,known,now):
             raise ValueError("prior batch lacks valid security definitions")
         if counts["bustMessages"]:
             raise ValueError("prior batch contains busts without trades")
-        raise ValueError("prior batch contains definitions only; no verified trade date")
+        raise DefinitionsOnly(len(defs))
     if len(dates)!=1:
         raise ValueError("prior batch has mixed trade dates")
     per_listing=defaultdict(list)
