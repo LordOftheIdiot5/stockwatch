@@ -82,6 +82,111 @@ def _optional_input(path, directory):
     return source
 
 
+SEC_FLOW_TAGS = {
+    'RevenueFromContractWithCustomerExcludingAssessedTax': 'revenue',
+    'Revenues': 'revenue', 'SalesRevenueNet': 'revenue',
+    'OperatingIncomeLoss': 'operatingIncome', 'NetIncomeLoss': 'netIncome',
+    'EarningsPerShareDiluted': 'eps',
+}
+
+
+def _sec_excluded(row):
+    # The cache uses status=ok for retrieval, independent of publication review.
+    if not isinstance(row, dict) or row.get('held', False) is not False:
+        return True
+    if row.get('status') == 'ok':
+        row = {k: v for k, v in row.items() if k != 'status'}
+    return _excluded(row) or row.get('identityTier') == 'review_candidate'
+
+
+def _sec_input(data, name):
+    """Only public manifest files can contribute facts or identity evidence."""
+    def unique(pairs):
+        row = dict(pairs)
+        if len(pairs) != len(row):
+            raise ValueError('Ambiguous SEC record')
+        return row
+
+    path = data / (name + '.json')
+    try:
+        if path.is_symlink() or path.parent.is_symlink() or not path.is_file():
+            return {}
+        with path.open('rb') as handle:
+            raw = handle.read(2_000_001)
+        if len(raw) > 2_000_000:
+            return {}
+        doc = json.loads(raw, object_pairs_hook=unique)
+    except (ValueError, OSError, RecursionError):
+        return {}
+    return {} if _sec_excluded(doc) else doc
+
+
+def sec_quarter(data, cik, info, filings, today):
+    """Use one latest, unamended 10-Q and only its directly reported standalone flows."""
+    latest = max(filed for filed, *_ in filings)
+    candidates = {(form, acc, url) for filed, form, acc, url in filings if filed == latest}
+    if len(candidates) != 1:
+        return None
+    form, acc, url = candidates.pop()
+    stamp = info.get('lastSuccess')
+    count = info.get('records')
+    if (form != '10-Q' or info.get('path') != f'data/sec-companyfacts/{cik}.json'
+            or type(count) is not int or not 1 <= count <= 10000
+            or not isinstance(stamp, str) or not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', stamp)):
+        return None
+    # Construct the path from the checked CIK. An unavailable or oversized cache
+    # must not break the rest of the public directory.
+    try:
+        if not latest <= datetime.fromisoformat(stamp).date() <= today:
+            return None
+    except ValueError:
+        return None
+    doc = _sec_input(data, f'sec-companyfacts/{cik}')
+    if (doc.get('cik') != cik or doc.get('taxonomy') != 'us-gaap'
+            or doc.get('lastSuccess') != stamp or not isinstance(doc.get('records'), dict)
+            or len(doc['records']) != count):
+        return None
+
+    metrics, periods = {}, set()
+    for key, row in doc['records'].items():
+        if not isinstance(row, dict):
+            return None
+        if row.get('form') == '10-Q/A' and (day(row.get('filed'), today) or today) >= latest:
+            return None
+        if row.get('accession') != acc:
+            # A newer facts cache than filing index cannot validate an older
+            # quarter as the latest available, or resolve competing receipts.
+            if row.get('form') == '10-Q' and (day(row.get('filed'), today) or today) >= latest:
+                return None
+            continue
+        if (_sec_excluded(row) or row.get('form') != form or row.get('sourceUrl') != url
+                or day(row.get('filed'), today) != latest):
+            return None
+        tag = row.get('tag')
+        if not isinstance(tag, str) or tag not in SEC_FLOW_TAGS:
+            continue
+        start, end = day(row.get('start'), latest), day(row.get('end'), latest)
+        # Exclude YTD, instant and prior-year comparatives in the same accession.
+        if (not start or not end or not 75 <= (end - start).days + 1 <= 105
+                or (latest - end).days > 75):
+            continue
+        metric, value = SEC_FLOW_TAGS[tag], row.get('value')
+        unit = 'USD/shares' if metric == 'eps' else 'USD'
+        if (row.get('unit') != unit or key != f'{tag}|{unit}|{start}|{end}|{acc}'
+                or type(value) not in (int, float) or not abs(value) < 2**53
+                or (metric in metrics and metrics[metric] != value)):
+            return None
+        periods.add((start, end))
+        metrics[metric] = value
+    if len(periods) != 1 or 'netIncome' not in metrics:
+        return None
+    start, end = periods.pop()
+    # Fiscal quarter numbering is not available in the retained SEC facts.
+    return dict(asOf=end.isoformat(), period=f'Three months ended {end}', periodStart=start.isoformat(),
+                published=latest.isoformat(), currency='USD', sourceUrl=url, metrics=metrics,
+                issuerCik=cik, accession=acc, form=form, source='SEC EDGAR · US GAAP')
+
+
 def evidence(data, directory, groups, references, last_issuer, today):
     """Only reuse the public build inputs. Re-evaluate the entire directory on every build."""
     def read(name):
@@ -142,12 +247,16 @@ def evidence(data, directory, groups, references, last_issuer, today):
 
     # A ticker alone is ambiguous between venues. Require a reviewed CIK-to-listing mapping.
     issuers = defaultdict(set)
-    for row in read('fundamentals-sec-v1').get('companies', []):
+    annual = _sec_input(data, 'fundamentals-sec-v1').get('companies')
+    for row in annual if isinstance(annual, list) else []:
+        if _sec_excluded(row):
+            continue
         cik = row.get('issuerCik')
         if (row.get('identityMatch') == 'sec_issuer_listing' and row.get('consolidationVerified') is True
-                and re.fullmatch('[0-9]{10}', str(cik)) and isinstance(row.get('listingIds'), list)):
+                and isinstance(cik, str) and re.fullmatch('[0-9]{10}', cik)
+                and isinstance(row.get('listingIds'), list)):
             for listing in row['listingIds']:
-                if listing in groups and listing in companies[groups[listing]]['listingIds']:
+                if isinstance(listing, str) and listing in groups and listing in companies[groups[listing]]['listingIds']:
                     issuers[cik].add(groups[listing])
     # The approved facts index also covers issuers without an annual US-GAAP summary.
     # Join only on a full venue and symbol pair, never a bare ticker or a name.
@@ -158,24 +267,63 @@ def evidence(data, directory, groups, references, last_issuer, today):
             pair = ':'.join(parts[-2:]) if len(parts) >= 2 else (company.get('mic') or '') + ':' + listing
             if re.fullmatch(r'[A-Z0-9]{4}:[A-Z0-9.-]+', pair):
                 pairs[pair].add(key)
-    for cik, info in read('sec-companyfacts/index').get('issuers', {}).items():
-        if re.fullmatch('[0-9]{10}', cik) and info.get('status') == 'ok':
-            for pair in info.get('listingIds') or []:
-                issuers[cik].update(pairs.get(pair, set()))
-    for filing in read('sec-filings').get('items', []):
+    metadata = _sec_input(data, 'sec-companyfacts/index').get('issuers')
+    matched = defaultdict(set)
+    for cik, info in (metadata.items() if isinstance(metadata, dict) else ()):
+        if (not re.fullmatch('[0-9]{10}', cik) or _sec_excluded(info)
+                or info.get('status') != 'ok' or not isinstance(info.get('listingIds'), list)):
+            continue
+        for listing in info['listingIds']:
+            if not isinstance(listing, str):
+                continue
+            # Grid-prefixed listings must match the complete local key. Bare
+            # tickers never become cross-venue evidence.
+            if listing.startswith('grid:') and listing in groups:
+                matched[cik].add(groups[listing])
+            else:
+                matched[cik].update(pairs.get(listing, set()))
+        issuers[cik].update(matched[cik])
+    by_company = defaultdict(set)
+    for cik, keys in issuers.items():
+        for key in keys:
+            by_company[key].add(cik)
+    reports = defaultdict(set)
+    withheld = set()
+    items = _sec_input(data, 'sec-filings').get('items')
+    for filing in items if isinstance(items, list) else []:
+        if not isinstance(filing, dict) or not isinstance(filing.get('sourceIssuer'), str):
+            continue
         cik = filing.get('sourceIssuer')
+        if _sec_excluded(filing):
+            if filing.get('form') in ('10-Q', '10-Q/A'):
+                withheld.add(cik)
+            continue
         keys = issuers.get(cik, set())
         acc = filing.get('sourceAccession')
         filed = day(filing.get('filingDate'), today)
         form = filing.get('form')
         if (len(keys) != 1 or not filed or filing.get('match') != 'issuer_code' or
                 filing.get('sourceFeed') != 'sec_edgar' or not isinstance(acc, str) or
-                not re.fullmatch(r'\d{10}-\d{2}-\d{6}', acc) or
-                form not in ('10-K', '10-Q', '8-K', '20-F', '40-F', '6-K')):
+                not re.fullmatch(r'[0-9]{10}-[0-9]{2}-[0-9]{6}', acc) or
+                form not in ('10-K', '10-Q', '10-Q/A', '8-K', '20-F', '40-F', '6-K')):
             continue
         url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{acc}-index.htm"
         if filing.get('url') == url:
-            references[next(iter(keys))][url] = (filed.isoformat(), 'SEC ' + form)
+            if form in ('10-Q', '10-Q/A'):
+                reports[cik].add((filed, form, acc, url))
+            if form != '10-Q/A':
+                references[next(iter(keys))][url] = (filed.isoformat(), 'SEC ' + form)
+
+    for cik, filings in reports.items():
+        key = next(iter(issuers[cik]))
+        # Never overwrite reviewed quarters or mask a conflict in those inputs.
+        if (cik in withheld or key in quarters or companies[key].get('kind') != 'listed'
+                or _sec_excluded(companies[key])
+                or matched[cik] != {key} or len(by_company[key]) != 1):
+            continue
+        report = sec_quarter(data, cik, metadata[cik], filings, today)
+        if report:
+            facts[key]['quarter'] = report
 
     # Keep ESEF links explicitly provisional. They are not confirmed consolidated accounts.
     for report in read('fundamentals-esef-v1').get('companies', []):
