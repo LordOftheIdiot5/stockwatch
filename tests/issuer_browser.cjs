@@ -65,7 +65,7 @@ const origin="https://stocks.nordl.dev/";
  }
  await visit(first.profile);
  const blocked=await page.evaluate(async()=>{
-   const {intelligence,holderRows,connectionIndex}=await import("./sw2/company-intelligence.js?v=brand4");
+   const {intelligence,holderRows,connectionIndex}=await import("./sw2/company-intelligence.js?v=map5");
    const issuer={id:"A",kind:"listed",name:"Control",listingIds:["A"]}, u={id:"A",issuer};
    const url="https://example.org/update";
    const extra={links:[],ops:[{date:"2025-02-01",title:"Period only",url}],events:[]};
@@ -157,11 +157,65 @@ const origin="https://stocks.nordl.dev/";
  const primary=audit.filter(r=>r.primary);
  assert.equal(primary.length,dir.coverage.total);
  assert.equal(linkedCount,primary.filter(r=>r.connected).length);
+ // The same disclosed percentages must appear once on either issuer class.
+ for(const width of [1440,390,320]){
+   await page.setViewportSize({width,height:900});
+   const profile=async id=>visit('company-preview.html?id='+encodeURIComponent(id)+'#cp-ownership');
+   const section=page.locator('#cp-ownership'),cards=section.locator('.cp-stake');
+   const checkLayout=async()=>{
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+     assert.equal(await section.evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
+   };
+   for(const id of ['ref:XSTO:ERIC B','ref:XSTO:ERIC A']){
+     await profile(id);
+     assert.equal(await cards.count(),2);
+     assert.doesNotMatch(await section.innerText(),/Ownership sources incomplete/);
+     assert.match(await section.innerText(),/Individual classes and voting rights may differ/);
+     assert.doesNotMatch(await section.innerText(),/held by others|[0-9]% retail|fund ownership/i);
+     assert.deepEqual(await cards.locator('svg text').allTextContents(),['9.9%','2.6%']);
+     assert.match(await cards.first().innerText(),/2026-09-30/);
+     assert.match(await cards.first().innerText(),/2026-10-16/);
+     assert.match(await cards.first().innerText(),/role unspecified/);
+     await checkLayout();
+   }
+   if(process.env.MAP5_SHOTS)await section.screenshot({path:path.join(process.env.MAP5_SHOTS,'ericsson-'+width+'.png')});
+   await cards.first().locator('.cp-holder').click();
+   await page.waitForURL(/INVE-B.ST#cp-ownership/);
+   await section.locator('.cp-portfolio summary').press('Enter');
+   const abb=section.locator('.cp-portfolio li').filter({hasText:'ABB'});
+   assert.match(await abb.innerText(),/14.6% of issuer share capital/);
+   await checkLayout();
+   await abb.locator('.cp-holder').click();
+   await page.waitForURL(/ABB#cp-ownership/);
+   await cards.first().waitFor();
+   assert.match(await cards.first().innerText(),/Investor AB/);
+   await profile('WAWI.OL');
+   assert.match(await section.innerText(),/37.04% reported interest/);
+   assert.equal(await section.locator('time').textContent(),'2026-10');
+   assert.doesNotMatch(await section.innerText(),/37.9%|2026-10-01/);
+   await profile('WWI.OL');
+   await section.locator('.cp-portfolio summary').press('Enter');
+   const unmatched=section.locator('.cp-portfolio li').filter({hasText:'Hyundai Glovis'});
+   assert.equal(await unmatched.locator('.cp-holder').count(),0);
+   assert.match(await unmatched.innerText(),/Profile match unavailable/);
+   await checkLayout();
+   for(const id of ['unlisted:1x','unlisted:reetec']){
+     await profile(id);
+     assert.equal(await section.locator('svg').count(),0);
+     assert.match(await section.innerText(),/No verified shareholder percentage/);
+     await section.locator('.cp-holder-guide summary').press('Enter');
+     assert.match(await section.innerText(),/Nominees and custodians/);
+     await checkLayout();
+   }
+   console.log('MAP5 ownership',width,'ok');
+ }
  await page.route(/(company-relationships|issuer-investments|company-history-v1|grid-evidence-registry-v1|ownership-pilot-v1)\.json/,r=>r.fulfill({status:503,body:""}));
  await visit("company-preview.html?id=NVDA#intelligence-map");
  assert.equal(await page.locator(".cp-branch li,.cp-shared li").count(),0);
  assert.match(await page.locator('#cp-direct').textContent(),/unavailable/);
  assert.equal(await page.locator("#cp-comparisons a").count()>0,true);
+ assert.equal(await page.locator('#cp-ownership svg').count(),0);
+ assert.match(await page.locator('#cp-ownership').innerText(),/Ownership sources incomplete/);
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({profileRoutes:audit.length,unique:primary.length,capabilities:13*primary.length,na:primary.reduce((n,r)=>n+r.na,0),
     linkedCompanies:linkedCount,shared:primary.filter(r=>r.shared).length,topics:primary.filter(r=>r.topics).length,sourceLeads:primary.filter(r=>r.leads).length,briefsWithExternalSources:primary.filter(r=>r.withBriefSource).length,

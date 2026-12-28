@@ -1,5 +1,5 @@
 import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=2h4";
-import { intelligence, connectionIndex, confirmed } from "./company-intelligence.js?v=brand4";
+import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=map5";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
@@ -296,6 +296,7 @@ async function main() {
     d.owners?.schemaVersion===1&&Array.isArray(d.owners.owners)&&d.gridRegistry?.schemaVersion===1&&
     Array.isArray(d.gridRegistry.records)&&Array.isArray(d.gridRegistry.operatingEntities)&&
     d.subsidiaries?.schemaVersion===1&&Array.isArray(d.subsidiaries.links);
+  d.completeOwnership=ownershipSourcesReady(d,graph);
   d.network=connectionIndex(issuers.map(u=>u.issuer),d,graph);
   for (const f of d.sec?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = { ...f, kind: "sec" }; }
   for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u && !u.fund) u.fund = f; }

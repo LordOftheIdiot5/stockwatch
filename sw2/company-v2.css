@@ -6,6 +6,24 @@
 .cp-stake text{font-size:13px;font-weight:700;fill:currentColor;stroke:none}
 .cp-stake small{display:block;margin-top:.4rem}
 .cp-stake p{margin:.35rem 0}
+#cp-ownership{scroll-margin-top:84px;overflow-wrap:anywhere}
+#cp-ownership .cp-holder{display:inline-flex;align-items:center;font-weight:650;font-size:1.04rem;min-height:44px}
+#cp-ownership .cp-stake{border-color:var(--nk-line-2);background:color-mix(in srgb,var(--nk-accent) 4%,transparent)}
+#cp-ownership :is(small,.cp-holder-guide p,.cp-portfolio p){font-size:.875rem;line-height:1.55;color:var(--nk-muted)}
+#cp-ownership time{font-variant-numeric:tabular-nums}
+#cp-ownership :is(.cp-portfolio,.cp-holder-guide){border-top:1px solid var(--nk-line);margin-top:8px}
+#cp-ownership summary{min-height:44px;line-height:1.5;padding:.75rem 0;font-weight:600}
+#cp-ownership .cp-portfolio ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+#cp-ownership .cp-portfolio li{padding:10px;border:1px solid var(--nk-line-2);border-radius:8px}
+#cp-ownership .cp-portfolio p{margin:.25rem 0}
+#cp-ownership :is(a,summary):focus-visible{outline:2px solid var(--nk-accent);outline-offset:3px}
+@media (max-width:640px){
+ #cp-ownership .cp-stake{padding:.75rem;gap:.45rem}
+ #cp-ownership .cp-stake svg{width:6.25rem}
+ #cp-ownership .cp-stake small{font-family:inherit}
+ #cp-ownership .cp-stake p{line-height:1.55}
+ #cp-ownership small a{display:inline-flex;align-items:center;min-height:44px}
+}
 .cp-head{padding:30px 0 12px}
 .cp-head h1{font-size:clamp(28px,2.6vw,40px);font-weight:700;margin:8px 0 8px}
 .cp-head .nk-label a{color:var(--nk-faint)}
