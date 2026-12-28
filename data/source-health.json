@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T06:11:46Z",
-  "latestScan": "2026-12-28T06:10:33+00:00",
+  "generated": "2026-12-28T07:06:52Z",
+  "latestScan": "2026-12-28T07:05:43+00:00",
   "scanAgeHours": 0.02,
   "contextAgeHours": 0.02,
   "priceFreshness": {
@@ -1590,7 +1590,7 @@
       "missing": 1
     }
   ],
-  "storedStories": 0,
+  "storedStories": 1,
   "caveat": "Provider status covers HTTP request success/failure during the latest scan, not parsed data quality or guaranteed timeliness.",
   "sourceStatus": {
     "Yahoo prices": "request_errors",
@@ -1604,29 +1604,29 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 87.2,
+      "avgLatencyMs": 147.2,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-28T06:10:49+00:00",
-      "lastFailureAt": "2026-12-28T06:10:48+00:00"
+      "lastSuccessAt": "2026-12-28T07:06:10+00:00",
+      "lastFailureAt": "2026-12-28T07:06:09+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 473.2,
+      "avgLatencyMs": 434.0,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-28T06:10:51+00:00",
+      "lastSuccessAt": "2026-12-28T07:06:11+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1007.1,
+      "avgLatencyMs": 896.7,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-28T06:10:52+00:00",
+      "lastSuccessAt": "2026-12-28T07:06:12+00:00",
       "lastFailureAt": null
     },
     "Google News": {
@@ -1642,33 +1642,33 @@
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1286.2,
+      "avgLatencyMs": 1517.7,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-28T06:10:50+00:00",
+      "lastSuccessAt": "2026-12-28T07:06:11+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 7155,
-    "relevant": 4543,
+    "total": 7156,
+    "relevant": 4544,
     "review": 2290,
     "duplicates": 404,
-    "issuerLinked": 571,
+    "issuerLinked": 572,
     "namedReferences": 4294,
     "withheldFromIssuerEvents": 2290,
     "identityTiers": {
-      "issuer_verified": 571,
+      "issuer_verified": 572,
       "named_reference": 4294,
       "review_candidate": 2290
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1408,
+      "classified": 1409,
       "categories": {
         "numbers": 527,
         "prices": 21,
         "operations": 4,
-        "potential": 882,
+        "potential": 883,
         "risk": 20
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -1678,7 +1678,7 @@
       "Dividends": 83,
       "M&A": 301,
       "Guidance": 138,
-      "Contracts": 779,
+      "Contracts": 780,
       "Capital & ownership": 31,
       "Management": 290,
       "General": 5000

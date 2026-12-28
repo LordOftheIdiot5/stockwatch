@@ -1,6 +1,36 @@
 {
-  "generated": "2026-12-28T06:11:46Z",
+  "generated": "2026-12-28T07:06:52Z",
   "items": [
+    {
+      "id": "CDLR.OL:533eaa5844cc5bda54b1d04c0b037a8b52a400222b937f76fc5516c7d89e76cd",
+      "ticker": "CDLR.OL",
+      "name": "Cadeler",
+      "sector": "Shipping & offshore",
+      "type": "disclosure",
+      "headline": "Cadeler secures significant foundation transport and installation contract with undisclosed client",
+      "english": null,
+      "publisher": "Oslo NewsWeb",
+      "url": "https://newsweb.oslobors.no/message/689784",
+      "published": "2026-12-28T07:00:00Z",
+      "lang": "no",
+      "regulatory": false,
+      "sourceIssuer": "CDLR",
+      "sourceFeed": "newsweb",
+      "match": "issuer_code",
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: Contracts"
+        }
+      ],
+      "sourceDomain": "newsweb.oslobors.no",
+      "priority": "high"
+    },
     {
       "id": "EL.PA:c2f0c942da1cfea946f43c12d5afd53ed4aeee46adb5690d943614cd365b5add",
       "ticker": "EL.PA",
@@ -2580,56 +2610,31 @@
       ],
       "sourceDomain": "news.google.com",
       "priority": "high"
-    },
-    {
-      "id": "BONHR.OL:3f5e6a78150592941046b5197db37452aa5d8d383044227e5655456a51d98b8e",
-      "ticker": "BONHR.OL",
-      "name": "Bonheur",
-      "sector": "Grid & energy",
-      "type": "news",
-      "headline": "Kursprognose for Bonheur ASA-aksjen (BONHR/NOK) for 2027 og 2030–2040",
-      "english": null,
-      "publisher": "Traders Union",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE52YVF3M1dQbm9HYzBOaHZ4aDM3Mld4SFNwWWdqZy1KdWJwdlduYkU5RnphTmticEZkcU9GSWNBWDdNcnRfdmxsRWFNVFhLZGthbDdHbUhkSzdobWJuRVNMQmU2bmFKcWh4Z2c?oc=5",
-      "published": "2026-12-23T19:53:07Z",
-      "lang": "no",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "General",
-      "driverVersion": 1,
-      "driverTags": [],
-      "sourceDomain": "news.google.com",
-      "priority": "normal"
     }
   ],
-  "totalStored": 7155,
+  "totalStored": 7156,
   "limit": 100,
   "quality": {
-    "total": 7155,
-    "relevant": 4543,
+    "total": 7156,
+    "relevant": 4544,
     "review": 2290,
     "duplicates": 404,
-    "issuerLinked": 571,
+    "issuerLinked": 572,
     "namedReferences": 4294,
     "withheldFromIssuerEvents": 2290,
     "identityTiers": {
-      "issuer_verified": 571,
+      "issuer_verified": 572,
       "named_reference": 4294,
       "review_candidate": 2290
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1408,
+      "classified": 1409,
       "categories": {
         "numbers": 527,
         "prices": 21,
         "operations": 4,
-        "potential": 882,
+        "potential": 883,
         "risk": 20
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -2639,7 +2644,7 @@
       "Dividends": 83,
       "M&A": 301,
       "Guidance": 138,
-      "Contracts": 779,
+      "Contracts": 780,
       "Capital & ownership": 31,
       "Management": 290,
       "General": 5000
