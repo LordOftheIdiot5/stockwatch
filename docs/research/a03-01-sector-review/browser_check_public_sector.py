@@ -3,6 +3,31 @@ import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 REVIEW="docs/research/a03-01-sector-review/"
+
+def check_palette(page, theme, *, fallback=False):
+    """Check actual rendered colors as well as the theme label."""
+    def luminance(rgb):
+        assert rgb.startswith("rgb("), rgb
+        channels=[int(c)/255 for c in rgb[4:-1].split(",")]
+        return sum(w*(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4)
+                   for w,v in zip((.2126,.7152,.0722),channels))
+    palette=page.evaluate("""() => {
+        const color = el => getComputedStyle(el).color;
+        return [getComputedStyle(document.body).backgroundColor, color(document.body),
+                color(document.querySelector('h1'))];
+    }""")
+    ground="rgb(245, 247, 251)" if fallback else "rgb(243, 247, 252)"
+    assert palette[0]==(ground if theme=="light" else "rgb(10, 16, 27)"), (page.url,theme,palette)
+    bg=luminance(palette[0])
+    for color in palette[1:]:
+        fg=luminance(color)
+        assert (max(bg,fg)+.05)/(min(bg,fg)+.05)>=4.5, (page.url,theme,palette)
+    if fallback:
+        assert page.locator("html").get_attribute("data-theme") is None
+    else:
+        assert page.locator("html").get_attribute("data-theme")==theme
+        assert page.locator(".market-mode").inner_text()==("Dark" if theme=="light" else "Light")
+
 def run_public_sector(browser,base):
     manifest=json.loads((ROOT/"scripts/public-pages-manifest-v122.json").read_text())
     required={"road-rail-v2.html","medicine-v2.html","sw2/sector-public-v1.js","sw2/sector-public-v1.css","sw2/ssb-transport-public-v1.js","data/ssb-transport-public-v1.json"}
@@ -38,7 +63,11 @@ def run_public_sector(browser,base):
             assert page.locator(".sw2-nav a").count()==34
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")==path
             assert page.locator("input[type=file]").count()==0
-            assert page.evaluate("getComputedStyle(document.body).backgroundColor")==("rgb(245, 247, 251)" if theme=="light" else "rgb(10, 16, 27)")
+            if path=="road-rail-v2.html":
+                check_palette(page,"dark")
+                if theme=="light":
+                    page.locator(".market-mode").click()
+            check_palette(page,theme)
             assert page.locator("#sp-list a").first.get_attribute("href").startswith("company-preview.html?id=")
             if path=="road-rail-v2.html":
                 page.locator("#ssb-controls").wait_for(state="visible")
@@ -116,7 +145,7 @@ def run_public_sector(browser,base):
             expected="$"+format(sum(r["value"] for r in values)/len(values),".3f")
             assert page.locator("#av-average").inner_text()==expected
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
-        assert page.evaluate("getComputedStyle(document.body).backgroundColor")==("rgb(245, 247, 251)" if theme=="light" else "rgb(10, 16, 27)")
+        check_palette(page,theme)
         page.goto(base+REVIEW+"company-intake.html")
         page.locator("#prepare").wait_for()
         page.wait_for_function("!document.getElementById('prepare').disabled")
@@ -208,7 +237,7 @@ def run_isolated_artifact():
         try:
             with sync_playwright() as p:
                 browser=p.chromium.launch()
-                for width,theme in ((1440,"dark"),(320,"light")):
+                for width,theme in ((w,t) for w in (1440,320) for t in ("dark","light")):
                     page=browser.new_page(viewport={"width":width,"height":1000},color_scheme=theme,reduced_motion="reduce")
                     page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
                     errors=[]
@@ -222,6 +251,18 @@ def run_isolated_artifact():
                         assert page.locator("input[type=file]").count()==0
                         page.locator("#sx-content").wait_for(state="visible")
                         assert page.locator("#sx-rows tr").count()=={"aviation-v2.html":20,"road-rail-v2.html":9,"medicine-v2.html":12}[route]
+                        check_palette(page,"dark")
+                        for choice in ("light","dark"):
+                            page.locator(".market-mode").click()
+                            check_palette(page,choice)
+                            assert page.evaluate("localStorage.getItem('nordl.theme')")==choice
+                            page.reload()
+                            check_palette(page,choice)
+                        # When the shared menu is unavailable, the OS palette is still usable.
+                        page.route("**/sw2/menu-v2.js*",lambda r:r.abort())
+                        page.reload()
+                        check_palette(page,theme,fallback=True)
+                        page.unroute("**/sw2/menu-v2.js*")
                     for path in private:
                         assert page.request.get(base+path).status==404
                         assert page.request.head(base+path).status==404
@@ -230,7 +271,7 @@ def run_isolated_artifact():
                 browser.close()
         finally:
             server.shutdown();server.server_close()
-    print("A03-04 isolated public artifact: 6 page/theme-width cases, 20 private GET/HEAD denials",flush=True)
+    print("A03-04 isolated public artifact: 12 page/theme-width cases, 40 private GET/HEAD denials",flush=True)
 
 if __name__=="__main__":
     run_isolated_artifact()

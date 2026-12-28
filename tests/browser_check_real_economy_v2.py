@@ -26,11 +26,13 @@ try:
             home = browser.new_page(viewport={"width": width, "height": 1000}, reduced_motion="reduce")
             home.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
             home.goto(base + "index.html")
+            # The homepage globe loads scripts in sequence, even after window.load.
+            home.wait_for_function("document.querySelector('#sw2-globe-frame')?.contentWindow?.NORDL_MAP_READY === true")
             links = home.locator(".sw2-nav a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
-            assert len(links) == len(set(links)) == 29, links
+            assert len(links) == len(set(links)) == 34, links
             assert all(n + ".html" in links for n in PAGES)
             assert all(classic not in links for classic, _, _ in PAGES.values())
-            assert all(href.split("#")[0].split("?")[0] in manifest for href in links)
+            assert all((href+"index.html" if href.endswith("/") else href.split("#")[0].split("?")[0]) in manifest for href in links)
             home.close()
             for name, (classic, h1, h2) in PAGES.items():
                 assert name + ".html" in manifest
@@ -39,11 +41,10 @@ try:
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
                 page.goto(base + "index.html")
-                if width == 375:
-                    page.locator(".sw2-menu").click()
-                    page.locator("#sw2-drawer a[href='" + name + ".html']").click()
-                else:
-                    page.locator(".sw2-nav a[href='" + name + ".html']").click()
+                # The homepage globe loads scripts in sequence, even after window.load.
+                page.wait_for_function("document.querySelector('#sw2-globe-frame')?.contentWindow?.NORDL_MAP_READY === true")
+                page.locator(".sw2-menu").click()
+                page.locator("#sw2-drawer a[href='" + name + ".html']").click()
                 assert page.url == base + name + ".html"
                 page.wait_for_function("document.querySelector('#re-status').textContent.startsWith('Existing public source snapshots loaded')", timeout=25000)
                 assert page.get_by_role("heading", name=h1, exact=True).count() == 1
@@ -60,17 +61,16 @@ try:
                 assert page.locator(".re-table tbody").first.locator("tr").count() <= (10 if width==375 else 20)
                 assert page.locator(".sw2-side-foot a[href='" + classic + "']").count() == 1
                 links = page.locator(".sw2-nav a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
-                assert len(links) == len(set(links)) == 29, (name, links)
+                assert len(links) == len(set(links)) == 34, (name, links)
                 assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href") == name + ".html"
                 assert all(n + ".html" in links for n in PAGES)
                 assert all(old not in links for old, _, _ in PAGES.values())
-                if width == 1440:
-                    assert page.locator(".sw2-side").is_visible()
-                else:
-                    page.locator(".sw2-menu").click()
-                    assert page.locator("#sw2-drawer").is_visible()
-                    assert page.locator("#sw2-drawer a").count() == 29
-                    page.locator(".sw2-menu").click()
+                assert page.locator(".sw2-side").is_hidden()
+                assert page.locator(".research-context a[href='" + classic + "']").is_visible()
+                page.locator(".sw2-menu").click()
+                assert page.locator("#sw2-drawer").is_visible()
+                assert page.locator("#sw2-drawer a:visible").count() == 34
+                page.locator(".sw2-menu").click()
                 assert page.locator("#re-content table tbody tr").count() > 0
                 assert page.locator("#re-content svg.sw2-multi").count() > 0 if name in ("shipping-v2", "commodities-v2", "housing-v2") else True
                 if name in ("shipping-v2", "materials-v2"):
@@ -206,7 +206,7 @@ try:
                 else:
                     nav = legacy.locator(".sw-side .sw-nav")
                 targets = nav.locator("a").evaluate_all("(xs)=>xs.map(x=>x.getAttribute('href'))")
-                assert len(targets) == len(set(targets)) == 29, (classic,width,targets)
+                assert len(targets) == len(set(targets)) == 34, (classic,width,targets)
                 assert all(n + ".html" in targets for n in PAGES), (classic,targets)
                 assert all(old not in targets for old, _, _ in PAGES.values()), (classic,targets)
                 legacy.close()

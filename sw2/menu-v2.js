@@ -79,6 +79,47 @@
     var input=document.createElement("input");input.type="search";input.name="q";input.maxLength=180;input.required=true;input.placeholder="Search companies, news, data…";input.setAttribute("aria-label","Search all research indexes");
     var submit=document.createElement("button");submit.type="submit";submit.textContent="Search";form.append(input,submit);top.append(form);
   }
+  // The research pages share the overview shell. Keep their live timestamp
+  // nodes and their own drawer controller, including on slow data loads.
+  function researchHeader() {
+    if (!page.endsWith("-v2.html") && page !== "news-preview.html") return;
+    const top = document.querySelector(".sw2-top");
+    const drawer = document.getElementById("sw2-drawer");
+    const toggle = top?.querySelector(".sw2-menu");
+    if (!toggle || !drawer || top.querySelector(".market-mode")) return;
+    document.body.classList.add("market-home", "research-page");
+    toggle.textContent = "All tools";
+    drawer.setAttribute("aria-label", "All research tools");
+    const primary = document.createElement("nav");
+    primary.className = "market-primary";
+    primary.setAttribute("aria-label", "Market shortcuts");
+    const shortcuts = [
+      ["Overview", "index.html"], ["Markets", "stocks-v2.html"],
+      ["Companies", "company-preview.html"], ["Intelligence map", "intelligence-map/"],
+      ["News & filings", "news-desk-v2.html"]
+    ];
+    const section = MENU.find(group => group[1].some(item => item[1] === current))?.[0];
+    for (const [label, href] of shortcuts) {
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = label;
+      if (page === href) a.setAttribute("aria-current", "page");
+      else if (section === label) a.setAttribute("aria-current", "location");
+      primary.append(a);
+    }
+    const mode = document.createElement("button");
+    mode.type = "button";
+    mode.className = "market-mode";
+    mode.hidden = true;
+    const context = document.createElement("div");
+    context.className = "research-context";
+    context.append(...top.querySelectorAll(".sw2-preview, .nk-fresh"));
+    const home = document.querySelector(".sw2-side-foot .sw2-home");
+    if (home) context.append(home.cloneNode(true));
+    const logo = top.querySelector(".sw2-top-logo");
+    const search = top.querySelector(".sw2-global-search");
+    top.append(...[logo, primary, search, toggle, mode, context].filter(Boolean));
+  }
   // New pages.
   var fresh = document.querySelectorAll("nav[data-sw2-menu]");
   if(fresh.length){
@@ -87,6 +128,7 @@
     else if(page==="themes-v2.html")current=location.hash==="#theme-sectors"?"themes-v2.html#theme-sectors":"themes-v2.html#theme-opportunity-radar";
     else if(MENU.some(function(g){return g[1].some(function(l){return l[1]===page;});}))current=page;
     globalSearch();
+    researchHeader();
     const mode = document.querySelector(".market-mode");
     if (mode) {
       function theme(light) {
@@ -123,7 +165,8 @@
       nav.querySelectorAll(".nk-side-group").forEach(function(group){
         var any=false, section=group.querySelector(".nk-side-title").textContent.toLowerCase();
         group.querySelectorAll("a").forEach(function(a){
-          var label=a.querySelector("span").textContent.toLowerCase();
+          // Local sector review links use plain text instead of the standard span.
+          var label=(a.querySelector("span") || a).textContent.toLowerCase();
           a.hidden=!(section+" "+label).includes(query);
           if(!a.hidden){count++;any=true;}
         });
@@ -158,6 +201,13 @@
       if(button && drawer && !drawer.hidden){
         drawer.hidden=true;button.setAttribute("aria-expanded","false");reset(drawer);button.focus();
       }
+    });
+    // Page modules own opening and closing. Observe their completed toggle
+    // without adding a second handler that would reverse it.
+    if(button && drawer)document.addEventListener("click",function(e){
+      if(!button.contains(e.target))return;
+      if(drawer.hidden)reset(drawer);
+      else if(e.detail===0)drawer.querySelector(".menu-filter input")?.focus();
     });
     if(drawer)drawer.addEventListener("click",function(e){
       if(!e.target.closest("a"))return;

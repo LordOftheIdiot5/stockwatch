@@ -182,3 +182,32 @@ Counts are source-tree files and open PRs at the time of each sequential query, 
 | [#65](https://github.com/LordOftheIdiot5/nordl-crypto/pull/65) | C09m: direct on-chain weighted pool price feasibility | main | `885d8074b740691fb9e1905bba47d285d1c199d5` | Open — untriaged; verify supersession/dependencies before merge |
 | [#48](https://github.com/LordOftheIdiot5/nordl-crypto/pull/48) | A08o: Federal Reserve balance sheet, reserves and M2 historical pilot | main | `0e350aad6798af4aa0de35acc08f92aa04c10a8d` | Open — untriaged; verify supersession/dependencies before merge |
 | [#10](https://github.com/LordOftheIdiot5/nordl-crypto/pull/10) | DB05a: initial official-source health collection | main | `9eb639ca8c57d7602e76a73ecd584315273940fc` | Open — untriaged; verify supersession/dependencies before merge |
+
+## Stockwatch route review
+
+27 December 2026 · BRAND5 · release #654, tree b04388a7. Treat this as a snapshot. Recheck the next build before marking an item done.
+
+The drawer had 34 destinations on 28 pages, including Today fragments, a comparison tab and two theme states. The Pages manifest had 53 HTML files. All 53 returned HTTP 200 on the public host and rendered in the same-origin browser audit at 390 and 1440 CSS pixels without uncaught page errors. The test disabled third-party requests and reused public responses. All 34 exact drawer destinations also loaded at 320, 375, 390, 1024 and 1440 widths. All six fragments had targets. Briefings was the only page with document overflow. A repeat with the Nordl archive available confirmed its current-directory link exceeded the viewport by 77, 22 and 7 pixels at 320, 375 and 390. Prioritize a wrapping link in BRAND6. A successful response does not establish current data, a useful chart or accessible controls.
+
+The table covers the complete manifest. Append .html to each route stem. The homepage, overview alias and company profile have the current theme control. The 24 secondary v2 templates still lack it. The standalone map and embedded globe require separate treatment. The classic pages remain fallback URLs.
+
+| Page family | Current public HTML | Action |
+|---|---|---|
+| Homepage and profile | index, overview-preview, company-preview | Keep working new shell. Make coverage explicit, verify selected company on arrival, retain deep links and align dashboard handoff. |
+| Market overview | workspace-v2, stocks-v2, terminal-v2 | P1. Use distinct positive/negative movers, correct Change ordering, compact price rows, keyboard search and comparisons with actual shared dates. |
+| Markets detail | unlisted-v2, spreads-v2, shorts-v2, directory-v2 | Show security identity, instrument versus issuer, valuation dates, zero versus unknown and retained status. Link share classes. |
+| Graph and themes | intelligence-v2, themes-v2, intelligence-map/index, intelligence-map/globe | Distinguish relationship network from globe and sector themes. Surface evidence and unknowns. Keep both embedded and standalone map modes. |
+| Research updates | news-preview, news-desk-v2, calendar-v2, briefings-v2 | P1. Remove fixed 139-company wording and draft text. Use measured source coverage. Separate issuer disclosures, mentions, historical and future events. Keep daily and weekly archives. |
+| Industries | commodities-v2, materials-v2, housing-v2, shipping-v2, aviation-v2, road-rail-v2, medicine-v2 | Include units, release cadence, latest material change and only sourced company exposure. Preserve original series and sector context. |
+| Discovery | search-v2, data-products-v2, research-v2, health-v2, about-v2 | Consolidate sources, rights, last success and observed date. Fix links back to older health and terminal layouts. Keep direct historical access. |
+| Classic research and tools | workspace, stocks, terminal, compare, price-history, company, unlisted, spreads, shorts, directory, intelligence, investment-themes | Retain until data parity and deep links are checked. Preserve independent prices, class comparisons, event evidence and longer history. |
+| Classic sections | calendar, commodities, data-products, health, materials, news, real-estate, research, search, shipping, welcome | Keep archive access. Reconcile real estate with housing, welcome with about, and ensure research metadata, historical links and source detail survive migration. |
+
+**Content checks before redesign.** Confirm the primary question, latest answer, unit, source date, coverage limit and next action above the detailed evidence. Preserve dark and light contrast, keyboard focus, readable narrow layouts and company selection. A blank reading must stay distinct from zero. Do not equate issuer, security, observation and dated change.
+
+- Recheck terminal comparisons. Latest prices in the same table can end on different trading days. Label each series with its date and compare on shared sessions only. Check both share classes.
+- Check workspace extremes on one-sided market days. Keep gainers and decliners distinct. The screener's Change sort currently uses magnitude. Separate signed moves and largest absolute moves. Restore sort and filters on return.
+- Check the narrow screener's first column, overflow inside tables, arrow navigation in search, focus after closing dialogs and visual distinction of delayed data. Document overflow even when it stays inside a panel.
+- Verify old routes linked from data products before redirecting. Match every disclosure link to its original issuer, retain archives and clear publication rights before any API delivery.
+- Keep the existing Stockwatch graph and separate globe URLs. Most disclosed links cannot draw a cross-city arc. Show the complete list even if positions are missing or coincide. Location markers describe exchanges unless a different source proves the location.
+- The [rebuild checklist](STOCKWATCH-NEW-DESIGN-REBUILD.md) and [program roadmap](NORDL-CONSOLIDATED-DELIVERY-PLAN.md) remain the implementation references. Refresh this inventory with the opt-in all-public visual audit at each milestone.

@@ -10,6 +10,14 @@
 const {chromium} = require("playwright"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path");
 const BASE = (process.argv[2] || "http://127.0.0.1:8768").replace(/\/$/, ""), SHOTS = process.argv[3] || "";
 const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
+async function mapPage(browser,options) {
+  const page=await browser.newPage({...options,serviceWorkers:'block'});
+  if(process.env.MAP_OFFLINE==='1') {
+    await page.route(url=>/^https?:$/.test(url.protocol)&&url.origin!==new URL(BASE).origin,
+      r=>r.fulfill({status:200,json:{},headers:{'access-control-allow-origin':'*'}}));
+  }
+  return page;
+}
 (async () => {
   const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? {executablePath: process.env.PLAYWRIGHT_CHROMIUM} : {});
   const out = [];
@@ -26,7 +34,7 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
       return r.continue();
     });
     for (const width of [1440, 390]) {
-      const page = await browser.newPage({viewport: {width, height: 900}}), errors = [];
+      const page = await mapPage(browser,{viewport: {width, height: 900}}), errors = [];
       page.on("pageerror", e => errors.push(String(e)));
       await trading(page);
       await page.goto(BASE + "/", {waitUntil: "load"});
@@ -37,6 +45,7 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
       await frame.locator("canvas:visible, svg#map:visible").first().waitFor({timeout: 30000});
       await page.waitForFunction(() => { const f = document.getElementById("sw2-globe-frame"); return f && f.contentWindow && f.contentWindow.NORDL_PRICES_LIVE; }, null, {timeout: 20000});
       await page.waitForTimeout(800);
+      assert.equal(await frame.locator('#edgeCount').evaluate(node=>node.previousElementSibling.textContent),'Reported links');
       const layout = await page.evaluate(ids => {
         const f = document.getElementById("sw2-globe-frame"), w = f.contentWindow;
         return {frameHeight: f.getBoundingClientRect().height, live: w.NORDL_PRICES_LIVE.count, closes: w.NORDL_CLOSES_LABEL || null,
@@ -59,7 +68,7 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
       if (SHOTS) await page.screenshot({path: path.join(SHOTS, `today-moves-${width}.png`)});
       await page.click('.sw2-views button[data-view="globe"]');
 
-      const map = await browser.newPage({viewport: {width, height: 900}}), mapErrors = [];
+      const map = await mapPage(browser,{viewport: {width, height: 900}}), mapErrors = [];
       map.on("pageerror", e => mapErrors.push(String(e)));
       await trading(map);
       await map.goto(BASE + "/intelligence-map/", {waitUntil: "load"});
@@ -76,7 +85,7 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
       assert.ok(!mapOverflow, "map page overflow");
       if (SHOTS) await map.screenshot({path: path.join(SHOTS, `map-${width}.png`)});
 
-      const other = await browser.newPage({viewport: {width, height: 900}});
+      const other = await mapPage(browser,{viewport: {width, height: 900}});
       await other.goto(BASE + "/stocks-v2.html", {waitUntil: "load"});
       await other.waitForTimeout(1200);
       const otherMenu = await other.locator('a[href="intelligence-map/"]').count();
@@ -87,7 +96,16 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
       out.push({width, ...layout, movesDots: dots, newest: newest.name, mapFound: found, otherMenu});
 
       await checkIssuerFocus(map, BASE);
+      assert.deepEqual(mapErrors, [], "map interaction errors");
       await Promise.all([page.close(), map.close(), other.close()]);
+    }
+    for(const width of [320,1024]){
+      const map=await mapPage(browser,{viewport:{width,height:820}}),errors=[];
+      map.on('pageerror',e=>errors.push(String(e)));
+      await checkIssuerFocus(map,BASE);
+      assert.deepEqual(errors,[],'map interaction errors at '+width);
+      out.push({width,issuerFocus:true});
+      await map.close();
     }
     const night = structuredClone(signals), session = night.marketComparisonDate;
     night.companies.forEach(c => { if (c.priceStatus === "reported") c.priceStatus = "retained"; });
@@ -105,7 +123,7 @@ const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
     Object.assign(old, {date: earlier, close: 1.13, changePct: -2.42});
     const cboe = await (await fetch(BASE + "/data/cboe-eod-closes-v1.json")).json();
     for (const width of [1200, 390]) {
-      const map = await browser.newPage({viewport: {width, height: 900}}), errors = [];
+      const map = await mapPage(browser,{viewport: {width, height: 900}}), errors = [];
       map.on("pageerror", e => errors.push(String(e)));
       await map.route("**/data/signals.json*", r => r.fulfill({json: night}));
       await map.goto(BASE + "/intelligence-map/", {waitUntil: "load"});
@@ -145,14 +163,106 @@ async function checkIssuerFocus(page,root) {
   await visit('listing:XNAS:NVDA');
   await page.waitForSelector('#companyLens strong');
   assert.match(await page.locator('#companyLens strong').innerText(),/NVIDIA/i);
-  await page.evaluate(()=>{const el=document.getElementById('edgeDirection');el.value='incoming';el.dispatchEvent(new Event('change'))});
+  const width=page.viewportSize().width;
+  const stats=await page.evaluate(()=>{
+    const rows=edges.filter(e=>e.source==='nvidia'||e.target==='nvidia');
+    return {links:edges.length,urls:new Set(edges.map(e=>e.url)).size,
+      nvidiaLinks:rows.length,nvidiaUrls:new Set(rows.map(e=>e.url)).size};
+  });
+  assert.equal(await page.locator('#edgeCount').evaluate(n=>n.previousElementSibling.textContent),'Reported links');
+  assert.equal(await page.locator('#edgeCount').textContent(),String(stats.links));
+  assert.equal(await page.locator('#sourceCoverage').textContent(),stats.links+' reported links · '+stats.urls+' source URLs.');
+  assert.equal(await page.locator('#spotCount').textContent(),String(stats.nvidiaLinks));
+  assert.equal(await page.locator('#lensSources').textContent(),stats.nvidiaUrls+' source URLs');
+  assert.ok(stats.nvidiaLinks>stats.nvidiaUrls,'expected repeated NVIDIA evidence');
+  console.log('MAP_LINKS',width,JSON.stringify(stats));
+  async function checkCompany(){
+    const facts=await page.evaluate(()=>{
+      const r=byId.get(state.selected),es=selectedEdges(r),keys=new Set(),counts=[0,0,0];
+      for(const e of es){
+        keys.add(entities[e.target===r.graph?e.source:e.target].key);
+        const [from,to]=[e.source,e.target].map(id=>cityOf(byId.get(entities[id].key)));
+        counts[!cities[from]||!cities[to]?2:from===to?1:0]++;
+      }
+      return {n:es.length,urls:new Set(es.map(e=>e.url)).size,counts,keys:[...keys].sort(),latest:es[0],name:r.name,overflow:document.documentElement.scrollWidth>innerWidth+1};
+    });
+    assert.ok(!facts.overflow,'company view overflow at '+width);
+    assert.deepEqual(await page.locator('#connections button').evaluateAll(bs=>bs.map(b=>b.dataset.select).sort()),facts.keys);
+    assert.ok(await page.locator('#connections button').evaluateAll(bs=>bs.every(b=>b.getBoundingClientRect().height>=44)));
+    assert.equal(await page.locator('#companyLens strong').textContent(),facts.name);
+    assert.equal(await page.locator('#lensSources').textContent(),facts.urls+' source URL'+(facts.urls===1?'':'s'));
+    assert.equal(await page.locator('.lens-counts b').textContent().then(s=>parseInt(s,10)),facts.n);
+    assert.ok((await page.locator('#networkCount').textContent()).endsWith(facts.n+' reported link'+(facts.n===1?'':'s')));
+    if(facts.latest){
+      assert.deepEqual((await page.locator('.lens-places').innerText()).match(/\d+/g).map(Number),facts.counts);
+      assert.equal(await page.locator('.lens-story time').textContent(),facts.latest.date);
+      assert.equal(await page.locator('.lens-story a').getAttribute('href'),facts.latest.url);
+      assert.match(facts.latest.url,/^https:\/\//);
+    }else assert.equal(await page.locator('.lens-story,.lens-jump').count(),0);
+  }
+  await checkCompany();
+  assert.ok(await page.evaluate(()=>{
+    const points=[...document.querySelectorAll('.globe-node-count')].map(e=>e.getBoundingClientRect());
+    return points.length>0&&[...document.querySelectorAll('.globe-label rect')].every(e=>{
+      const b=e.getBoundingClientRect();
+      return points.every(p=>p.left>=b.right||p.right<=b.left||p.top>=b.bottom||p.bottom<=b.top);
+    });
+  }),'an exchange label covers a listing count');
+  assert.equal(await page.evaluate(()=>locationPair({source:'unlikely:missing',target:'nvidia'}).kind),'missing');
+  assert.equal(await page.evaluate(()=>cityOf({venue:'XOSL'})),'Oslo');
+  if(SHOTS){
+    await page.waitForTimeout(900);
+    await page.screenshot({path:path.join(SHOTS,'company-'+width+'.png')});
+    if(width<=390){
+      await page.locator('#companyLens').evaluate(e=>e.scrollIntoView({block:'start'}));
+      await page.screenshot({path:path.join(SHOTS,'evidence-'+width+'.png')});
+      await page.evaluate(()=>scrollTo(0,0));
+    }
+  }
+  await page.selectOption('#projectionMode','flat');
+  assert.ok(await page.locator('#map').isVisible());
+  await checkCompany();
+  await page.selectOption('#projectionMode','globe');
+  await page.locator('#globeCanvas:visible').waitFor();
+  await page.locator('.map-options').press('Enter');
+  await page.selectOption('#edgeDirection','incoming');
+  await checkCompany();
+
   assert.match(await page.locator('#companyLens').innerText(),/0 outgoing/);
   const links=await page.locator('#detail .edgecard').count();
   assert.ok(links>0);
   assert.equal(await page.locator('#spotCount').textContent(),String(links));
   assert.equal(await page.locator('#companyMarkerMode').inputValue(),'links');
   assert.equal(await page.locator('#v8LedgerRows [data-evidence-id]').count(),links);
+  await page.locator('.lens-jump').press('Enter');
+  const first=page.locator('#connections button').first();
+  const next=await first.getAttribute('data-select');
+  if(SHOTS)await page.screenshot({path:path.join(SHOTS,'connections-'+width+'.png')});
+  await first.press('Enter');
+  assert.equal(await page.evaluate(()=>state.selected),next);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'companyLens');
+  await checkCompany();
+  await page.selectOption('#flowScope','off');
+  await checkCompany();
+  const unlisted=await page.evaluate(()=>records.find(r=>r.kind==='unlisted'&&!graphEdges(r).length)?.id);
+  assert.ok(unlisted,'an unlisted company without links is needed');
+  await visit(unlisted);
+  await checkCompany();
+  assert.match(await page.locator('#companyLens').innerText(),/Unlisted/);
+  assert.equal(await page.locator('#detail .price.empty').textContent(),'No price in this map');
+  const unpriced=await page.evaluate(()=>records.find(r=>r.kind==='listed'&&!DATA.prices[r.id])?.id);
+  if(unpriced){
+    await visit(unpriced);
+    assert.equal(await page.locator('#detail .price.empty').textContent(),'No price in this map');
+    assert.match(await page.locator('#detail .price.empty + .subnote').textContent(),/coverage varies/);
+  }
+  await page.fill('#search','NVDA');
+  await page.locator('#results button[data-select="listing:XNAS:NVDA"]').press('Enter');
+  await checkCompany();
+  assert.equal(await page.locator('#spotCount').textContent(),String(stats.nvidiaLinks));
+  await page.locator('#examples button').first().press('Enter');
+  await checkCompany();
   await visit('missing:never-select-a-default');
   assert.match(await page.locator('#companyLens').innerText(),/Company unavailable/);
-  assert.equal(await page.locator('#detail .companytitle,#network g,#briefs .brief').count(),0);
+  assert.equal(await page.locator('#detail .companytitle,#network g,#briefs .brief,#connections button,.lens-story').count(),0);
 }

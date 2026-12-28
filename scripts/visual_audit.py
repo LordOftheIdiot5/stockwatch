@@ -3,6 +3,7 @@ import argparse
 import functools
 import http.server
 import json
+import re
 import threading
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -65,7 +66,28 @@ LAYOUT = """() => {
     images:Array.from(document.images).filter(n=>n.complete&&!n.naturalWidth).map(n=>n.getAttribute('src')).slice(0,15),
     renderedText:root?.innerText.trim().slice(0,350)||null};
 }"""
-def capture(base, out, selected, devices, chromium_path=None):
+def public_pages():
+    """Add every reviewed HTML route without crawling docs or private checkouts."""
+    manifest = json.loads((ROOT / "scripts/public-pages-manifest-v122.json").read_text(encoding="utf-8"))
+    pages = dict(PAGES)
+    for path in sorted(manifest["files"]):
+        if not path.endswith(".html") or path in pages.values():
+            continue
+        if not re.fullmatch(r"(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.html", path) or path.startswith(("docs/", "tests/")):
+            raise ValueError(f"Unexpected public HTML path {path!r}")
+        pages["public-" + path[:-5].replace("/", ".")] = path
+    pages["issuer-listed"] = "company-preview.html?id=ref%3AXOSL%3AEQNR"
+    pages["issuer-unlisted"] = "company-preview.html?id=unlisted%3A1x"
+    pages["issuer-missing"] = "company-preview.html?id=missing%3Aunknown"
+    pages["compare-companies"] = "terminal-v2.html?tab=co"
+    for anchor in ("heatmap", "news", "economy", "data"):
+        pages["today-" + anchor] = "index.html#" + anchor
+    pages["theme-sectors"] = "themes-v2.html#theme-sectors"
+    pages["opportunity-radar"] = "themes-v2.html#theme-opportunity-radar"
+    return pages
+
+def capture(base, out, selected, devices, chromium_path=None, routes=None):
+    routes = PAGES if routes is None else routes
     out.mkdir(parents=True, exist_ok=True)
     records = []
     origin = urlsplit(base).netloc
@@ -90,7 +112,7 @@ def capture(base, out, selected, devices, chromium_path=None):
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on("requestfailed", lambda request: failed.append(request.url) if urlsplit(request.url).netloc==origin else None)
                 page.on("response", lambda response: http_errors.append({"url":response.url,"status":response.status}) if response.status>=400 and urlsplit(response.url).netloc==origin else None)
-                row = {"page":name,"device":device,"url":urljoin(base,PAGES[name]),"screenshots":[]}
+                row = {"page":name,"device":device,"url":urljoin(base,routes[name]),"screenshots":[]}
                 try:
                     response=page.goto(row["url"], wait_until="domcontentloaded", timeout=25000)
                     row["status"]=response.status if response else None
@@ -107,6 +129,14 @@ def capture(base, out, selected, devices, chromium_path=None):
                     except Exception: pass
                     page.wait_for_timeout(300)
                     row.update(page.evaluate(LAYOUT))
+                    fragment = urlsplit(row["url"]).fragment
+                    if fragment:
+                        target = page.locator("#" + fragment)
+                        target.wait_for(state="visible", timeout=5000)
+                        target.scroll_into_view_if_needed()
+                        filename = f"{name}-{device}-anchor.png"
+                        page.screenshot(path=str(out/filename), animations="disabled", timeout=12000)
+                        row["screenshots"].append(filename)
                     for suffix,scroll in [("top",0),("middle",max(0,min(row["height"]-height,height))),("bottom",max(0,row["height"]-height))]:
                         if suffix!="top" and (scroll==0 or (suffix=="bottom" and scroll==max(0,min(row["height"]-height,height)))):
                             continue
@@ -175,7 +205,9 @@ def main():
     parser.add_argument("--output",default="visual-audit")
     parser.add_argument("--site-root",type=Path,default=ROOT,help="Serve isolated public artifact instead of checkout")
     parser.add_argument("--strict-http",action="store_true",help="Fail on same-origin request errors")
-    parser.add_argument("--pages",nargs="+",choices=PAGES,default=list(PAGES))
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--pages",nargs="+",choices=PAGES)
+    selection.add_argument("--all-public",action="store_true",help="Include every manifest HTML page and representative company and tab states")
     parser.add_argument("--devices",nargs="+",choices=VIEWPORTS,default=list(DEFAULT_VIEWPORTS))
     parser.add_argument("--chromium-path",help="Optional installed Chromium or Chrome executable")
     args=parser.parse_args()
@@ -187,7 +219,8 @@ def main():
             server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(args.site_root.resolve())))
             threading.Thread(target=server.serve_forever,daemon=True).start()
             base=f"http://127.0.0.1:{server.server_port}/"
-        records=capture(base,Path(args.output),args.pages,args.devices,args.chromium_path)
+        routes = public_pages() if args.all_public else PAGES
+        records=capture(base,Path(args.output),args.pages or list(routes),args.devices,args.chromium_path,routes)
         failures=sum(bool(r.get("error") or r.get("status",0)>=400 or r["pageErrors"] or r.get("interactionWarning") or (args.strict_http and (r["httpErrors"] or r["failedRequests"] or r.get("images")))) for r in records)
         print(json.dumps({"captures":len(records),"errors":failures,"output":args.output}),flush=True)
         return int(failures>0)
