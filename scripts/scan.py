@@ -31,7 +31,7 @@ import translate as translate_module                              # noqa: E402
 from translate import Translator                                  # noqa: E402
 from last_known import load,company_row,context_rows,dated,numeric,recover_previous
 import source_telemetry                                            # noqa: E402
-from price_freshness import comparison_date,price_quality,market_session_baseline,venue_completed_date,prior_comparison_date
+from price_freshness import comparison_date,price_quality,market_session_baseline,venue_completed_date,prior_comparison_date,session_day,CALENDAR_VERSION,coverage_date,valid_move
 from news_quality import identity_evidence
 from price_quality_diagnostics import outcome as price_outcome,summarize as price_diagnostics
 from venue_session_probe import SessionProbe
@@ -395,8 +395,7 @@ def market_baseline(companies, previous, now):
     marked with the scan it came from; otherwise the move stays missing.
     """
     market, size, session = market_session_baseline(companies, now)
-    days = Counter(venue_completed_date(x.get("exchange"), now) for x in companies if x.get("exchange"))
-    expected = max(days, key=lambda d: (days[d], d)) if days else comparison_date(now)
+    expected = coverage_date({"companies":companies},now)
     if market is not None and session == expected:
         return market, size, session, None
     prior_pct = previous.get("marketPct")
@@ -448,11 +447,12 @@ def main() -> int:
             price_error=True
             print(f"  ! {entry['ticker']}: {type(error).__name__}")
         if fresh:
-            fresh["sessionComplete"] = fresh["date"] <= venue_completed_date(fresh["exchange"], now)
-            # Keep intraday quotes intact. Record only the date of the independently
-            # checked prior movement, never another price series.
+            fresh["sessionComplete"] = (session_day(fresh["exchange"],datetime.fromisoformat(fresh["date"]).date())
+                                        and fresh["date"] <= venue_completed_date(fresh["exchange"], now))
+            fresh["comparisonEligible"] = valid_move(data["bars"],fresh["exchange"])
+            # Keep intraday quotes intact. Only retain proof of a prior comparison.
             if not fresh["sessionComplete"]:
-                prior_day = prior_comparison_date(data["bars"])
+                prior_day = prior_comparison_date(data["bars"],fresh["exchange"])
                 if prior_day:
                     fresh["priorComparisonDate"] = prior_day
         chosen=company_row(entry,fresh,prior.get(entry["ticker"]),now.date().isoformat(),stamp,previous.get("generated"),movement_seeds.get(entry["ticker"]))
@@ -471,7 +471,8 @@ def main() -> int:
 
     alerts: list[dict] = []
     for row in companies:
-        comparable = price_quality(row,target)=="comparable"
+        comparable = (price_quality(row,target)=="comparable" and row.get("sessionComplete") is True
+                      and venue_completed_date(row.get("exchange"),now)==target)
         # Excess moves only against a baseline from the alert gate's own
         # session: a row is never compared with another day's median.
         eligible = comparable and market is not None and market_session == target
@@ -706,6 +707,7 @@ def main() -> int:
         "tickers": len(watchlist),
         "marketPct": round(market, 2) if market is not None else None,
         "marketSampleSize": sample_size,
+        "venueCalendar": CALENDAR_VERSION,
         "marketComparisonDate": market_session or target,
         **({"marketBaselineCarriedFrom": market_carried} if market_carried else {}),
         "priceDiagnostics": {**price_diagnostics(companies,price_reasons,target), "venueSessionProbe": session_probe.result()},
