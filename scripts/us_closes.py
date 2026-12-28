@@ -24,6 +24,8 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from price_freshness import previous_session, session_day, venue_completed_date
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/us-closes-v1.json"
 API = "https://api.tiingo.com/tiingo/daily/"
@@ -31,6 +33,8 @@ AGENT = "Nordl Stockwatch (+https://stocks.nordl.dev/)"
 # Tiingo exchangeCode values accepted for each MIC.
 EXCHANGES = {"XNYS": {"NYSE"}, "XNAS": {"NASDAQ"}, "XASE": {"NYSE MKT", "NYSE AMERICAN"}, "ARCX": {"NYSE ARCA"}}
 RETAIN_DAYS = 30
+# All supported US equity venues share the reviewed cash holiday calendar.
+CALENDAR = {mic: "NasdaqGS" if mic == "XNAS" else "NYSE" for mic in EXCHANGES}
 NOTICE = ("End-of-day close for the date shown, from Tiingo (source: Tiingo). Collected once a day for US "
           "listings no other Stockwatch source prices. Not a live quote.")
 
@@ -85,7 +89,7 @@ def parse(meta: dict, bars: list, mic: str, today: date) -> list[dict]:
             o, h, lo, c = (float(b[k]) for k in ("open", "high", "low", "close"))
         except (KeyError, TypeError, ValueError):
             continue
-        if day > today or c <= 0 or not lo <= c <= h or not lo <= o <= h:
+        if day > today or not session_day(CALENDAR[mic], day) or c <= 0 or not lo <= c <= h or not lo <= o <= h:
             continue
         rows.append({"date": day.isoformat(), "open": o, "high": h, "low": lo, "close": c,
                      "volume": b.get("volume") if isinstance(b.get("volume"), (int, float)) else None})
@@ -108,19 +112,35 @@ def collect(want: list[dict], key: str, today: date, fetcher=fetch, pause: float
         last = got[0]
         row = {"listingId": t["listingId"], "mic": t["mic"], "symbol": t["symbol"], "currency": "USD", **last,
                "sourceUrl": "https://www.tiingo.com/" + t["symbol"].lower() + "/overview"}
-        if len(got) > 1:
+        prior_day = previous_session(CALENDAR[t["mic"]], date.fromisoformat(last["date"]))
+        if len(got) > 1 and got[1]["date"] == prior_day.isoformat():
             row["previous"] = {"date": got[1]["date"], "close": got[1]["close"]}
             row["changePct"] = round((last["close"] / got[1]["close"] - 1) * 100, 2)
         rows.append(row)
     return rows, failed
 
 
-def merge(new: list[dict], previous: dict | None, failed: list[str], today: date) -> list[dict]:
+def merge(new: list[dict], previous: dict | None, failed: list[str], today: date,
+          *, completed: date | None = None) -> list[dict]:
     by = {r["listingId"]: r for r in new}
-    cutoff = (today - timedelta(days=RETAIN_DAYS)).isoformat()
+    cutoff = today - timedelta(days=RETAIN_DAYS)
+    latest = min(today, completed or today)
     for r in (previous or {}).get("rows", []):
-        if r["listingId"] in failed and r["listingId"] not in by and r.get("date", "") >= cutoff:
-            by[r["listingId"]] = r | {"priceStatus": "retained"}
+        calendar = CALENDAR.get(r.get("mic"))
+        if not calendar or r["listingId"] not in failed or r["listingId"] in by:
+            continue
+        try:
+            day = date.fromisoformat(r["date"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not cutoff <= day <= latest or day.isoformat() != r["date"] or not session_day(calendar, day):
+            continue
+        held = r | {"priceStatus": "retained"}
+        prior = held.get("previous")
+        if not isinstance(prior, dict) or prior.get("date") != previous_session(calendar, day).isoformat():
+            held.pop("previous", None)
+            held.pop("changePct", None)
+        by[r["listingId"]] = held
     return sorted(by.values(), key=lambda r: r["listingId"])
 
 
@@ -152,11 +172,13 @@ def main() -> None:
     from cboe_public import tracked
     now = datetime.now(timezone.utc)
     want = targets(tracked(), priced_elsewhere())
-    rows, failed = collect(want, key, now.date())
+    completed = date.fromisoformat(venue_completed_date("NYSE", now))
+    rows, failed = collect(want, key, completed)
     previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
-    doc = document(merge(rows, previous, failed, now.date()), now)
+    doc = document(merge(rows, previous, failed, now.date(), completed=completed), now)
     print("US_CLOSES " + json.dumps({"targets": len(want), "priced": len(rows), "failed": failed}), flush=True)
-    if args.write and doc["rows"]:
+    # An all-failed refresh must not leave a holiday-only snapshot on display.
+    if args.write and (doc["rows"] or (failed and previous and previous.get("rows"))):
         OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
