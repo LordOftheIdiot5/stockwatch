@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v2/nordl-kit.css?v=2.1">
-<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=brand3">
+<link rel="stylesheet" href="sw2/stockwatch-v2.css?v=move1">
 </head>
 <body class="market-home">
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -89,6 +89,8 @@
           </div>
           <h1 id="sw2-headline">Nordic and European listed companies, in one view</h1>
           <p class="sw2-lede" id="sw2-lede">Prices, company news, filings, commodities and the real economy, collected from public and official sources every hour on weekdays.</p>
+          <div id="move-update" role="status"></div>
+          <button type="button" id="move-search" aria-controls="sw2-headline sw2-lede move-update" hidden></button>
           <div class="sw2-breadth" id="sw2-breadth"></div>
         </div>
         <section id="session-board" aria-label="Largest changes in the scan"></section>
@@ -206,6 +208,6 @@ function set(h){if(typeof h==="number"&&h>0)f.style.height=Math.max(420,Math.min
 window.addEventListener("message",function(e){if(e.origin===location.origin&&e.source===f.contentWindow&&e.data)set(e.data.nordlGlobeHeight)});f.addEventListener("load",measure);measure()})();</script>
 <script src="sw2/menu-v2.js?v=brand3"></script>
 <script src="kit/v2/nordl-cards.js?v=2.1"></script>
-<script type="module" src="sw2/stockwatch-v2.js?v=brand3"></script>
+<script type="module" src="sw2/stockwatch-v2.js?v=move1"></script>
 </body>
 </html>

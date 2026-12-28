@@ -47,11 +47,143 @@ function compared(s) {
   const date = sessionDate(s);
   return date ? s.companies.filter(c => num(c.changePct) !== null && c.date === date && c.priceStatus !== "unavailable") : [];
 }
-function sectorStats(rows) {
-  const by = new Map();
-  for (const c of rows) { if (!by.has(c.sector)) by.set(c.sector, []); by.get(c.sector).push(c.changePct); }
-  return [...by].map(([sector, v]) => ({ sector, n: v.length, med: median(v) })).sort((a, b) => b.med - a.med);
+// Compare completed observations only. The broader breadth chart can also
+// include intraday or retained readings, so it has its own sample size.
+function moveTime(stamp) {
+  if (typeof stamp !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|\+00:00)$/.test(stamp)) return NaN;
+  const time = Date.parse(stamp);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0,19) === stamp.slice(0,19) ? time : NaN;
 }
+function moveSample(d, rows) {
+  const week = 7 * 86400000, now = Date.now(), scan = moveTime(d.signals.generated);
+  if (!publicMoveRecord(d.signals) || !publicMoveRecord(d.watch) || !Number.isFinite(scan) || scan > now || now - scan > week) return [];
+  const watch = Array.isArray(d.watch?.tickers) ? d.watch.tickers : [];
+  function unique(list) {
+    const byId = new Map();
+    for (const row of list) {
+      if (row?.ticker) byId.set(row.ticker, byId.has(row.ticker) ? null : row);
+    }
+    return byId;
+  }
+  const watched = unique(watch), scanned = unique(d.signals.companies);
+  return rows.filter(c => {
+    const w = watched.get(c.ticker);
+    const prev = c.previous, observed = moveTime(c.priceObservedAt);
+    return publicMoveRecord(w) && scanned.get(c.ticker) === c && publicMoveRecord(c) && publicMoveRecord(prev) &&
+      w.name === c.name && w.exchange === c.exchange && w.sector === c.sector &&
+      (!w.mic || w.mic === c.mic) && (!w.isin || w.isin === c.isin) &&
+      typeof c.ticker === "string" && c.name && c.exchange && c.sessionComplete === true &&
+      c.priceStatus === "reported" && c.thin === false && priced(c) && validSession(prev?.date) && prev.date < c.date &&
+      observed <= scan && observed >= Date.parse(c.date) && now - Date.parse(c.date) <= week &&
+      Date.parse(c.date) - Date.parse(prev.date) <= week &&
+      num(prev.close) > 0 && (!prev.currency || prev.currency === c.currency) &&
+      Math.abs((c.close / prev.close - 1) * 100 - c.changePct) <= 0.00501;
+  }).sort((a,b) => Math.abs(b.changePct) - Math.abs(a.changePct) || a.ticker.localeCompare(b.ticker));
+}
+
+// The scan's archive contains third-party mentions too. Match only direct
+// NewsWeb issuer codes, on the price date through the scan's Oslo cutoff.
+const osloClock = new Intl.DateTimeFormat("sv-SE", { timeZone:"Europe/Oslo", year:"numeric", month:"2-digit",
+  day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23" });
+function publicMoveRecord(item) {
+  const negative = ["reviewRequired","requiresReview","reviewOnly","candidate","private","privateOnly","restricted",
+    "pendingReview","needsReview","blocked","privateLead","pending","unverified","reviewCandidate","requiresApproval"];
+  const allowed = ["approved","verified","reviewed","public","published"];
+  return item && typeof item === "object" &&
+    negative.every(k => !(k in item) || item[k] === false) &&
+    ["public","publishable","approved","reviewed"].every(k => !(k in item) || item[k] === true) &&
+    (!("review" in item) || [true,"approved","verified","reviewed"].includes(item.review)) &&
+    (!("visibility" in item) || item.visibility === "public") &&
+    ["status","reviewStatus","publicationStatus","reviewState"].every(k => !(k in item) || allowed.includes(item[k]));
+}
+function moveDisclosure(movers, items, scannedAt) {
+  if (!Array.isArray(items)) return null;
+  const byTicker = new Map(movers.map(c => [c.ticker,c]));
+  const matches = new Map();
+  for (const item of items) {
+    const c = byTicker.get(item?.ticker);
+    if (!c || item.name !== c.name || item.type !== "disclosure" || item.sourceFeed !== "newsweb" ||
+        item.publisher !== "Oslo NewsWeb" || item.sourceDomain !== "newsweb.oslobors.no" ||
+        item.identityTier !== "issuer_verified" || item.match !== "issuer_code" || item.relevance !== "strong" ||
+        item.sourceIssuer !== c.ticker.slice(0,-3) || !publicMoveRecord(item) ||
+        item.routine || item.duplicate || item.duplicateOf ||
+        typeof item.headline !== "string" || !item.headline.trim() || typeof item.url !== "string" ||
+        !/^https:\/\/newsweb\.oslobors\.no\/message\/\d+$/.test(item.url)) continue;
+    const time = moveTime(item.published);
+    if (!Number.isFinite(time) || time > moveTime(scannedAt) || time > moveTime(c.priceObservedAt)) continue;
+    const local = Object.fromEntries(osloClock.formatToParts(time).map(p => [p.type,p.value]));
+    const date = [local.year,local.month,local.day].join("-");
+    if (date !== c.date || [local.hour,local.minute,local.second].join(":") > "16:25:00") continue;
+    if (!matches.has(c) || matches.get(c).published < item.published) matches.set(c,item);
+  }
+  const row = movers.find(c => matches.has(c));
+  return row ? {row, item:matches.get(row)} : null;
+}
+
+function renderMove(d, rows) {
+  const sample = moveSample(d,rows);
+  const primary = sample.find(c => c.changePct !== 0);
+  const title = $("sw2-headline"), lede = $("sw2-lede"), extra = $("move-update"), action = $("move-search");
+  if (!primary || !extra || !action) return false;
+  const oslo = sample.filter(c => c.exchange === "Oslo" && c.currency === "NOK" && /^[A-Z0-9-]+\.OL$/.test(c.ticker) && c.changePct !== 0);
+  function show(c, item) {
+    const venue = sample.filter(p => p !== c && p.exchange === c.exchange && p.currency === c.currency && p.previous.date === c.previous.date);
+    const peers = venue.filter(p => c.sector && !["Original ten", "Unclassified"].includes(c.sector) && p.sector === c.sector);
+    const group = peers.length >= 3 ? peers : venue;
+    const midpoint = median(group.map(x => x.changePct));
+    const gap = c.changePct - midpoint;
+    title.innerHTML = `<a href="${companyUrl(c.ticker)}">${esc(c.name)}</a> <span data-trend="${c.changePct > 0 ? "up" : "down"}">${pct(c.changePct,2)}</span>`;
+    const set = group === peers ? "sector peers" : "other stocks";
+    const direction = gap > 0 ? "above" : "below";
+    const difference = Math.abs(gap) < 0.005 ? "Matched" :
+      `<b>${nf(Math.abs(gap),2)} percentage points</b> ${direction}`;
+    const comparison = group.length >= 3 ?
+      `${difference} the median (${pct(midpoint,2)}) of ${group.length} ${set} tracked in ${esc(c.exchange)}.` :
+      "Too few matching stocks for a local comparison.";
+    const volume = num(c.volume) > 0 && num(c.medianVolume) > 0 && num(c.rvol) > 0 &&
+      Math.abs(c.volume / c.medianVolume - c.rvol) <= 0.01;
+    const volumeText = volume ? `Volume <b>${nf(c.rvol,2)}×</b> its 20-session median` : "Volume comparison unavailable";
+    const market = group === peers ?
+      `${esc(c.exchange)} sample (${venue.length} others) <b>${pct(median(venue.map(x => x.changePct)),2)}</b> · ` : "";
+    lede.innerHTML = comparison + '<span class="move-context">' + market + volumeText + '</span>';
+    extra.innerHTML = item ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.headline)} ↗</a>
+      <small>Oslo NewsWeb · ${day(item.published)} ${esc(item.published.slice(11,16))} UTC · Cause unconfirmed</small>` : "";
+  }
+  let match = publicMoveRecord(d.news) && moveDisclosure(oslo,d.news.items,d.signals.generated);
+  const initial = match?.row === primary ? match.item : null;
+  show(primary, initial);
+  let showingUpdate = false;
+  const label = () => showingUpdate ? "Back to largest move" : "Find a move with an Oslo issuer update";
+  const month = primary.date.slice(0,7);
+  action.disabled = false;
+  action.hidden = !oslo.length || match?.row === primary;
+  action.textContent = label();
+  async function search() {
+    if (action.disabled) return;
+    if (!match) {
+      action.disabled = true;
+      action.textContent = "Checking Oslo disclosures…";
+      const archive = await load("data/news-store/" + month + ".json");
+      if (action.onclick !== search) return;
+      action.disabled = false;
+      const valid = publicMoveRecord(archive) && archive.month === month && Array.isArray(archive.items);
+      if (valid) match = moveDisclosure(oslo,archive.items,d.signals.generated);
+      if (!match) {
+        extra.textContent = valid ? "No match in the Oslo archive for that date through 16:25 Oslo time." : "Oslo archive unavailable.";
+        action.textContent = valid ? label() : "Retry Oslo search";
+        action.hidden = valid;
+        return;
+      }
+    }
+    showingUpdate = !showingUpdate;
+    if (showingUpdate) show(match.row,match.item);
+    else show(primary);
+    action.textContent = label();
+  }
+  action.onclick = search;
+  return true;
+}
+
 // Count only admitted registry listing IDs, never a coverage-service denominator or scan-only symbol.
 function registryIds(d) {
   const parts = [d.listing?.records, d.grid?.records];
@@ -225,6 +357,11 @@ function renderHero(d) {
   const s = Array.isArray(d.signals?.companies) ? d.signals : null;
   const rows = s ? compared(s) : [];
   const session = sessionDate(s);
+  if ($("move-search")) {
+    $("move-search").onclick = null;
+    $("move-search").hidden = true;
+    $("move-update").textContent = "";
+  }
   overviewKpis(d, rows, s);
   renderSession(rows, session);
   const fresh = $("sw2-fresh");
@@ -239,18 +376,16 @@ function renderHero(d) {
   const up = rows.filter(c => c.changePct > 0).length, down = rows.filter(c => c.changePct < 0).length;
   const flat = rows.length - up - down;
   const w = n => (n / rows.length * 100).toFixed(2);
-  const med = median(rows.map(c => c.changePct));
-  const secs = sectorStats(rows).filter(x => x.n >= 3);
+
   const retained = rows.filter(c => c.priceStatus === "retained").length;
   const sameDay = session === new Date().toISOString().slice(0,10);
   const label = validSession(s.marketComparisonDate) ? sessionLabel(s, session) : "Price scan · " + longDay(session);
   $("sw2-date").textContent = sameDay ? label : "Last available · " + longDay(session);
-  $("sw2-headline").textContent = down > up ? `${down} of ${rows.length} stocks fell` :
-    up > down ? `${up} of ${rows.length} stocks rose` : "Equal numbers rose and fell";
-  const lead = secs[0], lag = secs.at(-1);
-  $("sw2-lede").innerHTML = `Median move <b>${esc(pct(med, 2))}</b>.` +
-    (secs.length >= 2 && lead.med !== lag.med ?
-      ` By sector, <b>${esc(lead.sector)}</b> led (${pct(lead.med)}) and <b>${esc(lag.sector)}</b> lagged (${pct(lag.med)}).` : "");
+  if (!renderMove(d, rows)) {
+    $("sw2-headline").textContent = "Market breadth";
+    $("sw2-lede").textContent = "Median change " + pct(median(rows.map(c => c.changePct)), 2) +
+      " across " + nf(rows.length) + " comparable readings.";
+  }
   $("sw2-breadth").innerHTML = `<div class="sw2-bar" role="img" aria-label="${up} up, ${flat} unchanged, ${down} down"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
     + `<div class="sw2-bar-l"><span><b>${up}</b> up</span><span><b>${flat}</b> unchanged</span><span><b>${down}</b> down</span></div>`
     + `<p class="nk-source">${retained ? rows.length+" of "+s.companies.length+" scanned · "+nf(retained)+" retained reading"+(retained === 1 ? "" : "s")+" · " : ""}<a href="#data">How we count →</a></p>`;
