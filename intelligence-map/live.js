@@ -213,6 +213,42 @@
     data.compiled = graph.compiledOn;
   }
 
+  // This public pilot describes a dated subsidiary. Keep it separate
+  // from commercial links, assets, capacity and geographic endpoints.
+  function groupEvidence(data, doc) {
+    const safe = x => x && typeof x === 'object' && !Array.isArray(x) &&
+      ['private','privateLead','restricted','pending','unverified','candidate',
+       'reviewOnly','reviewRequired','needsReview','requiresReview','pendingReview','reviewCandidate','duplicate','blocked','requiresApproval']
+        .every(k => !(k in x) || x[k] === false) &&
+      ['public','approved','reviewed','publishable'].every(k => !(k in x) || x[k] === true) &&
+      (!('visibility' in x) || x.visibility === 'public') &&
+      !('status' in x || 'reviewStatus' in x || 'evidenceStatus' in x || 'duplicateOf' in x);
+    const day = x => typeof x === 'string' && DAY.test(x) && Number.isFinite(Date.parse(x)) &&
+      new Date(x).toISOString().slice(0,10) === x && Date.parse(x) <= Date.now();
+    const text = x => typeof x === 'string' && x.trim() !== '';
+    if (!data.directory || !safe(doc) || doc.schemaVersion !== 1 || !Array.isArray(doc.links)) return;
+    const groups = new Map(), seen = new Set();
+    for (const x of doc.links) {
+      // Only accept the existing Norwegian pilot, matching both registry ID and parent.
+      if (!safe(x) || x.ticker !== 'NHY.OL' || x.parent !== 'Norsk Hydro ASA' ||
+          !text(x.orgNumber) || !/^\d{9}$/.test(x.orgNumber) ||
+          x.identitySource !== 'https://virksomhet.brreg.no/nb/oppslag/enheter/'+x.orgNumber ||
+          !text(x.ownershipSource) || !/^https:\/\/www\.hydro\.com\/[^\s\\]+$/.test(x.ownershipSource) ||
+          !text(x.sourceLocator) || !text(x.subsidiary) || !text(x.parent) ||
+          !day(x.asOf) || !day(x.reviewedOn) || x.asOf > x.reviewedOn ||
+          !Number.isFinite(x.sharePct) || x.sharePct !== 100 || seen.has(x.orgNumber)) return;
+      const key = data.directory.ids.get(x.ticker);
+      const parent = data.records.find(r => r.id === key);
+      if (!parent || parent.kind !== 'listed' || parent.listing !== x.ticker ||
+          parent.name !== x.parent.replace(/ ASA$/, '') || parent.name === x.subsidiary) return;
+      seen.add(x.orgNumber);
+      if (!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push({name:x.subsidiary,org:x.orgNumber,asOf:x.asOf,reviewed:x.reviewedOn,
+        percent:x.sharePct,locator:x.sourceLocator,source:x.ownershipSource,registry:x.identitySource});
+    }
+    data.groupEvidence = groups;
+  }
+
   function note(p, r) {
     var foot = document.querySelector(".sourcefoot details");
     if (!foot) return;
@@ -238,12 +274,44 @@
 
   function start() {
     var i = 0;
+    function unavailable(required) {
+      const area = document.querySelector('.toolbar') || document.body.firstElementChild;
+      let box = document.getElementById('mapLoadNotice');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'mapLoadNotice';
+        box.setAttribute('role','alert');
+        area.before(box);
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = 'Reload map';
+        retry.onclick = () => window.location.reload();
+        box.append(required ? 'Map unavailable. A required script failed to load. ' :
+          'Some additional map layers could not load. ',retry);
+      }
+      if (required) {
+        box.firstChild.textContent = 'Map unavailable. A required script failed to load. ';
+        window.NORDL_MAP_READY = false;
+        document.body.classList.add('map-unavailable');
+        document.dispatchEvent(new Event('nordl-map-error'));
+      }
+    }
     (function next() {
       if (i >= files.length) { window.NORDL_MAP_READY = true; document.dispatchEvent(new Event("nordl-map-ready")); return; }
       var s = document.createElement("script");
       s.src = files[i++];
-      s.onload = next;
-      s.onerror = next;
+      const file = files[i-1].split('?')[0];
+      const required = ['map.js','activity-data.js','globe.js'].includes(file);
+      s.onload = () => {
+        if ((file === 'map.js' && typeof drawMap !== 'function') ||
+            (file === 'activity-data.js' && typeof NORDL_ACTIVITY === 'undefined') ||
+            (file === 'globe.js' && !document.getElementById('globeOverlay'))) return unavailable(true);
+        next();
+      };
+      s.onerror = () => {
+        unavailable(required);
+        if (!required) next();
+      };
       document.body.appendChild(s);
     })();
   }
@@ -254,7 +322,8 @@
     get("cboe-eod-closes-v1.json").catch(function () { return null; }),
     get("marketstack-closes-v1.json").catch(function () { return null; }),
     get("company-directory-v1.json").catch(() => null),
-    get("company-relationships.json").catch(() => null)
+    get("company-relationships.json").catch(() => null),
+    get("ownership-pilot-v1.json").catch(() => null)
   ]).then(function (r) {
     fill(r[0], r[2], "Cboe");
     fill(r[0], r[3], "Marketstack");
@@ -264,6 +333,7 @@
     window.NORDL_SYNC_MAP = data => {
       if (pair && r[4]) directory(data, r[4], pair.parsed, pair.raw);
       if (r[5]) disclosures(data, r[5]);
+      if (r[6]) groupEvidence(data, r[6]);
     };
     start();
     note(r[0], pair?.parsed);
