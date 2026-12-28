@@ -635,3 +635,11 @@ The 19:45 UTC public snapshot showed generation 52 with 561 companies, 536 liste
 The scan included 178 securities. Of 173 dated changes, 135 belonged to 23 December, 37 to 24 December and one to 19 November. The newest session with at least 30% of the dated sample was 23 December. The 101 up, 9 flat and 25 down figures are scoped to that date. Keep the 571 research reference cohort and legacy 521 target separate. No evidence that 568 represents distinct admitted companies in this snapshot.
 
 Next: DATA1 should expose both denominators, retain missing-source fallbacks and track these 12 gaps for DATA2: Aprila Bank, Elektrotim, Railway Metrics and Dynamics Sweden, Astor Enerji, Østasiatiske Kompagni, Auroora, AKVA, Lumi, Electrolux A, Mangold, Transtema and Nordisk Bergteknik B. Review existing work including history PR #642 before any collector change. MAP3 should make unlocated evidence reachable. For rollback revert only the BRAND5 documentation and opt-in audit increment.
+
+## 2026-12-28 · PLAN9 · Release and research checkpoint
+
+The [delivery plan](NORDL-CONSOLIDATED-DELIVERY-PLAN.md) now orders the commercial work after #656. The planning checkout is c47ddbe3. Main was 54c3102f at review. RELEASE6 combines six accepted candidates at 37601892. The combined tree matches the six merges and 28 expected paths. Check the current deployment and normal scan before counting the release as verified.
+
+The route inventory at the planning revision has 64 states covering 53 HTML files. This is a manifest check only. Verify rendered pages and the menu separately. Company research can route every issuer yet defer a whole pass. Test route membership, scan outcome, observation date and downstream publication independently. A later holiday hold cannot prove a filing service recovered.
+
+Next work is DATA4, AUTO1 on the integrated DATA3 baseline, BRAND9 and isolated TRADER1 paper tests. Recheck open history #642, shorts #641 and housing #643 before related work. No new source or activation is authorized here. Roll back this planning update by reverting its two document additions only.

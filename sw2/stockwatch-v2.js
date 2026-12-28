@@ -397,7 +397,14 @@ function renderHero(d) {
   fresh.lastElementChild.textContent = Number.isFinite(stamp) && stamp <= Date.now() ? "Scan " + new Date(stamp).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" : "Scan time unknown";
 }
 
-function latestCard(label, target, text, time, source) {
+function isBusinessReport(x) {
+  return x.type === "news" && x.identityTier === "named_reference" &&
+    NEWS_TYPES.some(([key]) => key !== "all" && key !== "disclosure" && key === x.category);
+}
+function latestCard(label, target, text, time, source, outlet = "session-latest") {
+  let href;
+  try { href = new URL(target).href; } catch { return; }
+  if (!safeUrl(href) || Array.from(document.querySelector(".session-wire").querySelectorAll("a")).some(a => a.href === href)) return;
   const a = document.createElement("a");
   a.href = target;
   if (safeUrl(target)) { a.target="_blank"; a.rel="noopener noreferrer"; }
@@ -406,7 +413,7 @@ function latestCard(label, target, text, time, source) {
   const title = document.createElement("span");
   title.textContent = text;
   a.append(meta, title);
-  $("session-latest").append(a);
+  $(outlet).append(a);
 }
 
 /* ---------- news: the hourly scan's archive plus every other tracked listing ---------- */
@@ -435,8 +442,10 @@ function renderNewsToday(d) {
   const companies = new Set(pool.map((x) => x.ticker)).size;
   $("sw2-news-note").textContent = `${nf(pool.length)} headlines and disclosures about ${nf(companies)} companies in the last ${day1.length >= 8 ? "24 hours" : "3 days"}, newest first. Weak name matches, routine notices and duplicates are hidden.`;
   const reports = pool.filter(x => x.type !== "disclosure");
-  const latest = reports.find(x => x.english || x.lang === "en") || reports[0];
-  if (latest) latestCard("Company news", latest.url, latest.english || latest.headline, latest.published, latest.publisher);
+  const selected = reports.filter(isBusinessReport);
+  const candidates = selected.length ? selected : reports;
+  const latest = candidates.find(x => x.english || x.lang === "en") || candidates[0];
+  if (latest) latestCard("Reported mention", latest.url, latest.english || latest.headline, latest.published, latest.publisher);
   if (!Array.isArray(d.news?.items) && !Array.isArray(d.newsU?.items)) {
     $("sw2-news-note").textContent = "News feeds unavailable. Check data health for coverage.";
     return;
@@ -899,8 +908,26 @@ function renderFilings(d) {
   const list = items.filter(x => safeUrl(x.url) && x.title && Date.parse(x.t) <= Date.now())
     .sort((a,b) => Date.parse(b.t) - Date.parse(a.t))
     .filter(x => !seen.has(x.url) && seen.add(x.url)).slice(0, 9);
-  const release = list.find(x => x.chip !== "Exchange notice") || list[0];
+  const shown = new Set(Array.from($("session-latest").querySelectorAll("a"), a => a.href));
+  const distinct = list.filter(x => !shown.has(x.url));
+  const release = distinct.find(x => x.chip !== "Exchange notice") || distinct[0];
   if (release) latestCard("Filing or notice", release.url, release.title, release.t, release.src);
+  // Reuse the reviewed sources above. Never create an additional network request.
+  const mentions = allNews(d).filter(x => isBusinessReport(x) && Date.parse(x.published) >= Date.now() - 72 * 36e5);
+  const companies = new Set(mentions.filter(x => shown.has(x.url)).map(x => x.ticker));
+  const wire = $("wire-more");
+  wire.replaceChildren();
+  for (const x of mentions) {
+    if (!x.ticker || companies.has(x.ticker)) continue;
+    companies.add(x.ticker);
+    latestCard("Reported mention", x.url, x.english || x.headline, x.published, x.publisher, "wire-more");
+    if (wire.childElementCount >= 4) break;
+  }
+  for (const row of distinct) {
+    if (row === release) continue;
+    latestCard(row.chip || "Filing", row.url, row.title, row.t, row.src, "wire-more");
+    if (wire.childElementCount >= 7) break;
+  }
   $("sw2-filings").innerHTML = list.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><span class="meta">${x.chip ? `<span class="nk-chip">${esc(x.chip)}</span>` : ""}${esc(x.src)} · ${esc(day(x.t))}${x.ticker ? ` · <a href="${companyUrl(x.ticker)}">${esc(x.ticker)}</a>` : ""}</span></li>`).join("")
     || '<li class="sw2-empty">No filings available right now.</li>';
 }

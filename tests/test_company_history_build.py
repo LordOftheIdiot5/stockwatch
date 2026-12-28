@@ -61,6 +61,145 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(len(run([dict(b,id=str(i)) for i in range(1001)],[])),1001)
 
 
+class SyncEvidence(unittest.TestCase):
+    def setUp(self):
+        import hashlib
+        from datetime import datetime, timezone
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+        self.addCleanup(sys.path.pop,0)
+        import company_history
+        self.module=company_history
+        self.now=datetime(2026,12,28,12,tzinfo=timezone.utc)
+        self.at="2026-12-28T10:00:00Z"
+        self.work=tempfile.TemporaryDirectory()
+        self.addCleanup(self.work.cleanup)
+        self.root=Path(self.work.name)
+        self.data=self.root/"data"
+        (self.data/"news-universe").mkdir(parents=True)
+        a=dict(id="A",kind="listed",name="Alpha",listingIds=["A","A2"],aliases=["Z","Alpha B"],members=["listing:XHEL:A"])
+        b=dict(id="unlisted:b",kind="unlisted",name="Beta",listingIds=[],members=["entity:NO:000123456"])
+        coverage=dict(total=2,generation=4,listed=1,unlisted=1)
+        self.directory=dict(generation=4,payloadHash="fixture",companies=[a,b],coverage=coverage)
+        self.reg=dict(generation=4,payloadHash="fixture",signed=True,companyCoverage=coverage,
+                      added=[dict(id=c['members'][0],kind=c['kind'],status='enabled',admittedGeneration=4)
+                             for c in (a,b)])
+        self.history=dict(generation=4,payloadHash="fixture",coverage={"A":{"review":"aging"},
+                          "unlisted:b":{"review":"missing"}})
+        self.put("../watchlist",dict(tickers=[dict(ticker="A",name="Alpha",onboarding="listing:XHEL:A")]))
+        self.put("signals",dict(generated=self.at,companies=[dict(ticker="A",name="Alpha",stories=[])]))
+        self.put("listing-coverage-v1",dict(records=[dict(id="A2",name="Alpha B",venue="Helsinki")]))
+        self.put("grid-listing-expansion-v1",dict(records=[]))
+        def digest(parts):return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+        self.query=dict(identity=digest(["Alpha B","Helsinki"]),status="complete",attempted=self.at,
+                        success=self.at,raw="never copy")
+        self.index=dict(generated=self.at,rotation=["A2","Z"],queries={"A2":self.query,"Z":self.query})
+        self.card=dict(id="b",aliases=["Beta"],onboarding="entity:NO:000123456")
+        self.put("unlisted-news-reviewed-n41",dict(companies=[self.card]))
+        self.outcome=dict(identity=digest(["entity:NO:000123456",["Beta"]]),
+                          status="no_usable_results_or_unconfirmed",lastAttempt=self.at,
+                          lastSuccess=self.at,freshNamedReferences=0,raw="never copy")
+        self.latest=dict(attemptedAt=self.at,coverage={"b":self.outcome})
+
+    def put(self,name,value):
+        (self.data/(name+".json")).write_text(json.dumps(value),encoding="utf8")
+
+    def snapshot(self):
+        self.put("unlisted-news-latest-n41",self.latest)
+        self.put("news-universe/index",self.index)
+        return self.module.sync_evidence(self.data,self.directory,self.reg,self.history,self.now)
+
+    def test_exact_classes_no_alias_or_inferred_success(self):
+        rows=self.snapshot()
+        self.assertEqual(set(rows),{"A","unlisted:b"})
+        self.assertEqual(rows["A"]["history"],"aging")
+        self.assertEqual(set(rows["A"]["primary"]),{"A"})
+        self.assertEqual(rows["A"]["primary"]["A"]["status"],"signal_observed")
+        self.assertNotIn("success",rows["A"]["primary"]["A"])
+        self.assertEqual(set(rows["A"]["rotating"]),{"A2"})
+        self.assertEqual(rows["A"]["rotating"]["A2"]["status"],"complete")
+        self.assertEqual(rows["unlisted:b"]["unlisted"]["status"],"no_usable_results")
+        self.assertEqual(rows["unlisted:b"]["unlisted"]["freshNamedReferences"],0)
+        self.assertNotIn("never copy",json.dumps(rows))
+
+    def test_previous_success_cannot_turn_a_deferral_into_a_zero(self):
+        self.outcome["status"]="provider_skipped_after_error"
+        self.query.update(status="retry",success="2026-12-26T10:00:00Z")
+        rows=self.snapshot()
+        self.assertEqual(rows["A"]["rotating"]["A2"]["status"],"retry")
+        unlisted=rows["unlisted:b"]["unlisted"]
+        self.assertEqual(unlisted["status"],"deferred")
+        self.assertNotIn("freshNamedReferences",unlisted)
+        self.assertEqual(unlisted["lastSuccess"],self.at)
+
+    def test_reject_stale_snapshot_and_conflicting_identity(self):
+        for obj,key,value in ((self.reg,"signed",False),(self.history,"generation",True),
+                              (self.directory,"payloadHash","stale")):
+            before=obj[key]
+            obj[key]=value
+            self.assertIsNone(self.snapshot())
+            obj[key]=before
+        self.query["identity"]="wrong"
+        self.outcome["identity"]="wrong"
+        self.put("signals",dict(generated=self.at,generation=3,payloadHash="old",
+                                companies=[dict(ticker="A",name="Alpha")]))
+        rows=self.snapshot()
+        self.assertEqual(rows["A"]["primary"]["A"]["status"],"missing")
+        self.assertEqual(rows["A"]["rotating"]["A2"]["status"],"missing")
+        self.assertEqual(rows["unlisted:b"]["unlisted"]["status"],"missing")
+
+    def test_unknown_zero_and_restricted_results_do_not_count(self):
+        del self.outcome["lastSuccess"]
+        self.query["reviewRequired"]=True
+        rows=self.snapshot()
+        self.assertEqual(rows["A"]["rotating"]["A2"]["status"],"missing")
+        self.assertEqual(rows["unlisted:b"]["unlisted"],{"status":"missing"})
+
+    def test_repeated_tickers_and_flagged_signals_cannot_prove_scan_success(self):
+        signal=dict(ticker="A",name="Alpha")
+        for companies in ([signal,signal],[dict(signal,private=True)],[dict(signal,name="Other")]):
+            self.put("signals",dict(generated=self.at,companies=companies))
+            self.assertEqual(self.snapshot()["A"]["primary"]["A"],{"status":"missing"})
+        self.history["coverage"]["A"]["review"]="private note"
+        self.assertIsNone(self.snapshot())
+
+    def test_bad_optional_input_preserves_unrelated_routes(self):
+        for rotation in (None, {}, "A2", [["A2"]], ["A2","A2"]):
+            self.index["rotation"]=rotation
+            rows=self.snapshot()
+            self.assertNotIn("rotating",rows["A"])
+            self.assertIn("primary",rows["A"])
+        self.index["rotation"]=["A2"]
+        self.put("grid-listing-expansion-v1",dict(records=[None]))
+        self.assertNotIn("rotating",self.snapshot()["A"])
+        self.put("signals",dict(generated=self.at,companies=[{},None]))
+        self.assertEqual(self.snapshot()["A"]["primary"]["A"],{"status":"missing"})
+        (self.data/"news-universe/index.json").write_text("bad",encoding="utf8")
+        self.assertEqual(self.module._optional_input(self.data/"news-universe/index.json",self.directory),{})
+
+    def test_optional_status_never_truncates_prior_evidence(self):
+        rows=self.snapshot()
+        full=self.module.with_sync(self.history,rows)
+        self.assertEqual(json.loads(full)["sync"],rows)
+        self.assertEqual(self.module.with_sync(self.history,rows,len(full)),full)
+        fallback=self.module.with_sync(self.history,rows,len(full)-1)
+        self.assertEqual(json.loads(fallback),self.history)
+        self.assertNotIn("sync",self.history)
+
+    def test_old_future_and_missing_results_stay_distinct(self):
+        self.query.update(success="2026-11-11T00:00:00Z",attempted="2026-11-11T00:00:00Z")
+        self.outcome.update(lastSuccess="2026-12-30T12:00:00Z")
+        rows=self.snapshot()
+        self.assertEqual(rows["A"]["rotating"]["A2"]["status"],"stale")
+        self.assertEqual(rows["unlisted:b"]["unlisted"]["status"],"missing")
+        self.latest={}
+        self.index={}
+        (self.root/"watchlist.json").unlink()
+        rows=self.snapshot()
+        self.assertEqual(rows["unlisted:b"]["unlisted"]["status"],"missing")
+        self.assertNotIn("primary",rows["A"])
+        self.assertNotIn("rotating",rows["A"])
+
+
 class IsolatedCompanyBuild(unittest.TestCase):
     def test_runpy_with_no_scripts_on_import_path(self):
         root = Path(__file__).resolve().parents[1]

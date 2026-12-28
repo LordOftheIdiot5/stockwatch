@@ -1,8 +1,8 @@
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, call, MagicMock
 from datetime import date
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 import esef_bulk_fundamentals as m
@@ -22,6 +22,125 @@ def report():
         "d":fact("Revenue",80),
         "e":fact("Revenue",500,segment="ext:Other"),
         "f":fact("Revenue",1,"2024-01-01T00:00:00/2025-01-01T00:00:00")}}
+class IndexRecoveryTests(unittest.TestCase):
+    today = date(2026, 12, 1)
+
+    def response(self, year, raw=b'{"included":[],"data":[]}'):
+        r = MagicMock()
+        r.__enter__.return_value = r
+        r.geturl.return_value = m.BASE + f"indexes/filings-{year}.json"
+        r.read.return_value = raw
+        return r
+
+    def test_both_indexes_recover_without_repeating_the_daily_claim_or_publication(self):
+        import io
+        from contextlib import redirect_stdout
+        prior = {"profiles":[{"issuerLei":LEI, "listingIds":["a"]}]}
+        trace = io.StringIO()
+        with patch.object(m, "urlopen", side_effect=[
+                URLError(TimeoutError("do not log")), self.response(2025),
+                ConnectionResetError(), ConnectionAbortedError(), self.response(2026)]) as get, \
+                patch.object(m.time, "sleep") as sleep, patch.object(m, "claim_day", return_value=True) as claim, \
+                patch.object(m, "reference_issuers", return_value={LEI:["a"]}) as refs, \
+                patch.object(m, "archive", return_value="fixture") as archive, \
+                patch.object(m, "save_pointer") as pointer, redirect_stdout(trace):
+            m.acquire("mock", prior, self.today, 25)
+        claim.assert_called_once_with("mock", self.today)
+        refs.assert_called_once_with("mock")
+        archive.assert_called_once()
+        pointer.assert_called_once_with("mock", "fixture")
+        self.assertEqual(archive.call_args.args[1]["newOrUpdatedIssuers"], 0)
+        self.assertEqual([x.args[0].full_url[-9:] for x in get.call_args_list],
+                         ["2025.json"] * 2 + ["2026.json"] * 3)
+        self.assertEqual(sleep.call_args_list, [call(1),call(1),call(2)])
+        self.assertNotIn("do not log",trace.getvalue())
+        self.assertIn("ESEF_INDEX",trace.getvalue())
+
+    def test_exhausted_second_index_never_advances_an_old_pointer(self):
+        from http.client import IncompleteRead
+        prior = {"profiles":[{"issuerLei":LEI, "listingIds":["a"]}], "acceptedIssuers":1}
+        with patch.object(m,"urlopen",side_effect=[self.response(2025)] + [IncompleteRead(b"")] * 3) as get, \
+                patch.object(m.time,"sleep") as sleep, patch.object(m,"claim_day",return_value=True) as claim, \
+                patch.object(m,"reference_issuers",return_value={LEI:["a"]}), \
+                patch.object(m,"archive") as archive, patch.object(m,"save_pointer") as pointer, \
+                patch("builtins.print") as output:
+            with self.assertRaises(IncompleteRead):
+                m.acquire("mock",prior,self.today,25)
+        self.assertEqual(get.call_count,4)
+        self.assertEqual(sleep.call_args_list,[call(1),call(2)])
+        claim.assert_called_once()
+        archive.assert_not_called()
+        pointer.assert_not_called()
+        self.assertNotIn("ESEF_BULK ",str(output.call_args_list))
+        self.assertIn("exhausted",str(output.call_args_list))
+
+    def test_no_retry_for_certificate_access_denial_http_or_invalid_input(self):
+        import ssl, socket
+        cases = [(URLError(ssl.SSLCertVerificationError()), URLError),
+                 (URLError(socket.gaierror(socket.EAI_NONAME, "permanent")), URLError),
+                 (URLError("unknown"), URLError), (self.response(2024), ValueError),
+                 (self.response(2025,b"malformed"),ValueError)]
+        for code in (401,403,429,503):
+            cases.append((HTTPError("hidden",code,"stop",{"Retry-After":"900"},None),HTTPError))
+        for failure, expected in cases:
+            with self.subTest(failure=type(failure)), patch.object(m,"urlopen",side_effect=[failure]) as get, \
+                    patch.object(m.time,"sleep") as sleep, patch("builtins.print") as output:
+                with self.assertRaises(expected):
+                    m.collect({},self.today)
+            get.assert_called_once()
+            sleep.assert_not_called()
+            self.assertNotIn("hidden",str(output.call_args_list))
+
+    def test_expired_budget_never_starts_another_attempt(self):
+        with patch.object(m.time, "monotonic", side_effect=[0, 0, 179]), \
+                patch.object(m, "urlopen", side_effect=TimeoutError()) as get, \
+                patch.object(m.time, "sleep") as sleep, patch("builtins.print"):
+            with self.assertRaises(TimeoutError):
+                m.collect({},self.today)
+        get.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_oversized_input_is_not_retried(self):
+        with patch.object(m, "LIMIT", 4), patch.object(m, "urlopen", return_value=self.response(2025)) as get, \
+                patch.object(m.time, "sleep") as sleep, patch("builtins.print"):
+            with self.assertRaisesRegex(ValueError, "source size"):
+                m.collect({},self.today)
+        get.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_inactive_or_already_claimed_never_reenters_index(self):
+        prior = {"asOf":"2026-11-30","acceptedIssuers":1}
+        for change in ({"runStatus":"access_denied"},{"retryNotBefore":"2026-12-02"},
+                       {"asOf":"2026-12-01"},{}):
+            with self.subTest(change=change), patch.object(m,"claim_day",return_value=False) as claim, \
+                    patch.object(m,"urlopen") as get, patch.object(m,"archive") as archive, \
+                    patch.object(m,"save_pointer") as pointer, patch("builtins.print") as output:
+                m.acquire("mock",dict(prior,**change),self.today,25)
+            self.assertEqual(claim.call_count,0 if change else 1)
+            get.assert_not_called()
+            archive.assert_not_called()
+            pointer.assert_not_called()
+            self.assertIn("ESEF_HOLD",str(output.call_args_list))
+
+    def test_not_found_is_skipped_without_retry(self):
+        with patch.object(m,"urlopen",side_effect=[
+                HTTPError("",404,"no such index",{},None),self.response(2026)]) as get, \
+                patch.object(m.time,"sleep") as sleep, patch("builtins.print") as output:
+            self.assertEqual(m.collect({},self.today)["attemptedIssuers"],0)
+        self.assertIn("status=skipped reason=http_404",str(output.call_args_list))
+        self.assertEqual(get.call_count,2)
+        sleep.assert_not_called()
+
+    def test_shared_time_budget_limits_socket_timeout_and_rejects_late_response(self):
+        with patch.object(m.time,"monotonic",side_effect=[0,0,20,179,181]), \
+                patch.object(m,"urlopen",side_effect=[self.response(2025),self.response(2026)]) as get, \
+                patch.object(m.time,"sleep") as sleep, patch("builtins.print"):
+            with self.assertRaises(TimeoutError):
+                m.collect({},self.today)
+        self.assertEqual([x.kwargs["timeout"] for x in get.call_args_list],[45,1])
+        sleep.assert_not_called()
+
+
 class ESEFTests(unittest.TestCase):
     def test_extract_period_and_dimensions(self):
         r=m.extract(report(),F)

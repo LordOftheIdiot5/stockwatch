@@ -7,6 +7,10 @@ body.embed .content{margin:0;padding:0}
 body.embed .market-head{display:block;margin:0}
 /* The facility directory is long; it stays on the full map. Phones also leave the industry panel there. */
 body.embed #facilityDirectory{display:none}
+/* The parent owns the viewport. Keep secondary tools and attribution scrollable. */
+body.home.embed .mapwrap.globe-mode{height:clamp(335px,calc(100vh - 200px),640px)}
+body.embed .shell,body.embed .content{min-width:0}
+body.embed .sourcefoot{overflow-wrap:anywhere}
 @media (max-width:760px){body.embed #industryPanel{display:none}}
 </style><link rel="stylesheet" href="map.css"></head><body class="home embed" data-home="/" data-intel="/intelligence-map/">
 <header class="top"><button id="navToggle" class="nav-toggle" aria-controls="mainNav" aria-expanded="false" aria-label="Show navigation">☰</button><div class="topcrumb"><span>Stockwatch</span><span class="crumb-sep">/</span><b>Today</b></div><a class="mobile-intel" href="/intelligence-map/">Intelligence Map ↗</a></header>
@@ -37,8 +41,4 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </pre></details></footer></main></div>
-<script src="live.js" data-scripts="map.js activity-data.js globe.js facility-data.js facility-directory.js"></script><script>
-/* Tell the Today page how tall the globe view is (same origin only). */
-(function(){if(window.parent===window)return;var last=0;function send(){var h=Math.ceil(document.documentElement.scrollHeight);if(h!==last){last=h;window.parent.postMessage({nordlGlobeHeight:h},location.origin)}}
-if('ResizeObserver'in window)new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);send()})();
-</script></body></html>
+<script src="live.js" data-scripts="map.js activity-data.js globe.js facility-data.js facility-directory.js"></script></body></html>

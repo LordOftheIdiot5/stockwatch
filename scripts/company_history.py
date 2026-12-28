@@ -70,6 +70,18 @@ def registry_facts(company, record, today):
     return result
 
 
+def _optional_input(path, directory):
+    try:
+        source = json.loads(path.read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(source, dict):
+        return {}
+    if ("generation" in source or "payloadHash" in source) and not same_snapshot(directory, source):
+        return {}
+    return source
+
+
 def evidence(data, directory, groups, references, last_issuer, today):
     """Only reuse the public build inputs. Re-evaluate the entire directory on every build."""
     def read(name):
@@ -78,7 +90,7 @@ def evidence(data, directory, groups, references, last_issuer, today):
 
     companies = {c['id']: c for c in directory['companies']}
     facts = {key: {} for key in companies}
-    official = read('news-universe/index').get('official') or {}
+    official = _optional_input(data / 'news-universe/index.json', directory).get('official') or {}
     if same_snapshot(directory, official) and isinstance(official.get('records'), dict):
         for key, company in companies.items():
             entry = registry_facts(company, official['records'].get(key), today)
@@ -651,6 +663,145 @@ def _directory(data):
     return directory, reg
 
 
+def sync_evidence(data, directory, registry, history, now):
+    """Report published routing and outcomes, never downstream delivery or source rights."""
+    from news_universe import admission_order, universe
+
+    if not same_snapshot(directory, history) or admission_order(directory, registry) is None:
+        return None
+    companies = directory["companies"]
+    members = {member for c in companies for member in c.get("members", [])}
+    if members != {r["id"] for r in registry.get("added", []) if r.get("status") == "enabled"}:
+        return None
+
+    def read(path):
+        # Legacy scan envelopes without generations still require exact keys
+        # and the same query fingerprint as the writer for individual outcomes.
+        return _optional_input(data / path, directory)
+
+    def unique(rows, field):
+        found = {}
+        for row in rows if isinstance(rows, list) else ():
+            if isinstance(row, dict) and isinstance(row.get(field), str):
+                key = row[field]
+                found[key] = row if key not in found else None
+        return found
+
+    def stamp(raw, end):
+        value = _instant(raw)
+        return value if value and len(raw) > 10 and value <= end else None
+
+    def observed(status, at):
+        # Use the same seven-day window as the public news projection.
+        if (now.date() - at.date()).days >= 7:
+            status = "stale"
+        return dict(status=status, at=at.isoformat().replace("+00:00", "Z"))
+
+    def outcome(row, identity, generated, private_company=False):
+        missing = {"status": "missing"}
+        if not generated or not isinstance(row, dict) or row.get("identity") != hashlib.sha256(
+                json.dumps(identity).encode()).hexdigest():
+            return missing
+        state = row.get("status")
+        if _excluded({k:v for k,v in row.items() if k != "status"}):
+            return missing
+        if not private_company:
+            attempted = stamp(row.get("attempted"), generated)
+            if (not attempted or state not in ("complete", "retry", "needs_search_alias")
+                    or state == "complete" and stamp(row.get("success"), attempted) != attempted):
+                return missing
+            return observed(state, attempted)
+        states = {"provider_skipped_after_error": "deferred", "queued": "queued",
+                  "provider_http_error": "retry", "unconfirmed": "retry",
+                  "named_references_observed": "complete", "no_usable_results_or_unconfirmed": "complete"}
+        if not isinstance(state, str) or state not in states:
+            return missing
+        result = observed(states[state], generated)
+        success = stamp(row.get("lastSuccess"), generated)
+        if states[state] == "complete":
+            count = row.get("freshNamedReferences")
+            if (success != generated or stamp(row.get("lastAttempt"), generated) != generated
+                    or type(count) is not int or count < 0):
+                return missing
+            if result["status"] == "complete":
+                if state == "no_usable_results_or_unconfirmed":
+                    if count:
+                        return missing
+                    result["status"] = "no_usable_results"
+                result["freshNamedReferences"] = count
+        elif success:
+            result["lastSuccess"] = success.isoformat().replace("+00:00", "Z")
+        return result
+
+    watch = unique(read("../watchlist.json").get("tickers"), "ticker")
+    signals = read("signals.json")
+    scanned = unique(signals.get("companies"), "ticker")
+    scan_time = stamp(signals.get("generated"), now)
+    index = read("news-universe/index.json")
+    generated = stamp(index.get("generated"), now)
+    rotation = index.get("rotation")
+    rotating = set(rotation) if isinstance(rotation, list) and all(isinstance(k, str) for k in rotation) else set()
+    if rotating and len(rotating) != len(rotation):
+        rotating.clear()
+    queries = index.get("queries", {})
+    try:
+        pool = {entry["id"]: entry for entry in universe(data.parent) if entry["id"] in rotating}
+    except (KeyError, AttributeError, TypeError, ValueError):
+        pool = {}  # no routing claim when the underlying inventory is invalid
+    profiles = unique(read("unlisted-news-reviewed-n41.json").get("companies"), "id")
+    latest = read("unlisted-news-latest-n41.json")
+    attempted = stamp(latest.get("attemptedAt"), now)
+    coverage = latest.get("coverage", {})
+    result = {}
+    for c in companies:
+        key = c["id"]
+        review = history["coverage"][key]["review"]
+        if review not in ("missing", "aging", "recent"):
+            return None
+        row = result[key] = {"history": review}
+
+        def matches(entry):
+            if not entry or (entry.get("onboarding") and entry["onboarding"] not in c.get("members", [])):
+                return False
+            labels = [c.get("name"), *c.get("aliases", [])]
+            aliases = entry.get("aliases", [])
+            return (isinstance(entry.get("name"), str) and entry["name"] in labels
+                    or isinstance(aliases, list) and any(isinstance(v, str) and v in labels for v in aliases))
+
+        if c["kind"] == "unlisted":
+            ident = key.removeprefix("unlisted:")
+            profile = profiles.get(ident)
+            if key.startswith("unlisted:") and matches(profile):
+                identity = [profile.get("onboarding"), profile.get("aliases")]
+                record = coverage.get(ident) if isinstance(coverage, dict) else None
+                row["unlisted"] = outcome(record, identity, attempted, True)
+            continue
+        for lid in c["listingIds"]:
+            ticker = watch.get(lid)
+            if matches(ticker):
+                # Primary searches have only an aggregate receipt. A signal
+                # row is evidence of a scan, not a successful news request.
+                signal = scanned.get(lid)
+                matched = (scan_time and signal and not _excluded(signal) and ticker.get("name")
+                           and ticker["name"] == signal.get("name"))
+                row.setdefault("primary", {})[lid] = (
+                    observed("signal_observed", scan_time) if matched else {"status": "missing"})
+            if matches(pool.get(lid)):
+                identity = [pool[lid]["name"], pool[lid]["venue"]]
+                record = queries.get(lid) if isinstance(queries, dict) else None
+                row.setdefault("rotating", {})[lid] = outcome(record, identity, generated)
+    return result
+
+
+def with_sync(history, status, limit=1_499_000):
+    """Optional metadata must never displace company history or produce a partial directory."""
+    if status is not None:
+        candidate = json.dumps(dict(history, sync=status), sort_keys=True, separators=(',', ':')) + '\n'
+        if len(candidate) <= limit:
+            return candidate
+    return json.dumps(history, sort_keys=True, separators=(',', ':')) + '\n'
+
+
 def publish(out):
     data = out / 'data'
     directory, reg = _directory(data)
@@ -672,4 +823,7 @@ def publish(out):
     else:
         del result['coverage']
         payload = json.dumps(result, sort_keys=True, separators=(',', ':')) + '\n'
+    if 'coverage' in result:
+        status = sync_evidence(data, directory, reg, result, datetime.now(timezone.utc))
+        payload = with_sync(result, status)
     path.write_bytes(payload.encode('utf8'))
