@@ -22,7 +22,20 @@ function render(data){
  if(!Number.isInteger(s.listings)||s.listings<1||s.datedPrice+s.missingPrice!==s.listings)
   throw Error('Incomplete coverage accounting');
  root.replaceChildren();
- const status=text('p','Comparison date '+(data.comparisonDate||'unavailable')+' · weekday UTC estimate, not a venue-specific official close.','sw-meta');
+ const method=data.basis&&data.comparisonMethod||'Legacy report. Session method unverified.';
+ const status=text('p','Comparison date '+(data.comparisonDate||'unavailable')+' · '+method,'sw-meta');
+ const p=data.populations;
+ if(p){
+  if(p.scannerInBaseline!==s.monitored||p.scannerInBaseline+p.onboardingExcluded!==p.scanner||
+     (p.expandedDirectory!=null&&p.expandedDirectory!==s.listings+p.onboardingExcluded+p.gridAdditions))
+   throw Error('Inconsistent listing populations');
+  status.append(text('span',' Scan '+data.generated+' covered '+integer(p.scanner)+' listings ('+
+   integer(p.scannerInBaseline)+' in the baseline and '+integer(p.onboardingExcluded)+' added separately). '+
+   integer(p.scannerRetained)+' retained quotes and '+integer(p.scannerUnavailable)+' unavailable scanner rows. '+
+   (p.expandedDirectory==null?'Expanded directory count unavailable.':
+    'The directory includes '+integer(p.expandedDirectory)+' listings including '+integer(p.gridAdditions)+' grid additions.')+
+   ' The price counts below cover only the '+integer(s.listings)+' baseline listings.'));
+ }
  const grid=text('div','','sw105-summary');
  append(grid,
   card('Research listings',s.listings,'Target: every exchange trading session'),

@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone, date
 from pathlib import Path
 
+import price_freshness as freshness
 from price_freshness import SESSION_BASIS, comparison_date, price_quality, completed_quality, coverage_date
 from source_entitlements_v102 import validate as validate_entitlements
 
@@ -28,7 +29,14 @@ def date_value(value):
     return d.isoformat() if d.isoformat() == value else None
 
 
-def build(coverage, signals, health, entitlements):
+def distinct(values):
+    if (not isinstance(values,list) or any(not isinstance(v,str) or not v or v.strip()!=v for v in values)
+            or len(values)!=len(set(values))):
+        raise ValueError("Invalid or duplicate population IDs")
+    return set(values)
+
+
+def build(coverage, signals, health, entitlements, *, grid=None):
     if (not isinstance(coverage, dict) or coverage.get("schemaVersion") != 1
             or not isinstance(coverage.get("records"), list)
             or not isinstance(signals, dict) or not isinstance(signals.get("companies"), list)
@@ -53,16 +61,48 @@ def build(coverage, signals, health, entitlements):
     if price_health.get("basis") not in (None, SESSION_BASIS):
         raise ValueError("Unknown price coverage basis")
     venue_check = price_health.get("basis") == SESSION_BASIS
+    if health.get("latestScan", signals["generated"]) != signals["generated"]:
+        raise ValueError("Source health belongs to another scan")
+    version = signals.get("venueCalendar")
+    if (version != price_health.get("calendarVersion") or
+            version is not None and (not venue_check or version != getattr(freshness,"CALENDAR_VERSION",None))):
+        raise ValueError("Unsupported or inconsistent venue calendar")
+    if venue_check and hasattr(freshness,"calendar_enabled") and freshness.calendar_enabled(signals) != bool(version):
+        raise ValueError("Ambiguous venue calendar")
     target = coverage_date(signals, scan_timestamp) if venue_check else comparison_date(scan_timestamp)
 
     def quality_for(row):
-        return completed_quality(row, target, scan_timestamp) if venue_check else price_quality(row, target)
+        if not venue_check:
+            return price_quality(row, target)
+        if hasattr(freshness,"calendar_enabled"):
+            return completed_quality(row,target,scan_timestamp,calendar=bool(version))
+        return completed_quality(row,target,scan_timestamp)
+
+    method = ("Venue majority at scan time with limited December 2026 cash market exceptions" if version
+              else "Venue majority at scan time using weekdays only" if venue_check
+              else "Legacy UTC weekday comparison at 22:00")
+    if venue_check:
+        method += ". Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading"
 
     if price_health.get("comparisonDate") != target:
         raise ValueError("Source quality day differs from directory scan day")
 
     # Companies added through onboarding are scanned but sit outside this reviewed cohort.
-    onboarded = set(coverage.get("onboardingExcluded") or [])
+    baseline = distinct([r["id"] for r in records])
+    onboarded = distinct(coverage.get("onboardingExcluded",[]))
+    scanner = distinct([r.get("ticker") for r in signals["companies"]])
+    if baseline & onboarded or not onboarded <= scanner:
+        raise ValueError("Invalid onboarding population")
+    extra = None
+    if grid is not None:
+        if (not isinstance(grid,dict) or grid.get("schemaVersion")!=1 or
+                grid.get("baselineInventory")!="data/listing-coverage-v1.json" or
+                grid.get("baselineCount")!=len(records) or not isinstance(grid.get("records"),list)
+                or not date_value(grid.get("reviewed")) or grid["reviewed"]>scan_timestamp.date().isoformat()):
+            raise ValueError("Grid baseline or review date mismatch")
+        extra = distinct([r.get("id") if isinstance(r,dict) else None for r in grid["records"]])
+        if extra & (baseline | onboarded):
+            raise ValueError("Grid population overlaps other listings")
     scanned = [r for r in signals["companies"] if r.get("ticker") not in onboarded]
     quote_by_id = {r["ticker"]: r for r in scanned if r.get("ticker")}
     if len(quote_by_id) != len(scanned):
@@ -172,7 +212,17 @@ def build(coverage, signals, health, entitlements):
         "generated": signals["generated"],
         "comparisonDate": target,
         "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
-        "comparisonMethod": "Conservative UTC weekday cutoff; exchange-specific holiday/session and true official EOD certification require separate evidence",
+        "comparisonMethod": method + ". The comparison date is an estimate, not a certified close.",
+        "basis": price_health.get("basis") or "legacy-utc",
+        "calendarVersion": version,
+        "populations": {
+            "scanner": len(scanner), "scannerInBaseline": len(scanned),
+            "onboardingExcluded": len(onboarded),
+            "scannerRetained": sum(r.get("priceStatus")=="retained" for r in signals["companies"]),
+            "scannerUnavailable": sum(quality_for(r)=="unavailable" for r in signals["companies"]),
+            "gridAdditions": len(extra) if extra is not None else None,
+            "expandedDirectory": len(records)+len(onboarded)+len(extra) if extra is not None else None,
+        },
         "summary": {
             "listings": counts["listings"],
             "datedPrice": counts["datedPrice"],
@@ -232,7 +282,8 @@ def main():
         read("data/listing-coverage-v1.json"),
         read("data/signals.json"),
         read("data/source-health.json"),
-        read("scripts/source_entitlements_v102.json")
+        read("scripts/source_entitlements_v102.json"),
+        grid=read("data/grid-listing-expansion-v1.json") if (ROOT/"data/grid-listing-expansion-v1.json").is_file() else None
     )
     for path, obj in ((args.out, summary), (args.queue, queue)):
         path.parent.mkdir(parents=True, exist_ok=True)
