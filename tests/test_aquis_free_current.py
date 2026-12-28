@@ -7,6 +7,24 @@ NOW=datetime(2026,12,2,12,tzinfo=timezone.utc)
 ID="ref:XHEL:EX"
 ROW={"listingId":ID,"isin":"FI0009000681","mic":"XHEL","currency":"EUR","executionMic":"AQEU","kind":"alternate_venue_last_continuous_trade","price":"4.50000","date":"2026-12-01","tradeTime":"2026-12-01T15:00:00+00:00","publicationTime":"2026-12-01T15:00:01+00:00"}
 class Free(unittest.TestCase):
+ def test_nordic_january_trades_follow_each_listing_calendar(self):
+  # The OTH partition can contain both open and closed venues on one date.
+  for mic in ("XOSL","XCSE","XSTO","XHEL"):
+   ident=f"ref:{mic}:EX"
+   for day in (1,4,6,7):
+    with self.subTest(mic=mic,day=day):
+     stamp=f"2027-01-{day:02d}"
+     row=dict(ROW,listingId=ident,mic=mic,currency=a.CCY[mic],date=stamp,
+              tradeTime=stamp+"T12:00:00+00:00",publicationTime=stamp+"T12:00:01+00:00")
+     now=datetime(2027,1,day+1,10,tzinfo=timezone.utc)
+     known={ident:{"mic":mic}}
+     if day==1 or (day==6 and mic in {"XSTO","XHEL"}):
+      with self.assertRaisesRegex(ValueError,"closed session"):
+       a.project([row],known,now)
+     else:
+      doc=a.project([row],known,now)
+      self.assertEqual(doc["rows"][0]["listingId"],ident)
+      self.assertFalse(doc["rows"][0]["officialClose"])
  def test_scope(self):
   d=a.project([ROW],{ID:{"mic":"XHEL"}},NOW)
   self.assertEqual(d["rows"][0]["price"],"4.50000")

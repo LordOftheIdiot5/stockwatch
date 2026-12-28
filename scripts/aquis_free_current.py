@@ -14,7 +14,8 @@ from price_freshness import session_day
 
 # Reviewed venue exceptions only. Unknown calendars still exclude weekends.
 VENUES={"XETR":"XETRA","XPAR":"Paris","XAMS":"Amsterdam","XBRU":"Brussels",
-        "XLIS":"Lisbon","XDUB":"Irish"}
+        "XLIS":"Lisbon","XDUB":"Irish",
+        "XOSL":"Oslo","XCSE":"Copenhagen","XHEL":"Helsinki","XSTO":"Stockholm"}
 KEY="aquis-current/v1/latest.json"
 TERMS="https://www.aquis.eu/markets/statistics"
 QA="https://www.esma.europa.eu/publications-data/questions-answers/1553"
