@@ -108,6 +108,136 @@ class ArchiveTests(unittest.TestCase):
             client.get_object.assert_not_called()
 
 
+class StoredEvidenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from listing_identity_r2 import private_inputs
+        cls.directory, cls.listings, _ = private_inputs(archive.ROOT)
+        cls.data = archive.ROOT / "data"
+        cls.raw = (cls.data / "fundamentals-esef-v1.json").read_bytes()
+        cls.doc = json.loads(cls.raw)
+        cls.index = json.loads((cls.data / "news-store/index.json").read_bytes())
+        cls.today = max(archive._evidence_time(d["generated"]).date()
+                        for d in (cls.doc, cls.index)).isoformat()
+
+    def commercial(self):
+        return archive.commercial_snapshot(self.directory, self.listings, self.data, self.today)
+
+    def test_filing_inventory_and_cutoff(self):
+        import hashlib
+        from financial_history import esef_history_coverage
+        with patch("financial_history.esef_history_coverage", wraps=esef_history_coverage) as audit:
+            rows, result = archive.annual_history_evidence(self.raw, self.today)
+        audit.assert_called_once_with(as_of=self.doc["asOf"], statements=self.doc["companies"])
+        self.assertEqual(rows, self.doc["companies"])
+        self.assertEqual(set(result), {"status","asOf","generated","sha256","counts"})
+        self.assertEqual(result["sha256"], hashlib.sha256(self.raw).hexdigest())
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["asOf"], self.doc["asOf"])
+        self.assertNotIn(rows[0]["issuerLei"], str(result))
+        self.assertTrue(all(type(v) is int and v >= 0 for v in result["counts"].values()))
+        if result["generated"] == "2026-12-27T09:18:53Z":
+            self.assertEqual([result["counts"][k] for k in ("issuer_periods","filing_receipts",
+                "listing_references","reported_facts","withheld_rows","revised_periods",
+                "adjacent_period_pairs","reviewed_pairs")], [190,218,196,1676,18,27,0,0])
+
+    def test_invalid_or_future_filing_snapshot(self):
+        for delta in (dict(schemaVersion=True),dict(dataset="other"),dict(source="untrusted"),
+                      dict(generated="2999-01-01T00:00:00Z"),dict(asOf="9999-12-31"),
+                      dict(companies=[]),dict(coverage=dict(self.doc["coverage"],listings=-1))):
+            with self.assertRaises(ValueError):
+                archive.annual_history_evidence(archive.payload(dict(self.doc,**delta)),self.today)
+
+    def test_invalid_analyzer_results_do_not_replace_the_filing_review(self):
+        for action in (dict(side_effect=RuntimeError("PRIVATE")),dict(return_value={"PRIVATE":1}),
+                       dict(return_value=dict.fromkeys(archive._ANNUAL_COUNTS,False))):
+            with patch("financial_history.esef_history_coverage",**action):
+                rows, source = archive.annual_history_evidence(self.raw,self.today)
+            self.assertEqual(rows, self.doc["companies"])
+            self.assertEqual(source, {"status":"unavailable"})
+
+    def test_commercial_replay_and_identity(self):
+        source, leads = self.commercial()
+        self.assertEqual((source,leads), self.commercial())
+        self.assertEqual(set(leads), {c["id"] for c in self.directory["companies"]})
+        self.assertEqual(source["archiveRows"], self.index["total"])
+        self.assertEqual(source["partitionCount"], len(self.index["months"]))
+        self.assertEqual(source["reviewLeads"], sum(map(len,leads.values())))
+        if self.index["generated"] == "2026-12-28T15:07:01+00:00" and self.directory["generation"] == 52:
+            self.assertEqual((source["archiveRows"],source["reviewLeads"],source["issuersWithLeads"]),
+                             (7300,21,12))
+            cadeler, = [x for x in leads["CDLR.OL"] if x["sourceUrl"].endswith("/689784")]
+            self.assertEqual(cadeler["topics"], ["customer","contract"])
+            self.assertFalse(cadeler["relationshipVerified"])
+            self.assertTrue(cadeler["reviewRequired"])
+            self.assertNotIn("counterparty", cadeler)
+
+    def test_invalid_index_and_partitions(self):
+        read = pathlib.Path.read_bytes
+        folder = self.data / "news-store"
+        def check(target, changes):
+            original = json.loads(read(target))
+            for change in changes:
+                def altered(path):
+                    return archive.payload(dict(original, **change)) if path == target else read(path)
+                with patch.object(pathlib.Path,"read_bytes",altered), self.assertRaises(ValueError):
+                    self.commercial()
+        months = self.index["months"]
+        check(folder/"index.json", [dict(total=0),dict(total=self.index["total"]+1),
+              dict(months=months*2),dict(generated="2999-01-01T00:00:00Z"),
+              dict(months=[dict(month="../bad",count=1)]),
+              dict(months=[dict(months[0],first="2000-01-01T00:00:00Z"),*months[1:]])])
+        target = folder/(months[-1]["month"]+".json")
+        check(target, [dict(month="bad"),dict(items=[])])
+        rows = json.loads(read(target))["items"]
+        later = archive._evidence_time(self.index["generated"]) + dt.timedelta(microseconds=1)
+        changes = [dict(id=""),dict(url="http://example.invalid"),dict(available=later.isoformat())]
+        if len(rows) > 1:
+            changes.append(dict(id=rows[1]["id"]))
+        with patch("relationship_discovery.commercial_review") as analyze:
+            check(target, [dict(items=[dict(rows[0], **change), *rows[1:]]) for change in changes])
+            analyze.assert_not_called()
+
+    def test_private_projection_and_verified_zero(self):
+        empty = {c["id"]:[] for c in self.directory["companies"]}
+        with patch("relationship_discovery.commercial_review",return_value=empty):
+            source, leads = self.commercial()
+            self.assertEqual((source["status"],source["reviewLeads"],leads),("ok",0,empty))
+        key = "TEST.OL"
+        pointer = dict(routeId=key, sourceIssuer="TEST", sourceUrl="https://newsweb.oslobors.no/message/123",
+                       topics=["customer"], published=STAMP, available=None,
+                       reviewRequired=True, relationshipVerified=False)
+        def projected(result):
+            with patch("relationship_discovery.commercial_review",return_value=result), \
+                    patch.object(archive,"_indexed_notices",return_value=(archive._evidence_time(STAMP),[],{})):
+                return archive.commercial_snapshot({"companies":[{"id":key}]}, [], self.data, self.today)
+        self.assertEqual(projected({key:[pointer]})[0]["reviewLeads"],1)
+        for delta in (dict(relationshipVerified=True),dict(reviewRequired=False),dict(available="2999-01-01T00:00:00Z"),
+                      dict(headline="PRIVATE"),dict(amount=10),dict(routeId="OTHER"),dict(topics=["private"])):
+            with self.assertRaises(ValueError):
+                projected({key:[dict(pointer, **delta)]})
+        with self.assertRaises(ValueError):
+            projected({})
+
+    def test_independent_failures_never_report_zero(self):
+        def offline(url):
+            raise TimeoutError("PRIVATE")
+        for failed, other, name in (("annualHistory","commercial","financial_history.esef_history_coverage"),
+                                    ("commercial","annualHistory","relationship_discovery.commercial_review")):
+            with patch(name, side_effect=RuntimeError("PRIVATE")), patch.object(archive,"store_discovery") as save:
+                status = archive.discover_private(None, archive.ROOT, dt.date.fromisoformat(self.today), offline)
+            obj = save.call_args.args[1]
+            self.assertEqual(status, "partial")
+            self.assertEqual(obj["sources"][failed], {"status":"unavailable"})
+            self.assertEqual(obj["sources"][other]["status"], "ok")
+            self.assertFalse(obj["publicPublication"])
+            self.assertNotIn("PRIVATE", str(obj))
+            for issuer in obj["issuers"].values():
+                self.assertEqual("commercialReview" in issuer, failed != "commercial")
+                self.assertIn("positions",issuer)
+                self.assertIn("filingReview",issuer)
+
+
 class DiscoveryTests(unittest.TestCase):
     def test_calendar_and_fixed_hosts(self):
         html = b'<a href="/FondInnehavLista/download?filnamn=Fondinnehav_2026Q3_2026-12-03 13.39.zip">'
@@ -152,22 +282,38 @@ class DiscoveryTests(unittest.TestCase):
     def test_complete_replay_and_partial_reporting(self):
         import listing_identity_r2
         directory, _, _ = listing_identity_r2.private_inputs(archive.ROOT)
-        today=dt.date(2026,12,22)
-        source=b'<a href="/FondInnehavLista/download?filnamn=Fondinnehav_2026Q3_2026-12-03 13.39.zip">'
+        def generated(path):
+            stamp = json.loads((archive.ROOT/"data"/path).read_bytes())["generated"]
+            return archive._evidence_time(stamp).date()
+        today = max(generated("fundamentals-esef-v1.json"), generated("news-store/index.json"))
+        period = today.replace(month=((today.month-1)//3)*3+1, day=1) - dt.timedelta(days=1)
+        source = (f'<a href="/FondInnehavLista/download?filnamn=Fondinnehav_{period.year}'
+                  f'Q{period.month//3}_{today} 13.39.zip">').encode()
         def fetch(url):
             return source if url==archive.FI_PAGE else b'{"private":"not for retention"}'
         def review(root,directory,history,*args,**kwargs):
             from company_history import research_backlog
             return research_backlog(directory,history)
         with patch("private_observation_archive.store_discovery") as save, \
-                patch("relationship_discovery.swedish_funds",return_value=[dict(isin="none",period="2026-09-30")]), \
+                patch("relationship_discovery.swedish_funds",return_value=[dict(isin="none",period=period.isoformat())]), \
                 patch("esef_filing_index.private_review",side_effect=review):
             self.assertEqual(archive.discover_private(None,archive.ROOT,today,fetch), "verified")
             obj=save.call_args.args[1]
             self.assertEqual(obj["generation"],directory["generation"])
-            self.assertEqual(obj["sources"]["funds"]["period"],"2026-09-30")
+            self.assertEqual(obj["sources"]["funds"]["period"],period.isoformat())
             self.assertNotIn("not for retention",str(obj))
             self.assertTrue(all(x["reviewRequired"] for x in obj["issuers"].values()))
+            self.assertEqual(obj["sources"]["annualHistory"]["status"], "ok")
+            self.assertEqual(obj["sources"]["commercial"]["status"], "ok")
+            self.assertTrue(all(isinstance(x["commercialReview"],list) for x in obj["issuers"].values()))
+            self.assertFalse(obj["publicPublication"])
+            self.assertEqual(set(obj["issuers"]), {c["id"] for c in directory["companies"]})
+            self.assertEqual(archive.discover_private(None,archive.ROOT,today,fetch), "verified")
+            self.assertEqual(archive.payload(obj),archive.payload(save.call_args.args[1]))
+            self.assertEqual(archive.discover_private(None,archive.ROOT,dt.date(2026,12,22),fetch), "partial")
+            earlier=save.call_args.args[1]["sources"]
+            for key in ("annualHistory","commercial"):
+                self.assertEqual(earlier[key], {"status":"unavailable"})
             save.side_effect=ValueError("not verified")
             with self.assertRaisesRegex(ValueError,"not verified"):
                 archive.discover_private(None,archive.ROOT,today,fetch)
