@@ -90,3 +90,71 @@ radial-gradient(1px 1px at 113px 171px,#fff 50%,transparent 51%);background-size
 
 #companyLens:not([hidden])+#detail .companytitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #focusTitle{overflow-wrap:anywhere}
+
+/* Company explorer. Keep the compact globe on Today independent. */
+body.intel.nordl-simple .toolbar>#projectionMode{display:block!important;min-height:44px}
+body.intel.nordl-simple .mapwrap.globe-mode{height:clamp(420px,55vh,700px)}
+.intel .intro h1{font-size:clamp(25px,2.4vw,36px);letter-spacing:-.03em}
+.intel .intro p,.intel .intro .source{font-size:13px;line-height:1.45}
+.intel .summary.v7top .stat{background:linear-gradient(115deg,#112339,#101c2c);box-shadow:none}
+.intel .summary.v7top .stat .label{font-size:10px}
+.intel .summary.v7top .stat .muted{font-size:12px}
+.intel .summary.v7top .stat:last-child{border-color:#30766f;background:linear-gradient(115deg,#133639,#10292e)}
+.intel .summary.v7top .stat:last-child strong{color:#7ef0d9}
+.intel #examples{display:flex;align-items:center;gap:6px;max-width:100%;margin-bottom:10px;overflow-x:auto;scrollbar-width:thin}
+.intel .globe-caption{z-index:2;background:#091724e6;padding:6px;border-radius:6px}
+.intel #examples span{color:#a7bfd5;font-size:12px}
+.intel #examples button{font:inherit;font-size:12px;padding:6px 12px;border:1px solid #2a435b;border-radius:20px;white-space:nowrap;cursor:pointer;background:#0e1a2a;color:#c8e5fa}
+.intel .company-lens{font-size:14px;line-height:1.45;padding:14px;gap:8px;scroll-margin-top:70px}
+.intel .company-lens strong{font-size:21px;letter-spacing:-.03em}
+.intel .company-lens small{font-size:12px}
+.intel .lens-counts{font-size:12px;color:#c7e9ed}
+.intel .lens-counts b{color:#70edda;font-size:14px}
+.intel #lensSources{font-size:13px;color:#dcfcf6}
+.intel .company-lens .lens-counts{display:grid;grid-template-columns:1fr 1fr}
+.intel .lens-counts b,.intel #lensSources{grid-column:span 2}
+.lens-story{border-top:1px solid #346062;border-bottom:1px solid #346062;padding:10px 0 0;display:grid;gap:6px}
+.lens-story>span{font-size:13px}
+.intel .company-lens a{display:flex;align-items:center;min-height:44px;color:#78f3dc;font-size:13px;font-weight:650}
+.intel .company-lens .lens-jump{background:#75ead8;color:#07272a;border-radius:8px;justify-content:center;padding:0 10px}
+.intel #companyMarkerNote{font-size:12px;padding:8px 12px;color:#acc3d6;opacity:1}
+.intel #connections{display:grid;gap:6px;max-height:300px;overflow:auto;scroll-margin-top:135px;scrollbar-width:thin}
+.intel .connection{cursor:pointer;min-height:52px;padding:11px 12px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;text-align:left;background:#13253a;border:1px solid #284158;border-radius:9px;color:#e5f4ff;font-size:14px;overflow-wrap:anywhere}
+.intel .connection span{margin-left:auto;font-size:12px;color:#78e6d7}
+.intel .connection small{flex:1 0 100%;font-size:12px;line-height:1.5;color:#b1c9df}
+.intel #examples button:hover,.intel .connection:hover{border-color:#48d2bb;background:#15393e}
+.intel :is(#examples button,.connection,.company-lens a,#connections):focus-visible{outline:2px solid #7af2d8;outline-offset:-3px}
+.intel .network .foot{font-size:12px}
+.intel #networkPanel{container-type:inline-size}
+.intel #networkPanel .panelhead{flex-wrap:wrap;gap:6px}
+@container(max-width:470px){.intel .network #network{display:none}}
+@media(max-width:720px){
+ .intel .intro .source{font-size:12px}
+ body.intel.nordl-simple .intro .source,body.intel.nordl-simple .intro p,
+ body.intel.nordl-simple .summary.v7top .stat:nth-child(n+3),
+ body.intel.nordl-simple .summary.v7top .stat .muted{display:none}
+ body.intel.nordl-simple .summary.v7top .stat{display:flex;flex-direction:row-reverse;justify-content:center;align-items:center;padding:5px;gap:8px}
+ body.intel.nordl-simple .summary.v7top .stat strong{font-size:17px}
+ body.intel.nordl-simple .summary.v7top .stat .label{font-size:10px;letter-spacing:.04em}
+ body.intel.nordl-simple .intro .label{display:none}
+ body.intel.nordl-simple .toolbar .searchwrap{flex-basis:100%!important}
+ body.intel .intro p{font-size:12px}
+ .intel .v8-link-legend{font-size:11px}
+ .intel #projectionMode{flex:1}
+ .intel .globe-caption{left:6px;max-width:calc(100% - 166px)}
+ .intel #globeHint{display:none}
+ .intel .globe-tag{letter-spacing:.5px}
+ .intel .map-options{flex:1}
+ .intel #examples button{min-height:44px}
+ .intel .work>.panel:not(:first-child){order:3;max-width:100%}
+ .intel #inspector{order:1}
+ .intel .work>.bottom{order:2;min-width:0}
+ .intel .network #network{display:none}
+ .intel .summary.v7top .stat .muted{font-size:11px}
+ .intel #detail{max-height:420px;overflow:auto}
+ .intel #examples{margin-bottom:6px}
+ .intel .toolbar .searchwrap{flex-basis:100%!important}
+ .intel .toolbar .searchwrap input{font-size:16px}
+ .intel .toolbar select,.intel .toolbar button{min-height:44px;max-width:100%}
+ body.intel.nordl-simple .mapwrap.globe-mode{height:clamp(340px,50vh,430px)}
+}
