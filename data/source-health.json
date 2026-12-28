@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-28T16:10:39Z",
-  "latestScan": "2026-12-28T16:09:39+00:00",
-  "scanAgeHours": 0.02,
-  "contextAgeHours": 0.02,
+  "generated": "2026-12-28T16:25:52Z",
+  "latestScan": "2026-12-28T16:25:06+00:00",
+  "scanAgeHours": 0.01,
+  "contextAgeHours": 0.01,
   "priceFreshness": {
     "comparisonDate": "2026-12-23",
     "basis": "venue-majority-v1",
@@ -21,8 +21,8 @@
       "pairs": 9
     },
     "status": "degraded",
-    "calendarVersion": "cash-dec2026-v1",
-    "method": "Venue-majority comparison with limited December 2026 equity calendar exceptions. Unknown venues use 22:00 UTC. Prior bars count for coverage only."
+    "calendarVersion": "cash-dec2026-jan2027-v2",
+    "method": "Venue-majority comparison with limited December 2026 and January 2027 equity calendar exceptions. Unknown venues use 22:00 UTC. Prior bars count for coverage only."
   },
   "priceEvidence": {
     "comparisonDate": "2026-12-23",
@@ -716,7 +716,7 @@
         "providerCurrencyMismatch": 0
       }
     ],
-    "method": "Most common completed weekday at scan time with per-venue close checks; unknown venues use 22:00 UTC. Holidays are not modelled. Calendar-day ages refer to retained quote dates, not the age of provider HTTP responses. MICs are counted only when explicitly supplied; no implied venue certification. Source outcomes describe the current provider response versus retained data."
+    "method": "The comparison date uses the most common completed session at scan time. Each venue is checked separately. Unknown venues use 22:00 UTC. Selected venue holidays and early closes apply in December 2026 and January 2027. Other dates use weekdays. Calendar-day ages refer to retained quote dates, not the age of provider HTTP responses. MICs are counted only when supplied. Venue identity is not certified. Source outcomes describe the current provider response versus retained data."
   },
   "priceDiagnostics": {
     "comparisonDate": "2026-12-25",
@@ -1606,29 +1606,29 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 129.1,
+      "avgLatencyMs": 94.6,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-28T16:10:03+00:00",
-      "lastFailureAt": "2026-12-28T16:10:02+00:00"
+      "lastSuccessAt": "2026-12-28T16:25:23+00:00",
+      "lastFailureAt": "2026-12-28T16:25:23+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 640.8,
+      "avgLatencyMs": 508.3,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-28T16:10:05+00:00",
+      "lastSuccessAt": "2026-12-28T16:25:25+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 821.4,
+      "avgLatencyMs": 945.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-28T16:10:06+00:00",
+      "lastSuccessAt": "2026-12-28T16:25:26+00:00",
       "lastFailureAt": null
     },
     "Google News": {
@@ -1644,9 +1644,9 @@
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1722.3,
+      "avgLatencyMs": 1568.0,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-28T16:10:04+00:00",
+      "lastSuccessAt": "2026-12-28T16:25:25+00:00",
       "lastFailureAt": null
     }
   },

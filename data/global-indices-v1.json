@@ -8,9 +8,9 @@
   "endpoint": "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
   "license": "Taiwan Open Government Data License 1.0; attribution required",
   "licenseUrl": "https://data.gov.tw/en/license",
-  "status": "ok",
+  "status": "retained_after_error",
   "lastSuccessAt": "2026-12-28T16:10:41.747964+00:00",
-  "lastAttempt": "2026-12-28T16:10:41.747964+00:00",
+  "lastAttempt": "2026-12-28T16:25:55.818409+00:00",
   "history": [
     {
       "date": "2026-11-02",
@@ -253,5 +253,6 @@
     "changePoints": 768.89,
     "changePct": 2.062964
   },
-  "notice": "Completed-session index observations; not live quotes. Daily percentage derived from source close and reported point change. Session date is Taiwan local date."
+  "notice": "Completed-session index observations; not live quotes. Daily percentage derived from source close and reported point change. Session date is Taiwan local date.",
+  "errorType": "URLError"
 }
