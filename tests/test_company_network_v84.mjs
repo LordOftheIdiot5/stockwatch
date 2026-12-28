@@ -54,3 +54,48 @@ test('Expanded contracts preserve upper bounds and prevent syndicate double coun
 });
 
 test('News evidence preserves supplier ranges and avoids premature acquisition completion',()=>{const g=N.graph(load('company-relationships.json'));const dof=g.edges.find(e=>e.id==='dof-amplitude-surf');assert.ok(N.amountLabel(dof.amount).startsWith('USD 50–100 m'));assert.equal(g.edges.find(e=>e.id==='siemens-breker-acquisition').status,'signed_pending_close');assert.equal(N.neighborhood(g,'hoegh').edges.length,6);assert.equal(N.entityForListing(load('company-relationships.json'),'HAUTO.OL'),'hoegh');const bad=load('company-relationships.json');bad.relationships.find(e=>e.id==='dof-amplitude-surf').amount.upperValue=1;assert.equal(N.graph(bad).edges.length,g.edges.length-1);});
+
+test('network rejects a hidden wrapper, restricted endpoints and nested evidence before drawing',()=>{
+ const data=load('company-relationships.json');
+ for(const patch of [{visibility:'private'},{reviewOnly:true},{approved:false},{compiledOn:'2099-01-01'},{entities:{}}]){
+  const g=N.graph({...data,...patch});
+  assert.equal(g.nodes.size+g.edges.length,0);
+ }
+ for(const change of [{reviewState:'rejected'},{publishable:false},{pending:true},{metadata:{private:true}}]){
+  const d=structuredClone(data);
+  Object.assign(d.entities.find(e=>e.id==='abb'),change);
+  const g=N.graph(d);
+  assert.equal(g.nodes.has('abb'),false);
+  assert.ok(g.edges.every(e=>e.from!=='abb'&&e.to!=='abb'));
+ }
+ for(const key of ['amount','history','historyAmount','quantity']){
+  const d=structuredClone(data);
+  const e=d.relationships.find(x=>key==='quantity'?x.operatingQuantity:x.history&&x.amount);
+  const nested={amount:e.amount,history:e.history?.[0],historyAmount:e.history?.[0].amount,quantity:e.operatingQuantity};
+  nested[key].reviewOnly=true;
+  assert.ok(!N.graph(d).edges.includes(e));
+ }
+});
+test('network quarantines both sides of duplicate node and disclosure IDs regardless of input order',()=>{
+ for(const first of [true,false]){
+  const d=load('company-relationships.json');
+  const edge=d.relationships.find(e=>e.from==='investor'&&e.to==='abb');
+  d.relationships[first?'unshift':'push']({...edge,private:true});
+  assert.ok(!N.graph(d).edges.some(e=>e.id===edge.id));
+  const party=d.entities.find(n=>n.id==='abb');
+  d.entities[first?'unshift':'push']({...party,private:true});
+  assert.ok(!N.graph(d).nodes.has(party.id));
+  assert.equal(N.entityForListing(d,party.listingId),null);
+ }
+});
+test('dated historical stakes require a compatible type, share basis, source and exact title',()=>{
+ const d=load('company-relationships.json');
+ const stake=d.relationships.find(e=>e.from==='investor'&&e.to==='abb');
+ for(const patch of [{id:[]},{id:'  '},{type:'supplies'},{status:'pending'},{type:['equity_investment']},
+   {sourceUrl:[stake.sourceUrl]},{holderRoleSourceUrl:'https://example.test/other'},
+   {subject:' '},{sourceLocator:' '},{ownershipPercent:0},{eventOn:'2026-02-31'},
+   {eventOn:'2099-01-01'},{basis:'voting_rights'},{review:{approved:false}},{evidence:{visibility:'private'}}]){
+  assert.equal(N.graph({...d,relationships:[{...stake,...patch}]}).edges.length,0,JSON.stringify(patch));
+ }
+ assert.ok(N.graph(d).edges.some(e=>e.id==='lkab-to-reetec-2022-11-08'&&!e.ownershipPercent));
+});

@@ -297,3 +297,103 @@ test('the 2021 Cadeler disclosure links both current profiles after the Oslo tic
   assert.deepEqual(direction(buyer),[[current.id,false,'2021-11-11','service_contract']]);
   assert.deepEqual(edges(retired),[]);
 });
+
+test('the public directory replays only the dated stakes, without totals or inferred roles',()=>{
+  const g=graph(links),network=maps.connectionIndex(companies,inputs,g);
+  const incoming=[...network].map(([id,list])=>[id,holderRows(list)]).filter(([,r])=>r.length);
+  const rows=incoming.flatMap(([,r])=>r);
+  assert.deepEqual([g.nodes.size,g.edges.length],[links.entities.length,links.relationships.length]);
+  assert.ok(incoming.length>=30&&rows.length>=36&&new Set(rows.map(r=>r.other)).size>=8);
+  assert.ok(rows.filter(r=>r.kind==='equity_investment').length>=34);
+  for(const id of ['REACH.OL','WAWI.OL']){
+    assert.ok(holderRows(network.get(id)).some(r=>!r.kind&&r.id==='WWI.OL'));
+  }
+  assert.ok(rows.every(r=>r.asOf<=r.at&&r.locator&&r.url.startsWith('https://')));
+  // Replay those same public positions with capacity fields absent. Names,
+  // percentages and addresses alone can never justify an ownership role.
+  const unlabelled=structuredClone(inputs);
+  const receipts=unlabelled.owners.owners.flatMap(o=>o.investments.flatMap(i=>i.ownership));
+  for(const record of [...unlabelled.links.relationships,...receipts]){
+    delete record.holderRole;delete record.holderRoleLocator;delete record.holderRoleSourceUrl;
+  }
+  const fallback=maps.connectionIndex(companies,unlabelled,graph(unlabelled.links));
+  const uncited=[...fallback.values()].flatMap(list=>holderRows(list));
+  assert.ok(uncited.length>=36&&uncited.every(r=>!r.capacity&&!r.capacityLocator));
+  for(const [id,rr] of incoming){
+    const c=companies.find(x=>x.id===id);
+    const {map}=maps.intelligence({...c,issuer:c},companies,{network,completeOwnership:true,completeNetwork:true},
+      {links:network.get(id),ops:[],events:[]},[]);
+    assert.equal(map.match(/class="cp-stake"/g)?.length,rr.length);
+    if(rr.some(r=>!r.capacity))assert.match(map,/role unspecified/);
+    assert.match(map,/Separate disclosures can overlap/);
+    assert.equal(map.includes('reported interest · basis unspecified'),rr.some(r=>!r.kind));
+    for(const r of rr){
+      assert.ok(map.includes('<time>'+r.asOf+'</time>'));
+      assert.ok(map.includes('Disclosed '+r.at));
+    }
+  }
+});
+test('pre-filtered copies, modified graphs and duplicate receipts cannot rescue a private ownership edge',()=>{
+  const d=structuredClone(links),abb=companies.find(x=>x.id==='ref:XSTO:ABB');
+  const item=d.relationships.find(e=>e.to==='abb'&&e.from==='investor');
+  const before=graph(d);
+  const read=g=>holderRows(connections(abb,companies,{links:d},g));
+  assert.equal(read(before).length,1);
+  assert.deepEqual(read({...before,edges:before.edges.map(e=>({...e,reviewOnly:true}))}),[]);
+  d.relationships.push({...item,private:true});
+  assert.deepEqual(read(before),[]);
+  assert.equal(maps.ownershipSourcesReady({links:d,owners},before),false);
+  d.relationships.pop();
+  item.rights={approved:false};
+  assert.deepEqual(read(before),[]);
+});
+test('named roles are bound to the exact disclosure and cannot be injected into holderRows',()=>{
+  const abb=companies.find(c=>c.id==='ref:XSTO:ABB');
+  const item=links.relationships.find(e=>e.to==='abb'&&e.from==='investor');
+  const holder=connections(abb,companies,{},graph({...links,relationships:[item]}))[0];
+  const forged={...holder,capacity:'Reported beneficial owner',capacityLocator:'invented'};
+  const [clean]=holderRows([forged]);
+  assert.equal(clean.capacity,undefined);
+  assert.equal(clean.capacityLocator,undefined);
+  for(const patch of [{id:{}},{entity:'../abc'},{type:'financing'},{evidenceStatus:'unverified'},
+    {publicationStatus:'private'},{requiresReview:true},{metadata:{approved:false}},{evidence:{held:true}}]){
+    assert.deepEqual(holderRows([{...holder,...patch}]),[]);
+  }
+  const cited={...item,holderRole:'nominee',holderRoleLocator:'Note 2'};
+  const receipt=connections(abb,companies,{},graph({...links,relationships:[cited]}))[0];
+  assert.match(holderRows([receipt])[0].capacity,/Nominee/);
+  receipt.url='https://example.test/replacement';
+  assert.equal(holderRows([receipt])[0].capacity,undefined);
+});
+test('owner records with duplicate IDs, misdirected symbols or hidden nested sources are unavailable',()=>{
+  for(const change of ['owner','position','target','receipt','private','duplicate','targetId','targetTicker','roleSource','wrongParty']){
+    const doc=structuredClone(owners),o=doc.owners[0],item=o.investments[0];
+    const x=item.ownership[0];
+    if(change==='owner')doc.owners.push({...o,private:true});
+    if(change==='position')item.bookValue.approved=false;
+    if(change==='target')item.profitContribution[0].requiresReview=true;
+    if(change==='receipt')x.rights={approved:false};
+    if(change==='private')doc.reviewOnly=true;
+    if(change==='duplicate')o.investments.push({...item,targetId:'different'});
+    if(change==='targetId')item.targetId='other';
+    if(change==='targetTicker')item.targetTicker='REACH.OL';
+    if(change==='roleSource')x.holderRoleSourceUrl='https://example.test';
+    if(change==='wrongParty')o.listingTickers=['NVDA'];
+    const idx=maps.connectionIndex(companies,{owners:doc},null);
+    assert.deepEqual(holderRows(idx.get('WAWI.OL')),[],change);
+    assert.ok(!holderRows(idx.get('REACH.OL')).some(r=>r.percent===37.04));
+    if(change!=='wrongParty')assert.equal(maps.ownershipSourcesReady({owners:doc,links},graph(links)),false,change);
+  }
+});
+
+test('a named mention is not a verified directory identity even with matching listing keys',()=>{
+  const abb=companies.find(c=>c.id==='ref:XSTO:ABB');
+  const mention={...abb,identityTier:'named_reference'};
+  const directory=companies.map(c=>c===abb?mention:c);
+  const resolver=maps.issuerResolver(directory);
+  assert.equal(resolver.lookup(abb.id),undefined);
+  assert.equal(resolver.resolve(links.entities.find(n=>n.id==='abb')),undefined);
+  const index=maps.connectionIndex(directory,inputs,graph(links));
+  assert.deepEqual(index.get(abb.id),[]);
+  assert.ok(!index.get('INVE-B.ST').some(edge=>edge.id===abb.id));
+});
