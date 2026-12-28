@@ -47,6 +47,74 @@ test('ownership uses only sourced incoming stakes, with no summing or latest-dat
 const {graph}=createRequire(import.meta.url)('../company-network-v84.js');
 const links=read('company-relationships'),owners=read('issuer-investments');
 
+test('issuer holdings follow every mapped class once and never use an issuance as a stake',()=>{
+  const idx=maps.connectionIndex(companies,{links,owners},graph(links));
+  const resolve=maps.issuerResolver(companies);
+  const a=resolve.lookup('ref:XSTO:ERIC A'),b=resolve.lookup('ref:XSTO:ERIC B');
+  assert.equal(a.id,b.id);
+  const rows=holderRows(idx.get(a.id));
+  assert.deepEqual(rows.map(r=>[r.percent,r.asOf,r.at]),[[9.9,'2026-09-30','2026-10-16'],[2.6,'2026-09-30','2026-10-07']]);
+  assert.equal(rows[0].id,'INVE-B.ST');
+  assert.equal(holderRows(idx.get('INVE-B.ST'),true).filter(x=>x.id===a.id).length,1);
+  assert.equal(holderRows(idx.get('ref:XHEL:NOKIA')).some(r=>r.id==='NVDA'),false);
+  assert.equal(holderRows(idx.get('unlisted:reetec')).length,0);
+  assert.equal(holderRows(idx.get('NHY.OL'),true).some(r=>r.other==='Hydro Energi AS'),false);
+  const unmatched=holderRows(connections(a,[a],{},graph(links)));
+  assert.equal(unmatched.length,2);
+  assert.ok(unmatched.every(r=>!r.id));
+  const collision={id:'shadow',listingIds:['INVE-B.ST']};
+  const shadow=connections(a,[a,...companies.filter(c=>c.id==='INVE-B.ST'),collision],{},graph(links));
+  assert.equal(holderRows(shadow).find(r=>r.other==='Investor AB').id,undefined);
+});
+
+test('roles require a cited capacity and conflicting or restricted records never become a shareholder chart',()=>{
+  const abb=companies.find(c=>c.id==='ref:XSTO:ABB');
+  const item=links.relationships.find(x=>x.from==='investor'&&x.to==='abb');
+  const check=(...patches)=>{
+    const g=graph({...links,relationships:patches.map((patch,i)=>({...item,id:'sample-'+i,...patch}))});
+    return holderRows(connections(abb,companies,{},g));
+  };
+  assert.equal(check({holderRole:'fund'})[0].capacity,undefined);
+  assert.equal(check({holderRole:'unknown',holderRoleLocator:'Note 2'})[0].capacity,undefined);
+  for(const [role,label] of [['nominee',/^Nominee/],['custodian',/^Custodian/],['beneficial_owner',/^Reported beneficial/],['fund',/^Named investment fund/]]){
+    const row=check({holderRole:role,holderRoleLocator:'Note 2'})[0];
+    assert.match(row.capacity,label);
+    assert.equal(row.capacityLocator,'Note 2');
+  }
+  assert.deepEqual(check({holderRole:'custodian',holderRoleLocator:'p.1'},{holderRole:'beneficial_owner',holderRoleLocator:'p.2'}),[]);
+  for(const patch of [{ownershipBasis:'voting_rights'},{shareClass:'B'},{classId:'A'},{pending:true},
+    {privateLead:true},{approved:false},{restricted:true},{public:false},{reviewed:false},{unverified:true},{visibility:'private'}])
+    assert.deepEqual(check(patch),[]);
+});
+
+test('conflicting month and day ownership reports do not silently select a preferred class, date or percentage',()=>{
+  const doc=structuredClone(owners),inv=doc.owners[0].investments.find(x=>x.targetTicker==='WAWI.OL');
+  const newest=inv.ownership.find(x=>x.asOf==='2026-10');
+  const issuer=companies.find(c=>c.id===inv.targetTicker);
+  for(const patch of [{asOf:'2026-10-01',precision:'day',percent:38},{basis:'voting_rights'},
+    {percent:30,publishedOn:'2026-11-06'},{holderRole:'nominee',holderRoleLocator:'Note 1'}]){
+    inv.ownership=[newest,{...newest,...patch}];
+    assert.deepEqual(holderRows(connections(issuer,companies,{owners:doc},null)),[]);
+  }
+});
+
+test('ownership coverage is partial without either feed or with invalid, pending, or private input',()=>{
+  const ready=d=>maps.ownershipSourcesReady(d,graph(links));
+  assert.equal(ready({owners,links}),true);
+  for(const partial of [{owners},{links},{owners,links:{...links,relationships:null}},{owners:{...owners,private:true},links},
+    {owners,links:{...links,reviewOnly:true}},{owners:{...owners,owners:[]},links}]){
+    assert.equal(ready(partial),false);
+  }
+  for(const evidence of ['party','edge','owner','investment','receipt']){
+    const d=structuredClone({owners,links});
+    const owner=d.owners.owners[0],investment=owner.investments[0];
+    const record={party:d.links.entities[0],edge:d.links.relationships[0],owner,investment,receipt:investment.ownership[0]}[evidence];
+    record.needsReview=true;
+    assert.equal(ready(d),false);
+    if(evidence==='receipt')assert.deepEqual(holderRows(maps.connectionIndex(companies,d,graph(d.links)).get(investment.targetTicker)),[]);
+  }
+});
+
 test('only active companies with real dates in this release are new for 30 days',()=>{
   const [a,b,c]=companies;
   const now=Date.parse('2026-12-16T00:00:00Z');
