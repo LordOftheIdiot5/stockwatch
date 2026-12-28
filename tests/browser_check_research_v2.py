@@ -10,6 +10,82 @@ targets=json.loads((ROOT/"data/research-targets.json").read_text())
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}/"
+def check_company_news(page,width):
+    def read(path):
+        return json.loads((ROOT/"data"/path).read_text(encoding="utf-8"))
+    scan=read("signals.json")
+    directory=read("company-directory-v1.json")
+    directory_ids={k:c["id"] for c in directory["companies"] for k in c["listingIds"]}
+    monitored=read("news-store/index.json")
+    rotating=read("news-universe/index.json")
+    # Do not assume both tiers exist on the first day of a new month.
+    months={m["month"] for m in monitored["months"]} & {m["month"] for m in rotating["months"]}
+    def has_both(m):
+        kinds={x.get("identityTier") for x in read(f"news-store/{m}.json")["items"]
+               if not any(x.get(k) for k in ("routine","duplicate","duplicateOf"))}
+        return {"issuer_verified","named_reference"} <= kinds
+    month=next(m for m in sorted(months,reverse=True) if has_both(m))
+    url=base+"news-preview.html?month="+month
+    page.goto(url)
+    page.wait_for_selector("#nw-types button")
+    counts=page.locator("#nw-coverage").text_content()
+    tickers={x["ticker"] for x in scan["companies"]}
+    issuers={directory_ids[t] for t in tickers if t in directory_ids}
+    assert f"{len(tickers):,} listings" in counts and f"{len(issuers):,} companies" in counts
+    assert f"{rotating['listings']:,} listings" in counts
+    assert f"checked at least once {rotating['checkedOnce']:,}" in counts
+    for source in (monitored,rotating):
+        assert f"{source['total']:,} records" in counts
+        assert source["generated"][:10] in counts
+    assert page.locator(".nw-jump a[href='news-desk-v2.html']").count()==1
+    assert page.locator(".research-context a[href='news.html']").count()==1
+    assert page.locator(".nw-jump a[href='research-v2.html#history-evidence']").count()==1
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    page.screenshot(path=str(OUT/f"brand8-company-news-{width}.png"))
+    for value,tag in (("named_reference","Mention"),("issuer_verified","Issuer update")):
+        page.locator("#nw-evidence").select_option(value)
+        labels=page.locator(".nw-item .meta > span:first-child").all_text_contents()
+        assert labels and set(labels)=={tag},labels[:5]
+        assert "matched listing" in page.locator("#nw-count").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    page.locator("#nw-count").scroll_into_view_if_needed()
+    page.screenshot(path=str(OUT/f"brand8-issuer-{width}.png"))
+    # Same link, same ticker, different evidence. Reversing the source
+    # claims cannot promote it to an issuer update.
+    item={"ticker":next(iter(tickers)), "url":"https://example.invalid/local-only", "headline":"Offline conflict",
+          "published":month+"-03T11:00:00Z","type":"disclosure"}
+    for kinds in (("named_reference","issuer_verified"),("issuer_verified","named_reference")):
+        patterns=[f"**/data/{source}/{month}.json" for source in ("news-store","news-universe")]
+        for endpoint,kind in zip(patterns,kinds):
+            page.route(endpoint,lambda r,request,k=kind:r.fulfill(json={"items":[{**item,"identityTier":k}]}))
+        page.reload()
+        page.wait_for_selector("#nw-types button")
+        assert "0 items" in page.locator("#nw-count").inner_text()
+        page.locator("#nw-weak").check()
+        assert page.locator(".nw-item").count()==1
+        assert "Conflicting evidence" in page.locator(".nw-item .meta").inner_text()
+        page.locator("#nw-evidence").select_option("issuer_verified")
+        assert not page.locator(".nw-item").count()
+        for endpoint in patterns:
+            page.unroute(endpoint)
+    # Missing archive totals must stay unknown. A genuine zero is reportable.
+    pattern="**/data/news-universe/index.json"
+    page.route(pattern,lambda r:r.fulfill(json={**rotating,"checkedOnce":0,"total":None,"generated":None}))
+    page.reload()
+    page.wait_for_selector("#nw-types button")
+    counts=page.locator("#nw-coverage").text_content()
+    assert "checked at least once 0" in counts and "Rotating archive · unavailable records" in counts
+    assert "Partial archive" in page.locator("#nw-count").inner_text()
+    assert "Index dates incomplete" in page.locator("#nw-fresh").inner_text()
+    page.unroute(pattern)
+    page.route("**/data/news-store/*.json",lambda r:r.abort())
+    page.route("**/data/news-universe/*.json",lambda r:r.abort())
+    page.reload()
+    page.wait_for_selector("#nw-types button")
+    assert "Archive coverage unavailable" in page.locator("#nw-count").inner_text()
+    assert "0 items" not in page.locator("#nw-count").inner_text()
+    print(f"Company news, evidence classes, dates and outage checks at {width}px passed",flush=True)
+
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch()
@@ -55,6 +131,9 @@ try:
                 row=button.locator("xpath=ancestor::tr").inner_text()
                 button.click()
                 detail=page.locator("#targetDetail").inner_text()
+                assert page.locator("#targetDetail").evaluate("e=>document.activeElement===e")
+                page.locator("#targetDetail button").first.press("Enter")
+                assert button.evaluate("e=>document.activeElement===e")
                 assert "No connected quote feed" in detail
                 if mapping:
                     assert mapping["figi"] in detail and mapping["figi"] in row
@@ -75,6 +154,11 @@ try:
             assert not errors,errors
             page.evaluate("scrollTo(0,0)")
             page.screenshot(path=str(OUT/f"batch4-research-{width}.png"),full_page=True)
+            assert page.locator(".rm-jump a[href='news-preview.html']").count()==1
+            assert page.locator(".rm-jump a[href='news-desk-v2.html']").count()==1
+            assert coverage["generated"][:10] in page.locator("#targetStatus").inner_text()
+            check_company_news(page,width)
+            assert not errors,errors
             page.close()
         fail=browser.new_page(viewport={"width":375,"height":900})
         fail.route("**/*",lambda r:r.abort() if not r.request.url.startswith(base) or any(x in r.request.url for x in ("data/history-coverage.json","data/research-coverage.json")) else r.continue_())

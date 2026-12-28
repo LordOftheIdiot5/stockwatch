@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stockwatch news (preview) | Nordl</title>
-<meta name="description" content="News and exchange disclosures for every company Stockwatch tracks, searchable by company, exchange, sector and type.">
+<title>Company news &amp; filings | Nordl</title>
+<meta name="description" content="Source-linked company news and filings, searchable by company, exchange, sector and type.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="brand/stockwatch.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v1/nordl-kit.css?v=1.0">
 <link rel="stylesheet" href="sw2/stockwatch-v2.css?v=p10">
-<link rel="stylesheet" href="sw2/news-v2.css?v=n01">
+<link rel="stylesheet" href="sw2/news-v2.css?v=brand8">
 </head>
 <body>
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -66,24 +66,34 @@
     <header class="sw2-top">
       <button class="sw2-menu" type="button" aria-expanded="false" aria-controls="sw2-drawer">Menu</button>
       <a class="sw2-top-logo" href="index.html"><img src="brand/nordl-stockwatch-dark.svg" alt="Nordl Stockwatch" width="150" height="50"></a>
-      <p class="sw2-preview">Preview of the new news page · <a href="news.html">back to classic</a></p>
+      <p class="sw2-preview">Company news · <a href="news.html">classic news</a></p>
       <span class="nk-fresh" data-fresh="archive" id="nw-fresh"><span class="nk-dot"></span><span>Loading news…</span></span>
     </header>
     <nav id="sw2-drawer" class="sw2-drawer" hidden aria-label="Main navigation (mobile)"></nav>
 
     <section class="nw-head" aria-labelledby="nw-title">
-      <p class="nk-label">News &amp; filings</p>
-      <h1 id="nw-title">News for every company we track</h1>
-      <p class="sw2-lede" id="nw-lede">Headlines and exchange disclosures, newest first, with a link to every original source.</p>
+      <p class="nk-label">Stockwatch / Company research</p>
+      <h1 id="nw-title">Company news &amp; filings</h1>
+      <p class="sw2-lede" id="nw-lede">Search dated headlines and disclosures. A mention alone does not confirm a company announcement.</p>
+      <nav class="nw-jump" aria-label="Related research">
+        <a href="#nw-count">Read results ↓</a>
+        <a href="news-desk-v2.html">Monitored news desk</a>
+        <a href="research-v2.html#history-evidence">Research coverage</a>
+      </nav>
+      <details class="nw-coverage">
+        <summary>Archive coverage and dates</summary>
+        <ul id="nw-coverage"></ul>
+      </details>
       <div class="nw-company" id="nw-company" hidden></div>
     </section>
 
     <form class="nw-filters" id="nw-filters" role="search" aria-label="Filter news">
-      <label class="nw-q"><span class="sw2-sr">Search headlines or companies</span><input type="search" id="nw-q" placeholder="Search a company or a word in the headline…" autocomplete="off"></label>
+      <label class="nw-q"><span class="sw2-sr">Search headlines or companies</span><input type="search" id="nw-q" placeholder="Search company or headline…" autocomplete="off"></label>
       <label><span>Period</span><select id="nw-period"></select></label>
+      <label><span>Evidence</span><select id="nw-evidence"><option value="">All matches</option><option value="issuer_verified">Issuer updates</option><option value="named_reference">Mentions</option></select></label>
       <label><span>Exchange</span><select id="nw-venue"><option value="">All exchanges</option></select></label>
       <label><span>Sector</span><select id="nw-sector"><option value="">All sectors</option></select></label>
-      <label class="nw-check"><input type="checkbox" id="nw-weak"> Include weak name matches</label>
+      <label class="nw-check"><input type="checkbox" id="nw-weak"> Show weak or conflicting matches</label>
       <label class="nw-check"><input type="checkbox" id="nw-routine"> Include routine notices</label>
     </form>
     <div class="sw2-chips" id="nw-types" role="group" aria-label="Filter by type"></div>
@@ -94,20 +104,20 @@
         <div id="nw-list"></div>
         <button class="nk-button nk-button--ghost nw-more" id="nw-more" type="button" hidden>Show more</button>
       </section>
-      <aside class="nw-rail" aria-label="Most covered companies">
-        <p class="nk-label">Most news in this view</p>
+      <aside class="nw-rail" aria-label="Listings with most items">
+        <p class="nk-label">Most items by listing</p>
         <ol class="nw-top" id="nw-top"></ol>
-        <p class="nk-source" id="nw-sources">Sources: the hourly scan's archive (139 companies, issuer filings, SEC EDGAR, open web) and the rotating search over every other tracked listing (Oslo NewsWeb, MFN, Google News). Original links only; nothing is rewritten.</p>
+        <p class="nk-source" id="nw-sources">Issuer updates are matched to the issuer. Mentions name the company in another source. Open the original to check the details.</p>
       </aside>
     </div>
 
     <footer class="sw2-foot">
-      <p class="nk-source">Headlines belong to their publishers; we store the headline, time, source and link only. Weak name matches are kept for transparency and hidden by default.</p>
+      <p class="nk-source">Headlines belong to their publishers. Links open the original source. Weak name matches are kept for transparency and hidden by default.</p>
       <p class="nk-source"><a href="news.html">Classic news page</a> · <a href="index.html">Overview</a> · <a href="https://nordl.dev/">nordl.dev</a></p>
     </footer>
   </main>
 </div>
 <script src="sw2/menu-v2.js?v=intelmap01"></script>
-<script type="module" src="sw2/news-v2.js?v=n02"></script>
+<script type="module" src="sw2/news-v2.js?v=brand8"></script>
 </body>
 </html>
