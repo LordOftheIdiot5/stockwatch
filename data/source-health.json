@@ -1,23 +1,23 @@
 {
-  "generated": "2026-12-28T16:07:30Z",
-  "latestScan": "2026-12-28T16:06:38+00:00",
-  "scanAgeHours": 0.01,
-  "contextAgeHours": 0.01,
+  "generated": "2026-12-28T16:10:39Z",
+  "latestScan": "2026-12-28T16:09:39+00:00",
+  "scanAgeHours": 0.02,
+  "contextAgeHours": 0.02,
   "priceFreshness": {
     "comparisonDate": "2026-12-23",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 70,
+      "comparable": 71,
       "older": 1,
       "no_volume": 1,
-      "unconfirmed": 101,
+      "unconfirmed": 100,
       "unavailable": 5
     },
     "total": 178,
     "comparablePairs": 9,
     "reportedPairs": 12,
     "fromPriorSession": {
-      "equities": 68,
+      "equities": 69,
       "pairs": 9
     },
     "status": "degraded",
@@ -433,8 +433,8 @@
         "name": "Oslo",
         "tracked": 46,
         "priced": 46,
-        "reported": 45,
-        "retained": 1,
+        "reported": 46,
+        "retained": 0,
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
@@ -511,13 +511,13 @@
         "name": "Stockholm",
         "tracked": 43,
         "priced": 43,
-        "reported": 41,
-        "retained": 2,
+        "reported": 42,
+        "retained": 1,
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
-          "comparable": 41,
-          "unconfirmed": 1,
+          "comparable": 42,
+          "unconfirmed": 0,
           "older": 1,
           "no_volume": 0,
           "unavailable": 0
@@ -721,9 +721,8 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-25",
     "outcomes": {
-      "reported": 163,
+      "reported": 165,
       "provider_older_session": 7,
-      "insufficient_history": 2,
       "currency_mismatch": 1,
       "no_usable_chart": 5
     },
@@ -774,8 +773,7 @@
         "no_usable_chart": 1
       },
       "Oslo": {
-        "reported": 45,
-        "insufficient_history": 1
+        "reported": 46
       },
       "Paris": {
         "reported": 10
@@ -784,8 +782,7 @@
         "reported": 2
       },
       "Stockholm": {
-        "reported": 41,
-        "insufficient_history": 1,
+        "reported": 42,
         "currency_mismatch": 1
       },
       "Swiss": {
@@ -1609,29 +1606,29 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 65.7,
+      "avgLatencyMs": 129.1,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-28T16:06:50+00:00",
-      "lastFailureAt": "2026-12-28T16:06:50+00:00"
+      "lastSuccessAt": "2026-12-28T16:10:03+00:00",
+      "lastFailureAt": "2026-12-28T16:10:02+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 715.3,
+      "avgLatencyMs": 640.8,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-28T16:06:53+00:00",
+      "lastSuccessAt": "2026-12-28T16:10:05+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 772.8,
+      "avgLatencyMs": 821.4,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-28T16:06:54+00:00",
+      "lastSuccessAt": "2026-12-28T16:10:06+00:00",
       "lastFailureAt": null
     },
     "Google News": {
@@ -1647,9 +1644,9 @@
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 2409.3,
+      "avgLatencyMs": 1722.3,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-28T16:06:52+00:00",
+      "lastSuccessAt": "2026-12-28T16:10:04+00:00",
       "lastFailureAt": null
     }
   },
