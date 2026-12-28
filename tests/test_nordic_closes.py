@@ -1,7 +1,7 @@
 import os
 import sys
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -20,6 +20,17 @@ BARS = [{"date": "2026-12-17", "open": 10, "high": 11, "low": 9.5, "close": 10.0
 
 def want(*pairs):
     return [{"listingId": lid, "mic": "XSTO", "isin": isin, "exchange": "ST", "currency": "SEK"} for lid, isin in pairs]
+
+
+def cache(targets):
+    return {"exchanges": {"ST": TODAY.isoformat()},
+            "symbols": {t["listingId"]: {"code": t["listingId"].upper()+".ST", "isin": t["isin"],
+                                         "matched": TODAY.isoformat(), "mic": t["mic"], "currency": t["currency"]}
+                        for t in targets}}
+
+
+def saved(t):
+    return {k:t[k] for k in ("listingId", "mic", "isin", "currency")} | BARS[1] | {"symbol":t["listingId"].upper()+".ST"}
 
 
 class Targets(unittest.TestCase):
@@ -55,27 +66,175 @@ class Run(unittest.TestCase):
 
     def test_budget_and_oldest_first(self):
         w = want(*[("l%02d" % i, "SE%010d" % i) for i in range(25)])
-        sym = {"exchanges": {"ST": TODAY.isoformat()},
-               "symbols": {t["listingId"]: {"code": t["listingId"] + ".ST"} for t in w}}
-        prev = {"rows": [{"listingId": "l00", "date": "2026-12-18", "close": 1}]}
+        sym = cache(w)
+        prev = {"rows": [saved(w[0])]}
         seen = []
-        _, _, stats = N.run(w, sym, prev, "k", TODAY, get_list=None,
+        rows, _, stats = N.run(w, sym, prev, "k", TODAY, get_list=None,
                             get_bars=lambda c, k, d: seen.append(c) or BARS, pause=0)
         self.assertEqual(stats["calls"], N.CALL_BUDGET)
-        self.assertNotIn("l00.ST", seen)  # freshest row waits its turn
+        self.assertNotIn("L00.ST", seen)  # freshest row waits its turn
+        self.assertEqual(stats["skipped"]["l00"], "deferred")
+        self.assertEqual(len(stats["skipped"]), len(w) - N.CALL_BUDGET)
+        self.assertEqual(rows[0]["priceStatus"], "retained")
 
     def test_over_limit_stops_and_keeps_old_rows(self):
         w = want(("a", "SE0000122657"))
-        sym = {"exchanges": {"ST": TODAY.isoformat()}, "symbols": {"a": {"code": "HAKI-B.ST"}}}
-        prev = {"rows": [{"listingId": "a", "date": "2026-12-15", "close": 9}]}
+        sym = cache(w)
+        prev = {"rows": [saved(w[0])]}
 
         def over(*_):
             raise N.OverLimit()
         rows, _, stats = N.run(w, sym, prev, "k", TODAY, get_list=None, get_bars=over, pause=0)
-        self.assertEqual((stats["calls"], rows[0]["close"]), (0, 9))
+        self.assertEqual((stats["calls"], rows[0]["close"]), (1, 10.5))
+        self.assertTrue(stats["stoppedEarly"])
+        self.assertEqual((stats["skipped"]["a"], rows[0]["priceStatus"]), ("quota", "retained"))
+
+
+class Guard(unittest.TestCase):
+    def setUp(self):
+        self.target = want(("a", "SE0000122657"))[0]
+        self.saved = saved(self.target)
+        self.sym = cache([self.target])
+
+    def collect(self, *, sym=None, prior=None, bars=BARS, listing=None, target=None):
+        def no_list(*args):
+            self.fail("weekly list fetched early")
+        return N.run([target or self.target], sym if sym is not None else self.sym,
+                     {"rows": [self.saved if prior is None else prior]}, "k", TODAY,
+                     get_list=no_list if listing is None else lambda *_: listing,
+                     get_bars=lambda *_: bars, pause=0)
+
+    def test_auroora_no_symbol_no_inferred_quote(self):
+        target = N.targets({"registry:XHEL:BBG02101XZH0": {"mic": "XHEL", "isin": "FI4000586409"}}, {}, set())[0]
+        lid = target["listingId"]
+        wrong = [{"Code": "LOOKALIKE", "Isin": target["isin"], "Currency": "SEK"}]
+        rows, symbols, stats = self.collect(target=target, sym={}, listing=wrong)
+        self.assertEqual((rows, stats["calls"], stats["skipped"]), ([], 1, {lid: "no_symbol"}))
+        rows, _, stats = self.collect(target=target, sym=symbols)
+        self.assertEqual((rows, stats["calls"], stats["skipped"]), ([], 0, {lid: "awaiting_list"}))
+
+    def test_cache_identity_and_legacy_evidence(self):
+        for bad in ({"mic": "FNSE"}, {"exchange": "HE"}, {"currency": "EUR"}, {"code": "A.HE"},
+                    {"code": "B.ST"}, {"code": "../A.ST"}, {"isin": "SE0005497732"},
+                    {"matched": "2027-01-01"}):
+            with self.subTest(bad=bad):
+                sym = cache([self.target])
+                sym["symbols"]["a"].update(bad)
+                rows, new, stats = self.collect(sym=sym)
+                self.assertEqual((rows, new["symbols"], stats["calls"]), ([], {}, 0))
+        legacy = self.sym["symbols"]["a"]
+        del legacy["currency"], legacy["mic"]
+        self.assertEqual(self.collect()[2]["calls"], 1)
+        self.assertEqual(self.collect(prior={})[2]["calls"], 0)
+
+        for change in ({"listingId": "b"}, {"mic": "FNSE"}, {"currency": "EUR"},
+                       {"isin": "SE0005497732"}, {"symbol": "B.ST"}):
+            self.assertEqual(self.collect(prior=self.saved | change)[2]["calls"], 0)
+
+    def test_future_exchange_check_cannot_suppress_revalidation(self):
+        rows, new, stats = self.collect(sym={"exchanges": {"ST": "2027-01-01"}}, listing=LIST)
+        self.assertEqual((stats["calls"], rows[0]["symbol"]), (2, "HAKI-B.ST"))
+        self.assertEqual(new["exchanges"]["ST"], TODAY.isoformat())
+
+    def test_boolean_ohlc_invalid_even_if_in_range(self):
+        for field in ("open", "high", "low", "close"):
+            bar = dict(BARS[1], open=1, high=1, low=1, close=1)
+            bar[field] = True
+            self.assertEqual(N.parse([bar], TODAY), [])
+
+    def test_unusable_list_retains_cached_prices_and_retries(self):
+        for listing in ([], [{}], {"error": 1}, [{"Code": "?", "Currency": "EUR", "Isin": "SE0000122657"}]):
+            rows, new, stats = N.run([self.target, *want(("b", "SE0000191090"))], dict(self.sym, exchanges={}),
+                                     {"rows": [self.saved]}, "k", TODAY, get_list=lambda *_: listing,
+                                     get_bars=None, pause=0)
+            self.assertEqual((rows, new["symbols"]), ([self.saved | {"priceStatus": "retained"}], self.sym["symbols"]))
+            self.assertEqual((stats["calls"], stats["skipped"]["b"], new["exchanges"]), (1, "list_failed", {}))
+
+    def test_failed_calls_count_toward_hard_limit(self):
+        w = want(*[("l%02d" % i, "SE%010d" % i) for i in range(25)])
+        bars = mock.Mock(side_effect=ValueError("error"))
+        rows, _, stats = N.run(w, cache(w), {}, "k", TODAY, get_list=None, get_bars=bars, pause=0)
+        self.assertEqual((rows, stats["calls"], bars.call_count, len(stats["failed"])), ([], 18, 18, 18))
+        self.assertEqual(list(stats["skipped"].values()).count("deferred"), 7)
+        self.assertTrue(stats["stoppedEarly"])
+
+    def test_ambiguous_list_invalidates_cached_match(self):
+        for dup in ({"Code":"NEW", "Currency":"SEK", "Isin":self.target["isin"]},
+                    {"Code":"A", "Currency":"SEK", "Isin":"SE0005497732"}):
+            listing = [{"Code":"A", "Currency":"SEK", "Isin":self.target["isin"]}, dup]
+            want_more = [self.target, *want(("b", "SE0000191090"))]
+            rows, new, stats = N.run(want_more, dict(self.sym, exchanges={}), {"rows":[self.saved]}, "k", TODAY,
+                                     get_list=lambda *_: listing, get_bars=None, pause=0)
+            self.assertEqual((rows, new["symbols"], stats["skipped"]["a"]), ([], {}, "ambiguous"))
+
+    def test_mismatch_and_expiry_do_not_survive_skips(self):
+        for patch in ({"date":"2026-11-20"}, {"date":"2026-12-22"}, {"date":"invalid"},
+                      {"currency":"EUR"}, {"isin":"SE0005497732"}, {"symbol":"B.ST"}, {"mic":"FNSE"}):
+            with self.subTest(patch=patch):
+                self.assertEqual(self.collect(prior=self.saved | patch, bars=[])[0], [])
+
+    def test_regression_keeps_newer_dated_price(self):
+        rows, _, stats = self.collect(bars=BARS[:1])
+        self.assertEqual(rows, [self.saved | {"priceStatus": "retained"}])
+        self.assertEqual(stats["skipped"], {"a": "older_close"})
+        self.assertEqual((stats["refreshed"], stats["retained"]), (0, 1))
+        self.assertEqual(N.document(rows, datetime.now(timezone.utc))["coverage"]["retained"], 1)
+
+    def test_refresh_clears_retained_and_dates_do_not_duplicate(self):
+        rows, _, stats = self.collect(prior=self.saved | {"priceStatus":"retained"}, bars=BARS+BARS)
+        self.assertNotIn("priceStatus", rows[0])
+        self.assertEqual((stats["refreshed"], rows[0]["changePct"]), (1, 5))
+        conflict = BARS + [dict(BARS[1], close=10.4)]
+        self.assertEqual(self.collect(bars=conflict)[2]["refreshed"], 0)
+
+    def test_failed_or_quota_list_counts_and_stops_before_bars(self):
+        for error, reason in [(N.OverLimit(), "quota"), (ValueError(), "list_failed")]:
+            def fail(*args):
+                raise error
+            rows, _, stats = N.run([self.target, *want(("b", "SE0000191090"))], dict(self.sym, exchanges={}),
+                                   {"rows":[self.saved]}, "k", TODAY, get_list=fail, get_bars=None, pause=0)
+            self.assertEqual((stats["calls"], stats["stoppedEarly"]), (1, True))
+            self.assertEqual(stats["skipped"], {"a":"deferred", "b":reason})
+            self.assertEqual(rows[0]["priceStatus"], "retained")
+
+    def test_stale_and_future_bars_cannot_refresh(self):
+        for day in ("2026-11-20", "2026-12-22", "not a date"):
+            rows, _, stats = self.collect(bars=[dict(BARS[1], date=day)])
+            self.assertEqual(stats["skipped"], {"a":"no_bars"})
+            self.assertEqual(rows[0]["priceStatus"], "retained")
+
+    def test_inventory_and_registry_must_agree(self):
+        base = {"mic":"XSTO", "isin":"SE0000122657"}
+        for reg in ({"currency":"EUR"}, {"registryMic":"FNSE"}, {"isin":"SE0005497732"}):
+            self.assertEqual(N.targets({"a":base}, {"a":reg}, set()), [])
 
 
 class Key(unittest.TestCase):
+    def test_no_empty_overwrite(self):
+        with mock.patch.dict(os.environ, {"STOCKWATCH_EODHD_API_KEY": "fixture"}), \
+                mock.patch.object(sys, "argv", ["x", "--write"]), \
+                mock.patch.object(N, "OUT") as out, mock.patch.object(N, "SYMBOLS") as symbols, \
+                mock.patch("cboe_public.tracked", return_value={}) as tracked, \
+                mock.patch("registry_isin.isin_map", return_value={}), \
+                mock.patch("us_closes.priced_elsewhere", return_value=set()), \
+                mock.patch.object(N.urllib.request, "urlopen", side_effect=AssertionError("network forbidden")):
+            out.exists.return_value = True
+            out.read_text.return_value = '{"rows":[{"listingId":"prior"}]}'
+            symbols.exists.return_value = False
+            N.main()
+            symbols.write_text.assert_not_called()
+            tracked.return_value = {"a": {"mic": "XSTO", "isin": "SE0000122657"}}
+            with mock.patch.object(N, "fetch_list"), mock.patch.object(N, "_get", return_value=[{}]):
+                N.main()
+            out.write_text.assert_not_called()
+
+    def test_quota_status_codes_stop(self):
+        for code in (402, 429):
+            error = N.urllib.error.HTTPError("https://example.invalid", code, "", {}, None)
+            with mock.patch.object(N.urllib.request, "urlopen", side_effect=error):
+                with self.assertRaises(N.OverLimit):
+                    N.fetch_bars("X.ST", "SECRET", TODAY)
+
     def test_no_key_does_nothing(self):
         with mock.patch.dict(os.environ, {"STOCKWATCH_EODHD_API_KEY": ""}), mock.patch.object(sys, "argv", ["x", "--write"]), \
                 mock.patch.object(N, "run") as r:
