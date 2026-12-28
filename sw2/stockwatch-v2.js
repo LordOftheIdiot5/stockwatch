@@ -299,7 +299,15 @@ export function priceScope(d) {
   if (ids.size !== expected.length || !exact(expected) || !exact(scanIds) ||
       watchIds.size !== d.watch.tickers.length || watchIds.size !== scanIds.length ||
       !scanIds.every(id => watchIds.has(id))) return null;
+  const scanTime = moveTime(d.signals.generated);
+  if (!Number.isFinite(scanTime) || scanTime > Date.now() || d.listing.generated !== d.signals.generated) return null;
+  const watch = new Map(d.watch.tickers.map(w => [w.ticker,w]));
+  if (scanned.some(c => validSession(c.date) && c.date > d.signals.generated.slice(0,10))) return null;
+  if (scanned.some(c => ["isin","mic"].some(k => watch.get(c.ticker)[k] && watch.get(c.ticker)[k] !== c[k]))) return null;
   const quotes = universe(d);
+  if (quotes.length !== ids.size || !exact(quotes.map(r => r.id))) return null;
+  const noScannerPrice = new Set(scanned.filter(c => !priced(c)).map(c => c.ticker));
+  let scanSelected = 0, otherSelected = 0, scanRetained = 0, filledElsewhere = 0;
   const issuers = new Set(), missing = [], sources = new Map(), dates = new Map();
   let retained = 0;
   for (const row of quotes) {
@@ -307,6 +315,13 @@ export function priceScope(d) {
     if (!priced(quote)) {
       missing.push({id: row.id, company: row.issuer.id, name: row.name});
       continue;
+    }
+    if (row.c) {
+      scanSelected++;
+      if (quote.priceStatus === "retained") scanRetained++;
+    } else {
+      otherSelected++;
+      if (noScannerPrice.has(row.id)) filledElsewhere++;
     }
     issuers.add(row.issuer.id);
     const source = row.c ? "Scan" : quote.src || "Other end-of-day";
@@ -324,6 +339,11 @@ export function priceScope(d) {
   }
   return {
     generation: d.issuersV1.generation, scannedAt: d.signals.generated,
+    baseline: d.listing.records.length, gridAdded: d.grid.records.length, onboarded: expected.length - baseline.length,
+    scanSelected, otherSelected, scanRetained, filledElsewhere,
+    scanMissing: noScannerPrice.size,
+    completedReported: changes.filter(c => priced(c) && c.priceStatus === "reported" && c.sessionComplete === true).length,
+    incomplete: changes.filter(c => c.sessionComplete === false).length,
     companies: directory.length, listed: listed.length, unlisted: directory.length - listed.length,
     pricedCompanies: issuers.size, listings: quotes.length, dated: quotes.length - missing.length, retained,
     sources: Object.fromEntries(sources), dates: Object.fromEntries(dates), missing,
@@ -348,9 +368,14 @@ function coverageNote(d) {
     ["Listings with dated prices", nf(a.dated) + " of " + nf(a.listings), nf(a.retained) + " retained from previous readings · " + nf(a.missing.length) + " without a price"],
     ["Changes in the headline", nf(a.comparable) + " of " + nf(a.scanned), a.session ? "Scanned listings · " + longDay(a.session) : "No comparable session"]
   ];
+  const timestamp = new Date(moveTime(a.scannedAt)).toISOString().replace("T"," ").replace(".000Z"," UTC");
+  const older = Date.now() - moveTime(a.scannedAt) > 86400000 ? " · over 24 hours old" : "";
   return `<section id="price-scope" aria-label="Price coverage">
     <div class="sw2-coverage">${cells.map(([label,value,note]) => `<div class="sw2-kpi"><p class="nk-label">${esc(label)}</p><p class="nk-value">${esc(value)}</p><p class="nk-source">${esc(note)}</p></div>`).join("")}</div>
-    <p class="nk-source">The headline uses the latest trading date with at least 30% of dated scan changes, or the reference session if none qualifies.${outside.length ? " Outside that sample — " + esc(outside.join(", ")) + "." : ""} <a href="stocks-v2.html">View listings and dates →</a></p></section>`;
+    <p class="nk-source">Scan ${esc(timestamp + older)} · ${nf(a.scanned)} listings checked, ${nf(a.scanMissing)} without a scanner price. Other sources cover ${nf(a.filledElsewhere)} of those gaps. The directory covers ${nf(a.baseline)} baseline listings, ${nf(a.gridAdded)} grid additions and ${nf(a.onboarded)} onboarded listings.</p>
+    <p class="nk-source">Selected prices · ${nf(a.scanSelected)} from the scan (${nf(a.scanRetained)} retained) and ${nf(a.otherSelected)} from other sources (${nf(a.retained - a.scanRetained)} retained). Each listing counts once. Dates vary and a dated price can be stale.</p>
+    <p class="nk-source">Of the ${nf(a.comparable)} headline changes, ${nf(a.completedReported)} have reported prices marked session complete and ${nf(a.incomplete)} are marked incomplete. ${a.comparable > a.incomplete + a.completedReported ? nf(a.comparable - a.incomplete - a.completedReported) + " other changes lack a confirmed reported session. " : ""}These flags do not certify exchange closes.</p>
+    <p class="nk-source">The headline uses the latest reported date with at least 30% of dated scan changes, or the reference session if none qualifies.${outside.length ? " Outside that sample — " + esc(outside.join(", ")) + "." : ""} <a href="stocks-v2.html">View listings and dates →</a></p></section>`;
 }
 
 function renderHero(d) {

@@ -29,6 +29,54 @@ class TestDailyPriceCoverageV105(unittest.TestCase):
         return build(coverage or self.coverage, signals or self.signals,
                      health or self.health, rights or self.rights)
 
+    def test_separate_directory_and_scanner(self):
+        grid=read("data/grid-listing-expansion-v1.json")
+        def report():
+            return build(self.coverage,self.signals,self.health,self.rights,grid=grid)
+        score,queue=report()
+        p=score["populations"]
+        self.assertEqual(queue["totalListings"],score["summary"]["listings"])
+        self.assertEqual(p["scanner"],len(self.signals["companies"]))
+        self.assertEqual(p["expandedDirectory"],queue["totalListings"]+len(grid["records"])+p["onboardingExcluded"])
+        self.assertIsNone(self.make()[0]["populations"]["expandedDirectory"])
+        if self.signals["generated"]=="2026-12-28T13:11:25+00:00":
+            self.assertEqual(p,dict(scanner=178,scannerInBaseline=139,onboardingExcluded=39,
+                                    scannerRetained=3,scannerUnavailable=5,gridAdditions=21,expandedDirectory=560))
+        grid["records"][0]["id"]=self.coverage["records"][0]["id"]
+        with self.assertRaises(ValueError):report()
+        grid=read("data/grid-listing-expansion-v1.json")
+        grid["baselineCount"]+=1
+        with self.assertRaises(ValueError):report()
+
+    def test_reject_unmatched_additions_or_method(self):
+        bad=copy.deepcopy(self.coverage)
+        bad["onboardingExcluded"]=["not-in-scan"]
+        with self.assertRaises(ValueError):self.make(coverage=bad)
+        with self.assertRaises(ValueError):self.make(signals=dict(self.signals,venueCalendar="unsupported"))
+        with self.assertRaises(ValueError):self.make(health=dict(self.health,latestScan="another scan"))
+
+    def test_replay_methods_and_mixed_sessions(self):
+        import price_freshness as f
+        at=datetime.fromisoformat(self.signals["generated"].replace("Z","+00:00"))
+        snap=dict(self.signals)
+        snap.pop("venueCalendar",None)
+        snap.setdefault("priceDiagnostics",{})
+        for mode in ("legacy","weekday","calendar"):
+            if mode=="calendar":
+                if not hasattr(f,"CALENDAR_VERSION"):continue
+                snap["venueCalendar"]=f.CALENDAR_VERSION
+            if mode=="legacy":
+                from collections import Counter
+                target=f.comparison_date(at)
+                counts=Counter(f.price_quality(r,target) for r in snap["companies"])
+                ph=dict(comparisonDate=target,equities={k:counts[k] for k in self.health["priceFreshness"]["equities"]})
+            else:
+                ph=f.coverage(snap,{"tickers":snap["companies"]},{},at)
+            score,_=self.make(signals=snap,health={"priceFreshness":ph})
+            self.assertIn({"calendar":"exceptions","weekday":"weekdays","legacy":"Legacy UTC"}[mode],score["comparisonMethod"])
+            if snap["generated"]=="2026-12-28T13:11:25+00:00":
+                self.assertEqual(score["comparisonDate"],"2026-12-23" if mode=="calendar" else "2026-12-25")
+
     def test_all_500_listings_and_venue_totals_are_reconciled(self):
         score, queue = self.make()
         original = self.coverage["summary"]

@@ -101,3 +101,71 @@ class IntelligenceHealthTests(unittest.TestCase):
         self.assertEqual(a["metrics"]["sentinel"]["staticMonitorRows"],3)
         self.assertEqual(a["status"],"critical")
         self.assertEqual(len(a["checks"]),7)
+
+    def test_only_current_verified_public_ids_and_separate_counts(self):
+        d=self.fixture()
+        p=d["sentinel","source-monitor.json"]
+        p["rows"]=[dict(id=k,http=403,status="blocked") for k in
+                   ("ofac","eu","https://private.invalid/token","unknown-source")]
+        p["rows"]+=[dict(id="fatf",status="changed",http=200),dict(id="other",status="unavailable",http=503)]
+        p["checkedAt"]="2026-11-20T00:00:00Z"
+        self.sync_monitor(d,"sentinel")
+        report=self.run_audit(d)
+        m=report["metrics"]["sentinel"]
+        self.assertEqual(m["sourceMonitorCheckedAt"],p["checkedAt"])
+        self.assertEqual(m["blockedSourceIds"],["eu","ofac"])
+        self.assertEqual((m["sourcesBlocked"],m["blockedIdsWithheld"],m["sourcesChanged"],m["sourcesUnavailable"]),(4,2,1,1))
+        self.assertTrue(m["sourceMonitorArchiveVerified"])
+        self.assertEqual(m["monitorHttp"],200)
+        self.assertEqual({i["code"] for i in report["issues"]},{"sentinel_source_monitor_"+s for s in ("blocked","failures","stale")})
+        for value in ("private.invalid","unknown-source","fatf"):self.assertNotIn(value,json.dumps(report))
+        fresh=self.run_audit(self.fixture())["metrics"]["sentinel"]
+        self.assertEqual(fresh["blockedSourceIds"],[])
+
+    def test_bad_monitor_data_never_attributes_a_block(self):
+        for change in (dict(http=True),dict(http="403"),dict(http=403,status="changed"),
+                       dict(http=403,status="unchanged"),dict(http=403,status="unavailable"),
+                       dict(http=999,status="unavailable"),dict(id=""),dict(id="1")):
+            d=self.fixture()
+            row=d["sentinel","source-monitor.json"]["rows"][0]
+            row.update(id="eu",status="blocked",http=403)
+            row.update(change)
+            self.sync_monitor(d,"sentinel")
+            report=self.run_audit(d)
+            self.assertEqual(report["status"],"critical",change)
+            self.assertNotIn("blockedSourceIds",report["metrics"]["sentinel"])
+
+    def test_archive_disagreement_withholds_ids(self):
+        d=self.fixture()
+        d["sentinel","source-monitor.json"]["rows"][0].update(id="eu",status="blocked",http=403)
+        report=self.run_audit(d)
+        self.assertEqual(report["status"],"critical")
+        self.assertNotIn("blockedSourceIds",report["metrics"]["sentinel"])
+
+    def test_direct_refusal_is_not_a_blocked_publisher(self):
+        from urllib.error import HTTPError
+        d=self.fixture()
+        def get(url):
+            for k,host in HOSTS.items():
+                if url.startswith(host):
+                    path=url.removeprefix(host)
+                    if k=="sentinel" and path=="source-monitor.json":
+                        raise HTTPError(url,403,"private_marker",{},None)
+                    return json.dumps(d[k,path]),{}
+            raise ValueError("Unexpected URL")
+        report=audit(get,datetime(2026,12,4,12,tzinfo=timezone.utc))
+        self.assertEqual(report["status"],"critical")
+        self.assertEqual(report["metrics"]["sentinel"]["staticMonitorHttp"],403)
+        self.assertNotIn("sourcesBlocked",report["metrics"]["sentinel"])
+        self.assertNotIn("private_marker",json.dumps(report))
+
+    def test_invalid_archive_metadata_never_verifies_sources(self):
+        for field,value in (("retainedRuns",True),("retainedRuns",1.5),("retainedRuns",0),("schema",True)):
+            d=self.fixture()
+            d["sentinel","source-monitor.json"]["rows"][0].update(id="ofac",status="blocked",http=403)
+            self.sync_monitor(d,"sentinel")
+            d["sentinel","api/source-monitor"][field]=value
+            report=self.run_audit(d)
+            self.assertEqual(report["status"],"critical")
+            self.assertNotIn("sourceMonitorArchiveVerified",report["metrics"]["sentinel"])
+            self.assertNotIn("blockedSourceIds",report["metrics"]["sentinel"])

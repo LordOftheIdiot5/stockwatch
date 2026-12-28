@@ -53,4 +53,21 @@ class PairContextTests(unittest.TestCase):
         data["timestamp"]=[fri,tue]
         data["indicators"]["quote"][0]={"close":[100,108],"volume":[100,100]}
         self.assertIsNone(move())
+    def test_verified_holiday_pair_and_mismatches(self):
+        from datetime import datetime,timezone
+        from price_freshness import pair_complete
+        stamps=[int(datetime(2026,12,d,9,tzinfo=timezone.utc).timestamp()) for d in (23,28)]
+        data={"meta":{"symbol":"ATCO-A.ST","currency":"SEK"},"timestamp":stamps,
+              "indicators":{"quote":[{"close":[20,25],"volume":[80,90]}]}}
+        move=context.individual_pair_move(data,"ATCO-A.ST","SEK",stamps[-1])
+        self.assertEqual(move["previousDate"],"2026-12-23")
+        pair=dict(a="ATCO-A.ST",b="ATCO-B.ST",currency="SEK",aLatestDate=move["date"],bLatestDate=move["date"],
+                  priceDate=move["date"],latestPairEligible=True,observationStatus="reported",aDailyMove=move,bDailyMove=move)
+        at=datetime(2026,12,28,13,tzinfo=timezone.utc)
+        self.assertTrue(pair_complete(pair,"2026-12-23",at))
+        for change in (dict(b="ATCO-B.OL"),dict(b=pair["a"]),dict(bDailyMove=None),dict(observationStatus="retained")):
+            self.assertFalse(pair_complete(dict(pair,**change),"2026-12-23",at))
+        stamps[0]+=86400
+        self.assertIsNone(context.individual_pair_move(data,"ATCO-A.ST","SEK",stamps[-1]))
+
 if __name__=="__main__":unittest.main()
