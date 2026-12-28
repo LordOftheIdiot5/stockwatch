@@ -5,6 +5,9 @@ from datetime import datetime,timezone
 from pathlib import Path
 from production_health import fetch
 HOSTS={"sentinel":"https://sentinel.nordl.dev/","crypto":"https://crypto.nordl.dev/"}
+# Only public identifiers from the reviewed Sentinel monitor vocabulary.
+# Membership never supplies an observation. Unknown IDs contribute to counts only.
+SENTINEL_PUBLIC_IDS=frozenset({"eu","eu-human-rights-regulation","eu-legal-framework","fatf","ofac"})
 def audit(get=fetch,now=None):
     now=now or datetime.now(timezone.utc)
     issues=[]; metrics={}; checks=[]
@@ -24,7 +27,10 @@ def audit(get=fetch,now=None):
         try:fn();checks.append({"id":code,"ok":True})
         except Exception as e:
             checks.append({"id":code,"ok":False})
-            issue(code,"critical",type(e).__name__+": "+str(e).splitlines()[0][:180])
+            if code=="sentinel_source_monitor":
+                issue(code,"critical","Sentinel source monitor read or validation failed")
+            else:
+                issue(code,"critical",type(e).__name__+": "+str(e).splitlines()[0][:180])
     for kind in HOSTS:
         m={};metrics[kind]=m
         def storage():
@@ -65,17 +71,28 @@ def audit(get=fetch,now=None):
                 require(isinstance(m.get("staticVersion"),str) and h.get("version")==m["staticVersion"],"Worker and static reference versions differ")
             check("crypto_worker_cutover",worker)
         def monitor():
-            p=read(kind,"source-monitor.json")
+            try:p=read(kind,"source-monitor.json")
+            except Exception as exc:
+                if kind=="sentinel":
+                    code=getattr(exc,"code",None)
+                    m["staticMonitorHttp"]=code if type(code) is int and 100<=code<=599 else None
+                raise
+            if kind=="sentinel":m["staticMonitorHttp"]=200
             if p.get("status")!="not-run":
                 require(p.get("schema")==1 and isinstance(p.get("rows"),list) and isinstance(p.get("checkedAt"),str),"Static monitor report invalid")
                 m["staticMonitorRows"]=len(p["rows"])
-                m["staticMonitorCheckedAt"]=p["checkedAt"]
+                stamp=p["checkedAt"]
+                if kind=="sentinel":
+                    age(stamp)
+                    stamp=datetime.fromisoformat(stamp.replace("Z","+00:00")).astimezone(timezone.utc).isoformat().replace("+00:00","Z")
+                m["staticMonitorCheckedAt"]=stamp
                 # JSON.stringify-compatible for this schema (ordered fields, integer HTTP status, text/null).
-                require(all(type(r.get("http")) is int for r in p["rows"]),"Static monitor HTTP values invalid")
+                require(all(isinstance(r,dict) and type(r.get("http")) is int for r in p["rows"]),"Static monitor HTTP values invalid")
                 m["staticMonitorHash"]=hashlib.sha256(json.dumps(p,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode("utf-8")).hexdigest()
             try:s=read(kind,"api/source-monitor")
             except Exception as exc:
-                m["monitorHttp"]=getattr(exc,"code",None)
+                code=getattr(exc,"code",None)
+                m["monitorHttp"]=code if type(code) is int and 100<=code<=599 else None
                 raise
             m["monitorHttp"]=200
             if s.get("status")=="not-run":
@@ -84,22 +101,40 @@ def audit(get=fetch,now=None):
                 issue(kind+"_source_monitor_pending","warning","First scheduled source check not yet recorded")
                 return
             require(s.get("status")=="ok" and s.get("retainedRuns",0)>=1,"Source monitor archive unavailable")
-            m["archiveMonitorHash"]=s.get("reportId")
-            require(p.get("status")!="not-run" and s.get("reportId")==m.get("staticMonitorHash") and all(s.get(k)==v for k,v in p.items()),"Static monitor report differs from archived report")
-            rows=s["rows"];require(len(rows)>=3 and len({r["id"] for r in rows})==len(rows),"Source coverage incomplete")
-            # Sentinel distinguishes an explicit publisher refusal from a transient outage.
-            known=("baseline","changed","unchanged","unavailable")
-            require(all(r["status"] in known or
-                        (kind=="sentinel" and r["status"]=="blocked" and r.get("http")==403)
-                        for r in rows),"Invalid source status")
+            report_id=s.get("reportId")
             if kind=="sentinel":
-                m["sourcesBlocked"]=sum(r["status"]=="blocked" for r in rows)
+                require(type(s["retainedRuns"]) is int and type(s.get("schema")) is int and type(p.get("schema")) is int,
+                        "Invalid monitor metadata")
+                require(isinstance(report_id,str) and len(report_id)==64 and all(c in "0123456789abcdef" for c in report_id),"Invalid archive hash")
+            m["archiveMonitorHash"]=report_id
+            require(p.get("status")!="not-run" and report_id==m.get("staticMonitorHash") and all(s.get(k)==v for k,v in p.items()),"Static monitor report differs from archived report")
+            rows=s["rows"]
+            require(len(rows)>=3 and len({r["id"] for r in rows})==len(rows),"Source coverage incomplete")
+            if kind=="sentinel":
+                require(all(isinstance(r["id"],str) and r["id"].strip() and type(r.get("http")) is int for r in rows),
+                        "Invalid archived monitor row")
             days=age(s["checkedAt"])
+            known=("baseline","changed","unchanged","unavailable")
+            if kind=="sentinel":
+                for row in rows:
+                    status,http=row.get("status"),row["http"]
+                    require((status=="blocked" and http==403) or
+                            (status=="unavailable" and http!=403 and (http==0 or 100<=http<=599)) or
+                            (status in ("baseline","changed","unchanged") and 200<=http<300),
+                            "Invalid Sentinel source status")
+                blocked=[r["id"] for r in rows if r["status"]=="blocked"]
+                public=sorted(SENTINEL_PUBLIC_IDS.intersection(blocked))
+                m.update(sourcesBlocked=len(blocked),blockedSourceIds=public,
+                         blockedIdsWithheld=len(blocked)-len(public),sourceMonitorCheckedAt=stamp,
+                         sourceMonitorArchiveVerified=True)
+            else:
+                require(all(r["status"] in known for r in rows),"Invalid source status")
             m.update({"sourceMonitor":"ok","sourceMonitorAgeDays":round(days,2),"sourceMonitorReports":s["retainedRuns"],"sourcesUnavailable":sum(r["status"]=="unavailable" for r in rows),"sourcesChanged":sum(r["status"]=="changed" for r in rows)})
             if days>9:issue(kind+"_source_monitor_stale","warning","Weekly source-monitor report older than nine days")
             if m.get("sourcesBlocked"):
                 issue(kind+"_source_monitor_blocked","warning",
-                      f'{m["sourcesBlocked"]} official source checks blocked by publishers (HTTP 403)')
+                      f'{m["sourcesBlocked"]} official source checks blocked by publishers (HTTP 403) at {stamp}. '
+                      'Monitor archive verified.' + (' Public IDs: '+', '.join(public) if public else ''))
             if m["sourcesUnavailable"]:issue(kind+"_source_monitor_failures","warning","One or more official source probes unavailable")
         check(kind+"_source_monitor",monitor)
         def dataset():
