@@ -362,6 +362,129 @@ class CompanyEvidence(unittest.TestCase):
         self.put('fundamentals-sec-v1',{'companies':[issuer,dict(issuer,listingIds=['B'])]})
         self.assertFalse(self.result()['A']['sources'])
 
+    def sec_inputs(self):
+        self.rows[0].update(kind='listed', mic='XNYS')
+        self.rows[1]['kind'] = 'unlisted'
+        cik, acc = '0000000001', '0000000012-25-123456'
+        url = f"https://www.sec.gov/Archives/edgar/data/1/{acc.replace('-', '')}/{acc}-index.htm"
+        filing = dict(sourceIssuer=cik, sourceAccession=acc, sourceFeed='sec_edgar',
+                      match='issuer_code', filingDate='2025-05-01', form='10-Q', url=url)
+        meta = dict(listingIds=['XNYS:A'], status='ok', records=1, lastSuccess='2025-05-02T10:00:00Z',
+                    path=f'data/sec-companyfacts/{cik}.json')
+        row = dict(tag='NetIncomeLoss', unit='USD', start='2025-01-01', end='2025-03-31',
+                   filed=filing['filingDate'], sourceUrl=url, accession=acc, form='10-Q', value=0)
+        return meta, filing, row
+
+    def sec_run(self, meta, filing, rows, extra=(), doc_changes=None):
+        cik = '0000000001'
+        def key(x):
+            return '|'.join(x[k] for k in ('tag','unit','start','end','accession'))
+        doc = dict(cik=cik, taxonomy='us-gaap', lastSuccess=meta['lastSuccess'],
+                   records={key(x): x for x in rows})
+        doc.update(doc_changes or {})
+        self.put('sec-companyfacts/index', dict(issuers={cik:meta}))
+        self.put('sec-companyfacts/'+cik, doc)
+        self.put('sec-filings', dict(items=[filing, *extra]))
+        return self.result()['A']
+
+    def test_quarter_filing_exact_period_units_and_comparatives(self):
+        meta, filing, row = self.sec_inputs()
+        rows = [row, dict(row, tag='EarningsPerShareDiluted', unit='USD/shares', value=-0.25),
+                dict(row, tag='Revenues', value=50),
+                dict(row, start='2024-01-01', end='2024-03-31', value=99),
+                dict(row, start='2024-10-01', value=100)]
+        result = self.sec_run(dict(meta,records=len(rows)), filing, rows)
+        self.assertNotIn('quarter', result['needs'])
+        q = result['quarter']
+        self.assertEqual(q['metrics'], {'eps':-0.25, 'revenue':50, 'netIncome':0})
+        self.assertEqual(q['units'], {'eps':'USD/share','revenue':'USD','netIncome':'USD'})
+        self.assertEqual(q['published'], filing['filingDate'])
+        self.assertEqual(q['sourceUrl'], filing['url'])
+        self.assertEqual(q['periodStart'], row['start'])
+        self.assertEqual(q['asOf'], row['end'])
+        self.assertEqual(q['accession'], filing['sourceAccession'])
+        self.assertNotIn('Q1', q['period'])
+
+    def test_unmatched_and_competing_issuers_do_not_inherit_quarters(self):
+        meta, filing, row = self.sec_inputs()
+        for bad in (dict(listingIds=['A']),dict(listingIds=['XNAS:A']),dict(status='deferred'),
+                    dict(path='data/sec-companyfacts/0000000002.json'),dict(records=True),
+                    dict(records=2),dict(lastSuccess='2025-04-30T12:05:01Z')):
+            with self.subTest(bad=bad):
+                self.assertIn('quarter', self.sec_run(dict(meta,**bad),filing,[row])['needs'])
+        for changes in (dict(taxonomy='ifrs'),dict(cik='0000000002'),dict(lastSuccess='2025-05-01T10:00:00Z')):
+            self.assertNotIn('quarter', self.sec_run(meta,filing,[row],doc_changes=changes))
+        self.put('fundamentals-sec-v1',dict(companies=[dict(issuerCik='0000000002',
+                 listingIds=['ALT'], identityMatch='sec_issuer_listing',consolidationVerified=True)]))
+        self.assertNotIn('quarter', self.sec_run(meta,filing,[row]))
+
+    def test_quarter_invalid_values_dates_and_sources(self):
+        meta, filing, row = self.sec_inputs()
+        for bad in (dict(value=True),dict(value=2**53),dict(value=float('inf')),dict(unit='EUR'),
+                    dict(start='2024-10-01'),dict(start='2024-01-01',end='2024-03-31'),
+                    dict(start='2025-02-01',end='2025-05-02'),dict(filed='2025-05-02'),
+                    dict(end='2025-02-29'),dict(sourceUrl='https://example.org/'),
+                    dict(accession='0000000002-25-123456'),dict(form='10-K')):
+            with self.subTest(bad=bad):
+                self.assertNotIn('quarter',self.sec_run(meta,filing,[dict(row,**bad)]))
+        for bad in (dict(sourceIssuer='0000000002'),dict(sourceFeed='other'),dict(match='mention'),
+                    dict(url='https://example.org/'),dict(filingDate='2099-01-01')):
+            self.assertNotIn('quarter',self.sec_run(meta,dict(filing,**bad),[row]))
+
+    def test_quarter_conflict_amendment_and_review_precedence(self):
+        meta, filing, row = self.sec_inputs()
+        for extra in ([dict(row,start='2025-01-02')], [dict(row,form='10-Q/A',accession='0000000002-25-222222')],
+                      [dict(row,tag='Revenues',value=20),dict(row,tag='SalesRevenueNet',value=30)]):
+            self.assertNotIn('quarter',self.sec_run(dict(meta,records=1+len(extra)),filing,[row,*extra]))
+        self.assertNotIn('quarter',self.sec_run(meta,filing,[row],[dict(filing,form='10-Q/A')]))
+        self.put('fundamentals',{'companies':{'ALT':self.quarter}})
+        self.assertEqual(self.sec_run(meta,filing,[row])['quarter']['sourceUrl'],self.quarter['sourceUrl'])
+        self.put('fundamentals',{'companies':{'ALT':self.quarter,'A':dict(self.quarter,currency='EUR')}})
+        self.assertNotIn('quarter',self.sec_run(meta,filing,[row]))
+
+    def test_quarter_grid_identity_and_later_filings(self):
+        meta, filing, row = self.sec_inputs()
+        self.rows[0]['listingIds'] = ['grid:XNYS:A']
+        meta['listingIds'] = ['grid:XNYS:A']
+        self.assertIn('quarter', self.sec_run(meta,filing,[row]))
+        other = '0000000012-25-123457'
+        new = dict(filing, form='10-Q/A', filingDate='2025-05-02', sourceAccession=other,
+                   url=f"https://www.sec.gov/Archives/edgar/data/1/000000001225123457/{other}-index.htm")
+        self.assertNotIn('quarter', self.sec_run(meta,filing,[row],[new]))
+        newer = dict(row, accession=other, filed='2025-05-02', sourceUrl=new['url'])
+        self.assertNotIn('quarter', self.sec_run(dict(meta,records=2),filing,[row,newer]))
+        self.rows[0]['reviewRequired'] = True
+        self.assertNotIn('quarter', self.sec_run(meta,filing,[row]))
+
+    def test_quarter_publication_flags_and_missing_index(self):
+        meta, filing, row = self.sec_inputs()
+        for bad in (dict(held=True), dict(reviewRequired=True), dict(private=True),
+                    dict(public=False), dict(status='held'), dict(visibility='private')):
+            with self.subTest(bad=bad):
+                self.assertNotIn('quarter',self.sec_run(dict(meta,**bad),filing,[row]))
+                self.assertNotIn('quarter',self.sec_run(meta,filing,[row],doc_changes=bad))
+                self.assertNotIn('quarter',self.sec_run(meta,filing,[dict(row,**bad)]))
+                self.assertNotIn('quarter',self.sec_run(meta,filing,[row],[dict(filing,**bad)]))
+        self.sec_run(meta,filing,[row])
+        index = self.data/'sec-companyfacts/index.json'
+        self.put('sec-companyfacts/index',dict(private=True,issuers={'0000000001':meta}))
+        self.assertNotIn('quarter',self.result()['A'])
+        index.write_text('{')
+        self.assertNotIn('quarter',self.result()['A'])
+        index.unlink()
+        self.assertNotIn('quarter',self.result()['A'])
+
+    def test_quarter_bounded_optional_cache(self):
+        meta, filing, row = self.sec_inputs()
+        self.assertIn('quarter',self.sec_run(meta,filing,[row]))
+        path = self.data/'sec-companyfacts/0000000001.json'
+        path.write_bytes(path.read_bytes().ljust(2_000_001,b' '))
+        self.assertIn('quarter',self.result()['A']['needs'])
+        path.write_text('{')
+        self.assertIn('quarter',self.result()['A']['needs'])
+        path.unlink()
+        self.assertIn('quarter',self.result()['A']['needs'])
+
     def test_full_venue_symbol_pair(self):
         self.rows[0]['mic']='XNYS'
         self.put('sec-companyfacts/index',dict(issuers={'0000000001':{'listingIds':['XNYS:A'],'status':'ok'}}))
