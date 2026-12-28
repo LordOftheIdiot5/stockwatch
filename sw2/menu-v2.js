@@ -165,7 +165,8 @@
       nav.querySelectorAll(".nk-side-group").forEach(function(group){
         var any=false, section=group.querySelector(".nk-side-title").textContent.toLowerCase();
         group.querySelectorAll("a").forEach(function(a){
-          var label=a.querySelector("span").textContent.toLowerCase();
+          // Local sector review links use plain text instead of the standard span.
+          var label=(a.querySelector("span") || a).textContent.toLowerCase();
           a.hidden=!(section+" "+label).includes(query);
           if(!a.hidden){count++;any=true;}
         });
