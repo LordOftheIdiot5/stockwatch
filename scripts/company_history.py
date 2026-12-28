@@ -31,6 +31,16 @@ def company_key(company):
     return hashlib.sha256(json.dumps([company.get(k) for k in fields]).encode()).hexdigest()
 
 
+def same_snapshot(directory, other):
+    """Match typed snapshot keys. In Python True == 1, which is not a generation."""
+    generation = directory.get("generation")
+    digest = directory.get("payloadHash")
+    return (type(generation) is int and generation >= 0 and isinstance(digest, str)
+            and bool(digest.strip()) and isinstance(other, dict)
+            and type(other.get("generation")) is int and other["generation"] == generation
+            and other.get("payloadHash") == digest)
+
+
 def registry_facts(company, record, today):
     """Registry checks are not new issuer events, market data or evidence of trading."""
     if not isinstance(record, dict) or record.get("identity") != company_key(company):
@@ -69,9 +79,7 @@ def evidence(data, directory, groups, references, last_issuer, today):
     companies = {c['id']: c for c in directory['companies']}
     facts = {key: {} for key in companies}
     official = read('news-universe/index').get('official') or {}
-    if (directory.get('payloadHash') and isinstance(official, dict)
-            and all(official.get(k) == directory.get(k) for k in ('generation', 'payloadHash'))
-            and isinstance(official.get('records'), dict)):
+    if same_snapshot(directory, official) and isinstance(official.get('records'), dict):
         for key, company in companies.items():
             entry = registry_facts(company, official['records'].get(key), today)
             if entry:
@@ -210,7 +218,15 @@ def evidence(data, directory, groups, references, last_issuer, today):
             row['lastPublication'] = max(dated)
         if 'quarter' in row and 'published' not in row['quarter']:
             dated.append(row['quarter']['asOf'])
+        # Recompute per canonical company on every build, including issuers with
+        # recent news. Missing coverage is never a zero or an instruction to fetch.
         row['needs'] = []
+        if 'registry' not in row:
+            row['needs'].append('registry')
+        elif row['registry']['retained']:
+            row['needs'].append('registryRetry')
+        if companies[key].get('kind') == 'listed' and 'quarter' not in row:
+            row['needs'].append('quarter')
         if not companies[key].get('sector') and not row.get('activity'):
             row['needs'].append('activity')
         if any(x[1][1] == 'ESEF candidate' for x in records):
@@ -334,8 +350,7 @@ def archive(data, directory):
 
 def research_backlog(directory, history):
     """Private, deterministic work queue. No raw text, contact or public writes."""
-    if (not directory.get("payloadHash") or
-            any(history.get(k) != directory[k] for k in ("generation", "payloadHash"))):
+    if not same_snapshot(directory, history):
         raise ValueError("Stale history")
     companies = directory["companies"]
     ids = {c["id"] for c in companies}

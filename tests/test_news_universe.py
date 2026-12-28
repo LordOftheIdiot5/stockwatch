@@ -707,6 +707,129 @@ class OfficialEvidenceTests(unittest.TestCase):
             self.assertEqual(index["exchangeFetch"], "retry")
             self.assertGreater(index["checkedOnce"], 0)
 
+    def _signed(self, companies, generation=2):
+        coverage = dict(total=len(companies), generation=generation,
+                        listed=sum(c['kind'] == 'listed' for c in companies))
+        coverage['unlisted'] = coverage['total'] - coverage['listed']
+        directory = dict(companies=companies, coverage=coverage, generation=generation, payloadHash="fixture")
+        added = [dict(id=m, status="enabled", kind=c["kind"], admittedGeneration=generation)
+                 for c in companies for m in c.get('members', [])]
+        registry = dict(generation=generation, payloadHash="fixture", signed=True,
+                        companyCoverage=dict(coverage), added=added)
+        return directory, registry
+
+    def test_early_turn_for_both_signed_kinds_then_existing_waiters(self):
+        listed = dict(self.listed, members=["listing:XOSL:EQ", "listing:XNYS:EQ"],
+                      aliases=["EQNR", "Equinor ASA"], listingIds=["eq", "EQ_US"])
+        old = [dict(self.private, id="old"+str(i), members=["entity:NO:"+str(500000000+i)])
+               for i in range(12)]
+        directory, registry = self._signed(old+[listed, self.private])
+        registry["added"] = registry["added"][-3:]
+        prior = dict(generation=1, payloadHash="earlier", rotation=[c["id"] for c in old], nextKind="listed")
+        calls = []
+        def visit(url):
+            calls.append(url)
+            return self.registry(url)
+        result = nu.official_cycle(directory, prior, NOW, visit, registry=registry)
+        self.assertEqual(len(calls), 10)
+        self.assertIn("NO0010096985", calls[0])
+        self.assertIn("916922140", calls[1])
+        self.assertEqual(sum("NO0010096985" in url for url in calls), 1)
+        self.assertEqual(result["rotation"], ["old8", "old9", "old10", "old11"])
+        self.assertFalse(any("EQ_US" in url for url in calls))
+        for bad in (dict(registry, signed=False), dict(registry, payloadHash="stale"),
+                    dict(registry, generation=True), dict(registry, generation=3),
+                    dict(registry, companyCoverage=dict(registry["companyCoverage"], total=1))):
+            self.assertIsNone(nu.admission_order(directory, bad))
+        self.assertIsNone(nu.admission_order(dict(directory, generation=True), dict(registry, generation=1)))
+
+    def test_single_turn_under_continuous_admissions_and_retries(self):
+        old = [dict(self.private, id="old"+str(i), members=["entity:NO:"+str(500000000+i)])
+               for i in range(3)]
+        state = dict(generation=1, payloadHash="earlier", rotation=[c["id"] for c in old], nextKind="listed")
+        companies = list(old)
+        called = []
+        def outage(url):
+            called.append(url.rsplit("/", 1)[-1])
+            raise TimeoutError
+        for n in range(2, 10):
+            companies.append(dict(self.private, id="new"+str(n), members=["entity:NO:"+str(600000000+n)]))
+            directory, registry = self._signed(companies, n)
+            registry["added"] = registry["added"][3:]
+            for number, row in enumerate(registry["added"], 2):
+                row["admittedGeneration"] = number
+            state = json.loads(json.dumps(nu.official_cycle(directory, state, NOW, outage, 1, registry=registry)))
+        self.assertEqual(called[:6], ["600000002","500000000","600000003","500000001","600000004","500000002"])
+        self.assertEqual(len(called), 8)
+        self.assertEqual(called[6], "600000005")
+
+    def test_no_priority_for_disabled_mismatched_or_duplicate_records(self):
+        directory, registry = self._signed([self.private])
+        row = registry['added'][0]
+        for rows in ([dict(row, status="disabled")], [dict(row, admittedGeneration=True)],
+                     [dict(row, admittedGeneration=3)], [dict(row,kind="listed")],
+                     [dict(row,id=self.private['name'])], [row,row]):
+            self.assertFalse(nu.admission_order(directory, dict(registry,added=rows)))
+        prior = nu.official_cycle(directory, {}, NOW, self.registry, registry=registry)
+        changed = dict(prior, payloadHash="different")
+        replay = nu.official_cycle(directory, changed, NOW, self.fail, budget=0, registry=registry)
+        self.assertNotIn("facts",replay["records"][self.private["id"]])
+        self.assertEqual(replay["rotation"], [self.private["id"]])
+
+    def test_signed_directory_priority_replay_with_all_existing_companies(self):
+        directory = nu.load(ROOT / "data/company-directory-v1.json", {})
+        registry = nu.load(ROOT / "data/onboarding-registry.json", {})
+        arrivals = nu.admission_order(directory, registry)
+        self.assertIsNotNone(arrivals)
+        companies = {c["id"]: c for c in directory["companies"]}
+        # Simulate first attempts after a burst of admissions while older work waits.
+        prior = dict(rotation=[key for key in companies if key not in arrivals], nextKind="listed")
+        called = []
+        def outage(url):
+            called.append(url)
+            raise TimeoutError
+        trial = nu.official_cycle(directory,prior,NOW,outage,registry=registry)
+        self.assertEqual(len(trial["records"]),len(companies))
+        self.assertEqual(len(called),10)
+        eligible = {key for key in arrivals if nu.official_target(companies[key])}
+        if {companies[key]["kind"] for key in eligible} == {"listed","unlisted"}:
+            self.assertEqual([companies[key]["kind"] for key in trial["retryTail"][:2]],["listed","unlisted"])
+            self.assertTrue(set(trial["retryTail"][:2]) <= eligible)
+            self.assertTrue(set(trial["retryTail"][2:]) - eligible)
+        self.assertEqual(len(trial["rotation"]), len(set(trial["rotation"])))
+
+    def test_invalid_or_mixed_inputs_do_not_start_network_or_drop_pause(self):
+        directory, registry = self._signed([self.private])
+        prior = {"providerResume":{"gleif":"2026-12-07T10:00:00Z"}}
+        duplicate = dict(self.private, id="other")
+        conflict, signed = self._signed([self.private, duplicate])
+        disabled = dict(registry, added=[dict(registry['added'][0], status="disabled")])
+        for doc, reg in ((directory,{}),(directory,disabled),(directory,False),(directory,dict(registry,added="bad")),
+                         (directory,dict(registry, signed=1)),(None, registry),(conflict,signed),
+                         (dict(directory, companies=[None]),registry)):
+            self.assertEqual(nu.official_cycle(doc,prior,NOW,self.fail,registry=reg),prior)
+        for budget in (True, 1.5, -1):
+            with self.assertRaises(ValueError):
+                nu.official_cycle(directory,prior,NOW,self.fail,budget,registry=registry)
+
+    def test_provider_pause_does_not_spend_early_turn(self):
+        from datetime import timedelta
+        from urllib.error import HTTPError
+        listed = dict(self.listed, members=["listing:XOSL:EQ"])
+        directory, registry = self._signed([listed,self.private])
+        def throttle(url):
+            if "brreg.no" in url:
+                return self.registry(url)
+            raise HTTPError(url,429,"wait",{"Retry-After":"7200"},None)
+        state = nu.official_cycle(directory, {}, NOW, throttle, 1, registry=registry)
+        after = nu.official_cycle(directory, state, NOW, self.registry, 1, registry=registry)
+        self.assertEqual(after["records"][self.private["id"]]["status"],"matched")
+        self.assertEqual(after["rotation"], ["eq"])
+        paused = nu.official_cycle(directory, after, NOW+timedelta(hours=1), self.fail, registry=registry)
+        self.assertEqual(paused["rotation"], ["eq"])
+        ready = nu.official_cycle(directory, paused, NOW+timedelta(hours=2), self.registry, registry=registry)
+        self.assertEqual(ready["records"]["eq"]["status"],"matched")
+
     def test_scan_is_opt_in_and_snapshot_bound(self):
         with tempfile.TemporaryDirectory() as d:
             root = repo(d)
