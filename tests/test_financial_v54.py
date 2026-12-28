@@ -3,7 +3,7 @@ from pathlib import Path
 from contextlib import closing
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
-from financial_history import build,filing,identity,audit_history
+from financial_history import build,filing,identity,audit_history,snapshot_coverage
 
 class HistoryAuditTests(unittest.TestCase):
     def setUp(self):
@@ -130,6 +130,98 @@ class HistoryAuditTests(unittest.TestCase):
         self.assertEqual((report["conflicting_periods"],report["issuer_periods"]), (1,0))
         self.assertEqual(report,self.audit(statements=reversed(conflict),as_of="2026-07-01"))
 
+
+    def snapshot(self, **args):
+        defaults = dict(as_of=self.cutoff,
+            snapshots=[dict(source="Cboe Europe", rows=[self.price])],
+            coverage=[dict(id="A", figi="F", mic="XOSL", isin=self.security["isin"])],
+            registry=[dict(self.security, registryMic="XOSL", figi="F", lei=self.lei,
+                           status="verified", checkedAt="2026-03-10")],
+            statements=[self.statement])
+        return snapshot_coverage(**dict(defaults, **args))
+
+    def test_snapshot_observations_and_execution_venue(self):
+        previous = dict(date="2026-06-08", close=44)
+        row = dict(self.price, previous=previous, volume=0)
+        del row["adjusted"]
+        snap = dict(source="Cboe Europe", session="2026-06-12", retained=[row])
+        result = self.snapshot(snapshots=[snap, snap])
+        self.assertEqual(result["listing_days"], 2)
+        for key in ("parent_days", "previous_days", "unknown_basis", "retained", "zero_volume",
+                    "cboe_alternate_book", "candidate_listings"):
+            self.assertEqual(result[key], 1, key)
+        for bad in [dict(previous, date=row["date"]), dict(previous, close=False), dict(previous, mic="XLON")]:
+            result = self.snapshot(snapshots=[dict(snap, retained=[dict(row, previous=bad)])])
+            self.assertEqual(result["listing_days"], 1)
+            self.assertEqual(result["invalid_previous"], 1)
+
+    def test_snapshot_conflicting_price_identity_and_basis(self):
+        for patch in [dict(close=49), dict(currency="EUR"), dict(adjusted=True), dict(mic="XSTO"),
+                      dict(inventoryIsin="SE0000000000"), dict(executionMic="CEUX")]:
+            rows = [self.price, dict(self.price, **patch)]
+            result = self.snapshot(snapshots=[dict(source="Cboe Europe", rows=rows)])
+            self.assertEqual(result["conflicting_days"], 1, patch)
+            self.assertEqual(result["candidate_listings"], 0)
+        for field in ("currency", "mic", "isin"):
+            row = dict(self.price, **{field: {"currency":"EUR", "mic":"XLON", "isin":"SE0000000000"}[field]})
+            self.assertEqual(self.snapshot(snapshots=[dict(source="venue", rows=[row])])["identity_matches"], 0)
+
+    def test_snapshot_identity_and_filing_cutoffs(self):
+        self.assertEqual(self.snapshot()["candidate_listings"], 1)
+        reg = dict(self.security, registryMic="XOSL", figi="F", lei=self.lei,
+                   status="verified", checkedAt=self.price["date"])
+        for rows in ([reg], [reg, reg], [dict(reg, checkedAt="2026-07-01")]):
+            self.assertEqual(self.snapshot(registry=rows)["prior_identities"], 0)
+        for changes in (dict(available=self.price["date"]), dict(available=None), dict(available="2026-07-01")):
+            late = dict(self.statement, filings=[dict(self.receipt, **changes)])
+            self.assertEqual(self.snapshot(statements=[late])["candidate_listings"], 0)
+            self.assertEqual(self.snapshot(statements=[self.statement, late])["candidate_listings"], 1)
+        for other in (dict(self.statement, issuerLei="B"*18+"34"), dict(self.statement, metrics={"revenue": 25})):
+            self.assertEqual(self.snapshot(statements=[self.statement, other])["candidate_listings"], 0)
+
+    def test_snapshot_late_corrections_and_disputed_parents(self):
+        price = dict(self.price, previous=dict(date="2026-06-08", close=44))
+        reg = dict(self.security, registryMic="XOSL", figi="F", lei=self.lei,
+                   status="verified", checkedAt="2026-03-10")
+        rows = [price, dict(price, close=60, available="2026-07-01")]
+        result = self.snapshot(snapshots=[dict(source="venue", rows=rows)],
+                               registry=[reg, dict(reg, checkedAt="2026-07-01")])
+        self.assertEqual(result["candidate_listings"], 1)
+        self.assertEqual(result["listing_days"], 2)
+        price["previous"]["close"] = 1
+        for patch in (dict(adjusted=0), dict(sessionComplete=1), dict(previous=dict(date="2026-06-08", close=True)),
+                      dict(previous=dict(date="2026-06-09", close=45))):
+            pair = [price, dict(price, **patch)]
+            for order in (pair, pair[::-1]):
+                r = self.snapshot(snapshots=[dict(source="venue", rows=order)])
+                self.assertEqual((r["listing_days"], r["conflicting_days"]), (0, 1))
+
+    def test_sec_publication_requires_exact_timestamp_and_issuer(self):
+        f = dict(accession="0000080420-26-000143", url="https://www.sec.gov/Archives/test", published="2026-03-02")
+        c = dict(issuerCik="0000080420", periodEnd="2025-12-31", filings=[f])
+        x = dict(sourceAccession=f["accession"], sourceIssuer=c["issuerCik"], sourceFeed="sec_edgar",
+                 match="issuer_code", regulatory=True, filingDate=f["published"], url=f["url"],
+                 published="2026-03-02T10:00:00Z")
+        self.assertEqual(self.snapshot(sec=[c], archive=[x])["sec_publication_matches"], 1)
+        for patch in (dict(sourceIssuer="0000080421"), dict(url="https://example.org"),
+                      dict(published="2026-03-02T25:00:00Z"), dict(filingDate="2026-07-01")):
+            self.assertEqual(self.snapshot(sec=[c], archive=[dict(x, **patch)])["sec_publication_matches"], 0)
+
+    def test_snapshot_real_files(self):
+        data = ROOT / "data"
+        load = lambda name: json.loads((data / (name+".json")).read_bytes())
+        snapshots = [json.loads(p.read_bytes()) for p in sorted(data.glob("*-closes-v1.json"))]
+        result = snapshot_coverage(as_of="9999-12-31", snapshots=snapshots,
+            coverage=load("listing-coverage-v1")["records"], registry=load("registry-isin-v1")["records"],
+            statements=load("fundamentals-esef-v1")["companies"], sec=load("fundamentals-sec-v1")["companies"],
+            archive=load("sec-filings")["items"])
+        self.assertTrue(all(type(v) is int and v >= 0 for v in result.values()))
+        self.assertGreater(result["candidate_issuers"], 0)
+        self.assertLessEqual(result["candidate_issuers"], result["candidate_listings"])
+        self.assertLessEqual(result["candidate_listings"], result["prior_identities"])
+        self.assertEqual(result["listing_days"], result["parent_days"]+result["previous_days"])
+        self.assertGreater(result["retained"], 0)
+        self.assertGreater(result["previous_days"], 0)
 
 class V54(unittest.TestCase):
     def test_revision_and_no_merge(self):
