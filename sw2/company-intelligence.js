@@ -192,7 +192,8 @@ function remember(edge,role){
   if(capacity)roleEvidence.set(row,{capacity,capacityLocator,identity:identityOf(row)});
   return row;
 }
-export function connectionIndex(companies,data,graph){
+const replayReviews=new WeakMap();
+export function connectionIndex(companies,data,graph,before=null){
   const {lookup,resolve,match}=issuerResolver(companies);
   const rows=new Map(companies.map(c=>[c.id,[]])),seen=new Set();
   if(!publicRecord(data))return rows;
@@ -202,14 +203,29 @@ export function connectionIndex(companies,data,graph){
     if(seen.has(token))return;
     seen.add(token);
     const role=record&&commercialRole(record,graph.nodes);
-    if(from)rows.get(from.id).push(remember({...edge,outgoing:true,other:right,id:to?.id,entity:record?.to},role));
-    if(to)rows.get(to.id).push(remember({...edge,outgoing:false,other:left,id:from?.id,entity:record?.from},role));
+    function append(local,row){
+      const entry=remember(row,role);
+      if(before)replayReviews.set(entry,record.reviewedOn);
+      rows.get(local.id).push(entry);
+    }
+    if(from)append(from,{...edge,outgoing:true,other:right,id:to?.id,entity:record?.to});
+    if(to)append(to,{...edge,outgoing:false,other:left,id:from?.id,entity:record?.from});
   }
+  // Validate against the complete original receipt before any date filtering.
+  // Never reuse current ownership, registry or subsidiary rows in a replay.
   graph=checkedGraph(data,graph);
+  const compiled=data.links?.compiledOn;
+  if(before!==null){
+    if(!day(before)||!day(compiled)||compiled>=before)return rows;
+    data={links:data.links};
+  }
   if(graph)for(const e of graph.edges){
+    if(before&&(!day(e.disclosedOn)||e.reviewedOn>compiled||e.disclosedOn>=before))continue;
     const from=graph.nodes.get(e.from),to=graph.nodes.get(e.to);
     if(!publicRecord(from)||!publicRecord(to)||!publicRecord(e)||!day(e.reviewedOn)||e.reviewedOn<e.disclosedOn||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
-    emit(resolve(from),resolve(to),from.name,to.name,{title:e.subject,kind:e.type,
+    const left=resolve(from),right=resolve(to);
+    if(before&&(!left||!right))continue;
+    emit(left,right,from.name,to.name,{title:e.subject,kind:e.type,
       type:e.type.replaceAll('_',' '),status:e.status?.replaceAll('_',' '),at:e.disclosedOn,url:e.sourceUrl,
       detail:e.conditions,locator:e.sourceLocator,
       ...(e.type==='equity_investment'&&e.status==='historical_holding'&&issuerBasis(e)?{ownershipPercent:e.ownershipPercent,eventOn:e.eventOn,...capacity(e)}:{})},e);
@@ -343,6 +359,48 @@ function ownershipView(edges,issuer,complete){
     </details>`;
 }
 
+// Read uncollapsed feeds. A private, conflicting or reassigned copy must
+// invalidate the event even when the ordinary news list kept another copy.
+function latestDisclosure(company,{directory,feeds}){
+  if(!Array.isArray(directory)||!Array.isArray(feeds)||company.kind!=='listed'||company.mic!=='XOSL')return;
+  const {lookup}=issuerResolver(directory);
+  if(lookup(company.id)!==company)return;
+  const groups=new Map(),urls=new Map();
+  for(const feed of feeds)for(const item of array(feed?.items)){
+    if(!item||typeof item!=='object')continue;
+    if(nonblank(item.id)){
+      const seen=urls.get(item.id)||new Set();
+      seen.add(item.url);
+      urls.set(item.id,seen);
+    }
+    if(!nonblank(item.url)||!/^https:\/\/newsweb\.oslobors\.no\/message\/[1-9]\d*$/.test(item.url))continue;
+    const copies=groups.get(item.url)||[];
+    copies.push({feed,item});
+    groups.set(item.url,copies);
+  }
+  const utc=stamp=>nonblank(stamp)&&/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\dZ$/.test(stamp)&&
+    day(stamp.slice(0,10))&&date(stamp);
+  const eventRecord=r=>publicRecord(r)&&!('status' in r)&&!('evidenceStatus' in r);
+  const eligible=[];
+  for(const copies of groups.values()){
+    const x=copies[0].item;
+    if(!nonblank(x.id)||urls.get(x.id)?.size!==1||!nonblank(x.headline)||
+       x.ticker!==company.id||!array(company.listingIds).includes(x.ticker)||
+       !x.id.startsWith(x.ticker+':')||!nonblank(x.id.slice(x.ticker.length+1))||
+       !nonblank(x.sourceIssuer)||x.sourceIssuer+'.OL'!==x.ticker||
+       x.type!=='disclosure'||x.sourceFeed!=='newsweb'||x.identityTier!=='issuer_verified'||x.match!=='issuer_code'||
+       !utc(x.published))continue;
+    const fields=['id','ticker','sourceIssuer','sourceFeed','type','identityTier','match','published','headline'];
+    if(copies.every(({feed,item})=>eventRecord(feed)&&eventRecord(item)&&!item.routine&&
+        (!('name' in item)||item.name===company.name)&&
+        (!('month' in feed)||feed.month===x.published.slice(0,7))&&
+        (!('generated' in feed)||utc(feed.generated)&&feed.generated>=x.published)&&
+        item.dateType!=='offer deadline'&&fields.every(k=>item[k]===x[k])))eligible.push(x);
+  }
+  eligible.sort((a,b)=>b.published.localeCompare(a.published));
+  if(eligible.length&&eligible[0].published!==eligible[1]?.published)return eligible[0];
+}
+
 function directionLabel(e){
   if(e.kind==='supplies')return 'Reported supplier → named counterparty';
   if(e.kind==='service_contract')return 'Service provider → named counterparty';
@@ -385,6 +443,32 @@ export function intelligence(u,all,d,extra,news){
     const via=related({id,other:names.get(id)});
     next.push(`<h4>Via ${via}</h4>${paths.map(e=>`<p><strong>${direction(e,via)}</strong>
       ${evidence(e,d.network.get(id))}${citation(e)}</p>`).join('')}`);
+  }
+  function replayPanel(input){
+    if(!input)return '';
+    const event=latestDisclosure(c,input);
+    if(!event)return '';
+    const before=event.published.slice(0,10);
+    const network=connectionIndex(input.directory,{links:input.links},input.graph,before);
+    const first=network.get(c.id)||[],seen=new Set([c.id,...first.map(e=>e.id)]);
+    const row=(e,id)=>`<li><strong>${direction(e,esc(names.get(id)))}</strong>
+      ${evidence(e,network.get(id))}<small>Reviewed ${esc(replayReviews.get(e))}</small>${citation(e)}</li>`;
+    const second=[];
+    for(const id of new Set(first.map(e=>e.id))){
+      const paths=network.get(id).filter(e=>!seen.has(e.id));
+      if(paths.length)second.push(`<h4>Via ${esc(names.get(id))}</h4><ul>${paths.map(e=>row(e,id)).join('')}</ul>`);
+    }
+    return `<section class="cp-section" id="cp-replay" aria-labelledby="cp-replay-title">
+      <h3 id="cp-replay-title">Connections before the disclosure</h3>
+      <small>Oslo NewsWeb · <time datetime="${event.published}">${event.published.slice(0,10)} · ${event.published.slice(11,19)} UTC</time></small>
+      <p>${link(event.url,event.headline)}</p>
+      <p class="nk-source">Earlier links cannot identify an undisclosed client or establish a cause or market effect.</p>
+      ${first.length?`<details><summary>Earlier disclosures · ${first.length}</summary>
+        <p>Reconstructed from the current directory and records compiled ${esc(input.links.compiledOn)}. Only disclosures reviewed before ${before} are included.</p>
+        <ul>${first.map(e=>row(e,c.id)).join('')}</ul>
+        ${second.length?`<h4>Indirect context</h4><p>These links belong to the named counterparties.</p>${second.join('')}`:''}</details>`:
+        '<p role="status">No earlier connections could be verified for this event.</p>'}
+    </section>`;
   }
   const shared=array(extra.research?.shared).filter(r=>r.id!==c.id&&names.has(r.id)&&source(r.url)&&day(r.date));
   const leads=researchLeads(news);
@@ -456,6 +540,7 @@ export function intelligence(u,all,d,extra,news){
       <h3>Reported shareholders · ${c.listingIds?.length>1?'Across all listings':esc(c.name)}</h3>
       ${ownershipView(edges,c,d.completeOwnership)}
     </section>
+    ${replayPanel(d.replay)}
     <div id="cp-direct" class="cp-section">
       <h3>Documented connections</h3>
       ${!d.completeNetwork?'<p role="status">Some relationship sources are unavailable. Connections may be missing.</p>':''}

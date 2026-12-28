@@ -1,5 +1,5 @@
 import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=2h4";
-import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=map7";
+import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=map8";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
@@ -300,6 +300,7 @@ async function main() {
     Array.isArray(d.gridRegistry.records)&&Array.isArray(d.gridRegistry.operatingEntities)&&
     d.subsidiaries?.schemaVersion===1&&Array.isArray(d.subsidiaries.links);
   d.network=connectionIndex(directory,d,graph);
+  if(id)d.replay={directory,graph,links:d.links,feeds:[d.news,d.newsU,d.monthA,d.monthB,d.prevA,d.prevB]};
   for (const f of d.sec?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = { ...f, kind: "sec" }; }
   for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u && !u.fund) u.fund = f; }
   const f = $("cp-fresh"); if (Date.parse(d.signals?.generated)<=Date.now()) { f.dataset.fresh = Date.now() - Date.parse(d.signals.generated) < 3 * 36e5 ? "fresh" : "old"; f.lastElementChild.textContent = "Market scan " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }

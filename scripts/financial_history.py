@@ -6,6 +6,7 @@ Only existing repository reference/filing/event inputs and optional operator-rev
 from __future__ import annotations
 import argparse,json,sqlite3
 import re
+from datetime import date, timedelta
 from contextlib import closing
 from decimal import Decimal, InvalidOperation
 from collections import defaultdict
@@ -73,7 +74,7 @@ def _lei(value):
     return isinstance(value, str) and re.fullmatch(r"[A-Z0-9]{18}\d{2}", value)
 
 
-def _statement_counts(rows, cutoff, counts):
+def _statement_counts(rows, cutoff, counts, candidates=None):
     # A single ESEF row can combine several filing versions. Its facts cannot
     # be used before every contributing receipt was published AND available.
     periods = defaultdict(lambda: defaultdict(list))
@@ -93,7 +94,7 @@ def _statement_counts(rows, cutoff, counts):
                         for f in filings)):
             counts["withheld_statements"] += 1
             continue
-        if row.get("identityMatch") == "reviewed":
+        if candidates is not None or row.get("identityMatch") == "reviewed":
             for listing in listings:
                 claims[listing].add(lei)
         if not all(_text(k) and _number(v) for k, v in metrics.items()):
@@ -113,6 +114,10 @@ def _statement_counts(rows, cutoff, counts):
         counts["revised_periods"] += int(len(history) > 1)
         classes = {key for _, row in latest for key in row["listingIds"]}
         counts["listing_references"] += len(classes)
+        if candidates is not None:
+            for key in classes:
+                if claims[key] == {lei}:
+                    candidates[key].add(lei)
         counts["unverified_consolidation"] += int(any(
             row.get("consolidationVerified") is not True for _, row in latest))
         if any(row.get("identityMatch") != "reviewed" for _, row in latest):
@@ -231,6 +236,191 @@ def audit_history(*, as_of, closes=(), identities=(), actions=(), statements=())
                    and (key[1] not in predecessors or session < predecessors[key[1]])
                    and len(links[listing]) == 1 and (key, next(iter(links[listing]))) in candidates)
         counts["matched_closes" if matched else "unmatched_closes"] += 1
+    return counts
+
+
+def _registry_matches(coverage, registry, cutoff):
+    """Match one FIGI, ISIN and listing MIC. The MIC is not a trading venue receipt."""
+    def grouped(rows, key):
+        groups = defaultdict(list)
+        for row in rows:
+            if isinstance(row, dict) and _text(row.get(key)):
+                groups[row[key]].append(row)
+        return groups
+
+    listings = grouped(coverage, "id")
+    known = (r for r in registry if isinstance(r, dict)
+             and not (day(r.get("checkedAt")) and r["checkedAt"] > cutoff))
+    for key, group in grouped(known, "listingId").items():
+        if len(group) != 1 or len(listings[key]) != 1:
+            continue
+        r, line = group[0], listings[key][0]
+        if (r.get("status") == "verified" and _lei(r.get("lei"))
+                and day(r.get("checkedAt")) and r["checkedAt"] <= cutoff
+                and _text(r.get("figi")) and r["figi"] == line.get("figi")
+                and _isin(r.get("isin")) and r["isin"] == line.get("isin")
+                and _text(r.get("registryMic")) and r["registryMic"] == line.get("mic")
+                and _security(dict(r, mic=r["registryMic"]))):
+            yield key, r
+
+
+def _snapshot_days(snapshots, cutoff, counts):
+    def valid_previous(prev, stamp):
+        return (isinstance(prev, dict) and set(prev) == {"date", "close"}
+                and day(prev.get("date")) and prev["date"] < stamp
+                and finite(prev.get("close")) and prev["close"] > 0)
+
+    observations = defaultdict(list)
+    days = set()
+    for doc in snapshots:
+        if not isinstance(doc, dict):
+            continue
+        for bucket in ("rows", "retained"):
+            for row in doc.get(bucket) or ():
+                if not isinstance(row, dict):
+                    continue
+                key, stamp = row.get("listingId"), row.get("date")
+                if not (_text(key) and day(stamp) and stamp <= cutoff):
+                    counts["invalid_rows"] += 1
+                    continue
+                if day(row.get("available")) and row["available"] > cutoff:
+                    continue
+                days.add((key, stamp))
+                isin = row.get("inventoryIsin", row.get("isin"))
+                mic, currency = row.get("mic"), row.get("currency")
+                url = row.get("sourceUrl", doc.get("sourceUrl"))
+                source = doc.get("source")
+                retained = bucket == "retained" or row.get("priceStatus") == "retained"
+                if not (_text(source) and _source(url) and _text(mic) and _text(currency)
+                        and re.fullmatch("[A-Z0-9]{4}", mic) and re.fullmatch("[A-Z]{3}", currency)
+                        and (isin is None or _isin(isin)) and row.get("isin", isin) == isin
+                        and all(type(row[k]) is bool for k in ("adjusted", "sessionComplete") if k in row)
+                        and (row.get("volume") is None or finite(row["volume"]) and row["volume"] >= 0)
+                        and finite(row.get("close")) and row["close"] > 0
+                        and ("available" not in row or day(row["available"]) and stamp <= row["available"] <= cutoff)):
+                    counts["invalid_rows"] += 1
+                    observations[key, stamp].append(None)
+                    continue
+                # A nested previous price shares the security and source, not
+                # the parent's volume, availability, session or basis flags.
+                context = (source, mic, isin, currency, row.get("executionMic"))
+                observations[key, stamp].append((context, row["close"], row, retained))
+                prev = row.get("previous")
+                if prev is None:
+                    continue
+                if not valid_previous(prev, stamp):
+                    counts["invalid_previous"] += 1
+                    continue
+                days.add((key, prev["date"]))
+
+    # Resolve newer days first. A disputed parent cannot contribute an
+    # orphaned previous price. Reconcile nested observations with standalone rows.
+    for key, stamp in sorted(days, reverse=True):
+        items = observations[key, stamp]
+        if not items:
+            continue
+        parents = [item[2:] for item in items if item and item[2]]
+        if (None in items or any(item[:2] != items[0][:2] for item in items)
+                or any(parent != parents[0] or
+                       valid_previous(parent[0].get("previous"), stamp) !=
+                       valid_previous(parents[0][0].get("previous"), stamp) for parent in parents)):
+            counts["conflicting_days"] += 1
+            continue
+        counts["listing_days"] += 1
+        counts["duplicates"] += len(items) - 1
+        if not parents:
+            counts["previous_days"] += 1
+            continue
+        row, held = parents[0]
+        prev = row.get("previous")
+        if valid_previous(prev, stamp):
+            observations[key, prev["date"]].append((items[0][0], prev["close"], None, False))
+        counts["parent_days"] += 1
+        counts["retained"] += int(held)
+        counts["zero_volume"] += int(finite(row.get("volume")) and row["volume"] == 0)
+        counts["missing_volume"] += int(row.get("volume") is None)
+        counts["cboe_alternate_book"] += int(items[0][0][0] == "Cboe Europe")
+        counts["unknown_basis"] += int(type(row.get("adjusted")) is not bool)
+        counts["no_session_confirmation"] += int(row.get("sessionComplete") is not True)
+        counts["missing_availability"] += int("available" not in row)
+        yield key, stamp, items[0][0]
+
+
+def _sec_receipts(companies, archive, cutoff):
+    # Recover publication timestamps only. EDGAR acceptance is not evidence
+    # of when a downstream dataset was available.
+    index = defaultdict(list)
+    for item in archive:
+        if isinstance(item, dict) and day(item.get("filingDate")) and item["filingDate"] > cutoff:
+            continue
+        if isinstance(item, dict) and _text(item.get("sourceAccession")):
+            index[item["sourceAccession"]].append(item)
+    matched = set()
+    for company in companies:
+        if not isinstance(company, dict) or not re.fullmatch(r"[0-9]{10}", str(company.get("issuerCik"))):
+            continue
+        for f in company.get("filings") or ():
+            if not isinstance(f, dict) or not _text(f.get("accession")):
+                continue
+            hits = index[f["accession"]]
+            if len(hits) != 1:
+                continue
+            x = hits[0]
+            moment = x.get("published")
+            if (x.get("sourceFeed") == "sec_edgar" and x.get("match") == "issuer_code"
+                    and x.get("regulatory") is True and x.get("sourceIssuer") == company["issuerCik"]
+                    and _source(f.get("url")) and f["url"].startswith("https://www.sec.gov/Archives/")
+                    and x.get("url") == f["url"] and day(f.get("published"))
+                    and x.get("filingDate") == f["published"] <= cutoff
+                    and day(company.get("periodEnd")) and company["periodEnd"] <= f["published"]
+                    and _text(moment) and moment[:10] == f["published"]
+                    and re.fullmatch(r"T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\dZ", moment[10:])):
+                matched.add(f["accession"])
+    return len(matched)
+
+
+def snapshot_coverage(*, as_of, snapshots, coverage, registry, statements=(), sec=(), archive=()):
+    """Aggregate dated evidence from decoded snapshots. No history is constructed.
+
+    Counts describe this snapshot, not historical ingestion. Only parent rows
+    enter the review funnel. Price basis and session flags are diagnostics,
+    never proof of adjustment, exchange-calendar coverage or price eligibility.
+    """
+    if not day(as_of):
+        raise ValueError("Expected an ISO calendar date")
+    counts = dict.fromkeys(("invalid_rows", "invalid_previous", "conflicting_days", "listing_days",
+        "duplicates", "parent_days", "previous_days", "retained", "zero_volume", "missing_volume",
+        "cboe_alternate_book", "unknown_basis", "no_session_confirmation", "missing_availability",
+        "identity_matches", "prior_identities", "candidate_listings", "candidate_issuers"), 0)
+    registry = dict(_registry_matches(coverage, registry, as_of))
+    counts["registry_matches"] = len(registry)
+    counts["sec_publication_matches"] = _sec_receipts(sec, archive, as_of)
+    statements = list(statements)
+    totals = defaultdict(int)
+    _statement_counts(statements, as_of, totals)
+    for k in ("issuer_periods", "listing_references", "withheld_statements", "conflicting_periods",
+              "unreviewed_periods", "unverified_consolidation"):
+        counts[k] = totals[k]
+
+    by_day, candidates = {}, set()
+    for key, stamp, (_, mic, isin, currency, _) in _snapshot_days(snapshots, as_of, counts):
+        r = registry.get(key)
+        if not r or (mic, isin, currency) != (r["registryMic"], r["isin"], r["currency"]):
+            continue
+        counts["identity_matches"] += 1
+        if r["checkedAt"] >= stamp:
+            continue
+        counts["prior_identities"] += 1
+        # Re-evaluate the latest available vintage before each close day.
+        # An amendment that arrived later cannot alter an earlier comparison.
+        if stamp not in by_day:
+            prior = (date.fromisoformat(stamp) - timedelta(days=1)).isoformat()
+            by_day[stamp] = defaultdict(set)
+            _statement_counts(statements, prior, defaultdict(int), by_day[stamp])
+        if by_day[stamp][key] == {r["lei"]}:
+            candidates.add((key, r["lei"]))
+    counts["candidate_listings"] = len(candidates)
+    counts["candidate_issuers"] = len({lei for _, lei in candidates})
     return counts
 
 
