@@ -84,7 +84,7 @@ class HealthTests(unittest.TestCase):
         self.assertIn("python -m unittest discover -s tests -p 'test_production_health.py' -v",workflow)
         self.assertIn("python -m unittest discover -s tests -p 'test_nordl_intelligence_health.py' -v",workflow)
 
-from browser_health_n58 import check_inventory,viewport_failure,grouped_issues
+from browser_health_n58 import check_inventory,viewport_failure,grouped_issues,open_generation,check_generation,generation_total
 from unittest.mock import MagicMock
 
 
@@ -147,3 +147,51 @@ class RenewablesChecks(unittest.TestCase):
             self.assertNotIn("secret",json.dumps(diag))
             issues.append(dict(code="energy-renewables_render",message=str(width)))
         self.assertEqual(grouped_issues(issues)[0]["message"],"1440 / 390")
+
+
+class GenerationPanelTests(unittest.TestCase):
+    def test_generation_opens_once_before_waiting(self):
+        for opened in (True, False):
+            page = MagicMock()
+            controls = {}
+            page.locator.side_effect = lambda key: controls.setdefault(key, MagicMock())
+            panel = page.locator("#renew-generation[open]")
+            panel.count.return_value = int(opened)
+            click = page.locator("#renew-generation > summary").click
+            click.side_effect = lambda **kw: setattr(panel.count, "return_value", 1)
+            page.wait_for_function.side_effect = lambda *a, **kw: self.assertEqual(panel.count(), 1)
+            diagnostic = {}
+            open_generation(page, diagnostic)
+            self.assertEqual(click.call_count, int(not opened))
+            page.wait_for_function.assert_called_once()
+            self.assertEqual(diagnostic["stage"], "generation-ready")
+
+    def test_failed_generation_does_not_pass(self):
+        page = MagicMock()
+        panel = page.locator.return_value
+        panel.count.return_value = 0
+        diagnostic = {}
+        with self.assertRaises(AssertionError):
+            open_generation(page, diagnostic)
+        self.assertEqual(diagnostic["stage"], "generation-open")
+        panel.count.return_value = 1
+        page.wait_for_function.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            open_generation(page, diagnostic)
+        self.assertEqual(diagnostic["stage"], "generation-ready")
+        page.wait_for_function.side_effect = None
+        with self.assertRaises(TimeoutError):
+            page.wait_for_event.side_effect = TimeoutError()
+            check_generation(page, {}, 390, None, diagnostic)
+        self.assertEqual(diagnostic["stage"], "generation-sources")
+        bad = MagicMock(ok=False)
+        with self.assertRaisesRegex(AssertionError, "Generation input unavailable"):
+            check_generation(page, {"energinet-v1.json":bad}, 1440, None, diagnostic)
+
+    def test_daily_total_units_and_missing_hours(self):
+        self.assertEqual(generation_total([]), "Nothing reported")
+        self.assertEqual(generation_total([0]*23), "Incomplete")
+        for total, label in [(0,"0 MWh"),(999.5,"1,000 MWh"),(-3.5,"-3 MWh"),
+                             (-0.2,"-0 MWh"),(1000,"1.0 GWh"),(1050,"1.1 GWh"),
+                             (-1050,"-1.1 GWh"),(1234567,"1,234.6 GWh")]:
+            self.assertEqual(generation_total([total]+[0]*23), label)
