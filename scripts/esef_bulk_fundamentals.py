@@ -13,9 +13,11 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
+from http.client import IncompleteRead
 from urllib.error import HTTPError
 from email.utils import parsedate_to_datetime
 from gleif_isin_lei import valid_lei
+from esef_ifrs_pilot import transient
 from nasdaq_reference_rollout import RECEIPT, RECEIPT_SHA, get
 from private_r2_archive import BUCKET, configuration, immutable_put
 
@@ -55,16 +57,53 @@ def known_date(v):
         if len(v)==10:return iso_day(v)
         return datetime.fromisoformat(v.replace("Z","+00:00")).date()
     except ValueError:return None
-def fetch(url,limit=LIMIT):
+def fetch(url,limit=LIMIT,*,timeout=45):
     p=urlsplit(url)
     if p.scheme!="https" or p.netloc!="filings.xbrl.org" or p.query or p.fragment:
         raise ValueError("unexpected source URL")
     req=Request(url,headers={"User-Agent":USER_AGENT,"Accept":"application/json"})
-    with urlopen(req,timeout=45) as r:
+    with urlopen(req,timeout=timeout) as r:
         if r.geturl()!=url:raise ValueError("unexpected source redirect")
         raw=r.read(limit+1)
     if len(raw)>limit:raise ValueError("source size")
     return json.loads(raw)
+
+
+def annual_index(year, fetcher, deadline):
+    """Retry only transient reads of one index. Never retry a report or storage operation."""
+    url = BASE + f"indexes/filings-{year}.json"
+    for attempt in range(1, 4):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            print(f"ESEF_INDEX year={year} status=exhausted", flush=True)
+            raise TimeoutError("index time budget")
+        try:
+            if fetcher is fetch:
+                result = fetcher(url, LIMIT, timeout=min(45, remaining))
+            else:
+                result = fetcher(url, LIMIT)
+        except (OSError, IncompleteRead, ValueError) as exc:
+            # Never log URLs, source content or exception messages.
+            temporary = transient(exc)
+            delay = 2 ** (attempt - 1)
+            retry = temporary and attempt < 3 and time.monotonic() + delay < deadline
+            status = "retry" if retry else ("exhausted" if temporary else "stopped")
+            reason = type(getattr(exc, "reason", exc)).__name__
+            if isinstance(exc, HTTPError):
+                reason = f"http_{exc.code}"
+                if exc.code == 404:
+                    status = "skipped"
+            print(f"ESEF_INDEX year={year} attempt={attempt} status={status} reason={reason}", flush=True)
+            if not retry:
+                raise
+            time.sleep(delay)
+            continue
+        if time.monotonic() >= deadline:
+            print(f"ESEF_INDEX year={year} attempt={attempt} status=exhausted", flush=True)
+            raise TimeoutError("index time budget")
+        return result
+
+
 def report_url(v):
     if not isinstance(v,str) or not v:return None
     u=urljoin(BASE,v)
@@ -238,8 +277,10 @@ def collect(issuers,as_of,max_issuers=60,fetcher=fetch,prior=None,pace_seconds=4
     if prior.get("retryNotBefore") and iso_day(prior["retryNotBefore"])>as_of:
         return {**prior,"asOf":as_of.isoformat(),"runStatus":"rate_limit_cooldown","attemptedIssuers":0}
     groups=defaultdict(list);counts=Counter()
+    # Both indexes share this budget. The workflow retains its outer timeout.
+    deadline = time.monotonic() + 180
     for year in (as_of.year-1,as_of.year):
-        try:doc=fetcher(BASE+"indexes/filings-"+str(year)+".json",LIMIT)
+        try:doc=annual_index(year,fetcher,deadline)
         except HTTPError as e:
             if e.code==404:continue
             raise
@@ -422,7 +463,10 @@ def main():
     if a.replay_only:
         print("ESEF_REPLAY "+json.dumps({k:v for k,v in prior.items() if k not in ("profiles","outcomes")}|{"readbackVerified":True}),flush=True)
         return
-    today=datetime.now(timezone.utc).date()
+    acquire(client,prior,datetime.now(timezone.utc).date(),a.max_issuers)
+
+
+def acquire(client,prior,today,max_issuers):
     if prior.get("runStatus")=="access_denied" or (prior.get("retryNotBefore") and iso_day(prior["retryNotBefore"])>today):
         print("ESEF_HOLD "+json.dumps(hold_receipt(prior,today,"source_hold")),flush=True)
         return
@@ -432,7 +476,7 @@ def main():
     if not claim_day(client,today):
         print("ESEF_HOLD "+json.dumps(hold_receipt(prior,today,"daily_attempt_already_recorded")),flush=True)
         return
-    result=collect(reference_issuers(client),today,a.max_issuers,prior=prior)
+    result=collect(reference_issuers(client),today,max_issuers,prior=prior)
     if result["runStatus"] in ("rate_limit_cooldown","access_denied") and not result.get("attemptedIssuers"):
         print("ESEF_HOLD "+json.dumps(hold_receipt(prior,today,"source_response_hold")|{"runStatus":result["runStatus"],"retryNotBefore":result.get("retryNotBefore")}),flush=True)
         return
