@@ -1,5 +1,5 @@
 import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=2h4";
-import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=map5";
+import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=own1fix1";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
@@ -292,11 +292,12 @@ async function main() {
   const issuers=all.filter(u=>u.id===u.issuer.id);
   const graph=confirmed(d.links)&&Array.isArray(d.links?.entities)&&Array.isArray(d.links?.relationships)?
     globalThis.StockwatchRelationships?.graph({...d.links,relationships:d.links.relationships.filter(confirmed)}):null;
-  d.completeNetwork=!!graph?.nodes.size&&graph.edges.length===d.links.relationships.length&&
+  // A stale graph can retain all raw edges but fail the renderer's evidence checks.
+  d.completeOwnership=ownershipSourcesReady(d,graph);
+  d.completeNetwork=d.completeOwnership&&!!graph?.nodes.size&&graph.edges.length===d.links.relationships.length&&
     d.owners?.schemaVersion===1&&Array.isArray(d.owners.owners)&&d.gridRegistry?.schemaVersion===1&&
     Array.isArray(d.gridRegistry.records)&&Array.isArray(d.gridRegistry.operatingEntities)&&
     d.subsidiaries?.schemaVersion===1&&Array.isArray(d.subsidiaries.links);
-  d.completeOwnership=ownershipSourcesReady(d,graph);
   d.network=connectionIndex(issuers.map(u=>u.issuer),d,graph);
   for (const f of d.sec?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = { ...f, kind: "sec" }; }
   for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u && !u.fund) u.fund = f; }

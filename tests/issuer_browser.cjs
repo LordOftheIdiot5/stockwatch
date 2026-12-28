@@ -64,22 +64,30 @@ const origin="https://stocks.nordl.dev/";
    assert.ok(await page.locator("#cp-price-detail").count());
  }
  await visit(first.profile);
- const blocked=await page.evaluate(async()=>{
-   const {intelligence,holderRows,connectionIndex}=await import("./sw2/company-intelligence.js?v=map5");
+ const version=await page.evaluate(()=>{
+   const scriptVersion=name=>new URL(document.querySelector('script[src*="'+name+'"]').src).searchParams.get("v");
+   const entry=scriptVersion("sw2/company-v2.js");
+   return [entry,scriptVersion("company-network-v84.js"),
+     performance.getEntriesByType("resource").filter(e=>new URL(e.name).pathname==="/sw2/company-intelligence.js")
+       .map(e=>new URL(e.name).searchParams.get("v"))];
+ });
+ const [asset]=version;
+ assert.ok(asset);
+ assert.deepEqual(version,[asset,asset,[asset]]);
+ const blocked=await page.evaluate(async({asset,owners,target})=>{
+   const {intelligence,holderRows,connectionIndex}=await import("./sw2/company-intelligence.js?v="+asset);
    const issuer={id:"A",kind:"listed",name:"Control",listingIds:["A"]}, u={id:"A",issuer};
    const url="https://example.org/update";
    const extra={links:[],ops:[{date:"2025-02-01",title:"Period only",url}],events:[]};
    const news=[{identityTier:"issuer_verified",headline:"Verified",published:"2025-01-01",url},
      {identityTier:"reviewed",headline:"Later private",published:"2025-03-01",url,private:true}];
    const {highlight}=intelligence(u,[u],{},extra,news);
-   const item={targetName:"Issuer",targetTicker:"A",ownership:[{asOf:"2025-01-01",precision:"day",
-       percent:5,sourceUrl:url,sourceLocator:"p3",publishedOn:"2025-02-01"}]};
-   const owner={name:"Fund",listingTickers:["B"],investments:[item]};
-   const links=()=>connectionIndex([issuer],{owners:{schemaVersion:1,compiledOn:"2025-03-01",owners:[owner]}},null).get("A");
+   const item=owners.owners.flatMap(o=>o.investments).find(i=>i.targetTicker===target.id);
+   const links=()=>connectionIndex([target],{owners},null).get(target.id);
    const allowed=holderRows(links()).length;
    item.reviewOnly=true;
    return [highlight.includes("Verified"),!highlight.includes("Later private"),!highlight.includes("Period only"),allowed,links().length];
- });
+ },{asset,owners:require("../data/issuer-investments.json"),target:dir.companies.find(c=>c.id==="WAWI.OL")});
  assert.deepEqual(blocked,[true,true,true,1,0]);
  const group=page.locator('.cp-groups a').last();
  const destination=await group.getAttribute('href');
@@ -208,6 +216,20 @@ const origin="https://stocks.nordl.dev/";
      await checkLayout();
    }
    console.log('MAP5 ownership',width,'ok');
+ }
+ // With OWN1 installed, reproduce a cached pre-OWN1 graph with intact raw counts.
+ if(typeof require("../company-network-v84.js").graph(require("../data/company-relationships.json")).verified==="function"){
+   const graphUrl=origin+"company-network-v84.js?v="+asset;
+   const source=fs.readFileSync(path.join(root,"company-network-v84.js"),"utf8");
+   await page.route(graphUrl,r=>r.fulfill({contentType:"application/javascript",body:source+
+     "\n;{const api=window.StockwatchRelationships,build=api.graph;api.graph=data=>{const {nodes,edges}=build(data);return {nodes,edges}}}"}));
+   await visit("company-preview.html");
+   assert.equal(await page.locator('#cp-group option[value="open"]').count(),0);
+   assert.match(await page.locator("body").innerText(),/Connection totals are partial/);
+   await visit("company-preview.html?id=ref%3AXSTO%3AABB");
+   assert.match(await page.locator("#cp-ownership").innerText(),/Ownership sources incomplete/);
+   assert.match(await page.locator("body").innerText(),/Connections may be missing/);
+   await page.unroute(graphUrl);
  }
  await page.route(/(company-relationships|issuer-investments|company-history-v1|grid-evidence-registry-v1|ownership-pilot-v1)\.json/,r=>r.fulfill({status:503,body:""}));
  await visit("company-preview.html?id=NVDA#intelligence-map");
