@@ -3,7 +3,6 @@ import argparse, functools, http.server, json, re, threading, math, hashlib
 from urllib.parse import urlparse,parse_qs,quote
 from pathlib import Path
 from datetime import datetime,timezone,date,timedelta
-from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("visual-audit/n58")
 US_GENERATION_FIELDS=("solarWithoutStorageMW","solarWithStorageMW","windWithoutStorageMW","windWithStorageMW")
@@ -55,18 +54,52 @@ def generation_expected(doc,area):
     assert latest<=datetime.now(timezone.utc)+timedelta(minutes=2)
     return latest,collected,values
 
-def check_generation(page,responses,width,issue):
-    page.wait_for_function("()=>!document.querySelector('#gen-area').disabled",timeout=30000)
+def generation_total(samples):
+    """Match the public 24-hour card. Hourly cells retain their own precision."""
+    if not samples:
+        return "Nothing reported"
+    if len(samples) != 24:
+        return "Incomplete"
+    total = sum(samples)
+    if abs(total) >= 1000:
+        from decimal import Decimal, ROUND_HALF_UP
+        gwh = Decimal(str(total / 1000)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+        return f"{gwh:,.1f} GWh"
+    # JavaScript Math.round resolves ties toward positive infinity.
+    whole = math.floor(total)
+    if total - whole >= 0.5:
+        whole += 1
+    return "-0 MWh" if whole == 0 and total < 0 else f"{whole:,} MWh"
+
+
+def open_generation(page, diagnostic):
+    diagnostic["stage"] = "generation-open"
+    panel = page.locator("#renew-generation[open]")
+    if not panel.count():
+        page.locator("#renew-generation > summary").click(timeout=20000)
+    assert panel.count() == 1, "Hourly generation did not open"
+    diagnostic["stage"] = "generation-ready"
+    page.wait_for_function("()=>document.querySelector('#gen-area')?.disabled===false",timeout=30000)
+
+
+def check_generation(page,responses,width,issue,diagnostic):
+    open_generation(page, diagnostic)
+    diagnostic["stage"] = "generation-sources"
     sources={}
     for provider,path in (("dk","energinet-v1.json"),("fi","fingrid-v1.json"),("us","us-grid-v1.json")):
+        # The control enables after the first provider responds. Wait for each remaining input.
+        if path not in responses:
+            page.wait_for_event("response", predicate=lambda r: urlparse(r.url).path.endswith("/"+path), timeout=15000)
         response=responses.get(path)
         assert response and response.ok,"Generation input unavailable: "+path
         sources[provider]=response.json()
+    diagnostic["stage"] = "generation-validate"
     coverage={}
     for area in ("DK1","DK2","FI",*("US-"+a for a in US_GENERATION_CORE)):
         provider="us" if area.startswith("US-") else "fi" if area=="FI" else "dk"
         latest,collected,values=generation_expected(sources[provider],area)
         page.locator("#gen-area").select_option(area)
+        page.wait_for_function("()=>document.querySelector('#gen-status')?.textContent.trim().length > 0", timeout=15000)
         status=page.locator("#gen-status").inner_text()
         assert "Latest completed source hour: "+latest.strftime("%Y-%m-%d %H:%M UTC") in status,area+" wrong source hour"
         assert "collected "+collected.strftime("%Y-%m-%d %H:%M UTC") in status,area+" wrong collection timestamp"
@@ -90,7 +123,7 @@ def check_generation(page,responses,width,issue):
             card=cards.nth(j)
             assert f"{len(samples)}/24 hours" in card.inner_text(),area+" coverage mismatch"
             total=card.locator("strong").inner_text()
-            assert (numeric(total.removesuffix(" MWh"),sum(samples)) if len(samples)==24 else total=="Incomplete"),area+" daily total mismatch"
+            assert total == generation_total(samples),area+" daily total mismatch"
             chart=charts.nth(j)
             assert chart.locator("svg rect").count()==len(samples),area+" chart missing or fabricated intervals"
             if not samples:assert "No reported hourly values" in chart.inner_text()
@@ -107,9 +140,71 @@ def check_generation(page,responses,width,issue):
             page.screenshot(path=str(OUT/f"generation-{area}-{width}.png"),timeout=15000,animations="disabled")
     return coverage
 
+def check_inventory(page,width,info,diagnostic):
+    diagnostic["stage"]="inventory-open"
+    if not page.locator("#renew-inventory[open]").count():
+        page.locator("#renew-inventory > summary").click(timeout=20000)
+    assert page.locator("#renew-inventory[open]").count()==1,"Inventory did not open"
+    diagnostic["stage"]="inventory-ready"
+    page.wait_for_function("()=>document.querySelector('#renew-source')?.disabled===false",timeout=20000)
+    diagnostic["stage"]="inventory-validate"
+    assert page.locator("#enNav a[href='solar-wind.html'][aria-current='page']").count()==1,"Renewables sidebar entry missing"
+    data=page.evaluate("async()=>{const r=await fetch('data/solar-wind-v1.json',{cache:'no-store'});if(!r.ok)throw Error('inventory unavailable');return r.json()}")
+    assert data["schema_version"]==1 and len(data["sources"])==3 and {s["id"] for s in data["sources"]}=={"wri","eia","repd"},"Invalid renewable sources"
+    diagnostic["stage"]="inventory-controls"
+    source_counts={}
+    for source in data["sources"]:
+        assert source["release"] and source["scope"],"Source vintage or scope missing"
+        page.locator("#renew-source").select_option(source["id"])
+        page.locator("#renew-stage").select_option("")
+        for technology in ("Solar","Wind"):
+            page.locator("#renew-tech").select_option(technology)
+            rows=[r for r in source["rows"] if r["technology"]==technology]
+            expected=sum(r["records"] for r in rows)
+            assert expected>0,"Missing renewable source records"
+            shown=page.locator("#renew-kpis article").first.locator("strong").inner_text()
+            assert int(shown.replace(",",""))==expected,"Source count mismatch"
+            assert page.locator("#renew-chart .renew-bar").count()>0,"Renewables capacity chart empty"
+            assert page.locator("#renew-rows tr").count()==min(50,len(rows)),"Regional breakdown incomplete"
+            source_counts[source["id"]+"-"+technology]=expected
+    page.locator("#renew-source").select_option("eia")
+    assert page.locator("#renew-stage").input_value()=="operating","Default status filter incorrect"
+    if width==390:
+        page.locator("#enMenu").click()
+        assert page.locator("#enMenu").get_attribute("aria-expanded")=="true","Mobile navigation failed"
+        page.keyboard.press("Escape")
+    info.update({"sourceCounts":source_counts,"status":page.locator("#renew-status").inner_text()[:180],"sourceFilter":True})
+
+
+def viewport_failure(info,responses,errors,error):
+    # Never include an exception, request URL or page error in a public incident.
+    failure=dict(info)
+    failure["reason"]=("timeout" if isinstance(error,TimeoutError) or type(error).__name__=="TimeoutError"
+                       else "validation" if isinstance(error,AssertionError) else "load" if error else "javascript")
+    failure["jsErrors"]=min(len(errors),99)
+    inventory=responses.get("solar-wind-v1.json")
+    if inventory is not None:
+        failure["inventoryHttp"]=inventory.status
+    return failure
+
+
+def grouped_issues(findings):
+    unique={}
+    for issue in findings:
+        code=issue["code"]
+        if code not in unique:
+            unique[code]=dict(issue)
+        elif code in ("energy-renewables_render","energy-renewables_js"):
+            unique[code]["message"]=(unique[code]["message"]+" / "+issue["message"])[:300]
+        else:
+            unique[code]=issue
+    return list(unique.values())
+
+
 def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nordl.dev/",local=False,leivro_base="https://leivro.com/",nordl_base="https://nordl.dev/"):
+    from playwright.sync_api import sync_playwright
     OUT.mkdir(parents=True,exist_ok=True)
-    findings=[]; measured=[]
+    findings=[]; measured=[]; failures=[]
     def issue(code,message):findings.append({"code":code,"severity":"warning","message":message})
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
@@ -124,8 +219,9 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                     page=browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")
                     errors=[];page.on("pageerror",lambda e:errors.append(str(e)[:160]))
                     source_responses={}
+                    diagnostic={"page":name,"width":width,"stage":"navigation"}
                     if name=="energy-renewables":
-                        page.on("response",lambda r:source_responses.update({r.url.split("?")[0].rsplit("/",1)[-1]:r}) if r.url.split("?")[0].rsplit("/",1)[-1] in ("energinet-v1.json","fingrid-v1.json","us-grid-v1.json") else None)
+                        page.on("response",lambda r:source_responses.update({r.url.split("?")[0].rsplit("/",1)[-1]:r}) if r.url.split("?")[0].rsplit("/",1)[-1] in ("energinet-v1.json","fingrid-v1.json","us-grid-v1.json","solar-wind-v1.json") else None)
                     try:
                         assert (name,page_url) in pages,"Viewport navigation target changed"
                         response=page.goto(page_url,wait_until="domcontentloaded",timeout=35000)
@@ -142,33 +238,8 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                                 elif status=="degraded":issue("energy_"+id+"_stale",f"{id} preview is stale or incomplete: "+card.inner_text()[-180:])
                             page.locator("#preview-grid").scroll_into_view_if_needed()
                         elif name=="energy-renewables":
-                            page.wait_for_function("()=>!document.querySelector('#renew-source').disabled",timeout=20000)
-                            assert page.locator("#enNav a[href='solar-wind.html'][aria-current='page']").count()==1,"Renewables sidebar entry missing"
-                            data=page.evaluate("async()=>{const r=await fetch('data/solar-wind-v1.json',{cache:'no-store'});if(!r.ok)throw Error('inventory unavailable');return r.json()}")
-                            assert data["schema_version"]==1 and {s["id"] for s in data["sources"]}=={"wri","eia","repd"},"Invalid renewable sources"
-                            source_counts={}
-                            for source in data["sources"]:
-                                assert source["release"] and source["scope"],"Source vintage or scope missing"
-                                page.locator("#renew-source").select_option(source["id"])
-                                page.locator("#renew-stage").select_option("")
-                                for technology in ("Solar","Wind"):
-                                    page.locator("#renew-tech").select_option(technology)
-                                    rows=[r for r in source["rows"] if r["technology"]==technology]
-                                    expected=sum(r["records"] for r in rows)
-                                    assert expected>0,"Missing renewable source records"
-                                    shown=page.locator("#renew-kpis article").first.locator("strong").inner_text()
-                                    assert int(shown.replace(",",""))==expected,"Source count mismatch"
-                                    assert page.locator("#renew-chart .renew-bar").count()>0,"Renewables capacity chart empty"
-                                    assert page.locator("#renew-rows tr").count()==min(50,len(rows)),"Regional breakdown incomplete"
-                                    source_counts[source["id"]+"-"+technology]=expected
-                            page.locator("#renew-source").select_option("eia")
-                            assert page.locator("#renew-stage").input_value()=="operating","Default status filter incorrect"
-                            if width==390:
-                                page.locator("#enMenu").click()
-                                assert page.locator("#enMenu").get_attribute("aria-expanded")=="true","Mobile navigation failed"
-                                page.keyboard.press("Escape")
-                            info.update({"sourceCounts":source_counts,"status":page.locator("#renew-status").inner_text(),"sourceFilter":True})
-                            info["generation"]=check_generation(page,source_responses,width,issue)
+                            check_inventory(page,width,info,diagnostic)
+                            info["generation"]=check_generation(page,source_responses,width,issue,diagnostic)
                             page.locator("#renew-kpis").scroll_into_view_if_needed()
                         elif name=="stocks-front":
                             # New front page: the map of tracked companies, the key numbers and the news panel render.
@@ -450,18 +521,27 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                         overflow=page.evaluate("document.documentElement.scrollWidth-innerWidth")
                         info["overflow"]=overflow
                         if overflow>4:issue(name+"_overflow",f"Horizontal page overflow {overflow}px at {width}px")
-                        if errors:issue(name+"_js",f"JavaScript error at {width}px: "+errors[0])
-                        measured.append(info)
+                        if errors and name=="energy-renewables":
+                            failures.append(viewport_failure(diagnostic,source_responses,errors,None))
+                            issue(name+"_js",f"{width}px: JavaScript error")
+                        else:
+                            if errors:issue(name+"_js",f"JavaScript error at {width}px: "+errors[0])
+                            measured.append(info)
                     except Exception as e:
-                        issue(name+"_render",f"{width}px: {type(e).__name__}: {str(e).splitlines()[0][:180]}")
+                        if name=="energy-renewables":
+                            failure=viewport_failure(diagnostic,source_responses,errors,e)
+                            failures.append(failure)
+                            issue(name+"_render",f"{width}px: {failure['stage']} {failure['reason']}")
+                            if errors:issue(name+"_js",f"{width}px: JavaScript error")
+                        else:
+                            issue(name+"_render",f"{width}px: {type(e).__name__}: {str(e).splitlines()[0][:180]}")
                     finally:
                         try:page.screenshot(path=str(OUT/f"{name}-{width}.png"),timeout=15000,animations="disabled")
                         except Exception:pass
                         page.close()
         finally:browser.close()
     # One incident code per defect, retaining individual viewport diagnostics in artifacts.
-    unique={i["code"]:i for i in findings}
-    result={"issues":list(unique.values()),"measurements":measured}
+    result={"issues":grouped_issues(findings),"measurements":measured,"failures":failures}
     (OUT/"browser-health.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,indent=2))
     return result
@@ -483,6 +563,7 @@ def main():
     except Exception as e:result={"issues":[{"code":"browser_monitor_unavailable","severity":"warning","message":type(e).__name__+": "+str(e)[:180]}],"measurements":[]}
     d["issues"].extend(result["issues"])
     d["metrics"]["browserMeasurements"]=result["measurements"]
+    d["metrics"]["browserFailures"]=result.get("failures",[])
     if d["status"]!="critical" and result["issues"]:d["status"]="degraded"
     report.write_text(json.dumps(d,indent=2)+"\n")
 if __name__=="__main__":main()
