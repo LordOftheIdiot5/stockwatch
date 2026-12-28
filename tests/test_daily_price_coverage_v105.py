@@ -55,6 +55,35 @@ class TestDailyPriceCoverageV105(unittest.TestCase):
         with self.assertRaises(ValueError):self.make(signals=dict(self.signals,venueCalendar="unsupported"))
         with self.assertRaises(ValueError):self.make(health=dict(self.health,latestScan="another scan"))
 
+    def test_published_venue_scan_replays_all_observations(self):
+        import price_freshness as f
+        original=self.health["priceFreshness"]
+        if original.get("basis")!=f.SESSION_BASIS:
+            self.assertIn("Legacy UTC",self.make()[0]["comparisonMethod"])
+            return
+        at=datetime.fromisoformat(self.signals["generated"].replace("Z","+00:00"))
+        replay=f.coverage(self.signals,{"tickers":self.signals["companies"]},{},at)
+        self.assertEqual(replay["equities"],original["equities"])
+        self.assertEqual(replay["comparisonDate"],original["comparisonDate"])
+        if self.signals["generated"]=="2026-12-28T14:12:19+00:00":
+            self.assertEqual(replay["equities"],dict(comparable=0,older=15,no_volume=1,unconfirmed=157,unavailable=5))
+
+    def test_daily_audit_preserves_published_calendar_and_rejects_unknowns(self):
+        import price_freshness as f
+        at=datetime.fromisoformat(self.signals["generated"].replace("Z","+00:00"))
+        for version in (f.DECEMBER_VERSION,f.CALENDAR_VERSION):
+            snap=dict(self.signals,venueCalendar=version)
+            ph=f.coverage(snap,{"tickers":snap["companies"]},{},at)
+            score,_=self.make(signals=snap,health={"priceFreshness":ph})
+            self.assertEqual(score["calendarVersion"],version)
+            self.assertEqual("January 2027" in score["comparisonMethod"],version==f.CALENDAR_VERSION)
+            for bad in (None, "unknown", True, "cash-dec2026-v2", []):
+                with self.assertRaises(ValueError):
+                    self.make(signals=dict(snap,venueCalendar=bad),health={"priceFreshness":dict(ph,calendarVersion=bad)})
+            other=f.DECEMBER_VERSION if version==f.CALENDAR_VERSION else f.CALENDAR_VERSION
+            with self.assertRaises(ValueError):
+                self.make(signals=snap,health={"priceFreshness":dict(ph,calendarVersion=other)})
+
     def test_replay_methods_and_mixed_sessions(self):
         import price_freshness as f
         at=datetime.fromisoformat(self.signals["generated"].replace("Z","+00:00"))

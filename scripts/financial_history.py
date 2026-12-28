@@ -424,6 +424,134 @@ def snapshot_coverage(*, as_of, snapshots, coverage, registry, statements=(), se
     return counts
 
 
+# Public ESEF projection contains undimensioned currency facts only.
+_ESEF_TAGS = frozenset((
+    "revenue", "revenueFromContracts", "insuranceRevenue", "operatingIncome",
+    "netIncome", "parentNetIncome", "assets", "liabilities", "equity",
+    "parentEquity", "cash", "operatingCashFlow", "ppePurchases",
+))
+
+
+def _annual_receipts(row, cutoff):
+    lei, start, end = (row.get(k) for k in ("issuerLei", "periodStart", "periodEnd"))
+    filings, listings = row.get("filings"), row.get("listingIds")
+    if not (_lei(lei) and lei.isascii() and int("".join(str(int(c, 36)) for c in lei)) % 97 == 1
+            and day(start) and day(end) and end <= cutoff
+            and 350 <= (date.fromisoformat(end) - date.fromisoformat(start)).days + 1 <= 380
+            and isinstance(listings, list) and listings and all(map(_text, listings))
+            and isinstance(filings, list) and filings):
+        return None
+    prefix = f"https://filings.xbrl.org/filing/{lei}-{end}-ESEF-"
+    receipts = {}
+    for item in filings:
+        if not isinstance(item, dict):
+            return None
+        url, published, available = (item.get(k) for k in ("url", "published", "available"))
+        if not (_text(url) and re.fullmatch(re.escape(prefix) + r"[A-Z]{2}-[0-9]+", url)
+                and day(published) and day(available) and end <= published <= available <= cutoff):
+            return None
+        if url in receipts and receipts[url] != (published, available):
+            return None
+        receipts[url] = published, available
+    return receipts
+
+
+def _annual_facts(row):
+    metrics, currency = row.get("metrics"), row.get("currency")
+    if not (_text(currency) and re.fullmatch("[A-Z]{3}", currency)
+            and row.get("unit", currency) == currency and type(row.get("scale", 0)) is int
+            and row.get("scale", 0) == 0 and not any(item.get(k) for item in [row, *row["filings"]]
+                                               for k in ("dimensions", "segment", "segments"))
+            and all(item.get(flag, False) is False for item in [row, *row["filings"]]
+                    for flag in ("amended", "restated", "withdrawn"))
+            and isinstance(metrics, dict) and metrics.keys() <= _ESEF_TAGS
+            and {"assets", "equity"} <= metrics.keys()
+            and {"netIncome", "parentNetIncome"} & metrics.keys()):
+        return None
+    facts = {}
+    for tag, value in metrics.items():
+        if not (_number(value) and len(str(value)) <= 80
+                and re.fullmatch(r"-?[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?", str(value))):
+            return None
+        number = Decimal(str(value))
+        if number.copy_abs() > Decimal("1e18"):
+            return None
+        facts[tag] = number
+    return currency, facts
+
+
+def esef_history_coverage(*, as_of, statements):
+    """Count dated issuer periods and adjacent IFRS tags, without inferring growth.
+
+    Dated coverage is distinct from reviewed comparability. The public input
+    may contain agreed facts from multiple receipts for the same period.
+    """
+    if not day(as_of):
+        raise ValueError("Expected an ISO calendar date")
+    counts = dict.fromkeys((
+        "withheld_rows", "conflicting_periods", "issuer_periods", "issuers",
+        "filing_receipts", "listing_references", "reported_facts", "revised_periods",
+        "unreviewed_periods", "unverified_consolidation", "adjacent_period_pairs",
+        "shared_tags", "currency_changes", "gaps", "reviewed_pairs",
+    ), 0)
+    claims = defaultdict(set)
+    history = defaultdict(list)
+    for row in statements:
+        proof = _annual_receipts(row, as_of) if isinstance(row, dict) else None
+        if not proof:
+            counts["withheld_rows"] += 1
+            continue
+        lei = row["issuerLei"]
+        for listing in row["listingIds"]:
+            claims[listing].add(lei)
+        history[lei, row["periodEnd"]].append((_annual_facts(row), row, proof))
+
+    annual = defaultdict(list)
+    for (lei, end), versions in sorted(history.items()):
+        first, original, _ = versions[0]
+        start = original["periodStart"]
+        listings = {key for _, row, _ in versions for key in row["listingIds"]}
+        receipts = defaultdict(set)
+        for _, _, sources in versions:
+            for url, dates in sources.items():
+                receipts[url].add(dates)
+        invalid = sum(facts is None for facts, _, _ in versions)
+        counts["withheld_rows"] += invalid
+        if invalid == len(versions):
+            continue
+        if (invalid or any(facts != first or row["periodStart"] != start
+                                 for facts, row, _ in versions)
+                or any(claims[key] != {lei} for key in listings)
+                or any(len(dates) != 1 for dates in receipts.values())):
+            counts["conflicting_periods"] += 1
+            continue
+        currency, facts = first
+        counts["issuer_periods"] += 1
+        counts["filing_receipts"] += len(receipts)
+        counts["listing_references"] += len(listings)
+        counts["reported_facts"] += len(facts)
+        counts["revised_periods"] += int(len(receipts) > 1)
+        reviewed = all(r.get("identityMatch") == "reviewed" for _, r, _ in versions)
+        group = all(r.get("consolidationVerified") is True for _, r, _ in versions)
+        counts["unreviewed_periods"] += int(not reviewed)
+        counts["unverified_consolidation"] += int(not group)
+        annual[lei].append((date.fromisoformat(start), date.fromisoformat(end), currency,
+                            set(facts), reviewed and group and len(receipts) == 1))
+
+    counts["issuers"] = len(annual)
+    for periods in annual.values():
+        for previous, current in zip(periods, periods[1:]):
+            if current[0] - previous[1] != timedelta(days=1):
+                counts["gaps"] += 1
+            elif previous[2] != current[2]:
+                counts["currency_changes"] += 1
+            else:
+                counts["adjacent_period_pairs"] += 1
+                counts["shared_tags"] += len(previous[3] & current[3])
+                counts["reviewed_pairs"] += int(previous[4] and current[4])
+    return counts
+
+
 def build(root, db_path, reviewed=None, observed_at=None):
     root=Path(root).resolve();db_path=Path(db_path).resolve()
     if db_path==root or root in db_path.parents:raise ValueError("warehouse must remain outside repository")

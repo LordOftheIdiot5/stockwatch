@@ -1,11 +1,11 @@
-"""End-of-day closes from EODHD for tracked Nasdaq Nordic listings that no other source prices.
+"""End-of-day closes from EODHD for tracked Nasdaq Nordic listings missing a current price.
 
 EODHD's free plan (owner decision 20 Dec 2026): 20 API calls a day, one year of daily history. One
 call returns a whole exchange's symbol list (with ISINs) and one call returns a listing's daily bars.
 Symbols are matched by exchange, share-class ISIN and currency and the matches are kept in data/eodhd-symbols-v1.json, so a
 symbol list is fetched at most once a week per exchange, and only while a target is unmatched.
-Each run spends at most CALL_BUDGET calls; listings with the oldest price go first, so with more
-targets than calls every listing is refreshed in turn. A listing not refreshed keeps its last row
+Missing listings have priority. Rotate overdue Cboe matches in the remaining budget,
+including failed attempts in the rotation. A listing not refreshed keeps its last row
 (up to 30 days).
 
 The key is read from STOCKWATCH_EODHD_API_KEY. EODHD takes it only as a query parameter, so request
@@ -30,6 +30,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from exchange_identity import valid_isin
+from euronext_closes import eligible_bars, planned_targets
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/nordic-closes-v1.json"
@@ -43,7 +44,7 @@ CALL_BUDGET = 18          # of 20 a day, leaving room for a manual re-run
 LIST_EVERY_DAYS = 7
 RETAIN_DAYS = 30
 NOTICE = ("End-of-day close for the date shown, from EODHD (source: EODHD). Collected once a day for Nasdaq "
-          "Nordic listings no other Stockwatch source prices. Not a live quote.")
+          "Nordic listings with missing or overdue coverage. Not a live quote.")
 
 
 class OverLimit(Exception):
@@ -168,7 +169,9 @@ def _saved(previous, targets_by_id, today):
     for row in (previous or {}).get("rows", []):
         target = targets_by_id.get(row.get("listingId"))
         if (target and _same_listing(row, target) and _code_ok(row.get("symbol"), target["exchange"])
-                and parse([row], today)):
+                and eligible_bars(target, parse([row], today))):
+            if target["listingId"] in saved:
+                raise ValueError("duplicate saved Nordic listing")
             saved[target["listingId"]] = row
     return saved
 
@@ -198,78 +201,145 @@ def run(want: list[dict], symbols: dict, previous: dict | None, key: str, today:
         if not _cache_ok(cache.get(lid), target, old.get(lid), today):
             cache.pop(lid, None)
     calls, failed, stopped, reasons = 0, [], False, {}
-    for ex in sorted({t["exchange"] for t in want if t["listingId"] not in cache}):
-        checked = _day(exchanges.get(ex))
-        if stopped or calls >= CALL_BUDGET or (checked and 0 <= (today - checked).days < LIST_EVERY_DAYS):
+    spent = symbols.get("calls", 0) if symbols.get("callDate") == today.isoformat() else 0
+    if type(spent) is not int or not 0 <= spent <= CALL_BUDGET:
+        raise ValueError("invalid daily request count")
+    quota = symbols.get("callDate") == today.isoformat() and symbols.get("quotaBlocked") is True
+    stopped = quota
+    by, requested, revoked = {}, set(), set()
+    for recovery in (False, True):
+        # A symbol-list failure in the spare round cannot block a missing listing.
+        batch = {lid: t for lid, t in wanted.items() if ("recoveryAfter" in t) == recovery}
+        if not batch:
             continue
-        calls += 1
-        try:
-            listing = get_list(ex, key)
-            if not isinstance(listing, list) or not any(
-                    isinstance(r, dict) and isinstance(r.get("Code"), str)
-                    and _code_ok(r["Code"] + "." + ex, ex) and valid_isin(r.get("Isin"))
-                    and isinstance(r.get("Currency"), str) and re.fullmatch(r"[A-Z]{3}", r["Currency"])
-                    for r in listing):
-                raise ValueError("unusable symbol list")
-        except (OverLimit, ValueError) as error:
-            stopped = True
+        for ex in sorted({t["exchange"] for lid, t in batch.items()
+                          if lid not in cache or cache[lid].get("unconfirmed") is True}):
+            checked = _day(exchanges.get(ex))
+            if stopped or calls + spent >= CALL_BUDGET or (checked and 0 <= (today - checked).days < LIST_EVERY_DAYS):
+                continue
+            calls += 1
+            try:
+                listing = get_list(ex, key)
+                if not isinstance(listing, list) or not any(
+                        isinstance(r, dict) and isinstance(r.get("Code"), str)
+                        and _code_ok(r["Code"] + "." + ex, ex) and valid_isin(r.get("Isin"))
+                        and isinstance(r.get("Currency"), str) and re.fullmatch(r"[A-Z]{3}", r["Currency"])
+                        for r in listing):
+                    raise ValueError("unusable symbol list")
+            except (OverLimit, ValueError) as error:
+                stopped = True
+                quota = isinstance(error, OverLimit)
+                for lid, t in wanted.items():
+                    if t["exchange"] == ex and (lid not in cache or cache[lid].get("unconfirmed") is True):
+                        reasons[lid] = "quota" if quota else "list_failed"
+                break
+            exchanges[ex] = today.isoformat()
+            matched, ambiguous = _matches(listing, want, ex)
+            # A spare-round list can contradict a quote already fetched in round one.
+            # Only positive evidence about a stored code can withdraw the last row.
+            identities = defaultdict(set)
+            for entry in listing:
+                if (isinstance(entry, dict) and isinstance(entry.get("Code"), str)
+                        and valid_isin(entry.get("Isin")) and isinstance(entry.get("Currency"), str)
+                        and re.fullmatch(r"[A-Z]{3}", entry["Currency"])):
+                    identities[entry["Code"] + "." + ex].add((entry["Isin"], entry["Currency"]))
             for lid, t in wanted.items():
-                if t["exchange"] == ex and lid not in cache:
-                    reasons[lid] = "quota" if isinstance(error, OverLimit) else "list_failed"
-            break
-        exchanges[ex] = today.isoformat()
-        matched, ambiguous = _matches(listing, want, ex)
-        for lid, t in wanted.items():
-            if t["exchange"] != ex:
-                continue
-            cache.pop(lid, None)
-            if lid not in matched:
-                reasons[lid] = "ambiguous" if lid in ambiguous else "no_symbol"
-                continue
-            cache[lid] = {"code": matched[lid], "isin": t["isin"], "mic": t["mic"],
-                          "currency": t["currency"], "matched": today.isoformat()}
-        time.sleep(pause)
+                if t["exchange"] != ex:
+                    continue
+                prior = cache.pop(lid, {})
+                code = matched.get(lid)
+                if lid in old and identities.get(old[lid]["symbol"], set()) - {(t["isin"], t["currency"])}:
+                    revoked.add(lid)
+                if lid in by and by[lid]["symbol"] != code:
+                    by.pop(lid)
+                    reasons[lid] = "symbol_changed"
+                if lid not in matched:
+                    # Absence from a partial list cannot revoke a dated observation.
+                    # A changed ISIN, currency, ambiguous class or reused code can.
+                    if (prior and lid in old and lid not in ambiguous and not any(
+                            isinstance(r, dict) and (r.get("Isin") == t["isin"]
+                            or str(r.get("Code")) + "." + ex == prior["code"]) for r in listing)):
+                        cache[lid] = dict(prior, unconfirmed=True)
+                    reasons[lid] = "ambiguous" if lid in ambiguous else "no_symbol"
+                    continue
+                cache[lid] = {"code": matched[lid], "isin": t["isin"], "mic": t["mic"],
+                              "currency": t["currency"], "matched": today.isoformat()}
+                if code in requested:
+                    cache[lid]["attempted"] = today.isoformat()
+                elif prior.get("code") == code and _day(prior.get("attempted")):
+                    cache[lid]["attempted"] = prior["attempted"]
+            time.sleep(pause)
 
-    by = {}
-    order = sorted(wanted, key=lambda lid: (old.get(lid, {}).get("date", ""), lid))
-    for lid in order:
-        if lid in reasons:
-            continue
-        if stopped or calls >= CALL_BUDGET:
-            reasons[lid] = "deferred"
-            continue
-        if lid not in cache:
-            reasons[lid] = "awaiting_list"
-            continue
-        t, code = wanted[lid], cache[lid]["code"]
-        calls += 1
-        try:
-            got = parse(get_bars(code, key, today), today)
-        except OverLimit:
-            reasons[lid] = "quota"
-            stopped = True
-            continue
-        except ValueError:
-            got = []
-        time.sleep(pause)
-        if not got or (lid in old and got[0]["date"] < old[lid]["date"]):
-            reasons[lid] = "older_close" if got else "no_bars"
-            failed.append(lid)
-            continue
-        row = {"listingId": lid, "mic": t["mic"], "isin": t["isin"], "symbol": code,
-               "currency": t["currency"], **got[0], "sourceUrl": "https://eodhd.com/financial-summary/" + code}
-        if len(got) > 1:
-            row["previous"] = {"date": got[1]["date"], "close": got[1]["close"]}
-            row["changePct"] = round((got[0]["close"] / got[1]["close"] - 1) * 100, 2)
-        by[lid] = row
+        codes = defaultdict(list)
+        for lid in wanted.keys() & cache.keys():
+            codes[cache[lid]["code"]].append(lid)
+        for ids in codes.values():
+            if len(ids) > 1:
+                for lid in ids:
+                    cache.pop(lid, None)
+                    by.pop(lid, None)
+                    reasons[lid] = "ambiguous"
+
+        def priority(lid):
+            tried = _day(cache.get(lid, {}).get("attempted"))
+            return (tried if tried and tried <= today else date.min,
+                    old.get(lid, {}).get("date", batch[lid].get("recoveryAfter", "")), lid)
+
+        order = sorted(batch, key=priority)
+        for lid in order:
+            if lid in reasons:
+                continue
+            if lid in old and old[lid]["date"] == batch[lid].get("through"):
+                reasons[lid] = "current"
+                continue
+            if stopped or calls + spent >= CALL_BUDGET:
+                reasons[lid] = "deferred"
+                continue
+            if lid not in cache or cache[lid].get("unconfirmed") is True:
+                reasons[lid] = "awaiting_list"
+                continue
+            t, code = wanted[lid], cache[lid]["code"]
+            if code in requested or cache[lid].get("attempted") == today.isoformat():
+                reasons[lid] = "already_attempted"
+                continue
+            requested.add(code)
+            cache[lid] = dict(cache[lid], attempted=today.isoformat())
+            calls += 1
+            try:
+                got = eligible_bars(t, parse(get_bars(code, key, today), today))
+            except OverLimit:
+                reasons[lid] = "quota"
+                stopped = quota = True
+                continue
+            except ValueError:
+                got = []
+            time.sleep(pause)
+            if (got and lid in old and got[0]["date"] == old[lid]["date"]
+                    and any(got[0][k] != old[lid][k] for k in ("open", "high", "low", "close"))):
+                reasons[lid] = "conflicting_close"
+                failed.append(lid)
+                continue
+            if not got or (lid in old and got[0]["date"] < old[lid]["date"]):
+                reasons[lid] = "older_close" if got else "no_bars"
+                failed.append(lid)
+                continue
+            row = {"listingId": lid, "mic": t["mic"], "isin": t["isin"], "symbol": code,
+                   "currency": t["currency"], **got[0], "sourceUrl": "https://eodhd.com/financial-summary/" + code}
+            if len(got) > 1:
+                row["previous"] = {"date": got[1]["date"], "close": got[1]["close"]}
+                row["changePct"] = round((got[0]["close"] / got[1]["close"] - 1) * 100, 2)
+            by[lid] = row
     fresh = len(by)
     for lid, row in old.items():
-        if lid not in by and row["symbol"] == cache.get(lid, {}).get("code"):
+        if lid not in by and lid not in revoked and row["symbol"] == cache.get(lid, {}).get("code"):
             by[lid] = row | {"priceStatus": "retained"}
-    stats = {"targets": len(want), "matched": len(wanted.keys() & cache.keys()), "refreshed": fresh,
+    stats = {"targets": len(want), "matched": sum(not cache[lid].get("unconfirmed") for lid in wanted.keys() & cache.keys()), "refreshed": fresh,
              "retained": len(by) - fresh, "calls": calls, "failed": failed, "stoppedEarly": stopped or "deferred" in reasons.values(),
-             "skipped": reasons}
-    return sorted(by.values(), key=lambda r: r["listingId"]), {"exchanges": exchanges, "symbols": cache}, stats
+             "skipped": reasons, "revoked": sorted(revoked)}
+    updated = {"exchanges": exchanges, "symbols": cache, "callDate": today.isoformat(), "calls": spent + calls}
+    if quota:
+        updated["quotaBlocked"] = True
+    return sorted(by.values(), key=lambda r: r["listingId"]), updated, stats
 
 
 def document(rows: list[dict], now: datetime) -> dict:
@@ -290,7 +360,7 @@ def main() -> None:
     from registry_isin import isin_map
     from us_closes import priced_elsewhere
     now = datetime.now(timezone.utc)
-    want = targets(tracked(), isin_map(), priced_elsewhere())
+    want = planned_targets(tracked(), isin_map(), priced_elsewhere(), now, targets)
     previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
     symbols = json.loads(SYMBOLS.read_text(encoding="utf-8")) if SYMBOLS.exists() else {}
     rows, symbols, stats = run(want, symbols, previous, key, now.date())
@@ -299,7 +369,8 @@ def main() -> None:
     if args.write and want:
         SYMBOLS.write_text(json.dumps({"schemaVersion": 1, "source": "EODHD exchange symbol lists, matched by ISIN",
                                        **symbols}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-        if rows:
+        prior_ids = {r.get("listingId") for r in (previous or {}).get("rows", [])}
+        if rows or (prior_ids and prior_ids.issubset(stats["revoked"])):
             OUT.write_text(json.dumps(document(rows, now), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

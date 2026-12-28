@@ -593,10 +593,96 @@ test('as-of graph keeps opposite directions and excludes claims without dated gr
   assert.equal(holderRows(maps.connectionIndex(companies,inputs,graph(links),'2026-10-01').get('ref:XSTO:ABB')).length,0);
 });
 
-test('graph, loader and renderer share the MAP8 version and old graphs cannot claim full coverage',()=>{
+test('WWI and WAWI retain one latest stake and a separate same-report comparison',()=>{
+  const network=maps.connectionIndex(companies,inputs,graph(links));
+  for(const [id,out] of [['WWI.OL',true],['WAWI.OL',false]]){
+    const visible=holderRows(network.get(id),out).filter(r=>r.id===(out?'WAWI.OL':'WWI.OL'));
+    assert.deepEqual(visible.map(r=>[r.percent,r.asOf,r.at]),[[37.04,'2026-10','2026-11-04']]);
+    const page=renderMap(id,network);
+    assert.equal(page.split('class="cp-position-history"').length,2);
+    const history=page.split('class="cp-position-history"')[1].split('</details>')[0];
+    assert.match(plain(history),/37\.9%.*2026-09-30.*Note 4, p\. 22.*37\.04%.*2026-10.*Note 17, p\. 28.*basis is unspecified/);
+    assert.doesNotMatch(history,/2026-10-01|voting rights|share capital|percentage points/);
+    assert.equal(history.split('Disclosed 2026-11-04').length,3);
+    assert.equal(history.split('wilhelmsen-q3-2026-report.pdf').length,3);
+    assert.doesNotMatch(directSection(page),/37\.9%|cp-position-history/);
+  }
+  const replay=maps.connectionIndex(companies,inputs,graph(links),'2026-12-28');
+  assert.doesNotMatch(renderMap('WAWI.OL',replay),/cp-position-history/);
+});
+
+test('comparison requires both reviewed receipts, exact parties and nonoverlapping dates',()=>{
+  for(const patch of [{asOf:'2026-10-01'},{sourceLocator:''}, {asOf:'2026-10',precision:'month'},
+    {sourceUrl:'https://www.wilhelmsen.com/other.pdf'}, {private:true}, {basis:'voting_rights'},
+    {holderRole:'fund',holderRoleLocator:'Note 4'}, {publishedOn:'2026-11-05'}]){
+    const doc=structuredClone(owners);
+    const item=doc.owners[0].investments.find(x=>x.targetTicker==='WAWI.OL');
+    Object.assign(item.ownership.find(x=>x.asOf==='2026-09-30'),patch);
+    const network=maps.connectionIndex(companies,{links,owners:doc},graph(links));
+    for(const id of ['WWI.OL','WAWI.OL'])assert.doesNotMatch(renderMap(id,network),/cp-position-history/);
+  }
+  const dir=companies.filter(c=>c.id!=='WWI.OL');
+  assert.doesNotMatch(renderMap('WAWI.OL',maps.connectionIndex(dir,inputs,graph(links))),/cp-position-history/);
+  const network=maps.connectionIndex(companies,inputs,graph(links));
+  const rows=network.get('WAWI.OL');
+  network.set('WAWI.OL',rows.map(r=>({...r})));
+  assert.doesNotMatch(renderMap('WAWI.OL',network),/cp-position-history/);
+});
+
+test('future publication and compilation or repeated receipts do not establish ownership changes',()=>{
+  for(const future of [true,false]){
+    const doc=structuredClone(owners);
+    const item=doc.owners[0].investments.find(x=>x.targetTicker==='WAWI.OL');
+    if(future){
+      doc.compiledOn='2999-12-31';
+      for(const x of item.ownership)x.publishedOn='2999-12-30';
+    }else item.ownership.push({...item.ownership[0]});
+    const network=maps.connectionIndex(companies,{links,owners:doc},graph(links));
+    assert.doesNotMatch(renderMap('WAWI.OL',network),/cp-position-history/);
+  }
+});
+
+test('only two verified, matched share-capital receipts can produce a change on both profiles',()=>{
+  const make=(patch={},extra=false)=>{
+    const doc=structuredClone(links);
+    const current=doc.relationships.find(e=>e.from==='investor'&&e.to==='abb');
+    Object.assign(current,{holderRole:'fund',holderRoleLocator:'Named fund, p. 4'});
+    const earlier={...current,id:'earlier-abb',ownershipPercent:13.1,eventOn:'2026-06-30',
+      subject:'13.1% of share capital on 2026-06-30',disclosedOn:'2026-07-10',
+      sourceLocator:'Capital table, p. 3',holderRoleLocator:'Named fund, p. 3',
+      sourceUrl:'https://example.org/earlier',...patch};
+    doc.relationships.unshift(earlier);
+    if(extra==='duplicate')doc.relationships.push({...earlier,id:'copied-abb'});
+    if(extra==='compiled'||extra==='future')doc.compiledOn='2999-12-31';
+    if(extra==='future')earlier.reviewedOn=current.reviewedOn='2999-12-30';
+    if(extra===true)doc.relationships.push({...earlier,id:'conflicting-abb',ownershipPercent:14,
+      subject:'14% of share capital on 2026-06-30'});
+    return maps.connectionIndex(companies,{links:doc},graph(doc));
+  };
+  const good=make();
+  for(const id of ['INVE-B.ST','ref:XSTO:ABB']){
+    const section=renderMap(id,good).split('class="cp-position-history"')[1].split('</details>')[0];
+    assert.match(plain(section),/13\.1%.*2026-06-30.*2026-07-10.*Named fund, p\. 3.*14\.6%.*2026-09-30.*Named fund, p\. 4.*\+1\.5 percentage points/);
+    assert.ok(section.includes('https://example.org/earlier'));
+    assert.match(section,/does not establish a purchase or sale/);
+  }
+  for(const patch of [{holderRole:'nominee'},{holderRoleLocator:''},{ownershipBasis:'voting_rights'},
+    {eventOn:'2026-09-30',subject:'13.1% of share capital on 2026-09-30',disclosedOn:'2026-10-16'},
+    {disclosedOn:'2999-12-31'},{id:'investor-to-abb-2026-10-16'},{private:true},
+    {from:'equinor'},{to:'orsted'},{disclosedOn:'2026-11-01'}]){
+    assert.doesNotMatch(renderMap('INVE-B.ST',make(patch)),/cp-position-history/);
+  }
+  for(const extra of [true,'duplicate','future','compiled']){
+    assert.doesNotMatch(renderMap('INVE-B.ST',make({},extra)),/cp-position-history/);
+  }
+  assert.doesNotMatch(renderMap('INVE-B.ST',maps.connectionIndex(companies,{links},
+    {nodes:graph(links).nodes,edges:graph(links).edges})),/cp-position-history/);
+});
+
+test('graph, loader and renderer share the OWN3 version and old graphs cannot claim full coverage',()=>{
   const asset=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-  assert.match(asset('company-preview.html'),/company-network-v84\.js\?v=map8".*sw2\/company-v2\.js\?v=map8"/s);
-  assert.match(asset('sw2/company-v2.js'),/company-intelligence\.js\?v=map8"/);
+  assert.match(asset('company-preview.html'),/company-network-v84\.js\?v=own3".*sw2\/company-v2\.js\?v=own3"/s);
+  assert.match(asset('sw2/company-v2.js'),/company-intelligence\.js\?v=own3"/);
   const {nodes,edges}=graph(links),stale={nodes,edges};
   assert.equal(maps.ownershipSourcesReady(inputs,stale,companies),false);
   const network=maps.connectionIndex(companies,inputs,stale);

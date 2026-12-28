@@ -192,19 +192,46 @@ function remember(edge,role){
   if(capacity)roleEvidence.set(row,{capacity,capacityLocator,identity:identityOf(row)});
   return row;
 }
+// Keep comparison provenance off public rows. A copied edge or current
+// portfolio must never create history on a replayed relationship.
+const positionProof=new WeakMap(),positionChanges=new WeakMap();
+function earlierInterest(item,current){
+  // These receipts describe reported interests with an unspecified basis.
+  // Preserve the historical observation without calculating a difference.
+  if(item.ownership.length!==2)return;
+  const prior=item.ownership.find(x=>x!==current);
+  if(!prior||prior.asOf>=current.asOf||current.asOf.startsWith(prior.asOf)||
+     prior.publishedOn!==current.publishedOn||prior.sourceUrl!==current.sourceUrl||
+     prior.sourceLocator===current.sourceLocator||
+     [prior,current].some(x=>'holderRole' in x||'holderRoleLocator' in x||'holderRoleSourceUrl' in x))return;
+  return {asOf:prior.asOf,percent:prior.percent,at:prior.publishedOn,url:prior.sourceUrl,locator:prior.sourceLocator};
+}
 const replayReviews=new WeakMap();
 export function connectionIndex(companies,data,graph,before=null){
   const {lookup,resolve,match}=issuerResolver(companies);
-  const rows=new Map(companies.map(c=>[c.id,[]])),seen=new Set();
+  const rows=new Map(companies.map(c=>[c.id,[]])),seen=new Map();
   if(!publicRecord(data))return rows;
-  function emit(from,to,left,right,edge,record){
+  function emit(from,to,left,right,edge,record,prior){
     if((!from&&!to)||from===to||!named(left)||!named(right)||!source(edge.url)||!day(edge.at))return;
     const token=JSON.stringify([from?.id||left,to?.id||right,edge.type,edge.title,edge.url,edge.at,edge.capacity]);
-    if(seen.has(token))return;
-    seen.add(token);
+    // Collapse duplicate edges for the map, but disqualify both copies
+    // as evidence for a comparison, including repeats with different IDs.
+    if(seen.has(token)){
+      for(const entry of seen.get(token))positionProof.delete(entry);
+      return;
+    }
+    const entries=[];
+    seen.set(token,entries);
     const role=record&&commercialRole(record,graph.nodes);
     function append(local,row){
       const entry=remember(row,role);
+      if(before===null&&from&&to&&(prior||edge.ownershipPercent&&day(compiled)&&record.reviewedOn<=compiled)){
+        entries.push(entry);
+        const roleFields=record&&['holderRole','holderRoleSourceUrl','holderRoleLocator'].some(k=>k in record);
+        if(!roleFields||edge.capacity)positionProof.set(entry,{
+          issuer:local.id,identity:identityOf(entry),prior,from:record?.from,to:record?.to
+        });
+      }
       if(before)replayReviews.set(entry,record.reviewedOn);
       rows.get(local.id).push(entry);
     }
@@ -232,7 +259,8 @@ export function connectionIndex(companies,data,graph,before=null){
   }
   for(const {from,target,owner,item,x} of ownerPositions(data.owners,match).positions){
     emit(from,target,owner.name,item.targetName,{title:x.percent+'% as of '+x.asOf,
-      type:'reported ownership',at:x.publishedOn,url:x.sourceUrl,locator:x.sourceLocator,...capacity(x)});
+      type:'reported ownership',at:x.publishedOn,url:x.sourceUrl,locator:x.sourceLocator,...capacity(x)},
+      null,earlierInterest(item,x));
   }
   if(publicRecord(data.subsidiaries)&&data.subsidiaries.schemaVersion===1)for(const r of array(data.subsidiaries.links)){
     if(!stakeEligible(r)||!day(r.asOf)||r.asOf>r.reviewedOn||!share(r.sharePct)||!r.orgNumber||!source(r.identitySource))continue;
@@ -313,7 +341,10 @@ export function holderRows(edges,outgoing=false){
       clean.capacity=evidence.capacity;
       clean.capacityLocator=evidence.capacityLocator;
     }
-    rows.push({...clean,percent:+m[1],asOf:m[2]});
+    const projected={...clean,percent:+m[1],asOf:m[2]};
+    const proof=positionProof.get(e);
+    if(proof&&proof.identity===identityOf(e))positionProof.set(projected,proof);
+    rows.push(projected);
     holders.set(key,rows);
   }
   const visible=[];
@@ -322,7 +353,25 @@ export function holderRows(edges,outgoing=false){
     // A month-precision report cannot be sequenced against a day inside
     // that month. Do not select one of two incompatible stake descriptions.
     if(!rows.some(r=>(r.asOf.startsWith(latest.asOf)||latest.asOf.startsWith(r.asOf))&&
-      (r.percent!==latest.percent||r.capacity!==latest.capacity||r.kind!==latest.kind)))visible.push(latest);
+      (r.percent!==latest.percent||r.capacity!==latest.capacity||r.kind!==latest.kind))) {
+      visible.push(latest);
+      const proof=positionProof.get(latest);
+      if(!proof)continue;
+      if(proof.prior&&rows.length===1){
+        positionChanges.set(latest,{issuer:proof.issuer,prior:proof.prior});
+        continue;
+      }
+      // Only compare the same reported party and issuer, on the same
+      // share-capital basis, across two distinct verified observations.
+      const prior=rows[1],other=positionProof.get(prior);
+      if(rows.length===2&&other&&latest.kind==='equity_investment'&&prior.kind===latest.kind&&
+         proof.issuer===other.issuer&&proof.from===other.from&&proof.to===other.to&&
+         prior.other===latest.other&&prior.capacity===latest.capacity&&
+         prior.asOf<latest.asOf&&prior.at<=latest.at&&
+         (prior.url!==latest.url||prior.locator!==latest.locator)){
+        positionChanges.set(latest,{issuer:proof.issuer,prior});
+      }
+    }
   }
   return visible.sort((a,b)=>b.asOf.localeCompare(a.asOf)||b.percent-a.percent);
 }
@@ -333,6 +382,20 @@ function ownershipView(edges,issuer,complete){
   const receipt=r=>`<small>${link(r.url,'Disclosed '+r.at)} · ${esc(r.locator)}</small>`;
   const role=r=>`${esc(r.capacity||'Reported holder · role unspecified')}${r.capacityLocator?' · '+esc(r.capacityLocator):''}`;
   const basis=r=>r.kind?'of issuer share capital':'reported interest · basis unspecified';
+  const history=r=>{
+    const proof=positionChanges.get(r);
+    if(!proof||proof.issuer!==issuer.id)return '';
+    const {prior}=proof;
+    const difference=Number((r.percent-prior.percent).toFixed(10));
+    const note=r.kind?`Reported share capital · ${difference>0?'+':''}${difference} percentage points.
+      A change alone does not establish a purchase or sale.`:
+      'Reported interests only. The basis is unspecified, so the figures may not be comparable.';
+    const point=x=>`<p><b>${x.percent}%</b> as of ${esc(x.asOf)}${receipt(x)}
+      ${x.capacity?`<small>${role(x)}</small>`:''}</p>`;
+    return `<details class="cp-position-history"><summary>Earlier disclosure and latest position</summary>
+      ${point(prior)}${point(r)}<p>${note}</p>
+    </details>`;
+  };
   const warning=complete?'':'<p role="status">Ownership sources incomplete. Some disclosures may be missing.</p>';
   const holdings=rows.map(r=>`<article class="cp-stake">
     <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/>
@@ -341,14 +404,14 @@ function ownershipView(edges,issuer,complete){
     <div>${party(r)}
       <small>${role(r)}</small>
       <p><b>${r.percent}%</b> ${basis(r)}<br>As of <time>${esc(r.asOf)}</time></p>
-      ${receipt(r)}
+      ${receipt(r)}${history(r)}
     </div></article>`).join('');
   const outgoing=portfolio.length?`<details class="cp-portfolio">
     <summary>Stakes reported by ${esc(issuer.name)} · ${portfolio.length}</summary>
     <p class="nk-source">Historical positions in other companies. Current holdings may differ.</p>
     <ul>${portfolio.map(r=>`<li>${party(r)}
       <small>Holder · ${esc(issuer.name)} · ${role(r)}</small>
-      <p>${r.percent}% ${basis(r)} · as of ${esc(r.asOf)}</p>${receipt(r)}</li>`).join('')}</ul></details>`:'';
+      <p>${r.percent}% ${basis(r)} · as of ${esc(r.asOf)}</p>${receipt(r)}${history(r)}</li>`).join('')}</ul></details>`:'';
   const multi=issuer.listingIds?.length>1;
   return warning+(holdings?`<p class="nk-source">Dated disclosures only. ${multi?'These figures cover the issuer across listings. Individual classes and voting rights may differ.':'Current stakes and voting rights may differ.'}</p>
     ${holdings}<p class="nk-source">Each ring shows one reported stake. The remainder is unclassified. Separate disclosures can overlap.</p>`:

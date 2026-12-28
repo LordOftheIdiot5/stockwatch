@@ -74,6 +74,20 @@ class MainExit(unittest.TestCase):
             a.main()
         return publish
 
+    def test_no_trade_incident_never_publishes(self):
+        import io
+        with mock.patch.object(a,"targets",return_value=({},{})), \
+             mock.patch.object(a,"private_records",return_value=[]), \
+             mock.patch.object(a,"collect_splits",side_effect=a.NoTradeEvidence({"OTH":{"status":"definitions_only"}})), \
+             mock.patch.object(a,"publish") as publish, \
+             mock.patch.object(sys,"argv",["aquis_free_current.py","--publish"]), \
+             mock.patch("sys.stdout",new_callable=io.StringIO) as output:
+            a.main()
+        publish.assert_not_called()
+        self.assertIn("::warning::",output.getvalue())
+        self.assertIn("no_trade_evidence",output.getvalue())
+        self.assertNotIn("sourceDate",output.getvalue())
+
     def test_monday_publish_run_exits_cleanly_without_publishing(self):
         publish = self.run_main(MONDAY_0620, [FRIDAY_ROW], ["--publish"])
         publish.assert_not_called()
@@ -82,6 +96,31 @@ class MainExit(unittest.TestCase):
         wednesday = datetime(2026, 12, 16, 6, 20, tzinfo=timezone.utc)
         with self.assertRaises(a.ExpiredCandidates):
             self.run_main(wednesday, [FRIDAY_ROW], ["--publish"])
+
+
+
+    def test_preserved_full_or_partial_snapshot_does_not_claim_success(self):
+        import io
+        now = datetime(2026,12,12,6,20,tzinfo=timezone.utc)
+        for partial in (False, True):
+            stats = {} if partial else {k: {"status": "ok"} for k in a.EU_SPLIT_MICS}
+            with mock.patch.object(a,"datetime",wraps=datetime) as clock, \
+                 mock.patch.object(a,"targets",return_value=({}, {ID: {"mic": "XHEL"}})), \
+                 mock.patch.object(a,"private_records",return_value=[]), \
+                 mock.patch.object(a,"collect_splits",return_value=([FRIDAY_ROW],stats)), \
+                 mock.patch("oslo_source_identities_n59c.load", side_effect=lambda inv: inv), \
+                 mock.patch.object(a,"publish",return_value=False) as publish, \
+                 mock.patch.object(sys,"argv",["aquis_free_current.py","--publish"]), \
+                 mock.patch("sys.stdout",new_callable=io.StringIO) as output:
+                clock.now.return_value = now
+                a.main()
+            publish.assert_called_once()
+            self.assertIs(publish.call_args.kwargs["partial"],partial)
+            line = output.getvalue().split("AQUIS_CURRENT ")[1]
+            receipt = a.json.loads(line)
+            self.assertEqual(receipt["status"],"partial_preserved_previous" if partial else "preserved_previous")
+            for field in ("publicationAccepted","snapshotReadback","publicWebsiteReadback"):
+                self.assertIs(receipt[field],False)
 
 
 if __name__ == "__main__":

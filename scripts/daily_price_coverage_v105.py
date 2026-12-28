@@ -64,21 +64,19 @@ def build(coverage, signals, health, entitlements, *, grid=None):
     if health.get("latestScan", signals["generated"]) != signals["generated"]:
         raise ValueError("Source health belongs to another scan")
     version = signals.get("venueCalendar")
-    if (version != price_health.get("calendarVersion") or
-            version is not None and (not venue_check or version != getattr(freshness,"CALENDAR_VERSION",None))):
+    if version != price_health.get("calendarVersion") or (not venue_check and "venueCalendar" in signals):
         raise ValueError("Unsupported or inconsistent venue calendar")
-    if venue_check and hasattr(freshness,"calendar_enabled") and freshness.calendar_enabled(signals) != bool(version):
+    calendar = freshness.snapshot_calendar(signals) if venue_check else False
+    if (calendar or None) != version:
         raise ValueError("Ambiguous venue calendar")
     target = coverage_date(signals, scan_timestamp) if venue_check else comparison_date(scan_timestamp)
 
     def quality_for(row):
         if not venue_check:
             return price_quality(row, target)
-        if hasattr(freshness,"calendar_enabled"):
-            return completed_quality(row,target,scan_timestamp,calendar=bool(version))
-        return completed_quality(row,target,scan_timestamp)
+        return completed_quality(row,target,scan_timestamp,calendar=calendar)
 
-    method = ("Venue majority at scan time with limited December 2026 cash market exceptions" if version
+    method = (f"Venue majority at scan time with limited {freshness.calendar_span(calendar)} cash market exceptions" if version
               else "Venue majority at scan time using weekdays only" if venue_check
               else "Legacy UTC weekday comparison at 22:00")
     if venue_check:

@@ -54,13 +54,15 @@ function checkCompanyReview(folder){
 
 if(process.argv[2]==="--company-review")checkCompanyReview(process.argv[3]);
 else (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM || undefined,
+   args:['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND']});
  try{
- const page=await browser.newPage({viewport:{width:1300,height:840}}),errors=[];
+ const context=await browser.newContext({viewport:{width:1300,height:840},offline:true,serviceWorkers:'block'});
+ const page=await context.newPage(),errors=[];
  page.setDefaultTimeout(7500);
  page.on("pageerror",e=>errors.push(e.message));
  page.on("console",m=>{if(m.type()==="error"&&!m.text().includes("Failed to load resource"))errors.push(m.text().slice(0,120))});
- await page.route("**/*",route=>{
+ await context.route("**/*",route=>{
    const url=route.request().url(),local=path.resolve(root,new URL(url).pathname.slice(1));
    if(url.startsWith(origin)&&local.startsWith(root+path.sep)&&fs.existsSync(local)&&fs.statSync(local).isFile())return route.fulfill({path:local});
    return route.fulfill({status:404,body:""});
@@ -252,8 +254,19 @@ else (async()=>{
    assert.match(await section.innerText(),/37.04% reported interest/);
    assert.equal(await section.locator('time').textContent(),'2026-10');
    assert.doesNotMatch(await section.innerText(),/37.9%|2026-10-01/);
+   const compare=async()=>{
+     const details=section.locator('.cp-position-history');
+     assert.equal(await details.count(),1);
+     assert.equal(await details.evaluate(node=>node.open),false);
+     await details.locator('summary').press('Enter');
+     assert.match(await details.innerText(),/37\.9%[\s\S]*2026-09-30[\s\S]*37\.04%[\s\S]*basis is unspecified/);
+     assert.equal(await details.locator('a').count(),2);
+     await checkLayout();
+   };
+   await compare();
    await profile('WWI.OL');
-   await section.locator('.cp-portfolio summary').press('Enter');
+   await section.locator('.cp-portfolio > summary').press('Enter');
+   await compare();
    const unmatched=section.locator('.cp-portfolio li').filter({hasText:'Hyundai Glovis'});
    assert.equal(await unmatched.locator('.cp-holder').count(),0);
    assert.match(await unmatched.innerText(),/Profile match unavailable/);

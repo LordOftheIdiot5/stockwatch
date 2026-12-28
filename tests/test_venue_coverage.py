@@ -6,6 +6,72 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from price_freshness import coverage, coverage_date, completed_quality, pair_complete
 
 
+class YearEndCalendar(unittest.TestCase):
+    def test_year_end_crosses_month_without_exporting_rules(self):
+        from price_freshness import venue_completed_date, previous_session, session_day
+        at=datetime(2027,1,1,23,tzinfo=timezone.utc)
+        dec30=("Stockholm","Oslo","Helsinki","Copenhagen","Milan","XETRA","Frankfurt")
+        dec31=("LSE","Amsterdam","Paris","Brussels","Lisbon","Irish","NYSE","NasdaqGS","NasdaqGM","NasdaqCM")
+        for venue in dec30+dec31:
+            target = "2026-12-30" if venue in dec30 else "2026-12-31"
+            self.assertEqual(venue_completed_date(venue,at),target,venue)
+            self.assertEqual(previous_session(venue,at.replace(day=4).date()).isoformat(),target,venue)
+        for venue in ("Unknown","Vienna",None):
+            self.assertTrue(session_day(venue,at.date()))
+        for day in (at.replace(year=2026),at.replace(month=2),at.replace(month=12,day=31)):
+            self.assertTrue(session_day("Stockholm",day.date()))
+
+    def test_close_cutoffs_are_local_and_versioned(self):
+        from price_freshness import venue_completed_date, DECEMBER_VERSION
+        for exchange,year,month,day,hour,minute in (
+                ("LSE",2026,12,24,13,0),("LSE",2026,12,31,13,0),
+                ("Frankfurt",2026,12,30,14,0),("Stockholm",2027,1,5,12,30)):
+            at=datetime(year,month,day,hour,minute,tzinfo=timezone.utc)
+            self.assertEqual(venue_completed_date(exchange,at),at.date().isoformat())
+            for offset in (-8,1,5):
+                shifted=at.astimezone(timezone(timedelta(hours=offset)))
+                self.assertEqual(venue_completed_date(exchange,shifted),at.date().isoformat())
+            for when,calendar in ((at-timedelta(seconds=1),True),(at,DECEMBER_VERSION),(at,False)):
+                self.assertLess(venue_completed_date(exchange,when,calendar=calendar),at.date().isoformat())
+
+    def test_london_v1_and_weekday_replay(self):
+        from price_freshness import DECEMBER_VERSION, CALENDAR_VERSION
+        at=datetime(2026,12,28,18,tzinfo=timezone.utc)
+        row=dict(ticker="L",exchange="LSE",date="2026-12-24",close=10,volume=20,changePct=1,
+                 sessionComplete=True,priceStatus="reported")
+        snap=dict(generated=at.isoformat(),companies=[row],priceDiagnostics={})
+        for version in (None,DECEMBER_VERSION,CALENDAR_VERSION):
+            current=version==CALENDAR_VERSION
+            case=dict(snap,venueCalendar=version) if version else snap
+            report=coverage(case,{"tickers":[row]}, {}, at+timedelta(days=3))
+            self.assertEqual(report["calendarVersion"],version)
+            self.assertEqual(report["comparisonDate"],"2026-12-24" if current else "2026-12-28")
+            self.assertEqual(report["equities"]["comparable"],int(current))
+            self.assertEqual(report["status"],"degraded")
+        for value in ("",True,0,None,[],{}, "cash-dec2026-v99"):
+            with self.assertRaises(ValueError):coverage_date(dict(snap,venueCalendar=value),at)
+
+    def test_january_intraday_evidence_and_prior_rules(self):
+        from price_freshness import prior_comparison_date, DECEMBER_VERSION, venue_completed_date
+        at=datetime(2027,1,7,10,tzinfo=timezone.utc)
+        bars=[dict(date="2027-01-0"+str(n),close=10,volume=5) for n in (4,5,7)]
+        target="2027-01-05"
+        for venue in ("Stockholm","Helsinki"):
+            self.assertEqual(prior_comparison_date(bars,venue),target)
+        self.assertIsNone(prior_comparison_date(bars,"Copenhagen"))
+        row=dict(bars[-1],exchange="Stockholm",changePct=1,currency="SEK",sessionComplete=False,
+                 priceStatus="reported",previous=bars[1],priorComparisonDate=target)
+        self.assertEqual(completed_quality(row,target,at),"comparable")
+        self.assertEqual(completed_quality(row,target,at,calendar=DECEMBER_VERSION),"unconfirmed")
+        closed=at.replace(day=6)
+        self.assertEqual(completed_quality(dict(row,date="2027-01-06"),target,closed),"unconfirmed")
+        self.assertEqual(venue_completed_date("Stockholm",closed.replace(hour=20)),target)
+        pair=dict(a="A.ST",b="B.ST",currency="SEK",priceDate=target,latestPairEligible=True,
+                  aLatestDate=target,bLatestDate=target)
+        self.assertTrue(pair_complete(pair,target,at))
+        self.assertFalse(pair_complete(pair,target,at,calendar=DECEMBER_VERSION))
+
+
 class CalendarExceptions(unittest.TestCase):
     def test_two_different_prior_sessions_and_legacy_replay(self):
         from price_freshness import venue_completed_date, CALENDAR_VERSION

@@ -353,6 +353,125 @@ def ownership_review(companies, notices, funds, as_of, *, listings=(), reviewed_
                              fundName=r["fundName"], period=period))
     return out
 
+
+# Only Oslo NewsWeb has a directly comparable issuer code here. These are
+# review topics, never the direction, counterparty or outcome of a transaction.
+_COMMERCIAL_TOPICS = {
+    "supply": re.compile(r"\b(?:suppl(?:y|ier|iers|ies)|procurement|leverandør(?:er)?)\b"),
+    "customer": re.compile(r"\b(?:customers?|clients?|orders?|kunder?)\b"),
+    "contract": re.compile(r"\b(?:contracts?|kontrakt(?:er)?)\b"),
+}
+_FINANCE = re.compile(r"\b(?:financing|refinancing|financial close|finansiering|new loans?|new credit facilit(?:y|ies))\b")
+_DEBT = re.compile(r"\b(?:loans?|credit facilit(?:y|ies)|lenders?)\b")
+_REPAY = re.compile(r"\b(?:repay(?:s|ing|ment|ments)?|repaid|redeem(?:s|ed|ing)?|redemption|nedbetaling)\b")
+
+
+def _notice_time(value):
+    if not isinstance(value, str) or "T" not in value:
+        return None
+    try:
+        stamp = datetime.fromisoformat(value.removesuffix("Z") + ("+00:00" if value.endswith("Z") else ""))
+        if stamp.tzinfo is not None:
+            return stamp.astimezone(timezone.utc)
+    except (ValueError, OverflowError):
+        return None
+
+
+def _newsweb_url(value):
+    if not isinstance(value, str) or re.search(r"[\s\\\x00-\x1f\x7f]", value):
+        return None
+    # Only normalize a fragment, host case and the default HTTPS port.
+    canonical = value.split("#", 1)[0]
+    match = re.fullmatch(r"(?i:https://newsweb\.oslobors\.no)(?::443)?/message/([1-9][0-9]{0,9})", canonical)
+    if match:
+        return "https://newsweb.oslobors.no/message/" + match[1]
+
+
+def commercial_review(companies, notices, as_of, *, listings=()):
+    """Private disclosure pointers through a UTC date. Never included in discover() or run().
+
+    Limit this pass to exact primary Oslo listings. No ticker aliases, inferred
+    issuer codes, reported transactions, quoted titles or counterparty matching.
+    """
+    from collections import defaultdict
+    from company_history import _excluded
+
+    if not day(as_of):
+        raise ValueError("Invalid review date")
+    companies, listings = list(companies), list(listings)
+    issuers = {}
+    for company in companies:
+        key = company["id"]
+        if not isinstance(key, str) or not key.strip() or key in issuers:
+            raise ValueError("Ambiguous directory")
+        issuers[key] = company
+    routes, _ = ownership_index(companies, listings)
+    claims, by_id = defaultdict(set), defaultdict(set)
+    rejected = set()
+    for row in notices:
+        if not isinstance(row, dict):
+            continue
+        stamp = _notice_time(row.get("published"))
+        available = _notice_time(row.get("available"))
+        if any(t and t.date().isoformat() > as_of for t in (stamp, available)):
+            continue
+        url = _newsweb_url(row.get("url"))
+        notice_id = row.get("id")
+        if isinstance(notice_id, str) and notice_id.strip():
+            by_id[notice_id].add(url)
+        if not url:
+            continue
+        route = row.get("ticker")
+        key = routes.get(route) if isinstance(route, str) else None
+        issuer = issuers.get(key, {})
+        code = row.get("sourceIssuer")
+        if (not stamp or ("available" in row and (not available or available < stamp))
+                or not key or key != route or issuer.get("kind") != "listed" or issuer.get("mic") != "XOSL"
+                or not issuer.get("name") or row.get("name") != issuer["name"]
+                or not isinstance(code, str) or not re.fullmatch(r"[A-Z0-9]+", code) or code+".OL" != route
+                or row.get("sourceFeed") != "newsweb" or row.get("sourceDomain") != "newsweb.oslobors.no"
+                or row.get("publisher") != "Oslo NewsWeb" or row.get("type") != "disclosure"
+                or row.get("match") != "issuer_code" or row.get("identityTier") != "issuer_verified"
+                or row.get("relevance") != "strong" or _excluded(row)
+                or row.get("routine") or row.get("duplicate") or row.get("duplicateOf")
+                or row.get("listingId", route) != route or row.get("issuerId", key) != key
+                or row.get("mic", "XOSL") != "XOSL"
+                or ("isin" in row and (not _isin(row["isin"]) or row["isin"] != issuer.get("isin")))):
+            rejected.add(url)
+            continue
+        # A conflicting title can have identical keywords. Compare both
+        # normalized titles in memory, discarding them before returning.
+        titles = tuple(textnorm(row[k]).strip() if isinstance(row.get(k), str) else ""
+                       for k in ("headline", "english"))
+        claims[url].add((key, code, stamp, available, titles))
+    for urls in by_id.values():
+        if len(urls) > 1:
+            rejected.update(urls)
+
+    out = {key: [] for key in issuers}
+    for url, hits in sorted(claims.items()):
+        if url in rejected or len(hits) != 1:
+            continue
+        key, code, stamp, available, titles = next(iter(hits))
+        text = " ".join(titles)
+        topics = [topic for topic, pattern in _COMMERCIAL_TOPICS.items() if pattern.search(text)]
+        repayment = _REPAY.search(text)
+        debt = _DEBT.search(text) or _FINANCE.search(text) or re.search(r"\b(?:bonds?|debt|notes?)\b", text)
+        # Repaying existing financing is not new borrowing. A mixed notice
+        # needs separate affirmative wording to keep both review topics.
+        new_funding = re.search(r"\bnew (?:bank )?(?:financing|loans?|credit facilit(?:y|ies))\b", text)
+        if repayment and debt:
+            if new_funding:
+                topics.append("financing")
+            topics.append("repayment")
+        elif _FINANCE.search(text) or _DEBT.search(text):
+            topics.append("financing")
+        if topics:
+            out[key].append(dict(routeId=key, sourceIssuer=code, sourceUrl=url,
+                                 published=stamp.isoformat(), available=available.isoformat() if available else None,
+                                 topics=topics, reviewRequired=True, relationshipVerified=False))
+    return out
+
 def run(root=ROOT):
     graph=json.loads((root/REL).read_text(encoding="utf8"))
     items=list(archived_items(root))

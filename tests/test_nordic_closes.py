@@ -251,5 +251,144 @@ class Key(unittest.TestCase):
         self.assertIsNone(cm.exception.__cause__)
 
 
+class Recovery(unittest.TestCase):
+    def overdue(self, count):
+        return [dict(t, recoveryAfter="2026-12-16", through="2026-12-21") for t in
+                want(*[("l%02d" % i, "SE%010d" % i) for i in range(count)])]
+
+    def test_missing_first_and_no_repeat_on_same_day(self):
+        from datetime import timedelta
+        targets = self.overdue(30) + want(("z", "SE0000122657"))
+        requests = []
+        def execute(day, symbols):
+            return N.run(targets, symbols, None, "k", day, get_list=None,
+                         get_bars=lambda code, *_: requests.append(code) or [], pause=0)
+        _, checked, stats = execute(TODAY, cache(targets))
+        self.assertEqual((requests[0], len(set(requests)), stats["calls"]), ("Z.ST", N.CALL_BUDGET, N.CALL_BUDGET))
+        self.assertEqual(execute(TODAY, checked)[2]["calls"], 0)
+        execute(TODAY + timedelta(days=1), checked)
+        self.assertEqual(len(set(requests)), len(targets))
+
+    def test_failed_recovery_list_cannot_block_unpriced_listing(self):
+        targets = self.overdue(1) + want(("z", "SE0000122657"))
+        symbols = dict(cache(targets[1:]), exchanges={})
+        fetched = []
+        def limited(*_):
+            raise N.OverLimit()
+        rows, _, stats = N.run(targets, symbols, None, "k", TODAY, get_list=limited,
+                                get_bars=lambda code, *_: fetched.append(code) or BARS, pause=0)
+        self.assertEqual((fetched, stats["calls"], len(rows)), (["Z.ST"], 2, 1))
+        self.assertEqual(stats["skipped"], {"l00": "quota"})
+
+    def test_partial_list_holds_prior_without_refreshing_unknown_code(self):
+        targets = want(("z", "SE0005497732"), ("x", "SE0000191090"))
+        symbols = dict(cache(targets[:1]), exchanges={})
+        prior = saved(targets[0])
+        rows, table, stats = N.run(targets, symbols, {"rows": [prior]}, "k", TODAY,
+                                   lambda *_: LIST[:1], None, 0)
+        self.assertEqual(rows, [dict(prior, priceStatus="retained")])
+        self.assertEqual((stats["calls"], stats["matched"]), (1, 0))
+        self.assertEqual(N.run(targets, table, {"rows": rows}, "k", TODAY, None, None, 0)[0], rows)
+
+    def test_no_late_list_if_budget_exhausted(self):
+        targets = self.overdue(1) + want(("z", "SE0000122657"))
+        symbols = dict(cache(targets[1:]), exchanges={}, callDate=TODAY.isoformat(), calls=N.CALL_BUDGET-1)
+        rows, updated, stats = N.run(targets, symbols, None, "k", TODAY, get_list=None,
+                                      get_bars=lambda *_: BARS, pause=0)
+        self.assertEqual((rows[0]["listingId"], updated["calls"], stats["calls"]), ("z", N.CALL_BUDGET, 1))
+
+    def test_recovery_duplicate_codes_and_stale_dates_rejected(self):
+        targets = self.overdue(2)
+        symbols = cache(targets)
+        symbols["symbols"]["l01"]["code"] = "L00.ST"
+        self.assertEqual(N.run(targets, symbols, None, "k", TODAY, None, None, 0)[2]["calls"], 0)
+        for day in ("2026-12-16", "2026-12-19", "2026-12-24", "2026-12-28"):
+            targets[0]["through"] = "2026-12-23"
+            rows, _, _ = N.run(targets[:1], cache(targets), None, "k", date(2026, 12, 28),
+                                None, lambda *_: [dict(BARS[1], date=day)], 0)
+            self.assertEqual(rows, [])
+
+    def test_saved_newer_close_survives_conflict_and_skip(self):
+        targets = self.overdue(1)
+        prior = saved(targets[0])
+        for bars in (BARS[:1], [dict(BARS[1], close=10.1)], []):
+            rows, _, stats = N.run(targets, cache(targets), {"rows": [prior]}, "k", TODAY,
+                                    None, lambda *_: bars, 0)
+            self.assertEqual(rows, [dict(prior, priceStatus="retained")])
+            self.assertEqual(stats["refreshed"], 0)
+        targets[0]["through"] = prior["date"]
+        self.assertEqual(N.run(targets, cache(targets), {"rows": [prior]}, "k", TODAY,
+                               None, None, 0)[2]["calls"], 0)
+
+
+class Revalidation(unittest.TestCase):
+    def setUp(self):
+        self.main, self.spare = want(("a", "SE0000122657"), ("b", "SE0005497732"))
+        self.spare.update(recoveryAfter="2026-12-16", through="2026-12-21")
+        self.targets = [self.main, self.spare]
+        self.prior = {"rows": [saved(self.main)]}
+
+    def run_list(self, listing):
+        symbols = dict(cache([self.main]), exchanges={})
+        calls = []
+        result = N.run(self.targets, symbols, self.prior, "k", TODAY,
+                       lambda *_: listing, lambda code, *_: calls.append(code) or BARS, 0)
+        self.assertEqual(calls, ["A.ST"])
+        return result
+
+    def test_spare_exchange_list_reassigns_already_used_primary_code(self):
+        transfer = {"Code": "A", "Isin": self.spare["isin"], "Currency": "SEK"}
+        rows, table, stats = self.run_list([transfer])
+        self.assertEqual((rows, stats["refreshed"], stats["revoked"]), ([], 0, ["a"]))
+        self.assertNotIn("a", table["symbols"])
+        self.assertEqual(table["symbols"]["b"]["code"], "A.ST")
+        self.assertEqual(N.run(self.targets, table, None, "k", TODAY, None, None, 0)[2]["calls"], 0)
+
+    def test_spare_roster_rejects_conflicting_or_changed_code(self):
+        a = {"Code": "A", "Isin": self.main["isin"], "Currency": "SEK"}
+        for listing in ([a, dict(a, Isin=self.spare["isin"])], [dict(a, Currency="EUR")],
+                        [dict(a, Code="NEW")], [a, dict(a, Code="SECOND")]):
+            with self.subTest(listing=listing):
+                rows, _, stats = self.run_list(listing)
+                self.assertEqual((rows, stats["refreshed"]), ([], 0))
+        rows, _, stats = self.run_list([a])
+        self.assertEqual((len(rows), stats["refreshed"], stats["revoked"]), (1, 1, []))
+
+    def test_unconfirmed_only_quota_persists_across_same_day_retry(self):
+        symbols = dict(cache([self.main]), exchanges={})
+        symbols["symbols"]["a"]["unconfirmed"] = True
+        listing = mock.Mock(side_effect=N.OverLimit())
+        _, table, stats = N.run([self.main], symbols, self.prior, "k", TODAY, listing, None, 0)
+        self.assertEqual((stats["calls"], table["quotaBlocked"]), (1, True))
+        _, table, stats = N.run([self.main], table, self.prior, "k", TODAY, listing, None, 0)
+        self.assertEqual((listing.call_count, stats["calls"], table["quotaBlocked"]), (1, 0, True))
+        N.run([self.main], table, self.prior, "k", date(2026,12,22), listing, None, 0)
+        self.assertEqual(listing.call_count, 2)
+
+    def test_empty_document_only_when_prior_was_explicitly_revoked(self):
+        import json
+        for listing, should_write in (([], False), ([dict(LIST[0], Code="A", Isin=self.spare["isin"])], True)):
+            if listing:
+                result = self.run_list(listing)
+            else:
+                result = N.run(self.targets, {}, self.prior, "k", TODAY, lambda *_: [], None, 0)
+                self.assertEqual(result[0], [])
+            with mock.patch.dict(os.environ, {"STOCKWATCH_EODHD_API_KEY":"fixture"}), \
+                    mock.patch.object(sys, "argv", ["x", "--write"]), \
+                    mock.patch.object(N, "OUT") as out, mock.patch.object(N, "SYMBOLS") as symbols, \
+                    mock.patch("cboe_public.tracked", return_value={}), \
+                    mock.patch("registry_isin.isin_map", return_value={}), \
+                    mock.patch("us_closes.priced_elsewhere", return_value=set()), \
+                    mock.patch.object(N, "planned_targets", return_value=self.targets), \
+                    mock.patch.object(N, "run", return_value=result):
+                symbols.exists.return_value = False
+                out.exists.return_value = True
+                out.read_text.return_value = json.dumps(self.prior)
+                N.main()
+                self.assertEqual(out.write_text.called, should_write)
+                if should_write:
+                    self.assertEqual(json.loads(out.write_text.call_args.args[0])["rows"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
