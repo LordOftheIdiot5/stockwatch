@@ -472,6 +472,125 @@ def commercial_review(companies, notices, as_of, *, listings=()):
                                  topics=topics, reviewRequired=True, relationshipVerified=False))
     return out
 
+_COMMERCIAL_ROLES = {
+    "supplies": ("supplier", "customer", {"reported_supplier"}),
+    "supply_contract": ("supplier", "customer", {"reported_order", "reported_contract", "signed_at_announcement"}),
+    "service_contract": ("provider", "customer", {"reported_order", "reported_contract", "signed_at_announcement"}),
+    "financing": ("lender", "borrower", {"reported_financing", "reported_signed_facility", "signed_syndicate"}),
+    "debt_repayment": ("payer", "creditor", {"reported_repayment"}),
+}
+
+
+def commercial_evidence(companies, notices, graph, as_of, *, listings=()):
+    """Private counts only. Two reviewed issuer disclosures must describe one event.
+
+    The optional eventId is a reviewer-supplied join, never a title or date
+    heuristic. Count a bilateral event once, without changing either lead.
+    """
+    from collections import defaultdict
+    companies, notices, listings = list(companies), list(notices), list(listings)
+    leads = commercial_review(companies, notices, as_of, listings=listings)
+    # Missing locators cannot corroborate another notice. Keep graph validation
+    # strict for the remaining evidence without modifying the original graph.
+    eligible = [edge for edge in graph["relationships"]
+                if isinstance(edge.get("sourceLocator"), str) and edge["sourceLocator"].strip()]
+    entities = validate(dict(graph, relationships=eligible))
+    routes, _ = ownership_index(companies, listings)
+    directory = {c["id"]: c for c in companies}
+    pointer = {x["sourceUrl"]: x for rows in leads.values() for x in rows}
+    counts = dict.fromkeys(("missing","conflicting","ambiguous","duplicate","future","supported","corroborating"), 0)
+    counts.update(issuers=len(leads), notices=len(pointer))
+    if graph["compiledOn"] > as_of:
+        counts["future"] = len(pointer)
+        return counts
+
+    def resolve(node):
+        lid = node.get("listingId")
+        if not isinstance(lid, str) or lid not in routes:
+            return None
+        key = routes[lid]
+        c = directory.get(key)
+        if (not c or key != lid or node.get("profileId", key) != key
+                or node.get("memberId") and node["memberId"] not in c.get("members", [])
+                or node.get("isin") and node["isin"] != c.get("isin")
+                or node.get("mic", c.get("mic")) != c.get("mic")
+                or node.get("name") not in [c["name"], *c.get("aliases", [])]):
+            return None
+        return key
+
+    edges, material = defaultdict(list), defaultdict(set)
+    for row in notices:
+        if isinstance(row, dict) and (url := _newsweb_url(row.get("url"))) in pointer:
+            dates = (_notice_time(row.get(k)) for k in ("published","available"))
+            if any(t and t.date().isoformat() > as_of for t in dates):
+                continue
+            for field in ("headline", "english"):
+                if isinstance(row.get(field), str) and (s := textnorm(row[field]).strip()):
+                    material[url].add(s)
+    for edge in eligible:
+        url = _newsweb_url(edge["sourceUrl"])
+        if url in pointer:
+            edges[url].append(edge)
+
+    def signature(edge):
+        return edge["from"], edge["to"], edge["type"], edge.get("eventId"), edge.get("status"), edge.get("eventOn"), edge.get("amount")
+
+    events = defaultdict(list)
+    for url, lead in sorted(pointer.items()):
+        hits = edges[url]
+        if not hits:
+            counts["missing"] += 1
+            continue
+        edge = hits[0]
+        if len(hits) != 1:
+            same = all(signature(e) == signature(edge) for e in hits)
+            counts["duplicate" if same else "conflicting"] += 1
+            continue
+        left, right = (resolve(entities[edge[k]]) for k in ("from","to"))
+        if not left or not right or left == right:
+            counts["ambiguous"] += 1
+            continue
+        issuer = lead["routeId"]
+        kind = edge["type"]
+        event = edge.get("eventId")
+        when = (lead["available"] or lead["published"])[:10]
+        if (issuer not in (left, right) or edge["disclosedOn"] != lead["published"][:10]
+                or edge["reviewedOn"] < when or kind not in _COMMERCIAL_ROLES):
+            counts["conflicting"] += 1
+            continue
+        sender, receiver, states = _COMMERCIAL_ROLES[kind]
+        topics = set(lead["topics"])
+        expected = ({"financing"} if kind == "financing" else {"repayment"} if kind == "debt_repayment"
+                    else {"supply","customer","contract"})
+        if (not topics & expected or edge.get("fromRole", sender) != sender
+                or edge.get("toRole", receiver) != receiver):
+            counts["conflicting"] += 1
+            continue
+        if (not isinstance(event,str) or not event.strip() or edge.get("status") not in states
+                or edge.get("independentDisclosure") is not True
+                or any(edge.get(flag) for flag in ("candidate","reviewRequired","indirect","conditional","withdrawn"))):
+            counts["missing"] += 1
+            continue
+        events[event].append((url, issuer, left, right, kind))
+
+    for group in events.values():
+        n = len(group)
+        evidence = [edges[row[0]][0] for row in group]
+        disagreement = any(len({json.dumps(e[k],sort_keys=True) for e in evidence if e.get(k) is not None}) > 1
+                           for k in ("eventOn", "amount", "subject"))
+        if disagreement or len({r[2:] for r in group}) > 1:
+            counts["conflicting"] += n
+        elif n == 1:
+            counts["missing"] += 1
+        elif (n != 2 or group[0][1] == group[1][1]
+              or material[group[0][0]] & material[group[1][0]]):
+            counts["duplicate"] += n
+        else:
+            counts["supported"] += 1
+            counts["corroborating"] += 1
+    return counts
+
+
 def run(root=ROOT):
     graph=json.loads((root/REL).read_text(encoding="utf8"))
     items=list(archived_items(root))

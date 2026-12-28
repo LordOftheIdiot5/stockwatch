@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
 import {archiveIndexPlan,indexArchiveReceipt,privateArchiveReceiptReader} from '../scripts/nordl-archive-index-cf01.mjs';
 import {privateR2Store} from '../scripts/nordl-r2-store-v122.mjs';
 const names='eurostat-roro usda-grain-indices worldbank-port-traffic unctad-connectivity official-energy-macro official-fx-macro entsoe-open twse-taiex tpex-tpex twse-formosa esma-identity housing-n77 housing-norway-n77 housing-uk-h93-compact housing-sweden-n79 housing-denmark-n80 housing-netherlands-n85 housing-history-h109 housing-finland-h110 housing-mortgage-h113 housing-mortgage-h114 housing-geography-n77 materials-n77 mineral-facility-summary-n78 mineral-geography-n82'.split(' ');
@@ -24,7 +23,31 @@ test('hash, complete scope, dates and counts validated before indexing',()=>{
   assert.throws(()=>archiveIndexPlan(y.key,y.bytes),/invalid_archive_receipt/);
  }
 });
+test('scanner counts preserve dates on replay and legacy absence stays null',()=>{
+ const doc=fixture();
+ const scanner={dataset:'scanner-observations',status:'already_present',readbackVerified:true,bytes:900};
+ doc.datasets.pop();
+ doc.datasets.push({...scanner,day:'2026-12-01',records:2},{...scanner,day:'2026-12-02',records:1});
+ Object.assign(doc,{scannerRetentionStatuses:['already_present'],verifiedObjects:27,reusedObjects:27,verifiedBytes:4300});
+ function plan(){
+   const {key,bytes}=encoded(doc);
+   return archiveIndexPlan(key,bytes).rows.filter(r=>r[1]===scanner.dataset).map(r=>[r[2],r[5]]);
+ }
+ const first=plan();
+ assert.deepEqual(first,[['2026-12-01',2],['2026-12-02',1]]);
+ assert.deepEqual(plan(),first);
+ doc.datasets.at(-1).day='2026-12-01';
+ assert.throws(plan,/invalid_archive_receipt/);
+ doc.datasets.at(-1).day='2026-12-02';
+ for(const value of [-1,1.5,true,1000001]){
+   doc.datasets.at(-1).records=value;
+   assert.throws(plan,/invalid_archive_receipt/);
+ }
+ for(const row of doc.datasets) delete row.records;
+ assert.deepEqual(plan(),[['2026-12-01',null],['2026-12-02',null]]);
+});
 test('isolated D1/R2 replay, conflict rejection and indexed lookup',async()=>{
+ const {Miniflare,convertV4MiniflareOptions}=await import('miniflare');
  const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:'export default {fetch(){return new Response("Not found",{status:404})}}',compatibilityDate:'2026-11-21',cf:false,r2Buckets:{ARCHIVE:'receipt-pilot'},d1Databases:{DB:'receipt-pilot'}}));
  try{
   const db=await mf.getD1Database('DB'),bucket=await mf.getR2Bucket('ARCHIVE'),store=privateArchiveReceiptReader(bucket);

@@ -38,6 +38,32 @@ class ArchiveTests(unittest.TestCase):
                 self.assertEqual(status[-1]["day"],"2026-11-17")
                 self.assertTrue(put.call_args.args[2].startswith("observations/scanner-observations/2026-11-17/"))
                 self.assertFalse(status[-1]["publicPublication"])
+                self.assertEqual(status[-1]["records"],1)
+                sample = dict(generated=STAMP,companies=[row(),row(ticker="B"),row(ticker="C",date="2026-11-16"),
+                              row(ticker="D",priceStatus="retained")])
+                (root/"data/signals.json").write_text(json.dumps(sample))
+                env = {"STOCKWATCH_SCANNER_RETENTION_APPROVED":"true"}
+                def replay():
+                    return [r for r in archive.collect(object(),env,root=root,now=now)
+                            if r["dataset"]=="scanner-observations"]
+                partitions = replay()
+                self.assertEqual([(r["day"],r["records"]) for r in partitions],[("2026-11-16",1),("2026-11-17",2)])
+                self.assertEqual(partitions,replay())
+                (root/"data/signals.json").write_text(json.dumps(dict(generated=STAMP,companies=[])))
+                self.assertEqual(replay(),[dict(dataset="scanner-observations",storageStatus="no_valid_observations",
+                                                publicPublication=False)])
+
+    def test_no_count_before_verified_partition_readback(self):
+        day = "2026-11-17"
+        obj = dict(observationDate=day, records=[row()])
+        with patch.object(archive,"verified_put",side_effect=ValueError("readback failed")) as put:
+            for records in ([],[row(date="2026-11-16")]):
+                with self.assertRaises(ValueError):
+                    archive.archive_dataset(None,"scanner-observations",dict(obj,records=records),day)
+            put.assert_not_called()
+            with self.assertRaisesRegex(ValueError,"readback failed"):
+                archive.archive_dataset(None,"scanner-observations",obj,day)
+
     def test_eligible_series_only(self):
         eia={"key":"eia:RBRTE","provider":"eia","sourceUrl":"https://www.eia.gov/opendata/","license":"EIA attribution","unit":"USD/barrel","history":[{"date":"2026-11-17","value":80}]}
         bls={**eia,"key":"fred:WPU1017","provider":"fred","sourceUrl":"https://fred.stlouisfed.org/series/WPU1017","license":"U.S. Bureau of Labor Statistics via FRED; public domain, citation requested","unit":"index 1982=100"}

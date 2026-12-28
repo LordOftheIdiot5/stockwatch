@@ -29,6 +29,46 @@ class Receipt(unittest.TestCase):
         for bad in (a[:-1],a+[a[0]], [dict(a[0],readbackVerified=False)]+a[1:],[dict(a[0],publicPublication=True)]+a[1:]):
             with self.assertRaises(ValueError):self.build(bad,b)
         with self.assertRaises(ValueError):self.build(a,[dict(b[0],sha256="bad")]+b[1:])
+    def test_scanner_counts_and_retention_are_exclusive(self):
+        a,b=self.fixtures()
+        pending=a.pop()
+        one=dict(pending,storageStatus="created",readbackVerified=True,bytes=900,day="2026-12-01",records=2)
+        two=dict(one,storageStatus="already_present",day="2026-12-02",records=1)
+        doc=self.build(a+[one,two],b)
+        self.assertEqual(doc,self.build(a+[two,one],b))
+        self.assertEqual([r["records"] for r in doc["datasets"] if r["dataset"]=="scanner-observations"],[2,1])
+        bad=[[one,one],[pending,one],[dict(pending,storageStatus="no_valid_observations"),two],
+             [dict(pending,records=0)],[dict(pending,readbackVerified=True)],[dict(one,day=None)],
+             [{k:v for k,v in one.items() if k!="records"}],[dict(one,day="2026-12-08")]]
+        for value in (0,-1,True,1.5,1000001,"1",None):
+            bad.append([dict(one,records=value)])
+        for rows_ in bad:
+            with self.assertRaises(ValueError):
+                self.build(a+rows_,b)
+
+    def test_same_checkout_reconciliation_and_no_read_when_pending(self):
+        a,b=self.fixtures()
+        root=Path("unused")
+        with patch.object(Path,"read_bytes",side_effect=AssertionError):
+            m.verify_scanner_counts(self.build(a,b),root)
+        pending=a.pop()
+        empty=dict(pending,storageStatus="no_valid_observations")
+        stored=dict(pending,storageStatus="created",readbackVerified=True,bytes=900,day="2026-12-01",records=1)
+        stamp="2026-12-02T12:00:00Z"
+        row=dict(name="A",ticker="A",exchange="X",currency="NOK",close=1,priceStatus="reported",
+                 priceObservedAt=stamp,date=stored["day"])
+        def check(rows_, entries):
+            raw=m.payload(dict(generated=stamp,companies=rows_))
+            with patch.object(Path,"read_bytes",return_value=raw):
+                m.verify_scanner_counts(self.build(a+entries,b),root)
+        check([], [empty])
+        check([row,dict(row,priceStatus="retained")],[stored])
+        for entries in ([empty],[dict(stored,records=2)],[dict(stored,day="2026-12-02")]):
+            with self.assertRaises(ValueError):
+                check([row],entries)
+        with self.assertRaises(ValueError):
+            check([], [stored])
+
     def test_parse_bounded_and_prefixed(self):
         self.assertEqual(m.parse_lines('N85_STAT_ARCHIVE {"dataset":"x"}',True),[{"dataset":"x"}])
         with self.assertRaises(ValueError):m.parse_lines("x"*131073)

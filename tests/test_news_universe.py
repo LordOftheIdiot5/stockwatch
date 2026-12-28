@@ -361,6 +361,60 @@ class OfficialEvidenceTests(unittest.TestCase):
             self.assertTrue(result["index"]["webResumeAfter"])
             self.assertEqual(nu.run(NOW,root,self.fail,feeds)["batch"],[])
 
+    def test_primary_receipt_binds_scan_and_language_results(self):
+        import sources
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root=repo(d)
+            registry=dict(generation=5,payloadHash="fixture",signed=True)
+            (root/"data/onboarding-registry.json").write_text(json.dumps(registry))
+            path=root/"progress.json"
+            entries=[dict(ticker="A.OL",name="Never print this"),dict(ticker="B.OL",name="Other")]
+            jobs=[(e["name"],sources.primary_locales(e,[])) for e in entries]
+            stamp=NOW.isoformat()
+            def states(receipt):
+                return sources.primary_search_states(receipt,entries,[],stamp,registry)
+            def run():
+                result={}
+                sources.news_everywhere(jobs,workers=1,scan_scope=(entries,[],stamp),audit=result)
+                published=json.loads(path.read_text())
+                self.assertNotIn("scanScope",published)
+                self.assertNotIn("outcomes",published)
+                self.assertEqual(published["rotation"],result["rotation"])
+                self.assertNotIn("Never print this",str(result))
+                self.assertNotIn("A.OL",str(result))
+                self.assertEqual(len(result["outcomes"]),4)
+                return result
+            with patch.object(nu,"ROOT",root),patch.object(nu,"primary_receipt_path",return_value=path), \
+                    patch.object(nu,"shared_news_pause",return_value=None) as pause, \
+                    patch.object(sources,"news",side_effect=[[],[{}],[],OSError("private")]) as provider:
+                result=run()
+                self.assertEqual(states(result),{"A.OL":"empty","B.OL":"partial"})
+                for delta in (dict(outcomes="EEEE"),dict(empty=True),dict(rotation=[]),dict(scanScope="bad")):
+                    self.assertEqual(states(dict(result,**delta)),{})
+                entries[0]["isin"]="changed"
+                self.assertEqual(states(result),{})
+                entries[0].pop("isin")
+                provider.side_effect=[OSError(),[],OSError(),[{}]]
+                self.assertEqual(states(run()),{"A.OL":"failed","B.OL":"nonempty"})
+                pause.return_value=NOW
+                self.assertEqual(set(states(run()).values()),{"cooldown"})
+                pause.return_value=None
+                with patch.object(nu,"first_queue",return_value="rotating"):
+                    self.assertEqual(set(states(run()).values()),{"deferred"})
+                self.assertEqual(provider.call_count,8)
+
+    def test_news_failure_logs_no_query_details(self):
+        import sources, io, contextlib
+        from unittest.mock import patch
+        output=io.StringIO()
+        with patch.object(sources,"_get",side_effect=ValueError("confidential")),contextlib.redirect_stdout(output):
+            with self.assertRaises(ValueError):
+                sources.news("private phrase",strict=True)
+        self.assertNotIn("private",output.getvalue())
+        self.assertNotIn("confidential",output.getvalue())
+
+
     def test_scheduled_search_fairness_and_real_attempt_counts(self):
         from unittest.mock import patch
         from urllib.error import HTTPError

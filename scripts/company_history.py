@@ -811,8 +811,8 @@ def _directory(data):
     return directory, reg
 
 
-def sync_evidence(data, directory, registry, history, now):
-    """Report published routing and outcomes, never downstream delivery or source rights."""
+def sync_evidence(data, directory, registry, history, now, *, primary_receipt=None):
+    """Keep optional primary research outcomes private to the calling scan."""
     from news_universe import admission_order, universe
 
     if not same_snapshot(directory, history) or admission_order(directory, registry) is None:
@@ -881,12 +881,21 @@ def sync_evidence(data, directory, registry, history, now):
             result["lastSuccess"] = success.isoformat().replace("+00:00", "Z")
         return result
 
-    watch = unique(read("../watchlist.json").get("tickers"), "ticker")
+    config = read("../watchlist.json")
+    watch = unique(config.get("tickers"), "ticker")
     signals = read("signals.json")
     scanned = unique(signals.get("companies"), "ticker")
     scan_time = stamp(signals.get("generated"), now)
     index = read("news-universe/index.json")
     generated = stamp(index.get("generated"), now)
+    primary = {}
+    receipt = primary_receipt
+    if scan_time and isinstance(receipt,dict) and "outcomes" in receipt:
+        from sources import primary_search_states
+        at = stamp(receipt.get("at"),now)
+        if at and scan_time <= at and not _excluded({k:v for k,v in receipt.items() if k!="status"}):
+            primary = primary_search_states(receipt, config.get("tickers"), config.get("extraLocales", []),
+                                            signals["generated"], registry)
     rotation = index.get("rotation")
     rotating = set(rotation) if isinstance(rotation, list) and all(isinstance(k, str) for k in rotation) else set()
     if rotating and len(rotating) != len(rotation):
@@ -923,27 +932,83 @@ def sync_evidence(data, directory, registry, history, now):
                 identity = [profile.get("onboarding"), profile.get("aliases")]
                 record = coverage.get(ident) if isinstance(coverage, dict) else None
                 row["unlisted"] = outcome(record, identity, attempted, True)
+            if primary:
+                state = row.get("unlisted",{}).get("status","missing")
+                if profile and not _excluded(profile):
+                    aliases = profile.get("aliases")
+                    if not isinstance(aliases,list) or not aliases or not all(isinstance(v,str) and v.strip() for v in aliases):
+                        state = "needs_search_alias"
+                else:
+                    state = "missing"
+                row["search"] = state
             continue
         for lid in c["listingIds"]:
             ticker = watch.get(lid)
             if matches(ticker):
-                # Primary searches have only an aggregate receipt. A signal
-                # row is evidence of a scan, not a successful news request.
+                # Keep scan evidence separate from actual primary search outcomes.
                 signal = scanned.get(lid)
                 matched = (scan_time and signal and not _excluded(signal) and ticker.get("name")
                            and ticker["name"] == signal.get("name"))
                 row.setdefault("primary", {})[lid] = (
                     observed("signal_observed", scan_time) if matched else {"status": "missing"})
+                if (matched and lid in primary and not _excluded(ticker)
+                        and all(signal.get(k,ticker.get(k)) == ticker.get(k) for k in ("onboarding","mic","isin")
+                                if ticker.get(k))):
+                    row["primary"][lid]["search"] = observed(primary[lid],scan_time)["status"]
             if matches(pool.get(lid)):
                 identity = [pool[lid]["name"], pool[lid]["venue"]]
                 record = queries.get(lid) if isinstance(queries, dict) else None
                 row.setdefault("rotating", {})[lid] = outcome(record, identity, generated)
+        if primary:
+            # A missing class must not inherit another listing's result.
+            states = []
+            for lid in c["listingIds"]:
+                main = row.get("primary", {}).get(lid)
+                other = row.get("rotating", {}).get(lid)
+                if main and not other:
+                    states.append(main.get("search","missing"))
+                elif other and not main:
+                    states.append(other["status"])
+                else:
+                    states.append("missing")
+            unique_states = set(states)
+            if len(unique_states)==1:
+                row["search"] = states[0]
+            elif unique_states and unique_states <= {"complete","empty","nonempty"}:
+                row["search"] = "complete"
+            else:
+                row["search"] = "partial" if states else "missing"
     return result
+
+
+def primary_audit_summary(data, receipt, now):
+    """Only aggregate counters may leave this scan. Prior queues retain their own dates."""
+    from collections import Counter
+    directory, registry = _directory(data)
+    if not receipt:
+        raise ValueError("No primary receipt")
+    rows = sync_evidence(data, directory, registry, archive(data,directory), now, primary_receipt=receipt)
+    if not rows or any("search" not in r for r in rows.values()):
+        raise ValueError("Unreconciled primary search")
+    return dict(companies=Counter(r["search"] for r in rows.values()),
+                primary=Counter(item.get("search","missing") for r in rows.values()
+                                for item in r.get("primary",{}).values()))
 
 
 def with_sync(history, status, limit=1_499_000):
     """Optional metadata must never displace company history or produce a partial directory."""
     if status is not None:
+        # Never export private search results even if handed the in-memory audit.
+        if any("search" in row for row in status.values()):
+            legacy = {}
+            for key, row in status.items():
+                copy = dict(row)
+                copy.pop("search",None)
+                if "primary" in copy:
+                    copy["primary"] = {lid:{k:v for k,v in entry.items() if k!="search"}
+                                       for lid,entry in copy["primary"].items()}
+                legacy[key] = copy
+            status = legacy
         candidate = json.dumps(dict(history, sync=status), sort_keys=True, separators=(',', ':')) + '\n'
         if len(candidate) <= limit:
             return candidate

@@ -348,9 +348,7 @@ def locales_for(entry: dict, extra: list[str]) -> list[str]:
     most detail. English always, because that is where the wires are. Anything
     else the watchlist asks for.
     """
-    if entry.get("locales"):
-        return list(entry["locales"])
-    return sorted({sources.home_language(entry["ticker"]), "en"} | set(extra))
+    return sources.primary_locales(entry, extra)
 
 
 def spark(bars: list[dict], points: int = 30) -> list[float]:
@@ -555,7 +553,9 @@ def main() -> int:
     queries = [(e.get("name") or e["ticker"], locales_for(e, extra)) for e in order]
     print(f"  fetching {sum(len(l) for _, l in queries)} feeds "
           f"across {len(queries)} companies")
-    harvest = sources.news_everywhere(queries, count=NEWS_PER_LOCALE)
+    search_receipt = {}
+    harvest = sources.news_everywhere(queries, count=NEWS_PER_LOCALE,
+                                      scan_scope=(order, extra, stamp), audit=search_receipt)
     print(f"  {sum(len(v) for v in harvest.values())} raw items")
 
     web_candidates: dict[str, list[dict]] = {}
@@ -719,6 +719,14 @@ def main() -> int:
         ))[:MAX_ALERTS_SHOWN],
         "alertsTotal": len(alerts),
     }, indent=1, ensure_ascii=False), encoding="utf-8")
+    # Other queues run later. Reconcile only their last dated evidence.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        try:
+            from company_history import primary_audit_summary
+            summary = primary_audit_summary(DATA, search_receipt, datetime.now(timezone.utc))
+            print("Research outcomes (primary scan and latest stored queues)", json.dumps(summary,sort_keys=True))
+        except Exception:
+            print("Research outcome audit unavailable")
 
     # Market context: the commodities and freight rates several of these
     # companies are effectively a leveraged bet on. Written to its own file so
