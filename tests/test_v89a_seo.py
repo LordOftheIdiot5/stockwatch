@@ -36,21 +36,32 @@ class HomeLinks(HTMLParser):
         super().__init__()
         self.fallback = []
         self.persistent = []
+        self.classic = []
+        self.in_classic = self.in_footer = False
         self.in_menu = False
         self.has_menu = self.has_script = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "footer":
+            self.in_footer = True
+        if tag == "nav" and attrs.get("id") == "classic-pages" and self.in_footer:
+            self.in_classic = True
         if tag == "nav" and "data-sw2-menu" in attrs:
             self.in_menu = self.has_menu = True
         if tag == "script" and attrs.get("src", "").split("?")[0] == "sw2/menu-v2.js":
             self.has_script = True
         if tag == "a" and attrs.get("href"):
-            (self.fallback if self.in_menu else self.persistent).append(attrs["href"])
+            if self.in_classic and not self.in_menu:
+                self.classic.append(attrs["href"])
+            else:
+                (self.fallback if self.in_menu else self.persistent).append(attrs["href"])
 
     def handle_endtag(self, tag):
         if tag == "nav":
-            self.in_menu = False
+            self.in_menu = self.in_classic = False
+        if tag == "footer":
+            self.in_footer = False
 
 
 def menu_links(source):
@@ -105,12 +116,20 @@ class TestDiscovery(unittest.TestCase):
         self.assertIn("nav.innerHTML = MENU.map", source)
         menu = menu_links(source)
         self.assertEqual(len(menu), len(set(menu)), "duplicate exact menu destinations")
-        fallback = audit(home.persistent + home.fallback)
-        # Model only this menu replacement. No browser, crawler or indexing evidence.
-        modeled = audit(home.persistent + menu)
+        # The footer should fill only the gaps left by the menu replacement.
+        original = audit(home.persistent + menu)
+        self.assertEqual(original["eligible"], ["health.html", "index.html", "workspace.html"])
+        self.assertEqual(audit(home.persistent + home.fallback)["gaps"],
+                         ["data-products.html", "news.html", "terminal.html", "welcome.html"])
+        self.assertEqual(len(home.classic), 15)
+        self.assertCountEqual(home.classic, original["gaps"])
+        persistent = home.persistent + home.classic
+        fallback = audit(persistent + home.fallback)
+        modeled = audit(persistent + menu)
+        for report in (audit(persistent), fallback, modeled):
+            self.assertEqual(report["gaps"], [])
+            self.assertCountEqual(report["eligible"], PAGES)
         print(json.dumps({"fallback": fallback, "with_menu": modeled}, sort_keys=True))
-        self.assertEqual(fallback["gaps"], ["data-products.html", "news.html", "terminal.html", "welcome.html"])
-        self.assertEqual(modeled["eligible"], ["health.html", "index.html", "workspace.html"])
         self.assertEqual(len(modeled["outside"]), 28)
         self.assertEqual(audit(menu)["repeated"], {"index.html": 5, "themes-v2.html": 2})
         for preview in ("company-preview.html", "news-preview.html"):
