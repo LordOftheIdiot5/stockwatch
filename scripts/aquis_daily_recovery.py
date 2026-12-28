@@ -351,12 +351,42 @@ def native_daily_candidates(raw,mapping,known,now):
         if key in orders and orders[key]!=sig:
             blocked.add(sid);counts["conflictingTradeReferences"]+=1;continue
         orders[key]=sig
-    if len(dates)!=1:raise ValueError("prior batch has no single verified trade date")
+    # A previous-file URL and the request clock cannot date a batch.
+    # Do not let a valid row conceal another trade with an unverifiable date.
+    if counts["invalidReferences"]:
+        raise ValueError("prior batch has invalid references")
+    if counts["invalidTimestamps"]:
+        raise ValueError("prior batch has invalid or out-of-window trade timestamps")
+    if not dates:
+        if blocked or not defs:
+            raise ValueError("prior batch lacks valid security definitions")
+        if counts["bustMessages"]:
+            raise ValueError("prior batch contains busts without trades")
+        raise ValueError("prior batch contains definitions only; no verified trade date")
+    if len(dates)!=1:
+        raise ValueError("prior batch has mixed trade dates")
     per_listing=defaultdict(list)
     for (sid,ref),(trade,pub,price,qty) in orders.items():
         if (sid,ref) in cancelled:counts["bustedTradesExcluded"]+=1;continue
-        if sid in blocked or sid not in defs:continue
+        if sid in blocked or sid not in defs:
+            counts["unresolvedTradeReferences"]+=1
+            continue
         identity,eligible=defs[sid]
+        if eligible:
+            counts["verifiedTradeReferences"]+=1
+            if identity[2] in EU_SPLIT_MICS["OTH"]:
+                counts["nordicTradeReferences"]+=1
+            # EU OTH includes Spain. For Dec 24 accept only positive evidence
+            # inside Madrid's continuous session (09:03–13:55 CET). No price use.
+            # https://www.aquis.eu/markets/statistics
+            # https://www.bolsasymercados.es/dam/descargas/regulacion/renta-variable/sociedad-de-bolsas/instrucciones-operativas/2026/2026-148-oi-24dec-and-31dec-schedule-eng.pdf
+            elif (identity[1:]==("EUR","XMAD") and str(trade.date())=="2026-12-24"
+                  and (8,3)<=(trade.hour,trade.minute)<(12,55)):
+                counts["madridHolidayWitnesses"]+=1
+            else:
+                counts["unresolvedTradeReferences"]+=1
+        else:
+            counts["unresolvedTradeReferences"]+=1
         target=mapping.get(identity[:2])
         if not eligible or not target or target["mic"]!=identity[2]:continue
         per_listing[target["listingId"]].append((trade,pub,price,sid))

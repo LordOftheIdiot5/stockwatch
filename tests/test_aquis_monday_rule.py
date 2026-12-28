@@ -42,6 +42,24 @@ class WeekendGap(unittest.TestCase):
         self.assertEqual(exc.exception.dates, ["2026-12-11"])
 
 
+class HolidayBoundary(unittest.TestCase):
+    def test_monday_definitions_are_not_a_weekend_hold(self):
+        now=datetime(2026,12,28,6,20,tzinfo=timezone.utc)
+        mapping={("FI0009000681","EUR"):{"listingId":ID,"mic":"XHEL"}}
+        raw=b'{{"msgType_":8},"security_":{"securityId_":7,"isin_":"FI0009000681","currency_":"EUR","mic_":"XHEL","testStock_":0,"isPricedAsRate_":0,"tradeable_":1}}'
+        fetch=mock.Mock(return_value=raw)
+        with self.assertRaisesRegex(ValueError,"definitions only"):
+            a.collect_splits(mapping,{ID:{"mic":"XHEL"}},now,fetch)
+        fetch.assert_called_once_with(a.EU_FILES["OTH"])
+
+    def test_closed_session_trade_cannot_reach_publication(self):
+        for day in ("24","25","31"):
+            stamp="2026-12-"+day
+            row=dict(FRIDAY_ROW,date=stamp,tradeTime=stamp+"T11:00:00+00:00",publicationTime=stamp+"T11:01:00+00:00")
+            with self.assertRaisesRegex(ValueError,"closed Nordic session"):
+                a.project([row],{ID:{"mic":"XHEL"}},datetime(2027,1,1,6,tzinfo=timezone.utc))
+
+
 class MainExit(unittest.TestCase):
     def run_main(self, now, rows, argv):
         fake = mock.MagicMock(wraps=datetime)

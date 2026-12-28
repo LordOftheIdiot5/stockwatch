@@ -82,4 +82,23 @@ class Recovery(unittest.TestCase):
         rows,s=self.native_candidates(self.native_trade(price="450000"))
         self.assertEqual(rows,[])
         self.assertEqual(s["invalidPriceOrQuantity"],1)
+    def test_native_undated_and_bust_only(self):
+        with self.assertRaisesRegex(ValueError,"definitions only"):self.native_candidates()
+        with self.assertRaisesRegex(ValueError,"busts without trades"):
+            self.native_candidates('{{"msgType_":6},"securityId_":7,"tradeRef_":2}')
+
+    def test_native_conflicting_dates_and_corruption(self):
+        valid=self.native_trade()
+        for bad,reason in [(self.native_trade(2).replace("20261201","20261130"),"mixed trade dates"),
+                           (self.native_trade(2).replace("20261201","20261301"),"invalid or out-of-window"),
+                           ("malformed","header not recognized")]:
+            for rows in [(bad,valid),(valid,bad)]:
+                with self.assertRaisesRegex(ValueError,reason):self.native_candidates(*rows)
+
+    def test_native_positive_evidence_excludes_busts(self):
+        _,s=self.native_candidates(self.native_trade())
+        self.assertEqual((s["verifiedTradeReferences"],s["nordicTradeReferences"]),(1,1))
+        _,s=self.native_candidates(self.native_trade(),'{{"msgType_":6},"securityId_":7,"tradeRef_":1}')
+        self.assertEqual(s.get("verifiedTradeReferences",0),0)
+
 if __name__=="__main__":unittest.main()
