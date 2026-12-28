@@ -1,6 +1,7 @@
 import {esc,companyUrl,longDay} from './common-v2.js?v=2h2';
 
 const source=url=>{
+  if(typeof url!=='string'||url.trim()!==url||!/^https:\/\//.test(url))return false;
   try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password}
   catch{return false}
 };
@@ -32,9 +33,11 @@ function capacity(row){
 }
 const publicRecord=x=>confirmed(x)&&typeof x==='object'&&!Array.isArray(x)&&
   ['pending','privateLead','needsReview','requiresReview','unverified','restricted','blocked',
-   'reviewCandidate','pendingReview','requiresApproval'].every(k=>!(k in x)||x[k]===false)&&
+   'reviewCandidate','pendingReview','requiresApproval','privateOnly','held','rejected','requiresVerification'].every(k=>!(k in x)||x[k]===false)&&
   ['approved','public','reviewed','publishable'].every(k=>!(k in x)||x[k]===true)&&
-  (!('visibility' in x)||x.visibility==='public');
+  (!('visibility' in x)||x.visibility==='public')&&
+  (!('reviewState' in x)||x.reviewState==='approved')&&(!('reviewStatus' in x)||x.reviewStatus==='approved')&&
+  (!('publicationStatus' in x)||x.publicationStatus==='published');
 const stakeEligible=x=>publicRecord(x)&&eligible(x);
 
 // Resolve each endpoint once against the active issuer projection. Ambiguous keys
@@ -42,6 +45,8 @@ const stakeEligible=x=>publicRecord(x)&&eligible(x);
 export function issuerResolver(companies){
   const keys=new Map();
   for(const c of companies){
+    if(!validKey(c?.id)||!publicRecord(c)||
+       ('identityTier' in c&&!['issuer_verified','reviewed'].includes(c.identityTier)))continue;
     const ids=new Set([c.id,...array(c.listingIds),...array(c.members)]);
     for(const id of ids){
       if(typeof id!=='string'||!id){ids.delete(id);continue}
@@ -62,46 +67,85 @@ export function issuerResolver(companies){
   return {lookup,resolve};
 }
 
-function disclosedPosition(item,owner,doc){
-  const history=array(item.ownership).filter(x=>stakeEligible(x)&&day(x.publishedOn)&&x.publishedOn<=doc.compiledOn&&
-    source(x.sourceUrl)&&typeof x.sourceLocator==='string'&&x.sourceLocator.trim()&&
-    (owner.id!=='wilh-wilhelmsen-holding'||new URL(x.sourceUrl).hostname==='www.wilhelmsen.com')&&
+// Both the chart and its completeness indicator use exactly the same owner receipts.
+const only=(x,fields)=>stakeEligible(x)&&Object.keys(x).every(k=>fields.includes(k));
+const validKey=x=>nonblank(x)&&x.trim()===x&&/^[A-Za-z0-9][A-Za-z0-9._:=^ -]*\/?$/.test(x);
+const slug=x=>nonblank(x)&&/^[a-z0-9][a-z0-9-]*$/.test(x);
+const receiptKeys='percent precision asOf publishedOn sourceLocator sourceUrl holderRole holderRoleLocator holderRoleSourceUrl'.split(' ');
+const distinct=(items,key)=>items.filter(x=>x?.[key]!=null).every((x,i,a)=>a.findIndex(y=>y[key]===x[key])===i);
+const reportedByOwner=x=>source(x.sourceUrl)&&new URL(x.sourceUrl).hostname==='www.wilhelmsen.com';
+const named=x=>nonblank(x)&&x.trim()===x;
+function ownerFile(doc){
+  return only(doc,['schemaVersion','compiledOn','notice','owners'])&&doc.schemaVersion===1&&day(doc.compiledOn)&&
+    (!('notice' in doc)||nonblank(doc.notice))&&Array.isArray(doc.owners)&&doc.owners.length>0&&distinct(doc.owners,'id');
+}
+function ownerRecord(o){
+  return only(o,['id','name','listingTickers','investments'])&&o.id==='wilh-wilhelmsen-holding'&&
+    named(o.name)&&slugify(o.name)===o.id&&Array.isArray(o.listingTickers)&&o.listingTickers.length>0&&
+    o.listingTickers.every(validKey)&&new Set(o.listingTickers).size===o.listingTickers.length&&
+    Array.isArray(o.investments)&&o.investments.length>0&&distinct(o.investments,'targetId')&&distinct(o.investments,'targetTicker');
+}
+const slugify=x=>x.toLowerCase().replace(/ asa$/,'').replace(/[^a-z0-9]+/g,'-');
+function investment(item){
+  const financial=x=>only(x,['periodEnd','usdMillion','publishedOn','sourceUrl','sourceLocator'])&&
+    day(x.periodEnd)&&day(x.publishedOn)&&x.periodEnd<=x.publishedOn&&Number.isFinite(x.usdMillion)&&
+    reportedByOwner(x)&&nonblank(x.sourceLocator);
+  return only(item,['targetId','targetName','targetTicker','relationship','ownership','bookValue','profitContribution'])&&
+    slug(item.targetId)&&named(item.targetName)&&['associate','joint_venture'].includes(item.relationship)&&
+    (item.targetTicker===null||validKey(item.targetTicker)&&slugify(item.targetName)===item.targetId)&&
+    (!('bookValue' in item)||financial(item.bookValue))&&
+    (!('profitContribution' in item)||Array.isArray(item.profitContribution)&&item.profitContribution.every(financial));
+}
+function disclosedPosition(item,doc){
+  if(!investment(item))return;
+  const history=array(item.ownership).filter(x=>only(x,receiptKeys)&&day(x.publishedOn)&&x.publishedOn<=doc.compiledOn&&
+    share(x.percent)&&nonblank(x.sourceLocator)&&reportedByOwner(x)&&
+    (!('holderRoleSourceUrl' in x)||x.holderRoleSourceUrl===x.sourceUrl)&&
+    ['holderRole','holderRoleLocator'].every(k=>!(k in x)||nonblank(x[k]))&&
     typeof x.asOf==='string'&&(x.precision==='day'?day(x.asOf):x.precision==='month'&&
       /^\d{4}-\d\d$/.test(x.asOf)&&day(x.asOf+'-01'))&&x.asOf<=x.publishedOn)
     .sort((a,b)=>b.asOf.localeCompare(a.asOf)||b.publishedOn.localeCompare(a.publishedOn));
   const x=history[0];
-  if(history.length!==item.ownership?.length||!x||!share(x.percent)||!issuerBasis(x)||history.some(y=>
+  if(!x||history.length!==item.ownership.length||history.some(y=>
     (x.asOf.startsWith(y.asOf)||y.asOf.startsWith(x.asOf))&&
-    (y.percent!==x.percent||!issuerBasis(y)||capacity(y).capacity!==capacity(x).capacity)))return;
+    (y.percent!==x.percent||capacity(y).capacity!==capacity(x).capacity)))return;
   return x;
 }
 
-// A partial snapshot can still provide valid disclosures, but its gaps
-// must stay visible and no restricted branch is used to infer a position.
+function checkedGraph(data,graph){
+  if(!publicRecord(data)||!publicRecord(graph)||typeof graph.verified!=='function'||('links' in data&&!publicRecord(data.links)))return;
+  return graph.verified(data.links);
+}
 export function ownershipSourcesReady(data,graph){
-  const g=data?.links,doc=data?.owners;
-  return !!graph?.nodes?.size&&publicRecord(g)&&g.schemaVersion===1&&day(g.compiledOn)&&
-    Array.isArray(g.entities)&&graph.nodes.size===g.entities.length&&g.entities.every(publicRecord)&&
-    Array.isArray(g.relationships)&&g.relationships.length>0&&graph.edges?.length===g.relationships.length&&
-    g.relationships.every(e=>publicRecord(e)&&nonblank(e.sourceLocator)&&e.evidenceStatus==='issuer_disclosed')&&
-    publicRecord(doc)&&doc.schemaVersion===1&&day(doc.compiledOn)&&
-    Array.isArray(doc.owners)&&doc.owners.length>0&&doc.owners.every(o=>stakeEligible(o)&&nonblank(o.name)&&
-      Array.isArray(o.investments)&&o.investments.length>0&&o.investments.every(item=>
-        stakeEligible(item)&&issuerBasis(item)&&nonblank(item.targetName)&&disclosedPosition(item,o,doc)));
+  const g=data?.links,doc=data?.owners,proof=checkedGraph(data,graph);
+  return !!proof?.nodes.size&&Array.isArray(g?.entities)&&proof.nodes.size===g.entities.length&&
+    Array.isArray(g.relationships)&&g.relationships.length>0&&proof.edges.length===g.relationships.length&&
+    ownerFile(doc)&&doc.owners.every(o=>ownerRecord(o)&&o.investments.every(item=>disclosedPosition(item,doc)));
 }
 
+// Presentation labels never authorize themselves. Retain the source-bound
+// role separately, so a caller cannot inject it through an object spread.
+const roleEvidence=new WeakMap();
+const identityOf=e=>JSON.stringify([e.id,e.entity,e.other,e.title,e.url,e.at,e.locator,e.outgoing]);
+function remember(edge){
+  const {capacity,capacityLocator,...row}=edge;
+  if(capacity)roleEvidence.set(row,{capacity,capacityLocator,identity:identityOf(row)});
+  return row;
+}
 export function connectionIndex(companies,data,graph){
   const {lookup,resolve}=issuerResolver(companies);
   const rows=new Map(companies.map(c=>[c.id,[]])),seen=new Set();
+  if(!publicRecord(data))return rows;
   function emit(from,to,left,right,edge,record){
-    if((!from&&!to)||from===to||!left||!right||!source(edge.url)||!day(edge.at))return;
+    if((!from&&!to)||from===to||!named(left)||!named(right)||!source(edge.url)||!day(edge.at))return;
     const token=JSON.stringify([from?.id||left,to?.id||right,edge.type,edge.title,edge.url,edge.at,edge.capacity]);
     if(seen.has(token))return;
     seen.add(token);
-    if(from)rows.get(from.id).push({...edge,outgoing:true,other:right,id:to?.id,entity:record?.to});
-    if(to)rows.get(to.id).push({...edge,outgoing:false,other:left,id:from?.id,entity:record?.from});
+    if(from)rows.get(from.id).push(remember({...edge,outgoing:true,other:right,id:to?.id,entity:record?.to}));
+    if(to)rows.get(to.id).push(remember({...edge,outgoing:false,other:left,id:from?.id,entity:record?.from}));
   }
-  if(graph&&(!data.links||publicRecord(data.links)))for(const e of graph.edges){
+  graph=checkedGraph(data,graph);
+  if(graph)for(const e of graph.edges){
     const from=graph.nodes.get(e.from),to=graph.nodes.get(e.to);
     if(!publicRecord(from)||!publicRecord(to)||!publicRecord(e)||!day(e.reviewedOn)||e.reviewedOn<e.disclosedOn||e.evidenceStatus!=='issuer_disclosed'||e.actualCashFlow!==false)continue;
     emit(resolve(from),resolve(to),from.name,to.name,{title:e.subject,kind:e.type,
@@ -110,33 +154,36 @@ export function connectionIndex(companies,data,graph){
       ...(e.type==='equity_investment'&&e.status==='historical_holding'&&issuerBasis(e)?{ownershipPercent:e.ownershipPercent,eventOn:e.eventOn,...capacity(e)}:{})},e);
   }
   const doc=data.owners;
-  if(publicRecord(doc)&&doc.schemaVersion===1&&day(doc.compiledOn))for(const owner of array(doc.owners)){
-    if(!stakeEligible(owner)||!nonblank(owner.name))continue;
+  if(ownerFile(doc))for(const owner of doc.owners){
+    if(!ownerRecord(owner))continue;
     const from=lookup(...array(owner.listingTickers));
-    for(const item of array(owner.investments)){
-      if(!stakeEligible(item)||!nonblank(item.targetName)||!issuerBasis(item))continue;
-      const x=disclosedPosition(item,owner,doc);
+    if(from&&(!named(from.name)||slugify(from.name)+'-holding'!==owner.id&&slugify(from.name)!==owner.id))continue;
+    for(const item of owner.investments){
+      const x=disclosedPosition(item,doc);
       if(!x)continue;
-      emit(from,lookup(item.targetTicker),owner.name,item.targetName,{title:x.percent+'% as of '+x.asOf,
+      const target=lookup(item.targetTicker);
+      if(target&&(!named(target.name)||slugify(target.name)!==item.targetId))continue;
+      emit(from,target,owner.name,item.targetName,{title:x.percent+'% as of '+x.asOf,
         type:'reported ownership',at:x.publishedOn,url:x.sourceUrl,locator:x.sourceLocator,...capacity(x)});
     }
   }
-  if(confirmed(data.subsidiaries)&&data.subsidiaries.schemaVersion===1)for(const r of array(data.subsidiaries.links)){
-    if(!eligible(r)||!day(r.asOf)||r.asOf>r.reviewedOn||!share(r.sharePct)||!r.orgNumber||!source(r.identitySource))continue;
+  if(publicRecord(data.subsidiaries)&&data.subsidiaries.schemaVersion===1)for(const r of array(data.subsidiaries.links)){
+    if(!stakeEligible(r)||!day(r.asOf)||r.asOf>r.reviewedOn||!share(r.sharePct)||!r.orgNumber||!source(r.identitySource))continue;
     emit(lookup(r.ticker),undefined,r.parent,r.subsidiary,{title:r.sharePct+'% as of '+r.asOf,
       type:'reported ownership',at:r.reviewedOn,url:r.ownershipSource,review:true,locator:r.sourceLocator});
   }
   const registry=data.gridRegistry;
-  if(confirmed(registry)&&registry.schemaVersion===1&&day(registry.reviewed)){
+  // The grid's reviewed field is a calendar date, not a publication flag.
+  if(registry?.schemaVersion===1&&day(registry.reviewed)&&publicRecord({...registry,reviewed:true})){
     for(const r of array(registry.records)){
-      if(!eligible(r)||r.sameIssuerAs||!r.relatedGroupId)continue;
+      if(!stakeEligible(r)||r.sameIssuerAs||!r.relatedGroupId)continue;
       const parent=lookup(r.relatedGroupId),child=lookup(r.id);
-      const ref=array(r.links).find(x=>x.label?.startsWith('Research source'));
+      const ref=array(r.links).find(x=>publicRecord(x)&&typeof x.label==='string'&&x.label.startsWith('Research source'));
       if(parent&&child&&ref)emit(parent,child,parent.name,child.name,{title:'Group affiliation',type:'group company',
         at:registry.reviewed,url:ref.url,review:true});
     }
     for(const r of array(registry.operatingEntities)){
-      if(!eligible(r)||!['operating_subsidiary','fully acquired operating business'].includes(r.relationship))continue;
+      if(!stakeEligible(r)||!['operating_subsidiary','fully acquired operating business'].includes(r.relationship))continue;
       const parent=lookup(r.parentId);
       if(parent)emit(parent,lookup(r.id),parent.name,r.name,{title:r.relationship.replaceAll('_',' '),
         type:'group company',at:registry.reviewed,url:r.source,review:true});
@@ -174,22 +221,32 @@ function sectorContext(data,sector){
   }).join('');
 }
 
+const positionFields='title kind type status at url detail locator ownershipPercent eventOn outgoing other id entity asOf percent capacity capacityLocator'.split(' ');
 export function holderRows(edges,outgoing=false){
   // The graph also includes subsidiaries, investment transactions and funding.
   // Only an incoming, dated percentage can describe a holder of this issuer.
   const holders=new Map();
-  for(const e of edges){
-    if(!publicRecord(e)||!issuerBasis(e)||e.outgoing!==outgoing||e.review||!nonblank(e.other)||
+  for(const e of array(edges)){
+    if(!publicRecord(e)||!Object.keys(e).every(k=>positionFields.includes(k))||
+       (e.id!==undefined&&!validKey(e.id))||(e.entity!==undefined&&!slug(e.entity))||
+       !nonblank(e.title)||(e.detail!=null&&!nonblank(e.detail))||!issuerBasis(e)||e.outgoing!==outgoing||e.review||!nonblank(e.other)||
        !nonblank(e.url)||!source(e.url)||!day(e.at)||!nonblank(e.locator)||e.candidate||e.reviewRequired)continue;
     const historical=e.kind==='equity_investment'&&e.status==='historical holding';
-    if(!historical&&(e.kind||e.type!=='reported ownership'))continue;
+    if(historical?e.type!=='equity investment':e.kind!==undefined||e.status!==undefined||
+       e.type!=='reported ownership'||e.eventOn!==undefined||e.ownershipPercent!==undefined)continue;
     if(historical&&(!share(e.ownershipPercent)||!day(e.eventOn)||
        e.title!==e.ownershipPercent+'% of share capital on '+e.eventOn))continue;
     const m=historical?[null,e.ownershipPercent,e.eventOn]:/^(\d+(?:\.\d+)?)% as of (\d{4}-\d\d(?:-\d\d)?)$/.exec(e.title);
     if(!m||!share(+m[1])||!day(m[2].length===7?m[2]+'-01':m[2])||m[2]>e.at)continue;
     const key=e.id||e.other;
     const rows=holders.get(key)||[];
-    rows.push({...e,percent:+m[1],asOf:m[2]});
+    const evidence=roleEvidence.get(e);
+    const {capacity,capacityLocator,...clean}=e;
+    if(evidence&&evidence.identity===identityOf(e)){
+      clean.capacity=evidence.capacity;
+      clean.capacityLocator=evidence.capacityLocator;
+    }
+    rows.push({...clean,percent:+m[1],asOf:m[2]});
     holders.set(key,rows);
   }
   const visible=[];
