@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "generated": "2026-12-28T05:56:55+00:00",
+ "generated": "2026-12-28T14:53:25+00:00",
  "windowDays": 90,
- "lookups": 23,
+ "lookups": 1,
  "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. HQ checks verified legal identities, independent listing status and publication rights before admission.",
  "items": [
   {
@@ -994,6 +994,11 @@
    "status": "needs_human",
    "reason": "Listing status needs independent evidence"
   },
+  "EURONAV": {
+   "status": "needs_human",
+   "reason": "no single exact match in GLEIF",
+   "checkedAt": "2026-12-28T14:53:23+00:00"
+  },
   "AARSLEFF HOLDING A S": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
@@ -1005,7 +1010,7 @@
   "eligible": 28,
   "deferred": 0,
   "after": "",
-  "lookupAfter": ""
+  "lookupAfter": "EURONAV"
  },
  "registryPayloadHash": "241c52365fdbf08e8dba4a903f67bce06076ee58e727426e8727b27052f54971",
  "registryGeneration": 52
