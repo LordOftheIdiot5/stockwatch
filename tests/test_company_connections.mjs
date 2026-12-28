@@ -507,10 +507,96 @@ test('each portfolio labels the reporting holder, retaining conflicts and unmatc
   assert.match(portfolio,/Hyundai Glovis.*Profile match unavailable.*role unspecified/s);
 });
 
-test('graph, loader and renderer share the MAP7 version and old graphs cannot claim full coverage',()=>{
+const message={id:'CDLR.OL:example',ticker:'CDLR.OL',type:'disclosure',sourceFeed:'newsweb',
+  sourceIssuer:'CDLR',match:'issuer_code',identityTier:'issuer_verified',published:'2026-12-28T07:00:00Z',
+  url:'https://newsweb.oslobors.no/message/689784',headline:'Installation contract with undisclosed client'};
+function replay({doc=links,g=graph(doc),directory=companies,feeds=[{items:[message]}]}={}){
+  const c=directory.find(x=>x.id===message.ticker);
+  const network=maps.connectionIndex(directory,{links:doc},g);
+  const {map}=maps.intelligence({...c,issuer:c},directory,{network,replay:{directory,links:doc,graph:g,feeds}},
+    {links:network.get(c.id),ops:[],events:[]},[]);
+  return map.split('id="cp-replay"')[1]?.split('</section>')[0]||'';
+}
+
+test('replay keeps the client unknown and separates prior direct and indirect evidence',()=>{
+  const html=replay({feeds:[{items:[message]},{items:[{...message}]}]});
+  assert.equal(html.split(message.url).length,2);
+  assert.match(plain(html),/2026-12-28.*07:00:00 UTC.*undisclosed client.*cannot identify/);
+  assert.match(plain(html),/Cadeler → Ørsted.*Service provider.*2021-11-11.*signed at announcement.*Reviewed 2026-12-16.*pending/);
+  assert.match(plain(html),/Indirect context.*Via Ørsted.*NKT.* → Ørsted.*project developer.*legal purchasing entity/);
+  assert.doesNotMatch(html,/customer at order date/);
+});
+
+test('same-day, later, missing and unverified evidence cannot fill either hop',()=>{
+  for(const stamp of ['2026-12-15T21:59:00Z','2026-12-16T23:59:59Z']){
+    assert.match(replay({feeds:[{items:[{...message,published:stamp}]}]}),/No earlier connections/);
+  }
+  for(const key of ['disclosedOn','reviewedOn']){
+    for(const from of ['cadeler','nkt']){
+      const doc=structuredClone(links);
+      doc.relationships.find(x=>x.from===from)[key]='2026-12-28';
+      const html=replay({doc});
+      assert.doesNotMatch(html,/Hornsea/);
+      if(from==='cadeler')assert.match(html,/No earlier connections/);
+      else assert.match(html,/Cadeler announcement/);
+    }
+  }
+  const doc=structuredClone(links);
+  doc.compiledOn='2026-12-15';
+  assert.match(replay({doc}),/No earlier connections/);
+  const {nodes,edges}=graph(links);
+  assert.match(replay({g:{nodes,edges}}),/No earlier connections/);
+  assert.match(replay({doc:null,g:null}),/No earlier connections/);
+  const raw=structuredClone(links),filtered=graph(raw);
+  raw.relationships.push({...raw.relationships.find(x=>x.from==='cadeler'),private:true});
+  assert.match(replay({doc:raw,g:filtered}),/No earlier connections/);
+});
+
+test('replay refuses ambiguous events and issuer aliases before ordinary news deduplication',()=>{
+  for(const patch of [{published:'2026-12-28T07:01:00Z'},{sourceIssuer:'OTHER'},{ticker:'CADLR.OL'},
+      {identityTier:'named_reference'},{private:true},{headline:'Conflicting text'},
+      {url:'https://newsweb.oslobors.no/message/12345'}]){
+    const bad={...message,...patch};
+    for(const items of [[message,bad],[bad,message]])assert.equal(replay({feeds:[{items}]}),'');
+  }
+  for(const patch of [{published:'2026-02-31T02:00:00Z'},{published:'2026-12-28'},{published:'2999-12-28T07:00:00Z'},
+    {routine:true},{dateType:'offer deadline'},{sourceFeed:'other'},{url:'https://example.org/message/689784'}])
+    assert.equal(replay({feeds:[{items:[{...message,...patch}]}]}),'');
+  assert.equal(replay({feeds:[{private:true,items:[message]}]}),'');
+  assert.equal(replay({feeds:[]}), '');
+  assert.equal(replay({directory:[...companies,{id:'shadow',listingIds:['CDLR.OL']}]}),'');
+});
+
+test('replay rejects withheld copies and contradictory issuer and archive metadata',()=>{
+  for(const patch of [{status:'restricted'},{status:'held'},{evidenceStatus:'unverified'},
+      {id:'OTHER.OL:example'},{name:'Another issuer'}]){
+    const bad={...message,...patch};
+    for(const items of [[bad],[bad,message],[message,bad]])assert.equal(replay({feeds:[{items}]}),'');
+  }
+  for(const patch of [{generated:'2026-12-28T06:59:59Z'},{month:'2026-11'},
+      {status:'restricted'},{evidenceStatus:'pending'}]){
+    const feed={items:[message],...patch};
+    assert.equal(replay({feeds:[{items:[message]},feed]}),'');
+  }
+  assert.ok(replay({feeds:[{generated:'2026-12-28T07:00:00Z',items:[{...message,name:'Cadeler'}]}]}));
+});
+
+test('as-of graph keeps opposite directions and excludes claims without dated graph provenance',()=>{
+  const idx=maps.connectionIndex(companies,inputs,graph(links),'2026-12-28');
+  const pair=idx.get('CRWV').filter(e=>e.id==='NVDA');
+  assert.ok(pair.some(e=>e.outgoing&&e.status==='conditional commitment'));
+  assert.ok(pair.some(e=>!e.outgoing&&e.kind==='supplies'));
+  assert.ok(!idx.get('WAWI.OL').some(e=>e.type==='reported ownership'));
+  assert.ok(![...idx.values()].flat().some(e=>e.review));
+  const stake=holderRows(idx.get('ref:XSTO:ABB')).find(r=>r.id==='INVE-B.ST');
+  assert.equal(stake.asOf,'2026-09-30');
+  assert.equal(holderRows(maps.connectionIndex(companies,inputs,graph(links),'2026-10-01').get('ref:XSTO:ABB')).length,0);
+});
+
+test('graph, loader and renderer share the MAP8 version and old graphs cannot claim full coverage',()=>{
   const asset=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-  assert.match(asset('company-preview.html'),/company-network-v84\.js\?v=map7".*sw2\/company-v2\.js\?v=map7"/s);
-  assert.match(asset('sw2/company-v2.js'),/company-intelligence\.js\?v=map7"/);
+  assert.match(asset('company-preview.html'),/company-network-v84\.js\?v=map8".*sw2\/company-v2\.js\?v=map8"/s);
+  assert.match(asset('sw2/company-v2.js'),/company-intelligence\.js\?v=map8"/);
   const {nodes,edges}=graph(links),stale={nodes,edges};
   assert.equal(maps.ownershipSourcesReady(inputs,stale,companies),false);
   const network=maps.connectionIndex(companies,inputs,stale);
