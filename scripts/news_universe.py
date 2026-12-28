@@ -836,11 +836,76 @@ def private_research(directory, listings, prior, now, lookup, mapping, *,
     return snapshot
 
 
-def official_cycle(directory, prior, now, fetch, budget=10, *, clock=None):
+def admission_order(directory, registry):
+    """Map enabled signed additions to exact canonical issuers, never by name.
+
+    None means the snapshot cannot be used. An empty map is a valid snapshot
+    without eligible signed arrivals. Several share classes share one turn.
+    """
+    from company_history import same_snapshot
+    if not isinstance(directory, dict):
+        return None
+    coverage = directory.get("coverage")
+    companies = directory.get("companies")
+    if (not same_snapshot(directory, registry) or registry.get("signed") is not True
+            or not isinstance(coverage, dict) or not isinstance(companies, list)
+            or not all(isinstance(c, dict) for c in companies)
+            or coverage != registry.get("companyCoverage")):
+        return None
+    for field, expected in (("generation", directory["generation"]), ("total", len(companies)),
+                            ("listed", sum(c.get("kind") == "listed" for c in companies)),
+                            ("unlisted", sum(c.get("kind") == "unlisted" for c in companies))):
+        for counts in (coverage, registry["companyCoverage"]):
+            if field == "total" or field in counts:
+                if type(counts.get(field)) is not int or counts[field] != expected:
+                    return None
+    owners, listings = {}, {}
+    seen = set()
+    for c in companies:
+        if (c.get("kind") not in ("listed", "unlisted") or not isinstance(c.get("id"), str)
+                or not c["id"] or c["id"] in seen):
+            return None
+        seen.add(c["id"])
+        for field, mapping in (("members", owners), ("listingIds", listings)):
+            keys = c.get(field, [])
+            if not isinstance(keys, list):
+                return None
+            for key in keys:
+                if not isinstance(key, str) or not key or (key in mapping and mapping[key]["id"] != c["id"]):
+                    return None
+                mapping[key] = c
+    result = {}
+    additions = registry.get("added", [])
+    if not isinstance(additions, list):
+        return None
+    known = set()
+    for row in additions:
+        if not isinstance(row, dict) or not isinstance(row.get("id"), str) or row["id"] in known:
+            return None
+        known.add(row["id"])
+        company = owners.get(row["id"])
+        admitted = row.get("admittedGeneration")
+        if not company:
+            continue
+        if (row.get("status") != "enabled" or company["kind"] != row.get("kind")
+                or type(admitted) is not int or not 0 < admitted <= directory["generation"]):
+            return None  # a conflicting member must not fall through to ordinary lookups
+        key = company["id"]
+        result[key] = min(admitted, result.get(key, admitted))
+    return result
+
+
+def official_cycle(directory, prior, now, fetch, budget=10, *, clock=None, registry=None):
     """Rotate all eligible entities. Keep missing keys and collisions in review."""
     from collections import Counter
-    from company_history import company_key
+    from company_history import company_key, same_snapshot
     from urllib.error import HTTPError
+    if type(budget) is not int or budget < 0:
+        raise ValueError("invalid official budget")
+    arrivals = admission_order(directory, registry) if registry is not None else {}
+    if arrivals is None:
+        return prior  # wait for directory regeneration, preserving all backoff state
+    current = same_snapshot(directory, prior) or (registry is None and not directory.get("payloadHash"))
     companies = {c["id"]: c for c in directory["companies"]}
     if len(companies) != len(directory["companies"]):
         raise ValueError("duplicate directory identity")
@@ -857,6 +922,12 @@ def official_cycle(directory, prior, now, fetch, budget=10, *, clock=None):
         if not targets[key] or counts[targets[key]] != 1:
             row["status"] = "needs_identity_review"
             continue
+        # Scheduling survives a directory refresh. Evidence must match this
+        # exact generation, payload and issuer before it can be projected.
+        if record.get("attempted"):
+            row["attempted"] = record["attempted"]
+        if not current:
+            record = {}
         if record.get("status") in ("retry", "needs_evidence_review", "expired"):
             row.update(status=record["status"], attempted=record.get("attempted"))
         if record.get("matched") and isinstance(record.get("facts"), dict):
@@ -875,8 +946,10 @@ def official_cycle(directory, prior, now, fetch, budget=10, *, clock=None):
     # Preserve FIFO within both groups. Alternate the first turn even with budget=1.
     from collections import deque
     turn = "unlisted" if prior.get("nextKind") == "unlisted" else "listed"
-    backlog = set(prior.get("rotation", []))
-    fifo = rotate_ids(due, prior.get("rotation", []))
+    # Keep unsuccessful turns ahead of tomorrow's arrivals, behind current waiters.
+    previous = prior.get("rotation", []) + prior.get("retryTail", [])
+    backlog = set(previous)
+    fifo = rotate_ids(due, previous)
     # Migrate the old listing-first queue once. Keep turns already assigned
     # ahead of retries and new arrivals, even as the directory keeps growing.
     order = [k for k in fifo if k in backlog and "nextKind" in prior]
@@ -897,15 +970,31 @@ def official_cycle(directory, prior, now, fetch, budget=10, *, clock=None):
         until = pending_until(old.get(provider, prior.get("resumeAfter")), now)
         if until:
             pauses[provider] = until.isoformat()
-    remaining = []
-    attempted = 0
-    for key in order:
+    # Promote first attempts only. Alternate listed and unlisted within a
+    # small slice of the existing budget. Even a one-call run shares turns.
+    first_kind = prior.get("admissionKind", "listed")
+    early = [k for k in order if k in arrivals and not states[k].get("attempted")]
+    early.sort(key=lambda k: (companies[k]["kind"] != first_kind, arrivals[k], k))
+    leaders = {}
+    for key in early:
+        leaders.setdefault(companies[key]["kind"], key)
+    # A provider pause cannot spend a slot or move the ordinary queue.
+    share = min(2, max(1, budget // 3)) if budget > 1 else int(not prior.get("fifoFirst"))
+    promoted = 0
+    attempted = {}
+    for key, priority in ([(k, True) for k in leaders.values()] + [(k, False) for k in order]):
+        if len(attempted) >= budget:
+            break
+        if key in attempted or (priority and promoted >= share):
+            continue
         row, c, target = states[key], companies[key], targets[key]
         provider = "brreg" if target[0] == "brreg" else "gleif"
-        if provider in pauses or attempted >= budget:
-            remaining.append(key)
+        if provider in pauses:
             continue
-        attempted += 1
+        attempted[key] = True
+        if priority:
+            promoted += 1
+            first_kind = "unlisted" if c["kind"] == "listed" else "listed"
         turn = "listed" if c["kind"] == "unlisted" else "unlisted"
         row.update(attempted=now.isoformat(), status="retry")
         try:
@@ -922,7 +1011,11 @@ def official_cycle(directory, prior, now, fetch, budget=10, *, clock=None):
                 row.pop("matched", None)
                 row.pop("facts", None)
                 row["status"] = "needs_evidence_review"
-    return {"records": states, "rotation": remaining, "providerResume": pauses, "nextKind": turn,
+    remaining = [key for key in order if key not in attempted]
+    retries = [key for key in attempted if states[key]["status"] != "matched"]
+    return {"records": states, "rotation": remaining, "retryTail": retries,
+            "providerResume": pauses, "nextKind": turn, "admissionKind": first_kind,
+            "fifoFirst": (promoted == len(attempted)) if attempted else bool(prior.get("fifoFirst")),
             "generation": directory.get("generation"), "payloadHash": directory.get("payloadHash"),
             "attribution": ["Brønnøysundregistrene · NLOD 2.0", "GLEIF · CC0"]}
 
@@ -1002,11 +1095,7 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
         directory = load(root / "data/company-directory-v1.json", {})
         registry = load(root / "data/onboarding-registry.json", {})
         # The directory may be one run behind an admission. Never join across snapshots.
-        if (directory.get("payloadHash") and registry.get("signed") is True
-                and all(directory.get(k) == registry.get(k) for k in ("generation", "payloadHash"))
-                and directory.get("coverage") == registry.get("companyCoverage")
-                and len(directory["companies"]) == directory["coverage"]["total"]):
-            official = official_cycle(directory, official, now, fetch_official, clock=clock)
+        official = official_cycle(directory, official, now, fetch_official, clock=clock, registry=registry or {})
     previous_index = index
     index = {"generated": stamp, "listings": len(companies), "batchSize": batch_size,
              "checkedOnce": sum(1 for c in companies if c["id"] in checked), "months": months,
