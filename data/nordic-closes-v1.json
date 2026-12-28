@@ -2,28 +2,66 @@
  "schemaVersion": 1,
  "source": "EODHD",
  "sourceUrl": "https://eodhd.com/",
- "notice": "End-of-day close for the date shown, from EODHD (source: EODHD). Collected once a day for Nasdaq Nordic listings no other Stockwatch source prices. Not a live quote.",
- "generated": "2026-12-25T23:12:10Z",
- "session": "2026-12-23",
+ "notice": "End-of-day close for the date shown, from EODHD (source: EODHD). Collected once a day for Nasdaq Nordic listings with missing or overdue coverage. Not a live quote.",
+ "generated": "2026-12-28T18:51:11Z",
+ "session": "2026-12-28",
  "rows": [
+  {
+   "listingId": "registry:XCSE:BBG000BF7FM8",
+   "mic": "XCSE",
+   "isin": "DK0010218189",
+   "symbol": "FLUG-B.CO",
+   "currency": "DKK",
+   "date": "2026-12-28",
+   "open": 386.0,
+   "high": 386.0,
+   "low": 385.0,
+   "close": 385.0,
+   "volume": 373,
+   "sourceUrl": "https://eodhd.com/financial-summary/FLUG-B.CO",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 388.0
+   },
+   "changePct": -0.77
+  },
+  {
+   "listingId": "registry:XCSE:BBG000BMC7B7",
+   "mic": "XCSE",
+   "isin": "DK0010201102",
+   "symbol": "KBHL.CO",
+   "currency": "DKK",
+   "date": "2026-12-28",
+   "open": 5620.0,
+   "high": 5660.0,
+   "low": 5620.0,
+   "close": 5660.0,
+   "volume": 10,
+   "sourceUrl": "https://eodhd.com/financial-summary/KBHL.CO",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 5680.0
+   },
+   "changePct": -0.35
+  },
   {
    "listingId": "registry:XCSE:BBG000BPKNV4",
    "mic": "XCSE",
    "isin": "DK0010158500",
    "symbol": "PARKST-A.CO",
    "currency": "DKK",
-   "date": "2026-12-23",
-   "open": 14.7,
-   "high": 14.7,
-   "low": 14.7,
-   "close": 14.7,
-   "volume": 20,
+   "date": "2026-12-28",
+   "open": 14.9,
+   "high": 15.0,
+   "low": 14.8,
+   "close": 14.8,
+   "volume": 92,
    "sourceUrl": "https://eodhd.com/financial-summary/PARKST-A.CO",
    "previous": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "close": 14.7
    },
-   "changePct": 0.0
+   "changePct": 0.68
   },
   {
    "listingId": "registry:XCSE:BBG000C7VJK2",
@@ -31,18 +69,18 @@
    "isin": "DK0060868966",
    "symbol": "AAB.CO",
    "currency": "DKK",
-   "date": "2026-12-23",
-   "open": 25.2,
-   "high": 25.6,
-   "low": 25.0,
-   "close": 25.0,
-   "volume": 221,
+   "date": "2026-12-28",
+   "open": 25.6,
+   "high": 25.8,
+   "low": 24.8,
+   "close": 25.6,
+   "volume": 1225,
    "sourceUrl": "https://eodhd.com/financial-summary/AAB.CO",
    "previous": {
-    "date": "2026-12-22",
-    "close": 25.2
+    "date": "2026-12-23",
+    "close": 25.0
    },
-   "changePct": -0.79
+   "changePct": 2.4
   },
   {
    "listingId": "registry:XCSE:BBG000RWJ6F9",
@@ -50,18 +88,18 @@
    "isin": "DK0060093524",
    "symbol": "GERHSP.CO",
    "currency": "DKK",
-   "date": "2026-12-23",
-   "open": 60.0,
-   "high": 60.0,
-   "low": 60.0,
-   "close": 60.0,
-   "volume": 0,
+   "date": "2026-12-28",
+   "open": 61.5,
+   "high": 65.0,
+   "low": 61.5,
+   "close": 65.0,
+   "volume": 599,
    "sourceUrl": "https://eodhd.com/financial-summary/GERHSP.CO",
    "previous": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "close": 60.0
    },
-   "changePct": 0.0
+   "changePct": 8.33
   },
   {
    "listingId": "registry:XHEL:BBG000HC1YX2",
@@ -164,18 +202,18 @@
    "isin": "SE0000191090",
    "symbol": "RATO-A.ST",
    "currency": "SEK",
-   "date": "2026-12-23",
-   "open": 47.3,
+   "date": "2026-12-28",
+   "open": 48.3,
    "high": 48.3,
-   "low": 47.3,
-   "close": 47.8,
-   "volume": 1450,
+   "low": 47.2,
+   "close": 47.5,
+   "volume": 4672,
    "sourceUrl": "https://eodhd.com/financial-summary/RATO-A.ST",
    "previous": {
-    "date": "2026-12-22",
-    "close": 47.3
+    "date": "2026-12-23",
+    "close": 47.8
    },
-   "changePct": 1.06
+   "changePct": -0.63
   },
   {
    "listingId": "registry:XSTO:BBG000BHRWB7",
@@ -183,16 +221,35 @@
    "isin": "SE0000122657",
    "symbol": "HAKI-A.ST",
    "currency": "SEK",
-   "date": "2026-12-23",
-   "open": 19.0,
-   "high": 19.0,
-   "low": 19.0,
-   "close": 19.0,
-   "volume": 0,
+   "date": "2026-12-28",
+   "open": 19.1,
+   "high": 19.1,
+   "low": 18.3,
+   "close": 18.8,
+   "volume": 1517,
    "sourceUrl": "https://eodhd.com/financial-summary/HAKI-A.ST",
    "previous": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "close": 19.0
+   },
+   "changePct": -1.05
+  },
+  {
+   "listingId": "registry:XSTO:BBG00MJLWLZ4",
+   "mic": "XSTO",
+   "isin": "SE0025420714",
+   "symbol": "QLINEA.ST",
+   "currency": "SEK",
+   "date": "2026-12-28",
+   "open": 12.0,
+   "high": 12.0,
+   "low": 11.7,
+   "close": 12.0,
+   "volume": 6359,
+   "sourceUrl": "https://eodhd.com/financial-summary/QLINEA.ST",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 12.0
    },
    "changePct": 0.0
   },
@@ -202,18 +259,18 @@
    "isin": "SE0012324226",
    "symbol": "VPLAY-A.ST",
    "currency": "SEK",
-   "date": "2026-12-23",
-   "open": 2.2,
-   "high": 2.2,
-   "low": 2.2,
-   "close": 2.2,
-   "volume": 12,
+   "date": "2026-12-28",
+   "open": 2.22,
+   "high": 2.24,
+   "low": 2.22,
+   "close": 2.24,
+   "volume": 284,
    "sourceUrl": "https://eodhd.com/financial-summary/VPLAY-A.ST",
    "previous": {
-    "date": "2026-12-21",
-    "close": 2.18
+    "date": "2026-12-23",
+    "close": 2.2
    },
-   "changePct": 0.92
+   "changePct": 1.82
   },
   {
    "listingId": "registry:XSTO:BBG0118K5KK1",
@@ -221,22 +278,22 @@
    "isin": "SE0015961404",
    "symbol": "SLEEP.ST",
    "currency": "SEK",
-   "date": "2026-12-23",
-   "open": 24.75,
-   "high": 24.75,
-   "low": 24.45,
-   "close": 24.75,
-   "volume": 363,
+   "date": "2026-12-28",
+   "open": 24.45,
+   "high": 24.85,
+   "low": 24.4,
+   "close": 24.5,
+   "volume": 6363,
    "sourceUrl": "https://eodhd.com/financial-summary/SLEEP.ST",
    "previous": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "close": 24.75
    },
-   "changePct": 0.0
+   "changePct": -1.01
   }
  ],
  "coverage": {
-  "listings": 12,
+  "listings": 15,
   "retained": 0
  }
 }
