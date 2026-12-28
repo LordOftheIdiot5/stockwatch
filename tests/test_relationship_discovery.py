@@ -98,6 +98,65 @@ class PrivateOwnershipTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.leads([], [self.c, self.c])
 
+    def test_exact_cross_venue_class_and_no_name_fallback(self):
+        co = dict(self.c, id="STO:A", listingIds=["STO:A", "registry:XHEL:SECOND"],
+                  aliases=["SE0000171100"])
+        alias = dict(anchor=co["id"], alias=co["listingIds"][1])
+        listing = dict(id=alias["alias"], mic="XHEL", isin=co["aliases"][0], identityStatus="isin_and_mic")
+        lead = dict(self.row, ticker=alias["alias"])
+        fund = dict(period="2025-03-31", isin=listing["isin"], fundName="Fund", fundId="3", managerId="5")
+
+        def check(company=co, rows=(listing,), pairs=(alias,)):
+            return d.ownership_review([company], [lead], [fund], "2025-06-30",
+                                      listings=rows, reviewed_classes=pairs)[co["id"]]
+
+        notice, position = check()
+        self.assertEqual(notice["routeId"], alias["alias"])
+        self.assertEqual(position["listingId"], alias["alias"])
+        self.assertEqual(position["period"], fund["period"])
+        self.assertEqual(position["basis"], "reported_position")
+        for bad in (dict(listing, mic="XSTO"), dict(listing, isin=[]), dict(listing, isin=None),
+                    dict(listing, approved=True, reviewRequired=True), dict(listing, identityStatus="candidate")):
+            self.assertFalse(check(rows=[bad]))
+        self.assertFalse(check(rows=[listing, listing]))
+        self.assertFalse(check(pairs=[alias, dict(alias, anchor="different")]))
+        self.assertFalse(check(pairs=[dict(alias, reviewOnly=True)]))
+        self.assertFalse(check(company=dict(co, aliases=[])))
+        self.assertFalse(check(company=dict(co, blocked=True)))
+        self.assertFalse(check(rows=[]))
+        self.assertFalse(check(pairs=[]))
+
+    def test_notice_flags_and_bases(self):
+        for title, expected in (("Increase in share capital", "share_capital"),
+                                ("Change in voting rights", "voting_rights"),
+                                ("Voting rights and share capital", "votes_and_capital"),
+                                ("Notification of holdings", "unspecified")):
+            row = dict(self.row, headline=title)
+            item, = self.leads([row])["A"]
+            self.assertEqual(item["basis"], expected)
+            self.assertEqual(item["sourceUrl"], self.row["url"])
+            self.assertEqual(item["published"], "2025-03-11")
+        for delta in (dict(approved=True, pendingReview=True), dict(reviewState="blocked"),
+                      dict(privateOnly=True), dict(publishable=False), dict(reviewRequired=0)):
+            self.assertFalse(self.leads([self.row,dict(self.row, **delta)])["A"])
+        self.assertFalse(self.leads([self.row],[dict(self.c, private=True)])["A"])
+        other = dict(self.c, id="B", listingIds=["STO:B"])
+        self.assertFalse(self.leads([self.row], [self.c, other])["A"])
+        self.assertFalse(self.leads([self.row,dict(self.row,headline="Voting rights")])["A"])
+
+    def test_period_and_security_conflicts(self):
+        fund = dict(period="2025-03-31", isin=self.c["isin"], fundName="Fund", fundId="3", managerId="5")
+        def run(rows, companies=None, **kw):
+            return d.ownership_review(companies or [self.c], [], rows, "2025-06-30", **kw)["A"]
+        for delta in (dict(period="2024-09-30"), dict(period="2025-09-30"), dict(period="2025-03-30"),
+                      dict(isin=[]), dict(managerId=True), dict(pendingReview=True), dict(fundName=None)):
+            self.assertFalse(run([dict(fund, **delta)]))
+        self.assertFalse(run([fund], fund_period="2025-06-30"))
+        self.assertFalse(run([fund,dict(fund,managerId="6")]))
+        self.assertFalse(run([fund],[self.c,dict(self.c,id="B",listingIds=["STO:B"],blocked=True)]))
+        self.assertFalse(run([fund],[self.c,dict(self.c,id="B",isin=None)]))
+        self.assertFalse(run([fund],listings=[dict(id="STO:A",isin="SE0000171100")]))
+
     def test_fund(self):
         import io, zipfile
         def report(*docs):
