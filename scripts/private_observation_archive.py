@@ -296,6 +296,133 @@ def store_discovery(client, result, day):
         stream.close()
 
 
+_ANNUAL_COUNTS = frozenset((
+    "withheld_rows", "conflicting_periods", "issuer_periods", "issuers",
+    "filing_receipts", "listing_references", "reported_facts", "revised_periods",
+    "unreviewed_periods", "unverified_consolidation", "adjacent_period_pairs",
+    "shared_tags", "currency_changes", "gaps", "reviewed_pairs",
+))
+
+
+def _evidence_time(value):
+    if not isinstance(value, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})", value):
+        raise ValueError("Invalid source timestamp")
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def annual_history_evidence(raw, as_of):
+    """Use the filing projection's cutoff even on a later archive run."""
+    doc = json.loads(raw)
+    generated, cutoff = doc["generated"], doc["asOf"]
+    rows, coverage = doc["companies"], doc["coverage"]
+    if (type(doc["schemaVersion"]) is not int or doc["schemaVersion"] != 1
+            or doc["dataset"] != "esef-annual-fundamentals"
+            or doc["source"] != "https://filings.xbrl.org/"
+            or not dated(cutoff) or not dated(as_of)
+            or not cutoff <= _evidence_time(generated).date().isoformat() <= as_of
+            or not isinstance(rows, list) or not rows
+            or type(coverage["companies"]) is not int or coverage["companies"] != len(rows)
+            or type(coverage["listings"]) is not int
+            or coverage["listings"] != len({lid for r in rows for lid in r["listingIds"]})):
+        raise ValueError("Invalid filing projection")
+    try:
+        from financial_history import esef_history_coverage
+        counts = esef_history_coverage(as_of=cutoff, statements=rows)
+        if (not isinstance(counts, dict) or counts.keys() != _ANNUAL_COUNTS
+                or any(type(v) is not int or v < 0 for v in counts.values())
+                or counts["issuer_periods"] + counts["withheld_rows"] > len(rows)
+                or not (counts["issuer_periods"] or counts["withheld_rows"] or counts["conflicting_periods"])
+                or counts["reviewed_pairs"] > counts["adjacent_period_pairs"]
+                or counts["adjacent_period_pairs"] > counts["issuer_periods"] - counts["issuers"]):
+            raise ValueError("Invalid annual coverage")
+    except Exception:
+        # An audit failure must not discard the existing filing review's valid input.
+        return rows, {"status": "unavailable"}
+    return rows, dict(status="ok", asOf=cutoff, generated=generated,
+                      sha256=hashlib.sha256(raw).hexdigest(), counts=counts)
+
+
+def _indexed_notices(folder, as_of):
+    """Validate the complete month manifest. Never substitute the rolling feed."""
+    raw_index = (folder / "index.json").read_bytes()
+    index = json.loads(raw_index)
+    months, total = index["months"], index["total"]
+    generation = _evidence_time(index["generated"])
+    if (not dated(as_of) or generation.date().isoformat() > as_of
+            or not isinstance(months, list) or not months or type(total) is not int or total < 1):
+        raise ValueError("Invalid news archive")
+    partitions = {}
+    for meta in months:
+        month, count = meta["month"], meta["count"]
+        if (not isinstance(month, str) or not re.fullmatch(r"[0-9]{4}-(?:0[1-9]|1[0-2])", month)
+                or month in partitions or type(count) is not int or count < 1):
+            raise ValueError("Invalid news month")
+        partitions[month] = meta
+    if (sum(p["count"] for p in months) != total or
+            set(partitions) != {p.stem for p in folder.glob("????-??.json")}):
+        raise ValueError("Incomplete month index")
+
+    digest = hashlib.sha256(hashlib.sha256(raw_index).digest())
+    notices = []
+    for month, meta in sorted(partitions.items()):
+        raw = (folder / (month + ".json")).read_bytes()
+        partition = json.loads(raw)
+        rows = partition["items"]
+        if (partition.get("month") != month or not isinstance(rows, list) or len(rows) != meta["count"]
+                or any(not isinstance(row, dict) for row in rows)):
+            raise ValueError("Inconsistent disclosure partition")
+        dates, ids = [], set()
+        for row in rows:
+            key, url = row.get("id"), row.get("url")
+            if (not isinstance(key, str) or not key.strip() or key in ids
+                    or not isinstance(url, str) or not re.match(r"https://[^/?#\s]+", url)):
+                raise ValueError("Invalid disclosure identity")
+            ids.add(key)
+            published = _evidence_time(row["published"])
+            if "available" in row and not published <= _evidence_time(row["available"]) <= generation:
+                raise ValueError("Invalid source availability")
+            dates.append(published)
+        if (min(dates) != _evidence_time(meta["first"]) or max(dates) != _evidence_time(meta["last"])
+                or max(dates) > generation or any(t.isoformat()[:7] != month for t in dates)):
+            raise ValueError("Disclosure date mismatch")
+        digest.update(month.encode("ascii") + hashlib.sha256(raw).digest())
+        notices.extend(rows)
+    return generation, notices, dict(archiveRows=total, partitionCount=len(partitions),
+                                     archiveSha256=digest.hexdigest())
+
+
+def commercial_snapshot(directory, listings, data, as_of):
+    from relationship_discovery import commercial_review
+
+    generation, notices, counts = _indexed_notices(data / "news-store", as_of)
+    observed = generation.date().isoformat()
+    leads = commercial_review(directory["companies"], notices, observed, listings=listings)
+    if set(leads) != {c["id"] for c in directory["companies"]}:
+        raise ValueError("Incomplete issuer projection")
+    urls = set()
+    allowed = {"routeId", "sourceIssuer", "sourceUrl", "published", "available",
+               "topics", "reviewRequired", "relationshipVerified"}
+    for key, items in leads.items():
+        if not isinstance(items, list):
+            raise ValueError("Invalid commercial review")
+        for item in items:
+            url = item["sourceUrl"]
+            if (set(item) != allowed or item["routeId"] != key or item["sourceIssuer"] + ".OL" != key
+                    or not re.fullmatch(r"https://newsweb[.]oslobors[.]no/message/[1-9][0-9]{0,9}", url)
+                    or url in urls or item["reviewRequired"] is not True or item["relationshipVerified"] is not False
+                    or not isinstance(item["topics"], list) or not item["topics"]
+                    or not set(item["topics"]) <= {"supply","customer","contract","financing","repayment"}):
+                raise ValueError("Unsafe commercial projection")
+            published = _evidence_time(item["published"])
+            available = published if item["available"] is None else _evidence_time(item["available"])
+            if not published <= available <= generation:
+                raise ValueError("Invalid disclosure availability")
+            urls.add(url)
+    return dict(status="ok", generated=generation.isoformat(), through=observed,
+                reviewLeads=len(urls), issuersWithLeads=sum(map(bool, leads.values())), **counts), leads
+
+
 def discover_private(client, root, today, fetch=discovery_fetch):
     import io
     from company_history import archive, research_backlog, retained_filings
@@ -342,7 +469,11 @@ def discover_private(client, root, today, fetch=discovery_fetch):
     ownership = ownership_review(directory["companies"], notices(), positions, as_of,
                                  listings=[*listings, *grid], reviewed_classes=classes,
                                  fund_period=sources["funds"].get("period"))
-    retained = json.loads((data/"fundamentals-esef-v1.json").read_bytes())["companies"]
+    try:
+        retained, sources["annualHistory"] = annual_history_evidence(
+            (data/"fundamentals-esef-v1.json").read_bytes(), as_of)
+    except (OSError, ValueError, KeyError, TypeError, OverflowError):
+        retained, sources["annualHistory"] = [], {"status":"unavailable"}
     year = today.year-1
     url = f"https://filings.xbrl.org/indexes/filings-{year}.json"
     try:
@@ -358,6 +489,17 @@ def discover_private(client, root, today, fetch=discovery_fetch):
         raise ValueError("Incomplete discovery")
     results = {key:dict(reviewRequired=True, positions=rows, filingReview=work.get(key))
                for key, rows in ownership.items()}
+    try:
+        commercial, pointers = commercial_snapshot(directory, listings, data, as_of)
+        if set(pointers) != set(results):
+            raise ValueError("Commercial review directory mismatch")
+    except Exception:
+        # Missing evidence is distinct from an empty, successfully checked list.
+        sources["commercial"] = {"status":"unavailable"}
+    else:
+        sources["commercial"] = commercial
+        for key, result in results.items():
+            result["commercialReview"] = pointers[key]
     snapshot = dict(schema=1, asOf=as_of, generation=directory["generation"],
                     payloadHash=directory["payloadHash"], publicPublication=False,
                     sources=sources, issuers=results)
