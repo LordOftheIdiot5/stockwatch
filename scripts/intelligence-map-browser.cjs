@@ -95,7 +95,10 @@ async function mapPage(browser,options) {
       assert.deepEqual(mapErrors, [], "map page errors");
       out.push({width, ...layout, movesDots: dots, newest: newest.name, mapFound: found, otherMenu});
 
+      assert.equal(await frame.locator('#issuerSites').count(),0);
+      assert.ok(await frame.locator('body').evaluate(()=>!performance.getEntriesByType('resource').some(e=>e.name.includes('company-economic-segments'))));
       await checkIssuerFocus(map, BASE);
+      await checkOperations(map);
       await checkRoles(map);
       assert.deepEqual(mapErrors, [], "map interaction errors");
       await Promise.all([page.close(), map.close(), other.close()]);
@@ -104,6 +107,7 @@ async function mapPage(browser,options) {
       const map=await mapPage(browser,{viewport:{width,height:820}}),errors=[];
       map.on('pageerror',e=>errors.push(String(e)));
       await checkIssuerFocus(map,BASE);
+      await checkOperations(map);
       assert.deepEqual(errors,[],'map interaction errors at '+width);
       out.push({width,issuerFocus:true});
       await map.close();
@@ -361,4 +365,108 @@ async function checkIssuerFocus(page,root) {
   await visit('missing:never-select-a-default');
   assert.match(await page.locator('#companyLens').innerText(),/Company unavailable/);
   assert.equal(await page.locator('#detail .companytitle,#network g,#briefs .brief,#connections button,.lens-story').count(),0);
+}
+async function checkOperations(page){
+  const width=page.viewportSize().width;
+  const visit=async id=>{
+    await page.goto(BASE+'/intelligence-map/?company='+encodeURIComponent(id));
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+  };
+  const pick=async id=>page.evaluate(id=>select(DATA.directory.ids.get(id)),id);
+  const lens=page.locator('#companyLens'),sites=page.locator('#issuerSites');
+  const models=page.locator('#issuerSegments');
+  const layout=async()=>{
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'width '+width);
+    assert.ok(await lens.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  };
+  const segmentURL='**/company-economic-segments-v1.json';
+  const siteURL='**/facility-data.js';
+  const segments=await (await page.request.get(BASE+'/data/company-economic-segments-v1.json')).json();
+  const slow=width===390;
+  let resume;
+  if(slow){
+    const waiting=new Promise(resolve=>{resume=resolve;});
+    await page.route(segmentURL,async route=>{await waiting;await route.fulfill({json:segments});});
+  }
+  await visit('unlisted:lkab');
+  await sites.locator('summary').press('Enter');
+  if(slow)resume();
+  await page.waitForFunction(()=>DATA.segments instanceof Map);
+  if(slow){
+    assert.ok(await sites.locator('summary').evaluate(e=>e===document.activeElement && e.parentElement.open));
+    await page.unroute(segmentURL);
+  }
+  assert.equal(await page.evaluate(()=>DATA.segments.size),10);
+  assert.match(await lens.innerText(),/Unlisted · no exchange location/);
+  assert.deepEqual(await sites.locator('article').evaluateAll(nodes=>nodes.map(e=>e.dataset.siteId).sort()),
+    ['SWE0016','SWE0017','SWE0018','SWE0019']);
+  assert.equal(await sites.locator('[data-site-status=assumed]').count(),3);
+  assert.equal(await sites.getByText(/2026-01-20/).count(),4);
+  const inactive=sites.locator('[data-site-id=SWE0018]');
+  assert.match(await inactive.innerText(),/Mertainen Mine[\s\S]*Inactive/);
+  assert.equal(await page.evaluate(()=>Boolean(cities[cityOf(byId.get(state.selected))])),false);
+  assert.equal(await page.locator('[data-company-id="unlisted:lkab"]').count(),0);
+  assert.doesNotMatch(await sites.innerText(),/50000000/);
+  await layout();
+  if(SHOTS)await sites.screenshot({path:path.join(SHOTS,'lkab-'+width+'.png')});
+  await inactive.locator('button').press('Enter');
+  const detail=page.locator('#facilityDetail');
+  assert.match(await detail.innerText(),/SWE0018[\s\S]*Coordinates[\s\S]*Unavailable/);
+  assert.match(await detail.innerText(),/do not sum/i);
+  assert.ok(await detail.evaluate(e=>e===document.activeElement));
+  assert.equal(await detail.locator('a[href^="https://lkab.com/"]').count(),2);
+  await page.fill('#facilitySearch','Boliden');
+  assert.match(await page.locator('#facilityResult').innerText(),/11 matching records · 9 distinct facility IDs/);
+  assert.doesNotMatch(await detail.innerText(),/SWE0018/);
+  for(const [id,statuses] of [
+    ['BOL.ST',['ready']],['NHY.OL',['partial','partial','blocked']],
+    ['ref:XHEL:FORTUM',['blocked']],['ref:XOSL:EQNR',['ready','ready','blocked']]
+  ]){
+    await pick(id);
+    assert.equal(await sites.locator('article').count(),0);
+    assert.doesNotMatch(await sites.textContent(),/Boliden Mineral|Kevitsa|LKAB/);
+    await models.locator('summary').press('Enter');
+    assert.deepEqual(await models.locator('[data-model-status]').evaluateAll(nodes=>nodes.map(e=>e.dataset.modelStatus)),statuses);
+    assert.match(await models.innerText(),/Industry context only/);
+    assert.equal(await models.locator('time').textContent(),segments.generated);
+    assert.equal(await models.locator('a').getAttribute('href'),'/data/company-economic-segments-v1.json');
+    await layout();
+    if(SHOTS&&id==='ref:XOSL:EQNR')await models.screenshot({path:path.join(SHOTS,'equinor-'+width+'.png')});
+  }
+  await pick('NVDA');
+  assert.equal(await lens.locator('.ops article').count(),0);
+  assert.match(await models.textContent(),/No verified industry mapping/);
+  assert.match(await sites.textContent(),/No verified Nordic operator match/);
+  if(width===390){
+    const snapshot=await page.evaluate(()=>window.NORDL_FACILITY_DATA);
+    const kiruna=snapshot.rows.find(x=>x.id==='SWE0016');
+    snapshot.rows.push({...kiruna,operator:'Other operator'});
+    snapshot.rows.find(x=>x.id==='SWE0017').reviewRequired=true;
+    snapshot.rows.find(x=>x.id==='SWE0018').date='2/31/2026';
+    snapshot.rows.find(x=>x.id==='SWE0019').source1='javascript:alert(1)';
+    await page.route(siteURL,r=>r.fulfill({contentType:'application/javascript',body:'window.NORDL_FACILITY_DATA='+JSON.stringify(snapshot)}));
+    const bad=structuredClone(segments);
+    bad.companies['BOL.ST'].segments[0].private=true;
+    bad.companies['ref:XHEL:FORTUM'].name='Other issuer';
+    bad.companies['NHY.OL'].segments.push({...bad.companies['NHY.OL'].segments[0],status:'ready'});
+    await page.route(segmentURL,r=>r.fulfill({json:bad}));
+    await visit('unlisted:lkab');
+    await page.waitForFunction(()=>DATA.segments instanceof Map);
+    assert.equal(await sites.locator('article').count(),0);
+    assert.match(await sites.textContent(),/incomplete/);
+    for(const id of ['BOL.ST','NHY.OL','ref:XHEL:FORTUM']){
+      await pick(id);
+      assert.equal(await models.locator('article').count(),0);
+    }
+    await page.unroute(siteURL);
+    await page.unroute(segmentURL);
+    for(const generated of ['2026-02-31','2999-01-01',null]){
+      await page.route(segmentURL,r=>generated?r.fulfill({json:{...segments,generated}}):r.fulfill({status:503,body:''}));
+      await visit('ref:XOSL:EQNR');
+      await page.waitForLoadState('networkidle');
+      assert.match(await models.textContent(),/unavailable/);
+      await page.unroute(segmentURL);
+    }
+  }
+  console.log('MAP6_OPERATIONS',width,'ok');
 }
