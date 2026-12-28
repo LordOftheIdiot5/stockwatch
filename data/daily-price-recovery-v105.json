@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-28T18:15:27+00:00",
+  "generated": "2026-12-28T19:20:28+00:00",
   "comparisonDate": "2026-12-28",
   "totalListings": 500,
   "candidates": [
@@ -6127,42 +6127,6 @@
       ]
     },
     {
-      "id": "CAF.MC",
-      "name": "CAF",
-      "venue": "MCE",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-28",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "MRL.MC",
-      "name": "Merlin Properties",
-      "venue": "MCE",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-28",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
       "id": "TISG.MI",
       "name": "The Italian Sea Group",
       "venue": "Milan",
@@ -6321,42 +6285,6 @@
       "needsDailyVerification": true,
       "reasons": [
         "pair_reference_not_daily_series",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "PAL.VI",
-      "name": "Palfinger",
-      "venue": "Vienna",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-28",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
-        "exact_isin_mic_review_required",
-        "licensed_history_not_connected"
-      ]
-    },
-    {
-      "id": "VIG.VI",
-      "name": "Vienna Insurance Group",
-      "venue": "Vienna",
-      "group": "monitored",
-      "lastSavedDate": "2026-12-28",
-      "lastSavedKind": "scanner",
-      "quality": "unconfirmed",
-      "reviewedIdentity": false,
-      "licensedHistory": false,
-      "needsSourcePrice": false,
-      "needsDailyVerification": true,
-      "reasons": [
-        "monitored_source_quality_unconfirmed",
         "exact_isin_mic_review_required",
         "licensed_history_not_connected"
       ]
@@ -6685,6 +6613,40 @@
       "id": "KCR.HE",
       "name": "Konecranes",
       "venue": "Helsinki",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-28",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "CAF.MC",
+      "name": "CAF",
+      "venue": "MCE",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-28",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "MRL.MC",
+      "name": "Merlin Properties",
+      "venue": "MCE",
       "group": "monitored",
       "lastSavedDate": "2026-12-28",
       "lastSavedKind": "scanner",
@@ -8266,6 +8228,40 @@
       "id": "VOLV-B.ST",
       "name": "Volvo B",
       "venue": "Stockholm",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-28",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "PAL.VI",
+      "name": "Palfinger",
+      "venue": "Vienna",
+      "group": "monitored",
+      "lastSavedDate": "2026-12-28",
+      "lastSavedKind": "scanner",
+      "quality": "comparable",
+      "reviewedIdentity": false,
+      "licensedHistory": false,
+      "needsSourcePrice": false,
+      "needsDailyVerification": false,
+      "reasons": [
+        "exact_isin_mic_review_required",
+        "licensed_history_not_connected"
+      ]
+    },
+    {
+      "id": "VIG.VI",
+      "name": "Vienna Insurance Group",
+      "venue": "Vienna",
       "group": "monitored",
       "lastSavedDate": "2026-12-28",
       "lastSavedKind": "scanner",
