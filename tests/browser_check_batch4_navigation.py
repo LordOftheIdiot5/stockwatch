@@ -24,6 +24,105 @@ def all_tools(page):
     menu(page,drawer)
     assert page.locator(drawer+" a:visible").count()==len(expected)
     return drawer
+def check_market_comparisons(page, width):
+    """Use real directory IDs with local-only test responses, never a provider."""
+    import json
+    from urllib.parse import urlencode
+    signals=json.loads((ROOT/"data/signals.json").read_text(encoding="utf-8"))
+    sample=signals["companies"][:5]
+    assert len(sample)==5
+    prices=[dict(item,date="2025-01-03",currency="NOK",close=100+move,changePct=move,
+                 previous={"date":"2025-01-02","close":100},sessionComplete=True,
+                 priceStatus="reported",spark=[100,100+move])
+            for item,move in zip(sample,[1,-9,4,0,2])]
+    prices[-1]["previous"]={"date":"2024-12-30","close":100}
+    payload={**signals,"companies":prices,"marketComparisonDate":"2025-01-03"}
+    pattern="**/data/signals.json"
+    page.route(pattern,lambda r:r.fulfill(json=payload))
+    def fit():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),page.url
+    def pick(selector):
+        field=page.locator(selector)
+        field.fill("a")
+        results=page.locator("#"+field.get_attribute("aria-controls")+" [role=option]")
+        assert results.count()>1
+        field.press("ArrowDown")
+        field.press("ArrowDown")
+        assert field.get_attribute("aria-activedescendant")==results.nth(1).get_attribute("id")
+        field.press("Escape")
+        assert field.get_attribute("aria-expanded")=="false"
+        field.press("ArrowDown")
+        first=results.first.locator("b").inner_text()
+        field.press("Enter")
+        assert field.input_value()==""
+        return first
+    try:
+        page.goto(base+"stocks-v2.html")
+        page.locator("#st-rows tr").first.wait_for()
+        assert "4 listings compared from 2025-01-02 to 2025-01-03" in page.locator("#st-lede").inner_text()
+        def changes():
+            return page.locator("#st-rows td:nth-child(6) b").all_text_contents()
+        assert changes()==["+4.00%","+1.00%","0.00%","−9.00%"],changes()
+        sort=page.locator('[data-sort="move"]' if width>=1000 else '[data-move="asc"]')
+        assert sort.is_visible()
+        sort.press("Enter")
+        assert page.locator('[data-move="asc"]').get_attribute("aria-pressed")=="true"
+        assert changes()==["−9.00%","0.00%","+1.00%","+4.00%"]
+        assert page.locator("th[aria-sort=ascending] button").get_attribute("data-sort")=="move"
+        assert page.locator("#st-rows tr:nth-child(5) td:nth-child(6)").inner_text() in ("–","N/A")
+        fit()
+        page.screenshot(path=str(OUT/f"brand7-stocks-{width}.png"))
+        def terminal(a,b):
+            page.goto(base+"terminal-v2.html?"+urlencode({"c":prices[a]["ticker"]+","+prices[b]["ticker"]}))
+            page.wait_for_function("document.querySelectorAll('#tm-co-rows tr').length===2")
+            fit()
+        terminal(0,1)
+        assert page.locator("#tm-co-chart svg").count()==1
+        assert page.locator("#tm-co-chart svg .ml").count()==2
+        assert "2025-01-02 to 2025-01-03" in page.locator("#tm-co-chart").inner_text()
+        assert "2025-01-02" in page.locator("#tm-co-rows").inner_text()
+        assert "30 days" not in page.locator("#tm-co").inner_text()
+        page.screenshot(path=str(OUT/f"brand7-terminal-{width}.png"))
+        assert pick("#tm-co-add") in page.locator("#tm-co-chips").inner_text()
+        terminal(0,4)
+        assert page.locator("#tm-co-chart svg").count()==0
+        assert "No shared pair" in page.locator("#tm-co-chart").inner_text()
+        assert page.evaluate("""async r=>{
+           const {closePair,comparisonSample}=await import('./sw2/common-v2.js');
+           const bad=[{sessionComplete:false},{priceStatus:'retained'},{priceStatus:'unavailable'},
+              {close:null},{changePct:3},{previous:null},
+              {source:"a",previous:{...r.previous,source:"b"}},
+              {previous:{...r.previous,exchange:"other"}},
+              {previous:{...r.previous,shareClass:"B"}},
+              {previous:{...r.previous,priceStatus:"unavailable"}},
+              {previous:{...r.previous,sessionComplete:false}},
+              {previous:{...r.previous,currency:'EUR'}},
+              {previous:{...r.previous,date:r.date}},{previous:{...r.previous,ticker:'different'}}];
+           return closePair(r) && bad.every(delta=>!closePair({...r,...delta})) &&
+              comparisonSample({companies:[r,r]}).rows.length===0
+        }""",prices[0])
+        for pos,zero in [(0,"No decliners"),(1,"No gainers")]:
+            payload["companies"]=[prices[pos],prices[3]]
+            page.goto(base+"workspace-v2.html")
+            page.wait_for_function("document.querySelector('#ws-movers').innerText.length>0")
+            assert zero in page.locator("#ws-movers").inner_text()
+            assert page.locator("#ws-movers li a").count()==1
+            assert "1 unchanged" in page.locator("#ws-snap").inner_text()
+            assert "2025-01-02 to 2025-01-03" in page.locator("#ws-snap-date").inner_text()
+            fit()
+        assert pick("#ws-add") in page.locator("#ws-watch").inner_text()
+        page.screenshot(path=str(OUT/f"brand7-workspace-{width}.png"))
+        payload["companies"]=[]
+        page.reload()
+        page.wait_for_function("document.querySelector('#ws-snap').innerText.includes('unavailable')")
+        assert not page.locator("#ws-movers li").count()
+        assert not page.locator("#ws-snap .ws-kpis").count()
+        fit()
+    finally:
+        page.unroute(pattern)
+        page.evaluate("localStorage.clear()")
+    print(f"Markets, signed moves and dated comparison at {width}px passed",flush=True)
+
 def check_research_pages(page, width):
     pages={url.split("#")[0].split("?")[0] for url in expected
            if "-v2.html" in url or url=="news-preview.html"}
@@ -79,6 +178,7 @@ try:
             page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
             errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
+            check_market_comparisons(page,width)
             check_research_pages(page,width)
             page.goto(base+"index.html")
             # The homepage globe loads scripts in sequence, even after window.load.

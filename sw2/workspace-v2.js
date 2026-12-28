@@ -1,5 +1,5 @@
 // Market workspace (new design): watchlist, snapshot, movers, sectors, indices, economic chart, coverage, filings.
-import { quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, sessionDate, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js?v=2h10";
+import { quoteLink, priceCell, $, esc, num, nf, pct, day, longDay, median, norm, companyUrl, loadAll, moveColor, comparisonSample, closePair, bindPicker, sessionLabel, universe, favorites, spark, lineChart, drawer, fresh, safeUrl } from "./common-v2.js?v=2h10";
 
 const COVERAGE = "https://stockwatch-nasdaq-display.gauchovidar.workers.dev/coverage-summary-v2";
 
@@ -8,7 +8,7 @@ function renderWatch(all, newsCount) {
   const rows = all.filter((u) => favs.has(u.id) || (u.c && favs.has(u.c.ticker)));
   $("ws-watch-n").textContent = rows.length ? `${rows.length} saved in this browser` : "";
   $("ws-watch").innerHTML = rows.length ? `<table class="cp-table ws-wtable"><tbody>${rows.map((u) => {
-    const c = u.c, move = c && num(c.changePct) !== null ? c.changePct : null;
+    const c = u.c, move = closePair(c) ? c.changePct : null;
     const price = !c && !u.ms && quoteLink(u)
       ? `<a href="${esc(quoteLink(u))}" target="_blank" rel="noopener noreferrer">View price ↗ · Yahoo</a>`
       : priceCell(c || u.ms);
@@ -22,43 +22,47 @@ function renderWatch(all, newsCount) {
 
 function setupAdd(all, refresh) {
   const input = $("ws-add"), list = $("ws-add-results");
-  let hits = [];
-  input.addEventListener("input", () => {
-    const q = norm(input.value.trim());
-    hits = q ? all.filter((u) => norm(u.name).includes(q) || norm(u.issuer?.aliases?.join(" ")).includes(q) || norm(u.id).includes(q) || norm(u.c?.ticker).includes(q)).slice(0, 8) : [];
-    list.innerHTML = hits.map((u, i) => `<li role="option" data-i="${i}"><b>${esc(u.name)}</b><span>${esc(u.venue || "")}</span></li>`).join("") || (q ? '<li class="none">No tracked company matches</li>' : "");
-    list.hidden = !q;
-  });
-  const add = (u) => { if (!u) return; if (!favorites.get().has(u.id)) favorites.toggle(u.id); input.value = ""; hits = []; list.hidden = true; refresh(); };
-  list.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus so blur does not hide the list first
-  list.addEventListener("click", (e) => { const li = e.target.closest("li[data-i]"); if (li) add(hits[li.dataset.i]); });
-  input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(hits[0]); } if (e.key === "Escape") list.hidden = true; });
-  input.addEventListener("blur", () => setTimeout(() => { list.hidden = true; }, 150));
+  bindPicker(input, list,
+    q => all.filter(u => [u.name, u.issuer?.aliases?.join(" "), u.id, u.c?.ticker].some(v => norm(v).includes(q))).slice(0, 8),
+    u => { if (!favorites.get().has(u.id)) favorites.toggle(u.id); refresh(); },
+    "No tracked company matches.");
 }
 
 function renderSnapshot(s) {
-  const date = sessionDate(s), rows = (s.companies || []).filter((c) => c.priceStatus !== "unavailable" && c.date === date && num(c.changePct) !== null);
-  const up = rows.filter((c) => c.changePct > 0).length, down = rows.filter((c) => c.changePct < 0).length, flat = rows.length - up - down;
-  const unusual = rows.filter((c) => Math.abs(c.excessSigma ?? c.sigma ?? 0) >= 2).length;
+  const { date, previous, rows, total } = comparisonSample(s);
   $("ws-date").textContent = sessionLabel(s, date);
-  $("ws-snap-date").textContent = day(date);
+  $("ws-snap-date").textContent = date ? `${previous} to ${date}` : "Comparison unavailable";
+  $("ws-sectors-h").textContent = "Sector medians";
+  document.querySelector(".sw2-lede").textContent = "Your watchlist, comparable closes, market indices and economic data.";
+  if (!rows.length) {
+    $("ws-snap").innerHTML = '<p class="sw2-empty">No common pair of reported closes. Market breadth is unavailable.</p>';
+    return { date, rows };
+  }
+  const up = rows.filter((c) => c.changePct > 0).length, down = rows.filter((c) => c.changePct < 0).length, flat = rows.length - up - down;
+  const scores = rows.map(c => num(c.excessSigma ?? c.sigma)).filter(x => x !== null);
+  const unusual = scores.filter(v => Math.abs(v) >= 2).length;
   const w = (n) => (rows.length ? (n / rows.length) * 100 : 0).toFixed(2);
   $("ws-snap").innerHTML = `<div class="ws-kpis"><div><p class="nk-label">Median move</p><p class="nk-value">${esc(pct(median(rows.map((c) => c.changePct)), 2))}</p></div>`
-    + `<div><p class="nk-label">Priced · ${esc(day(date))}</p><p class="nk-value">${nf(rows.length)}<small> / ${nf((s.companies || []).length)}</small></p></div>`
-    + `<div><p class="nk-label">Unusual moves</p><p class="nk-value">${nf(unusual)}</p></div></div>`
+    + `<div><p class="nk-label">Comparable listings</p><p class="nk-value">${nf(rows.length)}<small> / ${nf(total)}</small></p></div>`
+    + `<div><p class="nk-label">Unusual moves</p><p class="nk-value">${scores.length ? nf(unusual) : "–"}<small>${scores.length ? " / " + nf(scores.length) : ""}</small></p></div></div>`
     + `<div class="sw2-bar"><i class="up" style="width:${w(up)}%"></i><i class="flat" style="width:${w(flat)}%"></i><i class="down" style="width:${w(down)}%"></i></div>`
     + `<div class="sw2-bar-l"><span><b>${up}</b> up</span><span><b>${flat}</b> unchanged</span><span><b>${down}</b> down</span></div>`;
   return { date, rows };
 }
 
 function renderMovers(rows) {
+  if (!rows.length) {
+    $("ws-movers").textContent = "No comparable moves available.";
+    return;
+  }
   const by = [...rows].sort((a, b) => b.changePct - a.changePct);
   const li = (c) => `<li><a href="${companyUrl(c.ticker)}">${esc(c.name)}</a><span>${esc(c.ticker)}</span><b style="color:${c.changePct >= 0 ? "var(--nk-up)" : "var(--nk-down)"}">${esc(pct(c.changePct, 2))}</b></li>`;
-  $("ws-movers").innerHTML = `<div class="ws-two"><div><p class="nk-label">Up most</p><ol class="ws-list">${by.slice(0, 6).map(li).join("")}</ol></div>`
-    + `<div><p class="nk-label">Down most</p><ol class="ws-list">${by.slice(-6).reverse().map(li).join("")}</ol></div></div>`;
+  $("ws-movers").innerHTML = `<div class="ws-two"><div><p class="nk-label">Up most</p><ol class="ws-list">${by.filter(c => c.changePct > 0).slice(0, 6).map(li).join("") || "<li>No gainers</li>"}</ol></div>`
+    + `<div><p class="nk-label">Down most</p><ol class="ws-list">${by.filter(c => c.changePct < 0).slice(-6).reverse().map(li).join("") || "<li>No decliners</li>"}</ol></div></div>`;
 }
 
 function renderSectors(rows) {
+  if (!rows.length) { $("ws-sectors").textContent = "No comparable sectors available."; return; }
   const by = new Map();
   for (const c of rows) { if (!by.has(c.sector)) by.set(c.sector, []); by.get(c.sector).push(c); }
   const list = [...by].map(([sector, cs]) => ({ sector, n: cs.length, med: median(cs.map((c) => c.changePct)), up: cs.filter((c) => c.changePct > 0).length })).sort((a, b) => b.med - a.med);
