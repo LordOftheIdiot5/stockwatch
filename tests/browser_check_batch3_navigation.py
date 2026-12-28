@@ -17,17 +17,18 @@ try:
             errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.goto(base+"index.html")
+            # The homepage globe loads scripts in sequence, even after window.load.
+            page.wait_for_function("document.querySelector('#sw2-globe-frame')?.contentWindow?.NORDL_MAP_READY === true")
             page.wait_for_selector(".sw2-nav a",state="attached")
             for dest,classic in routes.items():
                 nav=page.locator(".sw2-nav")
                 assert nav.locator("a").count()==34
                 assert nav.locator("a[href='"+dest+"']").count()==1
-                if width==375:
-                    if page.locator("#sw2-drawer").is_hidden():page.locator(".sw2-menu").click()
-                    target=page.locator("#sw2-drawer a[href='"+dest+"']")
-                else:target=nav.locator("a[href='"+dest+"']")
+                page.locator(".sw2-menu").click()
+                target=page.locator("#sw2-drawer a[href='"+dest+"']")
                 target.click()
                 page.wait_for_url(base+dest)
+                page.locator("#sw2-drawer a").first.wait_for(state="attached")
                 page.wait_for_function("(dest)=>Array.from(document.querySelectorAll('.sw2-nav a[aria-current]')).some(a=>a.getAttribute('href')===dest)",arg=dest)
                 assert page.locator(".sw2-nav a[aria-current]").count()==1
                 assert page.locator(".sw2-side-foot a[href='"+classic+"'],.sw2-preview a[href='"+classic+"'],.sw2-foot a[href='"+classic+"']").count()>=1
@@ -43,11 +44,11 @@ try:
                         assert panel.evaluate("(e)=>getComputedStyle(e).overflowY")== "auto"
                 page.evaluate("scrollTo(0,0)")
                 page.screenshot(path=str(OUT/f"batch3-integrated-{dest.replace('.html','').replace('#','-')}-{width}.png"))
-                if width==375:
-                    if page.locator("#sw2-drawer").is_hidden():page.locator(".sw2-menu").click()
-                    page.locator("#sw2-drawer a[href='index.html']").click()
-                else:page.locator(".sw2-nav a[href='index.html']").click()
+                page.locator(".sw2-menu").click()
+                page.locator("#sw2-drawer a[href='index.html']").click()
                 page.wait_for_url(base+"index.html")
+                # The homepage globe loads scripts in sequence, even after window.load.
+                page.wait_for_function("document.querySelector('#sw2-globe-frame')?.contentWindow?.NORDL_MAP_READY === true")
             form=page.locator(".sw2-top form.sw2-global-search")
             form.locator("input").fill("NVIDIA")
             form.locator("button").click()
