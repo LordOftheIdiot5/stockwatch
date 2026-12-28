@@ -30,17 +30,31 @@ class Free(unittest.TestCase):
   known={ID:{"mic":"XHEL"}}
   mapping={("FI0009000681","EUR"):{"listingId":ID,"mic":"XHEL"}}
   now=datetime(2026,12,25,12,tzinfo=timezone.utc)
-  summary={"tradeDate":"2026-12-24","candidateListings":0}
+  summary={"tradeDate":"2026-12-24","candidateListings":0,"verifiedTradeReferences":1,"madridHolidayWitnesses":1}
   with patch.object(a,"native_daily_candidates",return_value=([],summary)):
    with self.assertRaises(a.NordicHolidayHold):a.collect_splits(mapping,known,now,lambda url:b"data")
    with self.assertRaisesRegex(ValueError,"Nordic source has no candidates"):
     a.collect_splits(mapping,known,now+timedelta(days=3),lambda url:b"data")
-  for bad in (dict(summary,tradeDate="2026-12-23"),dict(summary,invalidTimestamps=1)):
+  for bad in (dict(summary,tradeDate="2026-12-23"),dict(summary,invalidTimestamps=1),
+              dict(summary,verifiedTradeReferences=0),dict(summary,blockedSecurityIds=1),dict(summary,invalidReferences=1)):
    with patch.object(a,"native_daily_candidates",return_value=([],bad)):
     with self.assertRaisesRegex(ValueError,"Nordic source has no candidates"):
      a.collect_splits(mapping,known,now,lambda url:b"data")
  def test_no_pr_write(self):
   with self.assertRaises(ValueError):a.publish({},{"GITHUB_REF":"refs/pull/1/merge","GITHUB_EVENT_NAME":"pull_request"})
+ def test_closed_market_requires_positive_oth_evidence(self):
+  now=datetime(2026,12,25,12,tzinfo=timezone.utc)
+  mapping={("FI0009000681","EUR"):{"listingId":ID,"mic":"XHEL"}}
+  definition='{{"msgType_":8},"security_":{"securityId_":7,"isin_":"ES0144580Y14","currency_":"EUR","mic_":"XMAD","testStock_":0,"isPricedAsRate_":0,"tradeable_":1}}'
+  trade='{{"msgType_":5},"securityId_":7,"tradeRef_":1,"price_":4.50000,"quantity_":100,"tradeType_":1,"mic_":"AQEU","timestamp_":20261224T10:00:00+00:00,"pubTimestamp_":20261224T10:00:01+00:00}'
+  def run(*rows):
+   a.collect_splits(mapping,{ID:{"mic":"XHEL"}},now,lambda url:"\n".join(rows).encode())
+  with self.assertRaises(a.NordicHolidayHold):run(definition,trade)
+  for rows in [(definition.replace("XMAD","bad"),trade),(definition.replace("EUR","ZZZ"),trade),
+               (definition,trade,trade.replace('"tradeType_":1','"tradeType_":0')),
+               (definition,trade.replace("T10","T13")),(definition,trade,trade.replace('":7,','":8,'))]:
+   with self.assertRaisesRegex(ValueError,"Nordic source has no candidates"):run(*rows)
+
  def test_optional_eu_splits(self):
   from unittest.mock import patch
   germany=dict(ROW,listingId="D",mic="XETR",isin="DE0005190003",currency="EUR")

@@ -26,14 +26,23 @@ class NordicHolidayHold(ValueError):
         super().__init__("Nordic market closed; no current publication")
         self.source_date=source_date
 
+# Aquis mirrors listing-market holidays: https://www.aquis.eu/markets/market-information
+# Nordic cash equities, December 2026 only:
+# https://www.nasdaq.com/european-market-activity/trading-hours
+# https://live.euronext.com/en/resources/trading-hours-holidays
+NORDIC_CLOSED={"2026-12-24","2026-12-25","2026-12-31"}
+
 def nordic_holiday_hold(summary,now):
-    # Aquis Markets 2026 Trading Calendar (updated 25 Nov 2025).
-    # All four OTH Nordic markets closed 24 and 25 December 2026.
-    # Restrict to this verified window; no assumption about future calendars.
-    return (now.date().isoformat() in {"2026-12-25","2026-12-26","2026-12-27"}
+    # Keep the existing Dec 24 batch window. A definition-only file, a
+    # calendar date alone or a contradictory Nordic trade is not evidence.
+    refs=summary.get("verifiedTradeReferences")
+    return (now.utcoffset()==timedelta(0) and now.date().isoformat() in {"2026-12-25","2026-12-26","2026-12-27"}
             and summary.get("tradeDate")=="2026-12-24"
-            and summary.get("candidateListings")==0
-            and not any(summary.get(k,0) for k in ("invalidTimestamps","invalidPriceOrQuantity","conflictingTradeReferences","ambiguousLatestListings")))
+            and type(refs) is int and refs>0 and summary.get("candidateListings")==0
+            and summary.get("madridHolidayWitnesses")==refs and not summary.get("unresolvedTradeReferences")
+            and not summary.get("excludedTradeTypesOrVenues")
+            and not any(summary.get(k,0) for k in ("invalidTimestamps","invalidPriceOrQuantity","invalidReferences",
+                "conflictingTradeReferences","ambiguousLatestListings","blockedSecurityIds","nordicTradeReferences")))
 
 def project(rows,known,now):
     if now.tzinfo is None or now.utcoffset()!=timedelta(0):raise ValueError("UTC required")
@@ -44,6 +53,12 @@ def project(rows,known,now):
         seen.add(ident)
         trade=datetime.fromisoformat(r["tradeTime"]);pub=datetime.fromisoformat(r["publicationTime"])
         if trade.tzinfo is None or pub.tzinfo is None or str(trade.date())!=r["date"] or trade.date()>=now.date():raise ValueError("source date")
+        if trade.utcoffset()!=timedelta(0) or pub.utcoffset()!=timedelta(0):
+            raise ValueError("UTC timestamps required")
+        if r["date"]!=rows[0]["date"]:
+            raise ValueError("mixed trade dates")
+        if mic in EU_SPLIT_MICS["OTH"] and r["date"] in NORDIC_CLOSED:
+            raise ValueError("trade on closed Nordic session")
         if not trade<=pub<=now-timedelta(minutes=15):raise ValueError("publication timing")
         p=str(Decimal(r["price"]))
         if not re.fullmatch(r"\d{1,12}(?:\.\d{1,5})?",p) or Decimal(p)<=0:raise ValueError("price")
@@ -91,7 +106,10 @@ def collect_splits(mapping,known,now,fetch=acquire):
         try:
             raw=fetch(EU_FILES[split]);size=len(raw)
             quotes,summary=native_daily_candidates(raw,subset,known,now)
-            if split=="OTH":date=summary["tradeDate"]
+            if split=="OTH":
+                date=summary["tradeDate"]
+                if date in NORDIC_CLOSED and (quotes or summary.get("nordicTradeReferences")):
+                    raise ValueError("trade on closed Nordic session")
             elif summary["tradeDate"]!=date:raise ValueError("split session mismatch")
             if any(r["listingId"] in seen or r["mic"] not in mics for r in quotes):raise ValueError("split identity conflict")
             if split=="OTH" and not quotes:
