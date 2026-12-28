@@ -18,6 +18,27 @@ class PublicPagesTest(unittest.TestCase):
             self.assertLessEqual(feed.stat().st_size,1_499_000)
             doc=json.loads(feed.read_bytes())
             history=json.loads((out/"data/company-history-v1.json").read_bytes())
+            directory=json.loads((out/"data/company-directory-v1.json").read_bytes())
+            self.assertLessEqual((out/"data/company-history-v1.json").stat().st_size,1_499_000)
+            # Optional evidence may be omitted as one block to keep the reader limit.
+            if "sync" not in history:
+                if "coverage" in history:
+                    from datetime import datetime, timezone
+                    from company_history import sync_evidence
+                    registry=json.loads((out/"data/onboarding-registry.json").read_bytes())
+                    rows=sync_evidence(out/"data",directory,registry,history,datetime.now(timezone.utc))
+                    self.assertIsNotNone(rows)
+                    self.assertGreater(len(json.dumps(dict(history,sync=rows),separators=(",",":")))+1,1_499_000)
+            else:
+                self.assertEqual(set(history["sync"]),{c["id"] for c in directory["companies"]})
+                for company in directory["companies"]:
+                    row=history["sync"][company["id"]]
+                    if company["kind"]=="listed":
+                        self.assertNotIn("unlisted",row)
+                        self.assertLessEqual(set(row.get("primary",{})) | set(row.get("rotating",{})),
+                                             set(company["listingIds"]))
+                    else:
+                        self.assertFalse({"primary","rotating"} & row.keys())
             self.assertEqual(doc["schema"],1)
             for field in ("generation","payloadHash"):
                 self.assertEqual(doc[field],history[field])
