@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {validateCboe,cboeHtml} from "./cboe.mjs";
+import {readCboeResult,readCboe,validateCboe,cboeHtml} from "./cboe.mjs";
+import {scopeRows} from "./listing-scope.mjs";
 const now=Date.parse("2026-12-03T07:00:00Z");
 const inv=[{id:"A",mic:"XHEL",name:"Example",isin:"FI0009000681"}];
 const row={listingId:"A",isin:"FI0009000681",mic:"XHEL",currency:"EUR",executionMic:"CEUX",kind:"observed_ceux_clob_daily_ohlc",date:"2026-12-02",officialClose:false,open:"4.0000",high:"5.0000",low:"3.0000",close:"4.5000",eligibleTradeCount:50};
@@ -34,4 +35,42 @@ test("Friday verification bridges weekend and Monday within existing source-date
 test("ordinary weekday verification still expires after 30 hours",()=>{
  assert.equal(validateCboe(doc,inv,[],Date.parse("2026-12-04T12:25:00Z")).length,1);
  assert.deepEqual(validateCboe(doc,inv,[],Date.parse("2026-12-04T12:25:00.001Z")),[]);
+});
+
+const id="grid:XETR:ENR";
+const enr={...row,listingId:id,mic:"XETR",isin:"DE000ENER6Y0"};
+const inventory=[...inv,{id,mic:"XETR",isin:enr.isin,name:"Siemens Energy"}];
+function mock(data){
+ const bytes=new TextEncoder().encode(typeof data==="string"?data:JSON.stringify(data));
+ return {REFERENCES:{get:async()=>({size:bytes.length,arrayBuffer:async()=>bytes.buffer})}};
+}
+async function check(env,expected,at=now){
+ const result=await readCboeResult(env,inventory,[],at,id);
+ const visible=scopeRows(result.rows,id);
+ assert.equal(result.reason,expected);
+ assert.equal(visible.length,expected?0:1);
+ const html=cboeHtml(visible,{combined:1,universe:2,additional:1,baseline:0},result.reason);
+ assert.doesNotMatch(html,/Example|private_marker|FI0009000681|DE000ENER6Y0/);
+ assert.equal(html.includes('role="status"'),!!expected);
+ return html;
+}
+test("only a validated exact listing reaches the scoped display",async()=>{
+ assert.match(await check(mock({...doc,rows:[row,enr]}),null),/Siemens Energy/);
+ assert.match(await check(mock(doc),"absent"),/exact listing/);
+ assert.equal((await readCboe(mock(doc),inventory,[],now)).length,1);
+});
+test("alternate venue, invalid price and retained rows cannot replace the listing",async()=>{
+ for(const delta of [{mic:"XHEL"},{executionMic:"XETR"},{close:"0.0000"},{priceStatus:"retained"},{retained:true},{retained:"true"},{observationStatus:"retained"},{priceStatus:"unavailable"}]){
+  assert.match(await check(mock({...doc,rows:[row,{...enr,...delta}]}),"ineligible"),/did not pass/);
+ }
+ await check(mock({...doc,rows:[{...row,eligibleTradeCount:0}]}),"empty");
+});
+test("invalid aggregates remain distinct from age and read failures",async()=>{
+ for(const d of ["private_marker",{...doc,rows:[]},{...doc,rows:[row,row]},{...doc,source:"private_marker"}])
+  assert.match(await check(mock(d),"invalid"),/failed validation/);
+ await check(mock(doc),"expired",now+32*3600000);
+ await check({REFERENCES:{get:async()=>null}},"unavailable");
+ await check({REFERENCES:{get:async()=>{throw Error("private_marker")}}},"unavailable");
+ await check({CBOE_EOD_DISABLED:"true"},"disabled");
+ assert.doesNotMatch(cboeHtml([],{},"private_marker"),/private_marker/);
 });
