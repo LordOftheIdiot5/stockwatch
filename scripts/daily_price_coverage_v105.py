@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, date
 from pathlib import Path
@@ -269,6 +271,92 @@ def build(coverage, signals, health, entitlements, *, grid=None):
     return scorecard, recovery
 
 
+# Reuse the same signed-directory checks, input order and share-class rules as
+# the public price scope. The scan already runs Node for the inventory build.
+_DIRECTORY_JS = """
+import {readFileSync} from 'node:fs';
+import {universe} from './sw2/common-v2.js';
+import {priceFiles,priceScope} from './sw2/stockwatch-v2.js';
+const d = Object.fromEntries(Object.entries(priceFiles).map(([k,path]) =>
+    [k, JSON.parse(readFileSync(path, 'utf8'))]));
+const a = priceScope(d);
+if (!a || d.context.generated !== a.scannedAt) throw Error('Inconsistent directory snapshot');
+// A successful retrieval can mix several trade dates. Use the selected
+// observation's date, never the file generation, receipt or batch session.
+const sourceDates = {};
+let intradaySelected = 0;
+for (const row of universe(d)) {
+    const quote = row.c || row.ms;
+    if (!quote) continue;
+    if (row.c && row.c.sessionComplete === false) intradaySelected++;
+    const source = row.c ? 'Scan' : quote.src || 'Other end-of-day';
+    const counts = sourceDates[source] ??= {};
+    counts[quote.date] = (counts[quote.date] || 0) + 1;
+}
+console.log(JSON.stringify({
+    generation:a.generation, scannedAt:a.scannedAt, baseline:a.baseline,
+    gridAdded:a.gridAdded, onboarded:a.onboarded, scanned:a.scanned,
+    companies:a.companies, listed:a.listed, unlisted:a.unlisted,
+    pricedCompanies:a.pricedCompanies, noPricedClass:a.noPricedClass.length,
+    listings:a.listings, dated:a.dated, missing:a.missing.length, retained:a.retained,
+    intradaySelected, scanMissing:a.scanMissing, scanSelected:a.scanSelected, scanRetained:a.scanRetained,
+    otherSelected:a.otherSelected, otherRetained:a.retained-a.scanRetained,
+    filledElsewhere:a.filledElsewhere, sources:a.sources, dates:a.dates, sourceDates
+}));
+"""
+
+
+def directory_audit(score):
+    """Separate display coverage from the reviewed baseline and strict daily quality."""
+    try:
+        raw = subprocess.run(["node", "--input-type=module", "-e", _DIRECTORY_JS],
+                             cwd=ROOT, capture_output=True, check=True, timeout=30)
+        a = json.loads(raw.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        raise ValueError("Cannot verify complete price directory") from exc
+    pop = score["populations"]
+    expected = {
+        "scannedAt": score["generated"], "baseline": score["summary"]["listings"],
+        "scanned": pop["scanner"], "gridAdded": pop["gridAdditions"],
+        "onboarded": pop["onboardingExcluded"], "listings": pop["expandedDirectory"],
+    }
+    if any(a.get(k) != v for k, v in expected.items()):
+        raise ValueError("Price directory belongs to a different population or snapshot")
+    by_day = Counter()
+    for days in a["sourceDates"].values():
+        by_day.update(days)
+    if (a["listed"] + a["unlisted"] != a["companies"]
+            or a["pricedCompanies"] + a["noPricedClass"] != a["listed"]
+            or a["dated"] + a["missing"] != a["listings"]
+            or a["scanSelected"] + a["otherSelected"] != a["dated"]
+            or not 0 <= a["filledElsewhere"] <= a["scanMissing"] <= a["scanned"]
+            or not 0 <= a["scanRetained"] <= a["scanSelected"]
+            or not 0 <= a["otherRetained"] <= a["otherSelected"]
+            or sum(a["sources"].values()) != a["dated"]
+            or sum(a["dates"].values()) != a["dated"]
+            or by_day != a["dates"]
+            or {s: sum(v.values()) for s, v in a["sourceDates"].items()} != a["sources"]):
+        raise ValueError("Unreconciled price directory")
+    a["status"] = "reconciled"
+    a["missingInScannerAfterFallback"] = a["scanMissing"] - a["filledElsewhere"]
+    a["missingOutsideScanner"] = a["missing"] - a["missingInScannerAfterFallback"]
+    if a["missingOutsideScanner"] < 0:
+        raise ValueError("Inconsistent scanner gap counts")
+    a["notice"] = ("Listed companies count once if any class has a dated price. "
+                   "Unlisted companies are excluded. Retained, intraday and share-class readings can "
+                   "be stale. These counts do not certify a daily close.")
+    return a
+
+
+def attach_directory(score):
+    try:
+        score["directory"] = directory_audit(score)
+    except ValueError:
+        # Never present incomplete evidence as zero or erase the original V105 audit.
+        score["directory"] = {"status": "unavailable", "notice": "Could not reconcile all directory inputs."}
+        print("V105 directory audit unavailable. Check the signed directory and price snapshots.", file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "data/daily-price-coverage-v105.json")
@@ -283,6 +371,7 @@ def main():
         read("scripts/source_entitlements_v102.json"),
         grid=read("data/grid-listing-expansion-v1.json") if (ROOT/"data/grid-listing-expansion-v1.json").is_file() else None
     )
+    attach_directory(summary)
     for path, obj in ((args.out, summary), (args.queue, queue)):
         path.parent.mkdir(parents=True, exist_ok=True)
         temp = path.with_suffix(".tmp")

@@ -14,6 +14,15 @@ def row(exchange, day, pct, volume=100, status="reported"):
 
 
 class VenueCompletedDate(unittest.TestCase):
+    def test_madrid_half_day_keeps_the_buffer_and_legacy_cutoff(self):
+        for day in (24, 31):
+            at = datetime(2026, 12, day, 13, 10, tzinfo=timezone.utc)
+            self.assertLess(venue_completed_date("MCE", at.replace(minute=9)), at.date().isoformat())
+            self.assertEqual(venue_completed_date("MCE", at), at.date().isoformat())
+            self.assertLess(venue_completed_date("MCE", at, calendar="cash-dec2026-jan2027-v2"),
+                            at.date().isoformat())
+            self.assertLess(venue_completed_date("Vienna", at), at.date().isoformat())
+
     def test_after_european_close_same_day(self):
         now = datetime(2026, 12, 14, 17, 7, tzinfo=timezone.utc)  # Monday
         self.assertEqual(venue_completed_date("Stockholm", now), "2026-12-14")

@@ -141,11 +141,21 @@ def verified_put(client,raw,key,metadata,content_type):
 def archive_dataset(client,kind,obj,day):
     if not dated(day) or kind not in {"eurostat-roro","scanner-observations",*OFFICIAL_FILES}:
         raise ValueError("Invalid archive partition")
+    scanner = kind == "scanner-observations"
+    if scanner:
+        records = obj.get("records")
+        if (obj.get("observationDate") != day or not isinstance(records,list)
+                or not 0 < len(records) <= 1_000_000
+                or any(not isinstance(r,dict) or r.get("date") != day for r in records)):
+            raise ValueError("Invalid scanner partition")
     raw=payload(obj)
     digest=hashlib.sha256(raw).hexdigest()
     key=f"observations/{kind}/{day}/{digest}.json"
     status=verified_put(client,raw,key,{"type":kind,"publicpublication":"false"},"application/json")
-    return {"dataset":kind,"day":day,"storageStatus":status,"readbackVerified":True,"bytes":len(raw),"publicPublication":False}
+    result = {"dataset":kind,"day":day,"storageStatus":status,"readbackVerified":True,"bytes":len(raw),"publicPublication":False}
+    if scanner:
+        result["records"] = len(records)
+    return result
 
 # Only the already published, individually reviewed official index feeds.
 INDEX_FILES={

@@ -9,6 +9,18 @@ from price_evidence import build, age_bucket
 NOW = datetime(2026,11,21,2,tzinfo=timezone.utc)
 
 class PriceEvidenceTests(unittest.TestCase):
+    def test_price5_replay_uses_original_scan_calendar(self):
+        import price_freshness as freshness
+        at = datetime(2026, 12, 28, 9, tzinfo=timezone.utc)
+        row = dict(ticker="A", exchange="Prague", date="2026-12-23",
+                   close=100, changePct=1, volume=30, priceStatus="reported")
+        for version, expected in (("cash-dec2026-v1", "25"), ("cash-dec2026-jan2027-v2", "25"),
+                                  ("cash-dec2026-jan2027-v3", "23")):
+            snap = dict(venueCalendar=version, companies=[row])
+            out = build(snap, {"tickers": [{"ticker": "A"}]}, at)
+            self.assertEqual(out["comparisonDate"], "2026-12-" + expected)
+        self.assertEqual(freshness.CALENDAR_VERSION, "cash-dec2026-jan2027-v3")
+
     def test_retained_same_date_remains_unconfirmed(self):
         rows = [
           {"ticker":"A","exchange":"Oslo","close":100,"changePct":2,"volume":50,"date":"2026-11-20","priceStatus":"retained"},

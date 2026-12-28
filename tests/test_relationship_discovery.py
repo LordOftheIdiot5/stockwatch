@@ -298,4 +298,82 @@ class PrivateCommercialTests(unittest.TestCase):
         self.assertNotIn("counterparty",cadeler)
         self.assertNotIn("Cadeler",str(cadeler))
 
+    def evidence(self, *, a=None, b=None, title="Customer order", second=True, duplicate=False,
+                 compiled="2026-12-28", entities=None, extra=(), omit=False):
+        buyer = dict(self.company,id="B.OL",name="B",listingIds=["B.OL"],isin=None)
+        other = dict(self.notice,id="n2",ticker="B.OL",sourceIssuer="B",name="B",
+                     url="https://newsweb.oslobors.no/message/123457",headline=title)
+        edge = {"id":"a","from":"a","to":"b","type":"supply_contract","eventId":"e","independentDisclosure":True,
+                "sourceUrl":self.notice["url"],"sourceLocator":"p1","status":"reported_order",
+                "disclosedOn":"2026-12-28","reviewedOn":"2026-12-28","amount":None,
+                "actualCashFlow":False,"evidenceStatus":"issuer_disclosed"}
+        edges = [dict(edge,**(a or {}))]
+        if omit:
+            edges[0].pop("sourceLocator")
+        if second:
+            edges.append(dict(dict(edge,id="b",sourceUrl=other["url"]),**(b or {})))
+        if duplicate:
+            edges.append(dict(edges[0],id="repeat"))
+        graph = dict(schemaVersion=1,compiledOn=compiled,relationships=edges,
+                     entities=[dict(id="a",name="A",listingId="A.OL",aliases=["A"]),
+                               dict(dict(id="b",name="B",listingId="B.OL",aliases=["B"]),**(entities or {}))])
+        before = copy.deepcopy(graph)
+        result = d.commercial_evidence([self.company,buyer],[self.notice,other,*extra],graph,"2026-12-28")
+        self.assertEqual(graph,before)
+        self.assertEqual(sum(v for k,v in result.items() if k not in ("issuers","notices")),2)
+        return result
+
+    def test_bilateral_support_requires_independent_matching_parties(self):
+        self.assertEqual(self.evidence()["supported"],1)
+        self.assertEqual(self.evidence()["corroborating"],1)
+        self.assertEqual(self.evidence()["duplicate"],0)
+        self.assertEqual(self.evidence(second=False)["missing"],2)
+        self.assertEqual(self.evidence(entities=dict(listingId="unknown"))["ambiguous"],2)
+        self.assertEqual(self.evidence(b={"from":"b","to":"a"})["conflicting"],2)
+        self.assertEqual(self.evidence(duplicate=True)["duplicate"],1)
+        self.assertEqual(self.evidence(title=self.notice["headline"])["duplicate"],2)
+        for delta in (dict(sourceLocator=" "),dict(sourceLocator=""),dict(independentDisclosure=False),dict(eventId=None),dict(reviewRequired=True),
+                      dict(conditional=True),dict(indirect=True),dict(fromRole="customer"),
+                      dict(status="conditional_commitment"),dict(disclosedOn="2026-12-27")):
+            self.assertEqual(self.evidence(a=delta)["supported"],0)
+        self.assertEqual(self.evidence(compiled="2026-12-29")["future"],2)
+        self.assertEqual(self.evidence(omit=True)["missing"],2)
+
+    def test_unnamed_buyer_remains_unknown(self):
+        self.notice["headline"] = "Service contract with undisclosed customer"
+        self.assertEqual(self.evidence(second=False)["supported"],0)
+
+    def test_event_conflicts_and_later_repetitions(self):
+        amount = dict(value=100,currency="USD",comparison="exact_reported",basis="contract")
+        self.assertEqual(self.evidence(a=dict(amount=amount),b=dict(amount=dict(amount,value=200)))["conflicting"],2)
+        self.assertEqual(self.evidence(a=dict(eventOn="2026-12-26"),b=dict(eventOn="2026-12-27"))["conflicting"],2)
+        for field in ("published","available"):
+            later = dict(self.notice,headline="Customer order",**{field:"2026-12-29T00:00:00Z"})
+            self.assertEqual(self.evidence(extra=[later])["supported"],1)
+
+    def test_financing_is_not_repayment(self):
+        self.notice["headline"] = "New credit facility"
+        finance = dict(type="financing",status="reported_financing")
+        self.assertEqual(self.evidence(a=finance,b=finance,title="Loan financing")["supported"],1)
+        self.assertEqual(self.evidence(a=finance,b=finance,title="Bond redemption")["conflicting"],1)
+        repayment = dict(type="debt_repayment",status="reported_repayment")
+        self.assertEqual(self.evidence(a=repayment,b=repayment,title="Bond redemption")["supported"],0)
+
+    def test_reconcile_every_issuer_without_publishing(self):
+        def load(path):
+            return json.loads((d.ROOT/"data"/path).read_bytes())
+        companies = load("company-directory-v1.json")["companies"]
+        listings = load("listing-coverage-v1.json")["records"]
+        graph = load("company-relationships.json")
+        rows = list(d.archived_items(d.ROOT))
+        def replay(items):
+            return d.commercial_evidence(companies,items,graph,"2026-12-28",listings=listings)
+        result = replay(rows)
+        self.assertEqual(result,replay(reversed(rows)))
+        self.assertEqual(result["issuers"],len(companies))
+        self.assertTrue(all(type(x) is int and x >= 0 for x in result.values()))
+        if load("news-store/index.json")["generated"]=="2026-12-28T18:00:28+00:00" and graph["compiledOn"]=="2026-12-16":
+            self.assertEqual((result["notices"],result["missing"],result["supported"]),(21,21,0))
+
+
 if __name__=="__main__":unittest.main()

@@ -7,6 +7,40 @@ from price_freshness import coverage, coverage_date, completed_quality, pair_com
 
 
 class YearEndCalendar(unittest.TestCase):
+    def test_price5_reviewed_prior_dates_and_guards(self):
+        from price_freshness import previous_session, valid_move, session_day
+        day = datetime(2026, 12, 28).date()
+        for venue, prior in (("Vienna", 23), ("Prague", 23), ("Swiss", 23), ("MCE", 24), ("NSE", 24)):
+            with self.subTest(venue=venue):
+                previous = day.replace(day=prior)
+                self.assertEqual(previous_session(venue, day), previous)
+                self.assertFalse(session_day(venue, day.replace(day=25)))
+                self.assertEqual(session_day(venue, day.replace(day=31)), prior == 24)
+                current = dict(date=day.isoformat())
+                good = dict(date=previous.isoformat(), volume=20)
+                self.assertTrue(valid_move([good, current], venue))
+                for bad in (dict(volume=0), dict(sessionComplete=False), dict(priceStatus="retained"),
+                            dict(date="2026-12-25"), dict(date="2026-12-22")):
+                    self.assertFalse(valid_move([good | bad, current], venue))
+
+    def test_price5_missing_bar_and_unknown_exchange(self):
+        from price_freshness import valid_move, previous_session
+        day = datetime(2026, 12, 28).date()
+        self.assertEqual(previous_session("Unknown", day), day.replace(day=25))
+        self.assertFalse(valid_move([dict(date=day.isoformat())], "Vienna"))
+        self.assertFalse(valid_move([], "MCE"))
+
+    def test_price5_january_is_venue_specific(self):
+        from price_freshness import previous_session, session_day
+        jan = datetime(2027, 1, 1).date()
+        for venue in ("MCE", "Prague", "Swiss"):
+            self.assertFalse(session_day(venue, jan))
+            self.assertTrue(session_day(venue, jan.replace(day=6)))
+        self.assertTrue(session_day("NSE", jan))
+        self.assertEqual(previous_session("NSE", jan.replace(day=27)), jan.replace(day=25))
+        self.assertTrue(session_day("MCE", jan.replace(day=26)))
+        self.assertTrue(session_day("Swiss", jan.replace(year=2026)))
+
     def test_year_end_crosses_month_without_exporting_rules(self):
         from price_freshness import venue_completed_date, previous_session, session_day
         at=datetime(2027,1,1,23,tzinfo=timezone.utc)

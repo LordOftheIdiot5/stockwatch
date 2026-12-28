@@ -18,6 +18,76 @@ def read(path):
 
 
 class TestDailyPriceCoverageV105(unittest.TestCase):
+    def test_directory_audit_includes_ui_sources_without_changing_baseline(self):
+        import daily_price_coverage_v105 as audit
+        score, queue = build(self.coverage, self.signals, self.health, self.rights,
+                             grid=read("data/grid-listing-expansion-v1.json"))
+        before = copy.deepcopy(score)
+        a = audit.directory_audit(score)
+        self.assertEqual(score, before)
+        self.assertEqual(queue["totalListings"], a["baseline"])
+        self.assertEqual(a["listings"], a["baseline"] + a["gridAdded"] + a["onboarded"])
+        self.assertEqual(a["scanned"], len(self.signals["companies"]))
+        self.assertEqual(a["scanSelected"] + a["otherSelected"], a["dated"])
+        self.assertEqual(a["scanRetained"] + a["otherRetained"], a["retained"])
+        self.assertEqual(a["pricedCompanies"] + a["noPricedClass"], a["listed"])
+        self.assertEqual(a["companies"], a["listed"] + a["unlisted"])
+        self.assertEqual(a["missingOutsideScanner"] + a["missingInScannerAfterFallback"], a["missing"])
+        self.assertTrue(all(isinstance(v, int) for v in a["sources"].values()))
+        if a["scannedAt"] == "2026-12-28T17:58:57+00:00":
+            self.assertEqual([a[k] for k in ("listings", "dated", "retained", "scanned",
+                              "scanSelected", "scanMissing", "filledElsewhere", "listed",
+                              "pricedCompanies", "unlisted")],
+                             [560, 548, 318, 178, 173, 5, 2, 536, 525, 25])
+            self.assertEqual(a["sources"]["Share class"], 8)
+            self.assertEqual((a["missingInScannerAfterFallback"], a["missingOutsideScanner"]), (3, 9))
+
+    def test_mixed_nordic_dates_keep_selected_observation_day(self):
+        import daily_price_coverage_v105 as audit
+        from unittest.mock import patch
+        score, _ = build(self.coverage, self.signals, self.health, self.rights,
+                         grid=read("data/grid-listing-expansion-v1.json"))
+        sample = """
+        // Isolate fifteen Nordic listings outside the scanner and A/B feed.
+        for (const k of ['ms','en','us','no','as','ca','hr','ni','cb']) d[k].rows=[];
+        d.cb.retained=[];
+        d.context.shareClasses=[];
+        d.no.session='2026-12-28';
+        const scanIds=new Set(d.signals.companies.map(c=>c.ticker));
+        const pool=universe(d).filter(u=>!scanIds.has(u.id));
+        for (const [mic,currency,date,n] of [['XSTO','SEK','2026-12-28',10],['XHEL','EUR','2026-12-23',5]]) {
+            for (const r of pool.filter(u=>u.mic===mic).slice(0,n))
+                d.no.rows.push({listingId:r.id,mic,currency,date,close:1});
+        }
+        """
+        altered = audit._DIRECTORY_JS.replace("const a = priceScope(d);", sample + "const a = priceScope(d);")
+        with patch.object(audit, "_DIRECTORY_JS", altered):
+            a = audit.directory_audit(score)
+        self.assertEqual(a["otherSelected"], 15)
+        self.assertEqual(a["sourceDates"]["EODHD"], {"2026-12-28": 10, "2026-12-23": 5})
+        self.assertEqual(a["otherRetained"], 0)
+
+    def test_directory_audit_refuses_mixed_inputs(self):
+        import daily_price_coverage_v105 as audit
+        from unittest.mock import patch
+        score, _ = build(self.coverage, self.signals, self.health, self.rights,
+                         grid=read("data/grid-listing-expansion-v1.json"))
+        with self.assertRaises(ValueError):
+            audit.directory_audit(dict(score, generated="2000-01-01T00:00:00Z"))
+        with patch.object(audit, "directory_audit", side_effect=ValueError("fixture")):
+            audit.attach_directory(score)
+        self.assertEqual(score["directory"]["status"], "unavailable")
+        self.assertNotIn("dated", score["directory"])
+        self.assertEqual(score["summary"]["listings"], len(self.coverage["records"]))
+        for change in ("d.onboard.signed=false", "d.issuersV1.generation++",
+                       "d.context.generated='bad'", "delete d.cb",
+                       "d.watch.tickers.pop()", "d.signals.companies.pop()"):
+            altered = audit._DIRECTORY_JS.replace("const a = priceScope(d);",
+                                                   change + "; const a = priceScope(d);")
+            with self.subTest(change=change), patch.object(audit, "_DIRECTORY_JS", altered):
+                with self.assertRaises(ValueError):
+                    audit.directory_audit(score)
+
     @classmethod
     def setUpClass(cls):
         cls.coverage = read("data/listing-coverage-v1.json")

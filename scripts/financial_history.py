@@ -552,6 +552,120 @@ def esef_history_coverage(*, as_of, statements):
     return counts
 
 
+def _sec_stamp(value):
+    from datetime import datetime
+    if not isinstance(value, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|\+00:00)", value):
+        raise ValueError("Invalid SEC observation")
+    return datetime.fromisoformat(value)
+
+
+def _sec_periods(cik, records, observed):
+    """Retain accession boundaries. A later filing can restate an older year."""
+    versions = defaultdict(set)
+    statements = defaultdict(set)
+    revised = set()
+    accessions = {}
+    for key, row in records.items():
+        form = row["form"]
+        if form not in ("10-Q", "10-Q/A", "10-K", "20-F", "40-F", "10-K/A", "20-F/A", "40-F/A"):
+            raise ValueError("Unsupported form")
+        tag, acc, filed = row["tag"], row["accession"], row["filed"]
+        start, end = row["start"], row["end"]
+        if (not isinstance(acc, str) or not re.fullmatch(r"[0-9]{10}-[0-9]{2}-[0-9]{6}", acc)
+                or not day(filed) or not day(end) or not end <= filed <= observed
+                or row["sourceUrl"] != f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{acc}-index.htm"
+                or accessions.setdefault(acc, (form, filed)) != (form, filed)):
+            raise ValueError("Unverified filing")
+        if form in ("10-Q", "10-Q/A"):
+            continue
+        if form.endswith("/A"):
+            revised.add(end)
+            continue
+        if tag not in ("NetIncomeLoss", "Assets"):
+            continue
+        if (row["unit"] != "USD" or type(row["value"]) not in (int, float) or not _number(row["value"])
+                or key != "|".join((tag, "USD", start or "", end, acc))):
+            raise ValueError("Invalid SEC fact")
+        if tag == "NetIncomeLoss":
+            if not day(start) or start > end:
+                raise ValueError("Invalid duration")
+            if not 350 <= (date.fromisoformat(end) - date.fromisoformat(start)).days + 1 <= 380:
+                continue
+        elif start is not None:
+            raise ValueError("Expected instant assets")
+        versions[end, tag].add((start, row["value"]))
+        statements[acc, end].add(tag)
+
+    conflict = {end for (end, _), values in versions.items() if len(values) > 1}
+    complete = defaultdict(list)
+    periods = set()
+    for (acc, end), tags in statements.items():
+        if len(tags) != 2 or end in conflict or end in revised:
+            continue
+        start, _ = next(iter(versions[end, "NetIncomeLoss"]))
+        complete[acc].append((date.fromisoformat(end), date.fromisoformat(start)))
+        periods.add(end)
+    pairs = set()
+    for years in complete.values():
+        years.sort()
+        for (prior, _), (current, start) in zip(years, years[1:]):
+            if start - prior == timedelta(days=1):
+                pairs.add((prior, current))
+    return dict(periods=len(periods), facts=2 * len(periods), pairs=len(pairs),
+                conflicts=len(conflict), revised=len(revised),
+                withheld=len(({end for end, _ in versions} | revised) - periods))
+
+
+def sec_annual_coverage(*, as_of, index, documents):
+    """Aggregate SEC comparisons observable by end of UTC day, never backdated.
+
+    The retained shard has one observation time. Even a same-accession pair
+    supplies no evidence of a separate local observation in the earlier year.
+    Counts measure tagged disclosures, not economic comparability or growth.
+    """
+    if (not day(as_of) or not isinstance(index, dict) or type(index.get("schemaVersion")) is not int
+            or index["schemaVersion"] != 1 or not isinstance(index.get("issuers"), dict)
+            or not index["issuers"] or index.get("sourceUrl") !=
+            "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"):
+        raise ValueError("Invalid SEC index")
+    attempted = _sec_stamp(index["lastAttempt"])
+    counts = dict.fromkeys(("issuers", "periods", "facts", "pairs", "issuers_with_pairs",
+                            "withheld", "conflicts", "revised", "unavailable", "earlier_observations"), 0)
+    claims = defaultdict(set)
+    for cik, meta in index["issuers"].items():
+        if isinstance(meta, dict) and isinstance(meta.get("listingIds"), list):
+            for lid in meta["listingIds"]:
+                if _text(lid):
+                    claims[lid].add(cik)
+    for cik, meta in index["issuers"].items():
+        try:
+            if (not isinstance(cik, str) or not re.fullmatch("[0-9]{10}", cik) or not int(cik)
+                    or not isinstance(meta, dict) or meta["status"] != "ok"
+                    or meta["path"] != f"data/sec-companyfacts/{cik}.json"):
+                raise ValueError("Invalid issuer")
+            ids = meta["listingIds"]
+            if (not isinstance(ids, list) or not ids or any(not _text(k) or claims[k] != {cik} for k in ids)
+                    or len(ids) != len(set(ids))):
+                raise ValueError("Ambiguous issuer")
+            doc = documents[cik]
+            observed = _sec_stamp(meta["lastSuccess"])
+            if (doc["cik"] != cik or doc["taxonomy"] != "us-gaap" or doc["lastSuccess"] != meta["lastSuccess"]
+                    or observed > attempted or attempted.date().isoformat() > as_of
+                    or not isinstance(doc["records"], dict) or type(meta["records"]) is not int
+                    or not 0 < meta["records"] == len(doc["records"])):
+                raise ValueError("Unverified shard")
+            result = _sec_periods(cik, doc["records"], observed.date().isoformat())
+        except (KeyError, TypeError, ValueError, OverflowError):
+            counts["unavailable"] += 1
+            continue
+        counts["issuers"] += 1
+        counts["issuers_with_pairs"] += int(result["pairs"] > 0)
+        for k, n in result.items():
+            counts[k] += n
+    return counts
+
+
 def build(root, db_path, reviewed=None, observed_at=None):
     root=Path(root).resolve();db_path=Path(db_path).resolve()
     if db_path==root or root in db_path.parents:raise ValueError("warehouse must remain outside repository")

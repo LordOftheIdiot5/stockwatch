@@ -29,7 +29,9 @@ def price_quality(row, target):
 
 SESSION_BASIS = "venue-majority-v1"
 DECEMBER_VERSION = "cash-dec2026-v1"
-CALENDAR_VERSION = "cash-dec2026-jan2027-v2"
+YEAR_END_VERSION = "cash-dec2026-jan2027-v2"
+CALENDAR_VERSION = "cash-dec2026-jan2027-v3"
+YEAR_END_VERSIONS = (YEAR_END_VERSION, CALENDAR_VERSION)
 PAIR_VENUES = {"ST":"Stockholm", "OL":"Oslo", "CO":"Copenhagen", "HE":"Helsinki"}
 # Reviewed regular cash-equity sessions only. Never extend these dates to
 # another year, a derivatives market or another venue in the same country.
@@ -76,13 +78,30 @@ YEAR_END_CUTOFF = {
     ("Frankfurt",date(2026,12,30)):(15,0), ("Stockholm",date(2027,1,5)):(13,30),
 }
 
+# PRICE5: keep the two previously published calendars immutable for replay.
+# Vienna: https://www.wienerborse.at/en/trading/trading-information/trading-calendar/
+# Prague: https://www.pse.cz/userfiles/related_documents/en/Kalendar-obchodnich-dnu-2026-Trading-callendar-2026.pdf
+# https://www.pse.cz/en/trading/trading-information/trading-calendar
+# SIX: https://www.six-group.com/en/products-services/the-swiss-stock-exchange/trading/download-center.html (2026 and 2027 trading calendars)
+# Spain: https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html
+# India: https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf
+# https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf
+ADDITIONAL_CLOSURES = {
+    (2026, 12): {"Vienna": {24, 25, 31}, "Prague": {24, 25, 31}, "Swiss": {24, 25, 31},
+                 "MCE": {25}, "NSE": {25}},
+    (2027, 1): {"Prague": {1}, "Swiss": {1}, "MCE": {1}, "NSE": {26}},
+}
+# BME closes at 14:00 CET. Preserve a 10-minute processing margin.
+# Vienna Dec 30 starts its closing auction at 14:15, not a verified end time.
+ADDITIONAL_CUTOFF = {("MCE", date(2026, 12, d)): (14, 10) for d in (24, 31)}
+
 
 def _calendar_version(calendar):
     if calendar is True:
         return CALENDAR_VERSION
     if calendar is False:
         return None
-    if calendar not in (DECEMBER_VERSION,CALENDAR_VERSION):
+    if calendar not in (DECEMBER_VERSION, *YEAR_END_VERSIONS):
         raise ValueError("Unknown venue calendar version")
     return calendar
 
@@ -91,12 +110,16 @@ def session_day(exchange, day, *, calendar=True):
     version = _calendar_version(calendar)
     if day.weekday()>=5:
         return False
+    if version == CALENDAR_VERSION:
+        closures = ADDITIONAL_CLOSURES.get((day.year, day.month), {})
+        if day.day in closures.get(exchange, ()):
+            return False
     if version and (day.year, day.month)==(2026,12):
         if day.day in CLOSED_DAYS.get(exchange, ()):
             return False
-        if version==CALENDAR_VERSION and day.day in DECEMBER_ADDITIONS.get(exchange, ()):
+        if version in YEAR_END_VERSIONS and day.day in DECEMBER_ADDITIONS.get(exchange, ()):
             return False
-    if version==CALENDAR_VERSION and (day.year, day.month)==(2027,1):
+    if version in YEAR_END_VERSIONS and (day.year, day.month)==(2027,1):
         return day.day not in JANUARY_CLOSED.get(exchange, ())
     return True
 
@@ -131,7 +154,7 @@ def calendar_span(version):
     version = _calendar_version(version)
     if version == DECEMBER_VERSION:
         return "December 2026"
-    if version == CALENDAR_VERSION:
+    if version in YEAR_END_VERSIONS:
         return "December 2026 and January 2027"
     return ""
 
@@ -253,6 +276,8 @@ def direct_comparison(row,target,at):
 
 
 def valid_move(bars,exchange):
+    if len(bars) < 2:
+        return False
     latest,prior=bars[-1],bars[-2]
     day=date.fromisoformat(latest["date"])
     return (session_day(exchange,day) and previous_session(exchange,day).isoformat()==prior["date"]
@@ -309,8 +334,10 @@ def venue_completed_date(exchange, now, *, calendar=True):
     day = local.date()
     if calendar and (day.year,day.month)==(2026,12):
         hour,minute=EARLY_CUTOFF.get((exchange,day.day),(hour,minute))
-    if version == CALENDAR_VERSION:
+    if version in YEAR_END_VERSIONS:
         hour,minute=YEAR_END_CUTOFF.get((exchange,day),(hour,minute))
+    if version == CALENDAR_VERSION:
+        hour,minute=ADDITIONAL_CUTOFF.get((exchange,day),(hour,minute))
     if (local.hour, local.minute) < (hour, minute):
         day -= timedelta(days=1)
     while not session_day(exchange,day,calendar=calendar):
