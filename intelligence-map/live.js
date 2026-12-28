@@ -167,6 +167,45 @@
     data.directory = {ids, total:companies.size, unlisted, generation:d.generation};
   }
 
+  // Match economic models only after the signed directory and registry agree.
+  // Titles can differ from the legal name. These are explicit ID/title pairs,
+  // never a general rule that strips legal endings or share-class suffixes.
+  function operatingEvidence(data, d, raw, doc) {
+    const eligible = o => o && !['private','privateLead','restricted','pending','unverified','candidate',
+      'needsReview','reviewRequired','reviewOnly','held'].some(k => o[k]) &&
+      o.approved !== false && o.reviewed !== false && o.public !== false &&
+      (!o.visibility || o.visibility === 'public') && (!o.reviewStatus || o.reviewStatus === 'approved') &&
+      (!o.publicationStatus || o.publicationStatus === 'published');
+    if (!data.directory || !eligible(d) || !eligible(raw)) return;
+    data.operators ??= new Map(d.companies.filter(eligible).map(c => [c.id, c]));
+    // This optional input must not delay the globe or the historical directory.
+    const shape = (row, fields) => row && typeof row === 'object' && !Array.isArray(row) &&
+      Object.keys(row).length === fields.length && fields.every(k => Object.hasOwn(row,k));
+    const text = s => typeof s === 'string' && s.trim() && s.length <= 240;
+    if (!shape(doc,['schema','generated','source','notice','energy_link','companies']) ||
+        doc.schema !== 'nordl.stockwatch.company-economic-segments.v1' ||
+        typeof doc.generated !== 'string' || !DAY.test(doc.generated) || !Number.isFinite(Date.parse(doc.generated)) ||
+        new Date(doc.generated).toISOString().slice(0,10) !== doc.generated || Date.parse(doc.generated) > Date.now() ||
+        doc.source !== 'Nordl industry mapping, mirrored from energy models/economics/companies.json (schema nordl.economics.companies.v1)' ||
+        !doc.companies || typeof doc.companies !== 'object' || Array.isArray(doc.companies)) return;
+    const titles = new Map([
+      ['registry:XOSL:BBG00K64JXC4',['ELKEM ASA','Elkem']],
+      ['registry:XSTO:BBG000BGD8Q1',['SSAB AB - B SHARES','SSAB']]
+    ]);
+    data.segments = new Map();
+    for (const [id, row] of Object.entries(doc.companies)) {
+      const company = data.operators.get(id), pair = titles.get(id);
+      if (!company || !shape(row,['name','segments','gaps']) ||
+          (company.name !== row.name && !(pair && company.name === pair[0] && row.name === pair[1])) ||
+          !Array.isArray(row.gaps) || !row.gaps.every(text) || !Array.isArray(row.segments) || !row.segments.length) continue;
+      const fields = ['segment','model','label','industry','unit','status'];
+      if (!row.segments.every(s => shape(s,fields) && fields.every(k => text(s[k])) &&
+          ['ready','partial','blocked'].includes(s.status)) ||
+          new Set(row.segments.map(s => s.segment)).size !== row.segments.length) continue;
+      data.segments.set(id,{...row, date:doc.generated});
+    }
+  }
+
   // This public feed carries reviewed disclosures. Never infer the absence
   // of a holding from a missing row or draw a private lead as a transaction.
   function disclosures(data, graph) {
@@ -332,6 +371,13 @@
     if (pair) window.NORDL_REGISTRY_LIVE = pair.parsed;
     window.NORDL_SYNC_MAP = data => {
       if (pair && r[4]) directory(data, r[4], pair.parsed, pair.raw);
+      if (data.directory && document.getElementById?.('companyLens')) {
+        operatingEvidence(data, r[4], pair.raw, null);
+        get('company-economic-segments-v1.json').then(doc => {
+          operatingEvidence(data, r[4], pair.raw, doc);
+          document.dispatchEvent(new Event('nordl-segments-ready'));
+        }).catch(() => { /* Keep the issuer's unavailable state. */ });
+      }
       if (r[5]) disclosures(data, r[5]);
       if (r[6]) groupEvidence(data, r[6]);
     };

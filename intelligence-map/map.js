@@ -150,6 +150,32 @@ function companyExamples(){
  box.innerHTML=samples.length?'<span>Explore</span>'+samples.map(e=>`<button type="button" data-select="${esc(e.key)}">${esc(e.id==='spacex'?'SpaceX':e.name)}</button>`).join(''):'';
 }
 companyExamples();
+// The venue anchor and operating evidence have different provenance. Neither
+// operator records nor industry benchmarks become graph edges or map points.
+function operatingPanel(record){
+ const issuer=DATA.operators?.get(record?.company);
+ if(!issuer)return '<small class="operations-missing">Operating evidence unavailable for this identity.</small>';
+ return `<section class="ops" aria-label="Operating evidence">
+   <div id="issuerSites" data-company="${esc(issuer.id)}"><small>Historical facility evidence unavailable.</small></div>
+   <div id="issuerSegments">${industryModels(issuer.id)}</div></section>`;
+}
+function industryModels(id){
+ const entry=DATA.segments?.get(id);
+ const label={ready:'Available',partial:'Partial',blocked:'Blocked'};
+ return entry?`<details class="ops-models">
+    <summary>Industry benchmarks · ${entry.segments.length}</summary>
+    <p>Nordl Energy · <time datetime="${entry.date}">${entry.date}</time>. Industry context only. No company volumes, costs or results.</p>
+    ${entry.segments.map(s=>`<article><b>${esc(s.segment)}</b><span data-model-status="${s.status}">${label[s.status]}</span><small>${esc(s.label)} · ${esc(s.unit)}</small></article>`).join('')}
+    ${entry.gaps.map(gap=>`<p>${esc(gap)}</p>`).join('')}
+    <a href="/data/company-economic-segments-v1.json" target="_blank" rel="noopener noreferrer">Source mapping ↗</a>
+   </details>`:`<small>${DATA.segments?'No verified industry mapping here.':'Industry evidence unavailable.'}</small>`;
+}
+function refreshOperations(){
+ // A late optional response must not replace the site controls or steal focus.
+ const current=$('issuerSegments');
+ if(current&&!HOME&&!missingCompany)current.innerHTML=industryModels(byId.get(state.selected)?.company);
+}
+document.addEventListener('nordl-segments-ready',refreshOperations);
 function companyLens(r){
  const box=$('companyLens');
  if(HOME||!box)return;
@@ -176,7 +202,8 @@ function companyLens(r){
    `<span>${all.length?'No reported links match these filters.':DATA.groupEvidence?.has(r.id)?'No other reported links. Subsidiaries are shown separately.':'No commercial or investment links in this dataset.'}</span>`;
  box.innerHTML=`<strong>${esc(r.name)}</strong><small>${esc(place)}</small>${all.length?rolePicker(r,all):''}
    <div class="lens-counts" ${all.length?'':'hidden'}><b>${list.length} of ${linkCount(all)}</b><span id="lensSources">${linkSources(list)}</span><span>${incoming} incoming</span><span>${list.length-incoming} outgoing</span></div>
-   ${summary}${groupPanel(r)}${all.length&&(state.flowScope!=='focus'||list.length!==all.length)?'<button id="isolateIssuer" type="button">Show all links for this company</button>':''}`;
+   ${summary}${groupPanel(r)}${operatingPanel(r)}${all.length&&(state.flowScope!=='focus'||list.length!==all.length)?'<button id="isolateIssuer" type="button">Show all links for this company</button>':''}`;
+ window.NORDL_SHOW_SITES?.();
  if($('issuerRole'))$('issuerRole').onchange=event=>{
    const role=event.target.value;
    focusIssuer();

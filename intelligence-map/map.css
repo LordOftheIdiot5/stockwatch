@@ -176,3 +176,15 @@ body.intel.nordl-simple .mapwrap.globe-mode{height:clamp(420px,55vh,700px)}
 #mapLoadNotice{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:12px;padding:12px;color:#ffddab;background:#31281c;border:1px solid #ffca7e;border-radius:8px}
 #mapLoadNotice button{border:0;cursor:pointer;background:#ffddab;color:#191510;padding:8px 14px;border-radius:6px;min-height:44px}
 .map-unavailable :is(.toolbar,.summary,.layout,.work,.v8-ledger,#inspector,.mapwrap,#companyLens,#examples,.searchwrap,.bottom){display:none!important}
+/* Operating evidence stays separate from the exchange and graph counts. */
+.intel .ops{display:grid;min-width:0;gap:6px;border-top:1px solid #346062;padding-top:8px;overflow-wrap:anywhere}
+.intel .ops summary{display:list-item;cursor:pointer;min-height:44px;padding:12px 0;color:#78f3dc;font-size:14px;font-weight:650}
+.intel .ops article{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;padding:12px;border-left:3px solid #6094be;background:#102634;margin:4px 0}
+.intel .ops article small{flex:1 0 100%;min-width:0}
+.intel .ops article span{font-size:12px;font-weight:650;color:#79e7cf}
+.intel .ops :is([data-site-status=assumed],[data-model-status=partial]){color:#ffd69c}
+.intel .ops :is([data-site-status=inactive],[data-model-status=blocked]){color:#ffc7c3}
+.intel .ops p{font-size:13px;line-height:1.45;margin:0 0 8px}
+.intel .ops article button{display:block;color:#9beede;background:#0a1a27;border:1px solid #487273;font-size:13px;max-width:100%}
+.intel .ops summary:focus-visible,.intel #facilityDetail:focus-visible{outline:2px solid #78f3dc;outline-offset:1px}
+.intel #facilityDetail{scroll-margin:88px 0}
