@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-28T18:15:27+00:00",
+  "generated": "2026-12-28T19:20:28+00:00",
   "comparisonDate": "2026-12-28",
   "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
   "comparisonMethod": "Venue majority at scan time with limited December 2026 and January 2027 cash market exceptions. Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading. The comparison date is an estimate, not a certified close.",
   "basis": "venue-majority-v1",
-  "calendarVersion": "cash-dec2026-jan2027-v2",
+  "calendarVersion": "cash-dec2026-jan2027-v3",
   "populations": {
     "scanner": 178,
     "scannerInBaseline": 139,
     "onboardingExcluded": 39,
-    "scannerRetained": 8,
+    "scannerRetained": 9,
     "scannerUnavailable": 5,
     "gridAdditions": 21,
     "expandedDirectory": 560
@@ -22,10 +22,10 @@
     "targetDatedPrice": 147,
     "olderDatedPrice": 5,
     "monitored": 139,
-    "monitoredComparableHeuristic": 129,
+    "monitoredComparableHeuristic": 133,
     "monitoredOlder": 4,
     "monitoredNo_volume": 1,
-    "monitoredUnconfirmed": 5,
+    "monitoredUnconfirmed": 1,
     "monitoredUnavailable": 0,
     "pairOnly": 13,
     "licensedEod": 0,
@@ -313,10 +313,10 @@
       "missingPrice": 0,
       "pairOnly": 0,
       "licensedEod": 0,
-      "monitoredComparable": 0,
+      "monitoredComparable": 2,
       "monitoredOlder": 0,
       "monitoredNo_volume": 0,
-      "monitoredUnconfirmed": 2,
+      "monitoredUnconfirmed": 0,
       "monitoredUnavailable": 0,
       "exactIdentity": 0,
       "identityNeedsReview": 2,
@@ -357,10 +357,10 @@
       "missingPrice": 0,
       "pairOnly": 0,
       "licensedEod": 0,
-      "monitoredComparable": 0,
+      "monitoredComparable": 2,
       "monitoredOlder": 0,
       "monitoredNo_volume": 0,
-      "monitoredUnconfirmed": 2,
+      "monitoredUnconfirmed": 0,
       "monitoredUnavailable": 0,
       "exactIdentity": 0,
       "identityNeedsReview": 2,
@@ -368,5 +368,94 @@
       "historyMissing": 2
     }
   ],
-  "notice": "A dated price is not proof of an exchange-certified daily close or rights to archive/re-distribute quotes. A/B pair references are not full historical series. Counts here do not alter the existing heatmap, fast price scanner, prices or charts."
+  "notice": "A dated price is not proof of an exchange-certified daily close or rights to archive/re-distribute quotes. A/B pair references are not full historical series. Counts here do not alter the existing heatmap, fast price scanner, prices or charts.",
+  "directory": {
+    "generation": 52,
+    "scannedAt": "2026-12-28T19:20:28+00:00",
+    "baseline": 500,
+    "gridAdded": 21,
+    "onboarded": 39,
+    "scanned": 178,
+    "companies": 561,
+    "listed": 536,
+    "unlisted": 25,
+    "pricedCompanies": 525,
+    "noPricedClass": 11,
+    "listings": 560,
+    "dated": 548,
+    "missing": 12,
+    "retained": 316,
+    "intradaySelected": 8,
+    "scanMissing": 5,
+    "scanSelected": 173,
+    "scanRetained": 9,
+    "otherSelected": 375,
+    "otherRetained": 307,
+    "filledElsewhere": 2,
+    "sources": {
+      "Scan": 173,
+      "TMX Money": 3,
+      "Cboe Europe": 319,
+      "Naver Finance": 6,
+      "Tiingo": 7,
+      "NSE": 1,
+      "Zagreb Stock Exchange": 3,
+      "Share class": 8,
+      "Euronext": 13,
+      "EODHD": 15
+    },
+    "dates": {
+      "2026-12-28": 203,
+      "2026-12-24": 29,
+      "2026-11-19": 1,
+      "2026-12-23": 290,
+      "2026-12-21": 2,
+      "2026-12-22": 22,
+      "2026-12-17": 1
+    },
+    "sourceDates": {
+      "Scan": {
+        "2026-12-28": 165,
+        "2026-12-24": 4,
+        "2026-11-19": 1,
+        "2026-12-23": 3
+      },
+      "TMX Money": {
+        "2026-12-24": 3
+      },
+      "Cboe Europe": {
+        "2026-12-23": 279,
+        "2026-12-21": 2,
+        "2026-12-24": 15,
+        "2026-12-22": 22,
+        "2026-12-17": 1
+      },
+      "Naver Finance": {
+        "2026-12-28": 6
+      },
+      "Tiingo": {
+        "2026-12-24": 7
+      },
+      "NSE": {
+        "2026-12-28": 1
+      },
+      "Zagreb Stock Exchange": {
+        "2026-12-23": 3
+      },
+      "Share class": {
+        "2026-12-28": 8
+      },
+      "Euronext": {
+        "2026-12-28": 13
+      },
+      "EODHD": {
+        "2026-12-28": 10,
+        "2026-12-23": 5
+      }
+    },
+    "status": "reconciled",
+    "missingInScannerAfterFallback": 3,
+    "missingOutsideScanner": 9,
+    "notice": "Listed companies count once if any class has a dated price. Unlisted companies are excluded. Retained, intraday and share-class readings can be stale. These counts do not certify a daily close."
+  }
 }

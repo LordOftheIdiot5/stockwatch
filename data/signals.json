@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-28T18:15:27+00:00",
+ "generated": "2026-12-28T19:20:28+00:00",
  "tickers": 178,
  "marketPct": 0.43,
- "marketSampleSize": 140,
- "venueCalendar": "cash-dec2026-jan2027-v2",
+ "marketSampleSize": 149,
+ "venueCalendar": "cash-dec2026-jan2027-v3",
  "marketComparisonDate": "2026-12-28",
  "priceDiagnostics": {
   "comparisonDate": "2026-12-25",
   "outcomes": {
-   "reported": 165,
-   "provider_older_session": 7,
+   "reported": 164,
+   "provider_older_session": 8,
    "currency_mismatch": 1,
    "no_usable_chart": 5
   },
@@ -48,7 +48,7 @@
     "reported": 7
    },
    "NSE": {
-    "reported": 1
+    "provider_older_session": 1
    },
    "NYSE": {
     "reported": 2
@@ -101,16 +101,16 @@
    "tracked": 178,
    "counts": {
     "chartUnavailable": 5,
-    "barBeforeTarget": 15,
+    "barBeforeTarget": 16,
     "barOnTarget": 0,
-    "barAfterTarget": 158,
+    "barAfterTarget": 157,
     "invalidTimestamp": 0,
     "localDateDiffersUtc": 0,
-    "localDateBeforeTarget": 15,
+    "localDateBeforeTarget": 16,
     "localDateOnTarget": 0,
-    "localDateAfterTarget": 158,
+    "localDateAfterTarget": 157,
     "unknownExchangeTimezone": 0,
-    "barOlderThanRetained": 7,
+    "barOlderThanRetained": 8,
     "retainedTargetDateDespiteOlderBar": 0,
     "sameProviderRecovery": 0,
     "currencyMismatch": 1
@@ -361,20 +361,20 @@
     {
      "name": "NSE India",
      "tracked": 1,
-     "providerUtcEarliest": "2026-12-28",
-     "providerUtcLatest": "2026-12-28",
+     "providerUtcEarliest": "2026-12-24",
+     "providerUtcLatest": "2026-12-24",
      "counts": {
       "chartUnavailable": 0,
-      "barBeforeTarget": 0,
+      "barBeforeTarget": 1,
       "barOnTarget": 0,
-      "barAfterTarget": 1,
+      "barAfterTarget": 0,
       "invalidTimestamp": 0,
       "localDateDiffersUtc": 0,
-      "localDateBeforeTarget": 0,
+      "localDateBeforeTarget": 1,
       "localDateOnTarget": 0,
-      "localDateAfterTarget": 1,
+      "localDateAfterTarget": 0,
       "unknownExchangeTimezone": 0,
-      "barOlderThanRetained": 0,
+      "barOlderThanRetained": 1,
       "retainedTargetDateDespiteOlderBar": 0,
       "sameProviderRecovery": 0,
       "currencyMismatch": 0
@@ -759,7 +759,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -818,7 +818,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -877,7 +877,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -936,7 +936,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -995,7 +995,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1054,7 +1054,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1113,7 +1113,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1172,7 +1172,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -1239,7 +1239,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -1306,7 +1306,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1365,7 +1365,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1424,7 +1424,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1483,7 +1483,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1542,7 +1542,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1601,7 +1601,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1660,7 +1660,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1719,7 +1719,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1778,7 +1778,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1837,7 +1837,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1896,7 +1896,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -1955,7 +1955,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2014,7 +2014,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2073,7 +2073,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2132,7 +2132,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2189,9 +2189,9 @@
    "medianVolume": 59922,
    "rvol": 0.45,
    "sessionComplete": true,
-   "comparisonEligible": false,
+   "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2282,7 +2282,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2341,7 +2341,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2400,7 +2400,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2459,7 +2459,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -2526,7 +2526,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2585,7 +2585,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2644,7 +2644,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2703,7 +2703,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2764,7 +2764,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2825,7 +2825,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2886,7 +2886,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -2947,7 +2947,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3006,9 +3006,9 @@
    "medianVolume": 140835,
    "rvol": 0.9,
    "sessionComplete": true,
-   "comparisonEligible": false,
+   "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3069,7 +3069,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3130,7 +3130,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3191,7 +3191,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3252,7 +3252,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3311,7 +3311,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3370,7 +3370,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3429,7 +3429,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3488,7 +3488,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3548,7 +3548,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3607,7 +3607,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3666,7 +3666,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3725,7 +3725,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3784,7 +3784,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3843,7 +3843,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3902,7 +3902,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -3961,7 +3961,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4020,7 +4020,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -4087,7 +4087,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4146,7 +4146,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -4213,7 +4213,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4272,7 +4272,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4333,7 +4333,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4403,8 +4403,17 @@
    "name": "Bharat Heavy Electricals",
    "sector": "Grid & energy",
    "exchange": "NSE",
+   "mic": "XNSE",
+   "isin": "INE257A01026",
+   "onboarding": "listing:XNSE:BHEL",
+   "date": "2026-12-28",
+   "close": 453.3999938964844,
+   "previous": {
+    "date": "2026-12-24",
+    "close": 451.6000061035156
+   },
+   "sessionComplete": true,
    "currency": "INR",
-   "thin": false,
    "spark": [
     436.3,
     430.1,
@@ -4437,23 +4446,13 @@
     451.6,
     453.4
    ],
-   "stories": [],
-   "isin": "INE257A01026",
-   "mic": "XNSE",
-   "date": "2026-12-28",
-   "close": 453.3999938964844,
-   "previous": {
-    "date": "2026-12-24",
-    "close": 451.6000061035156
-   },
    "changePct": 0.4,
    "sigma": 0.27,
    "volume": 7648668,
    "medianVolume": 7323845,
    "rvol": 1.04,
-   "sessionComplete": true,
-   "comparisonEligible": false,
-   "priceStatus": "reported",
+   "stories": [],
+   "priceStatus": "retained",
    "priceObservedAt": "2026-12-28T18:15:27+00:00",
    "marketPct": null,
    "excessPct": null,
@@ -4513,9 +4512,9 @@
    "medianVolume": 66713,
    "rvol": 0.93,
    "sessionComplete": true,
-   "comparisonEligible": false,
+   "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4574,9 +4573,9 @@
    "medianVolume": 14705,
    "rvol": 1.05,
    "sessionComplete": true,
-   "comparisonEligible": false,
+   "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4771,7 +4770,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4830,7 +4829,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4887,9 +4886,9 @@
    "medianVolume": 22693,
    "rvol": 1.17,
    "sessionComplete": true,
-   "comparisonEligible": false,
+   "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -4948,7 +4947,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5007,7 +5006,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5064,9 +5063,9 @@
    "medianVolume": 32069,
    "rvol": 0.69,
    "sessionComplete": true,
-   "comparisonEligible": false,
+   "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5125,7 +5124,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5184,7 +5183,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5243,7 +5242,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5302,7 +5301,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5361,7 +5360,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5420,7 +5419,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5479,7 +5478,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5538,9 +5537,9 @@
    "medianVolume": 100291,
    "rvol": 0.95,
    "sessionComplete": true,
-   "comparisonEligible": false,
+   "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5601,7 +5600,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5660,7 +5659,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5719,7 +5718,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5778,7 +5777,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5837,7 +5836,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -5896,7 +5895,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6013,7 +6012,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6072,7 +6071,7 @@
    "sessionComplete": true,
    "comparisonEligible": false,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "lastValidMovement": {
     "ticker": "TISG.MI",
     "name": "The Italian Sea Group",
@@ -6201,7 +6200,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -6270,7 +6269,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6329,9 +6328,9 @@
    "medianVolume": 330334,
    "rvol": 0.35,
    "sessionComplete": true,
-   "comparisonEligible": false,
+   "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6392,7 +6391,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6434,27 +6433,27 @@
     50.8,
     51.53,
     51.18,
-    51.055
+    51.2499
    ],
    "stories": [],
    "isin": "US35671D8570",
    "mic": "XNYS",
    "date": "2026-12-28",
-   "close": 51.05500030517578,
+   "close": 51.249900817871094,
    "previous": {
     "date": "2026-12-24",
     "close": 51.18000030517578
    },
-   "changePct": -0.24,
-   "sigma": -0.1,
-   "volume": 3442160,
+   "changePct": 0.14,
+   "sigma": 0.06,
+   "volume": 4028242,
    "medianVolume": 13006550,
-   "rvol": 0.26,
+   "rvol": 0.31,
    "sessionComplete": false,
    "comparisonEligible": true,
    "priorComparisonDate": "2026-12-24",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6545,7 +6544,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6604,7 +6603,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6663,7 +6662,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -6730,7 +6729,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6789,7 +6788,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6848,7 +6847,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6907,7 +6906,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -6966,7 +6965,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7025,7 +7024,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7084,7 +7083,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -7151,7 +7150,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7210,7 +7209,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7269,7 +7268,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7328,7 +7327,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7387,7 +7386,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7446,7 +7445,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7505,7 +7504,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7564,7 +7563,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7623,7 +7622,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7682,7 +7681,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7741,7 +7740,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -7808,7 +7807,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7867,7 +7866,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7926,7 +7925,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -7985,7 +7984,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8044,7 +8043,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8103,7 +8102,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8164,7 +8163,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8206,27 +8205,27 @@
     68.27,
     67.18,
     66.57,
-    64.95
+    64.94
    ],
    "stories": [],
    "isin": "US88023B1035",
    "mic": "XNAS",
    "date": "2026-12-28",
-   "close": 64.94999694824219,
+   "close": 64.94000244140625,
    "previous": {
     "date": "2026-12-24",
     "close": 66.56999969482422
    },
-   "changePct": -2.43,
+   "changePct": -2.45,
    "sigma": -0.49,
-   "volume": 973046,
+   "volume": 1086900,
    "medianVolume": 3804150,
-   "rvol": 0.26,
+   "rvol": 0.29,
    "sessionComplete": false,
    "comparisonEligible": true,
    "priorComparisonDate": "2026-12-24",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8285,7 +8284,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8344,7 +8343,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8403,7 +8402,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8462,7 +8461,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8521,7 +8520,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8578,9 +8577,9 @@
    "medianVolume": 1427735,
    "rvol": 0.68,
    "sessionComplete": true,
-   "comparisonEligible": false,
+   "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8639,7 +8638,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8698,7 +8697,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8757,7 +8756,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8818,7 +8817,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8877,7 +8876,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -8936,7 +8935,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9011,7 +9010,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -9080,7 +9079,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9139,7 +9138,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9198,7 +9197,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -9265,7 +9264,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9324,7 +9323,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9383,7 +9382,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -9450,7 +9449,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9509,7 +9508,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9568,7 +9567,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9627,7 +9626,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9686,7 +9685,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -9753,7 +9752,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9812,7 +9811,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9871,7 +9870,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -9932,7 +9931,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -9999,7 +9998,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10058,7 +10057,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null,
@@ -10125,7 +10124,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10184,7 +10183,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10243,7 +10242,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10302,7 +10301,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10361,7 +10360,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10420,7 +10419,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10479,7 +10478,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10538,7 +10537,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10597,7 +10596,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10656,7 +10655,7 @@
    "sessionComplete": true,
    "comparisonEligible": true,
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10834,27 +10833,27 @@
     52.27,
     55.74,
     57.05,
-    56.6918
+    57.105
    ],
    "stories": [],
    "isin": "US21873S1087",
    "mic": "XNAS",
    "date": "2026-12-28",
-   "close": 56.69179916381836,
+   "close": 57.10499954223633,
    "previous": {
     "date": "2026-12-24",
     "close": 57.04999923706055
    },
-   "changePct": -0.63,
-   "sigma": -0.09,
-   "volume": 22651266,
+   "changePct": 0.1,
+   "sigma": 0.01,
+   "volume": 25316514,
    "medianVolume": 49076000,
-   "rvol": 0.46,
+   "rvol": 0.52,
    "sessionComplete": false,
    "comparisonEligible": true,
    "priorComparisonDate": "2026-12-24",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -10896,27 +10895,27 @@
     134.93,
     140.81,
     141.83,
-    140.235
+    140.92
    ],
    "stories": [],
    "isin": "US67066G1040",
    "mic": "XNAS",
    "date": "2026-12-28",
-   "close": 140.23500061035156,
+   "close": 140.9199981689453,
    "previous": {
     "date": "2026-12-24",
     "close": 141.8300018310547
    },
-   "changePct": -1.12,
-   "sigma": -0.26,
-   "volume": 79378882,
+   "changePct": -0.64,
+   "sigma": -0.15,
+   "volume": 91006882,
    "medianVolume": 267265400,
-   "rvol": 0.3,
+   "rvol": 0.34,
    "sessionComplete": false,
    "comparisonEligible": true,
    "priorComparisonDate": "2026-12-24",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11018,27 +11017,27 @@
     208.36,
     211.97,
     207.05,
-    202.384
+    205.16
    ],
    "stories": [],
    "isin": "US04626A1034",
    "mic": "XNAS",
    "date": "2026-12-28",
-   "close": 202.38400268554688,
+   "close": 205.16000366210938,
    "previous": {
     "date": "2026-12-24",
     "close": 207.0500030517578
    },
-   "changePct": -2.25,
-   "sigma": -0.35,
-   "volume": 986138,
+   "changePct": -0.91,
+   "sigma": -0.14,
+   "volume": 1182780,
    "medianVolume": 4410150,
-   "rvol": 0.22,
+   "rvol": 0.27,
    "sessionComplete": false,
    "comparisonEligible": true,
    "priorComparisonDate": "2026-12-24",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11080,27 +11079,27 @@
     56.24,
     57.395,
     56.44,
-    53.87
+    54.69
    ],
    "stories": [],
    "isin": "US7731211089",
    "mic": "XNAS",
    "date": "2026-12-28",
-   "close": 53.869998931884766,
+   "close": 54.689998626708984,
    "previous": {
     "date": "2026-12-24",
     "close": 56.439998626708984
    },
-   "changePct": -4.55,
-   "sigma": -1.05,
-   "volume": 7703187,
+   "changePct": -3.1,
+   "sigma": -0.71,
+   "volume": 8832439,
    "medianVolume": 13260950,
-   "rvol": 0.58,
+   "rvol": 0.67,
    "sessionComplete": false,
    "comparisonEligible": true,
    "priorComparisonDate": "2026-12-24",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11142,27 +11141,27 @@
     41.54,
     40.36,
     41.3,
-    41.98
+    42.645
    ],
    "stories": [],
    "isin": "IT0005717696",
    "mic": "XNAS",
    "date": "2026-12-28",
-   "close": 41.97999954223633,
+   "close": 42.64500045776367,
    "previous": {
     "date": "2026-12-24",
     "close": 41.29999923706055
    },
-   "changePct": 1.65,
-   "sigma": 0.46,
-   "volume": 860608,
+   "changePct": 3.26,
+   "sigma": 0.91,
+   "volume": 1063809,
    "medianVolume": 3723600,
-   "rvol": 0.23,
+   "rvol": 0.29,
    "sessionComplete": false,
    "comparisonEligible": true,
    "priorComparisonDate": "2026-12-24",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
@@ -11204,27 +11203,27 @@
     388.59,
     395.37,
     396.92,
-    390.81
+    392.73
    ],
    "stories": [],
    "isin": "US18915M1071",
    "mic": "XNYS",
    "date": "2026-12-28",
-   "close": 390.80999755859375,
+   "close": 392.7300109863281,
    "previous": {
     "date": "2026-12-24",
     "close": 396.9200134277344
    },
-   "changePct": -1.54,
-   "sigma": -0.27,
-   "volume": 949608,
+   "changePct": -1.06,
+   "sigma": -0.18,
+   "volume": 1085974,
    "medianVolume": 4923850,
-   "rvol": 0.19,
+   "rvol": 0.22,
    "sessionComplete": false,
    "comparisonEligible": true,
    "priorComparisonDate": "2026-12-24",
    "priceStatus": "reported",
-   "priceObservedAt": "2026-12-28T18:15:27+00:00",
+   "priceObservedAt": "2026-12-28T19:20:28+00:00",
    "marketPct": null,
    "excessPct": null,
    "excessSigma": null
