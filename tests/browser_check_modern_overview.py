@@ -1,9 +1,19 @@
 import json
+from datetime import datetime
 import os
 import subprocess
 import functools,http.server,pathlib,threading
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[1]
+def local_files(page, base):
+ from urllib.parse import urlsplit,unquote
+ def serve(route):
+  if not route.request.url.startswith(base):return route.abort()
+  path=(ROOT/(unquote(urlsplit(route.request.url).path).lstrip("/") or "index.html")).resolve()
+  if not path.is_relative_to(ROOT) or not path.is_file():return route.abort()
+  route.fulfill(path=path, **({"content_type":"text/javascript"} if path.suffix in (".js",".mjs") else {}))
+ page.route("**/*",serve)
+
 def check_price_scope(browser, base):
  report = json.loads(subprocess.check_output(["node", "scripts/audit_price_inventory.cjs", "--directory"], cwd=ROOT))
  assert report["listed"] + report["unlisted"] == report["companies"]
@@ -15,7 +25,7 @@ def check_price_scope(browser, base):
  assert report["comparable"] + report["noChangeData"] + sum(report["otherDates"].values()) == report["scanned"]
  for width in (320,390,1440):
   page=browser.new_page(viewport={"width":width,"height":920},reduced_motion="reduce")
-  page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+  local_files(page,base)
   page.goto(base,wait_until="domcontentloaded")
   scope=page.locator("#data #price-scope")
   page.locator("#sw2-breadth a[href='#data']").click(timeout=15000)
@@ -25,12 +35,18 @@ def check_price_scope(browser, base):
   assert [x.replace(",","") for x in labels]==[
    str(report["companies"]),f"{report['pricedCompanies']} of {report['listed']}",
    f"{report['dated']} of {report['listings']}",f"{report['comparable']} of {report['scanned']}"]
+  content=scope.inner_text()
+  assert "Scan "+report["scannedAt"][:19].replace("T"," ")+" UTC" in content
+  assert f"{report['scanSelected']} from the scan" in content and f"{report['otherSelected']} from other sources" in content
+  assert f"{report['completedReported']} have reported prices marked session complete" in content
+  assert f"{report['incomplete']} are marked incomplete" in content
   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
   page.close()
+  print("PASS price scope",width)
  page=browser.new_page()
- page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+ local_files(page,base)
  def mixed(route):
-  doc=route.fetch().json()
+  doc=json.loads((ROOT/"data/company-directory-v1.json").read_bytes())
   doc["generation"]+=1
   route.fulfill(json=doc)
  page.route("**/company-directory-v1.json", mixed)
@@ -39,20 +55,57 @@ def check_price_scope(browser, base):
  assert page.locator("#sw2-breadth .sw2-bar").count()==1
  assert page.locator("#price-scope").count()==0
  page.close()
+ print("PASS partial directory")
+ page=browser.new_page(viewport={"width":390,"height":920})
+ local_files(page,base)
+ page.add_init_script("Date.now = () => "+str(int(datetime.fromisoformat(report["scannedAt"]).timestamp()*1000)+172800000))
+ page.goto(base,wait_until="domcontentloaded")
+ page.locator("#price-scope").get_by_text("over 24 hours old",exact=False).wait_for(timeout=15000)
+ page.close()
+ print("PASS older scan")
  subprocess.run(["node","--input-type=module","-e", """
 import { readFileSync } from 'node:fs';
 import { priceFiles, priceScope } from './sw2/stockwatch-v2.js';
 import assert from 'node:assert/strict';
 const d=Object.fromEntries(Object.entries(priceFiles).map(([k,path])=>[k,JSON.parse(readFileSync(path,'utf8'))]));
-assert.ok(priceScope(d));
+const a=priceScope(d);
+assert.ok(a);
+assert.equal(a.scanSelected+a.otherSelected,a.dated);
+assert.equal(a.baseline+a.gridAdded+a.onboarded,a.listings);
+if(a.scannedAt==='2026-12-28T13:11:25+00:00'){
+ assert.deepEqual([a.scanned,a.baseline,a.gridAdded,a.onboarded,a.listings,a.dated,a.retained,a.missing.length],
+  [178,500,21,39,560,548,321,12]);
+ assert.deepEqual([a.scanSelected,a.scanMissing,a.filledElsewhere,a.otherSelected,a.scanRetained,a.completedReported,a.incomplete],
+  [173,5,2,375,3,8,149]);
+}
+import {selectQuote} from './sw2/common-v2.js';
+const exact={listingId:'A',date:'2026-12-22',mic:'XSTO',currency:'SEK',close:4,inventoryIsin:'ONE'};
+for(const diff of [{listingId:'B'},{mic:'XHEL'},{inventoryIsin:'TWO'},{close:0},{currency:'NOK'},{date:'2026-12-21'},{}]){
+ const u={id:'A',isin:'ONE',mic:'XSTO',c:{...exact,date:'2026-12-21'}};
+ selectQuote(u,{...exact,...diff});
+ assert.equal(Boolean(u.ms),!Object.keys(diff).length);
+}
+const mixed=structuredClone(d);
+const row=mixed.signals.companies.find(c=>c.date===a.session && c.sessionComplete===true && c.priceStatus==='reported' && Number.isFinite(c.changePct));
+if(row){
+ row.priceStatus='retained';
+ const after=priceScope(mixed);
+ assert.equal(after.completedReported,a.completedReported-1);
+ assert.equal(after.comparable,a.comparable);
+}
+console.log('PASS exact selection and accounting');
 for (const mutate of [
  x => delete x.cb,
+ x => x.signals.generated=x.listing.generated='2000-01-01T00:00:00Z',
  x => x.onboard.baseline.count++,
  x => x.signals.companies.push(x.signals.companies[0]),
  x => x.signals.companies.pop(),
  x => x.watch.tickers.push(x.watch.tickers[0]),
  x => x.signals.companies[0].ticker=x.grid.records.find(r => !x.watch.tickers.some(w => w.ticker===r.id)).id,
  x => x.signals.companies[0].ticker='unknown-symbol',
+ x => x.signals.generated='invalid',
+ x => x.listing.generated='2020-01-01T00:00:00Z',
+ x => x.watch.tickers[0].isin='conflict',
  x => x.onboard.signed='false',
  x => delete x.onboard.payloadHash
 ]) {
@@ -61,7 +114,7 @@ for (const mutate of [
  assert.equal(priceScope(copy),null);
 }
 """],cwd=ROOT,check=True)
- print("PASS directory audit, width checks and mixed generation")
+ print("PASS invalid input rejections")
 
 def main():
  output=pathlib.Path(os.environ.get("STOCKS_AUDIT_OUTPUT",ROOT/"workspace-previews"))
