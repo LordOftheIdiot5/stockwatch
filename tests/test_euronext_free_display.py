@@ -18,6 +18,51 @@ class Fake:
         if kwargs["Key"]!=self.key:raise ValueError("wrong key")
         return {"Body":io.BytesIO(self.raw)}
 class Current(unittest.TestCase):
+    def oslo_batch(self, day="2026-12-23"):
+        from oslo_source_identities_n59c import load, ROOT
+        inventory=load(json.loads((ROOT/"data/listing-coverage-v1.json").read_text())["records"])
+        rows=[r for r in inventory if r.get("sourceIdentity")]
+        self.assertTrue(rows)
+        quotes=[dict(Q,listingId=r["id"],mic=r["mic"],date=day,
+                     lastTradeAt=day+"T15:00:00+00:00",lastPublicationAt=day+"T15:00:01+00:00")
+                for r in rows]
+        return quotes,[dict(MARKETS[0],eligibleListings=len(rows))],inventory
+
+    def test_oslo_identity_review_requires_exact_closed_gap(self):
+        now=datetime(2026,12,28,19,tzinfo=timezone.utc)
+        quotes,markets,inventory=self.oslo_batch()
+        with self.assertRaises(d.ExpiredDisplayCandidates) as hold:
+            d.project(quotes,markets,inventory,now)
+        dates=hold.exception.dates
+        self.assertTrue(d.christmas_hold(dates,now))
+        self.assertEqual(json.loads(json.dumps(dates)),["2026-12-23"]*len(quotes))
+        self.assertFalse(d.christmas_hold(list(dates),now))
+        self.assertFalse(d.christmas_hold(dates,now+timedelta(days=1)))
+        self.assertFalse(d.christmas_hold(dates,now.replace(tzinfo=None)))
+        self.assertFalse(d.christmas_hold(dates,now.replace(hour=23,minute=30)))
+
+    def test_no_hold_for_old_mixed_missing_or_inconsistent_oslo_evidence(self):
+        now=datetime(2026,12,28,19,tzinfo=timezone.utc)
+        quotes,markets,inv=self.oslo_batch()
+        old,_,_=self.oslo_batch("2026-12-22")
+        for rows,meta in ((old,markets),(quotes[:-1]+old[-1:],markets),(quotes[:-1],markets),
+                          (quotes[:-1],[dict(markets[0],eligibleListings=len(quotes)-1)]),
+                          (quotes,[dict(markets[0],eligibleListings=0)])):
+            with self.assertRaises(d.ExpiredDisplayCandidates) as hold:
+                d.project(rows,meta,inv,now)
+            self.assertFalse(d.christmas_hold(hold.exception.dates,now))
+        for rows in ([],quotes+[quotes[0]],quotes[:-1]+[dict(quotes[-1],lastTradePrice="0")]):
+            with self.assertRaises(ValueError) as invalid:
+                d.project(rows,markets,inv,now)
+            self.assertNotIsInstance(invalid.exception,d.ExpiredDisplayCandidates)
+
+    def test_oslo_no_extension_of_display_age_or_ordinary_weekend(self):
+        q,m,i=self.oslo_batch("2026-12-18")
+        boundary=datetime(2026,12,20,15,tzinfo=timezone.utc)
+        self.assertEqual(len(d.project(q,m,i,boundary)["rows"]),len(q))
+        with self.assertRaises(d.ExpiredDisplayCandidates) as hold:
+            d.project(q,m,i,boundary+timedelta(seconds=1))
+        self.assertFalse(d.christmas_hold(hold.exception.dates,boundary+timedelta(days=1)))
     def test_project(self):
         r=d.project([Q],MARKETS,INV,NOW)
         self.assertEqual(len(r["rows"]),1)
