@@ -303,7 +303,7 @@ def discover_private(client, root, today, fetch=discovery_fetch):
     from listing_identity_r2 import private_inputs
     from relationship_discovery import ownership_review, swedish_funds
 
-    directory, _, _ = private_inputs(root)
+    directory, listings, _ = private_inputs(root)
     data = root/"data"
     history = archive(data, directory)
     backlog = research_backlog(directory, history)
@@ -317,7 +317,8 @@ def discover_private(client, root, today, fetch=discovery_fetch):
         candidates = list(swedish_funds(io.BytesIO(raw), period))
         if not candidates:
             raise ValueError("Empty holdings")
-        sources["funds"] = dict(status="ok", url=url, period=period,
+        revised = re.fullmatch(r"https://www[.]fi[.]se"+FI_PATH, url).group(3)
+        sources["funds"] = dict(status="ok", url=url, period=period, revisedOn=revised,
                                 sha256=hashlib.sha256(raw).hexdigest())
         positions = candidates
     except Exception:
@@ -326,11 +327,21 @@ def discover_private(client, root, today, fetch=discovery_fetch):
     def notices():
         for folder in ("news-store", "news-universe"):
             for p in sorted((data/folder).glob("????-??.json")):
-                for r in json.loads(p.read_bytes())["items"]:
-                    if not r.get("routine") and not r.get("duplicate"):
-                        yield r
+                yield from json.loads(p.read_bytes())["items"]
 
-    ownership = ownership_review(directory["companies"], notices(), positions, as_of)
+    try:
+        classes = json.loads((root/"scripts/reviewed-share-classes.json").read_bytes())
+        grid = json.loads((data/"grid-listing-expansion-v1.json").read_bytes())["records"]
+        if not isinstance(classes, list) or not isinstance(grid, list):
+            raise ValueError("Invalid class references")
+        sources["classes"] = dict(status="ok")
+    except (OSError, ValueError, KeyError, TypeError):
+        # Legacy snapshots can still review primary routes without guessing secondary classes.
+        classes, grid = [], []
+        sources["classes"] = dict(status="unavailable")
+    ownership = ownership_review(directory["companies"], notices(), positions, as_of,
+                                 listings=[*listings, *grid], reviewed_classes=classes,
+                                 fund_period=sources["funds"].get("period"))
     retained = json.loads((data/"fundamentals-esef-v1.json").read_bytes())["companies"]
     year = today.year-1
     url = f"https://filings.xbrl.org/indexes/filings-{year}.json"

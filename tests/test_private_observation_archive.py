@@ -172,6 +172,73 @@ class DiscoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"not verified"):
                 archive.discover_private(None,archive.ROOT,today,fetch)
 
+    def test_reviewed_secondary_preserves_source_and_never_promotes_holdings(self):
+        import listing_identity_r2
+        from relationship_discovery import ownership_index
+        directory, records, _ = listing_identity_r2.private_inputs(archive.ROOT)
+        grid = json.loads((archive.ROOT/"data/grid-listing-expansion-v1.json").read_bytes())["records"]
+        classes = json.loads((archive.ROOT/"scripts/reviewed-share-classes.json").read_bytes())
+        _, claims = ownership_index(directory["companies"], [*records, *grid], classes)
+        self.assertEqual(claims["SE0015811955"], ("INVE-B.ST", "registry:XSTO:BBG000BG96K6"))
+        self.assertEqual(claims["HRKODTPA0009"], ("grid:XZAG:KODT", "grid:XZAG:KODT2"))
+        self.assertEqual(claims["SE0000171100"][1], "registry:XHEL:BBG006X0TY67")
+        source = b'<a href="/FondInnehavLista/download?filnamn=Fondinnehav_2026Q3_2026-12-03 13.39.zip">'
+        def fetch(url):
+            if url == archive.FI_PAGE:
+                return source
+            if url.startswith("https://www.fi.se/"):
+                return b"fixture"
+            raise TimeoutError()
+        fund = dict(period="2026-09-30", isin="SE0015811955", fundId="3", managerId="5",
+                    fundName="Fixture", amount=10, portfolioWeight=2.3)
+        with patch("private_observation_archive.store_discovery") as save, \
+                patch("relationship_discovery.swedish_funds", return_value=[
+                    fund, dict(fund, period="2026-06-30"), dict(fund, fundId="4", blocked=True)]):
+            self.assertEqual(archive.discover_private(None, archive.ROOT, dt.date(2026,12,22), fetch), "partial")
+        snapshot = save.call_args.args[1]
+        self.assertFalse(snapshot["publicPublication"])
+        self.assertEqual(len(snapshot["issuers"]), len(directory["companies"]))
+        source = snapshot["sources"]["funds"]
+        self.assertIn("2026Q3", source["url"])
+        self.assertEqual(source["revisedOn"], "2026-12-03")
+        self.assertEqual(len(source["sha256"]), 64)
+        item, = [r for r in snapshot["issuers"]["INVE-B.ST"]["positions"] if r["kind"] == "fund_position"]
+        self.assertEqual(item["listingId"], claims[fund["isin"]][1])
+        self.assertEqual(item["period"], source["period"])
+        self.assertTrue(item["reviewRequired"])
+        self.assertNotIn("amount", item)
+        self.assertNotIn("portfolioWeight", item)
+
+    def test_missing_class_file_keeps_only_primary_matches_and_reports_partial(self):
+        import listing_identity_r2
+        from company_history import research_backlog
+        directory, _, _ = listing_identity_r2.private_inputs(archive.ROOT)
+        primary = next(c for c in directory["companies"] if c.get("isin") and len(c["listingIds"]) == 1)
+        original = pathlib.Path.read_bytes
+        def read(path):
+            if path.name == "reviewed-share-classes.json":
+                raise FileNotFoundError()
+            return original(path)
+        source = b'<a href="/FondInnehavLista/download?filnamn=Fondinnehav_2026Q3_2026-12-03 13.39.zip">'
+        def fetch(url):
+            return source if url == archive.FI_PAGE else b"{}"
+        fund = dict(period="2026-09-30", isin="SE0015811955", fundId="3", managerId="5", fundName="Fixture")
+        with patch.object(pathlib.Path, "read_bytes", read), \
+                patch("private_observation_archive.store_discovery") as save, \
+                patch("relationship_discovery.swedish_funds", return_value=[
+                    fund, dict(fund, isin=primary["isin"])]), \
+                patch("esef_filing_index.private_review", side_effect=lambda root, directory, history, *a, **kw:
+                      research_backlog(directory, history)):
+            result = archive.discover_private(None, archive.ROOT, dt.date(2026,12,22), fetch)
+        snapshot = save.call_args.args[1]
+        self.assertEqual(result, "partial")
+        self.assertEqual(snapshot["sources"]["classes"]["status"], "unavailable")
+        self.assertEqual(snapshot["sources"]["filings"]["status"], "ok")
+        self.assertEqual(snapshot["sources"]["funds"]["status"], "ok")
+        positions = [r for issuer in snapshot["issuers"].values() for r in issuer["positions"]
+                     if r["kind"] == "fund_position"]
+        self.assertEqual([r["isin"] for r in positions], [primary["isin"]])
+
     def test_schedule_and_log_isolation(self):
         import io,signal
         from contextlib import redirect_stdout,redirect_stderr

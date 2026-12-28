@@ -210,37 +210,98 @@ def swedish_funds(archive, period):
                 yield dict(period=period, fundId=fund, managerId=manager, fundName=name, isin=isin)
 
 
-def ownership_review(companies, notices, funds, as_of):
-    """Index the whole active directory before filtering for gaps. No network or public writes."""
+def ownership_index(companies, listings=(), reviewed_classes=()):
+    """Separate unique disclosure routes from unique fund security matches."""
     from collections import defaultdict
+    from company_history import _excluded
+
+    records, pairs, claims, symbols = (defaultdict(list) for _ in range(4))
+    for row in reviewed_classes:
+        if isinstance(row, dict) and isinstance(row.get("alias"), str):
+            pairs[row["alias"]].append(row)
+    for row in listings:
+        if isinstance(row, dict) and isinstance(row.get("id"), str):
+            records[row["id"]].append(row)
+
+    for c in companies:
+        key = c["id"]
+        if c["kind"] == "unlisted":
+            symbols[key].append(None if _excluded(c) else key)
+            continue
+        for lid in c["listingIds"]:
+            if not isinstance(lid, str) or not lid:
+                continue
+            primary = lid == key or len(c["listingIds"]) == 1
+            rows = records.get(lid, [])
+            row = rows[0] if len(rows) == 1 else {}
+            ok = len(rows) <= 1 and not _excluded(c) and not _excluded(row)
+            if primary:
+                isin = c.get("isin")
+                ok = (ok and row.get("isin") in (None, isin) and (isin is None or _isin(isin))
+                      and (not c.get("mic") or row.get("mic") in (None, c["mic"])))
+            else:
+                # The class may trade on a different venue from the anchor.
+                isin, mic = row.get("isin"), row.get("mic")
+                pair = pairs[lid][0] if len(pairs[lid]) == 1 else {}
+                evidence = (row.get("identityStatus") == "isin_and_mic"
+                            or (row.get("identityStatus") == "source_linked_listing_reference"
+                                and row.get("sameIssuerAs") == key and safe_url(row.get("listingSource"))))
+                ok = (ok and evidence and pair.get("anchor") == key and not _excluded(pair)
+                      and _isin(isin) and isinstance(c.get("aliases"), list) and isin in c["aliases"]
+                      and isinstance(mic, str) and re.fullmatch("[A-Z0-9]{4}", mic)
+                      and lid.split(":")[1:2] == [mic])
+            symbols[lid].append(key if ok else None)
+            # Even a disputed claim blocks attribution to a different security.
+            codes = [isin] + [item.get("isin") for item in rows]
+            for code in {v for v in codes if _isin(v)}:
+                claims[code].append((key, lid) if ok and code == isin else None)
+
+    routes = {lid: keys[0] for lid, keys in symbols.items() if len(keys) == 1 and keys[0]}
+    for hits in claims.values():
+        if len(hits) > 1:
+            for hit in hits:
+                if hit:
+                    routes.pop(hit[1], None)
+    securities = {code: hits[0] for code, hits in claims.items()
+                  if len(hits) == 1 and hits[0] and hits[0][1] in routes}
+    return routes, securities
+
+
+CAPITAL = re.compile(r"\b(?:share capital|capital shares?|equity stake|aktiekapital(?:et)?|aksjekapital(?:en)?|osakepääoma)\b")
+
+
+def ownership_review(companies, notices, funds, as_of, *, listings=(), reviewed_classes=(), fund_period=None):
+    """Private, dated review leads. No inferred ownership percentages or current positions."""
+    from collections import defaultdict
+    from company_history import _excluded
     if not day(as_of):
         raise ValueError("Invalid review date")
-    out, symbols, securities = {}, defaultdict(set), defaultdict(set)
+    out = {}
     for c in companies:
         key = c["id"]
         if not key or key in out or c["kind"] not in ("listed", "unlisted"):
             raise ValueError("Ambiguous directory")
         out[key] = []
-        if c["kind"] == "unlisted":
-            symbols[key].add(key)
-        else:
-            for ticker in c["listingIds"]:
-                if ticker:
-                    symbols[ticker].add(key)
-            if _isin(c.get("isin")):
-                securities[c["isin"]].add(key)
-
-    by_url = defaultdict(set)
+    symbols, securities = ownership_index(companies, listings, reviewed_classes)
+    by_url, rejected = defaultdict(set), set()
     for row in notices:
-        if not isinstance(row, dict) or row.get("duplicateOf"):
+        if not isinstance(row, dict):
+            continue
+        url = row.get("url")
+        if (not isinstance(url, str) or not safe_url(url)
+                or re.search(r"[\s\\\x00-\x1f]", url) or "@" in urlsplit(url).netloc):
+            continue
+        url = url.split("#")[0]
+        if _excluded(row):
+            rejected.add(url)
+            continue
+        if row.get("duplicateOf") or row.get("duplicate") or row.get("routine"):
             continue
         direct = (row.get("identityTier") == "issuer_verified" and row.get("type") == "disclosure"
                   and row.get("match") in ("issuer_code", "source_issuer_name"))
         named = (row.get("identityTier") == "named_reference"
                  and row.get("match") in ("name_mentioned", "headline_search"))
-        url = row.get("url")
-        if (not (direct or named) or not isinstance(url, str) or not safe_url(url)
-                or re.search(r"[\s\\\x00-\x1f]", url) or "@" in urlsplit(url).netloc):
+        if not (direct or named):
             continue
         try:
             stamp = datetime.fromisoformat(row["published"].replace("Z", "+00:00"))
@@ -252,31 +313,45 @@ def ownership_review(companies, notices, funds, as_of):
         if published > as_of:
             continue
         title = textnorm(row.get("headline")) + " " + textnorm(row.get("english"))
-        kind = "voting_notice" if VOTES.search(title) else "stake_notice" if STAKE.search(title) else None
-        if not kind or not isinstance(row.get("ticker"), str):
+        votes, capital = bool(VOTES.search(title)), bool(CAPITAL.search(title))
+        if not votes and not capital and not STAKE.search(title):
             continue
-        for key in symbols.get(row["ticker"], ()):
-            by_url[url.split("#")[0]].add((key, published, kind, direct))
+        kind = "voting_notice" if votes else "capital_notice" if capital else "stake_notice"
+        basis = ("votes_and_capital" if votes and capital else "voting_rights" if votes
+                 else "share_capital" if capital else "unspecified")
+        route = row.get("ticker")
+        if not isinstance(route, str) or route not in symbols:
+            rejected.add(url)
+            continue
+        by_url[url].add((symbols[route], route, published, kind, basis, direct))
     for url, hits in sorted(by_url.items()):
-        if len({h[:3] for h in hits}) == 1:
-            key, published, kind, direct = max(hits)
+        if url not in rejected and len({h[:-1] for h in hits}) == 1:
+            key, route, published, kind, basis, direct = max(hits)
             out[key].append(dict(kind=kind, sourceUrl=url, published=published, reviewRequired=True,
-                                 attribution="issuer" if direct else "mention"))
+                                 routeId=route, basis=basis, attribution="issuer" if direct else "mention"))
 
     positions = defaultdict(list)
     for row in funds:
-        ids = securities.get(row["isin"], ())
-        if len(ids) == 1 and _quarter(row["period"]) and row["period"] <= as_of:
-            positions[row["period"], row["fundId"], row["isin"]].append(row)
-    for (_, _, isin), hits in sorted(positions.items()):
-        if len(hits) == 1:
-            r = hits[0]
-            key, = securities[isin]
-            out[key].append(dict(kind="fund_position", source="FI", reviewRequired=True, isin=isin,
-                                 fundId=r["fundId"], managerId=r["managerId"],
-                                 fundName=r["fundName"], period=r["period"]))
+        if not isinstance(row, dict):
+            continue
+        period, isin, fund = row.get("period"), row.get("isin"), row.get("fundId")
+        if (not _isin(isin) or isin not in securities or not _quarter(period)
+                or (fund_period is not None and period != fund_period)
+                or not 0 <= (date.fromisoformat(as_of) - date.fromisoformat(period)).days <= 200
+                or not isinstance(fund, str) or not re.fullmatch("[0-9]+", fund)):
+            continue
+        positions[period, fund, isin].append(row)
+    for (period, fund, isin), hits in sorted(positions.items()):
+        r = hits[0]
+        if (len(hits) != 1 or _excluded(r) or not isinstance(r.get("managerId"), str)
+                or not re.fullmatch("[0-9]+", r["managerId"])
+                or not isinstance(r.get("fundName"), str) or not r["fundName"].strip()):
+            continue
+        key, lid = securities[isin]
+        out[key].append(dict(kind="fund_position", source="FI", reviewRequired=True, isin=isin,
+                             listingId=lid, basis="reported_position", fundId=fund, managerId=r["managerId"],
+                             fundName=r["fundName"], period=period))
     return out
-
 
 def run(root=ROOT):
     graph=json.loads((root/REL).read_text(encoding="utf8"))
