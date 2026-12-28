@@ -24,10 +24,31 @@ def run_review(browser,base,out):
             assert page.locator(".sw2-nav a").count()==34
             assert page.locator(".sw2-nav a[aria-current=page]").get_attribute("href")==REVIEW+route
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),route
-            if page.locator(".sw2-menu").is_visible():
-                page.locator(".sw2-menu").click()
-                assert page.locator("#sw2-drawer a").count()==34
-                page.locator(".sw2-menu").click()
+            toggle=page.locator(".sw2-menu")
+            assert toggle.is_visible()
+            toggle.click()
+            assert page.locator("#sw2-drawer a").count()==34
+            toggle.click()
+            toggle.press("Enter")
+            field=page.locator("#sw2-drawer .menu-filter input")
+            assert field.evaluate("e=>document.activeElement===e")
+            links=page.locator("#sw2-drawer a:visible")
+            expected_links=page.locator(".sw2-nav a").evaluate_all("aa=>aa.map(a=>a.getAttribute('href'))")
+            assert len(set(expected_links))==34
+            for query,href,wrapped in (
+                ("ROAD & rail", REVIEW+"road-rail-v2.html", False),
+                ("medicine", REVIEW+"medicine-v2.html", False),
+                ("heatmap", "index.html#heatmap", True),
+            ):
+                field.fill(query)
+                assert links.count()==1 and links.first.get_attribute("href")==href
+                assert links.locator("span").count()==int(wrapped)
+                field.press("Escape")
+                assert not field.input_value()
+                assert links.evaluate_all("aa=>aa.map(a=>a.getAttribute('href'))")==expected_links
+            field.press("Escape")
+            assert toggle.get_attribute("aria-expanded")=="false"
+            assert toggle.evaluate("e=>document.activeElement===e")
             page.locator("#input").set_input_files(file("fixture",fixture))
             page.wait_for_function("document.getElementById('status').textContent.startsWith('Local review inputs loaded')")
             assert expected in page.locator("#content").inner_text()
