@@ -8,3 +8,31 @@
 /* Keep paging outside the bounded evidence list at every width. */
 .nd-panel .news-groups{max-height:none;overflow:visible}.nd-result-list,.nd-specialists #nasdaqNoticeItems,.nd-specialists #catalystEvidence{max-height:560px;overflow:auto;align-content:start;border:1px solid var(--nk-line);border-radius:8px;padding:8px;scrollbar-gutter:stable}.nd-result-list:focus-visible,.nd-specialists [tabindex]:focus-visible{outline:2px solid #63a9e5;outline-offset:2px}.nd-panel .sw-v48-pager{margin:8px 0}.nd-specialists>section#grid-issuer-news{max-height:680px;overflow:auto;scrollbar-gutter:stable}
 @media(max-width:640px){.nd-result-list,.nd-specialists #nasdaqNoticeItems,.nd-specialists #catalystEvidence{max-height:440px}.nd-specialists>section#grid-issuer-news{max-height:550px}.nd-kpis article{padding:10px}.nd-kpis .nk-label{letter-spacing:.055em;line-height:1.4}}
+
+/* NEWS1. Keep the public evidence panel distinct from the archive search. */
+.nd-brief{padding:clamp(14px,2.4vw,28px);margin:16px 0 24px;min-width:0;overflow-wrap:anywhere}
+.nd-brief [hidden]{display:none}
+.nd-brief h2,.nd-brief p{margin:0 0 8px}
+.nd-brief h2{font:650 clamp(20px,2vw,26px)/1.3 var(--nk-head)}
+.nd-brief #briefStatus{font-size:14px;line-height:1.55}
+.nd-actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.nd-actions label{display:grid;gap:6px;min-width:0;color:var(--nk-body);font-size:13px}
+.nd-actions label:last-child{flex:1}
+.nd-actions input,.nd-actions select,.nd-actions button{min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--nk-line-2);background:var(--nk-surface);border-radius:8px;color:var(--nk-text);font-size:16px}
+.nd-actions button{cursor:pointer;font:600 14px var(--nk-head)}
+.nd-actions button:disabled{opacity:.68;cursor:default}
+.nd-actions button:enabled:hover,.nd-brief :focus-visible{outline:2px solid var(--nk-accent);outline-offset:2px}
+.nd-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:8px 20px;border-top:1px solid var(--nk-line);padding:16px 0}
+.nd-story a{line-height:1.5}
+.nd-story h3{margin:0;font:600 16px/1.5 var(--nk-head)}
+.nd-story h3 a{color:var(--nk-text)}
+.nd-story h3 a:hover{text-decoration:underline}
+.nd-story small{display:block;color:var(--nk-body);margin-top:5px;font:500 12px/1.5 var(--nk-mono)}
+.nd-story .nd-context{grid-column:1/-1;font:500 12px/1.5 var(--nk-body-font);color:var(--nk-body)}
+.nd-story .nd-context a{font-weight:600}
+@media(max-width:640px){
+ .nd-story{grid-template-columns:minmax(0,1fr)}
+ .nd-actions>*{width:100%}
+ .nd-actions input,.nd-actions select{width:100%}
+ .nd-story>div:first-child{display:flex;gap:8px 12px;align-items:baseline;flex-wrap:wrap}
+}
