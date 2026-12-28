@@ -36,6 +36,7 @@ from datetime import datetime, timezone, timedelta
 import urllib.parse
 import urllib.request
 from daily_recovery import maybe_recover
+from price_freshness import session_day,previous_session,pair_venue
 
 UA = "Mozilla/5.0 (compatible; stockwatch/1.0; +https://nordl.dev)"
 TIMEOUT = 25
@@ -228,8 +229,7 @@ def valid_pair_closes(data):
 def individual_pair_move(data, ticker, currency, matched_stamp):
     """Display-only close-to-close change from two verified individual bars.
 
-    Conservative weekday adjacency: weekends are allowed, weekday gaps
-    (including unverified exchange holidays) are not. No ratio backfill,
+    Weekends and verified venue closures may intervene. No ratio backfill,
     metadata-price substitution, or additional source requests.
     """
     meta = data.get("meta") or {}
@@ -246,12 +246,10 @@ def individual_pair_move(data, ticker, currency, matched_stamp):
         current = datetime.fromisoformat(day).date()
     except (ValueError, TypeError, OverflowError, OSError):
         return None
-    if current.weekday() >= 5 or len(set(dates)) != len(dates):
+    venue = pair_venue(ticker)
+    if not session_day(venue,current) or len(set(dates))!=len(dates):
         return None
-    previous = current - timedelta(days=1)
-    while previous.weekday() >= 5:
-        previous -= timedelta(days=1)
-    previous_day = previous.isoformat()
+    previous_day = previous_session(venue,current).isoformat()
     valid, _ = valid_pair_closes(data)
     prior = next((s for s in stamps if utc_day(s) == previous_day), None)
     if matched_stamp not in valid or prior not in valid:

@@ -24,9 +24,58 @@ def price_quality(row, target):
     if not number(volume) or volume<0:return "unconfirmed"
     if row.get("priceStatus")=="retained":return "older" if day<target else "unconfirmed"
     if volume==0:return "no_volume"
+    if row.get("comparisonEligible") is False:return "unconfirmed"
     return "older" if day<target else "comparable"
 
 SESSION_BASIS = "venue-majority-v1"
+CALENDAR_VERSION = "cash-dec2026-v1"
+PAIR_VENUES = {"ST":"Stockholm", "OL":"Oslo", "CO":"Copenhagen", "HE":"Helsinki"}
+# Reviewed regular cash-equity sessions only. Never extend these dates to
+# another year, a derivatives market or another venue in the same country.
+# Nordic equities: https://www.nasdaq.com/european-market-activity/trading-hours
+# Oslo, Milan, Dublin and the four continental markets: https://live.euronext.com/en/resources/trading-hours-holidays
+# Xetra: https://www.cashmarket.deutsche-boerse.com/resource/blob/4580826/3e974decb414d6769cc2bc8e601f6c9a/data/xetra-trading-calendar-2026.pdf
+# NYSE: https://www.nyse.com/publicdocs/nyse/ICE_NYSE_2026_Yearly_Trading_Calendar.pdf
+# Nasdaq: https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-79
+US_EQUITIES = {"NYSE","NasdaqGS","NasdaqGM","NasdaqCM"}
+CLOSED_DAYS = {
+    **{v:{24,25,31} for v in (*PAIR_VENUES.values(),"XETRA","Milan")},
+    **{v:{25} for v in (*US_EQUITIES,"Amsterdam","Brussels","Lisbon","Paris")},
+    "Irish":{25,28},
+}
+# Local comparison cutoffs, including the usual processing buffer. The US
+# regular session ends at 13:00 ET on Dec 24. Do not infer an auction price.
+# Xetra Dec 30 auction starts at 14:00 CET. Use the end of post-trading at 15:00.
+# https://www.cashmarket.deutsche-boerse.com/resource/blob/5673886/22764993c4b1617c5f465186066344e6/data/Final%20trading%20session%202026.pdf
+# Dublin equities close by 12:30 local (Euronext above). Other half-day venues
+# keep their normal conservative cutoff without a verified closing time.
+EARLY_CUTOFF = {**{(v,24):(13,10) for v in US_EQUITIES},
+                ("XETRA",30):(15,0), ("Irish",24):(12,35), ("Irish",31):(12,35)}
+
+
+def session_day(exchange, day):
+    return day.weekday()<5 and not (day.year==2026 and day.month==12 and
+                                     day.day in CLOSED_DAYS.get(exchange, ()))
+
+
+def previous_session(exchange, day):
+    day -= timedelta(days=1)
+    while not session_day(exchange, day):
+        day -= timedelta(days=1)
+    return day
+
+
+def pair_venue(symbol):
+    return PAIR_VENUES.get(str(symbol).rpartition(".")[2]) if "." in str(symbol) else None
+
+
+def calendar_enabled(snapshot):
+    # Replay pre-calendar published scans by their original weekday rule.
+    # Fresh inputs without a serialized diagnostics envelope use current rules.
+    version=snapshot.get("venueCalendar")
+    if version is not None and version!=CALENDAR_VERSION:
+        raise ValueError("Unknown venue calendar version")
+    return version==CALENDAR_VERSION or "priceDiagnostics" not in snapshot
 
 
 def scan_clock(snapshot, now):
@@ -44,12 +93,13 @@ def coverage_date(snapshot, now):
     """Same venue majority as the scanner, without trusting a supplied comparison date."""
     from collections import Counter
     at = scan_clock(snapshot, now)
-    days = Counter(venue_completed_date(r["exchange"], at)
+    calendar=calendar_enabled(snapshot)
+    days = Counter(venue_completed_date(r["exchange"], at, calendar=calendar)
                    for r in snapshot.get("companies", []) if r.get("exchange"))
     return max(days, key=lambda d: (days[d], d)) if days else comparison_date(at)
 
 
-def prior_comparison_date(bars):
+def prior_comparison_date(bars, exchange=None):
     """Check the previous completed move inside this listing's daily response."""
     if len(bars) < 3:
         return None
@@ -60,10 +110,13 @@ def prior_comparison_date(bars):
         return None
     if not all(number(x.get("close")) and x["close"] > 0 for x in (older, prior, latest)):
         return None
-    if not number(prior.get("volume")) or prior["volume"] <= 0:
+    if not all(number(x.get("volume")) and x["volume"] > 0 and x.get("priceStatus")!="retained"
+               for x in (older,prior,latest)):
+        return None
+    if any(x.get("sessionComplete") is False for x in (older,prior)):
         return None
     for earlier, later in zip(dates, dates[1:]):
-        if later.weekday() >= 5 or earlier.weekday() >= 5 or (later-earlier).days != (3 if later.weekday()==0 else 1):
+        if not session_day(exchange,later) or earlier!=previous_session(exchange,later):
             return None
     return prior["date"]
 
@@ -72,22 +125,25 @@ def intraday_for(day, target, at):
     return day == at.astimezone(timezone.utc).date().isoformat() and day > target and at.weekday() < 5
 
 
-def completed_quality(row, target, at):
+def completed_quality(row, target, at, *, calendar=True):
     status = price_quality(row, target)
     if status == "unconfirmed" and row.get("priceStatus") == "reported" and row.get("sessionComplete") is False:
         previous = row.get("previous")
-        if (row.get("priorComparisonDate") == target and isinstance(previous, dict)
+        if (number(row.get("volume")) and row["volume"]>0 and number(row.get("close")) and row["close"]>0
+                and intraday_for(row.get("date"),target,at)
+                and session_day(row.get("exchange") if calendar else None,date.fromisoformat(row["date"]))
+                and row.get("priorComparisonDate") == target and isinstance(previous, dict)
                 and previous.get("date") == target and number(previous.get("close")) and previous["close"] > 0
-                and row.get("exchange") in VENUE_CLOSE and venue_completed_date(row["exchange"], at) == target
-                and intraday_for(row.get("date"), target, at) and row.get("currency")):
+                and row.get("exchange") in VENUE_CLOSE and venue_completed_date(row["exchange"],at,calendar=calendar) == target
+                and row.get("comparisonEligible") is not False and row.get("currency")):
             return "comparable"
     if status == "comparable" and (row.get("sessionComplete") is False
-                                  or venue_completed_date(row.get("exchange"), at) != target):
+                                  or venue_completed_date(row.get("exchange"),at,calendar=calendar) != target):
         return "unconfirmed"
     return status
 
 
-def pair_complete(p, target, at):
+def pair_complete(p, target, at, *, calendar=True):
     day = p.get("priceDate")
     if (p.get("latestPairEligible") is not True or p.get("observationStatus") == "retained"
             or not p.get("currency") or not day or p.get("aLatestDate") != day or p.get("bLatestDate") != day):
@@ -104,43 +160,59 @@ def pair_complete(p, target, at):
                     or not number(leg.get("previousClose")) or leg["previousClose"] <= 0
                     or not number(leg.get("changePct"))):
                 return False
-    venues = {"ST": "Stockholm", "OL": "Oslo", "CO": "Copenhagen", "HE": "Helsinki"}
-    return all(venue_completed_date(venues.get(str(p.get(side)).split(".")[-1]), at) == target
-               for side in ("a", "b"))
+    venue=pair_venue(p.get("a"))
+    return bool(venue and venue==pair_venue(p.get("b")) and p["a"]!=p["b"]
+                and venue_completed_date(venue,at,calendar=calendar)==target and session_day(venue if calendar else None,date.fromisoformat(day)))
 
 
 def coverage(snapshot,watchlist,context,now):
     at = scan_clock(snapshot, now)
     target = coverage_date(snapshot, now)
+    calendar=calendar_enabled(snapshot)
     rows={x["ticker"]:x for x in snapshot.get("companies",[]) if x.get("ticker")}
     counts={k:0 for k in ("comparable","older","no_volume","unconfirmed","unavailable")}
     for entry in watchlist.get("tickers",[]):
-        counts[completed_quality(rows.get(entry.get("ticker")),target,at)]+=1
+        counts[completed_quality(rows.get(entry.get("ticker")),target,at,calendar=calendar)]+=1
     pairs=context.get("shareClasses") or []
-    eligible=sum(pair_complete(p,target,at) for p in pairs)
-    prior_equities = sum(r.get("date") != target and completed_quality(r,target,at) == "comparable"
+    eligible=sum(pair_complete(p,target,at,calendar=calendar) for p in pairs)
+    prior_equities = sum(r.get("date") != target and completed_quality(r,target,at,calendar=calendar) == "comparable"
                          for t in watchlist.get("tickers",[]) if (r := rows.get(t.get("ticker"))))
-    prior_pairs = sum(p.get("priceDate") != target and pair_complete(p,target,at) for p in pairs)
+    prior_pairs = sum(p.get("priceDate") != target and pair_complete(p,target,at,calendar=calendar) for p in pairs)
     total=sum(counts.values())
     stale = now - at > timedelta(hours=26)
     return {"comparisonDate":target, "basis":SESSION_BASIS, "equities":counts,"total":total,
             "comparablePairs":eligible,"reportedPairs":len(pairs),
             "fromPriorSession":{"equities":prior_equities,"pairs":prior_pairs},
             "status":"unknown" if not total else "degraded" if stale or counts["comparable"]<total*.9 or eligible<len(pairs) else "coverage_ok",
-            "method":"Most common completed weekday at scan time. Newer intraday readings use independently checked prior bars for coverage only. Unknown venues use 22:00 UTC. Holidays are not modelled."}
+            "calendarVersion":CALENDAR_VERSION if calendar_enabled(snapshot) else None,
+            "method":("Venue-majority comparison with limited December 2026 equity calendar exceptions. "
+                      if calendar_enabled(snapshot) else "Venue-majority weekday estimate. ")+
+                     "Unknown venues use 22:00 UTC. Prior bars count for coverage only."}
+
+
+def direct_comparison(row,target,at):
+    return bool(row and row.get("date")==target and completed_quality(row,target,at)=="comparable")
+
+
+def valid_move(bars,exchange):
+    latest,prior=bars[-1],bars[-2]
+    day=date.fromisoformat(latest["date"])
+    return (session_day(exchange,day) and previous_session(exchange,day).isoformat()==prior["date"]
+            and number(prior.get("volume")) and prior["volume"]>0
+            and prior.get("sessionComplete") is not False and prior.get("priceStatus")!="retained")
 
 
 def current_alerts(snapshot,now):
     target=comparison_date(now)
     rows={x["ticker"]:x for x in snapshot.get("companies",[]) if x.get("ticker")}
-    comparable=sum(price_quality(x,target)=="comparable" for x in rows.values())
+    comparable=sum(direct_comparison(x,target,now) for x in rows.values())
     return [a for a in snapshot.get("alerts",[]) if a.get("fresh") and (a.get("kind")!="price" or
-        (comparable>=10 and price_quality(rows.get(a.get("ticker")),target)=="comparable" and a.get("key")==f"px:{a.get('ticker')}:{target}"))]
+        (comparable>=10 and direct_comparison(rows.get(a.get("ticker")),target,now) and a.get("key")==f"px:{a.get('ticker')}:{target}"))]
 
 def completed_market_baseline(rows,now,minimum=10):
     """Only compare observations from the same completed session."""
     target=comparison_date(now)
-    sample=[x["changePct"] for x in rows if price_quality(x,target)=="comparable"]
+    sample=[x["changePct"] for x in rows if direct_comparison(x,target,now)]
     if len(sample)<minimum:return None,len(sample)
     from statistics import median
     return median(sample),len(sample)
@@ -150,7 +222,7 @@ def completed_market_baseline(rows,now,minimum=10):
 # once its own venue has closed; one global 22:00 UTC cutoff made every
 # European row of the running day "newer than target" until late evening, so
 # the headline average fell to a handful of stragglers from the day before.
-# Holidays are not modelled: a venue holiday simply yields no row on that date.
+# Only explicit calendar exceptions above override local weekday cutoffs.
 VENUE_CLOSE = {
     "Oslo": ("Europe/Oslo", 16, 25), "Stockholm": ("Europe/Stockholm", 17, 35),
     "Copenhagen": ("Europe/Copenhagen", 17, 5), "Helsinki": ("Europe/Helsinki", 18, 35),
@@ -167,9 +239,8 @@ VENUE_CLOSE = {
     "Taiwan": ("Asia/Taipei", 13, 40),
 }
 
-def venue_completed_date(exchange, now):
-    """Latest weekday whose session has closed at this venue, or the
-    conservative global date when the venue is not in the table."""
+def venue_completed_date(exchange, now, *, calendar=True):
+    """Latest scheduled local close estimate. Unknown venues retain the UTC fallback."""
     spec = VENUE_CLOSE.get(exchange or "")
     if not spec:
         return comparison_date(now)
@@ -177,9 +248,11 @@ def venue_completed_date(exchange, now):
     tz, hour, minute = spec
     local = now.astimezone(ZoneInfo(tz))
     day = local.date()
+    if calendar and (day.year,day.month)==(2026,12):
+        hour,minute=EARLY_CUTOFF.get((exchange,day.day),(hour,minute))
     if (local.hour, local.minute) < (hour, minute):
         day -= timedelta(days=1)
-    while day.weekday() >= 5:
+    while not session_day(exchange if calendar else None,day):
         day -= timedelta(days=1)
     return day.isoformat()
 
@@ -196,7 +269,7 @@ def market_session_baseline(rows, now, minimum=10):
     by_day = {}
     for x in rows:
         day = venue_completed_date(x.get("exchange"), now)
-        if x.get("date") == day and price_quality(x, day) == "comparable":
+        if x.get("sessionComplete") is not False and x.get("date") == day and price_quality(x, day) == "comparable":
             by_day.setdefault(day, []).append(x["changePct"])
     if not by_day:
         return None, 0, None
