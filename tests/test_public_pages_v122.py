@@ -1,18 +1,118 @@
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
-from build_public_pages_v122 import build,MANIFEST
+from build_public_pages_v122 import build, MANIFEST, reviewed
 from verify_pages_release import PATHS,EXCLUDED_PATHS
+
+# Live inputs rotate in ordinary Pages jobs. Only an explicit editorial review
+# should require the three exact historical snapshots.
+snapshot_test = unittest.skipUnless(os.environ.get("STOCKWATCH_TEST_COMPANY_REVIEW") == "1",
+                                    "offline company snapshot review only")
+
+
+class CompanyReviewTest(unittest.TestCase):
+    inputs = ["data/company-directory-v1.json", "data/company-relationships.json",
+              "data/unlisted-news-reviewed-n41.json", "company-preview.html", "sitemap.xml", "robots.txt"]
+    routes = [["company-equinor.html", "ref:XOSL:EQNR"], ["company-1x.html", "unlisted:1x"]]
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.base = Path(temp.name)
+        self.manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        self.assertEqual(self.manifest["offline_company_review"], self.routes)
+        self.assertTrue(set(self.inputs) <= set(self.manifest["files"]))
+        self.manifest.update(files=self.inputs.copy(), patterns=[], derived=[])
+
+    def test_record_selection_rejects_conflicts(self):
+        row = {"id": "sample", "kind": "listed"}
+        wrong = dict(row, kind="unlisted")
+        self.assertEqual(reviewed([row], **row), row)
+        for rows in ([], [wrong], [row, row], [row, wrong]):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                reviewed(rows, **row)
+
+    @snapshot_test
+    def test_explicit_opt_in_only(self):
+        normal, review = self.base / "ordinary", self.base / "review"
+        build(ROOT, normal, self.manifest)
+        build(ROOT, review, self.manifest, review_companies=True)
+        def files(folder):
+            return {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}
+        self.assertEqual(files(normal), set(self.inputs) | {".nojekyll"})
+        self.assertEqual(files(review), files(normal) | {r[0] for r in self.routes})
+        for name in files(normal):
+            self.assertEqual((review / name).read_bytes(), (normal / name).read_bytes())
+        for path, issuer in self.routes:
+            html = (review / path).read_text(encoding="utf-8")
+            self.assertEqual(html.count('rel="canonical"'), 1)
+            self.assertIn(f'rel="canonical" href="https://stocks.nordl.dev/{path}"', html)
+            self.assertIn('name="robots" content="noindex, nofollow"', html)
+            self.assertIn('company-preview.html?id=' + issuer.replace(":", "%3A"), html)
+            self.assertNotIn("<script", html)
+            self.assertNotIn(path, (review / "sitemap.xml").read_text(encoding="utf-8"))
+        eq, robot = [(review / path).read_text(encoding="utf-8") for path, _ in self.routes]
+        for fact in ("NO0010096985", "2024-12-23", "10% of Ørsted", "historical disclosure",
+                     "https://www.equinor.com/news/20241223-completes-10-percent-stake-orsted"):
+            self.assertIn(fact, eq)
+        for fact in ("Unlisted", "2024-08-30", "NEO Beta", "prototype", "current availability",
+                     "https://www.1x.tech/discover/announcement-1x-unveils-neo-beta-a-humanoid-robot-for-the-home"):
+            self.assertIn(fact, robot)
+
+    def test_wrong_routes_and_collisions_are_rejected(self):
+        eq, robot = self.routes
+        for routes in ([eq], [eq, eq], [eq, robot, ["other.html", "third"]],
+                       [[eq[0], robot[1]], robot], [["../outside", eq[1]], robot]):
+            with self.subTest(routes=routes), self.assertRaisesRegex(ValueError, "review routes"):
+                build(ROOT, self.base / "bad", dict(self.manifest, offline_company_review=routes),
+                      review_companies=True)
+        with self.assertRaisesRegex(ValueError, "public file list"):
+            build(ROOT, self.base / "bad", dict(self.manifest, files=self.inputs + [eq[0]]))
+
+    @snapshot_test
+    def test_conflicting_or_missing_inputs(self):
+        def mutate(doc, case):
+            if case == "duplicate":
+                rows = doc["companies"]
+                rows.append(next(r for r in rows if r["id"] == "unlisted:1x"))
+            elif case == "identity":
+                next(r for r in doc["companies"] if r["id"] == "ref:XOSL:EQNR")["isin"] = "other"
+            elif case == "reversed":
+                stake = next(r for r in doc["relationships"] if r["id"] == "equinor-to-orsted-2024-12-23")
+                stake["from"], stake["to"] = stake["to"], stake["from"]
+            else:
+                next(r for r in doc["companies"] if r["id"] == "1x").pop("activityEvidence")
+
+        repo = self.base / "repo"
+        (repo / "data").mkdir(parents=True)
+        for rel in self.inputs:
+            (repo / rel).write_bytes((ROOT / rel).read_bytes())
+        for case, index in (("duplicate", 0), ("identity", 0), ("reversed", 1), ("missing", 2)):
+            with self.subTest(case=case):
+                src = repo / self.inputs[index]
+                original = src.read_bytes()
+                doc = json.loads(original)
+                mutate(doc, case)
+                src.write_text(json.dumps(doc), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Unreviewed company input"):
+                    build(repo, self.base / case, self.manifest, review_companies=True)
+                for path, _ in self.routes:
+                    self.assertFalse((self.base / case / path).exists())
+                src.write_bytes(original)
+
 
 class PublicPagesTest(unittest.TestCase):
     def test_actual_manifest_and_release_parity(self):
         with tempfile.TemporaryDirectory() as d:
             out=Path(d)/"public"
             build(ROOT,out,json.loads(MANIFEST.read_text()))
+            for route, _ in CompanyReviewTest.routes:
+                self.assertFalse((out / route).exists())
             import hashlib
             feed=out/"data/company-intelligence-v1.json"
             self.assertLessEqual(feed.stat().st_size,1_499_000)

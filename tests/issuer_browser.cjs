@@ -2,7 +2,58 @@
 const {chromium}=require("playwright"), fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const dir=require("../data/company-directory-v1.json"),root=path.resolve(__dirname,"..");
 const origin="https://stocks.nordl.dev/";
-(async()=>{
+// node tests/issuer_browser.cjs --company-review <isolated --review-companies output>
+function checkCompanyReview(folder){
+ const test=require("node:test");
+ const pages=[
+   ["company-equinor.html","Equinor","ref:XOSL:EQNR","2024-12-23","historical disclosure"],
+   ["company-1x.html","1X Technologies","unlisted:1x","2024-08-30","current availability"]
+ ];
+ let browser;
+ test.before(async()=>{
+   assert.ok(folder && path.resolve(folder)!==root);
+   browser=await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
+ });
+ test.after(async()=>{await browser?.close()});
+ for(const width of [320,375,1300])for(const js of [false,true]){
+   test("company review "+width+" JS "+js,async()=>{
+     const context=await browser.newContext({viewport:{width,height:800},javaScriptEnabled:js,serviceWorkers:"block"});
+     try{
+       const page=await context.newPage();
+       await context.route("**/*",route=>{
+         const url=new URL(route.request().url()),file=url.pathname.slice(1);
+         if(url.origin+"/"===origin && pages.some(([name])=>name===file))
+           return route.fulfill({path:path.join(folder,file)});
+         return route.fulfill({status:404,body:""});
+       });
+       for(const [file,name,id,date,limit] of pages){
+         const res=await page.goto(origin+file+"?id=other");
+         assert.equal(res.status(),200);
+         assert.equal(await page.locator("h1").innerText(),name);
+         assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),origin+file);
+         assert.equal(await page.locator("time").innerText(),date);
+         assert.ok((await page.locator("article").innerText()).includes(limit));
+         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1 &&
+           [...document.querySelectorAll("h1,h2,p,time,a")].every(el=>{
+             const box=el.getBoundingClientRect();
+             return box.width>0 && box.height>0 && box.left>=0 && box.right<=innerWidth+1 &&
+               parseFloat(getComputedStyle(el).fontSize)>=16;
+           })));
+         const links=page.locator("a");
+         assert.equal(await links.count(),2);
+         assert.equal(await links.last().getAttribute("href"),"company-preview.html?id="+encodeURIComponent(id));
+         for(const link of [links.first(),links.last()]){
+           await page.keyboard.press("Tab");
+           assert.ok(await link.evaluate(a=>a===document.activeElement && getComputedStyle(a).outlineStyle!=="none"));
+         }
+       }
+     }finally{await context.close()}
+   });
+ }
+}
+
+if(process.argv[2]==="--company-review")checkCompanyReview(process.argv[3]);
+else (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
  try{
  const page=await browser.newPage({viewport:{width:1300,height:840}}),errors=[];

@@ -12,6 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/v2/nordl-kit.css?v=2.1">
 <link rel="stylesheet" href="sw2/stockwatch-v2.css?v=brand9">
+<style>
+  #classic-pages {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px;margin-bottom:16px}
+  #classic-pages h2 {font-size:0.875rem;margin:0 0 6px}
+  #classic-pages a {display:inline-flex;align-items:center;min-height:36px;margin-right:14px;color:inherit;font-size:0.875rem;text-decoration:underline;text-underline-offset:3px}
+  #classic-pages a:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+  @media (max-width: 640px) {#classic-pages a {min-height:44px}}
+</style>
 </head>
 <body class="market-home">
 <a class="sw2-skip" href="#main">Skip to content</a>
@@ -199,6 +206,32 @@
     </section>
 
     <footer class="sw2-foot">
+      <nav id="classic-pages" aria-label="Classic Stockwatch pages">
+        <div>
+          <h2>Markets</h2>
+          <a href="stocks.html">Stocks</a>
+          <a href="compare.html">Compare companies</a>
+          <a href="price-history.html">Price history</a>
+          <a href="spreads.html">Share spreads</a>
+          <a href="shorts.html">Short positions</a>
+        </div>
+        <div>
+          <h2>Research</h2>
+          <a href="directory.html">Instrument directory</a>
+          <a href="intelligence.html">Intelligence graph</a>
+          <a href="research.html">Methodology</a>
+          <a href="news.html">News and filings</a>
+          <a href="calendar.html">Earnings calendar</a>
+        </div>
+        <div>
+          <h2>More tools</h2>
+          <a href="terminal.html">Research terminal</a>
+          <a href="commodities.html">Commodities</a>
+          <a href="shipping.html">Shipping</a>
+          <a href="data-products.html">Data products</a>
+          <a href="welcome.html">About Stockwatch</a>
+        </div>
+      </nav>
       <p class="nk-source">Not investment advice. Prices can be delayed and are checked against exchange sources where we have them. Sources and licences are listed on <a href="health.html">Source health</a>.</p>
       <p class="nk-source"><a href="workspace.html">Market workspace</a> · <a href="https://nordl.dev/">nordl.dev</a></p>
     </footer>

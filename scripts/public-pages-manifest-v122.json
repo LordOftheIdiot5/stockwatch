@@ -1,6 +1,10 @@
 {
   "derived": ["data/company-history-v1.json", "data/company-intelligence-v1.json"],
   "schema": 1,
+  "offline_company_review": [
+    ["company-equinor.html", "ref:XOSL:EQNR"],
+    ["company-1x.html", "unlisted:1x"]
+  ],
   "description": "Existing public continuity allowlist; does not independently grant source rights. Add new paths only after review.",
   "files": [
     "CNAME",

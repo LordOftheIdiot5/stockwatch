@@ -125,7 +125,12 @@ async function mapPage(browser,options) {
     assert.ok(old, "expected a second distinct company to check a past close");
     Object.assign(same, {date: session, sessionComplete: true, changePct: same.changePct || 1.25});
     const earlier = new Date(Date.parse(session) - 7 * 86400000).toISOString().slice(0, 10);
-    Object.assign(old, {date: earlier, close: 1.13, changePct: -2.42});
+    // Never inherit a session flag from a moving live snapshot. Both kinds
+    // of saved price suppress returns, but only one is a completed close.
+    Object.assign(old, {date: earlier, sessionComplete: true, close: 1.13, changePct: -2.42});
+    const intraday = retained.find(c => c.ticker !== same.ticker && c.ticker !== old.ticker);
+    assert.ok(intraday, "expected a third distinct company for an unfinished session");
+    Object.assign(intraday, {date: session, sessionComplete: false, close: 1.17, changePct: 2.45});
     const cboe = await (await fetch(BASE + "/data/cboe-eod-closes-v1.json")).json();
     for (const width of [1200, 390]) {
       const map = await mapPage(browser,{viewport: {width, height: 900}}), errors = [];
@@ -138,18 +143,23 @@ async function mapPage(browser,options) {
       assert.equal(got.prices[same.ticker].change, same.changePct, "the session's own close keeps its change");
       const kept = (cboe.retained || []).find(r => got.ids.includes(r.listingId) && r.date !== session && !night.companies.some(c => c.ticker === r.listingId && c.close));
       const seen = [];
-      for (const [id, when] of [[old.ticker, old.date], ...(kept ? [[kept.listingId, kept.date + " Cboe"]] : [])]) {
+      const saved = [
+        [old.ticker, earlier + " close"],
+        [intraday.ticker, session + ", before the session closed"],
+      ];
+      if (kept) saved.push([kept.listingId, kept.date + " Cboe close"]);
+      for (const [id, when] of saved) {
         assert.equal(got.prices[id] && got.prices[id].change, null, "a past price has no change: " + id);
         const text = await map.evaluate(x => { state.selected = x; renderDetail(); // Related companies can have valid returns. Inspect the selected company's own quote and change line.
           const price = document.querySelector("#detail .price");
           return price.textContent + " " + price.nextElementSibling.textContent; }, id);
         assert.match(text, /Last saved price/, id + ": " + text.slice(0, 200));
-        assert.ok(text.includes(when + " close"), "date missing: " + text.slice(0, 200));
+        assert.ok(text.includes(when), id + ": expected " + when + " in " + text.slice(0, 200));
         assert.ok(!/\d\.\d\d%/.test(text), "a past price must not show a change: " + text.slice(0, 200));
         seen.push(id);
       }
       const label = await map.evaluate(() => [NORDL_CLOSES_LABEL, quoteStats(DATA.records).n, Object.values(DATA.prices).filter(p => p.past).length]);
-      assert.ok(label[2] >= 1, "no past prices");
+      assert.ok(label[2] >= 2, "expected a past close and an unfinished price");
       assert.ok(!(await map.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), "map overflow at night");
       if (SHOTS) { await map.locator(".price").first().scrollIntoViewIfNeeded().catch(() => {}); await map.screenshot({path: path.join(SHOTS, `map-night-${width}.png`)}); }
       assert.deepEqual(errors, [], "map page errors at night");
