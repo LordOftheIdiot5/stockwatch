@@ -79,7 +79,49 @@ const HOME=document.body.classList.contains('home');
 let hasSelection=!HOME;
 let missingCompany=false;
 let passesLayer=()=>true;
+// Categories describe the disclosed role from the selected company's side.
+const roles={all:'All links',suppliers:'Suppliers',customers:'Customers',finance:'Finance',
+ equity:'Equity & investments',other:'Other relationships'};
+function companyRole(edge,r){
+ if(supply(edge))return edge.target===r.graph?'suppliers':'customers';
+ if(edge.type==='equity_investment')return 'equity';
+ if(['financing','debt_repayment','arrangement'].includes(edge.type))return 'finance';
+ return 'other';
+}
+function roleTitle(edge,r){
+ const side=companyRole(edge,r),incoming=edge.target===r.graph;
+ if(edge.status==='historical_holding')return incoming?'Historical stake reported by':'Historical stake in';
+ if(edge.status==='conditional_commitment'&&supply(edge))return incoming?'Conditional supplier':'Conditional customer';
+ if(side==='customers')return 'Customer';
+ if(side==='suppliers')return 'Supplier';
+ if(side==='finance')return edge.type==='arrangement'?'Financing arrangement':
+   edge.type==='debt_repayment'?(incoming?'Debt repaid by':'Debt repaid to'):(incoming?'Financing from':'Financing to');
+ if(side==='equity')return incoming?'Investment from':'Investment in';
+ return title(edge.type);
+}
+function rolePicker(r,all){
+ const counts=Object.fromEntries(Object.keys(roles).map(k=>[k,0]));
+ counts.all=all.length;
+ for(const e of all)counts[companyRole(e,r)]++;
+ return `<label class="issuer-role">Explore reported links
+   <select id="issuerRole">${Object.entries(roles).map(([id,label])=>
+     `<option value="${id}" ${state.role===id?'selected':''}>${label} · ${counts[id]}</option>`).join('')}</select>
+   </label>`;
+}
+function groupPanel(r){
+ const rows=DATA.groupEvidence?.get(r.id)||[];
+ const html=rows.map(x=>`<article>
+   <b>${esc(r.name)} → ${esc(x.name)}</b>
+   <p>${esc(x.percent)}% reported as of ${esc(x.asOf)}. Current stake unverified.</p>
+   <a target="_blank" rel="noopener noreferrer" href="${esc(x.source)}">${esc(x.locator)} ↗</a>
+   <a target="_blank" rel="noopener noreferrer" href="${esc(x.registry)}">Registry · ${esc(x.org)} ↗</a>
+   <small>Reviewed ${esc(x.reviewed)} · Separate from supply and finance.</small>
+ </article>`).join('');
+ return `<details id="groupEvidence" ${rows.length?'open':''}><summary>${rows.length?'Reported subsidiaries · '+rows.length:'Check subsidiaries'}</summary>
+ ${html||`<small>${DATA.groupEvidence?'No match in the limited public subsidiary records.':'Subsidiary evidence unavailable.'} Ownership remains unknown.</small>`}</details>`;
+}
 function inLayer(e){
+ if(!HOME&&state.role!=='all'&&companyRole(e,byId.get(state.selected))!==state.role)return false;
  if(!state.links || state.flowScope==='off' || !passesLayer(e))return false;
  const a=entities[e.source].key,b=entities[e.target].key;
  if(state.flowScope==='focus')return hasSelection&&(a===state.selected||b===state.selected);
@@ -102,8 +144,10 @@ function locationPair(e){
 function companyExamples(){
  const box=$('examples');
  if(!box||HOME)return;
- const samples=['nvidia','nokia','hoegh','infineon'].map(id=>entities[id]).filter(Boolean);
- box.innerHTML=samples.length?'<span>Explore</span>'+samples.map(e=>`<button type="button" data-select="${esc(e.key)}">${esc(e.name)}</button>`).join(''):'';
+ const samples=['nvidia','spacex','nokia','hoegh','infineon'].map(id=>entities[id]).filter(Boolean);
+ const parent=records.find(r=>DATA.groupEvidence?.has(r.id));
+ if(parent)samples.splice(1,0,{name:parent.name,key:parent.id});
+ box.innerHTML=samples.length?'<span>Explore</span>'+samples.map(e=>`<button type="button" data-select="${esc(e.key)}">${esc(e.id==='spacex'?'SpaceX':e.name)}</button>`).join(''):'';
 }
 companyExamples();
 function companyLens(r){
@@ -124,18 +168,28 @@ function companyLens(r){
    <small>Latest in view · <time>${esc(latest.date)}</time></small>
    <b>${esc(name(latest.source))} → ${esc(name(latest.target))}</b>
    <span>${esc(latest.subject)}</span>
-   <small>${esc(title(latest.type))} · ${esc(title(latest.status))}</small>
+   <small>${esc(roleTitle(latest,r))} · ${esc(title(latest.status))}</small>
+   ${qualifications(latest)}
    <a href="${esc(latest.url)}" target="_blank" rel="noopener noreferrer">Read disclosure ↗</a></section>
    <small class="lens-places">${places.distinct} between cities · ${places.shared} in one city · ${places.missing} missing location</small>
    <a class="lens-jump" href="#connections">Explore ${others.size} counterpart${others.size===1?'y':'ies'} ↓</a>`:
-   `<span>${all.length?'No reported links match these filters.':'No reviewed connections in this dataset.'}</span>`;
- box.innerHTML=`<strong>${esc(r.name)}</strong><small>${esc(place)}</small>
-   <div class="lens-counts"><b>${list.length} of ${linkCount(all)}</b><span id="lensSources">${linkSources(list)}</span><span>${incoming} incoming</span><span>${list.length-incoming} outgoing</span></div>
-   ${summary}${all.length&&(state.flowScope!=='focus'||list.length!==all.length)?'<button id="isolateIssuer" type="button">Show all links for this company</button>':''}`;
+   `<span>${all.length?'No reported links match these filters.':DATA.groupEvidence?.has(r.id)?'No other reported links. Subsidiaries are shown separately.':'No commercial or investment links in this dataset.'}</span>`;
+ box.innerHTML=`<strong>${esc(r.name)}</strong><small>${esc(place)}</small>${all.length?rolePicker(r,all):''}
+   <div class="lens-counts" ${all.length?'':'hidden'}><b>${list.length} of ${linkCount(all)}</b><span id="lensSources">${linkSources(list)}</span><span>${incoming} incoming</span><span>${list.length-incoming} outgoing</span></div>
+   ${summary}${groupPanel(r)}${all.length&&(state.flowScope!=='focus'||list.length!==all.length)?'<button id="isolateIssuer" type="button">Show all links for this company</button>':''}`;
+ if($('issuerRole'))$('issuerRole').onchange=event=>{
+   const role=event.target.value;
+   focusIssuer();
+   document.dispatchEvent(new Event('nordl-reset-links'));
+   state.role=role;
+   render();
+   $('issuerRole').focus({preventScroll:true});
+ };
  if($('isolateIssuer'))$('isolateIssuer').onclick=()=>focusIssuer(true);
 }
 function focusIssuer(clear=false){
  if(HOME)return;
+ state.role='all';
  state.focus='all';$('focus').value='all';
  state.links=true;state.flowScope='focus';$('flowScope').value='focus';
  $('links').setAttribute('aria-pressed','true');
@@ -144,7 +198,7 @@ function focusIssuer(clear=false){
  if($('globeEvidence'))$('globeEvidence').hidden=true;
  if(clear){document.dispatchEvent(new Event('nordl-reset-links'));render()}
 }
-let state={flowScope:HOME?'all':'focus',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,basemap:'relief',family:'all',encoding:'sector',material:'none',mineralPoint:null,selected:'listing:XNAS:NVDA',sector:'all',peers:true,links:true,pulse:!matchMedia('(prefers-reduced-motion: reduce)').matches,focus:'ai',view:[0,0,1000,437.36283],city:null};
+let state={role:'all',flowScope:HOME?'all':'focus',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,basemap:'relief',family:'all',encoding:'sector',material:'none',mineralPoint:null,selected:'listing:XNAS:NVDA',sector:'all',peers:true,links:true,pulse:!matchMedia('(prefers-reduced-motion: reduce)').matches,focus:'ai',view:[0,0,1000,437.36283],city:null};
 let hitPositions=new Map(),visibleRecords=[];const groupBase=new Map();for(const r of records){const city=cityOf(r);if(cities[city]){if(!groupBase.has(city))groupBase.set(city,[]);groupBase.get(city).push(r)}}
 function graphEdges(r){return r.graph?edges.filter(e=>e.source===r.graph||e.target===r.graph):[]}
 function spotlight(){return new Set(themes[state.focus].ids.map(x=>entities[x].key))}
@@ -156,7 +210,7 @@ function flyTo(v){cancelCamera();if(!state.motion){setView(v);return;}const from
 
 function zoom(f,at){const [x,y,w,h]=state.view, nw=Math.max(25,Math.min(1250,w*f)),nh=h*nw/w;const c=at||[x+w/2,y+h/2];setView([c[0]-(c[0]-x)*nw/w,c[1]-(c[1]-y)*nh/h,nw,nh])}
 function focusCity(city){state.city=city;if(HOME)$('inspector').hidden=true;const [x,y]=project(...cities[city]);if(state.view[2]>360)setView([x-115,y-78,230,156]);else drawMap();showDirectory(city)}
-function select(id,{recenter=false}={}){if(!byId.has(id))return;missingCompany=false;state.selected=id;hasSelection=true;focusIssuer();if(HOME){$('drawer').hidden=true;$('inspector').hidden=false;}const r=byId.get(id);if(!matches(r)){state.family='all';state.sector='all';$('sector').value='all'}if(recenter&&cities[cityOf(r)]){state.city=cityOf(r);const [x,y]=project(...cities[state.city]);if(state.view[2]<650)setView([x-state.view[2]/2,y-state.view[3]/2,state.view[2],state.view[3]])}render();}
+function select(id,{recenter=false}={}){if(!byId.has(id))return;missingCompany=false;state.selected=id;hasSelection=true;focusIssuer();if(!HOME)document.dispatchEvent(new Event('nordl-reset-links'));if(HOME){$('drawer').hidden=true;$('inspector').hidden=false;}const r=byId.get(id);if(!matches(r)){state.family='all';state.sector='all';$('sector').value='all'}if(recenter&&cities[cityOf(r)]){state.city=cityOf(r);const [x,y]=project(...cities[state.city]);if(state.view[2]<650)setView([x-state.view[2]/2,y-state.view[3]/2,state.view[2],state.view[3]])}render();}
 // V4: geographic anchor per exchange, never synthetic company coordinates.
 const atlasLabels=[
  ['NORTH AMERICA',-105,49,'region'],['SOUTH AMERICA',-60,-17,'region'],['AFRICA',20,5,'region'],['ASIA',90,48,'region'],['EUROPE',21,51,'region'],['AUSTRALIA',134,-26,'region'],['NORTH ATLANTIC',-40,38,'water'],['PACIFIC OCEAN',-143,8,'water'],['INDIAN OCEAN',77,-27,'water'],['SOUTH ATLANTIC',-20,-24,'water'],
@@ -211,7 +265,10 @@ function drawMap(){
    drawMinerals();
  }
 }
-function edgeHTML(e,r){const incoming=e.target===r.graph,other=entities[incoming?e.source:e.target];return `<div class="edgecard ${finance(e)?'finance':supply(e)?'':'other'}"><button data-select="${esc(other.key)}">${esc(other.name)} ${incoming?'→ selected':'← selected'}</button><p>${esc(e.subject)}</p><small>${esc(title(e.status))} · ${esc(e.date)}</small><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Issuer / filing evidence ↗</a></div>`}
+function qualifications(e){
+ return e.conditions?`<details class="terms"><summary>Terms &amp; limits</summary><p>${esc(e.conditions)}</p></details>`:'';
+}
+function edgeHTML(e,r){const incoming=e.target===r.graph,other=entities[incoming?e.source:e.target];return `<div class="edgecard ${finance(e)?'finance':supply(e)?'':'other'}"><button data-select="${esc(other.key)}">${esc(other.name)} ${incoming?'→ selected':'← selected'}</button><p>${esc(e.subject)}</p><small>${esc(roleTitle(e,r))} · ${esc(title(e.status))} · ${esc(e.date)}</small>${qualifications(e)}<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Issuer / filing evidence ↗</a></div>`}
 function renderDetail(){const r=byId.get(state.selected),p=DATA.prices[r.id],es=HOME?graphEdges(r):selectedEdges(r);const inputs=[...new Set(es.filter(e=>e.target===r.graph&&supply(e)).map(e=>e.subject))];const outputs=[...new Set(es.filter(e=>e.source===r.graph&&supply(e)).map(e=>e.subject))];const peerRows=!comparableSector(r)?[]:records.filter(x=>x.id!==r.id&&x.sector===r.sector).slice(0,7);const matched=!!r.graph;const city=cityOf(r);const loc=cities[city]?(cityLabel[city]||city)+' exchange location':'Location not verified';$('inspectStatus').textContent=r.kind==='counterparty'?'COUNTERPARTY':directory?'DIRECTORY':r.cohort==='onboarding snapshot'?'SNAPSHOT':'RETAINED';
  if(HOME){
    const latest=[...es].sort((a,b)=>b.date.localeCompare(a.date))[0];
@@ -226,17 +283,19 @@ function connectionList(r,es){
  const groups=new Map();
  for(const e of es){
    const incoming=e.target===r.graph,other=entities[incoming?e.source:e.target];
-   if(!groups.has(other.key))groups.set(other.key,{other,latest:e,incoming:0,outgoing:0});
+   if(!groups.has(other.key))groups.set(other.key,{other,latest:e,incoming:0,outgoing:0,types:[]});
+   groups.get(other.key).types.push(`${roleTitle(e,r)} · ${e.date} · ${title(e.status)}`);
    groups.get(other.key)[incoming?'incoming':'outgoing']++;
  }
  const box=$('connections');
- box.innerHTML=[...groups.values()].map(({other,latest,incoming,outgoing})=>{
+ box.innerHTML=[...groups.values()].map(({other,latest,incoming,outgoing,types})=>{
    const counts=[incoming&&incoming+' incoming',outgoing&&outgoing+' outgoing'].filter(Boolean).join(' · ');
    const location=locationPair(latest);
    const place=location.kind==='distinct'?[location.from,location.to].map(c=>cityLabel[c]||c).join(' → '):location.label;
    return `<button type="button" class="connection" data-select="${esc(other.key)}">
      <b>${esc(other.name)}</b><span>${esc(counts)}</span>
-     <small>${esc(latest.date)} · ${esc(title(latest.type))} · ${esc(place)}</small>
+     ${types.map(label=>`<small>${esc(label)}</small>`).join('')}
+     <small>${esc(place)}</small>
    </button>`;
  }).join('')||'<p class="muted">No counterparties in this view.</p>';
  box.scrollTop=0;
@@ -244,12 +303,14 @@ function connectionList(r,es){
 }
 function renderNetwork(){const r=byId.get(state.selected),es=HOME?graphEdges(r):selectedEdges(r),svg=$('network');svg.replaceChildren();connectionList(r,es);const left=new Map(),right=new Map();for(const e of es){const into=e.target===r.graph,other=entities[into?e.source:e.target];const side=into?left:right;if(!side.has(other.key))side.set(other.key,{other,es:[]});side.get(other.key).es.push(e)}
 
-const center=[260,115],coreW=145,coreH=65;function drawGroup(group,incoming){const arr=[...group.values()];const n=Math.min(arr.length,5),xx=incoming?83:437;arr.slice(0,5).forEach((o,i)=>{const yy=n===1?115:35+i*160/(n-1),e=o.es[0],col=finance(e)?'#ffbf77':supply(e)?'#43d8d1':'#8baaff';svg.append(svgEl('path',{d:`M${incoming?xx+63:center[0]+coreW/2} ${incoming?yy:center[1]} C${incoming?165:365} ${incoming?yy:center[1]} ${incoming?165:365} ${incoming?center[1]:yy} ${incoming?center[0]-coreW/2:xx-63} ${incoming?center[1]:yy}`,fill:'none',stroke:col,'stroke-width':1.6,'stroke-dasharray':finance(e)?'5 3':'none'}));const g=svgEl('g',{class:'nnode',transform:`translate(${xx-65} ${yy-17})`});g.append(svgEl('rect',{width:130,height:34}));g.append(svgEl('text',{x:65,y:14,'text-anchor':'middle'},short(o.other.name,20)));g.append(svgEl('text',{x:65,y:25,class:'secondary','text-anchor':'middle'},short(title(e.type)+(o.es.length>1?` · ${o.es.length}`:''),23)));onNode(g,()=>select(o.other.key),o.other.name);svg.append(g)});if(arr.length>5)svg.append(svgEl('text',{x:xx,y:226,'text-anchor':'middle',class:'secondary'},`+ ${arr.length-5} in list`));}
+const center=[260,115],coreW=145,coreH=65;function drawGroup(group,incoming){const arr=[...group.values()];const n=Math.min(arr.length,5),xx=incoming?83:437;arr.slice(0,5).forEach((o,i)=>{const yy=n===1?115:35+i*160/(n-1),e=o.es[0],col=finance(e)?'#ffbf77':supply(e)?'#43d8d1':'#8baaff';svg.append(svgEl('path',{d:`M${incoming?xx+63:center[0]+coreW/2} ${incoming?yy:center[1]} C${incoming?165:365} ${incoming?yy:center[1]} ${incoming?165:365} ${incoming?center[1]:yy} ${incoming?center[0]-coreW/2:xx-63} ${incoming?center[1]:yy}`,fill:'none',stroke:col,'stroke-width':1.6,'stroke-dasharray':finance(e)?'5 3':'none'}));const g=svgEl('g',{class:'nnode',transform:`translate(${xx-65} ${yy-17})`});g.append(svgEl('rect',{width:130,height:34}));g.append(svgEl('text',{x:65,y:14,'text-anchor':'middle'},short(o.other.name,20)));g.append(svgEl('text',{x:65,y:25,class:'secondary','text-anchor':'middle'},short((e.status==='historical_holding'?'Historical stake':e.status==='conditional_commitment'?'Conditional contract':title(e.type))+(o.es.length>1?` · ${o.es.length}`:''),23)));onNode(g,()=>select(o.other.key),o.other.name);svg.append(g)});if(arr.length>5)svg.append(svgEl('text',{x:xx,y:226,'text-anchor':'middle',class:'secondary'},`+ ${arr.length-5} in list`));}
  drawGroup(left,true);drawGroup(right,false);const g=svgEl('g',{class:'nnode core',transform:`translate(${center[0]-coreW/2} ${center[1]-coreH/2})`});g.append(svgEl('rect',{width:coreW,height:coreH}));g.append(svgEl('text',{x:coreW/2,y:24,'text-anchor':'middle',style:'font-size:12px;font-weight:650'},short(r.name,21)));g.append(svgEl('text',{x:coreW/2,y:40,'text-anchor':'middle',class:'secondary'},short(r.sector,23)));g.append(svgEl('text',{x:coreW/2,y:53,'text-anchor':'middle',class:'secondary'},linkCount(es)));svg.append(g);svg.append(svgEl('text',{x:83,y:12,'text-anchor':'middle',class:'secondary'},'INCOMING · '+left.size));svg.append(svgEl('text',{x:437,y:12,'text-anchor':'middle',class:'secondary'},'OUTGOING · '+right.size));if(!es.length)svg.append(svgEl('text',{x:260,y:175,'text-anchor':'middle',class:'secondary'},'No connections in this view.'));
 }
 function renderFeed(){const r=byId.get(state.selected),es=selectedEdges(r);
  if($('companyFeedTitle'))$('companyFeedTitle').textContent='Latest reported links · '+r.name;
- $('briefs').innerHTML=es.slice(0,14).map(e=>`<button class="brief" data-select="${esc(entities[e.source===r.graph?e.target:e.source].key)}"><small>${esc(e.date)} · ${esc(title(e.status))}</small><b>${esc(short(name(e.source),32))} → ${esc(short(name(e.target),26))}</b><small>${esc(e.subject)}</small></button>`).join('')||'<p class="muted">No reported links in this view.</p>'}
+ $('briefs').innerHTML=es.map(e=>`<article class="trace-row"><button type="button" class="brief" data-select="${esc(entities[e.source===r.graph?e.target:e.source].key)}"><small>${esc(e.date)} · ${esc(roleTitle(e,r))} · ${esc(title(e.status))}</small><b>${esc(short(name(e.source),32))} → ${esc(short(name(e.target),26))}</b><small>${esc(e.subject)}</small></button>
+   ${qualifications(e)}
+   <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.locator||'Read disclosure')} ↗</a></article>`).join('')||'<p class="muted">No reported links in this view.</p>'}
 function render(){
  drawMap();
  companyLens(byId.get(state.selected));
@@ -270,13 +331,13 @@ function render(){
    $('detail').querySelector('.companytitle')?.after(profile);
  }
  if(!HOME){renderNetwork();renderFeed();renderMaterials();}const a=$('openFull');a.href=pageLink('intel')+'?company='+encodeURIComponent(state.selected);}
-function setFocus(f){if(!HOME&&byId.has(themes[f].start)){missingCompany=false;hasSelection=true}state.focus=f;$('focus').value=f;state.family='all';state.sector='all';$('sector').value='all';if(byId.has(themes[f].start))state.selected=themes[f].start;state.city=null;setView([0,0,1000,437.36283]);render()}
+function setFocus(f){state.role='all';if(!HOME&&byId.has(themes[f].start)){missingCompany=false;hasSelection=true}state.focus=f;$('focus').value=f;state.family='all';state.sector='all';$('sector').value='all';if(byId.has(themes[f].start))state.selected=themes[f].start;state.city=null;setView([0,0,1000,437.36283]);render()}
 function showDirectory(city){const list=records.filter(r=>(!city||(Array.isArray(city)?city.includes(cityOf(r)):cityOf(r)===city))&&matches(r));const d=$('drawer');d.hidden=false;d.innerHTML=`<div class="exchange-directory-head"><div><b>${esc(city?(Array.isArray(city)?city.map(cityTitle).join(' · '):cityTitle(city)):'All records')}</b><p>${list.length} records · grouped by sector</p></div><button id="closeDrawer" class="smallbtn" aria-label="Close exchange directory">×</button></div><input id="exchangeSearch" type="search" aria-label="Filter exchange companies" placeholder="Find a company in this list…"><div class="exchange-market" id="exchangeMarket"></div><label class="sortline">Sort companies <select id="exchangeSort"><option value="name">Name</option><option value="up">Largest rise</option><option value="down">Largest fall</option></select></label><div id="exchangeGroups"></div><p class="directory-note">Exchange-city reference, not verified headquarters or facility locations.</p>`;
  function refresh(){const q=$('exchangeSearch').value.trim().toLowerCase(),matched=list.filter(r=>[r.name,r.id,r.sector].join(' ').toLowerCase().includes(q)),stats=quoteStats(matched),sort=$('exchangeSort').value; $('exchangeMarket').innerHTML=`<div><strong>${stats.n}/${matched.length}</strong><span>${esc(NORDL_CLOSES_LABEL)}</span></div><div><strong>${moveLabel(stats.median)}</strong><span>Sample median${stats.when?' · '+esc(stats.when):''}</span></div><div><strong>${stats.up}↑ ${stats.flat}– ${stats.down}↓</strong><span>Price breadth</span></div>`; const compare=(a,b)=>{const x=DATA.prices[a.id],y=DATA.prices[b.id];if(sort!=='name'){if(x&&!y)return -1;if(!x&&y)return 1;if(x&&y&&x.change!==y.change)return sort==='up'?y.change-x.change:x.change-y.change}return a.name.localeCompare(b.name)};$('exchangeGroups').innerHTML=FAMILIES.map(f=>{const group=matched.filter(r=>familyOf(r)[0]===f[0]).sort(compare);return group.length?`<details class="exchange-sector" ${q||matched.length<=15||sort!=='name'?'open':''}><summary><i style="background:${f[1]}"></i><span>${esc(f[0])}</span><b>${group.length}</b></summary>${group.map(r=>`<button data-select="${esc(r.id)}"><span>${esc(r.name)}</span><span class="muted">${esc(DATA.prices[r.id]?DATA.prices[r.id].currency+' '+DATA.prices[r.id].close+' · '+(DATA.prices[r.id].past?'last saved '+DATA.prices[r.id].date:moveLabel(DATA.prices[r.id].change)+' · '+dayLabel(DATA.prices[r.id].date)):'No published price')}</span></button>`).join('')}</details>`:''}).join('')||'<p class="muted">No matching companies</p>'}
  $('exchangeSearch').oninput=refresh;$('exchangeSort').onchange=refresh;$('closeDrawer').onclick=()=>d.hidden=true;refresh();}
 function search(){const v=$('search').value.trim().toLowerCase(),out=$('results');if(!v){out.hidden=true;return}const match=[...byId.values()].filter(r=>[r.name,r.id,r.company,r.listing,r.sector,cityOf(r),cityLabel[cityOf(r)]||'',...graphEdges(r).map(e=>e.subject)].join(' ').toLowerCase().includes(v)).sort((a,b)=>(a.name.toLowerCase().startsWith(v)?0:1)-(b.name.toLowerCase().startsWith(v)?0:1)||a.name.localeCompare(b.name));out.innerHTML=match.slice(0,50).map(r=>`<button class="result" data-select="${esc(r.id)}"><span>${esc(r.name)}<br><span class="muted">${esc(r.kind==='counterparty'?'Unmapped counterparty':r.sector)}</span></span><small>${esc(cityLabel[cityOf(r)]||cityOf(r))}</small></button>`).join('')||'<p style="padding:10px" class="muted">No matching records</p>';if(match.length>50)out.insertAdjacentHTML('beforeend',`<p style="padding:10px" class="muted">${match.length} matches · refine search</p>`);out.hidden=false;}
 $('search').addEventListener('input',search);$('search').addEventListener('keydown',e=>{if(e.key==='Escape')$('results').hidden=true;if(e.key==='Enter'&&!$('results').hidden){let b=$('results').querySelector('button');if(b)b.click()}});
-for(const s of [...new Set(records.map(r=>r.sector))].sort())$('sector').append(new Option(s,s));$('sector').onchange=e=>{state.family='all';state.sector=e.target.value;$('drawer').hidden=true;drawMap()};$('encoding').onchange=e=>{state.encoding=e.target.value;drawMap()};$('sectorKey').addEventListener('click',e=>{const b=e.target.closest('[data-family]');if(b)setFamily(state.family===b.dataset.family?'all':b.dataset.family)});$('focus').onchange=e=>setFocus(e.target.value);$('peers').onclick=()=>{state.peers=!state.peers;$('peers').setAttribute('aria-pressed',state.peers);drawMap()};$('links').onclick=()=>{state.links=!state.links;state.flowScope=state.links?'focus':'off';$('flowScope').value=state.flowScope;$('links').setAttribute('aria-pressed',state.links);render()};$('pulse').onclick=()=>{state.pulse=!state.pulse;$('pulse').setAttribute('aria-pressed',state.pulse);$('pulse').textContent=state.pulse?'Pulse on':'Pulse off';drawMap()};$('pulse').setAttribute('aria-pressed',state.pulse);$('pulse').textContent=state.pulse?'Pulse on':'Pulse off';$('world').onclick=()=>{state.city=null;flyTo(regionPresets.world)};$('europe').onclick=()=>{state.city=null;flyTo(regionPresets.europe)};$('zoomIn').onclick=()=>zoom(.7);$('zoomOut').onclick=()=>zoom(1.4);$('location').onclick=()=>{alert('The existing Stockwatch map uses exchange-city locations. Headquarters, factories and operating sites require separate verified coordinates. Unmapped entities stay in the directory.');};$('sideCompanies').onclick=()=>{showDirectory();$('drawer').scrollIntoView({block:'nearest'})};$('sideMap').onclick=()=>{$('world').click();$('map').scrollIntoView({block:'nearest'})};$('sideNetwork').onclick=()=>$('networkPanel').scrollIntoView({block:'nearest'});
+for(const s of [...new Set(records.map(r=>r.sector))].sort())$('sector').append(new Option(s,s));$('sector').onchange=e=>{state.family='all';state.sector=e.target.value;$('drawer').hidden=true;drawMap()};$('encoding').onchange=e=>{state.encoding=e.target.value;drawMap()};$('sectorKey').addEventListener('click',e=>{const b=e.target.closest('[data-family]');if(b)setFamily(state.family===b.dataset.family?'all':b.dataset.family)});$('focus').onchange=e=>setFocus(e.target.value);$('peers').onclick=()=>{state.peers=!state.peers;$('peers').setAttribute('aria-pressed',state.peers);drawMap()};$('links').onclick=()=>{state.role='all';state.links=!state.links;state.flowScope=state.links?'focus':'off';$('flowScope').value=state.flowScope;$('links').setAttribute('aria-pressed',state.links);render()};$('pulse').onclick=()=>{state.pulse=!state.pulse;$('pulse').setAttribute('aria-pressed',state.pulse);$('pulse').textContent=state.pulse?'Pulse on':'Pulse off';drawMap()};$('pulse').setAttribute('aria-pressed',state.pulse);$('pulse').textContent=state.pulse?'Pulse on':'Pulse off';$('world').onclick=()=>{state.city=null;flyTo(regionPresets.world)};$('europe').onclick=()=>{state.city=null;flyTo(regionPresets.europe)};$('zoomIn').onclick=()=>zoom(.7);$('zoomOut').onclick=()=>zoom(1.4);$('location').onclick=()=>{alert('The existing Stockwatch map uses exchange-city locations. Headquarters, factories and operating sites require separate verified coordinates. Unmapped entities stay in the directory.');};$('sideCompanies').onclick=()=>{showDirectory();$('drawer').scrollIntoView({block:'nearest'})};$('sideMap').onclick=()=>{$('world').click();$('map').scrollIntoView({block:'nearest'})};$('sideNetwork').onclick=()=>$('networkPanel').scrollIntoView({block:'nearest'});
 let drag=null,moved=false;const map=$('map');function localPoint(e){let p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=map.getScreenCTM();return m?p.matrixTransform(m.inverse()):p;}map.addEventListener('pointerdown',e=>{if(e.button!==0)return;cancelCamera();drag={x:e.clientX,y:e.clientY,v:[...state.view],node:e.target.closest('.mapnode'),start:localPoint(e)};moved=false});map.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)<5&&!moved)return;moved=true;map.classList.add('dragging');let p=localPoint(e);let v=state.view;state.view=[v[0]+drag.start.x-p.x,v[1]+drag.start.y-p.y,v[2],v[3]];map.setAttribute('viewBox',state.view.join(' '))});window.addEventListener('pointerup',()=>{if(drag&&moved)drawMap();drag=null;map.classList.remove('dragging');setTimeout(()=>moved=false,0)});map.addEventListener('wheel',e=>{e.preventDefault();let p=localPoint(e);zoom(e.deltaY<0?.82:1.22,[p.x,p.y])},{passive:false});document.addEventListener('click',e=>{const s=e.target.closest('[data-select]');if(s){
  const follow=!HOME&&s.closest('#connections,#examples,#results,#briefs');
  select(s.dataset.select,{recenter:true});$('results').hidden=true;$('search').value='';
@@ -288,7 +349,7 @@ function drawMinerals(){const layer=$('mineralLayer');layer.replaceChildren();co
 function setMaterial(m){state.material=Object.hasOwn(MATERIALS.materials,m)?m:'none';state.mineralPoint=null;$('material').value=state.material;drawMap();renderMaterials()}
 function renderMaterials(){const b=$('materialBody'),m=MATERIALS.materials[state.material];if(!m){b.innerHTML=`<p class="muted">Select a resource to explore historical locations and industry research relevance. 2017 geography is not current production, ownership or supply.</p><div class="materialbuttons">${Object.keys(MATERIALS.materials).map(k=>`<button data-material="${esc(k)}">${esc(k)}</button>`).join('')}</div><p class="subnote">Complete retained point subsets: 118 lithium and 110 graphite features; remaining mineral layers are representative samples. Copper has production statistics only. No verified bilateral mineral supply edges added.</p>`;return}const idea=MATERIALS.ideas[state.material],production=MATERIALS.production[state.material]||[],p=m.sample.find(x=>x.id===state.mineralPoint);b.innerHTML=`<div class="materialbuttons">${Object.keys(MATERIALS.materials).map(k=>`<button data-material="${esc(k)}" aria-pressed="${k===state.material}">${esc(k)}</button>`).join('')}</div><div class="materialmetrics"><div><span class="label">${esc(state.material)}</span><strong>${m.count===null?'—':m.count}</strong><span class="muted">${m.count===null?'No geography in this subset':'Historical point records · '+m.sample.length+' included map references'}</span></div>${production.map(row=>`<div><span class="label">${esc(row[0])} · 2025 estimate</span><strong>${row[1].toLocaleString('en-US')}</strong><span class="muted">${esc(row[2])} · world total, USGS MCS 2026</span></div>`).join('')}</div>${p?`<div class="mineralinfo"><b>${esc(p.name)}</b><span>${esc(p.country)} · ${esc(p.id)} · ${p.lat.toFixed(3)}°, ${p.lon.toFixed(3)}°</span><p>Historical geographic feature, 2017. Operating status, ownership and output not verified.</p></div>`:''}<div class="mineralinfo"><b>Industrial relevance · research hypothesis</b><p>${esc(idea.use)}</p><p class="subnote">Company candidates below are editorial research prompts, not evidence of a purchase, production, supply contract or measured cost exposure.</p><div class="chips">${idea.ids.map(id=>`<button data-select="${esc(id)}">${esc(byId.get(id).name)}</button>`).join('')||'No issuer candidates staged in this subset.'}</div></div><div class="mineral-sources"><a href="https://doi.org/10.5066/F7GH9GQR" target="_blank" rel="noopener">USGS PP1802 geography, 2017 ↗</a><a href="https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release" target="_blank" rel="noopener">USGS MCS 2026 ↗</a></div>`;}
 for(const k of Object.keys(MATERIALS.materials))$('material').append(new Option(k,k));$('material').onchange=e=>setMaterial(e.target.value);document.addEventListener('click',e=>{const b=e.target.closest('[data-material]');if(b)setMaterial(b.dataset.material)});
-$('flowScope').value=state.flowScope;$('flowScope').onchange=e=>{state.flowScope=e.target.value;state.links=state.flowScope!=='off';$('links').setAttribute('aria-pressed',String(state.links));render();};
+$('flowScope').value=state.flowScope;$('flowScope').onchange=e=>{state.role='all';state.flowScope=e.target.value;state.links=state.flowScope!=='off';$('links').setAttribute('aria-pressed',String(state.links));render();};
 $('motionToggle').onclick=()=>{state.motion=!state.motion;state.pulse=state.motion&&!HOME;$('pulse').setAttribute('aria-pressed',String(state.pulse));$('pulse').textContent=state.pulse?'Pulse on':'Pulse off';cancelCamera();drawMap();};
 if(!byId.has(state.selected)) state.selected=records[0].id;
 const query=new URLSearchParams(location.search);$('sectorKey').innerHTML='<span class="sector-key-label">Sector family</span>'+[['all','#b8c9dc'],...FAMILIES].map(f=>`<button data-family="${esc(f[0])}" aria-pressed="${f[0]==='all'}" title="${esc(f[0]==='all'?'All retained records':f[2].join(' · '))}"><i style="background:${f[1]}"></i><span>${esc(f[0]==='all'?'All':f[0])}</span><small class="sector-count"></small></button>`).join('');if(HOME){state.focus='all';state.links=true;state.peers=false;state.pulse=false;$('links').setAttribute('aria-pressed','true');$('pulse').setAttribute('aria-pressed','false');$ ('pulse').textContent='Pulse off';$('focus').value='all';$('peers').setAttribute('aria-pressed','false');if(byId.has('SIE.DE'))state.selected='SIE.DE';}if(!HOME&&Object.hasOwn(themes,query.get('focus'))){state.focus=query.get('focus');$('focus').value=state.focus;if(byId.has(themes[state.focus].start))state.selected=themes[state.focus].start}const requested=query.get('company'), resolved=directory?.ids.get(requested)||requested;if(byId.has(resolved)){

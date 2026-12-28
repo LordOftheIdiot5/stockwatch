@@ -96,6 +96,7 @@ async function mapPage(browser,options) {
       out.push({width, ...layout, movesDots: dots, newest: newest.name, mapFound: found, otherMenu});
 
       await checkIssuerFocus(map, BASE);
+      await checkRoles(map);
       assert.deepEqual(mapErrors, [], "map interaction errors");
       await Promise.all([page.close(), map.close(), other.close()]);
     }
@@ -154,6 +155,101 @@ async function mapPage(browser,options) {
   } finally { await browser.close(); }
   console.log("STOCKWATCH_MAP_BROWSER " + JSON.stringify(out));
 })().catch(e => { console.error(e); process.exit(1); });
+
+async function checkRoles(page) {
+  const width=page.viewportSize().width;
+  const visit=async id=>{
+    await page.goto(BASE+'/intelligence-map/?company='+encodeURIComponent(id));
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+  };
+  await visit('graph:spacex');
+  const role=page.locator('#issuerRole'),panel=page.locator('#companyLens');
+  assert.match(await panel.innerText(),/Space Exploration Technologies Corporation/);
+  assert.equal(await page.locator('#connections button').count(),1);
+  assert.match(await page.locator('#connections').innerText(),/Supplier/);
+  assert.match(await page.locator('#connections').innerText(),/Financing to/);
+  for(const mode of ['globe','flat']){
+    await page.selectOption('#projectionMode',mode);
+    assert.ok(await page.locator('#edgeDirection').isEnabled());
+    for(const [value,title,day,subject] of [
+      ['suppliers','Supplier','2026-11-10','First HJT'],
+      ['finance','Financing to','2026-11-11','Subordinated secured loan']
+    ]){
+      await role.selectOption(value);
+      assert.equal(await role.inputValue(),value);
+      const story=await page.locator('.lens-story').textContent();
+      assert.ok([title,day,subject].every(t=>story.includes(t)),story);
+      assert.equal(await page.locator('#spotCount').textContent(),'1');
+      assert.equal(await page.locator('#v8LedgerRows [data-evidence-id]').count(),1);
+      const source=await page.locator('.lens-story a').getAttribute('href');
+      assert.match(source,/^https:\/\//);
+      assert.equal(await page.locator('#briefs a').getAttribute('href'),source);
+      assert.equal(await page.locator('#detail .edgecard a').getAttribute('href'),source);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+      if(SHOTS&&mode==='globe'&&value==='suppliers')
+        await panel.screenshot({path:path.join(SHOTS,'supplier-'+width+'.png')});
+    }
+    await role.selectOption('customers');
+    assert.match(await panel.innerText(),/No reported links match/);
+    assert.equal(await page.locator('#connections button,#briefs a,.lens-story').count(),0);
+    await page.locator('#allEvidence').press('Enter');
+    assert.equal(await role.inputValue(),'all');
+    assert.equal(await page.locator('#v8LedgerRows [data-evidence-id]').count(),await page.evaluate(()=>edges.length));
+  }
+  await role.selectOption('suppliers');
+  await page.locator('#connections button').press('Enter');
+  assert.equal(await role.inputValue(),'all');
+  await role.selectOption('customers');
+  assert.match(await page.locator('.lens-story').textContent(),/Customer/);
+  await page.locator('#groupEvidence summary').press('Enter');
+  assert.match(await panel.innerText(),/Ownership remains unknown/);
+  const ids=await page.evaluate(()=>[entities.investor.key,entities.nvidia.key]);
+  for(const [id,value,status] of [
+    [ids[0],'equity','historical holding'],
+    [ids[1],'suppliers','conditional commitment']
+  ]){
+    await visit(id);
+    await role.selectOption(value);
+    const rows=page.locator('#connections button').filter({hasText:status});
+    assert.ok(await rows.count(),status+' missing');
+    assert.match(await rows.first().textContent(),/\d{4}-\d{2}-\d{2}/);
+    assert.ok(await page.locator('#v8LedgerRows button').filter({hasText:status}).count());
+    assert.ok(await page.locator('#briefs button').filter({hasText:status}).count());
+  }
+  const hydro=await page.evaluate(()=>DATA.directory.ids.get('NHY.OL'));
+  assert.ok(hydro);
+  await visit(hydro);
+  const group=page.locator('#groupEvidence');
+  assert.doesNotMatch(await panel.innerText(),/0 of 0|0 source URLs/);
+  assert.match(await panel.innerText(),/Subsidiaries are shown separately/);
+  assert.match(await group.innerText(),/Norsk Hydro → Hydro Energi AS/);
+  assert.match(await group.innerText(),/100% reported as of 2025-12-31. Current stake unverified/);
+  assert.equal(await group.locator('a').count(),2);
+  assert.doesNotMatch(await page.locator('#connections').textContent(),/Hydro Energi AS/);
+  if(SHOTS)await panel.screenshot({path:path.join(SHOTS,'hydro-'+width+'.png')});
+  const pilot='**/data/ownership-pilot-v1.json*';
+  await page.route(pilot,async route=>{
+    const json=await (await route.fetch()).json();
+    json.links[0].needsReview=true;
+    await route.fulfill({json});
+  });
+  await visit(hydro);
+  assert.match(await group.textContent(),/Subsidiary evidence unavailable/);
+  assert.equal(await group.locator('a').count(),0);
+  await page.unroute(pilot);
+  for(const file of ['map.js','activity-data.js','globe.js','facility-data.js']){
+    const pattern='**/intelligence-map/'+file+'*';
+    await page.route(pattern,r=>r.fulfill({status:503,body:''}));
+    await page.goto(BASE+'/intelligence-map/');
+    await page.waitForFunction(()=>typeof window.NORDL_MAP_READY==='boolean');
+    assert.equal(await page.evaluate(()=>window.NORDL_MAP_READY),file==='facility-data.js',file);
+    assert.ok(await page.locator('#mapLoadNotice button').isVisible());
+    await page.unroute(pattern);
+  }
+  await page.locator('#mapLoadNotice button').click();
+  await page.waitForFunction(()=>window.NORDL_MAP_READY===true&&!document.getElementById('mapLoadNotice'));
+  console.log('MAP_ROLES_AND_RETRY',width,'ok');
+}
 
 async function checkIssuerFocus(page,root) {
   async function visit(id) {
