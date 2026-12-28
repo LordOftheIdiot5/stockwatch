@@ -1,6 +1,36 @@
 {
-  "generated": "2026-12-28T19:45:58Z",
+  "generated": "2026-12-28T22:27:27Z",
   "items": [
+    {
+      "id": "AFISH.OL:6327563a64766c85c0debe8aa2b152753623ba7e7c6052dba75e9a345a30a40d",
+      "ticker": "AFISH.OL",
+      "name": "Arctic Fish",
+      "sector": "Aquaculture",
+      "type": "disclosure",
+      "headline": "Arctic Fish Holding AS (AFISH): Signs agreement for a EUR 200 million bank facility",
+      "english": null,
+      "publisher": "Oslo NewsWeb",
+      "url": "https://newsweb.oslobors.no/message/689832",
+      "published": "2026-12-28T20:32:46Z",
+      "lang": "no",
+      "regulatory": true,
+      "sourceIssuer": "AFISH",
+      "sourceFeed": "newsweb",
+      "match": "issuer_code",
+      "relevance": "strong",
+      "identityReviewReason": "source-provided issuer code on disclosure",
+      "identityTier": "issuer_verified",
+      "category": "Contracts",
+      "driverVersion": 1,
+      "driverTags": [
+        {
+          "driver": "potential",
+          "basis": "headline category: Contracts"
+        }
+      ],
+      "sourceDomain": "newsweb.oslobors.no",
+      "priority": "high"
+    },
     {
       "id": "MTRS.ST:9b60f7c8c93eeb23340c05334f4f982f7bf41016e562dda578fde71ece85ce08",
       "ticker": "MTRS.ST",
@@ -2556,36 +2586,6 @@
       "driverTags": [],
       "sourceDomain": "news.google.com",
       "priority": "normal"
-    },
-    {
-      "id": "ALO.PA:0431cc69ab307332e5126622db40b6a75e24cb3b0886b5b7fc99f6b6f737aead",
-      "ticker": "ALO.PA",
-      "name": "Alstom",
-      "sector": "Industry & defence",
-      "type": "news",
-      "headline": "Railcar order to keep Plattsburgh’s Alstom busy thru ’31 – ABC22 & FOX44",
-      "english": null,
-      "publisher": "MyChamplainValley.com",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcEduVEJscGdGaGk2bERwZG9wM1dIVW8tT1ZVUF9OSFV4NG4zejlEV01GUmZRYVRwNGF0U3BlMkhRcVd5LVJIS0UyX0lTSGR1TlZqY0plOVEtN2ZKam5GcGtQQ2txZEJieGtYMHF1aFR5YWVCRWhnR001dExBUW9fVTgyaDRPcno1elQ5SndZSU9tZzJJS29wbDYxWHdjVVUyd09tV21Sdw?oc=5",
-      "published": "2026-12-25T04:01:33Z",
-      "lang": "en",
-      "regulatory": false,
-      "sourceIssuer": null,
-      "sourceFeed": null,
-      "match": "name_mentioned",
-      "relevance": "mentioned",
-      "identityReviewReason": "named headline reference only; not issuer-confirmed",
-      "identityTier": "named_reference",
-      "category": "Contracts",
-      "driverVersion": 1,
-      "driverTags": [
-        {
-          "driver": "potential",
-          "basis": "headline category: Contracts"
-        }
-      ],
-      "sourceDomain": "news.google.com",
-      "priority": "high"
     }
   ],
   "totalStored": 7210,
@@ -2605,12 +2605,12 @@
     },
     "driverClassification": {
       "version": 1,
-      "classified": 1415,
+      "classified": 1416,
       "categories": {
         "numbers": 527,
         "prices": 21,
         "operations": 4,
-        "potential": 889,
+        "potential": 890,
         "risk": 20
       },
       "notice": "Multi-label topical association; not sentiment, price effect or verified headline facts."
@@ -2620,10 +2620,10 @@
       "Dividends": 83,
       "M&A": 303,
       "Guidance": 139,
-      "Contracts": 786,
+      "Contracts": 787,
       "Capital & ownership": 31,
       "Management": 290,
-      "General": 5043
+      "General": 5042
     }
   }
 }
