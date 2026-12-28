@@ -73,6 +73,44 @@ def run(browser, width):
 
 
 
+def responsive_wire(browser):
+    page = browser.new_page(viewport={"width": 390, "height": 960}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.goto(ROOT, wait_until="domcontentloaded")
+    page.locator("#session-latest a").first.wait_for()
+    page.wait_for_function("document.querySelector('#sw2-globe-frame').contentWindow.NORDL_MAP_READY === true", timeout=60000)
+    for width in (320, 390, 1024, 1440, 1920, 2560, 3323, 390):
+        page.set_viewport_size({"width": width, "height": 960})
+        for theme in ("light", "dark"):
+            page.locator(".market-mode").press("Enter")
+            assert page.locator("html").get_attribute("data-theme") == theme
+            page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), width
+            frame = page.locator("#sw2-globe-frame").bounding_box()
+            rail = page.locator(".session-wire").bounding_box()
+            assert 500 <= frame["height"] <= 840, frame
+            if width <= 760:
+                assert rail["y"] + rail["height"] <= frame["y"], width
+            if width >= 1920:
+                assert rail["x"] >= frame["x"] + frame["width"], (width, rail, frame)
+                assert page.locator(".sw2-hero-grid").bounding_box()["width"] >= 0.8 * width
+                assert page.locator(".session-wire a small").first.inner_text().strip()
+                urls = page.locator(".session-wire a[target=_blank]").evaluate_all("aa => aa.map(a => a.href)")
+                assert len(set(urls)) == len(urls)
+                assert page.locator("#wire-more").evaluate("e => getComputedStyle(e).display !== 'none'")
+            print("PASS layout", width, theme, round(frame["width"]), round(rail["width"]))
+        if os.environ.get("STOCKS_LAYOUT_SHOTS") and width in (390, 1920, 3323):
+            page.screenshot(path=os.path.join(os.environ["STOCKS_LAYOUT_SHOTS"], f"layout-{width}.png"))
+    assert page.locator(".sw2-views-more").get_attribute("href") == "intelligence-map/"
+    page.locator('.sw2-views [data-view="moves"]').press("Enter")
+    assert page.locator("#sw2-moves").is_visible()
+    page.locator('.sw2-views [data-view="globe"]').press("Enter")
+    assert page.locator("#sw2-globe-frame").is_visible()
+    assert not errors, errors
+    page.close()
+
+
 def source_states(browser):
     page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
     page.set_default_timeout(15000)
@@ -204,6 +242,7 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(args=["--enable-unsafe-swiftshader"])
         for width in (390, 1440):
             run(browser, width)
+        responsive_wire(browser)
         source_states(browser)
         move_evidence(browser)
         browser.close()
