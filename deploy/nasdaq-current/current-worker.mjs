@@ -11,7 +11,7 @@ import {displayHealth} from "./health.mjs";
 import {readEuronext,combinedCoverage,euronextHtml} from "./euronext.mjs";
 import {readAquis,aquisHtml} from "./aquis.mjs";
 import {coverageReport,coverageHtml,summaryResponse,reportingInventory,expandedSummaryResponse} from "./coverage.mjs";
-import {readCboe,cboeHtml} from "./cboe.mjs";
+import {readCboe,readCboeResult,cboeHtml} from "./cboe.mjs";
 import {readLseg,lsegHtml} from "./lseg.mjs";
 import {readMarketstack,marketstackHtml} from "./marketstack.mjs";
 import {readTradecho,tradechoHtml} from "./tradecho.mjs";
@@ -67,8 +67,9 @@ export default {async fetch(req,env){
   return new Response(marketstackHtml(scoped(ms)),{status:scoped(ms).length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","x-robots-tag":"noindex","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
  if(market==="cboe"){
-  const [aq,eur,cb]=await Promise.all([readAquis(env,originalInventory,target.records,now),readEuronext(env,originalInventory,now),readCboe(env,fullInventory,target.records,now)]);
-  return new Response(cboeHtml(scoped(cb),combinedCoverage(fullInventory,rows,eur,aq,cb,london,nordic)),{status:scoped(cb).length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
+  const [aq,eur,result]=await Promise.all([readAquis(env,originalInventory,target.records,now),readEuronext(env,originalInventory,now),readCboeResult(env,fullInventory,target.records,now,scope)]);
+  const cb=result.rows, displayed=scoped(cb);
+  return new Response(cboeHtml(displayed,combinedCoverage(fullInventory,rows,eur,aq,cb,london,nordic),result.reason),{status:displayed.length?200:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors https://stocks.nordl.dev 'self'"}});
  }
  if(["coverage","coverage-summary","coverage-expanded","coverage-summary-v2"].includes(market)){
   const [aq,eur,cb,ms]=await Promise.all([readAquis(env,originalInventory,target.records,now),readEuronext(env,originalInventory,now),readCboe(env,fullInventory,target.records,now),readMarketstack(env,fullInventory,now)]);
