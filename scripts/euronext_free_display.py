@@ -32,7 +32,26 @@ class ExpiredDisplayCandidates(ValueError):
         super().__init__("no eligible current display observations")
         self.dates=sorted(dates)
 
+class _ReviewedOsloDates(tuple):
+    """Dates for the entire reviewed Oslo inventory, without prices or IDs."""
+
 def christmas_hold(dates,now):
+    """Read-only Oslo identity workflow. Expired observations remain ineligible."""
+    from price_freshness import previous_session,session_day
+    if not isinstance(dates,_ReviewedOsloDates) or not dates or now.utcoffset() is None:
+        return False
+    today=now.astimezone(ZoneInfo("Europe/Oslo")).date()
+    # Only the reviewed year-end calendar. Reject mixed days, ordinary weekends
+    # and a stale batch once another trading session intervenes.
+    if not date(2026,12,1)<=today<=date(2027,1,31):
+        return False
+    prior=previous_session("Oslo",today)
+    if set(dates)!={prior.isoformat()}:
+        return False
+    return any(day.weekday()<5 and not session_day("Oslo",day)
+               for day in (prior+timedelta(days=n) for n in range(1,(today-prior).days)))
+
+def daily_christmas_hold(dates,now):
     # Official Euronext 2026 business-day calendar: 24 Dec half day
     # or closed by venue; 25 Dec all closed; 26?27 weekend.
     # Never accept older batches or extend the 48 h display age.
@@ -62,7 +81,16 @@ def project(quotes,markets,inventory,now):
             "date":q["date"],"tradeTime":trade.isoformat(),"publicationTime":pub.isoformat(),
             "kind":CLASSIFICATION,"officialClose":False})
     if not out:
-        if expired and len(expired)==len(quotes):raise ExpiredDisplayCandidates(expired)
+        if expired and len(expired)==len(quotes):
+            error=ExpiredDisplayCandidates(expired)
+            # Only a complete, one-to-one Oslo overlay can support the separate
+            # identity check. An incomplete feed still fails the display check.
+            reviewed={r["id"] for r in inventory if r.get("sourceIdentity")}
+            if (len(markets)==1 and markets[0]["market"]=="OSL"
+                    and markets[0]["eligibleListings"]==len(reviewed)
+                    and seen==reviewed and all(q["mic"] in {"XOSL","MERK","XOAS"} for q in quotes)):
+                error.dates=_ReviewedOsloDates(error.dates)
+            raise error
         raise ValueError("no eligible current display observations")
     return {"schemaVersion":1,"source":"Euronext","sourceTerms":TERMS,
         "scope":"free_noncommercial_current_display","checkedAt":now.isoformat(),

@@ -75,13 +75,13 @@ def check_dates(quotes):
             raise ValueError("closed source session")
 
 def display_current_or_holiday_hold(client,quotes,markets,inventory,now,stage=None):
-    from euronext_free_display import project,publish_current,ExpiredDisplayCandidates,christmas_hold
+    from euronext_free_display import project,publish_current,ExpiredDisplayCandidates,daily_christmas_hold
     check_dates(quotes)
     try:snapshot=project(quotes,markets,inventory,now)
     except ExpiredDisplayCandidates as exc:
         # Preserve the approved holiday exception only for the latest
         # trading day per venue. An older missing open day is still an error.
-        if not christmas_hold(exc.dates,now) or any(
+        if not daily_christmas_hold(exc.dates,now) or any(
             previous_session(VENUES[q["mic"]],now.date()).isoformat()!=q["date"]
             for q in quotes):raise
         return {"displayStatus":"holiday_expired_no_publication","sourceDates":exc.dates,

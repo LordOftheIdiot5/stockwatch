@@ -99,6 +99,23 @@ class DailyDiagnostics(unittest.TestCase):
                 m.display_current_or_holiday_hold(client,[{"mic":"XPAR","date":"2026-12-23"}],[],[],now)
         client.put_object.assert_not_called()
 
+    def test_full_oslo_identity_hold_never_authorises_live_display(self):
+        from unittest.mock import Mock
+        import euronext_daily_receipt as receipt
+        import euronext_free_display as display
+        from datetime import datetime,timezone
+        now=datetime(2026,12,28,19,tzinfo=timezone.utc)
+        client=Mock()
+        quotes=[{"listingId":"example","mic":"XOSL","currency":"NOK","date":"2026-12-23",
+                 "lastTradeAt":"2026-12-23T15:00:00+00:00","lastPublicationAt":"2026-12-23T15:00:01+00:00",
+                 "classification":display.CLASSIFICATION,"lastTradePrice":"1","observedEligibleTrades":1,
+                 "officialClose":False,"publicPublicationAllowed":False,"historicalRetentionApproved":False}]
+        markets=[{"market":"OSL","sourceSha256":"a"*64,"eligibleListings":1}]
+        inv=[{"id":"example","mic":"XOSL","sourceIdentity":"reviewed"}]
+        with self.assertRaises(display.ExpiredDisplayCandidates) as caught:
+            receipt.display_current_or_holiday_hold(client,quotes,markets,inv,now)
+        self.assertTrue(display.christmas_hold(caught.exception.dates,now))
+        client.put_object.assert_not_called()
     def test_failure_stages_without_private_details(self):
         import euronext_daily_receipt as m
         import io
