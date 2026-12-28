@@ -54,18 +54,52 @@ def generation_expected(doc,area):
     assert latest<=datetime.now(timezone.utc)+timedelta(minutes=2)
     return latest,collected,values
 
-def check_generation(page,responses,width,issue):
-    page.wait_for_function("()=>!document.querySelector('#gen-area').disabled",timeout=30000)
+def generation_total(samples):
+    """Match the public 24-hour card. Hourly cells retain their own precision."""
+    if not samples:
+        return "Nothing reported"
+    if len(samples) != 24:
+        return "Incomplete"
+    total = sum(samples)
+    if abs(total) >= 1000:
+        from decimal import Decimal, ROUND_HALF_UP
+        gwh = Decimal(str(total / 1000)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+        return f"{gwh:,.1f} GWh"
+    # JavaScript Math.round resolves ties toward positive infinity.
+    whole = math.floor(total)
+    if total - whole >= 0.5:
+        whole += 1
+    return "-0 MWh" if whole == 0 and total < 0 else f"{whole:,} MWh"
+
+
+def open_generation(page, diagnostic):
+    diagnostic["stage"] = "generation-open"
+    panel = page.locator("#renew-generation[open]")
+    if not panel.count():
+        page.locator("#renew-generation > summary").click(timeout=20000)
+    assert panel.count() == 1, "Hourly generation did not open"
+    diagnostic["stage"] = "generation-ready"
+    page.wait_for_function("()=>document.querySelector('#gen-area')?.disabled===false",timeout=30000)
+
+
+def check_generation(page,responses,width,issue,diagnostic):
+    open_generation(page, diagnostic)
+    diagnostic["stage"] = "generation-sources"
     sources={}
     for provider,path in (("dk","energinet-v1.json"),("fi","fingrid-v1.json"),("us","us-grid-v1.json")):
+        # The control enables after the first provider responds. Wait for each remaining input.
+        if path not in responses:
+            page.wait_for_event("response", predicate=lambda r: urlparse(r.url).path.endswith("/"+path), timeout=15000)
         response=responses.get(path)
         assert response and response.ok,"Generation input unavailable: "+path
         sources[provider]=response.json()
+    diagnostic["stage"] = "generation-validate"
     coverage={}
     for area in ("DK1","DK2","FI",*("US-"+a for a in US_GENERATION_CORE)):
         provider="us" if area.startswith("US-") else "fi" if area=="FI" else "dk"
         latest,collected,values=generation_expected(sources[provider],area)
         page.locator("#gen-area").select_option(area)
+        page.wait_for_function("()=>document.querySelector('#gen-status')?.textContent.trim().length > 0", timeout=15000)
         status=page.locator("#gen-status").inner_text()
         assert "Latest completed source hour: "+latest.strftime("%Y-%m-%d %H:%M UTC") in status,area+" wrong source hour"
         assert "collected "+collected.strftime("%Y-%m-%d %H:%M UTC") in status,area+" wrong collection timestamp"
@@ -89,7 +123,7 @@ def check_generation(page,responses,width,issue):
             card=cards.nth(j)
             assert f"{len(samples)}/24 hours" in card.inner_text(),area+" coverage mismatch"
             total=card.locator("strong").inner_text()
-            assert (numeric(total.removesuffix(" MWh"),sum(samples)) if len(samples)==24 else total=="Incomplete"),area+" daily total mismatch"
+            assert total == generation_total(samples),area+" daily total mismatch"
             chart=charts.nth(j)
             assert chart.locator("svg rect").count()==len(samples),area+" chart missing or fabricated intervals"
             if not samples:assert "No reported hourly values" in chart.inner_text()
@@ -205,8 +239,7 @@ def audit(stock_base="https://stocks.nordl.dev/",energy_base="https://energy.nor
                             page.locator("#preview-grid").scroll_into_view_if_needed()
                         elif name=="energy-renewables":
                             check_inventory(page,width,info,diagnostic)
-                            diagnostic["stage"]="generation"
-                            info["generation"]=check_generation(page,source_responses,width,issue)
+                            info["generation"]=check_generation(page,source_responses,width,issue,diagnostic)
                             page.locator("#renew-kpis").scroll_into_view_if_needed()
                         elif name=="stocks-front":
                             # New front page: the map of tracked companies, the key numbers and the news panel render.
