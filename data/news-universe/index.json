@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-28T10:09:05Z",
+ "generated": "2026-12-28T11:07:16Z",
  "listings": 382,
  "batchSize": 40,
  "checkedOnce": 374,
  "months": [
   {
    "month": "2026-12",
-   "count": 21926
+   "count": 21928
   },
   {
    "month": "2026-11",
    "count": 3814
   }
  ],
- "total": 25740,
+ "total": 25742,
  "companiesWithNews7d": 293,
  "checked": {
   "registry:XHEL:BBG000BR6NM6": "2026-12-28T09:07:38Z",
@@ -2681,7 +2681,7 @@
  "exchangeSources": {
   "newsweb": {
    "status": "received",
-   "count": 25
+   "count": 27
   },
   "mfn": {
    "status": "received",
@@ -3078,16 +3078,14 @@
   "Google News RSS search"
  ],
  "primarySearch": {
-  "status": "partial",
-  "at": "2026-12-28T10:07:18.383854+00:00",
-  "throttled": false,
-  "attempted": 80,
-  "succeeded": 80,
+  "status": "unavailable",
+  "at": "2026-12-28T11:07:03.380172+00:00",
+  "throttled": true,
+  "attempted": 2,
+  "succeeded": 0,
   "empty": 0,
-  "deferred": 683,
+  "deferred": 761,
   "rotation": [
-   "743f232574257db2f6e6523e65ccfc9d090b7c9e52a79dc2a80f2042865ecc46",
-   "e26c81b6fa52f1b6071045326245e1f6b57f7a077d8f94a6881bf53de102a6bd",
    "5d2826acf59643980b6565e80366a9d5cd89028d9b5250d07b677aab2a16cfd4",
    "f20fc72f123fc78cb8b6d5072561cc665162eac2f945e72e32553bc3049d62e9",
    "71674d773210f607037aee9a97f1ca4c46ede63606a144f9eda34cfe8fa2edeb",
@@ -3848,11 +3846,14 @@
    "173f50cfafc537acb97189a399a21e1e75ea99bb56738dbc780f9f5d2661adcf",
    "2704456af8df5723181512d2f106c80c945d8c879921213ec712fe3997e5b265",
    "e37af94e22b9e103f50b309e0333761767ad861b5f9b1c43e61f53bd1fe677bb",
-   "8d192a158f1177a6ae8577da08553484e22b4b935326c7b58f5605130a0b8c49"
+   "8d192a158f1177a6ae8577da08553484e22b4b935326c7b58f5605130a0b8c49",
+   "743f232574257db2f6e6523e65ccfc9d090b7c9e52a79dc2a80f2042865ecc46",
+   "e26c81b6fa52f1b6071045326245e1f6b57f7a077d8f94a6881bf53de102a6bd"
   ],
   "lastSuccess": "2026-12-28T10:07:18.383854+00:00"
  },
- "nextSearchQueue": "primary",
+ "nextSearchQueue": "unlisted",
+ "webResumeAfter": "2026-12-28T11:22:11+00:00",
  "official": {
   "records": {
    "000660.KS": {
@@ -4520,7 +4521,7 @@
    "RKLB": {
     "identity": "e1d042c1cf4a6985408130e5525c512eebfe772beee70859d80842c1c782a15a",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-26T20:51:27.928370+00:00"
+    "attempted": "2026-12-28T11:07:16.269136+00:00"
    },
    "RMDX.XNGM": {
     "identity": "b1a793887e6270caa33911d4d5a5e4f275e13a36f7cdcb86128c160c96d72dd2",
@@ -4775,7 +4776,7 @@
    "grid:XNYS:HUBB": {
     "identity": "c71ec146f508e92f2ff7b6c6d4257a1f10f8fc88335506937d0cad8e3ed654f9",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-26T20:51:27.928370+00:00"
+    "attempted": "2026-12-28T11:07:16.269136+00:00"
    },
    "grid:XNYS:PWR": {
     "identity": "2d42536f02b3df356bfcb8fd2bb44f71b5119d6025a870322f425339c85b28af",
@@ -4789,42 +4790,42 @@
    "grid:XNYS:VRT": {
     "identity": "9b941d068d149fb71c56a34e3aab5dd094612d64eaa6e5abeef181b738a69ead",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-26T20:51:27.928370+00:00"
+    "attempted": "2026-12-28T11:07:16.269136+00:00"
    },
    "grid:XSHG:600089": {
     "identity": "913034085ca45559fdf4a2e8a2fe7c98ba582762e6476c0e2c6febfaeea1c985",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-26T20:51:27.928370+00:00"
+    "attempted": "2026-12-28T11:07:16.269136+00:00"
    },
    "grid:XSWX:RSGN": {
     "identity": "fd885dee40850bcb61a5e644f77292a3df7091146ee0e4d268d3ece960197ddd",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-26T20:51:27.928370+00:00"
+    "attempted": "2026-12-28T11:07:16.269136+00:00"
    },
    "grid:XTKS:6501": {
     "identity": "52e647f48ddddbec21f92d222a85c8dd38a0c28e2ccfc08930f0942b41de184d",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-26T20:51:27.928370+00:00"
+    "attempted": "2026-12-28T11:07:16.269136+00:00"
    },
    "grid:XTKS:6503": {
     "identity": "6e09d43a89326da9b248501621b95fe1f4a229acaa08c0045877f4986fa00112",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-26T20:51:27.928370+00:00"
+    "attempted": "2026-12-28T11:07:16.269136+00:00"
    },
    "grid:XTSE:HPS.A": {
     "identity": "daff8382992fba4cece1f7c4b68d864ae6502f7f2299deea288a413a9a53110b",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-26T20:51:27.928370+00:00"
+    "attempted": "2026-12-28T11:07:16.269136+00:00"
    },
    "grid:XZAG:KODT": {
     "identity": "8a6ecf13b4d0e745e485665507376a2e5bb67844ac4296fe71e329b688718c2e",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-26T20:51:27.928370+00:00"
+    "attempted": "2026-12-28T11:07:16.269136+00:00"
    },
    "grid:XZAG:KOEI": {
     "identity": "3d599561c8e03d642af00497e0df6e633817140b443cefa4ae70e36b9be868ad",
     "status": "needs_evidence_review",
-    "attempted": "2026-12-26T20:51:27.928370+00:00"
+    "attempted": "2026-12-28T11:07:16.269136+00:00"
    },
    "ref:XAMS:ASM": {
     "identity": "36d939e74b081f5c32c0341791eed1a513cd42a89fe88cd3ea7570eb1d76f44e",
@@ -7245,16 +7246,6 @@
    }
   },
   "rotation": [
-   "RKLB",
-   "grid:XNYS:HUBB",
-   "grid:XNYS:VRT",
-   "grid:XSHG:600089",
-   "grid:XSWX:RSGN",
-   "grid:XTKS:6501",
-   "grid:XTKS:6503",
-   "grid:XTSE:HPS.A",
-   "grid:XZAG:KODT",
-   "grid:XZAG:KOEI",
    "ref:XETR:BMW",
    "ref:XETR:DBK",
    "ref:XETR:MBG",
@@ -7404,9 +7395,7 @@
    "GRK.HE",
    "HOT.DE",
    "KIST.L",
-   "LMGAB.ST"
-  ],
-  "retryTail": [
+   "LMGAB.ST",
    "ALAB",
    "MT.AS",
    "grid:XIST:ASTOR",
@@ -7417,6 +7406,18 @@
    "grid:XNSE:CGPOWER",
    "grid:XNYS:ETN",
    "grid:XNYS:GEV"
+  ],
+  "retryTail": [
+   "RKLB",
+   "grid:XNYS:HUBB",
+   "grid:XNYS:VRT",
+   "grid:XSHG:600089",
+   "grid:XSWX:RSGN",
+   "grid:XTKS:6501",
+   "grid:XTKS:6503",
+   "grid:XTSE:HPS.A",
+   "grid:XZAG:KODT",
+   "grid:XZAG:KOEI"
   ],
   "providerResume": {},
   "nextKind": "unlisted",
