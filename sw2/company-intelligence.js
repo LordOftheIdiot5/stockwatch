@@ -55,16 +55,20 @@ export function issuerResolver(companies){
     }
     for(const id of ids)keys.set(id,keys.has(id)?null:c);
   }
-  function lookup(...names){
+  // Missing aliases can belong to untracked share classes. A collision, or
+  // two different matched issuers, must never be treated as a missing profile.
+  function match(...names){
     const hits=new Set(names.filter(x=>keys.has(x)).map(x=>keys.get(x)));
-    return hits.size===1?[...hits][0]||undefined:undefined;
+    return {issuer:hits.size===1?[...hits][0]||undefined:undefined,
+      conflict:hits.size>1||hits.has(null)};
   }
+  const lookup=(...names)=>match(...names).issuer;
   function resolve(node){
     const c=lookup(node.profileId,node.listingId,node.memberId);
     if(!c||node.isin&&node.isin!==c.isin||node.memberId&&!array(c.members).includes(node.memberId))return;
     return c;
   }
-  return {lookup,resolve};
+  return {lookup,resolve,match};
 }
 
 // Both the chart and its completeness indicator use exactly the same owner receipts.
@@ -116,11 +120,38 @@ function checkedGraph(data,graph){
   if(!publicRecord(data)||!publicRecord(graph)||typeof graph.verified!=='function'||('links' in data&&!publicRecord(data.links)))return;
   return graph.verified(data.links);
 }
-export function ownershipSourcesReady(data,graph){
+function ownerPositions(doc,match){
+  const positions=[];
+  if(!ownerFile(doc))return {complete:false,positions};
+  let complete=true;
+  for(const owner of doc.owners){
+    if(!ownerRecord(owner)){complete=false;continue}
+    const party=match(...owner.listingTickers),from=party.issuer;
+    if(party.conflict||from&&(!named(from.name)||![owner.id,owner.id.replace(/-holding$/,'')].includes(slugify(from.name)))){
+      complete=false;continue;
+    }
+    if(!from)complete=false;
+    for(const item of owner.investments){
+      const x=disclosedPosition(item,doc);
+      if(!x){complete=false;continue}
+      const destination=match(item.targetTicker),target=destination.issuer;
+      if(destination.conflict||target&&(!named(target.name)||slugify(target.name)!==item.targetId)||from&&from===target){
+        complete=false;continue;
+      }
+      // A disclosed company can have no ticker. If a supplied ticker goes
+      // missing, retain the dated, unlinked disclosure and flag partial coverage.
+      if(item.targetTicker&&!target)complete=false;
+      positions.push({from,target,owner,item,x});
+    }
+  }
+  return {complete,positions};
+}
+
+export function ownershipSourcesReady(data,graph,companies){
   const g=data?.links,doc=data?.owners,proof=checkedGraph(data,graph);
   return !!proof?.nodes.size&&Array.isArray(g?.entities)&&proof.nodes.size===g.entities.length&&
     Array.isArray(g.relationships)&&g.relationships.length>0&&proof.edges.length===g.relationships.length&&
-    ownerFile(doc)&&doc.owners.every(o=>ownerRecord(o)&&o.investments.every(item=>disclosedPosition(item,doc)));
+    Array.isArray(companies)&&ownerPositions(doc,issuerResolver(companies).match).complete;
 }
 
 // Presentation labels never authorize themselves. Retain the source-bound
@@ -133,7 +164,7 @@ function remember(edge){
   return row;
 }
 export function connectionIndex(companies,data,graph){
-  const {lookup,resolve}=issuerResolver(companies);
+  const {lookup,resolve,match}=issuerResolver(companies);
   const rows=new Map(companies.map(c=>[c.id,[]])),seen=new Set();
   if(!publicRecord(data))return rows;
   function emit(from,to,left,right,edge,record){
@@ -153,19 +184,9 @@ export function connectionIndex(companies,data,graph){
       detail:e.conditions,locator:e.sourceLocator,
       ...(e.type==='equity_investment'&&e.status==='historical_holding'&&issuerBasis(e)?{ownershipPercent:e.ownershipPercent,eventOn:e.eventOn,...capacity(e)}:{})},e);
   }
-  const doc=data.owners;
-  if(ownerFile(doc))for(const owner of doc.owners){
-    if(!ownerRecord(owner))continue;
-    const from=lookup(...array(owner.listingTickers));
-    if(from&&(!named(from.name)||slugify(from.name)+'-holding'!==owner.id&&slugify(from.name)!==owner.id))continue;
-    for(const item of owner.investments){
-      const x=disclosedPosition(item,doc);
-      if(!x)continue;
-      const target=lookup(item.targetTicker);
-      if(target&&(!named(target.name)||slugify(target.name)!==item.targetId))continue;
-      emit(from,target,owner.name,item.targetName,{title:x.percent+'% as of '+x.asOf,
-        type:'reported ownership',at:x.publishedOn,url:x.sourceUrl,locator:x.sourceLocator,...capacity(x)});
-    }
+  for(const {from,target,owner,item,x} of ownerPositions(data.owners,match).positions){
+    emit(from,target,owner.name,item.targetName,{title:x.percent+'% as of '+x.asOf,
+      type:'reported ownership',at:x.publishedOn,url:x.sourceUrl,locator:x.sourceLocator,...capacity(x)});
   }
   if(publicRecord(data.subsidiaries)&&data.subsidiaries.schemaVersion===1)for(const r of array(data.subsidiaries.links)){
     if(!stakeEligible(r)||!day(r.asOf)||r.asOf>r.reviewedOn||!share(r.sharePct)||!r.orgNumber||!source(r.identitySource))continue;

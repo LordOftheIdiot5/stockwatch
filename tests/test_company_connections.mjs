@@ -99,7 +99,7 @@ test('conflicting month and day ownership reports do not silently select a prefe
 });
 
 test('ownership coverage is partial without either feed or with invalid, pending, or private input',()=>{
-  const ready=d=>maps.ownershipSourcesReady(d,graph(links));
+  const ready=d=>maps.ownershipSourcesReady(d,graph(links),companies);
   assert.equal(ready({owners,links}),true);
   for(const partial of [{owners},{links},{owners,links:{...links,relationships:null}},{owners:{...owners,private:true},links},
     {owners,links:{...links,reviewOnly:true}},{owners:{...owners,owners:[]},links}]){
@@ -342,7 +342,7 @@ test('pre-filtered copies, modified graphs and duplicate receipts cannot rescue 
   assert.deepEqual(read({...before,edges:before.edges.map(e=>({...e,reviewOnly:true}))}),[]);
   d.relationships.push({...item,private:true});
   assert.deepEqual(read(before),[]);
-  assert.equal(maps.ownershipSourcesReady({links:d,owners},before),false);
+  assert.equal(maps.ownershipSourcesReady({links:d,owners},before,companies),false);
   d.relationships.pop();
   item.rights={approved:false};
   assert.deepEqual(read(before),[]);
@@ -382,8 +382,42 @@ test('owner records with duplicate IDs, misdirected symbols or hidden nested sou
     const idx=maps.connectionIndex(companies,{owners:doc},null);
     assert.deepEqual(holderRows(idx.get('WAWI.OL')),[],change);
     assert.ok(!holderRows(idx.get('REACH.OL')).some(r=>r.percent===37.04));
-    if(change!=='wrongParty')assert.equal(maps.ownershipSourcesReady({owners:doc,links},graph(links)),false,change);
+    assert.equal(maps.ownershipSourcesReady({owners:doc,links},graph(links),companies),false,change);
   }
+});
+
+test('ownership coverage and both ends of a holding agree on directory conflicts',()=>{
+  const ready=(doc,dir)=>maps.ownershipSourcesReady({owners:doc,links},graph(links),dir);
+  assert.equal(ready(owners,companies),true);
+  assert.equal(ready(owners),false);
+  for(const kind of ['split','ownerCollision','targetCollision','wrongTarget','wrongOwner']){
+    const doc=structuredClone(owners),o=doc.owners[0],directory=[...companies];
+    const item=o.investments.find(x=>x.targetTicker==='WAWI.OL');
+    if(kind==='split')o.listingTickers=['WWI.OL','NVDA'];
+    if(kind==='wrongOwner')o.listingTickers=['NVDA'];
+    if(kind==='wrongTarget')item.targetTicker='NVDA';
+    if(kind.endsWith('Collision'))directory.push({id:'collision',name:'Shadow',
+      listingIds:[kind==='ownerCollision'?'WWI.OL':'WAWI.OL']});
+    const idx=maps.connectionIndex(directory,{owners:doc},null);
+    assert.equal(ready(doc,directory),false,kind);
+    for(const id of ['WWI.OL','WAWI.OL','NVDA','collision']){
+      assert.ok(!(idx.get(id)||[]).some(e=>e.type==='reported ownership'&&e.title.startsWith('37.04%')),kind);
+    }
+    if(kind==='wrongTarget'||kind==='targetCollision'){
+      assert.ok(holderRows(idx.get('REACH.OL')).some(h=>h.id==='WWI.OL'));
+    }
+  }
+});
+
+test('a missing profile preserves the cited disclosure without inventing a link',()=>{
+  const directory=companies.filter(c=>c.id!=='WWI.OL');
+  const index=maps.connectionIndex(directory,{owners},null);
+  const stake=holderRows(index.get('WAWI.OL')).find(h=>h.percent===37.04);
+  assert.ok(stake);
+  assert.equal(stake.id,undefined);
+  assert.equal(maps.ownershipSourcesReady({owners,links},graph(links),directory),false);
+  const full=maps.connectionIndex(companies,{owners},null);
+  assert.ok(full.get('WWI.OL').some(e=>e.other.includes('Hyundai Glovis')&&!e.id));
 });
 
 test('a named mention is not a verified directory identity even with matching listing keys',()=>{
