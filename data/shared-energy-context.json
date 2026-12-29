@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "sourceGenerated": "2026-12-21T18:02:30.735510+00:00",
+  "sourceGenerated": "2026-12-28T18:13:01.524175+00:00",
   "sourceUrl": "https://energy.nordl.dev/data/hydro-plants-v1.json",
   "originalSource": "https://api.nve.no/web/Powerplant/GetHydroPowerPlantsInOperation",
   "license": "https://data.norge.no/nlod/",
   "attribution": "NVE; Nordl normalization",
-  "plants": 1870,
+  "plants": 1871,
   "missingCapacity": 33,
   "zones": [
     {
@@ -16,9 +16,9 @@
     },
     {
       "zone": "NO2",
-      "plants": 537,
-      "capacityRecords": 525,
-      "capacityMW": 11640.427
+      "plants": 538,
+      "capacityRecords": 526,
+      "capacityMW": 11643.786
     },
     {
       "zone": "NO3",
@@ -41,5 +41,5 @@
   ],
   "notice": "Reported nameplate capacity by bidding zone; not actual production, reservoir fill, company exposure or equity-adjusted ownership.",
   "refreshStatus": "ok",
-  "lastAttempt": "2026-12-28T02:53:55+00:00"
+  "lastAttempt": "2026-12-29T00:57:32+00:00"
 }
