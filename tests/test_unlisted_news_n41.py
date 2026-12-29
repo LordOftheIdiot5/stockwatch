@@ -79,6 +79,55 @@ class UnlistedNewsTests(unittest.TestCase):
         self.assertIn("New 0", calls)
         self.assertEqual(len(doc["coverage"]), 626)
 
+    def test_mixed_errors_keep_recovery_limit_and_dated_evidence(self):
+        reg = {"companies":[COMP, {"id":"b","aliases":["Other business"]}]}
+        prior = n.collect(reg, {}, lambda *a, **k: [raw()], NOW)
+        prior["provider"].update(status="unavailable", failures=2)
+        seen = []
+        def failing(name, **kwargs):
+            seen.append(name)
+            if len(seen) == 1:
+                raise OSError("interrupted")
+            raise HTTPError("", 429, "busy", {}, None)
+        first = n.collect(reg, prior, failing, NOW)
+        self.assertEqual(first["provider"]["failures"], 2)
+        next_run = NOW + timedelta(hours=1)
+        second = n.collect(reg, first, failing, next_run)
+        self.assertEqual(seen, [COMP["aliases"][0], "Other business"])
+        self.assertEqual(second["provider"]["failures"], 3)
+        self.assertEqual(second["provider"]["resumeAfter"], (next_run+timedelta(hours=1)).isoformat())
+        self.assertEqual(second["items"], prior["items"])
+
+    def test_exact_pause_and_single_probe_after_repeated_throttles(self):
+        reg = {"companies": [COMP, {"id":"b", "aliases":["Other business"]}]}
+        first = n.collect(reg, {}, lambda *a, **k: [raw()], NOW)
+        deadline = NOW + timedelta(hours=2, microseconds=125000)
+        first["provider"].update(status="cooldown", failures=6, resumeAfter=deadline.isoformat())
+        paused = n.collect(reg, first, self.fail, deadline-timedelta(microseconds=1))
+        self.assertEqual(paused["rotation"], first["rotation"])
+        self.assertEqual(paused["items"], first["items"])
+        self.assertEqual(paused["provider"]["failures"], 6)
+        self.assertEqual(paused["provider"]["resumeAfter"], deadline.isoformat())
+        yielded = n.collect(reg, paused, self.fail, deadline, yield_turn=True)
+        self.assertEqual(yielded["rotation"], first["rotation"])
+        seen = []
+        def available(name, **kwargs):
+            seen.append(name)
+            return []
+        probe = n.collect(reg, yielded, available, deadline)
+        self.assertEqual(seen, [COMP["aliases"][0]])
+        self.assertEqual(probe["provider"]["deferred"], 1)
+        self.assertEqual(probe["items"], first["items"])
+        self.assertEqual(probe["coverage"]["sit"]["freshNamedReferences"], 0)
+        self.assertEqual(probe["rotation"], ["b","sit"])
+        calls = []
+        def busy(name, **kwargs):
+            calls.append(name)
+            raise HTTPError("", 429, "busy", {"Retry-After":"40000"}, None)
+        rejected = n.collect(reg, yielded, busy, deadline)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(rejected["provider"]["resumeAfter"], (deadline+timedelta(seconds=40000)).isoformat())
+
     def test_cooldown_and_first_recovered_request(self):
         reg={"companies":[COMP,{"id":"other","aliases":["Other company"]}]}
         first=n.collect(reg,{},lambda *a,**kw:[raw()],NOW)
