@@ -211,11 +211,17 @@
   function disclosures(data, graph) {
     const day = value => typeof value === 'string' && DAY.test(value) &&
       Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
-    const safe = row => row && !row.candidate && !row.private && !row.pending && !row.needsReview &&
-      !row.reviewRequired && !row.privateLead && !row.unverified && !row.restricted && !row.reviewOnly && row.approved !== false &&
-      row.reviewed !== false && row.public !== false && (!row.visibility || row.visibility === 'public');
+    const safe = row => row && typeof row === 'object' && !Array.isArray(row) &&
+      ['private','privateOnly','restricted','pending','unverified','candidate','reviewOnly','reviewRequired',
+       'needsReview','requiresReview','privateLead','pendingReview','reviewCandidate','duplicate','blocked',
+       'requiresApproval','held','rejected','requiresVerification'].every(k => !(k in row) || row[k] === false) &&
+      ['approved','publishable','public','reviewed'].every(k => !(k in row) || row[k] === true) &&
+      !('duplicateOf' in row) && (!('visibility' in row) || row.visibility === 'public') &&
+      ['reviewState','reviewStatus'].every(k => !(k in row) || row[k] === 'approved') &&
+      (!('publicationStatus' in row) || row.publicationStatus === 'published') &&
+      !['private','pending','review_only','rejected','unverified'].includes(row.status);
     if (!safe(graph) || graph.schemaVersion !== 1 || !day(graph.compiledOn) ||
-        graph.compiledOn < '2026-11-18' || !Array.isArray(graph.entities) ||
+        Date.parse(graph.compiledOn) > Date.now() || graph.compiledOn < '2026-11-18' || !Array.isArray(graph.entities) ||
         !Array.isArray(graph.relationships) || !graph.relationships.length) return;
     const ids = data.directory?.ids || new Map(data.records.map(r => [r.id,r.id]));
     const entities = Object.create(null), edges = [], keys = new Set(), seen = new Set();
@@ -234,17 +240,29 @@
     if (Object.keys(data.entities).some(id => !entities[id])) return;
     const types = new Set(['service_contract','supplies','supply_contract','partnership','acquisition',
       'asset_transfer','equity_investment','financing','debt_repayment','arrangement']);
+    // Keep transaction language distinct from publication permission.
+    // New disclosure vocabulary must be reviewed before the public map uses it.
+    const statuses = new Set([
+      'historical','reported_supplier','conditional_commitment','reported_investment','reported_order',
+      'reported_financing','reported_repayment','reported_contract','announced_investment','reported_completed_issuance',
+      'historical_reported_order','reported_signed_facility','reported_role','historical_holding','signed_pending_close',
+      'reported_cooperation','reported_partner','reported_acquisition','alliance_member','signed_at_announcement',
+      'project_supply_award','announced_collaboration','announced_extension','historical_formation',
+      'reported_joint_ownership','completed','signed_syndicate','reported_ownership','completed_at_disclosure','award_announced'
+    ]);
     for (const row of graph.relationships) {
-      if (!types.has(row?.type)) return;
+      if (!types.has(row?.type) || !statuses.has(row.status)) return;
       if (!safe(row) || row.evidenceStatus !== 'issuer_disclosed' || row.actualCashFlow !== false ||
           !entities[row.from] || !entities[row.to] || row.from === row.to ||
           !day(row.disclosedOn) || !day(row.reviewedOn) || row.disclosedOn > row.reviewedOn ||
           row.reviewedOn > graph.compiledOn || !/^https:\/\/[^/\s]+\/\S+$/i.test(row.sourceUrl) ||
           ![row.id,row.status,row.type,row.subject,row.sourceLocator].every(x=>typeof x==='string' && x.trim()) ||
           seen.has(row.id)) return;
+      if (row.status === 'historical_holding' &&
+          (row.type !== 'equity_investment' || (row.eventOn != null && (!day(row.eventOn) || row.eventOn > row.disclosedOn)))) return;
       seen.add(row.id);
       edges.push({id:edges.length, source:row.from, target:row.to, type:row.type, subject:row.subject,
-        status:row.status, date:row.disclosedOn, url:row.sourceUrl, locator:row.sourceLocator,
+        status:row.status, asOf:row.status === 'historical_holding' ? row.eventOn : null, date:row.disclosedOn, url:row.sourceUrl, locator:row.sourceLocator,
         conditions:typeof row.conditions === 'string' ? row.conditions : ''});
     }
     data.edges = edges;
@@ -257,11 +275,11 @@
   function groupEvidence(data, doc) {
     const safe = x => x && typeof x === 'object' && !Array.isArray(x) &&
       ['private','privateLead','restricted','pending','unverified','candidate',
-       'reviewOnly','reviewRequired','needsReview','requiresReview','pendingReview','reviewCandidate','duplicate','blocked','requiresApproval']
+       'reviewOnly','reviewRequired','needsReview','requiresReview','pendingReview','reviewCandidate','duplicate','blocked','requiresApproval','held','rejected','privateOnly','requiresVerification']
         .every(k => !(k in x) || x[k] === false) &&
       ['public','approved','reviewed','publishable'].every(k => !(k in x) || x[k] === true) &&
       (!('visibility' in x) || x.visibility === 'public') &&
-      !('status' in x || 'reviewStatus' in x || 'evidenceStatus' in x || 'duplicateOf' in x);
+      !('status' in x || 'reviewStatus' in x || 'evidenceStatus' in x || 'duplicateOf' in x || 'reviewState' in x || 'publicationStatus' in x);
     const day = x => typeof x === 'string' && DAY.test(x) && Number.isFinite(Date.parse(x)) &&
       new Date(x).toISOString().slice(0,10) === x && Date.parse(x) <= Date.now();
     const text = x => typeof x === 'string' && x.trim() !== '';
@@ -270,7 +288,7 @@
     for (const x of doc.links) {
       // Only accept the existing Norwegian pilot, matching both registry ID and parent.
       if (!safe(x) || x.ticker !== 'NHY.OL' || x.parent !== 'Norsk Hydro ASA' ||
-          !text(x.orgNumber) || !/^\d{9}$/.test(x.orgNumber) ||
+          x.orgNumber !== '930187240' || x.subsidiary !== 'Hydro Energi AS' ||
           x.identitySource !== 'https://virksomhet.brreg.no/nb/oppslag/enheter/'+x.orgNumber ||
           !text(x.ownershipSource) || !/^https:\/\/www\.hydro\.com\/[^\s\\]+$/.test(x.ownershipSource) ||
           !text(x.sourceLocator) || !text(x.subsidiary) || !text(x.parent) ||

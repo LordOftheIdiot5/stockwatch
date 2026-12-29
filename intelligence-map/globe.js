@@ -178,6 +178,11 @@ $('flowCount').textContent=`${visible} visible · ${nMapped} mapped · ${eligibl
 }
 function setMode(m){isGlobe=m==='globe';mode.value=isGlobe?'globe':'flat';companyMarkerMode.disabled=!isGlobe;if(!isGlobe)companyMarkerNote.textContent='Individual callouts are available on the globe; flat atlas uses exchange clusters.';wrap.classList.toggle('globe-mode',isGlobe);stage.hidden=!isGlobe;$('globeEvidence').hidden=true;$('basemap').disabled=isGlobe;$('peers').disabled=isGlobe;kindSelect.disabled=dirSelect.disabled=HOME&&!isGlobe;motionSelect.disabled=!isGlobe;v8Legend.hidden=!isGlobe;document.body.classList.toggle('v8-globe-active',isGlobe);if(ledger){ledger.hidden=false;renderLedger();}$('peers').title=isGlobe?'Sector-peer lines are available in the flat atlas.':'Toggle editorial same-sector candidates.';original.credit();if(isGlobe){$('basemapCredit').textContent='NASA Blue Marble + VIIRS Black Marble 2016 · historical imagery · sun position now (UTC)';requestDraw()}else original.draw();}
 mode.onchange=()=>setMode(mode.value);
+document.addEventListener('nordl-network-return',()=>{
+ if(!mode.options[0].disabled)setMode('globe');
+ const city=cityOf(byId.get(state.selected));
+ if(isGlobe&&cities[city])go(...cities[city],Math.max(1,mag));
+});
 function go(lo,la,z=1){cancelAnimationFrame(flight);const a=lon,c=lat,m=mag,delta=wrapLon(lo-a),t0=performance.now();function frame(t){let p=state.motion?Math.min(1,(t-t0)/550):1,ez=1-(1-p)**3;lon=wrapLon(a+delta*ez);lat=c+(la-c)*ez;mag=m+(z-m)*ez;requestDraw();if(p<1)flight=requestAnimationFrame(frame);}flight=requestAnimationFrame(frame);}
 // Keep evidence in sync with the detail panel even before the next animation frame.
 drawMap=function(){original.draw();renderLedger();if(isGlobe)requestDraw();};

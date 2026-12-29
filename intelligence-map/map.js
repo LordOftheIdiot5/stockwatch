@@ -338,8 +338,120 @@ function renderFeed(){const r=byId.get(state.selected),es=selectedEdges(r);
  $('briefs').innerHTML=es.map(e=>`<article class="trace-row"><button type="button" class="brief" data-select="${esc(entities[e.source===r.graph?e.target:e.source].key)}"><small>${esc(e.date)} · ${esc(roleTitle(e,r))} · ${esc(title(e.status))}</small><b>${esc(short(name(e.source),32))} → ${esc(short(name(e.target),26))}</b><small>${esc(e.subject)}</small></button>
    ${qualifications(e)}
    <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.locator||'Read disclosure')} ↗</a></article>`).join('')||'<p class="muted">No reported links in this view.</p>'}
+// Explore the same filtered, immediate links as the inspector. Keep group
+// disclosures separate. A counterparty can be selected without a listing.
+function companyNetwork(r){
+ if(HOME)return;
+ let host=$('companyNetwork');
+ if(!host){
+   host=document.createElement('section');
+   host.id='companyNetwork';
+   host.setAttribute('aria-label','Company network');
+   host.innerHTML='<div class="cn-switch"><button type="button" id="cnOpen" aria-expanded="false" aria-controls="cnBody">Explore network</button><span id="cnSummary"></span></div><div id="cnBody" hidden></div>';
+   document.querySelector('.layout').before(host);
+   host.addEventListener('click',event=>{
+     const button=event.target.closest('button');
+     if(!button)return;
+     if(button.id==='cnOpen'||button.id==='cnReturn'){
+       const open=$('cnBody').hidden;
+       $('cnBody').hidden=!open;
+       $('cnOpen').setAttribute('aria-expanded',String(open));
+       companyNetwork(byId.get(state.selected));
+       if(open)focusNetwork();
+       else{
+         $('cnOpen').focus({preventScroll:true});
+         document.dispatchEvent(new Event('nordl-network-return'));
+         host.scrollIntoView({block:'start'});
+       }
+     }else if(button.hasAttribute('data-peer')){
+       select(button.dataset.peer,{recenter:true});
+       focusNetwork();
+     }else if(button.id==='cnReset'){
+       focusIssuer(true);
+       focusNetwork();
+     }
+   });
+   host.addEventListener('change',event=>{
+     if(event.target.id==='cnRole'){
+       const role=$('issuerRole');
+       role.value=event.target.value;
+       role.dispatchEvent(new Event('change'));
+       $('cnRole').focus({preventScroll:true});
+       return;
+     }
+     if(event.target.id!=='cnDirection')return;
+     const control=$('edgeDirection');
+     control.value=event.target.value;
+     control.dispatchEvent(new Event('change'));
+     $('cnDirection').focus({preventScroll:true});
+   });
+   host.addEventListener('keydown',event=>{
+     if(event.key==='Escape'&&!$('cnBody').hidden)$('cnOpen').click();
+   });
+ }
+ function focusNetwork(){
+   $('cnTitle').focus({preventScroll:true});
+   host.scrollIntoView({block:'start'});
+ }
+ host.hidden=missingCompany||!r;
+ const body=$('cnBody');
+ if(host.hidden){body.replaceChildren();$('cnSummary').textContent='';return}
+ const list=selectedEdges(r),total=graphEdges(r).length;
+ const peers=new Set(list.map(e=>e.source===r.graph?e.target:e.source));
+ const sources=new Set(list.map(e=>e.url));
+ const count=(n,label)=>n+' '+label+(n===1?'':'s');
+ $('cnSummary').textContent=r.name+' · '+peers.size+' '+(peers.size===1?'counterparty':'counterparties')+' · '+count(sources.size,'source');
+ $('cnOpen').textContent=body.hidden?'Explore network':'Back to globe';
+ if(body.hidden){body.replaceChildren();return}
+ function card(e,incoming){
+   const other=entities[incoming?e.source:e.target];
+   const label=e.status==='historical_holding'?'Historical holding':
+     e.type==='equity_investment'?'Equity event':roleTitle(e,r);
+   return `<article class="cn-edge">
+     <button type="button" data-peer="${esc(other.key)}">${esc(other.name)} <span aria-hidden="true">›</span></button>
+     ${other.listing?'':'<small>Counterparty only · No linked listing</small>'}
+     <strong>${esc(label)}${e.asOf?' · as of '+esc(e.asOf):''}</strong>
+     <p>${esc(e.subject)}</p>
+     ${e.status==='historical_holding'?'':'<small>'+esc(title(e.status))+'</small>'}
+     ${e.conditions?'<small>'+esc(e.conditions)+'</small>':''}
+     <a target="_blank" rel="noopener noreferrer" href="${esc(e.url)}">Disclosed ${esc(e.date)} ↗</a>
+     <small>${esc(e.locator||'Retained disclosure')}</small>
+   </article>`;
+ }
+ function lane(incoming){
+   const items=list.filter(e=>(e.target===r.graph)===incoming);
+   return `<div class="cn-lane"><h3>${incoming?'Incoming →':'Outgoing →'} ${items.length}</h3>
+     ${items.map(e=>card(e,incoming)).join('')||'<p class="muted">No links in this view.</p>'}</div>`;
+ }
+ const groups=DATA.groupEvidence?.get(r.id)||[];
+ const groupRows=groups.map(x=>`<article class="cn-group">
+    <h3>Reported subsidiary · ${esc(x.name)}</h3>
+    <p>${esc(x.percent)}% as of ${esc(x.asOf)} · Current ownership unverified</p>
+    <a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(x.locator)} ↗</a>
+    <a href="${esc(x.registry)}" target="_blank" rel="noopener noreferrer">Register · ${esc(x.org)} ↗</a>
+ </article>`).join('');
+ body.innerHTML=`<div class="cn-grid">
+   <div class="cn-core">
+     <span class="label">Selected company</span>
+     <h2 tabindex="-1" id="cnTitle">${esc(r.name)}</h2>
+     <p>${count(list.length,'reported link')} · ${count(sources.size,'source')}</p>
+     <small>${DATA.compiled?'Compiled '+esc(DATA.compiled):'Historical snapshot · Updated disclosures unavailable'}</small>
+     ${total?rolePicker(r,graphEdges(r)).replace('id="issuerRole"','id="cnRole"'):''}
+     <label for="cnDirection">Direction</label>
+     <select id="cnDirection"><option value="all">Both directions</option>
+       <option value="incoming">Incoming only</option><option value="outgoing">Outgoing only</option></select>
+     <p>Arrows follow disclosures. A contract or share issue does not prove current ownership.</p>
+     ${list.length<total?'<button type="button" id="cnReset">Show all links</button>':''}
+     ${groupRows||'<small>'+(DATA.groupEvidence?'No subsidiary match in the limited pilot.':'Subsidiary evidence unavailable.')+'</small>'}
+     <button type="button" id="cnReturn">Back to globe</button>
+   </div>
+   ${lane(true)}${lane(false)}
+ </div>`;
+ $('cnDirection').value=$('edgeDirection')?.value||'all';
+}
 function render(){
  drawMap();
+ companyNetwork(byId.get(state.selected));
  companyLens(byId.get(state.selected));
  if(missingCompany){
    $('detail').replaceChildren();$('connections').replaceChildren();$('network').replaceChildren();$('briefs').replaceChildren();
