@@ -264,6 +264,120 @@ class StoredEvidenceTests(unittest.TestCase):
                 self.assertIn("filingReview",issuer)
 
 
+class RegisterSnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = dict(generation=7, payloadHash="f"*64, companies=[{"id":"A.OL"}])
+        common = dict(public=True, checkedOn="2026-12-28", validUntil="2027-01-10")
+        self.a, self.b = ("1".zfill(18) + "95", "2".zfill(18) + "92")
+        self.link = dict(common, record="rr-1", child=self.b, parent=self.a, status="PUBLISHED",
+                         active=True, kind="IS_DIRECTLY_CONSOLIDATED_BY")
+        self.case = dict(common, record="case-1", subject=self.a, eventOn="2020-01-02",
+                         role="subject", reviewed=True)
+        self.register = dict(entities=[dict(common, lei=k, active=True, status="ISSUED")
+                                       for k in (self.a, self.b)],
+                             matches=[dict(common, issuer="A.OL", lei=self.a, reviewed=True)],
+                             relationships=[self.link, self.link,
+                                            dict(self.link, record="rr-2", kind="IS_ULTIMATELY_CONSOLIDATED_BY")])
+        def batch(source, rows):
+            return dict(common, generation=7, payloadHash="f"*64, source=source, revision=2,
+                        counts={k:len(v) for k,v in rows.items()}, rows=rows)
+        self.batches = dict(register=batch("GLEIF", self.register),
+                            events=batch("Sentinel", {"events":[self.case,self.case]}))
+
+    def pins(self):
+        return {k:archive.hashlib.sha256(archive.payload(v)).hexdigest() for k,v in self.batches.items()}
+
+    def run_batch(self, pins=None):
+        return archive.register_snapshot(self.directory, self.batches,
+                                         self.pins() if pins is None else pins, "2026-12-29")
+
+    def test_repeatable_private_queues(self):
+        with patch.object(archive, "store_discovery") as save, patch.object(archive,"discovery_fetch") as get:
+            result = self.run_batch()
+            self.assertEqual(archive.payload(result), archive.payload(self.run_batch()))
+            save.assert_not_called()
+            get.assert_not_called()
+        self.assertEqual(result["status"], "inputs_checked")
+        self.assertIs(result["publicPublication"], False)
+        self.assertIs(result["reviewRequired"], True)
+        pair, = result["accounting"]
+        self.assertEqual((pair["childIssuer"],pair["parentIssuer"],len(pair["references"])),(None,"A.OL",2))
+        event, = result["events"]
+        self.assertEqual((event["issuer"], event["eventOn"]), ("A.OL","2020-01-02"))
+        self.assertEqual(result["sources"]["register"]["sha256"], self.pins()["register"])
+        self.assertNotRegex(str(result), "beneficial|ownership|percentage|headline|rawBody")
+
+    def test_absence_is_not_zero(self):
+        for name, field in [("events","events"),("register","relationships")]:
+            batch = self.batches[name]
+            batch["rows"][field] = []
+            batch["counts"][field] = 0
+        result = self.run_batch()
+        self.assertEqual((result["status"], result["accounting"], result["events"]), ("inputs_checked",[],[]))
+        del self.batches["events"]
+        result = self.run_batch()
+        self.assertEqual(result["status"], "partial")
+        self.assertNotIn("events",result)
+        self.assertEqual(result["sources"]["events"], {"status":"unavailable"})
+        del self.batches["register"]
+        self.assertNotIn("accounting",self.run_batch())
+
+    def test_unusable_bindings_cannot_claim_empty_coverage(self):
+        for batch, field in [("register","relationships"),("events","events")]:
+            self.batches[batch]["rows"][field] = []
+            self.batches[batch]["counts"][field] = 0
+        self.register["entities"][0]["status"] = "LAPSED"
+        self.assertNotIn("accounting", self.run_batch())
+        self.register["entities"][0]["status"] = "ISSUED"
+        self.register["matches"].append(dict(self.register["matches"][0], lei=self.b))
+        self.batches["register"]["counts"]["matches"] = 2
+        self.assertNotIn("events", self.run_batch())
+        self.register["matches"].pop()
+        self.batches["register"]["counts"]["matches"] = 1
+        self.register["entities"][0]["registry"] = "RA000472:001 234 567"
+        self.register["matches"][0]["registry"] = "RA000472:001234567"
+        self.assertEqual(self.run_batch()["status"], "inputs_checked")
+        self.register["entities"][1]["registry"] = "RA000472:001234567"
+        self.assertEqual(self.run_batch()["status"], "partial")
+
+    def test_pins_bind_revision_and_content(self):
+        pins = self.pins()
+        self.batches["events"]["revision"] += 1
+        self.assertNotIn("events", self.run_batch(pins))
+        self.register["relationships"][0]["record"] = "rr-3"
+        self.assertNotIn("accounting", self.run_batch(pins))
+        self.assertNotIn("events", self.run_batch({}))
+
+    def test_wrong_manifest_and_stale_evidence(self):
+        original = self.batches["events"]
+        for change in [dict(public=1), dict(private=True), dict(generation=8), dict(source="GLEIF"),
+                       dict(revision=True), dict(payloadHash="0"*64), dict(validUntil="2026-12-29"),
+                       dict(checkedOn="2026-12-30"), dict(checkedOn="2026-01-01"),
+                       dict(counts={"events":1}), dict(counts={"events":True})]:
+            with self.subTest(change=change):
+                self.batches["events"] = dict(original, **change)
+                result = self.run_batch()
+                self.assertNotIn("events",result)
+                self.assertEqual(result["sources"]["register"]["pairs"],1)
+        self.batches["events"] = original
+        self.case["validUntil"] = "2026-12-29"
+        self.assertNotIn("events", self.run_batch())
+
+    def test_restricted_subject_and_conflict(self):
+        self.case.update(public=False, rawBody="PRIVATE")
+        result = self.run_batch()
+        self.assertNotIn("PRIVATE", str(result))
+        self.assertNotIn("events", result)
+        del self.case["rawBody"]
+        self.case.update(public=True, subject=self.b)
+        result = self.run_batch()
+        self.assertEqual((result["events"],result["status"]),([], "partial"))
+        self.batches["events"]["rows"]["events"][0] = dict(self.case,subject=self.a)
+        self.assertEqual(self.run_batch()["events"],[])
+        self.register["matches"][0]["issuer"] = "OUTSIDE"
+        self.assertNotIn("accounting", self.run_batch())
+
+
 class DiscoveryTests(unittest.TestCase):
     def test_calendar_and_fixed_hosts(self):
         html = b'<a href="/FondInnehavLista/download?filnamn=Fondinnehav_2026Q3_2026-12-03 13.39.zip">'
