@@ -64,6 +64,92 @@ class RelationshipTests(unittest.TestCase):
             graph=copy.deepcopy(self.graph)
             graph["relationships"][0].update(update)
             with self.assertRaises(ValueError):d.validate(graph)
+class PrivatePairTests(unittest.TestCase):
+    def setUp(self):
+        self.graph = json.loads((d.ROOT / d.REL).read_text(encoding="utf8"))
+        self.now = self.graph["compiledOn"] + "T22:00:00Z"
+        edge = self.graph["relationships"][0]
+        self.known = sorted([edge["from"], edge["to"]])
+        others = {x["to"] for x in self.graph["relationships"] if x["from"] == self.known[0]}
+        others.update(x["from"] for x in self.graph["relationships"] if x["to"] == self.known[0])
+        self.pair = sorted([self.known[0], next(x["id"] for x in self.graph["entities"]
+                            if x["id"] not in others and x["id"] not in self.known)])
+
+    def lead(self, pair=None, url="https://example.com/news", item="one", **extra):
+        import hashlib
+        ids = self.pair if pair is None else pair
+        key = "|".join((url, "co_mention", *sorted(ids), "None"))
+        return dict({"id": hashlib.sha256(key.encode()).hexdigest(), "entityIds": ids,
+                     "newsId": item, "sourceUrl": url, "issuerTicker": None, "amount": None,
+                     "status": "review_required", "candidateType": "co_mention",
+                     "relationshipVerified": False, "published": self.now}, **extra)
+
+    def assess(self, *rows):
+        doc = {"schemaVersion": 1, "generated": self.now, "candidates": list(rows)}
+        original = copy.deepcopy((self.graph, doc))
+        result = d.private_pair_review(self.graph, doc, self.now)
+        self.assertEqual(original, (self.graph, doc))
+        return result
+
+    def test_context_and_dedup(self):
+        one = self.lead()
+        second = self.lead(url="https://example.org/a", item="two")
+        known = self.lead(self.known[::-1], "https://example.org/b", "three")
+        rows = [one, self.lead(self.pair[::-1]), second, known, one]
+        output = self.assess(*rows)
+        self.assertEqual(output, self.assess(*reversed(rows)))
+        self.assertEqual(output["existingPairs"][0]["entityIds"], self.known)
+        self.assertEqual(output["unresolvedPairs"], [{"entityIds": self.pair,
+            "candidateIds": sorted([one["id"], second["id"]]), "sourceCount": 2}])
+        for word in ("https", "newsId", "verified", "amount", "direction"):
+            self.assertNotIn(word, json.dumps(output))
+
+    def test_block_ambiguous_unsafe_and_ineligible(self):
+        empty = {"existingPairs": [], "unresolvedPairs": []}
+        for changes in ({"restricted": True}, {"private": True}, {"rights": "unknown"},
+                        {"status": "related_evidence_recorded"}, {"amount": 1},
+                        {"relationshipVerified": True}, {"duplicateOf": "other"},
+                        {"id": "wrong"}, {"published": "2099-01-01T00:00:00Z"},
+                        {"published": "bad"}, {"candidateType": "headline_event"}):
+            self.assertEqual(self.assess(self.lead(**changes)), empty)
+        for row in (self.lead(pair=self.pair[:1]), self.lead(pair=self.pair[:1]*2),
+                    self.lead(pair=["unknown-entity", self.pair[1]]),
+                    self.lead(url=self.graph["relationships"][0]["sourceUrl"]),
+                    self.lead(url="https://x:y@example.org/news")):
+            self.assertEqual(self.assess(row), empty)
+        self.assertEqual(self.assess(self.lead(), self.lead(self.known, item="two")), empty)
+        self.assertEqual(self.assess(self.lead(), self.lead(url="https://example.org/x")), empty)
+
+    def test_held_endpoints_and_repeated_source(self):
+        one = self.lead()
+        alt = self.lead(url="https://EXAMPLE.com/news#heading", item="alt")
+        grouped = self.assess(one, alt)["unresolvedPairs"]
+        self.assertEqual(grouped[0]["sourceCount"], 1)
+        self.graph["relationships"][0]["reviewRequired"] = True
+        self.assertEqual(self.assess(self.lead(self.known))["existingPairs"], [])
+        endpoint = next(e for e in self.graph["entities"] if e["id"] == self.pair[0])
+        endpoint["restricted"] = True
+        self.assertEqual(self.assess(one)["unresolvedPairs"], [])
+        with self.assertRaises(ValueError):
+            d.private_pair_review(self.graph, {"schemaVersion": 1, "generated": self.now,
+                                  "candidates": [one], "allowed": False}, self.now)
+
+    def test_conflicting_holds_override_clean_leads(self):
+        one = self.lead()
+        for held in (self.lead(restricted=True), self.lead(item="other", candidate=True),
+                     self.lead(url="https://example.com:443/news#item", item="alt", held=True),
+                     self.lead(url="https://example.org/second", private=True)):
+            for ordered in ((one, held), (held, one)):
+                self.assertEqual(self.assess(*ordered)["unresolvedPairs"], [])
+        self.graph["relationships"][0]["candidate"] = True
+        self.assertEqual(self.assess(self.lead(self.known))["existingPairs"], [])
+
+    def test_invalid_snapshot(self):
+        with self.assertRaises(ValueError):
+            d.private_pair_review(self.graph, {"schemaVersion": 1, "generated": self.now,
+                                  "candidates": []}, "2001-01-01T00:00:00Z")
+
+
 class PrivateOwnershipTests(unittest.TestCase):
     def setUp(self):
         self.c = dict(id="A", kind="listed", listingIds=["STO:A"], isin="SE0000108656")
