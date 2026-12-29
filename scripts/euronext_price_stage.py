@@ -182,3 +182,27 @@ if __name__=="__main__":
     except Exception as exc:
         print("EURONEXT_STAGE_FAILED "+type(exc).__name__,flush=True)
         raise SystemExit(1) from None
+
+
+def completed_window(groups,now,fetch=downloaded):
+    """One in-memory current-day file per approved market, after session close only."""
+    from datetime import timedelta
+    from price_freshness import venue_completed_date,session_day
+    markets={"OSL":"Oslo","AMS":"Amsterdam","PAR":"Paris"}
+    selected=[]; receipts=[]
+    for market,expected in sorted(groups.items()):
+        if market not in markets or not expected:continue
+        venue=markets[market]
+        today=now.astimezone(ZoneInfo(ZONES[next(iter(expected))[1]])).date()
+        if (not session_day(venue,today)
+                or venue_completed_date(venue,now-timedelta(minutes=20))!=str(today)):
+            continue
+        raw=fetch(eur_url(market,"CURRENT_TRADING_DAY"))
+        rows,_=stage(raw,expected)
+        exact=[r for r in rows if r["date"]==str(today)
+               and ts(r["lastTradeAt"])<=ts(r["lastPublicationAt"])<=now-timedelta(minutes=15)]
+        if not exact:continue
+        selected.extend(exact)
+        receipts.append({"market":market,"eligibleListings":len(expected),
+                         "sourceSha256":hashlib.sha256(raw).hexdigest()})
+    return selected,receipts

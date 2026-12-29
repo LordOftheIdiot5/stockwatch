@@ -144,7 +144,21 @@ def process(queue,ids,retain,client,inventory,publish,stage):
         return receipt
     def display(quotes,markets):
         stage("display_validation")
-        return display_current_or_holiday_hold(client,quotes,markets,inventory,datetime.now(timezone.utc),stage)
+        from euronext_free_display import ExpiredDisplayCandidates,recover_display
+        now=datetime.now(timezone.utc)
+        try:
+            result=display_current_or_holiday_hold(client,quotes,markets,inventory,now,stage)
+        except ExpiredDisplayCandidates:
+            # The ordinary trusted publish path already verified the policy.
+            # No recovery from malformed, disputed or unapproved inputs.
+            if retain is None:raise
+            groups,_,_=joined(queue,ids)
+            restored=recover_display(client,groups,inventory,now)
+            if restored is None:raise
+            return restored
+        from euronext_free_display import _pending_read,_pending_write
+        if _pending_read(client):_pending_write(client,{})
+        return result
     stage("acquisition")
     result=inspect(queue,ids,retain=store if retain else None,latest_only=True,display=display if publish else None)
     stage("observations")
