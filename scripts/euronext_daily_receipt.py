@@ -134,6 +134,54 @@ def daily(stage):
         retain=lambda quotes,markets:retain_internal(client,quotes,markets)
     process(queue,ids,retain,client,inventory,args.publish_free_current,stage)
 
+def oslo_status(now, monitor, *, retain, publish):
+    """Report source age for PREVIOUS_TRADING_DAY independently of display rights.
+
+    Counts describe dated observations, not coverage of any trading portfolio.
+    Display readback is for the combined snapshot and grants no publication right.
+    """
+    from zoneinfo import ZoneInfo
+    today = now.astimezone(ZoneInfo("Europe/Oslo")).date()
+    expected = previous_session("Oslo", today)
+    dates = monitor.get("dates")
+    observed = {}
+    source = "acquisition_unverified" if dates is None else "missing"
+    if dates:
+        try:
+            for key, count in dates.items():
+                day = date.fromisoformat(key)
+                if (day.isoformat() != key or day >= today or not session_day("Oslo", day)
+                        or type(count) is not int or count <= 0):
+                    raise ValueError("invalid session")
+                observed[key] = count
+        except (TypeError, ValueError):
+            source, observed = "invalid", {}
+        else:
+            source = ("mixed" if len(observed) > 1 else
+                      "fresh" if expected.isoformat() in observed else "delayed")
+    # Do not extrapolate the reviewed exchange calendar as weekdays forever.
+    if not (date(2026,12,1) <= expected < today <= date(2027,1,31)):
+        expected, source = None, "calendar_unverified"
+
+    archive = monitor.get("archive", "not_attempted") if retain else "not_requested"
+    display = monitor.get("display", "not_attempted") if publish else "not_requested"
+    if source != "fresh":
+        recovery = {"calendar_unverified":"review_calendar", "delayed":"await_fresh_session",
+                    "mixed":"review_session_mix"}.get(source, "inspect_source")
+    elif retain and archive != "verified":
+        recovery = "inspect_retention"
+    elif publish and display == "holiday_hold":
+        recovery = "preserve_holiday_hold"
+    elif publish and display != "snapshot_verified":
+        recovery = "inspect_display"
+    else:
+        recovery = "none" if retain else "check_scheduled_receipt"
+    return {"schema":1, "market":"OSL", "expectedSession":expected.isoformat() if expected else None,
+            "observedDates":observed, "eligibleListings":monitor.get("eligible"),
+            "source":source, "archive":archive, "display":display, "displayScope":"combined_snapshot",
+            "dryRun":not (retain or publish), "recovery":recovery}
+
+
 def process(queue,ids,retain,client,inventory,publish,stage):
     def store(quotes,markets):
         stage("source_sessions")
@@ -146,9 +194,17 @@ def process(queue,ids,retain,client,inventory,publish,stage):
         stage("display_validation")
         return display_current_or_holiday_hold(client,quotes,markets,inventory,datetime.now(timezone.utc),stage)
     stage("acquisition")
-    result=inspect(queue,ids,retain=store if retain else None,latest_only=True,display=display if publish else None)
-    stage("observations")
-    if not result["ephemeralDatedObservations"]:raise ValueError("no daily observations")
+    monitor = {}
+    started = datetime.now(timezone.utc)
+    try:
+        result=inspect(queue,ids,retain=store if retain else None,latest_only=True,
+                       display=display if publish else None,monitor=monitor)
+        stage("observations")
+        if not result["ephemeralDatedObservations"]:raise ValueError("no daily observations")
+    finally:
+        # Also emit when storage or display fails. Preserve the original failure.
+        report = oslo_status(started, monitor, retain=retain is not None, publish=publish)
+        print("EURONEXT_OSLO_MONITOR "+json.dumps(report,sort_keys=True),flush=True)
 
 def main():
     current="policy"
