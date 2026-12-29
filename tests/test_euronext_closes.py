@@ -205,7 +205,10 @@ class OsloHistory(unittest.TestCase):
         def check(extra):
             return E.private_oslo_history({**self.inputs,lid:dict(item, body=base+extra)}, now=self.now)
         self.assertEqual(check(marker), check(b""))
-        for bad in (marker+marker, marker.replace(b"24/",b"23/"), marker.replace(b"24/",b"26/"),
+        reference = b"24/12/2026;0.00;0;0;0;99.5;0;0;0.0;0\n"
+        self.assertEqual(check(reference), check(b""))
+        for bad in (reference.replace(b"24/", b"23/"), reference.replace(b"99.5;0;0", b"99.5;0;1"),
+                    reference.replace(b"99.5", b"unknown"), reference + marker, marker+marker, marker.replace(b"24/",b"23/"), marker.replace(b"24/",b"26/"),
                     marker.replace(b";0;0;0;",b";0;1;0;"), marker.replace(b";-;",b";101;")):
             with self.assertRaises(ValueError):
                 check(bad)

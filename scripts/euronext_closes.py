@@ -351,10 +351,16 @@ def _history_rows(payload, isin, sessions):
             # Euronext can include a dated no-trade line on an Oslo holiday.
             # Never treat a zero count as a price or discard a trading day.
             fields = line.split(";")
+            # Some closed-session lines carry a reference Close with zero
+            # open, high, low, last, volume, trade count, turnover and VWAP.
+            # Never consume the reference value as an observed session.
+            empty = fields[1:] == ["-"] * 5 + ["0"] * 3 + ["-"]
+            reference = (len(fields) == 10
+                         and all(re.fullmatch(r"0+(?:[.,]0+)?", v) for v in fields[1:5] + fields[6:])
+                         and re.fullmatch(r"[0-9]+(?:[.,][0-9]+)?", fields[5]))
             if (day in placeholders or day not in {"2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"}
-                    or header[6:9] != ["Number of Shares", "Number of Trades", "Turnover"]
-                    or fields[1:6] != ["-"] * 5 or fields[6:9] != ["0"] * 3
-                    or fields[9:] not in ([], ["-"])):
+                    or header[6:] != ["Number of Shares", "Number of Trades", "Turnover", "vwap"]
+                    or not (empty or reference)):
                 raise ValueError("unexpected closed session row")
             placeholders.add(day)
             continue
