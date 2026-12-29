@@ -1,5 +1,6 @@
 """Verify GitHub Pages serves this deployment's HTML, not a stale prior build."""
-import argparse,hashlib,re,sys,time
+import argparse,hashlib,json,os,re,sys,time
+from datetime import date,timedelta
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request,urlopen,build_opener,HTTPRedirectHandler
@@ -22,6 +23,15 @@ PATHS=("about-v2.html","sw2/about-v2.js","sw2/about-v2.css","health-v2.html","sw
        "data/unlisted-news-reviewed-n41.json","materials.html","materials-n76.css","materials-n76.js","real-estate.html","housing-financing-h116.js","housing-supply-h119.js","housing-affordability-h122.js","housing-completions-h125.js","data/housing-completions-fi-h125.json","data/housing-completions-no-h125.json","data/housing-completions-se-h125.json","data/housing-income-h122.json","data/housing-overburden-h122.json","data/housing-rents-h119.json","data/housing-permits-h119.json","housing-financing-h116.css","data/housing-mortgage-h113.json","data/housing-mortgage-h114.json","research-explorers-n77.css","research-explorers-n77.js","data/materials-n77.json","data/housing-n77.json","data/housing-norway-n77.json","data/housing-history-h109.json","data/housing-finland-h110.json","data/housing-geography-n77.json","data/housing-uk-n78.json","data/housing-uk-h93-compact.json","data/housing-sweden-n79.json","data/housing-denmark-n80.json","data/housing-netherlands-n85.json","data/mineral-facility-summary-n78.json","mineral-facilities-n78.js","data/mineral-geography-n82.json","mineral-atlas-n83.js","mineral-atlas-n83.css","global-facilities-h95.js","global-facilities-h95.css","data/global-facilities-h95-pilot.json","investment-themes.html","investment-themes-n55.css","investment-themes-n55.js","investment-opportunity-n86.js","data/opportunity-radar-n86.json","investment-opportunity-n99.js","radar-financial-history-n101.js")
 PATHS=PATHS+tuple(p for p in ("aviation-v2.html","road-rail-v2.html","medicine-v2.html","data/aviation-av01.json","data/ssb-transport-public-v1.json","data/medicine-public-v1.json","sw2/sector-public-v1.css","sw2/sector-public-v1.js","sw2/aviation-v2.js","sw2/ssb-transport-public-v1.js","sw2/medicine-public-v1.js","data/sector-expansion-a0305.json","sw2/sector-expansion-a0305.js") if p not in PATHS)
 PATHS=PATHS+("data/commercial-evidence-a0307.json","sw2/commercial-evidence-a0307.js")
+DIRECTORY="data/company-directory-v1.json"
+CLOSES="data/cboe-eod-closes-v1.json"
+FEED="data/company-intelligence-v1.json"
+DAILY="data/company-issuer-daily-v1.json"
+# PATHS is also checked against the source tree. Generated files only exist in the upload.
+PATHS=PATHS+(DIRECTORY,CLOSES)
+GENERATED=(FEED,DAILY)
+LIMITS={FEED:1_499_000,DAILY:950_000}
+DEFAULT_LIMIT=2*1024*1024
 EXCLUDED_PATHS=("docs/NORDL-N04-ARCHIVE-CONTRACT.md","scripts/nordl-private-storage-v122.mjs","tests/test_nordl_runtime_v122.mjs","database/0001_core.sql","data/seen.json","data/gleif-isin-lei/index.json")
 TITLE=re.compile(rb"<title>(.*?)</title>",re.I|re.S)
 
@@ -49,7 +59,67 @@ def exclusion_status(base,path,attempt,*,opener=None):
             return error.code
         finally:error.close()
 
-def check(base=BASE,attempts=12,interval=10,fetch=None,probe=None):
+def read_bounded(stream,path):
+    limit=LIMITS.get(path,DEFAULT_LIMIT)
+    blob=stream.read(limit+1)
+    if len(blob)>limit:
+        raise ValueError("Oversized public asset: "+path)
+    return blob
+
+def unique_fields(pairs):
+    obj=dict(pairs)
+    if len(obj)!=len(pairs):
+        raise ValueError("Duplicate JSON field")
+    return obj
+
+def validate_issuer(directory,feed,daily,digest):
+    """Check the release once. Each successful attempt must match these exact bytes."""
+    for doc in (directory,feed,daily):
+        if (not isinstance(doc,dict) or type(doc.get("schema")) is not int or doc["schema"]!=1
+                or type(doc.get("generation")) is not int or doc["generation"]<1
+                or doc["generation"]!=directory["generation"]
+                or not isinstance(doc.get("payloadHash"),str)
+                or not re.fullmatch("[0-9a-f]{64}",doc["payloadHash"])
+                or doc["payloadHash"]!=directory["payloadHash"]):
+            raise ValueError("Issuer directory identity mismatch")
+    if feed.get("issuerDailySha256")!=digest:
+        raise ValueError("Issuer daily digest mismatch")
+    try:
+        first=date.fromisoformat(feed["fromDate"])
+        dates=[(first+timedelta(days=i)).isoformat() for i in range(7)]
+    except (KeyError,ValueError,TypeError,OverflowError):
+        raise ValueError("Invalid issuer date range") from None
+    days=daily.get("days")
+    if (any(doc.get("fromDate")!=dates[0] or doc.get("throughDate")!=dates[-1]
+            for doc in (feed,daily))
+            or not isinstance(days,list) or len(days)!=7
+            or any(not isinstance(day,dict) or day.get("date")!=stamp for day,stamp in zip(days,dates))):
+        raise ValueError("Issuer dates must span seven consecutive days")
+
+def expected_files(artifact):
+    # All Pages workflows keep the isolated upload in the same runner directory.
+    if artifact is None:
+        temp=os.environ.get("RUNNER_TEMP")
+        if not temp:
+            raise ValueError("Missing Pages artifact directory")
+        artifact=Path(temp)/"stockwatch-public"
+    expected={}
+    issuer={}
+    for path in PATHS+GENERATED:
+        root=artifact if path in GENERATED else ROOT
+        with (root/path).open("rb") as f:
+            blob=read_bounded(f,path)
+        if path in (DIRECTORY,CLOSES):
+            with (artifact/path).open("rb") as f:
+                if not blob or not matched(blob,read_bounded(f,path)):
+                    raise ValueError("Upload differs from checkout: "+path)
+        if path in (DIRECTORY,FEED,DAILY):
+            issuer[path]=json.loads(blob.decode("utf-8"),object_pairs_hook=unique_fields)
+        expected[path]=hashlib.sha256(blob).hexdigest()
+    validate_issuer(issuer[DIRECTORY],issuer[FEED],issuer[DAILY],expected[DAILY])
+    return expected
+
+def check(base=BASE,attempts=12,interval=10,fetch=None,probe=None,*,artifact=None):
     if base!=BASE:raise ValueError("Production origin must be exact")
     if fetch is None:
         def fetch(path,attempt):
@@ -57,15 +127,15 @@ def check(base=BASE,attempts=12,interval=10,fetch=None,probe=None):
             req=Request(url,headers={"Cache-Control":"no-cache","Pragma":"no-cache","User-Agent":"Stockwatch-Release-Verification/1.0"})
             with urlopen(req,timeout=15) as r:
                 if r.geturl().split("?")[0]!=base+path:raise ValueError("Unexpected public release redirect")
-                return r.read(2*1024*1024)
+                return read_bounded(r,path)
     if probe is None:probe=lambda path,n:exclusion_status(base,path,n)
-    expected={p:(ROOT/p).read_bytes() for p in PATHS}
+    expected=expected_files(artifact)
     for n in range(1,attempts+1):
         statuses={}
-        for path,blob in expected.items():
+        for path,digest in expected.items():
             try:
-                actual=fetch(path,n)
-                statuses[path]={"match":matched(blob,actual),"expectedSHA256":hashlib.sha256(blob).hexdigest()[:12],"actualSHA256":hashlib.sha256(actual).hexdigest()[:12]}
+                actual=hashlib.sha256(fetch(path,n)).hexdigest()
+                statuses[path]={"match":actual==digest,"expectedSHA256":digest[:12],"actualSHA256":actual[:12]}
             except Exception as e:
                 statuses[path]={"match":False,"error":type(e).__name__}
         for path in EXCLUDED_PATHS:
@@ -75,13 +145,15 @@ def check(base=BASE,attempts=12,interval=10,fetch=None,probe=None):
             except Exception as e:
                 statuses[path]={"match":False,"excluded":True,"error":type(e).__name__}
         if all(v["match"] for v in statuses.values()):
-            print(f"Stockwatch release verified: all {len(PATHS)} public HTML and application asset files exactly match deployed artifact; {len(EXCLUDED_PATHS)} excluded paths return 404/410",statuses,flush=True)
+            print(f"Stockwatch release verified: all {len(PATHS)+len(GENERATED)} public files exactly match deployed artifact; {len(EXCLUDED_PATHS)} excluded paths return 404/410",statuses,flush=True)
             return statuses
         print("Public deployment not consistent yet:",n,statuses,flush=True)
         if n<attempts:time.sleep(interval)
     raise RuntimeError("Public GitHub Pages files do not match this deployment; investigate Pages workflow/caching before claiming live")
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--attempts",type=int,default=12);p.add_argument("--interval",type=int,default=10);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--attempts",type=int,default=12);p.add_argument("--interval",type=int,default=10)
+    p.add_argument("--artifact",type=Path,help="Built Pages upload (default: $RUNNER_TEMP/stockwatch-public)")
+    a=p.parse_args()
     if a.attempts<1 or a.attempts>25 or a.interval<0 or a.interval>30:raise SystemExit("Invalid retry bound")
-    check(attempts=a.attempts,interval=a.interval)
+    check(attempts=a.attempts,interval=a.interval,artifact=a.artifact)
