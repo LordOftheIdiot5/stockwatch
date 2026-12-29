@@ -48,8 +48,9 @@ def review(cik,records,as_of):
             available=[(tag,pick(xs,tag,"USD",start,end)) for tag in REV]
             # Multiple revenue concepts may describe different scopes: do not choose when inconsistent.
             values={v for _,v in available if v is not None}
-            revenue=next(iter(values)) if len(values)==1 and next(iter(values))>0 else None
+            revenue=next(iter(values)) if len(values)==1 and next(iter(values))>=0 else None
             metric={k:pick(xs,t,"USD",start,end) for k,t in {"operatingIncome":"OperatingIncomeLoss","netIncome":"NetIncomeLoss","operatingCashFlow":"NetCashProvidedByUsedInOperatingActivities","capex":"PaymentsToAcquirePropertyPlantAndEquipment"}.items()}
+            metric["dilutedEps"]=pick(xs,"EarningsPerShareDiluted","USD/shares",start,end)
             balance={t:pick(xs,t,"shares" if t=="CommonStockSharesOutstanding" else "USD",None,end) for t in sorted(STOCK)}
             if revenue is None and all(v is None for v in metric.values()):continue
             ocf,cap=metric["operatingCashFlow"],metric["capex"]

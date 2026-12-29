@@ -22,6 +22,21 @@ class Test(unittest.TestCase):
     x=run([fact("Revenues",100),fact("RevenueFromContractWithCustomerExcludingAssessedTax",110),fact("NetIncomeLoss",10)])
     self.assertIsNone(x[0]["revenue"]);self.assertTrue(x[0]["revenueConflict"])
     self.assertEqual(run([fact("Revenues",100,filed="2027-01-01")]),[])
+ def test_diluted_eps_and_period_end(self):
+    eps=dict(fact("EarningsPerShareDiluted",0),unit="USD/shares")
+    row=run([eps,fact("Revenues",0),fact("Assets",10,start=None),fact("Assets",9,start=None,end="2024-12-31"),
+             fact("Liabilities",2,start=None,acc="0001045810-26-000002")])[0]
+    self.assertEqual((row["dilutedEps"],row["balance"]["Assets"],row["revenue"]),(0,10,0))
+    self.assertIsNone(row["operatingMarginPct"])
+    self.assertIsNone(row["balance"]["Liabilities"])
+ def test_eps_guard(self):
+    eps=dict(fact("EarningsPerShareDiluted",-0.25),unit="USD/shares")
+    self.assertEqual(run([eps])[0]["dilutedEps"],-0.25)
+    self.assertEqual(run([dict(eps,form="10-K/A")]),[])
+    self.assertEqual(run([dict(eps,unit="USD")]),[])
+    row=run([fact("Revenues",1),eps,dict(eps,value=3),fact("Assets",1,start=None),fact("Assets",2,start=None)])[0]
+    self.assertIsNone(row["dilutedEps"])
+    self.assertIsNone(row["balance"]["Assets"])
  def test_bad_source(self):
     x=fact("Revenues",100);x["sourceUrl"]="https://example.com"
     with self.assertRaises(ValueError):run([x])
