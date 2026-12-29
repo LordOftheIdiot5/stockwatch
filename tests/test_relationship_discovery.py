@@ -376,4 +376,103 @@ class PrivateCommercialTests(unittest.TestCase):
             self.assertEqual((result["notices"],result["missing"],result["supported"]),(21,21,0))
 
 
+
+class RegisterReviewTests(unittest.TestCase):
+    def setUp(self):
+        def lei(n):
+            base = str(n).zfill(18)
+            return base + str(98 - int(base + "00") % 97).zfill(2)
+        self.today = "2026-12-29"
+        self.a, self.b, self.c = map(lei, (1, 2, 3))
+        common = dict(public=True, checkedOn="2026-12-27", validUntil="2027-01-02")
+        self.entities = [dict(common, lei=x, status="ISSUED", active=True)
+                         for x in (self.a, self.b, self.c)]
+        self.entities[0]["registry"] = "RA000472:001 234 567"
+        self.match = dict(common, issuer="issuer-a", registry="RA000472:001234567", reviewed=True)
+        self.direct = dict(common, child=self.b, parent=self.a, status="PUBLISHED", active=True,
+                           kind="IS_DIRECTLY_CONSOLIDATED_BY", record="rr-1")
+        self.ultimate = dict(self.direct, kind="IS_ULTIMATELY_CONSOLIDATED_BY", record="rr-2")
+        self.event = dict(common, subject=self.a, eventOn="2021-05-01", record="case-1",
+                          reviewed=True, role="subject")
+
+    def review(self, matches=None, links=(), events=()):
+        return d.register_review(self.entities, [self.match] if matches is None else matches,
+                                 links, events, as_of=self.today)
+
+    def test_pair_review_only(self):
+        links = [self.direct, self.ultimate, self.direct]
+        result = self.review(links=links)
+        self.assertEqual(result, self.review(links=reversed(links)))
+        pair, = result["accounting"]
+        self.assertEqual((pair["child"], pair["parent"]), (self.b, self.a))
+        self.assertEqual((pair["childIssuer"], pair["parentIssuer"]), (None, "issuer-a"))
+        self.assertEqual([r["record"] for r in pair["references"]], ["rr-1", "rr-2"])
+        self.assertEqual(result["status"], "review_only")
+        self.assertNotRegex(json.dumps(result).lower(), "beneficial|percent|votes|ownership")
+
+    def test_lei_check_digits(self):
+        self.assertTrue(d._register_lei("32".zfill(18) + "02"))
+        self.assertFalse(d._register_lei("32".zfill(18) + "99"))
+
+    def test_exact_identity(self):
+        for change in [dict(lei=self.c), dict(lei=self.a[:-1]+"X"), dict(lei="0"*20),
+                       dict(registry="001234567"), dict(registry="RA000472:1234567"),
+                       dict(registry="RA000523:001234567"), dict(reviewed=1), dict(public=False)]:
+            self.assertFalse(self.review([dict(self.match, **change)], [self.direct])["accounting"])
+        self.assertFalse(self.review([self.match, dict(self.match, issuer="second")],
+                                     [self.direct])["accounting"])
+        self.entities[2]["registry"] = self.entities[0]["registry"]
+        self.assertFalse(self.review(links=[self.direct])["accounting"])
+
+    def test_conflicting_versions_cannot_restore_uniqueness(self):
+        other = dict(self.match, lei=self.c, reviewed=False)
+        del other["registry"]
+        self.assertFalse(self.review([self.match, other], [self.direct])["accounting"])
+        self.entities[2]["registry"] = self.entities[0]["registry"]
+        self.entities.append(dict(self.entities[2], checkedOn="2026-12-26"))
+        result = self.review(links=[self.direct], events=[self.event])
+        self.assertEqual((result["accounting"], result["events"]), ([], []))
+
+    def test_tracked_lei_only_and_freshness_boundary(self):
+        binding = dict(self.match, lei=self.a, checkedOn="2026-11-29")
+        del binding["registry"]
+        self.assertEqual(len(self.review([binding], [self.direct])["accounting"]), 1)
+        binding["checkedOn"] = "2026-11-28"
+        self.assertFalse(self.review([binding], [self.direct])["accounting"])
+
+    def test_block_invalid_or_restricted(self):
+        for change in [dict(public=False), dict(public=1), dict(private=True),
+                       dict(checkedOn="2027-01-01"), dict(checkedOn="2026-02-31"),
+                       dict(validUntil=self.today), dict(checkedOn="2025-01-01")]:
+            for row in [self.direct, self.entities[1], self.event]:
+                original = row.copy()
+                row.update(change)
+                result = self.review(links=[self.direct], events=[self.event])
+                self.assertFalse(result["events" if row is self.event else "accounting"])
+                row.clear()
+                row.update(original)
+        for change in [dict(status="LAPSED"), dict(active=False), dict(parent=self.b),
+                       dict(kind="OWNS"), dict(child=self.c, parent=self.b)]:
+            self.assertFalse(self.review(links=[dict(self.direct, **change)])["accounting"])
+        self.entities[1]["status"] = "LAPSED"
+        self.assertFalse(self.review(links=[self.direct])["accounting"])
+
+    def test_conflicting_links(self):
+        for other in [dict(self.direct, parent=self.c, record="rr-3"),
+                      dict(self.direct, child=self.a, parent=self.b, record="rr-4"),
+                      dict(self.direct, child=self.c)]:
+            self.assertFalse(self.review(links=[self.direct, other])["accounting"])
+
+    def test_event_never_inherited(self):
+        sub = dict(self.event, subject=self.b)
+        self.assertFalse(self.review(links=[self.direct], events=[sub])["events"])
+        for change in [dict(reviewed=False), dict(eventOn="2026-12-28"),
+                       dict(role="hypothesis"), dict(subject=self.c), dict(ownership=100)]:
+            self.assertFalse(self.review(events=[dict(self.event, **change)])["events"])
+        result = self.review(events=[self.event, self.event])
+        self.assertFalse(result["accounting"])
+        event, = result["events"]
+        self.assertEqual((event["issuer"], event["eventOn"]), ("issuer-a", "2021-05-01"))
+        self.assertFalse(self.review(events=[self.event, dict(self.event, eventOn="2020-01-01")])["events"])
+
 if __name__=="__main__":unittest.main()
