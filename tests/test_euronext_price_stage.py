@@ -24,6 +24,48 @@ def ziprows(records,fields=FIELDS_ALL):
     with zipfile.ZipFile(buf,"w") as z:z.writestr("report.csv",body.getvalue())
     return buf.getvalue()
 class Tests(unittest.TestCase):
+    def test_monitor_only_confirms_validated_oslo_readback(self):
+        from unittest.mock import patch
+        import json
+        valid=ziprows([trade('opaque','2026-11-19T15:00:00Z','9882.58')])
+        def run(progress, receipt):
+            with patch('euronext_price_stage.joined',return_value=({'OSL':{PAIR:['ID']}},1,0)),patch('builtins.print'):
+                inspect({},[],fetch=lambda _:valid,monitor=progress,retain=lambda *a:receipt)
+        progress={}
+        with self.assertRaisesRegex(ValueError,'Invalid private archive receipt'):
+            run(progress, {'publicPublication':False,'readbackVerified':False,'retainedObservations':1})
+        self.assertEqual(progress['archive'],'failed')
+        self.assertEqual(progress['dates'],{'2026-11-19':1})
+        for private in ('opaque','9882.58',PAIR[0],'ID'):
+            self.assertNotIn(private,json.dumps(progress))
+        healthy={}
+        run(healthy, {'publicPublication':False,'readbackVerified':True,'retainedObservations':1})
+        self.assertEqual(healthy['archive'],'verified')
+        self.assertEqual(healthy['dates'],progress['dates'])
+
+    def test_monitor_preserves_private_success_on_display_failure_and_recovers(self):
+        from unittest.mock import patch
+        data=ziprows([trade("1","2026-11-19T15:00:00Z","100")])
+        monitor={}
+        def retain(*args):
+            return {"publicPublication":False,"readbackVerified":True,"retainedObservations":1}
+        def fail(*args):
+            raise ValueError("private fixture")
+        def run(display):
+            with patch("euronext_price_stage.joined",return_value=({"OSL":{PAIR:["ID"]}},1,0)),patch("builtins.print"):
+                inspect({},[],fetch=lambda _:data,monitor=monitor,retain=retain,display=display)
+        with self.assertRaises(ValueError):
+            run(fail)
+        self.assertEqual((monitor["archive"],monitor["display"]),("verified","failed"))
+        self.assertEqual(monitor["eligible"],1)
+        self.assertNotIn("private fixture",str(monitor))
+        run(lambda *a:{"displaySnapshotReadbackVerified":True})
+        self.assertEqual((monitor["archive"],monitor["display"]),("verified","snapshot_verified"))
+        run(lambda *a:{"displayStatus":"holiday_expired_no_publication"})
+        self.assertEqual(monitor["display"],"holiday_hold")
+        run(None)
+        self.assertNotIn("display",monitor)
+
     def test_true_last_eligible_trade_not_later_off_book_price(self):
         rows=[trade("1","2026-11-19T15:00:00Z","100"),
               trade("2","2026-11-19T15:20:00Z","102"),

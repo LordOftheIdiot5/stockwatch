@@ -117,6 +117,13 @@ class PublicPagesTest(unittest.TestCase):
             feed=out/"data/company-intelligence-v1.json"
             self.assertLessEqual(feed.stat().st_size,1_499_000)
             doc=json.loads(feed.read_bytes())
+            raw = (out / "data/company-issuer-daily-v1.json").read_bytes()
+            self.assertLessEqual(len(raw), 950_000)
+            self.assertEqual(doc["issuerDailySha256"], hashlib.sha256(raw).hexdigest())
+            daily = json.loads(raw)
+            self.assertEqual(len(daily["days"]), 7)
+            for field in ("generation", "payloadHash", "fromDate", "throughDate"):
+                self.assertEqual(doc[field], daily[field])
             history=json.loads((out/"data/company-history-v1.json").read_bytes())
             directory=json.loads((out/"data/company-directory-v1.json").read_bytes())
             self.assertLessEqual((out/"data/company-history-v1.json").stat().st_size,1_499_000)
@@ -163,6 +170,13 @@ class PublicPagesTest(unittest.TestCase):
             for p in EXCLUDED_PATHS:
                 self.assertFalse((out/p).exists(),p)
             self.assertEqual([p.name for p in (out/"scripts").iterdir()],["maritime-pulse-v121.mjs"])
+    def test_daily_cannot_be_copied_or_generated_unbound(self):
+        daily = "data/company-issuer-daily-v1.json"
+        with tempfile.TemporaryDirectory() as d:
+            for files, derived in [([daily], []), ([], [daily]), ([], [daily, "data/company-intelligence-v1.json"])]:
+                with self.assertRaisesRegex(ValueError, "requires a generated intelligence feed"):
+                    build(ROOT, Path(d) / "public", dict(files=files, patterns=[], derived=derived))
+
     def test_unknown_derived_file_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaisesRegex(ValueError,"Unexpected generated artifact"):

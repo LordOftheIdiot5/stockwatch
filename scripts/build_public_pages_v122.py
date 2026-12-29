@@ -126,6 +126,12 @@ def build(root, out, manifest, *, review_companies=False):
     if out.exists():
         raise ValueError("Output must not already exist")
     paths = set(manifest["files"])
+    derived = manifest.get("derived", [])
+    daily = "data/company-issuer-daily-v1.json"
+    feed = "data/company-intelligence-v1.json"
+    if (any(path.casefold() == daily for path in paths) or
+            (daily in derived and (feed not in derived or derived.index(feed) > derived.index(daily)))):
+        raise ValueError("Issuer companion requires a generated intelligence feed")
     if any(p.casefold() in {r[0] for r in REVIEW_ROUTES} for p in paths):
         raise ValueError("Review pages cannot enter the public file list")
     if review_companies and manifest.get("offline_company_review") != REVIEW_ROUTES:
@@ -154,7 +160,10 @@ def build(root, out, manifest, *, review_companies=False):
         dest = out / rel
         dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(root / rel,dest)
-    for rel in manifest.get("derived", []):
+    for rel in derived:
+        if rel == daily and feed in paths and rel not in paths:
+            paths.add(rel)
+            continue
         if rel not in ("data/company-history-v1.json", "data/company-intelligence-v1.json") or rel in paths:
             raise ValueError("Unexpected generated artifact")
         # runpy callers need the builder's own sibling modules, independent of
@@ -166,7 +175,7 @@ def build(root, out, manifest, *, review_companies=False):
             if rel == "data/company-history-v1.json":
                 publish(out)
             else:
-                publish_intelligence(out)
+                publish_intelligence(out, daily=daily in derived)
         finally:
             sys.path[:] = original_path
         paths.add(rel)

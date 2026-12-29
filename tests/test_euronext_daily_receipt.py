@@ -139,3 +139,74 @@ class DailyDiagnostics(unittest.TestCase):
             self.assertIn('"stage": "'+expected+'"',output.getvalue())
             self.assertNotIn("private-fixture",output.getvalue())
             self.assertEqual(store.call_count,int(expected=="private_storage"))
+
+class OsloMonitorTests(unittest.TestCase):
+    def receipt(self, dates, at='2026-12-29T09:00:00+00:00', **progress):
+        from datetime import datetime
+        from euronext_daily_receipt import oslo_status
+        return oslo_status(datetime.fromisoformat(at), {'dates': dates, **progress},
+                           retain=True, publish=True)
+
+    def test_oslo_expected_day_uses_local_calendar(self):
+        for at, expected in [('2026-12-28T12:00:00+00:00','2026-12-23'),
+                             ('2026-12-28T23:15:00+00:00','2026-12-28'),
+                             ('2027-01-04T09:00:00+00:00','2026-12-30')]:
+            report=self.receipt({expected:5}, at, archive='verified', display='holiday_hold')
+            self.assertEqual(report['expectedSession'],expected)
+            self.assertEqual(report['source'],'fresh')
+            self.assertEqual(report['archive'],'verified')
+            self.assertEqual(report['display'],'holiday_hold')
+        unknown=self.receipt({'2027-02-01':5}, '2027-02-02T09:00:00+00:00')
+        self.assertEqual(unknown['source'],'calendar_unverified')
+        self.assertIsNone(unknown['expectedSession'])
+
+    def test_missing_mixed_closed_and_late_never_count_as_ready(self):
+        cases = [({}, 'missing'), ({'2026-12-23':52},'delayed'),
+                 ({'2026-12-23':1,'2026-12-28':51},'mixed'),
+                 ({'2026-12-25':1},'invalid'), ({'2026-12-29':2},'invalid'),
+                 ({'secret-value':1},'invalid'), ({'2026-12-28':True},'invalid')]
+        for dates, status in cases:
+            with self.subTest(status=status):
+                receipt=self.receipt(dates, archive='verified')
+                self.assertEqual(receipt['source'],status)
+                self.assertNotEqual(receipt['recovery'],'none')
+                self.assertNotIn('secret-value',str(receipt))
+
+    def test_retention_and_display_report_independent_results(self):
+        fields={'2026-12-28':5}
+        for archive, display, recovery in [('failed','not_attempted','inspect_retention'),
+                                            ('verified','failed','inspect_display'),
+                                            ('verified','snapshot_verified','none')]:
+            receipt=self.receipt(fields, archive=archive, display=display)
+            self.assertEqual(receipt['source'],'fresh')
+            self.assertEqual(receipt['recovery'],recovery)
+            self.assertEqual(receipt['archive'],archive)
+            self.assertEqual(receipt['display'],display)
+
+    def test_process_emits_dry_run_and_preserves_errors(self):
+        import euronext_daily_receipt as m
+        import io, json
+        from contextlib import redirect_stdout
+        from unittest.mock import patch
+        for fails in (False,True):
+            def inspect(*args,monitor,**kwargs):
+                monitor.update(dates={'2026-12-28':3})
+                if fails:
+                    monitor['archive']='failed'
+                    raise RuntimeError('private value')
+                return {'ephemeralDatedObservations':3}
+            out=io.StringIO()
+            with patch.object(m,'inspect',side_effect=inspect), redirect_stdout(out):
+                if fails:
+                    with self.assertRaises(RuntimeError):
+                        m.process({},[],lambda *args:None,None,[],False,lambda v:None)
+                else:
+                    m.process({},[],None,None,[],False,lambda v:None)
+            lines=out.getvalue().splitlines()
+            self.assertEqual(len(lines),1)
+            self.assertTrue(lines[0].startswith('EURONEXT_OSLO_MONITOR '))
+            self.assertNotIn('private value', lines[0])
+            receipt=json.loads(lines[0].split(' ',1)[1])
+            self.assertEqual(receipt['dryRun'],not fails)
+            self.assertEqual(receipt['archive'],'failed' if fails else 'not_requested')
+            self.assertEqual(receipt['display'],'not_requested')

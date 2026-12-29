@@ -101,7 +101,9 @@ def stage_failure(exc,step,market=None):
     known={"ambiguous exact listing","mandatory condition fields missing","unexpected MIC","malformed timestamp in matching trade","Invalid exchange source scope","No bounded derived observations","Duplicate or unmatched quote","Future session","Public data / rights claim prohibited","Invalid quote metadata","Invalid price","Invalid price precision","Inconsistent venue-local session date","Invalid source provenance","Missing source data for a scope","Private archive readback mismatch","Invalid private archive receipt","duplicate inventory","duplicate latest quote","no eligible current display observations","price","snapshot size","current snapshot readback"}
     return {"stage":step if step in {"download","parse","retain","display"} else "unknown","market":market if market in MARKETS.values() else None,"type":type(exc).__name__ if type(exc).__name__ in {"ValueError","HTTPError","URLError","TimeoutError","OSError","KeyError","TypeError","BadZipFile","ClientError","Error"} else "other","reason":str(exc) if type(exc) is ValueError and str(exc) in known else "unclassified"}
 
-def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",retain=None,latest_only=False,display=None):
+def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",retain=None,latest_only=False,display=None,monitor=None):
+    if monitor is not None:
+        monitor.clear()
     groups,total,added=joined(queue,candidates)
     out=[];private_candidates=[]
     for market,expected in sorted(groups.items()):
@@ -133,6 +135,11 @@ def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",reta
         "ephemeralDatedObservations":len(private_candidates),
         "markets":out,"publishedPrices":0,"officialCloses":0,
         "rawRowsRetained":0,"internalArchiveWritten":False}
+    if monitor is not None:
+        # Copy aggregate dates only. Never pass quotes or raw source records.
+        oslo = next((m for m in out if m["market"]=="OSL"), None)
+        monitor["dates"] = dict(oslo["observedDates"]) if oslo else {}
+        monitor["eligible"] = oslo["eligibleListings"] if oslo else 0
     # Metadata-only checkpoint survives later retention/publication failure.
     print("EURONEXT_ACQUISITION_RECEIPT "+json.dumps({"eligibleListings":summary["eligibleListings"],"ephemeralDatedObservations":summary["ephemeralDatedObservations"],"markets":[{"market":m["market"],"observedDates":m["observedDates"],"ephemeralDatedObservations":m["ephemeralDatedObservations"],"quarantined":m["quarantined"]} for m in out],"publicPublication":False},sort_keys=True),flush=True)
     # Retention and display validate only markets that produced observations.
@@ -147,18 +154,32 @@ def inspect(queue,candidates,fetch=downloaded,window="PREVIOUS_TRADING_DAY",reta
         if dict(actual)!=expected:raise ValueError("market receipt count mismatch")
         summary["emptyMarketsExcludedFromStorage"]=empty
     if retain is not None:
+        if monitor is not None and monitor["dates"]:
+            monitor["archive"] = "failed"
         try:
             receipt=retain(private_candidates,nonempty)
         except Exception as exc:
             print("EURONEXT_STAGE_DIAGNOSTIC "+json.dumps(stage_failure(exc,"retain")),flush=True)
             raise
-        if receipt.get("publicPublication") is not False or receipt.get("readbackVerified") is not True or receipt.get("retainedObservations")!=len(private_candidates):
+        if (receipt.get("publicPublication") is not False or receipt.get("readbackVerified") is not True
+                or type(receipt.get("retainedObservations")) is not int
+                or receipt["retainedObservations"] != len(private_candidates)):
             raise ValueError("Invalid private archive receipt")
+        if monitor is not None and monitor["dates"]:
+            monitor["archive"] = "verified"
         summary.update(internalArchiveWritten=True,retainedPrivateDatedObservations=receipt["retainedObservations"],readbackVerified=True)
         print("EURONEXT_RETENTION_RECEIPT "+json.dumps({"retainedPrivateDatedObservations":receipt["retainedObservations"],"readbackVerified":True,"markets":[m["market"] for m in nonempty],"emptyMarkets":empty,"publicPublication":False}),flush=True)
     if display is not None:
+        if monitor is not None:
+            monitor["display"] = "failed"
         try:
-            summary.update(display(private_candidates,nonempty))
+            snapshot = display(private_candidates,nonempty)
+            summary.update(snapshot)
+            if monitor is not None:
+                if snapshot.get("displayStatus") == "holiday_expired_no_publication":
+                    monitor["display"] = "holiday_hold"
+                elif snapshot.get("displaySnapshotReadbackVerified") is True:
+                    monitor["display"] = "snapshot_verified"
         except Exception as exc:
             print("EURONEXT_STAGE_DIAGNOSTIC "+json.dumps(stage_failure(exc,"display")),flush=True)
             raise
