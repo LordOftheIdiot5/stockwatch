@@ -167,7 +167,13 @@ def _verify_pending(doc,groups,inventory):
         seen.add(lid)
 
 
-def recover_display(client,groups,inventory,now):
+def _waiting(doc):
+    return {"displayStatus":"waiting_for_next_session","publicationAccepted":False,
+            "currentDisplayRows":0,"displaySnapshotReadbackVerified":False,
+            "pendingReadbackVerified":True,"pendingRows":len(doc["quotes"])}
+
+
+def recover_display(client,groups,inventory,now,*,stage_only=False):
     from euronext_price_stage import completed_window
     from price_freshness import previous_session
     slot=_pending_read(client)
@@ -180,21 +186,20 @@ def recover_display(client,groups,inventory,now):
             _verify_pending(slot,groups,inventory)
             days={q["date"] for q in slot["quotes"]}
             if days=={str(now.astimezone(ZoneInfo("Europe/Oslo")).date())}:
-                return {"displayStatus":"waiting_for_next_session","publicationAccepted":False,
-                        "currentDisplayRows":0,"displaySnapshotReadbackVerified":False}
-            for q in slot["quotes"]:
-                venue={"XPAR":"Paris","XAMS":"Amsterdam"}.get(q["mic"],"Oslo")
-                today=now.astimezone(ZoneInfo(ZONES[q["mic"]])).date()
-                if q["date"]!=str(previous_session(venue,today)):raise ValueError("recovery session")
-            snapshot=project(slot["quotes"],slot["markets"],inventory,now)
-            result=publish_current(client,snapshot)
-            _pending_write(client,{})
-            return dict(result,displayStatus="verified_prior_session_recovered")
+                return _waiting(slot)
+            if not stage_only:
+                for q in slot["quotes"]:
+                    venue={"XPAR":"Paris","XAMS":"Amsterdam"}.get(q["mic"],"Oslo")
+                    today=now.astimezone(ZoneInfo(ZONES[q["mic"]])).date()
+                    if q["date"]!=str(previous_session(venue,today)):raise ValueError("recovery session")
+                snapshot=project(slot["quotes"],slot["markets"],inventory,now)
+                result=publish_current(client,snapshot)
+                _pending_write(client,{})
+                return dict(result,displayStatus="verified_prior_session_recovered")
     rows,markets=completed_window(groups,now)
     if not rows:return None
     doc={"version":1,"scope":_scope_digest(groups),"window":"CURRENT_TRADING_DAY",
          "acquired":now.isoformat(),"quotes":rows,"markets":markets}
     _verify_pending(doc,groups,inventory)
     _pending_write(client,doc)
-    return {"displayStatus":"waiting_for_next_session","publicationAccepted":False,
-            "currentDisplayRows":0,"displaySnapshotReadbackVerified":False}
+    return _waiting(doc)

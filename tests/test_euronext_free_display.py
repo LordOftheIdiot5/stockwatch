@@ -151,6 +151,35 @@ class NextDay(unittest.TestCase):
             with self.assertRaises(ValueError):d.recover_display(client,self.groups,INV,NOW)
             self.assertNotIn(d.KEY,client.objects)
 
+    def test_evening_slot_and_morning_handoff(self):
+        from unittest.mock import patch
+        client=Slot()
+        with patch("euronext_price_stage.completed_window",return_value=([Q],MARKETS)) as fetch:
+            for stamp in (self.close,self.close+timedelta(minutes=30)):
+                result=d.recover_display(client,self.groups,INV,stamp,stage_only=True)
+                self.assertFalse(result["publicationAccepted"])
+                self.assertTrue(result["pendingReadbackVerified"])
+                self.assertEqual(result["pendingRows"],1)
+            fetch.assert_called_once()
+            self.assertNotIn(d.KEY,client.objects)
+            self.assertEqual(d._pending_read(client)["acquired"],self.close.isoformat())
+            result=d.recover_display(client,self.groups,INV,NOW.replace(hour=6,minute=35))
+            self.assertTrue(result["displaySnapshotReadbackVerified"])
+            self.assertEqual(d._pending_read(client),{})
+
+    def test_evening_never_promotes_yesterdays_slot(self):
+        from unittest.mock import patch
+        client=self.stage()
+        with patch("euronext_price_stage.completed_window",return_value=([],[])):
+            self.assertIsNone(d.recover_display(client,self.groups,INV,NOW,stage_only=True))
+        self.assertNotIn(d.KEY,client.objects)
+
+    def test_evening_failed_readback(self):
+        from unittest.mock import patch
+        with patch("euronext_price_stage.completed_window",return_value=([Q],MARKETS)),patch.object(d,"_pending_read",return_value={}):
+            with self.assertRaisesRegex(ValueError,"readback"):
+                d.recover_display(Slot(),self.groups,INV,self.close,stage_only=True)
+
     def test_one_request_only_after_close(self):
         from unittest.mock import Mock,patch
         from euronext_price_stage import completed_window

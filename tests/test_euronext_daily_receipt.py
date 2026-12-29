@@ -158,6 +158,52 @@ class DailyDiagnostics(unittest.TestCase):
         self.assertNotIn("private fixture", output.getvalue())
 
 
+class EveningSchedule(unittest.TestCase):
+    def test_schedule_scope(self):
+        from datetime import datetime,timezone
+        from euronext_daily_receipt import evening_session
+        env={"GITHUB_REF":"refs/heads/main","GITHUB_EVENT_NAME":"schedule","EURONEXT_CRON":"37 18 * * 1-5"}
+        now=datetime(2026,12,29,18,37,tzinfo=timezone.utc)
+        self.assertTrue(evening_session(env,now))
+        self.assertTrue(evening_session(env,now.replace(hour=19)))
+        for key,bad in (("GITHUB_REF","refs/heads/test"),("GITHUB_EVENT_NAME","workflow_dispatch"),
+                        ("GITHUB_EVENT_NAME","push"),("EURONEXT_CRON","35 6 * * 2-6"),
+                        ("EURONEXT_CRON","")):
+            with self.assertRaises(ValueError):evening_session({**env,key:bad},now)
+        for dt in (now.replace(day=25),now.replace(day=26),now.replace(minute=36),now.replace(hour=22)):
+            self.assertFalse(evening_session(env,dt))
+        wf=(Path(__file__).resolve().parents[1]/".github/workflows/euronext-price-stage.yml").read_text()
+        self.assertEqual(wf.count("cron: '37 18 * * 1-5'"),1)
+        self.assertEqual(wf.count("cron: '35 6 * * 2-6'"),1)
+        self.assertIn("EURONEXT_CRON: ${{ github.event.schedule }}",wf)
+        self.assertEqual(wf.count("--evening-check"),1)
+        self.assertIn('[ "$EURONEXT_CRON" != "35 6 * * 2-6" ]',wf)
+
+    def test_evening_no_archive_or_publication(self):
+        from datetime import datetime,timezone
+        from unittest.mock import patch,Mock
+        import euronext_daily_receipt as m
+        import euronext_free_display as d
+        now=datetime(2026,12,29,19,tzinfo=timezone.utc)
+        def inspect(*args,display,retain=None,latest_only=False):
+            self.assertIsNone(retain)
+            self.assertTrue(latest_only)
+            return display([],[])
+        with patch.object(m,"inspect",side_effect=inspect),patch.object(m,"joined",return_value=({},0,0)),patch.object(d,"project") as normal,patch.object(d,"recover_display") as recover:
+            client=Mock()
+            run=lambda:m.evening_check({},[],client,[],now)
+            self.assertFalse(run()["publicationAccepted"])
+            normal.side_effect=ValueError("identity conflict")
+            with self.assertRaises(ValueError):run()
+            recover.assert_not_called()
+            normal.side_effect=d.ExpiredDisplayCandidates(["2026-12-23"])
+            recover.return_value=None
+            with self.assertRaises(d.ExpiredDisplayCandidates):run()
+            recover.return_value={"publicationAccepted":False,"currentDisplayRows":0}
+            self.assertFalse(run()["publicationAccepted"])
+            recover.assert_called_with(client,{},[],now,stage_only=True)
+            self.assertEqual(client.mock_calls,[])
+
 class LimitedFallback(unittest.TestCase):
     def test_only_expiry_allows_alternative(self):
         from unittest.mock import patch
