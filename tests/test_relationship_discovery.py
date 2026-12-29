@@ -475,4 +475,118 @@ class RegisterReviewTests(unittest.TestCase):
         self.assertEqual((event["issuer"], event["eventOn"]), ("issuer-a", "2021-05-01"))
         self.assertFalse(self.review(events=[self.event, dict(self.event, eventOn="2020-01-01")])["events"])
 
+class DatedHoldingTests(unittest.TestCase):
+    def setUp(self):
+        self.company = dict(id="A", kind="listed", listingIds=["STO:A"], isin="SE0000108656")
+        self.notice = dict(ticker="STO:A", identityTier="issuer_verified", match="issuer_code",
+                           type="disclosure", published="2025-03-11T00:00:00Z",
+                           url="https://example.org/1", headline="Change in share capital and voting rights")
+        self.claim = dict(issuerId="A", listingId="STO:A", isin=self.company["isin"],
+                          published="2025-03-11", observedOn="2025-03-10",
+                          holderId="h:8", role="registered", reviewed=True, rights="private_review",
+                          basis="share_capital", denominator="class_outstanding_shares",
+                          percent=12.5, sourceUrl=self.notice["url"])
+
+    def check(self, *rows, notices=None, funds=(), companies=None):
+        return d.corroborate_holdings(companies or [self.company],
+                                      [self.notice] if notices is None else notices,
+                                      funds, rows, "2025-06-30")
+
+    def test_exact_notice_and_security(self):
+        for key, value in (("issuerId","B"), ("listingId","STO:B"), ("isin","NO0010096985"),
+                           ("sourceUrl","https://example.org/2"), ("published","2025-03-12"),
+                           ("observedOn","2025-02-29"), ("observedOn","2025-03-12"),
+                           ("holderId"," "), ("rights","public"), ("reviewed",1),
+                           ("reviewRequired",True), ("private",True), ("role","accounting_parent")):
+            self.assertFalse(self.check(dict(self.claim, **{key:value})), key)
+        self.assertFalse(self.check(self.claim, companies=[self.company,dict(self.company,id="B")]))
+        mention = dict(self.notice, identityTier="named_reference", match="headline_search")
+        self.assertFalse(self.check(self.claim, notices=[mention]))
+        self.assertFalse(self.check(self.claim, notices=[dict(self.notice,headline="Change in voting rights")]))
+
+    def test_percent_is_explicit_and_bounded(self):
+        for val in (None, -1, 101, float("nan"), float("inf"), True, "12%", [], 10**500):
+            self.assertFalse(self.check(dict(self.claim, percent=val)))
+        self.assertFalse(self.check({k:v for k,v in self.claim.items() if k!="percent"}))
+        self.assertEqual(self.check(dict(self.claim, percent=0))[0]["percent"], 0)
+
+    def test_keep_votes_apart_from_capital(self):
+        votes = dict(self.claim, basis="voting_rights", percent=9)
+        self.assertFalse(self.check(votes))
+        votes["denominator"] = "class_voting_rights"
+        result = self.check(self.claim, votes, self.claim)
+        self.assertEqual([x["percent"] for x in result], [12.5,9])
+        self.assertTrue(all(x["reviewRequired"] for x in result))
+        self.assertNotIn("retail", str(result))
+
+    def test_conflicts_and_history(self):
+        old = dict(self.claim, observedOn="2024-10-01", percent=3)
+        other = dict(self.claim, percent=14)
+        self.assertEqual(self.check(other,old,self.claim),self.check(old))
+        self.assertEqual(len(self.check(old,self.claim)),2)
+        self.assertFalse(self.check(self.claim,dict(self.claim, role="nominee")))
+        self.assertFalse(self.check(self.claim,dict(self.claim, role="custodian")))
+
+    def test_roles_cannot_be_promoted(self):
+        for role in ("manager", "custodian", "accounting_parent", "beneficial", "retail"):
+            self.assertFalse(self.check(dict(self.claim,role=role)))
+        held = self.check(dict(self.claim,role="nominee"))
+        self.assertEqual(held[0]["role"],"nominee")
+        self.assertNotIn("beneficial",str(held))
+        self.assertNotIn("current",str(held))
+
+    def test_fund_position_without_percent_or_manager_attribution(self):
+        fund = dict(period="2025-03-31", isin=self.company["isin"], fundId="12",
+                    managerId="345", fundName="Example")
+        claim = {k:v for k,v in self.claim.items() if k not in ("sourceUrl","percent","denominator")}
+        claim.update(source="FI", role="fund", holderId="12", managerId="345", published="2025-05-02",
+                     observedOn=fund["period"], basis="reported_position")
+        result = self.check(claim, funds=[fund])
+        self.assertEqual(result[0]["holderId"],"12")
+        self.assertNotIn("345",str(result))
+        self.assertNotIn("percent",result[0])
+        for key, val in (("holderId","345"),("managerId","12"),("percent",10),("role","registered"),
+                         ("source","other"),("observedOn","2024-12-31"),("published","2025-07-01")):
+            self.assertFalse(self.check(dict(claim,**{key:val}),funds=[fund]))
+        self.assertFalse(self.check(claim, funds=[fund, fund]))
+        self.assertFalse(self.check(claim, funds=[dict(fund, managerId="12")]))
+
+
+    def test_secondary_class_needs_its_own_evidence(self):
+        alias = "registry:XHEL:SECOND"
+        co = dict(self.company, id="STO:A", listingIds=["STO:A",alias], aliases=["SE0000171100"])
+        listing = dict(id=alias, mic="XHEL", isin=co["aliases"][0], identityStatus="isin_and_mic")
+        pair = dict(anchor=co["id"], alias=alias)
+        claim = dict(self.claim, issuerId=co["id"], listingId=alias, isin=listing["isin"])
+
+        def replay(row, pairs=(pair,)):
+            return d.corroborate_holdings([co], [dict(self.notice,ticker=alias)], [], [row], "2025-06-30",
+                                          listings=[listing], reviewed_classes=pairs)
+
+        self.assertEqual(replay(claim)[0]["isin"],listing["isin"])
+        self.assertFalse(replay(dict(claim,isin=co["isin"])))
+        self.assertFalse(replay(claim, pairs=[]))
+
+    def test_denied_or_contested_evidence_blocks_both_orders(self):
+        fund = dict(period="2025-03-31", isin=self.company["isin"], fundId="12",
+                    managerId="345", fundName="Example")
+        fi = {k:v for k,v in self.claim.items() if k not in ("sourceUrl","percent","denominator")}
+        fi.update(source="FI", role="fund", holderId="12", managerId="345", published="2025-05-02",
+                  observedOn=fund["period"], basis="reported_position")
+        for original in (self.claim,fi):
+            for changes in (dict(rights="denied"), dict(reviewed=False), dict(reviewRequired=True),
+                            dict(private=True), dict(denied=True)):
+                bad = dict(original, **changes)
+                self.assertFalse(self.check(original,bad,funds=[fund]))
+                self.assertFalse(self.check(bad,original,funds=[fund]))
+        self.assertFalse(self.check(fi,dict(fi,published="2025-05-03"),funds=[fund]))
+        self.assertEqual(len(self.check(fi,fi,funds=[fund])),1)
+
+    def test_cross_document_disagreement(self):
+        other = dict(self.notice, url="https://example.org/3", published="2025-04-01T12:30:00Z")
+        conflict = dict(self.claim, sourceUrl=other["url"], published="2025-04-01", percent=50)
+        for rows in ((self.claim,conflict), (conflict,self.claim)):
+            self.assertFalse(self.check(*rows, notices=[self.notice,other]))
+
+
 if __name__=="__main__":unittest.main()

@@ -745,6 +745,84 @@ def register_review(entities, matches, relationships, events, *, as_of):
                 events=sorted(cases, key=lambda r: r["record"]))
 
 
+def corroborate_holdings(companies, notices, funds, evidence, as_of, *, listings=(), reviewed_classes=()):
+    """Reconcile independently reviewed, normalized extracts with private discovery leads.
+
+    The caller supplies the review and rights decisions. A matching notice anchors
+    identity and date only. These are dated review records, never a current cap table.
+    No beneficial ownership, nominee look-through or residual share is inferred.
+    """
+    from collections import defaultdict
+
+    companies, listings, reviewed_classes = list(companies), list(listings), list(reviewed_classes)
+    leads = ownership_review(companies, notices, funds, as_of, listings=listings,
+                             reviewed_classes=reviewed_classes)
+    _, securities = ownership_index(companies, listings, reviewed_classes)
+    disclosures, positions = {}, set()
+    for issuer, rows in leads.items():
+        for row in rows:
+            if row["kind"] == "fund_position":
+                positions.add((issuer, row["listingId"], row["isin"], row["period"],
+                               row["fundId"], row["managerId"]))
+            elif row["attribution"] == "issuer":
+                disclosures[issuer, row["routeId"], row["sourceUrl"], row["published"]] = row["basis"]
+
+    shared = {"issuerId", "listingId", "isin", "holderId", "role", "observedOn", "published",
+              "basis", "rights", "reviewed"}
+    notice_fields = shared | {"sourceUrl", "percent", "denominator"}
+    fund_fields = shared | {"source", "managerId"}
+    denominators = {"share_capital": "class_outstanding_shares", "voting_rights": "class_voting_rights"}
+    roles, amounts, records = defaultdict(set), defaultdict(set), {}
+    contested, fund_dates = set(), defaultdict(set)
+    for row in evidence:
+        if not isinstance(row, dict):
+            continue
+        fields = ("issuerId", "listingId", "isin", "holderId", "observedOn", "basis")
+        if not all(isinstance(row.get(k), str) for k in fields):
+            continue
+        issuer, lid, isin, holder, on, basis = (row[k] for k in fields)
+        identity = issuer, lid, isin, holder, on
+        claim = identity, basis
+        # Veto contested claims across all copies, even if a denial arrived last.
+        if (set(row) not in (notice_fields, fund_fields) or row["reviewed"] is not True
+                or row["rights"] != "private_review"
+                or any(not isinstance(row[k], str) for k in row if k not in ("reviewed", "percent"))):
+            contested.add(claim)
+            continue
+        published, role = row["published"], row["role"]
+        if (securities.get(isin) != (issuer, lid) or not day(on) or not day(published)
+                or not on <= published <= as_of or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9:._-]{0,127}", holder)):
+            continue
+        result = dict(issuerId=issuer, listingId=lid, isin=isin, holderId=holder, role=role,
+                      observedOn=on, published=published, basis=basis, reviewRequired=True)
+        if "managerId" in row:
+            manager = row["managerId"]
+            if (row["source"] != "FI" or basis != "reported_position" or role != "fund"
+                    or holder == manager or (issuer, lid, isin, on, holder, manager) not in positions):
+                continue
+            fund_dates[claim].add(published)
+            result["source"] = "FI"
+        else:
+            url = row["sourceUrl"]
+            scope = disclosures.get((issuer, lid, url, published))
+            if basis not in denominators or scope not in (basis, "votes_and_capital"):
+                continue
+            # Conflicting capacity for the same dated holder must not promote a nominee.
+            roles[identity].add(role)
+            percent = row["percent"]
+            if (role not in ("registered", "nominee") or row["denominator"] != denominators[basis]
+                    or type(percent) not in (int, float) or not 0 <= percent <= 100):
+                continue
+            amounts[claim].add(percent)
+            result.update(sourceUrl=url, percent=percent, denominator=row["denominator"])
+        key = claim, published, result.get("sourceUrl", "")
+        records[key] = result
+
+    return [row for (claim, _, _), row in sorted(records.items())
+            if claim not in contested and len(fund_dates[claim]) <= 1
+            and len(amounts[claim]) <= 1 and (row["role"] == "fund" or len(roles[claim[0]]) == 1)]
+
+
 def run(root=ROOT):
     graph=json.loads((root/REL).read_text(encoding="utf8"))
     items=list(archived_items(root))
