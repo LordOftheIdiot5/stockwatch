@@ -591,6 +591,160 @@ def commercial_evidence(companies, notices, graph, as_of, *, listings=()):
     return counts
 
 
+def _register_lei(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Z0-9]{18}[0-9]{2}", value):
+        return False
+    digits = "".join(str(int(c, 36)) for c in value)
+    return 2 <= int(value[-2:]) <= 98 and int(digits) % 97 == 1
+
+
+def _registry_key(value):
+    """Keep authority and leading zeros. Only normalize documented Norwegian grouping."""
+    if not isinstance(value, str):
+        return None
+    authority, _, number = value.partition(":")
+    if authority == "RA000472":
+        if not re.fullmatch(r"[0-9]{9}|[0-9]{3} [0-9]{3} [0-9]{3}", number):
+            return None
+        number = number.replace(" ", "")
+    if re.fullmatch(r"RA[0-9]{6}", authority) and authority != "RA999999" and re.fullmatch(
+            r"[A-Z0-9][A-Z0-9.-]{0,63}", number):
+        return authority, number
+
+
+def register_review(entities, matches, relationships, events, *, as_of):
+    """Offline, normalized public evidence only. Never updates the published graph.
+
+    matches are reviewed issuer-to-legal-entity bindings, not listing names.
+    checkedOn is the verification date, not the date of a historical event.
+    Sources must supply an exclusive validity bound and stable record IDs.
+    Untracked endpoints may appear in accounting pairs, never as inferred issuers.
+    """
+    from collections import defaultdict
+    from graphlib import CycleError, TopologicalSorter
+
+    if not day(as_of):
+        raise ValueError("Expected ISO review date")
+    today = date.fromisoformat(as_of)
+    common = {"public", "checkedOn", "validUntil"}
+
+    def current(row, fields):
+        return (isinstance(row, dict) and row.keys() <= common | fields
+                and row.get("public") is True and day(row.get("checkedOn"))
+                and day(row.get("validUntil")) and as_of < row["validUntil"]
+                and 0 <= (today - date.fromisoformat(row["checkedOn"])).days <= 30)
+
+    def token(value):
+        return isinstance(value, str) and bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_:.-]{0,127}", value))
+
+    def unique(rows, key):
+        # Conflicting versions of the same source identifier invalidate one another.
+        index = {}
+        for row in rows:
+            if not isinstance(row, dict) or not token(row.get(key)):
+                continue
+            k = row[key]
+            if k not in index:
+                index[k] = row
+            elif index[k] != row or any(type(v) is not type(index[k][f]) for f, v in row.items()):
+                index[k] = None
+        return [row for row in index.values() if row is not None]
+
+    register = defaultdict(set)
+    # Index raw claims before filtering. Rejecting one bad version must not
+    # silently turn a disputed registry key into a unique binding.
+    entities = list(entities)
+    for row in entities:
+        if isinstance(row, dict):
+            key = _registry_key(row.get("registry"))
+            if key:
+                register[key].add(row["lei"] if _register_lei(row.get("lei")) else None)
+    valid = set()
+    for row in unique(entities, "lei"):
+        lei = row["lei"]
+        key = _registry_key(row.get("registry"))
+        if (current(row, {"lei", "registry", "active", "status"})
+                and _register_lei(lei) and row.get("active") is True
+                and row.get("status") == "ISSUED" and ("registry" not in row or (key and register[key] == {lei}))):
+            valid.add(lei)
+
+    by_lei = defaultdict(set)
+    blocked = set()
+    by_issuer = defaultdict(set)
+    approved = set()
+    for row in matches:
+        if not isinstance(row, dict) or not token(row.get("issuer")):
+            continue
+        issuer = row["issuer"]
+        candidates = set()
+        if "lei" in row and _register_lei(row["lei"]):
+            candidates.add(row["lei"])
+        if "registry" in row:
+            candidates.update(register.get(_registry_key(row["registry"]), ()))
+        for lei in candidates:
+            by_lei[lei].add(issuer)
+            by_issuer[issuer].add(lei)
+        if (not current(row, {"issuer", "lei", "registry", "reviewed"})
+                or row.get("reviewed") is not True or len(candidates) != 1
+                or not candidates <= valid
+                or ("lei" in row and not _register_lei(row["lei"]))
+                or ("registry" in row and not register.get(_registry_key(row["registry"])))):
+            blocked.update(candidates)
+        else:
+            approved.add((issuer, next(iter(candidates))))
+    blocked.update(lei for issuer, lei in approved
+                   if len(by_issuer[issuer]) != 1 or len(by_lei[lei]) != 1)
+    issuers = {lei: issuer for issuer, lei in approved if lei not in blocked}
+
+    pairs = defaultdict(list)
+    parents = defaultdict(set)
+    graph = TopologicalSorter()
+    for row in unique(relationships, "record"):
+        if not current(row, {"record", "child", "parent", "kind", "status", "active"}):
+            continue
+        child, parent, kind = row.get("child"), row.get("parent"), row.get("kind")
+        if (row.get("active") is not True or row.get("status") != "PUBLISHED"
+                or kind not in ("IS_DIRECTLY_CONSOLIDATED_BY", "IS_ULTIMATELY_CONSOLIDATED_BY")
+                or not _register_lei(child) or not _register_lei(parent) or child == parent
+                or child not in valid or parent not in valid or child in blocked or parent in blocked):
+            continue
+        graph.add(child, parent)
+        parents[child, kind].add(parent)
+        pairs[child, parent].append({k: row[k] for k in ("kind", "record", "checkedOn", "validUntil")})
+
+    conflicts = {child for (child, _), group in parents.items() if len(group) > 1}
+    try:
+        graph.prepare()
+    except CycleError:
+        # A cycle cannot support a hierarchy. Keep independent components.
+        pass
+    resolved = set()
+    while graph.is_active():
+        ready = graph.get_ready()
+        resolved.update(ready)
+        graph.done(*ready)
+    accounting = []
+    for (child, parent), refs in sorted(pairs.items()):
+        if (child in conflicts or child not in resolved
+                or (child not in issuers and parent not in issuers)):
+            continue
+        accounting.append(dict(child=child, parent=parent, childIssuer=issuers.get(child),
+                               parentIssuer=issuers.get(parent),
+                               references=sorted(refs, key=lambda r: r["record"])))
+
+    cases = []
+    for row in unique(events, "record"):
+        if (current(row, {"record", "subject", "eventOn", "reviewed", "role"})
+                and row.get("reviewed") is True and row.get("role") == "subject"
+                and _register_lei(row.get("subject")) and row["subject"] in issuers
+                and day(row.get("eventOn")) and row["eventOn"] <= row["checkedOn"]):
+            cases.append(dict(issuer=issuers[row["subject"]], subject=row["subject"],
+                              record=row["record"], eventOn=row["eventOn"],
+                              checkedOn=row["checkedOn"], validUntil=row["validUntil"]))
+    return dict(status="review_only", accounting=accounting,
+                events=sorted(cases, key=lambda r: r["record"]))
+
+
 def run(root=ROOT):
     graph=json.loads((root/REL).read_text(encoding="utf8"))
     items=list(archived_items(root))
