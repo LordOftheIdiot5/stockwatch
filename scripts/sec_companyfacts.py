@@ -41,6 +41,90 @@ def parse(cik,payload,today):
             if key in records and records[key]!=row:raise ValueError("conflicting_fact")
             records[key]=row
     return records
+
+def with_grid_identity(root,index):
+    """Expose one reviewed alias, without changing seed counts, request order or source clocks."""
+    cik, primary, grid = "0001996810", "XNYS:GEV", "grid:XNYS:GEV"
+    issuers = index.get("issuers", {})
+    meta = issuers.get(cik)
+    if not isinstance(meta,dict) or not isinstance(meta.get("listingIds"),list):
+        return index
+    ids=[key for key in meta["listingIds"] if key!=grid]
+    if (index.get("schemaVersion")==1 and meta["listingIds"] in ([primary],[primary,grid])
+            and meta.get("status")=="ok" and _verified_grid(root,issuers,cik,primary,grid)):
+        ids.append(grid)
+    if ids==meta["listingIds"]:
+        return index
+    return {**index,"issuers":{**issuers,cik:{**meta,"listingIds":ids}}}
+
+
+def _verified_grid(root,issuers,cik,primary,grid):
+    def unique(fields):
+        obj=dict(fields)
+        if len(obj)!=len(fields):
+            raise ValueError("duplicate evidence")
+        return obj
+    def load(name):
+        return json.loads((root/name).read_text(encoding="utf-8"),object_pairs_hook=unique)
+    def one(rows):
+        (item,)=rows
+        return item
+    def exact(r):
+        return r.get("mic")=="XNYS" and r.get("symbol")=="GEV"
+    try:
+        seed=load("data/us-equity-seed.json")
+        n50=load("docs/research/grid-equipment-companies-n50.json")
+        listings=load("data/grid-listing-expansion-v1.json")
+        directory=load("data/company-directory-v1.json")
+        reg=load("data/onboarding-registry.json")
+        if (any(doc.get("schemaVersion")!=1 for doc in (seed,n50,listings)) or directory.get("schema")!=1
+            or n50.get("reviewed")!="2026-12-02" or listings.get("reviewed")!="2026-12-04"
+            or type(reg.get("generation")) is not int or reg["generation"]<1
+            or reg.get("signed") is not True or directory["generation"]!=reg["generation"]
+            or directory["payloadHash"]!=reg["payloadHash"] or not re.fullmatch("[0-9a-f]{64}",reg["payloadHash"])):
+            return False
+        base=one(r for r in seed["records"] if exact(r) or r.get("id")==primary or r.get("cik")==cik)
+        evidence=one(r for r in n50["records"] if exact(r) or r.get("id")==grid or r.get("secCik")==cik)
+        security=one(r for r in listings["records"] if exact(r) or r.get("id")==grid or r.get("isin")=="US36828A1016")
+        issuer=one(r for r in directory["companies"] if r["id"]==grid or grid in r["listingIds"] or primary in r["listingIds"]
+                   or "listing:"+primary in r.get("members",[]) or r.get("isin")=="US36828A1016")
+        if any(k!=cik and {primary,grid}.intersection(r["listingIds"]) for k,r in issuers.items()):
+            return False
+        accession="0001996810-26-000015"
+        folder="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/"
+        filing=folder+"gev-20251231.htm"
+        meta=issuers[cik]
+        rel=f"data/sec-companyfacts/{cik}.json"
+        if meta.get("path")!=rel:
+            return False
+        doc=load(rel)
+        fact=doc["records"]["Assets|USD||2025-12-31|"+accession]
+        if one(r for r in doc["records"].values() if r.get("tag")=="Assets" and r.get("unit")=="USD"
+               and r.get("accession")==accession and r.get("end")=="2025-12-31" and r.get("start") is None) is not fact:
+            return False
+        return (all(exact(r) for r in (base,evidence,security))
+            and base["id"]==primary and base["cik"]==evidence["secCik"]==doc["cik"]==cik
+            and base["sourceUrl"]=="https://www.sec.gov/files/company_tickers_exchange.json"
+            and base["identityStatus"]=="sec_ticker_exchange_association"
+            and evidence["identityStatus"]=="issuer_filing_ticker_venue_confirmed"
+            and security["isinEvidence"]=="filed_fund_security_reference"
+            and security["isinReviewed"]=="2026-12-04"
+            and security["isinSource"]=="https://www.sec.gov/Archives/edgar/data/1722388/000200032426006514/xslFormNPORT-P_X01/primary_doc.xml"
+            and security["identityStatus"]=="source_linked_listing_reference"
+            and security["baselineMember"] is evidence["baselineMember"] is False
+            and security["listingSource"]==evidence["listingSource"]==filing
+            and security["id"]==evidence["id"]==issuer["id"]==grid
+            and issuer["listingIds"]==[grid] and issuer["mic"]=="XNYS" and issuer["kind"]=="listed"
+            and issuer["isin"]==security["isin"]=="US36828A1016"
+            and doc["taxonomy"]=="us-gaap" and doc["lastSuccess"]==meta["lastSuccess"]
+            and len(doc["records"])==meta["records"]
+            and fact["tag"]=="Assets" and fact["unit"]=="USD" and fact.get("start") is None
+            and fact["accession"]==accession and fact["form"]=="10-K" and fact["end"]=="2025-12-31"
+            and fact["filed"]=="2026-01-29" and fact["sourceUrl"]==folder+accession+"-index.htm")
+    except (ValueError,OSError,KeyError,TypeError,AttributeError):
+        return False
+
+
 def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
     now=now or datetime.now(timezone.utc);out=root/"data/sec-companyfacts";out.mkdir(parents=True,exist_ok=True)
     def read(p,default):
@@ -48,7 +132,11 @@ def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
     def write(p,data):
         tmp=p.with_suffix(".tmp");tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8");tmp.replace(p)
     idx=out/"index.json";prior=read(idx,{})
-    if str(prior.get("lastAttempt",""))[:10]==now.date().isoformat():return prior
+    if str(prior.get("lastAttempt",""))[:10]==now.date().isoformat():
+        reconciled=with_grid_identity(root,prior)
+        if reconciled!=prior:
+            write(idx,reconciled)
+        return reconciled
     seeds=load_seeds(root)
     ids={}
     for seed in seeds:
@@ -74,6 +162,7 @@ def build(root=ROOT,now=None,fetch=get,pause=time.sleep,agent=None):
             pause(.4)
         status[cik]={"listingIds":listings,"status":state,"lastSuccess":last,"records":len(records),"path":"data/sec-companyfacts/"+cik+".json" if records else None}
     result={"schemaVersion":1,"lastAttempt":iso(now),"sourceUrl":DOCS,"issuers":status,"notice":"Selected issuer-level US-GAAP facts in reported units; no inferred quarters, values or price data. Initial six-year lookback; prior records preserved."}
+    result=with_grid_identity(root,result)
     write(idx,result)
     print("SEC_COMPANYFACTS "+json.dumps({"issuers":len(status),"successful":sum(x["status"]=="ok" for x in status.values()),"retainedFacts":sum(x["records"] for x in status.values())}))
     return result
