@@ -24,4 +24,23 @@ for(const patch of [{listingIds:[["XNAS:NVDA"]]},{status:"error"},{records:0},{l
 const zero=run([f("Revenues",0)])[0];
 assert.equal(zero.revenue,0);assert.equal(zero.netIncome,null);
 assert.equal(run([f("Revenues",1,{unit:"EUR"}),f("Revenues",3,{end:"2025-02-31"})]).length,0);
+const eps=f("EarningsPerShareDiluted",0,{unit:"USD/shares"});
+const assets=f("Assets",25,{start:null});
+assert.equal(run([eps,{...assets,accession:[acc]}])[0].dilutedEps,0);
+r=run([eps,assets,f("Liabilities",9,{start:null}),f("StockholdersEquity",0,{start:null})])[0];
+assert.equal(r.dilutedEps,0);
+assert.deepEqual(r.balance,{Assets:25,Liabilities:9,StockholdersEquity:0,CashAndCashEquivalentsAtCarryingValue:null});
+for(const change of [{accession:"0001045810-26-000009"},{filed:"2026-01-31"},{form:"10-K/A"},{form:"10-Q"},{end:"2025-12-30"},{unit:"EUR"},{start:"2025-01-01"}]){
+ const other=f("Assets",25,{start:null,...change});
+ assert.equal(run([eps,other])[0].balance.Assets,null);
+}
+assert.equal(run([eps,{...eps,value:1},assets,{...assets,value:30}])[0].balance.Assets,null);
+assert.equal(run([eps,{...eps,value:3}])[0].dilutedEps,null);
+assert.equal(run([{...eps,unit:"USD"}]).length,0);
+assert.equal(run([eps,{...eps,form:"10-K/A",value:3}])[0].dilutedEps,0);
+assert.equal(run([assets]).length,0);
+assert.equal(run([eps,f("Revenues",1,{filed:"2026-03-01",accession:"0001045810-26-000002"}),assets])[0].dilutedEps,null);
+const quarter=run([{...eps,start:"2025-10-01",value:-0.25},assets],"quarter")[0];
+assert.equal(quarter.dilutedEps,-0.25);
+assert.equal(quarter.balance.Assets,25);
 console.log("N101 history and issuer checks passed");

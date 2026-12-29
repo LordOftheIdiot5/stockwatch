@@ -1,4 +1,4 @@
-import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=2h4";
+import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data18";
 import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=data16";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
@@ -46,7 +46,7 @@ function spark(values) {
   if (v.length < 2) return "";
   const W = 320, H = 70, lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
   const d = v.map((y, i) => `${i ? "L" : "M"}${(i / (v.length - 1) * W).toFixed(1)},${(H - 4 - (y - lo) / span * (H - 8)).toFixed(1)}`).join("");
-  return `<svg class="cp-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Last ${v.length} closes, from ${lo} to ${hi}"><path d="${d}L${W},${H}L0,${H}Z" class="a"/><path d="${d}" class="l"/></svg>`;
+  return `<svg class="cp-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Chart preview, ${v.length} points, from ${lo} to ${hi}"><path d="${d}L${W},${H}L0,${H}Z" class="a"/><path d="${d}" class="l"/></svg>`;
 }
 
 // ESEF annual figures, exactly as tagged in the filing.
@@ -219,7 +219,7 @@ function renderCompany(u, all, news, d) {
     ? `<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">${c.priceStatus === "retained" ? "Retained price" : c.sessionComplete ? "Close" : "Latest price"} · ${esc(day(c.date))}</p><p class="nk-value">${esc(quoteNumber(c.close))} <small>${esc(c.currency)}</small></p>
        <p class="nk-source">${priorClose(c) ? "Previous close " + quoteNumber(c.previous.close) + " · " + esc(day(c.previous.date)) : "Previous close unavailable"}</p>
        <p class="cp-move ${c.changePct >= 0 ? "up" : "down"}">${esc(pct(c.changePct))}${num(c.excessSigma ?? c.sigma) !== null ? ` · ${esc(Math.abs(c.excessSigma ?? c.sigma).toFixed(1))}σ move` : ""}${num(c.rvol) !== null ? ` · volume ${esc(nf(c.rvol, 1))}× usual` : ""}</p>
-       ${spark(c.spark)}<p class="nk-source">Last 30 closes from the hourly scan. <a href="company.html?ticker=${encodeURIComponent(c.ticker)}">Full research page →</a></p></div>`
+       ${spark(c.spark)}<p class="nk-source">Hourly scan preview. <a href="company.html?ticker=${encodeURIComponent(c.ticker)}">Full research page →</a></p></div>`
     : u.ms ? `<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">${u.ms.reference ? (u.ms.priceStatus === "retained" ? "Retained price" : "Latest price") : u.ms.priceStatus === "retained" ? "Retained close" : "Last close"} · ${esc(day(u.ms.date))}</p><p class="nk-value">${esc(quoteNumber(u.ms.close))} <small>${esc(u.ms.currency || "")}</small></p><p class="nk-source">${u.ms.previous ? "Previous close " + quoteNumber(u.ms.previous.close) + " · " + esc(day(u.ms.previous.date)) : "Previous close unavailable"}</p>${u.ms.previous ? `<p class="cp-move ${u.ms.close >= u.ms.previous.close ? "up" : "down"}">${esc(pct((u.ms.close / u.ms.previous.close - 1) * 100))} since ${esc(day(u.ms.previous.date))}</p>` : ""}<p class="nk-source">${esc(eodNote(u.ms))}</p><a class="cp-out" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a></div>`
     : `<div id="cp-price-detail" class="nk-card cp-price"><p class="nk-label">Price</p><p class="nk-meaning">No eligible price is available here. ${quoteLink(u) ? `<a href="${esc(quoteLink(u))}" rel="noopener noreferrer" target="_blank">View ${esc(u.quoteSymbol)} on Yahoo Finance ↗</a>` : ""}</p>
        <a class="nk-button nk-button--ghost" href="${esc(displayLink(u))}" target="_blank" rel="noopener noreferrer">Exchange price display ↗</a>
@@ -250,6 +250,7 @@ function renderCompany(u, all, news, d) {
         <div class="nk-card"><p class="nk-label">Identity</p><dl class="cp-facts">${facts}</dl>${credit}</div>
         ${econCard}
         <div class="nk-card"><p class="nk-label">Research coverage</p><p class="nk-source">● Available here · ○ Unavailable · N/A Does not apply</p><ul class="cp-holds">${holds.map(([k, ok]) => `<li data-capability="${esc(k)}" class="${ok ? "yes" : "no"}"><span aria-hidden="true">${ok===null ? "N/A" : ok ? "●" : "○"}</span>${esc(k)}<span class="sw2-sr">${ok===null?" — not applicable":ok ? " — yes" : " — unavailable"}</span></li>`).join("")}</ul>
+          ${unlisted?"":`<p class="nk-source" id="cp-series">${extra.priceSeries?`${extra.priceSeries.observations} dated prices · ${extra.priceSeries.first} to ${extra.priceSeries.last} · ${esc(extra.priceSeries.currency)} · ${esc(extra.priceSeries.adjustmentBasis.replaceAll("_"," "))} · ${esc(extra.priceSeries.source)}`:"No verified price series for this listing. Previous closes and chart previews are separate comparisons."}</p>`}
           <a class="sw2-more" href="data-products.html">Data products →</a></div>
         ${peers.length ? `<div class="nk-card"><p class="nk-label">Same sector</p><ul class="cp-peers">${peers.map((p) => `<li><a href="?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a><span>${esc(p.venue || "")}</span></li>`).join("")}</ul></div>` : ""}
       </aside>
@@ -277,6 +278,7 @@ async function main() {
   const now = new Date(), m = now.toISOString().slice(0, 7), pm = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
   const want = { cards:"data/unlisted-news-reviewed-n41.json",unlisted:"data/unlisted-news-latest-n41.json", context: "data/context.json", ms: "data/marketstack-closes-v1.json", en: "data/euronext-closes-v1.json", us: "data/us-closes-v1.json", no: "data/nordic-closes-v1.json", as: "data/asia-closes-v1.json", ca: "data/canada-closes-v1.json", hr: "data/croatia-closes-v1.json", ni: "data/india-closes-v1.json", cb: "data/cboe-eod-closes-v1.json", fund: "data/fundamentals-esef-v1.json", sec: "data/fundamentals-sec-v1.json", signals: "data/signals.json", listing: "data/listing-coverage-v1.json", grid: "data/grid-listing-expansion-v1.json", news: "data/news-latest.json", newsU: "data/news-universe/latest.json" };
   want.history="data/company-history-v1.json";
+  if(id&&!id.startsWith("unlisted:"))want.priceCoverage="data/history-coverage.json";
   Object.assign(want,{owners:"data/issuer-investments.json",links:"data/company-relationships.json",
     gridRegistry:"data/grid-evidence-registry-v1.json",subsidiaries:"data/ownership-pilot-v1.json"});
   if(id) Object.assign(want,{secHistory:"data/sec-companyfacts/index.json",econ:"data/company-economic-segments-v1.json",events:"data/events.json",metrics:"data/company-operating-metrics.json",
@@ -317,4 +319,4 @@ const btn = document.querySelector(".sw2-menu"), drawer = $("sw2-drawer");
 drawer.innerHTML = document.querySelector(".sw2-nav").innerHTML;
 drawer.querySelectorAll("[id]").forEach(node=>node.removeAttribute("id"));
 btn.addEventListener("click", () => { const open = drawer.hidden; drawer.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
-main();
+export const profileReady=main();
