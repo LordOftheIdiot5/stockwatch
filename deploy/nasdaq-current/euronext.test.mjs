@@ -273,3 +273,48 @@ test("duplicate identity within an archive is blocked",async t => {
   add(undefined,undefined,d => d.records.push(d.records[0]));
   await blocked(await run());
 });
+
+
+for (const reverse of [false, true]) {
+  test("an identical 23 Dec replay cannot take 28 Dec's slot, reverse=" + reverse, async t => {
+    const {add, run, reads} = fixture(t, "2026-12-29T14:00:00Z");
+    const original = () => add("2026-12-23", "2026-12-24T06:00:00Z");
+    const stale = () => add("2026-12-23", "2026-12-29T06:00:00Z");
+    const fresh = () => add("2026-12-28", "2026-12-29T10:00:00Z");
+    for (const put of reverse ? [fresh, stale, original] : [original, stale, fresh]) put();
+    const response = await run();
+    assert.equal(response.status, 200);
+    const {listings} = await response.json();
+    assert.equal(listings.length, 5);
+    for (const item of listings) {
+      assert.deepEqual(item.observations.map(o => o.date), ["2026-12-23", "2026-12-28"]);
+      assert.deepEqual(item.observations.map(o => o.observedAt),
+        ["2026-12-24T06:00:00Z", "2026-12-29T10:00:00Z"]);
+    }
+    assert.equal(reads.filter(k => k.startsWith(prefix + "OSL/")).length, 2);
+  });
+}
+
+test("an old object with a later receipt cannot fill a missing session", async t => {
+  const {add, run} = fixture(t, "2026-12-29T14:00:00Z");
+  add("2026-12-23", "2026-12-29T06:00:00Z");
+  await blocked(await run());
+  add("2026-12-23", "2026-12-24T06:00:00Z");
+  await blocked(await run());
+});
+
+test("a revised replay still blocks even with a valid current receipt", async t => {
+  const {add, run} = fixture(t, "2026-12-29T14:00:00Z");
+  add();
+  add("2026-12-23", "2026-12-29T06:00:00Z", d => d.records[0].lastTradePrice = "107.26");
+  add("2026-12-28", "2026-12-29T10:00:00Z");
+  await blocked(await run());
+});
+
+test("a repeated receipt must pass integrity checks before coalescing", async t => {
+  const {add, run} = fixture(t, "2026-12-29T14:00:00Z");
+  add();
+  add("2026-12-23", "2026-12-29T06:00:00Z", (_, r) => r.readbackVerified = false);
+  add("2026-12-28", "2026-12-29T10:00:00Z");
+  await blocked(await run());
+});
