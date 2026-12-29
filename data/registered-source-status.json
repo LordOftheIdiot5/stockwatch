@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T04:47:16Z",
+  "generated": "2026-12-29T13:02:32Z",
   "notice": "OpenFIGI matches are instrument candidates, not verified issuer identities. ENTSO-E raw rates not published.",
   "sources": {
     "openfigi": {
@@ -10,15 +10,10 @@
       "sourceUrl": "https://www.openfigi.com/api/documentation"
     },
     "entsoe": {
-      "status": "probe_ok",
-      "seriesAvailable": true,
-      "pointsChecked": 188,
-      "area": "NO2",
-      "periodStart": "2026-12-28T00:00:00+00:00",
-      "periodEnd": "2026-12-29T00:00:00+00:00",
-      "dataStored": false,
-      "publicDisplay": false,
-      "license": "Pending verification of applicable ENTSO-E data item and primary-owner rights",
+      "status": "error",
+      "errorType": "HTTPError",
+      "httpStatus": 599,
+      "diagnostic": "other_http_error",
       "sourceUrl": "https://transparency.entsoe.eu/"
     }
   },
@@ -33,7 +28,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "AFISH.OL",
@@ -45,7 +40,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "AUSS.OL",
@@ -57,7 +52,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "KLDVK.OL",
@@ -69,7 +64,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "NOHAL.OL",
@@ -81,7 +76,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "PLCAN.OL",
@@ -93,7 +88,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "PROXI.OL",
@@ -105,7 +100,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SALM.OL",
@@ -117,7 +112,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SALME.OL",
@@ -129,7 +124,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "AZA.ST",
@@ -141,7 +136,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "AVARDA.ST",
@@ -153,7 +148,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "GJF.OL",
@@ -165,7 +160,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "HOFI.ST",
@@ -177,7 +172,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "INSTA.OL",
@@ -189,7 +184,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "MORROW.ST",
@@ -201,7 +196,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "NOBA.ST",
@@ -213,7 +208,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "PROT.OL",
@@ -225,7 +220,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "QLIRO.ST",
@@ -237,7 +232,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SBNOR.OL",
@@ -249,7 +244,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "STB.OL",
@@ -261,7 +256,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "TRYG.CO",
@@ -273,7 +268,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "BONHR.OL",
@@ -285,7 +280,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "CLOUD.OL",
@@ -297,7 +292,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "4DS.DE",
@@ -309,7 +304,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ELI.BR",
@@ -321,7 +316,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ALPER.PA",
@@ -333,7 +328,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "NKT.CO",
@@ -345,7 +340,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "NEX.PA",
@@ -357,7 +352,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "NDX1.DE",
@@ -369,7 +364,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "S92.DE",
@@ -381,7 +376,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SCATC.OL",
@@ -393,7 +388,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "VWS.CO",
@@ -405,7 +400,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ZAP.OL",
@@ -417,7 +412,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ORSTED.CO",
@@ -429,7 +424,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ALO.PA",
@@ -441,7 +436,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "BOL.ST",
@@ -453,7 +448,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "AM.PA",
@@ -465,7 +460,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "KCR.HE",
@@ -477,7 +472,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SIE.DE",
@@ -489,7 +484,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "TKMS.DE",
@@ -501,7 +496,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "VOS.DE",
@@ -513,7 +508,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "MTRS.ST",
@@ -525,7 +520,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "EL.PA",
@@ -537,7 +532,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "RMS.PA",
@@ -549,7 +544,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "P911.DE",
@@ -561,7 +556,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ASML.AS",
@@ -573,7 +568,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "AIR.PA",
@@ -585,7 +580,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "AKRBP.OL",
@@ -597,7 +592,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "IFX.DE",
@@ -609,7 +604,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SAP.DE",
@@ -621,7 +616,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SAND.ST",
@@ -633,7 +628,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SUBC.OL",
@@ -645,7 +640,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "YAR.OL",
@@ -657,7 +652,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "BONEX.ST",
@@ -669,7 +664,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "CAMX.ST",
@@ -681,7 +676,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "EUZ.DE",
@@ -693,7 +688,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "FYB.DE",
@@ -705,7 +700,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "GMAB.CO",
@@ -717,7 +712,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "GUBRA.CO",
@@ -729,7 +724,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "OBCK.DE",
@@ -741,7 +736,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SOBI.ST",
@@ -753,7 +748,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "TRMED.OL",
@@ -765,7 +760,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "VICO.ST",
@@ -777,7 +772,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ZEAL.CO",
@@ -789,7 +784,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "HNSA.ST",
@@ -801,7 +796,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "EIOF.OL",
@@ -813,7 +808,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "FABG.ST",
@@ -825,7 +820,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "GFC.PA",
@@ -837,7 +832,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "VNA.DE",
@@ -849,7 +844,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "BMAX.ST",
@@ -861,7 +856,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ELLOS.ST",
@@ -873,7 +868,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "NELLY.ST",
@@ -885,7 +880,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "BOHUS.OL",
@@ -897,7 +892,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "CMBTO.OL",
@@ -909,7 +904,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "CDLR.OL",
@@ -921,7 +916,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "DOFG.OL",
@@ -933,7 +928,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "DSV.CO",
@@ -945,7 +940,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "FRO.OL",
@@ -957,7 +952,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "HAUTO.OL",
@@ -969,7 +964,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "IWS.OL",
@@ -981,7 +976,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ODF.OL",
@@ -993,7 +988,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "REACH.OL",
@@ -1005,7 +1000,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SOFF.OL",
@@ -1017,7 +1012,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "WAWI.OL",
@@ -1029,7 +1024,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "WWI.OL",
@@ -1041,7 +1036,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "DNORD.CO",
@@ -1053,7 +1048,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:02Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "KCC.OL",
@@ -1065,7 +1060,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "AUTO.OL",
@@ -1077,7 +1072,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "IVU.DE",
@@ -1089,7 +1084,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "MYCR.ST",
@@ -1101,7 +1096,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "OVZON.ST",
@@ -1113,7 +1108,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "TPE.DE",
@@ -1125,7 +1120,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ALRIB.PA",
@@ -1137,7 +1132,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SMOP.OL",
@@ -1149,7 +1144,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SMHN.DE",
@@ -1161,7 +1156,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "ISLAX.OL",
@@ -1173,7 +1168,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "IBAB.BR",
@@ -1185,7 +1180,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "AFG.OL",
@@ -1197,7 +1192,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "NRC.OL",
@@ -1209,7 +1204,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "RAIL.ST",
@@ -1221,7 +1216,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "SBO.OL",
@@ -1233,7 +1228,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "VEI.OL",
@@ -1245,7 +1240,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "NHY.OL",
@@ -1257,7 +1252,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "MT.AS",
@@ -1269,7 +1264,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "HOT.DE",
@@ -1281,7 +1276,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "PTP.DE",
@@ -1293,7 +1288,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "GRK.HE",
@@ -1305,7 +1300,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "EN.PA",
@@ -1317,7 +1312,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "LMGAB.ST",
@@ -1329,7 +1324,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "NDA.DE",
@@ -1341,7 +1336,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "EQVA.OL",
@@ -1353,7 +1348,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     },
     {
       "ticker": "OET.OL",
@@ -1365,7 +1360,7 @@
       "match": "single_instrument_same_mic_candidate",
       "verified": false,
       "sourceUrl": "https://www.openfigi.com/",
-      "checkedAt": "2026-12-29T04:47:03Z"
+      "checkedAt": "2026-12-29T13:02:26Z"
     }
   ]
 }
