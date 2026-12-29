@@ -96,4 +96,72 @@ class Current(unittest.TestCase):
         with self.assertRaises(ValueError):d.approved(dict(p,commercialBenefit=True),env)
         with self.assertRaises(ValueError):d.approved(p,dict(env,GITHUB_EVENT_NAME="pull_request"))
         with self.assertRaises(ValueError):d.approved(p,dict(env,STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED="true"))
+
+class Slot:
+    def __init__(self):self.objects={}
+    def get_object(self,Bucket,Key):
+        if Key not in self.objects:
+            error=KeyError(Key)
+            error.response={"ResponseMetadata":{"HTTPStatusCode":404}}
+            raise error
+        return {"Body":io.BytesIO(self.objects[Key])}
+    def put_object(self,Bucket,Key,Body,ContentType):self.objects[Key]=Body
+
+class NextDay(unittest.TestCase):
+    groups={"OSL":{("NO0010096985","XOSL"):[ID]}}
+    close=datetime(2026,12,1,18,tzinfo=timezone.utc)
+
+    def stage(self):
+        from unittest.mock import patch
+        client=Slot()
+        with patch("euronext_price_stage.completed_window",return_value=([Q],MARKETS)) as fetch:
+            for dt in [self.close,self.close+timedelta(minutes=2)]:
+                r=d.recover_display(client,self.groups,INV,dt)
+                self.assertFalse(r["publicationAccepted"])
+                self.assertEqual(r["currentDisplayRows"],0)
+            fetch.assert_called_once()
+        self.assertNotIn(d.KEY,client.objects)
+        return client
+
+    def test_verified_prior_day_only(self):
+        client=self.stage()
+        r=d.recover_display(client,self.groups,INV,NOW)
+        self.assertTrue(r["displaySnapshotReadbackVerified"])
+        row=json.loads(client.objects[d.KEY])["rows"][0]
+        self.assertEqual(row["date"],"2026-12-01")
+        self.assertFalse(row["officialClose"])
+        self.assertEqual(d._pending_read(client),{})
+
+    def test_expiry_and_changed_identity(self):
+        from unittest.mock import patch
+        for groups,now in [(self.groups,self.close+timedelta(days=1)),({},NOW)]:
+            client=self.stage()
+            with patch("euronext_price_stage.completed_window",return_value=([],[])):
+                self.assertIsNone(d.recover_display(client,groups,INV,now))
+            self.assertNotIn(d.KEY,client.objects)
+            self.assertEqual(d._pending_read(client),{})
+
+    def test_corruption_is_not_a_display(self):
+        for change in (dict(listingId="wrong"),dict(currency="USD"),dict(officialClose=True),
+                       dict(lastPublicationAt=self.close.isoformat()),dict(date="2026-11-30")):
+            client=self.stage()
+            doc=d._pending_read(client)
+            doc["quotes"][0].update(change)
+            d._pending_write(client,doc)
+            with self.assertRaises(ValueError):d.recover_display(client,self.groups,INV,NOW)
+            self.assertNotIn(d.KEY,client.objects)
+
+    def test_one_request_only_after_close(self):
+        from unittest.mock import Mock,patch
+        from euronext_price_stage import completed_window
+        fetch=Mock(return_value=b"fixture")
+        with patch("euronext_price_stage.stage",return_value=([Q],{})):
+            self.assertEqual(completed_window(self.groups,NOW,fetch),([],[]))
+            fetch.assert_not_called()
+            rows,markets=completed_window(self.groups,self.close,fetch)
+            self.assertEqual(rows,[Q])
+            self.assertEqual(markets[0]["market"],"OSL")
+            fetch.assert_called_once()
+            self.assertTrue(fetch.call_args.args[0].endswith("/CURRENT_TRADING_DAY/OSL"))
+
 if __name__=="__main__":unittest.main()

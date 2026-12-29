@@ -107,3 +107,94 @@ def publish_current(client,snapshot):
     if readback!=raw:raise ValueError("current snapshot readback")
     return {"displaySnapshotReadbackVerified":True,"currentDisplayRows":len(snapshot["rows"]),
         "publicWebsiteReadbackVerified":False}
+
+
+# One overwrite-only private staging slot. Never feed the research archive,
+# return intraday rows, or publish data with a fabricated as-of date.
+PENDING_KEY="euronext-current/v1/pending-close.json"
+def _scope_digest(groups):
+    import hashlib
+    pairs=[]
+    for market,group in groups.items():
+        if market not in {"OSL","AMS","PAR"}:continue
+        for (isin,mic),ids in group.items():
+            if len(ids)!=1:raise ValueError("ambiguous recovery identity")
+            pairs.append([market,isin,mic,ids[0]])
+    return hashlib.sha256(json.dumps(sorted(pairs)).encode()).hexdigest()
+
+
+def _pending_write(client,doc):
+    raw=json.dumps(doc,allow_nan=False,sort_keys=True,separators=(",",":")).encode()
+    if len(raw)>512*1024:raise ValueError("recovery size")
+    client.put_object(Bucket=BUCKET,Key=PENDING_KEY,Body=raw,ContentType="application/json")
+    if _pending_read(client)!=doc:raise ValueError("recovery readback")
+
+
+def _pending_read(client):
+    try:obj=client.get_object(Bucket=BUCKET,Key=PENDING_KEY)
+    except Exception as exc:
+        if getattr(exc,"response",{}).get("ResponseMetadata",{}).get("HTTPStatusCode")==404:return None
+        raise
+    body=obj["Body"]
+    try:raw=body.read(512*1024+1)
+    finally:body.close()
+    if not raw or len(raw)>512*1024:raise ValueError("recovery size")
+    doc=json.loads(raw)
+    if type(doc) is not dict:raise ValueError("recovery shape")
+    return doc
+
+
+def _verify_pending(doc,groups,inventory):
+    from euronext_price_coverage import MARKETS
+    from price_freshness import venue_completed_date,session_day
+    if (doc.get("window")!="CURRENT_TRADING_DAY" or doc.get("scope")!=_scope_digest(groups)
+            or doc.get("version")!=1):raise ValueError("recovery scope")
+    checked(doc["quotes"],doc["markets"])
+    acquired=ts(doc["acquired"])
+    ids={r["id"]:r["mic"] for r in inventory}
+    expected={(v[0],mic) for m,g in groups.items() if m in {"AMS","OSL","PAR"} for (_,mic),v in g.items()}
+    seen=set()
+    for row in doc["quotes"]:
+        lid,mic=row["listingId"],row["mic"]
+        venue={"OSL":"Oslo","AMS":"Amsterdam","PAR":"Paris"}.get(MARKETS[mic])
+        local=acquired.astimezone(ZoneInfo(ZONES[mic])).date()
+        if (not venue or lid in seen or (lid,mic) not in expected or ids.get(lid)!=mic
+                or len(ids)!=len(inventory) or row["currency"]!=CURRENCY[mic]
+                or not session_day(venue,local) or row["date"]!=str(local)
+                or row["date"]!=venue_completed_date(venue,acquired-timedelta(minutes=20))
+                or not ts(row["lastTradeAt"])<=ts(row["lastPublicationAt"])<=acquired-timedelta(minutes=15)):
+            raise ValueError("recovery identity or timing")
+        seen.add(lid)
+
+
+def recover_display(client,groups,inventory,now):
+    from euronext_price_stage import completed_window
+    from price_freshness import previous_session
+    slot=_pending_read(client)
+    if slot:
+        age=now-ts(slot["acquired"])
+        if age<timedelta(0):raise ValueError("future recovery")
+        if age>=timedelta(hours=24) or slot.get("scope")!=_scope_digest(groups):
+            _pending_write(client,{})
+        else:
+            _verify_pending(slot,groups,inventory)
+            days={q["date"] for q in slot["quotes"]}
+            if days=={str(now.astimezone(ZoneInfo("Europe/Oslo")).date())}:
+                return {"displayStatus":"waiting_for_next_session","publicationAccepted":False,
+                        "currentDisplayRows":0,"displaySnapshotReadbackVerified":False}
+            for q in slot["quotes"]:
+                venue={"XPAR":"Paris","XAMS":"Amsterdam"}.get(q["mic"],"Oslo")
+                today=now.astimezone(ZoneInfo(ZONES[q["mic"]])).date()
+                if q["date"]!=str(previous_session(venue,today)):raise ValueError("recovery session")
+            snapshot=project(slot["quotes"],slot["markets"],inventory,now)
+            result=publish_current(client,snapshot)
+            _pending_write(client,{})
+            return dict(result,displayStatus="verified_prior_session_recovered")
+    rows,markets=completed_window(groups,now)
+    if not rows:return None
+    doc={"version":1,"scope":_scope_digest(groups),"window":"CURRENT_TRADING_DAY",
+         "acquired":now.isoformat(),"quotes":rows,"markets":markets}
+    _verify_pending(doc,groups,inventory)
+    _pending_write(client,doc)
+    return {"displayStatus":"waiting_for_next_session","publicationAccepted":False,
+            "currentDisplayRows":0,"displaySnapshotReadbackVerified":False}
