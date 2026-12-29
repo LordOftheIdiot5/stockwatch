@@ -8,4 +8,20 @@ r=run([f("Revenues",100),f("OperatingIncomeLoss",20),f("Revenues",105,{filed:"20
 assert.equal(run([f("Revenues",100,{filed:"2027-01-01"})]).length,0);
 assert.equal(run([f("Revenues",100,{start:"2025-01-01",end:"2025-06-30",form:"10-Q"})],"quarter").length,0);
 assert.equal(run([f("Revenues",100,{start:"2025-04-01",end:"2025-06-30",form:"10-Q"})],"quarter").length,1);
-console.log("N101 radar financial history: 6 assertions groups passed");
+const {resolveIssuer}=require("../radar-financial-history-n101.js");
+const issuer={kind:"listed",listingIds:["NVDA"],members:["listing:XNAS:NVDA"]};
+const meta={listingIds:["XNAS:NVDA"],path:"data/sec-companyfacts/"+cik+".json",status:"ok",lastSuccess:"2026-01-01T00:00:00Z",records:5};
+const index={schemaVersion:1,issuers:{[cik]:meta}};
+const find=(i=index,u=issuer,id="NVDA",annual=[])=>resolveIssuer(i,u,id,annual,Date.parse("2026-03-01"));
+assert.equal(find().cik,cik);
+assert.equal(find(index,{...issuer,listingIds:["NVDA","other"]},"other"),null);
+assert.equal(find(index,{...issuer,members:[]}),null);
+assert.equal(find(index,{...issuer,kind:"unlisted"}),null);
+assert.equal(find(index,issuer,"NVDA",[{listingIds:["NVDA"],issuerCik:"0000000001"}]),null);
+assert.equal(find({...index,issuers:{...index.issuers,"0000000001":meta}}),null);
+for(const patch of [{listingIds:[["XNAS:NVDA"]]},{status:"error"},{records:0},{lastSuccess:"2027-01-01T00:00:00Z"},{path:"elsewhere"}])
+ assert.equal(find({...index,issuers:{[cik]:{...meta,...patch}}}),null);
+const zero=run([f("Revenues",0)])[0];
+assert.equal(zero.revenue,0);assert.equal(zero.netIncome,null);
+assert.equal(run([f("Revenues",1,{unit:"EUR"}),f("Revenues",3,{end:"2025-02-31"})]).length,0);
+console.log("N101 history and issuer checks passed");

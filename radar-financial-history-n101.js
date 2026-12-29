@@ -26,23 +26,38 @@ function history(doc,cik,asOf,kind){
  }).sort((a,b)=>b.end.localeCompare(a.end)||b.start.localeCompare(a.start));
 }
 const el=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e};
+// Match an exact listing or an explicit directory member. Names and ticker suffixes are insufficient.
+function resolveIssuer(index,issuer,id,annual=[],now=Date.now()){
+ if(index?.schemaVersion!==1||!index.issuers||Array.isArray(index.issuers)||
+    issuer?.kind!=="listed"||!Array.isArray(issuer.listingIds)||!issuer.listingIds.includes(id))return null;
+ const matches=k=>typeof k==="string"&&k.length>0&&(k===id||(issuer.listingIds.length===1&&Array.isArray(issuer.members)&&issuer.members.includes("listing:"+k)));
+ const rows=Object.entries(index.issuers).filter(([,v])=>Array.isArray(v?.listingIds)&&v.listingIds.some(matches));
+ if(rows.length!==1)return null;
+ const [cik,row]=rows[0];
+ if(!/^\d{10}$/.test(cik)||row.path!=="data/sec-companyfacts/"+cik+".json"||row.status!=="ok"||
+    !Number.isSafeInteger(row.records)||row.records<1||row.records>10000||
+    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(row.lastSuccess)||
+    !date(row.lastSuccess.slice(0,10))||!(Date.parse(row.lastSuccess)<=now)||
+    !Array.isArray(annual)||annual.some(f=>Array.isArray(f?.listingIds)&&f.listingIds.some(matches)&&f.issuerCik!==cik))return null;
+ return {cik,path:row.path,records:row.records,lastSuccess:row.lastSuccess};
+}
 function mount(host,meta){
  const details=el("details"),summary=el("summary","Open financial history");details.className="n101-history";details.append(summary);host.append(details);
  let started=false;
- details.addEventListener("toggle",async()=>{if(!details.open||started)return;started=true;const status=el("p","Loading source filings…");details.append(status);
+ details.addEventListener("toggle",async()=>{if(!details.open||started)return;started=true;const status=el("p","Loading source filings…");status.setAttribute("role","status");details.append(status);
  try{
   if(!/^\d{10}$/.test(meta.cik)||meta.path!=="data/sec-companyfacts/"+meta.cik+".json")throw Error("identity");
   const res=await fetch(meta.path,{credentials:"same-origin",cache:"no-cache"});if(!res.ok)throw Error("source");const doc=await res.json();
-  if(Object.keys(doc.records||{}).length!==meta.records)throw Error("source count");
-  const asOf=new Date().toISOString().slice(0,10),label=el("label","Reporting period "),select=el("select");for(const [v,t] of [["annual","Annual"],["quarter","Direct quarterly"]]){const o=el("option",t);o.value=v;select.append(o)}label.append(select);details.append(label);
-  const wrap=el("div");wrap.className="rs-tablewrap";wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Reported financial history");details.append(wrap);
+  if((meta.lastSuccess&&doc.lastSuccess!==meta.lastSuccess)||Object.keys(doc.records||{}).length!==meta.records)throw Error("source count");
+  const asOf=meta.lastSuccess?.slice(0,10)||new Date().toISOString().slice(0,10),label=el("label","Reporting period "),select=el("select");for(const [v,t] of [["annual","Annual"],["quarter","Direct quarterly"]]){const o=el("option",t);o.value=v;select.append(o)}label.append(select);
+  const wrap=el("div");wrap.className="rs-tablewrap";wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Reported financial history");
   const money=n=>n===null?"Unavailable":new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(n/1e6);
-  function draw(){const rows=history(doc,meta.cik,asOf,select.value);status.textContent=rows.length+" reported period candidates · USD million except margin · latest filing vintage per exact period. No estimated quarters or valuation. Conflicting revenue concepts are withheld.";
+  function draw(){const rows=history(doc,meta.cik,asOf,select.value);status.textContent="As of "+asOf+" · "+rows.length+" reported period candidates · USD million except margin · latest filing vintage per exact period. No estimated quarters or valuation. Conflicting revenue concepts are withheld.";
    const table=el("table"),head=el("thead"),tr=el("tr");for(const t of ["Period start","Period end","Revenue","Net income","Operating margin","Free cash flow","Filed / source"]){const th=el("th",t);th.scope="col";tr.append(th)}head.append(tr);table.append(head);const body=el("tbody");
    for(const r of rows){const tr=el("tr");for(const t of [r.start,r.end,r.revenueConflict?"Review conflict":money(r.revenue),money(r.netIncome),r.margin===null?"Unavailable":r.margin.toFixed(1)+"%",money(r.freeCashFlow)])tr.append(el("td",t));const td=el("td"),a=el("a",r.filed+" ↗");a.href=r.source;td.append(a);tr.append(td);body.append(tr)}table.append(body);wrap.replaceChildren(table);
-  }select.addEventListener("change",draw);draw();
+  }draw();select.addEventListener("change",draw);details.append(label,wrap);
  }catch{status.textContent="Financial history unavailable or source validation failed; no replacement values shown.";}
  });
 }
-return {history,mount};
+return {history,mount,resolveIssuer};
 });

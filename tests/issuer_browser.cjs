@@ -68,6 +68,32 @@ else (async()=>{
    return route.fulfill({status:404,body:""});
  });
  const visit=async url=>page.goto(origin+url,{waitUntil:"networkidle"});
+ for(const width of [320,1440]){
+   await page.setViewportSize({width,height:840});
+   await visit("company-preview.html?id=NVDA");
+   const host=page.locator("#cp-filings");
+   await host.locator("summary").click();
+   await host.locator("tbody tr").first().waitFor();
+   assert.match(await host.locator("tbody a").first().getAttribute("href"),/^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\/1045810\//);
+   const annual=await host.locator("tbody").innerText();
+   await host.locator("select").selectOption("quarter");
+   assert.notEqual(await host.locator("tbody").innerText(),annual);
+   assert.ok(await host.locator("tbody tr").count()>0);
+   assert.ok(await host.evaluate(n=>n.getBoundingClientRect().right<=innerWidth+1));
+   await visit("company-preview.html?id="+encodeURIComponent(dir.companies.find(c=>c.kind==="unlisted").id));
+   assert.match(await host.innerText(),/No verified US filing history/);
+ }
+ const docUrl="**/data/sec-companyfacts/0001045810.json";
+ await page.route(docUrl,r=>r.fulfill({json:{...require("../data/sec-companyfacts/0001045810.json"),cik:"0000000000"}}));
+ await visit("company-preview.html?id=NVDA");
+ await page.locator("#cp-filings summary").click();
+ await page.locator("#cp-filings [role=status]").filter({hasText:"unavailable"}).waitFor();
+ assert.equal(await page.locator("#cp-filings select,#cp-filings table").count(),0);
+ await page.unroute(docUrl);
+ assert.deepEqual(errors,[]);
+ console.log("Financial history desktop and phone passed");
+ if(process.argv.includes("--history-only"))return;
+ await page.setViewportSize({width:1300,height:840});
  await visit("company-preview.html");
  const anchors=await page.locator("#cp-rows a:not(.cp-map-link)").evaluateAll(els=>els.map(a=>new URL(a.href).searchParams.get("id")));
  assert.deepEqual(anchors.sort(),dir.companies.map(c=>c.id).sort(),JSON.stringify(errors));
