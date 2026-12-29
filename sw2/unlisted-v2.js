@@ -51,7 +51,38 @@ companyView();
 const today=new Date().toISOString().slice(0,10);let passed=0;
 for(const event of document.querySelectorAll(".ul-event")){const time=event.querySelector("time"),past=time&&time.dateTime<=today;if(past)passed++;event.append(node("span",past?"Scheduled date reached · recheck source":time?"Reported future date · not admission confirmation":"Reported target only · exact date unverified","ul-date-state"));}
 $("ul-event-note").textContent=passed+" scheduled date(s) reached or passed: recheck original evidence. Trading commencement is not automatically confirmed.";
-let items=[],limit=20,coverage={},attempted=null,partial=false,reviewedDate=null;
+let items=[],limit=20,coverage={},attempted=null,partial=false,reviewedDate=null,provider=null;
+function stamp(value){
+ if(typeof value!=="string"||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)$/.test(value)||
+    !Number.isFinite(Date.parse(value))||new Date(value).toISOString().slice(0,10)!==value.slice(0,10))return "";
+ return value.replace(/(?:Z|\+00:00)$/,"").replace("T"," ")+" UTC";
+}
+function searchStatus(id){
+ if(!provider||!stamp(attempted))return "Search status unavailable";
+ const parts=["Scan "+stamp(attempted)], rows=id?[coverage[id]]:Object.values(coverage);
+ const {attempted:tried,succeeded,deferred,resumeAfter,httpStatus}=provider;
+ const count=n=>Number.isSafeInteger(n)&&n>=0;
+ const valid=[tried,succeeded,deferred].every(count)&&succeeded<=tried&&tried+deferred===Object.keys(coverage).length;
+ if(id){
+  const r=rows[0];
+  if(!r)return "No search record for this company";
+  const state={queued:"Deferred",provider_skipped_after_error:"Deferred",provider_http_error:"Search failed",named_references_observed:"Checked",no_usable_results_or_unconfirmed:"Checked without confirmed matches"};
+  parts.push(state[r.status]||"Search unconfirmed");
+  if(stamp(r.lastAttempt))parts.push("Last attempt "+stamp(r.lastAttempt));
+  if(stamp(r.lastSuccess)&&r.lastSuccess!==r.lastAttempt)parts.push("Last success "+stamp(r.lastSuccess));
+ }else if(valid){
+  parts.push(succeeded+" checked",deferred+" deferred");
+  if(tried>succeeded)parts.push((tried-succeeded)+" failed");
+ }else parts.push("Check totals unavailable");
+ if(valid&&rows.length&&rows.every(r=>count(r?.freshNamedReferences)&&(r.freshNamedReferences===0||r.status==="named_references_observed"&&r.lastSuccess===attempted)&&count(r.retainedReferences)&&r.freshNamedReferences<=r.retainedReferences)){
+  const fresh=rows.reduce((n,r)=>n+r.freshNamedReferences,0);
+  const prior=rows.reduce((n,r)=>n+r.retainedReferences,0)-fresh;
+  parts.push("Search totals",fresh+(fresh===1?" reference":" references")+" seen this scan",prior+" carried over");
+ }
+ if(Number.isInteger(httpStatus))parts.push("Provider HTTP "+httpStatus);
+ if(stamp(resumeAfter))parts.push("Retry eligible from "+stamp(resumeAfter));
+ return parts.join(" · ");
+}
 function valid(x,reviewed){if(!x||!names.has(x.company)||typeof x.title!=="string"||typeof x.date!=="string"||typeof x.category!=="string"||!/^\d{4}-\d{2}-\d{2}/.test(x.date)||!Number.isFinite(Date.parse(x.date)))return false;try{const u=new URL(x.url);return u.protocol==="https:"&&!u.username&&!u.password&&(reviewed||u.hostname==="news.google.com"&&u.pathname.startsWith("/rss/articles/")&&x.tier==="named reference");}catch{return false;}}
 async function read(path){const r=await fetch(path,{credentials:"omit",cache:"no-cache"});if(!r.ok)throw Error("unavailable");const d=await r.json();if(d.schema!==1||!Array.isArray(d.items)||d.items.length>500)throw Error("invalid news");return d;}
 function render(){
@@ -63,8 +94,7 @@ function render(){
   main.append(node("h3",x.title),node("p",x.tier+(x.publisher?" · "+x.publisher:"")+" · "+(x.dateType||"Date type unavailable"),"nk-source"),link);a.append(meta,main);return a;
  }));
  if(!found.length)$("ul-news-items").append(node("p","No eligible news records match these filters. This is not evidence that no news exists.","nk-source"));
- const selected=company.value?coverage[company.value]:null,errors=Object.values(coverage).filter(x=>x?.status?.startsWith("provider_")),codes=[...new Set(errors.map(x=>x.httpStatus).filter(Number.isInteger))],observed=Object.values(coverage).filter(x=>x?.status==="named_references_observed").length;
- $("ul-news-status").textContent=found.length+" matching records "+archiveMonth+" · reviewed snapshot "+(reviewedDate||"unavailable")+" · "+(attempted?"scanner attempt "+attempted+" · "+(typeof selected?.status==="string"?selected.status.replaceAll("_"," ")+(selected.httpStatus?" (HTTP "+selected.httpStatus+")":""):observed+" of "+names.size+" companies with named references observed"):"no scanner attempt confirmed")+(errors.length?" · provider unavailable"+(codes.length?" (HTTP "+codes.join(", ")+")":"")+"; "+errors.length+" company checks affected":"")+(partial?" · one or more news sources unavailable":"");
+ $("ul-news-status").textContent=found.length+" matching records "+archiveMonth+" · reviewed snapshot "+(reviewedDate||"unavailable")+" · "+searchStatus(company.value)+(partial?" · one or more news sources unavailable":"");
  $("ul-news-more").hidden=found.length<=limit;
 }
 for(const el of [company,tier,topic])el.addEventListener("change",()=>{archiveMonth="";limit=20;render()});
@@ -72,7 +102,7 @@ $("ul-news-more").onclick=()=>{limit+=20;render()};
 Promise.allSettled([read("data/unlisted-news-reviewed-n41.json"),read("data/unlisted-news-latest-n41.json")]).then(([a,b])=>{
  partial=a.status!=="fulfilled"||b.status!=="fulfilled";
  if(a.status==="fulfilled"){reviewedDate=a.value.reviewed;const rows=a.value.items.filter(x=>valid(x,true));items.push(...rows.map(x=>({...x,reviewed:true})));$("ul-reviewed").textContent=String(rows.length);$("ul-review-date").textContent="Reviewed "+(reviewedDate||"date unavailable");}else $("ul-review-date").textContent="Snapshot unavailable";
- if(b.status==="fulfilled"){attempted=b.value.attemptedAt;coverage=b.value.coverage&&typeof b.value.coverage==="object"?b.value.coverage:{};const rows=b.value.items.filter(x=>valid(x,false));items.push(...rows.map(x=>({...x,reviewed:false})));$("ul-scanned").textContent=String(rows.length);const scanLabel=$("ul-scan-date");scanLabel.title=attempted||"";scanLabel.textContent="Attempt "+(Number.isFinite(Date.parse(attempted))?new Date(attempted).toISOString().slice(0,16).replace("T"," ")+" UTC":"date unavailable");}else $("ul-scan-date").textContent="Scanner snapshot unavailable";
+ if(b.status==="fulfilled"){provider=b.value.provider;attempted=b.value.attemptedAt;coverage=b.value.coverage&&typeof b.value.coverage==="object"?b.value.coverage:{};const rows=b.value.items.filter(x=>valid(x,false));items.push(...rows.map(x=>({...x,reviewed:false})));$("ul-scanned").textContent=String(rows.length);const scanLabel=$("ul-scan-date");scanLabel.title=attempted||"";scanLabel.textContent=stamp(attempted)?"Scan "+stamp(attempted):"Scan date unavailable";}else $("ul-scan-date").textContent="Scanner snapshot unavailable";
  items.sort((a,b)=>b.date.localeCompare(a.date));
  const monitoring=node("section",undefined,"ul-section");
  const signals=items.filter(x=>/\b(?:IPO|initial public offering|direct listing|listing application|going public|plans to list|trading debut|børsnotering|börsnotering)\b/i.test(x.title));
@@ -84,5 +114,5 @@ Promise.allSettled([read("data/unlisted-news-reviewed-n41.json"),read("data/unli
   p.append(companyLink," · "+x.date.slice(0,10)+" · ",story);monitoring.append(p);
  }
  $("ipo-watch").append(monitoring);
- options(topic,[...new Set(items.map(x=>x.category))].sort().map(v=>[v,v]));render();$("pg-fresh").lastElementChild.textContent=partial?"Partial source coverage":"Source-dated evidence";
+ options(topic,[...new Set(items.map(x=>x.category))].sort().map(v=>[v,v]));render();$("pg-fresh").lastElementChild.textContent=partial?"Partial source coverage":provider?.status==="cooldown"?"Search paused at last scan":provider?.deferred>0?"Some searches deferred":"Source-dated evidence";
 });
