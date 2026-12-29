@@ -73,11 +73,7 @@ ISSUER_PAGES = {
 }
 
 
-def private_inputs(root):
-    def read(name):
-        return json.loads((root / "data" / (name + ".json")).read_bytes())
-    directory = read("company-directory-v1")
-    registry = read("onboarding-registry")
+def _directory_check(directory, registry):
     coverage = directory["coverage"]
     kinds = [c["kind"] for c in directory["companies"]]
     if (registry.get("signed") is not True
@@ -90,6 +86,125 @@ def private_inputs(root):
             or set(kinds) - {"listed", "unlisted"}
             or any(kinds.count(k) != coverage[k] for k in ("listed", "unlisted"))):
         raise ValueError("directory generation mismatch")
+
+
+def issuer_candidates(directory, registry, documents, pins, as_of):
+    """Private review, never admission. Use a verified directory and independent
+    SHA256 pins for each canonical JSON input, not the original provider ZIP.
+    """
+    from collections import Counter, defaultdict
+    from company_history import _excluded
+    from relationship_discovery import ownership_index, _register_lei, day
+    _directory_check(directory, registry)
+    companies = directory["companies"]
+    ids = [c["id"] for c in companies]
+    if (not day(as_of) or not all(isinstance(k, str) and k for k in ids)
+            or len(set(ids)) != len(ids)):
+        raise ValueError("Invalid company roster or cutoff")
+    expected = {"classes", "listings", "gleif", "esef"}
+    if not documents.keys() <= expected or documents.keys() != pins.keys():
+        raise ValueError("Invalid source manifest")
+    for name, doc in documents.items():
+        if pins[name] != sha(encode(doc)):
+            raise ValueError("Candidate input digest mismatch")
+    for name, field in (("gleif", "sourceDate"), ("esef", "asOf")):
+        if name in documents:
+            stamp = documents[name].get(field)
+            if not day(stamp) or not 0 <= (date.fromisoformat(as_of) - date.fromisoformat(stamp)).days <= 30:
+                raise ValueError("Candidate snapshot outside review window")
+    if any(_excluded(documents[k]) for k in ("esef", "gleif") if k in documents):
+        raise ValueError("Restricted source")
+    if "esef" in documents and (documents["esef"].get("dataset") != "esef-annual-fundamentals"
+                                or documents["esef"].get("source") != "https://filings.xbrl.org/"):
+        raise ValueError("Unknown filing source")
+    routes, securities = ownership_index(companies, documents.get("listings", []),
+                                         documents.get("classes", []))
+    claims, used = defaultdict(set), defaultdict(set)
+    sources, registry_keys = defaultdict(set), defaultdict(set)
+    blocked = set()
+
+    def claim(key, lei, source):
+        if not _register_lei(lei):
+            blocked.add(key)
+            return
+        claims[key].add(lei)
+        used[lei].add(key)
+        sources[key].add(source)
+
+    gleif = documents.get("gleif", {})
+    if "gleif" in documents and gleif.get("source") != "ANNA/GLEIF":
+        raise ValueError("Unknown identity source")
+    records = gleif["records"] if "gleif" in documents else []
+    frequencies = Counter(r["isin"] for r in records)
+    for row in records:
+        code = row["isin"]
+        if code not in securities:
+            continue
+        key, lid = securities[code]
+        classes, leis = row.get("listingIds"), row.get("leis")
+        if (frequencies[code] == 1 and row.get("status") == "unmatched"
+                and leis == [] and classes == [lid]):
+            continue
+        if (frequencies[code] != 1 or row.get("status") != "matched"
+                or _excluded({k:v for k,v in row.items() if k != "status"})
+                or classes != [lid] or routes.get(lid) != key
+                or not isinstance(leis, list) or len(leis) != 1):
+            blocked.add(key)
+            continue
+        claim(key, leis[0], "isin")
+
+    listed = {c["id"] for c in companies if c["kind"] == "listed"}
+    for row in documents["esef"]["companies"] if "esef" in documents else []:
+        members = row.get("listingIds")
+        if not isinstance(members, list) or not all(isinstance(k, str) for k in members):
+            raise ValueError("Malformed filing listing IDs")
+        owners = {routes.get(k) for k in members}
+        if (len(owners) != 1 or not owners <= listed or len(set(members)) != len(members)
+                or row.get("identityMatch") != "exact_isin_mic_figi_to_lei_unreviewed"
+                or _excluded(row)):
+            blocked.update(owners & listed)
+            continue
+        claim(next(iter(owners)), row.get("issuerLei"), "filing")
+
+    # Authority-specific, never infer a legal identity from a display name.
+    for c in companies:
+        if c["kind"] != "unlisted" or c.get("country") != "NO" or _excluded(c):
+            continue
+        members = c.get("members")
+        if isinstance(members, list) and len(members) == 1 and isinstance(members[0], str):
+            m = re.fullmatch(r"entity:NO:([0-9]{9})", members[0])
+            if m:
+                number = m[1]
+                if number != "000000000" and sum(int(n)*w for n,w in zip(number, (3,2,7,6,5,4,3,2,1))) % 11 == 0:
+                    registry_keys["RA000472:" + number].add(c["id"])
+    by_id = {}
+    for scoped, owners in registry_keys.items():
+        if len(owners) == 1:
+            by_id[next(iter(owners))] = scoped
+        else:
+            blocked.update(owners)
+    rows = {}
+    for key in sorted(ids):
+        hits = claims[key]
+        row = dict(status="unresolved", reviewRequired=True, sources=sorted(sources[key]))
+        if key in blocked or len(hits) > 1 or any(len(used[h]) > 1 for h in hits):
+            row["status"] = "conflict"
+        elif hits:
+            row.update(status="candidate", candidateLei=next(iter(hits)))
+        elif key in by_id:
+            row.update(status="registry_only", registryKey=by_id[key])
+        rows[key] = row
+    return dict(generation=directory["generation"], payloadHash=directory["payloadHash"],
+                asOf=as_of, digests=dict(pins), missing=sorted(expected - documents.keys()),
+                rows=rows, publicPublication=False)
+
+
+def private_inputs(root):
+    def read(name):
+        return json.loads((root / "data" / (name + ".json")).read_bytes())
+    directory = read("company-directory-v1")
+    registry = read("onboarding-registry")
+    _directory_check(directory, registry)
     owners = {}
     for issuer in read("fundamentals-esef-v1")["companies"]:
         lei = issuer["issuerLei"]
