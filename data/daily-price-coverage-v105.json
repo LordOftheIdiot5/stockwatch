@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-29T00:54:55+00:00",
+  "generated": "2026-12-29T04:15:38+00:00",
   "comparisonDate": "2026-12-28",
   "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
   "comparisonMethod": "Venue majority at scan time with limited December 2026 and January 2027 cash market exceptions. Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading. The comparison date is an estimate, not a certified close.",
@@ -10,7 +10,7 @@
     "scanner": 178,
     "scannerInBaseline": 139,
     "onboardingExcluded": 39,
-    "scannerRetained": 128,
+    "scannerRetained": 127,
     "scannerUnavailable": 5,
     "gridAdditions": 21,
     "expandedDirectory": 560
@@ -19,7 +19,7 @@
     "listings": 500,
     "datedPrice": 152,
     "missingPrice": 348,
-    "targetDatedPrice": 147,
+    "targetDatedPrice": 146,
     "olderDatedPrice": 5,
     "monitored": 139,
     "monitoredComparableHeuristic": 19,
@@ -264,7 +264,7 @@
       "target": 0,
       "registry": 0,
       "datedPrice": 1,
-      "targetDatedPrice": 1,
+      "targetDatedPrice": 0,
       "olderDatedPrice": 0,
       "missingPrice": 0,
       "pairOnly": 0,
@@ -371,7 +371,7 @@
   "notice": "A dated price is not proof of an exchange-certified daily close or rights to archive/re-distribute quotes. A/B pair references are not full historical series. Counts here do not alter the existing heatmap, fast price scanner, prices or charts.",
   "directory": {
     "generation": 52,
-    "scannedAt": "2026-12-29T00:54:55+00:00",
+    "scannedAt": "2026-12-29T04:15:38+00:00",
     "baseline": 500,
     "gridAdded": 21,
     "onboarded": 39,
@@ -384,40 +384,40 @@
     "listings": 560,
     "dated": 548,
     "missing": 12,
-    "retained": 443,
-    "intradaySelected": 3,
+    "retained": 444,
+    "intradaySelected": 8,
     "scanMissing": 5,
     "scanSelected": 173,
-    "scanRetained": 128,
+    "scanRetained": 127,
     "otherSelected": 375,
-    "otherRetained": 315,
+    "otherRetained": 317,
     "filledElsewhere": 2,
     "sources": {
       "Scan": 173,
       "TMX Money": 3,
-      "Cboe Europe": 319,
+      "Cboe Europe": 298,
       "Naver Finance": 6,
       "Tiingo": 7,
       "NSE": 1,
       "Zagreb Stock Exchange": 3,
+      "EODHD": 28,
       "Share class": 8,
-      "Euronext": 13,
-      "EODHD": 15
+      "Euronext": 21
     },
     "dates": {
-      "2026-12-29": 3,
-      "2026-12-28": 207,
+      "2026-12-29": 8,
+      "2026-12-28": 228,
       "2026-12-24": 22,
       "2026-11-19": 1,
-      "2026-12-23": 290,
-      "2026-12-21": 2,
-      "2026-12-22": 22,
+      "2026-12-23": 277,
+      "2026-12-21": 1,
+      "2026-12-22": 10,
       "2026-12-17": 1
     },
     "sourceDates": {
       "Scan": {
-        "2026-12-29": 3,
-        "2026-12-28": 162,
+        "2026-12-29": 8,
+        "2026-12-28": 157,
         "2026-12-24": 4,
         "2026-11-19": 1,
         "2026-12-23": 3
@@ -426,10 +426,10 @@
         "2026-12-24": 3
       },
       "Cboe Europe": {
-        "2026-12-23": 279,
-        "2026-12-21": 2,
+        "2026-12-23": 271,
+        "2026-12-21": 1,
         "2026-12-24": 15,
-        "2026-12-22": 22,
+        "2026-12-22": 10,
         "2026-12-17": 1
       },
       "Naver Finance": {
@@ -444,15 +444,14 @@
       "Zagreb Stock Exchange": {
         "2026-12-23": 3
       },
+      "EODHD": {
+        "2026-12-28": 28
+      },
       "Share class": {
         "2026-12-28": 8
       },
       "Euronext": {
-        "2026-12-28": 13
-      },
-      "EODHD": {
-        "2026-12-28": 10,
-        "2026-12-23": 5
+        "2026-12-28": 21
       }
     },
     "status": "reconciled",
