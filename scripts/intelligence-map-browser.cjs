@@ -10,6 +10,56 @@
 const {chromium} = require("playwright"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path");
 const BASE = (process.argv[2] || "http://127.0.0.1:8768").replace(/\/$/, ""), SHOTS = process.argv[3] || "";
 const SECTIONS = ["today", "news", "heatmap", "filings", "economy", "data"];
+async function checkEarlySearch(page, url, clear) {
+  // The input is usable while live.js is still loading the company data and renderer.
+  const script = "**/intelligence-map/map.js*";
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route(script, async route => { await gate; await route.continue(); }, {times: 1});
+  const request = page.waitForRequest(script);
+  const loading = page.goto(url, {waitUntil: "load"});
+  const frame = (await request).frame();
+  const input = frame.locator("#search");
+  const results = frame.locator("#results");
+  try {
+    await input.fill("SK hynix");
+    if (clear) await input.fill("");
+    else await input.evaluate(el => el.setSelectionRange(1, 4));
+  } finally {
+    release();
+  }
+  await loading;
+  await frame.waitForFunction(() => window.NORDL_MAP_READY === true);
+  const query = clear ? "" : "SK hynix";
+  assert.equal(await input.inputValue(), query);
+  assert.ok(await input.evaluate(el => el === document.activeElement));
+  assert.equal(new URL(frame.url()).searchParams.has("company"), false);
+  if (clear) {
+    assert.ok(await results.isHidden());
+    assert.equal(await results.locator("[data-select]").count(), 0);
+    return;
+  }
+  assert.deepEqual(await input.evaluate(el => [el.selectionStart, el.selectionEnd]), [1, 4]);
+  assert.ok(await results.isVisible(), "Search entered before map startup was lost");
+  const match = results.locator("[data-select]");
+  assert.equal(await match.count(), 1);
+  assert.match(await match.innerText(), /SK hynix/);
+  const id = await match.getAttribute("data-select");
+  await input.press("Escape");
+  assert.ok(await results.isHidden());
+  assert.equal(await input.inputValue(), query);
+  assert.equal(await match.count(), 1);
+  const initial = await frame.evaluate(() => state.selected);
+  assert.notEqual(initial, id);
+  await input.press("Enter");
+  assert.equal(await frame.evaluate(() => state.selected), initial, "Enter opened a hidden result");
+  await input.fill("hynix");
+  assert.ok(await results.isVisible());
+  await input.press("Enter");
+  assert.equal(await frame.evaluate(() => state.selected), id);
+  assert.ok(await results.isHidden());
+}
+
 async function mapPage(browser,options) {
   const page=await browser.newPage({...options,serviceWorkers:'block'});
   if(process.env.MAP_OFFLINE==='1') {
@@ -37,9 +87,9 @@ async function mapPage(browser,options) {
       const page = await mapPage(browser,{viewport: {width, height: 900}}), errors = [];
       page.on("pageerror", e => errors.push(String(e)));
       await trading(page);
-      await page.goto(BASE + "/", {waitUntil: "load"});
+      await checkEarlySearch(page, BASE + "/", false);
       await page.evaluate(() => { try { localStorage.removeItem("sw2-map-view"); } catch (e) {} });
-      await page.goto(BASE + "/", {waitUntil: "load"});
+      await checkEarlySearch(page, BASE + "/", true);
       assert.equal(await page.locator("#sw2-globe").isVisible(), true, "globe is the default view");
       const frame = page.frameLocator("#sw2-globe-frame");
       await frame.locator("canvas:visible, svg#map:visible").first().waitFor({timeout: 30000});
@@ -71,7 +121,7 @@ async function mapPage(browser,options) {
       const map = await mapPage(browser,{viewport: {width, height: 900}}), mapErrors = [];
       map.on("pageerror", e => mapErrors.push(String(e)));
       await trading(map);
-      await map.goto(BASE + "/intelligence-map/", {waitUntil: "load"});
+      for (const clear of [false, true]) await checkEarlySearch(map, BASE + "/intelligence-map/", clear);
       await map.waitForFunction(() => window.NORDL_MAP_READY === true && document.querySelector(".nordl-live-note"), null, {timeout: 30000});
       await map.waitForTimeout(800);
       const lost = await map.evaluate(() => window.NORDL_UNPLACED);
@@ -93,7 +143,7 @@ async function mapPage(browser,options) {
 
       assert.deepEqual(errors, [], "Today page errors");
       assert.deepEqual(mapErrors, [], "map page errors");
-      out.push({width, ...layout, movesDots: dots, newest: newest.name, mapFound: found, otherMenu});
+      out.push({width, earlySearch: "passed (home and map, filled and cleared)", ...layout, movesDots: dots, newest: newest.name, mapFound: found, otherMenu});
 
       assert.equal(await frame.locator('#issuerSites').count(),0);
       assert.ok(await frame.locator('body').evaluate(()=>!performance.getEntriesByType('resource').some(e=>e.name.includes('company-economic-segments'))));
