@@ -3,7 +3,7 @@
  "source": "Euronext",
  "sourceUrl": "https://live.euronext.com/",
  "notice": "Official closing price from Euronext for the date shown (source: Euronext). Collected once a day for missing or overdue listings. Not a live quote.",
- "generated": "2026-12-29T17:36:14Z",
+ "generated": "2026-12-29T22:48:22Z",
  "session": "2026-12-29",
  "rows": [
   {
@@ -21,7 +21,8 @@
     "date": "2026-12-28",
     "close": 191.8
    },
-   "changePct": 2.4
+   "changePct": 2.4,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG000CHFBZ9",
@@ -38,7 +39,8 @@
     "date": "2026-12-28",
     "close": 26.2
    },
-   "changePct": -3.05
+   "changePct": -3.05,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG000LW1W12",
@@ -55,7 +57,8 @@
     "date": "2026-12-28",
     "close": 32.1
    },
-   "changePct": 1.56
+   "changePct": 1.56,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG00BVLQCB7",
@@ -72,7 +75,8 @@
     "date": "2026-12-28",
     "close": 139.98
    },
-   "changePct": 0.01
+   "changePct": 0.01,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG00HJ3SKM6",
@@ -89,7 +93,8 @@
     "date": "2026-12-28",
     "close": 11.6
    },
-   "changePct": 0.86
+   "changePct": 0.86,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG00XNPBYR0",
@@ -106,7 +111,8 @@
     "date": "2026-12-28",
     "close": 12.75
    },
-   "changePct": -0.39
+   "changePct": -0.39,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG00Z431YY8",
@@ -123,7 +129,8 @@
     "date": "2026-12-28",
     "close": 24.8
    },
-   "changePct": 1.21
+   "changePct": 1.21,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG01BYCXZY9",
@@ -140,11 +147,12 @@
     "date": "2026-12-28",
     "close": 7.54
    },
-   "changePct": 3.18
+   "changePct": 3.18,
+   "priceStatus": "retained"
   }
  ],
  "coverage": {
   "listings": 8,
-  "retained": 0
+  "retained": 8
  }
 }
