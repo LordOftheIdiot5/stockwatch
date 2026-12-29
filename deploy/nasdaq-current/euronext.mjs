@@ -168,7 +168,7 @@ async function recentReceipts(bucket, earliest, now) {
 
 async function osloReceipts(bucket, previous, now) {
   const keys = await recentReceipts(bucket, previous[0], now);
-  const archive = new Map();
+  const firstRead = new Map();
   const asOf = utcTime(new Date(now).toISOString());
   const queue = keys.values();
   async function scan() {
@@ -183,22 +183,26 @@ async function osloReceipts(bucket, previous, now) {
         validDigest(objectSha256) && objectKey === ARCHIVE + "OSL/" + objectSha256 + ".json");
       const observed = utcTime(retrievedAt);
       requirePaper(observed <= asOf);
-      const observedDay = localDay(Date.parse(observed), "XOSL");
-      const date = previous.findLast(d => d < observedDay);
-      if (!date) continue;
-      const prior = archive.get(date);
-      // Identical repeat reads retain the first known observation. A revised
-      // object for a session cannot replace an earlier receipt.
-      requirePaper(!prior || prior.objectSha256 === objectSha256);
+      // Keep the first verified acquisition of each immutable object across
+      // the whole window. A later download cannot move it to a new session.
+      const prior = firstRead.get(objectSha256);
       const first = prior && utcTime(prior.retrievedAt);
       if (!prior || observed < first || (observed === first && retrievedAt < prior.retrievedAt)) {
-        archive.set(date, receipt);
+        firstRead.set(objectSha256, receipt);
       }
     }
   }
   await Promise.all(Array.from({length:4}, scan));
-  requirePaper(archive.has(previous.at(-1)));
-  return archive;
+  const candidates = [];
+  for (const receipt of firstRead.values()) {
+    const observedDay = localDay(Date.parse(utcTime(receipt.retrievedAt)), "XOSL");
+    const date = previous.findLast(d => d < observedDay);
+    if (date) candidates.push({date, receipt});
+  }
+  // At most one distinct archive per reviewed session. Bound object reads
+  // even if every receipt points to a different object.
+  requirePaper(candidates.length > 0 && candidates.length <= previous.length);
+  return candidates;
 }
 
 function observation(row, date, sourceSha256, observedAt) {
@@ -224,8 +228,9 @@ async function paperSnapshot(env, now) {
   const archive = await osloReceipts(bucket, previous, now);
   const byId = new Map(Array.from(PAPER_IDS, ([listingId, isin]) => [listingId, {listingId, isin, observations:[]}]));
   const sources = new Set();
-  for (const date of previous.slice(-archive.size)) {
-    const {objectKey, objectSha256, retrievedAt} = archive.get(date);
+  const sessions = new Map();
+  for (const {date, receipt} of archive) {
+    const {objectKey, objectSha256, retrievedAt} = receipt;
     const data = await verifiedJson(bucket, objectKey, objectSha256, 512000);
     const {sourceSha256, records} = data;
     requirePaper(exactKeys(data, ["schemaVersion","source","sourceTerms","sourceSha256","sourceWindow",
@@ -234,18 +239,26 @@ async function paperSnapshot(env, now) {
       data.source === "Euronext" && data.sourceTerms === TERMS && data.sourceWindow === "PREVIOUS_TRADING_DAY" &&
       data.classification === KIND && data.officialClose === false && data.publicPublicationAllowed === false &&
       data.commercialExportAllowed === false && data.privateRetentionReviewed === true &&
-      validDigest(sourceSha256) && !sources.has(sourceSha256) &&
+      validDigest(sourceSha256) &&
       Array.isArray(records) && records.length > 0 && records.length <= 500);
-    sources.add(sourceSha256);
-    const seen = new Set();
+    const batch = new Map();
     for (const row of records) {
       if (!byId.has(row.listingId)) continue;
-      requirePaper(!seen.has(row.listingId));
-      seen.add(row.listingId);
-      byId.get(row.listingId).observations.push(observation(row, date, sourceSha256, retrievedAt));
+      requirePaper(!batch.has(row.listingId));
+      batch.set(row.listingId, observation(row, date, sourceSha256, retrievedAt));
     }
+    // A distinct object for an already verified day is still a revision.
+    requirePaper(!sessions.has(date) && !sources.has(sourceSha256));
+    sources.add(sourceSha256);
+    sessions.set(date, batch);
+  }
+  for (const date of previous.slice(-sessions.size)) {
+    const batch = sessions.get(date);
+    requirePaper(batch);
     for (const {listingId, observations} of byId.values()) {
-      requirePaper(!observations.length || seen.has(listingId));
+      const value = batch.get(listingId);
+      requirePaper(!observations.length || value);
+      if (value) observations.push(value);
     }
   }
   return {schemaVersion:1, source:"Euronext", mic:"XOSL", currency:"NOK", classification:KIND,
