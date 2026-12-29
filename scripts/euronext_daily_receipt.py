@@ -161,6 +161,10 @@ def main():
                "reviewed FIGI key conflict","reference identity changed","reference ISIN conflict",
                "no daily observations","market receipt count mismatch"}
         reason=str(exc) if type(exc) is ValueError and str(exc) in known else stage_failure(exc,"display")["reason"]
+        if current == "display_validation":
+            from euronext_free_display import ExpiredDisplayCandidates
+            if type(exc) is ExpiredDisplayCandidates:
+                reason = "all eligible trades expired; no current display publication"
         print("EURONEXT_DAILY_FAILED "+json.dumps({"stage":current,"reason":reason}),flush=True)
         raise SystemExit(1) from None
 

@@ -139,3 +139,20 @@ class DailyDiagnostics(unittest.TestCase):
             self.assertIn('"stage": "'+expected+'"',output.getvalue())
             self.assertNotIn("private-fixture",output.getvalue())
             self.assertEqual(store.call_count,int(expected=="private_storage"))
+
+
+    def test_expired_display_has_safe_failure_reason(self):
+        import io
+        from unittest.mock import patch
+        from contextlib import redirect_stdout
+        import euronext_daily_receipt as receipt
+        from euronext_free_display import ExpiredDisplayCandidates
+        def fail(stage):
+            stage("display_validation")
+            raise ExpiredDisplayCandidates(["private fixture"])
+        output = io.StringIO()
+        with patch.object(receipt, "daily", fail), redirect_stdout(output), self.assertRaises(SystemExit) as err:
+            receipt.main()
+        self.assertEqual(err.exception.code, 1)
+        self.assertIn("all eligible trades expired", output.getvalue())
+        self.assertNotIn("private fixture", output.getvalue())
