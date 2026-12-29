@@ -100,6 +100,7 @@ async function mapPage(browser,options) {
       await checkIssuerFocus(map, BASE);
       await checkOperations(map);
       await checkRoles(map);
+      await checkNetwork(map);
       assert.deepEqual(mapErrors, [], "map interaction errors");
       await Promise.all([page.close(), map.close(), other.close()]);
     }
@@ -107,6 +108,7 @@ async function mapPage(browser,options) {
       const map=await mapPage(browser,{viewport:{width,height:820}}),errors=[];
       map.on('pageerror',e=>errors.push(String(e)));
       await checkIssuerFocus(map,BASE);
+      await checkNetwork(map);
       await checkOperations(map);
       assert.deepEqual(errors,[],'map interaction errors at '+width);
       out.push({width,issuerFocus:true});
@@ -263,6 +265,63 @@ async function checkRoles(page) {
   await page.locator('#mapLoadNotice button').click();
   await page.waitForFunction(()=>window.NORDL_MAP_READY===true&&!document.getElementById('mapLoadNotice'));
   console.log('MAP_ROLES_AND_RETRY',width,'ok');
+}
+
+async function checkNetwork(page) {
+  const width=page.viewportSize().width;
+  async function visit(id){
+    await page.goto(BASE+'/intelligence-map/?company='+encodeURIComponent(id));
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+    await page.locator('#cnOpen').press('Enter');
+    await page.locator('#cnTitle').waitFor();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'network exceeds viewport');
+  }
+  await visit('listing:XNAS:NVDA');
+  assert.match(await page.locator('#cnTitle').innerText(),/NVIDIA/);
+  const evidence=page.locator('#cnBody .cn-edge a[href^="https://"]');
+  assert.ok(await evidence.count()>0);
+  const peerCount=new Set(await page.locator('#cnBody [data-peer]').evaluateAll(rows=>rows.map(r=>r.dataset.peer))).size;
+  assert.ok((await page.locator('#cnSummary').innerText()).includes(peerCount+' counterparties'));
+  assert.equal(await evidence.count(),await page.locator('#detail .edgecard').count());
+  if(SHOTS)await page.screenshot({path:path.join(SHOTS,'network-'+width+'.png')});
+  await page.selectOption('#cnDirection','incoming');
+  assert.equal(await page.locator('#edgeDirection').inputValue(),'incoming');
+  assert.equal(await page.locator('#cnBody .cn-lane:last-child .cn-edge').count(),0);
+  await page.selectOption('#cnRole','suppliers');
+  assert.equal(await page.locator('#issuerRole').inputValue(),'suppliers');
+  assert.match(await page.locator('#cnBody').innerText(),/conditional commitment/i);
+  await page.locator('#cnReset').press('Enter');
+  await page.locator('#cnBody [data-peer="graph:micron"]').first().press('Enter');
+  assert.match(await page.locator('#cnTitle').innerText(),/Micron/);
+  assert.equal(await page.locator('#detail a[href*="company-preview"]').count(),0);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'cnTitle');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#cnBody').isVisible(),false);
+  assert.equal(await page.evaluate(()=>state.selected),'graph:micron');
+  await visit('NHY.OL');
+  assert.match(await page.locator('.cn-group').innerText(),/Hydro Energi AS/);
+  assert.match(await page.locator('.cn-group').innerText(),/2025-12-31/);
+  await page.locator('#cnReturn').click();
+  assert.equal(await page.evaluate(()=>state.selected),'NHY.OL');
+  await visit(await page.evaluate(()=>entities.investor.key));
+  const history=await page.locator('#cnBody').innerText();
+  assert.match(history,/2026-09-30/);
+  assert.match(history,/2026-10-16/);
+  const url='**/data/company-relationships.json*';
+  const doc=await (await page.request.get(BASE+'/data/company-relationships.json')).json();
+  for(const blocked of [{status:'rejected'},{status:'unknown'},{requiresReview:true},null]){
+    await page.route(url,r=>{
+      if(!blocked)return r.abort();
+      const json=structuredClone(doc);
+      Object.assign(json.relationships[0],blocked,{subject:'Must remain hidden'});
+      return r.fulfill({json});
+    });
+    await visit('listing:XNAS:NVDA');
+    assert.match(await page.locator('#cnBody').innerText(),/Updated disclosures unavailable/);
+    assert.doesNotMatch(await page.locator('body').textContent(),/Must remain hidden/);
+    await page.unroute(url);
+  }
+  console.log('MAP12_NETWORK',width,'ok');
 }
 
 async function checkIssuerFocus(page,root) {

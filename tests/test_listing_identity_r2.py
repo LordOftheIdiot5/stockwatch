@@ -26,6 +26,98 @@ class Tests(unittest.TestCase):
         self.assertTrue(a["readbackVerified"]);self.assertEqual(b["storageStatus"],"already_present");self.assertEqual(len(c.data),3)
 
 
+class IdentityCandidates(unittest.TestCase):
+    def setUp(self):
+        import listing_identity_r2 as r
+        self.r = r
+        self.alt = "registry:XSTO:ALT"
+        listed = dict(id="A", kind="listed", listingIds=["A", self.alt], aliases=[R["isin"]])
+        private = dict(id="B", kind="unlisted", members=["entity:NO:917082308"], country="NO")
+        coverage = dict(total=2, listed=1, unlisted=1, generation=9)
+        self.directory = dict(companies=[listed, private], coverage=coverage,
+                              generation=9, payloadHash="a"*64)
+        self.registry = dict(companyCoverage=coverage, signed=True, generation=9, payloadHash="a"*64)
+        claim = dict(isin=R["isin"], listingIds=[self.alt], leis=[R["lei"]], status="matched")
+        self.docs = dict(classes=[dict(anchor="A", alias=self.alt)],
+                         listings=[dict(id=self.alt, isin=R["isin"], mic="XSTO", identityStatus="isin_and_mic")],
+                         gleif=dict(source="ANNA/GLEIF", sourceDate="2026-12-25", records=[claim]),
+                         esef=dict(asOf="2026-12-25", companies=[], dataset="esef-annual-fundamentals",
+                                   source="https://filings.xbrl.org/"))
+
+    def review(self, pins=None):
+        if pins is None:
+            pins = {k:self.r.sha(self.r.encode(v)) for k,v in self.docs.items()}
+        return self.r.issuer_candidates(self.directory, self.registry, self.docs, pins, "2026-12-29")
+
+    def test_scoped_secondary_and_registry(self):
+        result = self.review()
+        self.assertFalse(result["publicPublication"])
+        self.assertEqual(result["rows"]["A"]["candidateLei"], R["lei"])
+        self.assertEqual(result["rows"]["B"]["registryKey"], "RA000472:917082308")
+        self.assertTrue(all(row["reviewRequired"] for row in result["rows"].values()))
+
+    def test_ambiguous_class_and_duplicate_claim(self):
+        self.docs["classes"] *= 2
+        self.assertNotIn("candidateLei", self.review()["rows"]["A"])
+        self.docs["classes"].pop()
+        self.docs["gleif"]["records"] *= 2
+        self.assertNotIn("candidateLei", self.review()["rows"]["A"])
+
+    def test_conflict_cannot_be_resolved_by_source_order(self):
+        self.docs["esef"]["companies"] = [dict(listingIds=["A"], issuerLei="549300N1SDN71ZZ8BO45",
+                                                identityMatch="exact_isin_mic_figi_to_lei_unreviewed")]
+        row = self.review()["rows"]["A"]
+        self.assertEqual(row["status"], "conflict")
+        self.assertNotIn("candidateLei", row)
+
+    def test_empty_mapping_does_not_contradict_a_filing(self):
+        self.docs["gleif"]["records"][0].update(status="unmatched", leis=[])
+        claim = dict(listingIds=["A"], issuerLei=R["lei"], identityMatch="exact_isin_mic_figi_to_lei_unreviewed")
+        self.docs["esef"]["companies"] = [claim]
+        self.assertEqual(self.review()["rows"]["A"]["candidateLei"], R["lei"])
+        claim["identityMatch"] = "name_only"
+        self.assertNotIn("candidateLei", self.review()["rows"]["A"])
+
+    def test_restricted_inputs_and_class_collision(self):
+        self.docs["gleif"]["records"][0]["listingIds"].append("A")
+        self.assertNotIn("candidateLei", self.review()["rows"]["A"])
+        self.docs["esef"]["private"] = True
+        with self.assertRaises(ValueError):
+            self.review()
+        del self.docs["esef"]["private"]
+        self.docs["esef"]["source"] = "other"
+        with self.assertRaises(ValueError):
+            self.review()
+
+    def test_wrong_class_and_authority(self):
+        self.docs["gleif"]["records"][0]["listingIds"] = ["A"]
+        self.directory["companies"][1]["country"] = "SE"
+        rows = self.review()["rows"]
+        self.assertNotIn("candidateLei", rows["A"])
+        self.assertNotIn("registryKey", rows["B"])
+
+    def test_incomplete_inputs(self):
+        self.docs.pop("gleif")
+        self.directory["companies"][1].update(members=[], name="Bane NOR SF")
+        out = self.review()
+        self.assertIn("gleif", out["missing"])
+        self.assertTrue(all(r["status"] == "unresolved" for r in out["rows"].values()))
+
+    def test_reject_mutation_or_generation_drift(self):
+        with self.assertRaises(ValueError):
+            self.review({"gleif":"a"*64})
+        self.registry["generation"] += 1
+        with self.assertRaises(ValueError):
+            self.review()
+
+    def test_invalid_or_stale_lei(self):
+        self.docs["gleif"]["records"][0]["leis"] = ["0"*20]
+        self.assertNotIn("candidateLei", self.review()["rows"]["A"])
+        self.docs["gleif"]["sourceDate"] = "2024-01-01"
+        with self.assertRaises(ValueError):
+            self.review()
+
+
 class ReviewStore:
     def __init__(self):
         self.items = {}

@@ -433,6 +433,125 @@ def commercial_snapshot(directory, listings, data, as_of):
                 reviewLeads=len(urls), issuersWithLeads=sum(map(bool, leads.values())), **counts), leads
 
 
+def _register_bindings(rows, roster):
+    """Require an unambiguous identity layer even for a zero-result review."""
+    from relationship_discovery import _registry_key, _register_lei
+
+    common = {"public", "checkedOn", "validUntil"}
+    entities, registry = {}, {}
+    for row in rows["entities"]:
+        lei = row["lei"]
+        if (not _register_lei(lei) or row.get("active") is not True or row.get("status") != "ISSUED"
+                or row.keys() - common - {"lei", "registry", "status", "active"}
+                or entities.setdefault(lei, row) != row):
+            return False
+        if "registry" in row:
+            key = _registry_key(row["registry"])
+            if not key or registry.setdefault(key, lei) != lei:
+                return False
+
+    by_issuer, by_lei = {}, {}
+    for row in rows["matches"]:
+        issuer = row["issuer"]
+        lei = row.get("lei")
+        if "registry" in row:
+            resolved = registry.get(_registry_key(row["registry"]))
+            if not resolved or ("lei" in row and lei != resolved):
+                return False
+            lei = resolved
+        if (issuer not in roster or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_:.-]{0,127}", issuer)
+                or lei not in entities or row.get("reviewed") is not True
+                or row.keys() - common - {"issuer", "lei", "registry", "reviewed"}
+                or by_issuer.setdefault(issuer, lei) != lei or by_lei.setdefault(lei, issuer) != issuer):
+            return False
+    return bool(by_issuer)
+
+
+def register_snapshot(directory, batches, approved_digests, as_of):
+    """Pure offline projection. Pass private_inputs' directory and separately approved pins.
+
+    Each pin covers the entire normalized public batch (including its source,
+    revision, directory and dates) in canonical payload encoding. No retrieval,
+    persistence or publication. Missing inputs are not empty search results.
+    """
+    from relationship_discovery import register_review
+
+    generation, digest = directory["generation"], directory["payloadHash"]
+    ids = [c["id"] for c in directory["companies"]]
+    if (not dated(as_of) or type(generation) is not int or generation < 0
+            or not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest)
+            or not ids or any(not isinstance(k, str) or not k for k in ids)
+            or len(set(ids)) != len(ids)):
+        raise ValueError("Invalid register review directory")
+    roster = set(ids)
+    sources = {name: {"status": "unavailable"} for name in ("register", "events")}
+    result = dict(schema=1, asOf=as_of, generation=generation, payloadHash=digest,
+                  publicPublication=False, reviewRequired=True, sources=sources, status="partial")
+
+    def read(name, source, fields):
+        batch = batches[name]
+        if (not isinstance(batch, dict) or set(batch) != {
+                "source", "revision", "generation", "payloadHash", "public", "checkedOn",
+                "validUntil", "counts", "rows"}
+                or batch["source"] != source or batch["public"] is not True
+                or type(batch["revision"]) is not int or batch["revision"] < 1
+                or type(batch["generation"]) is not int or batch["generation"] != generation
+                or batch["payloadHash"] != digest
+                or not dated(batch["checkedOn"]) or not dated(batch["validUntil"])
+                or not batch["checkedOn"] <= as_of < batch["validUntil"]
+                or (date.fromisoformat(as_of) - date.fromisoformat(batch["checkedOn"])).days > 30):
+            raise ValueError("Unusable review manifest")
+        pin = hashlib.sha256(payload(batch)).hexdigest()
+        rows, counts = batch["rows"], batch["counts"]
+        if (pin != approved_digests[name] or not isinstance(rows, dict)
+                or not isinstance(counts, dict) or set(rows) != fields or set(counts) != fields):
+            raise ValueError("Unapproved review batch")
+        for field, items in rows.items():
+            if (not isinstance(items, list) or type(counts[field]) is not int
+                    or counts[field] != len(items)):
+                raise ValueError("Invalid review count")
+            for row in items:
+                if (not isinstance(row, dict) or row.get("public") is not True
+                        or not dated(row.get("checkedOn")) or not dated(row.get("validUntil"))
+                        or not row["checkedOn"] <= batch["checkedOn"]
+                        or (date.fromisoformat(as_of) - date.fromisoformat(row["checkedOn"])).days > 30
+                        or row["validUntil"] <= as_of):
+                    raise ValueError("Restricted or expired review row")
+        receipt = dict(source=source, revision=batch["revision"], sha256=pin, counts=counts.copy(),
+                       checkedOn=batch["checkedOn"], validUntil=batch["validUntil"], status="ok")
+        return rows, receipt
+
+    try:
+        rows, receipt = read("register", "GLEIF", {"entities", "matches", "relationships"})
+        if not _register_bindings(rows, roster):
+            return result
+        projection = register_review(**rows, events=[], as_of=as_of)
+    except (KeyError, ValueError, TypeError, OverflowError):
+        return result
+    result["accounting"] = projection["accounting"]
+    sources["register"] = receipt
+    receipt["pairs"] = len(result["accounting"])
+    retained = sum(len(pair["references"]) for pair in result["accounting"])
+    if retained != len({payload(row) for row in rows["relationships"]}):
+        receipt["status"] = "partial"
+
+    try:
+        cases, receipt = read("events", "Sentinel", {"events"})
+        # Never convert a register parent into a party to a case.
+        events = register_review(rows["entities"], rows["matches"], [], cases["events"],
+                                 as_of=as_of)["events"]
+    except (KeyError, ValueError, TypeError, OverflowError):
+        return result
+    result["events"] = events
+    sources["events"] = receipt
+    receipt["subjects"] = len(events)
+    if len(events) != len({payload(row) for row in cases["events"]}):
+        receipt["status"] = "partial"
+    if all(s["status"] == "ok" for s in sources.values()):
+        result["status"] = "inputs_checked"
+    return result
+
+
 def discover_private(client, root, today, fetch=discovery_fetch):
     import io
     from company_history import archive, research_backlog, retained_filings
