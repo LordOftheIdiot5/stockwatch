@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T09:07:31Z",
-  "latestScan": "2026-12-29T09:06:25+00:00",
+  "generated": "2026-12-29T09:12:00Z",
+  "latestScan": "2026-12-29T09:10:56+00:00",
   "scanAgeHours": 0.02,
   "contextAgeHours": 0.02,
   "priceFreshness": {
@@ -17,7 +17,7 @@
     "comparablePairs": 12,
     "reportedPairs": 12,
     "fromPriorSession": {
-      "equities": 148,
+      "equities": 149,
       "pairs": 12
     },
     "status": "degraded",
@@ -31,12 +31,12 @@
     "micProvided": 42,
     "micMissing": 136,
     "ageCalendarDays": {
-      "targetDate": 13,
+      "targetDate": 12,
       "oneDay": 0,
       "twoToThreeDays": 0,
       "fourToSevenDays": 0,
       "eightPlusDays": 1,
-      "unknownOrFuture": 159
+      "unknownOrFuture": 160
     },
     "byExchange": [
       {
@@ -445,12 +445,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 2,
+          "targetDate": 1,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 44
+          "unknownOrFuture": 45
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -814,13 +814,13 @@
       "counts": {
         "chartUnavailable": 5,
         "barBeforeTarget": 0,
-        "barOnTarget": 14,
-        "barAfterTarget": 159,
+        "barOnTarget": 13,
+        "barAfterTarget": 160,
         "invalidTimestamp": 0,
         "localDateDiffersUtc": 0,
         "localDateBeforeTarget": 0,
-        "localDateOnTarget": 14,
-        "localDateAfterTarget": 159,
+        "localDateOnTarget": 13,
+        "localDateAfterTarget": 160,
         "unknownExchangeTimezone": 0,
         "barOlderThanRetained": 0,
         "retainedTargetDateDespiteOlderBar": 0,
@@ -1166,13 +1166,13 @@
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 2,
-            "barAfterTarget": 44,
+            "barOnTarget": 1,
+            "barAfterTarget": 45,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 2,
-            "localDateAfterTarget": 44,
+            "localDateOnTarget": 1,
+            "localDateAfterTarget": 45,
             "unknownExchangeTimezone": 0,
             "barOlderThanRetained": 0,
             "retainedTargetDateDespiteOlderBar": 0,
@@ -1605,29 +1605,29 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 160.8,
+      "avgLatencyMs": 111.1,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-29T09:06:54+00:00",
-      "lastFailureAt": "2026-12-29T09:06:54+00:00"
+      "lastSuccessAt": "2026-12-29T09:11:16+00:00",
+      "lastFailureAt": "2026-12-29T09:11:16+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 507.7,
+      "avgLatencyMs": 802.9,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-29T09:06:56+00:00",
+      "lastSuccessAt": "2026-12-29T09:11:29+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1151.6,
+      "avgLatencyMs": 1155.3,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-29T09:06:57+00:00",
+      "lastSuccessAt": "2026-12-29T09:11:30+00:00",
       "lastFailureAt": null
     },
     "Google News": {
@@ -1643,9 +1643,9 @@
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1479.1,
+      "avgLatencyMs": 11659.4,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-29T09:06:56+00:00",
+      "lastSuccessAt": "2026-12-29T09:11:28+00:00",
       "lastFailureAt": null
     }
   },
