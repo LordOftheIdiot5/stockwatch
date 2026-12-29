@@ -1,23 +1,23 @@
 {
-  "generated": "2026-12-29T13:21:02Z",
-  "latestScan": "2026-12-29T13:20:20+00:00",
-  "scanAgeHours": 0.01,
-  "contextAgeHours": 0.01,
+  "generated": "2026-12-29T14:07:08Z",
+  "latestScan": "2026-12-29T14:06:08+00:00",
+  "scanAgeHours": 0.02,
+  "contextAgeHours": 0.02,
   "priceFreshness": {
     "comparisonDate": "2026-12-28",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 159,
+      "comparable": 157,
       "older": 1,
       "no_volume": 1,
-      "unconfirmed": 12,
+      "unconfirmed": 14,
       "unavailable": 5
     },
     "total": 178,
     "comparablePairs": 12,
     "reportedPairs": 12,
     "fromPriorSession": {
-      "equities": 149,
+      "equities": 147,
       "pairs": 12
     },
     "status": "degraded",
@@ -433,13 +433,13 @@
         "name": "Oslo",
         "tracked": 46,
         "priced": 46,
-        "reported": 46,
-        "retained": 0,
+        "reported": 45,
+        "retained": 1,
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
-          "comparable": 46,
-          "unconfirmed": 0,
+          "comparable": 45,
+          "unconfirmed": 1,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -511,13 +511,13 @@
         "name": "Stockholm",
         "tracked": 43,
         "priced": 43,
-        "reported": 42,
-        "retained": 1,
+        "reported": 41,
+        "retained": 2,
         "retainedTargetDate": 0,
         "micProvided": 4,
         "quality": {
-          "comparable": 42,
-          "unconfirmed": 0,
+          "comparable": 41,
+          "unconfirmed": 1,
           "older": 1,
           "no_volume": 0,
           "unavailable": 0
@@ -721,7 +721,8 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-28",
     "outcomes": {
-      "reported": 172,
+      "reported": 170,
+      "insufficient_history": 2,
       "currency_mismatch": 1,
       "no_usable_chart": 5
     },
@@ -772,7 +773,8 @@
         "no_usable_chart": 1
       },
       "Oslo": {
-        "reported": 46
+        "reported": 45,
+        "insufficient_history": 1
       },
       "Paris": {
         "reported": 10
@@ -781,7 +783,8 @@
         "reported": 2
       },
       "Stockholm": {
-        "reported": 42,
+        "reported": 41,
+        "insufficient_history": 1,
         "currency_mismatch": 1
       },
       "Swiss": {
@@ -1605,29 +1608,29 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 79.4,
+      "avgLatencyMs": 126.2,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-29T13:20:35+00:00",
-      "lastFailureAt": "2026-12-29T13:20:34+00:00"
+      "lastSuccessAt": "2026-12-29T14:06:32+00:00",
+      "lastFailureAt": "2026-12-29T14:06:31+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 409.5,
+      "avgLatencyMs": 563.6,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-29T13:20:37+00:00",
+      "lastSuccessAt": "2026-12-29T14:06:34+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 855.1,
+      "avgLatencyMs": 1217.2,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-29T13:20:38+00:00",
+      "lastSuccessAt": "2026-12-29T14:06:35+00:00",
       "lastFailureAt": null
     },
     "Google News": {
@@ -1643,22 +1646,22 @@
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1731.6,
+      "avgLatencyMs": 1850.7,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-29T13:20:36+00:00",
+      "lastSuccessAt": "2026-12-29T14:06:34+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 7214,
-    "relevant": 4583,
+    "total": 7213,
+    "relevant": 4582,
     "review": 2309,
     "duplicates": 405,
-    "issuerLinked": 571,
+    "issuerLinked": 570,
     "namedReferences": 4334,
     "withheldFromIssuerEvents": 2309,
     "identityTiers": {
-      "issuer_verified": 571,
+      "issuer_verified": 570,
       "named_reference": 4334,
       "review_candidate": 2309
     },
@@ -1682,7 +1685,7 @@
       "Contracts": 789,
       "Capital & ownership": 31,
       "Management": 290,
-      "General": 5044
+      "General": 5043
     }
   },
   "secFilings": {
