@@ -228,8 +228,12 @@
     for (const row of graph.entities) {
       if (!safe(row) || typeof row.id !== 'string' || !/^[a-z0-9-]+$/.test(row.id) || entities[row.id] ||
           typeof row.name !== 'string' || !row.name.trim()) return;
-      const matches = new Set([row.memberId, row.profileId, row.listingId, 'listing:'+row.listingId]
-        .map(k => ids.get(k)).filter(Boolean));
+      const references = [row.memberId, row.profileId, row.listingId];
+      // Expand only a complete MIC and listing code. Keep every hit for conflict detection.
+      if (typeof row.listingId === 'string' && /^[A-Z0-9]{4}:[A-Z0-9][A-Z0-9._-]*$/.test(row.listingId)) {
+        for (const prefix of ['listing:', 'grid:', 'ref:']) references.push(prefix + row.listingId);
+      }
+      const matches = new Set(references.map(k => ids.get(k)).filter(Boolean));
       if (matches.size > 1) return;
       const listing = [...matches][0] || null;
       if (listing && keys.has(listing)) return;

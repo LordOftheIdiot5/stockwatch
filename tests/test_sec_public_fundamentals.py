@@ -138,5 +138,31 @@ class SecPublicTests(unittest.TestCase):
         self.assertEqual(self.run_build(), [])
 
 
+    def test_stored_sec_index_exact_issuer_reconciliation(self):
+        import sec_companyfacts as facts
+        source = ROOT / "data/sec-companyfacts"
+        raw = json.loads((source / "index.json").read_text(encoding="utf-8"))
+        expected = {"0001045810": "NVDA", "0000080420": "grid:XNAS:POWL", "0000764065": "grid:XNYS:CLF",
+                    "0001551182": "grid:XNYS:ETN", "0001996810": "grid:XNYS:GEV", "0000048898": "grid:XNYS:HUBB",
+                    "0001050915": "grid:XNYS:PWR", "0001674101": "grid:XNYS:VRT"}
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            target=root/"data/sec-companyfacts"
+            target.mkdir(parents=True)
+            (root/"data/company-directory-v1.json").write_bytes((ROOT/"data/company-directory-v1.json").read_bytes())
+            for cik in expected:
+                path=cik+".json"
+                (target/path).write_bytes((source/path).read_bytes())
+            index=facts.with_grid_identity(ROOT, raw)
+            (target/"index.json").write_text(json.dumps(index),encoding="utf-8")
+            audit={}
+            result=sp.build(root,audit=audit)
+            self.assertEqual({item["issuerCik"]:item["listingIds"] for item in result["companies"]},
+                             {cik:[lid] for cik,lid in expected.items()})
+            self.assertEqual(set(audit),set(raw["issuers"]))
+            self.assertEqual({cik for cik,reason in audit.items() if reason=="no_unique_directory_match"},
+                             set(raw["issuers"])-set(expected))
+            self.assertEqual(len(audit)-len(expected),48)
+
 if __name__ == "__main__":
     unittest.main()

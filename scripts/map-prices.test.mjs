@@ -177,6 +177,39 @@ test("reject stale, mismatched, duplicate and disabled membership before using a
     assert.ok(!r.ids.includes("unlisted:example"));
   }
 });
+test("connect only unique exact venue and listing references to the reviewed graph", async () => {
+  const snapshot = await run(example([]));
+  const read = async (changes, listings = ["grid:XNYS:VRT"]) => {
+    const files = sampleDirectory(), d = files["company-directory-v1.json"];
+    for (const id of listings) {
+      d.companies.push({id, name:"Vertiv", kind:"listed", listingIds:[id], members:[]});
+      d.coverage.total++;
+      d.coverage.listed++;
+    }
+    const entities = Object.values(snapshot.entities).map(({id, name}) =>
+      id === "vertiv" ? {id, name, ...changes} : {id, name});
+    files["company-relationships.json"] = {schemaVersion:1, compiledOn:"2026-12-16", entities,
+      relationships:[{id:"one",from:"vertiv",to:"nvidia",type:"partnership",subject:"Collaboration",
+        status:"announced_collaboration",evidenceStatus:"issuer_disclosed",actualCashFlow:false,
+        sourceLocator:"Test",sourceUrl:"https://example.org/disclosure",
+        disclosedOn:"2025-10-13",reviewedOn:"2026-12-16"}]};
+    return run(files);
+  };
+  const listingId = "XNYS:VRT";
+  for (const prefix of ["grid:", "ref:"]) {
+    const r = await read({listingId}, [prefix+listingId]);
+    assert.equal(r.entities.vertiv.listing, prefix+listingId);
+    assert.equal(r.entities.micron.listing, null);
+    assert.equal(r.edges.length, 1);
+  }
+  for (const other of [undefined, "VRT", "XNAS:VRT", "XNYS:VRTB"]) {
+    assert.equal((await read({listingId:other})).entities.vertiv.listing, null);
+  }
+  assert.equal((await read({listingId, profileId:"NET"})).compiled, undefined);
+  assert.equal((await read({listingId}, ["grid:"+listingId, "ref:"+listingId])).compiled, undefined);
+  assert.equal((await read({listingId}, [listingId, "grid:"+listingId])).compiled, undefined);
+});
+
 test("private, unreviewed and invalid evidence never enters the public dataset",async()=>{
   const graph=await run(example([]));
   const entities=Object.values(graph.entities);

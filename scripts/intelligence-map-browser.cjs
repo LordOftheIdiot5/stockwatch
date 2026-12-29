@@ -147,6 +147,7 @@ async function mapPage(browser,options) {
 
       assert.equal(await frame.locator('#issuerSites').count(),0);
       assert.ok(await frame.locator('body').evaluate(()=>!performance.getEntriesByType('resource').some(e=>e.name.includes('company-economic-segments'))));
+      await checkVertiv(map, BASE);
       await checkIssuerFocus(map, BASE);
       await checkOperations(map);
       await checkRoles(map);
@@ -315,6 +316,47 @@ async function checkRoles(page) {
   await page.locator('#mapLoadNotice button').click();
   await page.waitForFunction(()=>window.NORDL_MAP_READY===true&&!document.getElementById('mapLoadNotice'));
   console.log('MAP_ROLES_AND_RETRY',width,'ok');
+}
+
+async function checkVertiv(page, root) {
+  const listing = "grid:XNYS:VRT";
+  const url = new URL("/intelligence-map/", root);
+  url.searchParams.set("company", listing);
+  await page.goto(url.href);
+  await page.waitForFunction(() => window.NORDL_MAP_READY === true);
+  assert.equal(await page.evaluate(() => state.selected), listing);
+  const profile = new URL(await page.locator('#detail a[href*="company-preview"]').evaluate(a => a.href));
+  assert.equal(profile.origin, "https://stocks.nordl.dev");
+  assert.equal(profile.searchParams.get("id"), listing);
+  await page.locator("#cnOpen").press("Enter");
+  const cards = page.locator("#cnBody .cn-edge");
+  assert.equal(await cards.count(), 2);
+  assert.equal(new Set(await cards.locator(".cn-source").evaluateAll(links => links.map(a => a.href))).size, 2);
+  for (const [key, peer, direction, date, reviewed, host] of [
+    ["infineon-vertiv-power", /Infineon/, /incoming/i, "2026-11-04", "2026-11-18", "www.vertiv.com"],
+    ["vertiv-to-nvidia-2025-10-13", /NVIDIA/, /outgoing/i, "2025-10-13", "2026-12-16", "developer.nvidia.com"]
+  ]) {
+    const card = cards.filter({has:page.locator('.cn-link[href*="disclosure='+key+'"]')});
+    assert.match(await card.locator("[data-peer]").innerText(), peer);
+    assert.match(await card.locator("..").locator("h3").innerText(), direction);
+    assert.ok((await card.innerText()).includes("Disclosed "+date));
+    assert.ok((await card.innerText()).includes("Reviewed "+reviewed));
+    const source = await card.locator(".cn-source").getAttribute("href");
+    assert.equal(new URL(source).hostname, host);
+    const local = new URL(await card.locator(".cn-link").evaluate(a => a.href));
+    assert.equal(local.searchParams.get("company"), listing);
+    assert.equal(new URL(await card.locator(".cn-cross").getAttribute("href")).search, local.search);
+    local.searchParams.set("company", "graph:vertiv");
+    await page.goto(local.href);
+    for (const reload of [false, true]) {
+      if (reload) await page.reload();
+      await page.waitForFunction(() => window.NORDL_MAP_READY === true);
+      assert.equal(await page.evaluate(() => state.selected), listing);
+      assert.equal(await card.getAttribute("aria-current"), "true");
+      assert.equal(await card.locator(".cn-source").getAttribute("href"), source);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+  }
 }
 
 async function checkNetwork(page) {

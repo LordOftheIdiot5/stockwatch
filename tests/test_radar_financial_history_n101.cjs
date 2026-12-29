@@ -43,4 +43,13 @@ assert.equal(run([eps,f("Revenues",1,{filed:"2026-03-01",accession:"0001045810-2
 const quarter=run([{...eps,start:"2025-10-01",value:-0.25},assets],"quarter")[0];
 assert.equal(quarter.dilutedEps,-0.25);
 assert.equal(quarter.balance.Assets,25);
+const grid="grid:XNYS:GEV", gev="0001996810";
+const gridCo={kind:"listed",listingIds:[grid],members:[]};
+const base={...meta,path:"data/sec-companyfacts/"+gev+".json",listingIds:["XNYS:GEV"]};
+const gridIndex=row=>({schemaVersion:1,issuers:{[gev]:row}});
+assert.equal(find(gridIndex(base),gridCo,grid),null);
+const both=gridIndex({...base,listingIds:[...base.listingIds,grid]});
+assert.equal(find(both,gridCo,grid,[{listingIds:[grid],issuerCik:gev}]).cik,gev);
+assert.equal(find(both,gridCo,grid,[{listingIds:[grid],issuerCik:cik}]),null);
+assert.equal(find(both,{...gridCo,listingIds:["other:XNYS:GEV"]},"other:XNYS:GEV"),null);
 console.log("N101 history and issuer checks passed");

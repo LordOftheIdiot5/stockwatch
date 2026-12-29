@@ -130,6 +130,108 @@ def discover(graph,items):
         if key not in candidates or row["newsId"]<candidates[key]["newsId"]:candidates[key]=row
     return sorted(candidates.values(),key=lambda x:(x["published"],x["id"]))
 
+def private_pair_review(graph, review, as_of):
+    """Group unreviewed leads privately. Pairs have no direction or inferred terms.
+
+    Caller supplies a retained, permitted review snapshot, never raw news.
+    This helper is deliberately separate from run() and public output.
+    """
+    from collections import defaultdict
+
+    def timestamp(value):
+        if not isinstance(value, str):
+            return None
+        try:
+            stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            return stamp.astimezone(timezone.utc) if stamp.tzinfo else None
+        except (ValueError, OverflowError):
+            return None
+
+    def held(row):
+        holds = ("restricted", "private", "revoked", "blocked", "ambiguous",
+                 "duplicateOf", "withheld", "reviewRequired", "held", "reviewOnly", "candidate")
+        return (any(row.get(k) for k in holds) or "rights" in row or
+                any(k in row and row[k] is not True for k in ("eligible", "permitted", "allowed")))
+
+    def source_key(url):
+        # Fragments and hostname case cannot create separate supporting documents.
+        parts = urlsplit(url)
+        return parts._replace(netloc=parts.netloc.lower().removesuffix(":443"), fragment="").geturl()
+
+    if not isinstance(review, dict) or not isinstance(graph, dict):
+        raise ValueError("Invalid review inputs")
+    cutoff = timestamp(as_of)
+    generated = timestamp(review.get("generated"))
+    if (not cutoff or not generated or generated > cutoff or review.get("schemaVersion") != 1
+            or not isinstance(review.get("candidates"), list) or held(review) or held(graph)):
+        raise ValueError("Invalid review snapshot")
+    entities = validate(graph)
+    if graph["compiledOn"] > generated.date().isoformat():
+        raise ValueError("Graph postdates review")
+    known = set()
+    excluded = set()
+    used = set()
+    for edge in graph["relationships"]:
+        key = tuple(sorted((edge["from"], edge["to"])))
+        (excluded if held(edge) else known).add(key)
+        used.add(source_key(edge["sourceUrl"]))
+
+    fields = {"id", "newsId", "entityIds", "issuerTicker", "candidateType", "published",
+              "sourceUrl", "status", "relationshipVerified", "amount"}
+    pairs = defaultdict(dict)
+    by_source = defaultdict(set)
+    by_item = defaultdict(set)
+    blocked_sources, blocked_items = set(), set()
+    for row in review["candidates"]:
+        if not isinstance(row, dict):
+            continue
+        if held(row) or set(row) - fields or row.get("status") != "review_required":
+            url, item = row.get("sourceUrl"), row.get("newsId")
+            if isinstance(url, str) and safe_url(url):
+                blocked_sources.add(source_key(url))
+            if isinstance(item, str) and item.strip():
+                blocked_items.add(item)
+    for row in review["candidates"]:
+        if (not isinstance(row, dict) or set(row) != fields or row["status"] != "review_required"
+                or row["candidateType"] != "co_mention" or row["relationshipVerified"] is not False
+                or row["amount"] is not None):
+            continue
+        ids, url, item = row["entityIds"], row["sourceUrl"], row["newsId"]
+        if (not isinstance(ids, list) or len(ids) != 2 or ids[0] == ids[1]
+                or any(not isinstance(k, str) or k not in entities or held(entities[k]) for k in ids)
+                or not isinstance(item, str) or not item.strip() or not isinstance(url, str)
+                or not safe_url(url) or "@" in urlsplit(url).netloc
+                or not isinstance(row["id"], str)
+                or (row["issuerTicker"] is not None and not isinstance(row["issuerTicker"], str))
+                or re.search(r"[\s\\]", url)):
+            continue
+        pair = tuple(sorted(ids))
+        stamp = timestamp(row["published"])
+        source = source_key(url)
+        if pair in excluded or not stamp or stamp > generated or source in used:
+            continue
+        identity = "|".join((url, "co_mention", *pair, str(row["issuerTicker"])))
+        if row["id"] != hashlib.sha256(identity.encode()).hexdigest():
+            continue
+        by_source[source].add(pair)
+        by_item[item].add((source, pair))
+        pairs[pair].setdefault(source, set()).add((item, row["id"]))
+
+    result = {"existingPairs": [], "unresolvedPairs": []}
+    for pair, sources in sorted(pairs.items()):
+        leads = []
+        for source, items in sources.items():
+            if (source in blocked_sources or len(by_source[source]) != 1 or
+                    any(item in blocked_items or len(by_item[item]) != 1 for item, _ in items)):
+                continue
+            leads.append(min(lead for _, lead in items))
+        if leads:
+            target = "existingPairs" if pair in known else "unresolvedPairs"
+            result[target].append({"entityIds": list(pair), "candidateIds": sorted(leads),
+                                   "sourceCount": len(leads)})
+    return result
+
+
 def archived_items(root):
     # Month partitions are the existing archive of record. Fall back to the
     # rolling news archive only when the partition index does not exist.
