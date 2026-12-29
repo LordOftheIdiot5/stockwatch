@@ -90,6 +90,27 @@ else (async()=>{
  await page.locator("#cp-filings [role=status]").filter({hasText:"unavailable"}).waitFor();
  assert.equal(await page.locator("#cp-filings select,#cp-filings table").count(),0);
  await page.unroute(docUrl);
+ const auditURL="**/data/history-coverage.json";
+ const capability=page.locator('[data-capability="Price history"]');
+ const series={ticker:"NVDA",mic:"XNAS",isin:"US67066G1040",source:"Fixture",sourceUrl:"https://example.org",licenseReference:"https://example.org/terms",
+  currency:"USD",adjustmentBasis:"raw",adjusted:false,first:"2025-11-03",last:"2025-11-04",observations:2};
+ for(const width of [320,1440]){
+   await page.setViewportSize({width,height:840});
+   for(const ticker of ["NVDA","OTHER"]){
+     await page.route(auditURL,r=>r.fulfill({json:{generated:new Date().toISOString(),
+       licensedEquityHistory:{series:1,status:"available",details:[{...series,ticker}]}}}));
+     await visit("company-preview.html?id=NVDA");
+     assert.equal(await capability.evaluate(n=>n.classList.contains("yes")),ticker==="NVDA");
+     const note=await page.locator("#cp-series").innerText();
+     if(ticker==="NVDA")assert.match(note,/2025-11-03.+2025-11-04/);
+     else assert.match(note,/No verified/);
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     await page.unroute(auditURL);
+   }
+   await visit("company-preview.html?id=unlisted%3A1x");
+   assert.match(await capability.innerText(),/N\/A/);
+   assert.equal(await page.locator("#cp-series").count(),0);
+ }
  assert.deepEqual(errors,[]);
  console.log("Financial history desktop and phone passed");
  if(process.argv.includes("--history-only"))return;
@@ -220,8 +241,8 @@ else (async()=>{
   for(const row of rows)for(const id of row.listingIds.length?row.listingIds:[row.id]){
     history.replaceState(null,"","?id="+encodeURIComponent(id));
     document.querySelector("#cp-view").replaceChildren();
-    await import("./sw2/company-v2.js?case="+encodeURIComponent(id));
-    for(let i=0;i<50&&!document.querySelector("#cp-save");i++)await new Promise(r=>setTimeout(r,10));
+    const profile=await import("./sw2/company-v2.js?case="+encodeURIComponent(id));
+    await profile.profileReady;
     const q=s=>document.querySelector(s),caps=[...document.querySelectorAll("[data-capability]")],button=q("#cp-save");
     const mapLink=q(".cp-globe");
     if(!mapLink||new URL(mapLink.href).searchParams.get("company")!==row.id)throw Error("wrong issuer map "+id);
