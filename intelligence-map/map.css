@@ -206,6 +206,8 @@ body.intel.nordl-simple .mapwrap.globe-mode{height:clamp(420px,55vh,700px)}
 .cn-lane h3,.cn-edge strong{color:var(--cyan);text-transform:capitalize}
 .cn-lane:last-child h3,.cn-lane:last-child strong{color:var(--gold)}
 .cn-edge{margin-top:10px;gap:4px}
+#cnSummary.cn-notice{color:var(--gold);font-weight:600;max-width:100%}
+.cn-edge[aria-current="true"]{border-color:var(--cyan);box-shadow:inset 4px 0 var(--cyan);scroll-margin-block:12px}
 .cn-edge button{justify-content:space-between;gap:8px;width:100%;font-weight:650;font-size:15px}
 .cn-edge button span{font-size:20px;color:var(--cyan)}
 .cn-group{border-top:1px solid var(--line);padding-top:12px;gap:3px}

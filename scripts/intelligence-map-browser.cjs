@@ -44,7 +44,7 @@ async function mapPage(browser,options) {
       const frame = page.frameLocator("#sw2-globe-frame");
       await frame.locator("canvas:visible, svg#map:visible").first().waitFor({timeout: 30000});
       await page.waitForFunction(() => { const f = document.getElementById("sw2-globe-frame"); return f && f.contentWindow && f.contentWindow.NORDL_PRICES_LIVE; }, null, {timeout: 20000});
-      await page.waitForTimeout(800);
+      await page.waitForFunction(()=>document.getElementById('sw2-globe-frame')?.contentWindow?.NORDL_MAP_READY===true);
       assert.equal(await frame.locator('#edgeCount').evaluate(node=>node.previousElementSibling.textContent),'Reported links');
       const layout = await page.evaluate(ids => {
         const f = document.getElementById("sw2-globe-frame"), w = f.contentWindow;
@@ -305,12 +305,42 @@ async function checkNetwork(page) {
     await follow(wrong);
     assert.equal(await current.count(),0);
     assert.equal(await page.locator('#cnSummary').innerText(),'Requested disclosure unavailable for this company.');
+    await page.locator('#cnOpen').press('Enter');
+    await page.evaluate(()=>render());
+    assert.equal(await current.count(),0);
+    assert.equal(await page.locator('#cnSummary').innerText(),'Requested disclosure unavailable for this company.');
+    await page.locator('#cnReturn').press('Enter');
+    assert.equal(await page.locator('#cnSummary').innerText(),'Requested disclosure unavailable for this company.');
   }
   await follow(local);
   assert.equal(await current.count(),1);
   assert.equal(await current.locator('.cn-source').getAttribute('href'),source);
   assert.ok(await current.evaluate(n=>document.activeElement===n));
   assert.equal(await page.locator('#cnOpen').getAttribute('aria-expanded'),'true');
+  const summary=page.locator('#cnSummary');
+  assert.equal(await summary.getAttribute('role'),'status');
+  for(const [control,value] of [['cnDirection','outgoing'],['cnRole','customers']]){
+    await page.selectOption('#'+control,value);
+    assert.equal(await page.evaluate(()=>document.activeElement.id),control);
+    await page.evaluate(()=>render());
+    assert.equal(await current.count(),0);
+    assert.match(await summary.innerText(),/hidden by filters/);
+    assert.equal(new URL(page.url()).search,local.search);
+    await page.locator('#cnReset').press('Enter');
+    assert.equal(await current.count(),1);
+    assert.ok(await current.evaluate(n=>document.activeElement===n));
+    assert.equal(await current.locator('.cn-source').getAttribute('href'),source);
+    assert.equal(await current.locator('.cn-link').evaluate(a=>a.href),local.href);
+    assert.equal(await current.locator('.cn-cross').getAttribute('href'),cross.href);
+    assert.match(await current.innerText(),/Disclosed 2026-02-25/);
+    assert.match(await current.innerText(),/Reviewed 2026-11-17/);
+    assert.match(await current.locator('..').locator('h3').innerText(),/incoming/i);
+    assert.doesNotMatch(await summary.innerText(),/hidden|unavailable/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  await page.keyboard.press('Escape');
+  await page.locator('#cnOpen').press('Enter');
+  assert.ok(await current.evaluate(n=>document.activeElement===n));
   await page.selectOption('#cnDirection','incoming');
   assert.equal(await page.locator('#edgeDirection').inputValue(),'incoming');
   assert.equal(await page.locator('#cnBody .cn-lane:last-child .cn-edge').count(),0);

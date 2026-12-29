@@ -104,13 +104,25 @@ def universe(root: Path = ROOT) -> list[dict]:
     return sorted(out, key=lambda c: c["id"])
 
 
+def _search_time(raw):
+    # Display dates in iso() are second-granularity. A shared deadline or
+    # a cross-process receipt must retain its full precision.
+    if isinstance(raw, str):
+        try:
+            stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        except ValueError:
+            pass
+        else:
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=timezone.utc)
+            return stamp.astimezone(timezone.utc)
+    normalized = iso(raw)  # includes HTTP dates
+    return datetime.fromisoformat(normalized.replace("Z", "+00:00")) if normalized else None
+
+
 def pending_until(raw, now):
-    stamp = iso(raw)
-    if stamp:
-        until = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-        if until > now:
-            return until
-    return None
+    until = _search_time(raw)
+    return until if until and until > now else None
 
 
 def retry_time(error, now, minimum):
@@ -174,6 +186,13 @@ def rotate_ids(ids, prior):
     return list(order)
 
 
+def repeated_backpressure(root):
+    """An unresolved series of N41 throttles affects the same RSS endpoint."""
+    prior = load(root / "data/unlisted-news-latest-n41.json", {}).get("provider", {})
+    failures = prior.get("failures")
+    return type(failures) is int and failures >= 2
+
+
 def first_queue(index):
     """Normal scan order is primary -> unlisted -> rotating. Yield after a throttle."""
     first = index.get("nextSearchQueue")
@@ -185,7 +204,7 @@ def primary_receipt_path():
     return marker.with_suffix(".primary.json") if marker else None
 
 
-def attach_search_progress(index, previous, root, gate):
+def attach_search_progress(index, previous, root, gate, *, rotated=False):
     """Join the three existing scan steps. A cooldown alone never consumes a turn."""
     path = primary_receipt_path()
     receipt = load(path, {}) if path else {}
@@ -197,16 +216,31 @@ def attach_search_progress(index, previous, root, gate):
                 index[key] = previous[key]
         return
     index["primarySearch"] = receipt
-    if receipt.get("throttled"):
-        first = "unlisted"
-    elif gate.until:
+    # The pause can end between processes. Prefer actual work in the
+    # latest step over the primary step's earlier view of the deadline.
+    # An interrupted optional step can leave yesterday's snapshot in place.
+    snapshot = load(root / "data/unlisted-news-latest-n41.json", {})
+    started = _search_time(receipt.get("at"))
+    observed = _search_time(snapshot.get("attemptedAt"))
+    unlisted = snapshot.get("provider", {})
+    attempts = unlisted.get("attempted")
+    tried = (started and observed and started <= observed
+             and type(attempts) is int and attempts > 0)
+    if first == "rotating" and index.get("listings") == 0:
         first = "primary"
-    elif receipt.get("status") != "cooldown":
-        unlisted = load(root / "data/unlisted-news-latest-n41.json", {}).get("provider", {})
-        if unlisted.get("attempted") and unlisted.get("resumeAfter") and first != "rotating":
-            first = "rotating"
-        else:
-            first = "primary"
+    elif (first == "unlisted" and started and observed and started <= observed
+          and attempts == 0 and unlisted.get("deferred") == 0):
+        first = "primary"
+    elif first == "unlisted" and not tried:
+        # A late rotating search cannot spend an interrupted unlisted turn.
+        first = "unlisted"
+    elif gate.until or rotated:
+        first = "primary"
+    elif tried:
+        first = "rotating" if unlisted.get("resumeAfter") else "primary"
+    elif receipt.get("throttled"):
+        first = "unlisted"
+    # With no attempts (cooldown or interrupted step), keep the turn.
     index["nextSearchQueue"] = first
 
 
@@ -1049,8 +1083,11 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     # consuming listing turns or suppressing independent exchange feeds.
     gate = NewsGate(now, clock)
     web_resume = shared_news_pause(root, now)
+    probing = repeated_backpressure(root)
     if web_resume:
         batch = []
+    elif probing:
+        batch = batch[:1]
     outcomes = {}
     print(f"News universe: {len(companies)} listings outside the hourly scan; searching {len(batch)} this run")
     feeds = fetch_feeds if isinstance(fetch_feeds, dict) else {"combined": fetch_feeds}
@@ -1069,7 +1106,11 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
     successes = sum(v["status"] != "retry" for v in providers.values())
     feed_status = ("retry" if not successes else "partial" if successes < len(providers)
                    else "received" if any(v["count"] for v in providers.values()) else "empty")
-    items = finish(feed_items + web_news(batch, fetch_web, now, workers=2, outcomes=outcomes, gate=gate))
+    # The rotating queue may be first after a shared pause. Probe serially
+    # so a new refusal stops the next scheduled web search immediately.
+    recovering = index.get("webResumeAfter") or first_queue(index) != "primary" or probing
+    items = finish(feed_items + web_news(batch, fetch_web, now, workers=1 if recovering else 2,
+                                        outcomes=outcomes, gate=gate))
     web_resume = gate.until or web_resume
     # Leave entirely skipped listings at the front without changing timestamps.
     batch = [c for c in batch if outcomes[c["id"]] != "deferred"]
@@ -1103,7 +1144,8 @@ def run(now: datetime | None = None, root: Path = ROOT, fetch_web=None, fetch_fe
              "checked": checked, "queries": queries, "exchangeFetch": feed_status, "exchangeSources": providers,
              "rotation": [key for key in order if key not in rotated] + [c["id"] for c in batch],
              "sources": ["Oslo NewsWeb", "MFN", "Google News RSS search"]}
-    attach_search_progress(index, previous_index, root, gate)
+    contacted = any(outcomes[key] != "needs_search_alias" for key in rotated)
+    attach_search_progress(index, previous_index, root, gate, rotated=contacted)
     if web_resume:
         index["webResumeAfter"] = web_resume.isoformat()
     if official:

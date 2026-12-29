@@ -415,6 +415,126 @@ class OfficialEvidenceTests(unittest.TestCase):
         self.assertNotIn("confidential",output.getvalue())
 
 
+    def test_backpressure_shares_capacity_without_losing_turns(self):
+        from unittest.mock import patch
+        import os, sources
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,
+                {"GITHUB_ACTIONS":"true","GITHUB_RUN_ID":"13","RUNNER_TEMP":d}):
+            root = repo(d)
+            prior = root / "data/unlisted-news-latest-n41.json"
+            prior.write_text(json.dumps({"provider":{"failures":6,"status":"queued"}}))
+            with patch.object(nu, "ROOT", root), patch.object(sources,"news",return_value=[]) as provider:
+                jobs = [("Issuer %d" % i, ["en"]) for i in range(90)]
+                sources.news_everywhere(jobs)
+                self.assertEqual(provider.call_count,1)
+                progress = nu.load(nu.primary_receipt_path(), {})
+                self.assertEqual(progress["deferred"],89)
+                exchanges = []
+                result = nu.run(NOW, root, web, lambda: exchanges.append("ok") or [])
+                self.assertEqual(len(result["batch"]),1)
+                self.assertEqual(exchanges,["ok"])
+                self.assertEqual(result["index"]["rotation"][-1:], result["batch"])
+
+    def test_interrupted_unlisted_run_keeps_turn_after_rotating_contact(self):
+        import os
+        from datetime import timedelta
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,
+                {"GITHUB_ACTIONS":"true","GITHUB_RUN_ID":"99","RUNNER_TEMP":d}):
+            root = repo(d)
+            index = root / "data/news-universe/index.json"
+            index.parent.mkdir(exist_ok=True)
+            index.write_text(json.dumps({"nextSearchQueue":"unlisted"}))
+            nu.primary_receipt_path().write_text(json.dumps({"at":NOW.isoformat(),"status":"queued","attempted":0}))
+            # The optional step stopped before replacing a prior job's failure.
+            stale = {"attemptedAt":(NOW-timedelta(hours=2)).isoformat(),
+                     "provider":{"attempted":1, "resumeAfter":(NOW-timedelta(hours=1)).isoformat()}}
+            (root/"data/unlisted-news-latest-n41.json").write_text(json.dumps(stale))
+            result = nu.run(NOW, root, web, feeds)
+            self.assertGreater(result["index"]["checkedOnce"], 0)
+            self.assertEqual(result["index"]["nextSearchQueue"],"unlisted")
+
+    def test_empty_recovery_queue_yields_to_primary(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d)
+            path = root/"receipt.json"
+            path.write_text(json.dumps({"at": NOW.isoformat(), "status":"queued"}))
+            (root/"data/unlisted-news-latest-n41.json").write_text(json.dumps({
+                "attemptedAt":NOW.isoformat(), "provider":{"attempted":0,"deferred":0}}))
+            with patch.object(nu, "primary_receipt_path", return_value=path):
+                for queue in ("unlisted", "rotating"):
+                    index = {"listings":0}
+                    nu.attach_search_progress(index, {"nextSearchQueue":queue}, root, nu.NewsGate(NOW))
+                    self.assertEqual(index["nextSearchQueue"], "primary")
+
+    def test_shared_pause_expires_before_unlisted_then_recurs(self):
+        import os
+        from datetime import timedelta
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        import unlisted_news_n41 as un
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,
+                {"GITHUB_ACTIONS":"true","GITHUB_RUN_ID":"98","RUNNER_TEMP":d}):
+            root = repo(d)
+            index = root / "data/news-universe/index.json"
+            index.parent.mkdir(exist_ok=True)
+            edge = NOW + timedelta(microseconds=499500)
+            index.write_text(json.dumps({"nextSearchQueue":"unlisted","webResumeAfter":edge.isoformat()}))
+            nu.primary_receipt_path().write_text(json.dumps({"at":NOW.isoformat(),"status":"cooldown","attempted":0}))
+            self.assertEqual(nu.shared_news_pause(root,NOW),edge)
+            self.assertIsNone(nu.shared_news_pause(root,edge))
+            def limited(*args, **kwargs):
+                raise HTTPError("",429,"busy",{"Retry-After":"3900"},None)
+            snap = un.collect({"companies":[{"id":"one","aliases":["One Company"]}]}, {}, limited, edge)
+            (root/"data/unlisted-news-latest-n41.json").write_text(json.dumps(snap))
+            result = nu.run(edge,root,self.fail,feeds)
+            self.assertEqual(result["batch"],[])
+            self.assertEqual(result["index"]["nextSearchQueue"],"rotating")
+            self.assertEqual(result["index"]["webResumeAfter"],(edge+timedelta(seconds=3900)).isoformat())
+            self.assertEqual(result["index"]["exchangeFetch"],"received")
+
+    def test_deadline_between_steps_and_interrupted_unlisted_step(self):
+        from datetime import timedelta
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root = repo(d)
+            path = root/"receipt.json"
+            unlisted = root/"data/unlisted-news-latest-n41.json"
+            prior = {"nextSearchQueue":"unlisted"}
+            def joined(state, observed, rotated=False, attempted=1):
+                path.write_text(json.dumps({"status":state, "at":NOW.isoformat()}))
+                unlisted.write_text(json.dumps({"attemptedAt":observed.isoformat(),
+                    "provider":{"attempted":attempted,"resumeAfter":(NOW+timedelta(hours=1)).isoformat()}}))
+                index = {}
+                with patch.object(nu, "primary_receipt_path", return_value=path):
+                    nu.attach_search_progress(index, prior, root, nu.NewsGate(NOW), rotated=rotated)
+                return index["nextSearchQueue"]
+            self.assertEqual(joined("cooldown", NOW+timedelta(seconds=1)), "rotating")
+            self.assertEqual(joined("queued", NOW-timedelta(microseconds=1)), "unlisted")
+            self.assertEqual(joined("cooldown", NOW, attempted=0), "unlisted")
+            self.assertEqual(joined("cooldown", NOW, rotated=True, attempted=0), "unlisted")
+            self.assertEqual(joined("cooldown", NOW, rotated=True), "primary")
+
+    def test_single_primary_worker_during_recovery(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        import os, sources
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,
+                {"GITHUB_ACTIONS":"true","GITHUB_RUN_ID":"12","RUNNER_TEMP":d}):
+            root = repo(d)
+            index = root / "data/news-universe/index.json"
+            index.parent.mkdir(exist_ok=True)
+            index.write_text(json.dumps({"primarySearch":{"status":"cooldown"}}))
+            jobs = [("Issuer %d" % i, ["en"]) for i in range(90)]
+            with patch.object(nu, "ROOT", root), patch.object(sources,"news",
+                    side_effect=HTTPError("",429,"busy",{"Retry-After":"3600"},None)) as provider:
+                sources.news_everywhere(jobs)
+                self.assertEqual(provider.call_count,1)
+                fresh = nu.load(nu.primary_receipt_path(), {})
+                self.assertEqual((fresh["attempted"],fresh["deferred"]), (1,89))
+                self.assertTrue(fresh["throttled"])
+
     def test_scheduled_search_fairness_and_real_attempt_counts(self):
         from unittest.mock import patch
         from urllib.error import HTTPError
@@ -454,7 +574,8 @@ class OfficialEvidenceTests(unittest.TestCase):
                 index.write_text(json.dumps(waiting))
                 sources.news_everywhere(jobs,workers=1)
                 self.assertEqual(provider.call_count,1)
-                unlisted.write_text(json.dumps({"provider":{"attempted":1,
+                unlisted.write_text(json.dumps({"attemptedAt":datetime.now(timezone.utc).isoformat(),
+                                               "provider":{"attempted":1,
                     "resumeAfter":(now+timedelta(minutes=30)).isoformat()}}))
                 second = nu.run(now,root,self.fail,lambda:[])["index"]
                 self.assertEqual(second["nextSearchQueue"],"rotating")

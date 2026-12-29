@@ -65,6 +65,9 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
     companies = {c["id"]: c for c in registry["companies"]}
     order = rotate_ids(companies, prior.get("rotation", []))
     attempted = 0
+    # After repeated backpressure, try one company before resuming the
+    # normal batch on a later scan. Keep unattempted companies in order.
+    limit = 1 if failures >= 2 else BATCH
     by_company = {}
     for item in prior.get("items", []):
         if item.get("tier") == "named reference":
@@ -82,7 +85,7 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
         error = None
         if blocked:
             state, error = "provider_skipped_after_error", unavailable
-        elif yield_turn or attempted >= BATCH:
+        elif yield_turn or attempted >= limit:
             state = "queued"
         else:
             attempted += 1
@@ -144,7 +147,7 @@ def collect(registry, prior, fetch, now, *, shared_pause=None, clock=None, yield
         health = "available"
     summary = {"status":health, "attempted":attempted, "succeeded":successful,
                "deferred":len(order)-attempted}
-    if not attempted and failures:
+    if not successful and failures:
         summary['failures'] = failures
     if blocked:
         summary.update(httpStatus=unavailable, resumeAfter=resume.isoformat(), failures=failures)
