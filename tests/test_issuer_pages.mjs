@@ -3,10 +3,40 @@ import assert from 'node:assert/strict';
 import {readFileSync as file} from 'node:fs';
 import {createRequire} from 'node:module';
 import {universe,companyIndex} from '../sw2/common-v2.js';
-import {coverageRows,evidence} from '../sw2/issuer-v1.js';
+import {coverageRows,evidence,annualReports} from '../sw2/issuer-v1.js';
 const engine=createRequire(import.meta.url)('../brand/global-search.js');
 const read=f=>JSON.parse(file(new URL('../data/'+f+'.json',import.meta.url)));
 const d={issuersV1:read('company-directory-v1'),onboard:read('onboarding-registry'),listing:read('listing-coverage-v1'),grid:read('grid-listing-expansion-v1'),signals:read('signals'),fund:read('fundamentals-esef-v1'),sec:read('fundamentals-sec-v1')};
+test('every retained annual report joins only to its reporting listings',()=>{
+ const reports=annualReports(d);
+ for(const [kind,doc] of [['esef',d.fund],['sec',d.sec]])for(const row of doc.companies){
+  for(const id of row.listingIds){
+   assert.equal(reports.get(id)?.kind,kind,id);
+   assert.deepEqual(reports.get(id)?.filings,row.filings);
+  }
+ }
+ assert.equal(reports.has('ref:XHEL:STE A'),false);
+ assert.ok(reports.has('ref:XHEL:STERV'));
+ assert.equal(reports.get('registry:XCSE:BBG000BP3TK2').filings[0].published,null);
+});
+test('invalid provenance, duplicate and competing annual reports fail closed',()=>{
+ const row=d.fund.companies[0], id=row.listingIds[0], source=row.filings[0];
+ const rejected=(change,more={})=>{
+   const fund={...d.fund,companies:[{...row,...change}]};
+   assert.equal(annualReports({...d,fund,...more}).has(id),false);
+ };
+ for(const change of [{listingIds:[id,id]},{listingIds:[id,'NVDA']},{issuerLei:'00000000000000000000'},
+     {periodStart:row.periodEnd},{currency:'usd'},{metrics:{...row.metrics,assets:null}},
+     {filings:[]},{filings:[source,source]},{private:true},{consolidationVerified:true}])rejected(change);
+ for(const change of [{available:'2999-02-01'},{published:'2025-02-31'},{published:'2020-01-01'},
+     {url:source.url.replace(row.issuerLei,'529900329VS14ZIML164')},{url:source.url.replace('org/','org.invalid/')}])
+   rejected({filings:[{...source,...change}]});
+ rejected({},{onboard:{...d.onboard,signed:false}});
+ rejected({},{issuersV1:{...d.issuersV1,payloadHash:'bad'}});
+ for(const other of [row,{...row,listingIds:['ref:XHEL:STERV']},{...d.fund.companies[1],listingIds:[id]}])
+   rejected({},{fund:{...d.fund,companies:[row,other]}});
+ rejected({},{sec:{...d.sec,companies:[{...d.sec.companies[0],listingIds:[id]}]}});
+});
 test('price history requires one comparable audited series for the selected listing',()=>{
  const u={id:"A",issuer:{id:"A",kind:"listed",members:[],listingIds:["A","A.B"]},mic:"XNAS",isin:"US67066G1040",
    c:{spark:[1,2],currency:"USD",date:"2025-11-05"},ms:{previous:{date:"2025-11-03",close:1}}};

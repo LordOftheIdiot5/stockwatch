@@ -1,4 +1,4 @@
-import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data18";
+import { annualReports, coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=data21";
 import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=data16";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
@@ -56,7 +56,30 @@ const big = (v, ccy) => {
   const [n, u] = a >= 1e9 ? [a / 1e9, " bn"] : a >= 1e6 ? [a / 1e6, " m"] : a >= 1e3 ? [a / 1e3, " k"] : [a, ""];
   return `${s}${n.toLocaleString("en-GB", { maximumFractionDigits: n >= 100 ? 0 : 1 })}${u} ${ccy}`;
 };
+function europeanReport(f) {
+  const fields = [
+    ["revenue","Revenue"],["revenueFromContracts","Revenue from customer contracts"],
+    ["insuranceRevenue","Insurance revenue"],["operatingIncome","Operating profit"],
+    ["netIncome","Net profit · total"],["parentNetIncome","Net profit · parent shareholders"],
+    ["operatingCashFlow","Operating cash flow"],["ppePurchases","Property and equipment purchases"],
+    ["assets","Total assets"],["liabilities","Total liabilities"],["equity","Equity · total"],
+    ["parentEquity","Equity · parent shareholders"],["cash","Cash"]
+  ];
+  const rows = fields.filter(([key])=>f.metrics[key]!==undefined).map(([key,label])=>
+    `<div><dt>${label}</dt><dd>${esc(big(f.metrics[key],f.currency))}</dd></div>`).join("");
+  const sources = f.filings.map((src,i)=>`<li>
+    <a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">ESEF filing ${i+1} ↗</a>
+    · Published ${esc(src.published??"unknown")} · Available ${esc(src.available)}</li>`).join("");
+  return `<div id="cp-annual" class="nk-card cp-fund" style="overflow-wrap:anywhere">
+    <div class="cp-fund-top"><p class="nk-label">Annual report · IFRS</p><span class="nk-chip">${esc(f.currency)}</span></div>
+    <p>${f.periodStart} to ${f.periodEnd}</p>
+    <p class="nk-source">Figures as tagged in the annual report. Consolidation is unverified. Parent amounts refer to shareholders of the parent.</p>
+    <dl class="cp-fund-grid">${rows}</dl>
+    <p class="nk-source">LEI ${f.issuerLei} · The listing match uses ISIN, market and FIGI. It has not been manually reviewed.</p>
+    <ul class="nk-source">${sources}</ul></div>`;
+}
 function fundCard(f) {
+  if(f?.kind==="esef")return europeanReport(f);
   if (!f) return "";
   const m = f.metrics, ccy = f.currency, end = new Date(f.periodEnd + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   const net = m.parentNetIncome ?? m.netIncome, eq = m.parentEquity ?? m.equity;
@@ -71,9 +94,7 @@ function fundCard(f) {
   const src = f.filings[0];
   return `<div id="cp-annual" class="nk-card cp-fund"><div class="cp-fund-top"><p class="nk-label">Annual report · year to ${esc(end)}</p><span class="nk-chip">${esc(ccy)}</span></div>
     <dl class="cp-fund-grid">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(big(v, ccy))}</dd></div>`).join("")}${ratios.map(([k, v]) => `<div class="ratio"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-    <p class="nk-source">${f.kind === "sec"
-      ? `As reported in the company's annual report to the SEC (US GAAP)${src?.published ? `, filed ${esc(src.published)}` : ""}. Net profit and equity are the shareholders' share. <a href="${esc(safeUrl(src?.url) || "#")}" target="_blank" rel="noopener noreferrer">The filing on SEC EDGAR ↗</a>`
-      : `As tagged in the company's ESEF annual report (IFRS)${src?.published ? `, published ${esc(src.published)}` : ""}. Whether these are group totals is not independently verified. <a href="${esc(safeUrl(src?.url) || "#")}" target="_blank" rel="noopener noreferrer">The filing on filings.xbrl.org ↗</a>`}</p></div>`;
+    <p class="nk-source">As reported in the company's annual report to the SEC (US GAAP), filed ${esc(src.published)}. Net profit and equity are the shareholders' share. <a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">The filing on SEC EDGAR ↗</a></p></div>`;
 }
 
 // A delisting ends a venue relationship, not the issuer's research history.
@@ -139,14 +160,14 @@ function renderList(all, news, d) {
     for(const b of $("cp-lists").querySelectorAll("button"))b.setAttribute("aria-pressed",String(mode===b.dataset.view));
     const rows = all.filter((u) => (mode==="all"||(mode==="new"?added?.has(u.id):watched(u))) && (!q || norm(u.name).includes(q) || norm(u.id).includes(q) || norm(u.isin).includes(q) || norm(u.symbol).includes(q) || norm(u.issuer?.aliases.join(" ")).includes(q) || norm(u.issuer?.listingIds.join(" ")).includes(q))
       && (!v || u.venue === v) && (!s || u.sector === s)
-      && (!g || (g === "connected" ? d.network.get(u.id).length : g === "open" ? !d.network.get(u.id).length : g === "scan" ? u.c : g === "other" ? !u.c && u.kind!=="unlisted" : g === "fund" ? u.fund : counts.get(u.id))))
+      && (!g || (g === "connected" ? d.network.get(u.id).length : g === "open" ? !d.network.get(u.id).length : g === "scan" ? u.c : g === "other" ? !u.c && u.kind!=="unlisted" : g === "fund" ? u.fund||u.reportClass : counts.get(u.id))))
       .sort((a, b) => (mode==="new"?added.get(b.id)-added.get(a.id):0) || a.name.localeCompare(b.name));
     $("cp-count").textContent = mode==="new"&&!added?"Addition dates unavailable. Reload to try again.":`${nf(rows.length)} compan${rows.length === 1 ? "y" : "ies"}`;
     $("cp-rows").innerHTML = rows.map((u) => `<tr><td><button class="cp-star" data-follow="${esc(u.id)}" aria-label="Watch ${esc(u.name)}" aria-pressed="${watched(u)}">${watched(u)?"★":"☆"}</button>
       <a href="?id=${encodeURIComponent(u.id)}">${esc(u.name)}</a>${added?.has(u.id)?`<span class="cp-added">New · ${esc(day(new Date(added.get(u.id)).toISOString()))}</span>`:""}<span>${esc(u.c?.ticker || u.symbol || "")}</span>
       <a class="cp-map-link" href="?id=${encodeURIComponent(u.id)}#intelligence-map" aria-label="Intelligence map for ${esc(u.name)}">Map${d.network.get(u.id).length?' · '+d.network.get(u.id).length+' disclosures':''} ↗</a></td><td>${esc(u.venue || "")}</td><td>${esc(u.sector || "")}</td>`
       + `<td class="n">${endedIssuer(u) ? "Delisted" : u.c && num(u.c.changePct) !== null ? `<b class="${u.c.changePct >= 0 ? "up" : "down"}">${esc(pct(u.c.changePct))}</b>` : u.ms ? `<span class="muted">${u.ms.reference ? "price" : "close"} ${esc(day(u.ms.date))}</span>` : u.kind==="unlisted" ? '<span class="muted">N/A</span>' : '<span class="muted">unavailable</span>' }</td>`
-      + `<td class="n">${counts.get(u.id) ? nf(counts.get(u.id)) : '<span class="muted">0</span>'}</td><td><span class="nk-chip">${esc(GROUP[u.group] || "Tracked")}</span>${u.fund ? '<span class="nk-chip cp-fundchip">Annual figures</span>' : ""}</td></tr>`).join("");
+      + `<td class="n">${counts.get(u.id) ? nf(counts.get(u.id)) : '<span class="muted">0</span>'}</td><td><span class="nk-chip">${esc(GROUP[u.group] || "Tracked")}</span>${u.fund ? '<span class="nk-chip cp-fundchip">Annual figures</span>' : u.reportClass ? '<span class="nk-chip cp-fundchip">Report on another class</span>' : ""}</td></tr>`).join("");
   };
   $("cp-lists").onclick=e=>{
     if(!e.target.dataset.view)return;
@@ -237,6 +258,8 @@ function renderCompany(u, all, news, d) {
         ${priceCard}
         ${map}
         ${fundCard(u.fund)}
+        ${u.reportClass?`<div class="nk-card"><p class="nk-label">Annual report on another share class</p>
+          <a class="sw2-more" href="?id=${encodeURIComponent(u.reportClass)}#cp-annual">View report for ${esc(shareName(shares.get(u.reportClass)))} ↗</a></div>`:""}
         <section id="cp-filings" class="nk-card" aria-label="SEC financial history"><p class="nk-label">US filings · financial history</p></section>
         <section class="cp-news" aria-labelledby="cp-news-h"><div class="sw2-head"><h2 id="cp-news-h">News and filings</h2><a class="sw2-more" href="${newsHref}">All news for ${esc(u.name)} →</a></div>
           <ul class="sw2-news cp-newslist">${mine.slice(0, 15).map((x) => {
@@ -308,8 +331,12 @@ async function main() {
     d.subsidiaries?.schemaVersion===1&&Array.isArray(d.subsidiaries.links);
   d.network=connectionIndex(directory,d,graph);
   if(id)d.replay={directory,graph,links:d.links,feeds:[d.news,d.newsU,d.monthA,d.monthB,d.prevA,d.prevB]};
-  for (const f of d.sec?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u) u.fund = { ...f, kind: "sec" }; }
-  for (const f of d.fund?.companies || []) for (const id of f.listingIds) { const u = all.find((x) => x.id === id); if (u && !u.fund) u.fund = f; }
+  // Replace all preliminary joins, including any claims denied by the evidence checks.
+  const reports=annualReports(d);
+  for(const u of all){
+    u.fund=reports.get(u.id);
+    u.reportClass=u.fund?null:u.issuer.listingIds.find(id=>reports.has(id));
+  }
   const f = $("cp-fresh"); if (Date.parse(d.signals?.generated)<=Date.now()) { f.dataset.fresh = Date.now() - Date.parse(d.signals.generated) < 3 * 36e5 ? "fresh" : "old"; f.lastElementChild.textContent = "Market scan " + new Date(d.signals.generated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
   const u = id && all.find((x) => x.id === id || x.c?.ticker === id);
   if (id && !u) { $("cp-title").textContent = "Company not found"; $("cp-lede").innerHTML = `We do not track “${esc(id)}”. <a href="company-preview.html">See all companies</a>.`; return; }

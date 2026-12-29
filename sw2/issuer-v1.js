@@ -1,3 +1,71 @@
+import {companyIndex} from "./common-v2.js?v=2h10";
+
+function validLei(value){
+  if(typeof value!=="string"||!/^[A-Z0-9]{18}\d{2}$/.test(value))return false;
+  const digits=[...value].map(c=>parseInt(c,36)).join("");
+  return BigInt(digits)%97n===1n;
+}
+function day(s){
+  return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&
+    new Date(s).toISOString().slice(0,10)===s;
+}
+const cleared=x=>x&&!x.private&&!x.restricted&&!x.reviewOnly&&!x.revoked&&!x.held&&!x.reviewRequired;
+function annualSource(kind,doc,r){
+  const end=r.periodEnd, days=1+(Date.parse(end)-Date.parse(r.periodStart))/86400000;
+  const esef=kind==="esef", asOf=esef?doc.asOf:doc.generated?.slice?.(0,10);
+  if(!cleared(doc)||!cleared(r)||doc.schemaVersion!==1||doc.dataset!==kind+"-annual-fundamentals"||
+     !day(asOf)||Date.parse(asOf)>Date.now()||!day(r.periodStart)||!day(end)||end>asOf||days<350||days>380||
+     typeof r.currency!=="string"||!/^[A-Z]{3}$/.test(r.currency)||!Array.isArray(r.filings)||!r.filings.length)return false;
+  const m=r.metrics;
+  if(!m||m.assets===undefined||(m.netIncome===undefined&&m.parentNetIncome===undefined)||
+     Object.values(m).some(v=>typeof v!=="string"||!/^-?\d+(?:\.\d+)?$/.test(v)||!Number.isFinite(Number(v))))return false;
+  if(!esef){
+    const f=r.filings[0], a=f?.accession;
+    return r.currency==="USD"&&r.filings.length===1&&cleared(f)&&typeof r.issuerCik==="string"&&
+      /^\d{10}$/.test(r.issuerCik)&&typeof a==="string"&&/^\d{10}-\d{2}-\d{6}$/.test(a)&&
+      f.url==="https://www.sec.gov/Archives/edgar/data/"+Number(r.issuerCik)+"/"+a.replaceAll("-","")+"/"+a+"-index.htm"&&
+      day(f.published)&&end<=f.published&&f.published<=asOf;
+  }
+  if(!validLei(r.issuerLei)||m.equity===undefined||r.consolidationVerified!==false||
+     r.identityMatch!=="exact_isin_mic_figi_to_lei_unreviewed")return false;
+  const prefix="https://filings.xbrl.org/filing/"+r.issuerLei+"-"+end+"-ESEF-";
+  const links=new Set();
+  for(const f of r.filings){
+    if(!cleared(f)||typeof f.url!=="string"||!f.url.startsWith(prefix)||!/^[A-Z]{2}-\d+$/.test(f.url.slice(prefix.length))||
+       links.has(f.url)||!day(f.available)||f.available<end||f.available>asOf||
+       (f.published!=null&&(!day(f.published)||f.published<end||f.published>f.available)))return false;
+    links.add(f.url);
+  }
+  return true;
+}
+
+// Count all claims before validation so a conflicting record cannot be silently overwritten.
+export function annualReports(d){
+  const directory=companyIndex(d), out=new Map();
+  if(!directory||d.onboard.signed!==true||!Number.isSafeInteger(d.onboard.generation)||
+     !/^[a-f0-9]{64}$/.test(d.onboard.payloadHash))return out;
+  const owner=new Map(), claims=new Map(), identities=new Map(), records=[];
+  for(const issuer of directory)for(const id of issuer.listingIds)owner.set(id,issuer.id);
+  for(const [kind,doc] of [["esef",d.fund],["sec",d.sec]]){
+    if(!Array.isArray(doc?.companies))continue;
+    for(const row of doc.companies){
+      const ids=row?.listingIds;
+      if(!Array.isArray(ids)||!ids.length)continue;
+      const identity=kind==="esef"?row.issuerLei:row.issuerCik;
+      identities.set(identity,(identities.get(identity)||0)+1);
+      const issuers=new Set(ids.map(id=>owner.get(id)));
+      for(const issuer of issuers)claims.set(issuer,(claims.get(issuer)||0)+1);
+      if(issuers.size===1&&!issuers.has(undefined)&&new Set(ids).size===ids.length)
+        records.push({kind,doc,row,identity,issuer:owner.get(ids[0])});
+    }
+  }
+  for(const {kind,doc,row,identity,issuer} of records){
+    if(claims.get(issuer)!==1||identities.get(identity)!==1||!annualSource(kind,doc,row))continue;
+    for(const id of row.listingIds)out.set(id,{...row,kind});
+  }
+  return out;
+}
+
 // Retained Stockwatch evidence. Market values stay attached to their own listing.
 export function unlistedNews(d) {
   const out=[];

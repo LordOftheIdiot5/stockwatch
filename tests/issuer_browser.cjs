@@ -229,7 +229,32 @@ else (async()=>{
  assert.equal(await page.locator("#cp-title").textContent(),last.name);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
  // Repeat the real route initializer for every company and extra class, reusing local data in memory.
- const audit=await page.evaluate(async rows=>{
+ const annualRows=require('../data/fundamentals-esef-v1.json').companies;
+ const expected=new Map(annualRows.flatMap(r=>r.listingIds.map(id=>[id,r])));
+ for(const width of [320,1440]){
+   await page.setViewportSize({width,height:840});
+   const card=page.locator('#cp-annual');
+   await visit('company-preview.html?id=ref%3AXHEL%3ASTE%20A');
+   assert.equal(await card.count(),0);
+   await page.locator('a[href$="#cp-annual"]').click();
+   await card.waitFor();
+   assert.equal(new URL(page.url()).searchParams.get('id'),'ref:XHEL:STERV');
+   const two=annualRows.find(r=>r.filings.length>1&&r.filings.every(x=>x.published==null));
+   if(two){
+     await visit('company-preview.html?id='+encodeURIComponent(two.listingIds[0]));
+     assert.match(await card.innerText(),/Published unknown/);
+     assert.deepEqual(await card.locator('a').evaluateAll(links=>links.map(a=>a.href)),two.filings.map(x=>x.url));
+   }
+ }
+ const duplicate=structuredClone(annualRows[0]);
+ await page.route('**/data/fundamentals-esef-v1.json',r=>r.fulfill({json:{
+   ...require('../data/fundamentals-esef-v1.json'),companies:[...annualRows,duplicate]}}));
+ await visit('company-preview.html?id='+encodeURIComponent(duplicate.listingIds[0]));
+ assert.equal(await page.locator('#cp-annual').count(),0);
+ assert.equal(await page.locator('[data-capability="Financial statements"].yes').count(),0);
+ await page.unroute('**/data/fundamentals-esef-v1.json');
+ const auditProfiles=()=>page.evaluate(async ({rows,reports})=>{
+  const annual=new Map(reports.flatMap(report=>report.listingIds.map(key=>[key,report])));
   const cache=new Map(),request=window.fetch.bind(window);
   window.fetch=async (url,options)=>{
    if(!cache.has(url))cache.set(url,request(url,options).then(async r=>({ok:r.ok,json:async()=>r.ok?JSON.parse(await r.clone().text()):null})));
@@ -244,6 +269,23 @@ else (async()=>{
     const profile=await import("./sw2/company-v2.js?case="+encodeURIComponent(id));
     await profile.profileReady;
     const q=s=>document.querySelector(s),caps=[...document.querySelectorAll("[data-capability]")],button=q("#cp-save");
+    const filing=annual.get(id),card=q('#cp-annual');
+    if(filing){
+      if(!card||!card.textContent.includes(filing.issuerLei)||!card.textContent.includes(filing.currency)||
+         !card.textContent.includes(filing.periodStart+' to '+filing.periodEnd)||
+         card.scrollWidth>card.clientWidth+1)throw Error('report identity or overflow '+id);
+      const links=[...card.querySelectorAll('a')];
+      if(links.length!==filing.filings.length||filing.filings.some((f,i)=>links[i].href!==f.url||
+         !links[i].parentNode.textContent.includes('Published '+(f.published??'unknown')+' · Available '+f.available)))throw Error('report source '+id);
+      const labels=[...card.querySelectorAll('dt')].map(n=>n.textContent);
+      for(const [key,label] of [['netIncome','Net profit · total'],['parentNetIncome','Net profit · parent shareholders'],
+          ['equity','Equity · total'],['parentEquity','Equity · parent shareholders'],['liabilities','Total liabilities']]){
+        if((key in filing.metrics)!==labels.includes(label))throw Error('report scope '+key+' '+id);
+      }
+    }else if(row.listingIds.some(k=>annual.has(k))){
+      const other=q('a[href$="#cp-annual"]');
+      if(card||!other||!annual.has(new URL(other.href).searchParams.get('id')))throw Error('cross-class report '+id);
+    }
     const mapLink=q(".cp-globe");
     if(!mapLink||new URL(mapLink.href).searchParams.get("company")!==row.id)throw Error("wrong issuer map "+id);
     if(row.kind==="unlisted"&&q("#company-brief").textContent.includes("across share classes"))throw Error("unlisted share classes");
@@ -261,7 +303,14 @@ else (async()=>{
     out.push({id,primary:id===row.id,connected:!!q(".cp-branch li"),shared:!!q(".cp-shared li"),leads:!!q(".cp-leads li"),topics:!!q(".cp-topics span"),withBriefSource:!!q('#company-brief a[target="_blank"]'),available:caps.map(x=>x.classList.contains("yes")),na});
   }
   return out;
- },dir.companies);
+ },{rows:dir.companies,reports:annualRows});
+ const audit=await auditProfiles();
+ await page.setViewportSize({width:320,height:840});
+ // A new document resets both the module registry and the replay's fetch cache.
+ await visit(last.profile);
+ const phone=await auditProfiles();
+ assert.deepEqual(phone,audit,'Different issuer evidence at phone and desktop widths');
+ console.log("ESEF reports",expected.size,"listing routes",audit.length,"phone and desktop passed");
  const primary=audit.filter(r=>r.primary);
  assert.equal(primary.length,dir.coverage.total);
  assert.equal(linkedCount,primary.filter(r=>r.connected).length);
