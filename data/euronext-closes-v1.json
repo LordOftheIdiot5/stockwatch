@@ -3,7 +3,7 @@
  "source": "Euronext",
  "sourceUrl": "https://live.euronext.com/",
  "notice": "Official closing price from Euronext for the date shown (source: Euronext). Collected once a day for missing or overdue listings. Not a live quote.",
- "generated": "2026-12-28T17:36:15Z",
+ "generated": "2026-12-29T01:13:46Z",
  "session": "2026-12-28",
  "rows": [
   {
@@ -21,7 +21,8 @@
     "date": "2026-12-23",
     "close": 1016.0
    },
-   "changePct": 0.79
+   "changePct": 0.79,
+   "priceStatus": "retained"
   },
   {
    "listingId": "ref:XOSL:BNOR",
@@ -38,7 +39,8 @@
     "date": "2026-12-23",
     "close": 505.0
    },
-   "changePct": 1.39
+   "changePct": 1.39,
+   "priceStatus": "retained"
   },
   {
    "listingId": "ref:XOSL:BWLPG",
@@ -55,7 +57,8 @@
     "date": "2026-12-23",
     "close": 228.0
    },
-   "changePct": 1.67
+   "changePct": 1.67,
+   "priceStatus": "retained"
   },
   {
    "listingId": "ref:XOSL:DNB",
@@ -72,7 +75,144 @@
     "date": "2026-12-23",
     "close": 319.4
    },
-   "changePct": -0.16
+   "changePct": -0.16,
+   "priceStatus": "retained"
+  },
+  {
+   "listingId": "ref:XOSL:EQNR",
+   "isin": "NO0010096985",
+   "mic": "XOSL",
+   "currency": "NOK",
+   "date": "2026-12-28",
+   "open": 386.0,
+   "high": 390.6,
+   "low": 384.7,
+   "close": 389.5,
+   "sourceUrl": "https://live.euronext.com/en/product/equities/NO0010096985-XOSL",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 384.1
+   },
+   "changePct": 1.41
+  },
+  {
+   "listingId": "ref:XOSL:KMAR",
+   "isin": "NO0013697029",
+   "mic": "XOSL",
+   "currency": "NOK",
+   "date": "2026-12-28",
+   "open": 64.4,
+   "high": 65.06,
+   "low": 64.3,
+   "close": 64.68,
+   "sourceUrl": "https://live.euronext.com/en/product/equities/NO0013697029-XOSL",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 65.0
+   },
+   "changePct": -0.49
+  },
+  {
+   "listingId": "ref:XOSL:KOG",
+   "isin": "NO0013536151",
+   "mic": "XOSL",
+   "currency": "NOK",
+   "date": "2026-12-28",
+   "open": 402.8,
+   "high": 407.0,
+   "low": 399.6,
+   "close": 405.4,
+   "sourceUrl": "https://live.euronext.com/en/product/equities/NO0013536151-XOSL",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 405.0
+   },
+   "changePct": 0.1
+  },
+  {
+   "listingId": "ref:XOSL:MOWI",
+   "isin": "NO0003054108",
+   "mic": "XOSL",
+   "currency": "NOK",
+   "date": "2026-12-28",
+   "open": 223.0,
+   "high": 225.8,
+   "low": 223.0,
+   "close": 225.8,
+   "sourceUrl": "https://live.euronext.com/en/product/equities/NO0003054108-XOSL",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 224.2
+   },
+   "changePct": 0.71
+  },
+  {
+   "listingId": "ref:XOSL:NAS",
+   "isin": "NO0010196140",
+   "mic": "XOSL",
+   "currency": "NOK",
+   "date": "2026-12-28",
+   "open": 14.5,
+   "high": 14.72,
+   "low": 14.495,
+   "close": 14.68,
+   "sourceUrl": "https://live.euronext.com/en/product/equities/NO0010196140-XOSL",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 14.63
+   },
+   "changePct": 0.34
+  },
+  {
+   "listingId": "ref:XOSL:NOD",
+   "isin": "NO0003055501",
+   "mic": "XOSL",
+   "currency": "NOK",
+   "date": "2026-12-28",
+   "open": 191.2,
+   "high": 191.8,
+   "low": 189.3,
+   "close": 191.8,
+   "sourceUrl": "https://live.euronext.com/en/product/equities/NO0003055501-XOSL",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 193.2
+   },
+   "changePct": -0.72
+  },
+  {
+   "listingId": "ref:XOSL:ORK",
+   "isin": "NO0003733800",
+   "mic": "XOSL",
+   "currency": "NOK",
+   "date": "2026-12-28",
+   "open": 111.1,
+   "high": 111.6,
+   "low": 111.0,
+   "close": 111.3,
+   "sourceUrl": "https://live.euronext.com/en/product/equities/NO0003733800-XOSL",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 111.2
+   },
+   "changePct": 0.09
+  },
+  {
+   "listingId": "ref:XOSL:TEL",
+   "isin": "NO0010063308",
+   "mic": "XOSL",
+   "currency": "NOK",
+   "date": "2026-12-28",
+   "open": 139.6,
+   "high": 140.0,
+   "low": 139.1,
+   "close": 139.1,
+   "sourceUrl": "https://live.euronext.com/en/product/equities/NO0010063308-XOSL",
+   "previous": {
+    "date": "2026-12-23",
+    "close": 139.5
+   },
+   "changePct": -0.29
   },
   {
    "listingId": "registry:XOSL:BBG000CDWVS3",
@@ -89,7 +229,8 @@
     "date": "2026-12-23",
     "close": 56.0
    },
-   "changePct": -0.18
+   "changePct": -0.18,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG000CHFBZ9",
@@ -106,7 +247,8 @@
     "date": "2026-12-23",
     "close": 27.6
    },
-   "changePct": -5.07
+   "changePct": -5.07,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG000GWRJ37",
@@ -123,7 +265,8 @@
     "date": "2026-12-23",
     "close": 458.7
    },
-   "changePct": 0.07
+   "changePct": 0.07,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG000LW1W12",
@@ -140,7 +283,8 @@
     "date": "2026-12-23",
     "close": 30.9
    },
-   "changePct": 3.88
+   "changePct": 3.88,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG0029P0143",
@@ -157,7 +301,8 @@
     "date": "2026-12-23",
     "close": 0.88
    },
-   "changePct": -2.27
+   "changePct": -2.27,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG00BVLQCB7",
@@ -174,7 +319,8 @@
     "date": "2026-12-23",
     "close": 139.98
    },
-   "changePct": 0.0
+   "changePct": 0.0,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG00HJ3SKM6",
@@ -191,7 +337,8 @@
     "date": "2026-12-23",
     "close": 11.55
    },
-   "changePct": 0.43
+   "changePct": 0.43,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG00Z431YY8",
@@ -208,7 +355,8 @@
     "date": "2026-12-23",
     "close": 24.6
    },
-   "changePct": 0.81
+   "changePct": 0.81,
+   "priceStatus": "retained"
   },
   {
    "listingId": "registry:XOSL:BBG01BYCXZY9",
@@ -225,11 +373,12 @@
     "date": "2026-12-23",
     "close": 7.56
    },
-   "changePct": -0.26
+   "changePct": -0.26,
+   "priceStatus": "retained"
   }
  ],
  "coverage": {
-  "listings": 13,
-  "retained": 0
+  "listings": 21,
+  "retained": 13
  }
 }
