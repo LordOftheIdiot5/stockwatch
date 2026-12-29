@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-29T12:06:47Z",
-  "latestScan": "2026-12-29T12:05:49+00:00",
-  "scanAgeHours": 0.02,
-  "contextAgeHours": 0.02,
+  "generated": "2026-12-29T13:21:02Z",
+  "latestScan": "2026-12-29T13:20:20+00:00",
+  "scanAgeHours": 0.01,
+  "contextAgeHours": 0.01,
   "priceFreshness": {
     "comparisonDate": "2026-12-28",
     "basis": "venue-majority-v1",
@@ -1605,29 +1605,29 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 121.1,
+      "avgLatencyMs": 79.4,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-29T12:06:11+00:00",
-      "lastFailureAt": "2026-12-29T12:06:11+00:00"
+      "lastSuccessAt": "2026-12-29T13:20:35+00:00",
+      "lastFailureAt": "2026-12-29T13:20:34+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 618.4,
+      "avgLatencyMs": 409.5,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-29T12:06:14+00:00",
+      "lastSuccessAt": "2026-12-29T13:20:37+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1093.3,
+      "avgLatencyMs": 855.1,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-29T12:06:15+00:00",
+      "lastSuccessAt": "2026-12-29T13:20:38+00:00",
       "lastFailureAt": null
     },
     "Google News": {
@@ -1643,22 +1643,22 @@
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 2163.4,
+      "avgLatencyMs": 1731.6,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-29T12:06:14+00:00",
+      "lastSuccessAt": "2026-12-29T13:20:36+00:00",
       "lastFailureAt": null
     }
   },
   "newsQuality": {
-    "total": 7215,
-    "relevant": 4584,
+    "total": 7214,
+    "relevant": 4583,
     "review": 2309,
     "duplicates": 405,
-    "issuerLinked": 572,
+    "issuerLinked": 571,
     "namedReferences": 4334,
     "withheldFromIssuerEvents": 2309,
     "identityTiers": {
-      "issuer_verified": 572,
+      "issuer_verified": 571,
       "named_reference": 4334,
       "review_candidate": 2309
     },
@@ -1682,7 +1682,7 @@
       "Contracts": 789,
       "Capital & ownership": 31,
       "Management": 290,
-      "General": 5045
+      "General": 5044
     }
   },
   "secFilings": {
