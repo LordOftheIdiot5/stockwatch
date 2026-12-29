@@ -1,5 +1,5 @@
 import { coverageRows, evidence, unlistedNews } from "./issuer-v1.js?v=2h4";
-import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=own3";
+import { intelligence, connectionIndex, confirmed, ownershipSourcesReady } from "./company-intelligence.js?v=data16";
 import { arrivals } from "./company-arrivals.js";
 import { loadAll, companyIndex, favorites, quoteLink, universe, eodNote, priorClose, quoteNumber } from "./common-v2.js?v=2h10";
 // Stockwatch company pages (preview): one page for every tracked listing, and an all-companies list.
@@ -237,6 +237,7 @@ function renderCompany(u, all, news, d) {
         ${priceCard}
         ${map}
         ${fundCard(u.fund)}
+        <section id="cp-filings" class="nk-card" aria-label="SEC financial history"><p class="nk-label">US filings · financial history</p></section>
         <section class="cp-news" aria-labelledby="cp-news-h"><div class="sw2-head"><h2 id="cp-news-h">News and filings</h2><a class="sw2-more" href="${newsHref}">All news for ${esc(u.name)} →</a></div>
           <ul class="sw2-news cp-newslist">${mine.slice(0, 15).map((x) => {
             const link = safeUrl(x.url), text = x.english || x.headline, lang = x.english || !x.lang || x.lang === "en" ? "" : x.lang.toUpperCase();
@@ -253,6 +254,10 @@ function renderCompany(u, all, news, d) {
         ${peers.length ? `<div class="nk-card"><p class="nk-label">Same sector</p><ul class="cp-peers">${peers.map((p) => `<li><a href="?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a><span>${esc(p.venue || "")}</span></li>`).join("")}</ul></div>` : ""}
       </aside>
     </div>`;
+  const historyHost=$("cp-filings"), reader=globalThis.NordlFinancialHistory;
+  const meta=reader?.resolveIssuer?.(d.secHistory,u.issuer,u.id,d.sec?.companies);
+  if(meta)reader.mount(historyHost,meta);
+  else historyHost.append("No verified US filing history for this listing. Other reports may be available.");
   const button=$("cp-save");
   const refresh=()=>{
     const saved=favorites.get().has(u.id);
@@ -274,7 +279,7 @@ async function main() {
   want.history="data/company-history-v1.json";
   Object.assign(want,{owners:"data/issuer-investments.json",links:"data/company-relationships.json",
     gridRegistry:"data/grid-evidence-registry-v1.json",subsidiaries:"data/ownership-pilot-v1.json"});
-  if(id) Object.assign(want,{econ:"data/company-economic-segments-v1.json",events:"data/events.json",metrics:"data/company-operating-metrics.json",
+  if(id) Object.assign(want,{secHistory:"data/sec-companyfacts/index.json",econ:"data/company-economic-segments-v1.json",events:"data/events.json",metrics:"data/company-operating-metrics.json",
     contextRules:"data/intelligence-context.json"});
   if (id && !id.startsWith("unlisted:")) Object.assign(want, { monthA: `data/news-store/${m}.json`, monthB: `data/news-universe/${m}.json`, prevA: `data/news-store/${pm}.json`, prevB: `data/news-universe/${pm}.json` });
   const d=await loadAll(want);
