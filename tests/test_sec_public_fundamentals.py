@@ -9,10 +9,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import sec_public_fundamentals as sp  # noqa: E402
 
 
-def fact(tag, value, end, start=None, filed="2026-02-10", acc="0001-26-000001", form="10-K"):
+CIK = "0001045810"
+STAMP = "2026-03-01T00:00:00Z"
+START, END = "2025-01-01", "2025-12-31"
+AMEND = CIK + "-26-000009"
+
+
+def fact(tag, value, end, start=None, filed="2026-02-10", acc=CIK + "-26-000001", form="10-K"):
     key = "|".join([tag, "USD", start or "", end, acc])
     return key, {"tag": tag, "unit": "USD", "start": start, "end": end, "filed": filed, "accession": acc, "form": form,
-                 "value": value, "sourceUrl": f"https://www.sec.gov/Archives/{acc}-index.htm"}
+                 "value": value, "sourceUrl": f"https://www.sec.gov/Archives/edgar/data/1045810/{acc.replace('-', '')}/{acc}-index.htm"}
 
 
 def records(*facts):
@@ -35,37 +41,101 @@ class SecPublicTests(unittest.TestCase):
         self.assertEqual(p["metrics"], {"revenue": "1000", "parentNetIncome": "100", "assets": "5000", "parentEquity": "2000"})
         self.assertTrue(p["filings"][0]["url"].startswith("https://www.sec.gov/"))
 
-    def test_latest_filing_wins_and_conflicts_are_dropped(self):
-        r = records(
-            fact("NetIncomeLoss", 100, "2025-12-31", "2025-01-01"),
-            fact("NetIncomeLoss", 105, "2025-12-31", "2025-01-01", filed="2026-05-01", acc="0001-26-000009", form="10-K/A"),
-            fact("Assets", 5000, "2025-12-31"),
-            fact("Revenues", 1000, "2025-12-31", "2025-01-01", acc="0001-26-000001"),
-            fact("Revenues", 1001, "2025-12-31", "2025-01-01", acc="0001-26-000002"),
-        )
+    def test_partial_amendment_never_borrows_original_balance(self):
+        r = records(fact("NetIncomeLoss", 9, END, START), fact("Assets", 90, END),
+                    fact("NetIncomeLoss", 11, END, START, filed="2026-03-01", acc=AMEND, form="10-K/A"))
+        self.assertIsNone(sp.annual_profile(r))
+        r.update(records(fact("Assets", 0, END, filed="2026-03-01", acc=AMEND, form="10-K/A")))
         p = sp.annual_profile(r)
-        self.assertEqual(p["metrics"]["parentNetIncome"], "105")
-        self.assertNotIn("revenue", p["metrics"])  # same filing date, two values: left out
-        self.assertEqual(p["filings"][0]["published"], "2026-05-01")
+        self.assertEqual(p["metrics"], {"assets": "0", "parentNetIncome": "11"})
+        self.assertEqual(p["filings"][0]["accession"], AMEND)
+
+    def test_conflict_and_ambiguous_revision(self):
+        r = records(fact("NetIncomeLoss", 9, END, START), fact("Assets", 90, END))
+        r["duplicate"] = fact("Assets", 91, END)[1]
+        self.assertIsNone(sp.annual_profile(r))
+        r["duplicate"] = fact("Assets", 91, END, acc=AMEND)[1]
+        self.assertIsNone(sp.annual_profile(r))
+
+    def test_invalid_facts(self):
+        for change in ({"filed": "bad"}, {"filed": "2025-11-02"}, {"value": True},
+                       {"unit": "EUR"}, {"value": float("inf")}, {"form": "10-Q"},
+                       {"sourceUrl": "https://example.org"}, {"end": "2025-12-30"}):
+            with self.subTest(change=change):
+                r = records(fact("NetIncomeLoss", 9, END, START))
+                r["assets"] = dict(fact("Assets", 90, END)[1], **change)
+                self.assertIsNone(sp.annual_profile(r))
 
     def test_needs_annual_income_and_assets(self):
-        self.assertIsNone(sp.annual_profile(records(fact("Assets", 1, "2025-12-31"))))
-        self.assertIsNone(sp.annual_profile(records(fact("NetIncomeLoss", 1, "2025-12-31", "2025-07-01"), fact("Assets", 1, "2025-12-31"))))
+        self.assertIsNone(sp.annual_profile(records(fact("Assets", 1, END))))
+        self.assertIsNone(sp.annual_profile(records(fact("NetIncomeLoss", 1, END, "2025-07-01"), fact("Assets", 1, END))))
 
-    def test_build_maps_listings_and_only_tracked(self):
-        with tempfile.TemporaryDirectory() as d:
-            root = Path(d)
-            (root / "data/sec-companyfacts").mkdir(parents=True)
-            (root / "data/grid-listing-expansion-v1.json").write_text(json.dumps({"records": [{"id": "grid:XNYS:GEV"}]}))
-            facts = records(fact("NetIncomeLoss", 9, "2025-12-31", "2025-01-01"), fact("Assets", 90, "2025-12-31"))
-            (root / "data/sec-companyfacts/0001.json").write_text(json.dumps({"records": facts}))
-            (root / "data/sec-companyfacts/0002.json").write_text(json.dumps({"records": facts}))
-            (root / "data/sec-companyfacts/index.json").write_text(json.dumps({"issuers": {
-                "0001": {"listingIds": ["XNYS:GEV"], "status": "ok", "path": "data/sec-companyfacts/0001.json"},
-                "0002": {"listingIds": ["XNAS:NVDA"], "status": "ok", "path": "data/sec-companyfacts/0002.json"}}}))
-            doc = sp.build(root)
-        self.assertEqual([c["listingIds"] for c in doc["companies"]], [["grid:XNYS:GEV"]])
-        self.assertEqual(doc["coverage"], {"companies": 1, "listings": 1})
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        (self.root / "data/sec-companyfacts").mkdir(parents=True)
+        self.company = {"id": "NVDA", "kind": "listed", "listingIds": ["NVDA"], "members": ["listing:XNAS:NVDA"]}
+        self.directory = [self.company]
+        self.doc = {"cik": CIK, "taxonomy": "us-gaap", "lastSuccess": STAMP, "records":
+                    records(fact("NetIncomeLoss", 9, END, START), fact("Assets", 90, END))}
+        self.meta = {"listingIds": ["XNAS:NVDA"], "status": "ok", "path": f"data/sec-companyfacts/{CIK}.json",
+                     "lastSuccess": STAMP, "records": 2}
+        self.index = {CIK: self.meta}
+
+    def run_build(self, version=1):
+        for name, obj in (("company-directory-v1", {"companies": self.directory}),
+                          ("sec-companyfacts/index", {"schemaVersion": version, "issuers": self.index}),
+                          (f"sec-companyfacts/{CIK}", self.doc)):
+            (self.root / f"data/{name}.json").write_text(json.dumps(obj), encoding="utf-8")
+        audit = {}
+        doc = sp.build(self.root, audit=audit)
+        self.assertEqual(set(audit), set(self.index))
+        return [c["listingIds"] for c in doc["companies"]]
+
+    def test_exact_or_single_explicit_member_only(self):
+        self.assertEqual(self.run_build(), [["NVDA"]])
+        self.company["listingIds"].append("NVDA.B")
+        self.assertEqual(self.run_build(), [])
+        self.company.update(id="grid:XNYS:GEV", listingIds=["grid:XNYS:GEV"], members=[])
+        self.meta["listingIds"] = ["XNYS:GEV"]
+        self.assertEqual(self.run_build(), [])
+        self.company.update(id="grid:XNAS:POWL", listingIds=["grid:XNAS:POWL"])
+        self.meta["listingIds"] = ["grid:XNAS:POWL"]
+        self.assertEqual(self.run_build(), [["grid:XNAS:POWL"]])
+
+    def test_duplicate_claims(self):
+        self.directory.append(dict(self.company, id="wrong", listingIds=["B"]))
+        self.assertEqual(self.run_build(), [])
+        self.directory.pop()
+        self.index["0000000002"] = dict(self.meta, listingIds=["NVDA"])
+        self.assertEqual(self.run_build(), [])
+
+    def test_reject_unsupported_index_and_malformed_listing(self):
+        for version in (None, True, 2):
+            with self.assertRaises(ValueError):
+                self.run_build(version)
+        self.company.update(listingIds="B", members=[])
+        self.meta["listingIds"] = ["B"]
+        self.assertEqual(self.run_build(), [])
+
+    def test_source_metadata(self):
+        for field, value in [("records", 30), ("path", "data/sec-companyfacts/../index.json"),
+                             ("lastSuccess", "2026-03-02T00:00:00Z"), ("status", "stale")]:
+            old = self.meta[field]
+            self.meta[field] = value
+            self.assertEqual(self.run_build(), [])
+            self.meta[field] = old
+        self.doc["cik"] = "0000000002"
+        self.assertEqual(self.run_build(), [])
+        self.doc["cik"] = CIK
+        for row in self.doc["records"].values():
+            row["sourceUrl"] = row["sourceUrl"].replace("/1045810/", "/2/")
+        self.assertEqual(self.run_build(), [])
+
+    def test_capture_before_filing(self):
+        self.doc["lastSuccess"] = self.meta["lastSuccess"] = "2026-01-10T00:00:00Z"
+        self.assertEqual(self.run_build(), [])
 
 
 if __name__ == "__main__":
