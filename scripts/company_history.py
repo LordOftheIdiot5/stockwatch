@@ -773,7 +773,167 @@ def intelligence(data, directory, now):
                       'only against matching input SHA-256.'}
 
 
-def publish_intelligence(out):
+ISSUER_DAILY_LIMIT = 950_000
+_REVIEWED = 'unlisted-news-reviewed-n41.json'
+
+
+def _daily_fields(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError('ambiguous issuer source')
+    return dict(pairs)
+
+
+def _daily_source(data, rel, meta, now):
+    """Recheck the exact public bytes and the capture clock used for this build."""
+    if meta.get('status') != 'available':
+        return None
+    payload = (data / rel).read_bytes()
+    if hashlib.sha256(payload).hexdigest() != meta['sha256']:
+        raise ValueError('issuer source changed during build')
+    doc = json.loads(payload, object_pairs_hook=_daily_fields)
+    rows = doc['items']
+    if doc.get('truncated', False) is not False or not all(isinstance(r, dict) for r in rows):
+        return None
+    if rel == _REVIEWED:
+        stamp = doc.get('reviewed')
+    else:
+        index = (data / rel).with_name('index.json')
+        if not index.is_file():
+            return None
+        header = json.loads(index.read_bytes(), object_pairs_hook=_daily_fields)
+        if (not isinstance(header, dict) or _excluded(header)
+                or header.get('truncated', False) is not False):
+            return None
+        month = rel[-12:-5]
+        if doc.get('month', month) != month:
+            return None
+        if 'months' in header:
+            if not isinstance(header['months'], list):
+                return None
+            counts = [m.get('count') for m in header['months']
+                      if isinstance(m, dict) and m.get('month') == month]
+            if len(counts) != 1 or type(counts[0]) is not int or counts[0] != len(rows):
+                return None
+        stamp = header.get('generated')
+    clock = _instant(stamp)
+    if not clock or clock > now or clock.date().isoformat() != meta['sourceDate']:
+        return None
+    captured = clock.date().isoformat() if len(stamp) == 10 else clock.isoformat().replace('+00:00', 'Z')
+    return rows, dict(meta, capturedAt=captured)
+
+
+def _issuer_daily(data, directory, feed, now):
+    """Project verified disclosure pointers only. Availability describes archive coverage
+    through each source capture, never the absence of real-world news.
+    """
+    if (type(directory['generation']) is not int or directory['generation'] < 1
+            or not isinstance(directory['payloadHash'], str)
+            or not re.fullmatch('[0-9a-f]{64}', directory['payloadHash'])):
+        raise ValueError('invalid issuer generation or hash')
+    for company in directory['companies']:
+        for key in [company['id'], *company['listingIds']]:
+            if (key != key.strip() or not key.isprintable() or len(key) > 256
+                    or key == 'unlisted:' or any(ch in key for ch in '<>"')):
+                raise ValueError('invalid issuer identifier')
+    owners = {key: c['id'] for c in directory['companies'] for key in c['listingIds']}
+    positions = defaultdict(set)
+    for item in feed['items']:
+        if item['kind'] == 'issuer_disclosure':
+            positions[item['file']].add(item['row'])
+    inputs, sources, claims = {}, {}, defaultdict(set)
+    uncertain = set()
+    # Listed files are monthly. The reviewed archive spans the entire window.
+    undated_sources = set()
+    issuers = {c['id'] for c in directory['companies']}
+    for rel, meta in feed['inputs'].items():
+        if rel == 'unlisted-news-latest-n41.json':  # named mentions only
+            continue
+        source = _daily_source(data, rel, meta, now)
+        if source is None:
+            inputs[rel] = {'status': 'unavailable'}
+            continue
+        rows, inputs[rel] = source
+        sources[rel] = {i: rows[i] for i in positions[rel]}
+        listed = rel != _REVIEWED
+        for row in rows:
+            url = row.get('url')
+            if _kind(row, 'listed' if listed else 'reviewed') != 'issuer_disclosure':
+                continue
+            published = _instant(row.get('published' if listed else 'date'))
+            if published is None:
+                undated_sources.add(rel)
+            if not valid_link(url):
+                continue
+            parsed = urlsplit(url)
+            key = parsed._replace(netloc=parsed.hostname, fragment='').geturl()
+            if listed:
+                listing = row.get('ticker')
+                company = owners.get(listing) if isinstance(listing, str) else None
+            else:
+                listing, company = None, 'unlisted:' + str(row.get('company'))
+            claims[key].add(company)
+            mismatch = (company not in issuers or row.get('companyId', company) != company
+                        or row.get('listingId', listing) != listing
+                        or (listed and 'company' in row and row['company'] != company)
+                        or (not listed and ('ticker' in row or not isinstance(row.get('company'), str))))
+            if mismatch:
+                claims[key].add(None)
+            if published and (mismatch or published > _instant(inputs[rel]['capturedAt'])):
+                uncertain.add((published.date().isoformat(), 'listed' if listed else 'unlisted'))
+
+    result = {k: feed[k] for k in ('schema', 'generation', 'payloadHash', 'fromDate', 'throughDate')}
+    result.update(inputs=inputs, truncated=False, days=[])
+    for offset in range(7):
+        day = (now.date() - timedelta(days=6-offset)).isoformat()
+        entry = {'date': day}
+        for group, files in (('listed', [f'{folder}/{day[:7]}.json' for folder in ('news-store', 'news-universe')]),
+                             ('unlisted', [_REVIEWED])):
+            if ((day, group) not in uncertain
+                    and all(name not in undated_sources and name in sources
+                            and inputs[name]['sourceDate'] >= day for name in files)):
+                entry[group] = {'status': 'available', 'items': []}
+            else:
+                entry[group] = {'status': 'unavailable'}
+        result['days'].append(entry)
+    days = {entry['date']: entry for entry in result['days']}
+    for item in feed['items']:
+        if item['kind'] != 'issuer_disclosure':
+            continue
+        rel, pos = item['file'], item['row']
+        listed = rel != _REVIEWED
+        group = 'listed' if listed else 'unlisted'
+        entry = days[item['published'][:10]]
+        if entry[group]['status'] != 'available':
+            continue
+        if rel not in sources:
+            entry[group] = {'status': 'unavailable'}
+            continue
+        row = sources[rel][pos]
+        parsed = urlsplit(row['url'])
+        key = parsed._replace(netloc=parsed.hostname, fragment='').geturl()
+        capture = inputs[rel]['capturedAt']
+        if (claims[key] != {item['companyId']} or _instant(item['published']) > _instant(capture)
+                or (listed and rel[-12:-5] != item['published'][:7])):
+            entry[group] = {'status': 'unavailable'}
+            continue
+        entry[group]['items'].append(dict(item, listingId=row['ticker'] if listed else None))
+
+    def encode():
+        return (json.dumps(result, sort_keys=True, separators=(',', ':')) + '\n').encode()
+
+    payload = encode()
+    if len(payload) > ISSUER_DAILY_LIMIT:
+        result['truncated'] = True
+        for entry in result['days']:
+            for group in ('listed', 'unlisted'):
+                entry[group] = {'status': 'unavailable'}
+        payload = encode()
+        if len(payload) > ISSUER_DAILY_LIMIT:
+            raise ValueError('issuer metadata too large')
+    return payload
+
+
+def publish_intelligence(out, *, daily=False, now=None):
     data = out / 'data'
     directory, reg = _directory(data)
     coverage = directory["coverage"]
@@ -782,7 +942,13 @@ def publish_intelligence(out):
             or coverage.get("generation") != reg["generation"] or not reg["payloadHash"]
             or coverage.get("listed") != listed or coverage.get("unlisted") != coverage["total"] - listed):
         raise ValueError("intelligence registry inconsistent or unsigned")
-    result = intelligence(data, directory, datetime.now(timezone.utc))
+    now = now or datetime.now(timezone.utc)
+    result = intelligence(data, directory, now)
+    if daily:
+        for name in ('company-directory-v1.json', 'onboarding-registry.json'):
+            json.loads((data / name).read_bytes(), object_pairs_hook=_daily_fields)
+        companion = _issuer_daily(data, directory, result, now)
+        result['issuerDailySha256'] = hashlib.sha256(companion).hexdigest()
     # Bound transfer size, not company selection. Report any omitted tail explicitly.
     def encode():
         return (json.dumps(result, sort_keys=True, separators=(',', ':')) + '\n').encode()
@@ -799,6 +965,8 @@ def publish_intelligence(out):
         payload = encode()
         if len(payload) > INTELLIGENCE_LIMIT:
             raise ValueError('intelligence metadata too large')
+    if daily:
+        (data / 'company-issuer-daily-v1.json').write_bytes(companion)
     (data / 'company-intelligence-v1.json').write_bytes(payload)
 
 

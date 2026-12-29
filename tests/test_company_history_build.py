@@ -631,6 +631,135 @@ class IntelligenceTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(obj), encoding="utf-8")
 
+    def daily(self, *rows, extra=(), reviewed=()):
+        self.directory['payloadHash'] = 'a' * 64
+        self.write('company-directory-v1', self.directory)
+        self.write('onboarding-registry', dict(signed=True, generation=7, payloadHash='a' * 64,
+                                               companyCoverage=self.directory['coverage']))
+        for folder in ('news-store', 'news-universe'):
+            self.write(folder + '/index', dict(generated='2026-01-03T09:00:00Z'))
+            self.write(folder + '/2025-12', dict(items=list(rows if folder == 'news-store' else extra)))
+            self.write(folder + '/2026-01', dict(items=[]))
+        self.write('unlisted-news-reviewed-n41', dict(reviewed='2026-01-03', items=list(reviewed)))
+        return self.rebuild_daily()
+
+    def rebuild_daily(self):
+        import hashlib
+        self.module.publish_intelligence(self.data.parent, daily=True, now=self.now)
+        parent = json.loads((self.data / 'company-intelligence-v1.json').read_bytes())
+        raw = (self.data / 'company-issuer-daily-v1.json').read_bytes()
+        self.assertEqual(parent['issuerDailySha256'], hashlib.sha256(raw).hexdigest())
+        self.assertLessEqual(len(raw), self.module.ISSUER_DAILY_LIMIT)
+        return raw, json.loads(raw)
+
+    def test_bad_issuer_clock_isolates_listed_month(self):
+        bad = dict(self.base, url='https://example.org/bad')
+        bad.pop('published')
+        for fields in ({}, {'published': None}, {'published': 0},
+                       {'published': '2026-02-30'}, {'published': '2025-12-30T01:02:03'}):
+            with self.subTest(fields=fields):
+                _, doc = self.daily(self.base, extra=[dict(bad, **fields)])
+                for d in doc['days']:
+                    expected = ({'status': 'unavailable'} if d['date'] < '2026-01-01'
+                                else {'status': 'available', 'items': []})
+                    self.assertEqual(d['listed'], expected)
+                    self.assertEqual(d['unlisted'], {'status': 'available', 'items': []})
+        self.daily(self.base)
+        self.write('news-store/2026-01', {'items': [bad]})
+        days = self.rebuild_daily()[1]['days']
+        self.assertEqual(days[2]['listed']['items'][0]['companyId'], 'A')
+        self.assertTrue(all(d['listed'] == {'status': 'unavailable'} for d in days[4:]))
+
+    def test_bad_reviewed_clock_isolates_full_unlisted_window(self):
+        bad = dict(company='x', tier='issuer publication', dateType='publication date',
+                   url='https://example.org/unlisted')
+        for row in (bad, dict(bad, date='not-a-date')):
+            _, doc = self.daily(self.base, reviewed=[row])
+            self.assertTrue(all(d['unlisted'] == {'status': 'unavailable'} for d in doc['days']))
+            self.assertEqual(doc['days'][2]['listed']['items'][0]['companyId'], 'A')
+        _, doc = self.daily(dict(self.base, identityTier='named_reference', published=None))
+        self.assertTrue(all(d['listed'] == {'status': 'available', 'items': []} for d in doc['days']))
+
+    def test_daily_rollover_and_public_projection(self):
+        unlisted = dict(company='x', tier='issuer publication', dateType='publication date',
+                        date='2026-01-01', url='https://example.org/private-test', detail='Do not copy')
+        raw, doc = self.daily(dict(self.base, identityTier='named_reference', url='https://example.org/r'),
+                              dict(self.base, ticker='B', secret='Do not copy'), reviewed=[unlisted])
+        self.assertEqual(raw, self.rebuild_daily()[0])
+        for forbidden in (b'example.org', b'Do not copy', b'secret', b'headline'):
+            self.assertNotIn(forbidden, raw)
+        self.assertEqual([d['date'] for d in doc['days']],
+                         ['2025-12-28','2025-12-29','2025-12-30','2025-12-31',
+                          '2026-01-01','2026-01-02','2026-01-03'])
+        self.assertEqual(doc['days'][1]['listed'], dict(status='available', items=[]))
+        item, = doc['days'][2]['listed']['items']
+        self.assertEqual((item['companyId'], item['listingId'], item['row']), ('A', 'B', 1))
+        self.assertEqual(doc['inputs'][item['file']]['capturedAt'], '2026-01-03T09:00:00Z')
+        other, = doc['days'][4]['unlisted']['items']
+        self.assertEqual((other['companyId'], other['listingId']), ('unlisted:x', None))
+        self.assertEqual((doc['generation'], doc['payloadHash']), (7, 'a' * 64))
+
+    def test_daily_missing_stale_truncated_or_future_source_is_not_zero(self):
+        for change in ('missing', 'stale', 'future', 'truncated', 'count', 'private', 'invalid'):
+            with self.subTest(change=change):
+                self.daily(self.base)
+                if change == 'missing':
+                    (self.data / 'news-store/2025-12.json').unlink()
+                elif change == 'truncated':
+                    self.write('news-universe/2025-12', dict(items=[], truncated=True))
+                elif change == 'count':
+                    self.write('news-store/index', dict(generated='2026-01-03T09:00:00Z',
+                                                       months=[dict(month='2025-12', count=7)]))
+                elif change == 'private':
+                    self.write('news-store/index', dict(generated='2026-01-03T09:00:00Z', private=True))
+                elif change == 'invalid':
+                    self.write('news-store/2025-12', dict(items=[False]))
+                else:
+                    stamp = '2025-12-29T15:00:00Z' if change == 'stale' else '2026-01-03T11:00:00Z'
+                    self.write('news-store/index', dict(generated=stamp))
+                day = self.rebuild_daily()[1]['days'][2]
+                self.assertEqual(day['listed'], dict(status='unavailable'))
+                self.assertEqual(day['unlisted'], dict(status='available', items=[]))
+
+    def test_daily_issuer_conflicts_and_flags(self):
+        self.directory['companies'].append(dict(id='C', kind='listed', listingIds=['C']))
+        self.directory['coverage'].update(total=3, listed=2)
+        for extra in [dict(ticker='C'), dict(companyId='C'), dict(listingId='C')]:
+            with self.subTest(extra=extra):
+                _, doc = self.daily(dict(self.base, **extra), extra=[self.base])
+                self.assertEqual(doc['days'][2]['listed'], dict(status='unavailable'))
+        _, doc = self.daily(self.base, extra=[dict(self.base, private=True)])
+        self.assertNotIn(b'issuer_disclosure', json.dumps(doc).encode())
+
+    def test_daily_post_capture_and_unmapped_signals_are_not_zero(self):
+        for changes in [dict(published='2026-01-03T09:15:00Z'), dict(published='2026-01-03T11:00:00Z'),
+                        dict(ticker='UNKNOWN', published='2026-01-03T08:00:00Z')]:
+            self.daily()
+            self.write('news-universe/2026-01', dict(items=[dict(self.base, **changes)]))
+            self.assertEqual(self.rebuild_daily()[1]['days'][-1]['listed'], dict(status='unavailable'))
+
+    def test_daily_rejects_bad_identifiers_and_duplicate_fields(self):
+        self.daily(self.base)
+        (self.data / 'news-store/2025-12.json').write_text(
+            '{"items":[{"private":true,"private":false}]}', encoding='utf8')
+        with self.assertRaisesRegex(ValueError, 'ambiguous issuer'):
+            self.rebuild_daily()
+        for bad in [' A', 'A\x00B', '<script>', 'B' * 257]:
+            self.directory['companies'][0]['listingIds'] = ['A', bad]
+            with self.assertRaisesRegex(ValueError, 'invalid issuer identifier'):
+                self.daily(dict(self.base, ticker=bad))
+
+    def test_daily_oversize_withholds_instead_of_partial_zero(self):
+        from unittest.mock import patch
+        with patch.object(self.module, 'ISSUER_DAILY_LIMIT', 2400):
+            _, doc = self.daily(*(dict(self.base, url='https://example.org/' + str(i)) for i in range(30)))
+            self.assertTrue(doc['truncated'])
+            for day in doc['days']:
+                for key in ('listed', 'unlisted'):
+                    self.assertEqual(day[key], dict(status='unavailable'))
+        with patch.object(self.module, 'ISSUER_DAILY_LIMIT', 10), self.assertRaises(ValueError):
+            self.rebuild_daily()
+
     def result(self, *rows):
         self.write("news-store/2025-12", dict(items=list(rows)))
         return self.module.intelligence(self.data, self.directory, self.now)
