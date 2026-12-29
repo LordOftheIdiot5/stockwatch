@@ -2,6 +2,7 @@ name: Euronext source-dated price staging
 on:
   schedule:
     - cron: '35 6 * * 2-6'
+    - cron: '37 18 * * 1-5'
   push:
     branches: [main]
     paths:
@@ -86,11 +87,19 @@ jobs:
           STOCKWATCH_R2_SECRET_ACCESS_KEY: ${{ secrets.STOCKWATCH_R2_SECRET_ACCESS_KEY }}
           STOCKWATCH_R2_RETENTION_APPROVED: ${{ vars.STOCKWATCH_R2_RETENTION_APPROVED }}
           STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED: ${{ vars.STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED }}
+          EURONEXT_CRON: ${{ github.event.schedule }}
           RETAIN: ${{ github.event_name == 'workflow_dispatch' && inputs.retain_private }}
           STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED: ${{ vars.STOCKWATCH_EURONEXT_INTERNAL_DAILY_DISABLED }}
           STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED: ${{ vars.STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$GITHUB_EVENT_NAME" = "push" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$EURONEXT_CRON" = "37 18 * * 1-5" ]; then
+            if [ "$STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED" != "true" ]; then
+              python scripts/euronext_daily_receipt.py --evening-check
+            fi
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$EURONEXT_CRON" != "35 6 * * 2-6" ]; then
+            echo "Unrecognized Euronext schedule" >&2
+            exit 1
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$GITHUB_EVENT_NAME" = "push" ]; then
             if [ "$STOCKWATCH_EURONEXT_FREE_DISPLAY_DISABLED" = "true" ]; then
               python scripts/euronext_daily_receipt.py --retain-internal-daily
             else

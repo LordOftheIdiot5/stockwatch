@@ -90,23 +90,57 @@ def display_current_or_holiday_hold(client,quotes,markets,inventory,now,stage=No
     if stage:stage("display_storage")
     return publish_current(client,snapshot)
 
+def evening_session(env,now):
+    if (env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_EVENT_NAME")!="schedule"
+            or env.get("EURONEXT_CRON")!="37 18 * * 1-5"):
+        raise ValueError("untrusted evening run")
+    # Keep delayed invocations on the same local trading day in both CET and CEST.
+    utc=now.astimezone(timezone.utc)
+    return ((18,37)<=(utc.hour,utc.minute)<(22,0) and
+            any(session_day(venue,utc.date()) for venue in ("Oslo","Amsterdam","Paris")))
+
+
+def evening_check(queue,ids,client,inventory,now):
+    from euronext_free_display import ExpiredDisplayCandidates,project,recover_display
+
+    def stage_if_expired(quotes,markets):
+        check_dates(quotes)
+        try:
+            project(quotes,markets,inventory,now)
+        except ExpiredDisplayCandidates:
+            groups,_,_=joined(queue,ids)
+            result=recover_display(client,groups,inventory,now,stage_only=True)
+            if result is None:raise
+            return result
+        return {"displayStatus":"previous_window_available","publicationAccepted":False,
+                "currentDisplayRows":0}
+
+    return inspect(queue,ids,latest_only=True,display=stage_if_expired)
+
+
 def daily(stage):
     import boto3
     from botocore.config import Config
     p=argparse.ArgumentParser(description=__doc__)
     mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--evening-check",action="store_true")
     mode.add_argument("--retain-private",action="store_true")
     mode.add_argument("--retain-internal-daily",action="store_true")
     p.add_argument("--publish-free-current",action="store_true")
     args=p.parse_args()
-    if args.publish_free_current:
-        from euronext_free_display import approved,project,publish_current
+    if args.evening_check:
+        if not evening_session(os.environ,datetime.now(timezone.utc)):
+            print("EURONEXT_EVENING outside_session")
+            return
+    if args.publish_free_current or args.evening_check:
+        from euronext_free_display import approved
         approved(json.loads((ROOT/"scripts/euronext-free-display-policy.json").read_text()),os.environ)
-        if not args.retain_internal_daily:raise ValueError("use trusted daily path")
+        if args.publish_free_current and not args.retain_internal_daily:
+            raise ValueError("use trusted daily path")
     if args.retain_private:
         from euronext_archive_preflight import check
         check("true",os.environ.get("STOCKWATCH_R2_RETENTION_APPROVED",""),os.environ.get("STOCKWATCH_EURONEXT_STAGE_RETENTION_APPROVED",""),os.environ.get("GITHUB_REF",""))
-    if args.retain_internal_daily:
+    if args.retain_internal_daily or args.evening_check:
         policy=json.loads((ROOT/"scripts/euronext-internal-daily-policy.json").read_text())
         account=internal_daily_policy(policy,os.environ)
     else:
@@ -126,6 +160,12 @@ def daily(stage):
     stage("identity_join")
     ids=candidates_for_queue(queue,doc,datetime.now(timezone.utc).date())
     print("EURONEXT_DAILY_REFERENCE "+json.dumps({"referenceReadbackVerified":True,"newIdentityCandidates":len(ids),"sourceDate":doc["sourceDate"],"publicPublication":False}),flush=True)
+    if args.evening_check:
+        stage("evening_validation")
+        now=datetime.now(timezone.utc)
+        if not evening_session(os.environ,now):raise ValueError("evening window ended")
+        evening_check(queue,ids,client,inventory,now)
+        return
     retain=None
     if args.retain_private:
         from euronext_last_trade_r2 import archive_live
