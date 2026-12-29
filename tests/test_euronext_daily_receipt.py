@@ -156,3 +156,25 @@ class DailyDiagnostics(unittest.TestCase):
         self.assertEqual(err.exception.code, 1)
         self.assertIn("all eligible trades expired", output.getvalue())
         self.assertNotIn("private fixture", output.getvalue())
+
+
+class LimitedFallback(unittest.TestCase):
+    def test_only_expiry_allows_alternative(self):
+        from unittest.mock import patch
+        import euronext_daily_receipt as m
+        from euronext_free_display import ExpiredDisplayCandidates
+        def inspect(*args,display,**kwargs):
+            display([],[])
+            return {"ephemeralDatedObservations":1}
+        with patch.object(m,"inspect",side_effect=inspect),patch.object(m,"joined",return_value=({},0,0)),patch.object(m,"display_current_or_holiday_hold") as normal,patch("euronext_free_display.recover_display") as recovery:
+            normal.side_effect=ValueError("identity conflict")
+            with self.assertRaises(ValueError):
+                m.process({},[],object(),None,[],True,lambda _:None)
+            recovery.assert_not_called()
+            normal.side_effect=ExpiredDisplayCandidates(["2026-12-23"])
+            recovery.return_value=None
+            with self.assertRaises(ExpiredDisplayCandidates):
+                m.process({},[],object(),None,[],True,lambda _:None)
+            recovery.assert_called_once()
+            recovery.return_value={"publicationAccepted":False,"currentDisplayRows":0}
+            m.process({},[],object(),None,[],True,lambda _:None)

@@ -28,7 +28,28 @@ def verify():
     p=Rows();p.feed(html);p.close()
     if p.n!=london[0]["observations"]:raise ValueError("display/coverage mismatch")
     return {"londonRows":p.n,"londonExclusive":london[0]["exclusive"],"covered":d["covered"],"universe":d["universe"],"remaining":d["remaining"],"publicWebsiteReadback":True}
+def validated_hold(env, now):
+    from datetime import datetime,timedelta,date
+    from lseg_eligible_trade_n75 import hold_receipt,expected_day
+    proof = env.get("N75_LONDON_HOLD")
+    if proof is None:
+        return None
+    _,_,stamp,session = proof.split("|")
+    start,day = datetime.fromisoformat(stamp),date.fromisoformat(session)
+    if (not timedelta(0)<=now-start<=timedelta(minutes=10)
+            or expected_day(now)!=day or hold_receipt(env,start,day)!=proof):
+        raise ValueError("stale or unrelated London hold")
+    return {"session":session,"reason":"short_session_no_window","publicPublication":False,
+            "publicWebsiteReadback":False,"publicationAccepted":False}
+
+
 if __name__=="__main__":
+    import os
+    from datetime import datetime,timezone
+    hold = validated_hold(os.environ,datetime.now(timezone.utc))
+    if hold:
+        print("N75_LSEG_READBACK_HELD "+json.dumps(hold),flush=True)
+        raise SystemExit(0)
     for attempt in range(12):
         try:
             print("N75_LSEG_PUBLIC "+json.dumps(verify()),flush=True)

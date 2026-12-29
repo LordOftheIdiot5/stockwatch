@@ -107,7 +107,7 @@ def run(now,publish_current=False):
             # There was no normal late window. Never substitute a prior day.
             print("N75_LSEG_HOLD "+json.dumps({"session":str(day),"reason":"short_session_no_window",
                 "publicPublication":False,"publicationAccepted":False}),flush=True)
-            return
+            return day
         stage="inventory_download"
         raw=read(API+"files",16*1024*1024)
         stage="inventory_validation"
@@ -141,6 +141,22 @@ def run(now,publish_current=False):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--publish-current",action="store_true");args=parser.parse_args()
-    run(datetime.now(timezone.utc),args.publish_current)
+    now = datetime.now(timezone.utc)
+    held = run(now, args.publish_current)
+    # Export a receipt only to subsequent steps of this same Actions job.
+    if held and args.publish_current and os.environ.get("GITHUB_ENV"):
+        proof = hold_receipt(os.environ, now, held)
+        with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as dest:
+            dest.write("N75_LONDON_HOLD=" + proof + "\n")
+
+
+def hold_receipt(env, now, day):
+    run_id, attempt = env["GITHUB_RUN_ID"], env["GITHUB_RUN_ATTEMPT"]
+    if (not re.fullmatch("[0-9]+",run_id) or not re.fullmatch("[0-9]+",attempt)
+            or env.get("GITHUB_REF")!="refs/heads/main"
+            or env.get("GITHUB_EVENT_NAME") not in {"schedule","push","workflow_dispatch"}
+            or now.utcoffset()!=timedelta(0) or expected_day(now)!=day or not short_session(day)):
+        raise ValueError("invalid London hold")
+    return "|".join((run_id,attempt,now.isoformat(),day.isoformat()))
 
 if __name__=="__main__":main()
