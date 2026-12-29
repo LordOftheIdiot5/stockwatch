@@ -257,11 +257,11 @@
           !day(row.disclosedOn) || !day(row.reviewedOn) || row.disclosedOn > row.reviewedOn ||
           row.reviewedOn > graph.compiledOn || !/^https:\/\/[^/\s]+\/\S+$/i.test(row.sourceUrl) ||
           ![row.id,row.status,row.type,row.subject,row.sourceLocator].every(x=>typeof x==='string' && x.trim()) ||
-          seen.has(row.id)) return;
+          !/^[-A-Za-z0-9._:]{1,140}$/.test(row.id) || seen.has(row.id)) return;
       if (row.status === 'historical_holding' &&
           (row.type !== 'equity_investment' || (row.eventOn != null && (!day(row.eventOn) || row.eventOn > row.disclosedOn)))) return;
       seen.add(row.id);
-      edges.push({id:edges.length, source:row.from, target:row.to, type:row.type, subject:row.subject,
+      edges.push({id:edges.length, disclosureId:row.id, reviewedOn:row.reviewedOn, source:row.from, target:row.to, type:row.type, subject:row.subject,
         status:row.status, asOf:row.status === 'historical_holding' ? row.eventOn : null, date:row.disclosedOn, url:row.sourceUrl, locator:row.sourceLocator,
         conditions:typeof row.conditions === 'string' ? row.conditions : ''});
     }

@@ -278,12 +278,39 @@ async function checkNetwork(page) {
   }
   await visit('listing:XNAS:NVDA');
   assert.match(await page.locator('#cnTitle').innerText(),/NVIDIA/);
-  const evidence=page.locator('#cnBody .cn-edge a[href^="https://"]');
+  const evidence=page.locator('#cnBody .cn-edge a.cn-source[href^="https://"]');
   assert.ok(await evidence.count()>0);
   const peerCount=new Set(await page.locator('#cnBody [data-peer]').evaluateAll(rows=>rows.map(r=>r.dataset.peer))).size;
   assert.ok((await page.locator('#cnSummary').innerText()).includes(peerCount+' counterparties'));
   assert.equal(await evidence.count(),await page.locator('#detail .edgecard').count());
   if(SHOTS)await page.screenshot({path:path.join(SHOTS,'network-'+width+'.png')});
+  const card=page.locator('#cnBody .cn-edge').filter({has:page.locator('[data-peer="graph:micron"]')}).first();
+  const source=await card.locator('.cn-source').getAttribute('href');
+  const local=new URL(await card.locator('.cn-link').evaluate(a=>a.href));
+  const cross=new URL(await card.locator('.cn-cross').getAttribute('href'));
+  assert.equal(local.origin,new URL(page.url()).origin);
+  assert.equal(cross.origin,'https://nordl.dev');
+  assert.equal(cross.pathname,'/intelligence-map/');
+  assert.equal(cross.search,local.search);
+  assert.equal(local.searchParams.get('company'),await page.evaluate(()=>state.selected));
+  assert.ok(local.searchParams.get('disclosure'));
+  const current=page.locator('#cnBody article[aria-current="true"]');
+  async function follow(url){
+    await page.goto(url.href);
+    await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+  }
+  for(const [k,v] of [['company','NHY.OL'],['disclosure','no-such-disclosure']]){
+    const wrong=new URL(local);
+    wrong.searchParams.set(k,v);
+    await follow(wrong);
+    assert.equal(await current.count(),0);
+    assert.equal(await page.locator('#cnSummary').innerText(),'Requested disclosure unavailable for this company.');
+  }
+  await follow(local);
+  assert.equal(await current.count(),1);
+  assert.equal(await current.locator('.cn-source').getAttribute('href'),source);
+  assert.ok(await current.evaluate(n=>document.activeElement===n));
+  assert.equal(await page.locator('#cnOpen').getAttribute('aria-expanded'),'true');
   await page.selectOption('#cnDirection','incoming');
   assert.equal(await page.locator('#edgeDirection').inputValue(),'incoming');
   assert.equal(await page.locator('#cnBody .cn-lane:last-child .cn-edge').count(),0);
@@ -293,6 +320,9 @@ async function checkNetwork(page) {
   await page.locator('#cnReset').press('Enter');
   await page.locator('#cnBody [data-peer="graph:micron"]').first().press('Enter');
   assert.match(await page.locator('#cnTitle').innerText(),/Micron/);
+  assert.equal(new URL(page.url()).searchParams.get('company'),'graph:micron');
+  assert.equal(new URL(page.url()).searchParams.has('disclosure'),false);
+  assert.equal(await current.count(),0);
   assert.equal(await page.locator('#detail a[href*="company-preview"]').count(),0);
   assert.equal(await page.evaluate(()=>document.activeElement.id),'cnTitle');
   await page.keyboard.press('Escape');
@@ -318,6 +348,7 @@ async function checkNetwork(page) {
     });
     await visit('listing:XNAS:NVDA');
     assert.match(await page.locator('#cnBody').innerText(),/Updated disclosures unavailable/);
+  assert.equal(await page.locator('#cnBody .cn-link,#cnBody .cn-cross').count(),0);
     assert.doesNotMatch(await page.locator('body').textContent(),/Must remain hidden/);
     await page.unroute(url);
   }
@@ -432,8 +463,15 @@ async function checkIssuerFocus(page,root) {
   await page.locator('#examples button').first().press('Enter');
   await checkCompany();
   await visit('missing:never-select-a-default');
+  await page.evaluate(()=>history.replaceState(null,'',location.search+'&disclosure=unavailable'));
   assert.match(await page.locator('#companyLens').innerText(),/Company unavailable/);
   assert.equal(await page.locator('#detail .companytitle,#network g,#briefs .brief,#connections button,.lens-story').count(),0);
+  const recovered=await page.evaluate(()=>{select(DATA.directory.ids.get('listing:XNAS:NVDA'));return state.selected});
+  assert.equal(new URL(page.url()).searchParams.get('company'),recovered);
+  assert.equal(new URL(page.url()).searchParams.has('disclosure'),false);
+  await page.reload();
+  await page.waitForFunction(()=>window.NORDL_MAP_READY===true);
+  assert.equal(await page.evaluate(()=>state.selected),recovered);
 }
 async function checkOperations(page){
   const width=page.viewportSize().width;

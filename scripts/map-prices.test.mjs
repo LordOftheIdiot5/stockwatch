@@ -184,7 +184,19 @@ test("private, unreviewed and invalid evidence never enters the public dataset",
     evidenceStatus:"issuer_disclosed",actualCashFlow:false,sourceLocator:"Test",sourceUrl:"https://example.org/disclosure",
     disclosedOn:"2026-10-10",reviewedOn:"2026-12-01"};
   const read=changes=>run(example([],{"company-relationships.json":{schemaVersion:1,compiledOn:"2026-12-01",entities,relationships:[{...edge,...changes}]}}));
-  assert.equal((await read({})).compiled,"2026-12-01");
-  for(const bad of [{to:"absent"},{type:"unknown"},{candidate:true},{reviewRequired:true},{private:true},{pending:true},{sourceUrl:"javascript:void(0)"},{reviewedOn:"2026-02-31"},{evidenceStatus:"lead"}])
+  const good=await read({});
+  assert.equal(good.compiled,'2026-12-01');
+  assert.equal(good.edges[0].id,0);
+  assert.equal(good.edges[0].disclosureId,'test');
+  assert.equal(good.edges[0].reviewedOn,edge.reviewedOn);
+  const ordered=relationships=>run(example([],{'company-relationships.json':{
+    schemaVersion:1,compiledOn:'2026-12-01',entities,relationships}}));
+  const second={...edge,id:'second',subject:'Another disclosure'};
+  const reversed=await ordered([second,edge]);
+  assert.equal(reversed.edges[1].id,1);
+  assert.equal(reversed.edges[1].disclosureId,good.edges[0].disclosureId);
+  assert.equal((await ordered([edge,edge])).compiled,undefined);
+  assert.ok(graph.edges.every(e=>!e.disclosureId));
+  for(const bad of [{to:"absent"},{type:"unknown"},{status:"unknown"},{status:"rejected"},{id:"bad id"},{candidate:true},{reviewRequired:true},{private:true},{pending:true},{sourceUrl:"javascript:void(0)"},{reviewedOn:"2026-02-31"},{evidenceStatus:"lead"}])
     assert.equal((await read(bad)).compiled,undefined);
 });
