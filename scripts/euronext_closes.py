@@ -319,5 +319,106 @@ def main() -> None:
         OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+
+# Separate private research input. No calls from the public close collector.
+OSLO_PILOTS = {
+    "ref:XOSL:EQNR": "NO0010096985", "ref:XOSL:DNB": "NO0010161896",
+    "ref:XOSL:MOWI": "NO0003054108", "ref:XOSL:TEL": "NO0010063308",
+    "ref:XOSL:ORK": "NO0003733800",
+}
+
+
+def _history_rows(payload, isin, sessions):
+    """Select by date before parsing prices. The download can exceed the URL window."""
+    if type(payload) is not bytes or not 0 < len(payload) <= 512 * 1024:
+        raise ValueError("history size")
+    lines = [s.strip() for s in payload.decode("utf-8-sig").splitlines() if s.strip()]
+    if len(lines) < 4 or lines[2].strip('"') != isin:
+        raise ValueError("history identity")
+    selected = {}
+    placeholders = set()
+    header = [col.strip('"') for col in lines[3].split(";")]
+    for line in lines[4:]:
+        stamp = line.split(";", 1)[0]
+        if not re.fullmatch(r"[0-9]{2}/[0-9]{2}/[0-9]{4}", stamp):
+            raise ValueError("unclassified history day")
+        day = datetime.strptime(stamp, "%d/%m/%Y").date().isoformat()
+        if not sessions[0] <= day <= sessions[-1]:
+            continue
+        if line.count(";") != lines[3].count(";"):
+            raise ValueError("shifted history columns")
+        if day not in sessions:
+            # Euronext can include a dated no-trade line on an Oslo holiday.
+            # Never treat a zero count as a price or discard a trading day.
+            fields = line.split(";")
+            # Some closed-session lines carry a reference Close with zero
+            # open, high, low, last, volume, trade count, turnover and VWAP.
+            # Never consume the reference value as an observed session.
+            empty = fields[1:] == ["-"] * 5 + ["0"] * 3 + ["-"]
+            reference = (len(fields) == 10
+                         and all(re.fullmatch(r"0+(?:[.,]0+)?", v) for v in fields[1:5] + fields[6:])
+                         and re.fullmatch(r"[0-9]+(?:[.,][0-9]+)?", fields[5]))
+            if (day in placeholders or day not in {"2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"}
+                    or header[6:] != ["Number of Shares", "Number of Trades", "Turnover", "vwap"]
+                    or not (empty or reference)):
+                raise ValueError("unexpected closed session row")
+            placeholders.add(day)
+            continue
+        if day in selected:
+            raise ValueError("duplicate history day")
+        selected[day] = line
+    if len(selected) != len(sessions):
+        raise ValueError("incomplete history window")
+    # parse() checks header, ISIN and positive, bounded OHLC. No silent skips
+    # are allowed here, including invalid rows followed by valid duplicates.
+    bars = parse("\n".join(lines[:4] + list(selected.values())), isin)
+    bars.reverse()
+    if [b["date"] for b in bars] != sessions or not all(_bar(b) and b["close"] < 1e12 for b in bars):
+        raise ValueError("invalid history window")
+    return [{"date": b["date"], "close": b["close"]} for b in bars]
+
+
+def private_oslo_history(downloads, *, now):
+    """Trusted in-memory responses keyed by listing. Return private input and
+    a digest to convey separately. Never send these to the website or a log.
+    """
+    import hashlib
+    from zoneinfo import ZoneInfo
+    from price_freshness import previous_session
+
+    oslo = ZoneInfo("Europe/Oslo")
+    if not isinstance(now, datetime) or now.utcoffset() != timedelta(0):
+        raise ValueError("history clock")
+    day = now.astimezone(oslo).date()
+    if not date(2026, 12, 29) <= day <= date(2027, 1, 31):
+        raise ValueError("review Oslo calendar")
+    sessions = []
+    for _ in range(30):
+        day = previous_session("Oslo", day)
+        sessions.append(day.isoformat())
+    sessions.reverse()
+    if type(downloads) is not dict or set(downloads) != set(OSLO_PILOTS):
+        raise ValueError("history universe")
+    listings = []
+    for key, isin in OSLO_PILOTS.items():
+        url = URL.format(isin=isin, mic="XOSL", start=sessions[0], end=sessions[-1])
+        item = downloads[key]
+        if (type(item) is not dict or set(item) != {"sourceUrl", "retrievedAt", "currency", "body"}
+                or item["sourceUrl"] != url or item["currency"] != VENUES["XOSL"]):
+            raise ValueError("history source")
+        stamp = item["retrievedAt"]
+        if not isinstance(stamp, datetime) or stamp.utcoffset() != timedelta(0) or stamp > now:
+            raise ValueError("history acquisition time")
+        local = stamp.astimezone(oslo)
+        if (local.date().isoformat(), local.hour) < (sessions[-1], 17):
+            raise ValueError("premature history")
+        listings.append(dict(listingId=key, isin=isin, mic="XOSL", currency="NOK",
+                             sourceUrl=url, retrievedAt=stamp.isoformat(),
+                             observations=_history_rows(item["body"], isin, sessions)))
+    raw = json.dumps(dict(schemaVersion=1, source="Euronext", basis="official_close",
+                          listings=listings), allow_nan=False, sort_keys=True, separators=(",", ":"))
+    return raw, hashlib.sha256(raw.encode()).hexdigest()
+
+
 if __name__ == "__main__":
     main()

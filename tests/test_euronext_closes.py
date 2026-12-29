@@ -162,5 +162,83 @@ class Recovery(unittest.TestCase):
         self.assertEqual(E.parse(CSV + "18/12/2026;24.80;26;24;25;25\n", BYG), [])
 
 
+
+class OsloHistory(unittest.TestCase):
+    def setUp(self):
+        from datetime import timedelta
+        self.now = datetime(2026, 12, 29, 8, tzinfo=timezone.utc)
+        days = [date(2026, 11, 13) + timedelta(days=i) for i in range(46)]
+        self.window = [d for d in days if d.weekday() < 5 and d not in (date(2026,12,24), date(2026,12,25))]
+        self.inputs = {}
+        for lid, isin in E.OSLO_PILOTS.items():
+            text = "Historical Data\nPeriod\n" + isin + "\nDate;Open;High;Low;Last;Close\n"
+            text += "12/11/2026;-;-;-;-;-\n"
+            text += "".join(f"{d:%d/%m/%Y};95;105;90;98;100\n" for d in reversed(self.window))
+            self.inputs[lid] = dict(body=text.encode(), retrievedAt=self.now,
+                currency="NOK", sourceUrl=E.URL.format(isin=isin, mic="XOSL",
+                start="2026-11-13", end="2026-12-28"))
+
+    def test_history(self):
+        import hashlib, json
+        raw, receipt = E.private_oslo_history(self.inputs, now=self.now)
+        self.assertEqual(hashlib.sha256(raw.encode()).hexdigest(), receipt)
+        doc = json.loads(raw)
+        self.assertEqual(doc["basis"], "official_close")
+        self.assertEqual(len(doc["listings"]), 5)
+        for item in doc["listings"]:
+            self.assertEqual(item["observations"], [{"date": str(d), "close":100} for d in self.window])
+
+    def test_bad_records(self):
+        for extra in [b"unknown;-;-;-;-;-", b"24/12/2026;95;105;90;98;100",
+                      b"23/12/2026;95;105;90;98;100", b"23/12/2026;95;105;90;98;101",
+                      b"23/12/2026;-;-;-;-;-", b"31/11/2026;95;105;90;98;100"]:
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                item = self.inputs["ref:XOSL:EQNR"]
+                E.private_oslo_history({**self.inputs, "ref:XOSL:EQNR":dict(item, body=item["body"]+extra)}, now=self.now)
+
+    def test_only_reviewed_holiday_no_trade_marker(self):
+        lid = "ref:XOSL:ORK"
+        item = self.inputs[lid]
+        base = item["body"].replace(b"Last;Close", b'Last;Close;"Number of Shares";"Number of Trades";Turnover;vwap')
+        base = base.replace(b"95;105;90;98;100", b"95;105;90;98;100;1;123;99;0")
+        marker = b"24/12/2026;-;-;-;-;-;0;0;0;-\n"
+        def check(extra):
+            return E.private_oslo_history({**self.inputs,lid:dict(item, body=base+extra)}, now=self.now)
+        self.assertEqual(check(marker), check(b""))
+        reference = b"24/12/2026;0.00;0;0;0;99.5;0;0;0.0;0\n"
+        self.assertEqual(check(reference), check(b""))
+        for bad in (reference.replace(b"24/", b"23/"), reference.replace(b"99.5;0;0", b"99.5;0;1"),
+                    reference.replace(b"99.5", b"unknown"), reference + marker, marker+marker, marker.replace(b"24/",b"23/"), marker.replace(b"24/",b"26/"),
+                    marker.replace(b";0;0;0;",b";0;1;0;"), marker.replace(b";-;",b";101;")):
+            with self.assertRaises(ValueError):
+                check(bad)
+
+    def test_shifted_and_out_of_range_close(self):
+        lid = "ref:XOSL:ORK"
+        for bad in (b"95;105;90;98;100;1;123;99", b"95;1e12;90;98;1e12;1;123;99;0"):
+            item = self.inputs[lid]
+            body = item["body"].replace(b"Last;Close", b"Last;Close;Shares;Trades;Turnover;VWAP")
+            body = body.replace(b"95;105;90;98;100", b"95;105;90;98;100;1;123;99;0")
+            body = body.replace(b"95;105;90;98;100;1;123;99;0", bad, 1)
+            with self.assertRaises(ValueError):
+                E.private_oslo_history({**self.inputs,lid:dict(item, body=body)}, now=self.now)
+
+    def test_invalid_inputs(self):
+        from datetime import timedelta
+        lid="ref:XOSL:TEL"
+        item=self.inputs[lid]
+        for patch in [dict(sourceUrl=item["sourceUrl"].replace("XOSL","MERK")), dict(currency="EUR"),
+                      dict(body=self.inputs["ref:XOSL:DNB"]["body"]),
+                      dict(body=item["body"].replace(b"28/12/2026;95;105;90;98;100\n",b"")),
+                      dict(body=item["body"].replace(b"98;100", b"98;NaN")),
+                      dict(retrievedAt=self.now+timedelta(seconds=1)),
+                      dict(retrievedAt=self.now-timedelta(days=1))]:
+            with self.assertRaises(ValueError):
+                E.private_oslo_history({**self.inputs,lid:dict(item, **patch)}, now=self.now)
+        del self.inputs[lid]
+        with self.assertRaises(ValueError):
+            E.private_oslo_history(self.inputs, now=self.now)
+
+
 if __name__ == "__main__":
     unittest.main()
