@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "provider": {
-    "status": "unavailable",
-    "attempted": 1,
+    "status": "cooldown",
+    "attempted": 0,
     "succeeded": 0,
-    "deferred": 24,
+    "deferred": 25,
+    "failures": 6,
     "httpStatus": 429,
-    "resumeAfter": "2026-12-30T01:08:04.430116+00:00",
-    "failures": 6
+    "resumeAfter": "2026-12-30T01:08:04+00:00"
   },
   "rotation": [
     "bane-nor-sf",
@@ -36,7 +36,7 @@
     "lkab",
     "sykehusbygg-hf"
   ],
-  "attemptedAt": "2026-12-29T17:08:03.153394+00:00",
+  "attemptedAt": "2026-12-29T19:09:24.292030+00:00",
   "items": [
     {
       "id": "web-b369832410ae71b78be0ec595a4985ffd5dbc7598fd1be3cecf755e551db5e82",
@@ -1374,7 +1374,7 @@
     },
     "sykehusbygg-hf": {
       "identity": "08a8f3ce8c7076dd5cc4e8a2c3ca193dcedfae46b1c133a5c0ab43d327251628",
-      "status": "provider_http_error",
+      "status": "provider_skipped_after_error",
       "freshNamedReferences": 0,
       "retainedReferences": 0,
       "lastAttempt": "2026-12-29T17:08:03.153394+00:00",
