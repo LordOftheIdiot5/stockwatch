@@ -4,6 +4,26 @@
   "notice": "Manually reviewed factual issuer disclosures, not current verified cash movements, exposure weights or revenue forecasts. Unmapped entities have no invented ticker. Supply arrows represent goods/services, not payment direction. Rights for commercial bulk export must be assessed separately.",
   "entities": [
     {
+      "id": "nekkar",
+      "name": "Nekkar ASA",
+      "aliases": [
+        "Nekkar"
+      ],
+      "listingId": "XOSL:NKR",
+      "memberId": "listing:XOSL:NKR",
+      "isin": "NO0003049405"
+    },
+    {
+      "id": "fiizk",
+      "name": "FiiZK AS",
+      "aliases": [
+        "FiiZK"
+      ],
+      "listingId": null,
+      "profileId": "unlisted:fiizk",
+      "memberId": "entity:NO:929706633"
+    },
+    {
       "id": "nvidia",
       "name": "NVIDIA Corporation",
       "aliases": [
@@ -1074,6 +1094,25 @@
     }
   ],
   "relationships": [
+    {
+      "id": "nekkar-to-fiizk-2026-11-05",
+      "from": "nekkar",
+      "to": "fiizk",
+      "type": "equity_investment",
+      "subject": "100% of share capital on 2026-11-05",
+      "disclosedOn": "2026-11-05",
+      "sourceUrl": "https://kommunikasjon.ntb.no/announcement/19131083?lang=en&publisherId=17847326",
+      "sourceLocator": "Nekkar ASA Q3 2026 results, 5 November, FiiZK paragraph, current share ownership",
+      "evidenceStatus": "issuer_disclosed",
+      "reviewedOn": "2026-12-30",
+      "amount": null,
+      "actualCashFlow": false,
+      "status": "historical_holding",
+      "ownershipBasis": "share_capital",
+      "ownershipPercent": 100,
+      "eventOn": "2026-11-05",
+      "conditions": "Full ownership as reported at the Q3 presentation. The date is the disclosure date. No separate voting percentage or acquisition date is inferred."
+    },
     {
       "id": "tsmc-wafers",
       "from": "tsmc",

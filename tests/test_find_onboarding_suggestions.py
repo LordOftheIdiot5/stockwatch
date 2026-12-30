@@ -44,6 +44,73 @@ def lei(lei_id, name, country, reg=None, isins=()):
             "legalAddress": {"country": country}, "registeredAs": reg}}}, "isins": list(isins)}
 
 
+class IssuerBrands(unittest.TestCase):
+    def setUp(self):
+        self.idx = dict(IDX, keys=IDX["keys"] | {"NEKKAR"}, firsts=IDX["firsts"] | {"NEKKAR"},
+                        tickers=IDX["tickers"] | {"NKR.OL"},
+                        issuer_names={"NKR.OL": {"NEKKAR"}, "DOFG.OL": {"DOF"}})
+        self.award = item("Nekkar ASA: FiiZK awarded two closed containment systems to new strategic customer",
+                          "NKR.OL", "Nekkar", tier="issuer_verified")
+        self.net = FakeNet({})
+
+    def build(self, rows, prior=None):
+        return f.build(rows, self.idx, prior, self.net, 90, 25, today=date(2026, 12, 15))
+
+    def test_brand_is_review_only_even_with_cached_identity_and_duplicate_urls(self):
+        option = item("Nekkar ASA: Nekkar exercises FiiZK call option", "NKR.OL", "Nekkar", tier="issuer_verified")
+        rows = [self.award, self.award, option]
+        prior = {"resolutions": {"FIIZK": {"status": "listed", "lei": "wrong", "isin": "wrong"}}}
+        doc = self.build(rows, prior)
+        lead, = doc["items"]
+        self.assertEqual((lead["name"], lead["key"], lead["articles"], lead["score"]), ("FiiZK", "FIIZK", 2, 2))
+        self.assertEqual(lead["coMentioned"], ["NKR.OL"])
+        self.assertEqual(lead["evidence"][0]["published"], "2026-12-01")
+        self.assertEqual(lead["resolution"]["status"], "needs_human")
+        self.assertEqual(set(lead["resolution"]), {"status", "reason"})
+        self.assertNotIn("FIIZK", doc["resolutions"])
+        self.assertEqual(self.build(rows, doc)["items"], doc["items"])
+        self.assertEqual((doc["lookups"], self.net.calls), (0, []))
+
+    def test_watchlist_and_verified_issuer_code_must_agree(self):
+        from unittest.mock import patch
+        watch = {"tickers": [{"ticker": "NKR.OL", "name": "Nekkar ASA"}]}
+        with patch.object(f, "read", side_effect=lambda path, default: watch if path == "watchlist.json" else default):
+            self.idx = f.tracked_index()
+        row = dict(self.award, sourceFeed="newsweb", match="issuer_code", sourceIssuer="NKR",
+                   url="https://newsweb.oslobors.no/message/123456")
+        self.assertEqual([x["key"] for x in self.build([row])["items"]], ["FIIZK"])
+        for patch in ({"sourceIssuer": "OTHER"}, {"match": "alias"}, {"url": "https://x.test/1"},
+                      {"private": True}, {"status": "held"}, {"candidate": True}):
+            self.assertEqual(self.build([dict(row, **patch)])["items"], [])
+
+    def test_second_issuer_and_tracked_alias(self):
+        other = item("DOF: WaveWorks signs supply contract", tier="issuer_verified")
+        self.assertEqual([x["key"] for x in self.build([other])["items"]], ["WAVEWORKS"])
+        self.idx["keys"].add(f.name_key("WaveWorks AS"))
+        self.assertEqual(self.build([other])["items"], [])
+
+    def test_reject_weak_attribution_or_unsupported_evidence(self):
+        for patch in ({"ticker": "DOFG.OL"}, {"name": "DOF"}, {"identityTier": "named_reference"},
+                      {"url": "http://x.test/1"}, {"url": "https://user@x.test/2"},
+                      {"published": "2026-11-31"}, {"published": "2026-12-16"}, {"published": "2026-01-01"}):
+            with self.subTest(patch=patch):
+                self.assertEqual(self.build([dict(self.award, **patch)])["items"], [])
+        for headline in ("Nekkar ASA: Norway wins award", "Nekkar ASA: EBITDA wins award",
+                         "Nekkar ASA: FiiZK price target raised", "DOF: FiiZK wins award",
+                         "Nekkar ASA: Market exercises FiiZK call option", "FiiZK awarded by Nekkar",
+                         "Nekkar ASA: launches WaveWorks product", "Nekkar ASA: WaveWorks wins design award"):
+            with self.subTest(headline=headline):
+                self.assertEqual(self.build([dict(self.award, headline=headline)])["items"], [])
+
+    def test_legal_evidence_keeps_its_own_score_and_lookup(self):
+        legal = item("Nekkar ASA: FiiZK AS wins contract", "NKR.OL", "Nekkar", tier="issuer_verified")
+        for rows in ([self.award, legal], [legal, self.award]):
+            doc = self.build(rows)
+            lead, = doc["items"]
+            self.assertEqual((lead["name"], lead["articles"], doc["lookups"]), ("FiiZK AS", 1, 1))
+            self.assertEqual(lead["evidence"][0]["url"], legal["url"])
+
+
 class Mentions(unittest.TestCase):
     def test_joined_heading_is_not_an_issuer(self):
         self.assertIsNone(f.clean("ContractsAirbus SE"))

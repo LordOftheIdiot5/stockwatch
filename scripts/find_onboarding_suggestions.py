@@ -73,6 +73,7 @@ def read(path, default=None):
 def tracked_index():
     """Name keys, first words, ISINs and tickers of everything Stockwatch already follows."""
     keys, firsts, isins, tickers = set(), set(), set(), set()
+    issuer_names = {}
 
     def add(name):
         k = name_key(name, CARD_LEGAL)
@@ -81,7 +82,11 @@ def tracked_index():
             firsts.add(k.split()[0])
 
     for x in (read("watchlist.json", {}) or {}).get("tickers", []):
-        tickers.add(str(x.get("ticker") or "").upper())
+        ticker = str(x.get("ticker") or "").upper()
+        tickers.add(ticker)
+        if ticker:
+            issuer_names.setdefault(ticker, set()).update(
+                name_key(n) for n in [x.get("name"), *(x.get("aliases") or [])] if n)
         for n in [x.get("name"), *(x.get("aliases") or [])]:
             if n:
                 add(n)
@@ -112,7 +117,8 @@ def tracked_index():
             isins.add(row["isin"])
     listing_ids.discard("")
     roots = {ticker_root(t) for t in tickers if len(ticker_root(t)) >= 3}
-    return {"keys": keys, "firsts": firsts, "isins": isins, "tickers": tickers, "roots": roots, "listing_ids": listing_ids}
+    return {"keys": keys, "firsts": firsts, "isins": isins, "tickers": tickers, "roots": roots,
+            "listing_ids": listing_ids, "issuer_names": issuer_names}
 
 
 def clean(raw):
@@ -151,9 +157,57 @@ def is_tracked(key, idx):
     return key in idx["keys"] or words[0] in idx["firsts"] or (acronym and acronym in idx["roots"])
 
 
-def mentions(items, idx, since):
+# Only distinctive internal capitals in issuer-attributed company roles.
+# No invented suffix, security lookup or automatic admission from a brand.
+BRAND = r"([A-Z][a-z][A-Za-z]{2,29})"
+SUBJECT = re.compile(BRAND + r" (?:awarded|wins|signs|secures)\b")
+OPTION = re.compile(r"(.+?) exercises " + BRAND + r" call option\b")
+
+
+def brand_lead(it, headline, own, idx, published, through):
+    issuer, sep, clause = headline.partition(":")
+    if not sep:
+        issuer, sep, clause = headline.partition(" - ")
+    ticker = str(it.get("ticker") or "").upper()
+    if (not sep or not own or own != name_key(issuer)
+            or own not in idx.get("issuer_names", {}).get(ticker, ())
+            or it.get("identityTier") != "issuer_verified"
+            or any(it.get(k) for k in ("private", "restricted", "reviewRequired", "candidate"))
+            or it.get("status") in ("held", "restricted", "blocked")):
+        return None
+    if it.get("sourceFeed") == "newsweb" and (
+            it.get("match") != "issuer_code" or it.get("sourceIssuer") != ticker_root(ticker)
+            or not re.fullmatch(r"https://newsweb\.oslobors\.no/message/[0-9]+", str(it.get("url") or ""))):
+        return None
+    url = it.get("url")
+    if not isinstance(url, str) or not re.fullmatch(r"https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}/[^\s]+", url):
+        return None
+    try:
+        stamp = datetime.fromisoformat(published)
+    except ValueError:
+        return None
+    if stamp.date() > through or published[:10] != stamp.date().isoformat():
+        return None
+    clause = clause.strip()
+    subject = SUBJECT.match(clause.removeprefix("Subsidiary "))
+    option = OPTION.match(clause)
+    if subject and re.search(r"\b(?:contract|orders?|agreements?|systems?|projects?|partnership)\b",
+                             clause[subject.end():], re.I):
+        name = subject[1]
+    elif option and name_key(option[1]) == own:
+        name = option[2]
+    else:
+        return None
+    key = name_key(name)
+    if not re.search("[A-Z]", name[2:]) or not key or key in STOP or key in idx["roots"]:
+        return None
+    return name, key
+
+
+def mentions(items, idx, since, through=None):
     """Untracked company names in stored headlines, with their evidence."""
-    found = {}
+    through = through or datetime.now(timezone.utc).date()
+    found, brands = {}, {}
     for it in items:
         published = str(it.get("published") or "")
         if published[:10] < since:
@@ -166,17 +220,22 @@ def mentions(items, idx, since):
         # Weight: 1 when the tracked company is named in the headline too (a real co-mention),
         # 0.3 when the article only reached us through the tracked company's feed or a name collision.
         weight = 1.0 if own and own.split()[0] in name_key(bare, CARD_LEGAL).split() else 0.3
-        for raw in NAME.findall(headline):
-            got = clean(raw)
+        candidates = [(raw, clean(raw)) for raw in NAME.findall(headline)]
+        brand = brand_lead(it, headline, own, idx, published, through)
+        if brand:
+            candidates.append((None, brand))
+        for raw, got in candidates:
             if not got:
                 continue
             name, key = got
             if is_tracked(key, idx) or (own and (key == own or key.split()[0] == own.split()[0])):
                 continue
-            f = found.setdefault(key, {"key": key, "name": name, "score": 0.0, "articles": set(), "coMentioned": set(), "evidence": [],
+            bucket = brands if raw is None else found
+            f = bucket.setdefault(key, {"key": key, "name": name, "score": 0.0, "articles": set(), "coMentioned": set(), "evidence": [],
                                        "tagged": False})
-            after = headline[headline.find(raw) + len(raw):][:30]
-            if EXCHANGE_TAG.match(after.lstrip()):
+            if raw is None:
+                f["brandOnly"] = True
+            elif EXCHANGE_TAG.match(headline[headline.find(raw) + len(raw):][:30].lstrip()):
                 f["tagged"] = True  # "Amarc Resources Ltd. (TSXV:AHR)": listed somewhere, whatever GLEIF says
             url = it.get("url") or ""
             if url in f["articles"]:
@@ -190,7 +249,8 @@ def mentions(items, idx, since):
                                       "published": published[:10], "ticker": it.get("ticker")})
             if len(name) > len(f["name"]) and name_key(name, CARD_LEGAL) == key:
                 f["name"] = name
-    return found
+    # Never raise the score or change the evidence of a legal-name match.
+    return {**brands, **found}
 
 
 class Net:
@@ -446,8 +506,10 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
     cache = dict((prior or {}).get("resolutions") or {})
     cache = {k: unknown_listing(v) if v.get("status") == "unlisted" else v for k, v in cache.items()}
     first_seen = {x["key"]: x.get("firstSeen") for x in (prior or {}).get("items", [])}
-    found = mentions(items, idx, since)
+    found = mentions(items, idx, since, today)
     for lead in counterparties(relationships or {}, idx, since):
+        if found.get(lead['key'], {}).get("brandOnly"):
+            del found[lead['key']]
         f = found.setdefault(lead['key'], dict(key=lead['key'],name=lead['name'],score=0.0,articles=set(),
                                                coMentioned=set(),evidence=[],tagged=False))
         f['tagged'] |= lead['tagged']
@@ -461,6 +523,9 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
     # lookup must not consume tomorrow's budget before untouched leads.
     pending, retries = [], []
     for f in ranked:
+        if f.get("brandOnly"):
+            cache.pop(f["key"], None)
+            continue
         prior_result = cache.get(f["key"])
         if f["score"] >= 0.3 and stale(prior_result):
             (retries if prior_result else pending).append(f)
@@ -484,6 +549,8 @@ def build(items, idx, prior, net, days, max_lookups, today=None, relationships=N
     out = []
     for f in ranked:
         res = cache.get(f["key"]) or {"status": "pending"}
+        if f.get("brandOnly"):
+            res = {"status": "needs_human", "reason": "Issuer headline only. Verify legal name and identity."}
         if res.get("status") == "tracked":
             continue
         ready = res.get("status") == "listed" or bool(res.get("lei") and res.get("registrationNumber"))
