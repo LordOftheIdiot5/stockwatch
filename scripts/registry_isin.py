@@ -275,6 +275,93 @@ def review_registry_lead(lead, inventory, registry, as_of):
     return "identity_matched"
 
 
+def review_dated_evidence(lead, inventory, registry, as_of, evidence):
+    """Cross-check a private, already observed Nasdaq notice and its OpenFIGI reply.
+
+    A receipt is evidence to inspect, never permission to collect. Even an exact
+    historical match cannot move a stale notice into the current symbol path.
+    """
+    from datetime import date
+
+    prior = review_registry_lead(lead, inventory, registry, as_of)
+    if prior not in ("identity_matched", "unverified_mapping"):
+        return prior
+    lid, mic, isin = lead["listingId"], lead["mic"], lead["isin"]
+    venues = {"XSTO": ("SS", "SEK"), "XHEL": ("FH", "EUR"), "XCSE": ("DC", "DKK")}
+    if mic not in venues:
+        return "unsupported_venue"
+    market, currency = venues[mic]
+    listing = next(r for r in inventory["records"] if r["id"] == lid)
+    ref = next(r for r in registry["records"] if r["listingId"] == lid)
+    if prior == "unverified_mapping" and not (
+            ref.get("status") == "unresolved" and ref.get("isin") is None
+            and listing.get("identityStatus") == "figi_and_mic" and listing.get("isin") is None):
+        return "registry_conflict"
+    if not isinstance(evidence, dict) or set(evidence) != {"notice", "lookup"}:
+        return "missing_evidence"
+    notice, lookup = evidence["notice"], evidence["lookup"]
+    if not isinstance(notice, dict) or not isinstance(lookup, dict):
+        return "missing_evidence"
+    url = notice.get("url")
+    if (not isinstance(url, str) or not re.fullmatch(
+            r"https://(?:view\.news\.eu\.nasdaq\.com/view\?id=[a-z0-9]+(?:&[\w=.-]+)*"
+            r"|www\.nasdaq\.com/press-release/[\w-]+)", url)
+            or lookup.get("url") != OPENFIGI):
+        return "source_mismatch"
+
+    def day(value):
+        try:
+            parsed = date.fromisoformat(value)
+        except (ValueError, TypeError):
+            return None
+        return parsed if parsed.isoformat() == value else None
+
+    fields = [k.lower() for k, _ in urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query, keep_blank_values=True)]
+    if len(fields) != len(set(fields)) or set(fields) - {"id", "lang", "src"}:
+        return "source_mismatch"
+    # Old inventory records may predate a share-class or ticker change.
+    snapshots = [datetime.fromisoformat(doc["generated"]).astimezone(timezone.utc).date()
+                 for doc in (inventory, registry)]
+    if (as_of - min(*snapshots, day(ref["checkedAt"]))).days > 14:
+        return "stale_snapshot"
+    published, seen, checked = day(notice.get("published")), day(notice.get("checkedAt")), day(lookup.get("checkedAt"))
+    if not (published and seen and checked and published <= seen <= checked <= as_of):
+        return "invalid_dates"
+    if seen != as_of or checked != as_of:
+        return "stale_lookup"
+    expected = {"idType": "ID_ISIN", "idValue": isin, "micCode": mic,
+                "currency": currency, "marketSecDes": "Equity"}
+    if (lookup.get("request") != expected or lead.get("currency") != currency
+            or lookup.get("error") is not None or lookup.get("warning") is not None):
+        return "lookup_conflict"
+    hits = lookup.get("data")
+    if not isinstance(hits, list) or len(hits) != 1 or not isinstance(hits[0], dict):
+        return "lookup_not_unique"
+    hit = hits[0]
+    for record in (notice, lookup, hit):
+        if (record.get("revoked", False) is not False or record.get("expired", False) is not False
+                or record.get("active", True) is not True or record.get("reviewRequired", False) is not False):
+            return "evidence_withheld"
+    if (hit.get("marketSector") != "Equity" or hit.get("exchCode") != market
+            or hit.get("figi") != lead["figi"] or notice.get("mic") != mic or notice.get("isin") != isin
+            or not hit.get("name") or hit["name"] != listing.get("name") or hit["name"] != ref.get("registryName")):
+        return "identity_conflict"
+    share = lead.get("shareClass")
+    expected_fields = dict(shareClass=share, currency=currency, mic=mic, isin=isin, figi=lead["figi"], listingId=lid)
+    for row in (notice, hit):
+        if any(k in row and row[k] != value for k, value in expected_fields.items()):
+            return "identity_conflict"
+    ticker = notice.get("ticker")
+    if (share not in (None, "A", "B") or notice.get("shareClass") != share
+            or not isinstance(ticker, str) or not re.fullmatch(r"[A-Z0-9]+(?: [AB])?", ticker)
+            or (ticker.split()[1:] != ([share] if share else []))
+            or hit.get("ticker") != ticker.replace(" ", "")):
+        return "class_or_ticker_conflict"
+    # Same publication horizon as current_equities. Refreshing a URL does
+    # not change the date an exchange issued the underlying notice.
+    return "historical_notice" if (as_of - published).days > 14 else "identity_matched"
+
+
 def isin_map(root: Path = ROOT) -> dict[str, dict]:
     """listingId -> verified record, for inventory and price-source joins."""
     try:

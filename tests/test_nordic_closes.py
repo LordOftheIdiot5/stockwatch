@@ -433,6 +433,44 @@ class PrivateSymbolReviewTests(unittest.TestCase):
         self.cache["source"] = "reference ticker"
         self.assertEqual(N._review_cached_symbol(self.lead, self.cache, TODAY), "missing_snapshot")
 
+    def test_in_memory_evidence_never_issues_a_provider_grant(self):
+        import json
+        # All documents are synthetic, including the hypothetical provider symbol.
+        lead = self.lead
+        head = dict(schemaVersion=1, generated="2026-12-21T00:00:00Z")
+        listing = dict(id=lead["listingId"], figi=lead["figi"], mic="XHEL", name="Example",
+                       identityStatus="figi_and_mic", isin=None)
+        ref = dict(listingId=lead["listingId"], registryName="Example", figi=lead["figi"],
+                   registryMic="XHEL", checkedAt="2026-12-20", status="unresolved")
+        docs = [dict(head, records=[listing]), dict(head, records=[ref]), self.cache]
+        notice = dict(url="https://www.nasdaq.com/press-release/example", checkedAt=TODAY.isoformat(),
+                      published="2026-12-18", isin=lead["isin"], mic="XHEL", ticker="EXAMPLE")
+        reply = dict(figi=lead["figi"], ticker="EXAMPLE", name="Example", marketSector="Equity", exchCode="FH")
+        job = dict(idValue=lead["isin"], idType="ID_ISIN", currency="EUR", micCode="XHEL", marketSecDes="Equity")
+        proof = dict(notice=notice, lookup=dict(url="https://api.openfigi.com/v3/mapping",
+                                               request=job, data=[reply], checkedAt=TODAY.isoformat()))
+
+        def check(leads, evidence):
+            with mock.patch.object(Path, "read_text", side_effect=list(map(json.dumps, docs))), \
+                    mock.patch("urllib.request.urlopen", side_effect=AssertionError):
+                return N.review_symbol_leads(leads, TODAY, evidence=evidence)
+
+        row, = check([lead], [proof])
+        self.assertEqual((row["identity"], row["symbol"]), ("identity_matched", "symbol_matched"))
+        self.assertFalse(row["collectionAllowed"] or row["pricePublicationAllowed"])
+        with self.assertRaises(ValueError):
+            check([lead], [])
+        a, b = check([lead, dict(lead, figi="BBG000BC1188", listingId="registry:XHEL:BBG000BC1188",
+                                 isin="SE0005497732")], [proof, proof])
+        self.assertEqual((a["identity"], b["identity"]), ("ambiguous_ticker", "ambiguous_ticker"))
+        notice["published"] = "2026-01-01"
+        row, = check([lead], [proof])
+        self.assertEqual((row["identity"], row["symbol"]), ("historical_notice", "identity_required"))
+        self.assertEqual(row["historicalCacheCheck"], "symbol_matched")
+        self.cache["symbols"].clear()
+        row, = check([lead], [proof])
+        self.assertEqual(row["historicalCacheCheck"], "no_confirmed_symbol")
+
     def test_private_diagnostic_has_no_network_or_grants(self):
         from unittest.mock import patch
         lumi = dict(listingId="registry:XOSL:BBG00Z5NB325", figi="BBG00Z5NB325",

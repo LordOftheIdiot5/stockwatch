@@ -58,6 +58,77 @@ class PrivateIdentityReviewTests(unittest.TestCase):
         from registry_isin import review_registry_lead
         return review_registry_lead(self.lead | change, self.inventory, self.registry, date(2026, 12, 21))
 
+    def proof(self):
+        notice = dict(url="https://view.news.eu.nasdaq.com/view?id=abc123&lang=en",
+                      published="2026-12-09", checkedAt="2026-12-21", isin=self.lead["isin"],
+                      mic="XSTO", ticker="TEST A", shareClass="A")
+        job = dict(idType="ID_ISIN", idValue=self.lead["isin"], currency="SEK", micCode="XSTO", marketSecDes="Equity")
+        reply = dict(ticker="TESTA", figi=self.lead["figi"], marketSector="Equity", exchCode="SS", name="Example-A")
+        lookup = dict(url="https://api.openfigi.com/v3/mapping", checkedAt="2026-12-21", request=job, data=[reply])
+        return dict(notice=notice, lookup=lookup)
+
+    def dated(self, proof):
+        from datetime import date
+        from registry_isin import review_dated_evidence
+        return review_dated_evidence(self.lead, self.inventory, self.registry, date(2026, 12, 21), proof)
+
+    def test_private_join_can_explain_but_never_write_an_unresolved_listing(self):
+        self.reference.update(status="unresolved", currency=None, isin=None)
+        self.listing.update(identityStatus="figi_and_mic", isin=None)
+        self.assertEqual(self.dated(self.proof()), "identity_matched")
+        self.assertIsNone(self.reference["isin"])
+        self.assertIsNone(self.listing["isin"])
+        self.reference["status"] = "withdrawn"
+        self.assertEqual(self.dated(self.proof()), "registry_conflict")
+
+    def test_old_notice_does_not_become_current_when_read_again(self):
+        proof = self.proof()
+        proof["notice"]["published"] = "2026-12-06"
+        self.assertEqual(self.dated(proof), "historical_notice")
+        proof["notice"]["published"] = "2026-12-07"
+        self.assertEqual(self.dated(proof), "identity_matched")
+        for part, key in (("notice", "published"), ("notice", "checkedAt"), ("lookup", "checkedAt")):
+            for stamp in ("2026-12-22", None, "2026-12-01", "2026-11-31"):
+                proof = self.proof()
+                proof[part][key] = stamp
+                self.assertNotEqual(self.dated(proof), "identity_matched")
+
+    def test_lookup_rejects_non_unique_replies_and_non_exchange_sources(self):
+        for hits in ([], [None], self.proof()["lookup"]["data"] * 2):
+            proof = self.proof()
+            proof["lookup"]["data"] = hits
+            self.assertEqual(self.dated(proof), "lookup_not_unique")
+        for part in ("notice", "lookup"):
+            proof = self.proof()
+            proof[part]["url"] = "https://www.nasdaq.com.example/press-release/other"
+            self.assertEqual(self.dated(proof), "source_mismatch")
+
+    def test_reject_ambiguous_locator_stale_mapping_and_withdrawn_claim(self):
+        for extra in ("&id=abc123", "&iD=other", "&ID=XYZ", "&redirect=other"):
+            proof = self.proof()
+            proof["notice"]["url"] += extra
+            self.assertEqual(self.dated(proof), "source_mismatch")
+        for key in ("revoked", "expired", "reviewRequired"):
+            proof = self.proof()
+            proof["notice"][key] = True
+            self.assertEqual(self.dated(proof), "evidence_withheld")
+        self.reference["checkedAt"] = "2026-12-01"
+        self.assertEqual(self.dated(self.proof()), "stale_snapshot")
+
+    def test_query_and_reply_must_belong_to_the_exact_share_class(self):
+        for name, changes in (
+                ("notice", dict(shareClass="B", ticker="TEST B", mic="FNSE", isin="SE0005497732", currency="EUR")),
+                ("request", dict(idValue="SE0005497732", micCode="FNSE", currency="EUR", marketSecDes="Fund")),
+                ("hit", dict(ticker="TESTB", figi="BBG000BC1188", name="Example-B", marketSector="Fund",
+                             shareClass="B", exchCode="FH", currency="DKK"))):
+            for key, value in changes.items():
+                proof = self.proof()
+                row = {"notice": proof["notice"], "request": proof["lookup"]["request"],
+                       "hit": proof["lookup"]["data"][0]}[name]
+                row[key] = value
+                with self.subTest(name=name, key=key):
+                    self.assertNotEqual(self.dated(proof), "identity_matched")
+
     def test_exact_class_is_distinct_from_a_sibling_or_an_unverified_claim(self):
         self.assertEqual(self.review(), "identity_matched")
         self.assertEqual(self.review(shareClass="B"), "class_conflict")
