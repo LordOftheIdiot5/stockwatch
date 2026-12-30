@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-30T07:08:59+00:00",
+  "generated": "2026-12-30T08:06:14+00:00",
   "comparisonDate": "2026-12-29",
   "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
   "comparisonMethod": "Venue majority at scan time with limited December 2026 and January 2027 cash market exceptions. Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading. The comparison date is an estimate, not a certified close.",
@@ -10,7 +10,7 @@
     "scanner": 178,
     "scannerInBaseline": 139,
     "onboardingExcluded": 39,
-    "scannerRetained": 150,
+    "scannerRetained": 102,
     "scannerUnavailable": 5,
     "gridAdditions": 21,
     "expandedDirectory": 560
@@ -19,13 +19,13 @@
     "listings": 500,
     "datedPrice": 152,
     "missingPrice": 348,
-    "targetDatedPrice": 147,
+    "targetDatedPrice": 84,
     "olderDatedPrice": 4,
     "monitored": 139,
-    "monitoredComparableHeuristic": 2,
+    "monitoredComparableHeuristic": 1,
     "monitoredOlder": 3,
     "monitoredNo_volume": 1,
-    "monitoredUnconfirmed": 133,
+    "monitoredUnconfirmed": 134,
     "monitoredUnavailable": 0,
     "pairOnly": 13,
     "licensedEod": 0,
@@ -44,7 +44,7 @@
       "target": 18,
       "registry": 110,
       "datedPrice": 51,
-      "targetDatedPrice": 49,
+      "targetDatedPrice": 0,
       "olderDatedPrice": 2,
       "missingPrice": 117,
       "pairOnly": 11,
@@ -66,7 +66,7 @@
       "target": 9,
       "registry": 80,
       "datedPrice": 1,
-      "targetDatedPrice": 1,
+      "targetDatedPrice": 0,
       "olderDatedPrice": 0,
       "missingPrice": 89,
       "pairOnly": 0,
@@ -88,7 +88,7 @@
       "target": 6,
       "registry": 60,
       "datedPrice": 13,
-      "targetDatedPrice": 13,
+      "targetDatedPrice": 0,
       "olderDatedPrice": 0,
       "missingPrice": 64,
       "pairOnly": 2,
@@ -291,10 +291,10 @@
       "missingPrice": 0,
       "pairOnly": 0,
       "licensedEod": 0,
-      "monitoredComparable": 1,
+      "monitoredComparable": 0,
       "monitoredOlder": 0,
       "monitoredNo_volume": 0,
-      "monitoredUnconfirmed": 0,
+      "monitoredUnconfirmed": 1,
       "monitoredUnavailable": 0,
       "exactIdentity": 0,
       "identityNeedsReview": 1,
@@ -371,7 +371,7 @@
   "notice": "A dated price is not proof of an exchange-certified daily close or rights to archive/re-distribute quotes. A/B pair references are not full historical series. Counts here do not alter the existing heatmap, fast price scanner, prices or charts.",
   "directory": {
     "generation": 52,
-    "scannedAt": "2026-12-30T07:08:59+00:00",
+    "scannedAt": "2026-12-30T08:06:14+00:00",
     "baseline": 500,
     "gridAdded": 21,
     "onboarded": 39,
@@ -384,13 +384,13 @@
     "listings": 560,
     "dated": 548,
     "missing": 12,
-    "retained": 201,
-    "intradaySelected": 4,
+    "retained": 145,
+    "intradaySelected": 56,
     "scanMissing": 5,
     "scanSelected": 173,
-    "scanRetained": 150,
+    "scanRetained": 102,
     "otherSelected": 375,
-    "otherRetained": 51,
+    "otherRetained": 43,
     "filledElsewhere": 2,
     "sources": {
       "Scan": 173,
@@ -405,8 +405,8 @@
       "EODHD": 13
     },
     "dates": {
-      "2026-12-30": 8,
-      "2026-12-29": 501,
+      "2026-12-30": 68,
+      "2026-12-29": 441,
       "2026-11-19": 1,
       "2026-12-28": 33,
       "2026-12-23": 4,
@@ -414,8 +414,8 @@
     },
     "sourceDates": {
       "Scan": {
-        "2026-12-30": 8,
-        "2026-12-29": 161,
+        "2026-12-30": 60,
+        "2026-12-29": 109,
         "2026-11-19": 1,
         "2026-12-28": 3
       },
@@ -441,7 +441,7 @@
         "2026-12-23": 3
       },
       "Share class": {
-        "2026-12-29": 8
+        "2026-12-30": 8
       },
       "Euronext": {
         "2026-12-29": 8
