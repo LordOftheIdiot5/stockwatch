@@ -191,7 +191,7 @@ def _cache_ok(entry, target, saved, today):
     return entry.get("mic") == target["mic"] and entry.get("currency") == target["currency"]
 
 
-def review_symbol_leads(leads, as_of: date, root=ROOT, *, evidence=None):
+def review_symbol_leads(leads, as_of: date, root=ROOT, *, evidence=None, full_lists=None):
     """Offline diagnostics only. Accept private hypotheses in memory, return no quotes or usable targets."""
     from registry_isin import review_registry_lead, review_dated_evidence, review_firds_evidence
 
@@ -260,12 +260,88 @@ def review_symbol_leads(leads, as_of: date, root=ROOT, *, evidence=None):
         result = {"listingId": lid, "identity": identity,
                   "collectionAllowed": False, "pricePublicationAllowed": False}
         if identity == "identity_matched":
-            symbol = _review_cached_symbol(row, cache, as_of)
+            if full_lists is None:
+                symbol = _review_cached_symbol(row, cache, as_of)
+            elif not evidence or not isinstance(evidence[i], dict) or "firds" not in evidence[i]:
+                symbol = "identity_required"
+            else:
+                receipt = full_lists.get(venue[0]) if isinstance(full_lists, dict) else None
+                symbol = _review_full_symbol(row, receipt, cache, as_of)
         elif identity == "historical_notice":
             # Check if the cache contains corroboration, never promote it.
             result["historicalCacheCheck"] = _review_cached_symbol(row, cache, as_of)
         results.append(dict(result, symbol=symbol))
     return results
+
+
+def _review_full_symbol(lead, receipt, cache, as_of):
+    """Compare a supplied whole exchange list in memory. No fetch or usable code output.
+
+    The caller must supply a count and scope from the original unfiltered response.
+    Optional MIC, ShareClass and Active require independent confirmation. Never
+    synthesize them from the lead, the provider suffix or the reference ticker.
+    """
+    ex = EXCHANGES[lead["mic"]][0]
+    if (not isinstance(receipt, dict)
+            or set(receipt) != {"url", "checkedAt", "complete", "filtered", "total", "rows"}
+            or receipt["url"] != API + "exchange-symbol-list/" + ex
+            or receipt["complete"] is not True or receipt["filtered"] is not False
+            or not isinstance(receipt["rows"], list) or type(receipt["total"]) is not int
+            or not 0 < receipt["total"] == len(receipt["rows"]) <= 100000):
+        return "incomplete_list"
+    checked = _day(receipt["checkedAt"])
+    if not checked or not 0 <= (as_of - checked).days < LIST_EVERY_DAYS:
+        return "list_review_due"
+    # Count both directions before filtering currency, type or trading status.
+    # Even a delisted or incomplete sibling can reveal a reassigned code.
+    hits = []
+    for row in receipt["rows"]:
+        if (not isinstance(row, dict) or not isinstance(row.get("Code"), str)
+                or not row["Code"].strip() or row["Code"] != row["Code"].strip()
+                or "Isin" not in row or (row["Isin"] is not None and not isinstance(row["Isin"], str))):
+            return "incomplete_list"
+        if (row["Isin"] or "").strip().upper() == lead["isin"]:
+            hits.append(row)
+    if not hits:
+        return "no_confirmed_symbol"
+    row = hits[0]
+    if len(hits) > 1 or sum(
+            r["Code"].casefold() == row["Code"].casefold() for r in receipt["rows"]) != 1:
+        return "ambiguous_symbol"
+    # Reject unknown or differently cased fields rather than silently ignoring
+    # a second claim (for instance Active=True alongside suspended=True).
+    supported = {"Code", "Name", "Country", "Exchange", "Currency", "Type", "Isin",
+                 "MIC", "ShareClass", "Active", "FIGI", "LEI", "Status"}
+    holds = {"Suspended", "Blocked", "Reassigned", "Expired", "Withdrawn", "Terminated", "Delisted"}
+    code = row["Code"] + "." + ex
+    if (row.keys() - supported - holds or not _code_ok(code, ex) or lead.get("symbol", code) != code
+            or row["Isin"] != lead["isin"] or row.get("Currency") != lead["currency"]
+            or row.get("Type") != "Common Stock" or row.get("Exchange", ex) != ex
+            or row.get("MIC", lead["mic"]) != lead["mic"]
+            or row.get("ShareClass", lead.get("shareClass")) != lead.get("shareClass")
+            or row.get("FIGI", lead["figi"]) != lead["figi"] or row.get("LEI", lead["lei"]) != lead["lei"]
+            or row.get("Active", True) is not True or row.get("Status", "active") != "active"
+            or any(row.get(k, False) is not False for k in holds)):
+        return "symbol_conflict"
+
+    # Existing positive or contradictory evidence cannot be overwritten by
+    # an apparently unique result. An empty target cache alone proves nothing.
+    cached = _review_cached_symbol(dict(lead, symbol=code), cache, as_of)
+    if cached not in ("symbol_matched", "no_confirmed_symbol"):
+        return cached
+    if _day(cache["exchanges"][ex]) > checked:
+        return "list_review_due"
+    for lid, prior in cache["symbols"].items():
+        if lid != lead["listingId"] and (not isinstance(prior, dict)
+                or str(prior.get("code")).casefold() == code.casefold()
+                or prior.get("figi") == lead["figi"]
+                or (prior.get("mic"), prior.get("isin")) == (lead["mic"], lead["isin"])):
+            return "ambiguous_symbol"
+    # ST, HE and CO also cover First North. The ordinary symbol list alone
+    # does not attest the segment, share class or active status.
+    if not {"MIC", "ShareClass", "Active"} <= row.keys() or row["ShareClass"] is None:
+        return "symbol_candidate_only"
+    return "symbol_matched"
 
 
 def _review_cached_symbol(lead, cache, as_of):

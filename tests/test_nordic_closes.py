@@ -513,5 +513,101 @@ class PrivateSymbolReviewTests(unittest.TestCase):
             self.assertFalse(row["collectionAllowed"] or row["pricePublicationAllowed"])
 
 
+class FullSymbolListTests(unittest.TestCase):
+    def setUp(self):
+        from test_exchange_identity import instrument_fixture
+        self.lead, self.inventory, self.registry, self.proof = instrument_fixture()
+        self.cache = dict(schemaVersion=1, source="EODHD exchange symbol lists, matched by ISIN",
+                          exchanges={"ST": TODAY.isoformat()}, symbols={})
+        self.row = dict(Code="TEST-A", Isin=self.lead["isin"], Currency="SEK", Exchange="ST",
+                        Type="Common Stock", MIC="XSTO", ShareClass="A", Active=True)
+        self.other = dict(self.row, Code="SOMETHING", Isin="SE0005497732", ShareClass=None)
+        self.receipt = dict(url=N.API + "exchange-symbol-list/ST", checkedAt=TODAY.isoformat(),
+                            complete=True, filtered=False, total=2, rows=[self.row, self.other])
+
+    def check(self, expected, *, row=None, other=None, receipt=None):
+        import json
+        from copy import deepcopy
+        supplied = self.receipt | {"rows": [self.row | (row or {}), self.other | (other or {})]}
+        supplied.update(receipt or {})
+        before = deepcopy(supplied)
+        with mock.patch.object(Path, "read_text", side_effect=[
+                json.dumps(x) for x in (self.inventory, self.registry, self.cache)]), \
+                mock.patch.object(Path, "write_text", self.fail), mock.patch.object(N, "_get", self.fail):
+            result, = N.review_symbol_leads([self.lead], TODAY, evidence=[self.proof], full_lists={"ST": supplied})
+        self.assertEqual(result["symbol"], expected)
+        self.assertEqual(set(result), {"listingId", "identity", "symbol", "collectionAllowed", "pricePublicationAllowed"})
+        self.assertFalse(result["collectionAllowed"] or result["pricePublicationAllowed"])
+        self.assertEqual(supplied, before)
+
+    def test_verified_independently_of_target_cache(self):
+        self.check("symbol_matched")
+        self.check("no_confirmed_symbol", row={"Isin": "FI4000586409"})
+        self.check("symbol_conflict", row={"Currency": "EUR"})
+
+    def test_filtered_or_malformed_list_is_not_absence(self):
+        for change in (dict(filtered=True), dict(complete=1), dict(total=True), dict(total=1),
+                       dict(rows=[]), dict(rows=[self.row, None]), dict(cursor="next"),
+                       dict(url=self.receipt["url"]+"?symbols=TEST-A"), dict(url=N.API+"exchange-symbol-list/HE"),
+                       dict(rows=[self.row, {"Code": None}]), dict(rows=[self.row], total=2)):
+            with self.subTest(change=change):
+                self.check("incomplete_list", receipt=change)
+        for stamp in (None, "2026-12-22", "2026-12-14"):
+            self.check("list_review_due", receipt={"checkedAt": stamp})
+
+    def test_full_list_cannot_repair_incomplete_or_expired_proof(self):
+        self.proof["firds"]["checkedAt"] = "2026-12-01"
+        self.check("identity_required")
+        self.proof["firds"]["checkedAt"] = TODAY.isoformat()
+        self.proof["lookup"]["data"][0]["ticker"] = "TESTB"
+        self.check("identity_required")
+
+    def test_reused_codes_and_ambiguous_isins_before_filtering(self):
+        for other in (self.row, {"Code": "TEST-A"}, {"Code": "TEST-A", "Isin": None},
+                      {"Code": "TEST-A", "Active": False}, {"Code": "test-a"},
+                      {"Isin": self.lead["isin"]}, {"Isin": self.lead["isin"], "Currency": "EUR"}):
+            with self.subTest(other=other):
+                self.check("ambiguous_symbol", other=other)
+
+    def test_missing_class_or_venue_requires_confirmation(self):
+        for field in ("MIC", "ShareClass", "Active"):
+            changed = self.row.copy()
+            del changed[field]
+            self.check("symbol_candidate_only", receipt={"rows": [changed, self.other]})
+
+    def test_unknown_class_on_both_sides_is_not_confirmation(self):
+        from test_exchange_identity import instrument_fixture
+        self.lead, self.inventory, self.registry, self.proof = instrument_fixture("XSTO", None)
+        self.check("symbol_candidate_only", row={"ShareClass": None})
+        self.check("symbol_conflict", row={"ShareClass": "A"})
+
+    def test_list_cannot_override_newer_or_stale_cache(self):
+        self.check("list_review_due", receipt={"checkedAt": "2026-12-20"})
+        self.cache["exchanges"]["ST"] = "2026-12-14"
+        self.check("list_review_due")
+
+    def test_identity_and_inactive_holds(self):
+        for change in (dict(MIC="FNSE"), dict(ShareClass="B"), dict(Active=False), dict(Active=1),
+                       dict(Suspended=True), dict(Status="withdrawn"), dict(FIGI="BBG000000001"),
+                       dict(Exchange="HE"), dict(Type="ETF"), dict(Code="WRONG.ST"),
+                       dict(Reassigned=True), dict(Delisted=True), dict(LEI="different"),
+                       dict(suspended=True), dict(active=False), dict(shareClass="B")):
+            with self.subTest(change=change):
+                self.check("symbol_conflict", row=change)
+
+    def test_stored_and_claimed_symbol_conflicts(self):
+        self.lead["symbol"] = "OTHER.ST"
+        self.check("symbol_conflict")
+        del self.lead["symbol"]
+        entry = dict(code="TEST-A.ST", isin=self.lead["isin"], mic="XSTO", currency="SEK",
+                     matched=TODAY.isoformat())
+        self.cache["symbols"]["other"] = entry
+        self.check("ambiguous_symbol")
+        self.cache["symbols"] = {self.lead["listingId"]: dict(entry, code="OTHER.ST")}
+        self.check("symbol_conflict")
+        self.cache["symbols"][self.lead["listingId"]] = entry
+        self.check("symbol_matched")
+
+
 if __name__ == "__main__":
     unittest.main()
