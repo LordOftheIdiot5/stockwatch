@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-30T00:17:50+00:00",
+  "generated": "2026-12-30T02:49:02+00:00",
   "comparisonDate": "2026-12-29",
   "target": "One verified price per listing per local exchange trading session, preserving more frequent feeds",
   "comparisonMethod": "Venue majority at scan time with limited December 2026 and January 2027 cash market exceptions. Unknown venues use the 22:00 UTC weekday estimate. A verified prior move may count during intraday trading. The comparison date is an estimate, not a certified close.",
@@ -10,7 +10,7 @@
     "scanner": 178,
     "scannerInBaseline": 139,
     "onboardingExcluded": 39,
-    "scannerRetained": 151,
+    "scannerRetained": 150,
     "scannerUnavailable": 5,
     "gridAdditions": 21,
     "expandedDirectory": 560
@@ -19,7 +19,7 @@
     "listings": 500,
     "datedPrice": 152,
     "missingPrice": 348,
-    "targetDatedPrice": 148,
+    "targetDatedPrice": 147,
     "olderDatedPrice": 4,
     "monitored": 139,
     "monitoredComparableHeuristic": 2,
@@ -264,7 +264,7 @@
       "target": 0,
       "registry": 0,
       "datedPrice": 1,
-      "targetDatedPrice": 1,
+      "targetDatedPrice": 0,
       "olderDatedPrice": 0,
       "missingPrice": 0,
       "pairOnly": 0,
@@ -371,7 +371,7 @@
   "notice": "A dated price is not proof of an exchange-certified daily close or rights to archive/re-distribute quotes. A/B pair references are not full historical series. Counts here do not alter the existing heatmap, fast price scanner, prices or charts.",
   "directory": {
     "generation": 52,
-    "scannedAt": "2026-12-30T00:17:50+00:00",
+    "scannedAt": "2026-12-30T02:49:02+00:00",
     "baseline": 500,
     "gridAdded": 21,
     "onboarded": 39,
@@ -384,11 +384,11 @@
     "listings": 560,
     "dated": 548,
     "missing": 12,
-    "retained": 209,
-    "intradaySelected": 0,
+    "retained": 208,
+    "intradaySelected": 7,
     "scanMissing": 5,
     "scanSelected": 173,
-    "scanRetained": 151,
+    "scanRetained": 150,
     "otherSelected": 375,
     "otherRetained": 58,
     "filledElsewhere": 2,
@@ -405,7 +405,8 @@
       "EODHD": 17
     },
     "dates": {
-      "2026-12-29": 202,
+      "2026-12-30": 7,
+      "2026-12-29": 195,
       "2026-11-19": 1,
       "2026-12-28": 320,
       "2026-12-23": 17,
@@ -414,7 +415,8 @@
     },
     "sourceDates": {
       "Scan": {
-        "2026-12-29": 169,
+        "2026-12-30": 7,
+        "2026-12-29": 162,
         "2026-11-19": 1,
         "2026-12-28": 3
       },

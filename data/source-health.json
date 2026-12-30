@@ -1,23 +1,23 @@
 {
-  "generated": "2026-12-30T00:18:44Z",
-  "latestScan": "2026-12-30T00:17:50+00:00",
+  "generated": "2026-12-30T02:50:00Z",
+  "latestScan": "2026-12-30T02:49:02+00:00",
   "scanAgeHours": 0.02,
   "contextAgeHours": 0.02,
   "priceFreshness": {
     "comparisonDate": "2026-12-29",
     "basis": "venue-majority-v1",
     "equities": {
-      "comparable": 19,
+      "comparable": 20,
       "older": 3,
       "no_volume": 1,
-      "unconfirmed": 150,
+      "unconfirmed": 149,
       "unavailable": 5
     },
     "total": 178,
     "comparablePairs": 0,
     "reportedPairs": 12,
     "fromPriorSession": {
-      "equities": 0,
+      "equities": 7,
       "pairs": 0
     },
     "status": "degraded",
@@ -31,12 +31,12 @@
     "micProvided": 42,
     "micMissing": 136,
     "ageCalendarDays": {
-      "targetDate": 169,
+      "targetDate": 162,
       "oneDay": 3,
       "twoToThreeDays": 0,
       "fourToSevenDays": 0,
       "eightPlusDays": 1,
-      "unknownOrFuture": 0
+      "unknownOrFuture": 7
     },
     "byExchange": [
       {
@@ -159,12 +159,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 3,
+          "targetDate": 0,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 0
+          "unknownOrFuture": 3
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -237,12 +237,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 3,
+          "targetDate": 0,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 0
+          "unknownOrFuture": 3
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -329,13 +329,13 @@
         "name": "NSE",
         "tracked": 1,
         "priced": 1,
-        "reported": 0,
-        "retained": 1,
-        "retainedTargetDate": 1,
+        "reported": 1,
+        "retained": 0,
+        "retainedTargetDate": 0,
         "micProvided": 1,
         "quality": {
-          "comparable": 0,
-          "unconfirmed": 1,
+          "comparable": 1,
+          "unconfirmed": 0,
           "older": 0,
           "no_volume": 0,
           "unavailable": 0
@@ -348,7 +348,7 @@
           "eightPlusDays": 0,
           "unknownOrFuture": 0
         },
-        "providerOlderSession": 1,
+        "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
       },
       {
@@ -575,12 +575,12 @@
           "unavailable": 0
         },
         "ageCalendarDays": {
-          "targetDate": 1,
+          "targetDate": 0,
           "oneDay": 0,
           "twoToThreeDays": 0,
           "fourToSevenDays": 0,
           "eightPlusDays": 0,
-          "unknownOrFuture": 0
+          "unknownOrFuture": 1
         },
         "providerOlderSession": 0,
         "providerCurrencyMismatch": 0
@@ -721,8 +721,8 @@
   "priceDiagnostics": {
     "comparisonDate": "2026-12-29",
     "outcomes": {
-      "provider_older_session": 150,
-      "reported": 22,
+      "provider_older_session": 149,
+      "reported": 23,
       "currency_mismatch": 1,
       "no_usable_chart": 5
     },
@@ -762,7 +762,7 @@
         "reported": 1
       },
       "NSE": {
-        "provider_older_session": 1
+        "reported": 1
       },
       "NYSE": {
         "reported": 2
@@ -817,17 +817,17 @@
       "tracked": 178,
       "counts": {
         "chartUnavailable": 5,
-        "barBeforeTarget": 154,
-        "barOnTarget": 19,
-        "barAfterTarget": 0,
+        "barBeforeTarget": 153,
+        "barOnTarget": 13,
+        "barAfterTarget": 7,
         "invalidTimestamp": 0,
         "localDateDiffersUtc": 0,
-        "localDateBeforeTarget": 154,
-        "localDateOnTarget": 19,
-        "localDateAfterTarget": 0,
+        "localDateBeforeTarget": 153,
+        "localDateOnTarget": 13,
+        "localDateAfterTarget": 7,
         "unknownExchangeTimezone": 0,
-        "barOlderThanRetained": 150,
-        "retainedTargetDateDespiteOlderBar": 150,
+        "barOlderThanRetained": 149,
+        "retainedTargetDateDespiteOlderBar": 149,
         "sameProviderRecovery": 0,
         "currencyMismatch": 1
       },
@@ -945,18 +945,18 @@
         {
           "name": "HKSE",
           "tracked": 3,
-          "providerUtcEarliest": "2026-12-29",
-          "providerUtcLatest": "2026-12-29",
+          "providerUtcEarliest": "2026-12-30",
+          "providerUtcLatest": "2026-12-30",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 3,
-            "barAfterTarget": 0,
+            "barOnTarget": 0,
+            "barAfterTarget": 3,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 3,
-            "localDateAfterTarget": 0,
+            "localDateOnTarget": 0,
+            "localDateAfterTarget": 3,
             "unknownExchangeTimezone": 0,
             "barOlderThanRetained": 0,
             "retainedTargetDateDespiteOlderBar": 0,
@@ -989,18 +989,18 @@
         {
           "name": "Korea",
           "tracked": 3,
-          "providerUtcEarliest": "2026-12-29",
-          "providerUtcLatest": "2026-12-29",
+          "providerUtcEarliest": "2026-12-30",
+          "providerUtcLatest": "2026-12-30",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 3,
-            "barAfterTarget": 0,
+            "barOnTarget": 0,
+            "barAfterTarget": 3,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 3,
-            "localDateAfterTarget": 0,
+            "localDateOnTarget": 0,
+            "localDateAfterTarget": 3,
             "unknownExchangeTimezone": 0,
             "barOlderThanRetained": 0,
             "retainedTargetDateDespiteOlderBar": 0,
@@ -1077,21 +1077,21 @@
         {
           "name": "NSE India",
           "tracked": 1,
-          "providerUtcEarliest": "2026-12-28",
-          "providerUtcLatest": "2026-12-28",
+          "providerUtcEarliest": "2026-12-29",
+          "providerUtcLatest": "2026-12-29",
           "counts": {
             "chartUnavailable": 0,
-            "barBeforeTarget": 1,
-            "barOnTarget": 0,
+            "barBeforeTarget": 0,
+            "barOnTarget": 1,
             "barAfterTarget": 0,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
-            "localDateBeforeTarget": 1,
-            "localDateOnTarget": 0,
+            "localDateBeforeTarget": 0,
+            "localDateOnTarget": 1,
             "localDateAfterTarget": 0,
             "unknownExchangeTimezone": 0,
-            "barOlderThanRetained": 1,
-            "retainedTargetDateDespiteOlderBar": 1,
+            "barOlderThanRetained": 0,
+            "retainedTargetDateDespiteOlderBar": 0,
             "sameProviderRecovery": 0,
             "currencyMismatch": 0
           }
@@ -1275,18 +1275,18 @@
         {
           "name": "Taiwan",
           "tracked": 1,
-          "providerUtcEarliest": "2026-12-29",
-          "providerUtcLatest": "2026-12-29",
+          "providerUtcEarliest": "2026-12-30",
+          "providerUtcLatest": "2026-12-30",
           "counts": {
             "chartUnavailable": 0,
             "barBeforeTarget": 0,
-            "barOnTarget": 1,
-            "barAfterTarget": 0,
+            "barOnTarget": 0,
+            "barAfterTarget": 1,
             "invalidTimestamp": 0,
             "localDateDiffersUtc": 0,
             "localDateBeforeTarget": 0,
-            "localDateOnTarget": 1,
-            "localDateAfterTarget": 0,
+            "localDateOnTarget": 0,
+            "localDateAfterTarget": 1,
             "unknownExchangeTimezone": 0,
             "barOlderThanRetained": 0,
             "retainedTargetDateDespiteOlderBar": 0,
@@ -1609,29 +1609,29 @@
       "requests": 178,
       "succeeded": 173,
       "failed": 5,
-      "avgLatencyMs": 120.8,
+      "avgLatencyMs": 128.6,
       "errorTypes": {
         "HTTPError": 5
       },
-      "lastSuccessAt": "2026-12-30T00:18:12+00:00",
-      "lastFailureAt": "2026-12-30T00:18:11+00:00"
+      "lastSuccessAt": "2026-12-30T02:49:25+00:00",
+      "lastFailureAt": "2026-12-30T02:49:25+00:00"
     },
     "Oslo NewsWeb": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 570.2,
+      "avgLatencyMs": 423.7,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-30T00:18:14+00:00",
+      "lastSuccessAt": "2026-12-30T02:49:28+00:00",
       "lastFailureAt": null
     },
     "MFN filings": {
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1092.9,
+      "avgLatencyMs": 1123.5,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-30T00:18:15+00:00",
+      "lastSuccessAt": "2026-12-30T02:49:29+00:00",
       "lastFailureAt": null
     },
     "Google News": {
@@ -1647,9 +1647,9 @@
       "requests": 1,
       "succeeded": 1,
       "failed": 0,
-      "avgLatencyMs": 1855.7,
+      "avgLatencyMs": 2027.0,
       "errorTypes": {},
-      "lastSuccessAt": "2026-12-30T00:18:14+00:00",
+      "lastSuccessAt": "2026-12-30T02:49:27+00:00",
       "lastFailureAt": null
     }
   },
