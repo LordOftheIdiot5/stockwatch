@@ -1,52 +1,10 @@
 {
  "schema": 1,
- "generated": "2026-12-30T05:56:07+00:00",
+ "generated": "2026-12-30T19:55:50+00:00",
  "windowDays": 90,
  "lookups": 0,
  "notice": "Suggestions from stored news and issuer disclosures, resolved through GLEIF and OpenFIGI. HQ checks verified legal identities, independent listing status and publication rights before admission.",
  "items": [
-  {
-   "key": "AMPLITUDE ENERGY",
-   "name": "Amplitude Energy Limited",
-   "score": 3.0,
-   "articles": 3,
-   "tickerMentioned": false,
-   "coMentioned": [
-    "DOFG.OL"
-   ],
-   "evidence": [
-    {
-     "headline": "DOF Group ASA – Awarded subsea SURF services contract in the APAC region by Amplitude Energy Limited",
-     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNSjFRUERBakkxTDJBZmtBT1BoS1cxZW5iRXFQZzNjdkNHN1hZWEhQWkRLVGp1R05lMUJHVWVpTjZ3QnVNcVF2TmZsTFdZVER5VXV6R09fNTRfWnEwaVEwaEdIa0hVcU1pRkdpa05Tc3ZHZXZ5bllZdXBoWF9LTEl2aW1pNl9LRkMwTzJfdlM5NldzNkxmU01HVzlKcDFCRU1BcTZCSFYxODd6UUZwbVktamNrRS11bm5iLV9HaG5WOXR1SzlSajNPLUpMUVV1TnViTDVWWHoyU0Y?oc=5",
-     "published": "2026-11-18",
-     "ticker": "DOFG.OL"
-    },
-    {
-     "headline": "DOF Group ASA - Awarded subsea SURF services contract in the APAC region by Amplitude Energy Limited",
-     "url": "https://newsweb.oslobors.no/message/686559",
-     "published": "2026-11-16",
-     "ticker": "DOFG.OL"
-    },
-    {
-     "headline": "East Coast Supply Project subsea services",
-     "url": "https://www.dof.com/news-company-disclosures/dof-group-asa---awarded-subsea-surf-services-contract-in-the-apac-region-by-amplitude-energy-limited",
-     "published": "2026-11-16"
-    }
-   ],
-   "firstSeen": "2026-12-13",
-   "resolution": {
-    "registrationStatus": "LAPSED",
-    "lei": "261700Y30XMDCWR50Z59",
-    "legalName": "AMPLITUDE ENERGY LIMITED",
-    "country": "AU",
-    "registrationNumber": "096 170 295",
-    "checkedAt": "2026-12-28T05:56:12+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
-    "status": "needs_human",
-    "isin": "AU0000361909",
-    "reason": "Current LEI registration required"
-   }
-  },
   {
    "key": "ADROIT INFOTECH",
    "name": "Adroit Infotech Limited",
@@ -84,33 +42,32 @@
    }
   },
   {
-   "key": "THULE MARINE",
-   "name": "Thule Marine AS",
+   "key": "NOTECH",
+   "name": "Notech AS",
    "score": 2.0,
    "articles": 2,
    "tickerMentioned": false,
    "coMentioned": [
-    "NOHAL.OL"
+    "registry:XOSL:BBG000GZMBS5"
    ],
    "evidence": [
     {
-     "headline": "Nordic Halibut AS - Completion of intra-group merger with Thule Marine AS",
-     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQOGZLZmkxd2VURE1IZFNtYzBoUFVBNFBvTTNMSTdrd3dnOFJURHNSZG94akhRYUJaV3JVOTdvZ0Ffb1liQ25RNkpsR0h5dzhfcks3MzgtNG1yX0txTUsyV1JLRjNFZlJwRTljYk02QlNMUlU5UmtqdTZTMDMzeXpjOUJUUnB5cHIzWHRFSWpmR0ZFc2lYcnZRSVlydGgxS2l1MmtZclhJc0xxUVhZTU5VM1U2a2EzQXEycXZfZVNKVWJrTzFCMkl4dmxndjdIR0VBQzBzZFhqS2ZTbjVYOGtYaHFhYTZJX1ltQjR4XzJxU1djSkE?oc=5",
-     "published": "2026-12-08",
-     "ticker": "NOHAL.OL"
+     "headline": "Endúr ASA - Issuance of consideration shares in connection with the acquisition of Notech AS",
+     "url": "https://newsweb.oslobors.no/message/689731",
+     "published": "2026-12-23",
+     "ticker": "registry:XOSL:BBG000GZMBS5"
     },
     {
-     "headline": "Nordic Halibut AS - Completion of intra-group merger with Thule Marine AS",
-     "url": "https://newsweb.oslobors.no/message/688365",
-     "published": "2026-12-08",
-     "ticker": "NOHAL.OL"
+     "headline": "Endúr ASA - Successful completion of acquisition of Notech AS",
+     "url": "https://newsweb.oslobors.no/message/688568",
+     "published": "2026-12-10",
+     "ticker": "registry:XOSL:BBG000GZMBS5"
     }
    ],
-   "firstSeen": "2026-12-13",
+   "firstSeen": "2026-12-30",
    "resolution": {
     "status": "needs_human",
-    "reason": "No unique active legal match",
-    "checkedAt": "2026-12-28T05:56:14+00:00"
+    "reason": "No unique active legal match"
    }
   },
   {
@@ -138,37 +95,6 @@
    }
   },
   {
-   "key": "ALSO",
-   "name": "ALSO Holding AG",
-   "score": 1.0,
-   "articles": 1,
-   "tickerMentioned": false,
-   "coMentioned": [
-    "SIE.DE"
-   ],
-   "evidence": [
-    {
-     "headline": "ALSO Holding AG and Siemens Sign Partner Agreement",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdjBPLWFsbXNaNGVuTEUwTHpnSHJvbTcxNUF1aGtUamRGRkZWUjRFQVF2Q3J3MmdkVFczQXkydi0xWXFqYnl1SnQ1aVRCb1VfbmdsVF90TmJEcFc1ZndoOWJ2UGVvN0tVc0U4WVE2WlJmUVdHWXV2YXlUZDNRbDY4ZjdjRHFFZXh4aDZWNVJGUDYtMXQ5MUlfXzlmeVBMNW1nNXVCOGhn?oc=5",
-     "published": "2026-12-02",
-     "ticker": "SIE.DE"
-    }
-   ],
-   "firstSeen": "2026-12-13",
-   "resolution": {
-    "registrationStatus": "ISSUED",
-    "lei": "529900ACS8A6PTQI6141",
-    "legalName": "ALSO Holding AG",
-    "country": "CH",
-    "registrationNumber": "CHE100000259",
-    "checkedAt": "2026-12-16T00:22:02+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/529900ACS8A6PTQI6141",
-    "status": "needs_human",
-    "isin": "CH0024590272",
-    "reason": "identity or status evidence insufficient"
-   }
-  },
-  {
    "key": "AMERICAN DIGITAL",
    "name": "American Digital Corporation",
    "score": 1.0,
@@ -193,6 +119,29 @@
    }
   },
   {
+   "key": "AUDIOWELL",
+   "name": "Audiowell Group AB",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "registry:XSTO:BBG0118K5KK1"
+   ],
+   "evidence": [
+    {
+     "headline": "Audiowell Group AB has announced a cash mandatory bid to the shareholders of Sleep Cycle AB (publ)",
+     "url": "https://mfn.se/a/sleep-cycle/audiowell-group-ab-has-announced-a-cash-mandatory-bid-to-the-shareholders-of-sleep-cycle-ab-publ",
+     "published": "2026-12-17",
+     "ticker": "registry:XSTO:BBG0118K5KK1"
+    }
+   ],
+   "firstSeen": "2026-12-30",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match"
+   }
+  },
+  {
    "key": "AURORA MINERALS",
    "name": "AuRORA Minerals Ltd.",
    "score": 1.0,
@@ -214,66 +163,26 @@
    }
   },
   {
-   "key": "BREKER VERIFICATION SYSTEMS",
-   "name": "Breker Verification Systems, Inc.",
+   "key": "BACKSTROM ANLAGGNING",
+   "name": "Bäckström Anläggning AB",
    "score": 1.0,
    "articles": 1,
    "tickerMentioned": false,
-   "coMentioned": [],
+   "coMentioned": [
+    "registry:XOSL:BBG000GZMBS5"
+   ],
    "evidence": [
     {
-     "headline": "Proposed acquisition of semiconductor verification software business",
-     "url": "https://news.siemens.com/en-us/siemens-to-acquire-breker-verification-systems/",
-     "published": "2026-11-17"
+     "headline": "Endúr ASA - Agreement to acquire Bäckström Anläggning AB",
+     "url": "https://newsweb.oslobors.no/message/689356",
+     "published": "2026-12-18",
+     "ticker": "registry:XOSL:BBG000GZMBS5"
     }
    ],
-   "firstSeen": "2026-12-16",
+   "firstSeen": "2026-12-30",
    "resolution": {
     "status": "needs_human",
-    "reason": "No unique active legal match",
-    "checkedAt": "2026-12-28T05:56:21+00:00"
-   }
-  },
-  {
-   "key": "BYD ENERGY STORAGE",
-   "name": "BYD Energy Storage",
-   "score": 1.0,
-   "articles": 1,
-   "tickerMentioned": false,
-   "coMentioned": [],
-   "evidence": [
-    {
-     "headline": "Aurora No. 12 battery technology cooperation",
-     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
-     "published": "2026-11-13"
-    }
-   ],
-   "firstSeen": "2026-12-16",
-   "resolution": {
-    "status": "needs_human",
-    "reason": "No unique active legal match",
-    "checkedAt": "2026-12-28T05:56:23+00:00"
-   }
-  },
-  {
-   "key": "CHINA MERCHANTS HEAVY INDUSTRY JIANGSU",
-   "name": "China Merchants Heavy Industry (Jiangsu) Co., Ltd.",
-   "score": 1.0,
-   "articles": 1,
-   "tickerMentioned": false,
-   "coMentioned": [],
-   "evidence": [
-    {
-     "headline": "Aurora class vessel construction",
-     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
-     "published": "2026-11-13"
-    }
-   ],
-   "firstSeen": "2026-12-16",
-   "resolution": {
-    "status": "needs_human",
-    "reason": "No unique active legal match",
-    "checkedAt": "2026-12-28T05:56:25+00:00"
+    "reason": "No unique active legal match"
    }
   },
   {
@@ -307,108 +216,49 @@
    }
   },
   {
-   "key": "DELTAMARIN",
-   "name": "Deltamarin",
+   "key": "F15 ANLAGGNING",
+   "name": "F15 Anläggning AB",
    "score": 1.0,
    "articles": 1,
    "tickerMentioned": false,
-   "coMentioned": [],
-   "evidence": [
-    {
-     "headline": "Aurora vessel design partner",
-     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
-     "published": "2026-11-13"
-    }
-   ],
-   "firstSeen": "2026-12-16",
-   "resolution": {
-    "status": "needs_human",
-    "reason": "No unique active legal match",
-    "checkedAt": "2026-12-28T05:56:28+00:00"
-   }
-  },
-  {
-   "key": "DNV",
-   "name": "DNV",
-   "score": 1.0,
-   "articles": 1,
-   "tickerMentioned": false,
-   "coMentioned": [],
-   "evidence": [
-    {
-     "headline": "Aurora vessel classification partner",
-     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
-     "published": "2026-11-13"
-    }
-   ],
-   "firstSeen": "2026-12-16",
-   "resolution": {
-    "status": "needs_human",
-    "reason": "No unique active legal match",
-    "checkedAt": "2026-12-28T05:56:30+00:00"
-   }
-  },
-  {
-   "key": "EVERLLENCE",
-   "name": "Everllence",
-   "score": 1.0,
-   "articles": 1,
-   "tickerMentioned": true,
-   "coMentioned": [],
-   "evidence": [
-    {
-     "headline": "Aurora main engine",
-     "url": "https://www.hoeghautoliners.com/news/hoegh-autoliners-and-byd-bring-marine-battery-systems-on-board-creating-the-greenest-deep-sea-car-carrier-ever?highlight=contact",
-     "published": "2026-11-13"
-    }
-   ],
-   "firstSeen": "2026-12-16",
-   "resolution": {
-    "registrationStatus": "ISSUED",
-    "lei": "5299004CXTCZTR2LD739",
-    "legalName": "Everllence SE",
-    "country": "DE",
-    "registrationNumber": "HRB 22056",
-    "checkedAt": "2026-12-28T05:56:31+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/5299004CXTCZTR2LD739",
-    "status": "needs_human",
-    "ambiguousSecurities": true,
-    "reason": "Multiple or unresolved securities"
-   }
-  },
-  {
-   "key": "FEDERATED HERMES",
-   "name": "Federated Hermes Inc",
-   "score": 1.0,
-   "articles": 1,
-   "tickerMentioned": true,
    "coMentioned": [
-    "RMS.PA"
+    "registry:XOSL:BBG000GZMBS5"
    ],
    "evidence": [
     {
-     "headline": "Federated Hermes Inc (NYSE:FHI) Share Price, Forecast & Analysis",
-     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5NdWR1N2dJMW84QXR2bmVWU09hczlrS3k1aldTU1dvRUJKOUxEOHdVOENsT3FxT3VzWGotdDJhUFppODI3b1htSXJYUGdaVWl2a0E?oc=5",
-     "published": "2026-11-30",
-     "ticker": "RMS.PA"
+     "headline": "Endúr ASA - Successful completion of acquisition of F15 Bergteknik AB & F15 Anläggning AB",
+     "url": "https://newsweb.oslobors.no/message/688979",
+     "published": "2026-12-15",
+     "ticker": "registry:XOSL:BBG000GZMBS5"
     }
    ],
-   "firstSeen": "2026-12-13",
+   "firstSeen": "2026-12-30",
    "resolution": {
-    "registrationStatus": "ISSUED",
-    "lei": "R05X5UQ874RGFF7HHD84",
-    "legalName": "FEDERATED HERMES, INC.",
-    "country": "US",
-    "registrationNumber": "119660",
-    "checkedAt": "2026-12-21T08:04:09+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/R05X5UQ874RGFF7HHD84",
-    "status": "listed",
-    "isin": "US3142111034",
-    "reason": "Identity and status matched. Admission requires a fresh HQ check"
-   },
-   "verification": {
-    "matchHash": "83f3433b98b66f11badb1c0f8a5a3f5ddaab816bc3cf0a6e81f4e0846676a144",
-    "asOf": "2026-12-30T00:00:57Z"
+    "status": "needs_human",
+    "reason": "No unique active legal match"
+   }
+  },
+  {
+   "key": "F15 BERGTEKNIK",
+   "name": "F15 Bergteknik AB",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "registry:XOSL:BBG000GZMBS5"
+   ],
+   "evidence": [
+    {
+     "headline": "Endúr ASA - Successful completion of acquisition of F15 Bergteknik AB & F15 Anläggning AB",
+     "url": "https://newsweb.oslobors.no/message/688979",
+     "published": "2026-12-15",
+     "ticker": "registry:XOSL:BBG000GZMBS5"
+    }
+   ],
+   "firstSeen": "2026-12-30",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match"
    }
   },
   {
@@ -454,37 +304,6 @@
     "status": "needs_human",
     "reason": "No unique active legal match",
     "checkedAt": "2026-12-28T05:56:33+00:00"
-   }
-  },
-  {
-   "key": "KISTEFOS",
-   "name": "Kistefos AS",
-   "score": 1.0,
-   "articles": 1,
-   "tickerMentioned": true,
-   "coMentioned": [
-    "SOFF.OL"
-   ],
-   "evidence": [
-    {
-     "headline": "Kistefos AS - rullering av terminer i Solstad Offshore ASA",
-     "url": "https://newsweb.oslobors.no/message/689061",
-     "published": "2026-12-15",
-     "ticker": "SOFF.OL"
-    }
-   ],
-   "firstSeen": "2026-12-16",
-   "resolution": {
-    "registrationStatus": "ISSUED",
-    "lei": "5967007LIEEXZXGL1C83",
-    "legalName": "KISTEFOS AS",
-    "country": "NO",
-    "registrationNumber": "951 408 743",
-    "checkedAt": "2026-12-28T05:56:35+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/5967007LIEEXZXGL1C83",
-    "status": "needs_human",
-    "ambiguousSecurities": true,
-    "reason": "Multiple or unresolved securities"
    }
   },
   {
@@ -545,6 +364,30 @@
    }
   },
   {
+   "key": "THULE MARINE",
+   "name": "Thule Marine AS",
+   "score": 1.0,
+   "articles": 1,
+   "tickerMentioned": false,
+   "coMentioned": [
+    "NOHAL.OL"
+   ],
+   "evidence": [
+    {
+     "headline": "Nordic Halibut AS - Completion of intra-group merger with Thule Marine AS",
+     "url": "https://newsweb.oslobors.no/message/688365",
+     "published": "2026-12-08",
+     "ticker": "NOHAL.OL"
+    }
+   ],
+   "firstSeen": "2026-12-13",
+   "resolution": {
+    "status": "needs_human",
+    "reason": "No unique active legal match",
+    "checkedAt": "2026-12-28T05:56:14+00:00"
+   }
+  },
+  {
    "key": "TRAFIKVERKET",
    "name": "Trafikverket",
    "score": 1.0,
@@ -569,34 +412,6 @@
     "sourceUrl": "https://search.gleif.org/#/record/549300SZWUZNW051EX70",
     "status": "needs_human",
     "reason": "identity or status evidence insufficient"
-   }
-  },
-  {
-   "key": "VERBUND",
-   "name": "VERBUND AG",
-   "score": 1.0,
-   "articles": 1,
-   "tickerMentioned": true,
-   "coMentioned": [],
-   "evidence": [
-    {
-     "headline": "Spille wind farm equipment, installation and service",
-     "url": "https://www.nordex-online.com/en/2026/11/nordex-group-to-enter-albania-with-84-mw-order-from-verbund/",
-     "published": "2026-11-09"
-    }
-   ],
-   "firstSeen": "2026-12-21",
-   "resolution": {
-    "registrationStatus": "ISSUED",
-    "lei": "5299006UDSEJCTTEJS30",
-    "legalName": "VERBUND AG",
-    "country": "AT",
-    "registrationNumber": "76023z",
-    "checkedAt": "2026-12-28T05:56:42+00:00",
-    "sourceUrl": "https://search.gleif.org/#/record/5299006UDSEJCTTEJS30",
-    "status": "needs_human",
-    "ambiguousSecurities": true,
-    "reason": "Multiple or unresolved securities"
    }
   },
   {
@@ -793,18 +608,6 @@
    "reason": "no single exact match in GLEIF",
    "checkedAt": "2026-12-28T05:56:44+00:00"
   },
-  "VERBUND": {
-   "registrationStatus": "ISSUED",
-   "lei": "5299006UDSEJCTTEJS30",
-   "legalName": "VERBUND AG",
-   "country": "AT",
-   "registrationNumber": "76023z",
-   "checkedAt": "2026-12-28T05:56:42+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/5299006UDSEJCTTEJS30",
-   "status": "needs_human",
-   "ambiguousSecurities": true,
-   "reason": "Multiple share identifiers"
-  },
   "LPX": {
    "registrationStatus": "LAPSED",
    "lei": "254900HJIXQ2JOMEXL76",
@@ -827,44 +630,10 @@
    "status": "needs_human",
    "reason": "GLEIF has no registration number"
   },
-  "KISTEFOS": {
-   "registrationStatus": "ISSUED",
-   "lei": "5967007LIEEXZXGL1C83",
-   "legalName": "KISTEFOS AS",
-   "country": "NO",
-   "registrationNumber": "951 408 743",
-   "checkedAt": "2026-12-28T05:56:35+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/5967007LIEEXZXGL1C83",
-   "status": "needs_human",
-   "ambiguousSecurities": true,
-   "reason": "Incomplete instrument mapping"
-  },
   "ITALIAN SEA GROUP S P A": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
    "checkedAt": "2026-12-28T05:56:33+00:00"
-  },
-  "EVERLLENCE": {
-   "registrationStatus": "ISSUED",
-   "lei": "5299004CXTCZTR2LD739",
-   "legalName": "Everllence SE",
-   "country": "DE",
-   "registrationNumber": "HRB 22056",
-   "checkedAt": "2026-12-28T05:56:31+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/5299004CXTCZTR2LD739",
-   "status": "needs_human",
-   "ambiguousSecurities": true,
-   "reason": "Incomplete instrument mapping"
-  },
-  "DNV": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-28T05:56:30+00:00"
-  },
-  "DELTAMARIN": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-28T05:56:28+00:00"
   },
   "DECA CABLES": {
    "registrationStatus": "LAPSED",
@@ -876,21 +645,6 @@
    "sourceUrl": "https://search.gleif.org/#/record/549300MEQXPY90J6FZ63",
    "status": "needs_human",
    "reason": "Listing status needs independent evidence"
-  },
-  "CHINA MERCHANTS HEAVY INDUSTRY JIANGSU": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-28T05:56:25+00:00"
-  },
-  "BYD ENERGY STORAGE": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-28T05:56:23+00:00"
-  },
-  "BREKER VERIFICATION SYSTEMS": {
-   "status": "needs_human",
-   "reason": "no single exact match in GLEIF",
-   "checkedAt": "2026-12-28T05:56:21+00:00"
   },
   "AMERICAN DIGITAL": {
    "status": "needs_human",
@@ -907,17 +661,6 @@
    "reason": "no single exact match in GLEIF",
    "checkedAt": "2026-12-28T05:56:14+00:00"
   },
-  "AMPLITUDE ENERGY": {
-   "registrationStatus": "LAPSED",
-   "lei": "261700Y30XMDCWR50Z59",
-   "legalName": "AMPLITUDE ENERGY LIMITED",
-   "country": "AU",
-   "registrationNumber": "096 170 295",
-   "checkedAt": "2026-12-28T05:56:12+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/261700Y30XMDCWR50Z59",
-   "status": "listed",
-   "isin": "AU0000361909"
-  },
   "FREEPORT MCMORAN MINERAL PROPERTIES CANADA": {
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
@@ -927,17 +670,6 @@
    "status": "needs_human",
    "reason": "no single exact match in GLEIF",
    "checkedAt": "2026-12-28T05:56:08+00:00"
-  },
-  "FEDERATED HERMES": {
-   "registrationStatus": "ISSUED",
-   "lei": "R05X5UQ874RGFF7HHD84",
-   "legalName": "FEDERATED HERMES, INC.",
-   "country": "US",
-   "registrationNumber": "119660",
-   "checkedAt": "2026-12-21T08:04:09+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/R05X5UQ874RGFF7HHD84",
-   "status": "listed",
-   "isin": "US3142111034"
   },
   "TRAFIKVERKET": {
    "registrationStatus": "ISSUED",
@@ -972,17 +704,6 @@
    "status": "listed",
    "isin": "US8029122046"
   },
-  "ALSO": {
-   "registrationStatus": "ISSUED",
-   "lei": "529900ACS8A6PTQI6141",
-   "legalName": "ALSO Holding AG",
-   "country": "CH",
-   "registrationNumber": "CHE100000259",
-   "checkedAt": "2026-12-16T00:22:02+00:00",
-   "sourceUrl": "https://search.gleif.org/#/record/529900ACS8A6PTQI6141",
-   "status": "listed",
-   "isin": "CH0024590272"
-  },
   "ADROIT INFOTECH": {
    "registrationStatus": "ISSUED",
    "lei": "335800S1CIVTP7GWM592",
@@ -1007,11 +728,11 @@
  },
  "cycle": {
   "date": "2026-12-30",
-  "eligible": 28,
+  "eligible": 22,
   "deferred": 0,
   "after": "",
   "lookupAfter": "EURONAV"
  },
- "registryPayloadHash": "241c52365fdbf08e8dba4a903f67bce06076ee58e727426e8727b27052f54971",
- "registryGeneration": 52
+ "registryPayloadHash": "54418e1ca60ced42f1fd9331176d35c89b1effb0ba3fe2676d52df4d62e8bfcf",
+ "registryGeneration": 65
 }
